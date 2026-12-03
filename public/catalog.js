@@ -95,5 +95,5 @@ export function seatLimit(games) {
 }
 
 export function gameOrigin(game) {
-  return `${game.episode}화 · ${game.match} · 사이트 버전`;
+  return `${game.episode}화 · ${game.match}`;
 }
