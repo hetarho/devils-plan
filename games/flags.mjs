@@ -43,4 +43,3 @@ export function flagMemory(random, difficulty) {
   puzzle.view.answerWindow = 60000;
   return puzzle;
 }
-
