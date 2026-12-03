@@ -12,8 +12,8 @@
       "branch": "gusta-session-start-rules28-2deca217",
       "head": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-03T11:03:07.976Z",
+      "status": "ready",
+      "at": "2026-12-03T11:03:10.945Z",
       "agentChecks": [],
       "verificationCommands": [
         "npm test"
