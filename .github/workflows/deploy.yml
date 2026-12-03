@@ -1,7 +1,7 @@
 # CI/CD. Every push and pull request runs `npm test` (ARCH-3). A push to main also builds the
 # image, pushes it to GHCR and rolls it out over SSH to /srv/devils-plan-prod on the shared VPS.
-# Spec and Markdown only changes skip the whole run: rooms live in process memory, so a
-# rollout drops every game in progress and should only happen when the runtime changed.
+# Skip pushes that only change documentation or Cloudflare deployment files. Rooms live in
+# process memory, so a VPS rollout drops every game in progress.
 name: CI/CD
 
 on:
@@ -11,6 +11,8 @@ on:
     paths-ignore:
       - 'spec/**'
       - '**/*.md'
+      - 'worker.js'
+      - 'wrangler.jsonc'
 
 # Never roll two images at once; a newer push waits for the running rollout.
 concurrency:
