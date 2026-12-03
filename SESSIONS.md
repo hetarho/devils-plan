@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | ep05 | hq-dev1-pve2-vm2 | pair | 2026-12-03T04:38Z | 2026-12-03T04:41Z | - | gusta-session-start-ep05-dfb82f88 | b2864e95ad60 | d7987bee2008649c09af07c1 |
-| pcs06 | hq-dev1-pve2-vm2 | pair | 2026-12-03T04:58Z | 2026-12-03T04:58Z | T008 | gusta-session-start-pcs06-ceb320ab | a766e314b01e | bd314eaf189faad378aa2878 |
+| pcs06 | hq-dev1-pve2-vm2 | pair | 2026-12-03T04:58Z | 2026-12-03T04:58Z | - | gusta-session-start-pcs06-ceb320ab | a766e31 | bd314eaf189faad378aa2878 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -15,8 +15,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T007 | ep05 | gusta-session-start-ep05-dfb82f88 | b2864e95ad60 | 2026-12-03T04:41Z |
+| T008 | pcs06 | gusta-session-start-pcs06-ceb320ab | a766e31 | 2026-12-03T04:58Z |
 
 ## log
+- 261203 T008 done
 - 261203 T007 done
 - 261203 T006 done
 - 261203 T005 done
