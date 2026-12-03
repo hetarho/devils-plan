@@ -5,7 +5,7 @@ import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
 import { advanceWallBoard, createWallBoard, wallBoardView } from "./games/wall-board.mjs";
 import { createGameQuiz, memoryDuration } from "./games/engine.mjs";
 import { matches } from "./games/matches/registry.mjs";
-import { GAMES, GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
+import { GAMES, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
 import { GOMOKU_SIZE, gomokuOptions, gomokuWins } from "./public/gomoku-rules.js";
 import { gardenPlacement, gardenTerrain, PARK_WIDTH, PARK_HEIGHT, parkCell } from "./public/garden-rules.js";
 import { PIECE_BONUS } from "./public/pieces.js";
@@ -117,10 +117,10 @@ test("room discovery, solo capacity, unlimited cube retries, live rankings and c
 
 test("every catalogue entry starts its own game and former substitutes reject answer submission", async t => {
   const request = await roomClient(t);
-  assert.equal(GAMES.length, 28);
+  assert.equal(GAMES.length, 27);
   assert.equal(new Set(GAMES.map(game => game.id)).size, GAMES.length);
   assert.equal(matches.size, 21);
-  const dedicated = new Map([[GARDEN_ID, "garden"], [GOMOKU_ID, "gomoku"], [HEAVY_ID, "heavy"], [ROULETTE_ID, "roulette"], [WALL_ID, "wall"]]);
+  const dedicated = new Map([[GOMOKU_ID, "gomoku"], [HEAVY_ID, "heavy"], [ROULETTE_ID, "roulette"], [WALL_ID, "wall"]]);
   for (const { id, minSeats, seats } of GAMES) {
     const { state, token } = await request("", { title: id, name: "방장" }, undefined, 201);
     const path = "/" + state.code;
@@ -159,6 +159,12 @@ test("all converted matches settle with a full table at both normal and hard dif
         rules.advance(game, now);
       }
       assert.ok(game.result, `${id} ${difficulty} ended in ${game.phase}`);
+      if (id === "branch-choice") {
+        assert.equal(game.garden.seats.length, 16);
+        assert.equal(game.garden.events.filter(event => event.action === "choose").length, 16);
+        assert.equal(game.garden.events.filter(event => event.action === "place" || event.action === "pass").length, 16);
+        assert.ok(game.garden.placements.length > 0);
+      }
       for (const player of players) {
         const score = game.result.scores[player.id];
         assert.ok(Number.isFinite(score) && score >= 0 && score <= 1, `${id} ${difficulty} score for ${player.id}`);
@@ -600,8 +606,29 @@ test("a score bonus is capped at 100 and joint winners receive the same pieces",
   assert.deepEqual(room.players.map(player => player.pieces), [2, 3]);
 });
 
-function gardenMove(room, value) {
-  return { gameIndex: room.gameIndex, matchId: room.matchId, turn: room.garden.turn, value };
+function matchMove(room, value) {
+  return { gameIndex: room.gameIndex, matchId: room.matchId, turn: room.match.turn, value };
+}
+
+function gardenMove(room, move) {
+  return matchMove(room, { type: "garden", gardenTurn: room.match.garden.turn, move });
+}
+
+function rectangleAnswer(board) {
+  const size = board.columns;
+  const tiles = board.cells.map(cell => Number(cell.text ?? 0));
+  const target = Number(board.label.match(/합이 (-?\d+)/)[1]);
+  let hits = 0;
+  for (let top = 0; top < size; top += 1) for (let left = 0; left < size; left += 1) {
+    for (let bottom = top; bottom < size; bottom += 1) for (let right = left; right < size; right += 1) {
+      let total = 0;
+      for (let row = top; row <= bottom; row += 1) {
+        total += tiles.slice(row * size + left, row * size + right + 1).reduce((sum, value) => sum + value, 0);
+      }
+      if (total === target) hits += 1;
+    }
+  }
+  return hits;
 }
 
 function firstPlacement(view, tile, rotation = 0) {
@@ -628,92 +655,97 @@ test("open lobby seats stay empty unless the host adds a bot, and game choice fo
   await request(path + "/seats", { slot: 1, occupied: false }, host, 409);
   await request(path + "/seats", { slot: 16, occupied: false }, host);
   await request(path + "/bot-level", { difficulty: "hard" }, host);
-  const garden = await request(path + "/start", { game: GARDEN_ID }, host);
-  assert.equal(garden.garden.seats.length, 2);
-  assert.equal(garden.settings.botDifficulty, "hard");
-  assert.equal(garden.garden.seats.filter(seat => seat.bot).length, 0);
+  const match = await request(path + "/start", { game: "branch-choice" }, host);
+  assert.equal(match.players.length, 2);
+  assert.equal(match.settings.botDifficulty, "hard");
+  assert.ok(match.players.every(seat => !seat.bot));
 });
 
-test("one Garden table locks draft picks, rejects overlaps, stays visible at the end and reopens the same lobby", async t => {
+test("Either Or is the Garden entry point, with shared installation, draft and placement", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
   const { state: owner, token: host } = await request("", { title: "공원", name: "방장" }, undefined, 201);
   const path = "/" + owner.code;
   const { state: friend, token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
   const tokens = new Map([[owner.selfId, host], [friend.selfId, guest]]);
-  const turn = (room, move, token = tokens.get(room.garden.activeId), status = 200) =>
+  await request(path + "/start", { game: "garden" }, host, 400);
+  await request("", { title: "공원 단독", name: "방장", game: "garden" }, undefined, 400);
+  let room = await request(path + "/start", { game: "branch-choice" }, host);
+  const act = async (action, token) => { room = await request(path + "/turn", matchMove(room, action), token); };
+  const vote = async () => {
+    for (const token of tokens.values()) await act({ type: "vote", choice: 1 }, token);
+  };
+  await vote();
+  const cubes = room.match.boards.flatMap(board => board.cells).filter(cell => cell.detail === "큐브").length;
+  for (const token of tokens.values()) await act({ type: "count", value: cubes }, token);
+  await vote();
+  for (let puzzle = 0; puzzle < 2; puzzle += 1) {
+    const count = rectangleAnswer(room.match.boards[0]);
+    await act({ type: "buzz" }, host);
+    await act({ type: "say", value: count }, host);
+    now = room.match.dueAt;
+    room = await request(path, undefined, host);
+  }
+  for (let choice = 3; choice <= 5; choice += 1) await vote();
+  const turn = (room, move, token = tokens.get(room.match.garden.activeId), status = 200) =>
     request(path + "/turn", gardenMove(room, move), token, status);
-  let room = await request(path + "/start", { game: GARDEN_ID }, host);
   assert.equal(room.puzzle, undefined);
   assert.equal(Array.from({ length: PARK_HEIGHT * PARK_WIDTH }, (_, i) => parkCell(i % PARK_WIDTH, Math.floor(i / PARK_WIDTH))).filter(Boolean).length, 114);
-  assert.equal(room.garden.phase, "choose");
-  const chooser = room.garden.activeId;
+  assert.equal(room.match.garden.phase, "choose");
+  const chooser = room.match.garden.activeId;
   const other = [...tokens.keys()].find(id => id !== chooser);
-  await turn(room, { action: "choose", tile: 3 }, tokens.get(other), 409);
+  await turn(room, { action: "choose", tile: 3 }, tokens.get(other), 400);
   room = await turn(room, { action: "choose", tile: 3 });
-  assert.equal(room.garden.seats.find(seat => seat.id === chooser).tile, 3);
-  await turn(room, { action: "choose", tile: 5 }, tokens.get(chooser), 409);
+  assert.equal(room.match.garden.seats.find(seat => seat.id === chooser).tile, 3);
+  await turn(room, { action: "choose", tile: 5 }, tokens.get(chooser), 400);
   room = await turn(room, { action: "choose", tile: 3 });
-  assert.equal(room.garden.phase, "stance");
-  assert.deepEqual(room.garden.features, []);
-  const attacker = room.garden.activeId;
+  assert.equal(room.match.garden.phase, "stance");
+  assert.deepEqual(room.match.garden.features, []);
+  const attacker = room.match.garden.activeId;
   const defender = attacker === chooser ? other : chooser;
   room = await turn(room, { action: "decide", value: "attack" });
-  assert.equal(room.garden.seats.find(seat => seat.id === attacker).stance, "attack");
-  assert.equal((await request(path, undefined, tokens.get(defender))).garden.seats.find(seat => seat.id === attacker).stance, undefined);
+  assert.equal(room.match.garden.seats.find(seat => seat.id === attacker).stance, "attack");
+  assert.equal((await request(path, undefined, tokens.get(defender))).match.garden.seats.find(seat => seat.id === attacker).stance, undefined);
   room = await turn(room, { action: "decide", value: "defend" });
-  assert.equal(room.garden.phase, "alliance");
+  assert.equal(room.match.garden.phase, "alliance");
   room = await turn(room, { action: "decide", value: "rival" });
   room = await turn(room, { action: "decide", value: "rival" });
-  assert.equal(room.garden.phase, "equipment");
+  assert.equal(room.match.garden.phase, "equipment");
   room = await turn(room, { action: "decide", value: "manholes" });
   room = await turn(room, { action: "decide", value: "tree" });
-  assert.equal(room.garden.phase, "install");
-  assert.equal(room.garden.feature, "plus");
-  assert.equal(room.garden.activeId, chooser);
-  await turn(room, { action: "install", x: 2, y: 0 }, tokens.get(other), 409);
+  assert.equal(room.match.garden.phase, "install");
+  assert.equal(room.match.garden.feature, "plus");
+  assert.equal(room.match.garden.activeId, chooser);
+  await turn(room, { action: "install", x: 2, y: 0 }, tokens.get(other), 400);
   room = await turn(room, { action: "install", x: 2, y: 0 });
-  assert.equal(room.garden.activeId, chooser);
-  assert.equal(room.garden.feature, "minus");
+  assert.equal(room.match.garden.activeId, chooser);
+  assert.equal(room.match.garden.feature, "minus");
   await turn(room, { action: "install", x: 2, y: 0 }, tokens.get(chooser), 400);
   room = await turn(room, { action: "install", x: 3, y: 0 });
-  assert.equal(room.garden.activeId, other);
-  assert.equal(room.garden.feature, "tree");
+  assert.equal(room.match.garden.activeId, other);
+  assert.equal(room.match.garden.feature, "tree");
   room = await turn(room, { action: "install", x: 4, y: 0 });
-  assert.deepEqual(room.garden.features.map(({ id, kind }) => [id, kind]), [[chooser, "plus"], [chooser, "minus"], [other, "tree"]]);
-  assert.equal(room.garden.phase, "place");
-  assert.equal(room.garden.activeId, chooser);
-  const first = firstPlacement(room.garden, 3, 1);
-  await turn(room, { ...first, trim: [1] }, tokens.get(chooser), 400);
-  room = await turn(room, first);
-  const peer = await request(path, undefined, tokens.get(other));
-  assert.deepEqual(peer.garden.placements, room.garden.placements);
-  assert.equal(peer.garden.placements[0].rotation, 1);
-  await turn(room, first, tokens.get(other), 400);
+  assert.deepEqual(room.match.garden.features.map(({ id, kind }) => [id, kind]), [[chooser, "plus"], [chooser, "minus"], [other, "tree"]]);
+  assert.equal(room.match.garden.phase, "place");
+  const firstActor = room.match.garden.activeId;
+  const secondActor = firstActor === chooser ? other : chooser;
+  const first = firstPlacement(room.match.garden, 3, 1);
+  if (firstActor === attacker) await turn(room, { ...first, trim: [1] }, tokens.get(attacker), 400);
+  room = await turn(room, firstActor === defender ? { ...first, trim: [1] } : first);
+  const peer = await request(path, undefined, tokens.get(secondActor));
+  assert.deepEqual(peer.match.garden.placements, room.match.garden.placements);
+  assert.equal(peer.match.garden.placements[0].rotation, 1);
+  await turn(room, first, tokens.get(secondActor), 400);
   await request(path + "/answer", { round: 0, value: 3, matchId: room.matchId }, host, 409);
-  const second = { ...firstPlacement(room.garden, 3, 2), trim: [1] };
-  const finished = await turn(room, second);
-  assert.equal(finished.stage, "finished");
-  assert.equal(finished.garden.placements.length, 2);
-  assert.deepEqual(finished.garden.placements[1].trim, [1]);
-  assert.ok(finished.garden.seats.every(seat => seat.points > 0));
-  const waiting = await request(path + "/rematch", {}, host);
-  assert.equal(waiting.stage, "lobby");
-  assert.equal(waiting.code, owner.code);
-  assert.equal(waiting.gameId, undefined);
-  assert.deepEqual(waiting.players.map(player => player.id), [owner.selfId, friend.selfId]);
-  now += 1;
-  const roulette = await request(path + "/start", { game: ROULETTE_ID }, host);
-  assert.equal(roulette.roulette.seats.length, 2);
-  assert.equal(roulette.garden, undefined);
-  let final = roulette;
-  while (final.stage === "question") {
-    now = final.roulette.dueAt;
-    final = await request(path, undefined, host);
-  }
-  assert.equal(final.stage, "finished");
-  assert.equal(final.roulette.result.length, 2);
-  assert.equal((await request(path + "/rematch", {}, host)).stage, "lobby");
+  const second = firstPlacement(room.match.garden, 3, 2);
+  room = await turn(room, secondActor === defender ? { ...second, trim: [1] } : second);
+  assert.equal(room.match.garden.phase, "finished");
+  assert.equal(room.match.garden.placements.length, 2);
+  assert.deepEqual(room.match.garden.placements.find(piece => piece.id === defender).trim, [1]);
+  assert.ok(room.match.garden.seats.every(seat => seat.points > 0));
+  now = room.match.dueAt;
+  room = await request(path, undefined, host);
+  assert.match(room.match.title, /9번 선택/);
 });
 
 test("two bot seats use different levels during the same match and keep their choices in the lobby", async t => {
@@ -743,30 +775,6 @@ test("two bot seats use different levels during the same match and keep their ch
   assert.deepEqual(returned.players.map(player => player.botDifficulty), [undefined, "easy", "hard"]);
   const reset = await request(path + "/bot-level", { slot: 2, difficulty: null }, token);
   assert.deepEqual(reset.players.map(player => player.botDifficulty), [undefined, null, "hard"]);
-});
-
-test("Garden accepts all sixteen occupied seats and advances chosen bot moves", async t => {
-  let now = Date.now();
-  const request = await roomClient(t, () => now);
-  const { state, token } = await request("", { title: "공원", name: "방장" }, undefined, 201);
-  const path = "/" + state.code;
-  for (let slot = 2; slot <= 16; slot += 1) await request(path + "/seats", { slot, occupied: true }, token);
-  let room = await request(path + "/start", { game: GARDEN_ID }, token);
-  assert.equal(room.garden.seats.length, 16);
-  for (let step = 0; step < 160 && room.stage === "question"; step += 1) {
-    if (room.garden.activeId === state.selfId && room.garden.phase === "choose") {
-      room = await request(path + "/turn", gardenMove(room, { action: "choose", tile: 3 }), token);
-    } else if (room.garden.activeId === state.selfId && room.garden.phase === "place") {
-      room = await request(path + "/turn", gardenMove(room, firstPlacement(room.garden, 3) ?? { action: "pass" }), token);
-    } else {
-      now = room.garden.dueAt;
-      room = await request(path, undefined, token);
-    }
-  }
-  assert.equal(room.stage, "finished");
-  assert.equal(room.garden.events.filter(event => event.action === "choose").length, 16);
-  assert.equal(room.garden.events.filter(event => ["place", "pass"].includes(event.action)).length, 16);
-  assert.ok(room.garden.placements.length > 0);
 });
 
 test("Point Gomoku puts auctioned stones on a shared board and keeps coin bids private", async t => {

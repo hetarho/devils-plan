@@ -1,5 +1,4 @@
 export const ROULETTE_ID = "circuit";
-export const GARDEN_ID = "garden";
 export const GOMOKU_ID = "link-auction";
 export const WALL_ID = "boundary";
 export const HEAVY_ID = "shelf";
@@ -24,10 +23,9 @@ export const BROADCAST_ROUNDS = Object.freeze({
 });
 
 const formats = {
-  "branch-choice": "선택 10회와 미니게임 4종",
+  "branch-choice": "선택 10회 · 큐브 세기, 네모 세기, 잔디 깔기, 기억 포커",
   "cube-count": "공용 큐브 문제 1개",
   "rect-sum": "2문제 정답을 낸 팀이 절반에 이르면 종료",
-  garden: "타일 선택 → 공격·방어와 전략 선택 → 맨홀·가로수 → 잔디 배치",
   "memory-hands": "사다리 1대1 연승전",
   shelf: "14라운드 · 7라운드 후 손패를 다시 받음",
   vault: "금고 열기와 후속 도전 1회",
@@ -61,7 +59,6 @@ export const GAMES = [
   ["branch-choice", 1, "메인 매치", "양자택일", "선택·전략", 8, "다른 참가자와 함께 열 번의 선택을 내리고, 미니게임과 피스가 이어지는 매치를 진행합니다.", 16],
   ["cube-count", 1, "메인 매치 미니게임", "큐브 세기", "공간", -1, "회전하는 블록의 전체 큐브 수를 맞힙니다.", 16],
   ["rect-sum", 1, "메인 매치 미니게임", "네모 세기", "수리·언어", 5, "개인이나 팀으로 참가해 직사각형을 센 뒤 버저를 선점합니다.", 16],
-  [GARDEN_ID, 2, "메인 매치 미니게임", "잔디 깔기", "공간", 0, "타일을 차례대로 고르고, 하나의 공원 판에서 회전해 빈 땅에 놓습니다.", 16],
   ["memory-hands", 2, "메인 매치 미니게임", "기억 포커", "관찰·기억", 2, "카드 위치를 기억한 뒤 공용 카드와 합쳐 높은 포커 족보를 만듭니다.", 16],
   [HEAVY_ID, 2, "감옥 매치", "무거운 13", "선택·전략", 1, "바위와 색 칩을 골라 공유 받침대에 실제로 쌓고, 무게 합이 13이 되는 순간을 피합니다.", 7],
   ["vault", 3, "생활동 히든 스테이지", "생활동 비밀금고", "수리·언어", 8, "조각을 실제로 돌리고 배치해 열쇠를 만들어 금고를 엽니다.", 1],

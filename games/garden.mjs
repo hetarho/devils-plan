@@ -230,14 +230,6 @@ export function advanceGarden(game, now) {
   }
 }
 
-export function leaveGarden(game, id, now) {
-  const seat = game.seats.find(player => player.id === id);
-  if (!seat) return;
-  seat.left = true;
-  if (gardenActor(game) === seat) game.dueAt = now;
-  advanceGarden(game, now);
-}
-
 export function gardenView(game, selfId) {
   const { phase, seats, order, turn, features, placements, dueAt, events } = game;
   const active = gardenActor(game);
@@ -252,5 +244,3 @@ export function gardenView(game, selfId) {
     ...(share && { share: { points: share.points, offer: share.offer, recipient: share.second.id, proposer: share.first.id } }),
   };
 }
-
-export const gardenCredit = points => Math.max(0, Math.min(1, points / 64));

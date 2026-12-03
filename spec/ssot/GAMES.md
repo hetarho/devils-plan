@@ -1,9 +1,9 @@
 # GAMES Game catalogue and series
-> r13 | Original family games inspired by the previously researched Season 3 catalogue
+> r14 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
-- GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Build each entry around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
-  - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table identifies the active standalone versions. The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
+- GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
+  - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
 - GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty. The picker displays the selected game's progression, and the game applies its own round count and end condition.
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
@@ -37,12 +37,13 @@
   - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat its own easy, normal or hard level. The seat can return to the room default. Apply each computer's effective level to its timing and decisions. Older preselected series without a default use the resolved game level. Keep the seats and their selections when the group returns to the lobby.
   - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby.
 
-- GAMES-12 [o] Standalone Garden and the Garden stage inside Either Or use the same server rules, original 114-cell park and 3D controls. A new standalone room starts at zero points with drawn priority.
+- GAMES-12 [o] Start Garden only as the stage after selection five in Either Or, using its current scores, priority and original 114-cell park.
   - Draw on the [episode two transcript](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html). Draft one tile per seat, in ascending incoming score and then priority. Repeat selections are allowed. Collect private attack or defense, cooperation or rivalry, and tree or manhole selections in that order after the draft.
   - The selected participant places both `+1` and `−1` manholes or one tree on free ground. Complete manhole actions before tree actions. Publicize each installation as it happens. Then place grass tiles in ascending tile number and then priority.
   - Rotate and place by drag, touch or keyboard. Turf can cover a scoring manhole and holes may surround trees. Blocking and previews use the same geometry. In defense, permit removing up to two adjacent grass cells while retaining one connected tile and its numbered cell. In attack, double the base tile score on success and assign −4 on failure. Add manhole adjustments separately.
   - Pair players who select each other. Award each successful pair a shared pool of one point per touching edge. One proposes a split and the other accepts it or takes the even split, which is also the time limit fallback. Unmatched participants use rivalry. A successful rivalry player earns five points if nine or fewer placements succeed.
-  - Acceptance runs from both menu entries and checks the same phase order and renderer. Test that a participant's installation becomes visible to another session, blocks an occupied square, and that the prior scores and priority affect the Either Or draft. Test the named penalties, cutting and shared pool without relying on automatic advancement.
+  - A board click or tap selects a position until the participant selects another or the turn changes. Pointer movement over the board cannot affect the chosen position. A valid selection enables the placement button. Dragging to a valid square and releasing places the piece directly.
+  - Acceptance starts through Either Or with both players. Test that a participant's installation becomes visible to another session, blocks an occupied square, and that the prior scores and priority affect the draft. Cover the named penalties, cutting, shared pool, pointer placement and keyboard placement.
 - GAMES-13 [o] Point Gomoku has one shared 13 by 13 board with four blocked corners. The selector alternates and marks three consecutive empty points. Each player privately distributes at least one coin per point. Apply all bids together, with ties going to the player who did not mark the points.
   - Give ten coins per round and carry half of unspent coins. Publicize placed stones while keeping individual bid amounts private. Exactly five stones qualifies as a line. More completed lines break a simultaneous finish. Draw when no line of three empty points remains.
 - GAMES-14 [o] Wall Go uses a shared seven-by-seven grid. Draw seat order. Place square pawns in order and round pawns in reverse order. Move one pawn and build one wall on an open edge of its destination.
@@ -55,7 +56,7 @@
   - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. All levels play two sets of seven without clearing the stands.
   - Rank by least penalty. During a tie the earlier penalty ranks higher. An original hard setup gives each stand one starting rock.
 
-- GAMES-16 [o] Every listed game starts a dedicated playable match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
+- GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
   - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidden-word.md).
 
@@ -66,7 +67,7 @@
 | 양자택일, choices with consequences | ten linked votes with pieces, team selection and four play stages | 1 · 메인 매치 |
 | 큐브 세기, count a rotating assembly | retry the shared rotating puzzle until everyone solves, with public solve order and a countdown | 1 · 메인 매치 미니게임 |
 | 네모 세기, count rectangles with target sum | claim the buzzer, make a public call and lock a wrong team for that grid | 1 · 메인 매치 미니게임 |
-| 잔디 깔기, place tiles for area and features | select a tile in order and place it in the shared 3D park | 2 · 메인 매치 미니게임 |
+| 잔디 깔기, place tiles for area and features | play the shared 3D park between selections five and nine of Either Or | 2 · 메인 매치 미니게임 |
 | 기억 포커, memorize card positions and form a hand | play a blind card ladder using physical markers and three community cards | 2 · 메인 매치 미니게임 |
 | 무거운 13, shared loads and capacity | commit rock and chip; move a rock to a shared stand and carry the stack to the next round | 2 · 감옥 매치 |
 | 생활동 비밀금고, solve a hidden physical lock | discover the recess, rotate key pieces and navigate past the guarded path | 3 · 생활동 히든 스테이지 |
@@ -96,6 +97,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r14 261203 GAMES-1✎ GAMES-12✎ GAMES-16✎ Standalone Garden and hover-driven placement → Garden inside Either Or with a persistent clicked position.
 - r13 261203 GAMES-7✎ GAMES-12✎ Preset standalone terrain and a separate embedded stage → one Garden match, player installations and shared scoring from both entries.
 - r12 261203 GAMES-2✎ GAMES-11✎ GAMES-14✎ GAMES-15✎ GAMES-17+ Configurable counts and one room bot level → reference rounds, tiebreaks and settings per bot seat.
 - r11 261203 GAMES-16+ Replace all question-form substitutes with the documented match interactions.

@@ -4,14 +4,12 @@ import { readFile } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
-import { BROADCAST_ROUNDS, GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
+import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
 import { planBotAnswers } from "./games/bots.mjs";
 import { advanceRoulette, createRoulette, leaveRoulette, playTurn, rouletteView, validTurn } from "./games/roulette.mjs";
-
-import { advanceGarden, createGarden, gardenActor, gardenCredit, gardenView, leaveGarden, playGarden } from "./games/garden.mjs";
 
 import { advanceGomoku, createGomoku, gomokuView, leaveGomoku, playGomoku } from "./games/gomoku.mjs";
 
@@ -28,7 +26,7 @@ const cubeCountdownMs = 3000;
 const lobbyCapacity = Math.max(...Array.from(GAME_BY_ID.values(), game => game.seats));
 const difficultyLevels = Object.keys(DIFFICULTIES);
 const observationGames = new Set([GAME_ID, "flag-memory"]);
-const dedicatedGames = new Set([GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID]);
+const dedicatedGames = new Set([GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID]);
 for (const id of GAME_BY_ID.keys()) {
   const paths = Number(observationGames.has(id)) + Number(dedicatedGames.has(id)) + Number(matches.has(id));
   if (paths !== 1) throw new Error("Expected exactly one match engine for " + id);
@@ -216,7 +214,6 @@ function roomState(room, self, now) {
     heavy: room.heavy && heavyTableView(room.heavy, self.id),
     wall: room.wall && wallBoardView(room.wall, self.id),
     gomoku: room.gomoku && gomokuView(room.gomoku, self.id),
-    garden: room.garden && gardenView(room.garden, self.id),
     roulette: room.roulette && rouletteView(room.roulette, self.id),
     match: runningMatch(room, self, now),
     puzzle: puzzle?.view.memory.length ? memoryView(room, self, puzzle, now, reveal) : puzzle && {
@@ -309,16 +306,6 @@ function finishRoulette(room) {
   room.stage = room.openLobby ? "finished" : "reveal";
 }
 
-function finishGarden(room) {
-  for (const player of room.players) {
-    const seat = room.garden.seats.find(entry => entry.id === player.id);
-    player.score = gardenCredit(seat.points);
-    player.feedback = { points: player.score, message: seat.status === "placed" ? `배치 성공 · ${seat.points}점` : "배치하지 못했어요." };
-  }
-  awardPieces(room);
-  room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
-}
-
 function finishGomoku(room) {
   const winners = room.gomoku.result.winners;
   for (const player of room.players) {
@@ -387,10 +374,6 @@ function advanceTimed(room, now) {
     advanceGomoku(room.gomoku, now);
     if (room.gomoku.phase === "finished") finishGomoku(room);
   }
-  if (room.stage === "question" && room.garden) {
-    advanceGarden(room.garden, now);
-    if (room.garden.phase === "finished") finishGarden(room);
-  }
   while (room.stage === "question" && room.botAnswers?.[0]?.at <= now) {
     const { id, value, at } = room.botAnswers.shift();
     const bot = room.players.find(player => player.id === id);
@@ -442,7 +425,6 @@ function startGame(room, now) {
   const level = difficulty === "random" ? difficultyLevels[randomInt(difficultyLevels.length)] : difficulty;
   const seed = randomInt(2 ** 32);
   const roulette = currentGame(room) === ROULETTE_ID;
-  const garden = currentGame(room) === GARDEN_ID;
   const gomoku = currentGame(room) === GOMOKU_ID;
   const wall = currentGame(room) === WALL_ID;
   const heavy = currentGame(room) === HEAVY_ID;
@@ -463,7 +445,6 @@ function startGame(room, now) {
   room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
   room.wall = wall ? createWallBoard(room.players, seed, botDifficulty, now) : undefined;
   room.gomoku = gomoku ? createGomoku(room.players, seed, botDifficulty, now) : undefined;
-  room.garden = garden ? createGarden(room.players, seed, botDifficulty, now) : undefined;
   const gameId = currentGame(room);
   const quiz = observationGames.has(gameId);
   if (gameId === GAME_ID) room.cubeHistory ??= [];
@@ -592,9 +573,6 @@ export function createGameServer({ clock = Date.now } = {}) {
           } else if (room.gomoku) {
             leaveGomoku(room.gomoku, self.id);
             finishGomoku(room);
-          } else if (room.garden) {
-            leaveGarden(room.garden, self.id, now);
-            if (room.garden.phase === "finished") finishGarden(room);
           } else if (room.roulette) {
             leaveRoulette(room.roulette, self.id, now);
             if (room.roulette.result) finishRoulette(room);
@@ -688,16 +666,6 @@ export function createGameServer({ clock = Date.now } = {}) {
         need(playGomoku(game, self.id, body.value, now), 400, "선택한 지점과 칩을 확인해 주세요.");
         return sendJson(response, 200, roomState(room, self, now));
       }
-      if (room.garden) {
-        const game = room.garden;
-        need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
-          409, "이미 지나간 차례예요.");
-        need(gardenActor(game)?.id === self.id, 409, "내 차례에만 타일을 사용할 수 있어요.");
-        need(playGarden(game, body.value, now), 400, "현재 차례에서 가능한 선택과 배치 위치를 확인해 주세요.");
-        advanceGarden(game, now);
-        if (game.phase === "finished") finishGarden(room);
-        return sendJson(response, 200, roomState(room, self, now));
-      }
       const game = room.roulette;
       need(room.stage === "question" && game && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
         409, "이미 지나간 차례예요.");
@@ -722,7 +690,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         need(room.stage === "lobby", 409, "이미 게임이 시작됐습니다.");
         if (room.openLobby) {
           const game = GAME_BY_ID.get(body.game);
-          need(game, 400, "게임을 하나 골라 주세요.");
+          need(game, 400, body.game === "garden" ? "잔디 깔기는 양자택일에서 진행해 주세요." : "게임을 하나 골라 주세요.");
           need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
           need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
           const matchVariant = body.matchVariant;
@@ -757,7 +725,6 @@ export function createGameServer({ clock = Date.now } = {}) {
         room.quiz = null;
         room.match = undefined;
         room.roulette = undefined;
-        room.garden = undefined;
         room.gomoku = undefined;
         room.wall = undefined;
         room.heavy = undefined;

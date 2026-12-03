@@ -84,7 +84,8 @@ export function createGardenView(target, onPlay) {
   let me;
   let terrain;
   let choice;
-  let cursor = null;
+  let selectedCell = null;
+  let hoverCell = null;
   let rotation = 0;
   let trim = [];
   let preview = null;
@@ -114,11 +115,13 @@ export function createGardenView(target, onPlay) {
 
   function redraw() {
     if (!game) return;
+    const cursor = held ? hoverCell : selectedCell ?? hoverCell;
+    const selectionHint = !held && !selectedCell && cursor ? " · 클릭해 위치 선택" : "";
     preview = null;
     if (myTurn() && game.phase === "install" && cursor) {
       const valid = gardenFeatureAllowed(cursor.x, cursor.y, terrain);
       preview = { feature: game.feature, valid, cells: [{ ...cursor, mark: "#", blocked: !valid }], ...cursor };
-      setStatus(`${cursor.y + 1}행 ${cursor.x + 1}열 · ${valid ? game.featureName : "이미 차 있거나 공원 밖이에요."}`, !valid);
+      setStatus(`${cursor.y + 1}행 ${cursor.x + 1}열 · ${valid ? game.featureName + selectionHint : "이미 차 있거나 공원 밖이에요."}`, !valid);
     } else if (myTurn() && game.phase === "place" && cursor) {
       const grip = tileFootprint(me.tile, rotation).find(cell => cell.mark === "@");
       const x = cursor.x - grip.x;
@@ -127,13 +130,13 @@ export function createGardenView(target, onPlay) {
       const legalTrim = validGardenTrim(me.tile, trim);
       preview = { ...placement, valid: legalTrim && placement.valid && x >= 0 && y >= 0, x, y };
       const points = me.tile * (me.stance === "attack" ? 2 : 1) + placement.bonus;
-      setStatus(preview.valid ? `${cursor.y + 1}행 ${cursor.x + 1}열 · 놓으면 ${points}점` :
+      setStatus(preview.valid ? `${cursor.y + 1}행 ${cursor.x + 1}열 · 놓으면 ${points}점${selectionHint}` :
         legalTrim ? "타일이 다른 조각과 겹치거나 공원을 벗어났어요." : "서로 붙은 칸을 골라 잔디가 한 덩어리로 남게 자르세요.", !preview.valid);
     } else if (myTurn() && game.phase === "place") setStatus("타일을 끌어 놓거나 판에서 위치를 탭하세요.");
     else if (myTurn() && game.phase === "install") setStatus("판에서 설치할 자리를 고르세요.");
     else setStatus("");
     renderer?.setPreview(preview, me?.color, me?.tile);
-    if (placeBtn?.isConnected) placeBtn.disabled = !preview?.valid || working;
+    if (placeBtn?.isConnected) placeBtn.disabled = !selectedCell || !preview?.valid || working || Boolean(held);
     if (lift?.isConnected) {
       lift.classList.toggle("is-held", Boolean(held));
       if (game.phase === "place") lift.replaceChildren(tileModel(me.tile, rotation, trim));
@@ -149,7 +152,7 @@ export function createGardenView(target, onPlay) {
   }
 
   function commit(trigger) {
-    if (!preview?.valid) return;
+    if (!selectedCell || held || !preview?.valid) return;
     const { x, y } = preview;
     return send(trigger, game.phase === "install" ? { action: "install", x, y } : { action: "place", x, y, rotation, trim });
   }
@@ -159,17 +162,18 @@ export function createGardenView(target, onPlay) {
     const source = event.currentTarget;
     if (source === lift) event.preventDefault();
     source.setPointerCapture(event.pointerId);
-    held = { pointer: event.pointerId, source, x: event.clientX, y: event.clientY, moved: false };
-    const cell = renderer?.pick(event.clientX, event.clientY);
-    if (cell) cursor = cell;
+    held = { pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    hoverCell = renderer?.pick(event.clientX, event.clientY) ?? null;
     redraw();
   }
 
   function moveHold(event) {
-    if (!boardTurn() || event.pointerType === "touch" && !held) return;
-    if (held?.pointer === event.pointerId) held.moved ||= Math.hypot(event.clientX - held.x, event.clientY - held.y) > 5;
+    if (!boardTurn() || (!held && (selectedCell || event.pointerType === "touch"))) return;
     if (held && held.pointer !== event.pointerId) return;
-    cursor = renderer?.pick(event.clientX, event.clientY) ?? null;
+    if (held) held.moved ||= Math.hypot(event.clientX - held.x, event.clientY - held.y) > 5;
+    const cell = renderer?.pick(event.clientX, event.clientY) ?? null;
+    if (cell?.x === hoverCell?.x && cell?.y === hoverCell?.y) return;
+    hoverCell = cell;
     redraw();
   }
 
@@ -177,14 +181,16 @@ export function createGardenView(target, onPlay) {
     if (held?.pointer !== event.pointerId) return;
     const drag = held.moved;
     held = null;
-    cursor = renderer?.pick(event.clientX, event.clientY) ?? null;
+    hoverCell = null;
+    const targetCell = renderer?.pick(event.clientX, event.clientY);
+    if (targetCell) selectedCell = targetCell;
     redraw();
-    if (drag) commit(placeBtn);
+    if (drag && targetCell) commit(placeBtn);
   }
 
   function cancelHold() {
     held = null;
-    cursor = null;
+    hoverCell = null;
     redraw();
   }
 
@@ -193,6 +199,12 @@ export function createGardenView(target, onPlay) {
     node.addEventListener("pointermove", moveHold);
     node.addEventListener("pointerup", endHold);
     node.addEventListener("pointercancel", cancelHold);
+    node.addEventListener("lostpointercapture", event => {
+      if (held?.pointer === event.pointerId) cancelHold();
+    });
+    node.addEventListener("pointerleave", () => {
+      if (!held && hoverCell) cancelHold();
+    });
   }
   addPointerHandlers(canvas);
   function onKey(event) {
@@ -204,13 +216,17 @@ export function createGardenView(target, onPlay) {
       const offset = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[event.key];
       if (offset) {
         event.preventDefault();
-        const { x, y } = cursor ?? { x: Math.floor(PARK_WIDTH / 2), y: Math.floor(PARK_HEIGHT / 2) };
-        cursor = { x: Math.max(0, Math.min(PARK_WIDTH - 1, x + offset[0])), y: Math.max(0, Math.min(PARK_HEIGHT - 1, y + offset[1])) };
+        const { x, y } = selectedCell ?? hoverCell ?? { x: Math.floor(PARK_WIDTH / 2), y: Math.floor(PARK_HEIGHT / 2) };
+        selectedCell = { x: Math.max(0, Math.min(PARK_WIDTH - 1, x + offset[0])), y: Math.max(0, Math.min(PARK_HEIGHT - 1, y + offset[1])) };
+        hoverCell = null;
         redraw();
       } else if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         commit(placeBtn);
-      } else if (event.key === "Escape") cancelHold();
+      } else if (event.key === "Escape") {
+        selectedCell = null;
+        cancelHold();
+      }
     }
   }
   document.addEventListener("keydown", onKey);
@@ -276,7 +292,7 @@ export function createGardenView(target, onPlay) {
       decision ? "선택은 내 화면에서만 할 수 있어요." :
       game.phase === "install" ? "맨홀을 놓은 뒤 가로수를 놓습니다. 판의 빈 칸을 직접 고르세요." :
       game.phase === "share" ? `공유한 변으로 ${game.share.points}점을 얻었어요.` :
-      isMine ? "카드에서 타일을 집어 끌거나, 판을 탭해 위치를 고르세요." : "놓인 타일은 다음 차례에도 판에 남아요.";
+      isMine ? "판에서 칸을 선택한 뒤 배치 버튼을 누르거나, 타일을 판으로 끌어 놓으세요." : "놓인 타일은 다음 차례에도 판에 남아요.";
     tiles.className = choosing ? "garden-tiles" : "garden-placement-tools";
     tiles.replaceChildren();
     cuts = undefined;
@@ -326,7 +342,7 @@ export function createGardenView(target, onPlay) {
       const placingTile = game.phase === "place";
       lift = button(placingTile ? "" : game.featureName, "garden-tile-choice garden-lift", () => {
         canvas.focus({ preventScroll: true });
-        cursor ??= { x: Math.floor(PARK_WIDTH / 2), y: Math.floor(PARK_HEIGHT / 2) };
+        selectedCell ??= { x: Math.floor(PARK_WIDTH / 2), y: Math.floor(PARK_HEIGHT / 2) };
         redraw();
       });
       lift.title = "판으로 끌어서 놓기";
@@ -404,7 +420,8 @@ export function createGardenView(target, onPlay) {
       choice = undefined;
       rotation = 0;
       trim = [];
-      cursor = null;
+      selectedCell = null;
+      hoverCell = null;
       held = null;
       showOrder();
       showTray();
