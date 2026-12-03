@@ -18,10 +18,9 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T011 | Show live cube solves and advance automatically | GAMES PLAY | - | todo |
 | T012 | Run image-only flag memory with partial credit | GAMES | T011 | todo |
 | T013 | Play a shared roulette match with private tools | GAMES | T011 | todo |
 | T014 | Recheck the catalogue and raise puzzle difficulty | GAMES | T012 T013 | todo |
 
 ## next
-- gusta-implement-task T011
+- gusta-implement-task T012 T013
