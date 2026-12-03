@@ -70,9 +70,11 @@ export function drawSpotScene(deck, random, difficulty) {
     return { prop, turn: theme.directional.has(prop) ? random.int(0, 3) : 0 };
   });
   const after = before.slice();
+  // The table changes in at most five places; players are never told how many.
+  const count = random.int(3, SPOT_DIFFERENCE_COUNT);
   const occupied = random.shuffle(range(SPOT_CELL_COUNT).filter(cell => before[cell]));
   const rotated = occupied.filter(cell => theme.directional.has(before[cell].prop))
-    .slice(0, difficulty === "hard" ? 2 : difficulty === "normal" ? 1 : 0);
+    .slice(0, Math.min(count - 2, difficulty === "hard" ? 2 : difficulty === "normal" ? 1 : 0));
  const replaced = occupied.filter(cell => !rotated.includes(cell));
   const disappeared = replaced.shift();
   const appeared = random.pick(empty);
@@ -82,7 +84,7 @@ export function drawSpotScene(deck, random, difficulty) {
     const { prop, turn } = before[cell];
     after[cell] = { prop, turn: (turn + random.pick([1, 3])) % 4 };
   }
-  for (const cell of replaced.slice(0, SPOT_DIFFERENCE_COUNT - rotated.length - 2)) {
+  for (const cell of replaced.slice(0, count - rotated.length - 2)) {
     after[cell] = { prop: props.pop(), turn: 0 };
   }
   const changed = range(SPOT_CELL_COUNT).filter(cell => before[cell] !== after[cell]);

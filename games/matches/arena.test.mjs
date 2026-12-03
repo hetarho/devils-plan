@@ -87,16 +87,18 @@ test("spot the difference uses actual props, enforces the blackout and only show
   assert.equal(rule.view(game, "a").boards.length, 0);
   rule.advance(game, game.dueAt);
   const second = rule.view(game, "a").boards[0].cells.map(imageKey);
-  assert.equal(first.filter((cell, index) => cell !== second[index]).length, 5);
+  const count = game.changed.length;
+  assert.ok(count >= 3 && count <= 5);
+  assert.equal(first.filter((cell, index) => cell !== second[index]).length, count);
   for (const cell of game.changed) assert.ok(rule.act(game, "a", { type: "mark", cell }, 3));
-  assert.equal(rule.view(game, "a").boards[0].cells.filter(cell => cell.text === "×").length, 5);
+  assert.equal(rule.view(game, "a").boards[0].cells.filter(cell => cell.text === "×").length, count);
   assert.equal(rule.view(game, "b").boards[0].cells.filter(cell => cell.text === "×").length, 0);
   assert.ok(rule.act(game, "a", { type: "lock" }, 4));
   assert.ok(rule.act(game, "b", { type: "lock" }, 5));
-  assert.equal(game.seats[0].score, 5);
+  assert.equal(game.seats[0].score, count);
 });
 
-test("spot scenes exhaust a room deck without repetition and each pair differs in exactly five places", () => {
+test("spot scenes exhaust a room deck without repetition and each pair differs in three to five places", () => {
   const seen = new Set();
   const deck = { seen };
   const random = randomSource(1729);
@@ -109,7 +111,7 @@ test("spot scenes exhaust a room deck without repetition and each pair differs i
     previousTheme = theme.id;
     assert.equal(before.length, 16);
     assert.equal(after.length, 16);
-    assert.equal(changed.length, 5);
+    assert.ok(changed.length >= 3 && changed.length <= 5);
     assert.deepEqual(before.flatMap((item, index) =>
       item?.prop === after[index]?.prop && item?.turn === after[index]?.turn ? [] : [index]), changed);
     assert.ok(after.filter(Boolean).every(item => Number.isInteger(item.prop)));
@@ -146,6 +148,8 @@ test("card janggi masks programmed cards and moves a real pawn on both boards", 
 test("color link accepts a contested route with six contiguous cells and a placed matching end", () => {
   const rule = matches["color-path"];
   const game = rule.create(config);
+  // This route is checked on a board without the black and white pairs some rounds start with.
+  for (const pair of game.pairs) pair.ends = [];
   const opening = game.active;
   const mover = players[opening].id;
   const rival = players[1 - opening].id;
@@ -156,8 +160,9 @@ test("color link accepts a contested route with six contiguous cells and a place
   assert.equal(rule.act(game, mover, { type: "trace", cell: 21 }, 4), false);
   for (const cell of [2, 3, 4, 5, 6]) assert.ok(rule.act(game, mover, { type: "trace", cell }, 5));
   assert.ok(rule.act(game, mover, { type: "end-trace" }, 6));
-  assert.deepEqual(game.pairs[0].ends, [1, 6]);
-  assert.deepEqual(game.paths[0], [1, 2, 3, 4, 5, 6]);
+  // The next round's board is dealt at once so the loser can choose the order; the proven board stays on show.
+  assert.deepEqual(game.last.pairs[0].ends, [1, 6]);
+  assert.deepEqual(game.last.paths[0], [1, 2, 3, 4, 5, 6]);
   assert.equal(game.seats[opening].score, 1);
   assert.equal(game.seats[game.active].id, rival);
 });

@@ -1,149 +1,342 @@
 import { botLevel } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
-import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
+import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
-const stocks = [
-  { label: "동백물류", sector: "물류", hint: "새 매수가 몰리면 교통망이 혼잡해집니다.", rule: "순매수 1주당 −150원, 순매도 1주당 +150원." },
-  { label: "파도전력", sector: "에너지", hint: "거래가 주기적으로 활발해집니다.", rule: "3장마다 +1,500원, 그 밖의 장에는 −300원." },
-  { label: "유리정밀", sector: "소재", hint: "에너지 가격에 영향을 받습니다.", rule: "파도전력이 상승하면 +10%, 하락하면 −600원." },
-  { label: "새벽기획", sector: "미디어", hint: "기밀 공시가 새벽기획의 뉴스가 됩니다.", rule: "새로 가려지는 종목이 있으면 +12%, 없으면 −350원." },
-  { label: "해솔금융", sector: "금융", hint: "분산 투자가 늘면 손님이 많아집니다.", rule: "순매수를 기록한 종목이 4개 이상이면 +16%, 아니면 −400원." },
-  { label: "모래전자", sector: "제조", hint: "보유 집계에 따라 가격이 변합니다.", rule: "시장의 보유주가 6~20주 사이면 +1,000원, 아니면 −650원." },
-  { label: "타래연구", sector: "연구", hint: "소재와 금융의 수요를 비교합니다.", rule: "유리정밀 순매수가 해솔금융보다 많으면 +1,300원, 아니면 −500원." },
-];
+const labels = ["동백물류", "파도전력", "유리정밀", "새벽기획", "해솔금융", "모래전자", "타래연구"];
+const START_PRICE = 10000;
+const FLOOR = 100;
+const START_CASH = 100000;
+const ROUNDS = 24;
+const ROUND_TIME = 300000;
+const REVEALS = [5, 10, 15, 20];
+const PIECE_ROUNDS = 20;
+const PIECE_CASH = 10000;
+const MAX_ORDER = 10000000;
+const REWARDS = [[6000000, 3], [3000000, 2], [1500000, 1]];
+// Fixed price paths for the stock that ignores trading. Each list repeats.
+const waves = [[-700, -1100, 600, 1200], [900, -600, -1200, 700], [-400, -800, -1300, 2400],
+  [1000, 800, -1500, -400], [-1300, 400, 1500, -700]];
+const insight = { easy: 4, normal: 3, hard: 2 };
+const stake = { easy: .3, normal: .6, hard: .9 };
 
-const cash = value => value.toLocaleString("ko-KR") + "원";
-const indicators = [
-  ["매도 주문도 운송량에 영향을 줍니다.", "순매수 일 때 하락하고 순매도일 때 상승합니다."],
-  ["고정된 간격으로 시세가 오릅니다.", "3의 배수 장에서만 시세가 오릅니다."],
-  ["다른 한 종목의 시세를 봅니다.", "파도전력과 같은 방향으로 움직입니다."],
-  ["공시의 발생 시점에 반응합니다.", "새로 시크릿이 적용되는 장에서 오릅니다."],
-  ["매수 주문이 들어간 종목 수를 봅니다.", "순매수 종목이 4개부터 상승합니다."],
-  ["보유량이 지나치게 적어도 많아도 불리합니다.", "보유량 6~20주일 때 상승합니다."],
-  ["두 종목의 순매수를 비교합니다.", "유리정밀 순매수가 해솔금융을 넘으면 오릅니다."],
-];
-const disclosureLevel = round => [5, 10, 15, 20].filter(threshold => round >= threshold).length;
+const won = value => value.toLocaleString("ko-KR") + "원";
+const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
+const disclosureLevel = round => REVEALS.filter(threshold => round >= threshold).length;
+const seatOf = (game, id) => game.players.find(row => row.id === id);
+const purse = (game, id) => game.pieces?.available(id) ?? 0;
+const holdings = game => labels.map((_, index) => sum(game.players.map(player => player.holdings[index])));
+const hiddenAt = (game, index, round) => game.sealedUntil[index] >= round;
+const visible = (game, index) => game.phase === "finished" || !hiddenAt(game, index, game.round);
+const valueOf = (game, player) => player.balance + sum(player.holdings.map((count, index) => count * game.quotes[index]));
+
+// Every game draws its own hidden rules: the seven trigger kinds are dealt to the seven companies and the numbers are
+// drawn again. Each part of a sentence carries the disclosure stage (0 = from the start, 1-4 = rounds 5/10/15/20)
+// and, optionally, a flag that glues it to the previous part.
+function draftRules(random, seats) {
+  const kinds = random.shuffle(["hold", "follow", "wave", "secret", "volume", "range", "tide"]);
+  return kinds.map((kind, self) => {
+    const other = random.pick(range(labels.length).filter(index => index !== self));
+    const name = labels[self];
+    const ref = labels[other];
+    const comma = [0, ",", true];
+    if (kind === "hold") {
+      const step = random.pick([100, 150, 200, 250]);
+      return { kind, step, parts: [[4, name + "의"], [1, "보유 총량이"], [3, "늘어난 만큼"], [2, "1주당"], [0, signed(-step) + "원"], comma,
+        [3, "줄어든 만큼"], [2, "1주당"], [0, signed(step) + "원"]] };
+    }
+    if (kind === "follow") {
+      const up = random.pick([8, 10, 12]);
+      const down = random.pick([8, 10, 12]);
+      return { kind, other, up, down, parts: [[4, ref + "의"], [0, "주가가"], [2, "올랐으면"], [3, signed(up) + "%"], comma,
+        [1, "그렇지 않으면"], [2, signed(-down) + "%"]] };
+    }
+    if (kind === "wave") {
+      const base = random.pick(waves);
+      const turn = random.int(0, base.length - 1);
+      const wave = [...base.slice(turn), ...base.slice(0, turn)];
+      return { kind, wave, parts: [[1, name + "의"], [0, "주가는"], [3, "거래와 상관없이"],
+        ...wave.flatMap((value, index) => [[4, signed(value) + "원"], ...(index < wave.length - 1 ? [comma] : [])]),
+        [2, "순서를"], [0, "되풀이한다"]] };
+    }
+    if (kind === "secret") {
+      const up = random.pick([11, 12, 14, 15]);
+      const down = random.pick([700, 800, 900, 1100]);
+      return { kind, other, up, down, parts: [[3, ref + "에"], [4, "시크릿이 걸려"], [0, "있으면"], [1, signed(up) + "%"], comma,
+        [0, "그렇지"], [1, "않으면"], [2, signed(-down) + "원"]] };
+    }
+    if (kind === "volume") {
+      const up = random.pick([1200, 1300, 1500, 1600]);
+      const down = random.pick([500, 600, 800]);
+      return { kind, other, up, down, parts: [[1, name + "의"], [3, "매수량이"], [4, ref + "의"], [0, "매수량"], [3, "보다", true], [0, "많으면"],
+        [2, signed(up) + "원"], comma, [1, "그렇지 않으면"], [2, signed(-down) + "원"]] };
+    }
+    if (kind === "range") {
+      // The broadcast band was sized for twelve traders; the band follows the number of seats.
+      const lo = Math.max(1, Math.round(seats * random.pick([.6, .8, 1])));
+      const hi = lo + Math.max(2, Math.round(seats * random.pick([1.2, 1.6, 2])));
+      const up = random.pick([1200, 1400, 1600]);
+      const down = random.pick([800, 900, 1100]);
+      return { kind, lo, hi, up, down, parts: [[2, name + "의"], [3, "보유 총량이"], [4, lo + "주"], [1, "이상"], [4, hi + "주"], [1, "이하이면"],
+        [0, signed(up) + "원"], comma, [1, "그렇지 않으면"], [3, signed(-down) + "원"]] };
+    }
+    const up = random.pick([15, 18, 22]);
+    const down = random.pick([6, 8, 9]);
+    return { kind, up, down, parts: [[3, "오른"], [1, "종목이"], [3, "내린"], [1, "종목보다"], [4, "많으면"], [0, "다음"], [2, "라운드"],
+      [2, signed(up) + "%"], comma, [1, "그렇지 않으면"], [0, "다음"], [2, "라운드"], [2, signed(-down) + "%"]] };
+  });
+}
+
+// Hidden letters keep their spacing and length. ■ marks what the next disclosure opens, □ what stays closed after it.
+function sentence(rule, level) {
+  return rule.parts.reduce((text, [step, part, glued]) => text + (glued || !text ? "" : " ") +
+    (step <= level ? part : part.replace(/\S/g, step === level + 1 ? "■" : "□")), "");
+}
+
+function standings(game) {
+  const seat = id => game.players.findIndex(player => player.id === id);
+  return game.players.map(player => ({ id: player.id, name: player.name, left: player.left ?? 0, low: player.low, value: valueOf(game, player) }))
+    .sort((a, b) => Boolean(a.left) - Boolean(b.left) || b.left - a.left || b.value - a.value || b.low - a.low || seat(a.id) - seat(b.id));
+}
+
+// The sheet that opens with a round: new quotes, last round's buy and sell volume, shares held and everyone's assets.
+function publish(game) {
+  for (const player of game.players) player.low = Math.min(player.low ?? Infinity, valueOf(game, player));
+  game.board = { quotes: [...game.quotes], prev: [...game.prev], buys: [...game.buys], sells: [...game.sells],
+    held: holdings(game), ranks: standings(game) };
+}
 
 function create(options) {
   const game = makeGame(options);
-  game.limit = 24;
-  game.quotes = stocks.map(() => 10000);
-  game.prevQuotes = [...game.quotes];
-  game.volume = stocks.map(() => 0);
-  game.history = [];
-  game.sealedUntil = stocks.map(() => 0);
+  game.pieces = options.pieces;
+  game.limit = ROUNDS;
+  game.rules = draftRules(game.random, game.players.length);
+  game.quotes = labels.map(() => START_PRICE);
+  game.prev = [...game.quotes];
+  game.buys = labels.map(() => 0);
+  game.sells = labels.map(() => 0);
+  game.moves = null;
+  game.sealedUntil = labels.map(() => 0);
   game.pendingSeals = new Set();
+  game.departures = 0;
   for (const player of game.players) Object.assign(player, {
-    balance: 100000, holdings: stocks.map(() => 0), ready: false, seal: true, research: new Map(), pieces: 2, trades: [], selected: 0, order: null,
+    balance: START_CASH, holdings: labels.map(() => 0), ready: false, seal: true, research: new Map(), blind: new Set(),
+    trades: [], selected: 0, order: null, nerve: game.random.int(5, 10) / 10,
   });
-  stage(game, "trade", options.now, 55000);
+  publish(game);
+  stage(game, "trade", options.now, ROUND_TIME);
   return game;
 }
 
-const visible = (game, index) => game.phase === "finished" || game.round > game.sealedUntil[index];
+// Prices for the next round. A stock that follows another stock is priced last.
+function reprice(game) {
+  const { round, quotes, buys, sells, rules } = game;
+  const held = holdings(game);
+  const next = [...quotes];
+  const percent = (price, rate) => price * (100 + rate) / 100;
+  const price = index => {
+    const rule = rules[index];
+    const now = quotes[index];
+    if (rule.kind === "hold") return now - rule.step * (buys[index] - sells[index]);
+    if (rule.kind === "wave") return now + rule.wave[(round - 1) % rule.wave.length];
+    if (rule.kind === "secret") return hiddenAt(game, rule.other, round + 1) ? percent(now, rule.up) : now - rule.down;
+    if (rule.kind === "volume") return now + (buys[index] > buys[rule.other] ? rule.up : -rule.down);
+    if (rule.kind === "range") return now + (held[index] >= rule.lo && held[index] <= rule.hi ? rule.up : -rule.down);
+    if (rule.kind === "follow") return percent(now, next[rule.other] > quotes[rule.other] ? rule.up : -rule.down);
+    if (!game.moves) return now;
+    const rising = game.moves.filter(move => move > 0).length;
+    const falling = game.moves.filter(move => move < 0).length;
+    return percent(now, rising > falling ? rule.up : -rule.down);
+  };
+  const order = range(labels.length).sort((a, b) => (rules[a].kind === "follow") - (rules[b].kind === "follow"));
+  for (const index of order) next[index] = Math.max(FLOOR, Math.floor(price(index)));
+  return next;
+}
 
-function valueOf(game, player) {
-  return player.balance + sum(player.holdings.map((count, index) => count * game.quotes[index]));
+function conclude(game, now) {
+  const rows = standings(game);
+  const span = Math.max(1, rows.length - 1);
+  const pieces = Object.fromEntries(rows.map(row => [row.id, row.left ? 0 : REWARDS.find(([floor]) => row.value >= floor)?.[1] ?? 0]));
+  game.board.ranks = rows;
+  stage(game, "finished", now, 0);
+  game.result = {
+    ranking: rows.map(row => row.id),
+    scores: Object.fromEntries(rows.map((row, index) => [row.id, row.left ? 0 : rows.length === 1 ? 1 : (span - index) / span])),
+    messages: Object.fromEntries(rows.map((row, index) => [row.id, row.left ? "중간에 자리를 떠나 최하위로 기록됐어요." :
+      (index + 1) + "위 · 최종 자산 " + won(row.value) + (pieces[row.id] ? " · 피스 " + pieces[row.id] + "개 획득" : "")])),
+    pieces,
+  };
 }
 
 function settle(game, now) {
-  game.history.push({ round: game.round, quotes: [...game.quotes], volume: [...game.volume] });
-  game.prevQuotes = [...game.quotes];
-  const change = game.volume;
-  const movement = game.round % 3 === 0 ? 1500 : -300;
-  const quotes = game.quotes;
-  const supply = sum(game.players.map(player => player.holdings[5]));
-  const delta = [
-    -150 * change[0], movement, movement > 0 ? quotes[2] * .10 : -600,
-    game.pendingSeals.size ? quotes[3] * .12 : -350,
-    change.filter(count => count > 0).length >= 4 ? quotes[4] * .16 : -400,
-    supply >= 6 && supply <= 20 ? 1000 : -650, change[2] > change[4] ? 1300 : -500,
-  ];
-  game.quotes = game.quotes.map((price, index) => Math.max(100, Math.round(price + delta[index])));
-  if (game.round >= game.limit) {
-    const ranking = game.players.map(player => ({ ...player, value: valueOf(game, player) })).sort((a, b) => b.value - a.value);
-    finish(game, ranking, player => "마감 평가액 " + cash(player.value), now);
-    return;
-  }
-  game.round += 1;
-  for (const index of game.pendingSeals) game.sealedUntil[index] = game.round + 1;
+  for (const index of game.pendingSeals) game.sealedUntil[index] = Math.max(game.sealedUntil[index], game.round + 2);
   game.pendingSeals.clear();
-  game.volume = stocks.map(() => 0);
-  for (const player of game.players) player.ready = false;
-  stage(game, "trade", now, 55000);
+  const next = reprice(game);
+  game.moves = next.map((price, index) => Math.sign(price - game.quotes[index]));
+  game.prev = game.quotes;
+  game.quotes = next;
+  const last = game.round >= game.limit;
+  if (!last) game.round += 1;
+  publish(game);
+  game.buys = labels.map(() => 0);
+  game.sells = labels.map(() => 0);
+  if (last) return conclude(game, now);
+  for (const player of game.players) {
+    player.ready = Boolean(player.left);
+    player.order = null;
+    for (const index of [...player.blind]) if (!hiddenAt(game, index, game.round)) player.blind.delete(index);
+  }
+  stage(game, "trade", now, ROUND_TIME);
+}
+
+function record(game, player, text) {
+  player.trades.push(game.round + "라운드 · " + text);
+  if (player.trades.length > 6) player.trades.shift();
 }
 
 function act(game, id, move, now) {
-  const player = game.players.find(row => row.id === id);
-  if (game.phase !== "trade" || !player || player.ready || !move) return false;
+  const player = seatOf(game, id);
+  if (game.phase !== "trade" || !player || player.left || player.ready || !move) return false;
   if (move.type === "ready") {
     player.ready = true;
+    player.order = null;
     if (game.players.every(row => row.ready)) settle(game, now);
     return true;
   }
-  if (move.type === "exchange" && player.pieces > 0 && game.round <= 20) {
-    player.pieces -= 1;
-    player.balance += 10000;
+  if (move.type === "exchange") {
+    if (game.round > PIECE_ROUNDS || purse(game, id) < 1) return false;
+    game.pieces.spend(id);
+    player.balance += PIECE_CASH;
+    record(game, player, "피스 1개를 " + won(PIECE_CASH) + "으로 교환");
     return true;
   }
   const { stock } = move;
-  if (!int(stock, 0, stocks.length - 1)) return false;
+  if (!int(stock, 0, labels.length - 1)) return false;
   if (move.type === "focus") {
     player.selected = stock;
     player.order = null;
     return true;
   }
-  if (move.type === "order" && visible(game, stock) && (move.side === "buy" || move.side === "sell")) {
+  if (move.type === "order" && (move.side === "buy" || move.side === "sell")) {
     player.selected = stock;
     player.order = move.side;
     return true;
   }
-  const disclosed = disclosureLevel(game.round);
-  if (move.type === "research" && player.pieces > 0 && disclosed < 4 && (player.research.get(stock) ?? 0) <= disclosed) {
-    player.pieces -= 1;
-    player.research.set(stock, disclosed + 1);
+  if (move.type === "research") {
+    const level = disclosureLevel(game.round);
+    if (game.round > PIECE_ROUNDS || level >= REVEALS.length || (player.research.get(stock) ?? 0) > level || purse(game, id) < 1) return false;
+    game.pieces.spend(id);
+    player.research.set(stock, level + 1);
+    record(game, player, "피스 1개로 " + labels[stock] + " 다음 공개 정보 확인");
     return true;
   }
-  if (move.type === "seal" && player.seal && game.round < game.limit) {
+  if (move.type === "seal") {
+    if (!player.seal || game.round >= game.limit) return false;
     player.seal = false;
     game.pendingSeals.add(stock);
+    record(game, player, labels[stock] + "에 시크릿 사용");
     return true;
   }
   const { count } = move;
-  if (!int(count, 1, 100) || !visible(game, stock)) return false;
-  const proceeds = game.quotes[stock] * count;
-  if (move.type === "buy" && player.balance >= proceeds) {
-    player.balance -= proceeds;
+  if (!int(count, 1, MAX_ORDER)) return false;
+  const amount = game.quotes[stock] * count;
+  if (move.type === "buy" && player.balance >= amount) {
+    player.balance -= amount;
     player.holdings[stock] += count;
-    game.volume[stock] += count;
+    game.buys[stock] += count;
   } else if (move.type === "sell" && player.holdings[stock] >= count) {
-    player.balance += proceeds;
+    player.balance += amount;
     player.holdings[stock] -= count;
-    game.volume[stock] -= count;
+    game.sells[stock] += count;
   } else return false;
-  player.trades.push(move.type === "buy" ? "매수 " + stocks[stock].label + " " + count + "주" : "매도 " + stocks[stock].label + " " + count + "주");
+  // A fill at a hidden quote would give the quote away through the cash balance, so the balance closes with it.
+  if (!visible(game, stock)) player.blind.add(stock);
+  record(game, player, (move.type === "buy" ? "매수 " : "매도 ") + labels[stock] + " " + count.toLocaleString("ko-KR") + "주" +
+    (visible(game, stock) ? " · " + won(amount) : ""));
   player.order = null;
-  if (player.trades.length > 4) player.trades.shift();
   return true;
 }
 
+// What a bot expects of the coming move, from the public sheet only. Returns null when it cannot tell.
+function outlook(game, tier, index, lead = true) {
+  const { rules, board: sheet, round } = game;
+  const rule = rules[index];
+  const open = visible(game, index);
+  const price = sheet.quotes[index];
+  const rate = delta => open ? delta / price : Math.sign(delta) / 100;
+  if (disclosureLevel(round) < insight[tier]) return open && round > 1 ? (price - sheet.prev[index]) / sheet.prev[index] / 2 : null;
+  if (rule.kind === "wave") return rate(rule.wave[(round - 1) % rule.wave.length]);
+  if (rule.kind === "secret") return hiddenAt(game, rule.other, round + 1) ? rule.up / 100 : rate(-rule.down);
+  if (rule.kind === "tide") {
+    if (round === 1) return 0;
+    const shown = range(labels.length).filter(other => visible(game, other)).map(other => Math.sign(sheet.quotes[other] - sheet.prev[other]));
+    return (shown.filter(move => move > 0).length > shown.filter(move => move < 0).length ? rule.up : -rule.down) / 100;
+  }
+  if (rule.kind === "follow") {
+    const leader = lead ? outlook(game, tier, rule.other, false) : null;
+    return leader === null ? null : (leader > 0 ? rule.up : -rule.down) / 100;
+  }
+  if (!open) return null;
+  if (rule.kind === "range") return rate(sheet.held[index] >= rule.lo && sheet.held[index] <= rule.hi ? rule.up : -rule.down);
+  if (rule.kind === "volume") return visible(game, rule.other) ? rate(sheet.buys[index] > sheet.buys[rule.other] ? rule.up : -rule.down) : null;
+  return 0;
+}
+
 function botTrade(game, player, now) {
-  const choices = range(stocks.length).filter(index => visible(game, index));
-  if (choices.length) {
-    const stock = botLevel(player, game.botDifficulty) === "easy" ? game.random.pick(choices) : choices.sort((a, b) =>
-      (game.quotes[b] - game.prevQuotes[b]) / game.prevQuotes[b] - (game.quotes[a] - game.prevQuotes[a]) / game.prevQuotes[a])[0];
-    for (const index of choices) {
-      if (index !== stock && player.holdings[index] && game.quotes[index] < game.prevQuotes[index]) {
-        act(game, player.id, { type: "sell", stock: index, count: Math.min(100, player.holdings[index]) }, now);
+  const tier = botLevel(player, game.botDifficulty);
+  const open = range(labels.length).filter(index => visible(game, index));
+  const informed = disclosureLevel(game.round) >= insight[tier];
+  if (tier === "easy" && !informed) {
+    if (!open.length) return;
+    const stock = game.random.pick(open);
+    for (const index of open) {
+      if (index !== stock && player.holdings[index] && game.quotes[index] < game.prev[index]) {
+        act(game, player.id, { type: "sell", stock: index, count: Math.min(MAX_ORDER, player.holdings[index]) }, now);
       }
     }
-    const count = Math.min(botLevel(player, game.botDifficulty) === "hard" ? 5 : 3, Math.floor(player.balance / game.quotes[stock]));
+    const count = Math.min(3, Math.floor(player.balance / game.quotes[stock]));
     if (count) act(game, player.id, { type: "buy", stock, count }, now);
+    return;
   }
+  const views = labels.map((_, index) => outlook(game, tier, index));
+  if (informed) {
+    const secret = game.rules.findIndex(rule => rule.kind === "secret");
+    const target = game.rules[secret].other;
+    if (player.seal && game.round < game.limit && open.includes(secret) && !hiddenAt(game, target, game.round + 1) &&
+      !game.random.int(0, 2) && act(game, player.id, { type: "seal", stock: target }, now)) views[secret] = game.rules[secret].up / 100;
+    const volume = game.rules.findIndex(rule => rule.kind === "volume");
+    const rival = game.rules[volume].other;
+    if (tier === "hard" && open.includes(volume) && visible(game, rival)) {
+      // Buying and selling the same shares still counts as buy volume.
+      const count = Math.min(Math.floor(player.balance / game.quotes[volume]), game.board.buys[rival] + 5);
+      if (count && act(game, player.id, { type: "buy", stock: volume, count }, now)) {
+        act(game, player.id, { type: "sell", stock: volume, count }, now);
+        views[volume] = game.rules[volume].up / game.quotes[volume];
+      }
+    }
+  }
+  const band = informed ? game.rules.findIndex(rule => rule.kind === "range") : -1;
+  if (open.includes(band)) {
+    // Enough bots holding a few shares each keep the total inside the band; nobody piles in.
+    const { lo, hi } = game.rules[band];
+    const quota = game.board.held[band] > hi ? 0 : Math.max(1, Math.round((lo + hi) / 2 / game.players.length));
+    const gap = quota - player.holdings[band];
+    if (gap) act(game, player.id, { type: gap > 0 ? "buy" : "sell", stock: band, count: Math.abs(gap) }, now);
+    views[band] = null;
+  }
+  for (const index of range(labels.length)) {
+    if (player.holdings[index] && views[index] !== null && views[index] < 0) {
+      act(game, player.id, { type: "sell", stock: index, count: Math.min(MAX_ORDER, player.holdings[index]) }, now);
+    }
+  }
+  const picks = open.filter(index => views[index] > 0).sort((a, b) => views[b] - views[a]);
+  if (!picks.length) return;
+  const best = picks[picks.length > 1 && player.nerve < .7 ? 1 : 0];
+  const count = Math.min(MAX_ORDER, Math.floor(player.balance * stake[tier] * player.nerve / game.quotes[best]));
+  if (count) act(game, player.id, { type: "buy", stock: best, count }, now);
 }
 
 function advance(game, now) {
-  for (let index = 0; index < 25 && game.phase === "trade"; index += 1) {
+  for (let index = 0; index < 30 && game.phase === "trade"; index += 1) {
     const turn = game.turn;
     advanceGroup(game, now, player => !player.ready, (match, player, at, bot) => {
       if (bot) botTrade(match, player, at);
@@ -153,61 +346,92 @@ function advance(game, now) {
   }
 }
 
+function leave(game, id, now) {
+  const player = seatOf(game, id);
+  if (!player || player.left || game.phase === "finished") return;
+  game.departures += 1;
+  player.left = game.departures;
+  player.ready = true;
+  const rest = game.players.filter(row => !row.left);
+  if (rest.length < 2) conclude(game, now);
+  else if (rest.every(row => row.ready)) settle(game, now);
+}
+
 function view(game, id) {
-  const player = game.players.find(row => row.id === id);
+  const player = seatOf(game, id);
   const finished = game.phase === "finished";
-  const actionable = !finished && !player.ready;
-  const showValues = finished || game.sealedUntil.every(until => until < game.round);
-  const ranking = [...game.players].sort((a, b) => valueOf(game, b) - valueOf(game, a));
-  const selected = player.selected;
-  const controls = [];
+  const sheet = game.board;
+  const level = finished ? REVEALS.length : disclosureLevel(game.round);
+  const secret = !finished && labels.some((_, index) => hiddenAt(game, index, game.round));
+  const actionable = Boolean(player) && !finished && !player.left && !player.ready;
+  const selected = player?.selected;
+  const boards = [
+    { ...board((finished ? "최종 시세" : game.round + "라운드 시세판") + " · 주가 · 보유 총량 · 지난 라운드 매수/매도", 2, labels.map((label, index) => {
+      const open = visible(game, index);
+      const move = Math.sign(sheet.quotes[index] - sheet.prev[index]);
+      return cell(label, open ? (move > 0 ? "▲ " : move < 0 ? "▼ " : "") + won(sheet.quotes[index]) + " · 총 " +
+        sheet.held[index].toLocaleString("ko-KR") + "주 · 매수 " + sheet.buys[index].toLocaleString("ko-KR") + "주 / 매도 " +
+        sheet.sells[index].toLocaleString("ko-KR") + "주" : "??? · 총 ???주 · 매수 ???주 / 매도 ???주",
+      selected === index && actionable ? "selected" : !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
+      actionable ? { type: "focus", stock: index } : undefined);
+    })), style: "market" },
+  ];
+  const groups = [];
   let entry;
-  if (actionable && visible(game, selected)) {
-    const holdings = player.holdings[selected];
-    const affordable = Math.floor(player.balance / game.quotes[selected]);
-    controls.push({ ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, "최대 " + affordable + "주", "mint"),
-      disabled: !affordable });
-    controls.push({ ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + holdings + "주", "amber"),
-      disabled: !holdings });
-    const max = Math.min(100, player.order === "buy" ? affordable : holdings);
-    if (player.order && max) {
-      entry = { label: stocks[selected].label + " · 주문 주수", type: "number", min: 1, max, value: 1,
-        action: { type: player.order, stock: selected }, field: "count", submitLabel: player.order === "buy" ? "매수 주문 실행" : "매도 주문 실행" };
+  if (player) {
+    const masked = !finished && player.blind.size > 0;
+    boards.push(board("내 계좌 · 현금 " + (masked ? "??? (시크릿 종목을 거래해 가려졌어요)" : won(player.balance)) + " · 피스 " + purse(game, id) + "개", 4,
+      labels.map((label, index) => cell(label, player.holdings[index].toLocaleString("ko-KR") + "주", player.holdings[index] ? "mint" : "muted"))));
+    if (actionable) {
+      const open = visible(game, selected);
+      const held = player.holdings[selected];
+      const affordable = Math.floor(player.balance / game.quotes[selected]);
+      const hint = open && !masked;
+      const controls = [
+        { ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, hint ? "최대 " + affordable.toLocaleString("ko-KR") + "주" : "현금이 모자라면 실패", "mint"),
+          disabled: hint && !affordable },
+        { ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + held.toLocaleString("ko-KR") + "주", "amber"), disabled: !held },
+      ];
+      if (hint && affordable) controls.push(control("살 수 있는 만큼 매수", { type: "buy", stock: selected, count: Math.min(MAX_ORDER, affordable) },
+        Math.min(MAX_ORDER, affordable).toLocaleString("ko-KR") + "주", "mint"));
+      if (held) controls.push(control("전량 매도", { type: "sell", stock: selected, count: Math.min(MAX_ORDER, held) }, held.toLocaleString("ko-KR") + "주", "amber"));
+      if (player.seal && game.round < game.limit) {
+        controls.push(control("시크릿 걸기", { type: "seal", stock: selected }, "게임 중 한 번 · 다음 라운드부터 2라운드", "purple"));
+      }
+      if (game.round <= PIECE_ROUNDS && level < REVEALS.length && (player.research.get(selected) ?? 0) <= level && purse(game, id) > 0) {
+        controls.push(control("피스 1개로 다음 공개 정보 미리 보기", { type: "research", stock: selected }, "나만 확인", "gold"));
+      }
+      groups.push({ label: labels[selected] + " 주문 창구" + (open ? "" : " · 시크릿 중이라 가격을 모른 채 거래해요"), controls });
+      const max = player.order === "buy" ? (hint ? Math.min(MAX_ORDER, affordable) : MAX_ORDER) : Math.min(MAX_ORDER, held);
+      if (player.order && max) {
+        entry = { label: labels[selected] + (player.order === "buy" ? " 매수" : " 매도") + " 주수", type: "number", min: 1, max, value: 1,
+          action: { type: player.order, stock: selected }, field: "count", submitLabel: player.order === "buy" ? "매수 주문 실행" : "매도 주문 실행" };
+      }
+      const desk = [control("이번 라운드 거래 마치기", { type: "ready" })];
+      if (game.round <= PIECE_ROUNDS && purse(game, id) > 0) desk.push(control("피스 1개를 현금으로", { type: "exchange" }, "+" + won(PIECE_CASH), "gold"));
+      groups.push({ label: "거래 데스크", controls: desk });
     }
   }
-  if (actionable && player.seal && game.round < game.limit) controls.push(control("시크릿 걸기", { type: "seal", stock: selected }));
-  const disclosed = disclosureLevel(game.round);
-  if (actionable && player.pieces > 0 && disclosed < 4 && (player.research.get(selected) ?? 0) <= disclosed) {
-    controls.push(control("피스로 정보 확인", { type: "research", stock: selected }));
-  }
-  const groups = actionable && controls.length ? [{ label: stocks[selected].label + " 주문·공시 데스크", controls }] : [];
-  if (actionable) {
-    const controls = [control("이번 장 거래 마치기", { type: "ready" })];
-    if (player.pieces && game.round <= 20) controls.push(control("피스 1개 환전", { type: "exchange" }, "+10,000원"));
-    groups.push({ label: "거래 데스크", controls });
-  }
-  const boards = [
-    { ...board("시세판 · 종목을 눌러 주문서 열기", 3, stocks.map((stock, index) => cell(stock.label,
-      visible(game, index) ?
-        cash(game.quotes[index]) + " · " + (game.quotes[index] >= game.prevQuotes[index] ? "+" : "") +
-          (game.quotes[index] - game.prevQuotes[index]).toLocaleString("ko-KR") + "원 · 순매수 " + game.volume[index] + "주" : "시크릿 거래 정지",
-      selected === index ? "selected" : visible(game, index) ? "mint" : "dark",
-      actionable ? { type: "focus", stock: index } : undefined))), style: "market" },
-    board("내 증권 계좌 · 현금 " + cash(player.balance), 4, stocks.map((stock, index) => cell(stock.label, player.holdings[index] + "주", "mint"))),
-    board("공시·딜러룸", 3, stocks.map((stock, index) => {
-      const level = finished ? 4 : Math.max(disclosed, player.research.get(index) ?? 0);
-      return cell(stock.label, [stock.sector, stock.hint, ...indicators[index], stock.rule][level], "paper");
-    })),
-    board("시장 순위", 3, ranking.map((other, index) => cell((index + 1) + "위 " + other.name,
-      showValues ? cash(valueOf(game, other)) : "평가액 비공개", "gold"))),
-  ];
-  if (player.trades.length) boards.push(board("내 주문 기록", 2, player.trades.map(entry => cell(entry, null, "paper"))));
+  boards.push(board("주가 변동 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분", 1, game.rules.map((rule, index) => {
+    const own = finished ? level : Math.max(level, player?.research.get(index) ?? 0);
+    return cell(labels[index], sentence(rule, own), own > level ? "gold" : "paper");
+  })));
+  boards.push(board((finished ? "최종 자산 순위" : game.round + "라운드 자산 순위") + (secret ? " · 시크릿 중에는 순위만 공개" : ""), 3,
+    sheet.ranks.map((row, index) => cell((index + 1) + "위 " + row.name, row.left ? "자리 비움" : secret ? "자산 ???" : won(row.value),
+      row.id === id ? "selected" : "gold"))));
+  if (player?.trades.length) boards.push(board("내 주문 기록", 2, player.trades.map(text => cell(text, null, "paper"))));
+  const next = REVEALS.find(threshold => threshold > game.round);
   return {
-    title: finished ? "마감 결산" : "미스터리 거래소 · " + game.round + "/" + game.limit + "장",
+    title: finished ? "미스터리 거래소 · 최종 결산" : "미스터리 거래소 · " + game.round + "/" + game.limit + "라운드",
     phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
-    help: player.ready && !finished ? "다른 참가자의 거래가 마감되면 새 시세가 열립니다." :
-      "공개 시세에서 매수·매도하세요. 현금과 보유주는 다음 장으로 넘어갑니다. 수요와 공시에 따라 시세가 달라집니다.",
+    help: finished ? "24라운드가 끝나 마지막 주가로 자산을 계산했어요. 모든 규칙을 공개해요." :
+      !player ? "관전 중이에요. 공개된 시세와 순위만 볼 수 있어요." :
+      player.ready ? "모두 거래를 마치거나 5분이 지나면 다음 라운드가 열려요." :
+      player.blind.size ? "시크릿 종목을 거래해서 내 현금이 가려졌어요. 그 종목의 시크릿이 풀리면 다시 보여요. 현금이 모자란 매수 주문은 실패해요." :
+      "종목을 눌러 사고팔아요. 주가는 라운드가 끝날 때 숨은 규칙대로 바뀌고, 다음 라운드가 열리면 매수·매도량과 보유 총량, 자산 순위가 공개돼요. " +
+      (next ? next + "라운드에 규칙이 더 열려요. " : "모든 규칙이 공개됐어요. ") +
+      (game.round <= PIECE_ROUNDS ? "피스는 " + PIECE_ROUNDS + "라운드까지만 쓸 수 있어요." : "피스는 더 쓸 수 없어요."),
   };
 }
 
-export const market = { create, act, advance, view };
+export const market = { create, act, advance, view, leave };

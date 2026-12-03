@@ -5,7 +5,7 @@ import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
 import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
-import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces.js";
+import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
 import { planBotAnswers } from "./games/bots.mjs";
@@ -18,11 +18,21 @@ import { advanceWallBoard, createWallBoard, leaveWallBoard, playWallBoard, wallB
 import { advanceHeavyTable, createHeavyTable, heavyTableView, leaveHeavyTable, playHeavyTable } from "./games/heavy-table.mjs";
 
 import { matches } from "./games/matches/registry.mjs";
+import {
+  EXILE_GAMES, TOURNAMENT_MAX, TOURNAMENT_MIN, TRIAL_REWARD, canTryTrial, createTournament, dropPlayer, settleStage,
+  startTrial, tournamentView, useToken,
+} from "./games/tournament.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
 const roomLifetime = 12 * 60 * 60 * 1000;
 const cubeCountdownMs = 3000;
+const cubeLockMs = 20000;
+const roomModes = ["casual", "tournament", "practice"];
+const practiceField = 4;
+const tokenWaitMs = 60000;
+const tournamentSeats = Object.fromEntries(Array.from(GAME_BY_ID.values(), game => [game.id, { min: game.minSeats, max: game.seats }]));
+tournamentSeats["rect-sum:exile"] = { min: 2, max: 3 };
 const lobbyCapacity = Math.max(...Array.from(GAME_BY_ID.values(), game => game.seats));
 const difficultyLevels = Object.keys(DIFFICULTIES);
 const observationGames = new Set([GAME_ID, "flag-memory"]);
@@ -95,7 +105,9 @@ function matchSettings(body) {
 function roomSettings(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   need(title.length > 0 && title.length <= 32 && !/[\p{C}]/u.test(title), 400, "방 이름을 1~32자로 입력해 주세요.");
-  const { capacity, startingPieces = 0, botDifficulty } = body;
+  const { capacity, startingPieces = 0, botDifficulty, mode } = body;
+  need(mode === undefined || roomModes.includes(mode), 400, "모드를 선택해 주세요.");
+  need(mode === undefined || (body.game === undefined && body.games === undefined), 400, "모드 방에서는 대기실에서 게임을 골라 주세요.");
   const games = body.games ?? (body.game === undefined ? [] : [body.game]);
   need(Array.isArray(games) && games.length <= GAME_BY_ID.size &&
     new Set(games).size === games.length && games.every(id => GAME_BY_ID.has(id)), 400, "게임을 확인해 주세요.");
@@ -109,7 +121,13 @@ function roomSettings(body) {
   return {
     title, game: games[0], games, ...matchSettings(body), capacity: capacity ?? max, startingPieces,
     ...(botDifficulty !== undefined || !games.length ? { botDifficulty: botDifficulty ?? "normal" } : {}),
+    ...(mode && { mode }),
   };
+}
+
+// The players seated in the running game. Everyone else in the room watches.
+function cast(room) {
+  return room.cast ? room.players.filter(player => room.cast.includes(player.id)) : room.players;
 }
 
 function currentGame(room) {
@@ -121,7 +139,8 @@ function gradeValue(player, room) {
 }
 
 function flagParticipants(room) {
-  return room.flagTie && room.round === room.flagTieRound ? room.players.filter(player => room.flagTie.has(player.id)) : room.players;
+  const seated = cast(room);
+  return room.flagTie && room.round === room.flagTieRound ? seated.filter(player => room.flagTie.has(player.id)) : seated;
 }
 
 function pieceTarget(room) {
@@ -194,6 +213,10 @@ function roomState(room, self, now) {
     serverTime: now,
     hostId: room.hostId,
     selfId: self.id,
+    mode: room.settings.mode ?? (room.openLobby ? "casual" : "series"),
+    playing: !room.cast || room.cast.includes(self.id),
+    tournament: room.tournament && tournamentState(room, self),
+    lockedUntil: room.cubeOrder && self.cubeLockUntil > now ? self.cubeLockUntil : undefined,
     submitted: self.answer !== null,
     choice: self.answer,
     flagTiebreak: room.round === room.flagTieRound ? (room.flagTie.has(self.id) ? "playing" : "watching") : undefined,
@@ -201,6 +224,7 @@ function roomState(room, self, now) {
       const gameScores = room.roundLimit ? [...player.gameScores, gradeValue(player, room)] : player.gameScores;
       return {
         id: player.id, name: player.name, slot: player.slot, bot: Boolean(player.bot), score: player.score, gameScores,
+        playing: !room.cast || room.cast.includes(player.id),
         ...(player.bot && { botDifficulty: player.botDifficulty ?? null }),
         pieces: player.pieces, pieceReserved: player.pieceReserved, pieceBonus: player.pieceBonus, piecesEarned: player.piecesEarned,
         totalScore: gameScores.reduce((sum, score) => sum + score, 0),
@@ -229,7 +253,7 @@ function grade(room) {
   const participants = flagParticipants(room);
   const submitted = participants.filter(player => player.answer !== null);
   const entries = submitted.map(player => player.answer);
-  for (const player of room.players) {
+  for (const player of cast(room)) {
     const isPlaying = participants.includes(player);
     player.feedback = !isPlaying ? { points: 0, message: "최하위 동점자끼리 진행한 결정전이에요." } :
       player.answer === null ? { points: 0, hits: 0, message: "고른 국기가 없어요." } :
@@ -241,10 +265,11 @@ function grade(room) {
       player.flagHits += player.feedback.hits ?? 0;
     }
   }
+  const seated = cast(room);
   if (room.openLobby && currentGame(room) === "flag-memory" && room.flagTieRound === undefined &&
-      room.round + 1 === room.roundLimit && room.players.length > 1) {
-    const lowest = Math.min(...room.players.map(player => player.flagHits));
-    const tied = room.players.filter(player => player.flagHits === lowest);
+      room.round + 1 === room.roundLimit && seated.length > 1) {
+    const lowest = Math.min(...seated.map(player => player.flagHits));
+    const tied = seated.filter(player => player.flagHits === lowest);
     if (tied.length > 1) {
       room.flagTie = new Set(tied.map(player => player.id));
       room.flagTieRound = room.roundLimit;
@@ -258,17 +283,30 @@ function grade(room) {
   room.stage = "reveal";
 }
 
-function awardPieces(room) {
-  const scores = room.players.map(player => room.flagTie ? player.flagHits * 100 + (player.flagTieHits ?? 0) : gradeValue(player, room));
-  room.players.forEach((player, index) => {
+// Lobby rooms pay the pieces a game awards by its own rules. Preset series keep the site's placement reward.
+function awardPieces(room, earned) {
+  const seated = cast(room);
+  if (room.openLobby) {
+    for (const player of seated) {
+      const count = earned?.[player.id];
+      player.piecesEarned = Number.isInteger(count) && count > 0 ? Math.min(count, 99) : 0;
+      player.pieces += player.piecesEarned;
+    }
+    return;
+  }
+  const scores = seated.map(player => room.flagTie ? player.flagHits * 100 + (player.flagTieHits ?? 0) : gradeValue(player, room));
+  seated.forEach((player, index) => {
     const rank = scores.filter(score => score > scores[index]).length;
     player.piecesEarned = player.score > 0 ? (PIECE_REWARDS[rank] ?? 0) : 0;
     player.pieces += player.piecesEarned;
   });
 }
 
+// In lobby rooms the cube closes once everyone but one player has solved it; the last unsolved player ranks last.
 function countdownIfSolved(room, now) {
-  if (!room.players.every(player => player.answer !== null)) return;
+  const seated = cast(room);
+  const solved = seated.filter(player => player.answer !== null).length;
+  if (solved < (room.openLobby ? Math.max(1, seated.length - 1) : seated.length)) return;
   room.stage = "countdown";
   room.nextAt = now + cubeCountdownMs;
 }
@@ -276,8 +314,10 @@ function countdownIfSolved(room, now) {
 function submitCube(room, self, value, now) {
   if (self.answer === value) return;
   need(self.answer === null, 409, "이미 이 문제를 맞혔어요.");
+  need(!(self.cubeLockUntil > now), 409, "오답 후 20초 동안은 답할 수 없어요.");
   if (value !== room.quiz[room.round].sample) {
-    self.feedback = { points: 0, message: "틀렸어요. 같은 문제에 다시 답해 보세요." };
+    if (room.openLobby) self.cubeLockUntil = now + cubeLockMs;
+    self.feedback = { points: 0, message: room.openLobby ? "틀렸어요. 20초 뒤에 다시 답할 수 있어요." : "틀렸어요. 같은 문제에 다시 답해 보세요." };
     return;
   }
   self.answer = value;
@@ -297,60 +337,60 @@ function submitQuiz(room, player, value, now) {
 }
 
 function finishRoulette(room) {
-  for (const player of room.players) {
+  for (const player of cast(room)) {
     const { survived } = room.roulette.result.find(seat => seat.id === player.id);
     player.feedback = { points: Number(survived), message: survived ? "벌점 타일을 피했어요." : "벌점 타일이 내 자리에 놓였어요." };
     player.score = player.feedback.points;
   }
-  awardPieces(room);
+  awardPieces(room, room.roulette.result.pieces);
   room.stage = room.openLobby ? "finished" : "reveal";
 }
 
 function finishGomoku(room) {
   const winners = room.gomoku.result.winners;
-  for (const player of room.players) {
+  for (const player of cast(room)) {
     const won = winners.includes(player.id);
     player.score = won ? (winners.length === 1 ? 1 : .5) : 0;
     player.feedback = { points: player.score, message: won ? (winners.length === 1 ? "승리" : "무승부") : "패배" };
   }
-  awardPieces(room);
+  awardPieces(room, room.gomoku.result.pieces);
   room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
 }
 
 function finishWallBoard(room) {
   const { winners, scores } = room.wall.result;
-  for (const player of room.players) {
+  for (const player of cast(room)) {
     const won = winners.includes(player.id);
     const seat = scores.find(entry => entry.id === player.id);
     player.score = won ? (room.wall.survivor || winners.length === 1 ? 1 : .5) : (seat?.points ?? 0) / 100;
     player.feedback = { points: player.score, message: `영역 ${seat?.points ?? 0}칸` };
   }
-  if (room.wall.survivor) {
-    for (const player of room.players) {
+  if (room.wall.survivor && !room.openLobby) {
+    for (const player of cast(room)) {
       player.piecesEarned = Number(winners.includes(player.id));
       player.pieces += player.piecesEarned;
     }
-  } else awardPieces(room);
+  } else awardPieces(room, room.wall.result.pieces);
   room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
 }
 
 function finishHeavyTable(room) {
-  for (const player of room.players) {
+  for (const player of cast(room)) {
     const seat = room.heavy.seats.find(entry => entry.id === player.id);
     player.score = 1 / (1 + seat.penalty + seat.latestPenalty / 10000);
     player.feedback = { points: player.score, message: `벌점 ${seat.penalty}점` };
   }
-  awardPieces(room);
+  awardPieces(room, room.heavy.result.pieces);
   room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
 }
 
 function finishMatch(room) {
-  const { scores, messages } = room.match.game.result;
-  for (const player of room.players) {
+  const { scores, messages, pieces } = room.match.game.result;
+  for (const player of cast(room)) {
     player.score = scores[player.id] ?? 0;
     player.feedback = { points: player.score, message: messages?.[player.id] ?? "경기 종료" };
   }
-  awardPieces(room);
+  awardPieces(room, pieces);
   room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
 }
 
@@ -361,6 +401,7 @@ function advanceMatch(room, now) {
 }
 
 function advanceTimed(room, now) {
+  if (room.stage === "interlude") settleToken(room, now);
   if (room.stage === "question" && room.match) advanceMatch(room, now);
   if (room.stage === "question" && room.heavy) {
     advanceHeavyTable(room.heavy, now);
@@ -404,18 +445,20 @@ function startRound(room, now) {
   room.startedAt = now;
   room.nextAt = undefined;
   room.cubeOrder = currentGame(room) === GAME_ID ? [] : undefined;
-  room.cubeSeats = room.players.length;
+  room.cubeSeats = cast(room).length;
   const puzzle = room.quiz?.[room.round];
   const view = puzzle?.view;
   const botDifficulty = room.settings.botDifficulty ?? room.gameDifficulty;
   room.botAnswers = puzzle && room.players.some(player => player.bot)
-    ? planBotAnswers(flagParticipants(room), puzzle, botDifficulty, randomInt(2 ** 32), now + memoryDuration(view)) : [];
+    ? planBotAnswers(flagParticipants(room), puzzle, botDifficulty, randomInt(2 ** 32), now + memoryDuration(view),
+      room.openLobby ? cubeLockMs : 0) : [];
   room.answerAt = view?.memory.length ? now + memoryDuration(view) : undefined;
   room.answerUntil = view?.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
     player.answer = null;
     player.feedback = null;
     player.flagDraft = null;
+    player.cubeLockUntil = undefined;
   }
 }
 
@@ -431,20 +474,34 @@ function startGame(room, now) {
   const botDifficulty = room.settings.botDifficulty ?? level;
   const rules = matches.get(currentGame(room));
   if (currentGame(room) === "spot-diff") room.spotDeck ??= { seen: new Set() };
-  const pieces = currentGame(room) === "word-compass" ? {
+  const seated = cast(room);
+  // A reserved piece is paid before the game is built, because a game may spend the rest of a player's pieces.
+  for (const player of room.players) {
+    player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
+    if (player.pieceReserved) player.pieces -= 1;
+    player.pieceReserved = false;
+    player.piecesEarned = 0;
+    player.flagHits = 0;
+    player.flagTieHits = undefined;
+  }
+  const pieces = {
     available: id => room.players.find(player => player.id === id)?.pieces ?? 0,
     spend(id) {
       const player = room.players.find(player => player.id === id);
       if (player?.pieces > 0) player.pieces -= 1;
     },
-  } : undefined;
-  const engine = rules?.create({ players: room.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty })),
-    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty, spotDeck: room.spotDeck, pieces });
+  };
+  const engine = rules?.create({ players: seated.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty })),
+    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty, spotDeck: room.spotDeck, pieces,
+    stakes: room.settings.stakes });
   room.match = rules && { rules, game: engine };
-  room.roulette = roulette ? createRoulette(room.players, seed, botDifficulty, now) : undefined;
-  room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
-  room.wall = wall ? createWallBoard(room.players, seed, botDifficulty, now) : undefined;
-  room.gomoku = gomoku ? createGomoku(room.players, seed, botDifficulty, now) : undefined;
+  room.roulette = roulette ? createRoulette(seated, seed, botDifficulty, now, pieces) : undefined;
+  // In a tournament the prison table is seated in main match order, and its best player opens the first round.
+  room.heavy = heavy ? createHeavyTable(seated, seed, level, botDifficulty, now, pieces,
+    { first: room.tournament ? room.cast?.[0] : undefined }) : undefined;
+  room.wall = wall ? createWallBoard(seated, seed, botDifficulty, now, pieces) : undefined;
+  room.gomoku = gomoku ? createGomoku(seated, seed, botDifficulty, now, pieces,
+    { first: room.tournament ? room.cast?.[0] : undefined }) : undefined;
   const gameId = currentGame(room);
   const quiz = observationGames.has(gameId);
   if (gameId === GAME_ID) room.cubeHistory ??= [];
@@ -456,14 +513,6 @@ function startGame(room, now) {
   room.flagTie = undefined;
   room.flagTieRound = undefined;
   room.roundLimit = quiz ? rounds : 1;
-  for (const player of room.players) {
-    player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
-    if (player.pieceReserved) player.pieces -= 1;
-    player.pieceReserved = false;
-    player.piecesEarned = 0;
-    player.flagHits = 0;
-    player.flagTieHits = undefined;
-  }
   room.round = 0;
   startRound(room, now);
 }
@@ -482,6 +531,145 @@ function nextRound(room, now) {
   } else room.stage = "finished";
 }
 
+// Practice rooms seat computer opponents for games that cannot be played alone.
+const soloGames = new Set([GAME_ID, "rect-sum", "vault", "piece-fit", "spot-diff", "secret-code", "loop-fence", "magic",
+  "symmetric", "flag-memory"]);
+
+function seatPracticeBots(room, game, variant) {
+  room.players = room.players.filter(player => !player.practice);
+  const field = variant === "exile" ? 2 : soloGames.has(game.id) ? game.minSeats :
+    Math.min(game.seats, Math.max(game.minSeats, practiceField));
+  while (room.players.length < field) {
+    addBot(room, freeSlot(room));
+    room.players.at(-1).practice = true;
+  }
+}
+
+function clearGame(room) {
+  room.round = 0;
+  room.gameIndex = 0;
+  room.gameDifficulty = undefined;
+  room.quiz = null;
+  room.match = undefined;
+  room.roulette = undefined;
+  room.gomoku = undefined;
+  room.wall = undefined;
+  room.heavy = undefined;
+  room.cubeOrder = undefined;
+  room.roundLimit = undefined;
+  room.flagTie = undefined;
+  room.flagTieRound = undefined;
+  room.answerAt = undefined;
+  room.answerUntil = undefined;
+  room.startedAt = undefined;
+  room.nextAt = undefined;
+  room.matchId = undefined;
+  room.botAnswers = [];
+  room.cast = undefined;
+  room.simulated = undefined;
+  if (room.openLobby) {
+    room.settings.games = [];
+    room.settings.game = undefined;
+    room.settings.matchVariant = undefined;
+    room.settings.stakes = undefined;
+  }
+  for (const player of room.players) {
+    player.score = 0;
+    player.gameScores = [];
+    player.pieceReserved = false;
+    player.pieceBonus = 0;
+    player.piecesEarned = 0;
+    player.feedback = null;
+    player.answer = null;
+    player.flagDraft = null;
+    player.cubeLockUntil = undefined;
+  }
+}
+
+function tournamentState(room, self) {
+  return { ...tournamentView(room.tournament), canTryTrial: canTryTrial(room.tournament, self.id),
+    tokenDueAt: room.tokenDueAt, lastResult: room.lastResult };
+}
+
+function enterInterlude(room, now) {
+  clearGame(room);
+  room.stage = "interlude";
+  room.tokenDueAt = room.tournament.token ? now + tokenWaitMs : undefined;
+  settleToken(room, now);
+}
+
+// A computer holder decides at once. A person gets a minute before the best-placed prison player is moved.
+function settleToken(room, now) {
+  const token = room.tournament?.token;
+  if (!token) return;
+  const holder = room.players.find(player => player.id === token.holder);
+  if (holder && !holder.bot && now < room.tokenDueAt) return;
+  const target = holder?.bot || token.required ? token.candidates[0] : null;
+  if (!useToken(room.tournament, token.holder, target)) useToken(room.tournament, token.holder, token.candidates[0]);
+  room.tokenDueAt = undefined;
+}
+
+function startTournament(room, now) {
+  need(room.players.length >= TOURNAMENT_MIN, 409, `토너먼트에는 ${TOURNAMENT_MIN}명 이상이 필요해요. 빈자리에 봇을 추가할 수 있어요.`);
+  need(room.players.length <= TOURNAMENT_MAX, 409, `토너먼트에는 최대 ${TOURNAMENT_MAX}명이 참가할 수 있어요.`);
+  room.tournament = createTournament(room.players.map(player => player.id), { seats: tournamentSeats });
+  room.tournamentLeft = [];
+  room.lastResult = undefined;
+  for (const player of room.players) player.pieces = room.settings.startingPieces;
+  enterInterlude(room, now);
+}
+
+function beginStage(room, now) {
+  const stage = room.tournament.stage;
+  need(stage, 409, room.tournament.token ? "연맹의 징표 선택을 기다리는 중이에요." : "진행할 매치가 없어요.");
+  const game = GAME_BY_ID.get(stage.gameId);
+  room.cast = stage.participants.filter(id => room.players.some(player => player.id === id));
+  room.settings = { ...room.settings, difficulty: "normal", rounds: BROADCAST_ROUNDS[game.id] ?? 3,
+    games: [game.id], game: game.id, matchVariant: stage.variant, stakes: stage.stakes };
+  startGame(room, now);
+  // A table of computers is played out and settled at once so nobody waits on it.
+  if (cast(room).every(player => player.bot)) {
+    fastForward(room, now);
+    settleTournament(room, now);
+  }
+}
+
+// A match with no person at the table is played out at once so the room is not left watching computers.
+function fastForward(room, now) {
+  let clock = now;
+  for (let step = 0; step < 90000 && room.stage !== "finished"; step += 1) {
+    clock += 400;
+    advanceTimed(room, clock);
+    if (room.stage === "reveal") nextRound(room, clock);
+  }
+  room.stage = "finished";
+  room.simulated = true;
+}
+
+function stageRanking(room) {
+  const seated = cast(room);
+  const result = room.match?.game.result ?? room.heavy?.result ?? room.wall?.result ?? room.gomoku?.result ?? room.roulette?.result;
+  const listed = Array.isArray(result?.ranking) ? result.ranking.filter(id => seated.some(player => player.id === id)) : [];
+  const value = player => room.flagTie || player.flagHits ? (player.flagHits ?? 0) * 100 + (player.flagTieHits ?? 0) : player.score;
+  const rest = seated.filter(player => !listed.includes(player.id)).sort((a, b) => value(b) - value(a)).map(player => player.id);
+  return [...new Set([...listed, ...rest])];
+}
+
+function settleTournament(room, now) {
+  const game = room.tournament;
+  const stage = game.stage;
+  const ranking = stageRanking(room);
+  const passed = stage.kind === "trial" && cast(room).some(player => player.score >= 1);
+  const scores = Object.fromEntries(cast(room).map(player => [player.id, player.feedback?.message ?? ""]));
+  const entry = settleStage(game, ranking, { passed, zones: room.match?.game.result?.zones });
+  // The trial itself pays its reward when the challenger takes pieces. Any other choice still earns them here.
+  const winner = passed && room.players.find(player => player.id === stage.participants[0]);
+  if (winner && !(winner.piecesEarned > 0)) winner.pieces += TRIAL_REWARD;
+  room.lastResult = { ...entry, notes: scores, simulated: Boolean(room.simulated) };
+  for (const id of room.tournamentLeft.splice(0)) dropPlayer(game, id);
+  enterInterlude(room, now);
+}
+
 function sendJson(response, status, data) {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
   response.end(JSON.stringify(data));
@@ -495,12 +683,13 @@ export function createGameServer({ clock = Date.now } = {}) {
     for (const [code, room] of rooms) if (now - room.updated > roomLifetime) rooms.delete(code);
     if (request.method === "GET" && pathname === "/api/rooms") {
       response.setHeader("X-Room-Series", "1");
-      const summaries = [...rooms.values()].reverse().map(room => ({
+      const summaries = [...rooms.values()].reverse().filter(room => room.settings.mode !== "practice").map(room => ({
         code: room.code,
         title: room.settings.title,
         stage: room.stage,
         players: room.players.length,
         capacity: room.settings.capacity,
+        ...(room.settings.mode && { mode: room.settings.mode }),
       }));
       return sendJson(response, 200, summaries);
     }
@@ -517,13 +706,14 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 201, { token: host.token, state: roomState(room, host, now) });
     }
 
-    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|turn|draft|reveal|next|leave|rematch|pieces|seats|bot-level))?$/);
+    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|turn|draft|reveal|next|leave|rematch|pieces|seats|bot-level|tournament))?$/);
     need(route, 404, "요청한 메뉴가 없습니다.");
     const [, code, action] = route;
     const room = rooms.get(code);
     need(room, 404, "방을 찾을 수 없습니다. 방 코드를 확인해 주세요.");
 
     if (request.method === "POST" && action === "join") {
+      need(room.settings.mode !== "practice", 409, "혼자 연습하는 방에는 입장할 수 없어요.");
       need(room.stage === "lobby", 409, "이미 게임이 시작된 방입니다.");
       need(room.players.length < room.settings.capacity, 409, "방이 가득 찼습니다.");
       const body = await readJson(request);
@@ -554,13 +744,21 @@ export function createGameServer({ clock = Date.now } = {}) {
       if (!firstHuman) rooms.delete(code);
       else {
         if (room.hostId === self.id) room.hostId = firstHuman.id;
-        if (room.stage === "question") {
+        const seated = !room.cast || room.cast.includes(self.id);
+        if (room.cast) room.cast = room.cast.filter(id => id !== self.id);
+        if (room.tournament) {
+          if (room.stage === "interlude" || !seated) {
+            dropPlayer(room.tournament, self.id);
+            if (room.stage === "interlude") enterInterlude(room, now);
+          } else room.tournamentLeft.push(self.id);
+        }
+        if (room.stage === "question" && seated) {
           if (room.match) {
             const { rules, game } = room.match;
             if (rules.leave) rules.leave(game, self.id, now);
             else {
-              game.result = { scores: Object.fromEntries(room.players.map(player => [player.id, 1])),
-                messages: Object.fromEntries(room.players.map(player => [player.id, "상대가 방을 나가 경기가 끝났어요."])) };
+              game.result = { scores: Object.fromEntries(cast(room).map(player => [player.id, 1])),
+                messages: Object.fromEntries(cast(room).map(player => [player.id, "상대가 방을 나가 경기가 끝났어요."])) };
               game.phase = "finished";
             }
             if (game.result) finishMatch(room);
@@ -611,6 +809,32 @@ export function createGameServer({ clock = Date.now } = {}) {
           need(player?.bot, 409, "봇이 있는 자리만 비울 수 있어요.");
           room.players = room.players.filter(entry => entry !== player);
         }
+      }
+      return sendJson(response, 200, roomState(room, self, now));
+    }
+
+    if (action === "tournament") {
+      const game = room.tournament;
+      need(game, 409, "진행 중인 토너먼트가 없어요.");
+      const { type } = body;
+      if (type === "token") {
+        need(room.stage === "interlude" && game.token?.holder === self.id, 409, "지금은 연맹의 징표를 쓸 수 없어요.");
+        need(body.target === null || typeof body.target === "string", 400, "데려올 참가자를 골라 주세요.");
+        need(useToken(game, self.id, body.target), 409, game.token?.required && body.target === null ?
+          "감옥 매치 정원 때문에 이번에는 한 명을 꼭 데려와야 해요." : "감옥동으로 갈 참가자 중에서 골라 주세요.");
+        room.tokenDueAt = undefined;
+      } else if (type === "trial") {
+        need(room.stage === "interlude" && startTrial(game, self.id), 409, "지금은 신의 시험에 도전할 수 없어요.");
+        beginStage(room, now);
+      } else {
+        need(room.hostId === self.id, 403, "방장만 진행할 수 있어요.");
+        if (type === "begin") {
+          need(room.stage === "interlude" && game.phase !== "done", 409, "지금은 매치를 시작할 수 없어요.");
+          beginStage(room, now);
+        } else if (type === "settle") {
+          need(room.stage === "finished" && game.stage, 409, "매치가 끝난 뒤에 결과를 확정할 수 있어요.");
+          settleTournament(room, now);
+        } else need(false, 400, "토너먼트 진행 요청을 확인해 주세요.");
       }
       return sendJson(response, 200, roomState(room, self, now));
     }
@@ -688,11 +912,17 @@ export function createGameServer({ clock = Date.now } = {}) {
       submitQuiz(room, self, body.value, now);
     } else {
       need(room.hostId === self.id, 403, "방장만 진행할 수 있습니다.");
+      if (action === "start" && room.settings.mode === "tournament") {
+        need(room.stage === "lobby", 409, "이미 토너먼트가 시작됐어요.");
+        startTournament(room, now);
+        return sendJson(response, 200, roomState(room, self, now));
+      }
       if (action === "start") {
         need(room.stage === "lobby", 409, "이미 게임이 시작됐습니다.");
         if (room.openLobby) {
           const game = GAME_BY_ID.get(body.game);
           need(game, 400, body.game === "garden" ? "잔디 깔기는 양자택일에서 진행해 주세요." : "게임을 하나 골라 주세요.");
+          if (room.settings.mode === "practice") seatPracticeBots(room, game, body.matchVariant);
           need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
           need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
           const matchVariant = body.matchVariant;
@@ -719,42 +949,16 @@ export function createGameServer({ clock = Date.now } = {}) {
         nextRound(room, now);
       }
       if (action === "rematch") {
-        need(room.stage === "finished", 409, "게임을 끝낸 후 다시 시작할 수 있습니다.");
+        need(room.stage === "finished" || (room.tournament && room.stage === "interlude"), 409, "게임을 끝낸 후 다시 시작할 수 있습니다.");
         room.stage = "lobby";
-        room.round = 0;
-        room.gameIndex = 0;
-        room.gameDifficulty = undefined;
-        room.quiz = null;
-        room.match = undefined;
-        room.roulette = undefined;
-        room.gomoku = undefined;
-        room.wall = undefined;
-        room.heavy = undefined;
-        room.cubeOrder = undefined;
-        room.roundLimit = undefined;
-        room.flagTie = undefined;
-        room.flagTieRound = undefined;
-        room.answerAt = undefined;
-        room.answerUntil = undefined;
-        room.startedAt = undefined;
-        room.matchId = undefined;
-        room.botAnswers = [];
-        if (room.openLobby) {
-          room.settings.games = [];
-          room.settings.game = undefined;
-          room.settings.matchVariant = undefined;
-        }
-        for (const player of room.players) {
-          player.score = 0;
-          player.gameScores = [];
-          player.pieces = room.settings.startingPieces;
-          player.pieceReserved = false;
-          player.pieceBonus = 0;
-          player.piecesEarned = 0;
-          player.feedback = null;
-          player.answer = null;
-          player.flagDraft = null;
-        }
+        clearGame(room);
+        room.tournament = undefined;
+        room.tournamentLeft = undefined;
+        room.lastResult = undefined;
+        room.tokenDueAt = undefined;
+        room.players = room.players.filter(player => !player.practice);
+        // Casual rooms keep the pieces earned so far. Other rooms start again from the room setting.
+        if (room.settings.mode !== "casual") for (const player of room.players) player.pieces = room.settings.startingPieces;
       }
     }
     return sendJson(response, 200, roomState(room, self, now));

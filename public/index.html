@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/tabletop.css">
   <link rel="stylesheet" href="/match.css">
+  <link rel="stylesheet" href="/effects.css">
+  <link rel="stylesheet" href="/modes.css">
+  <link rel="stylesheet" href="/tables.css">
   <script type="importmap">
     {"imports":{"three":"/vendor/three.module.js"}}
   </script>
@@ -22,7 +25,10 @@
       <a href="/" class="wordmark display-text" aria-label="두뇌게임 홈">
         <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>두뇌게임
       </a>
-      <button type="button" class="frame secondary" id="player-menu" hidden><span id="player-label"></span> <span aria-hidden="true">↗</span></button>
+      <div class="topbar-actions">
+        <button type="button" class="frame secondary sound-toggle" id="sound-toggle" aria-pressed="true">소리 켜짐</button>
+        <button type="button" class="frame secondary" id="player-menu" hidden><span id="player-label"></span> <span aria-hidden="true">↗</span></button>
+      </div>
     </div>
   </header>
 
@@ -45,9 +51,10 @@
 
     <section id="rooms" class="screen" aria-labelledby="rooms-heading" hidden>
       <header class="screen-heading">
-        <div><h1 id="rooms-heading" tabindex="-1">방 목록</h1><p class="subtle intro">방을 만들거나 친구가 만든 방에 입장하세요.</p></div>
-        <button type="button" class="frame primary" id="create-room">＋ 방 만들기</button>
+        <div><h1 id="rooms-heading" tabindex="-1">어떻게 즐길까요?</h1><p class="subtle intro">모드를 골라 방을 만들거나, 아래 목록에서 친구가 만든 방에 입장하세요.</p></div>
       </header>
+      <div id="mode-grid" class="mode-grid"></div>
+      <h2 class="rooms-subheading">열린 방</h2>
       <div id="invite" class="frame panel invite" hidden>
         <p>초대받은 방 <strong id="invite-code"></strong></p>
         <button type="button" class="frame secondary" id="join-invite">초대받은 방 입장</button>
@@ -62,6 +69,7 @@
       <button type="button" class="muted-button" data-back>← 방 목록</button>
       <header class="screen-heading"><h1 id="settings-heading" tabindex="-1">방 만들기</h1></header>
       <form id="settings-form" class="frame panel form-panel form">
+        <div id="settings-mode-note" class="mode-note"></div>
         <label for="room-name">방 이름</label>
         <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
         <button class="frame primary" type="submit">방 만들기</button>
@@ -124,6 +132,11 @@
       </div>
     </section>
 
+    <section id="tournament" class="screen" aria-labelledby="tournament-heading" hidden>
+      <button type="button" class="muted-button" data-leave>← 방 나가기</button>
+      <div id="tournament-root"></div>
+    </section>
+
     <section id="game" class="screen" aria-labelledby="game-heading" hidden>
       <button type="button" class="muted-button" data-leave>← 방 나가기</button>
       <header class="screen-heading">
@@ -131,6 +144,7 @@
           <h1 id="game-heading" tabindex="-1">큐브 세기</h1>
           <p id="game-origin" class="game-origin" hidden></p>
           <p id="game-settings" class="subtle intro"></p>
+          <p id="spectator-badge" class="spectator-badge" hidden>관전 중</p>
         </div>
       </header>
       <div class="game-layout" id="game-layout">
@@ -144,7 +158,7 @@
         <aside class="frame panel answer-panel">
           <div class="round-row">
             <span id="round-label"></span>
-            <span id="score-label"></span>
+            <span class="round-meta"><span id="piece-chip" class="piece-chip" hidden></span><span id="score-label"></span></span>
           </div>
           <div id="progress" class="progress" aria-hidden="true"></div>
           <h2 id="question">큐브는 모두 몇 개일까요?</h2>
@@ -168,6 +182,7 @@
             <button type="button" class="frame secondary full" id="reveal-now" hidden>지금 채점하기</button>
             <button type="button" class="frame primary full" id="next-round" hidden>다음 문제</button>
             <button type="button" class="frame primary full" id="rematch" hidden>다시 대결</button>
+            <button type="button" class="frame primary full" id="settle-stage" hidden>결과 확정하고 계속</button>
           </div>
         </aside>
       </div>

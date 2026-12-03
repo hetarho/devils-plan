@@ -1,3 +1,5 @@
+import { animate, sound } from "./effects.js";
+
 function element(tag, value, className) {
   const result = document.createElement(tag);
   if (value !== undefined && value !== null) result.textContent = String(value);
@@ -37,6 +39,8 @@ export function createMatchView(target, onPlay) {
   let current, lastContent, holding, drag, pendingView, working = false;
   let suppressSource;
   let controls = new WeakMap();
+  let signatures = new Map();
+  let drawn = new Map();
 
   async function send(trigger, action) {
     if (working || !action || current.phase === "finished") return;
@@ -82,7 +86,10 @@ export function createMatchView(target, onPlay) {
     const node = element(interactive || type === "control" ? "button" : "div", undefined,
       [`match-${type}`, tone && `match-tone-${tone}`, model.drag && "match-draggable",
         model.drop && "match-drop"].filter(Boolean).join(" "));
-    if (identity) node.dataset.matchKey = identity;
+    if (identity) {
+      node.dataset.matchKey = identity;
+      drawn.set(identity, JSON.stringify([model.text ?? model.label, model.detail, tone, model.image, model.sprite, model.shape]));
+    }
     if (node.tagName === "BUTTON") {
       node.type = "button";
       node.disabled = Boolean(model.disabled || !interactive);
@@ -187,6 +194,9 @@ export function createMatchView(target, onPlay) {
     pendingView = undefined;
     release();
     controls = new WeakMap();
+    drawn = new Map();
+    const fresh = !current || current.title !== view.title;
+    if (current && fresh) animate(heading, "fx-swap");
     lastContent = content;
     current = view;
     heading.textContent = view.title ?? "플레이";
@@ -253,6 +263,14 @@ export function createMatchView(target, onPlay) {
       nodes.push(list);
     }
     surfaces.replaceChildren(...racks, ...nodes);
+    // A new scene settles in as a whole. Within a scene only the pieces that changed light up.
+    const changed = fresh ? [] : [...drawn].filter(([key, value]) => signatures.has(key) && signatures.get(key) !== value);
+    if (fresh) for (const node of surfaces.children) node.classList.add("match-enter");
+    else if (changed.length && changed.length <= Math.max(6, drawn.size * .4)) {
+      for (const [key] of changed) surfaces.querySelector(`[data-match-key="${key}"]`)?.classList.add("match-changed");
+      if (changed.length <= 8) sound("place");
+    }
+    signatures = drawn;
     for (const list of surfaces.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
     if (oldHolding) {
       const next = surfaces.querySelector(`[data-match-key="${oldHolding.node.dataset.matchKey}"]`);

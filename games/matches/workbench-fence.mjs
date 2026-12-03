@@ -1,6 +1,8 @@
 import { botLevel } from "../bot-level.mjs";
 import { range, randomSource } from "../toolkit.mjs";
+import { closeRace, finishSeat, leaveRace, raceBoard, seatOf } from "./workbench-pieces.mjs";
 
+// The broadcast named no grid size or clock, so the sizes here are the site's own difficulty steps.
 const levels = {
   easy: { width: 4, height: 4, clues: 16, botDelay: 8200 },
   normal: { width: 5, height: 5, clues: 19, botDelay: 6500 },
@@ -74,8 +76,8 @@ function create(options) {
   const random = randomSource(seed);
   const { outer, clues: hints } = seededFence(width, height, clues, random);
   return {
-    width, height, outer: [...outer], hints, random, phase: "draw", round: 1,
-    order: [], dueAt: now + 15 * 60 * 1000, botDifficulty,
+    width, height, outer: [...outer], hints, random, phase: "draw", round: 1, seats: players.length,
+    order: [], gone: [], dueAt: now + 15 * 60 * 1000, botDifficulty,
     players: players.map(({ id, name, bot, botDifficulty: level }, index) => ({
       id, name, bot, edges: new Set(), marks: new Set(), tool: "fence", botStep: 0, botDifficulty: level,
       next: now + levels[botLevel({ botDifficulty: level }, botDifficulty)].botDelay + 8500 + 600 * index,
@@ -84,35 +86,20 @@ function create(options) {
   };
 }
 
-function finalize(game) {
-  game.phase = "finished";
-  game.result = {
-    scores: Object.fromEntries(game.players.map(({ id }) => {
-      const rank = game.order.indexOf(id);
-      return [id, rank < 0 ? 0 : Math.max(.5, 1 - .1 * rank)];
-    })),
-    messages: Object.fromEntries(game.players.map(({ id }) => {
-      const rank = game.order.indexOf(id);
-      return [id, rank < 0 ? "울타리가 완성되지 않았습니다." : `${rank + 1}번째 완성`];
-    })),
-  };
-}
-
-function checkThreshold(game) {
-  if (game.order.length >= Math.max(1, game.players.length - 1)) finalize(game);
-}
+const sidesDrawn = (player, sides) => sides.filter(edge => player.edges.has(edge)).length;
+const solved = (game, player) => closedLoop(player.edges) &&
+  [...game.hints.values()].every(({ sides, hint }) => sidesDrawn(player, sides) === hint);
+// Used only to order unfinished seats if the site's safety clock runs out.
+const progress = game => player => [...game.hints.values()]
+  .filter(({ sides, hint }) => hint && sidesDrawn(player, sides) === hint).length;
 
 function act(game, id, move) {
-  const player = game.players.find(entry => entry.id === id);
+  const player = seatOf(game, id);
   if (!player || !move || game.phase !== "draw" || game.order.includes(id)) return false;
   if (move.type === "tool" && ["fence", "cross"].includes(move.tool)) player.tool = move.tool;
   else if (move.type === "buzz") {
-    const match = [...game.hints.values()].every(({ sides, hint }) => sides.filter(edge => player.edges.has(edge)).length === hint);
-    if (match && closedLoop(player.edges)) {
-      game.order.push(id);
-      player.message = `${game.order.length}번째 울타리를 인정받았습니다.`;
-      checkThreshold(game);
-    } else player.message = "숫자 조건과 하나의 닫힌 울타리인지 다시 확인하세요.";
+    if (solved(game, player)) finishSeat(game, player, progress(game));
+    else player.message = "아직 정답이 아니에요. 숫자마다 둘러싼 선의 수가 맞는지, 끊기거나 갈라지지 않은 고리 하나인지 확인해요.";
   } else if (move.type === "edge") {
     const { width, height } = game;
     const { from, to } = move;
@@ -133,8 +120,8 @@ function act(game, id, move) {
 }
 
 function view(game, id) {
-  const player = game.players.find(entry => entry.id === id);
-  const active = game.phase === "draw" && !game.order.includes(id);
+  const player = seatOf(game, id) ?? { edges: new Set(), marks: new Set() };
+  const active = game.phase === "draw" && Boolean(player.id) && !game.order.includes(id);
   const columns = game.width * 2 + 1;
   const cells = range(columns * (game.height * 2 + 1)).map(index => {
     const row = Math.floor(index / columns);
@@ -145,7 +132,7 @@ function view(game, id) {
     if (row % 2 && col % 2) {
       const clue = game.hints.get(y * game.width + x);
       if (!clue) return { tone: "fence-clue" };
-      const used = clue.sides.filter(edge => player.edges.has(edge)).length;
+      const used = sidesDrawn(player, clue.sides);
       return { text: clue.hint, tone: used > clue.hint ? "red" : used === clue.hint ? "mint" : "fence-clue" };
     }
     if (row % 2 === 0 && col % 2 === 0) return {
@@ -165,20 +152,14 @@ function view(game, id) {
   });
   return {
     phase: game.phase, round: 1, title: "울타리 치기", ...(active ? { dueAt: game.dueAt } : {}),
-    help: player.message ?? "점을 이웃 점으로 끌거나 두 점 사이를 누르세요. 숫자가 있는 칸의 선 개수를 맞춰 닫힌 울타리 하나를 그립니다.",
-    boards: [
-      { label: "내 울타리 판", columns, style: "fence", cells },
-      { label: "공개 완성 순서", columns: game.players.length, style: "score-board", cells: game.players.map(entry => ({
-        text: entry.name, detail: game.order.includes(entry.id) ? `${game.order.indexOf(entry.id) + 1}번째 완성` : "작업 중",
-        tone: game.order.includes(entry.id) ? "mint" : "muted",
-      })) },
-    ],
+    help: player.message ?? "점을 이웃 점으로 끌거나 두 점 사이를 눌러 가로세로 선을 그어요. 선이 엇갈리거나 갈라지지 않는 고리 하나를 만들고, 숫자 칸은 그 숫자만큼의 선으로 둘러싸야 해요. 마지막까지 답을 못 맞힌 한 명이 떨어져요.",
+    boards: [{ label: player.id ? "내 울타리 판" : "문제판", columns, style: "fence", cells }, raceBoard(game, "푸는 중")],
     groups: active ? [{
       label: "울타리 도구",
       controls: [
         { label: "선 긋기", tone: player.tool === "fence" ? "mint" : "muted", action: { type: "tool", tool: "fence" } },
         { label: "빈 변 표시", tone: player.tool === "cross" ? "amber" : "muted", action: { type: "tool", tool: "cross" } },
-        { label: "완성 버저", action: { type: "buzz" } },
+        { label: "답안 제출", action: { type: "buzz" } },
       ],
     }] : [],
   };
@@ -186,7 +167,7 @@ function view(game, id) {
 
 function advance(game, now) {
   while (game.phase === "draw") {
-    const player = game.players.filter(entry => entry.bot && !game.order.includes(entry.id))
+    const player = game.players.filter(entry => entry.bot && !entry.left && !game.order.includes(entry.id))
       .sort((a, b) => a.next - b.next)[0];
     if (!player || player.next > Math.min(now, game.dueAt)) break;
     const edge = game.outer[player.botStep++];
@@ -197,13 +178,9 @@ function advance(game, now) {
     }
     player.next += levels[botLevel(player, game.botDifficulty)].botDelay + game.random.int(0, 950);
   }
-  if (game.phase === "draw" && now >= game.dueAt) finalize(game);
+  if (game.phase === "draw" && now >= game.dueAt) closeRace(game, progress(game), true);
 }
 
-function leave(game, id) {
-  game.players = game.players.filter(player => player.id !== id);
-  game.order = game.order.filter(entry => entry !== id);
-  checkThreshold(game);
-}
+const leave = (game, id) => leaveRace(game, id, progress(game));
 
 export const fenceMatch = { create, view, act, advance, leave };

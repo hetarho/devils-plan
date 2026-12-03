@@ -22,9 +22,17 @@ export function createHeavyView(target, onPlay) {
   const seats = element("ol", "heavy-seats");
   seats.setAttribute("aria-label", "참가자와 배치 순서");
   const tray = element("div", "heavy-tray");
-  const last = element("p", "heavy-last");
-  last.setAttribute("aria-live", "polite");
-  table.append(turnLabel, racks, seats, tray, last);
+  const log = element("ol", "heavy-log");
+  log.setAttribute("aria-label", "이번 라운드 배치 기록");
+  log.setAttribute("aria-live", "polite");
+  const rules = element("details", "heavy-rules");
+  rules.append(element("summary", "", "진행 규칙"),
+    element("p", "", "모두 3분 안에 바위 카드 한 장과 색 칩 하나를 몰래 내요. 색 칩을 먼저 공개하고 이어서 바위 카드를 공개해요."),
+    element("p", "", "무지개 칩을 낸 사람이 가장 먼저, 그다음은 무거운 바위부터 놓아요. 같은 조건이면 선 표식을 가진 자리부터 시계 방향이에요. 무지개 칩은 놓을 차례에 받침대를 골라요."),
+    element("p", "", "라운드마다 내 바위가 놓일 차례에 한 번 패스할 수 있어요. 패스한 바위는 나머지가 모두 놓인 뒤에, 먼저 패스한 사람이 가장 나중에 놓여요."),
+    element("p", "", "바위를 올려 합이 13 이상이 되면 그 전에 쌓여 있던 바위를 모두 거두고 그 개수만큼 벌점을 받아요. 방금 올린 바위는 남아요. 마지막으로 벌점을 받은 사람이 다음 라운드의 선이에요."),
+    element("p", "", "7라운드가 끝나면 카드와 칩을 한 벌 새로 받고, 받침대는 그대로 둔 채 14라운드까지 해요. 벌점이 적을수록 순위가 높고, 벌점이 같으면 더 최근에 벌점을 받은 사람이 아래예요."));
+  table.append(turnLabel, racks, seats, tray, log, rules);
   target.replaceChildren(table);
   let view, self, weight, tint, lock, dragging, sending = false;
 
@@ -63,26 +71,44 @@ export function createHeavyView(target, onPlay) {
       const top = stack.slice(-8);
       if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
       blocks.append(...top.map(rock => element("span", "heavy-rock", String(rock))));
-      plate.append(blocks, element("span", "heavy-plinth", shades[index]), element("span", "heavy-weight", `합 ${stack.reduce((total, stone) => total + stone, 0)}`));
+      plate.append(blocks, element("span", "heavy-plinth", shades[index]),
+        element("span", "heavy-weight", `합 ${stack.reduce((total, stone) => total + stone, 0)} · ${stack.length}개`));
       return plate;
     }));
   }
 
   function showSeats() {
-    const ordered = view.phase === "place" ? [...view.order, ...view.seats.filter(seat => !view.order.includes(seat.id)).map(seat => seat.id)] :
-      view.seats.map(seat => seat.id);
-    seats.replaceChildren(...ordered.map(id => {
+    const placing = view.phase === "place";
+    const ranked = view.phase === "finished" ? view.result.ranking : undefined;
+    const ordered = ranked ?? (placing ? [...view.order, ...view.seats.filter(seat => !view.order.includes(seat.id)).map(seat => seat.id)] :
+      view.seats.map(seat => seat.id));
+    seats.replaceChildren(...ordered.map((id, index) => {
       const seat = view.seats.find(member => member.id === id);
       const row = element("li", "");
       if (id === view.activeId) row.setAttribute("aria-current", "step");
-      row.append(element("strong", "", seat.name + (id === self ? " (나)" : seat.bot ? " (봇)" : "")),
+      if (ranked) row.append(element("span", "heavy-mark", view.result.winners.includes(id) ? "1위" : `${index + 1}위`));
+      else if (id === view.firstId) row.append(element("span", "heavy-mark", "선"));
+      row.append(element("strong", "", `${view.seats.indexOf(seat) + 1}번 ${seat.name}` + (id === self ? " (나)" : seat.bot ? " (봇)" : "")),
         element("span", "", `벌점 ${seat.penalty}`));
+      if (ranked && view.result.pieces[id]) row.append(element("span", "", `피스 +${view.result.pieces[id]}`));
       if (seat.departed) row.append(element("span", "", "나감"));
-      else if (view.phase === "select" && seat.locked) row.append(element("span", "", "선택 완료"));
-      else if (view.phase === "place" && view.order.includes(seat.id)) {
+      else if (view.phase === "select") row.append(element("span", "", seat.locked ? "제출 완료" : "고르는 중"));
+      else if (view.phase === "reveal") row.append(element("span", `heavy-chip heavy-tint-${seat.chip}`, shades[seat.chip]));
+      else if (placing && view.order.includes(seat.id)) {
         row.append(element("span", `heavy-chip heavy-tint-${seat.choice.tint}`, `${seat.choice.weight}`));
-      }
+        if (seat.passed) row.append(element("span", "", "패스"));
+      } else if (placing) row.append(element("span", "", "배치 완료"));
       return row;
+    }));
+  }
+
+  function showLog() {
+    const latest = view.placed.at(-1)?.round;
+    const round = view.placed.filter(event => event.round === latest);
+    log.replaceChildren(...(round.length ? [element("li", "", `${latest}라운드 배치 기록`)] : []), ...round.map((event, index) => {
+      const player = view.seats.find(seat => seat.id === event.id);
+      return element("li", "", `${index + 1}. ${player.name} · ${event.tint === 3 ? "무지개 칩으로 " : ""}${shades[event.stack]}에 무게 ${event.weight}` +
+        (event.penalty ? ` · 바위 ${event.penalty}개 수거, 벌점 +${event.penalty}` : ""));
     }));
   }
 
@@ -91,7 +117,11 @@ export function createHeavyView(target, onPlay) {
     lock = undefined;
     const mine = current();
     if (view.phase === "finished") {
-      tray.append(element("h3", "", "경기 종료"));
+      tray.append(element("h3", "", "경기 종료"), element("p", "", "벌점이 적은 순서예요. 1위는 피스 4개를 받고, 공동 1위면 똑같이 나눠요."));
+      return;
+    }
+    if (!mine || mine.departed) {
+      tray.append(element("p", "", "관전 중이에요."));
       return;
     }
     if (view.phase === "select") {
@@ -117,6 +147,10 @@ export function createHeavyView(target, onPlay) {
       lock = button("frame primary", "칩과 바위 뒤집어 놓기", () => send(lock, { action: "select", weight, tint }));
       tray.append(cards, chips, lock);
       syncChoice();
+    } else if (view.phase === "reveal") {
+      tray.append(element("h3", "", "색 칩 공개"), element("p", "", "모두가 낸 색 칩을 먼저 보여 드려요. 곧 바위 카드를 뒤집고 놓는 순서를 정해요."));
+    } else if (view.activeId === self && view.forced) {
+      tray.append(element("p", "", "더 고를 것이 없어서 내 바위를 바로 받침대에 올려요."));
     } else if (view.activeId === self) {
       tray.append(element("h3", "", "받침대에 바위 올리기"),
         element("p", "", "바위를 판으로 끌거나 표시된 받침대를 누르세요. 합이 13 이상이면 앞서 쌓인 바위 수만큼 벌점이 붙어요."));
@@ -149,17 +183,13 @@ export function createHeavyView(target, onPlay) {
       if (changed) {
         weight = tint = dragging = undefined;
         showRacks();
+        showLog();
       }
       if (changed || mineChanged) showTray();
       showSeats();
       const active = view.seats.find(seat => seat.id === view.activeId);
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
-        active.id === self ? "내 차례" : active.name + " 차례" : "비공개 선택"}`;
-      const event = view.placed.at(-1);
-      if (event) {
-        const player = view.seats.find(seat => seat.id === event.id);
-        last.textContent = `${player.name} · ${shades[event.stack]}에 무게 ${event.weight}${event.penalty ? " · 벌점 +" + event.penalty : ""}`;
-      }
+        active.id === self ? "내 차례" : active.name + " 차례" : view.phase === "reveal" ? "색 칩 공개" : "비공개 선택"}`;
     },
     destroy() { target.replaceChildren(); },
   };

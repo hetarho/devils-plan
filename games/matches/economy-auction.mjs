@@ -1,91 +1,130 @@
 import { botLevel } from "../bot-level.mjs";
 import { sum } from "../toolkit.mjs";
-import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
+import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
 const shapes = ["원", "삼각", "별"];
 const glyphs = ["●", "▲", "✦"];
 const tones = ["mint", "blue", "gold"];
 const bank = [1, 1, 1, 2, 2, 2, 3, 3, 5, 10];
+const layout = [0, 0, 0, 0, 1, 1, 1, 2, 2];
 const bingoLines = [7, 56, 448, 73, 146, 292, 273, 84];
+const tagTime = 15 * 60000;
+const bidTime = 20 * 60000;
+const fullBoardPieces = 4;
+const money = player => sum(player.coins.map(coin => coin.value));
+const active = game => game.players.filter(row => !row.dropped);
+const spare = (game, player) => Math.max(0, Math.floor(Number(game.pieces?.available(player.id)) || 0));
 
 function create(options) {
   const game = makeGame(options);
   game.limit = 7;
   game.record = [];
+  game.card = game.random.shuffle(layout);
+  game.pieces = options.pieces;
+  game.departures = 0;
   for (const player of game.players) Object.assign(player, {
-    card: game.random.shuffle([0, 0, 0, 0, 1, 1, 1, 2, 2]),
-    coins: bank.map((value, index) => ({ value, id: index })), reserve: 1, stock: [0, 0, 0], shape: null,
-    bid: null, tray: new Set(), dropped: false,
+    coins: bank.map((value, index) => ({ value, id: index })), minted: 0, stock: [0, 0, 0], guess: [0, 0, 0],
+    shape: null, bid: null, tray: new Set(), dropped: 0, left: 0, bids: [],
   });
-  stage(game, "tag", options.now, 40000);
+  stage(game, "tag", options.now, tagTime);
   return game;
 }
 
-function evaluate(player) {
+function evaluate(card, stock) {
   let best = { mask: 0, lines: 0, cells: 0 };
   for (let mask = 1; mask < 512; mask += 1) {
     const used = [0, 0, 0];
     let cells = 0;
-    for (const [index, shape] of player.card.entries()) {
+    for (const [index, shape] of card.entries()) {
       if (mask & (1 << index)) {
         used[shape] += 1;
         cells += 1;
       }
     }
-    if (used.some((count, shape) => count > player.stock[shape])) continue;
+    if (used.some((count, shape) => count > stock[shape])) continue;
     const lines = bingoLines.filter(line => (mask & line) === line).length;
     if (lines > best.lines || (lines === best.lines && cells > best.cells)) best = { mask, lines, cells };
   }
   return best;
 }
 
+function conclude(game, now) {
+  const tier = row => row.left ? 2 : row.dropped ? 1 : 0;
+  const order = (a, b) => tier(a) - tier(b) || (tier(a) === 2 ? b.left - a.left :
+    tier(a) ? 0 : b.lines - a.lines || b.cells - a.cells || b.coins - a.coins);
+  const rows = game.players.map((player, seat) => {
+    player.final = evaluate(game.card, player.stock);
+    return { id: player.id, seat, ...player.final, coins: money(player), dropped: player.dropped, left: player.left };
+  }).sort((a, b) => order(a, b) || a.seat - b.seat);
+  const last = Math.max(1, rows.length - 1);
+  const scores = {};
+  const messages = {};
+  const pieces = {};
+  for (const [index, row] of rows.entries()) {
+    row.place = index && !order(rows[index - 1], row) ? rows[index - 1].place : index;
+    scores[row.id] = tier(row) ? 0 : (last - row.place) / last;
+    messages[row.id] = row.left ? "중간에 나가 최하위가 됐어요." : row.dropped ? row.dropped + "라운드에 1원도 내지 못해 최하위가 됐어요." :
+      (row.place + 1) + "위 · " + row.lines + "줄 빙고 · " + row.cells + "칸 채움 · 동전 " + row.coins + "원";
+    if (!row.left && row.cells === game.card.length) pieces[row.id] = fullBoardPieces;
+    Object.assign(game.players[row.seat].final, { place: row.place + 1 });
+  }
+  stage(game, "finished", now, 0);
+  game.result = { scores, messages, ranking: rows.map(row => row.id), pieces };
+}
+
 function settleRound(game, now) {
   const report = shapes.map((shape, index) => {
-    const bidders = game.players.filter(row => row.shape === index && !row.dropped);
-    if (!bidders.length) return { shape, cost: null, count: 0 };
-    const best = Math.max(...bidders.map(row => row.bid));
-    const winners = bidders.filter(row => row.bid === best);
-    const award = Math.floor(bidders.length / winners.length);
-    for (const row of winners) row.stock[index] += award;
-    return { shape, cost: best, count: bidders.length };
+    const pickers = game.players.filter(row => row.shape === index);
+    const bidders = pickers.filter(row => row.bid > 0);
+    const cost = bidders.length ? Math.max(...bidders.map(row => row.bid)) : null;
+    const winners = bidders.filter(row => row.bid === cost);
+    for (const row of winners) row.stock[index] += Math.floor(pickers.length / winners.length);
+    return { shape, cost, count: pickers.length, names: pickers.map(row => row.name) };
   });
   const maximum = Math.max(...report.map(row => row.cost ?? 0));
-  game.record.push(report.map(row => ({ ...row, private: row.cost === maximum })));
-  if (game.round >= game.limit || game.players.every(row => row.dropped)) {
-    const ranked = game.players.map(player => {
-      player.final = evaluate(player);
-      const coins = sum(player.coins.map(coin => coin.value));
-      const { lines, cells } = player.final;
-      const value = player.dropped ? -1 : lines * 1000 + cells * 40 + coins;
-      return { id: player.id, value, lines, cells, coins };
-    }).sort((a, b) => b.value - a.value);
-    finish(game, ranked, row => row.value < 0 ? "입찰 동전을 소진했습니다." :
-      row.lines + "줄 빙고 · " + row.cells + "칸 채움 · 동전 " + row.coins + "원", now);
-  } else {
-    stage(game, "announce", now, 6500);
+  for (const row of report) row.private = row.cost !== null && row.cost === maximum;
+  const shown = Math.max(0, ...report.filter(row => !row.private).map(row => row.cost ?? 0));
+  for (const player of game.players) {
+    if (player.shape === null) continue;
+    const lot = report[player.shape];
+    player.bids[game.round - 1] = { shape: player.shape, bid: player.bid ?? 0 };
+    // Nobody is told who won, so a bot only keeps the estimate a player could make from the posted prices.
+    const chance = !player.bid ? 0 : !lot.private ? Number(player.bid === lot.cost) : lot.count === 1 ? 1 : player.bid > shown ? .5 : 0;
+    player.guess[player.shape] += chance * lot.count;
   }
+  game.record.push(report);
+  if (game.round >= game.limit || !active(game).length) conclude(game, now);
+  else stage(game, "announce", now, 8000);
 }
 
 function startAuction(game, now) {
-  for (const player of game.players) player.tray.clear();
-  stage(game, "auction", now, 45000);
+  for (const player of active(game)) {
+    player.tray.clear();
+    if (!player.coins.length && !spare(game, player)) player.dropped = game.round;
+  }
+  stage(game, "auction", now, bidTime);
+  if (active(game).every(row => row.bid !== null)) settleRound(game, now);
 }
 
 function act(game, id, move, now) {
   const player = game.players.find(row => row.id === id);
-  if (!move || !player || player.dropped) return false;
-  if (game.phase === "tag" && player.shape === null && move.type === "tag" && int(move.shape, 0, 2)) {
+  if (!move || !player || player.dropped || game.phase === "finished") return false;
+  if (game.phase === "tag") {
+    if (move.type !== "tag" || player.shape !== null || !int(move.shape, 0, 2)) return false;
     player.shape = move.shape;
-    if (game.players.every(row => row.dropped || row.shape !== null)) startAuction(game, now);
+    if (active(game).every(row => row.shape !== null)) startAuction(game, now);
     return true;
   }
   if (game.phase !== "auction" || player.bid !== null) return false;
-  if (move.type === "redeem" && player.reserve > 0) {
-    player.reserve -= 1;
-    player.coins.push({ value: 1, id: bank.length });
+  if (move.type === "redeem") {
+    if (!spare(game, player)) return false;
+    game.pieces.spend(id);
+    player.coins.push({ value: 1, id: bank.length + player.minted });
+    player.minted += 1;
     return true;
   }
-  if ((move.type === "coin" || move.type === "load") && player.coins.some(coin => coin.id === move.coin)) {
+  if (move.type === "coin" || move.type === "load") {
+    if (!player.coins.some(coin => coin.id === move.coin)) return false;
     if (move.type === "coin" && player.tray.has(move.coin)) player.tray.delete(move.coin);
     else player.tray.add(move.coin);
     return true;
@@ -94,38 +133,62 @@ function act(game, id, move, now) {
     player.bid = sum(player.coins.filter(coin => player.tray.has(coin.id)).map(coin => coin.value));
     player.coins = player.coins.filter(coin => !player.tray.has(coin.id));
     player.tray.clear();
-  } else if (move.type === "pass" && !player.coins.length && !player.reserve) {
-    player.dropped = true;
+  } else if (move.type === "pass" && !player.coins.length) {
+    player.dropped = game.round;
   } else return false;
-  if (game.players.every(row => row.dropped || row.bid !== null)) settleRound(game, now);
+  if (active(game).every(row => row.bid !== null)) settleRound(game, now);
   return true;
 }
 
-function auctionBot(game, player, at, bot) {
-  if (game.phase === "tag") {
-    const remaining = shapes.map((_, shape) => player.card.filter(target => target === shape).length - player.stock[shape]);
-    const choice = bot && botLevel(player, game.botDifficulty) !== "easy"
-      ? remaining.indexOf(Math.max(...remaining))
-      : game.random.int(0, 2);
-    act(game, player.id, { type: "tag", shape: choice }, at);
-  } else {
-    if (!player.coins.length && player.reserve) act(game, player.id, { type: "redeem" }, at);
-    if (!player.coins.length) return act(game, player.id, { type: "pass" }, at);
-    if (!player.tray.size) {
-      const count = game.players.filter(other => !other.dropped && other.shape === player.shape).length;
-      const money = sum(player.coins.map(coin => coin.value));
-      const floor = Math.min(money, game.limit - game.round);
-      const target = Math.min(Math.max(1, money - floor), bot && count > 1 ? count + (botLevel(player, game.botDifficulty) === "hard" ? 2 : 0) : 1);
-      const choices = [...player.coins].sort((a, b) => a.value - b.value);
-      for (const coin of choices) {
-        const used = sum(choices.filter(row => player.tray.has(row.id)).map(row => row.value));
-        if (used >= target || (used && used + coin.value > money - floor)) break;
-        act(game, player.id, { type: "coin", coin: coin.id }, at);
-      }
-      if (!player.tray.size) act(game, player.id, { type: "coin", coin: choices[0].id }, at);
-    }
-    act(game, player.id, { type: "bid" }, at);
+function leave(game, id, now) {
+  const player = game.players.find(row => row.id === id);
+  if (!player || player.left || game.phase === "finished") return;
+  game.departures += 1;
+  Object.assign(player, { left: game.departures, dropped: player.dropped || game.round });
+  if (game.players.filter(row => !row.left).length < 2) conclude(game, now);
+  else if (game.phase === "tag" && active(game).every(row => row.shape !== null)) startAuction(game, now);
+  else if (game.phase === "auction" && active(game).every(row => row.bid !== null)) settleRound(game, now);
+}
+
+function wanted(game, player) {
+  return shapes.map((_, shape) => Math.max(0, game.card.filter(target => target === shape).length - Math.round(player.guess[shape])));
+}
+
+function chooseShape(game, player, bot) {
+  const needs = wanted(game, player);
+  if (!bot || botLevel(player, game.botDifficulty) === "easy" || !sum(needs)) return game.random.int(0, 2);
+  let roll = game.random.int(1, sum(needs));
+  return needs.findIndex(need => (roll -= need) <= 0);
+}
+
+function chooseCoins(game, player, bot) {
+  const coins = [...player.coins].sort((a, b) => a.value - b.value);
+  const later = game.limit - game.round;
+  const rivals = game.players.filter(row => row.shape === player.shape && !row.dropped).length;
+  const need = wanted(game, player)[player.shape];
+  if (!bot || rivals < 2 || !need) return [coins[0]];
+  // Every later round still needs one coin, and a coin cannot be broken into change. Bots keep their pieces for emergencies.
+  const usable = Math.max(1, coins.length - later);
+  const push = { easy: .6, normal: 1, hard: 1.3 }[botLevel(player, game.botDifficulty)];
+  const target = later ? Math.max(1, Math.round(money(player) / (later + 1) * push * (Math.min(rivals, need) + game.random.int(0, 2)) / 2)) :
+    money(player);
+  let best;
+  for (let mask = 1; mask < 1 << coins.length; mask += 1) {
+    const picked = coins.filter((_, index) => mask & (1 << index));
+    if (picked.length > usable) continue;
+    const total = sum(picked.map(coin => coin.value));
+    const score = Number(total < target) * 10000 + Math.abs(total - target) * 100 + picked.length;
+    if (!best || score < best.score) best = { picked, score };
   }
+  return best.picked;
+}
+
+function autoPlay(game, player, at, bot) {
+  if (game.phase === "tag") return act(game, player.id, { type: "tag", shape: chooseShape(game, player, bot) }, at);
+  if (!player.coins.length && spare(game, player)) act(game, player.id, { type: "redeem" }, at);
+  if (!player.coins.length) return act(game, player.id, { type: "pass" }, at);
+  if (!player.tray.size) for (const coin of chooseCoins(game, player, bot)) act(game, player.id, { type: "load", coin: coin.id }, at);
+  return act(game, player.id, { type: "bid" }, at);
 }
 
 function advance(game, now) {
@@ -134,61 +197,99 @@ function advance(game, now) {
     if (game.phase === "announce" && now >= game.dueAt) {
       game.round += 1;
       for (const player of game.players) Object.assign(player, { shape: null, bid: null });
-      stage(game, "tag", game.dueAt, 40000);
+      stage(game, "tag", game.dueAt, tagTime);
     } else if (game.phase === "tag" || game.phase === "auction") {
       const key = game.phase === "tag" ? "shape" : "bid";
-      advanceGroup(game, now, player => !player.dropped && player[key] === null, auctionBot);
+      advanceGroup(game, now, player => !player.dropped && player[key] === null, autoPlay);
     }
     if (turn === game.turn) break;
   }
+}
+
+function seatNote(game, other, own) {
+  if (other.left) return "퇴장 · 최하위";
+  if (game.phase === "finished") {
+    const { lines, cells, place } = other.final;
+    const haul = glyphs.map((glyph, shape) => glyph + other.stock[shape]).join(" ");
+    return (other.dropped ? "입찰 실패 · 최하위" : place + "위") + " · " + haul + " · " + lines + "줄 · " + cells + "칸 · 동전 " + money(other) + "원";
+  }
+  if (other.dropped) return "입찰 실패 · 최하위";
+  if (game.phase === "tag") return other.shape === null ? "이름표 대기" : "이름표 봉인" + (own ? " · " + shapes[other.shape] : "");
+  return shapes[other.shape] + (game.phase === "auction" ? other.bid === null ? " · 입찰 대기" : " · 입찰 봉인" : "");
 }
 
 function view(game, id) {
   const player = game.players.find(row => row.id === id);
   const finished = game.phase === "finished";
   const hidden = game.phase === "tag";
+  const live = Boolean(player) && !player.dropped && !finished;
+  const bidding = live && game.phase === "auction" && player.bid === null;
   const groups = [];
   const desk = [];
-  if (!player.dropped && hidden && player.shape === null) {
+  if (live && hidden && player.shape === null) {
     groups.push({ label: "이름표를 넣을 상자", controls: shapes.map((shape, index) => control(glyphs[index] + " " + shape, { type: "tag", shape: index }, null, tones[index])) });
   }
-  if (!player.dropped && game.phase === "auction" && player.bid === null) {
+  if (live) {
     const amount = sum(player.coins.filter(coin => player.tray.has(coin.id)).map(coin => coin.value));
     const available = player.coins.filter(coin => !player.tray.has(coin.id)).map(coin => ({
-      ...cell(coin.value + "원", "입찰함에 옮기기", "gold"), drag: { type: "coin", coin: coin.id },
+      ...cell(coin.value + "원", bidding ? "입찰함에 옮기기" : null, "gold"), ...(bidding && { drag: { type: "coin", coin: coin.id } }),
     }));
-    const placed = player.coins.filter(coin => player.tray.has(coin.id)).map(coin =>
-      cell(coin.value + "원", "눌러서 주머니로", "selected", { type: "coin", coin: coin.id }));
-    desk.push(board("내 동전 주머니", 5, available),
-      board("잠그기 전 · 입찰함 " + amount + "원", 5, [
+    desk.push(board("내 동전 주머니 · " + (money(player) - amount) + "원", 5, available));
+    if (bidding) {
+      const placed = player.coins.filter(coin => player.tray.has(coin.id)).map(coin =>
+        cell(coin.value + "원", "눌러서 주머니로", "selected", { type: "coin", coin: coin.id }));
+      desk.push(board("잠그기 전 · 입찰함 " + amount + "원", 5, [
         { ...cell("빈 자리", "동전을 이곳으로", "target"), drop: { type: "load" } }, ...placed,
       ]));
-    const locks = [{ ...control("입찰함 봉인", { type: "bid" }), disabled: !amount }];
-    if (player.reserve) locks.push(control("피스 1개를 1원 동전으로", { type: "redeem" }));
-    if (!player.reserve && !player.coins.length) locks.push(control("입찰 종료", { type: "pass" }));
-    groups.push({ label: "비공개 입찰", controls: locks });
+      const locks = [{ ...control("입찰함 봉인", { type: "bid" }), disabled: !amount }];
+      const reserve = spare(game, player);
+      if (reserve) locks.push(control("피스 1개를 1원 동전으로", { type: "redeem" }, "남은 피스 " + reserve + "개"));
+      if (!player.coins.length) locks.push(control("입찰 포기", { type: "pass" }, "바로 최하위가 돼요", "red"));
+      groups.push({ label: "비공개 입찰", controls: locks });
+    }
   }
-  const mask = finished ? player.final.mask : 0;
+  const mask = finished && player ? player.final.mask : 0;
   const boards = [
-    { ...board("내 빙고판", 3, player.card.map((shape, index) => cell(glyphs[shape], shapes[shape] +
+    { ...board(player ? "내 빙고판" : "빙고판", 3, game.card.map((shape, index) => cell(glyphs[shape], shapes[shape] +
       (mask & (1 << index) ? " 채움" : ""), mask & (1 << index) ? tones[shape] : "paper"))), style: "mosaic" },
     ...desk,
-    board("참가석", 4, game.players.map(other => cell(other.name, other.dropped ? "동전 소진" :
-      hidden ? (other.shape === null ? "이름표 대기" : "이름표 봉인") :
-      finished ? other.final.lines + "줄 · " + other.final.cells + "칸" :
-      shapes[other.shape] + (game.phase === "auction" ? other.bid === null ? " · 입찰 대기" : " · 입찰 봉인" : ""), "paper"))),
+    board("참가석", 4, game.players.map(other => cell(other.name, seatNote(game, other, other.id === id), other.id === id ? "selected" : "paper"))),
   ];
-  const previous = game.record.at(-1);
-  if (previous) {
-    boards.push(board("직전 경매 공시", 3, previous.map(row => cell(row.shape, row.count ? row.count + "명 · " +
-      (row.private ? "낙찰가 비공개" : row.cost + "원") : "입찰 없음", "wood"))));
+  if (game.record.length) {
+    boards.push(board("경매 공시", 4, game.record.flatMap((report, index) => {
+      const mine = player?.bids[index];
+      return [cell((index + 1) + "라운드", mine ? "내 입찰 " + glyphs[mine.shape] + " " + mine.bid + "원" : null, "paper"),
+        ...report.map((row, shape) => cell(glyphs[shape] + " " + row.shape + " · " + row.count + "명", !row.count ? "이름표 없음" :
+          (row.cost === null ? "입찰 없음" : row.private ? "낙찰가 비공개" : "낙찰가 " + row.cost + "원") + " · " + row.names.join(", "), "wood"))];
+    })));
   }
+  // The picture table shown by the dedicated auction screen. It carries the same information as the boards above.
+  const table = {
+    round: game.round, limit: game.limit, card: game.card,
+    me: player ? {
+      shape: player.shape, bid: player.bid, dropped: Boolean(player.dropped), canTag: live && hidden && player.shape === null, bidding,
+      coins: player.coins.map(coin => ({ id: coin.id, value: coin.value, loaded: player.tray.has(coin.id) })),
+      pieces: bidding ? spare(game, player) : 0,
+    } : null,
+    seats: game.players.map(other => ({
+      id: other.id, name: other.name, shape: hidden && other.id !== id ? null : other.shape, tagged: other.shape !== null,
+      sealed: other.bid !== null, dropped: Boolean(other.dropped), left: Boolean(other.left),
+      final: finished ? { ...other.final, stock: other.stock, coins: money(other) } : null,
+    })),
+    record: game.record.map((report, index) => ({
+      mine: player?.bids[index] ?? null,
+      lots: report.map(row => ({ count: row.count, names: row.names, cost: row.private ? null : row.cost, secret: row.private })),
+    })),
+  };
   return {
-    title: "경매 빙고 · " + game.round + "/7", phase: game.phase, dueAt: game.dueAt, boards, groups,
-    help: hidden ? "이름표를 놓을 도형을 고르세요. 모든 이름표가 놓이면 함께 공개됩니다." :
-      game.phase === "auction" ? "같은 도형에 입찰한 사람끼리 경쟁합니다. 사용한 동전은 낙찰과 관계없이 소모되며 낙찰자는 마지막에 공개합니다." :
-      finished ? "획득 도형으로 가장 많은 줄을 채우도록 배치했습니다." : "낙찰가 공시가 끝나면 다음 이름표를 놓습니다.",
+    title: "경매 빙고 · " + game.round + "/" + game.limit, phase: game.phase, dueAt: game.dueAt, boards, groups, table,
+    help: finished ? "모은 도형을 공개하고 빙고 줄이 가장 많아지도록 놓았어요. 빙고 줄, 채운 칸, 남은 동전 순서로 순위를 정해요." :
+      player?.dropped ? "1원도 내지 못해 최하위가 됐어요. 남은 경매는 지켜보기만 해요." :
+      hidden ? "이름표를 넣을 도형을 고르세요. 모두 넣으면 누가 어느 도형을 골랐는지 함께 공개돼요." :
+      game.phase === "auction" ? "같은 도형을 고른 사람끼리 겨뤄요. 가장 많이 낸 사람이 그 도형을 고른 사람 수만큼 가져가고, 같은 금액이면 똑같이 나눠요. " +
+        "낸 동전은 돌려받지 못하고, 매 라운드 1원 이상 내지 못하면 바로 최하위예요." :
+      "도형별 낙찰가만 공개돼요. 가장 비싼 낙찰가는 비밀이고, 누가 낙찰받았는지는 끝날 때까지 본인도 몰라요.",
   };
 }
 
-export const auction = { minimumPlayers: 2, create, act, advance, view };
+export const auction = { minimumPlayers: 2, create, act, advance, leave, view };

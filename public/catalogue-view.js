@@ -60,7 +60,7 @@ export function createCatalogue(list, filters) {
     },
     setParticipants(count) {
       for (const { card, input, game } of cards.values()) {
-        input.disabled = game.seats < count || game.minSeats > count;
+        input.disabled = count !== null && (game.seats < count || game.minSeats > count);
         if (input.disabled) input.checked = false;
         card.classList.toggle("unavailable", input.disabled);
       }

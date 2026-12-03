@@ -15,17 +15,17 @@ const act = (engine, game, id, type, props = {}) => engine.act(game, id, { type,
 const expire = (engine, game) => engine.advance(game, game.dueAt + 1);
 
 test("memory poker exposes the cards only during observation, conceals rival markers and advances the ladder", () => {
-  const { engine, game } = setup("memory-hands", { initialLadder: ["a", "b"] });
+  const { engine, game } = setup("memory-hands", { initialLadder: ["a", "b"], ladderMode: "stairs" });
   assert.equal(engine.view(game, "a", 0).boards[1].cells.length, 16);
   assert.equal(game.duel[0], "b");
   expire(engine, game);
   assert.equal(game.phase, "mark");
-  assert.equal(engine.view(game, "a", 30000).boards[1].cells[0].text, 1);
+  assert.equal(engine.view(game, "a", 30000).boards[1].cells[0].text, "A");
   assert.equal(act(engine, game, "a", "mark", { index: 0 }), true);
   assert.equal(act(engine, game, "a", "mark", { index: 3 }), true);
   assert.equal(act(engine, game, "a", "lock"), true);
   assert.equal(act(engine, game, "a", "mark", { index: 4 }), false);
-  assert.equal(engine.view(game, "b", 30000).boards[1].cells[0].text, 1);
+  assert.equal(engine.view(game, "b", 30000).boards[1].cells[0].text, "A");
   for (const index of [6, 7]) assert.equal(act(engine, game, "b", "mark", { index }), true);
   assert.equal(act(engine, game, "b", "lock"), true);
   assert.equal(game.phase, "reveal");
@@ -56,13 +56,14 @@ test("piggy banks pass hidden totals and award only a successful live challenge"
   assert.equal(act(engine, game, recipient, "coin", { index: 0, delta: 1 }), false);
   assert.equal(act(engine, game, sender, "coin", { index: 0, delta: 1 }), true);
   assert.equal(act(engine, game, sender, "pass", { to: recipient }), true);
-  assert.equal(titles(engine.view(game, sender, 100), "전달된 저금통").cells[0].detail, "내용 비공개");
+  assert.equal(titles(engine.view(game, sender, 100), "방금 건넨 저금통").cells[0].detail, "검정 1개 · 흰색 0개 넣음");
+  assert.equal(JSON.stringify(engine.view(game, recipient, 100)).includes("검정 2"), false);
   assert.equal(act(engine, game, recipient, "claim", { value: 3 }), true);
   assert.equal(act(engine, game, recipient, "challenge"), false);
   assert.equal(act(engine, game, sender, "challenge"), true);
   assert.equal(game.seats.find(seat => seat.id === sender).points, 1);
   assert.equal(game.seats.find(seat => seat.id === recipient).points, -1);
-  assert.ok(titles(engine.view(game, sender, 100), "공개 전달 기록").cells.some(row => row.detail?.includes("검정 2")));
+  assert.ok(titles(engine.view(game, sender, 100), "최근 개봉").cells[0].text.includes("검정 2개"));
   for (let step = 0; step < 150; step += 1) expire(engine, game);
   assert.ok(game.round > 36);
   assert.equal(game.result, undefined);
@@ -96,8 +97,7 @@ function hiddenWordTable(options) {
 }
 
 function hintAt(secret, filter) {
-  const scores = associations.answers[secret].scores;
-  return associations.words.filter((_, index) => filter(scores.charCodeAt(index) - 32));
+  return associations.words.filter(word => word !== secret && filter(matches["word-compass"].similarity(secret, word)));
 }
 
 test("hidden word keeps envelopes private and opens guessing only when a hint reaches the threshold", () => {
@@ -105,7 +105,7 @@ test("hidden word keeps envelopes private and opens guessing only when a hint re
   const first = game.speaker;
   const guesser = duo.find(seat => seat.id !== first).id;
   const secret = game.secret;
-  const [low] = hintAt(secret, score => score === 93);
+  const [low] = hintAt(secret, score => score === 94.5);
   const [high] = hintAt(secret, score => score === 95);
   assert.equal(JSON.stringify(engine.view(game, guesser, 0)).includes(secret), false);
   assert.equal(act(engine, game, first, "hint", { value: secret }), false);
@@ -116,7 +116,7 @@ test("hidden word keeps envelopes private and opens guessing only when a hint re
   assert.equal(hintView.phase, "hints");
   assert.equal(hintView.groups, undefined);
   assert.equal(hintView.entry.action.type, "hint");
-  assert.equal(titles(engine.view(game, guesser, 100), "1차 공개 힌트").cells[0].detail, "93%");
+  assert.equal(titles(engine.view(game, guesser, 100), "1차 공개 힌트").cells[0].detail, "94.5%");
   assert.equal(act(engine, game, first, "hint", { value: high }), true);
   assert.equal(game.phase, "guesses");
   assert.equal(act(engine, game, first, "guess", { value: secret }), false);
@@ -138,7 +138,7 @@ test("hidden word scores rare common nouns and proper nouns as hints", () => {
     assert.equal(game.hints.length, 0);
     assert.equal(act(engine, game, speaker, "hint", { value: word }), true, word);
     assert.equal(game.hints[0].word, word);
-    assert.ok(Number.isInteger(game.hints[0].score));
+    assert.ok(Number.isInteger(game.hints[0].score * 2));
     assert.match(engine.hintError(game, word), /이미 공개한/);
   }
 });
@@ -154,7 +154,7 @@ test("hidden word reveals the closest noun on the hint cap or deadline and score
     assert.equal(act(engine, game, speaker, "hint", { value }), true);
     assert.equal(game.phase, index === 9 ? "guesses" : "hints");
   }
-  assert.deepEqual(game.hints.at(-1), { word: closest, score: 99, stage: 1, automatic: true });
+  assert.deepEqual(game.hints.at(-1), { word: closest, score: 99.5, stage: 1, automatic: true });
   assert.equal(act(engine, game, guesser, "guess", { value: weak[0] }), true);
   assert.equal(game.seats.find(seat => seat.id === speaker).points, 1);
   expire(engine, game);

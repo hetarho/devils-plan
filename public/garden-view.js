@@ -1,7 +1,10 @@
 import {
-  GARDEN_CHOICES, GARDEN_COLORS, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, gardenFeatureAllowed, gardenPlacement,
-  gardenTerrain, tileFootprint, validGardenTrim,
+  GARDEN_COLORS, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, gardenChoices, gardenFeatureAllowed, gardenPlacement,
+  gardenTerrain, tileContact, tileFootprint, validGardenTrim,
 } from "./garden-rules.js";
+
+// Choices 6-8 are made by everyone at once on their own screen.
+const together = new Set(["stance", "alliance", "pairing", "equipment"]);
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -69,12 +72,11 @@ export function createGardenView(target, onPlay) {
   const rules = element("details", "garden-rules");
   const brief = element("details", "garden-rules");
   brief.hidden = true;
-  brief.append(element("summary", "", "딜러룸 정보"),
-    ...Object.values(GARDEN_CHOICES).flatMap(({ options }) => options.map(({ label, detail }) => element("p", "", `${label} · ${detail}`))));
   rules.append(
     element("summary", "", "플레이 방법"),
-    element("p", "", "선택한 타일은 바꿀 수 없고 같은 타일을 여러 명이 고를 수 있어요. 배치는 낮은 번호부터 하며 번호가 같으면 우선권 순으로 놓아요."),
-    element("p", "", "다른 잔디나 가로수를 덮을 수 없어요. 구멍으로 가로수를 비켜 놓을 수 있고, 맨홀을 덮으면 표시된 만큼 점수가 바뀌어요."),
+    element("p", "", "승점이 낮은 사람부터 타일 하나를 공개로 골라요. 동점이면 우선권 순위가 높은 사람이 먼저예요. 같은 타일을 여러 명이 골라도 되고, 한 번 고르면 바꿀 수 없어요."),
+    element("p", "", "배치는 번호가 작은 타일부터, 번호가 같으면 우선권 순으로 해요. 타일은 돌릴 수 있지만 뒤집을 수 없고, 공원 밖으로 나가거나 다른 타일과 겹칠 수 없어요."),
+    element("p", "", "놓으면 타일 번호만큼 승점을 얻고, 놓지 못하면 승점이 없어요. 가로수 위에는 구멍 뚫린 칸만 올 수 있고, 잔디로 맨홀을 덮으면 표시된 만큼 승점이 바뀌어요."),
   );
   layout.append(bar, order, stage, tray, status, rules, brief);
   target.replaceChildren(layout);
@@ -83,6 +85,8 @@ export function createGardenView(target, onPlay) {
   let game;
   let me;
   let terrain;
+  let choices = gardenChoices();
+  let lastView, lastTray;
   let choice;
   let selectedCell = null;
   let hoverCell = null;
@@ -94,7 +98,8 @@ export function createGardenView(target, onPlay) {
   let working = false;
   let rotateBtn, placeBtn, lift;
 
-  const myTurn = () => game?.activeId === me?.id && Boolean(me?.id);
+  const myTurn = () => Boolean(me?.id) && game?.activeId === me.id;
+  const partnerPiece = () => me?.partner && game.placements.find(piece => piece.id === me.partner);
   const boardTurn = () => myTurn() && (game.phase === "place" || game.phase === "install");
 
   function setStatus(text, invalid = false) {
@@ -128,10 +133,11 @@ export function createGardenView(target, onPlay) {
       const y = cursor.y - grip.y;
       const placement = gardenPlacement(me.tile, rotation, x, y, terrain, trim);
       const legalTrim = validGardenTrim(me.tile, trim);
-      preview = { ...placement, valid: legalTrim && placement.valid && x >= 0 && y >= 0, x, y };
+      preview = { ...placement, valid: legalTrim && placement.valid, x, y };
       const points = me.tile * (me.stance === "attack" ? 2 : 1) + placement.bonus;
-      setStatus(preview.valid ? `${cursor.y + 1}행 ${cursor.x + 1}열 · 놓으면 ${points}점${selectionHint}` :
-        legalTrim ? "타일이 다른 조각과 겹치거나 공원을 벗어났어요." : "서로 붙은 칸을 골라 잔디가 한 덩어리로 남게 자르세요.", !preview.valid);
+      const contact = tileContact({ tile: me.tile, rotation, x, y, trim }, partnerPiece());
+      setStatus(preview.valid ? `${cursor.y + 1}행 ${cursor.x + 1}열 · 놓으면 ${points}점${contact ? ` · 상생 ${contact}변` : ""}${selectionHint}` :
+        legalTrim ? "타일이 다른 조각이나 가로수와 겹치거나 공원을 벗어났어요." : "붙어 있는 칸만 자를 수 있고, 잔디가 한 덩어리로 남으며 가운데에 빈칸이 생기면 안 돼요.", !preview.valid);
     } else if (myTurn() && game.phase === "place") setStatus("타일을 끌어 놓거나 판에서 위치를 탭하세요.");
     else if (myTurn() && game.phase === "install") setStatus("판에서 설치할 자리를 고르세요.");
     else setStatus("");
@@ -233,20 +239,26 @@ export function createGardenView(target, onPlay) {
 
   function showOrder() {
     const seats = new Map(game.seats.map(seat => [seat.id, seat]));
+    const group = together.has(game.phase);
+    const scroll = order.scrollLeft;
     order.replaceChildren(...game.order.map((id, index) => {
       const seat = seats.get(id);
-      const item = element("li", id === game.activeId ? "is-current" : "");
+      const now = group ? game.pending.includes(id) : id === game.activeId;
+      const item = element("li", now ? "is-current" : "");
       const color = element("span", "garden-seat-dot");
       color.style.backgroundColor = GARDEN_COLORS[seat.color];
-      if (id === game.activeId) item.setAttribute("aria-current", "step");
+      if (now) item.setAttribute("aria-current", "step");
       const turn = element("span", "garden-position", String(index + 1));
-      const name = element("strong", "", seat.name + (id === me.id ? " (나)" : seat.bot ? " (봇)" : ""));
-      const result = seat.left ? "나감" : seat.status === "placed" ? `${seat.points}점` : seat.status === "passed" ? "패스" : seat.tile ? `${seat.tile}번` : `우선권 ${seat.priority}`;
+      const name = element("strong", "", seat.name + (id === me?.id ? " (나)" : seat.bot ? " (봇)" : ""));
+      const result = seat.left ? "나감" : [
+        seat.status === "placed" ? `${seat.points}점` : seat.status === "passed" ? `배치 실패 ${seat.points}점` : seat.tile ? `${seat.tile}번` : `우선권 ${seat.priority}`,
+        group && (now ? "고르는 중" : "선택 완료"), seat.partner && `상생 ${seats.get(seat.partner)?.name ?? ""}`,
+      ].filter(Boolean).join(" · ");
       item.append(turn, color, name, element("span", "garden-order-result", result));
       return item;
     }));
     const current = order.querySelector(".is-current");
-    if (current) order.scrollLeft = current.offsetLeft - order.offsetLeft - 8;
+    order.scrollLeft = group || !current ? scroll : current.offsetLeft - order.offsetLeft - 8;
   }
 
   let cuts;
@@ -255,14 +267,14 @@ export function createGardenView(target, onPlay) {
     const cells = tileFootprint(me.tile, rotation);
     cuts.style.setProperty("--cols", Math.max(...cells.map(cell => cell.x)) + 1);
     const nodes = cells.map(({ x, y, mark, index }) => {
-      const square = mark === "#" ? button("", "garden-cut-cell", () => {
+      const square = mark !== "@" ? button(mark === "o" ? "○" : "", "garden-cut-cell", () => {
         if (trim.includes(index)) trim = trim.filter(selected => selected !== index);
         else if (trim.length < 2) trim = [...trim, index];
         refreshCuts();
         cuts.querySelector(`[data-cut="${index}"]`)?.focus();
         redraw();
-      }) : element("span", "garden-cut-fixed", mark === "@" ? String(me.tile) : "○");
-      if (mark === "#") {
+      }) : element("span", "garden-cut-fixed", String(me.tile));
+      if (mark !== "@") {
         square.dataset.cut = index;
         square.setAttribute("aria-label", `타일 ${y + 1}행 ${x + 1}열 자르기`);
         square.setAttribute("aria-pressed", String(trim.includes(index)));
@@ -275,28 +287,38 @@ export function createGardenView(target, onPlay) {
     cuts.replaceChildren(...nodes);
   }
 
+  function showActive() {
+    const current = game.seats.find(seat => seat.id === game.activeId);
+    active.textContent = game.phase === "finished" ? "모든 차례가 끝났어요" :
+      together.has(game.phase) ? (myTurn() ? "내 선택을 기다리고 있어요" : `선택 중 · ${game.pending.length}명 남음`) :
+        myTurn() ? "내 차례" : `${current?.name ?? ""} 차례`;
+  }
+
   function showTray() {
     const choosing = game.phase === "choose";
     const finished = game.phase === "finished";
-    const current = game.seats.find(seat => seat.id === game.activeId);
     const isMine = myTurn();
-    const decision = GARDEN_CHOICES[game.phase];
+    const decision = choices[game.phase];
+    const group = together.has(game.phase);
+    const pairing = game.phase === "pairing";
+    const mine = decision?.options.find(({ value }) => value === me?.[game.phase]);
     canvas.classList.toggle("can-place", boardTurn());
-    active.textContent = finished ? "모든 차례가 끝났어요" : isMine ? "내 차례" : `${current?.name ?? ""} 차례`;
     trayTitle.textContent = finished ? "배치 완료" : choosing ? "타일 고르기" :
-      decision ? `선택 ${decision.number} · ${decision.title}` : game.phase === "install" ? `${game.featureName} 놓기` :
-        game.phase === "share" ? "상생 점수 나누기" : "타일 놓기";
-    trayInfo.textContent = finished ? `${game.placements.length}개 타일을 놓았어요.` : choosing ?
-      "번호가 낮을수록 먼저 놓아요. 번호는 기본 점수예요." :
-      game.phase === "alliance" ? "서로 고른 두 사람이 한 팀이 됩니다. 짝이 성사되지 않으면 견제로 진행해요." :
-      decision ? "선택은 내 화면에서만 할 수 있어요." :
-      game.phase === "install" ? "맨홀을 놓은 뒤 가로수를 놓습니다. 판의 빈 칸을 직접 고르세요." :
-      game.phase === "share" ? `공유한 변으로 ${game.share.points}점을 얻었어요.` :
+      decision ? `선택 ${decision.number} · ${decision.title}` : pairing ? "선택 7 · 상생 짝 정하기" : game.phase === "install" ? `${game.featureName} 놓기` :
+        game.phase === "share" ? "상생 승점 나누기" : "타일 놓기";
+    trayInfo.textContent = finished ? `${game.placements.length}명이 배치에 성공했어요.${game.rivalBonus ? " 견제를 고르고 배치한 사람은 5점을 더 받았어요." : ""}` : choosing ?
+      "번호가 작을수록 먼저 놓아요. 번호가 곧 배치 승점이에요." :
+      pairing ? (me?.partner ? "짝이 정해졌어요. 다른 사람을 기다리고 있어요." : me?.alliance === "pair" ? "서로를 고르면 2인 팀이 돼요. 시간이 끝나면 남은 사람끼리 배치 순서대로 짝이 돼요." : "상생을 고른 사람들이 짝을 정하고 있어요.") :
+      decision ? (isMine ? "내 화면에서만 보여요. 모두 고르면 다음으로 넘어가요." : mine ? `내 선택 · ${mine.label}` : "다른 사람의 선택을 기다리고 있어요.") :
+      game.phase === "install" ? "맨홀을 모두 놓은 뒤 가로수를 놓아요. 이미 무언가 놓인 칸에는 놓을 수 없어요." :
+      game.phase === "share" ? `두 타일이 맞닿은 변으로 ${game.share.points}점을 얻었어요.` :
       isMine ? "판에서 칸을 선택한 뒤 배치 버튼을 누르거나, 타일을 판으로 끌어 놓으세요." : "놓인 타일은 다음 차례에도 판에 남아요.";
     tiles.className = choosing ? "garden-tiles" : "garden-placement-tools";
     tiles.replaceChildren();
     cuts = undefined;
-    brief.hidden = !me.informed || finished;
+    brief.hidden = !me?.informed || !(choosing || group);
+    brief.replaceChildren(element("summary", "", "미리 본 선택 6·7·8"),
+      ...Object.values(choices).flatMap(({ number, options }) => options.map(({ label, detail }) => element("p", "", `선택 ${number} · ${label} · ${detail}`))));
     if (choosing) {
       for (const { value } of GARDEN_TILES) {
         const pick = button("", "garden-tile-choice", () => {
@@ -315,12 +337,17 @@ export function createGardenView(target, onPlay) {
       lock.disabled = true;
       tiles.append(lock);
     } else if (isMine && decision) {
-      const options = game.phase === "alliance" ?
-        [...game.seats.filter(seat => seat.id !== me.id && !seat.left).map(seat => ({ value: seat.id, label: `${seat.name}와 상생` })), decision.options[1]] :
-        decision.options;
-      for (const { value, label, detail } of options) {
+      for (const { value, label, detail } of decision.options) {
         const pick = button(label, "garden-action garden-choice", () => send(pick, { action: "decide", value }));
         if (detail) pick.append(element("small", "", detail));
+        tiles.append(pick);
+      }
+    } else if (isMine && pairing) {
+      for (const seat of game.seats.filter(seat => seat.pairing && !seat.partner && !seat.left && seat.id !== me.id)) {
+        const pick = button(seat.asksMe ? `${seat.name}의 제안 받기` : `${seat.name}에게 제안`, "garden-action garden-choice",
+          () => send(pick, { action: "propose", target: seat.id }));
+        pick.setAttribute("aria-pressed", String(me.proposal === seat.id));
+        pick.append(element("small", "", `${seat.tile}번 타일${me.proposal === seat.id ? " · 내가 제안함" : seat.asksMe ? " · 나에게 제안함" : ""}`));
         tiles.append(pick);
       }
     } else if (isMine && game.phase === "share") {
@@ -357,7 +384,7 @@ export function createGardenView(target, onPlay) {
       }
       tiles.append(placeBtn);
       if (placingTile) {
-        const pass = button("패스", "garden-action", () => {
+        const pass = button("배치 포기", "garden-action", () => {
           if (pass.dataset.confirm) send(pass, { action: "pass" });
           else {
             pass.dataset.confirm = "true";
@@ -406,25 +433,33 @@ export function createGardenView(target, onPlay) {
 
   return {
     update(view, selfId) {
-      if (game?.turn === view.turn) {
-        if (game.seats.some((seat, index) => seat.left !== view.seats[index].left)) {
-          game = view;
-          showOrder();
-        }
-        return;
-      }
+      const { dueAt, events, ...shown } = view;
+      const content = JSON.stringify(shown);
+      if (content === lastView) return;
+      lastView = content;
+      const fresh = game?.turn !== view.turn;
       game = view;
       me = game.seats.find(seat => seat.id === selfId);
-      terrain = gardenTerrain(game.features, game.placements);
-      renderer?.setBoard(game.features, game.placements);
-      choice = undefined;
-      rotation = 0;
-      trim = [];
-      selectedCell = null;
-      hoverCell = null;
-      held = null;
+      choices = gardenChoices(game.rivalLimit);
+      if (fresh) {
+        terrain = gardenTerrain(game.features, game.placements);
+        renderer?.setBoard(game.features, game.placements);
+        choice = undefined;
+        rotation = 0;
+        trim = [];
+        selectedCell = null;
+        hoverCell = null;
+        held = null;
+      }
       showOrder();
-      showTray();
+      showActive();
+      // While others seal their choices only my own controls matter, so the tray is rebuilt just when they change.
+      const tray = JSON.stringify([game.turn, game.activeId, me && [me.stance, me.alliance, me.equipment, me.proposal, me.partner],
+        game.phase === "pairing" && game.seats.map(seat => [seat.partner, seat.asksMe, seat.left])]);
+      if (tray !== lastTray) {
+        lastTray = tray;
+        showTray();
+      }
       redraw();
     },
     destroy() {

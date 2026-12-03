@@ -1,154 +1,275 @@
 import { botDueAt, botLevel } from "../bot-level.mjs";
 import {
-  engineGame, step, botDelay, seatFor, seatName, control, group, board, textEntry, numberEntry, publicScores, finish, finishByPoints,
+  engineGame, step, botDelay, seatFor, seatName, control, group, board, numberEntry,
 } from "./private-common.mjs";
 
 const coin = ["검정", "흰색"];
+// Broadcast values: finish check at 5 points, 20 s answer, 10 s doubt window, first place takes 3 pieces.
+const target = 5, claimTime = 20000, doubtTime = 10000, prize = 3;
+// The rule card gives no limit for these steps; the site caps them so an idle seat cannot stall the table.
+const depositTime = 45000, dareTime = 15000, reciteTime = 90000;
+// Bot memory: odds that hearing a deposit blurs one remembered bank, that the bot notices the blur, and that it bluffs anyway.
+const slip = { easy: .22, normal: .13, hard: .06 };
+const aware = { easy: .8, normal: .92, hard: 1 };
+const gamble = { easy: .1, normal: .04, hard: 0 };
+// Deposits in play before a bot that lost count starts pressing the reset button.
+const weary = { easy: 4, normal: 6, hard: 9 };
+
+const present = game => game.seats.filter(seat => !seat.left);
 const bankFind = (game, id) => game.banks.find(bank => bank.id === id);
+const inPlay = game => [...game.banks].sort((a, b) => a.id - b.id);
+const resetNeed = game => Math.max(1, present(game).length - 1);
+const running = game => ["deposit", "claim", "challenge"].includes(game.phase);
+const chance = (game, odds) => game.random.int(1, 1000) <= odds * 1000;
+const level = (game, seat) => botLevel(seat, game.botDifficulty);
+const bots = game => present(game).filter(seat => seat.bot);
+const hazy = seat => [...seat.mind.values()].filter(memory => memory.hazy).length;
 
 function bankNew(game) {
-  const bank = { id: game.nextBank++, coins: [1, 1] };
+  const bank = { id: game.nextBank++, coins: [1, 1], load: 0 };
   game.banks.push(bank);
+  for (const seat of bots(game)) seat.mind.set(bank.id, { coins: [1, 1], hazy: false });
   return bank.id;
 }
 
-function bankReset(game, now) {
+// Rule steps 3–4: from the lead player in draw order everyone takes the next number, the lead also gets the last one on top.
+function bankDeal(game, now) {
+  const order = game.order.map(id => seatFor(game, id)).filter(Boolean);
+  const first = Math.max(0, order.findIndex(seat => seat.id === game.lead));
   game.banks = [];
-  const available = game.seats.filter(seat => !seat.left);
-  for (const player of available) {
-    player.lower = bankNew(game);
-    player.upper = null;
+  game.nextBank = 1;
+  for (const seat of bots(game)) seat.mind = new Map();
+  for (const seat of [...order.slice(first), ...order.slice(0, first)]) {
+    seat.lower = bankNew(game);
+    seat.upper = null;
   }
-  const active = seatFor(game, game.active) ?? available[0];
-  game.active = active.id;
-  active.upper = bankNew(game);
-  game.passed = null;
+  order[first].upper = bankNew(game);
+  game.lead = game.active = order[first].id;
+  game.passed = game.messenger = game.claim = game.said = game.darer = null;
   game.votes.clear();
   game.deposits = [0, 0];
-  step(game, "deposit", now, 45000, botDelay(game));
+  step(game, "deposit", now, depositTime, botDelay(game));
 }
 
-function bankDeposit(game, sender, recipient, now) {
+function bankEnd(game, scored) {
+  const seats = game.seats.filter(seat => !seat.house);
+  const stay = seats.filter(seat => !seat.left).sort((a, b) => b.points - a.points);
+  const gone = seats.filter(seat => seat.left).sort((a, b) => b.leftAt - a.leftAt);
+  const top = stay[0]?.points ?? 0;
+  const bottom = stay.at(-1)?.points ?? 0;
+  const leaders = stay.filter(seat => seat.points === top);
+  game.phase = "finished";
+  game.turn += 1;
+  game.dueAt = undefined;
+  game.result = {
+    scores: Object.fromEntries(seats.map(seat => [seat.id, seat.left ? 0 : top === bottom ? 1 : (seat.points - bottom) / (top - bottom)])),
+    messages: Object.fromEntries(seats.map(seat => [seat.id, seat.left ? "자리를 비워 최하위예요." : `최종 ${seat.points}점`])),
+    ranking: [...stay, ...gone].map(seat => seat.id),
+    ...(scored && { pieces: Object.fromEntries(leaders.map(seat => [seat.id, Math.floor(prize / leaders.length)])) }),
+  };
+}
+
+// Rule 13: once somebody holds 5 points the table ends only when exactly one player is last.
+function bankSettled(game) {
+  const points = present(game).map(seat => seat.points);
+  const low = Math.min(...points);
+  if (Math.max(...points) < target || points.filter(value => value === low).length !== 1) return false;
+  bankEnd(game, true);
+  return true;
+}
+
+function bankPass(game, sender, recipient, now) {
   const added = game.deposits;
   const quantity = added[0] + added[1];
-  if (!quantity || quantity > 5 || sender === recipient) return false;
+  if (quantity < 1 || quantity > 5 || sender === recipient) return false;
   const bank = bankFind(game, sender.lower);
   bank.coins = bank.coins.map((value, index) => value + added[index]);
-  game.passed = bank.id;
-  game.messenger = recipient.id;
-  game.log.push({ text: `${sender.name} → ${recipient.name} · ${bank.id}번`, detail: `검정 +${added[0]} · 흰색 +${added[1]}` });
+  bank.load += 1;
+  for (const seat of bots(game)) botHears(game, seat, bank, added);
   sender.lower = sender.upper;
   sender.upper = null;
+  recipient.upper = bank.id;
+  game.passed = bank.id;
+  game.messenger = recipient.id;
+  game.said = { from: sender.id, to: recipient.id, bank: bank.id, added: [...added] };
   game.deposits = [0, 0];
+  game.claim = null;
   game.round += 1;
-  step(game, "claim", now, 20000, botDelay(game));
+  step(game, "claim", now, claimTime, botDelay(game));
   return true;
 }
 
-function bankEndClaim(game, now, disputed) {
+function bankClaim(game, value, now) {
+  game.claim = value;
+  game.heard = new Set();
+  step(game, "challenge", now, doubtTime, botDelay(game));
+}
+
+function bankJudge(game, now, doubter) {
   const recipient = seatFor(game, game.messenger);
   const bank = bankFind(game, game.passed);
-  if (disputed) {
-    const correct = game.claim === bank.coins[game.color];
-    const lost = correct ? disputed : recipient;
-    lost.points -= 1;
-    if (!correct && disputed !== recipient) disputed.points += 1;
-    game.log.push({ text: `${disputed.name} · ${correct ? "의심 실패" : "의심 성공"}`,
-      detail: `${bank.id}번 개봉 · 검정 ${bank.coins[0]} · 흰색 ${bank.coins[1]}` });
-    game.banks = game.banks.filter(item => item.id !== bank.id);
-    game.active = lost.id;
-    lost.upper = bankNew(game);
-  } else {
-    game.active = recipient.id;
-    recipient.upper = bank.id;
+  let next = recipient;
+  if (doubter) {
+    const success = game.claim !== bank.coins[game.color];
+    next = success ? recipient : doubter;
+    next.points -= 1;
+    if (success) doubter.points += 1;
+    game.opened = { bank: bank.id, coins: [...bank.coins], doubter: doubter.id, target: recipient.id, color: game.color, claim: game.claim, success };
+    game.banks = game.banks.filter(item => item !== bank);
+    game.said = null;
+    for (const seat of bots(game)) seat.mind.delete(bank.id);
+    recipient.upper = null;
+    next.upper = bankNew(game);
+    game.lead = next.id;
   }
-  game.passed = null;
+  game.active = next.id;
+  game.passed = game.messenger = game.claim = null;
   game.color = 1 - game.color;
-  game.claim = null;
-  if (game.seats.some(seat => seat.points >= 5)) finishByPoints(game);
-  else step(game, "deposit", now, 45000, botDelay(game));
+  if (!bankSettled(game)) step(game, "deposit", now, depositTime, botDelay(game));
 }
 
-function bankAudit(game, id, value, now) {
-  if (!game.votes.size || game.votes.has(id) || typeof value !== "string") return false;
-  const guesses = value.trim().split(/[\s,]+/);
-  if (guesses.length !== game.banks.length || guesses.some(guess => !/^\d+:\d+\/\d+$/.test(guess))) return false;
-  const unique = new Map(guesses.map(guess => {
-    const [bank, counts] = guess.split(":");
-    return [Number(bank), counts.split("/").map(Number)];
-  }));
-  if (unique.size !== game.banks.length || game.banks.some(bank => !unique.has(bank.id))) return false;
-  const correct = game.banks.every(bank => unique.get(bank.id).every((value, index) => value === bank.coins[index]));
-  const player = seatFor(game, id);
-  player.points += correct ? 3 : -2;
-  game.log.push({ text: `${player.name} · 전체 저금통 도전 ${correct ? "성공" : "실패"}`,
-    detail: game.banks.map(bank => `${bank.id}번 ${bank.coins.join("/")}`).join(" · ") });
-  if (player.points >= 5) finishByPoints(game);
-  else bankReset(game, now);
-  return true;
+// Rule 12: the third request fixes the reset, but whoever did not press may first dare to name every coin.
+function bankHold(game, now) {
+  game.daring = present(game).filter(seat => !game.votes.has(seat.id)).map(seat => seat.id);
+  game.declined = new Set();
+  if (game.daring.length) step(game, "reset", now, dareTime, botDelay(game));
+  else bankDeal(game, now);
+}
+
+function bankDare(game, seat, now) {
+  game.darer = seat.id;
+  game.recital = [];
+  step(game, "recite", now, reciteTime, botDelay(game));
+}
+
+function bankDared(game, now) {
+  const darer = seatFor(game, game.darer);
+  const truth = inPlay(game).flatMap(bank => bank.coins);
+  const success = game.recital.length === truth.length && truth.every((value, index) => value === game.recital[index]);
+  darer.points += success ? 3 : -2;
+  game.opened = { darer: darer.id, success, banks: inPlay(game).map(({ id, coins }) => ({ id, coins: [...coins] })) };
+  if (!bankSettled(game)) bankDeal(game, now);
+}
+
+// A bot adds what it hears, but now and then one remembered count drifts by a coin; it only sometimes notices.
+function botHears(game, seat, bank, added) {
+  const heard = seat.mind.get(bank.id);
+  heard.coins = heard.coins.map((value, index) => value + added[index]);
+  if (!chance(game, slip[level(game, seat)])) return;
+  const blurred = seat.mind.get(game.random.pick(game.banks.filter(item => item.load)).id);
+  const tint = game.random.int(0, 1);
+  blurred.coins[tint] += blurred.coins[tint] > 1 && game.random.int(0, 1) ? -1 : 1;
+  if (chance(game, aware[level(game, seat)])) blurred.hazy = true;
+}
+
+// A bot that knows its memory slipped asks for a reset once enough coins are in play to have confused the others too.
+function botVotes(game, now) {
+  const burden = game.banks.reduce((total, bank) => total + bank.load, 0);
+  for (const seat of bots(game)) {
+    if (game.votes.has(seat.id) || seat.mulled === game.turn || now < botDueAt(game, seat)) continue;
+    seat.mulled = game.turn;
+    if (hazy(seat) && burden >= weary[level(game, seat)] && game.random.int(0, 1)) banks.act(game, seat.id, { type: "vote" }, now);
+    if (game.phase !== "deposit") return true;
+  }
+  return false;
 }
 
 const banks = {
   minimumPlayers: 2,
   create(options) {
     const game = engineGame(options, true);
-    game.active = game.random.pick(game.seats).id;
+    game.order = game.random.shuffle(game.seats.map(seat => seat.id));
+    game.lead = game.order[0];
     game.color = 0;
     game.votes = new Set();
-    game.log = [];
-    game.nextBank = 1;
-    bankReset(game, options.now);
+    game.departures = 0;
+    bankDeal(game, options.now);
     return game;
   },
   view(game, id) {
     const own = seatFor(game, id);
-    const receiving = game.messenger === id;
-    const acting = game.active === id && game.phase === "deposit";
+    const { phase, opened, said } = game;
+    const seats = game.order.map(seat => seatFor(game, seat)).filter(Boolean);
+    const acting = own && phase === "deposit" && game.active === id;
+    const answering = own && phase === "claim" && game.messenger === id;
+    const reciting = own && phase === "recite" && game.darer === id;
+    const quantity = game.deposits[0] + game.deposits[1];
+    const turn = phase === "deposit" ? game.active : phase === "claim" ? game.messenger : phase === "recite" ? game.darer : null;
+    const spoken = game.claim === null ? "대답 없음" : `${coin[game.color]} ${game.claim}개`;
+    const slot = (bank, place) => bank ? {
+      text: `${bank}번`, detail: place, tone: bank === game.passed ? "red" : "amber",
+    } : { detail: place, tone: "empty" };
     const groups = [];
     if (acting) {
-      groups.push(group("동전 놓기", coin.flatMap((color, index) => [
-        control(`${color} +`, { type: "coin", index, delta: 1 }, index ? "gold" : "ink"),
+      groups.push(group(`아래 칸 ${own.lower}번에 넣을 동전 · ${quantity}/5개`, coin.flatMap((color, index) => [
+        control(`${color} +`, { type: "coin", index, delta: 1 }, index ? "gold" : "ink", `${game.deposits[index]}개`),
         control(`${color} −`, { type: "coin", index, delta: -1 }, index ? "gold" : "ink"),
       ])));
-      if (game.deposits.some(Boolean)) groups.push(group("저금통 건네기", game.seats.filter(seat => !seat.left && seat.id !== id)
+      if (quantity) groups.push(group("넣은 개수를 알리고 건네기", seats.filter(seat => seat !== own)
         .map(seat => control(`${seat.name}에게 건네기`, { type: "pass", to: seat.id }, "blue"))));
     }
-    if (game.phase === "challenge" && !receiving) groups.push(group("판정", [control("의심 버저", { type: "challenge" }, "red")]));
-    if (own && game.phase !== "finished") groups.push(group(`리셋 ${game.votes.size}표`, [
-      control(game.votes.has(id) ? "리셋 표 취소" : "리셋 요청", { type: "vote" }),
+    if (own && phase === "challenge" && game.messenger !== id && !game.heard.has(id)) groups.push(group("의심 선언", [
+      control("의심 버저", { type: "challenge" }, "red", "성공 +1 · 실패 −1"), control("의심하지 않기", { type: "trust" }),
     ]));
-    const showClaim = game.phase === "challenge";
+    if (own && phase === "reset" && game.daring.includes(id) && !game.declined.has(id)) groups.push(group("리셋 전 도전", [
+      control("도전 버저", { type: "dare" }, "red", "성공 +3 · 실패 −2"), control("도전하지 않기", { type: "decline" }),
+    ]));
+    if (own && running(game)) groups.push(group(`리셋 신청 ${game.votes.size}/${resetNeed(game)}명`, [game.votes.has(id) ?
+      { label: "리셋 신청함", disabled: true } : control("리셋 버튼", { type: "vote" })]));
+    const spot = reciting ? game.recital.length : 0;
+    const asked = reciting ? inPlay(game)[spot >> 1] : null;
     return {
-      title: game.phase === "deposit" ? `${seatName(game, game.active)}의 동전 투입` :
-        game.phase === "claim" ? `${seatName(game, game.messenger)} · ${coin[game.color]} 동전 선언` :
-          game.phase === "challenge" ? `의심할 시간 · ${coin[game.color]} ${game.claim}개 선언` : "저금통 정산",
-      phase: game.phase, dueAt: game.dueAt,
-      help: "통 안의 개수는 개봉할 때만 보입니다. 전달 기록을 기억하고 틀린 선언에 의심을 제기하세요.",
-      boards: [publicScores(game), board("선반의 저금통", Math.min(4, game.seats.length), game.seats.filter(seat => !seat.left).map(seat => ({
-        text: seat.name, detail: [seat.lower ? `아래 ${seat.lower}번` : null, seat.upper ? `위 ${seat.upper}번` : null].filter(Boolean).join(" · "), tone: "gold",
-      }))),
-      ...(game.passed != null ? [board("전달된 저금통", 1, [{ text: `${game.passed}번`, detail: showClaim ? `${coin[game.color]} ${game.claim}개 선언` : "내용 비공개" }])] : []),
-      ...(acting ? [board("내 투입 트레이", 2, coin.map((color, index) => ({ text: color, detail: `${game.deposits[index]}개` })))] : []),
-      board("공개 전달 기록", 1, game.log.slice(-9))],
-      groups, entry: receiving && game.phase === "claim" ? numberEntry(`${coin[game.color]} 동전 수`, { type: "claim" }, "개수 선언", 0, 1000) :
-        own && game.phase !== "finished" && game.votes.size && !game.votes.has(id) ?
-          textEntry("전체 도전 · 번호:검정/흰색", { type: "audit" }, "전체 저금통 도전", 100) : undefined,
+      title: phase === "deposit" ? `${seatName(game, game.active)} · 아래 칸 저금통에 동전 넣기 · 다음 질문은 ${coin[game.color]}` :
+        phase === "claim" ? `${seatName(game, game.messenger)} · ${game.passed}번의 ${coin[game.color]} 동전 수 대답` :
+          phase === "challenge" ? `의심할 시간 · ${game.passed}번 ${spoken}` :
+            phase === "reset" ? "리셋 확정 · 누르지 않은 사람의 도전 기회" :
+              phase === "recite" ? `${seatName(game, game.darer)}의 도전 · 모든 저금통 맞히기` : "저금통 정산",
+      phase, dueAt: game.dueAt,
+      help: phase === "finished" ? "마지막 점수와 순위예요." :
+        "넣은 동전은 건넬 때 한 번만 알려 줘요. 기록이 남지 않으니 저금통마다 흑백 개수를 외워 두세요. 메모와 동전으로 세기는 금지예요.",
+      boards: [
+        board("테이블 · 위 칸과 아래 칸", seats.length, [
+          ...seats.map(seat => ({
+            text: seat.name, tone: seat.id === turn ? "gold" : "blue",
+            detail: [`${seat.points}점`, seat.id === game.lead ? "선" : null, seat.id === turn ? "차례" : null,
+              game.votes.has(seat.id) ? "리셋 신청" : null].filter(Boolean).join(" · "),
+          })),
+          ...seats.map(seat => slot(seat.upper, "위 칸")),
+          ...seats.map(seat => slot(seat.lower, "아래 칸")),
+        ]),
+        ...(said ? [board("방금 건넨 저금통", 1, [{
+          text: `${seatName(game, said.from)} → ${seatName(game, said.to)} · ${said.bank}번`,
+          detail: `검정 ${said.added[0]}개 · 흰색 ${said.added[1]}개 넣음`,
+        }])] : []),
+        ...(phase === "challenge" ? [board("대답", 1, [{ text: `${seatName(game, game.messenger)} · ${game.passed}번`, detail: spoken, tone: "red" }])] : []),
+        ...(phase === "recite" ? [board("도전 대답", Math.min(5, game.banks.length), inPlay(game).map((bank, index) => ({
+          text: `${bank.id}번`, detail: coin.map((color, tint) => `${color} ${game.recital[index * 2 + tint] ?? "?"}`).join(" · "),
+        })))] : []),
+        ...(opened?.bank ? [board("최근 개봉", 1, [{
+          text: `${opened.bank}번 · 검정 ${opened.coins[0]}개 · 흰색 ${opened.coins[1]}개`,
+          detail: `${seatName(game, opened.target)} 대답 ${opened.claim === null ? "없음" : `${coin[opened.color]} ${opened.claim}개`} · ${seatName(game, opened.doubter)} 의심 ${opened.success ? "성공" : "실패"}`,
+        }])] : []),
+        ...(opened?.darer ? [board(`${seatName(game, opened.darer)} 도전 ${opened.success ? "성공 +3" : "실패 −2"} · 리셋 전 저금통`, Math.min(5, opened.banks.length),
+          opened.banks.map(bank => ({ text: `${bank.id}번`, detail: `검정 ${bank.coins[0]} · 흰색 ${bank.coins[1]}` })))] : []),
+      ],
+      groups,
+      entry: answering ? numberEntry(`${game.passed}번 저금통의 ${coin[game.color]} 동전 수`, { type: "claim" }, "개수 대답", 0, 999) :
+        reciting ? numberEntry(`${asked.id}번 저금통 · ${coin[spot & 1]} 동전 수 (${spot + 1}/${game.banks.length * 2})`, { type: "count" }, "말하기", 0, 999) : undefined,
+      ...(game.result && { results: game.result.ranking.map((seat, index) => `${index + 1}위 ${seatName(game, seat)} · ${game.result.messages[seat]}`) }),
     };
   },
   act(game, id, move, now) {
     const own = seatFor(game, id);
     if (!move || !own || game.phase === "finished") return false;
+    const { phase } = game;
+    const amount = Number.isInteger(move.value) && move.value >= 0 && move.value <= 999;
     if (move.type === "vote") {
-      if (game.votes.has(id)) game.votes.delete(id);
-      else game.votes.add(id);
-      if (game.votes.size >= Math.max(2, game.seats.filter(seat => !seat.left).length - 1)) {
-        game.log.push({ text: "리셋 투표 가결", detail: "모든 저금통 교체" });
-        bankReset(game, now);
-      }
+      if (!running(game) || game.votes.has(id)) return false;
+      game.votes.add(id);
+      if (game.votes.size >= resetNeed(game)) bankHold(game, now);
       return true;
     }
-    if (move.type === "audit") return bankAudit(game, id, move.value, now);
-    if (game.phase === "deposit" && game.active === id) {
+    if (phase === "deposit" && game.active === id) {
       if (move.type === "coin" && [0, 1].includes(move.index) && [-1, 1].includes(move.delta)) {
         const next = game.deposits[move.index] + move.delta;
         if (next < 0 || next + game.deposits[1 - move.index] > 5) return false;
@@ -157,60 +278,90 @@ const banks = {
       }
       if (move.type === "pass") {
         const to = seatFor(game, move.to);
-        return !!to && bankDeposit(game, own, to, now);
+        return !!to && bankPass(game, own, to, now);
       }
-    } else if (game.phase === "claim" && game.messenger === id && move.type === "claim" &&
-        Number.isInteger(move.value) && move.value >= 0 && move.value <= 1000) {
-      game.claim = move.value;
-      game.checkedBy = new Set();
-      game.log.push({ text: `${own.name} · ${coin[game.color]} ${move.value}개 선언` });
-      step(game, "challenge", now, 10000, botDelay(game));
+    } else if (phase === "claim" && game.messenger === id && move.type === "claim" && amount) {
+      bankClaim(game, move.value, now);
       return true;
-    } else if (game.phase === "challenge" && game.messenger !== id && move.type === "challenge") {
-      bankEndClaim(game, now, own);
+    } else if (phase === "challenge" && game.messenger !== id && !game.heard.has(id)) {
+      if (move.type === "challenge") bankJudge(game, now, own);
+      else if (move.type === "trust") {
+        game.heard.add(id);
+        if (present(game).every(seat => seat.id === game.messenger || game.heard.has(seat.id))) bankJudge(game, now);
+      } else return false;
+      return true;
+    } else if (phase === "reset" && game.daring.includes(id) && !game.declined.has(id)) {
+      if (move.type === "dare") bankDare(game, own, now);
+      else if (move.type === "decline") {
+        game.declined.add(id);
+        if (game.daring.every(seat => game.declined.has(seat))) bankDeal(game, now);
+      } else return false;
+      return true;
+    } else if (phase === "recite" && game.darer === id && move.type === "count" && amount) {
+      game.recital.push(move.value);
+      game.turn += 1;
+      if (game.recital.length === game.banks.length * 2) bankDared(game, now);
       return true;
     }
     return false;
   },
   advance(game, now) {
-    if (game.phase === "finished") return;
-    if (game.phase === "deposit") {
+    const { phase } = game;
+    if (phase === "deposit") {
+      if (botVotes(game, now)) return;
       const actor = seatFor(game, game.active);
-      if (now >= game.dueAt || (actor?.bot && now >= botDueAt(game, actor))) {
-        if (!game.deposits.some(Boolean)) game.deposits[game.random.int(0, 1)] = game.random.int(1, 4);
-        const peer = game.random.pick(game.seats.filter(seat => !seat.left && seat !== actor));
-        bankDeposit(game, actor, peer, now);
+      if (now < game.dueAt && !(actor.bot && now >= botDueAt(game, actor))) return;
+      const others = present(game).filter(seat => seat !== actor);
+      if (actor.bot || !game.deposits.some(Boolean)) {
+        const quantity = actor.bot ? game.random.int(1, 5) : 1;
+        const black = game.random.int(0, quantity);
+        game.deposits = [black, quantity - black];
       }
-    } else if (game.phase === "claim") {
+      const ahead = Math.max(...others.map(seat => seat.points));
+      bankPass(game, actor, game.random.pick(actor.bot && game.random.int(0, 1) ? others.filter(seat => seat.points === ahead) : others), now);
+    } else if (phase === "claim") {
       const actor = seatFor(game, game.messenger);
-      if (now >= game.dueAt || (actor?.bot && now >= botDueAt(game, actor))) {
-        const trueCount = bankFind(game, game.passed).coins[game.color];
-        const miss = game.random.int(1, 5) <= (botLevel(actor, game.botDifficulty) === "hard" ? 1 : 3);
-        banks.act(game, actor.id, { type: "claim", value: trueCount + Number(miss) }, now);
-      }
-    } else if (game.phase === "challenge") {
-      const ready = game.seats.filter(seat => seat.bot && !seat.left && seat.id !== game.messenger &&
-        !game.checkedBy.has(seat.id) && now >= botDueAt(game, seat));
-      ready.sort((a, b) => botDueAt(game, a) - botDueAt(game, b));
-      const wrong = bankFind(game, game.passed).coins[game.color] !== game.claim;
+      if (actor.bot && now >= botDueAt(game, actor)) bankClaim(game, actor.mind.get(game.passed).coins[game.color], now);
+      else if (now >= game.dueAt) bankClaim(game, null, now);
+    } else if (phase === "challenge") {
+      const judges = present(game).filter(seat => seat.id !== game.messenger);
+      const ready = game.random.shuffle(judges.filter(seat => seat.bot && !game.heard.has(seat.id) && now >= botDueAt(game, seat)))
+        .sort((a, b) => botDueAt(game, a) - botDueAt(game, b));
       for (const bot of ready) {
-        game.checkedBy.add(bot.id);
-        const level = botLevel(bot, game.botDifficulty);
-        const chance = wrong ? { easy: 2, normal: 3, hard: 4 }[level] : Number(level === "easy");
-        if (game.random.int(1, 4) <= chance) {
-          bankEndClaim(game, botDueAt(game, bot), bot);
+        game.heard.add(bot.id);
+        const memory = bot.mind.get(game.passed);
+        if (memory.coins[game.color] !== game.claim && (game.claim === null || !memory.hazy || chance(game, gamble[level(game, bot)]))) {
+          bankJudge(game, now, bot);
           return;
         }
       }
-      if (now >= game.dueAt) bankEndClaim(game, game.dueAt);
+      if (now >= game.dueAt || judges.every(seat => game.heard.has(seat.id))) bankJudge(game, now);
+    } else if (phase === "reset") {
+      const ready = game.daring.map(seat => seatFor(game, seat))
+        .filter(seat => seat?.bot && !game.declined.has(seat.id) && now >= botDueAt(game, seat));
+      for (const bot of ready) {
+        if (!hazy(bot) || chance(game, gamble[level(game, bot)])) {
+          bankDare(game, bot, now);
+          return;
+        }
+        game.declined.add(bot.id);
+      }
+      if (now >= game.dueAt || game.daring.every(seat => game.declined.has(seat))) bankDeal(game, now);
+    } else if (phase === "recite") {
+      const darer = seatFor(game, game.darer);
+      if (darer.bot && now >= botDueAt(game, darer)) {
+        game.recital = inPlay(game).flatMap(bank => darer.mind.get(bank.id).coins);
+        bankDared(game, now);
+      } else if (now >= game.dueAt) bankDared(game, now);
     }
   },
   leave(game, id, now) {
     const player = seatFor(game, id);
-    if (!player) return;
+    if (!player || game.phase === "finished") return;
     player.left = true;
-    if (game.seats.filter(seat => !seat.left).length <= 1) finish(game, Object.fromEntries(game.seats.map(seat => [seat.id, Number(!seat.left)])));
-    else bankReset(game, now);
+    player.leftAt = game.departures += 1;
+    if (present(game).length <= 1) bankEnd(game, false);
+    else if (!bankSettled(game)) bankDeal(game, now);
   },
 };
 

@@ -1,59 +1,92 @@
 import { botLevel } from "./bot-level.mjs";
 import { randomSource, range } from "./toolkit.mjs";
 
-const seatCount = 6;
 const startingCredits = 16;
 const swapThreshold = 6;
 const botDelay = { easy: 1050, normal: 650, hard: 450 };
 const humanDelay = 60000;
+const choiceDelay = 30000;
 
 export const TOOLS = Object.freeze({
   public: { label: "공개 확인", cost: 1, pair: true },
   private: { label: "비공개 확인", cost: 2, pair: true },
   rotate1: { label: "한 칸 회전", cost: 3, steps: 1 },
   rotate2: { label: "두 칸 회전", cost: 4, steps: 2 },
-  swap: { label: "비공개 교환 적립", pair: true },
+  swap: { label: "비공개 교환 적립", min: 1, max: 3 },
 });
 
-export function createRoulette(players, seed, difficulty, now) {
+// The broadcast table has six seats, six tiles with two penalties, and ends when three players are out of credits.
+// A smaller table keeps one tile per seat so that every penalty still lands on a player. A lone player practises on
+// the six-tile ring with five empty seats.
+function layout(count) {
+  if (count < 2) return { size: 6, penalties: 2, exhaustion: 1 };
+  return { size: count, penalties: count >= 5 ? 2 : 1, exhaustion: Math.ceil(count / 2) };
+}
+
+// `pieces` is unused: no piece is spent in this match.
+export function createRoulette(players, seed, difficulty, now, pieces) {
   const random = randomSource(seed);
-  const seats = [players[0], ...random.shuffle(players.slice(1))].map(({ id, name, bot, botDifficulty }) => ({
-    id, name, botDifficulty, bot: Boolean(bot), credits: startingCredits,
+  const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }) => ({
+    id, name, botDifficulty, bot: Boolean(bot), credits: startingCredits, left: false,
   }));
-  const penaltyTiles = random.shuffle(range(seatCount)).slice(0, 2);
-  return {
-    seats, difficulty, random, hazards: range(seatCount).map(tile => penaltyTiles.includes(tile)),
-    offset: random.int(0, seatCount - 1), pool: 0, current: 0, turn: 1, log: [],
-    dueAt: now + (seats[0].bot ? botDelay[botLevel(seats[0], difficulty)] : humanDelay), result: null,
+  const { size, penalties, exhaustion } = layout(seats.length);
+  const penaltyTiles = random.shuffle(range(size)).slice(0, penalties);
+  const game = {
+    seats, difficulty, random, size, exhaustion, hazards: range(size).map(tile => penaltyTiles.includes(tile)),
+    offset: 0, pool: 0, current: 0, turn: 1, log: [], pending: null, leavers: [], result: null,
   };
+  game.dueAt = now + delay(game, seats[0]);
+  return game;
+}
+
+function delay(game, seat) {
+  return seat.bot ? botDelay[botLevel(seat, game.difficulty)] : humanDelay;
 }
 
 function tileAtSeat(game, seat) {
-  return (seat - game.offset + seatCount) % seatCount;
+  return (seat - game.offset + game.size) % game.size;
+}
+
+function pairAt(game, tile) {
+  return [tile, (tile + 1) % game.size];
 }
 
 function inspection(game, tile) {
-  return [tile, (tile + 1) % seatCount].map(index => ({ tile: index + 1, penalty: game.hazards[index] }));
+  return pairAt(game, tile).map(index => ({ tile: index + 1, penalty: game.hazards[index] }));
 }
 
 export function validTurn(game, value) {
   if (!value || typeof value !== "object" || typeof value.tool !== "string" || !Object.hasOwn(TOOLS, value.tool)) return false;
   const { tool, tile, amount } = value;
   const entry = TOOLS[tool];
-  if (entry.pair && !(Number.isInteger(tile) && tile >= 0 && tile < seatCount)) return false;
-  if (tool === "swap" && !(Number.isInteger(amount) && amount >= 1 && amount <= 3)) return false;
-  return (entry.cost ?? amount) <= game.seats[game.current].credits;
+  const onRing = Number.isInteger(tile) && tile >= 0 && tile < game.size;
+  if (game.pending) return tool === "swap" && onRing;
+  const { credits } = game.seats[game.current];
+  if (tool === "swap") {
+    return Number.isInteger(amount) && amount >= entry.min && amount <= entry.max && amount <= credits && (tile === undefined || onRing);
+  }
+  return (!entry.pair || onRing) && entry.cost <= credits;
 }
 
 function roundFor(game) {
-  return Math.ceil(game.turn / game.seats.length);
+  return Math.ceil(Math.floor(game.turn) / game.seats.length);
+}
+
+// Tiles are opened from tile 1 clockwise. Players away from a penalty tile survive and earn one piece each.
+function finish(game) {
+  const hit = seat => game.hazards[tileAtSeat(game, game.seats.indexOf(seat))];
+  const present = game.seats.filter(seat => !seat.left);
+  const survivors = present.filter(seat => !hit(seat));
+  const result = game.seats.map(seat => ({ id: seat.id, survived: !hit(seat) }));
+  result.ranking = [...survivors.map(seat => seat.id), ...present.filter(hit).map(seat => seat.id), ...[...game.leavers].reverse()];
+  result.scores = Object.fromEntries(game.seats.map(seat => [seat.id, Number(survivors.includes(seat))]));
+  result.pieces = Object.fromEntries((game.seats.length > 1 ? survivors : []).map(seat => [seat.id, 1]));
+  game.result = result;
 }
 
 function nextSeat(game, now) {
-  if (game.seats.filter(seat => !seat.credits).length >= Math.min(3, game.seats.length)) {
-    game.result = game.seats.map((seat, index) => ({
-      id: seat.id, survived: !game.hazards[tileAtSeat(game, index)],
-    }));
+  if (game.seats.filter(seat => !seat.credits).length >= game.exhaustion) {
+    finish(game);
     return;
   }
   do {
@@ -64,93 +97,150 @@ function nextSeat(game, now) {
     const seat = game.seats[game.current];
     if (!seat.credits) game.log.push({ turn: game.turn, actor: seat.id, name: seat.name, tool: "pass", label: "자동 패스" });
   } while (!game.seats[game.current].credits);
-  const active = game.seats[game.current];
-  game.dueAt = now + (active.bot ? botDelay[botLevel(active, game.difficulty)] : humanDelay);
+  game.dueAt = now + delay(game, game.seats[game.current]);
 }
 
-export function playTurn(game, { tool, tile, amount }, now, timedOut = false) {
-  const seat = game.seats[game.current];
-  const { label, cost, steps } = TOOLS[tool];
-  seat.credits -= cost ?? amount;
-  const event = { turn: game.turn, actor: seat.id, name: seat.name, tool, label };
-  if (steps) {
-    game.offset = (game.offset + steps) % seatCount;
-  } else if (tool === "swap") {
-    game.pool += amount;
-    const swapped = game.pool >= swapThreshold;
-    if (swapped) {
-      const next = (tile + 1) % seatCount;
-      [game.hazards[tile], game.hazards[next]] = [game.hazards[next], game.hazards[tile]];
-      game.pool = 0;
-      event.tiles = inspection(game, tile);
-    }
-    event.amount = amount;
-    event.swapped = swapped;
-  } else {
-    event.tiles = inspection(game, tile);
+// The seat whose deposit fills the pool names two neighbouring tiles. Without a tile the right lapses.
+function settleExchange(game, tile, now) {
+  const { event } = game.pending;
+  game.pending = null;
+  game.turn = Math.floor(game.turn);
+  if (tile === undefined) event.forfeited = true;
+  else {
+    const [first, second] = pairAt(game, tile);
+    [game.hazards[first], game.hazards[second]] = [game.hazards[second], game.hazards[first]];
+    event.pair = [first + 1, second + 1];
   }
-  if (timedOut) event.timedOut = true;
+  event.swapped = tile !== undefined;
   game.log.push(event);
   nextSeat(game, now);
 }
 
+export function playTurn(game, { tool, tile, amount }, now, timedOut = false) {
+  if (game.pending) {
+    settleExchange(game, tile, now);
+    return;
+  }
+  const seat = game.seats[game.current];
+  const { label, cost, steps } = TOOLS[tool];
+  const event = { turn: game.turn, actor: seat.id, name: seat.name, tool, label };
+  if (timedOut) event.timedOut = true;
+  if (tool === "swap") {
+    seat.credits -= amount;
+    game.pool += amount;
+    event.amount = amount;
+    if (game.pool >= swapThreshold) {
+      // Credits beyond the threshold are lost with the pool.
+      game.pool = 0;
+      game.pending = { event, publicDueAt: game.dueAt };
+      if (tile !== undefined) {
+        settleExchange(game, tile, now);
+        return;
+      }
+      game.turn += .5;
+      game.dueAt = now + choiceDelay;
+      return;
+    }
+    event.swapped = false;
+  } else {
+    seat.credits -= cost;
+    if (steps) game.offset = (game.offset + steps) % game.size;
+    else event.tiles = inspection(game, tile);
+  }
+  game.log.push(event);
+  nextSeat(game, now);
+}
+
+// What a seat can know: every public check, its own private checks, and the tiles it exchanged itself.
 function knownTiles(game, seat) {
   const known = new Map();
   for (const event of game.log) {
-    if (event.tool !== "public" && event.actor !== seat.id) continue;
-    for (const observation of event.tiles ?? []) known.set(observation.tile - 1, observation.penalty);
+    const mine = event.actor === seat.id;
+    if (event.tiles && (mine || event.tool === "public")) for (const { tile, penalty } of event.tiles) known.set(tile - 1, penalty);
+    if (mine && event.swapped) {
+      const [first, second] = event.pair.map(tile => tile - 1);
+      const moved = [[first, known.get(second)], [second, known.get(first)]];
+      for (const [tile, penalty] of moved) {
+        if (penalty === undefined) known.delete(tile);
+        else known.set(tile, penalty);
+      }
+    }
   }
   return known;
 }
 
 function automatedMove(game, seat) {
-  const tile = tileAtSeat(game, game.current);
-  if (!seat.bot) return { tool: "public", tile };
-  const random = game.random;
-  const amount = Math.min(seat.credits, random.int(1, 3));
+  const { size, random } = game;
+  const mine = tileAtSeat(game, game.current);
+  if (!seat.bot) return { tool: "public", tile: mine };
+  const level = botLevel(seat, game.difficulty);
+  const most = Math.min(seat.credits, TOOLS.swap.max);
   const available = [
-    { tool: "public", tile },
-    { tool: "private", tile },
+    { tool: "public", tile: mine },
+    { tool: "private", tile: mine },
     { tool: "rotate1" },
     { tool: "rotate2" },
-    { tool: "swap", tile, amount },
+    { tool: "swap", tile: random.int(0, size - 1), amount: random.int(1, most) },
   ].filter(value => validTurn(game, value));
+  if (level === "easy" || (level === "normal" && !random.int(0, 4))) return random.pick(available);
 
-  if (botLevel(seat, game.difficulty) !== "easy") {
-    const known = knownTiles(game, seat);
-    const risk = steps => known.get((tile - steps + seatCount) % seatCount);
-    const rotations = available.filter(move => TOOLS[move.tool].steps && risk(TOOLS[move.tool].steps) === false);
-    if (risk(0) === true && rotations.length) return rotations[0];
-    if (botLevel(seat, game.difficulty) === "hard" && !known.has(tile) && seat.credits >= 2) return { tool: "private", tile };
-    if (risk(0) === false && random.int(0, 1)) return { tool: "swap", tile: (tile + 1) % seatCount, amount };
+  const known = knownTiles(game, seat);
+  const after = steps => known.get((mine - steps % size + size) % size);
+  const next = (mine + 1) % size;
+  const previous = (mine + size - 1) % size;
+  if (after(0) === true) {
+    // Leave a penalty tile by turning the ring, or quietly by trading it to a neighbour through the shared pool.
+    const escape = [next, previous].find(tile => known.get(tile) === false) ?? [next, previous].find(tile => !known.has(tile));
+    const deposit = escape === undefined ? undefined : { tool: "swap", tile: escape === next ? mine : previous, amount: most };
+    if (deposit && level === "hard" && seat.credits >= swapThreshold && !random.int(0, 2)) return deposit;
+    for (const wanted of [false, undefined]) {
+      const turn = available.find(({ tool }) => TOOLS[tool].steps % size && after(TOOLS[tool].steps) === wanted);
+      if (turn) return turn;
+    }
+    return deposit ?? available[0];
   }
-  return random.pick(available);
+  if (after(0) === undefined) {
+    const tile = known.has(next) && !known.has(previous) ? previous : mine;
+    return { tool: level === "hard" && seat.credits > swapThreshold ? "private" : "public", tile };
+  }
+  const unseen = range(size).find(tile => !known.has(tile));
+  return { tool: "public", tile: unseen === undefined ? mine : known.has((unseen + 1) % size) ? (unseen + size - 1) % size : unseen };
 }
 
 export function advanceRoulette(game, now) {
   while (!game.result && now >= game.dueAt) {
     const seat = game.seats[game.current];
-    playTurn(game, automatedMove(game, seat), game.dueAt, !seat.bot);
+    if (game.pending) settleExchange(game, undefined, game.dueAt);
+    else playTurn(game, automatedMove(game, seat), game.dueAt, !seat.bot);
   }
 }
 
 export function leaveRoulette(game, id, now) {
   const seat = game.seats.find(player => player.id === id);
-  if (!seat) return;
+  if (!seat || seat.left || game.result) return;
+  seat.left = true;
   seat.credits = 0;
-  if (game.seats[game.current] === seat) nextSeat(game, now);
+  game.leavers.push(id);
+  if (game.seats[game.current] !== seat) return;
+  if (game.pending) settleExchange(game, undefined, now);
+  else nextSeat(game, now);
 }
 
 export function rouletteView(game, selfId) {
+  const viewer = game.seats.find(seat => seat.id === selfId);
+  const choosing = Boolean(game.pending) && game.seats[game.current] === viewer;
   return {
-    credits: game.seats.find(seat => seat.id === selfId)?.credits,
+    credits: viewer?.credits,
     activeId: game.result ? null : game.seats[game.current].id,
     round: roundFor(game),
-    tileCount: seatCount,
-    exhaustionLimit: Math.min(3, game.seats.length),
-    positions: range(seatCount).map(index => tileAtSeat(game, index) + 1),
-    turn: game.turn,
-    dueAt: game.dueAt,
+    tileCount: game.size,
+    penaltyCount: game.hazards.filter(Boolean).length,
+    exhaustionLimit: game.exhaustion,
+    positions: range(game.size).map(index => tileAtSeat(game, index) + 1),
+    // Only the seat that won the exchange sees the extra half step, so the others cannot tell that it happened.
+    turn: choosing ? game.turn : Math.floor(game.turn),
+    dueAt: game.pending && !choosing ? game.pending.publicDueAt : game.dueAt,
+    choosing,
     tools: TOOLS,
     seats: game.seats.map(({ id, name, bot }, index) => ({
       id, name, bot, position: index, tile: tileAtSeat(game, index) + 1,
@@ -160,6 +250,9 @@ export function rouletteView(game, selfId) {
       const { turn, actor, name } = event;
       return { turn, actor, name, label: "비공개 행동" };
     }),
+    opened: game.result ? range(game.size).map(tile => ({
+      tile: tile + 1, id: game.seats[(tile + game.offset) % game.size]?.id ?? null, penalty: game.hazards[tile],
+    })) : undefined,
     result: game.result,
   };
 }

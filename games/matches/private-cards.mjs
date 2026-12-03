@@ -22,18 +22,23 @@ function handRank(cards) {
   return { name: pokerNames[category], value: range(5).reduce((score, i) => score * 15 + (values[i] ?? 0), category) };
 }
 
-function pokerDeal(game, now) {
-  if (!game.challenger) {
-    game.challenger = game.ladder.slice(-2).find(id => !game.challenged.has(id) && game.ladder.indexOf(id) > 0);
+const pokerEnlist = game => {
+  for (const id of game.ladder.slice(-2)) {
+    if (!game.seen.has(id)) { game.seen.add(id); game.queue.push(id); }
   }
-  if (!game.challenger) {
-    finish(game, Object.fromEntries(game.ladder.map((id, index) => [id, 1 - index / Math.max(1, game.ladder.length - 1)])),
-      Object.fromEntries(game.ladder.map((id, index) => [id, `사다리 ${index + 1}위`])));
-    return;
-  }
-  const rank = game.ladder.indexOf(game.challenger);
-  game.challenged.add(game.challenger);
-  game.duel = [game.challenger, game.ladder[rank - 1]];
+};
+
+function pokerFinish(game) {
+  const order = [...game.ladder, ...game.gone];
+  finish(game, Object.fromEntries(game.ladder.map((id, index) => [id, 1 - index / Math.max(1, order.length - 1)])),
+    Object.fromEntries(game.ladder.map((id, index) => [id, `최종 ${index + 1}위`])));
+  for (const id of game.gone) game.result.scores[id] = 0;
+  game.result.ranking = order.filter(id => !game.seats.find(seat => seat.id === id)?.house);
+  game.result.pieces = { ...game.pieces };
+}
+
+function pokerDeal(game, opponent, now) {
+  game.duel = [game.challenger, opponent];
   const cards = game.random.shuffle(deck);
   game.open = cards.slice(0, 16);
   game.shared = cards.slice(16, 19);
@@ -41,6 +46,39 @@ function pokerDeal(game, now) {
   game.locked = new Set();
   game.round += 1;
   step(game, "observe", now, game.difficulty === "easy" ? 24000 : game.difficulty === "hard" ? 14000 : 20000);
+}
+
+// Seats the next challenger: the two lowest ranks first, then anyone pushed into them for the first time.
+function pokerNext(game, now) {
+  for (;;) {
+    if (!game.challenger) {
+      if (!game.queue.length || game.ladder.length < 2) return pokerFinish(game);
+      game.challenger = game.queue.shift();
+      game.set = 0;
+    }
+    const above = game.ladder.slice(0, Math.max(0, game.ladder.indexOf(game.challenger)));
+    const open = game.mode === "stairs" ? above.slice(-1) : above.filter(id => !game.named[game.challenger]?.includes(id));
+    if (!open.length) game.challenger = null;
+    else if (game.mode === "stairs") return pokerDeal(game, open[0], now);
+    else {
+      game.options = open;
+      return step(game, "pick", now, 30000, botDelay(game));
+    }
+  }
+}
+
+function pokerStart(game, now) {
+  game.seen = new Set(game.ladder.slice(-2));
+  game.queue = game.ladder.slice(-2);
+  pokerNext(game, now);
+}
+
+function pokerMode(game, now) {
+  const votes = game.seats.filter(seat => !seat.left).map(seat => game.votes[seat.id]);
+  // Naming wins with at least half of the table, the staircase needs a clear majority.
+  game.mode = votes.filter(vote => vote === "pick").length * 2 >= votes.length ? "pick" : "stairs";
+  game.tally = [votes.filter(vote => vote === "pick").length, votes.filter(vote => vote !== "pick").length];
+  pokerStart(game, now);
 }
 
 function pokerReveal(game, now) {
@@ -51,12 +89,25 @@ function pokerReveal(game, now) {
   });
   const [challenger, defender] = finalHands;
   const diff = challenger.rank.value - defender.rank.value;
-  const winner = diff > 0 ? challenger.id : diff < 0 ? defender.id : null;
+  const winner = challenger.rank.value < 0 || diff < 0 ? defender.id : diff > 0 ? challenger.id : null;
+  game.set += 1;
   if (winner === challenger.id) {
-    const index = game.ladder.indexOf(challenger.id);
-    game.ladder.splice(index - 1, 2, challenger.id, defender.id);
-    if (index === 1) game.challenger = null;
-  } else if (winner === defender.id || challenger.rank.value < 0) game.challenger = null;
+    const { ladder } = game;
+    const rank = ladder.indexOf(challenger.id);
+    const fell = ladder.indexOf(defender.id);
+    [ladder[rank - 1], ladder[rank]] = [ladder[rank], ladder[rank - 1]];
+    // A named opponent also drops one step, unless trading places with the challenger already did that.
+    const at = ladder.indexOf(defender.id);
+    if (at === fell && at + 1 < ladder.length) [ladder[at], ladder[at + 1]] = [ladder[at + 1], ladder[at]];
+  } else if (winner) {
+    if (game.mode === "pick") game.pieces[defender.id] = (game.pieces[defender.id] ?? 0) + 1;
+    game.challenger = null;
+  }
+  if (winner) {
+    const loser = winner === challenger.id ? defender : challenger;
+    game.log.push(`${seatName(game, winner)} 승 · ${seatName(game, loser.id)} 패` +
+      (winner === defender.id && game.mode === "pick" ? " · 지목 방어 피스 1개" : ""));
+  }
   game.last = { finalHands, winner };
   step(game, "reveal", now, 6500);
 }
@@ -72,6 +123,11 @@ function botPoker(game, id) {
   game.locked.add(id);
 }
 
+const pokerModes = [
+  ["pick", "지목 방식", "탈락 후보가 자기보다 순위가 높은 사람 중 한 명을 지목해 대결해요. 지목당해 이기면 피스 1개를 받아요."],
+  ["stairs", "계단 방식", "탈락 후보가 바로 윗 순위와 대결하고, 이기면 한 계단씩 올라가요."],
+];
+
 const poker = {
   minimumPlayers: 2,
   create(options) {
@@ -80,37 +136,82 @@ const poker = {
     const initial = Array.isArray(options.initialLadder) ? options.initialLadder : [];
     game.ladder = initial.length && initial.every(id => ids.includes(id)) && new Set(initial).size === initial.length ?
       [...initial, ...ids.filter(id => !initial.includes(id))] : game.random.shuffle(ids);
-    game.challenged = new Set();
-    pokerDeal(game, options.now);
+    Object.assign(game, { gone: [], named: {}, pieces: {}, log: [], votes: {}, challenger: null, set: 0,
+      mode: ["pick", "stairs"].includes(options.ladderMode) ? options.ladderMode : null });
+    if (game.mode) pokerStart(game, options.now);
+    else step(game, "mode", options.now, 45000, botDelay(game));
     return game;
   },
   view(game, id) {
-    const showCards = game.phase === "observe";
-    const eligible = game.phase === "mark" && game.duel.includes(id) && !game.locked.has(id);
-    const marks = game.marks?.[id] ?? [];
-    const revealed = ["reveal", "finished"].includes(game.phase) && game.last;
-    const faces = board("16장 테이블", 4, game.open.map((card, index) => ({
-      text: showCards ? face(card) : marks.includes(index) ? `${index + 1} · 마커` : index + 1,
-      tone: showCards ? card.tone : marks.includes(index) ? "gold" : "card-back",
-      ...(eligible && { action: { type: "mark", index }, drop: { index } }),
-    })), "card-board");
-    const ladder = board("사다리 순위", Math.min(4, game.ladder.length), game.ladder.map((playerId, index) => ({
-      text: `${index + 1}위 ${seatName(game, playerId)}`, detail: game.duel.includes(playerId) ? "대결석" : "관전석",
+    const seat = seatFor(game, id);
+    const name = playerId => seatName(game, playerId);
+    const bottom = game.ladder.slice(-2);
+    const dueling = ["observe", "mark", "reveal"].includes(game.phase);
+    const ladder = board("순위 사다리", Math.min(4, game.ladder.length), game.ladder.map((playerId, index) => ({
+      text: `${index + 1}위 ${name(playerId)}`, tone: playerId === game.challenger ? "gold" : dueling && game.duel[1] === playerId ? "blue" : undefined,
+      detail: [playerId === game.challenger ? "도전 중" : dueling && game.duel[1] === playerId ? "상대" : bottom.includes(playerId) ? "탈락 후보" : "",
+        game.pieces[playerId] ? `피스 +${game.pieces[playerId]}` : ""].filter(Boolean).join(" · "),
     })));
+    const rule = game.mode === "pick" ? "지목 방식" : "계단 방식";
+    const results = [...(game.tally ? [`지목 ${game.tally[0]}명 · 계단 ${game.tally[1]}명 → ${rule}`] : []), ...game.log.slice(-5)];
+    if (game.phase === "mode") return {
+      title: "기억 포커 · 대결 방식 고르기", phase: game.phase, dueAt: game.dueAt, boards: [ladder],
+      help: "맨 아래 두 순위가 탈락 후보예요. 절반 이상이 지목 방식을 고르면 지목, 과반이 계단 방식을 고르면 계단으로 진행해요.",
+      groups: seat && !game.votes[id] ? [group("대결 방식", pokerModes.map(([value, label, detail], index) =>
+        control(label, { type: "mode", value }, index ? "mint" : "gold", detail)))] : [],
+      results: game.seats.filter(player => game.votes[player.id]).map(player => `${player.name} · 선택 완료`),
+    };
+    if (game.phase === "pick") return {
+      title: `기억 포커 · ${name(game.challenger)}의 지목`, phase: game.phase, dueAt: game.dueAt, boards: [ladder],
+      help: "탈락 후보가 자기보다 순위가 높은 사람 중 아직 지목하지 않은 한 명을 골라요.",
+      groups: seat && id === game.challenger ? [group("대결할 상대", game.options.map(playerId =>
+        control(`${game.ladder.indexOf(playerId) + 1}위 ${name(playerId)}`, { type: "name", target: playerId }, "gold")))] : [],
+      results,
+    };
+    if (game.phase === "finished" && !game.open) return { title: "기억 포커 결과", phase: game.phase, boards: [ladder], results };
+    const showCards = game.phase === "observe";
+    const eligible = Boolean(seat) && game.phase === "mark" && game.duel.includes(id) && !game.locked.has(id);
+    const marks = seat ? game.marks?.[id] ?? [] : [];
+    const revealed = ["reveal", "finished"].includes(game.phase) && game.last;
+    const place = index => String.fromCharCode(65 + index);
+    const faces = board("16장 게임판", 4, game.open.map((card, index) => {
+      const pickers = revealed ? revealed.finalHands.filter(entry => entry.marks.includes(index)).map(entry => name(entry.id)) : [];
+      return {
+        text: showCards || revealed ? face(card) : marks.includes(index) ? `${place(index)} · 내 말` : place(index),
+        detail: revealed ? [place(index), ...pickers].join(" · ") : showCards ? place(index) : undefined,
+        tone: pickers.length || marks.includes(index) ? "gold" : showCards || revealed ? card.tone : "card-back",
+        ...(eligible && (marks.length < 2 || marks.includes(index)) && { action: { type: "mark", index }, drop: { index } }),
+      };
+    }), "card-board");
     return {
-      title: showCards ? "카드 위치를 기억하세요" : game.phase === "mark" ? "뒤집힌 카드에 마커 놓기" : "포커 대결 결과",
+      title: showCards ? "기억 포커 · 카드 위치를 기억하세요" : game.phase === "mark" ? "기억 포커 · 고를 카드 두 장에 말 놓기" : "기억 포커 · 대결 결과",
       phase: game.phase, dueAt: game.dueAt,
-      help: `${game.duel.map(playerId => seatName(game, playerId)).join(" ↔ ")}. 게임 중에는 상대의 마커가 비공개입니다.`,
-      boards: [ladder, faces, ...(!showCards ? [board("공용 카드", 3, game.shared.map(card => ({ text: face(card), tone: card.tone })), "card-board")] : []),
-        ...(revealed ? [board(revealed.winner ? `${seatName(game, revealed.winner)} 승` : "동률 · 다시 섞습니다", 2,
-          revealed.finalHands.map(entry => ({ text: `${seatName(game, entry.id)} · ${entry.rank.name}`, detail: entry.hand.map(face).join("  ") })))] : [])],
-      groups: eligible ? [group(`내 마커 · ${2 - marks.length}개 남음`, marks.length === 2 ?
-        [control("두 장 고정", { type: "lock" }, "gold")] :
-        [{ label: "마커", detail: "뒤집힌 카드 위에 놓기", tone: "gold", drag: { type: "mark" } }])] : [],
+      help: `${rule} · ${game.duel.map(name).join(" ↔ ")} · ${game.set + (revealed ? 0 : 1)}세트. 공유 카드 3장과 합쳐 가장 높은 족보가 되는 두 장을 고르세요. 상대의 말은 공개 전까지 보이지 않아요.`,
+      boards: [ladder, faces, ...(!showCards ? [board("공유 카드", 3, game.shared.map(card => ({ text: face(card), tone: card.tone })), "card-board")] : []),
+        ...(revealed ? [board(revealed.winner ? `${name(revealed.winner)} 승` : "무승부 · 새 카드로 다시 대결해요", 2,
+          revealed.finalHands.map(entry => ({ text: `${name(entry.id)} · ${entry.rank.name}`, detail: entry.hand.map(face).join("  ") })))] : [])],
+      groups: eligible ? [group(`내 말 · ${2 - marks.length}개 남음`, marks.length === 2 ?
+        [control("두 장 확정", { type: "lock" }, "gold")] :
+        [{ label: "말", detail: "가려진 카드 위에 놓기", tone: "gold", drag: { type: "mark" } }])] : [],
+      results,
     };
   },
   act(game, id, value, now) {
-    if (!value || !game.duel.includes(id) || game.phase !== "mark" || game.locked.has(id)) return false;
+    const seat = seatFor(game, id);
+    if (!value || !seat) return false;
+    if (game.phase === "mode") {
+      if (value.type !== "mode" || !["pick", "stairs"].includes(value.value) || game.votes[id]) return false;
+      game.votes[id] = value.value;
+      if (game.seats.every(player => player.left || game.votes[player.id])) pokerMode(game, now);
+      return true;
+    }
+    if (game.phase === "pick") {
+      if (value.type !== "name" || id !== game.challenger || !game.options.includes(value.target)) return false;
+      (game.named[id] ??= []).push(value.target);
+      pokerDeal(game, value.target, now);
+      return true;
+    }
+    if (!game.duel?.includes(id) || game.phase !== "mark" || game.locked.has(id)) return false;
     const marked = game.marks[id];
     if (value.type === "mark" && validIndex(value.index, game.open.length)) {
       const index = marked.indexOf(value.index);
@@ -125,24 +226,51 @@ const poker = {
     return true;
   },
   advance(game, now) {
-    if (game.phase === "observe" && now >= game.dueAt) step(game, "mark", now, 60000, botDelay(game));
-    if (game.phase === "mark") {
-      for (const id of game.duel) if (seatFor(game, id)?.bot && now >= botDueAt(game, seatFor(game, id)) && !game.locked.has(id)) botPoker(game, id);
+    for (let guard = 0; guard < 60 && game.phase !== "finished"; guard += 1) {
+      const turn = game.turn;
+      if (game.phase === "mode") {
+        for (const seat of game.seats) {
+          if (game.phase === "mode" && seat.bot && !seat.left && !game.votes[seat.id] && now >= botDueAt(game, seat)) {
+            // Bots near the bottom would rather choose their opponent; the rest avoid being named.
+            const low = game.ladder.indexOf(seat.id) >= game.ladder.length - Math.max(2, Math.ceil(game.ladder.length / 3));
+            poker.act(game, seat.id, { type: "mode", value: game.random.int(1, 10) <= (low ? 7 : 3) ? "pick" : "stairs" }, now);
+          }
+        }
+        if (game.phase === "mode" && now >= game.dueAt) pokerMode(game, now);
+      } else if (game.phase === "pick") {
+        const seat = seatFor(game, game.challenger);
+        if (seat?.bot ? now >= botDueAt(game, seat) : now >= game.dueAt) {
+          poker.act(game, game.challenger, { type: "name", target: seat?.bot ? game.random.pick(game.options) : game.options.at(-1) }, now);
+        }
+      } else if (game.phase === "observe") {
+        if (now >= game.dueAt) step(game, "mark", now, 60000, botDelay(game));
+      } else if (game.phase === "mark") {
+        for (const id of game.duel) if (seatFor(game, id)?.bot && now >= botDueAt(game, seatFor(game, id)) && !game.locked.has(id)) botPoker(game, id);
+        if (now >= game.dueAt || game.locked.size === 2) pokerReveal(game, now);
+      } else if (game.phase === "reveal" && now >= game.dueAt) {
+        if (game.last.winner) {
+          pokerEnlist(game);
+          pokerNext(game, now);
+        } else pokerDeal(game, game.duel[1], now);
+      }
+      if (game.turn === turn) break;
     }
-    if (game.phase === "mark" && (now >= game.dueAt || game.locked.size === 2)) pokerReveal(game, now);
-    if (game.phase === "reveal" && now >= game.dueAt) pokerDeal(game, now);
   },
   leave(game, id, now) {
     const seat = seatFor(game, id);
-    if (!seat) return;
+    if (!seat || game.phase === "finished") return;
     seat.left = true;
+    const dueling = ["pick", "observe", "mark", "reveal"].includes(game.phase) && (game.challenger === id || game.duel?.includes(id));
     game.ladder = game.ladder.filter(value => value !== id);
-    if (game.ladder.length < 2) {
-      finish(game, Object.fromEntries(game.ladder.map(value => [value, 1])));
-    } else if (game.duel.includes(id)) {
-      game.challenger = null;
-      pokerDeal(game, now);
+    game.gone.unshift(id);
+    if (game.ladder.length < 2) return pokerFinish(game);
+    if (game.phase === "mode") {
+      if (game.seats.every(player => player.left || game.votes[player.id])) pokerMode(game, now);
+      return;
     }
+    if (game.challenger === id) game.challenger = null;
+    pokerEnlist(game);
+    if (dueling || game.phase === "pick") pokerNext(game, now);
   },
 };
 
@@ -151,7 +279,7 @@ const colors = ["amber", "purple", "mint", "blue", "red"];
 const colorNames = ["황동색", "보라색", "청록색", "파란색", "붉은색"];
 
 function makeCode(game) {
-  const size = game.difficulty === "easy" ? 20 : 26;
+  const size = 26;
   const deck = game.random.shuffle(range(size).map(i => i + 1)).map((number, i) => ({
     id: String.fromCharCode(65 + i), number, color: game.random.int(0, 4), form: game.random.int(0, 4),
   }));
@@ -165,7 +293,8 @@ function makeCode(game) {
     ["서로 다른 도형 수", cards => new Set(cards.map(card => card.form)).size],
     ["가운데 두 번호의 합", cards => cards[1].number + cards[2].number],
   ];
-  const rules = clues.map(([label, evaluate]) => ({ label, evaluate, value: evaluate(chosen) }));
+  // Difficulty changes only which conditions appear: hard withholds one sum, easy adds the lowest number as a starting point.
+  const rules = clues.slice(0, game.difficulty === "hard" ? 5 : 6).map(([label, evaluate]) => ({ label, evaluate, value: evaluate(chosen) }));
   let solutions = [];
   for (let a = 0; a < size - 3; a += 1) for (let b = a + 1; b < size - 2; b += 1) {
     for (let c = b + 1; c < size - 1; c += 1) for (let d = c + 1; d < size; d += 1) {
@@ -178,29 +307,48 @@ function makeCode(game) {
     { label: `번호가 작은 순서 ${index + 1}번째 모양`, evaluate: cards => forms[cards[index].form], value: forms[form] },
     { label: `번호가 작은 순서 ${index + 1}번째 번호`, evaluate: cards => cards[index].number, value: number },
   ]);
+  const exact = rule => Number(rule.label.endsWith("번호"));
+  if (game.difficulty === "hard") positional.sort((a, b) => exact(a) - exact(b));
   for (const rule of positional) {
     if (solutions.length === 1) break;
     const narrowed = solutions.filter(cards => rule.evaluate(cards) === rule.value);
     if (narrowed.length < solutions.length) rules.push(rule);
     solutions = narrowed;
   }
+  if (game.difficulty === "easy" && !rules.includes(positional[2])) rules.push(positional[2]);
   return { deck, solution: solutions[0].map(card => card.id).sort().join(""), rules };
 }
 
+// Best to worst: solvers in the order they answered, the players still unsolved, then whoever left (latest first).
+function codeEnd(game) {
+  const present = game.seats.filter(seat => !seat.left);
+  const solvers = game.qualified.filter(id => seatFor(game, id));
+  const unsolved = present.filter(seat => !seat.solved).map(seat => seat.id);
+  const gone = game.seats.filter(seat => seat.left).sort((a, b) => b.left - a.left).map(seat => seat.id);
+  finish(game, Object.fromEntries(game.seats.map(seat => [
+    seat.id, seat.solved ? 1 - solvers.indexOf(seat.id) / (game.seats.length * 2) : Number(present.length === 1 && gone.length > 0),
+  ])), Object.fromEntries(game.seats.map(seat => [
+    seat.id, seat.solved ? `${solvers.indexOf(seat.id) + 1}번째로 코드를 맞혀 생존했어요.` : "끝까지 코드를 맞히지 못했어요.",
+  ])));
+  game.result.ranking = [...solvers, ...unsolved, ...gone];
+}
+
+// A round lasts until somebody answers correctly; a problem nobody can still answer is replaced inside the same round.
 function codeRound(game, now) {
   const eligible = game.seats.filter(seat => !seat.left && !seat.solved);
-  if (!eligible.length || (game.seats.length > 1 && eligible.length === 1) || game.round >= game.limit) {
-    finish(game, Object.fromEntries(game.seats.map(seat => [
-      seat.id, seat.solved ? (game.qualified.length ? 1 - game.qualified.indexOf(seat.id) / (game.seats.length * 2) : 1) : 0,
-    ])));
+  if ((eligible.length < 2 && (game.seats.length > 1 || !eligible.length)) || (game.cleared && game.round >= game.limit)) {
+    codeEnd(game);
     return;
   }
-  game.round += 1;
+  if (game.cleared) game.round += 1;
+  game.problem = game.cleared ? 1 : game.problem + 1;
+  game.cleared = false;
   game.layout = makeCode(game);
   game.buzz = null;
   game.waiting = new Set();
+  game.skips = new Set();
   game.marks = Object.fromEntries(eligible.map(seat => [seat.id, Array(4).fill(null)]));
-  step(game, "deduce", now, 180000, botDelay(game) * 4);
+  step(game, "deduce", now, 300000, botDelay(game) * 15 + game.random.int(0, 12000));
 }
 
 function checkCode(game, id, now) {
@@ -211,33 +359,44 @@ function checkCode(game, id, now) {
   game.buzz = null;
   if (correct) {
     seat.solved = true;
+    game.cleared = true;
     game.qualified.push(id);
     step(game, "pause", now, 4700);
   } else {
     game.waiting.add(id);
-    const remaining = game.seats.some(player => !player.left && !player.solved && !game.waiting.has(player.id));
-    if (remaining) {
-      game.phase = "deduce";
-      game.turn += 1;
-      scheduleBots(game, now, 4000);
-      game.dueAt = Math.max(now + 15000, game.roundDue);
-    } else step(game, "pause", now, 4200);
+    codeResume(game, now);
   }
+}
+
+// Back to the open problem, or on to a fresh one once every remaining player is locked out or asked to skip it.
+function codeResume(game, now) {
+  const open = game.seats.filter(player => !player.left && !player.solved && !game.waiting.has(player.id));
+  if (open.length && !open.every(player => game.skips.has(player.id))) {
+    game.phase = "deduce";
+    game.turn += 1;
+    scheduleBots(game, now, botDelay(game) * 3);
+    game.dueAt = Math.max(now + 15000, game.roundDue ?? game.dueAt);
+  } else step(game, "pause", now, 4200);
 }
 
 const code = {
   create(options) {
     const game = engineGame(options);
-    game.limit = 3;
+    // Three rounds for the broadcast's four players: one survivor per round until a single player is left.
+    game.limit = Math.max(1, game.seats.length - 1);
     game.qualified = [];
+    game.cleared = true;
+    game.departed = 0;
     codeRound(game, options.now);
     return game;
   },
   view(game, id) {
-    const marks = game.marks?.[id] ?? [];
     const seat = seatFor(game, id);
+    const marks = (seat && game.marks?.[id]) ?? [];
     const canMark = seat && !seat.solved && !game.waiting.has(id) && (game.phase === "deduce" || game.buzz === id);
+    const answering = seat && game.phase === "buzz" && game.buzz === id;
     const activity = game.activity;
+    const discarded = game.phase === "pause" && !game.cleared;
     const boards = [
       board("단서 카드", 3, game.layout.rules.map(rule => ({ text: rule.label, detail: String(rule.value), tone: "blue" }))),
       board("공개 카드", 7, game.layout.deck.map(card => ({
@@ -249,15 +408,23 @@ const code = {
         ...(canMark && { drop: { index }, ...(mark && { action: { type: "remove", index } }) }),
       })), "card-board")] : []),
       board("생존 확정 · 잠금", Math.min(4, game.seats.length), game.seats.map(player => ({
-        text: player.name, detail: player.solved ? "생존 확정" : game.waiting?.has(player.id) ? "다음 라운드 대기" : "추리 중",
+        text: player.name, tone: player.solved ? "mint" : undefined,
+        detail: player.left ? "자리 비움" : player.solved ? `${game.qualified.indexOf(player.id) + 1}번째 생존 확정` :
+          game.result ? "끝까지 못 맞힘" : game.waiting?.has(player.id) ? "오답 · 이 문제 잠금" : game.skips?.has(player.id) ? "넘기기 신청" : "추리 중",
       }))),
-      ...(activity ? [board("최근 공개 기록", 1, [{ text: activity.player + (activity.correct ? " 성공" : " 실패"), detail: activity.code }])] : []),
+      ...(activity ? [board("최근 공개 기록", 1, [{ text: activity.player + (activity.correct ? " 성공" : " 실패"), detail: activity.code || "시간 안에 말하지 못함" }])] : []),
+      ...(discarded ? [board("풀지 못한 문제의 코드", 1, [{ text: game.layout.solution, detail: "같은 라운드에서 새 문제가 나와요" }])] : []),
     ];
     return {
-      title: game.phase === "buzz" ? `${seatName(game, game.buzz)}의 등록 시간` : game.phase === "pause" ? "공개 판정" : "카드 단서를 맞춰 버저를 누르세요",
-      phase: game.phase, dueAt: game.dueAt, help: "공개 카드를 골라 네 칸 등록대에 놓으세요. 버저를 누르면 10초 안에 등록할 수 있습니다.",
-      boards, groups: canMark && game.phase === "deduce" ? [group("버저", [control("버저 누르기", { type: "buzz" }, "gold")])] :
-        game.buzz === id && marks.every(Boolean) ? [group("등록", [control("코드 카드 네 장 등록", { type: "lock" }, "gold")])] : [],
+      title: game.phase === "buzz" ? `${seatName(game, game.buzz)}의 대답 시간 · 10초` : game.phase === "pause" ? "공개 판정" :
+        game.phase === "finished" ? "비밀 코드 결과" : `${game.round}라운드 · 조건에 맞는 카드 네 장을 찾으면 버저`,
+      phase: game.phase, dueAt: game.dueAt,
+      help: "조건을 모두 만족하는 카드 네 장의 알파벳을 순서대로 늘어놓으면 코드예요. 버저를 누르고 10초 안에 코드를 말해요. 틀리면 이 문제에는 다시 답할 수 없고, 맞히면 바로 생존이 확정돼요.",
+      boards, groups: canMark && game.phase === "deduce" ? [group("버저", [control("버저 누르기", { type: "buzz" }, "gold"), game.skips.has(id) ?
+        { label: "넘기기 신청함", detail: "남은 사람이 모두 신청하면 새 문제", disabled: true } :
+        control("이 문제 넘기기", { type: "skip" }, "muted", "남은 사람이 모두 신청하면 새 문제")])] :
+        answering && marks.every(Boolean) ? [group("등록", [control("코드 카드 네 장 등록", { type: "lock" }, "gold")])] : [],
+      entry: answering ? { label: "코드 네 글자 · 알파벳 순서", type: "text", action: { type: "say" }, field: "value", submitLabel: "코드 말하기", maxLength: 4 } : undefined,
     };
   },
   act(game, id, move, now) {
@@ -273,6 +440,16 @@ const code = {
     }
     if (move.type === "lock" && game.buzz === id && marks.every(Boolean)) {
       checkCode(game, id, now);
+      return true;
+    }
+    if (move.type === "say" && game.buzz === id && typeof move.value === "string" && /^[a-z]{4}$/i.test(move.value.trim())) {
+      game.marks[id] = [...move.value.trim().toUpperCase()];
+      checkCode(game, id, now);
+      return true;
+    }
+    if (move.type === "skip" && game.phase === "deduce" && !game.skips.has(id)) {
+      game.skips.add(id);
+      if (game.seats.every(seat => seat.left || seat.solved || game.waiting.has(seat.id) || game.skips.has(seat.id))) step(game, "pause", now, 4200);
       return true;
     }
     if (move.type === "remove" && validIndex(move.index, marks.length) && marks[move.index]) {
@@ -296,8 +473,9 @@ const code = {
       game.marks[game.buzz].fill(null);
       checkCode(game, game.buzz, now);
     }
-    if (game.phase === "deduce" && now < game.dueAt) {
-      const bot = game.seats.find(seat => seat.bot && !seat.solved && !seat.left && !game.waiting.has(seat.id) && now >= botDueAt(game, seat));
+    if (game.phase === "deduce") {
+      const ready = game.seats.filter(seat => seat.bot && !seat.solved && !seat.left && !game.waiting.has(seat.id) && now >= botDueAt(game, seat));
+      const bot = ready.length ? game.random.pick(ready) : null;
       if (bot) {
         code.act(game, bot.id, { type: "buzz" }, now);
         const difficulty = botLevel(bot, game.botDifficulty);
@@ -311,12 +489,14 @@ const code = {
   },
   leave(game, id, now) {
     const player = seatFor(game, id);
-    if (!player) return;
-    player.left = true;
-    if (game.buzz === id) {
+    if (!player || game.result) return;
+    player.left = game.departed += 1;
+    const eligible = game.seats.filter(seat => !seat.left && !seat.solved);
+    if (eligible.length < 2 && (game.seats.length > 1 || !eligible.length)) codeEnd(game);
+    else if (game.buzz === id) {
       game.buzz = null;
-      step(game, "deduce", now, 10000);
-    }
+      codeResume(game, now);
+    } else if (game.phase === "deduce" && eligible.every(seat => game.waiting.has(seat.id) || game.skips.has(seat.id))) step(game, "pause", now, 4200);
   },
 };
 

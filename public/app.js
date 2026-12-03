@@ -11,11 +11,26 @@ import { GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } fro
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
 import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
+import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, installEffects, rain, setSound, sound, soundOn } from "./effects.js";
+import { createTournamentView } from "./tournament-view.js";
+import { createAuctionView } from "./auction-view.js";
+import { createGemsView } from "./gems-view.js";
 
 const $ = id => document.getElementById(id);
-const screens = ["identity", "rooms", "settings", "lobby", "picker", "game"];
+const screens = ["identity", "rooms", "settings", "lobby", "picker", "tournament", "game"];
+const MODES = [
+  { id: "tournament", name: "토너먼트", icon: FX.trophy, seats: "2~16명",
+    text: "1일차부터 탈락자가 나와요. 메인 매치와 감옥 매치, 유배지를 거쳐 마지막 한 명이 우승해요." },
+  { id: "casual", name: "캐주얼", icon: FX.living, seats: "1~16명",
+    text: "방을 만들고 하고 싶은 게임을 골라 가볍게 즐겨요. 탈락 없이 몇 판이든 할 수 있어요." },
+  { id: "practice", name: "게임 연습", icon: FX.key, seats: "혼자",
+    text: "아무 게임이나 혼자 해 봐요. 상대가 필요한 게임은 컴퓨터가 함께해요." },
+];
+const MODE_BY_ID = new Map(MODES.map(mode => [mode.id, mode]));
 const fixedMatchDifficulty = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
 const tabletopViews = {
+  "auction-mosaic": createAuctionView,
+  "gem-exchange": createGemsView,
   [GOMOKU_ID]: createGomokuView,
   [WALL_ID]: createWallView,
   [HEAVY_ID]: createHeavyView,
@@ -40,6 +55,13 @@ let tabletop;
 let lobbySeatsKey;
 let copiedRoomCode;
 let pollingError = false;
+let pendingMode = "casual";
+const tournamentView = createTournamentView($("tournament-root"), {
+  onBegin: trigger => roomAction("tournament", trigger, { type: "begin" }),
+  onToken: (trigger, target) => roomAction("tournament", trigger, { type: "token", target }),
+  onTrial: trigger => roomAction("tournament", trigger, { type: "trial" }),
+  onRematch: trigger => roomAction("rematch", trigger),
+});
 
 function readStorage(storage, key) {
   try { return window[storage].getItem(key); } catch { return null; }
@@ -135,6 +157,7 @@ function roomRow(item) {
   const open = item.stage === "lobby" && item.players < item.capacity;
   const state = item.stage === "lobby" ? open ? "대기 중" : "정원 마감" : item.stage === "finished" ? "종료" : "진행 중";
   const name = cell(item.title, "room-title");
+  if (MODE_BY_ID.has(item.mode)) name.append(cell(MODE_BY_ID.get(item.mode).name, "room-mode"));
   name.append(cell(item.code, "row-code"));
   const action = document.createElement("button");
   action.type = "button";
@@ -280,14 +303,19 @@ function settingsText(settings, difficulty = settings.difficulty) {
 
 function renderLobby() {
   const host = room.hostId === room.selfId;
+  const tournament = room.mode === "tournament";
   $("lobby-heading").textContent = room.settings.title;
-  $("lobby-settings").textContent = host ? "참가자가 모이면 할 게임을 골라 시작하세요." : "방장이 고른 게임을 함께 시작해요.";
+  $("lobby-settings").textContent = tournament ?
+    host ? "2~16명이 모이면 시작해요. 빈자리는 봇으로 채울 수 있어요." : "방장이 토너먼트를 시작하기를 기다려요." :
+    host ? "참가자가 모이면 할 게임을 골라 시작하세요." : "방장이 고른 게임을 함께 시작해요.";
   $("lobby-code").textContent = room.code;
   $("players-heading").textContent = `참가자 ${room.players.length} / ${room.settings.capacity}명`;
   $("start-game").hidden = !host;
+  $("start-game").textContent = tournament ? "토너먼트 시작" : "게임 시작";
   $("bot-difficulty-field").hidden = !host;
   $("bot-difficulty").value = room.settings.botDifficulty ?? "normal";
-  $("lobby-status").textContent = host ? "" : "방장이 게임을 고르기를 기다리는 중이에요.";
+  $("lobby-status").textContent = tournament ? "매일 메인 매치와 감옥 매치에서 탈락자가 나오고, 마지막 한 명이 우승해요." :
+    host ? "" : "방장이 게임을 고르기를 기다리는 중이에요.";
   if (copiedRoomCode !== room.code) {
     $("invite-link").hidden = true;
     $("copy-room").textContent = "초대 링크";
@@ -307,15 +335,27 @@ function disableLobbyControls(disabled) {
   }
 }
 
+function openPicker() {
+  showNotice();
+  catalogue.reset();
+  pickerForm.reset();
+  renderPicker();
+  showScreen("picker");
+}
+
 function renderPicker() {
-  const count = room.players.length;
-  $("picker-count").textContent = `현재 참가자 ${count}명 · 수용 인원에 맞는 게임을 고르세요.`;
-  catalogue.setParticipants(count);
+  const practice = room.mode === "practice";
+  const count = room.players.filter(player => !player.bot || !practice).length;
+  $("picker-heading").textContent = practice ? "연습할 게임" : "이번에 할 게임";
+  $("close-picker").textContent = practice ? "← 연습 끝내기" : "← 대기실";
+  $("picker-count").textContent = practice ? "아무 게임이나 골라 혼자 해 보세요. 상대가 필요한 게임은 컴퓨터가 함께해요." :
+    `현재 참가자 ${count}명 · 수용 인원에 맞는 게임을 고르세요.`;
+  catalogue.setParticipants(practice ? null : count);
   const selected = $("picker-form").elements.game.value;
   const variant = $("picker-form").elements.matchVariant;
   $("match-variant-setting").hidden = selected !== "rect-sum";
   variant.disabled = selected !== "rect-sum";
-  variant.options[1].disabled = count < 2 || count > 3;
+  variant.options[1].disabled = !practice && (count < 2 || count > 3);
   if (variant.options[1].disabled) variant.value = "";
   $("match-format").textContent = !variant.disabled && variant.value === "exile" ?
     "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : GAME_BY_ID.get(selected)?.format ?? "";
@@ -346,7 +386,12 @@ function renderRoundProgress(show, players, isCube, remaining) {
   const deadline = performance.now() + remaining;
   function tick() {
     const timeLeft = deadline - performance.now();
-    countdown.textContent = String(Math.max(1, Math.ceil(timeLeft / 1000)));
+    const text = String(Math.max(1, Math.ceil(timeLeft / 1000)));
+    if (countdown.textContent !== text) {
+      countdown.textContent = text;
+      animate(countdown, "fx-pop");
+      sound("tick");
+    }
     if (timeLeft > 0) countdownTimer = setTimeout(tick, Math.min(100, timeLeft));
     else poll();
   }
@@ -356,15 +401,23 @@ function renderRoundProgress(show, players, isCube, remaining) {
 let answerClockTimer;
 let pendingDraft = Promise.resolve();
 
-function renderAnswerClock(remaining) {
+function renderAnswerClock(remaining, locked = false) {
   clearTimeout(answerClockTimer);
   const clock = $("answer-clock");
   clock.hidden = remaining === undefined;
+  clock.removeAttribute("data-urgent");
   if (remaining === undefined) return;
   const deadline = performance.now() + remaining;
+  let shown;
   function tick() {
     const left = deadline - performance.now();
-    clock.textContent = Math.max(0, Math.ceil(left / 1000)) + "초 남음";
+    const seconds = Math.max(0, Math.ceil(left / 1000));
+    clock.textContent = locked ? `${seconds}초 뒤에 다시 답할 수 있어요` :
+      seconds >= 120 ? `${Math.floor(seconds / 60)}분 ${String(seconds % 60).padStart(2, "0")}초 남음` : seconds + "초 남음";
+    const urgent = !locked && seconds <= 5 && seconds > 0;
+    clock.toggleAttribute("data-urgent", urgent);
+    if (urgent && seconds !== shown) sound("tick");
+    shown = seconds;
     if (left > 0) answerClockTimer = setTimeout(tick, Math.min(left, 200));
     else poll();
   }
@@ -396,6 +449,9 @@ function renderGame(oldRoom, serverTime) {
   const countdown = stage === "countdown";
   const choosingFlags = stage === "question" && Boolean(answerUntil) && puzzle?.phase === "choose" && !watchingFlags;
   const tabletopState = garden ?? gomoku ?? wall ?? heavy ?? match;
+  const tour = Boolean(room.tournament);
+  const seated = players.filter(entry => entry.playing !== false);
+  const locked = stage === "question" && room.lockedUntil !== undefined;
   const showBoard = !finished || Boolean(tabletopState || roulette);
   const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}/${garden ? "garden" : ""}`;
 
@@ -434,12 +490,15 @@ function renderGame(oldRoom, serverTime) {
   if (tabletopState) tabletop?.update(tabletopState, selfId);
   const answerButton = $("answer-form").querySelector('button[type="submit"]');
   answerButton.textContent = isCube ? "개수 맞히기" : "고른 국기 확정";
-  challenge.enable(Boolean(puzzle && stage === "question" && !waiting && !watchingFlags && puzzle.phase !== "observe"));
-  renderRoundProgress(!tabletopState && !roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
+  challenge.enable(Boolean(puzzle && stage === "question" && !waiting && !watchingFlags && puzzle.phase !== "observe" &&
+    room.playing && !locked));
+  renderRoundProgress(!tabletopState && !roulette && !finished && (isCube || seated.length > 1), seated, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
   const clockedGame = tabletopState ?? roulette;
-  const myBid = gomoku?.phase === "bid" && !gomoku.seats.find(seat => seat.id === selfId)?.locked;
-  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || (match && !garden) || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
-  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
+  const mySeat = (gomoku ?? heavy)?.seats.find(seat => seat.id === selfId);
+  const myBid = gomoku?.phase === "bid" && mySeat && !mySeat.locked;
+  const myPick = heavy?.phase === "select" && mySeat && !mySeat.locked;
+  const deadline = stage !== "question" ? undefined : locked ? room.lockedUntil : choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || (match && !garden) || myBid || myPick ? clockedGame.dueAt : undefined;
+  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime, locked);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
@@ -453,10 +512,20 @@ function renderGame(oldRoom, serverTime) {
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
     garden ? `배치 ${garden.placements.length}개 · ${garden.seats.length}명` : tabletopState ? `${tabletopState.round}라운드` :
       room.flagTiebreak ? "만국기 동점 결정전" : isCube ? "큐브 세기" :
-        roulette ? `${roulette.round ?? 1}라운드 · ${roulette.turn}번째 턴` : `${round + 1}라운드 / ${room.openLobby ? 3 : roundLimit}`;
+        roulette ? `${roulette.round ?? 1}라운드 · ${Math.floor(roulette.turn)}번째 턴` : `${round + 1}라운드 / ${room.openLobby ? 3 : roundLimit}`;
   const gardenScore = seat => seat.points + seat.seriesScore;
-  $("score-label").textContent = garden ? `내 점수 ${gardenScore(garden.seats.find(seat => seat.id === selfId))}점` : gomoku ? `내 칩 ${gomoku.coins}개` : heavy ? `내 벌점 ${heavy.seats.find(seat => seat.id === selfId).penalty}점` : !finished && settings.games.length > 1 ?
-    `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.flagHits ?? player.totalScore}점`;
+  const gardenSeat = garden?.seats.find(seat => seat.id === selfId);
+  const heavySeat = heavy?.seats.find(seat => seat.id === selfId);
+  $("score-label").textContent = !room.playing ? "" : garden ? gardenSeat ? `내 점수 ${gardenScore(gardenSeat)}점` : "" :
+    gomoku ? gomoku.coins === undefined ? "" : `내 칩 ${gomoku.coins}개` : heavy ? heavySeat ? `내 벌점 ${heavySeat.penalty}점` : "" : !finished && settings.games.length > 1 ?
+      `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.flagHits ?? player.totalScore}점`;
+  $("spectator-badge").hidden = room.playing;
+  const pieceChip = $("piece-chip");
+  pieceChip.hidden = !room.openLobby;
+  if (!pieceChip.hidden && pieceChip.dataset.count !== String(player.pieces)) {
+    pieceChip.dataset.count = player.pieces;
+    pieceChip.replaceChildren(atlasSprite("/assets/matches/gems-atlas.webp", 8), cell(`피스 ${player.pieces}개`));
+  }
   $("progress").hidden = finished || Boolean(tabletopState || roulette);
   $("progress").replaceChildren(...Array.from({ length: roundLimit }, (_, index) => {
     const bar = document.createElement("i");
@@ -478,8 +547,8 @@ function renderGame(oldRoom, serverTime) {
       return row;
     }));
   }
-  const submitted = players.filter(player => player.submitted).length;
-  let status = waiting ? `답안 제출 완료 · ${submitted} / ${players.length}명` : "";
+  const submitted = seated.filter(player => player.submitted).length;
+  let status = waiting ? `답안 제출 완료 · ${submitted} / ${seated.length}명` : "";
   if (watchingFlags && stage === "question") status = "최하위 동점자끼리 진행 중이에요.";
   if (room.flagTiebreak === "playing" && waiting) status = "국기 선택을 마쳤어요.";
   if (revealed && player.flagRoundHits !== undefined) {
@@ -489,7 +558,8 @@ function renderGame(oldRoom, serverTime) {
   if (isCube && stage === "question" && room.feedback) status = room.feedback.message;
   if (countdown) status = "모두 맞혔어요.";
   if (revealed && !host && !status) status = "방장이 다음 단계를 열 때까지 기다려 주세요.";
-  if (finished && !host) status = room.openLobby ? "방장이 대기실로 돌아갈 때까지 기다려 주세요." : "방장이 다시 게임을 열 수 있어요.";
+  if (finished && !host) status = tour ? "방장이 결과를 확정하면 다음 단계로 넘어가요." :
+    room.openLobby ? "방장이 대기실로 돌아갈 때까지 기다려 주세요." : "방장이 다시 게임을 열 수 있어요.";
   $("answer-status").hidden = !status;
   $("answer-status").textContent = status;
 
@@ -508,14 +578,15 @@ function renderGame(oldRoom, serverTime) {
   $("next-round").hidden = !host || !revealed;
   $("next-round").textContent = round + 1 < roundLimit ? (room.openLobby && roundLimit === 4 && round === 2 ? "동점 결정전 시작" : "다음 라운드") :
     gameIndex + 1 < settings.games.length ? "다음 게임" : "최종 결과 보기";
-  $("rematch").hidden = !host || !finished;
-  $("rematch").textContent = room.openLobby ? "대기실로 돌아가기" : settings.capacity === 1 ? "다시 연습" : "다시 대결";
+  $("rematch").hidden = !host || !finished || tour;
+  $("rematch").textContent = room.mode === "practice" ? "다른 게임 연습하기" : room.openLobby ? "대기실로 돌아가기" : settings.capacity === 1 ? "다시 연습" : "다시 대결";
+  $("settle-stage").hidden = !host || !finished || !tour;
   $("winner").hidden = !finished;
   $("standings").hidden = !finished || Boolean(heavy);
   if (finished && heavy) {
     const names = heavy.result.winners.map(id => heavy.seats.find(seat => seat.id === id)).map(playerName);
     $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
-  } else if (finished) renderStandings(players, settings.games);
+  } else if (finished) renderStandings(seated, settings.games);
   renderPieces($("game-pieces"), player);
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");
@@ -529,18 +600,89 @@ function applyRoom(data) {
   const oldRoom = room;
   room = state;
   if (room.stage === "lobby") {
-    if (screen === "picker" && room.hostId === room.selfId) renderPicker();
+    if (room.mode === "practice") {
+      if (screen === "picker") renderPicker();
+      else openPicker();
+    } else if (screen === "picker" && room.hostId === room.selfId) renderPicker();
     else {
       renderLobby();
       showScreen("lobby");
     }
+  } else if (room.stage === "interlude") {
+    tournamentView.update(room, serverTime);
+    showScreen("tournament");
   } else {
     showScreen("game");
     renderGame(oldRoom, serverTime);
   }
+  announce(oldRoom?.code === room.code ? oldRoom : undefined);
+}
+
+function turnOwner(state) {
+  if (state?.stage !== "question") return undefined;
+  return (state.match?.garden ?? state.gomoku ?? state.wall ?? state.heavy ?? state.match ?? state.roulette)?.activeId;
+}
+
+function celebrate(me) {
+  if (!room.playing) {
+    banner({ title: "매치 종료", icon: FX.laurel, sound: "reveal" });
+    return;
+  }
+  const seated = room.players.filter(player => player.playing !== false);
+  const value = player => player.flagHits ?? player.totalScore;
+  const rank = seated.filter(player => value(player) > value(me)).length + 1;
+  if (rank === 1 && (seated.length > 1 || value(me) > 0)) {
+    banner({ title: seated.length > 1 ? "승리!" : "성공!", icon: FX.trophy, sound: "win", hold: 1500,
+      effect: () => { burst(null, "crown"); rain(2.6, [FX.sparkle]); } });
+  } else {
+    const last = seated.length > 1 && rank === seated.length;
+    banner({ title: seated.length > 1 ? `${rank}위` : "게임 종료", icon: FX.laurel, sound: last ? "lose" : "reveal" });
+  }
+}
+
+// Sounds and screen effects for what just changed in the room.
+function announce(old) {
+  if (!old) return;
+  const me = room.players.find(player => player.id === room.selfId);
+  const before = old.players.find(player => player.id === room.selfId);
+  const running = !["lobby", "interlude"].includes(room.stage);
+  if (running && room.matchId && old.matchId !== room.matchId) {
+    banner({ title: GAME_BY_ID.get(room.gameId).name, detail: room.playing ? "게임 시작" : "관전 시작", icon: FX.swords, sound: "drum", fresh: true });
+  }
+  if (old.stage === "lobby" && room.stage === "lobby" && room.players.length > old.players.length) sound("flip");
+  if (room.gameId === GAME_ID && running && old.matchId === room.matchId && old.round === room.round) {
+    if (!old.submitted && room.submitted) {
+      burst($("answer-form"), "sparkle");
+      flash("green");
+      sound("good");
+    } else if (room.lockedUntil && room.lockedUntil !== old.lockedUntil) {
+      animate($("answer-form"), "fx-shake");
+      flash("red");
+      sound("bad");
+    }
+  }
+  if (old.stage === "question" && room.stage === "reveal" && room.feedback && room.playing) {
+    if (room.feedback.points >= 1) {
+      burst($("result"), "sparkle");
+      sound("good");
+    } else if (!room.feedback.points) {
+      animate($("result"), "fx-shake");
+      sound("bad");
+    } else sound("reveal");
+  }
+  if (turnOwner(room) === room.selfId && turnOwner(old) !== room.selfId) {
+    sound("turn");
+    animate($("board-panel"), "fx-glow");
+  }
+  if (me && before && me.pieces > before.pieces) {
+    burst($("piece-chip").hidden ? null : $("piece-chip"), "coins");
+    sound("coin");
+  }
+  if (old.stage !== "finished" && room.stage === "finished" && old.matchId === room.matchId) celebrate(me);
 }
 
 function showRooms() {
+  tournamentView.destroy();
   showScreen("rooms");
   renderRoomList([]);
   poll();
@@ -635,22 +777,52 @@ $("player-menu").addEventListener("click", () => {
 const settingsForm = $("settings-form");
 const pickerForm = $("picker-form");
 
-$("create-room").addEventListener("click", () => {
-  showNotice();
-  $("room-name").value = `${playerId}님의 방`;
-  showScreen("settings");
-});
+for (const mode of MODES) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "frame mode-card";
+  card.dataset.mode = mode.id;
+  const name = cell(mode.name, "display-text");
+  const strong = document.createElement("strong");
+  strong.append(name);
+  const text = document.createElement("small");
+  text.textContent = mode.text;
+  const seats = document.createElement("em");
+  seats.textContent = mode.seats;
+  card.append(fxSprite(mode.icon), strong, text, seats);
+  card.addEventListener("click", () => {
+    showNotice();
+    if (mode.id === "practice") {
+      perform(card, async () => {
+        enterRoom(await request("/api/rooms", {
+          name: playerId, title: "게임 연습", mode: "practice", botDifficulty: "normal", startingPieces: STARTING_PIECES,
+        }));
+      });
+      return;
+    }
+    pendingMode = mode.id;
+    $("settings-heading").textContent = `${mode.name} 방 만들기`;
+    $("settings-mode-note").replaceChildren(fxSprite(mode.icon), cell(mode.text));
+    $("room-name").value = mode.id === "tournament" ? `${playerId}님의 토너먼트` : `${playerId}님의 방`;
+    showScreen("settings");
+  });
+  $("mode-grid").append(card);
+}
 settingsForm.addEventListener("submit", event => {
   event.preventDefault();
   perform(event.submitter, async () => {
     const result = await request("/api/rooms", {
-      name: playerId, title: $("room-name").value, botDifficulty: "normal", startingPieces: STARTING_PIECES,
+      name: playerId, title: $("room-name").value, mode: pendingMode, botDifficulty: "normal", startingPieces: STARTING_PIECES,
     });
     enterRoom(result);
   });
 });
-$("close-picker").addEventListener("click", () => {
+$("close-picker").addEventListener("click", event => {
   showNotice();
+  if (room.mode === "practice") {
+    roomAction("leave", event.currentTarget);
+    return;
+  }
   renderLobby();
   showScreen("lobby");
 });
@@ -696,16 +868,23 @@ $("copy-room").addEventListener("click", async () => {
   }
 });
 $("start-game").addEventListener("click", event => {
-  if (!room.openLobby) {
+  if (!room.openLobby || room.mode === "tournament") {
     roomAction("start", event.currentTarget);
     return;
   }
-  showNotice();
-  catalogue.reset();
-  pickerForm.reset();
-  renderPicker();
-  showScreen("picker");
+  openPicker();
 });
+$("settle-stage").addEventListener("click", event => roomAction("tournament", event.currentTarget, { type: "settle" }));
+function showSound() {
+  $("sound-toggle").textContent = soundOn() ? "소리 켜짐" : "소리 꺼짐";
+  $("sound-toggle").setAttribute("aria-pressed", String(soundOn()));
+}
+$("sound-toggle").addEventListener("click", () => {
+  setSound(!soundOn());
+  showSound();
+});
+showSound();
+installEffects();
 for (const button of document.querySelectorAll("[data-reserve-piece]")) {
   button.addEventListener("click", () => {
     const player = room.players.find(player => player.id === room.selfId);

@@ -2,35 +2,50 @@ import { botLevel, botDueAt, scheduleBots } from "./bot-level.mjs";
 import { randomSource, range, sum } from "./toolkit.mjs";
 
 const tintCount = 3;
+const wild = 3;
+const capacity = 13;
+const firstPrize = 4;
+const selectTime = 180000;
+const revealTime = 2600;
+const placeTime = 65000;
 const resetInventory = seat => {
   seat.cards = range(7);
   seat.chips = [2, 2, 2, 1];
 };
 const botTimes = { easy: 1150, normal: 920, hard: 650 };
 
-export function createHeavyTable(players, seed, difficulty, botDifficulty, now) {
+// The broadcast has no difficulty levels: every level plays the same rule card. `pieces` is unused because no piece is
+// spent in this match. `options.first` names the seat that holds the first-player marker in round one.
+export function createHeavyTable(players, seed, difficulty, botDifficulty, now, pieces, options = {}) {
   const random = randomSource(seed);
   const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }) => ({ id, name, botDifficulty, bot: Boolean(bot), choice: null,
     passed: false, penalty: 0, latestPenalty: 0, departed: false }));
   for (const seat of seats) resetInventory(seat);
+  const first = (seats.find(seat => seat.id === options.first) ?? seats[0]).id;
   const game = {
     seats, random, phase: "select", turn: 1, round: 1, limit: 14, botDifficulty,
-    stacks: difficulty === "hard" ? [[2], [3], [4]] : [[], [], []], queue: [],
-    first: seats[0].id, nextFirst: seats[0].id, placed: [], result: null,
+    stacks: [[], [], []], queue: [], first, nextFirst: first, placed: [], strikes: 0, leavers: [], result: null,
   };
   schedule(game, now);
   return game;
 }
 
 function schedule(game, now) {
-  game.dueAt = now + (game.phase === "select" ? 120000 : 65000);
-  scheduleBots(game, now, botTimes[game.botDifficulty]);
+  game.dueAt = now + ({ select: selectTime, reveal: revealTime }[game.phase] ?? placeTime);
+  scheduleBots(game, now, botTimes[game.botDifficulty] ?? botTimes.normal);
+}
+
+// Chips are shown first. The cards and the placement order follow when this short step ends.
+function startReveal(game, now) {
+  game.phase = "reveal";
+  game.turn += 1;
+  schedule(game, now);
 }
 
 function startPlacement(game, now) {
   const first = game.seats.findIndex(seat => seat.id === game.first);
   const priority = seat => (game.seats.indexOf(seat) - first + game.seats.length) % game.seats.length;
-  game.queue = game.seats.filter(seat => !seat.departed).sort((a, b) => Number(b.choice.tint === 3) - Number(a.choice.tint === 3) ||
+  game.queue = game.seats.filter(seat => !seat.departed).sort((a, b) => Number(b.choice.tint === wild) - Number(a.choice.tint === wild) ||
     b.choice.weight - a.choice.weight || priority(a) - priority(b));
   game.phase = "place";
   game.turn += 1;
@@ -55,14 +70,27 @@ function nextRound(game, now) {
   schedule(game, now);
 }
 
+// Fewer penalty points rank higher. On equal points the player penalised more recently ranks lower. Players who were
+// never penalised stay level: they share first place and keep seat order in `ranking`.
 function finalize(game) {
   const ranked = game.seats.filter(seat => !seat.departed).sort((a, b) => a.penalty - b.penalty || a.latestPenalty - b.latestPenalty);
+  const winners = ranked.filter(seat => seat.penalty === ranked[0].penalty && seat.latestPenalty === ranked[0].latestPenalty).map(seat => seat.id);
+  const span = Math.max(1, game.seats.length - 1);
   game.result = {
-    winners: ranked.filter(seat => seat.penalty === ranked[0].penalty && seat.latestPenalty === ranked[0].latestPenalty).map(seat => seat.id),
+    winners,
+    ranking: [...ranked.map(seat => seat.id), ...[...game.leavers].reverse()],
+    scores: Object.fromEntries(game.seats.map(seat => [seat.id, seat.departed ? 0 :
+      winners.includes(seat.id) ? 1 : 1 - ranked.indexOf(seat) / span])),
+    pieces: Object.fromEntries((game.seats.length > 1 ? winners : []).map(id => [id, Math.floor(firstPrize / winners.length)])),
   };
   game.phase = "finished";
   game.turn += 1;
   game.dueAt = null;
+}
+
+// A rock with a colour chip that can no longer pass has nothing to decide, so the table places it like a dealer would.
+function forced(game, seat) {
+  return seat.choice.tint !== wild && (seat.passed || game.queue.length <= 1);
 }
 
 export function playHeavyTable(game, id, move, now) {
@@ -74,7 +102,7 @@ export function playHeavyTable(game, id, move, now) {
     seat.cards.splice(seat.cards.indexOf(weight), 1);
     seat.chips[tint] -= 1;
     seat.choice = { weight, tint };
-    if (game.seats.every(entry => entry.departed || entry.choice)) startPlacement(game, now);
+    if (game.seats.every(entry => entry.departed || entry.choice)) startReveal(game, now);
     return true;
   }
   if (game.phase !== "place" || game.queue[0] !== seat) return false;
@@ -89,18 +117,19 @@ export function playHeavyTable(game, id, move, now) {
     return true;
   }
   if (move.action !== "place" || !Number.isInteger(move.stack) || move.stack < 0 || move.stack >= tintCount ||
-    (seat.choice.tint !== 3 && seat.choice.tint !== move.stack)) return false;
-  const { weight } = seat.choice;
+    (seat.choice.tint !== wild && seat.choice.tint !== move.stack)) return false;
+  const { weight, tint } = seat.choice;
   const stack = game.stacks[move.stack];
-  const penalty = sum(stack) + weight >= 13 ? stack.length : 0;
+  const penalty = sum(stack) + weight >= capacity ? stack.length : 0;
   if (penalty) {
     seat.penalty += penalty;
-    seat.latestPenalty = game.turn;
+    game.strikes += 1;
+    seat.latestPenalty = game.strikes;
     game.nextFirst = seat.id;
     game.stacks[move.stack] = [];
   }
   game.stacks[move.stack].push(weight);
-  game.placed.push({ id, weight, stack: move.stack, round: game.round, penalty });
+  game.placed.push({ id, weight, tint, stack: move.stack, round: game.round, penalty });
   game.queue.shift();
   if (game.queue.length) {
     game.turn += 1;
@@ -109,28 +138,44 @@ export function playHeavyTable(game, id, move, now) {
   return true;
 }
 
-function bestStack(game) {
+// A rainbow rock goes where it does not topple a stand. If every stand topples, it takes the fewest rocks.
+function wildStack(game, weight) {
   const totals = game.stacks.map(sum);
-  return totals.indexOf(Math.min(...totals));
+  const safe = range(tintCount).filter(index => totals[index] + weight < capacity);
+  if (safe.length) return safe.sort((a, b) => totals[a] - totals[b])[0];
+  return range(tintCount).sort((a, b) => game.stacks[a].length - game.stacks[b].length)[0];
 }
 
 function automated(game, seat) {
+  const level = seat.bot ? botLevel(seat, game.botDifficulty) : "easy";
   if (game.phase === "place") {
-    if (seat.bot && botLevel(seat, game.botDifficulty) !== "easy" && !seat.passed && game.queue.length > 1 && seat.choice.tint !== 3 &&
-      sum(game.stacks[seat.choice.tint]) + seat.choice.weight >= 13) return { action: "pass" };
-    return { action: "place", stack: seat.choice.tint === 3 ? bestStack(game) : seat.choice.tint };
+    const { weight, tint } = seat.choice;
+    const stack = tint === wild ? wildStack(game, weight) : tint;
+    const topples = sum(game.stacks[stack]) + weight >= capacity;
+    if (seat.bot && level !== "easy" && topples && !seat.passed && game.queue.length > 1) return { action: "pass" };
+    return { action: "place", stack };
   }
   const kinds = seat.chips.flatMap((amount, tint) => amount ? [tint] : []);
-  if (!seat.bot || botLevel(seat, game.botDifficulty) === "easy") return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(kinds) };
-  const stacks = game.stacks.map(sum);
+  if (level === "easy") {
+    const plain = kinds.filter(tint => tint !== wild);
+    return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(plain.length ? plain : kinds) };
+  }
+  const totals = game.stacks.map(sum);
+  const rivals = game.seats.filter(entry => !entry.departed).length - 1;
   const options = kinds.flatMap(tint => seat.cards.map(weight => {
-    const index = tint === 3 ? bestStack(game) : tint;
-    const total = stacks[index] + weight;
-    return { action: "select", weight, tint, score: total >= 13 ? -30 - game.stacks[index].length :
-      (tint === 3 ? -3 : 0) + weight - total / 2 + game.random.int(0, 2) };
+    const index = tint === wild ? wildStack(game, weight) : tint;
+    const total = totals[index] + weight;
+    const rocks = game.stacks[index].length;
+    if (total >= capacity) return { action: "select", weight, tint, score: -20 - 4 * rocks };
+    // A rival who places an equal or heavier rock on the same stand first can push this rock over the limit.
+    const exposed = weight > 0 && totals[index] + 2 * weight >= capacity;
+    const danger = exposed && tint !== wild ? Math.min(.8, rivals * (7 - weight) / 21) * (rocks + 1) * (level === "hard" ? 2 : 1) : 0;
+    return { action: "select", weight, tint, score: (weight ? weight * 1.2 : -2) + (capacity - 1 - total) / 4 - danger -
+      (tint === wild ? 4 : 0) + game.random.int(0, level === "hard" ? 1 : 2) };
   }));
   options.sort((a, b) => b.score - a.score);
-  return options[0];
+  const { action, weight, tint } = options[0];
+  return { action, weight, tint };
 }
 
 export function advanceHeavyTable(game, now) {
@@ -143,9 +188,12 @@ export function advanceHeavyTable(game, now) {
         if (now < at) return;
         playHeavyTable(game, seat.id, automated(game, seat), at);
       }
+    } else if (game.phase === "reveal") {
+      if (now < due) return;
+      startPlacement(game, due);
     } else {
       const seat = game.queue[0];
-      const at = seat.bot ? botDueAt(game, seat) : due;
+      const at = seat.bot || forced(game, seat) ? botDueAt(game, seat) : due;
       if (now < at) return;
       playHeavyTable(game, seat.id, automated(game, seat), at);
     }
@@ -154,15 +202,19 @@ export function advanceHeavyTable(game, now) {
 
 export function leaveHeavyTable(game, id, now) {
   const seat = game.seats.find(entry => entry.id === id);
+  if (!seat || seat.departed || game.result) return;
   seat.departed = true;
+  game.leavers.push(id);
   const remaining = game.seats.filter(entry => !entry.departed);
-  if (remaining.length === 1) {
+  if (remaining.length <= 1) {
     finalize(game);
     return;
   }
-  if (game.nextFirst === id) game.nextFirst = remaining[0].id;
-  if (game.first === id) game.first = game.nextFirst;
-  if (game.phase === "select" && remaining.every(entry => entry.choice)) startPlacement(game, now);
+  const index = game.seats.indexOf(seat);
+  const heir = range(game.seats.length).map(step => game.seats[(index + step) % game.seats.length]).find(entry => !entry.departed).id;
+  if (game.nextFirst === id) game.nextFirst = heir;
+  if (game.first === id) game.first = heir;
+  if (game.phase === "select" && remaining.every(entry => entry.choice)) startReveal(game, now);
   else if (game.phase === "place" && game.queue.includes(seat)) {
     const active = game.queue[0] === seat;
     game.queue = game.queue.filter(entry => entry !== seat);
@@ -176,14 +228,17 @@ export function leaveHeavyTable(game, id, now) {
 
 export function heavyTableView(game, self) {
   const { phase, turn, round, limit, stacks, placed, result, dueAt } = game;
-  const actor = game.queue[0];
+  const actor = phase === "place" ? game.queue[0] : undefined;
+  const open = phase === "place" || phase === "finished";
   return {
-    phase, turn, round, limit, stacks, placed, result, dueAt,
+    phase, turn, round, limit, stacks, placed, result, dueAt, firstId: game.first,
     seats: game.seats.map(({ id, name, bot, choice, penalty, passed, departed }) => ({
       id, name, bot, penalty, passed, departed, locked: Boolean(choice),
-      ...(id === self || phase !== "select" ? { choice } : {}),
+      ...(choice && phase !== "select" && { chip: choice.tint }),
+      ...(choice && (id === self || open) && { choice }),
     })),
-    activeId: phase === "place" ? actor.id : null,
+    activeId: actor?.id ?? null,
+    forced: Boolean(actor && forced(game, actor)),
     order: game.queue.map(({ id }) => id),
     inventory: game.seats.filter(({ id }) => id === self).map(({ chips, cards }) => ({ chips, cards }))[0],
   };

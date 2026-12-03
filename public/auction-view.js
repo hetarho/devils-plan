@@ -1,0 +1,297 @@
+import { animate, atlasSprite, burst, sound } from "./effects.js";
+
+const ATLAS = "/assets/matches/auction-atlas.webp";
+const SHAPES = ["원", "삼각", "별"];
+const TOKEN = [0, 1, 2];
+const BOX = [3, 4, 5];
+const SLOT = [6, 7, 8];
+const COIN = { 1: 9, 2: 10, 3: 11, 5: 12, 10: 13 };
+const TICKET = 14;
+const SEAL = 15;
+const LINES = [7, 56, 448, 73, 146, 292, 273, 84];
+const PHASE = { tag: "이름표 넣기", auction: "비공개 입찰", announce: "낙찰가 공개", finished: "최종 결과" };
+
+const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
+
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function coinStack(amount) {
+  const stack = make("span", "auc-stack");
+  let rest = amount;
+  for (const value of [10, 5, 3, 2, 1]) {
+    while (rest >= value && stack.childElementCount < 6) {
+      stack.append(sprite(COIN[value]));
+      rest -= value;
+    }
+  }
+  return stack;
+}
+
+function bingoBoard(card, mask, small) {
+  const grid = make("div", small ? "auc-bingo auc-bingo-small" : "auc-bingo");
+  const lit = LINES.filter(line => (mask & line) === line).reduce((all, line) => all | line, 0);
+  for (const [index, shape] of card.entries()) {
+    const filled = Boolean(mask & (1 << index));
+    const slot = make("div", "auc-slot");
+    slot.append(sprite(SLOT[shape]));
+    if (filled) slot.append(sprite(TOKEN[shape], "auc-token"));
+    if (lit & (1 << index)) slot.dataset.line = "";
+    slot.setAttribute("role", "img");
+    slot.setAttribute("aria-label", `${SHAPES[shape]}${filled ? " 채움" : " 빈칸"}`);
+    slot.style.animationDelay = `${index * 45}ms`;
+    grid.append(slot);
+  }
+  return grid;
+}
+
+export function createAuctionView(target, onPlay) {
+  const root = make("section", "auc");
+  target.replaceChildren(root);
+  let current, drawn, working = false;
+
+  async function send(trigger, action) {
+    if (working || current.phase === "finished") return;
+    working = true;
+    try {
+      await onPlay(trigger, current.turn, action);
+    } finally {
+      working = false;
+    }
+  }
+
+  function button(className, label, action, cue) {
+    const node = make("button", className);
+    node.type = "button";
+    if (label) node.setAttribute("aria-label", label);
+    node.addEventListener("click", () => {
+      if (cue) sound(cue);
+      void send(node, action);
+    });
+    return node;
+  }
+
+  function boxes(view, table) {
+    const row = make("div", "auc-boxes");
+    const hidden = view.phase === "tag";
+    const lots = view.phase === "announce" || view.phase === "finished" ? table.record.at(-1)?.lots : null;
+    for (const [shape, name] of SHAPES.entries()) {
+      const pickers = table.seats.filter(seat => seat.shape === shape && !hidden);
+      const mine = table.me?.shape === shape;
+      const box = table.me?.canTag ? button("auc-box", `${name} 상자에 이름표 넣기`, { type: "tag", shape }, "place") : make("div", "auc-box");
+      if (mine) box.dataset.mine = "";
+      box.dataset.shape = shape;
+      box.append(sprite(BOX[shape], "auc-box-art"));
+      const label = make("strong", "auc-box-name display-text");
+      label.append(sprite(TOKEN[shape]), name);
+      box.append(label);
+      if (table.me?.canTag) box.append(make("span", "auc-hint", "이름표 넣기"));
+      else if (hidden) box.append(make("span", "auc-hint", mine ? "내 이름표를 넣었어요" : "봉인됨"));
+      else {
+        const lot = make("div", "auc-lot");
+        for (let count = 0; count < pickers.length; count += 1) lot.append(sprite(TOKEN[shape]));
+        box.append(lot, make("span", "auc-hint", pickers.length ? `낙찰하면 ${name} ${pickers.length}개` : "이름표 없음"));
+        const tickets = make("div", "auc-tickets");
+        for (const seat of pickers) {
+          const ticket = make("span", "auc-ticket");
+          ticket.append(sprite(TICKET), make("b", "", seat.name));
+          if (seat.id === view.selfId) ticket.dataset.self = "";
+          tickets.append(ticket);
+        }
+        box.append(tickets);
+      }
+      if (lots && view.phase !== "finished") {
+        const price = make("div", "auc-price");
+        const lotInfo = lots[shape];
+        if (!lotInfo.count) price.append(make("span", "", "경매 없음"));
+        else if (lotInfo.secret) price.append(sprite(SEAL), make("span", "", "최고가 · 비공개"));
+        else if (lotInfo.cost === null) price.append(make("span", "", "입찰 없음"));
+        else price.append(coinStack(lotInfo.cost), make("span", "", `낙찰가 ${lotInfo.cost}원`));
+        box.append(price);
+      }
+      row.append(box);
+    }
+    return row;
+  }
+
+  function desk(view, table) {
+    const me = table.me;
+    const wrap = make("div", "auc-desk");
+    const purse = make("div", "auc-purse");
+    const held = me.coins.filter(coin => !coin.loaded);
+    const loaded = me.coins.filter(coin => coin.loaded);
+    const total = list => list.reduce((sum, coin) => sum + coin.value, 0);
+    purse.append(make("h3", "auc-caption", `내 동전 · ${total(held)}원`));
+    const coins = make("div", "auc-coins");
+    for (const coin of [...held].sort((a, b) => a.value - b.value)) {
+      const node = me.bidding ? button("auc-coin", `${coin.value}원 동전을 입찰함에 넣기`, { type: "coin", coin: coin.id }, "coin") : make("span", "auc-coin");
+      node.append(sprite(COIN[coin.value]));
+      coins.append(node);
+    }
+    if (!held.length) coins.append(make("span", "auc-hint", "남은 동전이 없어요."));
+    purse.append(coins);
+    wrap.append(purse);
+    if (me.bidding) {
+      const tray = make("div", "auc-tray");
+      tray.append(make("h3", "auc-caption", `입찰함 · ${total(loaded)}원`));
+      const inside = make("div", "auc-coins");
+      for (const coin of loaded) {
+        const node = button("auc-coin", `${coin.value}원 동전을 주머니로 되돌리기`, { type: "coin", coin: coin.id }, "tap");
+        node.append(sprite(COIN[coin.value]));
+        inside.append(node);
+      }
+      if (!loaded.length) inside.append(make("span", "auc-hint", "낼 동전을 눌러 담으세요. 낸 동전은 돌려받지 못해요."));
+      tray.append(inside);
+      const actions = make("div", "auc-actions");
+      const seal = button("frame primary auc-seal", "", { type: "bid" }, "place");
+      seal.append(sprite(SEAL), `${total(loaded)}원으로 봉인`);
+      seal.disabled = !loaded.length;
+      actions.append(seal);
+      if (me.pieces) {
+        const redeem = button("frame secondary", "", { type: "redeem" }, "coin");
+        redeem.textContent = `피스 1개 → 1원 (남은 피스 ${me.pieces}개)`;
+        actions.append(redeem);
+      }
+      if (!me.coins.length) {
+        const pass = button("frame secondary auc-pass", "", { type: "pass" });
+        pass.textContent = "입찰 포기 (바로 최하위)";
+        actions.append(pass);
+      }
+      tray.append(actions);
+      wrap.append(tray);
+    } else if (view.phase === "auction" && me.bid !== null) {
+      const sealed = make("div", "auc-tray auc-sealed");
+      sealed.append(sprite(SEAL), make("p", "", `${me.bid}원으로 봉인했어요. 다른 참가자를 기다리는 중이에요.`));
+      wrap.append(sealed);
+    }
+    return wrap;
+  }
+
+  function seats(view, table) {
+    const list = make("ul", "auc-seats");
+    for (const seat of table.seats) {
+      const item = make("li", "auc-seat");
+      if (seat.id === view.selfId) item.dataset.self = "";
+      if (seat.dropped || seat.left) item.dataset.out = "";
+      const state = seat.left ? "퇴장" : seat.dropped ? "입찰 실패 · 최하위" :
+        view.phase === "tag" ? seat.tagged ? "이름표 넣음" : "고르는 중" :
+          view.phase === "auction" ? seat.sealed ? "입찰 봉인" : "입찰 중" : SHAPES[seat.shape] ?? "";
+      const done = view.phase === "tag" ? seat.tagged : view.phase === "auction" ? seat.sealed : false;
+      item.append(sprite(done ? SEAL : TICKET), make("b", "", seat.name), make("small", "", state));
+      if (done) item.dataset.done = "";
+      list.append(item);
+    }
+    return list;
+  }
+
+  function record(view, table) {
+    const wrap = make("div", "auc-record");
+    wrap.append(make("h3", "auc-caption", "경매 공시"));
+    const grid = make("div", "auc-record-grid");
+    grid.append(make("span", "auc-record-head", "라운드"));
+    for (const [shape, name] of SHAPES.entries()) {
+      const head = make("span", "auc-record-head");
+      head.append(sprite(TOKEN[shape]), name);
+      grid.append(head);
+    }
+    for (const [index, entry] of table.record.entries()) {
+      const round = make("span", "auc-record-round");
+      round.append(make("b", "", `${index + 1}`));
+      if (entry.mine) {
+        const mine = make("small");
+        mine.append("내 입찰 ", sprite(TOKEN[entry.mine.shape]), `${entry.mine.bid}원`);
+        round.append(mine);
+      }
+      grid.append(round);
+      for (const lot of entry.lots) {
+        const cell = make("span", "auc-record-cell");
+        if (!lot.count) cell.append(make("small", "", "—"));
+        else {
+          const price = make("b");
+          if (lot.secret) price.append(sprite(SEAL), "비공개");
+          else if (lot.cost === null) price.append("입찰 없음");
+          else price.append(sprite(COIN[[10, 5, 3, 2, 1].find(value => value <= lot.cost) ?? 1]), `${lot.cost}원`);
+          cell.append(price, make("small", "", `${lot.count}개 · ${lot.names.join(", ")}`));
+          if (lot.secret) cell.dataset.secret = "";
+        }
+        grid.append(cell);
+      }
+    }
+    wrap.append(grid);
+    return wrap;
+  }
+
+  function finals(view, table) {
+    const list = make("ol", "auc-final");
+    const order = [...table.seats].sort((a, b) => a.final.place - b.final.place);
+    for (const seat of order) {
+      const item = make("li", "auc-final-row");
+      if (seat.id === view.selfId) item.dataset.self = "";
+      const text = make("div", "auc-final-text");
+      text.append(make("b", "display-text", `${seat.dropped || seat.left ? "최하위" : seat.final.place + "위"} · ${seat.name}`));
+      const haul = make("small");
+      for (const [shape] of SHAPES.entries()) haul.append(sprite(TOKEN[shape]), `${seat.final.stock[shape]} `);
+      haul.append(`· ${seat.final.lines}줄 빙고 · ${seat.final.cells}칸 · 남은 동전 ${seat.final.coins}원`);
+      text.append(haul);
+      item.append(bingoBoard(table.card, seat.final.mask, true), text);
+      list.append(item);
+    }
+    return list;
+  }
+
+  function update(view, selfId) {
+    const next = { ...view, selfId };
+    const key = JSON.stringify(next);
+    if (key === drawn) return;
+    drawn = key;
+    const previous = current;
+    current = next;
+    const table = view.table;
+    const head = make("header", "auc-head");
+    const title = make("h2", "auc-title display-text", "경매 빙고");
+    const rounds = make("div", "auc-rounds");
+    rounds.setAttribute("aria-label", `${table.round} / ${table.limit} 라운드`);
+    for (let round = 1; round <= table.limit; round += 1) {
+      const pip = make("i", "auc-pip");
+      if (round < table.round || view.phase === "finished") pip.dataset.state = "past";
+      else if (round === table.round) pip.dataset.state = "now";
+      rounds.append(pip);
+    }
+    const phase = make("p", "auc-phase", `${view.phase === "finished" ? "" : table.round + "라운드 · "}${PHASE[view.phase] ?? ""}`);
+    head.append(title, rounds, phase, make("p", "auc-help", Array.isArray(view.help) ? view.help.join(" ") : view.help ?? ""));
+
+    const nodes = [head];
+    if (view.phase === "finished") nodes.push(finals(next, table));
+    else {
+      const floor = make("div", "auc-floor");
+      const mine = make("div", "auc-mine");
+      mine.append(make("h3", "auc-caption", "빙고판 · 모두 같은 판이에요"), bingoBoard(table.card, 0, false));
+      floor.append(boxes(next, table), mine);
+      nodes.push(floor);
+      if (table.me && !table.me.dropped) nodes.push(desk(next, table));
+      nodes.push(seats(next, table));
+    }
+    if (table.record.length) nodes.push(record(next, table));
+    root.replaceChildren(...nodes);
+
+    if (previous && previous.phase !== view.phase) {
+      animate(phase, "fx-swap");
+      if (view.phase === "auction") {
+        sound("flip");
+        for (const box of root.querySelectorAll(".auc-box")) animate(box, "fx-pop");
+      } else if (view.phase === "announce") {
+        sound("reveal");
+        for (const price of root.querySelectorAll(".auc-price")) {
+          animate(price, "fx-drop");
+          burst(price, "sparkle");
+        }
+      } else if (view.phase === "tag") sound("turn");
+    } else if (!previous) for (const node of nodes) node.classList.add("match-enter");
+  }
+
+  return { update, destroy() { target.replaceChildren(); } };
+}

@@ -1,9 +1,13 @@
 import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
 import { randomSource, range } from "../toolkit.mjs";
 
+// Broadcast values: 5 min to open the bidding, 2 min to undercut, 2 min to build, first to 7 points, 3 pieces for first place.
 const bidTime = 5 * 60 * 1000;
 const counterTime = 2 * 60 * 1000;
 const turnTime = 2 * 60 * 1000;
+const target = 7;
+const prize = 3;
+// Site values: time to type the number after the buzzer, and how long bots think.
 const declareTime = 10000;
 const botBidDelay = { easy: 43000, normal: 31000, hard: 20000 };
 
@@ -114,26 +118,34 @@ function create(options) {
   const game = {
     phase: "new", round: 0, turn: 0, players: options.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty, score: 0 })),
     random, difficulty: options.difficulty ?? "normal", botDifficulty: options.botDifficulty ?? options.difficulty ?? "normal",
-    stacks: initialStacks(random), log: [],
+    stacks: initialStacks(random), log: [], placed: [], gone: [],
   };
   openRound(game, options.now);
   return game;
 }
 
-const competing = (game, player) => !game.finalists || game.finalists.has(player.id);
+// Players still playing: not gone, and not yet given a final place (the first to 7 and anyone above a tie for last).
+const competing = (game, player) => !player.left && !game.placed.includes(player.id);
+const rivals = game => game.players.filter(player => competing(game, player));
+
+// Somebody reached 7: fix the places above last. A tie for last keeps only the tied players in overtime to 7.
+function placeAbove(game, champion) {
+  const rest = rivals(game).filter(player => player !== champion).sort((a, b) => b.score - a.score);
+  const tied = rest.filter(player => player.score === rest.at(-1)?.score);
+  const overtime = tied.length > 1;
+  game.placed.push(champion.id, ...rest.slice(0, overtime ? rest.length - tied.length : rest.length).map(player => player.id));
+  if (overtime) {
+    game.overtime = true;
+    game.log.push(`최하위 동점 · ${tied.map(player => player.name).join(", ")}의 ${target}점 선취 연장전`);
+  }
+  return overtime;
+}
 
 function openRound(game, now) {
-  const winner = game.players.find(player => competing(game, player) && player.score >= 7);
-  if (winner) {
-    const lower = game.players.filter(player => player !== winner);
-    if (!game.finalists && lower.length === 2 && lower[0].score === lower[1].score) {
-      game.firstWinner = winner.id;
-      game.finalists = new Set(lower.map(player => player.id));
-      game.log.push("최하위 동점 · 두 사람이 7점 선취로 재대결");
-    } else {
-      finish(game);
-      return;
-    }
+  const champion = rivals(game).find(player => player.score >= target);
+  if (champion && !placeAbove(game, champion)) {
+    finish(game);
+    return;
   }
   const aim = makeGoal(game);
   if (!aim) {
@@ -147,40 +159,52 @@ function openRound(game, now) {
   game.turn += 1;
   game.bids = [];
   game.attempted = new Set();
+  game.skipped = new Set();
   game.declarer = undefined;
   game.builder = undefined;
   game.cut = undefined;
   game.reverse = false;
   game.movesUsed = 0;
   game.dueAt = now + bidTime;
+  game.pace = Object.fromEntries(game.players.map(player => [player.id, game.random.int(0, 6000)]));
   scheduleBots(game, now, botBidDelay[game.botDifficulty] + game.random.int(0, 3000));
 }
 
-function finish(game, remainingFinalist) {
+// Best to worst: fixed places, then the remaining players by score (seat order on ties), then whoever left, latest first.
+function finish(game) {
   game.phase = "finished";
   game.turn += 1;
-  const best = Math.max(...game.players.map(player => player.score));
-  const clear = player => game.finalists ? player.id === game.firstWinner || player.id === remainingFinalist || player.score >= 7 : player.score === best;
+  const stay = [...game.placed, ...rivals(game).sort((a, b) => b.score - a.score).map(player => player.id)];
+  const first = game.players.find(player => player.id === stay[0]);
+  const cleared = first?.score >= target;
   game.result = {
-    scores: Object.fromEntries(game.players.map(player => [player.id, Number(clear(player))])),
+    scores: Object.fromEntries(game.players.map(player => {
+      const place = stay.indexOf(player.id);
+      return [player.id, place < 0 ? 0 : stay.length > 1 ? 1 - place / (stay.length - 1) : Number(cleared || game.players.length > 1)];
+    })),
     messages: Object.fromEntries(game.players.map(({ id, score }) => [id, `수식의 탑 ${score}점`])),
+    ranking: [...stay, ...[...game.gone].reverse()],
+    ...(cleared && { pieces: { [first.id]: prize } }),
   };
 }
 
-function returnFromBuzzer(game, now, accept) {
+// Ends the bidding once nobody can still bid: everyone answered, 1 move cannot be undercut, or all asked to void the problem.
+function closeBids(game, now) {
   const best = game.bids.at(-1);
-  const allAttempted = game.players.every(player => !competing(game, player) || game.attempted.has(player.id));
-  if (allAttempted) {
-    startBuild(game, now);
-    return;
-  }
-  if (accept && best && game.bids.length === 1) game.dueAt = now + counterTime;
-  else game.dueAt = game.remaining + now;
+  const done = player => game.attempted.has(player.id) || (!best && game.skipped.has(player.id));
+  if (best?.limit !== 1 && !rivals(game).every(done)) return false;
+  startBuild(game, now);
+  return true;
+}
+
+function returnFromBuzzer(game, now, accept) {
+  if (closeBids(game, now)) return;
+  const first = accept && game.bids.length === 1;
+  game.dueAt = first ? now + counterTime : game.remaining + now;
   game.phase = "bid";
   game.turn += 1;
   game.declarer = undefined;
-  scheduleBots(game, now, botBidDelay[game.botDifficulty] * .75 + game.random.int(0, 3500));
-  if (best?.limit === 1) startBuild(game, now);
+  scheduleBots(game, now, botBidDelay[game.botDifficulty] * (game.bids.length ? .3 : .75) + game.random.int(0, 3500));
 }
 
 function startBuild(game, now) {
@@ -209,7 +233,16 @@ function act(game, id, move, now) {
   const player = game.players.find(entry => entry.id === id);
   if (!player || !competing(game, player) || !move || game.result) return false;
   if (game.phase === "bid") {
-    if (move.type !== "buzz" || game.attempted.has(id) || game.bids.at(-1)?.limit === 1) return false;
+    if (game.attempted.has(id) || game.bids.at(-1)?.limit === 1) return false;
+    if (move.type === "skip") {
+      // Before any bid this only asks to void the problem; in the undercut window it gives up the one chance.
+      const waived = game.bids.length ? game.attempted : game.skipped;
+      if (waived.has(id)) return false;
+      waived.add(id);
+      closeBids(game, now);
+      return true;
+    }
+    if (move.type !== "buzz") return false;
     game.attempted.add(id);
     game.phase = "declare";
     game.turn += 1;
@@ -262,18 +295,21 @@ function act(game, id, move, now) {
   return true;
 }
 
+// Bots race for the opening bid at slightly different moments so the same seat does not always buzz first.
+const bidTimeFor = (game, player) => botDueAt(game, player) + (game.bids.length ? 0 : game.pace[player.id]);
+
 function bidder(game) {
-  const best = game.bids.at(-1);
-  if (best && best.limit <= game.aim.route.length) return undefined;
-  return game.players.filter(player => player.bot && competing(game, player) && !game.attempted.has(player.id))
-    .sort((a, b) => botDueAt(game, a) - botDueAt(game, b))[0];
+  return rivals(game).filter(player => player.bot && !game.attempted.has(player.id))
+    .sort((a, b) => bidTimeFor(game, a) - bidTimeFor(game, b))[0];
 }
 
 function advance(game, now) {
   while (!game.result) {
     if (game.phase === "bid") {
       const player = bidder(game);
-      if (player && botDueAt(game, player) <= now && botDueAt(game, player) < game.dueAt) act(game, player.id, { type: "buzz" }, botDueAt(game, player));
+      const beaten = game.bids.at(-1)?.limit <= game.aim.route.length;
+      const at = player && bidTimeFor(game, player);
+      if (player && at <= now && at < game.dueAt) act(game, player.id, { type: beaten ? "skip" : "buzz" }, at);
       else if (game.dueAt <= now) startBuild(game, game.dueAt);
       else break;
     } else if (game.phase === "declare") {
@@ -300,23 +336,25 @@ function advance(game, now) {
 }
 
 function leave(game, id, now) {
-  game.players = game.players.filter(player => player.id !== id);
+  const player = game.players.find(entry => entry.id === id);
+  if (!player || player.left || game.result) return;
+  player.left = true;
+  game.gone.push(id);
+  game.placed = game.placed.filter(entry => entry !== id);
   game.bids = game.bids.filter(bid => bid.id !== id);
-  if (game.finalists?.delete(id) && game.finalists.size === 1) {
-    const finalist = game.players.find(player => game.finalists.has(player.id));
-    finish(game, finalist.id);
-    return;
-  }
-  if (game.phase === "build" && game.builder.id === id) settleBuild(game, now, false);
+  if (rivals(game).length < 2) finish(game);
+  else if (game.phase === "build" && game.builder.id === id) settleBuild(game, now, false);
   else if (game.phase === "declare" && game.declarer === id) returnFromBuzzer(game, now, false);
+  else if (game.phase === "bid") closeBids(game, now);
 }
 
 function view(game, id) {
   const { phase, round, aim, dueAt, players, bids } = game;
   const last = bids.at(-1);
+  const self = players.find(player => player.id === id);
   const mine = phase === "build" && game.builder.id === id;
   const waiting = phase === "declare" && game.declarer === id;
-  const canBid = phase === "bid" && (!game.finalists || game.finalists.has(id)) && !game.attempted.has(id) && last?.limit !== 1;
+  const canBid = phase === "bid" && self && competing(game, self) && !game.attempted.has(id) && last?.limit !== 1;
   const levels = Math.max(...game.stacks.map(stack => stack.length));
   const cells = range(levels * game.stacks.length).map(index => {
     const from = index % game.stacks.length;
@@ -344,12 +382,20 @@ function view(game, id) {
     label: "참가자 점수", columns: players.length, style: "score-board",
     cells: players.map(player => {
       const bid = bids.find(entry => entry.id === player.id);
-      return { text: player.name, detail: `${player.score}점${bid ? ` · ${bid.limit}회 선언` : ""}` };
+      const place = game.result ? game.result.ranking.indexOf(player.id) : game.placed.indexOf(player.id);
+      const state = player.left ? "자리 비움" : place >= 0 ? `${place + 1}위 확정` : bid ? `${bid.limit}회 선언` :
+        phase === "bid" && (game.attempted.has(player.id) || (!last && game.skipped.has(player.id))) ? "넘김" : "";
+      return { text: player.name, detail: `${player.score}점${state && ` · ${state}`}` };
     }),
   });
   const groups = [];
   if (canBid) groups.push({
-    label: "이동 횟수 경쟁", controls: [{ label: last ? "더 적은 횟수 버저" : "선언 버저", action: { type: "buzz" } }],
+    label: "이동 횟수 경쟁", controls: [
+      { label: last ? "더 적은 횟수 버저" : "선언 버저", action: { type: "buzz" }, detail: last ? "성공 +2 · 실패 −2" : "성공 +1 · 실패 −1" },
+      last ? { label: "더 줄이지 않기", action: { type: "skip" }, tone: "muted" } :
+        game.skipped.has(id) ? { label: "넘기기 신청함", detail: "모두 신청하면 무효", disabled: true } :
+          { label: "이 문제 넘기기", detail: "모두 신청하면 무효", action: { type: "skip" }, tone: "muted" },
+    ],
   });
   if (mine) groups.push({
     label: "뒤집을 묶음 고르기",
@@ -371,17 +417,18 @@ function view(game, id) {
     ],
   });
   return {
-    phase, round, title: game.finalists ? "수식의 탑 · 동점 결정전" : "수식의 탑", ...(phase === "finished" ? {} : { dueAt }),
+    phase, round, title: game.overtime ? "수식의 탑 · 최하위 연장전" : "수식의 탑", ...(phase === "finished" ? {} : { dueAt }),
     help: phase === "finished" ? "책상에 마지막으로 쌓인 탑과 경기 점수입니다." :
       `목표 ${aim.value} · ${aim.floors}층. ${phase === "build"
-        ? `${players.find(player => player.id === game.builder.id)?.name}님이 ${game.builder.limit}회 안에 탑을 옮깁니다. 위에서 블록까지 고른 뒤 옮기거나 뒤집으세요.`
-        : last ? `현재 ${last.limit}회 선언. 정해진 시간 안에 더 적은 횟수를 선언할 수 있습니다.` : "탑을 읽고 필요한 이동 횟수를 선언하세요."}`,
+        ? `${players.find(player => player.id === game.builder.id)?.name}님이 2분 안에 정확히 ${game.builder.limit}회 이동으로 탑을 완성해야 해요. 위에서 블록까지 고른 뒤 옮기거나 뒤집으세요.`
+        : last ? `현재 ${last.limit}회 선언. 다른 사람은 2분 안에 한 번만 더 적은 횟수를 부를 수 있어요.` : "맨 위가 기호 없는 숫자인 탑을 위에서 아래로 읽어요. 필요한 이동 횟수를 5분 안에 버저로 선언하세요."}`,
     boards, groups,
     ...(waiting ? { entry: {
       label: "필요한 이동 횟수", type: "number", min: 1, max: last ? last.limit - 1 : 14,
       action: { type: "limit" }, field: "limit", submitLabel: "이동 횟수 선언",
     } } : {}),
-    results: game.log.slice(-4),
+    results: [...game.log.slice(-4), ...(game.result?.ranking.map((seat, place) =>
+      `${place + 1}위 ${players.find(player => player.id === seat)?.name}`) ?? [])],
   };
 }
 

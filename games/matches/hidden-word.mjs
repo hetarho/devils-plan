@@ -2,22 +2,47 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { botDueAt, botLevel, scheduleBots } from "../bot-level.mjs";
 import {
-  board, botDelay, control, engineGame, finish, finishByPoints, group, publicScores, seatFor, step, textEntry,
+  board, botDelay, control, engineGame, group, publicScores, seatFor, step, textEntry,
 } from "./private-common.mjs";
+import { settle } from "./private-duels.mjs";
 
 const { words, answers } = JSON.parse(gunzipSync(readFileSync(new URL("./word-data/association.json.gz", import.meta.url))));
 const wordIndex = new Map(words.map((word, index) => [word, index]));
 const answerWords = Object.keys(answers);
+// Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const threshold = 95;
 const hintLimit = 10;
-const selectionTime = 45000;
 const hintTime = 15 * 60000;
 const guessTime = 5 * 60000;
+const stageLimit = 3;
+const firstPrize = 4;
+// Before round one the players had 30 minutes with a similarity terminal; that is the cap for choosing the first word.
+const prepTime = 30 * 60000;
+// The rule card gives no limit for picking an envelope or the second word; the site caps both.
+const selectionTime = 45000;
 const revealTime = 6500;
+const probeLimit = 60;
 const activeSeats = game => game.seats.filter(seat => !seat.left);
 const noun = value => typeof value === "string" ? value.normalize("NFC").trim() : "";
 const koreanWord = /^[가-힣]{1,15}$/;
-const similarity = (secret, hint) => answers[secret].scores.charCodeAt(wordIndex.get(hint)) - 32;
+const percent = score => `${score.toFixed(1)}%`;
+
+// The bundled data ranks every noun by closeness to each hidden word. The show's numbers moved in half steps: a near
+// identical word passed 95, clearly related words sat near 80, loose ones near 50 and unrelated ones near 0.
+const lastRank = words.length - 1;
+const scale = [[1, 99.5], [40, 95], [600, 78], [5000, 55], [40000, 20], [lastRank, 0]];
+const places = new Map();
+
+function similarity(secret, hint) {
+  if (secret === hint) return 100;
+  if (!places.has(secret)) places.set(secret, new Map(answers[secret].nearest.map((index, place) => [index, place + 1])));
+  const index = wordIndex.get(hint);
+  const stored = answers[secret].scores.charCodeAt(index) - 32;
+  const rank = Math.max(1, Math.min(lastRank, places.get(secret).get(index) ?? lastRank * (1 - stored / 100) ** 2));
+  const upper = Math.max(1, scale.findIndex(([edge]) => rank <= edge));
+  const [[near, high], [far, low]] = [scale[upper - 1], scale[upper]];
+  return Math.round(2 * (high + (low - high) * Math.log(rank / near) / Math.log(far / near))) / 2;
+}
 
 function openEnvelopes(game) {
   return game.envelopes.map((_, index) => index).filter(index => !game.seats.some(seat => seat.envelope === index));
@@ -36,7 +61,7 @@ function prepareRound(game, round, now) {
   game.hints = [];
   game.history = [];
   for (const seat of activeSeats(game)) seat.word = null;
-  step(game, "choose", now, selectionTime, botDelay(game));
+  step(game, "choose", now, round === 1 ? prepTime : selectionTime, botDelay(game));
 }
 
 function chooseEnvelope(game, seat, index, now) {
@@ -53,11 +78,21 @@ function startHintStage(game, now) {
   step(game, "hints", now, hintTime, botDelay(game));
 }
 
+// Rank by points; the rule card names no tiebreak, so equal points keep seat order. First place takes the pieces.
+function finishWords(game) {
+  const order = activeSeats(game).filter(seat => !seat.house).sort((a, b) => b.points - a.points);
+  const top = order[0]?.points ?? 0;
+  const bottom = order.at(-1)?.points ?? 0;
+  settle(game, order.map(seat => seat.id), id => top === bottom ? Number(top > 0) : (seatFor(game, id).points - bottom) / (top - bottom),
+    Object.fromEntries(order.map((seat, place) => [seat.id, `${place + 1}위 · 최종 ${seat.points}점`])),
+    order.length ? { [order[0].id]: firstPrize } : undefined);
+}
+
 function nextSpeaker(game, now) {
   const id = game.order.slice(game.orderIndex).find(id => seatFor(game, id));
   if (!id) {
     if (game.round === 1) prepareRound(game, 2, now);
-    else finishByPoints(game);
+    else finishWords(game);
     return;
   }
   game.orderIndex = game.order.indexOf(id) + 1;
@@ -69,6 +104,22 @@ function nextSpeaker(game, now) {
   game.history = [];
   game.spent = new Set();
   startHintStage(game, now);
+}
+
+// The prep terminal: a private look at how close any noun is to each word in the seat's own envelope.
+function probeWord(game, seat, word) {
+  if (!koreanWord.test(word)) return false;
+  const scores = wordIndex.has(word) ? game.envelopes[seat.envelope].map(own => similarity(own, word)) : null;
+  seat.probes = [...(seat.probes ?? []).filter(row => row.word !== word), { word, scores }].slice(-probeLimit);
+  return true;
+}
+
+function probeBoard(game, seat) {
+  const own = game.envelopes[seat.envelope];
+  return board("내 유사도 확인 기록", own.length + 1, [{ text: "확인한 단어", tone: "muted" },
+    ...own.map(word => ({ text: word, tone: "gold", detail: word === seat.firstWord ? "1라운드 사용" : undefined })),
+    ...seat.probes.flatMap(row => [{ text: row.word, detail: row.scores ? undefined : "유사도 데이터 없음" },
+      ...own.map((_, index) => row.scores ? { text: percent(row.scores[index]), tone: row.scores[index] >= threshold ? "mint" : undefined } : {})])]);
 }
 
 function chooseWord(game, seat, word, now) {
@@ -132,7 +183,7 @@ function scoreGuesses(game, now) {
     text: seat.name, detail: value.length ? `${value.join(" / ")}${correct ? ` · 정답 +${game.round}점` : ""}` : "미제출",
     tone: correct ? "mint" : undefined,
   })), presenterPoints: hits.length ? 0 : presenterPoints });
-  game.showSecret = Boolean(hits.length) || game.stage === 3;
+  game.showSecret = Boolean(hits.length) || game.stage === stageLimit;
   step(game, "scored", now, revealTime);
 }
 
@@ -187,20 +238,23 @@ function titleAndHelp(game, own) {
   const { round, stage, phase, speaker } = game;
   if (phase === "finished") return { title: "히든 워드 결과" };
   if (phase === "envelopes") return { title: "봉투 고르기", help: own?.envelope === undefined ?
-    "단어 다섯 개가 든 봉투 하나를 고르세요." : "다른 참가자가 봉투를 고르고 있습니다." };
-  if (phase === "choose") return { title: `${round}라운드 · 비밀 단어 고르기`,
-    help: own?.word ? "다른 참가자가 비밀 단어를 고르고 있습니다." : "내 봉투에서 이번 라운드에 숨길 단어 하나를 고르세요." };
+    "명사 다섯 개가 든 봉투 여섯 개 중 하나를 골라요." : "다른 참가자가 봉투를 고르고 있어요." };
+  if (phase === "choose") return { title: round === 1 ? "1라운드 준비 · 유사도 확인과 비밀 단어 고르기" : `${round}라운드 · 비밀 단어 고르기`,
+    help: (own?.word ? "다른 참가자가 비밀 단어를 고르고 있어요." : round === 1 ? "내 봉투에서 1라운드에 숨길 단어 하나를 골라요." :
+      "남은 네 단어 중 2라운드에 숨길 단어 하나를 골라요. 2라운드는 모든 승점이 2배예요.") +
+      (round === 1 && own ? " 모두가 고르기 전까지 단어를 입력해 내 봉투 단어들과의 유사도를 미리 확인할 수 있어요." : "") };
   const presenter = seatFor(game, speaker);
   const period = `${round}라운드 · ${stage}차`;
   if (phase === "hints") {
     const used = game.hints.filter(hint => hint.stage === stage).length;
     return { title: `${period} · ${presenter.name}의 힌트 제시`,
-      help: own === presenter ? `한글 명사를 입력하세요. 고유명사도 쓸 수 있습니다. ${threshold}% 이상이면 추리가 시작됩니다. 이번 차수 힌트 ${used}/${hintLimit}` :
-        `출제자가 힌트를 입력하고 있습니다. ${threshold}% 이상이 나오면 추리가 시작됩니다.` };
+      help: own === presenter ? `한글 명사를 입력해요. 고유명사도 쓸 수 있어요. ${threshold}% 이상이면 바로 추리가 시작돼요. ` +
+        `${hintLimit}개 안에 나오지 않거나 시간이 끝나면 가장 가까운 단어가 공개돼요. 이번 차수 힌트 ${used}/${hintLimit}` :
+        `출제자가 힌트를 입력하고 있어요. ${threshold}% 이상이 나오거나 힌트 ${hintLimit}개가 끝나면 추리가 시작돼요.` };
   }
   if (phase === "guesses") return { title: `${period} · ${presenter.name}의 단어 추리`,
-    help: own === presenter ? "다른 참가자들이 답을 쓰고 있습니다." : game.guesses.has(own?.id) ? "답을 제출했습니다." :
-      "힌트와 유사도를 보고 정답을 적으세요. 답은 동시에 공개됩니다." };
+    help: own === presenter ? "다른 참가자들이 답을 쓰고 있어요." : game.guesses.has(own?.id) ? "답을 제출했어요." :
+      `힌트와 유사도를 보고 정답을 적어요. 답은 동시에 공개돼요. 맞히면 ${round}점, 아무도 못 맞히면 출제자가 ${stage * round}점을 얻어요.` };
   const last = game.history.at(-1);
   return { title: game.showSecret ? `${period} · 정답 ${game.secret}` : `${period} · 정답자 없음`,
     help: last.presenterPoints ? `${presenter.name} +${last.presenterPoints}점` : undefined };
@@ -222,6 +276,10 @@ export const hiddenWord = {
   minimumPlayers: 2,
   hintError(game, value) {
     return hintError(game, noun(value));
+  },
+  // Shown similarity of a hint for a hidden word, or undefined when the data has no such pair.
+  similarity(secret, value) {
+    return Object.hasOwn(answers, secret) && wordIndex.has(noun(value)) ? similarity(secret, noun(value)) : undefined;
   },
   create(options) {
     const game = engineGame(options, true);
@@ -245,7 +303,7 @@ export const hiddenWord = {
     for (let n = 1; n <= stage; n += 1) {
       const hints = game.hints.filter(hint => hint.stage === n);
       if (hints.length) boards.push(board(`${n}차 공개 힌트`, 3, hints.map(hint => ({ text: hint.word,
-        detail: `${hint.score}%${hint.automatic ? " · 자동 공개" : ""}`, tone: hint.score >= threshold ? "mint" : undefined,
+        detail: `${percent(hint.score)}${hint.automatic ? " · 자동 공개" : ""}`, tone: hint.score >= threshold ? "mint" : undefined,
       }))));
     }
     for (const result of game.history) boards.push(board(`${result.stage}차 공개 답안`, 3, result.rows));
@@ -255,6 +313,8 @@ export const hiddenWord = {
       .map(index => control(`${index + 1}번 봉투`, { type: "envelope", index }, "gold")))];
     if (phase === "choose" && !own.word) view.groups = [group("내 봉투", wordChoices(game, own)
       .map(word => control(word, { type: "choose", value: word }, "gold")))];
+    if (phase === "choose" && game.round === 1) view.entry = textEntry("유사도를 확인할 단어", { type: "probe" }, "유사도 확인", 15);
+    if (own.probes?.length && (phase === "choose" || phase === "hints" && isPresenter)) boards.push(probeBoard(game, own));
     if (phase === "hints" && isPresenter) view.entry = textEntry("힌트 단어", { type: "hint" }, "유사도 공개", 15);
     if (phase === "guesses" && !isPresenter && !game.guesses.has(id)) {
       if (game.drafts.has(id)) boards.push(board("내 첫 번째 답", 1, [{ text: game.drafts.get(id), tone: "gold" }]));
@@ -267,6 +327,7 @@ export const hiddenWord = {
     if (!own || !move || now >= game.dueAt) return false;
     if (game.phase === "envelopes" && move.type === "envelope") return chooseEnvelope(game, own, move.index, now);
     if (game.phase === "choose" && move.type === "choose") return chooseWord(game, own, noun(move.value), now);
+    if (game.phase === "choose" && game.round === 1 && move.type === "probe") return probeWord(game, own, noun(move.value));
     if (game.phase === "hints" && id === game.speaker && move.type === "hint") return submitHint(game, noun(move.value), now);
     if (game.phase === "guesses" && id !== game.speaker) return submitGuess(game, id, move, now);
     return false;
@@ -292,7 +353,7 @@ export const hiddenWord = {
         const step = game.hints.filter(hint => hint.stage === game.stage).length;
         const weaker = level === "easy" && step < 2 || level === "normal" && step === 0;
         const pool = weaker ? candidates.filter(word => similarity(game.secret, word) < threshold) :
-          candidates.filter(word => similarity(game.secret, word) === threshold);
+          candidates.filter(word => similarity(game.secret, word) >= threshold && similarity(game.secret, word) <= threshold + 1);
         submitHint(game, game.random.pick(pool.length ? pool : candidates.slice(0, 4)), now);
         if (game.phase === phase) scheduleBots(game, now, botDelay(game));
       }
@@ -314,8 +375,9 @@ export const hiddenWord = {
     const seat = seatFor(game, id);
     if (!seat || game.phase === "finished") return;
     seat.left = true;
+    seat.leftAt = game.exits = (game.exits ?? 0) + 1;
     const remaining = activeSeats(game);
-    if (remaining.length <= 1) finish(game, Object.fromEntries(remaining.map(seat => [seat.id, 1])));
+    if (remaining.length <= 1) settle(game, remaining.map(seat => seat.id), () => 1);
     else if (id === game.speaker) nextSpeaker(game, now);
     else if (game.phase === "envelopes" && remaining.every(seat => seat.envelope !== undefined)) prepareRound(game, 1, now);
     else if (game.phase === "choose" && remaining.every(seat => seat.word)) nextSpeaker(game, now);

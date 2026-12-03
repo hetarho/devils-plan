@@ -17,12 +17,18 @@ function wrongNumber(input, sample, random, error) {
 
 function guess({ view, sample }, random, profile) {
   const { input } = view;
-  if (random.int(1, 100) <= profile.accuracy) return sample;
-  if (input.mode === "number") return wrongNumber(input, sample, random, profile.error);
-  return random.shuffle(input.options).slice(0, sample.length).map(option => option.value);
+  if (input.mode === "number") {
+    return random.int(1, 100) <= profile.accuracy ? sample : wrongNumber(input, sample, random, profile.error);
+  }
+  // Each pick is remembered or guessed on its own, so a computer scores partial hits like a person does.
+  const known = random.shuffle(sample);
+  const unknown = random.shuffle(input.options.map(option => option.value).filter(value => !sample.includes(value)));
+  return Array.from({ length: input.max }, () => (
+    known.length && (random.int(1, 100) <= profile.accuracy || !unknown.length) ? known.pop() : unknown.pop()
+  ));
 }
 
-export function planBotAnswers(players, puzzle, difficulty, seed, readyAt) {
+export function planBotAnswers(players, puzzle, difficulty, seed, readyAt, cubeLock = 0) {
   const random = randomSource(seed);
   const queue = [];
   for (const player of players) {
@@ -31,10 +37,12 @@ export function planBotAnswers(players, puzzle, difficulty, seed, readyAt) {
     const profile = profiles[botLevel(player, difficulty)];
     if (puzzle.view.board) {
       const at = readyAt + random.int(...profile.cube);
-      if (random.int(1, 100) > profile.accuracy) queue.push({
-        id, at: at - 1600, value: wrongNumber(puzzle.view.input, puzzle.sample, random, profile.error),
-      });
-      queue.push({ id, at, value: puzzle.sample });
+      // A computer that slips guesses wrong first. Without a lock the slip comes just ahead of its planned answer;
+      // where a wrong guess locks the terminal, it answers again only after the lock has passed.
+      const miss = random.int(1, 100) > profile.accuracy;
+      const wait = cubeLock ? cubeLock + random.int(800, 4000) : 0;
+      if (miss) queue.push({ id, at: cubeLock ? at : at - 1600, value: wrongNumber(puzzle.view.input, puzzle.sample, random, profile.error) });
+      queue.push({ id, at: miss ? at + wait : at, value: puzzle.sample });
     } else {
       const at = readyAt + random.int(...profile.quiz);
       queue.push({ id, at, value: guess(puzzle, random, profile) });

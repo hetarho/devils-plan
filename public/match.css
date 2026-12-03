@@ -47,6 +47,22 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-tone-stone { background: linear-gradient(135deg, #69655c, #393a31); }
 .match-tone-wood { background: linear-gradient(135deg, #76634f, #514135); }
 .match-tone-muted { background: #2a3128; color: #b9b5a0; }
+/* Color Link: fourteen piece colours, one per letter A-N. */
+[class*="match-tone-link-"] .match-token-detail { color: inherit; opacity: .82; }
+.match-tone-link-a { background: #c9524c; color: #fff; border-color: #0006; }
+.match-tone-link-b { background: #de8436; color: #241405; border-color: #0006; }
+.match-tone-link-c { background: #e2c53c; color: #2b2203; border-color: #0006; }
+.match-tone-link-d { background: #a4c44c; color: #1c2606; border-color: #0006; }
+.match-tone-link-e { background: #3f9a5c; color: #fff; border-color: #0006; }
+.match-tone-link-f { background: #2e9f98; color: #fff; border-color: #0006; }
+.match-tone-link-g { background: #58b0e3; color: #06202f; border-color: #0006; }
+.match-tone-link-h { background: #3d63c6; color: #fff; border-color: #0006; }
+.match-tone-link-i { background: #5d4cc2; color: #fff; border-color: #0006; }
+.match-tone-link-j { background: #9450c6; color: #fff; border-color: #0006; }
+.match-tone-link-k { background: #c64da2; color: #fff; border-color: #0006; }
+.match-tone-link-l { background: #eea0bd; color: #3a0f20; border-color: #0006; }
+.match-tone-link-m { background: #8c5c3d; color: #fff; border-color: #0006; }
+.match-tone-link-n { background: #9aa1a8; color: #15191c; border-color: #0006; }
 
 .match-shape { display: grid; grid-template: repeat(var(--piece-height), 10px) / repeat(var(--piece-width), 10px); margin: 5px 0; }
 .match-shape i { border: 1px solid #ffecd45c; background: #b4a26e; box-shadow: 0 1px #211b11; }

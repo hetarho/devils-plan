@@ -1,12 +1,15 @@
 import { botLevel } from "./bot-level.mjs";
 import {
-  GARDEN_CHOICES, GARDEN_FEATURE_NAMES, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, cellKey, gardenFeatureAllowed,
-  gardenPlacement, gardenTerrain, tileFootprint, validGardenTrim,
+  GARDEN_CHOICES, GARDEN_FEATURE_NAMES, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, gardenFeatureAllowed,
+  gardenPlacement, gardenRivalLimit, gardenTerrain, tileContact, tileFootprint, validGardenTrim,
 } from "../public/garden-rules.js";
 import { randomSource } from "./toolkit.mjs";
 
-const humanTime = { choose: 90000, stance: 45000, alliance: 45000, equipment: 45000, install: 90000, place: 150000, share: 45000 };
+const humanTime = { choose: 90000, stance: 60000, alliance: 60000, pairing: 60000, equipment: 60000, install: 90000, place: 150000, share: 45000 };
 const botTime = { easy: 1100, normal: 850, hard: 650 };
+// Choices 6-8 are sealed by everyone at once; the other steps go seat by seat.
+const together = new Set(["stance", "alliance", "pairing", "equipment"]);
+const fallback = { stance: "defend", alliance: "rival", equipment: "tree" };
 
 export function createGarden(players, seed, botDifficulty, now) {
   const random = randomSource(seed);
@@ -19,136 +22,162 @@ export function createGarden(players, seed, botDifficulty, now) {
   }
   const draftOrder = [...seats].sort((a, b) => a.seriesScore - b.seriesScore || a.priority - b.priority);
   const game = {
-    seats, random, botDifficulty, features: [], placements: [], pairs: [],
+    seats, random, botDifficulty, features: [], placements: [], pairs: [], rivalLimit: gardenRivalLimit(seats.length),
     phase: "choose", order: draftOrder, draftOrder, turn: 1, index: 0, events: [],
   };
-  scheduleGarden(game, now);
+  schedule(game, now);
   return game;
 }
 
+const occupied = game => game.draftOrder.filter(seat => !seat.left);
+const tileOrder = game => occupied(game).sort((a, b) => a.tile - b.tile || a.priority - b.priority);
+const wait = (game, seat) => botTime[botLevel(seat, game.botDifficulty)];
+
 export function gardenActor(game) {
-  return game.order[game.index];
+  return together.has(game.phase) ? undefined : game.order[game.index];
 }
 
-function scheduleGarden(game, now) {
+export function gardenPending(game) {
+  if (!together.has(game.phase)) return [gardenActor(game)].filter(Boolean);
+  if (game.phase !== "pairing") return occupied(game).filter(seat => seat[game.phase] === undefined);
+  const single = occupied(game).filter(seat => seat.alliance === "pair" && !seat.partner);
+  return single.length > 1 ? single : [];
+}
+
+function schedule(game, now) {
+  game.startAt = now;
   const seat = gardenActor(game);
-  game.dueAt = seat ? now + (seat.left ? 0 : seat.bot ? botTime[botLevel(seat, game.botDifficulty)] : humanTime[game.phase]) : null;
+  game.dueAt = together.has(game.phase) ? now + humanTime[game.phase] :
+    seat ? now + (seat.left ? 0 : seat.bot ? wait(game, seat) : humanTime[game.phase]) : null;
 }
 
-function phase(game, name, order) {
+function enter(game, name, order) {
   game.phase = name;
   game.order = order;
   game.index = 0;
 }
 
-function connectPartners(game, occupied) {
-  for (const seat of occupied) {
-    const partner = occupied.find(other => other.id === seat.alliance && other.alliance === seat.id);
-    if (partner && !seat.partner) {
-      seat.partner = partner.id;
-      partner.partner = seat.id;
-      game.pairs.push({ first: seat, second: partner, points: 0, offer: null });
-    }
-  }
+function joinPair(game, first, second) {
+  [first, second] = [first, second].sort((a, b) => a.priority - b.priority);
+  first.partner = second.id;
+  second.partner = first.id;
+  game.pairs.push({ first, second, points: 0, offer: null });
+  for (const seat of game.seats) if ([first.id, second.id].includes(seat.proposal)) seat.proposal = undefined;
 }
 
-function tileOrder(game) {
-  return game.seats.filter(seat => !seat.left).sort((a, b) => a.tile - b.tile || a.priority - b.priority);
+// Two partners left over have nobody else to ask, so they are paired on the spot.
+function lastPair(game) {
+  const single = occupied(game).filter(seat => seat.alliance === "pair" && !seat.partner);
+  if (single.length === 2) joinPair(game, ...single);
 }
 
 function setupInstall(game) {
   const ordered = tileOrder(game);
   game.install = [
-    ...ordered.filter(seat => seat.equipment === "manholes")
-      .flatMap(seat => [{ seat, kind: "plus" }, { seat, kind: "minus" }]),
+    ...ordered.filter(seat => seat.equipment === "manholes").flatMap(seat => [{ seat, kind: "plus" }, { seat, kind: "minus" }]),
     ...ordered.filter(seat => seat.equipment === "tree").map(seat => ({ seat, kind: "tree" })),
   ];
-  if (game.install.length) phase(game, "install", game.install.map(item => item.seat));
-  else phase(game, "finished", []);
+  if (game.install.length) enter(game, "install", game.install.map(item => item.seat));
+  else enter(game, "place", ordered);
 }
 
-function footprint(game, seat) {
-  const piece = game.placements.find(piece => piece.id === seat.id);
-  return piece ? tileFootprint(piece.tile, piece.rotation, piece.trim)
-    .filter(cell => cell.mark !== "o").map(({ x, y }) => ({ x: x + piece.x, y: y + piece.y })) : [];
-}
+const piece = (game, seat) => game.placements.find(placed => placed.id === seat.id);
 
 function settlePlanting(game) {
   const placed = game.seats.filter(seat => seat.status === "placed");
-  if (placed.length <= 9) for (const seat of placed) {
-    if (!seat.partner) seat.points += 5;
-  }
-  for (const pair of game.pairs) {
-    if (pair.first.left || pair.second.left) continue;
-    const other = new Set(footprint(game, pair.second).map(({ x, y }) => x + "," + y));
-    for (const { x, y } of footprint(game, pair.first)) {
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        if (other.has((x + dx) + "," + (y + dy))) pair.points += 1;
-      }
-    }
-  }
+  game.rivalBonus = placed.length <= game.rivalLimit;
+  if (game.rivalBonus) for (const seat of placed) if (seat.alliance === "rival") seat.points += 5;
+  for (const pair of game.pairs) pair.points = tileContact(piece(game, pair.first), piece(game, pair.second));
   game.shares = game.pairs.filter(pair => pair.points > 0);
-  if (game.shares.length) phase(game, "share", game.shares.flatMap(({ first, second }) => [first, second]));
-  else phase(game, "finished", []);
+  if (game.shares.length) enter(game, "share", game.shares.flatMap(({ first, second }) => [first, second]));
+  else enter(game, "finished", []);
 }
 
-function nextGardenTurn(game, now) {
-  game.index += 1;
-  game.turn += 1;
-  if (game.index === game.order.length) {
-    const occupied = game.draftOrder.filter(seat => !seat.left);
-    switch (game.phase) {
-      case "choose": phase(game, "stance", occupied); break;
-      case "stance": phase(game, "alliance", occupied); break;
-      case "alliance": connectPartners(game, occupied); phase(game, "equipment", occupied); break;
-      case "equipment": setupInstall(game); break;
-      case "install": phase(game, "place", tileOrder(game)); break;
-      case "place": settlePlanting(game); break;
-      case "share": phase(game, "finished", []); break;
+function splitShare(pair, second = Math.ceil(pair.points / 2)) {
+  if (pair.settled) return;
+  pair.settled = true;
+  pair.first.points += pair.points - second;
+  pair.second.points += second;
+}
+
+// Runs once the current step has nobody left to wait for.
+function closeStep(game, now) {
+  const seats = occupied(game);
+  switch (game.phase) {
+    case "choose": enter(game, "stance", seats); break;
+    case "stance": enter(game, "alliance", seats); break;
+    case "alliance": enter(game, "pairing", seats); lastPair(game); break;
+    case "pairing": {
+      const single = tileOrder(game).filter(seat => seat.alliance === "pair" && !seat.partner);
+      for (let index = 0; index + 1 < single.length; index += 2) joinPair(game, single[index], single[index + 1]);
+      enter(game, "equipment", seats);
+      break;
     }
-    if (!game.order.length && game.phase !== "finished") phase(game, "finished", []);
+    case "equipment": setupInstall(game); break;
+    case "install": enter(game, "place", tileOrder(game)); break;
+    case "place": settlePlanting(game); break;
+    case "share": enter(game, "finished", []); break;
   }
-  scheduleGarden(game, now);
+  if (game.phase === "pairing" && !gardenPending(game).length) return closeStep(game, now);
+  if (!game.order.length && game.phase !== "finished") enter(game, "finished", []);
+  game.turn += 1;
+  schedule(game, now);
 }
 
-export function playGarden(game, move, now, timedOut = false) {
-  const actor = gardenActor(game);
-  if (!actor || !move || typeof move !== "object") return false;
+function nextSeat(game, now) {
+  game.index += 1;
+  if (game.index >= game.order.length) return closeStep(game, now);
+  game.turn += 1;
+  schedule(game, now);
+}
+
+export function playGarden(game, id, move, now, timedOut = false) {
+  const seat = game.seats.find(other => other.id === id && !other.left);
+  if (!seat || !move || typeof move !== "object" || game.phase === "finished") return false;
   const action = move.action;
+  const record = () => game.events.push({ turn: game.turn, phase: game.phase, id: seat.id, action, tile: seat.tile, points: seat.points, timedOut });
+  if (together.has(game.phase)) {
+    if (!gardenPending(game).includes(seat)) return false;
+    if (game.phase === "pairing") {
+      const target = gardenPending(game).find(other => other.id === move.target && other !== seat);
+      if (action !== "propose" || !target) return false;
+      seat.proposal = target.id;
+      if (target.proposal === seat.id) { joinPair(game, seat, target); lastPair(game); }
+    } else {
+      if (action !== "decide" || !GARDEN_CHOICES[game.phase].options.some(({ value }) => value === move.value)) return false;
+      seat[game.phase] = move.value;
+    }
+    record();
+    if (!gardenPending(game).length) closeStep(game, now);
+    return true;
+  }
+  if (gardenActor(game) !== seat) return false;
   switch (game.phase) {
     case "choose":
       if (action !== "choose" || !GARDEN_TILES.some(tile => tile.value === move.tile)) return false;
-      actor.tile = move.tile;
-      break;
-    case "stance":
-    case "equipment":
-      if (action !== "decide" || !GARDEN_CHOICES[game.phase].options.some(({ value }) => move.value === value)) return false;
-      actor[game.phase] = move.value;
-      break;
-    case "alliance":
-      if (action !== "decide" || (move.value !== "rival" && !game.seats.some(seat => seat !== actor && !seat.left && seat.id === move.value))) return false;
-      actor.alliance = move.value;
+      seat.tile = move.tile;
       break;
     case "install": {
       if (action === "skip-install" && timedOut) break;
       if (action !== "install" || !gardenFeatureAllowed(move.x, move.y, gardenTerrain(game.features, game.placements))) return false;
-      game.features.push({ x: move.x, y: move.y, kind: game.install[game.index].kind, id: actor.id });
+      game.features.push({ x: move.x, y: move.y, kind: game.install[game.index].kind, id: seat.id });
       break;
     }
     case "place": {
       if (action === "pass") {
-        actor.status = "passed";
-        actor.points = actor.stance === "attack" ? -4 : 0;
+        seat.status = "passed";
+        seat.points = seat.stance === "attack" ? -4 : 0;
         break;
       }
       const { x, y, rotation, trim = [] } = move;
       if (action !== "place" || ![x, y, rotation].every(Number.isInteger) || rotation < 0 || rotation > 3 ||
-          (x < 0 || y < 0 || x >= PARK_WIDTH || y >= PARK_HEIGHT) || !validGardenTrim(actor.tile, trim) || (trim.length && actor.stance !== "defend")) return false;
-      const placement = gardenPlacement(actor.tile, rotation, x, y, gardenTerrain(game.features, game.placements), trim);
+          x < -5 || y < -5 || x >= PARK_WIDTH || y >= PARK_HEIGHT || !validGardenTrim(seat.tile, trim) ||
+          (trim.length && seat.stance !== "defend")) return false;
+      const placement = gardenPlacement(seat.tile, rotation, x, y, gardenTerrain(game.features, game.placements), trim);
       if (!placement.valid) return false;
-      actor.points = actor.tile * (actor.stance === "attack" ? 2 : 1) + placement.bonus;
-      actor.status = "placed";
-      game.placements.push({ id: actor.id, tile: actor.tile, rotation, x, y, trim, color: actor.color });
+      seat.points = seat.tile * (seat.stance === "attack" ? 2 : 1) + placement.bonus;
+      seat.status = "placed";
+      game.placements.push({ id: seat.id, tile: seat.tile, rotation, x, y, trim, color: seat.color });
       break;
     }
     case "share": {
@@ -158,26 +187,36 @@ export function playGarden(game, move, now, timedOut = false) {
         pair.offer = move.points;
       } else {
         if (action !== "share-accept" && action !== "share-even") return false;
-        if (!pair.first.left && !pair.second.left) {
-          const second = action === "share-accept" ? pair.offer ?? Math.ceil(pair.points / 2) : Math.ceil(pair.points / 2);
-          pair.first.points += pair.points - second;
-          pair.second.points += second;
-        }
+        splitShare(pair, action === "share-accept" && pair.offer !== null ? pair.offer : undefined);
       }
       break;
     }
     default: return false;
   }
-  game.events.push({ turn: game.turn, phase: game.phase, id: actor.id, action, tile: actor.tile, points: actor.points, timedOut });
-  nextGardenTurn(game, now);
+  record();
+  nextSeat(game, now);
   return true;
+}
+
+export function leaveGarden(game, id, now) {
+  const seat = game.seats.find(other => other.id === id && !other.left);
+  if (!seat || game.phase === "finished") return;
+  const acting = gardenActor(game) === seat;
+  seat.left = true;
+  if (together.has(game.phase)) {
+    if (game.phase === "pairing") lastPair(game);
+    if (!gardenPending(game).length) closeStep(game, now);
+  } else if (acting) {
+    if (game.phase === "share") splitShare(game.shares[Math.floor(game.index / 2)]);
+    nextSeat(game, now);
+  }
 }
 
 function legalMoves(tile, terrain, trim = []) {
   const moves = [];
   for (let rotation = 0; rotation < 4; rotation += 1) {
-    for (let y = 0; y < PARK_HEIGHT; y += 1) {
-      for (let x = 0; x < PARK_WIDTH; x += 1) {
+    for (let y = -2; y < PARK_HEIGHT; y += 1) {
+      for (let x = -2; x < PARK_WIDTH; x += 1) {
         const result = gardenPlacement(tile, rotation, x, y, terrain, trim);
         if (result.valid) moves.push({ action: "place", x, y, rotation, trim, ...result });
       }
@@ -186,34 +225,56 @@ function legalMoves(tile, terrain, trim = []) {
   return moves;
 }
 
+function trims(tile) {
+  const cells = tileFootprint(tile, 0);
+  const one = cells.map(cell => [cell.index]);
+  const two = cells.flatMap(a => cells.filter(b => b.index > a.index).map(b => [a.index, b.index]));
+  return [one, two].map(list => list.filter(trim => validGardenTrim(tile, trim)));
+}
+
 function automaticMove(game, seat) {
   const { random } = game;
   const level = botLevel(seat, game.botDifficulty);
   switch (game.phase) {
     case "choose":
-      return { action: "choose", tile: !seat.bot ? 3 : level === "hard" ? random.pick([5, 6, 7, 9]) : random.pick(GARDEN_TILES).value };
-    case "stance": return { action: "decide", value: seat.bot && seat.tile <= 7 ? "attack" : "defend" };
-    case "alliance": return { action: "decide", value: "rival" };
-    case "equipment": return { action: "decide", value: seat.bot && random.int(0, 2) ? "manholes" : "tree" };
+      return { action: "choose", tile: !seat.bot ? 3 : level === "hard" ? random.pick([4, 6, 7, 9]) : random.pick(GARDEN_TILES).value };
+    case "stance": return { action: "decide", value: seat.bot && seat.tile <= 7 ? "attack" : fallback.stance };
+    case "alliance": return { action: "decide", value: seat.bot && random.int(0, 1) ? "pair" : fallback.alliance };
+    case "equipment": return { action: "decide", value: seat.bot && random.int(0, 2) ? "manholes" : fallback.equipment };
+    case "pairing": {
+      if (!seat.bot) return undefined;
+      const single = gardenPending(game).filter(other => other !== seat);
+      const asked = single.filter(other => other.proposal === seat.id).sort((a, b) => Number(a.bot) - Number(b.bot))[0];
+      if (asked) return { action: "propose", target: asked.id };
+      if (single.some(other => other.id === seat.proposal)) return undefined;
+      const order = tileOrder(game);
+      const place = order.indexOf(seat);
+      const free = single.filter(other => !single.some(third => third.id === other.proposal && third !== seat));
+      const near = (free.length ? free : single).sort((a, b) => Math.abs(order.indexOf(a) - place) - Math.abs(order.indexOf(b) - place))[0];
+      return near && { action: "propose", target: near.id };
+    }
     case "install": {
       if (!seat.bot) return { action: "skip-install" };
       const terrain = gardenTerrain(game.features, game.placements);
       const open = Array.from({ length: PARK_WIDTH * PARK_HEIGHT }, (_, index) => ({ x: index % PARK_WIDTH, y: Math.floor(index / PARK_WIDTH) }))
         .filter(({ x, y }) => gardenFeatureAllowed(x, y, terrain));
-      return { action: "install", ...random.pick(open) };
+      return open.length ? { action: "install", ...random.pick(open) } : { action: "skip-install" };
     }
     case "place": {
       if (!seat.bot) return { action: "pass" };
       const terrain = gardenTerrain(game.features, game.placements);
       let moves = legalMoves(seat.tile, terrain);
-      if (!moves.length && seat.stance === "defend" && level !== "easy") {
-        moves = tileFootprint(seat.tile, 0).filter(({ index }) => validGardenTrim(seat.tile, [index]))
-          .flatMap(({ index }) => legalMoves(seat.tile, terrain, [index]));
+      if (seat.stance === "defend" && level !== "easy") {
+        for (const list of trims(seat.tile)) {
+          if (!moves.length) moves = list.flatMap(trim => legalMoves(seat.tile, terrain, trim));
+        }
       }
       if (!moves.length) return { action: "pass" };
       if (level === "easy") return random.pick(moves);
-      const best = Math.max(...moves.map(move => move.bonus));
-      return random.pick(moves.filter(move => move.bonus === best));
+      const partner = seat.partner && piece(game, game.seats.find(other => other.id === seat.partner));
+      const worth = move => move.bonus + tileContact({ tile: seat.tile, ...move }, partner);
+      const best = Math.max(...moves.map(worth));
+      return random.pick(moves.filter(move => worth(move) === best));
     }
     case "share": {
       const pair = game.shares[Math.floor(game.index / 2)];
@@ -223,23 +284,42 @@ function automaticMove(game, seat) {
 }
 
 export function advanceGarden(game, now) {
-  while (game.dueAt !== null && now >= game.dueAt) {
-    const seat = gardenActor(game);
-    if (seat.left) nextGardenTurn(game, game.dueAt);
-    else playGarden(game, automaticMove(game, seat), game.dueAt, !seat.bot);
+  for (let guard = 0; guard < 600 && game.phase !== "finished"; guard += 1) {
+    const turn = game.turn;
+    if (together.has(game.phase)) {
+      for (const seat of gardenPending(game)) {
+        const at = seat.bot ? game.startAt + wait(game, seat) : game.dueAt;
+        if (now < at || game.turn !== turn) continue;
+        const move = automaticMove(game, seat);
+        if (move) playGarden(game, seat.id, move, at, !seat.bot);
+      }
+      if (game.turn === turn && now >= game.dueAt) closeStep(game, game.dueAt);
+    } else if (game.dueAt !== null && now >= game.dueAt) {
+      const seat = gardenActor(game);
+      if (seat.left) {
+        if (game.phase === "share") splitShare(game.shares[Math.floor(game.index / 2)]);
+        nextSeat(game, game.dueAt);
+      } else if (!playGarden(game, seat.id, automaticMove(game, seat), game.dueAt, !seat.bot)) nextSeat(game, game.dueAt);
+    }
+    if (game.turn === turn) break;
   }
 }
 
 export function gardenView(game, selfId) {
-  const { phase, seats, order, turn, features, placements, dueAt, events } = game;
+  const { phase, seats, order, turn, features, placements, dueAt, rivalLimit } = game;
   const active = gardenActor(game);
+  const pending = gardenPending(game).map(seat => seat.id);
   const share = phase === "share" && game.shares[Math.floor(game.index / 2)];
   const feature = phase === "install" ? game.install[game.index].kind : undefined;
   return {
-    phase, turn, order: [...new Set(order.map(seat => seat.id))], activeId: active?.id ?? null, features, placements, dueAt, events,
-    seats: seats.map(({ stance, alliance, equipment, informed, ...seat }) => ({
-      ...seat, ...(seat.id === selfId && { stance, informed }),
+    phase, turn, order: [...new Set(order.map(seat => seat.id))], pending, features, placements, dueAt, rivalLimit,
+    activeId: active?.id ?? (pending.includes(selfId) ? selfId : null), events: game.events.slice(-12),
+    seats: seats.map(({ stance, alliance, equipment, informed, proposal, partner, ...seat }) => ({
+      ...seat, ...(partner && { partner }), ...(phase === "pairing" && alliance === "pair" && { pairing: true }),
+      ...(seat.id === selfId && { stance, alliance, equipment, informed, proposal }),
+      ...(phase === "pairing" && proposal === selfId && { asksMe: true }),
     })),
+    ...(game.rivalBonus !== undefined && { rivalBonus: game.rivalBonus }),
     ...(feature && { feature, featureName: GARDEN_FEATURE_NAMES[feature] }),
     ...(share && { share: { points: share.points, offer: share.offer, recipient: share.second.id, proposer: share.first.id } }),
   };

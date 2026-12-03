@@ -5,20 +5,33 @@ function createElement(tag, text, className) {
   return element;
 }
 
-function seatBoard(view, selfId) {
-  const grid = createElement("ol", "", "roulette-seats");
-  grid.setAttribute("aria-label", "시계 방향 참가자 자리");
+// What this viewer has seen: public checks, their own private checks, and the tiles they exchanged themselves.
+// Another player's hidden exchange can make a record stale.
+function records(view) {
   const known = new Map();
   for (const event of view.log) {
     for (const { tile, penalty } of event.tiles ?? []) known.set(tile, penalty);
+    if (!event.pair) continue;
+    const [first, second] = event.pair;
+    const moved = [[first, known.get(second)], [second, known.get(first)]];
+    for (const [tile, penalty] of moved) {
+      if (penalty === undefined) known.delete(tile);
+      else known.set(tile, penalty);
+    }
   }
+  return known;
+}
+
+function seatBoard(view, selfId, known) {
+  const grid = createElement("ol", "", "roulette-seats");
+  grid.setAttribute("aria-label", "시계 방향 참가자 자리");
   for (const seat of view.seats) {
     const item = createElement("li");
     const actor = seat.id === view.activeId;
     const result = view.result?.find(player => player.id === seat.id);
     if (actor) item.setAttribute("aria-current", "true");
     const name = seat.name + (seat.id === selfId ? " (나)" : seat.bot ? " (봇)" : "");
-    item.append(createElement("strong", name));
+    item.append(createElement("strong", `${seat.position + 1}번 자리 · ${name}`));
     let status = "";
     if (result) status = result.survived ? " · 통과" : " · 벌점";
     else if (known.has(seat.tile)) status = known.get(seat.tile) ? " · 확인 기록 벌점" : " · 확인 기록 안전";
@@ -30,7 +43,7 @@ function seatBoard(view, selfId) {
   return grid;
 }
 
-function tabletop(view, selfId, onPlay) {
+function tabletop(view, selfId, onPlay, known) {
   const table = createElement("div", "", "roulette-table");
   const ring = createElement("div", "", "roulette-ring");
   const hub = createElement("strong", "라운드 " + view.round, "roulette-hub");
@@ -44,16 +57,15 @@ function tabletop(view, selfId, onPlay) {
   tokens.setAttribute("aria-label", "적립 크레딧");
   const hint = createElement("p", "", "roulette-hint");
   hint.setAttribute("role", "status");
-  const apply = createElement("button", "도구 사용", "frame primary");
+  const apply = createElement("button", view.choosing ? "두 타일 맞바꾸기" : "도구 사용", "frame primary");
   apply.type = "button";
 
-  let tool, tile;
+  let tool = view.choosing ? "swap" : undefined;
+  let tile;
   let amount = 1;
   const tiles = [];
   const toolButtons = new Map();
   const coinButtons = [];
-  const known = new Map();
-  for (const event of view.log) for (const { tile, penalty } of event.tiles ?? []) known.set(tile, penalty);
 
   for (let index = 0; index < view.tileCount; index += 1) {
     const position = view.positions[index];
@@ -64,15 +76,16 @@ function tabletop(view, selfId, onPlay) {
     token.style.left = `calc(50% + ${Math.cos(radial) * 34}%)`;
     token.style.top = `calc(50% + ${Math.sin(radial) * 34}%)`;
     const observed = known.get(position);
-    const result = view.result?.find(entry => entry.id === seat?.id);
-    if (result || observed !== undefined) {
-      token.classList.toggle("is-penalty", result ? !result.survived : observed);
-      token.classList.toggle("is-safe", result ? result.survived : !observed);
+    const opened = view.opened?.find(entry => entry.tile === position);
+    if (opened || observed !== undefined) {
+      token.classList.toggle("is-penalty", opened ? opened.penalty : observed);
+      token.classList.toggle("is-safe", opened ? !opened.penalty : !observed);
     }
     const name = seat ? (seat.id === selfId ? "내 자리" : seat.name) : "빈자리";
-    token.setAttribute("aria-label", `${position}번 신호 타일 · ${name}`);
+    token.setAttribute("aria-label", `${position}번 신호 타일 · ${name}${position === 1 ? " · 공개 시작" : ""}`);
     if (seat) token.append(createElement("span", name, "roulette-token-seat"));
     if (seat?.id === selfId) token.classList.add("is-mine");
+    if (position === 1) token.classList.add("is-start");
     token.addEventListener("click", () => {
       tile = position - 1;
       update();
@@ -86,8 +99,8 @@ function tabletop(view, selfId, onPlay) {
   for (const [id, item] of Object.entries(view.tools)) {
     const control = createElement("button", item.label, "roulette-tool");
     control.type = "button";
-    control.disabled = (item.cost ?? 1) > view.credits;
-    control.append(createElement("small", (item.cost ?? "1~3") + " 크레딧"));
+    control.disabled = (item.cost ?? item.min) > view.credits;
+    control.append(createElement("small", (item.cost ?? `${item.min}~${item.max}`) + " 크레딧"));
     control.addEventListener("click", () => {
       tool = id;
       tile = undefined;
@@ -96,7 +109,7 @@ function tabletop(view, selfId, onPlay) {
     toolTray.append(control);
     toolButtons.set(id, control);
   }
-  for (let count = 1; count <= Math.min(view.credits, 3); count += 1) {
+  for (let count = 1; count <= Math.min(view.credits ?? 0, view.tools.swap.max); count += 1) {
     const coin = createElement("button", String(count), "roulette-coin");
     coin.type = "button";
     coin.setAttribute("aria-label", `크레딧 ${count}개 적립`);
@@ -104,26 +117,30 @@ function tabletop(view, selfId, onPlay) {
     coinButtons.push(coin);
     tokens.append(coin);
   }
-  apply.addEventListener("click", () => onPlay(apply, { tool, tile, amount }));
+  apply.addEventListener("click", () => onPlay(apply, view.choosing ? { tool, tile } : tool === "swap" ? { tool, amount } : { tool, tile }));
 
   function update() {
     for (const [id, control] of toolButtons) control.setAttribute("aria-pressed", String(id === tool));
     for (const [index, coin] of coinButtons.entries()) coin.setAttribute("aria-pressed", String(amount === index + 1));
     const action = view.tools[tool];
+    const picking = Boolean(action) && (action.pair || view.choosing);
     const next = tile === undefined ? undefined : (tile + 1) % view.tileCount;
     for (const { token, position } of tiles) {
-      token.disabled = !active || !action?.pair;
-      token.classList.toggle("is-preview", Boolean(action?.pair && (position - 1 === tile || position - 1 === next)));
+      token.disabled = !active || !picking;
+      token.classList.toggle("is-preview", picking && (position - 1 === tile || position - 1 === next));
     }
-    tokens.hidden = tool !== "swap";
-    apply.disabled = !action || (action.pair && tile === undefined);
-    hint.textContent = !action ? "사용할 도구를 고르세요." : action.pair ?
-      tile === undefined ? "판에서 이어진 두 타일의 시작점을 고르세요." : `${tile + 1}번과 ${next + 1}번 타일` :
-      `신호판을 시계 방향으로 ${action.steps}칸 돌려요.`;
+    tokens.hidden = tool !== "swap" || view.choosing;
+    apply.disabled = !action || (picking && tile === undefined);
+    const chosen = tile === undefined ? "판에서 이어진 두 타일의 시작점을 고르세요." : `${tile + 1}번과 ${next + 1}번 타일`;
+    hint.textContent = view.choosing ? `교환 크레딧이 6에 닿아 교환권을 얻었어요. 맞바꿀 두 타일을 정하세요. ${chosen}` :
+      !action ? "사용할 도구를 고르세요." : action.pair ? chosen : action.steps ?
+        `신호판을 시계 방향으로 ${action.steps}칸 돌려요.` :
+        `크레딧 ${amount}개를 몰래 적립해요. 모두가 적립한 합이 6에 닿으면 내가 두 타일을 맞바꿔요.`;
   }
 
   if (active) {
-    controls.append(toolTray, tokens, hint, apply);
+    if (view.choosing) controls.append(hint, apply);
+    else controls.append(toolTray, tokens, hint, apply);
     table.append(controls);
   }
   update();
@@ -133,7 +150,10 @@ function tabletop(view, selfId, onPlay) {
 function eventText(event) {
   const details = [];
   if (event.amount) details.push(event.amount + " 크레딧");
-  if (event.tool === "swap") details.push(event.swapped ? "교환 완료" : "적립 완료");
+  if (event.tool === "swap") {
+    details.push(event.swapped ? `${event.pair[0]}번과 ${event.pair[1]}번 교환 완료` : event.forfeited ?
+      "교환권을 쓰지 못했어요" : "적립 완료 · 아직 교환할 수 없어요");
+  }
   if (event.tiles) {
     details.push(event.tiles.map(({ tile, penalty }) => tile + "번 " + (penalty ? "벌점" : "안전")).join(", "));
   }
@@ -141,19 +161,37 @@ function eventText(event) {
   return event.label + (details.length ? " · " + details.join(" · ") : "");
 }
 
+function openedList(view, selfId) {
+  const list = createElement("ol", "", "roulette-history roulette-opened");
+  list.setAttribute("aria-label", "타일 공개 순서");
+  for (const { tile, id, penalty } of view.opened) {
+    const seat = view.seats.find(entry => entry.id === id);
+    const item = createElement("li");
+    item.append(createElement("strong", `${tile}번 타일 · ${seat ? seat.name + (id === selfId ? " (나)" : "") : "빈자리"}`),
+      createElement("span", penalty ? "벌점 타일" : "안전"));
+    list.append(item);
+  }
+  return list;
+}
+
 export function renderRoulette(board, view, selfId, onPlay) {
+  const seated = view.seats.some(seat => seat.id === selfId);
+  const known = records(view);
   const rules = createElement("details", "", "roulette-rules");
   rules.open = board.querySelector(".roulette-rules")?.open ?? false;
   rules.append(
     createElement("summary", "진행 규칙"),
-    createElement("p", `내 자리에 숨은 벌점 타일이 오지 않도록 도구를 쓰세요. 한 바퀴가 끝날 때마다 다음 자리부터 시작해요. 비공개 교환은 우리가 적립한 크레딧이 6에 도달하면 선택한 타일 두 개를 바꿉니다. ${view.exhaustionLimit}명이 크레딧을 다 쓰면 결과를 공개합니다.`),
+    createElement("p", `타일 ${view.tileCount}개 가운데 ${view.penaltyCount}개가 숨은 벌점 타일이에요. 내 차례에는 도구 하나를 꼭 써야 하고, 크레딧이 없으면 자동으로 넘어가요. 1번 자리부터 시작해 한 바퀴가 끝날 때마다 시작 자리가 시계 방향으로 한 칸 옮겨 가요.`),
+    createElement("p", `교환은 한 번에 1~3 크레딧을 몰래 적립해요. 모두가 적립한 합이 6에 닿는 순간 그 크레딧을 낸 사람이 이어진 두 타일의 내용을 맞바꾸고, 6을 넘긴 크레딧은 사라져요. 남의 비공개 확인과 교환 적립은 구분되지 않아요.`),
+    createElement("p", `${view.exhaustionLimit}명이 크레딧을 다 쓰면 바로 끝나요. 1번 타일 자리부터 시계 방향으로 타일을 열고, 벌점 타일이 놓인 자리가 탈락이에요.${view.seats.length === 1 ? " 혼자 연습할 때는 여섯 칸 신호판에서 빈자리로 벌점 타일을 보내면 돼요." : ""}`),
   );
 
   const content = [
-    createElement("p", "내 크레딧 " + view.credits + "개", "roulette-credits"),
-    tabletop(view, selfId, onPlay),
-    seatBoard(view, selfId),
+    createElement("p", seated ? "내 크레딧 " + view.credits + "개" : "관전 중이에요.", "roulette-credits"),
+    tabletop(view, selfId, onPlay, known),
+    seatBoard(view, selfId, known),
   ];
+  if (view.opened) content.push(createElement("h3", "타일 공개"), openedList(view, selfId));
   const heading = createElement("h3", "행동 기록");
   const history = createElement("ol", "", "roulette-history");
   for (const event of [...view.log].reverse()) {

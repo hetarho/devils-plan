@@ -38,18 +38,46 @@ function squareCount(numbers, size, target) {
   return hits;
 }
 
+// Time a bot needs before it trusts its count, and how often that count is right.
+const rectPace = { easy: [75000, 150000, 55], normal: [40000, 100000, 70], hard: [18000, 45000, 85] };
+const rectAction = (label, type, data = {}) => ({ label, action: { type, ...data } });
+const rectTeamOf = (game, seat) => game.teams.find(team => team.id === seat?.team);
+const rectOpen = (game, team) => Boolean(team) && !team.won && !game.locked.includes(team.id) && team.members.some(seat => !seat.left);
+const rectTable = (game, table) => game.seats.filter(seat => seat.team === table);
+const rectLoose = (game, seat) => !seat.left && (seat.team === undefined || (typeof seat.team === "number" && rectTable(game, seat.team).length < 3));
+
+function rectangleFinish(game) {
+  const place = seat => {
+    const team = rectTeamOf(game, seat);
+    return [Number(Boolean(seat.left)), team.won || Infinity, -team.score, -seat.hits, game.seats.indexOf(seat)];
+  };
+  const ranking = [...game.seats].sort((a, b) => {
+    const [first, second] = [place(a), place(b)];
+    const at = first.findIndex((value, index) => value !== second[index]);
+    return first[at] < second[at] ? -1 : 1;
+  });
+  game.result = {
+    ranking: ranking.map(seat => seat.id),
+    scores: Object.fromEntries(game.seats.map(seat => [seat.id, seat.left ? 0 : rectTeamOf(game, seat).score / game.winsToQualify])),
+    messages: Object.fromEntries(game.seats.map(seat => {
+      const team = rectTeamOf(game, seat);
+      return [seat.id, `${team.won ? (game.exile ? "생존 확정" : "승리") : game.exile ? "탈락" : "패배"} · ${team.score}문제 정답`];
+    })),
+  };
+  game.phase = "finished";
+  game.dueAt = undefined;
+  game.turn += 1;
+}
+
 function rectangleRound(game, now) {
-  const completed = game.teams.filter(team => team.score >= game.winsToQualify);
-  const needed = game.exile ? game.teams.length - 1 : Math.max(1, Math.floor(game.teams.length / 2));
-  if (completed.length >= needed) {
-    finish(game, seat => game.teams.find(team => team.id === seat.team).score, seat => `${game.teams.find(team => team.id === seat.team).score}개 정답`);
-    return;
-  }
+  const racing = game.teams.filter(team => !team.won && team.members.some(seat => !seat.left));
+  // Two boards in a row that nobody even buzzed on end an abandoned table.
+  if (game.teams.filter(team => team.won).length >= game.needed || !racing.length || game.idle >= 2) return rectangleFinish(game);
   game.round += 1;
   game.turn += 1;
   const { size, random } = game;
   const blankChance = { easy: 5, normal: 4, hard: 3 }[game.difficulty];
-  const signed = game.exile || game.difficulty === "hard";
+  const signed = game.difficulty === "hard";
   game.numbers = range(size ** 2).map(() => {
     if (random.int(1, 10) <= blankChance) return 0;
     const value = random.int(1, 4);
@@ -63,141 +91,231 @@ function rectangleRound(game, now) {
   for (let y = row; y < row + height; y += 1) {
     for (let x = column; x < column + width; x += 1) game.target += game.numbers[y * size + x];
   }
+  // About one board in eight has no matching rectangle at all, so "0" is a real answer.
+  if (random.int(1, 8) === 1) {
+    const top = game.numbers.reduce((total, value) => total + Math.max(0, value), 0);
+    const missing = range(top + 1).map(value => value + 1).filter(value => !squareCount(game.numbers, size, value));
+    game.target = random.pick(missing.slice(0, 6));
+  }
   game.answer = squareCount(game.numbers, game.size, game.target);
   game.buzzer = null;
   game.locked = [];
+  game.buzzed = false;
   game.phase = "race";
   game.deadline = now + 300000;
   game.dueAt = game.deadline;
-  scheduleBots(game, now, game.botWait * 4);
+  game.raceAt = now;
+  for (const seat of game.seats) {
+    const [soonest, latest] = rectPace[botLevel(seat, game.botDifficulty)];
+    seat.buzzAt = now + random.int(soonest, latest);
+  }
 }
 
 function rectangleTeams(game, now) {
-  const teams = new Map();
+  game.teams = [];
+  let number = 0;
   for (const seat of game.seats) {
-    seat.team ??= seat.id;
-    if (!teams.has(seat.team)) {
-      const label = typeof seat.team === "number" ? `팀 ${seat.team + 1}` : seat.name;
-      teams.set(seat.team, { id: seat.team, label, score: 0 });
-    }
+    if (typeof seat.team !== "number" || rectTable(game, seat.team).length !== 3) seat.team = seat.id;
+    let team = rectTeamOf(game, seat);
+    if (!team) game.teams.push(team = { id: seat.team, label: seat.team === seat.id ? seat.name : `${number += 1}팀`, score: 0, won: 0, members: [] });
+    team.members.push(seat);
   }
-  game.teams = [...teams.values()];
+  game.needed = game.goal ?? (game.exile ? Math.max(1, game.teams.length - 1) : Math.max(1, Math.floor(game.teams.length / 2)));
   rectangleRound(game, now);
+}
+
+// Seating closes as soon as the people still standing could not fill another table of three.
+function rectangleSeated(game, now) {
+  if (game.seats.filter(seat => rectLoose(game, seat)).length < 3) rectangleTeams(game, now);
+}
+
+function rectangleSay(game, seat, value, now) {
+  const team = rectTeamOf(game, seat);
+  const correct = value === game.answer;
+  game.log.push(`${seat.name} · ${value ?? "시간 초과"} · ${correct ? "정답" : "오답"}`);
+  if (correct) {
+    team.score += 1;
+    seat.hits += 1;
+    if (team.score >= game.winsToQualify) team.won = game.teams.filter(other => other.won).length + 1;
+  } else game.locked.push(team.id);
+  if (correct || now >= game.deadline || !game.teams.some(other => rectOpen(game, other))) {
+    game.phase = "point";
+    game.dueAt = now + 2000;
+  } else {
+    game.phase = "race";
+    game.buzzer = null;
+    game.dueAt = game.deadline;
+    game.raceAt = now;
+  }
+  game.turn += 1;
 }
 
 const rectangles = {
   create(settings) {
-    const game = base(settings);
+    const { players, seed, difficulty, botDifficulty, now } = settings;
+    const game = { random: randomSource(seed), difficulty, botDifficulty, phase: "", round: 0, turn: 0, log: [], idle: 0,
+      seats: players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty, score: 0, hits: 0 })) };
     game.exile = settings.matchVariant === "exile";
-    game.winsToQualify = game.exile ? 1 : 2;
-    game.size = { easy: 4, normal: 6, hard: 8 }[settings.difficulty];
-    game.log = [];
-    if (!game.exile && game.seats.length >= 3) {
+    // rectSolo, rectWins and rectGoal let Either Or seat its solo players and run its one-answer extra duel.
+    game.winsToQualify = settings.rectWins ?? (game.exile ? 1 : 2);
+    game.goal = settings.rectGoal;
+    game.size = { easy: 4, normal: 6, hard: 8 }[difficulty] ?? 6;
+    game.drafted = Array.isArray(settings.rectSolo);
+    const solo = new Set(game.exile ? game.seats.map(seat => seat.id) : settings.rectSolo ?? []);
+    for (const seat of game.seats) if (solo.has(seat.id)) seat.team = seat.id;
+    game.tables = Math.floor(game.seats.filter(seat => seat.team === undefined).length / 3);
+    if (game.tables) {
       game.phase = "teams";
-      game.dueAt = settings.now + 45000;
-      scheduleBots(game, settings.now, game.botWait);
-    } else rectangleTeams(game, settings.now);
+      game.dueAt = now + 60000;
+      for (const seat of game.seats) seat.sitAt = now + { easy: 2800, normal: 1550, hard: 850 }[botLevel(seat, botDifficulty)];
+    } else rectangleTeams(game, now);
     return game;
   },
   act(game, id, move, now) {
-    const seat = game.seats.find(player => player.id === id);
+    const seat = game.seats.find(player => player.id === id && !player.left);
     if (!seat || !move) return false;
-    if (game.phase === "teams" && move.type === "join" && seat.team === undefined) {
-      const team = move.team;
-      if (team !== "solo" && (!isIndex(team, 4) || game.seats.filter(player => player.team === team).length >= 3)) return false;
-      seat.team = team === "solo" ? id : team;
-      if (game.seats.every(player => player.team !== undefined)) rectangleTeams(game, now);
+    if (game.phase === "teams" && move.type === "join") {
+      if (!rectLoose(game, seat) || move.team === seat.team) return false;
+      if (move.team !== "solo" && (!Number.isInteger(move.team) || move.team < 0 || move.team >= game.tables || rectTable(game, move.team).length >= 3)) return false;
+      seat.team = move.team === "solo" ? id : move.team;
+      rectangleSeated(game, now);
       return true;
     }
     if (game.phase === "race" && move.type === "buzz") {
-      if (game.locked.includes(seat.team) || game.teams.find(team => team.id === seat.team).score >= game.winsToQualify) return false;
+      if (!rectOpen(game, rectTeamOf(game, seat))) return false;
       game.buzzer = id;
+      game.buzzed = true;
       game.phase = "guess";
       game.dueAt = now + 10000;
-      scheduleBots(game, now, game.botWait);
+      seat.sayAt = now + 1500;
       game.turn += 1;
       game.log.push(`${seat.name} · 버저`);
       return true;
     }
     if (game.phase === "guess" && game.buzzer === id && move.type === "say" &&
         (move.value === null || (Number.isInteger(move.value) && move.value >= 0 && move.value <= 2500))) {
-      const correct = move.value === game.answer;
-      game.log.push(`${seat.name} · ${move.value ?? "시간 초과"} · ${correct ? "정답" : "오답"}`);
-      if (correct) {
-        game.teams.find(team => team.id === seat.team).score += 1;
-        game.phase = "point";
-        game.dueAt = now + 2000;
-      } else {
-        game.locked.push(seat.team);
-        if (game.teams.every(team => team.score >= game.winsToQualify || game.locked.includes(team.id)) || now >= game.deadline) {
-          game.phase = "point";
-          game.dueAt = now + 2000;
-        } else {
-          game.phase = "race";
-          game.buzzer = null;
-          game.dueAt = game.deadline;
-          scheduleBots(game, now, game.botWait * 3);
-        }
-      }
-      game.turn += 1;
+      rectangleSay(game, seat, move.value, now);
       return true;
     }
     return false;
   },
   advance(game, now) {
+    for (let guard = 0; guard < 80 && game.phase !== "finished"; guard += 1) {
+      const turn = game.turn;
+      if (game.phase === "teams") {
+        for (const seat of game.seats.filter(player => player.bot && now >= player.sitAt)) {
+          if (game.phase !== "teams" || !rectLoose(game, seat)) continue;
+          // In Either Or every bot here chose a team; at a standalone table half of them prefer to play alone.
+          if (!game.drafted && seat.team === undefined && seat.alone === undefined) seat.alone = game.random.int(0, 1) === 1;
+          const open = range(game.tables).filter(table => rectTable(game, table).length < 3 && table !== seat.team)
+            .sort((a, b) => rectTable(game, b).length - rectTable(game, a).length)[0];
+          const better = open !== undefined && (seat.team === undefined || rectTable(game, open).length >= rectTable(game, seat.team).length);
+          if (seat.alone) this.act(game, seat.id, { type: "join", team: "solo" }, seat.sitAt);
+          else if (better) this.act(game, seat.id, { type: "join", team: open }, seat.sitAt);
+        }
+        if (game.phase === "teams" && now >= game.dueAt) rectangleTeams(game, game.dueAt);
+      } else if (game.phase === "point") {
+        if (now >= game.dueAt) {
+          game.idle = game.buzzed ? 0 : game.idle + 1;
+          rectangleRound(game, game.dueAt);
+        }
+      } else if (game.phase === "race") {
+        const bot = game.seats.filter(seat => seat.bot && !seat.left && now >= seat.buzzAt && rectOpen(game, rectTeamOf(game, seat)))
+          .sort((a, b) => a.buzzAt - b.buzzAt)[0];
+        if (bot && bot.buzzAt < game.dueAt) this.act(game, bot.id, { type: "buzz" }, Math.max(bot.buzzAt, game.raceAt));
+        else if (now >= game.dueAt) {
+          game.log.push("이번 문제 · 시간 초과");
+          game.phase = "point";
+          game.dueAt += 2000;
+          game.turn += 1;
+        }
+      } else if (game.phase === "guess") {
+        const seat = game.seats.find(player => player.id === game.buzzer);
+        if (seat.bot && now >= seat.sayAt) {
+          const right = game.random.int(1, 100) <= rectPace[botLevel(seat, game.botDifficulty)][2];
+          this.act(game, seat.id, { type: "say", value: right ? game.answer : game.answer + game.random.pick(game.answer > 1 ? [-2, -1, 1, 2] : [1, 2]) }, seat.sayAt);
+        } else if (now >= game.dueAt) rectangleSay(game, seat, null, game.dueAt);
+      }
+      if (game.turn === turn) break;
+    }
+  },
+  leave(game, id, now) {
+    const seat = game.seats.find(player => player.id === id && !player.left);
+    if (!seat || game.phase === "finished") return;
+    if (game.phase === "guess" && game.buzzer === id) rectangleSay(game, seat, null, now);
+    seat.left = true;
     if (game.phase === "teams") {
-      for (const seat of game.seats.filter(player => player.team === undefined && (now >= game.dueAt || (player.bot && now >= botDueAt(game, player))))) {
-        if (game.phase === "teams") this.act(game, seat.id, { type: "join", team: "solo" }, now);
-      }
-    } else if (game.phase === "point" && now >= game.dueAt) rectangleRound(game, game.dueAt);
-    else if (game.phase === "race") {
-      if (now >= game.dueAt) {
-        game.log.push("이번 격자 · 시간 초과");
-        game.phase = "point";
-        game.dueAt += 2000;
-        game.turn += 1;
-      } else {
-        const bot = game.seats.find(seat => seat.bot && now >= botDueAt(game, seat) && !game.locked.includes(seat.team) &&
-          game.teams.find(team => team.id === seat.team).score < game.winsToQualify);
-        if (bot) this.act(game, bot.id, { type: "buzz" }, now);
-      }
-    } else if (game.phase === "guess") {
-      const seat = game.seats.find(player => player.id === game.buzzer);
-      if (seat.bot && now >= botDueAt(game, seat)) {
-        const misses = game.random.int(0, 10) <= Math.round(botWait[botLevel(seat, game.botDifficulty)] / 600);
-        this.act(game, seat.id, { type: "say", value: game.answer + Number(misses) }, now);
-      } else if (now >= game.dueAt) this.act(game, seat.id, { type: "say", value: null }, now);
+      seat.team = id;
+      rectangleSeated(game, now);
+    } else if (!game.seats.some(player => !player.left)) rectangleFinish(game);
+    else if (game.phase === "race" && !game.teams.some(team => rectOpen(game, team))) {
+      game.phase = "point";
+      game.dueAt = now;
+      game.turn += 1;
     }
   },
   view(game, id) {
-    const seat = game.seats.find(player => player.id === id);
-    if (game.phase === "teams") return {
-      title: "버저 팀 정하기", phase: "teams", dueAt: game.dueAt, help: "한 팀은 최대 세 명입니다. 버저와 점수를 함께 씁니다.",
-      groups: seat.team === undefined ? [{ label: "참가 자리", controls: [
-        ...range(4).map(team => ({ ...action(`팀 ${team + 1}`, "join", { team }),
-          detail: `${game.seats.filter(player => player.team === team).length}/3`, disabled: game.seats.filter(player => player.team === team).length >= 3 })),
-        action("개인으로 참가", "join", { team: "solo" }),
-      ] }] : [],
-      results: game.seats.filter(player => player.team !== undefined).map(player => `${player.name} · ${typeof player.team === "number" ? `팀 ${player.team + 1}` : "개인"}`),
-    };
+    const seat = game.seats.find(player => player.id === id && !player.left);
+    if (game.phase === "teams") {
+      const loose = seat && rectLoose(game, seat);
+      return {
+        title: "네모 세기 · 팀 맺기", phase: "teams", dueAt: game.dueAt,
+        help: "원하는 세 명이 한 팀이 돼요. 세 자리가 차면 팀이 굳고, 문제가 끝날 때까지 바꾸거나 풀 수 없어요. 세 명이 안 된 자리는 개인으로 참가해요.",
+        boards: [{ label: "팀 자리", columns: Math.min(4, game.tables), cells: range(game.tables).map(table => {
+          const members = rectTable(game, table);
+          return { text: `${table + 1}번 자리 · ${members.length}/3`, detail: members.map(player => player.name).join(", ") || "빈자리",
+            tone: members.length === 3 ? "gold" : members.length ? "mint" : "paper" };
+        }) }],
+        groups: loose ? [{ label: seat.team === undefined ? "어디에 앉을까요?" : "자리를 옮길 수 있어요", controls: [
+          ...range(game.tables).map(table => ({ ...rectAction(`${table + 1}번 자리에 앉기`, "join", { team: table }),
+            detail: `${rectTable(game, table).length}/3`, disabled: rectTable(game, table).length >= 3 || seat.team === table })),
+          rectAction("개인으로 참가", "join", { team: "solo" }),
+        ] }] : [],
+        results: game.seats.filter(player => player.team === player.id).map(player => `${player.name} · 개인`),
+      };
+    }
     const finished = game.phase === "finished";
     const boards = [{ label: `합이 ${game.target}인 직사각형`, style: "paper", columns: game.size,
       cells: game.numbers.map(value => value ? { text: value } : {}) }];
-    const qualified = game.teams.find(team => team.id === seat.team).score >= game.winsToQualify;
-    const canBuzz = game.phase === "race" && !game.locked.includes(seat.team) && !qualified;
+    const team = rectTeamOf(game, seat);
     const buzzer = game.seats.find(player => player.id === game.buzzer);
+    const state = unit => unit.won ? (game.exile ? "생존 확정" : "승리") : `${unit.score}문제 정답`;
     return {
-      title: finished ? "버저 대결 결과" : buzzer && game.phase === "guess" ? `${buzzer.name} 버저 선점` :
-        game.exile ? "네모 세기 · 유배지 매치" : "네모 세기 버저 대결",
+      title: finished ? "네모 세기 결과" : buzzer && game.phase === "guess" ? `${buzzer.name} 버저 · 10초 안에 답하기` :
+        game.exile ? "네모 세기 · 유배지 매치" : "네모 세기",
       phase: game.phase, dueAt: game.dueAt, boards,
-      help: game.exile && qualified ? "생존을 확정했어요." : game.phase === "point" ? "다음 격자를 준비하고 있어요." : game.phase === "race" && game.locked.includes(seat.team) ?
-        "이 격자에서는 팀의 버저가 잠겼어요." : "한 칸도 직사각형에 포함됩니다. 빈칸은 0이에요.",
-      groups: canBuzz ? [{ label: "버저", controls: [{ ...action("버저 누르기", "buzz"), tone: "red" }] }] : [],
-      entry: game.phase === "guess" && game.buzzer === id ? { type: "number", min: 0, max: 2500, label: "개수", action: { type: "say" }, submitLabel: "말하기" } : undefined,
-      results: [...game.teams.map(team => `${team.label} · ${team.score}개 정답`), ...game.log.slice(-4)],
+      help: finished ? undefined : team?.won ? (game.exile ? "생존을 확정했어요." : "승리 팀이 되어 남은 문제에서 빠졌어요.") :
+        game.phase === "point" ? `정답은 ${game.answer}개였어요. 다음 문제를 준비하고 있어요.` :
+          game.phase === "race" && team && game.locked.includes(team.id) ? "오답을 말해서 이 문제에서는 우리 팀이 다시 답할 수 없어요." :
+            `네모 안 숫자의 합이 ${game.target}인 네모를 모두 세요. 한 칸짜리도 네모이고 빈칸은 0이에요. 하나도 없으면 0개예요.`,
+      groups: game.phase === "race" && rectOpen(game, team) ? [{ label: "버저", controls: [{ ...rectAction("버저 누르기", "buzz"), tone: "red" }] }] : [],
+      entry: game.phase === "guess" && game.buzzer === id && seat ? { type: "number", min: 0, max: 2500, label: "네모 개수", action: { type: "say" }, submitLabel: "말하기" } : undefined,
+      results: [`${game.round}번째 문제 · ${game.exile ? "한 번" : `${game.winsToQualify}번`} 맞히면 ${game.exile ? "생존" : "승리"} · 승리 ${game.teams.filter(unit => unit.won).length}/${game.needed}`,
+        ...game.teams.map(unit => `${unit.label}${unit.members.length > 1 ? ` (${unit.members.map(player => player.name).join(", ")})` : ""} · ${state(unit)}`),
+        ...game.log.slice(-4)],
     };
   },
 };
+
+// Final result of the spot and duel games: seats listed best first, anyone who walked out last with no score.
+function settle(game, order, value, label) {
+  finish(game, value, label);
+  game.result.ranking = order.map(seat => seat.id);
+  for (const seat of order) if (seat.left) game.result.scores[seat.id] = 0;
+}
+
+const spotWatch = { easy: 200000, normal: 180000, hard: 100000 };
+const spotPlaying = (game, seat) => !seat.left && (!game.tieSeats || game.tieSeats.has(seat.id));
+
+function spotCompare(a, b) {
+  if (Boolean(a.left) !== Boolean(b.left)) return a.left ? 1 : -1;
+  if (a.score !== b.score) return b.score - a.score;
+  for (let index = 0; index < Math.max(a.extra.length, b.extra.length); index += 1) {
+    const gap = (b.extra[index] ?? -1) - (a.extra[index] ?? -1);
+    if (gap) return gap;
+  }
+  return 0;
+}
 
 function spotRound(game, now) {
   game.round += 1;
@@ -205,27 +323,42 @@ function spotRound(game, now) {
   game.phase = "observe";
   const { key, theme, before, after, changed } = drawSpotScene(game.spotDeck, game.random, game.difficulty);
   Object.assign(game, { sceneKey: key, theme, before, after, changed });
-  game.dueAt = now + (game.tieSeats ? 120000 : game.difficulty === "easy" ? 200000 : game.difficulty === "normal" ? 180000 : 100000);
+  game.dueAt = now + (game.tieSeats ? 120000 : spotWatch[game.difficulty] ?? spotWatch.normal);
   for (const player of game.seats) {
     player.markers = [];
-    player.locked = Boolean(game.tieSeats && !game.tieSeats.has(player.id));
+    player.locked = !spotPlaying(game, player);
+    player.ready = player.locked;
   }
+  scheduleBots(game, now, game.botWait * 2);
+}
+
+function spotCurtain(game, now) {
+  game.phase = "curtain";
+  game.dueAt = now + 10000;
+  game.turn += 1;
+}
+
+function finishSpot(game, order = [...game.seats].sort(spotCompare)) {
+  const level = seat => order.filter(other => !other.left && other.score === seat.score && spotCompare(seat, other) < 0).length;
+  settle(game, order, seat => seat.left ? 0 : seat.score + .9 * level(seat) / order.length,
+    seat => `${order.indexOf(seat) + 1}위 · 세 장면에서 ${seat.score}곳 발견` + (seat.extra.length ? ` · 연장전 ${seat.extra.join("·")}곳` : ""));
 }
 
 function scoreSpot(game, now) {
   for (const seat of game.seats) {
-    seat.latest = seat.markers.filter(marker => game.changed.includes(marker)).length;
-    if (!game.tieSeats) seat.score += seat.latest;
+    const playing = spotPlaying(game, seat);
+    seat.latest = playing ? seat.markers.filter(marker => game.changed.includes(marker)).length : undefined;
+    if (!playing) continue;
+    if (game.tieSeats) seat.extra.push(seat.latest);
+    else seat.score += seat.latest;
   }
   if (game.round >= 3) {
-    const order = [...game.seats].sort((a, b) => b.score - a.score);
-    if (game.round === 3 && order.length === 4 && order[1].score === order[2].score) {
-      game.tieSeats = new Set(order.filter(seat => seat.score === order[2].score).map(seat => seat.id));
-    } else {
-      finish(game, seat => seat.score + (game.tieSeats?.has(seat.id) ? seat.latest / 10 : 0),
-        seat => `세 장면에서 ${seat.score}곳 발견` + (game.tieSeats?.has(seat.id) ? ` · 연장 ${seat.latest}곳` : ""));
-      return;
-    }
+    // Only a tie that straddles the elimination line is replayed, and only by the seats tied on it.
+    const order = [...game.seats].sort(spotCompare);
+    const edge = order[game.cut - 1];
+    const below = order[game.cut];
+    if (!below || below.left || spotCompare(edge, below)) { finishSpot(game, order); return; }
+    game.tieSeats = new Set(order.filter(seat => !spotCompare(seat, edge)).map(seat => seat.id));
   }
   game.phase = "review";
   game.dueAt = now + 4500;
@@ -236,12 +369,22 @@ const spot = {
   create(settings) {
     const game = base(settings);
     game.spotDeck = settings.spotDeck ?? { seen: new Set() };
+    // The two lowest seats go out and smaller tables keep at least one survivor. A host that drops a different number says so in `losers` or `stakes.out`.
+    const losers = [settings.losers, settings.stakes?.out].find(Number.isInteger) ?? 2;
+    game.cut = game.seats.length - Math.max(0, Math.min(losers, game.seats.length - 1));
+    for (const seat of game.seats) seat.extra = [];
     spotRound(game, settings.now);
     return game;
   },
   act(game, id, move, now) {
     const seat = game.seats.find(player => player.id === id);
-    if (!seat || !move || game.phase !== "mark" || seat.locked) return false;
+    if (!seat || !move || !spotPlaying(game, seat)) return false;
+    if (game.phase === "observe" && move.type === "ready" && !seat.ready) {
+      seat.ready = true;
+      if (game.seats.every(player => player.ready)) spotCurtain(game, now);
+      return true;
+    }
+    if (game.phase !== "mark" || seat.locked) return false;
     if (move.type === "mark" && isIndex(move.cell, SPOT_CELL_COUNT)) {
       if (seat.markers.includes(move.cell)) seat.markers = seat.markers.filter(cell => cell !== move.cell);
       else if (seat.markers.length < SPOT_DIFFERENCE_COUNT) seat.markers.push(move.cell);
@@ -254,38 +397,48 @@ const spot = {
     return true;
   },
   advance(game, now) {
-    if (game.phase === "mark") {
-      for (const seat of game.seats.filter(player => player.bot && !player.locked)) {
-        if (now < botDueAt(game, seat)) continue;
-        const level = botLevel(seat, game.botDifficulty);
-        const count = { easy: 2, normal: 3, hard: 4 }[level] + (game.tieSeats ? game.random.int(-1, 1) : 0);
-        seat.markers = [...game.random.shuffle(game.changed).slice(0, count),
-          ...game.random.shuffle(range(SPOT_CELL_COUNT).filter(cell => !game.changed.includes(cell))).slice(0, SPOT_DIFFERENCE_COUNT - count)];
+    const bots = game.seats.filter(player => player.bot && spotPlaying(game, player) && now >= botDueAt(game, player));
+    if (game.phase === "observe") {
+      for (const seat of bots) if (game.phase === "observe" && !seat.ready) this.act(game, seat.id, { type: "ready" }, now);
+    } else if (game.phase === "mark") {
+      for (const seat of bots.filter(player => !player.locked)) {
+        const chance = { easy: 45, normal: 65, hard: 85 }[botLevel(seat, game.botDifficulty)];
+        const found = game.changed.filter(() => game.random.int(1, 100) <= chance);
+        seat.markers = [...found, ...game.random.shuffle(range(SPOT_CELL_COUNT).filter(cell => !found.includes(cell)))].slice(0, SPOT_DIFFERENCE_COUNT);
         this.act(game, seat.id, { type: "lock" }, now);
       }
     }
-    if (now < game.dueAt) return;
-    if (game.phase === "observe") {
-      game.phase = "curtain";
-      game.dueAt += 10000;
-    } else if (game.phase === "curtain") {
+    if (game.phase === "finished" || now < game.dueAt) return;
+    if (game.phase === "observe") spotCurtain(game, game.dueAt);
+    else if (game.phase === "curtain") {
       game.phase = "mark";
       scheduleBots(game, game.dueAt, game.botWait * 4);
       game.dueAt += 120000;
+      game.turn += 1;
     } else if (game.phase === "mark") scoreSpot(game, now);
     else if (game.phase === "review") spotRound(game, now);
-    game.turn += 1;
+  },
+  leave(game, id, now) {
+    const seat = game.seats.find(player => player.id === id);
+    if (!seat || seat.left || game.result) return;
+    Object.assign(seat, { left: true, locked: true, ready: true });
+    game.tieSeats?.delete(id);
+    const staying = game.seats.filter(player => spotPlaying(game, player));
+    if (staying.length < 2) finishSpot(game);
+    else if (game.phase === "observe" && game.seats.every(player => player.ready)) spotCurtain(game, now);
+    else if (game.phase === "mark" && game.seats.every(player => player.locked)) scoreSpot(game, now);
   },
   view(game, id) {
     const seat = game.seats.find(player => player.id === id);
+    const playing = Boolean(seat) && spotPlaying(game, seat);
     const observe = game.phase === "observe";
-    const marking = game.phase === "mark" && !seat.locked;
+    const marking = game.phase === "mark" && playing && !seat.locked;
     const reveal = ["review", "finished"].includes(game.phase);
     const { theme } = game;
     const scene = observe ? game.before : game.after;
     const board = game.phase === "curtain" ? [] : [{ label: `${theme.title} · ${observe ? "원래 배치" : "바뀐 배치"}`,
       columns: 4, style: "scene", scene: theme.id, cells: scene.map((object, cell) => {
-        const marked = seat.markers.includes(cell);
+        const marked = Boolean(seat?.markers.includes(cell));
         const answer = reveal && game.changed.includes(cell);
         const item = object ? theme.names[object.prop] + (object.turn ? ` · ${object.turn * 90}도 방향` : "") : "빈자리";
         return { ...(object && { image: theme.image, sprite: object.prop, imageTurn: object.turn }),
@@ -293,29 +446,35 @@ const spot = {
           ariaLabel: `${Math.floor(cell / 4) + 1}행 ${cell % 4 + 1}열 · ${item}${marked ? " · 표식" : ""}`,
           action: marking ? { type: "mark", cell } : undefined };
       }) }];
-    const observingTie = game.round > 3 && !game.tieSeats.has(id);
-    const title = { observe: "원래 배치를 기억하세요", curtain: "가림막 뒤에서 소품을 바꾸는 중",
-      mark: observingTie ? "동점자들이 표식을 남기는 중" : seat.locked ? "표식을 남겼어요" : "바뀐 곳에 표식 놓기",
+    const watching = Boolean(game.tieSeats) && !playing;
+    const title = { observe: seat?.ready && playing ? "다른 참가자를 기다리는 중" : "원래 배치를 기억하세요", curtain: "가림막 뒤에서 소품을 바꾸는 중",
+      mark: marking ? "바뀐 곳에 표식 놓기" : playing ? "표식을 남겼어요" : watching ? "동점자들이 표식을 남기는 중" : "참가자들이 표식을 남기는 중",
       review: "이번 장면 공개", finished: "경기 결과" }[game.phase];
-    return { title: game.round > 3 ? `동점 결정전 · ${title}` : title,
+    return { title: game.round > 3 ? `연장전 · ${title}` : title,
       phase: game.phase, dueAt: game.dueAt, boards: board,
-      help: marking ? `표식 ${seat.markers.length}/${SPOT_DIFFERENCE_COUNT} · 다시 누르면 표식을 빼요.` : undefined,
-      groups: marking ? [{ label: "내 표식", controls: [action("표식 고정", "lock")] }] : [],
-      results: game.seats.map(player => `${format(player)} · ${player.score}점${reveal ? ` · 이번 장면 ${player.latest ?? 0}곳` : ""}`),
+      help: marking ? `바뀐 곳은 많아야 ${SPOT_DIFFERENCE_COUNT}곳이에요. 표식 ${seat.markers.length}/${SPOT_DIFFERENCE_COUNT} · 다시 누르면 표식을 빼요.` :
+        observe ? "가림막이 내려오면 10초 뒤 바뀐 배치가 나와요. 모두 준비되면 바로 넘어가요." : undefined,
+      groups: marking ? [{ label: "내 표식", controls: [action("표식 고정", "lock")] }] :
+        observe && playing && !seat.ready ? [{ label: "관찰", controls: [action("다 외웠어요", "ready")] }] : [],
+      results: game.seats.map(player => `${format(player)} · ${player.score}점` + (player.extra.length ? ` · 연장전 ${player.extra.join("·")}곳` : "") +
+        (reveal && player.latest !== undefined ? ` · 이번 장면 ${player.latest}곳` : "") + (player.left ? " · 나감" : "")),
     };
   },
 };
 
 const moveCards = [
-  { name: "수달", offsets: [[1,0],[-1,0],[0,1],[0,-1]] },
-  { name: "청설모", offsets: [[1,1],[-1,1],[1,-1],[-1,-1]] },
-  { name: "사슴", offsets: [[0,2],[0,-2],[2,0],[-2,0]] },
-  { name: "두루미", offsets: [[2,1],[-2,1],[1,2],[-1,2],[2,-1],[-2,-1],[1,-2],[-1,-2]] },
-  { name: "산양", offsets: [[2,2],[-2,2],[2,-2],[-2,-2],[0,1],[0,-1]] },
+  { name: "수달", hint: "상하좌우 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1]] },
+  { name: "청설모", hint: "둘레 8칸 중 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]] },
+  { name: "사슴", hint: "상하좌우 2칸", offsets: [[0,2],[0,-2],[2,0],[-2,0]] },
+  { name: "두루미", hint: "곧게 2칸 간 뒤 옆으로 1칸", offsets: [[2,1],[-2,1],[1,2],[-1,2],[2,-1],[-2,-1],[1,-2],[-1,-2]] },
+  { name: "산양", hint: "대각선 1~2칸", slide: true, offsets: [[1,1],[-1,1],[1,-1],[-1,-1],[2,2],[-2,2],[2,-2],[-2,-2]] },
 ];
 const janggiWidth = 5;
 const janggiHeight = 6;
 const camp = [2, 27];
+// Big piece first, then the three small pieces beside and in front of it.
+const janggiStart = [[2, 1, 3, 7], [27, 26, 28, 22]];
+const janggiLimit = 120;
 
 function janggiRound(game, now) {
   game.round += 1;
@@ -323,7 +482,7 @@ function janggiRound(game, now) {
   game.order = game.round % 2 ? [...game.seats] : [...game.seats].reverse();
   game.active = 0;
   game.plies = 0;
-  game.pawns = game.seats.flatMap((seat, faction) => [camp[faction], ...(faction === 0 ? [5, 7, 9] : [20, 22, 24])]
+  game.pawns = game.seats.flatMap((seat, faction) => janggiStart[faction]
     .map((cell, index) => ({ faction, cell, royal: index === 0, id: seat.id })));
   for (const seat of game.seats) { seat.program = []; seat.locked = false; seat.firstDeck = true; }
   game.phase = "program";
@@ -335,8 +494,7 @@ function liveCard(seat) {
   return moveCards[seat.program[0]];
 }
 
-function janggiMoves(game, seat) {
-  const card = liveCard(seat);
+function janggiMoves(game, seat, card = liveCard(seat)) {
   if (!card) return [];
   return game.pawns.filter(pawn => pawn.id === seat.id).flatMap(pawn => card.offsets.flatMap(([dx, dy]) => {
     const x = pawn.cell % janggiWidth + dx;
@@ -344,8 +502,49 @@ function janggiMoves(game, seat) {
     if (x < 0 || x >= janggiWidth || y < 0 || y >= janggiHeight) return [];
     const to = y * janggiWidth + x;
     if (game.pawns.some(piece => piece.cell === to && piece.id === seat.id)) return [];
+    // A sliding card cannot pass a piece standing on the first diagonal step.
+    if (card.slide && Math.abs(dx) === 2 && game.pawns.some(piece => piece.cell === pawn.cell + dy / 2 * janggiWidth + dx / 2)) return [];
     return [{ from: pawn.cell, to }];
   }));
+}
+
+// How good a move is for the seat that owns the piece: a win, then safety against the rival's face-up card, then captures and approach.
+function janggiWorth(game, seat, move) {
+  const rival = game.seats.find(player => player !== seat);
+  const pawn = game.pawns.find(piece => piece.cell === move.from);
+  const taken = game.pawns.find(piece => piece.cell === move.to);
+  if (taken?.royal || (pawn.royal && move.to === camp[1 - pawn.faction])) return 1000;
+  const pawns = game.pawns.filter(piece => piece !== taken).map(piece => piece === pawn ? { ...piece, cell: move.to } : piece);
+  const own = pawns.filter(piece => piece.id === seat.id);
+  const royal = own.find(piece => piece.royal);
+  const replies = rival ? janggiMoves({ pawns }, rival) : [];
+  const hit = cell => replies.some(reply => reply.to === cell);
+  if (hit(royal.cell) || replies.some(reply => reply.to === camp[royal.faction] && pawns.find(piece => piece.cell === reply.from).royal)) return -500;
+  const span = (a, b) => Math.max(Math.abs(a % janggiWidth - b % janggiWidth), Math.abs(Math.floor(a / janggiWidth) - Math.floor(b / janggiWidth)));
+  const prey = pawns.find(piece => piece.id !== seat.id && piece.royal);
+  const hunters = own.filter(piece => !piece.royal);
+  const reach = prey && hunters.length ? Math.min(...hunters.map(piece => span(piece.cell, prey.cell))) : span(royal.cell, camp[1 - royal.faction]);
+  return (taken ? 40 : 0) - (own.some(piece => hit(piece.cell)) ? 25 : 0) - 2 * reach;
+}
+
+function janggiChoice(game, bot, owner, moves) {
+  const slip = { easy: 35, normal: 12, hard: 0 }[botLevel(bot, game.botDifficulty)];
+  if (game.random.int(1, 100) <= slip) return game.random.pick(moves);
+  // A bot moving its own piece wants the best move; a bot moving a late rival's piece wants the worst one.
+  const sign = bot === owner ? 1 : -1;
+  const scored = moves.map(move => ({ move, value: sign * janggiWorth(game, owner, move) + game.random.int(0, 3) }));
+  return scored.reduce((best, item) => item.value > best.value ? item : best).move;
+}
+
+function janggiPlan(game, seat) {
+  const cards = game.random.shuffle(range(moveCards.length));
+  if (game.phase === "reorder" && botLevel(seat, game.botDifficulty) !== "easy") {
+    const value = card => Math.max(-999, ...janggiMoves(game, seat, moveCards[card]).map(move => janggiWorth(game, seat, move)));
+    const lead = cards.reduce((best, card) => value(card) > value(best) ? card : best);
+    cards.splice(cards.indexOf(lead), 1);
+    cards.unshift(lead);
+  }
+  return cards.slice(0, programCount(game, seat));
 }
 
 function changeJanggiTurn(game, now) {
@@ -358,9 +557,12 @@ function changeJanggiTurn(game, now) {
 function finishJanggiRound(game, winner, now) {
   if (winner) winner.score += 1;
   if ((winner?.score ?? 0) >= 2 || game.seats.length === 1) {
-    finish(game, seat => seat.score, seat => `${seat.score}판 승리`);
+    settle(game, [...game.seats].sort((a, b) => b.score - a.score), seat => seat.score, seat => `${seat.score}판 승리`);
   } else {
-    if (!winner) game.round -= 1;
+    if (!winner) {
+      game.round -= 1;
+      game.log.push("승부가 나지 않아 이번 판을 다시 시작해요.");
+    }
     game.phase = "between";
     game.turn += 1;
     game.dueAt = now + 2300;
@@ -390,7 +592,8 @@ const janggi = {
   act(game, id, move, now) {
     const seat = game.seats.find(player => player.id === id);
     if (!seat || !move) return false;
-    if ((game.phase === "program" || (game.phase === "reorder" && game.order[game.active] === seat)) && !seat.locked) {
+    const mover = game.order[game.active];
+    if ((game.phase === "program" || (game.phase === "reorder" && mover === seat)) && !seat.locked) {
       if (move.type === "card" && isIndex(move.card, moveCards.length) && !seat.program.includes(move.card) && seat.program.length < programCount(game, seat)) {
         seat.program.push(move.card);
         return true;
@@ -405,27 +608,30 @@ const janggi = {
       }
       return false;
     }
-    if (game.phase !== "move" || game.order[game.active] !== seat) return false;
-    const moves = janggiMoves(game, seat);
+    // After a missed clock the rival moves one of the late player's pieces with the late player's face-up card.
+    const chooser = game.phase === "force" ? game.order[1 - game.active] : mover;
+    if (!["move", "force"].includes(game.phase) || chooser !== seat) return false;
+    const moves = janggiMoves(game, mover);
     if (move.type === "move") {
       if (!moves.some(item => item.from === move.from && item.to === move.to)) return false;
       const pawn = game.pawns.find(piece => piece.cell === move.from);
       const captured = game.pawns.find(piece => piece.cell === move.to);
       if (captured) game.pawns = game.pawns.filter(piece => piece !== captured);
       pawn.cell = move.to;
-      game.log.push(`${seat.name} · ${liveCard(seat).name} · ${Math.floor(move.to / janggiWidth) + 1}행 ${move.to % janggiWidth + 1}열`);
+      game.log.push(`${mover.name} · ${liveCard(mover).name} · ${Math.floor(move.to / janggiWidth) + 1}행 ${move.to % janggiWidth + 1}열` +
+        (chooser === mover ? "" : ` · ${chooser.name} 님이 대신 이동`));
       if (captured?.royal || (pawn.royal && pawn.cell === camp[1 - pawn.faction])) {
-        finishJanggiRound(game, seat, now);
+        finishJanggiRound(game, mover, now);
         return true;
       }
     } else if (move.type !== "pass" || moves.length) return false;
-    seat.program.shift();
+    mover.program.shift();
     game.plies += 1;
-    if (game.plies >= 70) {
+    if (game.plies >= janggiLimit) {
       finishJanggiRound(game, null, now);
-    } else if (!seat.program.length) {
-      seat.firstDeck = false;
-      seat.locked = false;
+    } else if (!mover.program.length) {
+      mover.firstDeck = false;
+      mover.locked = false;
       game.phase = "reorder";
       game.turn += 1;
       game.dueAt = now + 180000;
@@ -442,27 +648,43 @@ const janggi = {
       const candidates = (game.phase === "program" ? game.seats : [game.order[game.active]]).filter(seat => !seat.locked);
       for (const seat of candidates) {
         if (now >= game.dueAt || (seat.bot && now >= botDueAt(game, seat))) {
+          if (seat.bot && !seat.program.length) seat.program = janggiPlan(game, seat);
           const available = game.random.shuffle(range(moveCards.length).filter(card => !seat.program.includes(card)));
           while (seat.program.length < programCount(game, seat)) seat.program.push(available.pop());
           this.act(game, seat.id, { type: "seal" }, now);
         }
       }
-    } else if (game.phase === "move") {
-      const seat = game.order[game.active];
-      if (now >= game.dueAt || (seat.bot && now >= botDueAt(game, seat))) {
-        const moves = janggiMoves(game, seat);
-        const chosen = moves.find(move => game.pawns.some(piece => piece.cell === move.to && piece.royal && piece.id !== seat.id))
-          ?? game.random.pick(moves);
-        this.act(game, seat.id, chosen ? { type: "move", ...chosen } : { type: "pass" }, now);
-      }
+    } else if (["move", "force"].includes(game.phase)) {
+      const mover = game.order[game.active];
+      const chooser = game.phase === "force" ? game.order[1 - game.active] : mover;
+      const late = now >= game.dueAt;
+      if (!late && !(chooser.bot && now >= botDueAt(game, chooser))) return;
+      const moves = janggiMoves(game, mover);
+      if (!moves.length) this.act(game, chooser.id, { type: "pass" }, now);
+      else if (!late) this.act(game, chooser.id, { type: "move", ...janggiChoice(game, chooser, mover, moves) }, now);
+      else if (game.phase === "move" && game.seats.length > 1) {
+        game.phase = "force";
+        game.turn += 1;
+        game.dueAt = now + 90000;
+        scheduleBots(game, now, game.botWait);
+      } else this.act(game, chooser.id, { type: "move", ...game.random.pick(moves) }, now);
     }
+  },
+  leave(game, id) {
+    const seat = game.seats.find(player => player.id === id);
+    if (!seat || game.result) return;
+    seat.left = true;
+    settle(game, [...game.seats].sort((a, b) => Number(Boolean(a.left)) - Number(Boolean(b.left))),
+      player => Number(!player.left), player => player.left ? "경기 중 나감" : "상대가 나가서 이겼어요.");
   },
   view(game, id) {
     const seat = game.seats.find(player => player.id === id);
-    const active = game.order[game.active];
-    const planning = (game.phase === "program" || (game.phase === "reorder" && active === seat)) && !seat.locked;
-    const moving = game.phase === "move" && active === seat;
-    const moves = moving ? janggiMoves(game, seat) : [];
+    const mover = game.order[game.active];
+    const forced = game.phase === "force";
+    const chooser = forced ? game.order[1 - game.active] : mover;
+    const planning = Boolean(seat) && (game.phase === "program" || (game.phase === "reorder" && mover === seat)) && !seat.locked;
+    const moving = Boolean(seat) && ["move", "force"].includes(game.phase) && chooser === seat;
+    const moves = moving ? janggiMoves(game, mover) : [];
     const board = { label: "장기판", style: "chess", columns: janggiWidth, cells: range(janggiWidth * janggiHeight).map(cell => {
       const pawn = game.pawns.find(piece => piece.cell === cell);
       const destination = moves.some(move => move.to === cell);
@@ -475,70 +697,196 @@ const janggi = {
         drop: destination ? { to: cell } : undefined,
       };
     }) };
+    const results = [...game.seats.map(player => `${format(player)} · ${player.score}승`), ...game.log.slice(-3)];
     const groups = [];
     if (planning) groups.push({ label: `나만 보는 이동 카드 · ${seat.program.length}/${programCount(game, seat)}`,
-      controls: [...moveCards.map(({ name }, card) => ({ ...action(name, "card", { card }),
-        detail: seat.program.includes(card) ? `${seat.program.indexOf(card) + 1}번째` : undefined,
+      controls: [...moveCards.map(({ name, hint }, card) => ({ ...action(name, "card", { card }),
+        detail: seat.program.includes(card) ? `${seat.program.indexOf(card) + 1}번째 · ${hint}` : hint,
         disabled: seat.program.includes(card), tone: seat.program.includes(card) ? "selected" : "paper" })),
         { ...action("마지막 카드 빼기", "unpick"), disabled: !seat.program.length },
         { ...action("카드 뒷면으로 고정", "seal"), disabled: seat.program.length !== programCount(game, seat) }] });
     else if (moving && !moves.length) groups.push({ label: "이동할 수 있는 말이 없어요", controls: [action("차례 넘기기", "pass")] });
-    if (game.phase === "move" || game.phase === "reorder") {
-      groups.push({ label: "공개 이동 카드", controls: game.seats.map(player => ({ label: format(player), detail: liveCard(player)?.name ?? "재배열 중", tone: player === active ? "active" : "paper" })) });
-      if (moving && liveCard(active)) {
-        const preview = new Set(liveCard(active).offsets.map(([x, y]) => (y + 2) * 5 + x + 2));
-        board.label = `장기판 · ${liveCard(active).name} 카드`;
-        return { title: "내 말 이동", phase: game.phase, dueAt: game.dueAt, boards: [board,
+    if (["move", "force", "reorder"].includes(game.phase)) {
+      groups.push({ label: "공개 이동 카드", controls: game.seats.map(player => ({ label: format(player),
+        detail: liveCard(player) && !(game.phase === "reorder" && player === mover) ?
+          `${liveCard(player).name} · ${liveCard(player).hint} · 뒷면 ${player.program.length - 1}장` : "카드 순서를 다시 정하는 중",
+        tone: player === mover ? "active" : "paper" })) });
+      if (seat?.program.length > 1 && !planning) groups.push({ label: "내 남은 카드 순서",
+        controls: seat.program.slice(1).map(card => ({ label: moveCards[card].name, detail: moveCards[card].hint, tone: "paper" })) });
+      if (moving && moves.length) {
+        const preview = new Set(liveCard(mover).offsets.map(([x, y]) => (y + 2) * 5 + x + 2));
+        board.label = `장기판 · ${liveCard(mover).name} 카드`;
+        return { title: forced ? `${mover.name} 님의 말을 대신 옮기기` : "내 말 이동", phase: game.phase, dueAt: game.dueAt, boards: [board,
           { label: "현재 카드의 이동 모양", style: "paper", columns: 5, compact: true,
             cells: range(25).map(index => ({ text: index === 12 ? "말" : preview.has(index) ? "●" : undefined, tone: preview.has(index) ? "target" : undefined })) }],
-          groups, results: [...game.seats.map(player => `${format(player)} · ${player.score}승`), ...game.log.slice(-3)] };
+          help: forced ? "상대가 시간을 넘겼어요. 상대의 공개 카드대로 상대 말 하나를 골라 옮기세요." :
+            liveCard(mover).slide ? "대각선으로 두 칸 갈 때는 첫 칸이 비어 있어야 해요." : undefined,
+          groups, results };
       }
     }
     return {
       title: game.phase === "finished" ? "카드 장기 결과" : planning ? "이동 카드 순서 만들기" :
-        game.phase === "between" ? "다음 판 준비" : game.phase === "program" ? "상대도 카드 순서를 정하는 중" : `${active.name} 차례`,
+        game.phase === "between" ? "다음 판 준비" : game.phase === "program" ? "상대도 카드 순서를 정하는 중" :
+        forced ? `${chooser.name} 님이 ${mover.name} 님의 말을 옮기는 중` : `${mover.name} 차례`,
       phase: game.phase, dueAt: game.dueAt, boards: [board], groups,
       help: planning ? "상대에게 순서가 보이지 않아요. 한 장씩 순서를 정하세요." : "큰 말을 상대 시작 칸에 들이거나 상대 큰 말을 잡으세요.",
-      results: [...game.seats.map(player => `${format(player)} · ${player.score}승`), ...game.log.slice(-3)],
+      results,
     };
   },
 };
 
-const linkColors = [
-  ["호박", "amber"], ["이끼", "mint"], ["잉크", "blue"], ["산호", "red"],
-  ["자수정", "purple"], ["모래", "paper"], ["석탄", "stone"], ["별빛", "gold"],
-];
+// Fourteen colors lettered A to N, two pieces each. The black X and white Y pairs are only ever set out with the board.
+const linkTones = Array.from("abcdefghijklmn", letter => "link-" + letter);
 const linkSize = 7;
+const linkNear = range(linkSize ** 2).map(cell => [cell - linkSize, cell + linkSize,
+  ...(cell % linkSize ? [cell - 1] : []), ...(cell % linkSize < linkSize - 1 ? [cell + 1] : [])].filter(next => next >= 0 && next < linkSize ** 2));
+const linkGap = (a, b) => Math.abs(a % linkSize - b % linkSize) + Math.abs(Math.floor(a / linkSize) - Math.floor(b / linkSize));
+const linkRim = [...range(linkSize), ...range(linkSize - 1).map(row => (row + 2) * linkSize - 1),
+  ...range(linkSize - 1).map(step => linkSize ** 2 - 2 - step), ...range(linkSize - 2).map(step => (linkSize - 2 - step) * linkSize)];
+
+// Looks for one way to join every color: a pair needs six or more cells end to end, a lone piece six cells ending where its
+// partner would go. Only the tightest routes are tried, so "no routes" is exact unless the node budget ran out (unsure).
+function solveLinks(pairs, budget) {
+  const blocked = new Uint8Array(linkSize ** 2);
+  for (const ends of pairs) for (const cell of ends) blocked[cell] = 1;
+  const span = job => job.goal === undefined ? 0 : linkGap(job.start, job.goal);
+  const jobs = pairs.flatMap((ends, color) => ends.length ? [{ color, start: ends[0], goal: ends[1] }] : []).sort((a, b) => span(b) - span(a));
+  const routes = {};
+  const zone = new Int8Array(linkSize ** 2);
+  let nodes = 0;
+  // Two pairs whose ends alternate around the rim can never be joined without crossing.
+  const rim = linkRim.flatMap(cell => { const color = pairs.findIndex(ends => ends.length === 2 && ends.includes(cell)); return color < 0 ? [] : [color]; });
+  const open = [];
+  for (const color of rim.filter(color => rim.indexOf(color) !== rim.lastIndexOf(color))) {
+    if (open.at(-1) === color) open.pop();
+    else if (open.includes(color)) return {};
+    else open.push(color);
+  }
+
+  function fits(index, path) {
+    const sizes = [];
+    zone.fill(-1);
+    for (let cell = 0; cell < zone.length; cell += 1) {
+      if (blocked[cell] || zone[cell] >= 0) continue;
+      const stack = [cell];
+      zone[cell] = sizes.length;
+      let size = 0;
+      while (stack.length) {
+        size += 1;
+        for (const next of linkNear[stack.pop()]) if (!blocked[next] && zone[next] < 0) { zone[next] = sizes.length; stack.push(next); }
+      }
+      sizes.push(size);
+    }
+    const load = sizes.map(() => 0);
+    for (let job = index; job < jobs.length; job += 1) {
+      const { start, goal } = jobs[job];
+      const head = job === index && path ? path.at(-1) : start;
+      const length = job === index && path ? path.length : 1;
+      const need = goal === undefined ? 6 - length : Math.max(5 - length, linkGap(head, goal) - 1);
+      if (need <= 0) continue;
+      const zones = [...new Set(linkNear[head].map(cell => zone[cell]))].filter(id => id >= 0 && sizes[id] >= need &&
+        (goal === undefined || linkNear[goal].some(cell => zone[cell] === id)));
+      if (!zones.length || (zones.length === 1 && (load[zones[0]] += need) > sizes[zones[0]])) return false;
+    }
+    return true;
+  }
+
+  function extend(index, path, limit) {
+    if (++nodes > budget) return false;
+    const { color, goal } = jobs[index];
+    const head = path.at(-1);
+    const length = path.length;
+    if (goal === undefined ? length === 6 : length >= 5 && linkNear[head].includes(goal)) {
+      routes[color] = goal === undefined ? [...path] : [...path, goal];
+      if (index + 1 === jobs.length || (fits(index + 1) && extend(index + 1, [jobs[index + 1].start], Infinity))) return true;
+      delete routes[color];
+      return false;
+    }
+    const room = cell => linkNear[cell].filter(next => !blocked[next]).length;
+    const options = linkNear[head].filter(cell => !blocked[cell])
+      .sort((a, b) => (goal === undefined ? 0 : linkGap(a, goal) - linkGap(b, goal)) || room(a) - room(b));
+    for (const cell of options) {
+      let cap = limit;
+      if (goal !== undefined) {
+        // A route brushing its own earlier cells could be shortened, unless the shortcut would leave fewer than six cells.
+        for (let step = 0; step < length - 2; step += 1) if (linkNear[cell].includes(path[step])) cap = Math.min(cap, step > 3 ? 0 : 4 + length - step);
+        if (length + 1 + linkGap(cell, goal) > cap) continue;
+      }
+      blocked[cell] = 1;
+      path.push(cell);
+      if (fits(index, path) && extend(index, path, cap)) return true;
+      path.pop();
+      blocked[cell] = 0;
+      if (nodes > budget) return false;
+    }
+    return false;
+  }
+
+  if (!jobs.length || (fits(0) && extend(0, [jobs[0].start], Infinity))) return { routes };
+  return { unsure: nodes > budget };
+}
+
+// One more six-cell route that fits into the cells nobody needs yet.
+function spareRoute(busy, random) {
+  const walk = path => {
+    if (path.length === 6) return path;
+    const steps = linkNear[path.at(-1)].filter(cell => !busy.has(cell) && !path.includes(cell));
+    const room = cell => linkNear[cell].filter(next => !busy.has(next) && !path.includes(next)).length;
+    for (const cell of steps.sort((a, b) => room(a) - room(b))) {
+      const found = walk([...path, cell]);
+      if (found) return found;
+    }
+  };
+  for (const cell of random.shuffle(range(linkSize ** 2).filter(start => !busy.has(start)))) {
+    const found = walk([cell]);
+    if (found) return found;
+  }
+}
+
+// Rough end-game count. A safe turn closes two lone pieces, closes one and opens one, or opens two; whoever faces one lone
+// piece and no room is out of safe turns. Working that back gives this parity for the player about to move.
+const linkStuck = (singles, rooms) => ((singles - 1) / 2 + rooms) % 2 === 0;
+
+function linkBoard(game) {
+  game.round += 1;
+  game.pairs = [...linkTones.map((tone, index) => ({ label: "ABCDEFGHIJKLMN"[index], tone, ends: [] })),
+    { label: "X", tone: "dark", ends: [], fixed: true }, { label: "Y", tone: "paper", ends: [], fixed: true }];
+  // Each round gets its own board: none, one or both of the fixed pairs are already standing on it.
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    const cells = game.random.shuffle(range(linkSize ** 2));
+    const ends = range(game.presets[game.round - 1] ?? 0).map(index => cells.slice(index * 2, index * 2 + 2));
+    const key = JSON.stringify(ends);
+    if (ends.some(([a, b]) => linkGap(a, b) < 2 || linkGap(a, b) > 7) || game.boards.includes(key) || !solveLinks(ends, 20000).routes) continue;
+    ends.forEach((pair, index) => { game.pairs[linkTones.length + index].ends = pair; });
+    game.boards.push(key);
+    break;
+  }
+  Object.assign(game, { lastPlayer: undefined, prover: undefined, needed: 1, used: [], route: null, paths: {}, mates: [], plan: undefined });
+}
 
 function linkRound(game, now, starter) {
-  game.round += 1;
   game.turn += 1;
   game.phase = "place";
   game.active = starter;
-  game.prover = undefined;
-  game.lastPlayer = undefined;
-  game.needed = 1;
-  game.used = [];
-  game.route = null;
-  game.paths = {};
-  game.pairs = linkColors.slice(0, game.difficulty === "hard" ? 8 : 6).map(([label, tone]) => ({ label, tone, ends: [] }));
-  game.holes = game.round % 2 ? [0, 48] : [6, 42];
   game.dueAt = now + 180000;
   scheduleBots(game, now, game.botWait);
 }
 
 const tileAt = (game, position) => game.pairs.findIndex(pair => pair.ends.includes(position));
-const adjacent = (a, b) => Math.abs(a % linkSize - b % linkSize) + Math.abs(Math.floor(a / linkSize) - Math.floor(b / linkSize)) === 1;
 const traceAt = (game, position) => Object.entries(game.paths).find(([, path]) => path.includes(position))?.[0];
-const validLinkCell = (game, cell) => isIndex(cell, linkSize ** 2) && !game.holes.includes(cell);
+const validLinkCell = (game, cell) => isIndex(cell, linkSize ** 2);
 const eligible = game => game.pairs.flatMap((pair, color) => pair.ends.length && !game.paths[color] ? [color] : []);
+const linkKey = game => JSON.stringify(game.pairs.map(pair => pair.ends));
 
 function finishLinkRound(game, winner, reason, now) {
   game.log.push(reason);
   if (game.seats[winner]) game.seats[winner].score += 1;
   if (game.seats.length === 1 || game.round >= 5 || (game.seats[winner]?.score ?? 0) >= 3) {
-    finish(game, seat => seat.score, seat => `${seat.score}판 승리`);
+    settle(game, [...game.seats].sort((a, b) => b.score - a.score), seat => seat.score, seat => `승점 ${seat.score}점`);
   } else {
+    // The loser of the round sees the next board before choosing who places first.
+    game.last = { pairs: game.pairs, paths: game.paths };
+    linkBoard(game);
     game.phase = "lead";
     game.active = Number(!winner);
     game.turn += 1;
@@ -557,66 +905,94 @@ function startLinkProof(game, now) {
 }
 
 function validTrace(game, color, path, cell) {
-  if (!validLinkCell(game, cell) || !adjacent(path.at(-1), cell) || path.includes(cell) || traceAt(game, cell) !== undefined) return false;
+  if (!validLinkCell(game, cell) || !linkNear[path.at(-1)].includes(cell) || path.includes(cell) || traceAt(game, cell) !== undefined) return false;
   const pair = game.pairs[color];
   const onBoard = tileAt(game, cell);
   if (onBoard === -1) return true;
   return onBoard === color && cell === pair.ends[1] && path.length >= 5;
 }
 
-function preserveTrace(game, now) {
-  const { color, cells } = game.route;
+function keepRoute(game, color, cells) {
   game.paths[color] = cells;
-  if (game.pairs[color].ends.length === 1) game.pairs[color].ends.push(cells.at(-1));
+  if (game.pairs[color].ends.length === 1) {
+    game.pairs[color].ends.push(cells.at(-1));
+    game.mates.push(color);
+  }
+}
+
+function preserveTrace(game, now) {
+  keepRoute(game, game.route.color, game.route.cells);
   game.route = null;
   if (!eligible(game).length) finishLinkRound(game, game.prover, "모든 색의 연결을 증명했어요.", now);
 }
 
-function proveWithSearch(game) {
-  const colors = eligible(game).sort((a, b) => game.pairs[b].ends.length - game.pairs[a].ends.length);
-  let steps = 0;
-  function tryColor(index) {
-    if (index === colors.length) return true;
-    const color = colors[index];
-    const ends = game.pairs[color].ends;
-    const route = [ends[0]];
-    function explore() {
-      if (++steps > 35000) return false;
-      const current = route.at(-1);
-      if ((ends.length === 1 && route.length === 6) || (route.length >= 6 && current === ends[1])) {
-        game.paths[color] = [...route];
-        if (tryColor(index + 1)) return true;
-        delete game.paths[color];
-      }
-      if (route.length >= 16 || current === ends[1]) return false;
-      const candidates = [current - 1, current + 1, current - linkSize, current + linkSize];
-      for (const cell of candidates) {
-        if (!validTrace(game, color, route, cell)) continue;
-        route.push(cell);
-        if (explore()) return true;
-        route.pop();
-        if (steps > 35000) return false;
-      }
-      return false;
+// A bot turn: declare when the board cannot be joined, otherwise place pieces that keep its own solution alive.
+function linkPlan(game, seat) {
+  const level = botLevel(seat, game.botDifficulty);
+  const lapse = odds => game.random.int(1, 100) <= odds[level];
+  const ends = game.pairs.map(pair => pair.ends);
+  const open = range(linkSize ** 2).filter(cell => tileAt(game, cell) === -1);
+  const palette = range(linkTones.length).filter(color => ends[color].length < 2);
+  const { routes } = solveLinks(ends, 60000);
+  if (game.lastPlayer !== undefined && (!open.length || !palette.length || (!routes && !lapse({ easy: 35, normal: 10, hard: 0 })))) return { challenge: true };
+  const loose = () => {
+    const cells = game.random.shuffle(open);
+    return game.random.shuffle(palette).slice(0, game.needed).map((color, index) => ({ color, cell: cells[index] }));
+  };
+  if (!routes || lapse({ easy: 20, normal: 4, hard: 0 })) return { moves: loose() };
+  const singles = palette.filter(color => ends[color].length === 1);
+  const fresh = palette.filter(color => !ends[color].length);
+  const plans = [];
+  for (let attempt = 0; attempt < 9; attempt += 1) {
+    // Either set a partner where a lone piece's route already ends, or start a new color where a spare route still fits.
+    const closing = attempt % (game.needed + 1);
+    if (closing > singles.length || game.needed - closing > fresh.length) continue;
+    const moves = game.random.shuffle(singles).slice(0, closing).map(color => ({ color, cell: routes[color].at(-1) }));
+    const busy = new Set(range(linkSize ** 2).filter(cell => !open.includes(cell)).concat(Object.values(routes).flat()));
+    const plan = { ...routes };
+    while (moves.length < game.needed) {
+      const path = spareRoute(busy, game.random);
+      if (!path) break;
+      const color = fresh[moves.length - closing];
+      moves.push({ color, cell: path[0] });
+      plan[color] = path;
+      for (const cell of path) busy.add(cell);
     }
-    return explore();
+    if (moves.length < game.needed) continue;
+    let rooms = 0;
+    for (let path = spareRoute(busy, game.random); path && rooms < 8; path = spareRoute(busy, game.random)) {
+      rooms += 1;
+      for (const cell of path) busy.add(cell);
+    }
+    plans.push({ moves, routes: plan, strong: linkStuck(singles.length + game.needed - 2 * closing, rooms) });
   }
-  const success = tryColor(0);
-  if (success) for (const color of colors) {
-    if (game.pairs[color].ends.length === 1) game.pairs[color].ends.push(game.paths[color].at(-1));
+  if (plans.length) {
+    const strong = plans.filter(plan => plan.strong);
+    return game.random.pick(strong.length && !lapse({ easy: 100, normal: 50, hard: 0 }) ? strong : plans);
   }
-  return success;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const moves = loose();
+    const trial = ends.map(cells => [...cells]);
+    for (const { color, cell } of moves) trial[color].push(cell);
+    const found = solveLinks(trial, 6000);
+    if (found.routes) return { moves, routes: found.routes };
+  }
+  // No safe turn is left: a lone practice bot proves what it has, a duel bot has to hand over a broken board.
+  return game.seats.length === 1 && game.lastPlayer !== undefined ? { challenge: true } : { moves: loose() };
 }
 
 const links = {
   create(settings) {
     const game = base(settings);
     game.log = [];
+    game.boards = [];
+    game.presets = game.random.shuffle([0, 1, 1, 2, 2]);
+    linkBoard(game);
     linkRound(game, settings.now, game.random.int(0, game.seats.length - 1));
     return game;
   },
   act(game, id, move, now) {
-    if (!move) return false;
+    if (!move || game.phase === "finished") return false;
     const isMine = game.seats[game.active].id === id;
     if (game.phase === "lead" && isMine && move.type === "lead" && typeof move.first === "boolean") {
       linkRound(game, now, move.first ? game.active : 1 - game.active);
@@ -628,11 +1004,13 @@ const links = {
         return true;
       }
       const { color, cell } = move;
-      if (move.type !== "place" || !isIndex(color, game.pairs.length) || game.pairs[color].ends.length >= 2 ||
+      if (move.type !== "place" || !isIndex(color, linkTones.length) || game.pairs[color].ends.length >= 2 ||
         !validLinkCell(game, cell) || tileAt(game, cell) !== -1 || game.used.includes(color)) return false;
       game.pairs[color].ends.push(cell);
       game.used.push(color);
-      if (game.used.length === game.needed || !game.pairs.some((pair, index) => pair.ends.length < 2 && !game.used.includes(index))) {
+      if (game.used.length === game.needed || !game.pairs.some((pair, index) => !pair.fixed && pair.ends.length < 2 && !game.used.includes(index)) ||
+        range(linkSize ** 2).every(spot => tileAt(game, spot) !== -1)) {
+        if (game.plan?.turn === game.turn && game.plan.routes) game.proof = { key: linkKey(game), routes: game.plan.routes };
         game.lastPlayer = game.active;
         game.active = (game.active + 1) % game.seats.length;
         game.needed = 2;
@@ -660,6 +1038,14 @@ const links = {
     if (move.type === "undo" && game.route?.cells.length > 1) { game.route.cells.pop(); return true; }
     if (move.type === "erase" && isIndex(move.color, game.pairs.length) && game.paths[move.color]) {
       delete game.paths[move.color];
+      if (game.mates.includes(move.color)) {
+        game.pairs[move.color].ends.pop();
+        game.mates = game.mates.filter(color => color !== move.color);
+      }
+      return true;
+    }
+    if (move.type === "concede") {
+      finishLinkRound(game, game.seats.length === 1 ? undefined : game.challenger, "증명을 포기했어요.", now);
       return true;
     }
     return false;
@@ -673,40 +1059,49 @@ const links = {
       else if (game.phase === "proof") finishLinkRound(game, game.seats.length === 1 ? undefined : game.challenger, "시간 안에 모든 연결을 증명하지 못했어요.", now);
       else finishLinkRound(game, game.seats.length === 1 ? undefined : 1 - actor, "배치 시간이 끝났어요.", now);
     } else if (seat.bot && now >= botDueAt(game, seat)) {
-      if (game.phase === "lead") this.act(game, seat.id, { type: "lead", first: true }, now);
+      if (game.phase === "lead") this.act(game, seat.id, { type: "lead", first: Boolean(game.random.int(0, 1)) }, now);
       else if (game.phase === "proof") {
-        if (proveWithSearch(game)) finishLinkRound(game, actor, "모든 색의 연결을 증명했어요.", now);
-        else finishLinkRound(game, game.challenger, "증명을 끝내지 못했어요.", now);
+        const routes = game.proof?.key === linkKey(game) ? game.proof.routes : solveLinks(game.pairs.map(pair => pair.ends), 200000).routes;
+        for (const [color, cells] of Object.entries(routes ?? {})) keepRoute(game, Number(color), cells);
+        if (routes) finishLinkRound(game, actor, "모든 색의 연결을 증명했어요.", now);
+        else finishLinkRound(game, game.seats.length === 1 ? undefined : game.challenger, "증명을 끝내지 못했어요.", now);
       } else {
-        const palette = game.pairs.flatMap((pair, color) => pair.ends.length < 2 && !game.used.includes(color) ? [color] : []);
-        if (game.lastPlayer !== undefined && !game.used.length && (!palette.length || game.round > 1 || game.pairs.filter(pair => pair.ends.length).length >= 3)) {
-          this.act(game, seat.id, { type: "challenge" }, now);
-        } else if (palette.length) {
-          const locations = range(linkSize ** 2).filter(cell => validLinkCell(game, cell) && tileAt(game, cell) === -1);
-          if (locations.length) this.act(game, seat.id, { type: "place", color: game.random.pick(palette), cell: game.random.pick(locations) }, now);
-          scheduleBots(game, now, game.botWait);
-        }
+        if (game.plan?.turn !== game.turn) game.plan = { turn: game.turn, ...linkPlan(game, seat) };
+        const next = game.plan.moves?.[game.used.length];
+        const { turn } = game;
+        if (game.plan.challenge) this.act(game, seat.id, { type: "challenge" }, now);
+        else if (!next || !this.act(game, seat.id, { type: "place", ...next }, now)) game.plan = undefined;
+        if (game.turn === turn) scheduleBots(game, now, game.botWait);
       }
     }
+  },
+  leave(game, id) {
+    const seat = game.seats.find(player => player.id === id);
+    if (!seat || game.result) return;
+    seat.left = true;
+    settle(game, [...game.seats].sort((a, b) => Number(Boolean(a.left)) - Number(Boolean(b.left))),
+      player => Number(!player.left), player => player.left ? "경기 중 나감" : "상대가 나가서 이겼어요.");
   },
   view(game, id) {
     const myPlace = game.phase === "place" && game.seats[game.active].id === id;
     const myProof = game.phase === "proof" && game.seats[game.prover].id === id;
     const path = game.route?.cells ?? [];
-    const boards = [{ label: "연결판", style: "mosaic", columns: linkSize, cells: range(linkSize ** 2).map(cell => {
-      const color = tileAt(game, cell);
-      const channel = traceAt(game, cell) ?? (path.includes(cell) ? game.route.color : undefined);
-      const pair = game.pairs[color >= 0 ? color : channel];
-      const drop = myPlace && color === -1 && validLinkCell(game, cell) ? { cell } : undefined;
-      return { text: color >= 0 ? pair.label : channel !== undefined ? "●" : undefined,
-        tone: !validLinkCell(game, cell) ? "blocked" : pair?.tone,
-        drop, action: myProof && game.route && validTrace(game, game.route.color, path, cell) ? { type: "trace", cell } : undefined };
-    }) }];
+    const cells = (pairs, paths, live) => range(linkSize ** 2).map(cell => {
+      const color = pairs.findIndex(pair => pair.ends.includes(cell));
+      const channel = Object.keys(paths).find(key => paths[key].includes(cell)) ?? (live && path.includes(cell) ? game.route.color : undefined);
+      const pair = pairs[color >= 0 ? color : channel];
+      return { text: color >= 0 ? pair.label : pair?.label.toLowerCase(), tone: pair?.tone,
+        ariaLabel: `${Math.floor(cell / linkSize) + 1}행 ${cell % linkSize + 1}열${pair ? ` · ${pair.label} ${color >= 0 ? "말" : "경로"}` : ""}`,
+        drop: live && myPlace && color === -1 ? { cell } : undefined,
+        action: live && myProof && game.route && validTrace(game, game.route.color, path, cell) ? { type: "trace", cell } : undefined };
+    });
+    const boards = [{ label: `연결판 · ${game.round}라운드`, style: "mosaic", columns: linkSize, cells: cells(game.pairs, game.paths, true) }];
+    if (game.phase === "lead") boards.push({ label: "지난 판", style: "mosaic", columns: linkSize, compact: true, cells: cells(game.last.pairs, game.last.paths) });
     const groups = [];
     if (myPlace) groups.push({ label: `색 말 놓기 · ${game.used.length}/${game.needed}`,
       controls: [
-        ...game.pairs.map((pair, color) => ({ label: pair.label, detail: `${2 - pair.ends.length}개`, tone: pair.tone,
-          disabled: pair.ends.length >= 2 || game.used.includes(color), drag: { type: "place", color } })),
+        ...game.pairs.flatMap((pair, color) => pair.fixed ? [] : [{ label: pair.label, detail: `${2 - pair.ends.length}개`, tone: pair.tone,
+          disabled: pair.ends.length >= 2 || game.used.includes(color), drag: { type: "place", color } }]),
         ...(game.lastPlayer !== undefined && !game.used.length ? [action(game.seats.length === 1 ? "연결 증명 연습" : "불가능 선언", "challenge")] : []),
       ] });
     if (myProof) groups.push({ label: game.route ? `경로 · ${game.pairs[game.route.color].label} ${path.length}칸` : "연결할 색",
@@ -715,16 +1110,19 @@ const links = {
         ...Object.keys(game.paths).map(color => action(game.pairs[color].label + " 경로 지우기", "erase", { color: Number(color) })),
         ...(game.route ? [action("한 칸 되돌리기", "undo"),
           ...(game.pairs[game.route.color].ends.length === 1 ? [{ ...action("여기에 짝 놓고 연결", "end-trace"), disabled: path.length < 6 }] : [])] : []),
+        action("증명 포기", "concede"),
       ] });
-    if (game.phase === "lead" && game.seats[game.active].id === id) groups.push({ label: "다음 판 순서", controls: [
+    if (game.phase === "lead" && game.seats[game.active].id === id) groups.push({ label: "이번 판 순서", controls: [
       action("내가 먼저 놓기", "lead", { first: true }), action("상대가 먼저 놓기", "lead", { first: false }),
     ] });
-    return { title: game.phase === "finished" ? "컬러 링크 결과" : game.phase === "lead" ? "다음 판 선공 정하기" :
+    return { title: game.phase === "finished" ? "컬러 링크 결과" : game.phase === "lead" ? `${game.seats[game.active].name} · 선후공 정하기` :
       game.phase === "proof" ? `${game.seats[game.prover].name} · 연결 증명` : `${game.seats[game.active].name} · 색 말 배치`,
       phase: game.phase, dueAt: game.dueAt, boards, groups,
-      help: game.phase === "proof" ? "색을 골라 이어진 칸을 표시하세요. 각 경로는 양 끝을 포함해 6칸 이상이며 서로 겹칠 수 없어요." :
-        "색 말을 드래그하거나 고른 뒤 칸을 누르세요. 연결이 불가능하다고 생각하면 차례 시작에 선언할 수 있어요.",
-      results: [...game.seats.map(seat => `${format(seat)} · ${seat.score}승`), ...game.log.slice(-3)] };
+      help: game.phase === "proof" ? ["색을 골라 이어진 칸을 차례로 누르세요. 경로는 말이 놓인 칸을 포함해 6칸 이상이고 서로 겹칠 수 없어요.",
+        "하나뿐인 색은 6칸 이상 이은 끝 칸에 짝을 놓아요."] : game.phase === "lead" ? "새 판을 보고 먼저 놓을 사람을 정해요." :
+        [`${game.needed === 1 ? "첫 차례에는 말 1개만" : "서로 다른 색 말 2개를"} 빈칸에 놓아요.`,
+          "상대가 놓은 판을 이을 수 없다고 보면 놓기 전에 불가능을 선언하세요."],
+      results: [...game.seats.map(seat => `${format(seat)} · 승점 ${seat.score}점`), ...game.log.slice(-3)] };
   },
 };
 

@@ -16,14 +16,24 @@ function perform(match, game, move, id = "a", now = 1) {
   assert.equal(match.act(game, id, move, now), true, JSON.stringify(move));
 }
 
-function placePanels(match, game) {
+function placePiece(match, game, set, piece) {
+  const { solution } = game.panels[set].pieces[piece];
+  for (let turns = 0; turns < solution.rotation; turns += 1) perform(match, game, { type: "rotate", set, piece });
+  if (solution.flip) perform(match, game, { type: "flip", set, piece });
+  perform(match, game, { type: "place", set, piece, anchor: solution.anchor });
+}
+
+function placePanels(match, game, skip = () => false) {
   for (const [set, panel] of game.panels.entries()) {
-    for (const { piece, solution } of panel.pieces) {
-      for (let turns = 0; turns < solution.rotation; turns += 1) {
-        perform(match, game, { type: "rotate", set, piece });
-      }
-      perform(match, game, { type: "place", set, piece, anchor: solution.anchor });
-    }
+    for (const { piece } of panel.pieces) if (!skip(set, piece)) placePiece(match, game, set, piece);
+  }
+}
+
+function assembleKey(match, game) {
+  for (const { piece, solution } of game.panels[0].pieces) {
+    while (game.hand.rotation !== solution.rotation) perform(match, game, { type: "turn" });
+    if (game.hand.flip !== solution.flip) perform(match, game, { type: "mirror" });
+    perform(match, game, { type: "place", set: 0, piece, anchor: solution.anchor });
   }
 }
 
@@ -32,33 +42,41 @@ test("Piece Puzzle rotates and places the actual eight connected pieces on priva
   assert.equal(game.panels[0].pieces.length, 8);
   assert.equal(match.act(game, "a", { type: "place", set: 0, piece: 0, anchor: -1 }, 1), false);
   assert.equal(match.act(game, "a", { type: "place", set: 0, piece: 100, anchor: 5 }, 1), false);
-  perform(match, game, { type: "buzz" });
+  assert.equal(match.act(game, "a", { type: "buzz" }, 1), false);
+  placePanels(match, game, (set, piece) => piece === 7);
   assert.equal(game.result, undefined);
-  placePanels(match, game);
-  assert.equal(match.view(game, "a").boards[0].cells.filter(entry => entry.tone !== "mosaic-void" && entry.tone !== "mosaic-recess").length, 27);
   assert.equal(match.view(game, "b").boards[0].cells.some(entry => entry.text), false);
   perform(match, game, { type: "lift", set: 0, piece: 0 });
   const { anchor } = game.panels[0].pieces[0].solution;
   perform(match, game, { type: "place", set: 0, piece: 0, anchor });
-  perform(match, game, { type: "buzz" });
+  assert.equal(game.result, undefined);
+  placePiece(match, game, 0, 7);
+  assert.equal(match.view(game, "a").boards[0].cells.filter(entry => entry.tone !== "mosaic-void" && entry.tone !== "mosaic-recess").length, 27);
   assert.deepEqual(game.result.scores, { a: 1, b: 0 });
+  assert.deepEqual(game.result.ranking, ["a", "b"]);
 });
 
 test("Piece Puzzle uses an occupied grab point even when the shape origin is outside the recess", () => {
-  const [match, game] = setup("piece-fit", { seed: 1 });
-  const panel = game.panels[0];
-  const piece = 2;
-  const anchor = 15;
-  assert.equal(panel.target.has(anchor), false);
-  perform(match, game, { type: "rotate", set: 0, piece });
-  perform(match, game, { type: "rotate", set: 0, piece });
-  const view = match.view(game, "a");
-  const source = view.groups[0].controls[piece];
-  const landing = anchor + source.drag.grabY * panel.width + source.drag.grabX;
-  const target = view.boards[0].cells[landing];
-  assert.ok(target.drop);
-  perform(match, game, { ...source.drag, ...target.drop });
-  assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
+  let offset = 0;
+  for (let seed = 1; seed < 20; seed += 1) {
+    const [match, game] = setup("piece-fit", { seed });
+    const panel = game.panels[0];
+    for (const { piece } of panel.pieces) {
+      perform(match, game, { type: "rotate", set: 0, piece });
+      const view = match.view(game, "a");
+      const source = view.groups[0].controls[piece];
+      const anchor = [...panel.target].map(cell => cell - source.drag.grabY * panel.width - source.drag.grabX).find(corner =>
+        corner >= 0 && !panel.target.has(corner) && source.shape.every(([x, y]) =>
+          corner % panel.width + x < panel.width && panel.target.has(corner + y * panel.width + x)));
+      if (anchor === undefined) continue;
+      const landing = anchor + source.drag.grabY * panel.width + source.drag.grabX;
+      perform(match, game, { ...source.drag, ...view.boards[0].cells[landing].drop });
+      assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
+      offset += 1;
+      break;
+    }
+  }
+  assert.ok(offset > 0);
   for (let seed = 1; seed < 20; seed += 1) {
     const [match, game] = setup("piece-fit", { seed });
     const panel = game.panels[0];
@@ -66,6 +84,7 @@ test("Piece Puzzle uses an occupied grab point even when the shape origin is out
       for (let turns = 0; turns < solution.rotation; turns += 1) {
         perform(match, game, { type: "rotate", set: 0, piece });
       }
+      if (solution.flip) perform(match, game, { type: "flip", set: 0, piece });
       const view = match.view(game, "a");
       const source = view.groups[0].controls[piece];
       const landing = solution.anchor + source.drag.grabY * panel.width + source.drag.grabX;
@@ -74,7 +93,6 @@ test("Piece Puzzle uses an occupied grab point even when the shape origin is out
       perform(match, game, { ...source.drag, ...target.drop });
       assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
     }
-    perform(match, game, { type: "buzz" });
     assert.equal(game.result.scores.a, 1);
   }
 });
@@ -83,54 +101,48 @@ test("Symmetry requires all three completed and joined sets", () => {
   const [match, game] = setup("symmetric");
   perform(match, game, { type: "panel", set: 2 });
   assert.equal(match.view(game, "a").boards[0].label, "녹색 공방");
-  placePanels(match, game);
-  perform(match, game, { type: "lift", set: 0, piece: 0 });
-  perform(match, game, { type: "buzz" });
+  placePanels(match, game, (set, piece) => set === 0 && piece === 0);
   assert.equal(game.result, undefined);
-  perform(match, game, { type: "place", set: 0, piece: 0, anchor: game.panels[0].pieces[0].solution.anchor });
-  perform(match, game, { type: "buzz" });
+  assert.deepEqual(match.view(game, "a").groups[0].controls.map(control => control.detail), [undefined, "대칭 완성", "대칭 완성"]);
+  placePiece(match, game, 0, 0);
   assert.deepEqual(game.result.scores, { a: 1, b: 0 });
 });
 
-test("Vault exposes the block recess after exploration and awards the token only past the stone path", () => {
+test("Vault follows the outlet, the lit mark and the twelve-piece key before the single challenge", () => {
   const [match, game] = setup("vault", { players: players.slice(0, 1) });
-  assert.equal(match.view(game, "a").boards[0].cells.some(cell => cell.text === "토큰"), false);
-  assert.equal(match.act(game, "a", { type: "unlock" }, 1), false);
-  perform(match, game, { type: "inspect", part: "socket" });
+  assert.equal(match.act(game, "a", { type: "tear", part: "wall" }, 1), false);
+  assert.equal(match.act(game, "a", { type: "insert" }, 1), false);
+  perform(match, game, { type: "inspect", part: "vanity" });
+  perform(match, game, { type: "tear", part: "outlet" });
+  assert.equal(match.act(game, "a", { type: "tear", part: "wall" }, 1), false);
+  perform(match, game, { type: "insert" });
+  perform(match, game, { type: "tear", part: "wall" });
+  assert.equal(game.phase, "key");
   assert.equal(game.panels[0].pieces.length, 12);
-  assert.equal(match.act(game, "a", { type: "unlock" }, 1), false);
-  placePanels(match, game);
-  perform(match, game, { type: "unlock" });
-  assert.equal(match.act(game, "a", { type: "walk", cell: 5 }, 1), false);
-  const paths = [[game.position]];
-  const visited = new Set([game.position]);
-  for (let i = 0; i < paths.length; i += 1) {
-    const path = paths[i];
-    const last = path.at(-1);
-    if (last === 5) {
-      for (const cell of path.slice(1)) perform(match, game, { type: "walk", cell });
-      break;
-    }
-    for (const next of [last - 1, last + 1, last - 6, last + 6]) {
-      if (next < 0 || next >= 30 || visited.has(next) || game.shelves.has(next)) continue;
-      if (Math.abs(last % 6 - next % 6) + Math.abs(Math.floor(last / 6) - Math.floor(next / 6)) !== 1) continue;
-      visited.add(next);
-      paths.push([...path, next]);
-    }
-  }
+  assert.equal(match.act(game, "a", { type: "challenge" }, 1), false);
+  assembleKey(match, game);
+  assert.equal(game.phase, "vault");
+  perform(match, game, { type: "challenge" });
+  perform(match, game, { type: "reach", way: "careful" });
+  assert.equal(game.result, undefined);
+  perform(match, game, { type: "reach", way: "topple" });
   assert.deepEqual(game.result.scores, { a: 1 });
+  assert.deepEqual(game.result.curse, { by: "a", target: null });
 });
 
 test("Divine Test moves unique 1–49 blocks and validates every magic line", () => {
   const [match, game] = setup("magic", { players: players.slice(0, 1) });
   assert.equal(match.act(game, "a", { type: "place", block: 1, cell: 5 }, 1), false);
-  assert.equal(match.act(game, "a", { type: "place", block: 8, cell: game.solution.indexOf(1) }, 1), false);
+  assert.equal(game.solution.indexOf(1), 3);
+  assert.equal(match.act(game, "a", { type: "place", block: 8, cell: 3 }, 1), false);
   for (const [cell, block] of game.solution.entries()) {
+    assert.equal(game.phase, "work");
     if (block > 1) perform(match, game, { type: "place", cell, block });
   }
   assert.equal(new Set(game.players[0].cells).size, 49);
   assert.equal(game.players[0].cells.slice(0, 7).reduce((acc, value) => acc + value, 0), 175);
-  perform(match, game, { type: "buzz" });
+  assert.equal(game.phase, "reward");
+  perform(match, game, { type: "reward", choice: "pieces" });
   assert.deepEqual(game.result.scores, { a: 1 });
 });
 
@@ -164,7 +176,7 @@ test("seeded piece, symmetry, and magic boards have distinct valid solutions", (
         }
         placePanels(match, game);
       }
-      perform(match, game, { type: "buzz" });
+      if (id === "magic") perform(match, game, { type: "reward", choice: "pieces" });
       assert.equal(game.result.scores.a, 1, id);
     }
   }

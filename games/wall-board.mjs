@@ -4,6 +4,13 @@ import { randomSource } from "./toolkit.mjs";
 const size = 7;
 const total = size * size;
 const directions = [[1,0],[0,1],[-1,0],[0,-1]];
+const kinds = ["square", "circle"];
+const turnTime = 90000;
+const soloTurns = 8;
+const duelCircles = [[8, 40], [12, 36]];
+const breakCost = 2.5;
+const clutter = .8;
+const openBorder = .6;
 const botTimes = { easy: 1200, normal: 950, hard: 700 };
 
 function neighbor(cell, [dx, dy]) {
@@ -14,14 +21,17 @@ function neighbor(cell, [dx, dy]) {
 
 const edge = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
 
+// Three seats play the broadcast match (round one, then a one-on-one); two seats play the one-on-one rules; one seat practises.
 export function createWallBoard(players, seed, difficulty, now) {
   const random = randomSource(seed);
   const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }, color) => ({ id, name, color, botDifficulty, bot: Boolean(bot), breaker: true, left: false }));
   const game = {
     random, seats, difficulty, walls: new Set(), pieces: [],
-    phase: "setup", index: 0, turn: 1, turns: 0, passes: 0, moved: null, result: null, round: 1,
+    phase: "setup", index: 0, turn: 1, turns: 0, moved: null, result: null, round: 1, duel: false,
+    skipped: [], departed: [], standings: null, plan: null,
     setup: [...seats, ...seats.slice().reverse()],
   };
+  if (seats.length === 2) layDuel(game, seats[0], seats[1]);
   schedule(game, now);
   return game;
 }
@@ -31,81 +41,120 @@ function actor(game) {
 }
 
 const playing = (game, seat) => !seat.left && seat.id !== game.survivor;
-const setupKind = game => game.round === 2 || game.index < game.seats.length ? "square" : "circle";
 const orderByArea = (a, b) => b.points - a.points || b.biggest - a.biggest;
+const weight = entry => entry.points + entry.biggest / 100;
 
-function schedule(game, now) {
-  const current = actor(game);
-  game.dueAt = game.phase === "finished" ? null : now + (current.left ? 0 : current.bot ? botTimes[botLevel(current, game.difficulty)] : 90000);
+function setupKinds(game) {
+  if (game.duel) return ["square"];
+  const placed = game.pieces.filter(piece => piece.id === actor(game).id).map(piece => piece.kind);
+  return kinds.filter(kind => !placed.includes(kind));
 }
 
-function choices(game, seat) {
-  const occupied = new Set(game.pieces.map(piece => piece.cell));
-  const paths = [];
-  for (const piece of game.pieces.filter(piece => piece.id === seat.id)) {
-    for (const [direction, vector] of directions.entries()) {
-      const middle = neighbor(piece.cell, vector);
-      if (middle < 0 || occupied.has(middle)) continue;
-      const steps = piece.kind === "square" ? [direction] : [(direction + 1) % 4, (direction + 3) % 4];
-      const first = edge(piece.cell, middle);
-      if (piece.kind === "square" && (!game.walls.has(first) || seat.breaker)) {
-        paths.push({ from: piece.cell, to: middle, ...(game.walls.has(first) && { break: first }) });
-      }
-      for (const turn of steps) {
-        const to = neighbor(middle, directions[turn]);
-        if (to < 0 || occupied.has(to)) continue;
-        const blocks = [first, edge(middle, to)].filter(link => game.walls.has(link));
-        if (!blocks.length || (blocks.length === 1 && seat.breaker)) {
-          paths.push({ from: piece.cell, to, ...(blocks.length && { break: blocks[0] }) });
-        }
-      }
-    }
+function layDuel(game, first, second) {
+  game.duel = true;
+  game.setup = [first, second, second, first];
+  game.walls.clear();
+  game.pieces = [first, second].flatMap((seat, index) => duelCircles[index].map(cell =>
+    ({ id: seat.id, color: seat.color, kind: "circle", cell })));
+  for (const seat of game.seats) seat.breaker = false;
+}
+
+function schedule(game, now, keep = false) {
+  if (game.phase === "finished") {
+    game.dueAt = null;
+    return;
   }
-  return paths;
+  const current = actor(game);
+  if (current.left) game.dueAt = now;
+  else if (current.bot) game.dueAt = now + botTimes[botLevel(current, game.difficulty)];
+  else if (!keep) game.dueAt = now + turnTime;
 }
 
-function borders(game, cell) {
+function borders(walls, cell) {
   return directions.map(direction => neighbor(cell, direction))
-    .filter(other => other >= 0 && !game.walls.has(edge(cell, other)))
+    .filter(other => other >= 0 && !walls.has(edge(cell, other)))
     .map(other => ({ from: cell, to: other, edge: edge(cell, other) }));
 }
 
-function territory(game) {
-  const entries = game.seats.filter(seat => playing(game, seat)).map(({ id }) => ({ id, points: 0, biggest: 0 }));
-  const visited = new Set();
-  let contested = false;
+function choices(game, seat, walls = game.walls, pieces = game.pieces) {
+  const occupied = new Set(pieces.map(piece => piece.cell));
+  const paths = new Map();
+  const add = (from, to, links) => {
+    const [broken, ...more] = links.filter(link => walls.has(link));
+    if (more.length || (broken && !seat.breaker)) return;
+    paths.set(`${from}>${to}>${broken ?? ""}`, { from, to, ...(broken && { break: broken }) });
+  };
+  for (const piece of pieces) {
+    if (piece.id !== seat.id) continue;
+    for (const [direction, vector] of directions.entries()) {
+      const middle = neighbor(piece.cell, vector);
+      if (middle < 0 || occupied.has(middle)) continue;
+      const first = edge(piece.cell, middle);
+      add(piece.cell, middle, [first]);
+      for (const turn of piece.kind === "square" ? [direction] : [(direction + 1) % 4, (direction + 3) % 4]) {
+        const to = neighbor(middle, directions[turn]);
+        if (to >= 0 && !occupied.has(to)) add(piece.cell, to, [first, edge(middle, to)]);
+      }
+    }
+  }
+  return [...paths.values()];
+}
+
+function passages(walls) {
+  return Array.from({ length: total }, (_, cell) => directions.map(vector => neighbor(cell, vector))
+    .filter(other => other >= 0 && !walls.has(edge(cell, other))));
+}
+
+function regions(open) {
+  const region = Array(total).fill(-1);
+  const sizes = [];
   for (let first = 0; first < total; first += 1) {
-    if (visited.has(first)) continue;
+    if (region[first] >= 0) continue;
     const cells = [first];
-    visited.add(first);
+    region[first] = sizes.length;
     for (let position = 0; position < cells.length; position += 1) {
-      for (const { to } of borders(game, cells[position])) {
-        if (!visited.has(to)) {
-          visited.add(to);
+      for (const to of open[cells[position]]) {
+        if (region[to] < 0) {
+          region[to] = sizes.length;
           cells.push(to);
         }
       }
     }
-    const owners = new Set(game.pieces.filter(piece => cells.includes(piece.cell)).map(piece => piece.id));
-    if (owners.size > 1) contested = true;
-    if (owners.size === 1) {
-      const seat = entries.find(entry => owners.has(entry.id));
-      seat.points += cells.length;
-      seat.biggest = Math.max(seat.biggest, cells.length);
-    }
+    sizes.push(cells.length);
   }
-  return { entries, contested };
+  return { region, sizes };
 }
 
-function finish(game, map, forfeits = false) {
-  const sorted = [...map.entries].sort(orderByArea);
-  const first = sorted[0];
-  const survivors = game.firstResult && game.seats.some(seat => seat.id === game.survivor && !seat.left) ? [game.firstResult] : [];
+function territory(game, open = passages(game.walls), pieces = game.pieces) {
+  const { region, sizes } = regions(open);
+  const owners = sizes.map(() => new Set());
+  for (const piece of pieces) owners[region[piece.cell]].add(piece.id);
+  const entries = game.seats.filter(seat => playing(game, seat)).map(({ id }) => ({ id, points: 0, biggest: 0 }));
+  for (const [index, ids] of owners.entries()) {
+    const entry = ids.size === 1 && entries.find(seat => ids.has(seat.id));
+    if (!entry) continue;
+    entry.points += sizes[index];
+    entry.biggest = Math.max(entry.biggest, sizes[index]);
+  }
+  return { entries, contested: owners.some(ids => ids.size > 1) };
+}
+
+function finish(game, ranked) {
+  const watcher = game.seats.find(seat => seat.id === game.survivor && !seat.left);
+  const ranking = [...(watcher ? [watcher.id] : []), ...ranked.map(entry => entry.id), ...game.departed.slice().reverse()];
+  const trio = game.seats.length === 3;
+  const stayed = id => !game.departed.includes(id);
+  const winners = trio ? ranking.slice(0, 2).filter(stayed) :
+    ranked.filter(entry => orderByArea(ranked[0], entry) === 0).map(entry => entry.id);
+  if (trio) game.survivor ??= winners[0];
   game.result = {
-    scores: [...survivors, ...map.entries],
-    winners: survivors.map(seat => seat.id).concat(sorted.filter(seat => forfeits || orderByArea(first, seat) === 0).map(seat => seat.id)),
+    winners, ranking,
+    scores: ranking.map(id => (id === game.firstResult?.id ? game.firstResult : ranked.find(entry => entry.id === id)) ??
+      { id, points: 0, biggest: 0, left: true }),
+    pieces: Object.fromEntries(game.seats.length > 1 ? winners.map(id => [id, 1]) : []),
   };
   game.phase = "finished";
+  game.plan = null;
   game.turn += 1;
   game.dueAt = null;
 }
@@ -116,37 +165,44 @@ function startRematch(game, ranked, now) {
   game.round = 2;
   game.survivor = first.id;
   game.firstResult = first;
-  game.setup = [a, b, b, a];
-  game.walls.clear();
-  game.pieces = [a, b].flatMap((seat, index) => [index ? 12 : 8, index ? 40 : 36].map(cell =>
-    ({ id: seat.id, color: seat.color, kind: "circle", cell })));
-  for (const seat of game.seats) seat.breaker = false;
+  game.standings = ranked;
+  layDuel(game, a, b);
   game.turns = 0;
-  game.passes = 0;
   game.index = 0;
   game.moved = null;
+  game.plan = null;
+  game.skipped = [];
   game.phase = "setup";
   game.turn += 1;
   schedule(game, now);
 }
 
-function endTurn(game, now, passed = false) {
-  game.turns += 1;
-  game.passes = passed ? game.passes + 1 : 0;
-  const remaining = game.seats.filter(seat => playing(game, seat)).length;
+function settle(game, map, now) {
+  const lead = entry => game.setup.findIndex(seat => seat.id === entry.id);
+  const ranked = [...map.entries].sort((a, b) => orderByArea(a, b) || lead(a) - lead(b));
+  if (game.round === 1 && game.seats.length === 3 && ranked.length === 3) startRematch(game, ranked, now);
+  else finish(game, ranked);
+}
+
+function proceed(game, now, from) {
   const map = territory(game);
-  if ((!map.contested && remaining > 1) || game.passes >= remaining || (game.seats.length === 1 && game.turns >= 8)) {
-    const ranked = [...map.entries].sort(orderByArea);
-    if (game.round === 1 && ranked.length === 3) startRematch(game, ranked, now);
-    else finish(game, map);
-    return;
+  game.plan = null;
+  if ((!map.contested && map.entries.length > 1) || (game.seats.length === 1 && game.turns >= soloTurns)) return settle(game, map, now);
+  game.skipped = [];
+  for (let step = 0; step < game.seats.length; step += 1) {
+    const index = (from + step) % game.seats.length;
+    const seat = game.seats[index];
+    if (!playing(game, seat)) continue;
+    if (choices(game, seat).length) {
+      game.index = index;
+      game.phase = "move";
+      game.moved = null;
+      game.turn += 1;
+      return schedule(game, now);
+    }
+    game.skipped.push(seat.id);
   }
-  do game.index = (game.index + 1) % game.seats.length;
-  while (!playing(game, game.seats[game.index]));
-  game.phase = "move";
-  game.moved = null;
-  game.turn += 1;
-  schedule(game, now);
+  settle(game, map, now);
 }
 
 export function playWallBoard(game, id, move, now) {
@@ -154,9 +210,11 @@ export function playWallBoard(game, id, move, now) {
   const seat = actor(game);
   if (seat.id !== id || seat.left) return false;
   if (game.phase === "setup" && move.action === "setup") {
-    if (!Number.isInteger(move.cell) || move.cell < 0 || move.cell >= total ||
+    const allowed = setupKinds(game);
+    const kind = move.kind ?? allowed[0];
+    if (!allowed.includes(kind) || !Number.isInteger(move.cell) || move.cell < 0 || move.cell >= total ||
       game.pieces.some(piece => piece.cell === move.cell)) return false;
-    game.pieces.push({ id, color: seat.color, kind: setupKind(game), cell: move.cell });
+    game.pieces.push({ id, color: seat.color, kind, cell: move.cell });
     advanceSetup(game, now);
     return true;
   }
@@ -170,23 +228,17 @@ export function playWallBoard(game, id, move, now) {
     }
     game.pieces.find(piece => piece.cell === option.from).cell = option.to;
     game.moved = option.to;
-    if (!borders(game, option.to).length) endTurn(game, now);
-    else {
-      game.phase = "wall";
-      game.turn += 1;
-      schedule(game, now);
-    }
+    game.phase = "wall";
+    game.turn += 1;
+    schedule(game, now, true);
     return true;
   }
   if (game.phase === "wall" && move.action === "wall") {
-    const option = borders(game, game.moved).find(link => link.edge === move.edge);
+    const option = borders(game.walls, game.moved).find(link => link.edge === move.edge);
     if (!option) return false;
     game.walls.add(option.edge);
-    endTurn(game, now);
-    return true;
-  }
-  if (game.phase === "move" && move.action === "pass" && !choices(game, seat).length) {
-    endTurn(game, now, true);
+    game.turns += 1;
+    proceed(game, now, game.index + 1);
     return true;
   }
   return false;
@@ -194,63 +246,176 @@ export function playWallBoard(game, id, move, now) {
 
 function advanceSetup(game, now) {
   game.index += 1;
-  if (game.index === game.setup.length) {
-    game.phase = "move";
-    game.index = game.seats.indexOf(game.setup.find(seat => playing(game, seat)));
+  if (game.index < game.setup.length) {
+    game.turn += 1;
+    return schedule(game, now);
   }
-  game.turn += 1;
-  schedule(game, now);
+  proceed(game, now, game.seats.indexOf(game.setup[0]));
+}
+
+function distances(open, sources) {
+  const steps = Array(total).fill(Infinity);
+  for (const cell of sources) steps[cell] = 0;
+  const queue = [...sources];
+  for (let position = 0; position < queue.length; position += 1) {
+    for (const to of open[queue[position]]) {
+      if (steps[to] === Infinity) {
+        steps[to] = steps[queue[position]] + 1;
+        queue.push(to);
+      }
+    }
+  }
+  return steps;
+}
+
+// Bot estimate: a cell leans to the player whose nearest piece is strictly closest; equal distances lean to nobody.
+function influence(ids, open, pieces) {
+  const reach = ids.map(id => distances(open, pieces.filter(piece => piece.id === id).map(piece => piece.cell)));
+  const owner = Array(total).fill(-1);
+  const counts = ids.map(() => 0);
+  for (let cell = 0; cell < total; cell += 1) {
+    let best = Infinity;
+    for (const [index, steps] of reach.entries()) {
+      if (steps[cell] < best) {
+        best = steps[cell];
+        owner[cell] = index;
+      } else if (steps[cell] === best) owner[cell] = -1;
+    }
+    if (owner[cell] >= 0) counts[owner[cell]] += 1;
+  }
+  return { owner, counts };
+}
+
+function outlook(game, id, walls, pieces, built) {
+  const open = passages(walls);
+  const map = territory(game, open, pieces);
+  const mine = map.entries.findIndex(entry => entry.id === id);
+  if (map.entries.length === 1) return map.entries[mine].points;
+  const lead = values => values[mine] - Math.max(...values.filter((_, index) => index !== mine));
+  if (!map.contested) {
+    const margin = lead(map.entries.map(weight));
+    return margin * 4 + Math.sign(margin) * 60;
+  }
+  const { owner, counts } = influence(map.entries.map(entry => entry.id), open, pieces);
+  const [a, b] = built ? built.split(":").map(cell => owner[cell]) : [-1, -1];
+  let gaps = 0;
+  for (let cell = 0; cell < total; cell += 1) {
+    if (owner[cell] === mine) gaps += open[cell].filter(other => owner[other] !== mine).length;
+  }
+  return lead(counts) - gaps * openBorder + (a !== b ? 0 : a === mine ? -clutter : a >= 0 ? clutter / 2 : 0);
+}
+
+function prospects(game, seat, walls, pieces) {
+  const list = [];
+  for (const move of choices(game, seat, walls, pieces)) {
+    const moved = pieces.map(piece => piece.cell === move.from ? { ...piece, cell: move.to } : piece);
+    const base = new Set(walls);
+    base.delete(move.break);
+    for (const side of borders(base, move.to)) {
+      const built = new Set(base).add(side.edge);
+      list.push({ move, edge: side.edge, walls: built, pieces: moved,
+        value: outlook(game, seat.id, built, moved, side.edge) - (move.break ? breakCost : 0) });
+    }
+  }
+  return list.sort((a, b) => b.value - a.value);
+}
+
+function foresight(game, seat, option) {
+  if (!territory(game, passages(option.walls), option.pieces).contested) return option.value;
+  const start = game.seats.indexOf(seat);
+  for (let step = 1; step < game.seats.length; step += 1) {
+    const rival = game.seats[(start + step) % game.seats.length];
+    if (!playing(game, rival)) continue;
+    const reply = prospects(game, rival, option.walls, option.pieces)[0];
+    if (reply) return outlook(game, seat.id, reply.walls, reply.pieces) - (option.move.break ? breakCost : 0);
+  }
+  return option.value;
+}
+
+function scheme(game, seat) {
+  const level = botLevel(seat, game.difficulty);
+  let options = prospects(game, seat, game.walls, game.pieces);
+  if (level === "easy") return game.random.pick(options.slice(0, Math.ceil(options.length / 2)));
+  if (level === "hard") {
+    options = options.slice(0, 6);
+    for (const option of options) option.value = foresight(game, seat, option);
+    options.sort((a, b) => b.value - a.value);
+  }
+  return game.random.pick(options.filter(option => option.value >= options[0].value - (level === "hard" ? 0 : .5)));
+}
+
+function placement(game, seat) {
+  const level = botLevel(seat, game.difficulty);
+  const ids = game.seats.filter(other => playing(game, other)).map(other => other.id);
+  const mine = ids.indexOf(seat.id);
+  const open = passages(game.walls);
+  const options = Array.from({ length: total }, (_, cell) => cell).filter(cell => !game.pieces.some(piece => piece.cell === cell)).map(cell => {
+    const { counts } = influence(ids, open, [...game.pieces, { id: seat.id, cell }]);
+    const offset = Math.abs(cell % size - 3) + Math.abs(Math.floor(cell / size) - 3);
+    return { cell, value: counts[mine] - Math.max(0, ...counts.filter((_, index) => index !== mine)) - offset / 10 };
+  }).sort((a, b) => b.value - a.value);
+  const pool = options.slice(0, level === "hard" ? 2 : level === "normal" ? 5 : Math.ceil(options.length / 2));
+  return { action: "setup", kind: game.random.pick(setupKinds(game)), cell: game.random.pick(pool).cell };
 }
 
 function automated(game, seat) {
   const random = game.random;
   if (game.phase === "setup") {
+    if (seat.bot) return placement(game, seat);
     const open = Array.from({ length: total }, (_, index) => index).filter(cell => !game.pieces.some(piece => piece.cell === cell));
-    return { action: "setup", cell: random.pick(open) };
+    return { action: "setup", kind: random.pick(setupKinds(game)), cell: random.pick(open) };
   }
   if (game.phase === "wall") {
-    const options = borders(game, game.moved);
-    const wall = botLevel(seat, game.difficulty) === "easy" ? random.pick(options) :
-      options.find(option => game.pieces.some(piece => piece.cell === option.to && piece.id !== seat.id)) ?? random.pick(options);
-    return { action: "wall", edge: wall.edge };
+    const options = borders(game.walls, game.moved);
+    return { action: "wall", edge: (options.find(option => option.edge === game.plan) ?? random.pick(options)).edge };
+  }
+  if (seat.bot) {
+    const choice = scheme(game, seat);
+    game.plan = choice.edge;
+    return { action: "move", ...choice.move };
   }
   const moves = choices(game, seat);
-  if (!moves.length) return { action: "pass" };
-  const withoutBreak = moves.filter(move => !move.break);
-  const choice = botLevel(seat, game.difficulty) === "hard" && withoutBreak.length ? random.pick(withoutBreak) : random.pick(moves);
-  return { action: "move", ...choice };
+  const free = moves.filter(move => !move.break);
+  return { action: "move", ...random.pick(free.length ? free : moves) };
 }
 
 export function advanceWallBoard(game, now) {
   while (game.dueAt !== null && now >= game.dueAt) {
     const seat = actor(game);
-    if (!playing(game, seat)) advanceSetup(game, game.dueAt);
-    else playWallBoard(game, seat.id, automated(game, seat), game.dueAt);
+    const at = game.dueAt;
+    if (!playing(game, seat)) {
+      if (game.phase === "setup") advanceSetup(game, at);
+      else proceed(game, at, game.index + 1);
+    } else if (!playWallBoard(game, seat.id, automated(game, seat), at)) proceed(game, at, game.index + 1);
   }
 }
 
 export function leaveWallBoard(game, id, now) {
   const seat = game.seats.find(player => player.id === id);
+  if (!seat || seat.left || game.phase === "finished") return;
+  const acting = actor(game) === seat;
   seat.left = true;
+  game.departed.push(id);
   game.pieces = game.pieces.filter(piece => piece.id !== id);
   const map = territory(game);
-  if (map.entries.length <= 1) finish(game, map, true);
-  else if (actor(game) === seat) {
-    if (game.phase === "setup") advanceSetup(game, now);
-    else endTurn(game, now, true);
-  }
+  if (map.entries.length <= 1) finish(game, map.entries);
+  else if (!acting) return;
+  else if (game.phase === "setup") advanceSetup(game, now);
+  else proceed(game, now, game.index + 1);
 }
 
 export function wallBoardView(game, selfId) {
-  const seat = actor(game);
-  const mine = seat.id === selfId && game.phase !== "finished";
+  const seat = game.phase === "finished" ? null : actor(game);
+  const mine = seat?.id === selfId;
+  const allowed = game.phase === "setup" ? setupKinds(game) : [];
   return {
-    size, turn: game.turn, phase: game.phase, round: game.round, survivor: game.survivor,
-    activeId: game.phase === "finished" ? null : seat.id,
-    seats: game.seats, pieces: game.pieces, walls: [...game.walls], dueAt: game.dueAt,
-    setupKind: game.phase === "setup" ? setupKind(game) : null,
+    size, turn: game.turn, phase: game.phase, round: game.round, duel: game.duel, survivor: game.survivor,
+    activeId: seat?.id ?? null,
+    seats: game.seats.map(({ id, name, color, bot, botDifficulty, breaker, left }) => ({ id, name, color, bot, botDifficulty, breaker, left })),
+    pieces: game.pieces, walls: [...game.walls], dueAt: game.dueAt,
+    setupKind: allowed.length === 1 ? allowed[0] : null, setupKinds: allowed,
     moves: mine && game.phase === "move" ? choices(game, seat) : [],
-    borders: mine && game.phase === "wall" ? borders(game, game.moved) : [],
-    moved: game.moved, result: game.result,
+    borders: mine && game.phase === "wall" ? borders(game.walls, game.moved) : [],
+    moved: game.moved, skipped: game.skipped, standings: game.standings, result: game.result,
   };
 }
