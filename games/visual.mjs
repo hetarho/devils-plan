@@ -4,7 +4,7 @@ const symbolSet = ["◆", "●", "✦", "■", "▲", "◈", "◉", "◇", "✿"
 const sizeFor = (difficulty, sizes) => sizes[difficulty === "easy" ? 0 : difficulty === "hard" ? 2 : 1];
 
 function rectangleSums(random, difficulty) {
-  const size = sizeFor(difficulty, [3, 4, 5]);
+  const size = sizeFor(difficulty, [4, 5, 6]);
   const board = range(size * size).map(() => random.int(1, 6));
   const values = [];
   for (let top = 0; top < size; top += 1) {

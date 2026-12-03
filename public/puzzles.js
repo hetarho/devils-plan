@@ -4,9 +4,9 @@ export const ROTATION_MS = 12000;
 export const MAX_GUESS = 99;
 
 export const DIFFICULTIES = Object.freeze({
-  easy: { label: "쉬움", size: 3, height: 2, min: 7, max: 12 },
-  normal: { label: "보통", size: 4, height: 3, min: 13, max: 23 },
-  hard: { label: "어려움", size: 5, height: 4, min: 24, max: 38 },
+  easy: { label: "쉬움", size: 4, height: 3, min: 13, max: 23 },
+  normal: { label: "보통", size: 5, height: 4, min: 24, max: 38 },
+  hard: { label: "어려움", size: 6, height: 5, min: 39, max: 58 },
 });
 
 function randomFromSeed(seed) {

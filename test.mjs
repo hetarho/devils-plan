@@ -31,8 +31,8 @@ test("generated solid assemblies have the correct count and inspectable layers",
   }
 });
 
-async function roomClient(t) {
-  const server = createGameServer().listen(0, "127.0.0.1");
+async function roomClient(t, clock) {
+  const server = createGameServer({ clock }).listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => server.close());
   const site = `http://127.0.0.1:${server.address().port}`;
@@ -49,8 +49,9 @@ async function roomClient(t) {
   };
 }
 
-test("room discovery, solo capacity, shared numeric answers, and host progression", async t => {
-  const request = await roomClient(t);
+test("room discovery, solo capacity, unlimited cube retries, live rankings and countdown", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
   assert.deepEqual(await request(""), []);
   const settings = { game: GAME_ID, title: "가족 퍼즐방", difficulty: "easy", rounds: 3, capacity: 2 };
   await request("", { ...settings, capacity: 7, name: "방장" }, null, 400);
@@ -75,18 +76,27 @@ test("room discovery, solo capacity, shared numeric answers, and host progressio
     assert.equal(guestView.puzzle.answer, undefined);
     await request(path + "/answer", { round, value: 0 }, guest.token, 400);
     const value = hostView.puzzle.board.flat().reduce((count, stack) => count + stack, 0);
+    const incorrect = await request(path + "/answer", { round, value: 1 }, owner.token);
+    assert.equal(incorrect.stage, "question");
+    assert.equal(incorrect.submitted, false);
+    assert.match(incorrect.feedback.message, /틀렸어요/);
+    assert.equal((await request(path, undefined, guest.token)).feedback, null);
     const pending = await request(path + "/answer", { round, value }, owner.token);
     assert.equal(pending.stage, "question");
+    assert.equal((await request(path, undefined, guest.token)).players[0].solveRank, 1);
     await request(path + "/answer", { round, value: value + 1 }, owner.token, 409);
-    const reveal = round === 0
-      ? await request(path + "/reveal", { round }, owner.token)
-      : await request(path + "/answer", { round, value }, guest.token);
-    assert.equal(reveal.stage, "reveal");
-    assert.equal(reveal.puzzle.answer, value);
-    assert.equal(reveal.players.find(player => player.id === owner.state.selfId).score, round + 1);
-    assert.equal(reveal.players.find(player => player.id === guest.state.selfId).score, round);
-    await request(path + "/next", { round }, guest.token, 403);
-    hostView = await request(path + "/next", { round }, owner.token);
+    await request(path + "/reveal", { round }, owner.token, 409);
+    await request(path + "/next", { round }, owner.token, 409);
+    const countdown = await request(path + "/answer", { round, value }, guest.token);
+    assert.equal(countdown.stage, "countdown");
+    assert.equal(countdown.nextAt, now + 3000);
+    assert.equal(countdown.puzzle.answer, value);
+    assert.deepEqual(countdown.players.map(player => player.solveRank), [1, 2]);
+    assert.deepEqual(countdown.players.map(player => player.score), [round + 1, (round + 1) / 2]);
+    now += 2999;
+    assert.equal((await request(path, undefined, owner.token)).stage, "countdown");
+    now += 1;
+    hostView = await request(path, undefined, owner.token);
     await request(path + "/next", { round }, owner.token, 409);
   }
   assert.equal(hostView.stage, "finished");
@@ -217,12 +227,16 @@ test("one room can play all 28 games in order, including memory rounds and a cro
       if (gameIndex) await request(path + "/answer", { ...submission, gameIndex: gameIndex - 1 }, token, 409);
       await request(path + "/answer", { ...submission, value: { bad: true } }, token, 400);
       const revealed = await request(path + "/answer", submission, token);
-      assert.equal(revealed.stage, "reveal");
+      assert.equal(revealed.stage, game === GAME_ID ? "countdown" : "reveal");
       assert.ok(revealed.feedback.points >= 0 && revealed.feedback.points <= 1, game);
       if (game === GAME_ID) assert.equal(revealed.feedback.points, 1);
       points += revealed.feedback.points;
       assert.deepEqual(revealed.players[0].gameScores, [...recorded, Math.round(points * 100 / settings.rounds)]);
-      room = await request(path + "/next", { gameIndex, round }, token);
+      if (game === GAME_ID) {
+        now += 3000;
+        room = await request(path, undefined, token);
+        if (room.stage === "reveal") room = await request(path + "/next", { gameIndex, round }, token);
+      } else room = await request(path + "/next", { gameIndex, round }, token);
     }
     recorded.push(Math.round(points * 100 / settings.rounds));
   }
@@ -238,7 +252,8 @@ test("one room can play all 28 games in order, including memory rounds and a cro
 });
 
 test("random difficulty is shared for each game and cleared for a rematch", async t => {
-  const request = await roomClient(t);
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
   const games = [GAME_ID, "rect-sum"];
   const { state, token: host } = await request("", {
     games, title: "랜덤 대결", difficulty: "random", rounds: 3, capacity: 2, name: "방장",
@@ -260,9 +275,14 @@ test("random difficulty is shared for each game and cleared for a rematch", asyn
       assert.deepEqual(guestView.puzzle, room.puzzle);
       const dimensions = id === GAME_ID ? room.puzzle.board.length : room.puzzle.grids[0].columns;
       assert.equal(dimensions, DIFFICULTIES[level].size);
-      const answer = { gameIndex, round, value: room.puzzle.input.min };
+      const answer = { gameIndex, round, value: id === GAME_ID ? cubeCount(room.puzzle) : room.puzzle.input.min };
       await request(path + "/answer", answer, host);
       await request(path + "/answer", answer, guest);
+      if (id === GAME_ID) {
+        now += 3000;
+        room = await request(path, undefined, host);
+        if (round < 2) continue;
+      }
       room = await request(path + "/next", { gameIndex, round }, host);
     }
   }
@@ -301,7 +321,8 @@ function rectangleCount(puzzle) {
 }
 
 test("earned pieces carry to the next game and optional spending affects rankings once", async t => {
-  const request = await roomClient(t);
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
   const settings = {
     games: [GAME_ID, "rect-sum"], title: "피스 검증", difficulty: "easy",
     rounds: 3, capacity: 3, startingPieces: 1, name: "방장",
@@ -331,13 +352,12 @@ test("earned pieces carry to the next game and optional spending affects ranking
     const position = { gameIndex: 0, round };
     const correct = cubeCount(room.puzzle);
     await step("answer", host, position, correct);
-    await step("answer", guest, position, round < 2 ? correct : 1);
-    room = await step("answer", other, position, 1);
-    if (round < 2) {
-      assert.deepEqual(rewards(room), [0, 0, 0]);
-      await book(host, 1, true, 409);
-      room = await step("next", host, position);
-    }
+    await step("answer", guest, position, correct);
+    await step("answer", other, position, correct);
+    await book(host, 1, true, 409);
+    now += 3000;
+    room = await request(path, undefined, host);
+    if (round < 2) assert.deepEqual(rewards(room), [0, 0, 0]);
   }
 
   assert.equal(room.pieceTarget, 1);
@@ -362,8 +382,8 @@ test("earned pieces carry to the next game and optional spending affects ranking
     room = await step("next", host, position);
   }
   assert.equal(room.stage, "finished");
-  assert.deepEqual(room.players.map(player => player.gameScores), [[100, 33 + PIECE_BONUS], [67, 33], [0, 0]]);
-  assert.deepEqual(room.players.map(player => player.totalScore), [133 + PIECE_BONUS, 100, 0]);
+  assert.deepEqual(room.players.map(player => player.gameScores), [[100, 33 + PIECE_BONUS], [67, 33], [33, 0]]);
+  assert.deepEqual(room.players.map(player => player.totalScore), [133 + PIECE_BONUS, 100, 33]);
   assert.deepEqual(balances(room), [4, 3, 1]);
   assert.equal(room.pieceTarget, null);
   const rematch = await request(path + "/rematch", {}, host);
@@ -374,14 +394,14 @@ test("earned pieces carry to the next game and optional spending affects ranking
 test("a score bonus is capped at 100 and joint winners receive the same pieces", async t => {
   const request = await roomClient(t);
   const { state, token: host } = await request("", {
-    game: GAME_ID, title: "공동 순위 검증", difficulty: "easy", rounds: 3, capacity: 2, startingPieces: 1, name: "방장",
+    game: "rect-sum", title: "공동 순위 검증", difficulty: "easy", rounds: 3, capacity: 2, startingPieces: 1, name: "방장",
   }, undefined, 201);
   const path = "/" + state.code;
   const { token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
   await request(path + "/pieces", { gameIndex: 0, use: true }, host);
   let room = await request(path + "/start", {}, host);
   for (let round = 0; round < 3; round += 1) {
-    const value = cubeCount(room.puzzle);
+    const value = rectangleCount(room.puzzle);
     await request(path + "/answer", { round, value }, host);
     await request(path + "/answer", { round, value }, guest);
     room = await request(path + "/next", { round }, host);

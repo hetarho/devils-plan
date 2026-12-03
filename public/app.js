@@ -233,13 +233,44 @@ function renderLobby() {
   renderPieces($("lobby-pieces"), room.players.find(player => player.id === room.selfId));
 }
 
-function renderGame(oldRoom, elapsed) {
-  const { stage, players, selfId, hostId, puzzle, round, gameId, gameIndex, gameDifficulty, settings } = room;
+let countdownTimer;
+
+function renderCubeProgress(show, players, remaining) {
+  const roster = $("solve-order");
+  roster.hidden = !show;
+  if (show) {
+    const byRank = [...players].sort((a, b) => (a.solveRank ?? Infinity) - (b.solveRank ?? Infinity));
+    roster.replaceChildren(...byRank.map(player => {
+      const item = document.createElement("li");
+      item.toggleAttribute("data-solved", Boolean(player.solveRank));
+      item.append(cell(player.name), cell(player.solveRank ? player.solveRank + "번째 정답" : "푸는 중"));
+      return item;
+    }));
+  }
+
+  clearTimeout(countdownTimer);
+  const countdown = $("round-countdown");
+  countdown.hidden = remaining === undefined;
+  if (remaining === undefined) return;
+  const deadline = performance.now() + remaining;
+  function tick() {
+    const timeLeft = deadline - performance.now();
+    countdown.textContent = String(Math.max(1, Math.ceil(timeLeft / 1000)));
+    if (timeLeft > 0) countdownTimer = setTimeout(tick, Math.min(100, timeLeft));
+    else poll();
+  }
+  tick();
+}
+
+function renderGame(oldRoom, serverTime) {
+  const { stage, players, selfId, hostId, puzzle, round, roundLimit, nextAt, gameId, gameIndex, gameDifficulty, settings } = room;
+  const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
   const revealed = stage === "reveal";
   const waiting = stage === "question" && room.submitted;
   const isCube = Boolean(puzzle.board);
+  const countdown = stage === "countdown";
   const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}`;
 
   if (!finished && activeBoard !== key) {
@@ -256,6 +287,7 @@ function renderGame(oldRoom, elapsed) {
     challenge.clear();
   }
   challenge.enable(stage === "question" && !waiting);
+  renderCubeProgress(isCube && !finished, players, countdown ? Math.max(0, nextAt - serverTime) : undefined);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
@@ -266,33 +298,39 @@ function renderGame(oldRoom, elapsed) {
   $("game-layout").classList.toggle("finished-layout", finished);
   $("board-panel").hidden = finished;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
-    `게임 ${gameIndex + 1}/${settings.games.length} · 문제 ${round + 1}/${settings.rounds}`;
+    `게임 ${gameIndex + 1}/${settings.games.length} · 문제 ${round + 1}/${roundLimit}`;
   $("score-label").textContent = !finished && settings.games.length > 1 ?
     `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.totalScore}점`;
   $("progress").hidden = finished;
-  $("progress").replaceChildren(...Array.from({ length: settings.rounds }, (_, index) => {
+  $("progress").replaceChildren(...Array.from({ length: roundLimit }, (_, index) => {
     const bar = document.createElement("i");
     bar.className = index < round ? "past" : index === round ? "active" : "";
     return bar;
   }));
 
   $("question").textContent = finished ? "순위" : puzzle.prompt;
-  $("answer-status").hidden = !waiting && !(revealed && !host) && !(finished && !host);
   const submitted = players.filter(player => player.submitted).length;
-  $("answer-status").textContent = waiting ? `답안 제출 완료 · ${submitted} / ${players.length}명` :
-    revealed ? "방장이 다음 단계를 열 때까지 기다려 주세요." : "방장이 다시 게임을 열 수 있어요.";
+  let status = waiting ? `답안 제출 완료 · ${submitted} / ${players.length}명` : "";
+  if (isCube && stage === "question" && room.feedback) status = room.feedback.message;
+  if (countdown) status = "모두 맞혔어요.";
+  if (revealed && !host) status = "방장이 다음 단계를 열 때까지 기다려 주세요.";
+  if (finished && !host) status = "방장이 다시 게임을 열 수 있어요.";
+  $("answer-status").hidden = !status;
+  $("answer-status").textContent = status;
 
-  $("result").hidden = !revealed;
-  if (revealed) {
+  $("result").hidden = !revealed && !countdown;
+  if (countdown || (revealed && isCube)) {
+    $("result").replaceChildren(cell(`전체 큐브 ${puzzle.answer}개`, "answer-total"));
+  } else if (revealed) {
     const { points, message } = room.feedback;
     const label = room.choice === null ? "" : points === 1 ? "이번 문제 만점" : points ? `이번 문제 점수 ${Math.round(points * 100)}%` : "이번 문제 0점";
     const lines = label ? [cell(label, points === 1 ? "success" : "")] : [];
     $("result").replaceChildren(...lines, cell(message, isCube ? "answer-total" : ""));
   }
 
-  $("reveal-now").hidden = !host || !waiting;
+  $("reveal-now").hidden = !host || !waiting || isCube;
   $("next-round").hidden = !host || !revealed;
-  $("next-round").textContent = round + 1 < settings.rounds ? "다음 문제" :
+  $("next-round").textContent = round + 1 < roundLimit ? "다음 문제" :
     gameIndex + 1 < settings.games.length ? "다음 게임" : "최종 결과 보기";
   $("rematch").hidden = !host || !finished;
   $("rematch").textContent = settings.capacity === 1 ? "다시 연습" : "다시 대결";
@@ -316,7 +354,7 @@ function applyRoom(data) {
     showScreen("lobby");
   } else {
     showScreen("game");
-    renderGame(oldRoom, serverTime - room.startedAt);
+    renderGame(oldRoom, serverTime);
   }
 }
 
@@ -370,6 +408,10 @@ function roomAction(action, trigger, payload = {}) {
     } else {
       applyRoom(data);
       if (action === "next" && room.stage === "question") challenge.focus();
+      if (action === "answer" && room.gameId === GAME_ID && !room.submitted) {
+        $("answer").select();
+        challenge.focus();
+      }
     }
   });
 }
@@ -527,4 +569,8 @@ else {
   saveMembership(null);
   showScreen("identity");
 }
-setInterval(poll, 1200);
+async function schedulePoll() {
+  await poll();
+  setTimeout(schedulePoll, screen === "game" ? 400 : 1200);
+}
+setTimeout(schedulePoll, 1200);

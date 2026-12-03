@@ -141,6 +141,7 @@
       <div class="game-layout" id="game-layout">
         <div class="frame panel board-panel" id="board-panel">
           <div class="board-stage" id="board-stage">
+            <p id="round-countdown" role="status" hidden></p>
             <canvas id="board" role="img" aria-label="일정한 속도로 회전하는 3D 큐브 더미"></canvas>
             <div id="variant-board" hidden></div>
           </div>
@@ -158,6 +159,7 @@
             <button class="frame primary" type="submit">답 제출하기</button>
           </form>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
+          <ul id="solve-order" class="players" aria-label="참가자 정답 현황" hidden></ul>
           <div id="result" class="frame reveal-box" role="status" hidden></div>
           <p id="winner" class="winner display-text" hidden></p>
           <ul id="standings" class="players" hidden></ul>
