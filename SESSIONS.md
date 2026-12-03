@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| games04 | hq-dev1-pve2-vm2 | pair | 2026-12-03T03:05Z | 2026-12-03T03:15Z | - | gusta-session-start-games04-0f89629b | e15a18c | c5bb21c88a7c8032d757d21e |
+| games04 | hq-dev1-pve2-vm2 | pair | 2026-12-03T03:05Z | 2026-12-03T03:15Z | T004 | gusta-session-start-games04-0f89629b | fb1c31bb43cd | c5bb21c88a7c8032d757d21e |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
