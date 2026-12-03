@@ -1,3 +1,4 @@
+import { botLevel } from "../bot-level.mjs";
 import { range, randomSource } from "../toolkit.mjs";
 
 const levels = {
@@ -74,10 +75,10 @@ function create(options) {
   const { outer, clues: hints } = seededFence(width, height, clues, random);
   return {
     width, height, outer: [...outer], hints, random, phase: "draw", round: 1,
-    order: [], dueAt: now + 15 * 60 * 1000, delay: levels[botDifficulty].botDelay,
-    players: players.map(({ id, name, bot }, index) => ({
-      id, name, bot, edges: new Set(), marks: new Set(), tool: "fence", botStep: 0,
-      next: now + levels[botDifficulty].botDelay + 8500 + 600 * index,
+    order: [], dueAt: now + 15 * 60 * 1000, botDifficulty,
+    players: players.map(({ id, name, bot, botDifficulty: level }, index) => ({
+      id, name, bot, edges: new Set(), marks: new Set(), tool: "fence", botStep: 0, botDifficulty: level,
+      next: now + levels[botLevel({ botDifficulty: level }, botDifficulty)].botDelay + 8500 + 600 * index,
       message: undefined,
     })),
   };
@@ -194,7 +195,7 @@ function advance(game, now) {
       const [from, to] = edge.split(".").map(Number);
       act(game, player.id, { type: "edge", from, to });
     }
-    player.next += game.delay + game.random.int(0, 950);
+    player.next += levels[botLevel(player, game.botDifficulty)].botDelay + game.random.int(0, 950);
   }
   if (game.phase === "draw" && now >= game.dueAt) finalize(game);
 }

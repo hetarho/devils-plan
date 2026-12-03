@@ -8,6 +8,49 @@ const players = [
 ];
 const config = { players, difficulty: "normal", botDifficulty: "normal", now: 0, rounds: 3, seed: 2027 };
 
+test("the exile rectangle game removes each correct player until one remains", () => {
+  const rule = matches["rect-sum"];
+  const game = rule.create({ ...config, matchVariant: "exile", players: players.concat({ id: "c", name: "채원" }) });
+  assert.equal(game.phase, "race");
+  assert.ok(rule.act(game, "a", { type: "buzz" }, 1));
+  assert.ok(rule.act(game, "a", { type: "say", value: game.answer }, 2));
+  rule.advance(game, game.dueAt);
+  assert.equal(rule.act(game, "a", { type: "buzz" }, 2500), false);
+  assert.ok(rule.act(game, "b", { type: "buzz" }, 2501));
+  assert.ok(rule.act(game, "b", { type: "say", value: game.answer }, 2502));
+  rule.advance(game, game.dueAt);
+  assert.deepEqual(game.result.scores, { a: 1, b: 1, c: 0 });
+});
+
+test("a tie across the survival line gives only the tied seats the two-minute spot round", () => {
+  const rule = matches["spot-diff"];
+  const seats = players.concat([{ id: "c", name: "채원" }, { id: "d", name: "다희" }]);
+  const game = rule.create({ ...config, players: seats });
+  for (let round = 1; round <= 3; round += 1) {
+    rule.advance(game, game.dueAt);
+    rule.advance(game, game.dueAt);
+    for (const [index, seat] of seats.entries()) {
+      const now = game.dueAt - 1;
+      for (const cell of game.changed.slice(0, [3, 2, 2, 1][index])) {
+        assert.ok(rule.act(game, seat.id, { type: "mark", cell }, now));
+      }
+      assert.ok(rule.act(game, seat.id, { type: "lock" }, now));
+    }
+    const next = game.dueAt;
+    rule.advance(game, next);
+    if (round === 3) assert.equal(game.dueAt - next, 120000);
+  }
+  assert.equal(game.round, 4);
+  assert.deepEqual([...game.tieSeats], ["b", "c"]);
+  rule.advance(game, game.dueAt);
+  rule.advance(game, game.dueAt);
+  assert.equal(rule.act(game, "a", { type: "mark", cell: game.changed[0] }, 0), false);
+  assert.ok(rule.act(game, "c", { type: "mark", cell: game.changed[0] }, 0));
+  assert.ok(rule.act(game, "b", { type: "lock" }, 0));
+  assert.ok(rule.act(game, "c", { type: "lock" }, 0));
+  assert.ok(game.result.scores.c > game.result.scores.b);
+});
+
 test("rectangle buzzer grants exclusive speech, locks a wrong team and awards only a winner", () => {
   const rule = matches["rect-sum"];
   const game = rule.create(config);

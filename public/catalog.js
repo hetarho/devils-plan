@@ -7,6 +7,53 @@ export const HEAVY_ID = "shelf";
 const multiplayerOnly = new Set(["branch-choice", "memory-hands", "gem-exchange", "coin-trace", "auction-mosaic",
   "word-compass", "draw-limit", "gradation", "equation-code"]);
 
+export const BROADCAST_ROUNDS = Object.freeze({
+  "cube-count": 1,
+  "flag-memory": 3,
+  shelf: 14,
+  market: 24,
+  "spot-diff": 3,
+  "secret-code": 3,
+  "gem-exchange": 3,
+  "auction-mosaic": 7,
+  "word-compass": 2,
+  gradation: 7,
+  "card-program": 3,
+  "color-path": 5,
+  "branch-choice": 10,
+});
+
+const formats = {
+  "branch-choice": "선택 10회와 미니게임 4종",
+  "cube-count": "공용 큐브 문제 1개",
+  "rect-sum": "2문제 정답을 낸 팀이 절반에 이르면 종료",
+  garden: "각자 타일 하나를 선택하고 한 번 배치",
+  "memory-hands": "사다리 1대1 연승전",
+  shelf: "14라운드 · 7라운드 후 손패를 다시 받음",
+  vault: "금고 열기와 후속 도전 1회",
+  market: "거래 24라운드",
+  circuit: "크레딧 소진 조건까지 순서대로 진행",
+  "piece-fit": "조각 맞추기 1회",
+  "spot-diff": "3라운드 · 탈락선 동점이면 추가 경기",
+  "secret-code": "최대 3라운드 · 정답자는 다음 라운드에서 제외",
+  "gem-exchange": "3라운드 · 각 라운드에서 두 번 교환",
+  "loop-fence": "울타리 완성 1회",
+  "coin-trace": "누군가 5점에 도달할 때까지",
+  magic: "7×7 숫자판 완성 1회",
+  "auction-mosaic": "도형 선택과 입찰 7라운드",
+  symmetric: "세 가지 색 조각 세트 완성 1회",
+  boundary: "영역 분리 후 정산 · 3명이면 하위 2명 재대결",
+  "word-compass": "출제자 전원이 한 번씩 출제하는 2라운드",
+  "flag-memory": "3라운드 · 최하위 동점이면 추가 경기",
+  "equation-tower": "누군가 7점에 도달할 때까지",
+  "link-auction": "정확히 오목을 완성할 때까지",
+  "draw-limit": "마지막 1명이 남을 때까지 · 10라운드마다 기본 베팅 증가",
+  gradation: "매치당 컵 대결 7라운드 · 동점이면 재경기",
+  "card-program": "3판 2선승",
+  "color-path": "5판 3선승",
+  "equation-code": "먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기",
+};
+
 export const CATEGORIES = ["공간", "관찰·기억", "수리·언어", "선택·전략"];
 
 export const GAMES = [
@@ -39,7 +86,7 @@ export const GAMES = [
   ["card-program", 14, "결승 1회전", "카드 장기", "공간", 2, "이동 카드 순서를 숨기고, 공개한 카드대로 말을 옮겨 상대 진영을 공략합니다.", 2],
   ["color-path", 14, "결승 2회전", "컬러 링크", "공간", 6, "번갈아 색 말을 놓고, 상대가 불가능을 선언하면 겹치지 않는 경로를 증명합니다.", 2],
   ["equation-code", 14, "결승 3회전", "수식 신호등", "수리·언어", 5, "서로 수식을 숨긴 뒤 자리 일치와 포함 신호로 상대 수식을 추리합니다.", 2],
-].map(([id, episode, match, name, category, art, description, seats]) => Object.freeze({ id, episode, match, name, category, art, description, seats, minSeats: multiplayerOnly.has(id) ? 2 : 1 }));
+].map(([id, episode, match, name, category, art, description, seats]) => Object.freeze({ id, episode, match, name, category, art, description, seats, minSeats: multiplayerOnly.has(id) ? 2 : 1, format: formats[id] }));
 
 export const GAME_BY_ID = new Map(GAMES.map(game => [game.id, game]));
 

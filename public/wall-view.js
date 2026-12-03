@@ -111,9 +111,11 @@ export function createWallView(target, onPlay) {
     if (view.phase === "finished") {
       for (const score of view.result.scores) {
         const seat = view.seats.find(entry => entry.id === score.id);
-        tray.append(item("span", "wall-score", `${seat.name} · ${score.points}칸 · 최대 연결 ${score.biggest}칸`));
+        const survived = view.round === 2 && view.result.winners.includes(seat.id) ? " · 생존" : "";
+        tray.append(item("span", "wall-score", `${seat.name} · ${score.points}칸 · 최대 연결 ${score.biggest}칸${survived}`));
       }
-    } else if (!myTurn()) tray.append(item("p", "", "공유 판에서 상대의 행동을 볼 수 있어요."));
+    } else if (view.survivor === self) tray.append(item("p", "", "첫 경기에서 생존을 확정했어요. 재대결을 보고 있어요."));
+    else if (!myTurn()) tray.append(item("p", "", "공유 판에서 상대의 행동을 볼 수 있어요."));
     else if (view.phase === "setup") tray.append(item("p", "", `빈칸에 ${view.setupKind === "square" ? "네모" : "둥근"} 말을 놓으세요.`));
     else if (view.phase === "wall") tray.append(item("p", "", "방금 옮긴 말 옆의 표시된 변을 눌러 벽을 세우세요."));
     else if (!view.moves.length) {

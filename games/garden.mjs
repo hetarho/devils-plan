@@ -1,3 +1,4 @@
+import { botLevel } from "./bot-level.mjs";
 import { GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, cellKey, gardenPlacement, gardenTerrain } from "../public/garden-rules.js";
 import { randomSource } from "./toolkit.mjs";
 
@@ -18,8 +19,8 @@ function landscape(random, difficulty) {
 
 export function createGarden(players, seed, difficulty, botDifficulty, now) {
   const random = randomSource(seed);
-  const seats = players.map(({ id, name, bot, gameScores }, color) => ({
-    id, name, bot: Boolean(bot), color, tile: null, points: 0, status: null,
+  const seats = players.map(({ id, name, bot, botDifficulty, gameScores }, color) => ({
+    id, name, bot: Boolean(bot), botDifficulty, color, tile: null, points: 0, status: null,
     seriesScore: gameScores.reduce((sum, score) => sum + score, 0),
   }));
   const priority = random.shuffle(seats);
@@ -39,7 +40,7 @@ function scheduleGarden(game, now) {
     game.dueAt = null;
     return;
   }
-  game.dueAt = now + (seat.left ? 0 : seat.bot ? botTime[game.botDifficulty] : humanTime[game.phase]);
+  game.dueAt = now + (seat.left ? 0 : seat.bot ? botTime[botLevel(seat, game.botDifficulty)] : humanTime[game.phase]);
 }
 
 function nextGardenTurn(game, now) {
@@ -98,7 +99,8 @@ function legalMoves(tile, terrain) {
 }
 
 function chooseBotMove(game, seat) {
-  const { random, botDifficulty } = game;
+  const { random } = game;
+  const botDifficulty = botLevel(seat, game.botDifficulty);
   const terrain = gardenTerrain(game.features, game.placements);
   if (game.phase === "choose") {
     if (!seat.bot || botDifficulty === "easy") return { action: "choose", tile: seat.bot ? random.pick(GARDEN_TILES).value : 3 };

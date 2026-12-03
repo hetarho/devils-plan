@@ -61,8 +61,18 @@ test("piggy banks pass hidden totals and award only a successful live challenge"
   assert.equal(game.seats.find(seat => seat.id === sender).points, 1);
   assert.equal(game.seats.find(seat => seat.id === recipient).points, -1);
   assert.ok(titles(engine.view(game, sender, 100), "공개 전달 기록").cells.some(row => row.detail?.includes("검정 2")));
-  for (let step = 0; step < 150 && !game.result; step += 1) expire(engine, game);
-  assert.ok(game.result, "continual non-challenge play reaches the session cap");
+  for (let step = 0; step < 150; step += 1) expire(engine, game);
+  assert.ok(game.round > 36);
+  assert.equal(game.result, undefined);
+  while (game.phase !== "deposit") expire(engine, game);
+  const depositor = game.active;
+  const claimant = duo.find(seat => seat.id !== depositor).id;
+  game.seats.find(seat => seat.id === depositor).points = 4;
+  assert.equal(act(engine, game, depositor, "coin", { index: 0, delta: 1 }), true);
+  assert.equal(act(engine, game, depositor, "pass", { to: claimant }), true);
+  assert.equal(act(engine, game, claimant, "claim", { value: game.banks.find(row => row.id === game.passed).coins[game.color] + 1 }), true);
+  assert.equal(act(engine, game, depositor, "challenge"), true);
+  assert.equal(game.result.scores[depositor], 1);
 });
 
 test("hidden word offers a private envelope and only publishes the target after scoring", () => {

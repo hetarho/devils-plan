@@ -1,3 +1,4 @@
+import { botLevel, botDueAt, scheduleBots } from "./bot-level.mjs";
 import { GOMOKU_FIELDS, GOMOKU_SIZE, gomokuLine, gomokuOptions, gomokuWins } from "../public/gomoku-rules.js";
 import { randomSource } from "./toolkit.mjs";
 
@@ -7,7 +8,7 @@ const automatedTime = { easy: 1350, normal: 940, hard: 700 };
 
 export function createGomoku(players, seed, difficulty, now) {
   const random = randomSource(seed);
-  const seats = random.shuffle(players).map(({ id, name, bot }, color) => ({ id, name, bot, color, coins: roundCoins, bid: null }));
+  const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }, color) => ({ id, name, bot, botDifficulty, color, coins: roundCoins, bid: null }));
   const board = Array(GOMOKU_FIELDS).fill(null);
   for (const index of [0, GOMOKU_SIZE - 1, GOMOKU_FIELDS - GOMOKU_SIZE, GOMOKU_FIELDS - 1]) board[index] = -1;
   const game = { board, seats, random, difficulty, phase: "target", round: 1, revision: 1, selector: 0, marks: [], past: null, result: null };
@@ -17,7 +18,7 @@ export function createGomoku(players, seed, difficulty, now) {
 
 function schedule(game, now) {
   game.dueAt = game.phase === "finished" ? null : now + turnTime;
-  game.botAt = game.phase === "finished" ? null : now + automatedTime[game.difficulty];
+  if (game.dueAt !== null) scheduleBots(game, now, automatedTime[game.difficulty]);
 }
 
 function finish(game, winners, lines = []) {
@@ -94,12 +95,12 @@ function strength(board, index, color) {
 
 function targets(game, seat) {
   const options = gomokuOptions(game.board);
-  if (!seat.bot || game.difficulty === "easy") return game.random.pick(options);
+  if (!seat.bot || botLevel(seat, game.difficulty) === "easy") return game.random.pick(options);
   const importance = new Map();
   for (const line of options) {
     for (const index of line) {
       if (!importance.has(index)) importance.set(index, strength(game.board, index, seat.color) +
-        (game.difficulty === "hard" ? strength(game.board, index, 1 - seat.color) * .55 : 0));
+        (botLevel(seat, game.difficulty) === "hard" ? strength(game.board, index, 1 - seat.color) * .55 : 0));
     }
   }
   let best = -Infinity;
@@ -117,27 +118,26 @@ function targets(game, seat) {
 function bid(game, seat) {
   const plan = [1, 1, 1];
   if (!seat.bot) return plan;
-  const focus = game.difficulty === "easy" ? game.random.int(0, 2) : game.marks
+  const focus = botLevel(seat, game.difficulty) === "easy" ? game.random.int(0, 2) : game.marks
     .map((cell, index) => ({ index, rating: strength(game.board, cell, seat.color) + strength(game.board, cell, 1 - seat.color) / 2 + game.random.int(0, 3) }))
     .sort((a, b) => b.rating - a.rating)[0].index;
-  plan[focus] += Math.min(seat.coins - 3, game.difficulty === "hard" ? 7 : game.random.int(2, 5));
+  plan[focus] += Math.min(seat.coins - 3, botLevel(seat, game.difficulty) === "hard" ? 7 : game.random.int(2, 5));
   return plan;
 }
 
 export function advanceGomoku(game, now) {
   while (game.dueAt !== null) {
     const limit = game.dueAt;
-    const phaseStart = game.botAt;
-    if (game.phase === "target") {
+      if (game.phase === "target") {
       const seat = game.seats[game.selector];
-      const at = seat.bot ? phaseStart : limit;
+      const at = seat.bot ? botDueAt(game, seat, game.difficulty) : limit;
       if (now < at) return;
       const line = targets(game, seat);
       playGomoku(game, seat.id, { action: "target", start: line[0], end: line[2] }, at);
     } else {
-      const outstanding = game.seats.filter(seat => !seat.bid).sort((a, b) => Number(b.bot) - Number(a.bot));
+      const outstanding = game.seats.filter(seat => !seat.bid).sort((a, b) => (a.bot ? botDueAt(game, a, game.difficulty) : limit) - (b.bot ? botDueAt(game, b, game.difficulty) : limit));
       for (const seat of outstanding) {
-        const at = seat.bot ? phaseStart : limit;
+        const at = seat.bot ? botDueAt(game, seat, game.difficulty) : limit;
         if (now < at) return;
         playGomoku(game, seat.id, { action: "bid", coins: bid(game, seat) }, at);
       }

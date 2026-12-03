@@ -1,7 +1,8 @@
+import { scheduleBots } from "../bot-level.mjs";
 import { randomSource } from "../toolkit.mjs";
 
 export const engineGame = ({ players, seed, difficulty, botDifficulty, rounds }, withHouse = false) => {
-  const seats = players.map(({ id, name, bot }) => ({ id, name, bot: !!bot, points: 0 }));
+  const seats = players.map(({ id, name, bot, botDifficulty }) => ({ id, name, botDifficulty, bot: !!bot, points: 0 }));
   if (seats.length === 1 && withHouse) seats.push({ id: "house", name: "연습 상대", bot: true, house: true, points: 0 });
   return {
     seats, random: randomSource(seed), difficulty, botDifficulty,
@@ -13,7 +14,7 @@ export function step(game, phase, now, duration, botDelay = 3000) {
   game.phase = phase;
   game.turn += 1;
   game.dueAt = now + duration;
-  game.botAt = now + botDelay;
+  scheduleBots(game, now, botDelay);
 }
 
 export const botDelay = game => ({ easy: 5200, normal: 3300, hard: 1900 }[game.botDifficulty] ?? 3300);

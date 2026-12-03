@@ -85,14 +85,14 @@
               <option value="hard">어려움</option>
             </select>
           </label>
-          <label id="round-setting">라운드
-            <select name="rounds">
-              <option value="3">3라운드</option>
-              <option value="5" selected>5라운드</option>
-              <option value="7">7라운드</option>
+          <label id="match-variant-setting" hidden>네모 세기 진행 방식
+            <select name="matchVariant">
+              <option value="">1화 · 메인 매치</option>
+              <option value="exile">12화 · 유배지 매치 (2~3명)</option>
             </select>
           </label>
         </div>
+        <p id="match-format" class="subtle" hidden></p>
         <button class="frame primary" type="submit">선택한 게임 시작</button>
       </form>
     </section>
@@ -112,7 +112,7 @@
           <p data-piece-summary role="status"></p>
           <button type="button" class="frame secondary" data-reserve-piece>피스 1개 쓰기</button>
         </div>
-        <label id="bot-difficulty-field" hidden>봇 난이도
+        <label id="bot-difficulty-field" hidden>봇 기본 난이도
           <select id="bot-difficulty">
             <option value="easy">쉬움</option>
             <option value="normal" selected>보통</option>

@@ -1,3 +1,4 @@
+import { botDueAt } from "../bot-level.mjs";
 import { range } from "../toolkit.mjs";
 import { advanceGarden, createGarden, gardenActor, playGarden } from "../garden.mjs";
 import { createQuiz } from "../../public/puzzles.js";
@@ -57,7 +58,7 @@ function beginCubes(game, now) {
 }
 
 function nest(game, type, descriptor, now, extras = {}) {
-  const players = game.players.map(({ id, name, bot }) => ({ id, name, bot, gameScores: [] }));
+  const players = game.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty, gameScores: [] }));
   const setup = { players, seed: game.random.int(1, 2147483647), difficulty: game.difficulty, rounds: 3, now,
     botDifficulty: game.botDifficulty, ...extras };
   game.child = { type, descriptor, state: descriptor.create(setup) };
@@ -284,15 +285,15 @@ function advance(game, now) {
       });
     } else if (game.phase === "cubes") {
       for (const [index, player] of game.players.entries()) {
-        if (player.bot && !player.cube && now >= game.botAt + index * 300) {
-          act(game, player.id, { type: "count", value: game.cubes.answer }, game.botAt + index * 300);
+        if (player.bot && !player.cube && now >= botDueAt(game, player) + index * 300) {
+          act(game, player.id, { type: "count", value: game.cubes.answer }, botDueAt(game, player) + index * 300);
           if (game.phase !== "cubes") break;
         }
       }
       if (game.phase === "cubes" && now >= game.dueAt) vote(game, 1, game.dueAt);
     } else if (game.phase === "landscape") {
       const installer = playerFor(game, game.install[game.installAt].id);
-      const at = installer.bot ? game.botAt : game.dueAt;
+      const at = installer.bot ? botDueAt(game, installer) : game.dueAt;
       if (now >= at) {
         const open = range(PARK_WIDTH * PARK_HEIGHT).map(position => ({ x: position % PARK_WIDTH, y: position / PARK_WIDTH | 0 }))
           .filter(({ x, y }) => parkCell(x, y) && !game.features.some(cell => cell.x === x && cell.y === y));

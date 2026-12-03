@@ -1,3 +1,4 @@
+import { botLevel } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
 const profiles = {
@@ -9,7 +10,9 @@ const profiles = {
 function wrongNumber(input, sample, random, error) {
   const difference = random.int(1, error);
   const offset = random.pick([-difference, difference]);
-  return Math.max(input.min, Math.min(input.max, sample + offset));
+  const clamp = value => Math.max(input.min, Math.min(input.max, value));
+  const guess = clamp(sample + offset);
+  return guess === sample ? clamp(sample - offset) : guess;
 }
 
 function guess({ view, sample }, random, profile) {
@@ -21,10 +24,11 @@ function guess({ view, sample }, random, profile) {
 
 export function planBotAnswers(players, puzzle, difficulty, seed, readyAt) {
   const random = randomSource(seed);
-  const profile = profiles[difficulty];
   const queue = [];
-  for (const { id, bot } of players) {
+  for (const player of players) {
+    const { id, bot } = player;
     if (!bot) continue;
+    const profile = profiles[botLevel(player, difficulty)];
     if (puzzle.view.board) {
       const at = readyAt + random.int(...profile.cube);
       if (random.int(1, 100) > profile.accuracy) queue.push({

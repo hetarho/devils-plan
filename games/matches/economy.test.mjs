@@ -29,7 +29,7 @@ test("stock orders settle at posted quotes, keep positions private and apply a s
   assert.equal(market.act(game, "b", { type: "buy", stock: 5, count: 1 }, 10), false);
   doMove(market, game, "a", "sell", { stock: 0, count: 5 });
   assert.equal(game.players[0].balance, 96250);
-  market.advance(game, 1200000);
+  market.advance(game, 1300000);
   assert.equal(game.phase, "finished");
   assert.equal(game.result.scores.b, 1);
 });

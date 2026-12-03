@@ -1,10 +1,10 @@
 # GAMES Game catalogue and series
-> r11 | Original family games inspired by the previously researched Season 3 catalogue
+> r12 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Build each entry around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table identifies the active standalone versions. The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
-- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty and, where relevant, the round count. A self-contained match uses its own progression and end condition.
+- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty. The picker displays the selected game's progression, and the game applies its own round count and end condition.
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -33,8 +33,8 @@
   - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. The normal deck uses 26 cards. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
 
 - GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
-  - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Let the host choose easy, normal or hard bot difficulty independently of game difficulty at room creation. Default the room bot difficulty to normal, selectable by the host. Apply the chosen level to each bot throughout the series. If an older client omits it, use the resolved game level. Keep game and series rewards and standings consistent during mixed play. Keep the selected room computer seats on rematch.
-  - Acceptance: the host adds one computer to a vacant seat, chooses a different bot level, starts with the occupied seats and sees the chosen bot play.
+  - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat its own easy, normal or hard level. The seat can return to the room default. Apply each computer's effective level to its timing and decisions. Older preselected series without a default use the resolved game level. Keep the seats and their selections when the group returns to the lobby.
+  - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby.
 
 - GAMES-12 [o] Garden is one open tabletop match on an original 114-cell park.
   - Each seat picks and locks one of seven original tiles by ascending score and then drawn priority. Duplicate choices are allowed. Place in ascending tile number and then drawn priority.
@@ -45,14 +45,17 @@
 - GAMES-14 [o] Wall Go uses a shared seven-by-seven grid. Draw seat order. Place square pawns in order and round pawns in reverse order. Move one pawn and build one wall on an open edge of its destination.
   - Square pawns can advance one or two squares straight. Round pawns take two steps with a turn. Pawns cannot step through each other. Spend the one break on a wall along the chosen move.
   - Score separable territory by cells and break ties with the largest connected territory. Practice ends after eight turns. A blocked player can pass.
+  - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns. The higher finisher from the first board leads the replay. The replay uses no breaking and awards the other survival slot.
 
 - GAMES-15 [o] Heavy 13 uses three shared stands and private rock and color inventories.
   - Each player commits a rock with a color chip. Place wild colors first, then higher weights, then seat priority. Allow one pass if another player is still waiting. The wild chip can use any stand.
-  - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. The normal and hard matches play two sets of seven without clearing the stands. Easy plays one set.
+  - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. All levels play two sets of seven without clearing the stands.
   - Rank by least penalty. During a tie the earlier penalty ranks higher. An original hard setup gives each stand one starting rock.
 
 - GAMES-16 [o] Every listed game starts a dedicated playable match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
+
+- GAMES-17 [o] Use the [round comparison](../reports/261203-rounds.md) for each game's regulation rounds, qualification and applicable tiebreaks. Variable matches end when they meet their game-specific objective. Preserve the requested Cube retry and countdown flow on a single board. Keep older series API settings for existing callers.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
@@ -89,6 +92,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r12 261203 GAMES-2✎ GAMES-11✎ GAMES-14✎ GAMES-15✎ GAMES-17+ Configurable counts and one room bot level → reference rounds, tiebreaks and settings per bot seat.
 - r11 261203 GAMES-16+ Replace all question-form substitutes with the documented match interactions.
 - r10 261203 GAMES-1✎ GAMES-2✎ GAMES-9✎ GAMES-11✎ GAMES-12+ GAMES-13+ GAMES-14+ GAMES-15+ Quiz versions → shared Garden, Point Gomoku, Wall Go and Heavy 13 boards. Preselected series and bot autofill → one game at a time with explicit seats.
 - r9 261203 GAMES-9✎ Fixed first seat across rounds → clockwise first-seat rotation. [Second comparison with the supplied rules](../reports/261203-review2.md).

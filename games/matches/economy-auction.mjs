@@ -1,3 +1,4 @@
+import { botLevel } from "../bot-level.mjs";
 import { sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -103,7 +104,7 @@ function act(game, id, move, now) {
 function auctionBot(game, player, at, bot) {
   if (game.phase === "tag") {
     const remaining = shapes.map((_, shape) => player.card.filter(target => target === shape).length - player.stock[shape]);
-    const choice = bot && game.botDifficulty !== "easy"
+    const choice = bot && botLevel(player, game.botDifficulty) !== "easy"
       ? remaining.indexOf(Math.max(...remaining))
       : game.random.int(0, 2);
     act(game, player.id, { type: "tag", shape: choice }, at);
@@ -114,7 +115,7 @@ function auctionBot(game, player, at, bot) {
       const count = game.players.filter(other => !other.dropped && other.shape === player.shape).length;
       const money = sum(player.coins.map(coin => coin.value));
       const floor = Math.min(money, game.limit - game.round);
-      const target = Math.min(Math.max(1, money - floor), bot && count > 1 ? count + (game.botDifficulty === "hard" ? 2 : 0) : 1);
+      const target = Math.min(Math.max(1, money - floor), bot && count > 1 ? count + (botLevel(player, game.botDifficulty) === "hard" ? 2 : 0) : 1);
       const choices = [...player.coins].sort((a, b) => a.value - b.value);
       for (const coin of choices) {
         const used = sum(choices.filter(row => player.tray.has(row.id)).map(row => row.value));

@@ -1,3 +1,4 @@
+import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
 import { randomSource, range } from "../toolkit.mjs";
 
 const bidTime = 5 * 60 * 1000;
@@ -111,17 +112,31 @@ function initialStacks(random) {
 function create(options) {
   const random = randomSource(options.seed);
   const game = {
-    phase: "new", round: 0, turn: 0, players: options.players.map(({ id, name, bot }) => ({ id, name, bot, score: 0 })),
+    phase: "new", round: 0, turn: 0, players: options.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty, score: 0 })),
     random, difficulty: options.difficulty ?? "normal", botDifficulty: options.botDifficulty ?? options.difficulty ?? "normal",
-    stacks: initialStacks(random), roundLimit: Math.max(14, (options.rounds ?? 3) * 4), log: [],
+    stacks: initialStacks(random), log: [],
   };
   openRound(game, options.now);
   return game;
 }
 
+const competing = (game, player) => !game.finalists || game.finalists.has(player.id);
+
 function openRound(game, now) {
+  const winner = game.players.find(player => competing(game, player) && player.score >= 7);
+  if (winner) {
+    const lower = game.players.filter(player => player !== winner);
+    if (!game.finalists && lower.length === 2 && lower[0].score === lower[1].score) {
+      game.firstWinner = winner.id;
+      game.finalists = new Set(lower.map(player => player.id));
+      game.log.push("최하위 동점 · 두 사람이 7점 선취로 재대결");
+    } else {
+      finish(game);
+      return;
+    }
+  }
   const aim = makeGoal(game);
-  if (!aim || game.round >= game.roundLimit || game.players.some(player => player.score >= 7)) {
+  if (!aim) {
     finish(game);
     return;
   }
@@ -138,22 +153,24 @@ function openRound(game, now) {
   game.reverse = false;
   game.movesUsed = 0;
   game.dueAt = now + bidTime;
-  game.botAt = now + botBidDelay[game.botDifficulty] + game.random.int(0, 3000);
+  scheduleBots(game, now, botBidDelay[game.botDifficulty] + game.random.int(0, 3000));
 }
 
-function finish(game) {
+function finish(game, remainingFinalist) {
   game.phase = "finished";
   game.turn += 1;
   const best = Math.max(...game.players.map(player => player.score));
+  const clear = player => game.finalists ? player.id === game.firstWinner || player.id === remainingFinalist || player.score >= 7 : player.score === best;
   game.result = {
-    scores: Object.fromEntries(game.players.map(({ id, score }) => [id, score === best ? 1 : 0])),
+    scores: Object.fromEntries(game.players.map(player => [player.id, Number(clear(player))])),
     messages: Object.fromEntries(game.players.map(({ id, score }) => [id, `수식의 탑 ${score}점`])),
   };
 }
 
 function returnFromBuzzer(game, now, accept) {
   const best = game.bids.at(-1);
-  if (game.players.every(player => game.attempted.has(player.id))) {
+  const allAttempted = game.players.every(player => !competing(game, player) || game.attempted.has(player.id));
+  if (allAttempted) {
     startBuild(game, now);
     return;
   }
@@ -162,8 +179,8 @@ function returnFromBuzzer(game, now, accept) {
   game.phase = "bid";
   game.turn += 1;
   game.declarer = undefined;
-  game.botAt = now + botBidDelay[game.botDifficulty] * .75 + game.random.int(0, 3500);
-  if (best && (best.limit === 1 || game.players.every(player => game.attempted.has(player.id)))) startBuild(game, now);
+  scheduleBots(game, now, botBidDelay[game.botDifficulty] * .75 + game.random.int(0, 3500));
+  if (best?.limit === 1) startBuild(game, now);
 }
 
 function startBuild(game, now) {
@@ -177,7 +194,7 @@ function startBuild(game, now) {
   game.turn += 1;
   game.movesUsed = 0;
   game.dueAt = now + turnTime;
-  game.botAt = now + 2900;
+  scheduleBots(game, now, 2900);
 }
 
 function settleBuild(game, now, success) {
@@ -190,7 +207,7 @@ function settleBuild(game, now, success) {
 
 function act(game, id, move, now) {
   const player = game.players.find(entry => entry.id === id);
-  if (!player || !move || game.result) return false;
+  if (!player || !competing(game, player) || !move || game.result) return false;
   if (game.phase === "bid") {
     if (move.type !== "buzz" || game.attempted.has(id) || game.bids.at(-1)?.limit === 1) return false;
     game.attempted.add(id);
@@ -199,7 +216,7 @@ function act(game, id, move, now) {
     game.declarer = id;
     game.remaining = Math.max(0, game.dueAt - now);
     game.dueAt = now + declareTime;
-    game.botAt = now + 1000;
+    scheduleBots(game, now, 1000);
     return true;
   }
   if (game.phase === "declare") {
@@ -248,33 +265,34 @@ function act(game, id, move, now) {
 function bidder(game) {
   const best = game.bids.at(-1);
   if (best && best.limit <= game.aim.route.length) return undefined;
-  return game.players.find(player => player.bot && !game.attempted.has(player.id));
+  return game.players.filter(player => player.bot && competing(game, player) && !game.attempted.has(player.id))
+    .sort((a, b) => botDueAt(game, a) - botDueAt(game, b))[0];
 }
 
 function advance(game, now) {
   while (!game.result) {
     if (game.phase === "bid") {
       const player = bidder(game);
-      if (player && game.botAt <= now && game.botAt < game.dueAt) act(game, player.id, { type: "buzz" }, game.botAt);
+      if (player && botDueAt(game, player) <= now && botDueAt(game, player) < game.dueAt) act(game, player.id, { type: "buzz" }, botDueAt(game, player));
       else if (game.dueAt <= now) startBuild(game, game.dueAt);
       else break;
     } else if (game.phase === "declare") {
       const player = game.players.find(entry => entry.id === game.declarer);
-      if (player?.bot && game.botAt <= now) {
+      if (player?.bot && botDueAt(game, player) <= now) {
         const maximum = (game.bids.at(-1)?.limit ?? 15) - 1;
         const baseline = game.aim.route.length;
-        const misread = game.botDifficulty === "easy" && game.random.int(0, 3) === 0;
+        const misread = botLevel(player, game.botDifficulty) === "easy" && game.random.int(0, 3) === 0;
         const limit = Math.min(maximum, baseline + Number(misread));
-        act(game, player.id, { type: "limit", limit }, game.botAt);
+        act(game, player.id, { type: "limit", limit }, botDueAt(game, player));
       } else if (game.dueAt <= now) returnFromBuzzer(game, game.dueAt, false);
       else break;
     } else if (game.phase === "build") {
       const player = game.players.find(entry => entry.id === game.builder.id);
-      if (player?.bot && game.botAt <= now && game.botAt < game.dueAt) {
+      if (player?.bot && botDueAt(game, player) <= now && botDueAt(game, player) < game.dueAt) {
         const step = game.aim.route[game.movesUsed];
-        const at = game.botAt;
+        const at = botDueAt(game, player);
         act(game, player.id, step ? { type: "stack", ...step } : { type: "pass" }, at);
-        if (game.phase === "build") game.botAt = at + 1900;
+        if (game.phase === "build") scheduleBots(game, at, 1900);
       } else if (game.dueAt <= now) settleBuild(game, game.dueAt, false);
       else break;
     } else break;
@@ -284,6 +302,11 @@ function advance(game, now) {
 function leave(game, id, now) {
   game.players = game.players.filter(player => player.id !== id);
   game.bids = game.bids.filter(bid => bid.id !== id);
+  if (game.finalists?.delete(id) && game.finalists.size === 1) {
+    const finalist = game.players.find(player => game.finalists.has(player.id));
+    finish(game, finalist.id);
+    return;
+  }
   if (game.phase === "build" && game.builder.id === id) settleBuild(game, now, false);
   else if (game.phase === "declare" && game.declarer === id) returnFromBuzzer(game, now, false);
 }
@@ -293,7 +316,7 @@ function view(game, id) {
   const last = bids.at(-1);
   const mine = phase === "build" && game.builder.id === id;
   const waiting = phase === "declare" && game.declarer === id;
-  const canBid = phase === "bid" && !game.attempted.has(id) && last?.limit !== 1;
+  const canBid = phase === "bid" && (!game.finalists || game.finalists.has(id)) && !game.attempted.has(id) && last?.limit !== 1;
   const levels = Math.max(...game.stacks.map(stack => stack.length));
   const cells = range(levels * game.stacks.length).map(index => {
     const from = index % game.stacks.length;
@@ -348,7 +371,7 @@ function view(game, id) {
     ],
   });
   return {
-    phase, round, title: "수식의 탑", ...(phase === "finished" ? {} : { dueAt }),
+    phase, round, title: game.finalists ? "수식의 탑 · 동점 결정전" : "수식의 탑", ...(phase === "finished" ? {} : { dueAt }),
     help: phase === "finished" ? "책상에 마지막으로 쌓인 탑과 경기 점수입니다." :
       `목표 ${aim.value} · ${aim.floors}층. ${phase === "build"
         ? `${players.find(player => player.id === game.builder.id)?.name}님이 ${game.builder.limit}회 안에 탑을 옮깁니다. 위에서 블록까지 고른 뒤 옮기거나 뒤집으세요.`

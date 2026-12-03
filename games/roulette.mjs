@@ -1,9 +1,10 @@
+import { botLevel } from "./bot-level.mjs";
 import { randomSource, range } from "./toolkit.mjs";
 
 const seatCount = 6;
 const startingCredits = 16;
 const swapThreshold = 6;
-const botDelay = 650;
+const botDelay = { easy: 1050, normal: 650, hard: 450 };
 const humanDelay = 60000;
 
 export const TOOLS = Object.freeze({
@@ -16,14 +17,14 @@ export const TOOLS = Object.freeze({
 
 export function createRoulette(players, seed, difficulty, now) {
   const random = randomSource(seed);
-  const seats = [players[0], ...random.shuffle(players.slice(1))].map(({ id, name, bot }) => ({
-    id, name, bot: Boolean(bot), credits: startingCredits,
+  const seats = [players[0], ...random.shuffle(players.slice(1))].map(({ id, name, bot, botDifficulty }) => ({
+    id, name, botDifficulty, bot: Boolean(bot), credits: startingCredits,
   }));
   const penaltyTiles = random.shuffle(range(seatCount)).slice(0, 2);
   return {
     seats, difficulty, random, hazards: range(seatCount).map(tile => penaltyTiles.includes(tile)),
     offset: random.int(0, seatCount - 1), pool: 0, current: 0, turn: 1, log: [],
-    dueAt: now + (seats[0].bot ? botDelay : humanDelay), result: null,
+    dueAt: now + (seats[0].bot ? botDelay[botLevel(seats[0], difficulty)] : humanDelay), result: null,
   };
 }
 
@@ -63,7 +64,8 @@ function nextSeat(game, now) {
     const seat = game.seats[game.current];
     if (!seat.credits) game.log.push({ turn: game.turn, actor: seat.id, name: seat.name, tool: "pass", label: "자동 패스" });
   } while (!game.seats[game.current].credits);
-  game.dueAt = now + (game.seats[game.current].bot ? botDelay : humanDelay);
+  const active = game.seats[game.current];
+  game.dueAt = now + (active.bot ? botDelay[botLevel(active, game.difficulty)] : humanDelay);
 }
 
 export function playTurn(game, { tool, tile, amount }, now, timedOut = false) {
@@ -114,12 +116,12 @@ function automatedMove(game, seat) {
     { tool: "swap", tile, amount },
   ].filter(value => validTurn(game, value));
 
-  if (game.difficulty !== "easy") {
+  if (botLevel(seat, game.difficulty) !== "easy") {
     const known = knownTiles(game, seat);
     const risk = steps => known.get((tile - steps + seatCount) % seatCount);
     const rotations = available.filter(move => TOOLS[move.tool].steps && risk(TOOLS[move.tool].steps) === false);
     if (risk(0) === true && rotations.length) return rotations[0];
-    if (game.difficulty === "hard" && !known.has(tile) && seat.credits >= 2) return { tool: "private", tile };
+    if (botLevel(seat, game.difficulty) === "hard" && !known.has(tile) && seat.credits >= 2) return { tool: "private", tile };
     if (risk(0) === false && random.int(0, 1)) return { tool: "swap", tile: (tile + 1) % seatCount, amount };
   }
   return random.pick(available);

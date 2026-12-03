@@ -1,3 +1,4 @@
+import { botLevel, botDueAt, scheduleBots } from "./bot-level.mjs";
 import { randomSource, range, sum } from "./toolkit.mjs";
 
 const tintCount = 3;
@@ -9,11 +10,11 @@ const botTimes = { easy: 1150, normal: 920, hard: 650 };
 
 export function createHeavyTable(players, seed, difficulty, botDifficulty, now) {
   const random = randomSource(seed);
-  const seats = random.shuffle(players).map(({ id, name, bot }) => ({ id, name, bot: Boolean(bot), choice: null,
+  const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }) => ({ id, name, botDifficulty, bot: Boolean(bot), choice: null,
     passed: false, penalty: 0, latestPenalty: 0, departed: false }));
   for (const seat of seats) resetInventory(seat);
   const game = {
-    seats, random, phase: "select", turn: 1, round: 1, limit: difficulty === "easy" ? 7 : 14, botDifficulty,
+    seats, random, phase: "select", turn: 1, round: 1, limit: 14, botDifficulty,
     stacks: difficulty === "hard" ? [[2], [3], [4]] : [[], [], []], queue: [],
     first: seats[0].id, nextFirst: seats[0].id, placed: [], result: null,
   };
@@ -23,7 +24,7 @@ export function createHeavyTable(players, seed, difficulty, botDifficulty, now) 
 
 function schedule(game, now) {
   game.dueAt = now + (game.phase === "select" ? 120000 : 65000);
-  game.botAt = now + botTimes[game.botDifficulty];
+  scheduleBots(game, now, botTimes[game.botDifficulty]);
 }
 
 function startPlacement(game, now) {
@@ -115,12 +116,12 @@ function bestStack(game) {
 
 function automated(game, seat) {
   if (game.phase === "place") {
-    if (seat.bot && game.botDifficulty !== "easy" && !seat.passed && game.queue.length > 1 && seat.choice.tint !== 3 &&
+    if (seat.bot && botLevel(seat, game.botDifficulty) !== "easy" && !seat.passed && game.queue.length > 1 && seat.choice.tint !== 3 &&
       sum(game.stacks[seat.choice.tint]) + seat.choice.weight >= 13) return { action: "pass" };
     return { action: "place", stack: seat.choice.tint === 3 ? bestStack(game) : seat.choice.tint };
   }
   const kinds = seat.chips.flatMap((amount, tint) => amount ? [tint] : []);
-  if (!seat.bot || game.botDifficulty === "easy") return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(kinds) };
+  if (!seat.bot || botLevel(seat, game.botDifficulty) === "easy") return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(kinds) };
   const stacks = game.stacks.map(sum);
   const options = kinds.flatMap(tint => seat.cards.map(weight => {
     const index = tint === 3 ? bestStack(game) : tint;
@@ -134,18 +135,17 @@ function automated(game, seat) {
 
 export function advanceHeavyTable(game, now) {
   while (game.dueAt !== null) {
-    const start = game.botAt;
     const due = game.dueAt;
     if (game.phase === "select") {
-      const progress = game.seats.filter(seat => !seat.departed && !seat.choice).sort((a, b) => Number(b.bot) - Number(a.bot));
+      const progress = game.seats.filter(seat => !seat.departed && !seat.choice).sort((a, b) => (a.bot ? botDueAt(game, a) : due) - (b.bot ? botDueAt(game, b) : due));
       for (const seat of progress) {
-        const at = seat.bot ? start : due;
+        const at = seat.bot ? botDueAt(game, seat) : due;
         if (now < at) return;
         playHeavyTable(game, seat.id, automated(game, seat), at);
       }
     } else {
       const seat = game.queue[0];
-      const at = seat.bot ? start : due;
+      const at = seat.bot ? botDueAt(game, seat) : due;
       if (now < at) return;
       playHeavyTable(game, seat.id, automated(game, seat), at);
     }

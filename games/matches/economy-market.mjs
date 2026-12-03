@@ -1,3 +1,4 @@
+import { botLevel } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -12,10 +13,20 @@ const stocks = [
 ];
 
 const cash = value => value.toLocaleString("ko-KR") + "원";
+const indicators = [
+  ["매도 주문도 운송량에 영향을 줍니다.", "순매수 일 때 하락하고 순매도일 때 상승합니다."],
+  ["고정된 간격으로 시세가 오릅니다.", "3의 배수 장에서만 시세가 오릅니다."],
+  ["다른 한 종목의 시세를 봅니다.", "파도전력과 같은 방향으로 움직입니다."],
+  ["공시의 발생 시점에 반응합니다.", "새로 시크릿이 적용되는 장에서 오릅니다."],
+  ["매수 주문이 들어간 종목 수를 봅니다.", "순매수 종목이 4개부터 상승합니다."],
+  ["보유량이 지나치게 적어도 많아도 불리합니다.", "보유량 6~20주일 때 상승합니다."],
+  ["두 종목의 순매수를 비교합니다.", "유리정밀 순매수가 해솔금융을 넘으면 오릅니다."],
+];
+const disclosureLevel = round => [5, 10, 15, 20].filter(threshold => round >= threshold).length;
 
 function create(options) {
   const game = makeGame(options);
-  game.limit = { easy: 8, normal: 12, hard: 24 }[game.difficulty] ?? 12;
+  game.limit = 24;
   game.quotes = stocks.map(() => 10000);
   game.prevQuotes = [...game.quotes];
   game.volume = stocks.map(() => 0);
@@ -23,7 +34,7 @@ function create(options) {
   game.sealedUntil = stocks.map(() => 0);
   game.pendingSeals = new Set();
   for (const player of game.players) Object.assign(player, {
-    balance: 100000, holdings: stocks.map(() => 0), ready: false, seal: true, research: new Set(), pieces: 2, trades: [], selected: 0, order: null,
+    balance: 100000, holdings: stocks.map(() => 0), ready: false, seal: true, research: new Map(), pieces: 2, trades: [], selected: 0, order: null,
   });
   stage(game, "trade", options.now, 55000);
   return game;
@@ -70,7 +81,7 @@ function act(game, id, move, now) {
     if (game.players.every(row => row.ready)) settle(game, now);
     return true;
   }
-  if (move.type === "exchange" && player.pieces > 0 && game.round <= game.limit - 2) {
+  if (move.type === "exchange" && player.pieces > 0 && game.round <= 20) {
     player.pieces -= 1;
     player.balance += 10000;
     return true;
@@ -87,9 +98,10 @@ function act(game, id, move, now) {
     player.order = move.side;
     return true;
   }
-  if (move.type === "research" && player.pieces > 0 && !player.research.has(stock) && game.round <= game.limit - 2) {
+  const disclosed = disclosureLevel(game.round);
+  if (move.type === "research" && player.pieces > 0 && disclosed < 4 && (player.research.get(stock) ?? 0) <= disclosed) {
     player.pieces -= 1;
-    player.research.add(stock);
+    player.research.set(stock, disclosed + 1);
     return true;
   }
   if (move.type === "seal" && player.seal && game.round < game.limit) {
@@ -118,14 +130,14 @@ function act(game, id, move, now) {
 function botTrade(game, player, now) {
   const choices = range(stocks.length).filter(index => visible(game, index));
   if (choices.length) {
-    const stock = game.botDifficulty === "easy" ? game.random.pick(choices) : choices.sort((a, b) =>
+    const stock = botLevel(player, game.botDifficulty) === "easy" ? game.random.pick(choices) : choices.sort((a, b) =>
       (game.quotes[b] - game.prevQuotes[b]) / game.prevQuotes[b] - (game.quotes[a] - game.prevQuotes[a]) / game.prevQuotes[a])[0];
     for (const index of choices) {
       if (index !== stock && player.holdings[index] && game.quotes[index] < game.prevQuotes[index]) {
         act(game, player.id, { type: "sell", stock: index, count: Math.min(100, player.holdings[index]) }, now);
       }
     }
-    const count = Math.min(game.botDifficulty === "hard" ? 5 : 3, Math.floor(player.balance / game.quotes[stock]));
+    const count = Math.min(botLevel(player, game.botDifficulty) === "hard" ? 5 : 3, Math.floor(player.balance / game.quotes[stock]));
     if (count) act(game, player.id, { type: "buy", stock, count }, now);
   }
 }
@@ -164,16 +176,16 @@ function view(game, id) {
     }
   }
   if (actionable && player.seal && game.round < game.limit) controls.push(control("시크릿 걸기", { type: "seal", stock: selected }));
-  if (actionable && player.pieces > 0 && game.round <= game.limit - 2 && !player.research.has(selected)) {
+  const disclosed = disclosureLevel(game.round);
+  if (actionable && player.pieces > 0 && disclosed < 4 && (player.research.get(selected) ?? 0) <= disclosed) {
     controls.push(control("피스로 정보 확인", { type: "research", stock: selected }));
   }
   const groups = actionable && controls.length ? [{ label: stocks[selected].label + " 주문·공시 데스크", controls }] : [];
   if (actionable) {
     const controls = [control("이번 장 거래 마치기", { type: "ready" })];
-    if (player.pieces && game.round <= game.limit - 2) controls.push(control("피스 1개 환전", { type: "exchange" }, "+10,000원"));
+    if (player.pieces && game.round <= 20) controls.push(control("피스 1개 환전", { type: "exchange" }, "+10,000원"));
     groups.push({ label: "거래 데스크", controls });
   }
-  const revealRound = Math.ceil(game.limit * .65);
   const boards = [
     { ...board("시세판 · 종목을 눌러 주문서 열기", 3, stocks.map((stock, index) => cell(stock.label,
       visible(game, index) ?
@@ -182,8 +194,10 @@ function view(game, id) {
       selected === index ? "selected" : visible(game, index) ? "mint" : "dark",
       actionable ? { type: "focus", stock: index } : undefined))), style: "market" },
     board("내 증권 계좌 · 현금 " + cash(player.balance), 4, stocks.map((stock, index) => cell(stock.label, player.holdings[index] + "주", "mint"))),
-    board("공시·딜러룸", 3, stocks.map((stock, index) => cell(stock.label,
-      finished || player.research.has(index) || game.round >= revealRound ? stock.rule : game.round <= 2 ? stock.sector : stock.hint, "paper"))),
+    board("공시·딜러룸", 3, stocks.map((stock, index) => {
+      const level = finished ? 4 : Math.max(disclosed, player.research.get(index) ?? 0);
+      return cell(stock.label, [stock.sector, stock.hint, ...indicators[index], stock.rule][level], "paper");
+    })),
     board("시장 순위", 3, ranking.map((other, index) => cell((index + 1) + "위 " + other.name,
       showValues ? cash(valueOf(game, other)) : "평가액 비공개", "gold"))),
   ];

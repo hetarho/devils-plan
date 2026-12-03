@@ -1,3 +1,4 @@
+import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
 import {
   engineGame, step, botDelay, seatFor, seatName, control, group, board, textEntry, numberEntry, publicScores, finish, finishByPoints,
 } from "./private-common.mjs";
@@ -64,7 +65,7 @@ function bankEndClaim(game, now, disputed) {
   game.passed = null;
   game.color = 1 - game.color;
   game.claim = null;
-  if (game.seats.some(seat => seat.points >= 5) || game.round >= 36) finishByPoints(game);
+  if (game.seats.some(seat => seat.points >= 5)) finishByPoints(game);
   else step(game, "deposit", now, 45000, botDelay(game));
 }
 
@@ -161,6 +162,7 @@ const banks = {
     } else if (game.phase === "claim" && game.messenger === id && move.type === "claim" &&
         Number.isInteger(move.value) && move.value >= 0 && move.value <= 1000) {
       game.claim = move.value;
+      game.checkedBy = new Set();
       game.log.push({ text: `${own.name} · ${coin[game.color]} ${move.value}개 선언` });
       step(game, "challenge", now, 10000, botDelay(game));
       return true;
@@ -174,26 +176,33 @@ const banks = {
     if (game.phase === "finished") return;
     if (game.phase === "deposit") {
       const actor = seatFor(game, game.active);
-      if (now >= game.dueAt || (actor?.bot && now >= game.botAt)) {
+      if (now >= game.dueAt || (actor?.bot && now >= botDueAt(game, actor))) {
         if (!game.deposits.some(Boolean)) game.deposits[game.random.int(0, 1)] = game.random.int(1, 4);
         const peer = game.random.pick(game.seats.filter(seat => !seat.left && seat !== actor));
         bankDeposit(game, actor, peer, now);
       }
     } else if (game.phase === "claim") {
       const actor = seatFor(game, game.messenger);
-      if (now >= game.dueAt || (actor?.bot && now >= game.botAt)) {
+      if (now >= game.dueAt || (actor?.bot && now >= botDueAt(game, actor))) {
         const trueCount = bankFind(game, game.passed).coins[game.color];
-        const miss = game.random.int(1, 5) <= (game.botDifficulty === "hard" ? 1 : 3);
+        const miss = game.random.int(1, 5) <= (botLevel(actor, game.botDifficulty) === "hard" ? 1 : 3);
         banks.act(game, actor.id, { type: "claim", value: trueCount + Number(miss) }, now);
       }
     } else if (game.phase === "challenge") {
-      if (now >= game.dueAt) bankEndClaim(game, now);
-      else if (now >= game.botAt) {
-        const bot = game.seats.find(seat => seat.bot && !seat.left && seat.id !== game.messenger);
-        const wrong = bankFind(game, game.passed).coins[game.color] !== game.claim;
-        if (bot && (wrong ? game.random.int(1, 4) <= 3 : game.random.int(1, 4) === 1)) bankEndClaim(game, now, bot);
-        else game.botAt = game.dueAt + 1;
+      const ready = game.seats.filter(seat => seat.bot && !seat.left && seat.id !== game.messenger &&
+        !game.checkedBy.has(seat.id) && now >= botDueAt(game, seat));
+      ready.sort((a, b) => botDueAt(game, a) - botDueAt(game, b));
+      const wrong = bankFind(game, game.passed).coins[game.color] !== game.claim;
+      for (const bot of ready) {
+        game.checkedBy.add(bot.id);
+        const level = botLevel(bot, game.botDifficulty);
+        const chance = wrong ? { easy: 2, normal: 3, hard: 4 }[level] : Number(level === "easy");
+        if (game.random.int(1, 4) <= chance) {
+          bankEndClaim(game, botDueAt(game, bot), bot);
+          return;
+        }
       }
+      if (now >= game.dueAt) bankEndClaim(game, game.dueAt);
     }
   },
   leave(game, id, now) {
@@ -239,7 +248,7 @@ function nextSpeaker(game, now) {
     nextSpeaker(game, now);
     return;
   }
-  game.round += 1;
+  game.round = next.multiplier;
   game.speaker = next.id;
   game.multiplier = next.multiplier;
   game.offers = game.random.shuffle(dictionary).slice(0, 5);
@@ -348,24 +357,25 @@ const words = {
       nextSpeaker(game, now);
       return;
     }
-    if (game.phase === "envelope" && (now >= game.dueAt || (speaker.bot && now >= game.botAt))) {
+    if (game.phase === "envelope" && (now >= game.dueAt || (speaker.bot && now >= botDueAt(game, speaker)))) {
       words.act(game, speaker.id, { type: "choose", value: game.random.pick(game.offers) }, now);
     } else if (game.phase === "hints") {
       if (now >= game.dueAt) wordGuessing(game, now);
-      else if (speaker.bot && now >= game.botAt) {
+      else if (speaker.bot && now >= botDueAt(game, speaker)) {
         const value = automaticHint(game);
         if (value) words.act(game, speaker.id, { type: "hint", value }, now);
         else wordGuessing(game, now);
-        game.botAt = now + botDelay(game);
+        scheduleBots(game, now, botDelay(game));
       }
     } else if (game.phase === "guesses") {
       if (now >= game.dueAt) wordScore(game, now);
-      else if (now >= game.botAt) {
+      else {
         const hints = game.hints;
         const candidates = dictionary.filter(word => hints.every(hint => distance(hint.word, word) === hint.similarity));
         const feasible = candidates.length ? candidates : dictionary;
         for (const bot of game.seats.filter(seat => seat.bot && !seat.left && seat.id !== game.speaker && !Object.hasOwn(game.guesses, seat.id))) {
-          const choose = game.botDifficulty === "easy" ? dictionary : feasible;
+          if (now < botDueAt(game, bot)) continue;
+          const choose = botLevel(bot, game.botDifficulty) === "easy" ? dictionary : feasible;
           words.act(game, bot.id, { type: "guess", value: game.random.pick(choose) }, now);
         }
       }

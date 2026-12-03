@@ -36,7 +36,7 @@ export function flagMemory(random, difficulty) {
       grids: [grid(columns, options.map(code => flagCell(code, code)))],
       judge(value) {
         const hits = value.filter(code => solution.includes(code)).length;
-        return { points: hits / picks, message: picks + "개 중 " + hits + "개를 맞혔어요." };
+        return { points: hits / picks, hits, message: picks + "개 중 " + hits + "개를 맞혔어요." };
       },
     },
   );

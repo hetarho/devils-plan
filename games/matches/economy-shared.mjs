@@ -1,9 +1,10 @@
+import { botDueAt, scheduleBots } from "../bot-level.mjs";
 import { randomSource } from "../toolkit.mjs";
 
 export function makeGame({ players, seed, difficulty, botDifficulty, now }) {
   return {
     random: randomSource(seed),
-    players: players.map(({ id, name, bot }) => ({ id, name, bot: Boolean(bot) })),
+    players: players.map(({ id, name, bot, botDifficulty }) => ({ id, name, botDifficulty, bot: Boolean(bot) })),
     difficulty, botDifficulty: botDifficulty ?? difficulty, now, round: 1, turn: 1,
   };
 }
@@ -12,7 +13,7 @@ export function stage(game, phase, now, duration = 45000) {
   game.phase = phase;
   game.turn += 1;
   game.dueAt = now + duration;
-  game.botAt = now + ({ easy: 4500, normal: 3000, hard: 1800 }[game.botDifficulty] ?? 3000);
+  scheduleBots(game, now, { easy: 4500, normal: 3000, hard: 1800 }[game.botDifficulty] ?? 3000);
 }
 
 export const control = (label, action, detail, tone) => ({ label, action, detail, tone });
@@ -33,9 +34,10 @@ export function advanceGroup(game, now, isPending, act) {
   const phase = game.phase;
   const round = game.round;
   const turn = game.turn;
-  for (const player of [...game.players].sort((a, b) => Number(b.bot) - Number(a.bot))) {
+  const deadline = player => player.bot ? botDueAt(game, player) : game.dueAt;
+  for (const player of [...game.players].sort((a, b) => deadline(a) - deadline(b))) {
     if (!isPending(player)) continue;
-    const at = player.bot ? game.botAt : game.dueAt;
+    const at = deadline(player);
     if (now >= at) act(game, player, at, player.bot);
     if (game.phase !== phase || game.round !== round || game.turn !== turn) break;
   }

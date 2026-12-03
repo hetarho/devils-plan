@@ -1,3 +1,4 @@
+import { botLevel } from "../bot-level.mjs";
 import { randomSource, range, sum } from "../toolkit.mjs";
 
 const tints = ["amber", "blue", "red", "mint", "purple", "wood", "stone", "ivory"];
@@ -9,8 +10,8 @@ function racePlayers(options, prepare) {
   const { players, seed, difficulty, now, botDifficulty } = options;
   const random = randomSource(seed);
   return {
-    players: players.map(({ id, name, bot }) => ({
-      id, name, bot, ...prepare(), next: now + playerCourses[botDifficulty ?? difficulty],
+    players: players.map(({ id, name, bot, botDifficulty: level }) => ({
+      id, name, bot, botDifficulty: level, ...prepare(), next: now + playerCourses[botLevel({ botDifficulty: level }, botDifficulty ?? difficulty)],
     })),
     phase: "work", order: [], dueAt: now + 15 * 60 * 1000, botDifficulty: botDifficulty ?? difficulty, random,
   };
@@ -297,7 +298,7 @@ function raceAdvance(game, now, botMove) {
       .sort((a, b) => a.next - b.next)[0];
     if (player && player.next <= Math.min(now, game.dueAt)) {
       botMove(game, player);
-      player.next += playerCourses[game.botDifficulty] + game.random.int(0, 5000);
+      player.next += playerCourses[botLevel(player, game.botDifficulty)] + game.random.int(0, 5000);
     } else {
       if (now >= game.dueAt) finishRace(game);
       break;
@@ -515,7 +516,7 @@ function vaultAdvance(game, now) {
       if (safe === null) closeVault(game, false, "통로가 닫혔습니다.");
       else vaultAction(game, player.id, { type: "walk", cell: safe });
     }
-    player.next += playerCourses[game.botDifficulty];
+    player.next += playerCourses[botLevel(player, game.botDifficulty)];
   }
   if (!game.result && now >= game.dueAt) closeVault(game, false, "금고 시간이 끝났습니다.");
 }

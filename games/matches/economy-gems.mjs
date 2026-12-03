@@ -1,3 +1,4 @@
+import { botLevel, botDueAt } from "../bot-level.mjs";
 import { range } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -139,7 +140,7 @@ function exchange(game, player, now) {
   const seat = game.random.pick(game.players.filter(other => other.id !== player.id));
   if (canMarket && (game.players.length === 1 || game.random.int(0, 1))) {
     let position = game.random.int(0, 3);
-    if (player.bot && game.botDifficulty === "hard" && player.tokens) {
+    if (player.bot && botLevel(player, game.botDifficulty) === "hard" && player.tokens) {
       act(game, player.id, { type: "inspect", position }, now);
       if (player.seen.get(position)?.kind === 4 && seat) return act(game, player.id, { type: "trade-seat", target: seat.id }, now);
     }
@@ -156,7 +157,7 @@ function advance(game, now) {
         act(match, player.id, { type: "bid", amount: bot ? match.random.int(0, player.tokens) : 0 }, at));
     } else if (game.phase === "trade") {
       const player = active(game);
-      const at = player.bot ? game.botAt : game.dueAt;
+      const at = player.bot ? botDueAt(game, player) : game.dueAt;
       if (now >= at) exchange(game, player, at);
     } else if (now >= game.dueAt) {
       if (game.round === game.limit) settleMatch(game, game.dueAt);

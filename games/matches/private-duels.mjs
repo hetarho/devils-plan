@@ -1,6 +1,7 @@
+import { botLevel, botDueAt } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import {
-  engineGame, step, botDelay, seatFor, seatName, control, group, board, textEntry, publicScores, finish, finishByPoints,
+  engineGame, step, botDelay, seatFor, seatName, control, group, board, textEntry, publicScores, finish,
   finishOpponent, validIndex,
 } from "./private-common.mjs";
 
@@ -49,12 +50,9 @@ function cupsNext(game, now) {
   const [a, b] = game.duel;
   const comparison = game.entries[a].captures - game.entries[b].captures;
   if (!comparison) {
-    game.ties += 1;
-    if (game.ties < 3) cupsBegin(game, now, [game.leading, game.duel.find(id => id !== game.leading)]);
-    else finishByPoints(game);
+    cupsBegin(game, now, [game.leading, game.duel.find(id => id !== game.leading)]);
     return;
   }
-  game.ties = 0;
   const winner = comparison > 0 ? a : b;
   const loser = comparison > 0 ? b : a;
   seatFor(game, winner).points += 1;
@@ -91,7 +89,6 @@ const gradation = {
   minimumPlayers: 2,
   create(options) {
     const game = engineGame(options, true);
-    game.ties = 0;
     cupsBegin(game, options.now, game.random.shuffle(game.seats).slice(0, 2).map(seat => seat.id));
     return game;
   },
@@ -150,18 +147,18 @@ const gradation = {
       for (const id of game.duel) {
         const slot = game.entries[id];
         const participant = seatFor(game, id);
-        if (!slot.locked && (now >= game.dueAt || (participant?.bot && now >= game.botAt))) {
+        if (!slot.locked && (now >= game.dueAt || (participant?.bot && now >= botDueAt(game, participant)))) {
           if (slot.tray.length < 7) slot.tray = Array.from(game.random.pick(trayOptions));
           gradation.act(game, id, { type: "lock" }, now);
         }
       }
     } else if (game.phase === "play-cup") {
       const participant = seatFor(game, game.actor);
-      if (now >= game.dueAt || (participant?.bot && now >= game.botAt)) {
+      if (now >= game.dueAt || (participant?.bot && now >= botDueAt(game, participant))) {
         const slot = game.entries[game.actor];
         const available = range(7).filter(index => !slot.used.has(index));
         const openShade = game.shown[0] && shades[game.shown[0].index];
-        const preferred = openShade && game.botDifficulty !== "easy" ?
+        const preferred = openShade && botLevel(participant, game.botDifficulty) !== "easy" ?
           available.find(index => slot.tray[index] >= (openShade === "먹빛" ? 8 : openShade === "백색" ? 5 : 6)) : undefined;
         gradation.act(game, game.actor, { type: "cup", index: preferred ?? game.random.pick(available) }, now);
       }
@@ -288,16 +285,7 @@ function eqOutcome(game, now) {
       [finished[0]]: "상대 수식 복원 성공",
     });
   } else if (finished.length === seats.length) {
-    game.restarts += 1;
-    if (game.restarts < 3) {
-      step(game, "rematch", now, 6000);
-    } else finish(game, Object.fromEntries(seats.map(seat => [seat.id, 1])));
-  } else if (game.round >= 16) {
-    for (const seat of seats) {
-      seat.points = Math.max(0, ...game.history.filter(entry => entry.id === seat.id)
-        .map(entry => sum(entry.marks.map(mark => mark === "mint" ? 2 : mark === "amber" ? 1 : 0))));
-    }
-    finishByPoints(game);
+    step(game, "rematch", now, 6000);
   } else {
     game.round += 1;
     eqNext(game, now);
@@ -308,9 +296,8 @@ const equation = {
   minimumPlayers: 2,
   create(options) {
     const game = engineGame(options, true);
-    game.length = game.difficulty === "easy" ? 7 : 9;
+    game.length = 9;
     game.pool = equations(game.length);
-    game.restarts = 0;
     eqStart(game, options.now);
     return game;
   },
@@ -372,19 +359,19 @@ const equation = {
     }
     const sealed = game.phase === "seal";
     if (!sealed && game.phase !== "signals") return;
-    if (now >= game.dueAt && !sealed) {
-      eqOutcome(game, now);
-      return;
-    }
+    const turn = game.turn;
     const target = sealed ? game.hidden : game.pending;
     for (const seat of game.seats) {
-      if (seat.left || Object.hasOwn(target, seat.id) || (!seat.bot && now < game.dueAt) || (seat.bot && now < game.botAt)) continue;
+      const at = seat.bot ? botDueAt(game, seat) : game.dueAt;
+      if (seat.left || Object.hasOwn(target, seat.id) || (!seat.bot && !sealed) || now < at) continue;
       const previous = game.history.filter(line => line.id === seat.id);
-      const options = sealed || game.botDifficulty === "easy" ? game.pool :
-        game.pool.filter(candidate => previous.every(line => codeFeedback(candidate, line.guess).join() === line.marks.join()));
+      const clues = botLevel(seat, game.botDifficulty) === "easy" ? previous.slice(0, -1) : previous;
+      const options = sealed ? game.pool :
+        game.pool.filter(candidate => clues.every(line => codeFeedback(candidate, line.guess).join() === line.marks.join()));
       const fresh = (options.length ? options : game.pool).filter(value => !previous.some(line => line.guess === value));
-      equation.act(game, seat.id, { type: "lock", value: game.random.pick(fresh.length ? fresh : game.pool) }, now);
+      equation.act(game, seat.id, { type: "lock", value: game.random.pick(fresh.length ? fresh : game.pool) }, at);
     }
+    if (!sealed && game.turn === turn && now >= game.dueAt) eqOutcome(game, game.dueAt);
   },
   leave: finishOpponent,
 };

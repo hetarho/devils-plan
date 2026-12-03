@@ -1,3 +1,4 @@
+import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { engineGame, step, botDelay, seatFor, seatName, control, group, board, finish, validIndex } from "./private-common.mjs";
 
@@ -25,7 +26,7 @@ function pokerDeal(game, now) {
   if (!game.challenger) {
     game.challenger = game.ladder.slice(-2).find(id => !game.challenged.has(id) && game.ladder.indexOf(id) > 0);
   }
-  if (!game.challenger || game.round >= game.ladder.length ** 2 + 4) {
+  if (!game.challenger) {
     finish(game, Object.fromEntries(game.ladder.map((id, index) => [id, 1 - index / Math.max(1, game.ladder.length - 1)])),
       Object.fromEntries(game.ladder.map((id, index) => [id, `사다리 ${index + 1}위`])));
     return;
@@ -50,21 +51,20 @@ function pokerReveal(game, now) {
   });
   const [challenger, defender] = finalHands;
   const diff = challenger.rank.value - defender.rank.value;
-  let winner = diff > 0 ? challenger.id : diff < 0 ? defender.id : null;
-  if (!winner && game.ties >= 2) winner = defender.id;
+  const winner = diff > 0 ? challenger.id : diff < 0 ? defender.id : null;
   if (winner === challenger.id) {
     const index = game.ladder.indexOf(challenger.id);
     game.ladder.splice(index - 1, 2, challenger.id, defender.id);
     if (index === 1) game.challenger = null;
-  } else if (winner === defender.id) game.challenger = null;
-  game.ties = winner ? 0 : game.ties + 1;
+  } else if (winner === defender.id || challenger.rank.value < 0) game.challenger = null;
   game.last = { finalHands, winner };
   step(game, "reveal", now, 6500);
 }
 
 function botPoker(game, id) {
   const candidate = game.random.shuffle(range(game.open.length));
-  const likely = candidate.slice(0, game.botDifficulty === "easy" ? 4 : game.botDifficulty === "hard" ? 14 : 8);
+  const difficulty = botLevel(seatFor(game, id), game.botDifficulty);
+  const likely = candidate.slice(0, difficulty === "easy" ? 4 : difficulty === "hard" ? 14 : 8);
   const pairs = likely.flatMap((a, i) => likely.slice(i + 1).map(b => [a, b]));
   pairs.sort((a, b) => handRank(game.shared.concat(b.map(i => game.open[i]))).value -
     handRank(game.shared.concat(a.map(i => game.open[i]))).value);
@@ -81,7 +81,6 @@ const poker = {
     game.ladder = initial.length && initial.every(id => ids.includes(id)) && new Set(initial).size === initial.length ?
       [...initial, ...ids.filter(id => !initial.includes(id))] : game.random.shuffle(ids);
     game.challenged = new Set();
-    game.ties = 0;
     pokerDeal(game, options.now);
     return game;
   },
@@ -127,8 +126,8 @@ const poker = {
   },
   advance(game, now) {
     if (game.phase === "observe" && now >= game.dueAt) step(game, "mark", now, 60000, botDelay(game));
-    if (game.phase === "mark" && now >= game.botAt) {
-      for (const id of game.duel) if (seatFor(game, id)?.bot && !game.locked.has(id)) botPoker(game, id);
+    if (game.phase === "mark") {
+      for (const id of game.duel) if (seatFor(game, id)?.bot && now >= botDueAt(game, seatFor(game, id)) && !game.locked.has(id)) botPoker(game, id);
     }
     if (game.phase === "mark" && (now >= game.dueAt || game.locked.size === 2)) pokerReveal(game, now);
     if (game.phase === "reveal" && now >= game.dueAt) pokerDeal(game, now);
@@ -220,7 +219,7 @@ function checkCode(game, id, now) {
     if (remaining) {
       game.phase = "deduce";
       game.turn += 1;
-      game.botAt = now + 4000;
+      scheduleBots(game, now, 4000);
       game.dueAt = Math.max(now + 15000, game.roundDue);
     } else step(game, "pause", now, 4200);
   }
@@ -229,6 +228,7 @@ function checkCode(game, id, now) {
 const code = {
   create(options) {
     const game = engineGame(options);
+    game.limit = 3;
     game.qualified = [];
     codeRound(game, options.now);
     return game;
@@ -296,11 +296,12 @@ const code = {
       game.marks[game.buzz].fill(null);
       checkCode(game, game.buzz, now);
     }
-    if (game.phase === "deduce" && now >= game.botAt && now < game.dueAt) {
-      const bot = game.seats.find(seat => seat.bot && !seat.solved && !seat.left && !game.waiting.has(seat.id));
+    if (game.phase === "deduce" && now < game.dueAt) {
+      const bot = game.seats.find(seat => seat.bot && !seat.solved && !seat.left && !game.waiting.has(seat.id) && now >= botDueAt(game, seat));
       if (bot) {
         code.act(game, bot.id, { type: "buzz" }, now);
-        const best = game.botDifficulty === "hard" || game.random.int(1, 4) <= (game.botDifficulty === "easy" ? 1 : 3);
+        const difficulty = botLevel(bot, game.botDifficulty);
+        const best = difficulty === "hard" || game.random.int(1, 4) <= (difficulty === "easy" ? 1 : 3);
         game.marks[bot.id] = best ? [...game.layout.solution] : game.random.shuffle(game.layout.deck).slice(0, 4).map(card => card.id).sort();
         checkCode(game, bot.id, now);
       }

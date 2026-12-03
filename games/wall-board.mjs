@@ -1,3 +1,4 @@
+import { botLevel } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
 const size = 7;
@@ -15,24 +16,27 @@ const edge = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
 
 export function createWallBoard(players, seed, difficulty, now) {
   const random = randomSource(seed);
-  const seats = random.shuffle(players).map(({ id, name, bot }, color) => ({ id, name, color, bot: Boolean(bot), breaker: true, left: false }));
+  const seats = random.shuffle(players).map(({ id, name, bot, botDifficulty }, color) => ({ id, name, color, botDifficulty, bot: Boolean(bot), breaker: true, left: false }));
   const game = {
     random, seats, difficulty, walls: new Set(), pieces: [],
-    phase: "setup", index: 0, turn: 1, turns: 0, passes: 0, moved: null, result: null,
+    phase: "setup", index: 0, turn: 1, turns: 0, passes: 0, moved: null, result: null, round: 1,
+    setup: [...seats, ...seats.slice().reverse()],
   };
   schedule(game, now);
   return game;
 }
 
 function actor(game) {
-  const { index, phase, seats } = game;
-  if (phase === "setup" && index >= seats.length) return seats[2 * seats.length - 1 - index];
-  return seats[index];
+  return game.phase === "setup" ? game.setup[game.index] : game.seats[game.index];
 }
+
+const playing = (game, seat) => !seat.left && seat.id !== game.survivor;
+const setupKind = game => game.round === 2 || game.index < game.seats.length ? "square" : "circle";
+const orderByArea = (a, b) => b.points - a.points || b.biggest - a.biggest;
 
 function schedule(game, now) {
   const current = actor(game);
-  game.dueAt = game.phase === "finished" ? null : now + (current.left ? 0 : current.bot ? botTimes[game.difficulty] : 90000);
+  game.dueAt = game.phase === "finished" ? null : now + (current.left ? 0 : current.bot ? botTimes[botLevel(current, game.difficulty)] : 90000);
 }
 
 function choices(game, seat) {
@@ -67,7 +71,7 @@ function borders(game, cell) {
 }
 
 function territory(game) {
-  const entries = game.seats.filter(seat => !seat.left).map(({ id }) => ({ id, points: 0, biggest: 0 }));
+  const entries = game.seats.filter(seat => playing(game, seat)).map(({ id }) => ({ id, points: 0, biggest: 0 }));
   const visited = new Set();
   let contested = false;
   for (let first = 0; first < total; first += 1) {
@@ -94,28 +98,51 @@ function territory(game) {
 }
 
 function finish(game, map, forfeits = false) {
-  const sorted = [...map.entries].sort((a, b) => b.points - a.points || b.biggest - a.biggest);
+  const sorted = [...map.entries].sort(orderByArea);
   const first = sorted[0];
+  const survivors = game.firstResult && game.seats.some(seat => seat.id === game.survivor && !seat.left) ? [game.firstResult] : [];
   game.result = {
-    scores: map.entries,
-    winners: sorted.filter(seat => forfeits || (seat.points === first.points && seat.biggest === first.biggest)).map(seat => seat.id),
+    scores: [...survivors, ...map.entries],
+    winners: survivors.map(seat => seat.id).concat(sorted.filter(seat => forfeits || orderByArea(first, seat) === 0).map(seat => seat.id)),
   };
   game.phase = "finished";
   game.turn += 1;
   game.dueAt = null;
 }
 
+function startRematch(game, ranked, now) {
+  const [first, ...challengers] = ranked;
+  const [a, b] = challengers.map(result => game.seats.find(seat => seat.id === result.id));
+  game.round = 2;
+  game.survivor = first.id;
+  game.firstResult = first;
+  game.setup = [a, b, b, a];
+  game.walls.clear();
+  game.pieces = [a, b].flatMap((seat, index) => [index ? 12 : 8, index ? 40 : 36].map(cell =>
+    ({ id: seat.id, color: seat.color, kind: "circle", cell })));
+  for (const seat of game.seats) seat.breaker = false;
+  game.turns = 0;
+  game.passes = 0;
+  game.index = 0;
+  game.moved = null;
+  game.phase = "setup";
+  game.turn += 1;
+  schedule(game, now);
+}
+
 function endTurn(game, now, passed = false) {
   game.turns += 1;
   game.passes = passed ? game.passes + 1 : 0;
-  const remaining = game.seats.filter(seat => !seat.left).length;
+  const remaining = game.seats.filter(seat => playing(game, seat)).length;
   const map = territory(game);
   if ((!map.contested && remaining > 1) || game.passes >= remaining || (game.seats.length === 1 && game.turns >= 8)) {
-    finish(game, map);
+    const ranked = [...map.entries].sort(orderByArea);
+    if (game.round === 1 && ranked.length === 3) startRematch(game, ranked, now);
+    else finish(game, map);
     return;
   }
   do game.index = (game.index + 1) % game.seats.length;
-  while (game.seats[game.index].left);
+  while (!playing(game, game.seats[game.index]));
   game.phase = "move";
   game.moved = null;
   game.turn += 1;
@@ -129,7 +156,7 @@ export function playWallBoard(game, id, move, now) {
   if (game.phase === "setup" && move.action === "setup") {
     if (!Number.isInteger(move.cell) || move.cell < 0 || move.cell >= total ||
       game.pieces.some(piece => piece.cell === move.cell)) return false;
-    game.pieces.push({ id, color: seat.color, kind: game.index < game.seats.length ? "square" : "circle", cell: move.cell });
+    game.pieces.push({ id, color: seat.color, kind: setupKind(game), cell: move.cell });
     advanceSetup(game, now);
     return true;
   }
@@ -167,9 +194,9 @@ export function playWallBoard(game, id, move, now) {
 
 function advanceSetup(game, now) {
   game.index += 1;
-  if (game.index === game.seats.length * 2) {
+  if (game.index === game.setup.length) {
     game.phase = "move";
-    game.index = game.seats.findIndex(seat => !seat.left);
+    game.index = game.seats.indexOf(game.setup.find(seat => playing(game, seat)));
   }
   game.turn += 1;
   schedule(game, now);
@@ -183,21 +210,21 @@ function automated(game, seat) {
   }
   if (game.phase === "wall") {
     const options = borders(game, game.moved);
-    const wall = game.difficulty === "easy" ? random.pick(options) :
+    const wall = botLevel(seat, game.difficulty) === "easy" ? random.pick(options) :
       options.find(option => game.pieces.some(piece => piece.cell === option.to && piece.id !== seat.id)) ?? random.pick(options);
     return { action: "wall", edge: wall.edge };
   }
   const moves = choices(game, seat);
   if (!moves.length) return { action: "pass" };
   const withoutBreak = moves.filter(move => !move.break);
-  const choice = game.difficulty === "hard" && withoutBreak.length ? random.pick(withoutBreak) : random.pick(moves);
+  const choice = botLevel(seat, game.difficulty) === "hard" && withoutBreak.length ? random.pick(withoutBreak) : random.pick(moves);
   return { action: "move", ...choice };
 }
 
 export function advanceWallBoard(game, now) {
   while (game.dueAt !== null && now >= game.dueAt) {
     const seat = actor(game);
-    if (seat.left) advanceSetup(game, game.dueAt);
+    if (!playing(game, seat)) advanceSetup(game, game.dueAt);
     else playWallBoard(game, seat.id, automated(game, seat), game.dueAt);
   }
 }
@@ -207,7 +234,7 @@ export function leaveWallBoard(game, id, now) {
   seat.left = true;
   game.pieces = game.pieces.filter(piece => piece.id !== id);
   const map = territory(game);
-  if (map.entries.length === 1) finish(game, map, true);
+  if (map.entries.length <= 1) finish(game, map, true);
   else if (actor(game) === seat) {
     if (game.phase === "setup") advanceSetup(game, now);
     else endTurn(game, now, true);
@@ -218,10 +245,10 @@ export function wallBoardView(game, selfId) {
   const seat = actor(game);
   const mine = seat.id === selfId && game.phase !== "finished";
   return {
-    size, turn: game.turn, phase: game.phase, round: game.turns + 1,
+    size, turn: game.turn, phase: game.phase, round: game.round, survivor: game.survivor,
     activeId: game.phase === "finished" ? null : seat.id,
     seats: game.seats, pieces: game.pieces, walls: [...game.walls], dueAt: game.dueAt,
-    setupKind: game.phase === "setup" ? game.index < game.seats.length ? "square" : "circle" : null,
+    setupKind: game.phase === "setup" ? setupKind(game) : null,
     moves: mine && game.phase === "move" ? choices(game, seat) : [],
     borders: mine && game.phase === "wall" ? borders(game, game.moved) : [],
     moved: game.moved, result: game.result,

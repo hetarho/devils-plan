@@ -1,3 +1,4 @@
+import { botLevel, botDueAt } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -8,7 +9,6 @@ const sign = value => value === -1 ? "−1" : String(value);
 function create(options) {
   const game = makeGame(options);
   game.seats = game.random.shuffle(game.players);
-  game.limit = { easy: 6, normal: 10, hard: 18 }[game.difficulty] ?? 10;
   game.last = [];
   game.log = [];
   for (const player of game.players) Object.assign(player, { balance: 30, eliminated: 0 });
@@ -154,14 +154,14 @@ function act(game, id, move, now) {
 function chooseAction(game, player, bot) {
   const near = currentTotal(player);
   if (game.phase === "reveal-card") {
-    const index = game.botDifficulty === "hard" ? player.hand.indexOf(Math.min(...player.hand)) : game.random.int(0, 2);
+    const index = botLevel(player, game.botDifficulty) === "hard" ? player.hand.indexOf(Math.min(...player.hand)) : game.random.int(0, 2);
     return { type: "reveal", index };
   }
   if (game.phase === "draw") return { type: bot && near <= game.bound - 3 && game.deck.length ? "hit" : "stay" };
   if (!bot || game.order.length === 1) return { type: "call" };
   if (game.phase === "bid-after" && near > game.bound && game.wager > 1 && game.random.int(0, 1)) return { type: "fold" };
   const gap = game.bound - near;
-  if (game.wager < game.cap && gap >= 0 && gap <= (game.botDifficulty === "hard" ? 2 : 1) && game.random.int(0, 1)) {
+  if (game.wager < game.cap && gap >= 0 && gap <= (botLevel(player, game.botDifficulty) === "hard" ? 2 : 1) && game.random.int(0, 1)) {
     return { type: "raise", amount: Math.min(game.cap, game.wager + 2) };
   }
   return { type: "call" };
@@ -174,8 +174,8 @@ function advance(game, now) {
       advanceGroup(game, now, row => !row.folded && row.up === null, (match, player, at, bot) =>
         act(match, player.id, chooseAction(match, player, bot), at));
     } else if (game.phase === "settle" && now >= game.dueAt) {
-      if (game.round >= game.limit || (game.players.length > 1 && game.players.filter(row => row.balance).length <= 1)) {
-        const ranked = game.players.map(row => ({ id: row.id, value: row.balance || row.eliminated / (game.limit + 1), balance: row.balance,
+      if (game.players.filter(row => row.balance).length <= 1) {
+        const ranked = game.players.map(row => ({ id: row.id, value: row.balance || row.eliminated / (game.round + 1), balance: row.balance,
           eliminated: row.eliminated })).sort((a, b) => b.value - a.value);
         finish(game, ranked, row => row.balance + "칩" + (row.eliminated ? " · " + row.eliminated + "번째 패에서 탈락" : ""), game.dueAt);
       } else {
@@ -184,7 +184,7 @@ function advance(game, now) {
       }
     } else if (game.phase !== "settle") {
       const player = game.players.find(row => row.id === game.active);
-      const at = player.bot ? game.botAt : game.dueAt;
+      const at = player.bot ? botDueAt(game, player) : game.dueAt;
       if (now >= at) act(game, player.id, chooseAction(game, player, player.bot), at);
     }
     if (game.turn === turn) break;
