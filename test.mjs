@@ -3,6 +3,7 @@ import { once } from "node:events";
 import test from "node:test";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 import { GAMES } from "./public/catalog.js";
+import { PIECE_BONUS } from "./public/pieces.js";
 import { createGameServer } from "./server.mjs";
 import { createQuiz, DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
 
@@ -56,7 +57,7 @@ test("room discovery, solo capacity, shared numeric answers, and host progressio
   await request("", { ...settings, difficulty: "toString", name: "방장" }, null, 400);
   const owner = await request("", { ...settings, name: "방장" }, null, 201);
   const path = "/" + owner.state.code;
-  assert.deepEqual(owner.state.settings, { ...settings, games: [GAME_ID] });
+  assert.deepEqual(owner.state.settings, { ...settings, games: [GAME_ID], startingPieces: 0 });
   assert.deepEqual(await request(""), [{ code: owner.state.code, title: settings.title, stage: "lobby", players: 1, capacity: 2 }]);
   await request(path + "/start", {}, owner.token, 409);
   const guest = await request(path + "/join", { name: "친구" }, null, 201);
@@ -91,7 +92,7 @@ test("room discovery, solo capacity, shared numeric answers, and host progressio
   assert.equal(hostView.stage, "finished");
   const again = await request(path + "/rematch", {}, owner.token);
   assert.equal(again.stage, "lobby");
-  assert.deepEqual(again.settings, { ...settings, games: [GAME_ID] });
+  assert.deepEqual(again.settings, { ...settings, games: [GAME_ID], startingPieces: 0 });
   assert.ok(again.players.every(player => player.score === 0 && !player.submitted));
 
   const solo = await request("", { ...settings, title: "혼자 연습", capacity: 1, name: "연습" }, null, 201);
@@ -222,4 +223,120 @@ test("random difficulty is shared for each game and cleared for a rematch", asyn
   const restarted = await request(path + "/start", {}, host);
   assert.ok(Object.hasOwn(DIFFICULTIES, restarted.gameDifficulty));
   assert.equal(restarted.puzzle.board.length, DIFFICULTIES[restarted.gameDifficulty].size);
+});
+
+function cubeCount(puzzle) {
+  return puzzle.board.flat().reduce((total, stack) => total + stack, 0);
+}
+
+function rectangleCount(puzzle) {
+  const { columns, cells } = puzzle.grids[0];
+  const sumGoal = Number(puzzle.prompt.match(/\d+/)[0]);
+  let count = 0;
+  for (let top = 0; top < columns; top += 1) {
+    for (let left = 0; left < columns; left += 1) {
+      for (let bottom = top; bottom < columns; bottom += 1) {
+        for (let right = left; right < columns; right += 1) {
+          let total = 0;
+          for (let row = top; row <= bottom; row += 1) {
+            for (let col = left; col <= right; col += 1) total += Number(cells[row * columns + col].text);
+          }
+          count += Number(total === sumGoal);
+        }
+      }
+    }
+  }
+  return count;
+}
+
+test("earned pieces carry to the next game and optional spending affects rankings once", async t => {
+  const request = await roomClient(t);
+  const settings = {
+    games: [GAME_ID, "rect-sum"], title: "피스 검증", difficulty: "easy",
+    rounds: 3, capacity: 3, startingPieces: 1, name: "방장",
+  };
+  for (const invalid of [-1, 11, 1.5, null, "1"]) {
+    await request("", { ...settings, startingPieces: invalid }, undefined, 400);
+  }
+  const { state, token: host } = await request("", settings, undefined, 201);
+  const path = "/" + state.code;
+  const { token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  const { token: other } = await request(path + "/join", { name: "가족" }, undefined, 201);
+  const book = (token, gameIndex, use, expected) => request(path + "/pieces", { gameIndex, use }, token, expected);
+  const step = (action, token, position, value, expected) => request(path + "/" + action, { ...position, value }, token, expected);
+  const balances = view => view.players.map(player => player.pieces);
+  const rewards = view => view.players.map(player => player.piecesEarned);
+
+  await book(guest, 0, true);
+  const booked = await book(guest, 0, true);
+  assert.deepEqual(balances(booked), [1, 1, 1]);
+  assert.equal(booked.players[1].pieceReserved, true);
+  assert.equal((await book(guest, 0, false)).players[1].pieceReserved, false);
+
+  let room = await request(path + "/start", {}, host);
+  assert.deepEqual(balances(room), [1, 1, 1]);
+  await book(guest, 0, true, 409);
+  for (let round = 0; round < 3; round += 1) {
+    const position = { gameIndex: 0, round };
+    const correct = cubeCount(room.puzzle);
+    await step("answer", host, position, correct);
+    await step("answer", guest, position, round < 2 ? correct : 1);
+    room = await step("answer", other, position, 1);
+    if (round < 2) {
+      assert.deepEqual(rewards(room), [0, 0, 0]);
+      await book(host, 1, true, 409);
+      room = await step("next", host, position);
+    }
+  }
+
+  assert.equal(room.pieceTarget, 1);
+  assert.deepEqual(rewards(room), [2, 1, 0]);
+  assert.deepEqual(balances(room), [3, 2, 1]);
+  await step("answer", host, { gameIndex: 0, round: 2 }, 1, 409);
+  await book(host, 0, true, 409);
+  assert.deepEqual(balances(await book(host, 1, true)), [3, 2, 1]);
+  room = await step("next", host, { gameIndex: 0, round: 2 });
+  assert.deepEqual(balances(room), [2, 2, 1]);
+  assert.deepEqual(rewards(room), [0, 0, 0]);
+  assert.deepEqual(room.players.map(player => player.pieceBonus), [PIECE_BONUS, 0, 0]);
+  assert.ok(room.players.every(player => !player.pieceReserved));
+
+  for (let round = 0; round < 3; round += 1) {
+    const position = { gameIndex: 1, round };
+    const correct = rectangleCount(room.puzzle);
+    const wrong = (correct + 1) % 1000;
+    await step("answer", host, position, round === 0 ? correct : wrong);
+    await step("answer", guest, position, round === 0 ? correct : wrong);
+    room = await step("answer", other, position, wrong);
+    room = await step("next", host, position);
+  }
+  assert.equal(room.stage, "finished");
+  assert.deepEqual(room.players.map(player => player.gameScores), [[100, 33 + PIECE_BONUS], [67, 33], [0, 0]]);
+  assert.deepEqual(room.players.map(player => player.totalScore), [133 + PIECE_BONUS, 100, 0]);
+  assert.deepEqual(balances(room), [4, 3, 1]);
+  assert.equal(room.pieceTarget, null);
+  const rematch = await request(path + "/rematch", {}, host);
+  assert.deepEqual(balances(rematch), [1, 1, 1]);
+  assert.ok(rematch.players.every(player => !player.pieceBonus && !player.piecesEarned && !player.pieceReserved));
+});
+
+test("a score bonus is capped at 100 and joint winners receive the same pieces", async t => {
+  const request = await roomClient(t);
+  const { state, token: host } = await request("", {
+    game: GAME_ID, title: "공동 순위 검증", difficulty: "easy", rounds: 3, capacity: 2, startingPieces: 1, name: "방장",
+  }, undefined, 201);
+  const path = "/" + state.code;
+  const { token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  await request(path + "/pieces", { gameIndex: 0, use: true }, host);
+  let room = await request(path + "/start", {}, host);
+  for (let round = 0; round < 3; round += 1) {
+    const value = cubeCount(room.puzzle);
+    await request(path + "/answer", { round, value }, host);
+    await request(path + "/answer", { round, value }, guest);
+    room = await request(path + "/next", { round }, host);
+  }
+  assert.equal(room.stage, "finished");
+  assert.deepEqual(room.players.map(player => player.totalScore), [100, 100]);
+  assert.deepEqual(room.players.map(player => player.piecesEarned), [2, 2]);
+  assert.deepEqual(room.players.map(player => player.pieces), [2, 3]);
 });

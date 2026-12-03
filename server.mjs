@@ -5,6 +5,7 @@ import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
 import { GAME_BY_ID } from "./public/catalog.js";
+import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
@@ -43,20 +44,26 @@ function newPlayer(room, value) {
   const name = typeof value === "string" ? value.trim() : "";
   need(name.length > 0 && name.length <= 16 && !/[\p{C}]/u.test(name), 400, "아이디를 1~16자로 입력해 주세요.");
   need(!room.players.some(player => player.name.toLowerCase() === name.toLowerCase()), 409, "이 방에서 이미 사용 중인 아이디입니다.");
-  return { id: randomBytes(9).toString("hex"), token: randomBytes(24).toString("hex"), name, score: 0, gameScores: [], answer: null, feedback: null };
+  return {
+    id: randomBytes(9).toString("hex"), token: randomBytes(24).toString("hex"), name,
+    pieces: room.settings.startingPieces, pieceReserved: false, pieceBonus: 0, piecesEarned: 0,
+    score: 0, gameScores: [], answer: null, feedback: null,
+  };
 }
 
 function roomSettings(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   need(title.length > 0 && title.length <= 32 && !/[\p{C}]/u.test(title), 400, "방 이름을 1~32자로 입력해 주세요.");
-  const { difficulty, rounds, capacity } = body;
+  const { difficulty, rounds, capacity, startingPieces = 0 } = body;
   const games = body.games ?? [body.game];
   need(Array.isArray(games) && games.length > 0 && games.length <= GAME_BY_ID.size &&
     new Set(games).size === games.length && games.every(id => GAME_BY_ID.has(id)), 400, "게임을 하나 이상 선택해 주세요.");
   need(difficulty === "random" || difficultyLevels.includes(difficulty), 400, "난이도를 선택해 주세요.");
   need(ROUND_OPTIONS.includes(rounds), 400, "라운드 수를 확인해 주세요.");
   need(Number.isInteger(capacity) && capacity >= 1 && capacity <= 6, 400, "정원은 1~6명으로 설정해 주세요.");
-  return { title, game: games[0], games, difficulty, rounds, capacity };
+  need(Number.isInteger(startingPieces) && startingPieces >= 0 && startingPieces <= MAX_STARTING_PIECES,
+    400, `시작 피스는 0~${MAX_STARTING_PIECES}개로 설정해 주세요.`);
+  return { title, game: games[0], games, difficulty, rounds, capacity, startingPieces };
 }
 
 function currentGame(room) {
@@ -64,7 +71,14 @@ function currentGame(room) {
 }
 
 function gradeValue(player, room) {
-  return Math.round(player.score * 100 / room.settings.rounds);
+  return Math.min(100, Math.round(player.score * 100 / room.settings.rounds) + player.pieceBonus);
+}
+
+function pieceTarget(room) {
+  if (room.stage === "lobby") return 0;
+  if (room.stage === "reveal" && room.round + 1 === room.settings.rounds &&
+      room.gameIndex + 1 < room.settings.games.length) return room.gameIndex + 1;
+  return null;
 }
 
 function matchesRound(room, body) {
@@ -83,6 +97,7 @@ function roomState(room, self) {
     gameIndex: room.gameIndex,
     gameId: currentGame(room),
     gameDifficulty: room.gameDifficulty,
+    pieceTarget: pieceTarget(room),
     startedAt: room.startedAt,
     serverTime: Date.now(),
     hostId: room.hostId,
@@ -94,6 +109,7 @@ function roomState(room, self) {
       const gameScores = room.quiz ? [...player.gameScores, activeScore] : player.gameScores;
       return {
         id: player.id, name: player.name, score: player.score, gameScores,
+        pieces: player.pieces, pieceReserved: player.pieceReserved, pieceBonus: player.pieceBonus, piecesEarned: player.piecesEarned,
         totalScore: gameScores.reduce((sum, score) => sum + score, 0),
         submitted: player.answer !== null,
       };
@@ -109,10 +125,19 @@ function roomState(room, self) {
 function grade(room) {
   const puzzle = room.quiz[room.round];
   const submitted = room.players.filter(player => player.answer !== null);
+  const entries = submitted.map(player => player.answer);
   for (const player of room.players) {
     player.feedback = player.answer === null ? { points: 0, message: "제출한 답이 없어요." } :
-      puzzle.judge(player.answer, submitted.map(other => other.answer), submitted.indexOf(player));
+      puzzle.judge(player.answer, entries, submitted.indexOf(player));
     player.score += player.feedback.points;
+  }
+  if (room.round + 1 === room.settings.rounds) {
+    const scores = room.players.map(player => gradeValue(player, room));
+    room.players.forEach((player, index) => {
+      const rank = scores.filter(score => score > scores[index]).length;
+      player.piecesEarned = player.score > 0 ? (PIECE_REWARDS[rank] ?? 0) : 0;
+      player.pieces += player.piecesEarned;
+    });
   }
   room.stage = "reveal";
 }
@@ -131,6 +156,12 @@ function startGame(room) {
   const level = difficulty === "random" ? difficultyLevels[randomInt(difficultyLevels.length)] : difficulty;
   room.quiz = createGameQuiz(currentGame(room), randomInt(2 ** 32), { difficulty: level, rounds });
   room.gameDifficulty = level;
+  for (const player of room.players) {
+    player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
+    if (player.pieceReserved) player.pieces -= 1;
+    player.pieceReserved = false;
+    player.piecesEarned = 0;
+  }
   room.round = 0;
   startRound(room);
 }
@@ -160,6 +191,7 @@ export function createGameServer() {
   async function roomRequest(request, response, { pathname }) {
     for (const [code, room] of rooms) if (Date.now() - room.updated > roomLifetime) rooms.delete(code);
     if (request.method === "GET" && pathname === "/api/rooms") {
+      response.setHeader("X-Room-Series", "1");
       const summaries = [...rooms.values()].reverse().map(room => ({
         code: room.code,
         title: room.settings.title,
@@ -182,7 +214,7 @@ export function createGameServer() {
       return sendJson(response, 201, { token: host.token, state: roomState(room, host) });
     }
 
-    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|reveal|next|leave|rematch))?$/);
+    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|reveal|next|leave|rematch|pieces))?$/);
     need(route, 404, "요청한 메뉴가 없습니다.");
     const [, code, action] = route;
     const room = rooms.get(code);
@@ -216,6 +248,15 @@ export function createGameServer() {
         if (room.stage === "question" && room.players.every(player => player.answer !== null)) grade(room);
       }
       return sendJson(response, 200, {});
+    }
+
+    if (action === "pieces") {
+      const target = pieceTarget(room);
+      need(target !== null && body.gameIndex === target, 409, "지금은 피스 사용을 예약할 수 없어요.");
+      need(typeof body.use === "boolean", 400, "피스 사용 여부를 확인해 주세요.");
+      need(!body.use || self.pieces > 0, 409, "쓸 수 있는 피스가 없어요.");
+      self.pieceReserved = body.use;
+      return sendJson(response, 200, roomState(room, self));
     }
 
     if (action === "answer") {
@@ -252,6 +293,10 @@ export function createGameServer() {
         for (const player of room.players) {
           player.score = 0;
           player.gameScores = [];
+          player.pieces = room.settings.startingPieces;
+          player.pieceReserved = false;
+          player.pieceBonus = 0;
+          player.piecesEarned = 0;
           player.feedback = null;
           player.answer = null;
         }

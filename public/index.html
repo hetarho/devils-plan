@@ -64,7 +64,7 @@
         <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
         <fieldset>
           <legend>게임 선택</legend>
-          <p class="subtle">여러 게임을 골라 순서대로 플레이하세요. 게임당 100점 만점이며, 합계가 가장 높은 사람이 우승해요.</p>
+          <p class="subtle">사이트 버전 28종 중에서 플레이할 게임을 고르세요. 게임당 100점 만점이며 합계가 가장 높은 사람이 우승해요.</p>
           <div class="game-order frame">
             <p class="order-title" id="selection-count" aria-live="polite"></p>
             <ol id="game-order"></ol>
@@ -78,7 +78,7 @@
               <option value="easy">쉬움</option>
               <option value="normal" selected>보통</option>
               <option value="hard">어려움</option>
-              <option value="random">랜덤 (게임마다 추첨)</option>
+              <option value="random" disabled hidden>랜덤 (게임마다 추첨)</option>
             </select>
           </label>
           <label>게임당 라운드
@@ -98,7 +98,11 @@
               <option value="6" selected>6명</option>
             </select>
           </label>
+          <label id="starting-pieces-field" hidden>시작 피스
+            <input id="starting-pieces" name="startingPieces" type="number" inputmode="numeric" disabled required>
+          </label>
         </div>
+        <p class="subtle" id="piece-rules" hidden></p>
         <button class="frame primary" type="submit">방 만들기</button>
       </form>
     </section>
@@ -116,6 +120,10 @@
         <ol id="lobby-games" class="lobby-games"></ol>
         <h2 id="players-heading">참가자</h2>
         <ul id="lobby-players" class="players"></ul>
+        <div id="lobby-pieces" class="frame piece-panel" hidden>
+          <p data-piece-summary role="status"></p>
+          <button type="button" class="frame secondary" data-reserve-piece>피스 1개 쓰기</button>
+        </div>
         <button type="button" class="frame primary full" id="start-game" hidden>게임 시작</button>
         <p id="lobby-status" class="subtle intro" aria-live="polite"></p>
       </div>
@@ -153,6 +161,10 @@
           <div id="result" class="frame reveal-box" role="status" hidden></div>
           <p id="winner" class="winner display-text" hidden></p>
           <ul id="standings" class="players" hidden></ul>
+          <div id="game-pieces" class="frame piece-panel" hidden>
+            <p data-piece-summary role="status"></p>
+            <button type="button" class="frame secondary" data-reserve-piece>피스 1개 쓰기</button>
+          </div>
           <div id="round-actions">
             <button type="button" class="frame secondary full" id="reveal-now" hidden>지금 채점하기</button>
             <button type="button" class="frame primary full" id="next-round" hidden>다음 문제</button>

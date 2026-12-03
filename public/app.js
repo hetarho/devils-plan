@@ -3,6 +3,7 @@ import { DIFFICULTIES } from "./puzzles.js";
 import { GAME_BY_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
+import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./pieces.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "game"];
@@ -81,6 +82,14 @@ async function request(path, payload, token) {
     error.status = response.status;
     throw error;
   }
+  if (path === "/api/rooms" && payload === undefined) {
+    const hasSeriesSettings = response.headers.has("X-Room-Series");
+    const random = $("settings-form").querySelector('[value="random"]');
+    random.hidden = random.disabled = !hasSeriesSettings;
+    $("starting-pieces-field").hidden = !hasSeriesSettings;
+    $("starting-pieces").disabled = !hasSeriesSettings;
+    $("piece-rules").hidden = !hasSeriesSettings;
+  }
   return data;
 }
 
@@ -139,12 +148,28 @@ function renderRoomList(items) {
   }
 }
 
+function renderPieces(target, player) {
+  target.hidden = player.pieces === undefined;
+  if (target.hidden) return;
+  const button = target.querySelector("[data-reserve-piece]");
+  button.hidden = room.pieceTarget === null || player.pieces === 0;
+  button.setAttribute("aria-pressed", String(player.pieceReserved));
+  button.textContent = player.pieceReserved ? "피스 사용 예약 취소" : `피스 1개 쓰기 (+${PIECE_BONUS}점)`;
+  const summary = [`내 피스 ${player.pieces}개`];
+  if (player.piecesEarned) summary.push(`이번 게임 +${player.piecesEarned}개 획득`);
+  if (player.pieceBonus && room.stage !== "lobby") summary.push(`이번 게임 보너스 +${player.pieceBonus}점 (100점 한도)`);
+  if (player.pieceReserved) summary.push("게임 시작 시 1개 사용");
+  const description = target.querySelector("[data-piece-summary]");
+  const text = summary.join(" · ");
+  if (description.textContent !== text) description.textContent = text;
+}
+
 function renderPlayers(target, players) {
   target.replaceChildren(...players.map((player, index) => {
     const item = document.createElement("li");
     const name = player.name + (player.id === room.selfId ? " (나)" : "");
     const info = player.id === room.hostId ? "방장" : `${index + 1}번 참가자`;
-    item.append(cell(name), cell(info));
+    item.append(cell(name), cell(player.pieces === undefined ? info : `${info} · 피스 ${player.pieces}개`));
     return item;
   }));
 }
@@ -160,6 +185,7 @@ function renderStandings(players, games) {
     row.className = "standing-row";
     row.append(cell(`${rank}위 · ${player.name}${player.id === room.selfId ? " (나)" : ""}`), cell(`${player.totalScore}점`));
     item.append(row);
+    if (player.pieces !== undefined) item.append(cell(`보유 피스 ${player.pieces}개`, "standing-pieces"));
     if (games.length > 1) {
       const scores = document.createElement("details");
       const summary = document.createElement("summary");
@@ -204,6 +230,7 @@ function renderLobby() {
     $("copy-room").textContent = "초대 링크";
   }
   renderPlayers($("lobby-players"), room.players);
+  renderPieces($("lobby-pieces"), room.players.find(player => player.id === room.selfId));
 }
 
 function renderGame(oldRoom, elapsed) {
@@ -272,6 +299,7 @@ function renderGame(oldRoom, elapsed) {
   $("winner").hidden = !finished;
   $("standings").hidden = !finished;
   if (finished) renderStandings(players, settings.games);
+  renderPieces($("game-pieces"), player);
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");
     $("answer-status").focus({ preventScroll: true });
@@ -375,6 +403,12 @@ $("player-menu").addEventListener("click", () => {
   showScreen("identity");
   $("player-name").focus();
 });
+const startingPieces = $("starting-pieces");
+startingPieces.min = 0;
+startingPieces.max = MAX_STARTING_PIECES;
+startingPieces.defaultValue = STARTING_PIECES;
+$("piece-rules").textContent = `게임 1위 ${PIECE_REWARDS[0]}개, 2위 ${PIECE_REWARDS[1]}개 지급 · 피스 1개로 게임 점수 ${PIECE_BONUS}점 추가 (최대 100점)`;
+
 $("create-room").addEventListener("click", () => {
   showNotice();
   $("settings-form").reset();
@@ -397,6 +431,7 @@ $("settings-form").addEventListener("submit", event => {
       games,
       rounds: Number(data.rounds),
       capacity: Number(data.capacity),
+      ...(data.startingPieces !== undefined && { startingPieces: Number(data.startingPieces) }),
       name: playerId,
     });
     enterRoom(result);
@@ -430,6 +465,12 @@ $("copy-room").addEventListener("click", async () => {
   }
 });
 $("start-game").addEventListener("click", event => roomAction("start", event.currentTarget));
+for (const button of document.querySelectorAll("[data-reserve-piece]")) {
+  button.addEventListener("click", () => {
+    const player = room.players.find(player => player.id === room.selfId);
+    roomAction("pieces", button, { gameIndex: room.pieceTarget, use: !player.pieceReserved });
+  });
+}
 function roundPosition() {
   return { round: room.round, gameIndex: room.gameIndex };
 }

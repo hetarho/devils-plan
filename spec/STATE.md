@@ -18,7 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T009 | Room series pieces and rewards | GAMES | T007 T008 | todo |
+| T009 | Room series pieces and rewards | GAMES | T007 T008 | doing@261203.pcs06 |
 
 ## next
 - gusta-implement-task T009
