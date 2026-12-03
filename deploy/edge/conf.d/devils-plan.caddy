@@ -1,0 +1,14 @@
+# devils-plan prod site (web + room API in one Node process). Owned by this repo, copied by
+# hand to /srv/edge/conf.d/ (the shared edge Caddy is not part of the deploy workflow).
+# Never merge it into another project's fragment.
+#
+# Upstream: the web container's alias on the external `edge` docker network
+# (docker-compose.prod.yml, API_UPSTREAM), plain HTTP/1.1 from node:http, so no h2c.
+# If the container is down only this domain 502s.
+#
+# The DEVILS_PLAN_ prefix is mandatory and the variable must be SET in /srv/edge/.env: an
+# unset one expands to an empty site address and Caddy rejects the whole box's config.
+{$DEVILS_PLAN_DOMAIN_PROD} {
+	encode zstd gzip
+	reverse_proxy devils-plan-prod:8080
+}
