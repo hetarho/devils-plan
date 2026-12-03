@@ -11,11 +11,13 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 1 | 1 | - | 0 |
-| PLAY | 1 | 1 | - | 1 |
+| PLAY | 2 | 2 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 
+| T002 | Room entry and rotating cube puzzle | PLAY-1 PLAY-2 PLAY-3 PLAY-4 | - | todo |
+
 ## next
-- Review the running prototype and record design feedback for PLAY-5 before adding more games.
+- Run T002 and verify both preview addresses.
