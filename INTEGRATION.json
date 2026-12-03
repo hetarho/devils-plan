@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "participants": {
+    "6cacfa17fb287ab7cc630664": {
+      "id": "6cacfa17fb287ab7cc630664",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "rules28",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-rules28-2deca217",
+      "head": "3c6777a3e8cd31de2bd427829682b706823acd7f",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-03T10:41:01.441Z",
+      "agentChecks": [],
+      "verificationCommands": []
+    }
+  },
+  "gate": null,
+  "history": []
+}
