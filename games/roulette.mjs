@@ -47,6 +47,10 @@ export function validTurn(game, value) {
   return (entry.cost ?? amount) <= game.seats[game.current].credits;
 }
 
+function roundFor(turn) {
+  return Math.ceil(turn / seatCount);
+}
+
 function nextSeat(game, now) {
   if (game.seats.filter(seat => !seat.credits).length >= 3) {
     game.result = game.seats.map((seat, index) => ({
@@ -55,8 +59,10 @@ function nextSeat(game, now) {
     return;
   }
   do {
-    game.current = (game.current + 1) % seatCount;
     game.turn += 1;
+    const firstSeat = roundFor(game.turn) - 1;
+    const turnInRound = (game.turn - 1) % seatCount;
+    game.current = (firstSeat + turnInRound) % seatCount;
     const seat = game.seats[game.current];
     if (!seat.credits) game.log.push({ turn: game.turn, actor: seat.id, name: seat.name, tool: "pass", label: "자동 패스" });
   } while (!game.seats[game.current].credits);
@@ -139,6 +145,7 @@ export function rouletteView(game, selfId) {
   return {
     credits: game.seats.find(seat => seat.id === selfId)?.credits,
     activeId: game.result ? null : game.seats[game.current].id,
+    round: roundFor(game.turn),
     turn: game.turn,
     dueAt: game.dueAt,
     tools: TOOLS,

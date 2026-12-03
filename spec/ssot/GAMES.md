@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r8 | Original family games inspired by the previously researched Season 3 catalogue
+> r9 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Use original questions, scenarios, art, and round or scoring formats. →! ARCH-4
@@ -24,7 +24,7 @@
   - Normal observes ten flags at one second each for three passes, waits five seconds, then finds five targets among 25 choices in up to one minute. Easy observes six flags for two slower passes and finds three among 12. Hard observes twelve flags across two passes and finds six among 30 with more look-alikes. Waiting and answering follow the room clock.
   - Acceptance: watch the same sequence in two sessions, see a blank interval, submit a mixture of correct and incorrect images for proportionate credit, and confirm the clock can close a round. [Episode 12 captions](https://subtitlely.com/subtitle/b50b8yjzyww4t0yiwuci7v9s) · [Flagpedia assets](https://flagpedia.net/download/images).
 - GAMES-9 [o] Play one turn-based Russian Roulette match on an original digital signal board. Seat room players around a six-position ring and fill open seats with computer players. Every seat starts with 16 private credits. Two concealed penalty tiles move when the ring rotates or tiles are swapped.
-  - Take one action per turn. Inspect two neighboring positions publicly for one credit or privately for two. Rotate the ring one seat for three credits or two for four. Privately contribute one to three credits to a shared pool. Reaching six exchanges the selected two adjacent tiles and resets the pool. Skip exhausted seats and reveal results when three seats exhaust their credits. Players away from penalty tiles receive full play credit.
+  - Each seat acts in clockwise order once per round, starting with the host in round one. Move the first seat one position clockwise in each subsequent round. Take one action per turn. Inspect two neighboring positions publicly for one credit or privately for two. Rotate the ring one seat for three credits or two for four. Privately contribute one to three credits to a shared pool. Reaching six exchanges the selected two adjacent tiles and resets the pool. Skip exhausted seats and reveal results when three seats exhaust their credits. Players away from penalty tiles receive full play credit.
   - Show the active seat, current rotation, public inspection results and actor names in a shared history. Record private actions as such for other players. Show private details and remaining credits to their owner. Computer seats act automatically, including a seat vacated during play.
   - Acceptance: act as two separate players. Only the current seat can spend credits. Verify public actions appear to both players, private information stays with its owner, and the match resolves into series results. [Episode 5 captions](https://www.subtitlecat.com/subs/1791/The.Devil%27s.Plan.S03E05.en.html).
 - GAMES-10 [o] Use the previous standard scale as the easy starting point for simple puzzles. At normal and hard, increase the size, choices, constraints, or information load that players must handle. Use opponent decisions for the challenge in shared games. Check generated puzzles against valid solutions and record mechanical gaps for all catalogue entries. [28-game rules review](../reports/261203-rules28.md).
@@ -70,6 +70,7 @@
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings
 
 ## chg
+- r9 261203 GAMES-9✎ Fixed first seat across rounds → clockwise first-seat rotation. [Second comparison with the supplied rules](../reports/261203-review2.md).
 - r8 261203 GAMES-10✎ GAMES-11✎ Number-order answers → alphabetical Secret Code submissions. Game-linked bot level → separately selectable room bot level. [First comparison with the supplied rules](../reports/261203-review1.md).
 - r7 261203 GAMES-11+ Allow optional computer players in mixed and solo rooms.
 - r6 261203 GAMES-2✎ GAMES-3✎ GAMES-8+ GAMES-9+ GAMES-10+ Shared quiz count and scoring → individual game progression and normalized match scoring. Add image-only flag memory, roulette turns, and difficulty and puzzle corrections.

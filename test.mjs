@@ -394,6 +394,32 @@ test("roulette tools are turn-bound, shared actions are public, and private tool
   assert.equal((await request(path + "/next", { gameIndex: 0, round: 0 }, host)).stage, "finished");
 });
 
+test("roulette rotates the first seat each round and counts skipped seats in the order", () => {
+  const people = Array.from({ length: 6 }, (_, index) => ({ id: String(index), name: String(index) }));
+  const game = createRoulette(people, 4, "normal", 0);
+  const order = [
+    [0, 1, 2, 3, 4, 5],
+    [1, 2, 3, 4, 5, 0],
+    [2, 3, 4, 5, 0, 1],
+    [3, 4, 5, 0, 1, 2],
+    [4, 5, 0, 1, 2, 3],
+  ];
+  const first = game.seats[0].id;
+  const peer = game.seats[1].id;
+  while (!game.result && game.turn <= order.length * people.length) {
+    const actor = game.seats[game.current].id;
+    playTurn(game, actor === first ? { tool: "rotate2" } : { tool: "public", tile: 0 }, 0);
+  }
+  const selfView = rouletteView(game, first);
+  assert.deepEqual(selfView.log.map(event => event.actor), order.flat().map(index => game.seats[index].id));
+  assert.equal(selfView.round, 6);
+  assert.equal(selfView.activeId, game.seats[5].id);
+  assert.deepEqual(selfView.log.filter(event => event.tool === "pass").map(event => event.turn), [27]);
+  assert.deepEqual(rouletteView(game, peer).log[26], {
+    turn: 27, actor: first, name: game.seats[0].name, label: "비공개 행동",
+  });
+});
+
 test("roulette exchange combines different players' deposits and keeps them private", () => {
   const people = Array.from({ length: 6 }, (_, index) => ({ id: String(index), name: String(index) }));
   const game = createRoulette(people, 9, "normal", 0);

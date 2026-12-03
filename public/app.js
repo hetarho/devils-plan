@@ -357,7 +357,7 @@ function renderGame(oldRoom, serverTime) {
   $("game-layout").classList.toggle("finished-layout", finished);
   $("board-panel").hidden = finished;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
-    `게임 ${gameIndex + 1}/${settings.games.length} · ${roulette ? roulette.turn + "번째 턴" : `문제 ${round + 1}/${roundLimit}`}`;
+    `게임 ${gameIndex + 1}/${settings.games.length} · ${roulette ? `${roulette.round ?? 1}라운드 · ${roulette.turn}번째 턴` : `문제 ${round + 1}/${roundLimit}`}`;
   $("score-label").textContent = !finished && settings.games.length > 1 ?
     `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.totalScore}점`;
   $("progress").hidden = finished || Boolean(roulette);

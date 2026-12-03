@@ -83,7 +83,7 @@ export function renderRoulette(board, view, selfId, onPlay) {
   rules.open = board.querySelector(".roulette-rules")?.open ?? false;
   rules.append(
     createElement("summary", "진행 규칙"),
-    createElement("p", "내 자리에 숨은 벌점 타일이 오지 않도록 도구를 쓰세요. 비공개 교환은 우리 모두가 적립한 크레딧이 6에 도달하면 선택한 타일 두 개를 바꿉니다. 세 명이 크레딧을 다 쓰면 결과를 공개합니다."),
+    createElement("p", "내 자리에 숨은 벌점 타일이 오지 않도록 도구를 쓰세요. 한 바퀴가 끝날 때마다 다음 자리부터 시작해요. 비공개 교환은 우리 모두가 적립한 크레딧이 6에 도달하면 선택한 타일 두 개를 바꿉니다. 세 명이 크레딧을 다 쓰면 결과를 공개합니다."),
   );
 
   const content = [
