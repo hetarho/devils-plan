@@ -35,6 +35,22 @@
       "at": "2026-12-03T12:13:55.719Z",
       "agentChecks": [],
       "verificationCommands": []
+    },
+    "8708f6ba368b0ec24b29b665": {
+      "id": "8708f6ba368b0ec24b29b665",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "fullplay",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-fullplay-fbe43d5d",
+      "head": "a80a7d3519eb48cee05d9902bc1ac0ab0f2cf916",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-03T12:20:31.019Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
