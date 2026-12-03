@@ -19,5 +19,11 @@
     }
   },
   "gate": null,
-  "history": []
+  "history": [],
+  "lastPlanning": {
+    "land": "main",
+    "base": "898937c6d7f3a93ca71c85145453fccf495e04d3",
+    "candidate": "d5b471af5009a4d63e255cd3458a9aca9f307472",
+    "at": "2026-12-03T10:44:12.960Z"
+  }
 }
