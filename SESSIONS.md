@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rules28 | ihaelam-ui-MacBookPro | pair | 2026-12-03T10:44Z | 2026-12-03T10:56Z | - | gusta-session-start-rules28-2deca217 | 583df915b80e | 6cacfa17fb287ab7cc630664 |
+| rules28 | ihaelam-ui-MacBookPro | pair | 2026-12-03T10:44Z | 2026-12-03T10:58Z | T014 | gusta-session-start-rules28-2deca217 | 4afc37223b83 | 6cacfa17fb287ab7cc630664 |
 
 ## unlanded
 | id | tag | branch | commit | at |
