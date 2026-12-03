@@ -20,7 +20,39 @@
       ]
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "47a260fd-16f6-4655-b1d9-07414718a2b8",
+    "owner": "rules28",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 72304
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "0e68982300dfe8f0de2879e02f9fb68c4321b2db",
+    "cohort": [
+      {
+        "id": "6cacfa17fb287ab7cc630664",
+        "tag": "rules28",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-rules28-2deca217",
+        "head": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
+        "agentChecks": [],
+        "verificationCommands": [
+          "npm test"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "at": "2026-12-03T11:03:30.581Z",
+    "deadline": "2026-12-03T12:03:20.045Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [],
   "lastPlanning": {
     "land": "main",
