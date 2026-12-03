@@ -54,6 +54,7 @@
 
 - GAMES-16 [o] Every listed game starts a dedicated playable match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
+  - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidden-word.md).
 
 - GAMES-17 [o] Use the [round comparison](../reports/261203-rounds.md) for each game's regulation rounds, qualification and applicable tiebreaks. Variable matches end when they meet their game-specific objective. Preserve the requested Cube retry and countdown flow on a single board. Keep older series API settings for existing callers.
 

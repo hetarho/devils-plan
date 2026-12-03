@@ -449,8 +449,15 @@ function startGame(room, now) {
   const botDifficulty = room.settings.botDifficulty ?? level;
   const rules = matches.get(currentGame(room));
   if (currentGame(room) === "spot-diff") room.spotDeck ??= { seen: new Set() };
+  const pieces = currentGame(room) === "word-compass" ? {
+    available: id => room.players.find(player => player.id === id)?.pieces ?? 0,
+    spend(id) {
+      const player = room.players.find(player => player.id === id);
+      if (player?.pieces > 0) player.pieces -= 1;
+    },
+  } : undefined;
   const engine = rules?.create({ players: room.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty })),
-    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty, spotDeck: room.spotDeck });
+    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty, spotDeck: room.spotDeck, pieces });
   room.match = rules && { rules, game: engine };
   room.roulette = roulette ? createRoulette(room.players, seed, botDifficulty, now) : undefined;
   room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
@@ -653,8 +660,10 @@ export function createGameServer({ clock = Date.now } = {}) {
         const { rules, game } = room.match;
         need(room.stage === "question" && body.gameIndex === room.gameIndex && matchesMatch(room, body) &&
           body.turn === matchTurn(game), 409, "이미 지나간 차례예요.");
-        need(body.value && typeof body.value === "object" && !Array.isArray(body.value) && rules.act(game, self.id, body.value, now),
-          400, "현재 판에서 가능한 행동을 확인해 주세요.");
+        const move = body.value;
+        const wordHint = currentGame(room) === "word-compass" && game.phase === "hints" && game.speaker === self.id && move?.type === "hint";
+        need(move && typeof move === "object" && !Array.isArray(move) && rules.act(game, self.id, move, now),
+          400, wordHint ? "사전에 있는 새 한글 명사를 입력해 주세요. 비밀 단어는 힌트로 쓸 수 없어요." : "현재 판에서 가능한 행동을 확인해 주세요.");
         if (game.result) finishMatch(room);
         return sendJson(response, 200, roomState(room, self, now));
       }

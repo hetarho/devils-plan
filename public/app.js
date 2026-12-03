@@ -10,7 +10,7 @@ import { DIFFICULTIES, GAME_ID } from "./puzzles.js";
 import { GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
-import { PIECE_BONUS } from "./pieces.js";
+import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "picker", "game"];
@@ -643,7 +643,9 @@ $("create-room").addEventListener("click", () => {
 settingsForm.addEventListener("submit", event => {
   event.preventDefault();
   perform(event.submitter, async () => {
-    const result = await request("/api/rooms", { name: playerId, title: $("room-name").value, botDifficulty: "normal" });
+    const result = await request("/api/rooms", {
+      name: playerId, title: $("room-name").value, botDifficulty: "normal", startingPieces: STARTING_PIECES,
+    });
     enterRoom(result);
   });
 });
