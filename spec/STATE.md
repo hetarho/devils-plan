@@ -12,12 +12,13 @@
 |---|---|---|---|---|
 | ARCH | 2 | 2 | - | 0 |
 | DESIGN | 1 | 1 | - | 0 |
-| GAMES | 1 | 1 | - | 0 |
+| GAMES | 2 | 2 | - | 0 |
 | PLAY | 3 | 3 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T007 | Broadcast order and random difficulty | GAMES | - | todo |
 
 ## next
-- -
+- gusta-implement-task T007
