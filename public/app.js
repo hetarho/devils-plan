@@ -6,7 +6,7 @@ import { createGomokuView } from "./gomoku-view.js";
 import { createGardenView } from "./garden-view.js";
 import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
-import { DIFFICULTIES } from "./puzzles.js";
+import { DIFFICULTIES, GAME_ID } from "./puzzles.js";
 import { GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
@@ -84,22 +84,35 @@ function showScreen(next) {
   $(next + "-heading").focus({ preventScroll: true });
 }
 
-async function request(path, payload, token) {
-  const response = await fetch(path, {
-    method: payload === undefined ? "GET" : "POST",
-    headers: {
-      ...(payload !== undefined && { "Content-Type": "application/json" }),
-      ...(token && { Authorization: `Bearer ${token}` }),
-    },
-    body: payload === undefined ? undefined : JSON.stringify(payload),
-    signal: AbortSignal.timeout(6500),
-  });
-  const data = await response.json();
-  if (!response.ok) {
-    const error = new Error(data.message);
-    error.status = response.status;
-    throw error;
+class RoomRequestError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
   }
+}
+
+async function request(path, payload, token) {
+  let response;
+  try {
+    response = await fetch(path, {
+      method: payload === undefined ? "GET" : "POST",
+      headers: {
+        ...(payload !== undefined && { "Content-Type": "application/json" }),
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      body: payload === undefined ? undefined : JSON.stringify(payload),
+      signal: AbortSignal.timeout(6500),
+    });
+  } catch {
+    throw new RoomRequestError("서버에 연결할 수 없어요. 다시 시도해 주세요.");
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new RoomRequestError("서버 응답을 읽을 수 없어요. 다시 시도해 주세요.", response.status);
+  }
+  if (!response.ok) throw new RoomRequestError(data.message || "요청을 처리할 수 없어요.", response.status);
   return data;
 }
 
@@ -495,7 +508,11 @@ async function perform(trigger, operation) {
   try {
     await operation();
   } catch (error) {
-    showNotice(error.status ? error.message : "서버에 연결할 수 없어요. 다시 시도해 주세요.");
+    if (error instanceof RoomRequestError) showNotice(error.message);
+    else {
+      console.error("Unable to update the game screen", error);
+      showNotice("게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.");
+    }
   } finally {
     if (trigger) trigger.disabled = false;
     busy = false;
