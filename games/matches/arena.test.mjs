@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { matches } from "./arena.mjs";
+
+const players = [
+  { id: "a", name: "하루", bot: false },
+  { id: "b", name: "보라", bot: false },
+];
+const config = { players, difficulty: "normal", botDifficulty: "normal", now: 0, rounds: 3, seed: 2027 };
+
+test("rectangle buzzer grants exclusive speech, locks a wrong team and awards only a winner", () => {
+  const rule = matches["rect-sum"];
+  const game = rule.create(config);
+  assert.equal(rule.act(game, "a", { type: "say", value: game.answer }, 0), false);
+  assert.ok(rule.act(game, "a", { type: "buzz" }, 1));
+  assert.equal(rule.act(game, "b", { type: "buzz" }, 2), false);
+  assert.equal(rule.view(game, "b").entry, undefined);
+  assert.ok(rule.view(game, "a").entry);
+  assert.ok(rule.act(game, "a", { type: "say", value: game.answer + 1 }, 3));
+  assert.equal(rule.act(game, "a", { type: "buzz" }, 4), false);
+  assert.ok(rule.act(game, "b", { type: "buzz" }, 5));
+  assert.ok(rule.act(game, "b", { type: "say", value: game.answer }, 6));
+  assert.equal(game.phase, "point");
+  rule.advance(game, game.dueAt);
+  assert.ok(rule.act(game, "b", { type: "buzz" }, 2500));
+  assert.ok(rule.act(game, "b", { type: "say", value: game.answer }, 2501));
+  rule.advance(game, game.dueAt);
+  assert.deepEqual(game.result.scores, { a: 0, b: 1 });
+});
+
+test("spot the difference uses actual props, enforces the blackout and only shows private marks before scoring", () => {
+  const rule = matches["spot-diff"];
+  const game = rule.create(config);
+  const first = rule.view(game, "a").boards[0].cells.map(cell => cell.sprite);
+  assert.equal(first.length, 16);
+  assert.ok(rule.view(game, "b").boards[0].cells.every(cell => cell.image.endsWith(".jpg")));
+  assert.equal(rule.act(game, "a", { type: "mark", cell: first[0] }, 1), false);
+  rule.advance(game, game.dueAt);
+  assert.equal(rule.view(game, "a").boards.length, 0);
+  rule.advance(game, game.dueAt);
+  const second = rule.view(game, "a").boards[0].cells.map(cell => cell.sprite);
+  assert.equal(first.filter((cell, index) => cell !== second[index]).length, 5);
+  for (const cell of game.changed) assert.ok(rule.act(game, "a", { type: "mark", cell }, 3));
+  assert.equal(rule.view(game, "a").boards[0].cells.filter(cell => cell.text === "×").length, 5);
+  assert.equal(rule.view(game, "b").boards[0].cells.filter(cell => cell.text === "×").length, 0);
+  assert.ok(rule.act(game, "a", { type: "lock" }, 4));
+  assert.ok(rule.act(game, "b", { type: "lock" }, 5));
+  assert.equal(game.seats[0].score, 5);
+});
+
+test("card janggi masks programmed cards and moves a real pawn on both boards", () => {
+  const rule = matches["card-program"];
+  const game = rule.create(config);
+  const first = game.order[0].id;
+  const second = game.order[1].id;
+  for (const [seat, order] of [[first, [0, 3, 2, 4, 1]], [second, [1, 2, 3, 4]]]) {
+    for (const card of order) assert.ok(rule.act(game, seat, { type: "card", card }, 1));
+    assert.ok(rule.act(game, seat, { type: "seal" }, 2));
+  }
+  assert.equal(game.phase, "move");
+  const view = rule.view(game, first);
+  const otherView = rule.view(game, second);
+  assert.ok(view.groups.some(group => group.label === "공개 이동 카드"));
+  assert.ok(!otherView.groups.some(group => group.label.includes("나만 보는")));
+  const from = view.boards[0].cells.findIndex(cell => cell.drag);
+  const move = [-1, 1, -5, 5].map(offset => from + offset).find(to => to >= 0 && to < 30 &&
+    !game.pawns.some(piece => piece.cell === to && piece.id === first) &&
+    (Math.abs(to % 5 - from % 5) + Math.abs(Math.floor(to / 5) - Math.floor(from / 5)) === 1));
+  assert.equal(rule.act(game, second, { type: "move", from, to: move }, 3), false);
+  assert.ok(rule.act(game, first, { type: "move", from, to: move }, 4));
+  assert.equal(game.pawns.find(pawn => pawn.cell === move).id, first);
+});
+
+test("color link accepts a contested route with six contiguous cells and a placed matching end", () => {
+  const rule = matches["color-path"];
+  const game = rule.create(config);
+  const opening = game.active;
+  const mover = players[opening].id;
+  const rival = players[1 - opening].id;
+  assert.ok(rule.act(game, mover, { type: "place", color: 0, cell: 1 }, 1));
+  assert.equal(rule.act(game, mover, { type: "place", color: 1, cell: 2 }, 2), false);
+  assert.ok(rule.act(game, rival, { type: "challenge" }, 2));
+  assert.ok(rule.act(game, mover, { type: "trace-color", color: 0 }, 3));
+  assert.equal(rule.act(game, mover, { type: "trace", cell: 21 }, 4), false);
+  for (const cell of [2, 3, 4, 5, 6]) assert.ok(rule.act(game, mover, { type: "trace", cell }, 5));
+  assert.ok(rule.act(game, mover, { type: "end-trace" }, 6));
+  assert.deepEqual(game.pairs[0].ends, [1, 6]);
+  assert.deepEqual(game.paths[0], [1, 2, 3, 4, 5, 6]);
+  assert.equal(game.seats[opening].score, 1);
+  assert.equal(game.seats[game.active].id, rival);
+});
