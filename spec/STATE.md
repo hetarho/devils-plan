@@ -18,8 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T006 | Browser and catalogue verification | GAMES | T005 | todo |
 
 ## next
-- gusta-implement-task T006
-- Validate all 28 catalogue entries and the LAN room series.
+- -
