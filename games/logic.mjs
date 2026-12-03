@@ -6,7 +6,7 @@ function secretCode(random, difficulty) {
   const colors = ["황동", "자주", "청록", "파랑"];
   const tones = ["amber", "violet", "mint", "blue"];
   const forms = ["◆", "●", "▲", "■"];
-  const deck = random.shuffle(range(difficultyValue(difficulty, [16, 24, 28]))).map((value, index) => ({
+  const deck = random.shuffle(range(difficultyValue(difficulty, [16, 26, 28]))).map((value, index) => ({
     id: index < 26 ? String.fromCharCode(65 + index) : "A" + String.fromCharCode(65 + index - 26), color: value % colors.length, shape: Math.floor(value / colors.length) % forms.length,
     number: value + 1,
   }));
@@ -30,7 +30,9 @@ function secretCode(random, difficulty) {
     [`${index + 1}번째 카드의 모양은 ${forms[shape]}입니다.`, cards => cards[index].shape === shape],
   ]);
   const order = difficulty === "easy" ? [...positionClues, ...clues] : [...clues, ...random.shuffle(positionClues)];
-  const notes = ["번호가 작은 카드부터 차례로 선택하세요."];
+  const notes = [
+    "조건에 나오는 카드 순서는 번호가 작은 순서예요. 조건을 만족하는 네 장을 찾은 뒤 카드의 글자를 알파벳순으로 선택하세요.",
+  ];
   let candidates = [];
   for (let a = 0; a < ordered.length - 3; a += 1) {
     for (let b = a + 1; b < ordered.length - 2; b += 1) {
@@ -53,10 +55,14 @@ function secretCode(random, difficulty) {
     candidates = narrowed;
   }
 
+  const code = answer.map(card => card.id).sort();
+  const cells = deck.map(card => tile(`${card.id} ${forms[card.shape]} ${card.number}`, tones[card.color], card.id));
+  const columns = 4;
+  while (cells.length % columns) cells.push(tile("", "empty"));
   return challenge("모든 단서를 만족하는 카드 네 장으로 코드를 만드세요.",
-    pick(deck.map(card => option(card.id)), 4, { ordered: true, embedded: true }), answer.map(card => card.id), {
+    pick(deck.map(card => option(card.id)), 4, { ordered: true, embedded: true }), code, {
       notes,
-      grids: [grid(4, deck.map(card => tile(`${card.id} ${forms[card.shape]} ${card.number}`, tones[card.color], card.id)))],
+      grids: [grid(columns, cells)],
     });
 }
 

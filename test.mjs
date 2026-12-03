@@ -131,6 +131,11 @@ test("all catalogue quizzes produce valid samples and bounded grades", () => {
           const grade = judge(sample, [sample], 0);
           assert.ok(grade.points >= 0 && grade.points <= 1, id);
           if (exactGames.has(id)) assert.equal(grade.points, 1, id + " seed " + seed);
+          if (id === "secret-code") {
+            assert.deepEqual(sample, [...sample].sort());
+            assert.equal(judge([...sample].reverse()).points, 0);
+            if (difficulty === "normal") assert.equal(view.input.options.length, 26);
+          }
           assert.ok(grade.message.length > 0, id);
           for (const board of view.grids) assert.equal(board.cells.length % board.columns, 0, id);
           if (view.input.embedded) {
@@ -148,7 +153,7 @@ test("normal difficulty increases the playable load over easy", () => {
     [GAME_ID, puzzle => puzzle.view.board.length],
     ["rect-sum", puzzle => puzzle.view.grids[0].columns],
     ["memory-hands", puzzle => puzzle.view.memory[0].grids[0].cells.length],
-    ["secret-code", puzzle => puzzle.view.grids[0].cells.length],
+    ["secret-code", puzzle => puzzle.view.input.options.length],
     ["loop-fence", puzzle => puzzle.view.grids[0].columns],
     ["piece-fit", puzzle => puzzle.view.input.fields.length],
     ["spot-diff", puzzle => puzzle.view.input.max],
@@ -290,25 +295,34 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   assert.equal(rematch.players[0].totalScore, 0);
 });
 
-test("computer seats fill at start, solve cube rounds, play roulette, and open up on rematch", async t => {
+test("computer seats use a separate difficulty across puzzle rounds, roulette, and rematch", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
   const settings = {
     games: [GAME_ID, ROULETTE_ID], title: "봇 연습", name: "컴퓨터 1", rounds: 3, capacity: 3,
-    difficulty: "easy", fillBots: true,
+    difficulty: "hard", botDifficulty: "easy", fillBots: true,
   };
   await request("", { ...settings, fillBots: "true" }, undefined, 400);
+  for (const botDifficulty of ["random", "toString", null]) {
+    await request("", { ...settings, botDifficulty }, undefined, 400);
+  }
   const { state, token } = await request("", settings, undefined, 201);
   const path = "/" + state.code;
   assert.equal(state.players.length, 1);
+  assert.equal(state.settings.botDifficulty, "easy");
   let room = await request(path + "/start", {}, token);
+  assert.equal(room.gameDifficulty, "hard");
+  assert.equal(room.puzzle.board.length, DIFFICULTIES.hard.size);
   assert.deepEqual(room.players.map(player => player.name), ["컴퓨터 1", "컴퓨터 2", "컴퓨터 3"]);
   assert.deepEqual(room.players.map(player => player.bot), [false, true, true]);
   await request(path, undefined, undefined, 403);
   for (let round = 0; round < 3; round += 1) {
     const step = await request(path + "/answer", { gameIndex: 0, round, value: cubeCount(room.puzzle) }, token);
     assert.equal(step.stage, "question");
-    now += 20000;
+    now = step.startedAt + 11500;
+    const waiting = await request(path, undefined, token);
+    assert.ok(waiting.players.filter(player => player.bot).every(player => !player.submitted));
+    now = step.startedAt + 20000;
     room = await request(path, undefined, token);
     if (room.stage === "countdown") {
       now = room.nextAt;
@@ -329,6 +343,8 @@ test("computer seats fill at start, solve cube rounds, play roulette, and open u
   const again = await request(path + "/rematch", {}, token);
   assert.equal(again.players.length, 1);
   assert.equal(again.settings.fillBots, true);
+  assert.equal(again.settings.botDifficulty, "easy");
+  assert.equal(again.settings.difficulty, "hard");
   await request(path + "/join", { name: "친구" }, undefined, 201);
 });
 

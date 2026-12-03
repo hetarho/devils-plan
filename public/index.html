@@ -73,7 +73,7 @@
           <div id="game-catalogue" class="game-catalogue"></div>
         </fieldset>
         <div class="settings-grid">
-          <label>난이도
+          <label>게임 난이도
             <select name="difficulty">
               <option value="easy">쉬움</option>
               <option value="normal" selected>보통</option>
@@ -103,6 +103,13 @@
           </label>
         </div>
         <label class="bot-setting"><input type="checkbox" name="fillBots"> 시작할 때 빈자리를 봇으로 채우기</label>
+        <label id="bot-difficulty-field" hidden>봇 난이도
+          <select id="bot-difficulty" name="botDifficulty" disabled>
+            <option value="easy">쉬움</option>
+            <option value="normal" selected>보통</option>
+            <option value="hard">어려움</option>
+          </select>
+        </label>
         <p class="subtle" id="piece-rules" hidden></p>
         <button class="frame primary" type="submit">방 만들기</button>
       </form>

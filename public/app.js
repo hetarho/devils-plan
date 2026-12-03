@@ -210,18 +210,29 @@ function renderStandings(players, games) {
   }));
 }
 
+function usesBots(games, fillBots, capacity) {
+  return (fillBots && capacity > 1) || games.includes(ROULETTE_ID);
+}
+
+function difficultyLabel(difficulty) {
+  return difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
+}
+
 function settingsText(settings, difficulty = settings.difficulty) {
-  const label = difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
-  const lengths = settings.games.includes(ROULETTE_ID) ? ["룰렛 한 판"] : [];
-  if (settings.games.some(game => game !== ROULETTE_ID)) lengths.push(`문제 게임 ${settings.rounds}라운드`);
-  return [label, ...lengths, `최대 ${settings.capacity}명`].join(" · ");
+  const parts = [`게임 난이도 ${difficultyLabel(difficulty)}`];
+  if (usesBots(settings.games, settings.fillBots, settings.capacity)) {
+    parts.push(`봇 난이도 ${difficultyLabel(settings.botDifficulty ?? difficulty)}`);
+  }
+  if (settings.games.includes(ROULETTE_ID)) parts.push("룰렛 한 판");
+  if (settings.games.some(game => game !== ROULETTE_ID)) parts.push(`문제 게임 ${settings.rounds}라운드`);
+  return [...parts, `최대 ${settings.capacity}명`].join(" · ");
 }
 
 function renderLobby() {
   const host = room.hostId === room.selfId;
   const canStart = room.settings.fillBots || room.players.length >= Math.min(2, room.settings.capacity);
   $("lobby-heading").textContent = room.settings.title;
-  const bots = room.settings.fillBots ? " · 시작할 때 빈자리 봇 채움" : "";
+  const bots = room.settings.fillBots && room.settings.capacity > 1 ? " · 시작할 때 빈자리 봇 채움" : "";
   $("lobby-settings").textContent = `게임 ${room.settings.games.length}개 · ${settingsText(room.settings)}${bots}`;
   $("lobby-games").replaceChildren(...room.settings.games.map(id => {
     const item = document.createElement("li");
@@ -501,14 +512,25 @@ startingPieces.max = MAX_STARTING_PIECES;
 startingPieces.defaultValue = STARTING_PIECES;
 $("piece-rules").textContent = `게임 1위 ${PIECE_REWARDS[0]}개, 2위 ${PIECE_REWARDS[1]}개 지급 · 피스 1개로 게임 점수 ${PIECE_BONUS}점 추가 (최대 100점)`;
 
+const settingsForm = $("settings-form");
+
+function syncBotDifficulty() {
+  const { fillBots, capacity } = settingsForm.elements;
+  const disabled = !usesBots(catalogue.selected(), fillBots.checked, Number(capacity.value));
+  $("bot-difficulty-field").hidden = disabled;
+  $("bot-difficulty").disabled = disabled;
+}
+
+settingsForm.addEventListener("change", syncBotDifficulty);
 $("create-room").addEventListener("click", () => {
   showNotice();
-  $("settings-form").reset();
+  settingsForm.reset();
   catalogue.reset();
+  syncBotDifficulty();
   $("room-name").value = `${playerId}님의 방`;
   showScreen("settings");
 });
-$("settings-form").addEventListener("submit", event => {
+settingsForm.addEventListener("submit", event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(event.target));
   const games = catalogue.selected();

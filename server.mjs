@@ -70,7 +70,7 @@ function fillBotSeats(room) {
 function roomSettings(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   need(title.length > 0 && title.length <= 32 && !/[\p{C}]/u.test(title), 400, "방 이름을 1~32자로 입력해 주세요.");
-  const { difficulty, rounds, capacity, startingPieces = 0, fillBots = false } = body;
+  const { difficulty, rounds, capacity, startingPieces = 0, fillBots = false, botDifficulty } = body;
   const games = body.games ?? [body.game];
   need(Array.isArray(games) && games.length > 0 && games.length <= GAME_BY_ID.size &&
     new Set(games).size === games.length && games.every(id => GAME_BY_ID.has(id)), 400, "게임을 하나 이상 선택해 주세요.");
@@ -80,7 +80,11 @@ function roomSettings(body) {
   need(Number.isInteger(startingPieces) && startingPieces >= 0 && startingPieces <= MAX_STARTING_PIECES,
     400, `시작 피스는 0~${MAX_STARTING_PIECES}개로 설정해 주세요.`);
   need(typeof fillBots === "boolean", 400, "봇 채우기 설정을 확인해 주세요.");
-  return { title, game: games[0], games, difficulty, rounds, capacity, startingPieces, ...(fillBots && { fillBots }) };
+  need(botDifficulty === undefined || difficultyLevels.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
+  return {
+    title, game: games[0], games, difficulty, rounds, capacity, startingPieces,
+    ...(fillBots && { fillBots }), ...(botDifficulty !== undefined && { botDifficulty }),
+  };
 }
 
 function currentGame(room) {
@@ -259,8 +263,9 @@ function startRound(room, now) {
   room.cubeSeats = room.players.length;
   const puzzle = room.quiz?.[room.round];
   const view = puzzle?.view;
+  const botDifficulty = room.settings.botDifficulty ?? room.gameDifficulty;
   room.botAnswers = puzzle && room.settings.fillBots
-    ? planBotAnswers(room.players, puzzle, room.gameDifficulty, randomInt(2 ** 32), now + memoryDuration(view)) : [];
+    ? planBotAnswers(room.players, puzzle, botDifficulty, randomInt(2 ** 32), now + memoryDuration(view)) : [];
   room.answerAt = view?.memory.length ? now + memoryDuration(view) : undefined;
   room.answerUntil = view?.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
@@ -275,7 +280,7 @@ function startGame(room, now) {
   const level = difficulty === "random" ? difficultyLevels[randomInt(difficultyLevels.length)] : difficulty;
   const seed = randomInt(2 ** 32);
   const roulette = currentGame(room) === ROULETTE_ID;
-  room.roulette = roulette ? createRoulette(room.players, seed, level, now) : undefined;
+  room.roulette = roulette ? createRoulette(room.players, seed, room.settings.botDifficulty ?? level, now) : undefined;
   room.quiz = roulette ? null : createGameQuiz(currentGame(room), seed, { difficulty: level, rounds });
   room.gameDifficulty = level;
   room.roundLimit = roulette ? 1 : rounds;
