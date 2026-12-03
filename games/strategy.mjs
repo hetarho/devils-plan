@@ -1,24 +1,5 @@
 import { challenge, clamp, fields, grid, option, pick, range, sum, tile } from "./toolkit.mjs";
 
-function branchChoice(random) {
-  const shared = random.int(7, 11);
-  const personal = random.int(3, 6);
-  const lone = random.int(8, 12);
-  const manifest = [["cooperate", "공동 계약"], ["private", "개인 계약"]].map(args => option(...args));
-  return challenge("어떤 계약에 서명할까요?", pick(manifest), ["cooperate"], {
-    notes: [
-      `공동 계약 · 과반이 선택하면 ${shared}점, 과반이 되지 않으면 2점.`,
-      `개인 계약 · 다른 개인 계약자가 없으면 ${lone}점, 있으면 ${personal}점.`,
-    ],
-    judge([value], entries) {
-      const common = entries.filter(([entry]) => entry === "cooperate").length;
-      const result = value === "cooperate" ? common > entries.length / 2 ? shared : 2 :
-        entries.length - common === 1 ? lone : personal;
-      return { points: result / Math.max(shared, lone), message: `공동 계약 ${common}명 · 내 계약 수익 ${result}점` };
-    },
-  });
-}
-
 const gardenShapes = [
   [[0, 0], [0, 1], [1, 0]],
   [[0, 0], [1, 0], [1, 1], [2, 1]],
@@ -281,7 +262,6 @@ function linkAuction(random) {
 }
 
 export const strategyGames = Object.freeze({
-  "branch-choice": branchChoice,
   garden,
   shelf,
   market,

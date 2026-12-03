@@ -3,6 +3,7 @@ import { challenge, number, randomSource, memoryDuration, validAnswer } from "./
 import { visualGames } from "./visual.mjs";
 import { logicGames } from "./logic.mjs";
 import { strategyGames } from "./strategy.mjs";
+import { createEitherOrQuiz } from "./either-or.mjs";
 
 const generators = { ...visualGames, ...logicGames, ...strategyGames };
 
@@ -17,6 +18,7 @@ export function createGameQuiz(game, seed, settings) {
     });
   }
   const random = randomSource(seed);
+  if (game === "branch-choice") return createEitherOrQuiz(random, settings.rounds);
   return Array.from({ length: settings.rounds }, (_, round) => generators[game](random, settings.difficulty, round));
 }
 

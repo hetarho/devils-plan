@@ -129,6 +129,57 @@ test("all 28 catalogue games produce valid samples and bounded grades", () => {
   }
 });
 
+test("Either Or draws distinct situations and scores the choices that were submitted", () => {
+  const situations = new Map();
+  const firstRounds = new Set();
+  for (let index = 0; index < 60; index += 1) {
+    const seed = Math.imul(index, 2654435761);
+    for (const rounds of ROUND_OPTIONS) {
+      const settings = { difficulty: "normal", rounds };
+      const quiz = createGameQuiz("branch-choice", seed, settings);
+      assert.equal(quiz.length, rounds);
+      assert.equal(new Set(quiz.map(({ view }) => view.prompt)).size, rounds);
+      assert.equal(new Set(quiz.map(({ view }) => view.input.options.map(({ label }) => label).join("/"))).size, rounds);
+      assert.deepEqual(quiz.map(({ view }) => view), createGameQuiz("branch-choice", seed, settings).map(({ view }) => view));
+      firstRounds.add(quiz[0].view.prompt);
+      for (const puzzle of quiz) situations.set(puzzle.view.prompt, puzzle);
+    }
+  }
+  assert.equal(situations.size, 10);
+  assert.ok(firstRounds.size > 1);
+
+  for (const { view, judge } of situations.values()) {
+    const { options } = view.input;
+    assert.equal(options.length, 2);
+    assert.ok(options.every(({ detail }) => detail.includes("점")));
+    assert.equal(validAnswer(view.input, options.map(({ value }) => value)), false);
+    const [first, second] = options.map(({ value }) => [value]);
+    for (let players = 1; players <= 6; players += 1) {
+      for (let firstCount = 0; firstCount <= players; firstCount += 1) {
+        const entries = Array.from({ length: players }, (_, index) => index < firstCount ? first : second);
+        for (const answer of new Set(entries)) {
+          const { points, message } = judge(answer, entries);
+          assert.ok(points >= 0 && points <= 1);
+          assert.ok(message.includes(`${options[0].label} ${firstCount}명 · ${options[1].label} ${players - firstCount}명`));
+        }
+      }
+    }
+  }
+
+  const paths = situations.get("등대에 물자를 보내려면 어느 길로 갈까요?");
+  const [coast, forest] = paths.view.input.options.map(({ value }) => [value]);
+  assert.equal(paths.judge(coast, [coast, forest, forest]).points, 1);
+  assert.equal(paths.judge(forest, [coast, forest, forest]).points, 0.2);
+  assert.equal(paths.judge(coast, [coast, forest]).points, 0.5);
+
+  const crossing = situations.get("강 건너로 짐을 옮길 때 무엇을 이용할까요?");
+  const [boat, bridge] = crossing.view.input.options.map(({ value }) => [value]);
+  assert.equal(crossing.judge(boat, [boat, boat, bridge]).points, 1);
+  assert.equal(crossing.judge(boat, [boat, boat, boat]).points, 0.1);
+  assert.equal(crossing.judge(boat, [boat]).points, 0.1);
+  assert.equal(crossing.judge(bridge, [boat, bridge]).points, 0.4);
+});
+
 function exampleAnswer(input) {
   if (input.mode === "number") return input.min;
   if (input.mode === "text") return "테스트";
