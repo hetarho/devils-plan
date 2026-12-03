@@ -56,7 +56,7 @@
       </div>
     </section>
 
-    <section id="settings" class="screen settings-screen" aria-labelledby="settings-heading" hidden>
+    <section id="settings" class="screen catalogue-screen" aria-labelledby="settings-heading" hidden>
       <button type="button" class="muted-button" data-back>← 방 목록</button>
       <header class="screen-heading"><h1 id="settings-heading" tabindex="-1">방 만들기</h1></header>
       <form id="settings-form" class="frame panel form-panel form">
@@ -64,11 +64,13 @@
         <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
         <fieldset>
           <legend>게임 선택</legend>
-          <label class="frame game-choice">
-            <img src="/assets/cube-archive.webp" width="104" height="73" alt="">
-            <span><strong class="display-text">큐브 세기</strong><small>회전하는 3D 블록의 전체 큐브 개수를 맞히세요.</small></span>
-            <input type="radio" name="game" value="cube-count" checked required>
-          </label>
+          <p class="subtle">여러 게임을 골라 순서대로 플레이하세요. 게임당 100점 만점이며, 합계가 가장 높은 사람이 우승해요.</p>
+          <div class="game-order frame">
+            <p class="order-title" id="selection-count" aria-live="polite"></p>
+            <ol id="game-order"></ol>
+          </div>
+          <div id="catalogue-filters" class="catalogue-filters" role="group" aria-label="게임 종류"></div>
+          <div id="game-catalogue" class="game-catalogue"></div>
         </fieldset>
         <div class="settings-grid">
           <label>난이도
@@ -78,7 +80,7 @@
               <option value="hard">어려움</option>
             </select>
           </label>
-          <label>라운드
+          <label>게임당 라운드
             <select name="rounds">
               <option value="3">3라운드</option>
               <option value="5" selected>5라운드</option>
@@ -109,6 +111,8 @@
           <button type="button" class="frame secondary" id="copy-room">초대 링크</button>
         </div>
         <input id="invite-link" type="url" aria-label="초대 링크" readonly hidden>
+        <h2>진행 순서</h2>
+        <ol id="lobby-games" class="lobby-games"></ol>
         <h2 id="players-heading">참가자</h2>
         <ul id="lobby-players" class="players"></ul>
         <button type="button" class="frame primary full" id="start-game" hidden>게임 시작</button>
@@ -121,8 +125,9 @@
       <header class="screen-heading"><div><h1 id="game-heading" tabindex="-1">큐브 세기</h1><p id="game-settings" class="subtle intro"></p></div></header>
       <div class="game-layout" id="game-layout">
         <div class="frame panel board-panel" id="board-panel">
-          <div class="board-stage">
+          <div class="board-stage" id="board-stage">
             <canvas id="board" role="img" aria-label="일정한 속도로 회전하는 3D 큐브 더미"></canvas>
+            <div id="variant-board" hidden></div>
           </div>
         </div>
         <aside class="frame panel answer-panel">
@@ -134,12 +139,12 @@
           <h2 id="question">큐브는 모두 몇 개일까요?</h2>
           <p id="question-help" class="subtle">가려진 큐브도 포함해 숫자를 입력하세요.</p>
           <form id="answer-form" class="form">
-            <label for="answer">전체 큐브 개수</label>
-            <input id="answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="숫자 입력" autocomplete="off" required>
+            <div id="answer-controls" class="form"></div>
             <button class="frame primary" type="submit">답 제출하기</button>
           </form>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
           <div id="result" class="frame reveal-box" role="status" hidden></div>
+          <p id="winner" class="winner display-text" hidden></p>
           <ul id="standings" class="players" hidden></ul>
           <div id="round-actions">
             <button type="button" class="frame secondary full" id="reveal-now" hidden>지금 채점하기</button>

@@ -57,7 +57,7 @@ button:disabled { cursor: default; opacity: .54; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 h1:focus { outline: none; }
 
-.frame, input:not([type="radio"]), select {
+.frame, input:not([type="checkbox"], [type="radio"]), select {
   border: var(--frame-width, var(--frame-medium)) solid transparent;
   border-image: var(--frame-texture) var(--frame-slice) round;
   background-clip: padding-box;
@@ -106,7 +106,7 @@ h1:focus { outline: none; }
 .subtle { color: var(--ink-muted); font-size: 14px; line-height: 1.65; }
 .intro { margin-top: var(--space-2); }
 label, legend { color: var(--ink); font-size: 13px; font-weight: 680; }
-input:not([type="radio"]), select {
+input:not([type="checkbox"], [type="radio"]), select {
   min-height: var(--target-size);
   width: 100%;
   --frame-width: 4px;

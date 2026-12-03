@@ -26,12 +26,12 @@
 | 보석 암시장, exchange collectibles (ep. 7) | 수집품 교역, choose a market trade against stock and set rewards |
 | 울타리 치기, close a single loop (ep. 8) | 고리 설계, select segments that form one loop and satisfy original corner clues |
 | 돼지 저금통, track coin movements (ep. 8) | 동전 추적, memorize updates and recover a named jar's balance |
-| 경매 빙고, bid for shapes toward a board objective (ep. 9) | 경매 모자이크, bid on pieces for the row or column they complete |
+| 경매 빙고, bid for shapes toward a board objective (ep. 9) | 경매 모자이크, bid on pieces for marked cells and share tied wins |
 | 대칭 퍼즐, form a symmetrical shape (ep. 10) | 거울 조각, complete a reflection by selecting missing cells |
-| 벽바둑 II, enclose territory with walls (ep. 10) | 경계 지도, choose a gate to close and maximize connected territory |
+| 벽바둑 II, enclose territory with walls (ep. 10) | 경계 지도, choose a gate to close and minimize the connected flag territory |
 | 신의 시험, complete equal line sums (ep. 9, 11) | 합계 정원, fill a generated magic square with a fixed set of missing tiles |
 | 히든 워드, infer a related word (ep. 11) | 단어 나침반, recover an original word from staged clues from an offline set |
-| 만국기, recognize flags from memory (ep. 12) | 국기 기억, recognize a distinct sequence in a shuffled set |
+| 만국기, recognize flags from memory (ep. 12) | 국기 기억, recognize previously shown flags in a shuffled set |
 | 수식의 탑, arrange values and operations (ep. 12) | 수식 작업대, choose operators and operands for a valid target |
 | 포인트 오목, spend points on contested locations (ep. 13) | 연결 경매, distribute tokens across a contested line to claim connections |
 | HIT, STAY, decide when to draw near a limit (ep. 13) | 한계선, pick how many cards to draw from partially known values |

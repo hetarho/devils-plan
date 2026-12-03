@@ -18,7 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T005 | Catalogue interface and illustrations | GAMES | T004 | todo |
+| T005 | Catalogue interface and illustrations | GAMES | T004 | doing@261203.games04 |
 | T006 | Browser and catalogue verification | GAMES | T005 | todo |
 
 ## next

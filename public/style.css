@@ -31,10 +31,55 @@ h2 { font-size: 21px; line-height: 1.4; letter-spacing: -.055em; }
 #name-count { position: absolute; top: 50%; right: var(--space-3); transform: translateY(-50%); color: var(--ink-soft); font-size: 12px; pointer-events: none; }
 fieldset { border: 0; padding: 0; min-width: 0; margin: var(--space-4) 0 var(--space-1); }
 legend { margin-bottom: var(--space-2); }
-.game-choice { --frame-width: var(--frame-small); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); padding: var(--space-2); background-color: #201912; background-image: var(--surface-quiet); cursor: pointer; }
-.game-choice img { display: block; width: clamp(70px, 14vw, 104px); height: 68px; object-fit: cover; object-position: 74% center; }
-.game-choice input { margin: 0; width: 17px; height: 17px; accent-color: var(--focus); }
-.game-choice strong { font-size: 18px; }
+.catalogue-screen { max-width: 925px; }
+.game-order {
+  --frame-width: var(--frame-small);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  background: var(--surface-field);
+}
+.order-title { color: var(--ink-amber); font-size: 13px; }
+#game-order, .lobby-games { font-size: 14px; padding-left: 24px; margin: var(--space-1) 0; }
+#game-order li { padding-left: var(--space-1); }
+#game-order li span { display: inline-block; min-width: 9em; }
+#game-order li::marker, .lobby-games li::marker { color: var(--ink-amber); }
+.order-button { border: 0; background: transparent; color: var(--ink-amber); min-width: 40px; min-height: 40px; }
+.lobby-games { margin: var(--space-2) 0 var(--space-5); line-height: 1.9; }
+.catalogue-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-3); }
+.catalogue-filters .secondary[aria-pressed="true"] { color: var(--ink); background-image: var(--surface-action-active); }
+.game-catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-height: 555px;
+  overflow: auto;
+  padding: 3px;
+  scrollbar-color: #8a6b4b #1c1715;
+}
+.game-choice {
+  --frame-width: var(--frame-small);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-image: var(--surface-quiet);
+  cursor: pointer;
+}
+.game-choice:hover, .game-choice:has(:checked) { background-image: var(--surface-action); }
+.game-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.game-art {
+  grid-column: 1 / -1;
+  place-self: center;
+  width: min(100%, 145px);
+  aspect-ratio: 1;
+  background: var(--charcoal-texture) center / cover;
+  background-image: url("/assets/game-catalog.webp");
+  background-size: 300% 300%;
+}
+.cube-art { background-image: url("/assets/cube-cover.webp"); background-size: cover; background-position: 69% center; }
+.game-choice input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--focus); }
+.game-choice strong { font-size: 16px; }
 .game-choice small { display: block; font-size: 12px; font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
 .settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
@@ -80,6 +125,68 @@ legend { margin-bottom: var(--space-2); }
 #round-actions:not(:has(> :not([hidden]))) { display: none; }
 .finished-layout { grid-template-columns: minmax(0, 540px); }
 
+.board-stage.is-puzzle { height: auto; min-height: 170px; overflow: visible; }
+#variant-board { padding: var(--space-5); display: grid; gap: var(--space-4); }
+.puzzle-notes { margin: 0; padding-left: var(--space-5); color: var(--ink-muted); }
+.puzzle-notes li + li { margin-top: var(--space-2); }
+.puzzle-grid-block h3 { font: 650 15px/1.45 var(--font-display); margin: 0 0 var(--space-2); color: var(--ink-amber); }
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--space-1);
+  width: min(100%, calc(var(--columns) * 145px));
+}
+.puzzle-tile {
+  position: relative;
+  background: var(--surface-field);
+  border: 2px solid transparent;
+  border-image: var(--frame-texture) var(--frame-slice) round;
+  color: var(--ink);
+  padding: var(--space-1);
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: clamp(12px, 2vw, 16px);
+  overflow-wrap: anywhere;
+}
+.puzzle-tile[data-tone="amber"] { color: #f6d7a7; background-image: linear-gradient(#50371980, #50371980), var(--charcoal-texture); }
+.puzzle-tile[data-tone="mint"] { color: #d4fae5; background-image: linear-gradient(#19534082, #19534082), var(--charcoal-texture); }
+.puzzle-tile[data-tone="blue"] { color: #d5eaff; background-image: linear-gradient(#1d375b90, #1d375b90), var(--charcoal-texture); }
+.puzzle-tile[data-tone="violet"] { color: #f6daff; background-image: linear-gradient(#48265a9c, #48265a9c), var(--charcoal-texture); }
+.puzzle-tile[data-tone="red"] { color: #ffd2cc; background-image: linear-gradient(#632a28a0, #632a28a0), var(--charcoal-texture); }
+.puzzle-tile[data-tone="wall"], .puzzle-tile[data-tone="muted"] { color: var(--ink-soft); }
+.puzzle-tile[data-tone="empty"] { border: 0; background: none; }
+.puzzle-tile[data-tone="flag"] { min-height: 100px; font-size: 26px; }
+.puzzle-tile[data-tone="track"] { color: var(--ink-soft); }
+.puzzle-tile[aria-pressed="true"], .puzzle-options button[aria-pressed="true"] {
+  color: var(--ink);
+  background-image: var(--surface-action-active);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.puzzle-tile[data-order]::after {
+  content: attr(data-order);
+  position: absolute;
+  inset: 0 0 auto auto;
+  background: var(--surface-field);
+  color: var(--ink-amber);
+  padding-inline: 2px;
+  font-size: 10px;
+}
+.puzzle-tile[data-order]:focus-visible { outline-offset: -4px; }
+.puzzle-field { display: grid; gap: var(--space-1); }
+.puzzle-options { display: grid; gap: var(--space-2); }
+.puzzle-options small { display: block; font-weight: 400; }
+.observation-clock { color: var(--ink-amber); font-weight: 680; }
+.winner { margin-top: var(--space-3); color: var(--ink-amber); overflow-wrap: anywhere; }
+#standings li { display: block; }
+.standing-row { display: flex; justify-content: space-between; gap: var(--space-3); }
+#standings details { color: var(--ink-muted); margin-top: var(--space-2); }
+#standings summary { cursor: pointer; }
+#standings dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); font-size: 13px; }
+#standings dd { margin: 0; }
+
 @media (max-width: 680px) {
   .shell { width: calc(100% - 28px); }
   .topbar-inner { min-height: 56px; }
@@ -95,6 +202,9 @@ legend { margin-bottom: var(--space-2); }
   .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .board-panel { --frame-width: var(--frame-medium); }
   .board-stage { height: clamp(240px, 72vw, 334px); }
+  .game-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 450px; }
+  #variant-board { padding: var(--space-3); }
+  .puzzle-tile { min-height: 34px; padding-inline: 2px; }
 }
 @media (max-width: 360px) {
   .screen-heading .primary { padding-inline: var(--space-1); }
