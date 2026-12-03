@@ -18,9 +18,8 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T013 | Play a shared roulette match with private tools | GAMES | T011 | todo |
 | T014 | Recheck the catalogue and raise puzzle difficulty | GAMES | T012 T013 | todo |
 | T015 | Fill open room seats with computer players | GAMES | T013 | todo |
 
 ## next
-- gusta-implement-task T013
+- gusta-implement-task T014 T015
