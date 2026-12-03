@@ -10,6 +10,7 @@ import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs"
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp" };
 const roomLifetime = 12 * 60 * 60 * 1000;
+const difficultyLevels = Object.keys(DIFFICULTIES);
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -52,7 +53,7 @@ function roomSettings(body) {
   const games = body.games ?? [body.game];
   need(Array.isArray(games) && games.length > 0 && games.length <= GAME_BY_ID.size &&
     new Set(games).size === games.length && games.every(id => GAME_BY_ID.has(id)), 400, "게임을 하나 이상 선택해 주세요.");
-  need(Object.hasOwn(DIFFICULTIES, difficulty), 400, "난이도를 선택해 주세요.");
+  need(difficulty === "random" || difficultyLevels.includes(difficulty), 400, "난이도를 선택해 주세요.");
   need(ROUND_OPTIONS.includes(rounds), 400, "라운드 수를 확인해 주세요.");
   need(Number.isInteger(capacity) && capacity >= 1 && capacity <= 6, 400, "정원은 1~6명으로 설정해 주세요.");
   return { title, game: games[0], games, difficulty, rounds, capacity };
@@ -81,6 +82,7 @@ function roomState(room, self) {
     settings: room.settings,
     gameIndex: room.gameIndex,
     gameId: currentGame(room),
+    gameDifficulty: room.gameDifficulty,
     startedAt: room.startedAt,
     serverTime: Date.now(),
     hostId: room.hostId,
@@ -125,7 +127,10 @@ function startRound(room) {
 }
 
 function startGame(room) {
-  room.quiz = createGameQuiz(currentGame(room), randomInt(2 ** 32), room.settings);
+  const { difficulty, rounds } = room.settings;
+  const level = difficulty === "random" ? difficultyLevels[randomInt(difficultyLevels.length)] : difficulty;
+  room.quiz = createGameQuiz(currentGame(room), randomInt(2 ** 32), { difficulty: level, rounds });
+  room.gameDifficulty = level;
   room.round = 0;
   startRound(room);
 }
@@ -241,6 +246,7 @@ export function createGameServer() {
         room.stage = "lobby";
         room.round = 0;
         room.gameIndex = 0;
+        room.gameDifficulty = undefined;
         room.quiz = null;
         room.startedAt = undefined;
         for (const player of room.players) {

@@ -11,6 +11,7 @@
 - GAMES-4 [o] Use a new ivory ceramic cube cover and a shared tabletop illustration atlas in the textured design. →! DESIGN-2
 - GAMES-5 [o] List game choices by the first episode in which the reference game was played, then its order within that episode. Show the first episode and match directly below the title in the catalogue and during play.
   - The [episode timeline](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인), the [episode 1 recap](https://onlogon.tistory.com/45), the [episode 2 recap](https://onlogon.tistory.com/46), and the [episode 8 recap](https://onlogon.tistory.com/73) establish the debut episodes. Count the Rectangles was played again in episode 12. The first Divine Test attempt was in episode 8. The [semifinal recap](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인/6일차) places the exile final before the main match.
+  - The captions confirm the order within episodes [7](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html), [8](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E08.en.html), [10](https://subtitlely.com/subtitle/dtbo5m70peekb8l870jponua), and [12](https://subtitlely.com/subtitle/b50b8yjzyww4t0yiwuci7v9s).
 
 - GAMES-6 [o] Give each player the room's configured starting pieces, from zero to ten. Default to one in new room forms. Pieces belong to one room series.
   - On each game's final reveal, award two pieces to first place and one to second place. Equal game scores share the rank and reward. Use competition ranks and require a positive score from play to earn pieces.
@@ -30,17 +31,17 @@
 | 러시안 룰렛, hidden positions and rotation | 경보 회로, combine a rotation and an exit to route through safe indicators | 5 · 감옥 매치 |
 | 피스 퍼즐, fit pieces to a silhouette | 조각 맞춤, place two generated pieces on a board | 6 · 유배지 매치 |
 | 달라진 그림 찾기, spot changes after memorizing | 변화 탐지, select changed tiles in an illustrated grid | 6 · 유배지 매치 |
-| 보석 암시장, exchange collectibles | 수집품 교역, choose a market trade against stock and set rewards | 7 · 메인 매치 |
 | 비밀 코드, satisfy filters over a labeled set | 단서 암호, use intersecting properties to select key cards | 7 · 유배지 매치 |
-| 돼지 저금통, track coin movements | 동전 추적, memorize updates and recover a named jar's balance | 8 · 감옥 매치 |
+| 보석 암시장, exchange collectibles | 수집품 교역, choose a market trade against stock and set rewards | 7 · 메인 매치 |
 | 울타리 치기, close a single loop | 고리 설계, select segments that form one loop and satisfy original corner clues | 8 · 유배지 매치 |
+| 돼지 저금통, track coin movements | 동전 추적, memorize updates and recover a named jar's balance | 8 · 감옥 매치 |
 | 신의 시험, complete equal line sums | 합계 정원, fill a generated magic square with a fixed set of missing tiles | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | 경매 모자이크, bid on pieces for marked cells and share tied wins | 9 · 메인 매치 |
-| 벽바둑 II, enclose territory with walls | 경계 지도, choose a gate to close and minimize the connected flag territory | 10 · 감옥 매치 |
 | 대칭 퍼즐, form a symmetrical shape | 거울 조각, complete a reflection by selecting missing cells | 10 · 유배지 매치 |
+| 벽바둑 II, enclose territory with walls | 경계 지도, choose a gate to close and minimize the connected flag territory | 10 · 감옥 매치 |
 | 히든 워드, infer a related word | 단어 나침반, recover an original word from staged clues from an offline set | 11 · 메인 매치 |
-| 수식의 탑, arrange values and operations | 수식 작업대, choose operators and operands for a valid target | 12 · 감옥 매치 |
 | 만국기, recognize flags from memory | 국기 기억, recognize previously shown flags in a shuffled set | 12 · 유배지 매치 |
+| 수식의 탑, arrange values and operations | 수식 작업대, choose operators and operands for a valid target | 12 · 감옥 매치 |
 | 포인트 오목, spend points on contested locations | 연결 경매, distribute tokens across a contested line to claim connections | 13 · 유배지 최종전 |
 | HIT, STAY, decide when to draw near a limit | 한계선, pick how many cards to draw from partially known values | 13 · 메인 매치 |
 | 그라데이션, infer positions or values in sorted containers | 색띠 추론, predict the missing ordered values using sum clues | 13 · 감옥 매치 |
