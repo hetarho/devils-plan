@@ -18,10 +18,10 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T003 | Ordered game series and aggregate scores | GAMES | - | doing@261203.games04 |
 | T004 | Original catalogue game engines | GAMES | T003 | todo |
 | T005 | Catalogue interface and illustrations | GAMES | T004 | todo |
 | T006 | Browser and catalogue verification | GAMES | T005 | todo |
 
 ## next
+- gusta-implement-task T004
 - Validate all 28 catalogue entries and the LAN room series.
