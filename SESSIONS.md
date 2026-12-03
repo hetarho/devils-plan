@@ -11,13 +11,6 @@
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
 - 261203 decided GAMES-6: Starting pieces 0–10 (default one), top two earn two and one, and one reserved piece adds five points up to 100 → a shared optional advantage keeps each game and the existing total score scale intact.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T007 | ep05 | gusta-session-start-ep05-dfb82f88 | b2864e95ad60 | 2026-12-03T04:41Z |
-| T008 | pcs06 | gusta-session-start-pcs06-ceb320ab | a766e31 | 2026-12-03T04:58Z |
-| T009 | pcs06 | gusta-session-start-pcs06-ceb320ab | e810c96 | 2026-12-03T05:02Z |
-
 ## log
 - 261203 T009 done
 - 261203 T008 done
