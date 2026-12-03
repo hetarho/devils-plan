@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
+import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
-import { GAMES } from "./public/catalog.js";
+import { GAMES, ROULETTE_ID } from "./public/catalog.js";
 import { PIECE_BONUS } from "./public/pieces.js";
 import { createGameServer } from "./server.mjs";
 import { createQuiz, DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
@@ -111,14 +112,14 @@ test("room discovery, solo capacity, unlimited cube retries, live rankings and c
   assert.equal((await request(soloPath + "/start", {}, solo.token)).stage, "question");
 });
 
-test("all 28 catalogue games produce valid samples and bounded grades", () => {
+test("all catalogue quizzes produce valid samples and bounded grades", () => {
   assert.equal(GAMES.length, 28);
   assert.equal(new Set(GAMES.map(game => game.id)).size, GAMES.length);
   const episodes = GAMES.map(game => game.episode);
   assert.deepEqual(episodes, episodes.toSorted((a, b) => a - b));
   assert.deepEqual([...new Set(episodes)], Array.from({ length: 14 }, (_, index) => index + 1));
   assert.ok(GAMES.every(game => game.match.length > 0));
-  for (const { id } of GAMES) {
+  for (const { id } of GAMES.filter(game => game.id !== ROULETTE_ID)) {
     for (const difficulty of Object.keys(DIFFICULTIES)) {
       for (let seed = 1; seed <= 60; seed += 1) {
         const puzzles = createGameQuiz(id, Math.imul(seed, 2654435761), { difficulty, rounds: 7 });
@@ -212,6 +213,18 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   const recorded = [];
 
   for (const [gameIndex, game] of games.entries()) {
+    if (game === ROULETTE_ID) {
+      assert.equal(room.roundLimit, 1);
+      assert.equal(room.roulette.seats.length, 6);
+      while (room.stage === "question") {
+        now = room.roulette.dueAt;
+        room = await request(path, undefined, token);
+      }
+      recorded.push(room.players[0].gameScores[gameIndex]);
+      assert.equal(room.roulette.result.filter(seat => seat.survived).length, 4);
+      room = await request(path + "/next", { gameIndex, round: 0 }, token);
+      continue;
+    }
     let points = 0;
     for (let round = 0; round < settings.rounds; round += 1) {
       assert.equal(room.gameIndex, gameIndex);
@@ -250,6 +263,68 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   assert.deepEqual(rematch.settings.games, games);
   assert.deepEqual(rematch.players[0].gameScores, []);
   assert.equal(rematch.players[0].totalScore, 0);
+});
+
+test("roulette tools are turn-bound, shared actions are public, and private tools are redacted", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token: host } = await request("", {
+    game: ROULETTE_ID, title: "룰렛", name: "방장", rounds: 3, capacity: 2, difficulty: "normal",
+  }, undefined, 201);
+  const path = "/" + state.code;
+  const { state: guestState, token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  let room = await request(path + "/start", {}, host);
+  assert.equal(room.roulette.credits, 16);
+  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 4);
+  assert.ok(room.roulette.seats.every(seat => !("credits" in seat)));
+  const first = { gameIndex: 0, turn: 1, value: { tool: "private", tile: 5 } };
+  await request(path + "/turn", first, guest, 409);
+  await request(path + "/turn", { ...first, value: { tool: ["private"], tile: 5 } }, host, 400);
+  room = await request(path + "/turn", first, host);
+  assert.equal(room.roulette.credits, 14);
+  assert.deepEqual(room.roulette.log[0].tiles.map(tile => tile.tile), [6, 1]);
+  const peer = await request(path, undefined, guest);
+  assert.deepEqual(peer.roulette.log[0], { turn: 1, actor: state.selfId, name: "방장", label: "비공개 행동" });
+  assert.equal(peer.roulette.credits, 16);
+  await request(path + "/turn", first, host, 409);
+  while (room.roulette.activeId !== guestState.selfId) {
+    now = room.roulette.dueAt;
+    room = await request(path, undefined, host);
+  }
+  const publicTurn = { gameIndex: 0, turn: room.roulette.turn, value: { tool: "public", tile: 0 } };
+  const result = await request(path + "/turn", publicTurn, guest);
+  room = await request(path, undefined, host);
+  assert.deepEqual(room.roulette.log.at(-1), result.roulette.log.at(-1));
+  assert.equal(room.roulette.log.at(-1).tiles.length, 2);
+  while (room.roulette.activeId !== state.selfId) {
+    now = room.roulette.dueAt;
+    room = await request(path, undefined, host);
+  }
+  const beforeRotation = room.roulette.seats.map(seat => seat.tile);
+  room = await request(path + "/turn", { gameIndex: 0, turn: room.roulette.turn, value: { tool: "rotate2" } }, host);
+  assert.deepEqual(room.roulette.seats.map(seat => seat.tile), beforeRotation.map((_, i) => beforeRotation[(i + 4) % 6]));
+  while (room.stage === "question") {
+    now = room.roulette.dueAt;
+    room = await request(path, undefined, host);
+  }
+  assert.equal(room.roulette.result.filter(seat => seat.survived).length, 4);
+  assert.equal((await request(path + "/next", { gameIndex: 0, round: 0 }, host)).stage, "finished");
+});
+
+test("roulette exchange combines different players' deposits and keeps them private", () => {
+  const people = Array.from({ length: 6 }, (_, index) => ({ id: String(index), name: String(index) }));
+  const game = createRoulette(people, 9, "normal", 0);
+  const first = game.seats[0];
+  const second = game.seats[1];
+  const before = [...game.hazards];
+  const tile = before.findIndex((penalty, i) => penalty !== before[(i + 1) % before.length]);
+  playTurn(game, { tool: "swap", tile, amount: 3 }, 0);
+  assert.deepEqual(game.hazards, before);
+  playTurn(game, { tool: "swap", tile, amount: 3 }, 0);
+  assert.equal(game.pool, 0);
+  assert.equal(game.hazards[tile], !before[tile]);
+  assert.deepEqual(rouletteView(game, second.id).log[1].tiles.map(entry => entry.penalty), [!before[tile], before[tile]]);
+  assert.equal(rouletteView(game, first.id).log[1].label, "비공개 행동");
 });
 
 test("flag observation hides the answer grid and saved selections score at the deadline", async t => {

@@ -1,6 +1,7 @@
+import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
 import { DIFFICULTIES } from "./puzzles.js";
-import { GAME_BY_ID, gameOrigin } from "./catalog.js";
+import { GAME_BY_ID, ROULETTE_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./pieces.js";
@@ -207,7 +208,9 @@ function renderStandings(players, games) {
 
 function settingsText(settings, difficulty = settings.difficulty) {
   const label = difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
-  return `${label} · 게임당 ${settings.rounds}라운드 · 최대 ${settings.capacity}명`;
+  const lengths = settings.games.includes(ROULETTE_ID) ? ["룰렛 한 판"] : [];
+  if (settings.games.some(game => game !== ROULETTE_ID)) lengths.push(`문제 게임 ${settings.rounds}라운드`);
+  return [label, ...lengths, `최대 ${settings.capacity}명`].join(" · ");
 }
 
 function renderLobby() {
@@ -293,16 +296,16 @@ function flagDraftWriter() {
 }
 
 function renderGame(oldRoom, serverTime) {
-  const { stage, players, selfId, hostId, puzzle, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, roulette, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
   const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
   const revealed = stage === "reveal";
   const waiting = stage === "question" && room.submitted;
-  const isCube = Boolean(puzzle.board);
+  const isCube = Boolean(puzzle?.board);
   const countdown = stage === "countdown";
-  const choosingFlags = stage === "question" && puzzle.phase === "choose";
-  const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}/${puzzle.phase ?? ""}`;
+  const choosingFlags = stage === "question" && puzzle?.phase === "choose";
+  const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
 
   if (!finished && activeBoard !== key) {
     activeBoard = key;
@@ -311,15 +314,21 @@ function renderGame(oldRoom, serverTime) {
     $("board-stage").classList.toggle("is-puzzle", !isCube);
     if (isCube) board.set(puzzle.board, elapsed);
     else board.clear();
-    challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
+    if (roulette) {
+      challenge.clear();
+      renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
+        roomAction("turn", trigger, { gameIndex, turn: roulette.turn, value });
+      });
+    } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
   } else if (finished && activeBoard) {
     activeBoard = undefined;
     board.clear();
     challenge.clear();
   }
-  challenge.enable(stage === "question" && !waiting && puzzle.phase !== "observe");
+  challenge.enable(Boolean(puzzle && stage === "question" && !waiting && puzzle.phase !== "observe"));
   renderCubeProgress(isCube && !finished, players, countdown ? Math.max(0, nextAt - serverTime) : undefined);
-  renderAnswerClock(choosingFlags && !waiting ? answerUntil - serverTime : undefined);
+  const deadline = choosingFlags && !waiting ? answerUntil : roulette?.activeId === selfId ? roulette.dueAt : undefined;
+  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
@@ -330,17 +339,19 @@ function renderGame(oldRoom, serverTime) {
   $("game-layout").classList.toggle("finished-layout", finished);
   $("board-panel").hidden = finished;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
-    `게임 ${gameIndex + 1}/${settings.games.length} · 문제 ${round + 1}/${roundLimit}`;
+    `게임 ${gameIndex + 1}/${settings.games.length} · ${roulette ? roulette.turn + "번째 턴" : `문제 ${round + 1}/${roundLimit}`}`;
   $("score-label").textContent = !finished && settings.games.length > 1 ?
     `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.totalScore}점`;
-  $("progress").hidden = finished;
+  $("progress").hidden = finished || Boolean(roulette);
   $("progress").replaceChildren(...Array.from({ length: roundLimit }, (_, index) => {
     const bar = document.createElement("i");
     bar.className = index < round ? "past" : index === round ? "active" : "";
     return bar;
   }));
 
-  $("question").textContent = finished ? "순위" : puzzle.prompt;
+  const activeSeat = roulette?.seats.find(seat => seat.id === roulette.activeId);
+  const roulettePrompt = revealed ? "타일 공개" : roulette?.activeId === selfId ? "내 차례예요" : activeSeat?.name + " 차례";
+  $("question").textContent = finished ? "순위" : puzzle?.prompt ?? roulettePrompt;
   const submitted = players.filter(player => player.submitted).length;
   let status = waiting ? `답안 제출 완료 · ${submitted} / ${players.length}명` : "";
   if (isCube && stage === "question" && room.feedback) status = room.feedback.message;

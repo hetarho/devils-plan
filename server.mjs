@@ -4,9 +4,11 @@ import { readFile } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
-import { GAME_BY_ID } from "./public/catalog.js";
+import { GAME_BY_ID, ROULETTE_ID } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
+
+import { advanceRoulette, createRoulette, playTurn, replaceWithBot, rouletteView, validTurn } from "./games/roulette.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png" };
@@ -129,8 +131,7 @@ function roomState(room, self, now) {
     submitted: self.answer !== null,
     choice: self.answer,
     players: room.players.map(player => {
-      const activeScore = gradeValue(player, room);
-      const gameScores = room.quiz ? [...player.gameScores, activeScore] : player.gameScores;
+      const gameScores = room.roundLimit ? [...player.gameScores, gradeValue(player, room)] : player.gameScores;
       return {
         id: player.id, name: player.name, score: player.score, gameScores,
         pieces: player.pieces, pieceReserved: player.pieceReserved, pieceBonus: player.pieceBonus, piecesEarned: player.piecesEarned,
@@ -139,6 +140,7 @@ function roomState(room, self, now) {
         ...(room.cubeOrder && { solveRank: room.cubeOrder.indexOf(player.id) + 1 || null }),
       };
     }),
+    roulette: room.roulette && rouletteView(room.roulette, self.id),
     puzzle: puzzle?.view.answerWindow ? flagView(room, self, puzzle, now, reveal) : puzzle && {
       ...puzzle.view,
       ...(reveal && currentGame(room) === GAME_ID && { answer: puzzle.sample }),
@@ -190,7 +192,21 @@ function submitCube(room, self, value, now) {
   countdownIfSolved(room, now);
 }
 
+function finishRoulette(room) {
+  for (const player of room.players) {
+    const { survived } = room.roulette.result.find(seat => seat.id === player.id);
+    player.feedback = { points: Number(survived), message: survived ? "벌점 타일을 피했어요." : "벌점 타일이 내 자리에 놓였어요." };
+    player.score = player.feedback.points;
+  }
+  awardPieces(room);
+  room.stage = "reveal";
+}
+
 function advanceTimed(room, now) {
+  if (room.stage === "question" && room.roulette) {
+    advanceRoulette(room.roulette, now);
+    if (room.roulette.result) finishRoulette(room);
+  }
   if (room.stage === "question" && room.answerUntil && now >= room.answerUntil) {
     for (const player of room.players) player.answer ??= player.flagDraft?.length ? player.flagDraft : null;
     grade(room);
@@ -213,9 +229,9 @@ function startRound(room, now) {
   room.nextAt = undefined;
   room.cubeOrder = currentGame(room) === GAME_ID ? [] : undefined;
   room.cubeSeats = room.players.length;
-  const view = room.quiz[room.round].view;
-  room.answerAt = view.answerWindow ? now + memoryDuration(view) : undefined;
-  room.answerUntil = view.answerWindow ? room.answerAt + view.answerWindow : undefined;
+  const view = room.quiz?.[room.round].view;
+  room.answerAt = view?.answerWindow ? now + memoryDuration(view) : undefined;
+  room.answerUntil = view?.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
     player.answer = null;
     player.feedback = null;
@@ -226,9 +242,12 @@ function startRound(room, now) {
 function startGame(room, now) {
   const { difficulty, rounds } = room.settings;
   const level = difficulty === "random" ? difficultyLevels[randomInt(difficultyLevels.length)] : difficulty;
-  room.quiz = createGameQuiz(currentGame(room), randomInt(2 ** 32), { difficulty: level, rounds });
+  const seed = randomInt(2 ** 32);
+  const roulette = currentGame(room) === ROULETTE_ID;
+  room.roulette = roulette ? createRoulette(room.players, seed, level, now) : undefined;
+  room.quiz = roulette ? null : createGameQuiz(currentGame(room), seed, { difficulty: level, rounds });
   room.gameDifficulty = level;
-  room.roundLimit = rounds;
+  room.roundLimit = roulette ? 1 : rounds;
   for (const player of room.players) {
     player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
     if (player.pieceReserved) player.pieces -= 1;
@@ -291,7 +310,7 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 201, { token: host.token, state: roomState(room, host, now) });
     }
 
-    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|draft|reveal|next|leave|rematch|pieces))?$/);
+    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|turn|draft|reveal|next|leave|rematch|pieces))?$/);
     need(route, 404, "요청한 메뉴가 없습니다.");
     const [, code, action] = route;
     const room = rooms.get(code);
@@ -309,7 +328,7 @@ export function createGameServer({ clock = Date.now } = {}) {
     }
 
     const token = request.headers.authorization?.match(/^Bearer ([a-f0-9]{48})$/)?.[1];
-    const self = room.players.find(player => player.token === token);
+    const self = token && room.players.find(player => player.token === token);
     need(self, 403, "방에 다시 입장해 주세요.");
     room.updated = clock();
     if (!action && request.method === "GET") return sendJson(response, 200, roomState(room, self, now));
@@ -325,7 +344,8 @@ export function createGameServer({ clock = Date.now } = {}) {
       else {
         if (room.hostId === self.id) room.hostId = room.players[0].id;
         if (room.stage === "question") {
-          if (room.cubeOrder) countdownIfSolved(room, now);
+          if (room.roulette) replaceWithBot(room.roulette, self.id, now);
+          else if (room.cubeOrder) countdownIfSolved(room, now);
           else if (room.players.every(player => player.answer !== null)) grade(room);
         }
       }
@@ -350,8 +370,19 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 200, {});
     }
 
+    if (action === "turn") {
+      const game = room.roulette;
+      need(room.stage === "question" && game && body.gameIndex === room.gameIndex && body.turn === game.turn,
+        409, "이미 지나간 차례예요.");
+      need(game.seats[game.current].id === self.id, 409, "내 차례에만 도구를 쓸 수 있어요.");
+      need(validTurn(game, body.value), 400, "선택한 도구와 크레딧을 확인해 주세요.");
+      playTurn(game, body.value, now);
+      if (game.result) finishRoulette(room);
+      return sendJson(response, 200, roomState(room, self, now));
+    }
+
     if (action === "answer") {
-      need(room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드입니다.");
+      need(room.quiz && room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드입니다.");
       const { view } = room.quiz[room.round];
       need(now - room.startedAt >= memoryDuration(view), 409, "관찰 시간이 끝난 뒤 제출할 수 있습니다.");
       need(validAnswer(view.input, body.value), 400, "답안 형식을 다시 확인해 주세요.");
@@ -369,7 +400,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         startGame(room, now);
       }
       if (action === "reveal") {
-        need(!room.cubeOrder && !room.answerUntil && room.stage === "question" && matchesRound(room, body) && self.answer !== null, 409, "진행 중인 라운드에 답을 제출해 주세요.");
+        need(room.quiz && !room.cubeOrder && !room.answerUntil && room.stage === "question" && matchesRound(room, body) && self.answer !== null, 409, "진행 중인 라운드에 답을 제출해 주세요.");
         grade(room);
       }
       if (action === "next") {
@@ -383,6 +414,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         room.gameIndex = 0;
         room.gameDifficulty = undefined;
         room.quiz = null;
+        room.roulette = undefined;
         room.cubeOrder = undefined;
         room.roundLimit = undefined;
         room.answerAt = undefined;

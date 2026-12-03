@@ -92,29 +92,6 @@ function market(random) {
     });
 }
 
-function circuit(random, difficulty) {
-  const size = difficulty === "easy" ? 6 : 8;
-  const sections = random.shuffle([...range(size - 3).map(() => "◇"), "⚑", "⨯", "⨯"]);
-  const signal = random.pick(range(size).filter(index => sections[index] === "◇" && sections[(index + 1) % size] !== "⨯"));
-  const required = random.int(0, 2);
-  const exit = (signal + required) % size;
-  const escapes = range(3).map(steps => (exit + size - steps) % size).filter(index =>
-    sections[index] === "◇" && sections[(index + 1) % size] !== "⨯");
-  const rotations = range(3).map(value => option(value, `${value}칸`));
-  const exits = range(size).map(value => option(value, `${value + 1}번`));
-  return challenge("회로를 돌려 안전한 출구를 맞추세요.", fields([["회전량", rotations], ["출발 번호", exits]]),
-    [String((exit + size - escapes[0]) % size), String(escapes[0])], {
-      notes: [
-        `시계 방향으로 최대 두 칸 회전해서 ${exit + 1}번 출구로 나가세요.`,
-        "◇에서 출발하세요. 출발 위치 기준 시계 방향 바로 다음 칸이 경보(⨯)면 통과할 수 없습니다.",
-        "통과할 수 있는 경로 중 회전을 가장 적게 하는 경로를 선택하세요.",
-      ],
-      grids: [grid(size / 2, sections.map((mark, index) => tile(`${index + 1} ${mark}`,
-        mark === "⨯" ? "wall" : mark === "◇" ? "mint" : "amber")))],
-      explanation: `${escapes[0] + 1}번에서 출발해 ${(exit + size - escapes[0]) % size}칸 회전하면 ${exit + 1}번 출구로 갑니다.`,
-    });
-}
-
 function collectibleMarket(random) {
   const types = ["자수정", "호박", "비취"];
   const hand = random.shuffle([2, 1, 1]);
@@ -265,7 +242,6 @@ export const strategyGames = Object.freeze({
   garden,
   shelf,
   market,
-  circuit,
   "gem-exchange": collectibleMarket,
   "auction-mosaic": mosaicAuction,
   boundary: boundedTerritory,
