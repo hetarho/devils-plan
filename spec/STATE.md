@@ -18,7 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T007 | Broadcast order and random difficulty | GAMES | - | todo |
+| T007 | Broadcast order and random difficulty | GAMES | - | doing@261203.ep05 |
 
 ## next
 - gusta-implement-task T007

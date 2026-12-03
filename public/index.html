@@ -78,6 +78,7 @@
               <option value="easy">쉬움</option>
               <option value="normal" selected>보통</option>
               <option value="hard">어려움</option>
+              <option value="random">랜덤 (게임마다 추첨)</option>
             </select>
           </label>
           <label>게임당 라운드
@@ -122,7 +123,13 @@
 
     <section id="game" class="screen" aria-labelledby="game-heading" hidden>
       <button type="button" class="muted-button" data-leave>← 방 나가기</button>
-      <header class="screen-heading"><div><h1 id="game-heading" tabindex="-1">큐브 세기</h1><p id="game-settings" class="subtle intro"></p></div></header>
+      <header class="screen-heading">
+        <div>
+          <h1 id="game-heading" tabindex="-1">큐브 세기</h1>
+          <p id="game-origin" class="game-origin" hidden></p>
+          <p id="game-settings" class="subtle intro"></p>
+        </div>
+      </header>
       <div class="game-layout" id="game-layout">
         <div class="frame panel board-panel" id="board-panel">
           <div class="board-stage" id="board-stage">

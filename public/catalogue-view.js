@@ -1,4 +1,4 @@
-import { CATEGORIES, GAMES, GAME_BY_ID } from "./catalog.js";
+import { CATEGORIES, GAMES, GAME_BY_ID, gameOrigin } from "./catalog.js";
 
 export function createCatalogue(list, filters, order, count) {
   let games = [];
@@ -51,15 +51,19 @@ export function createCatalogue(list, filters, order, count) {
     const name = document.createElement("strong");
     name.className = "display-text";
     name.textContent = game.name;
+    const origin = document.createElement("small");
+    origin.className = "game-origin";
+    origin.id = `origin-${game.id}`;
+    origin.textContent = gameOrigin(game);
     const description = document.createElement("small");
     description.id = `description-${game.id}`;
     description.textContent = game.description;
-    caption.append(name, description);
+    caption.append(name, origin, description);
     const input = document.createElement("input");
     input.type = "checkbox";
     input.value = game.id;
     input.setAttribute("aria-label", game.name);
-    input.setAttribute("aria-describedby", description.id);
+    input.setAttribute("aria-describedby", `${origin.id} ${description.id}`);
     input.addEventListener("change", () => {
       if (input.checked) games.push(game.id);
       else games.splice(games.indexOf(game.id), 1);

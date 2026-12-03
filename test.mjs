@@ -65,6 +65,7 @@ test("room discovery, solo capacity, shared numeric answers, and host progressio
   await request(path + "/start", {}, guest.token, 403);
   let hostView = await request(path + "/start", {}, owner.token);
   assert.equal((await request(""))[0].stage, "question");
+  assert.equal(hostView.gameDifficulty, "easy");
 
   for (let round = 0; round < settings.rounds; round += 1) {
     const guestView = await request(path, undefined, guest.token);
@@ -102,6 +103,10 @@ test("room discovery, solo capacity, shared numeric answers, and host progressio
 test("all 28 catalogue games produce valid samples and bounded grades", () => {
   assert.equal(GAMES.length, 28);
   assert.equal(new Set(GAMES.map(game => game.id)).size, GAMES.length);
+  const episodes = GAMES.map(game => game.episode);
+  assert.deepEqual(episodes, episodes.toSorted((a, b) => a - b));
+  assert.deepEqual([...new Set(episodes)], Array.from({ length: 14 }, (_, index) => index + 1));
+  assert.ok(GAMES.every(game => game.match.length > 0));
   for (const { id } of GAMES) {
     for (const difficulty of Object.keys(DIFFICULTIES)) {
       for (let seed = 1; seed <= 60; seed += 1) {
@@ -178,4 +183,43 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   assert.deepEqual(rematch.settings.games, games);
   assert.deepEqual(rematch.players[0].gameScores, []);
   assert.equal(rematch.players[0].totalScore, 0);
+});
+
+test("random difficulty is shared for each game and cleared for a rematch", async t => {
+  const request = await roomClient(t);
+  const games = [GAME_ID, "rect-sum"];
+  const { state, token: host } = await request("", {
+    games, title: "랜덤 대결", difficulty: "random", rounds: 3, capacity: 2, name: "방장",
+  }, undefined, 201);
+  const path = "/" + state.code;
+  const { token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  assert.equal(state.settings.difficulty, "random");
+  assert.equal(state.gameDifficulty, undefined);
+
+  let room = await request(path + "/start", {}, host);
+  for (const [gameIndex, id] of games.entries()) {
+    const level = room.gameDifficulty;
+    assert.ok(Object.hasOwn(DIFFICULTIES, level));
+    for (let round = 0; round < 3; round += 1) {
+      assert.equal(room.gameId, id);
+      assert.equal(room.gameDifficulty, level);
+      const guestView = await request(path, undefined, guest);
+      assert.equal(guestView.gameDifficulty, level);
+      assert.deepEqual(guestView.puzzle, room.puzzle);
+      const dimensions = id === GAME_ID ? room.puzzle.board.length : room.puzzle.grids[0].columns;
+      assert.equal(dimensions, DIFFICULTIES[level].size);
+      const answer = { gameIndex, round, value: room.puzzle.input.min };
+      await request(path + "/answer", answer, host);
+      await request(path + "/answer", answer, guest);
+      room = await request(path + "/next", { gameIndex, round }, host);
+    }
+  }
+  assert.equal(room.stage, "finished");
+  const again = await request(path + "/rematch", {}, host);
+  assert.equal(again.stage, "lobby");
+  assert.equal(again.settings.difficulty, "random");
+  assert.equal(again.gameDifficulty, undefined);
+  const restarted = await request(path + "/start", {}, host);
+  assert.ok(Object.hasOwn(DIFFICULTIES, restarted.gameDifficulty));
+  assert.equal(restarted.puzzle.board.length, DIFFICULTIES[restarted.gameDifficulty].size);
 });

@@ -1,6 +1,6 @@
 import { createBoard } from "./board.js";
 import { DIFFICULTIES } from "./puzzles.js";
-import { GAME_BY_ID } from "./catalog.js";
+import { GAME_BY_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
 
@@ -179,8 +179,9 @@ function renderStandings(players, games) {
   }));
 }
 
-function settingsText(settings) {
-  return `${DIFFICULTIES[settings.difficulty].label} · 게임당 ${settings.rounds}라운드 · 최대 ${settings.capacity}명`;
+function settingsText(settings, difficulty = settings.difficulty) {
+  const label = difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
+  return `${label} · 게임당 ${settings.rounds}라운드 · 최대 ${settings.capacity}명`;
 }
 
 function renderLobby() {
@@ -206,7 +207,7 @@ function renderLobby() {
 }
 
 function renderGame(oldRoom, elapsed) {
-  const { stage, players, selfId, hostId, puzzle, round, gameId, gameIndex, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, round, gameId, gameIndex, gameDifficulty, settings } = room;
   const host = selfId === hostId;
   const finished = stage === "finished";
   const revealed = stage === "reveal";
@@ -230,8 +231,11 @@ function renderGame(oldRoom, elapsed) {
   challenge.enable(stage === "question" && !waiting);
 
   const player = players.find(player => player.id === selfId);
-  $("game-heading").textContent = finished ? "최종 결과" : GAME_BY_ID.get(gameId).name;
-  $("game-settings").textContent = `${settings.title} · ${settingsText(settings)}`;
+  const game = GAME_BY_ID.get(gameId);
+  $("game-heading").textContent = finished ? "최종 결과" : game.name;
+  $("game-origin").hidden = finished;
+  $("game-origin").textContent = finished ? "" : gameOrigin(game);
+  $("game-settings").textContent = `${settings.title} · ${settingsText(settings, finished ? undefined : gameDifficulty)}`;
   $("game-layout").classList.toggle("finished-layout", finished);
   $("board-panel").hidden = finished;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
