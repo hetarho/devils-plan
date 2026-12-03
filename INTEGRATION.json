@@ -55,7 +55,49 @@
       ]
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "8c79248b-af51-4791-ba72-450b801a785f",
+    "owner": "fullplay",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 52985
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "460bb34c1fa439cf3e2395e182c895a82741f40b",
+    "cohort": [
+      {
+        "id": "8708f6ba368b0ec24b29b665",
+        "tag": "fullplay",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-fullplay-fbe43d5d",
+        "head": "4c5472a17f4606b52dcfe45fae120b4527c2721d",
+        "agentChecks": [],
+        "verificationCommands": [
+          "npm test"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "e84b8ba1c261712d0b220a7d",
+        "tag": "garden",
+        "branch": "gusta-session-start-garden-8c192c5e",
+        "host": "ihaelam-ui-MacBookPro",
+        "status": "working",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-03T12:37:07.054Z",
+    "deadline": "2026-12-03T13:36:55.760Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "47a260fd-16f6-4655-b1d9-07414718a2b8",
