@@ -18,12 +18,10 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-
-
-| T003 | Ordered game series and aggregate scores | GAMES-2 GAMES-3 | - | todo |
-| T004 | Original catalogue game engines | GAMES-1 | T003 | todo |
-| T005 | Catalogue interface and illustrations | GAMES-2 GAMES-4 | T004 | todo |
-| T006 | Browser and catalogue verification | GAMES-1 GAMES-2 GAMES-3 GAMES-4 | T005 | todo |
+| T003 | Ordered game series and aggregate scores | GAMES | - | doing@261203.games04 |
+| T004 | Original catalogue game engines | GAMES | T003 | todo |
+| T005 | Catalogue interface and illustrations | GAMES | T004 | todo |
+| T006 | Browser and catalogue verification | GAMES | T005 | todo |
 
 ## next
 - Validate all 28 catalogue entries and the LAN room series.
