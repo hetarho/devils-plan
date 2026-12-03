@@ -6,6 +6,9 @@
 |---|---|---|---|---|---|---|---|---|
 | rules28 | ihaelam-ui-MacBookPro | pair | 2026-12-03T10:44Z | 2026-12-03T11:02Z | - | gusta-session-start-rules28-2deca217 | 5584295920dc | 6cacfa17fb287ab7cc630664 |
 
+## inbox
+- 261203 decided GAMES-9 GAMES-11 PLAY-6: 큐브는 모든 참가자가 정답을 낼 때까지 유지하고 설정한 문제 수를 다 풀면 결과로 이동합니다. 룰렛은 6석 신호 타일로 진행하며 기타 게임은 방장의 봇 채우기 선택으로 빈자리를 채웁니다.
+
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
