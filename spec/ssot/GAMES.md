@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r6 | Original family games inspired by the previously researched Season 3 catalogue
+> r7 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Use original questions, scenarios, art, and round or scoring formats. →! ARCH-4
@@ -30,6 +30,10 @@
 - GAMES-10 [o] Use the previous standard scale as the easy starting point for simple puzzles. At normal and hard, increase the size, choices, constraints, or information load that players must handle. Use opponent decisions for the challenge in shared games. Check generated puzzles against valid solutions and record mechanical gaps for all catalogue entries. [28-game rules review](../reports/261203-rules28.md).
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
   - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code gives several clues that identify four cards in ascending order. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
+
+- GAMES-11 [o] Offer an optional room setting to fill empty seats with computer players when the host starts. The option allows the host to start alone. Human players can join during the lobby. After starting, display computer players by name and label their results.
+  - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Computer turns and quiz answers should vary with the active difficulty. Keep game and series rewards and standings consistent during mixed play. Remove room computer players on rematch and fill vacant seats again on the next start.
+  - Acceptance: the host selects two or more seats, enables the option, starts with no other human, sees bots respond and take turns, completes a match and returns to a lobby where a friend can join.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
@@ -66,6 +70,7 @@
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings
 
 ## chg
+- r7 261203 GAMES-11+ Allow optional computer players in mixed and solo rooms.
 - r6 261203 GAMES-2✎ GAMES-3✎ GAMES-8+ GAMES-9+ GAMES-10+ Shared quiz count and scoring → individual game progression and normalized match scoring. Add image-only flag memory, roulette turns, and difficulty and puzzle corrections.
 - r5 261203 GAMES-7+ Draw distinct Either Or situations and show their payoff conditions.
 - r4 261203 GAMES-5✎ Site-specific display names → broadcast names with a site-version label.
