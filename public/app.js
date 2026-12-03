@@ -14,9 +14,8 @@ import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "picker", "game"];
-const fixedMatchDifficulty = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
+const fixedMatchDifficulty = new Set([GARDEN_ID, GOMOKU_ID, ROULETTE_ID, WALL_ID]);
 const tabletopViews = {
-  [GARDEN_ID]: createGardenView,
   [GOMOKU_ID]: createGomokuView,
   [WALL_ID]: createWallView,
   [HEAVY_ID]: createHeavyView,
@@ -313,6 +312,7 @@ function renderPicker() {
   $("picker-count").textContent = `현재 참가자 ${count}명 · 수용 인원에 맞는 게임을 고르세요.`;
   catalogue.setParticipants(count);
   const selected = $("picker-form").elements.game.value;
+  $("match-difficulty-setting").hidden = selected === GARDEN_ID;
   const variant = $("picker-form").elements.matchVariant;
   $("match-variant-setting").hidden = selected !== "rect-sum";
   variant.disabled = selected !== "rect-sum";
@@ -385,7 +385,9 @@ function flagDraftWriter() {
 }
 
 function renderGame(oldRoom, serverTime) {
-  const { stage, players, selfId, hostId, puzzle, roulette, garden, gomoku, wall, heavy, match, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, roulette, gomoku, wall, heavy, match, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
+  const garden = room.garden ?? match?.garden;
+  const embeddedGarden = Boolean(match?.garden);
   const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
@@ -397,7 +399,7 @@ function renderGame(oldRoom, serverTime) {
   const choosingFlags = stage === "question" && Boolean(answerUntil) && puzzle?.phase === "choose" && !watchingFlags;
   const tabletopState = garden ?? gomoku ?? wall ?? heavy ?? match;
   const showBoard = !finished || Boolean(tabletopState || roulette);
-  const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
+  const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}/${embeddedGarden ? "garden" : ""}`;
 
   if (showBoard && activeBoard !== key) {
     activeBoard = key;
@@ -412,10 +414,14 @@ function renderGame(oldRoom, serverTime) {
     if (tabletopState) {
       challenge.clear();
       const matchId = room.matchId;
-      const createTable = tabletopViews[gameId] ?? createMatchView;
-      tabletop = createTable($("variant-board"), (trigger, turn, value) =>
-        roomAction("turn", trigger, { gameIndex, matchId, turn, value })
-      );
+      const createTable = garden ? createGardenView : tabletopViews[gameId] ?? createMatchView;
+      tabletop = createTable($("variant-board"), (trigger, turn, value) => {
+        if (embeddedGarden) {
+          if (room.matchId !== matchId || room.match?.garden?.turn !== turn) return;
+          return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
+        }
+        return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
+      });
     } else if (roulette) {
       challenge.clear();
       renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
@@ -434,7 +440,7 @@ function renderGame(oldRoom, serverTime) {
   renderRoundProgress(!tabletopState && !roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
   const clockedGame = tabletopState ?? roulette;
   const myBid = gomoku?.phase === "bid" && !gomoku.seats.find(seat => seat.id === selfId)?.locked;
-  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || match || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
+  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || (match && !embeddedGarden) || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
   renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
 
   const player = players.find(player => player.id === selfId);
@@ -450,7 +456,8 @@ function renderGame(oldRoom, serverTime) {
     garden ? `배치 ${garden.placements.length}개 · ${garden.seats.length}명` : tabletopState ? `${tabletopState.round}라운드` :
       room.flagTiebreak ? "만국기 동점 결정전" : isCube ? "큐브 세기" :
         roulette ? `${roulette.round ?? 1}라운드 · ${roulette.turn}번째 턴` : `${round + 1}라운드 / ${room.openLobby ? 3 : roundLimit}`;
-  $("score-label").textContent = garden ? `내 점수 ${garden.seats.find(seat => seat.id === selfId).points}점` : gomoku ? `내 칩 ${gomoku.coins}개` : heavy ? `내 벌점 ${heavy.seats.find(seat => seat.id === selfId).penalty}점` : !finished && settings.games.length > 1 ?
+  const gardenScore = seat => seat.points + (embeddedGarden ? seat.seriesScore : 0);
+  $("score-label").textContent = garden ? `내 점수 ${gardenScore(garden.seats.find(seat => seat.id === selfId))}점` : gomoku ? `내 칩 ${gomoku.coins}개` : heavy ? `내 벌점 ${heavy.seats.find(seat => seat.id === selfId).penalty}점` : !finished && settings.games.length > 1 ?
     `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.flagHits ?? player.totalScore}점`;
   $("progress").hidden = finished || Boolean(tabletopState || roulette);
   $("progress").replaceChildren(...Array.from({ length: roundLimit }, (_, index) => {
@@ -464,12 +471,12 @@ function renderGame(oldRoom, serverTime) {
   $("question").textContent = finished ? "순위" : garden ? "공원 점수" : gomoku ? "오목 대국" : wall ? "영역 대결" : heavy ? "받침대 대결" : match ? "경기 현황" : puzzle?.prompt ?? roulettePrompt;
   $("garden-scores").hidden = !garden;
   if (garden) {
-    const ranking = [...garden.seats].filter(seat => !seat.left).sort((a, b) => b.points - a.points || a.priority - b.priority);
+    const ranking = [...garden.seats].filter(seat => !seat.left).sort((a, b) => gardenScore(b) - gardenScore(a) || a.priority - b.priority);
     $("garden-scores").replaceChildren(...ranking.map(seat => {
       const row = document.createElement("li");
       const dot = cell("", "garden-seat-dot");
       dot.style.backgroundColor = GARDEN_COLORS[seat.color];
-      row.append(dot, cell(playerName(seat)), cell(seat.status ? seat.points + "점" : "대기", "subtle"));
+      row.append(dot, cell(playerName(seat)), cell(embeddedGarden || seat.status ? gardenScore(seat) + "점" : "대기", "subtle"));
       return row;
     }));
   }

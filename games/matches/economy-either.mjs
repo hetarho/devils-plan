@@ -1,8 +1,8 @@
 import { botDueAt } from "../bot-level.mjs";
 import { range } from "../toolkit.mjs";
-import { advanceGarden, createGarden, gardenActor, playGarden } from "../garden.mjs";
+import { advanceGarden, createGarden, gardenActor, gardenView, playGarden } from "../garden.mjs";
 import { createQuiz } from "../../public/puzzles.js";
-import { GARDEN_TILES, PARK_WIDTH, PARK_HEIGHT, gardenPlacement, gardenTerrain, parkCell, tileFootprint } from "../../public/garden-rules.js";
+import { GARDEN_CHOICES } from "../../public/garden-rules.js";
 import { rectangles } from "./arena.mjs";
 import { cardMatches } from "./private-cards.mjs";
 import { advanceGroup, board, cell, control, finish, int, makeGame, stage } from "./economy-shared.mjs";
@@ -12,10 +12,10 @@ const ballots = [
   { title: "네모 세기 참가 방식", choices: ["팀 테이블", "개인 테이블"], details: ["같은 선택끼리 세 명까지 짝을 이룹니다. 사각형 승부에서 팀 점수를 받습니다.", "혼자 참가하고 성적에 따라 7점 또는 −3점을 받습니다."] },
   { title: "네모 세기 정산", choices: ["대표 보상 · 개인 도전", "균등 보상 · 개인 안전"], details: ["팀에서는 선두 몫을 늘립니다. 개인은 변동이 큰 보상을 받습니다.", "팀에서는 보상을 함께 나눕니다. 개인은 1점을 확정합니다."] },
   { title: "시장 공동기금", choices: ["공동기금", "내 몫"], details: ["과반이 모으면 공동 보상으로 2점과 피스 1개를 받습니다.", "내 점수가 즉시 5점 올라갑니다."] },
-  { title: "딜러룸 제안", choices: ["점수 받기", "배치 규칙 미리 보기"], details: ["즉시 5점을 받습니다.", "다음 두 선택의 조건과 보상 정보를 내 화면에서 먼저 읽습니다."] },
-  { title: "공원 배치 태세", choices: ["공격", "수비"], details: ["성공한 잔디 점수를 두 배로 받습니다. 실패하면 3점을 잃습니다.", "기본 배치 점수와 안전 보장 1점을 받습니다."] },
-  { title: "공원 이웃", choices: ["상호 협력", "견제"], details: ["협력석의 짝과 타일이 맞닿으면 변마다 1점.", "배치에 성공하고 성공자 수가 절반 이하면 4점."] },
-  { title: "공원 설치물", choices: ["가로수", "맨홀"], details: ["가로수 1개를 먼저 놓을 자리를 정합니다.", "보너스 맨홀과 벌점 맨홀을 공원에 하나씩 놓습니다."] },
+  { title: "딜러룸 제안", choices: ["점수 받기", "배치 규칙 미리 보기"], details: ["즉시 5점을 받습니다.", "다음 세 선택의 조건과 보상 정보를 내 화면에서 먼저 읽습니다."] },
+  ...Object.values(GARDEN_CHOICES).map(({ title, options }) => ({
+    title, choices: options.map(option => option.label), details: options.map(option => option.detail),
+  })),
   { title: "피스 기금", choices: ["피스 1개 납부", "피스 보존"], details: ["절반 이상 함께 내면 하위 위험석을 한 자리 줄입니다.", "피스는 남지만 공동 보상에는 기여하지 않습니다."] },
   { title: "마지막 카드 대결", choices: ["점수 순 사다리", "우선권 순 사다리"], details: ["누적 점수로 첫 대진을 정합니다.", "첫 승부에서 받은 우선권으로 첫 대진을 정합니다."] },
 ];
@@ -24,10 +24,8 @@ function create(options) {
   const game = makeGame(options);
   game.seed = options.seed;
   game.events = [];
-  game.features = [];
   game.priority = game.random.shuffle(game.players.map(row => row.id));
   game.rank = [];
-  game.pairs = [];
   game.fee = false;
   for (const player of game.players) Object.assign(player, { points: 5, tokens: 1, choices: [], cube: false, team: null });
   vote(game, 0, options.now);
@@ -99,23 +97,9 @@ function settleVotes(game, now) {
       else if (common) { row.points += 2; row.tokens += 1; }
     }
   }
-  if (index === 4) for (const row of a) row.points += 5;
-  if (index === 6) {
-    const partners = [...a].sort((first, next) => orderOf(game, first.id) - orderOf(game, next.id));
-    for (let position = 0; position + 1 < partners.length; position += 2) {
-      game.pairs.push([partners[position].id, partners[position + 1].id]);
-    }
-  }
-  if (index === 7) {
-    const manholes = game.players.filter(row => row.choices[7] === 1);
-    const trees = a;
-    game.install = [
-      ...manholes.map(row => ({ id: row.id, kind: "plus" })),
-      ...manholes.map(row => ({ id: row.id, kind: "minus" })),
-      ...trees.map(row => ({ id: row.id, kind: "tree" })),
-    ];
-    game.installAt = 0;
-    return installNext(game, now);
+  if (index === 4) {
+    for (const row of a) row.points += 5;
+    return setupGarden(game, now);
   }
   if (index === 8) {
     let paid = 0;
@@ -144,52 +128,25 @@ function settleRectangles(game, now) {
 }
 
 function setupGarden(game, now) {
-  const players = game.players.map(row => ({ ...row, gameScores: [row.points] }));
-  game.garden = createGarden(players, game.random.int(1, 2147483647), game.difficulty, game.botDifficulty, now);
-  game.garden.features = game.features;
-  game.rotation = 0;
+  const players = game.players.map(row => ({
+    ...row, gameScores: [row.points], priority: orderOf(game, row.id) + 1, informed: row.choices[4] === 1,
+  }));
+  game.garden = createGarden(players, game.random.int(1, 2147483647), game.botDifficulty, now);
   stage(game, "garden", now, 90000);
-}
-
-function installNext(game, now) {
-  if (game.installAt >= game.install.length) return setupGarden(game, now);
-  stage(game, "landscape", now, 35000);
-}
-
-function borderOf(piece) {
-  if (!piece) return new Set();
-  return new Set(tileFootprint(piece.tile, piece.rotation).filter(square => square.mark !== "o")
-    .map(({ x, y }) => (x + piece.x) + "," + (y + piece.y)));
-}
-
-function adjacency(a, b) {
-  let count = 0;
-  for (const point of a) {
-    const [x, y] = point.split(",").map(Number);
-    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-      if (b.has((x + dx) + "," + (y + dy))) count += 1;
-    }
-  }
-  return count;
+  game.dueAt = game.garden.dueAt;
 }
 
 function settleGarden(game, now) {
-  const planted = game.garden.seats.filter(row => row.status === "placed").length;
-  for (const [a, b] of game.pairs) {
-    const bonus = adjacency(borderOf(game.garden.placements.find(piece => piece.id === a)),
-      borderOf(game.garden.placements.find(piece => piece.id === b)));
-    playerFor(game, a).points += bonus;
-    playerFor(game, b).points += bonus;
-  }
   for (const seat of game.garden.seats) {
     const row = playerFor(game, seat.id);
-    const success = seat.status === "placed";
-    if (row.choices[5] === 0) row.points += success ? seat.points * 2 : -3;
-    else row.points += seat.points + 1;
-    if (row.choices[6] === 1 && success && planted <= Math.ceil(game.players.length / 2)) row.points += 4;
+    row.points += seat.points;
+    row.choices[5] = Number(seat.stance === "defend");
+    row.choices[6] = Number(!seat.partner);
+    row.choices[7] = Number(seat.equipment === "manholes");
   }
+  const planted = game.garden.placements.length;
   note(game, "잔디 배치 완료 · " + planted + "명 성공");
-  vote(game, 8, now);
+  game.dueAt = now + 5000;
 }
 
 function settleMatch(game, now) {
@@ -206,11 +163,11 @@ function settleMatch(game, now) {
 }
 
 function syncGarden(game, now) {
-  if (game.garden.phase === "finished") {
-    settleGarden(game, now);
-  } else {
-    game.rotation = 0;
-    game.turn += 1;
+  game.turn += 1;
+  if (game.garden.phase === "finished") settleGarden(game, now);
+  else {
+    game.round = GARDEN_CHOICES[game.garden.phase]?.number ?? (game.garden.phase === "choose" ? 5 : 8);
+    game.dueAt = game.garden.dueAt;
   }
 }
 
@@ -232,24 +189,8 @@ function act(game, id, move, now) {
     } else player.cubeError = true;
     return true;
   }
-  if (game.phase === "landscape" && move.type === "feature" && int(move.x, 0, PARK_WIDTH - 1) &&
-      int(move.y, 0, PARK_HEIGHT - 1) && parkCell(move.x, move.y) && game.install[game.installAt].id === id &&
-      !game.features.some(row => row.x === move.x && row.y === move.y)) {
-    game.features.push({ x: move.x, y: move.y, kind: game.install[game.installAt].kind });
-    game.installAt += 1;
-    installNext(game, now);
-    return true;
-  }
-  if (game.phase === "garden" && gardenActor(game.garden)?.id === id) {
-    const garden = game.garden;
-    if (move.type === "turn-tile" && garden.phase === "place") {
-      game.rotation = (game.rotation + 1) % 4;
-      return true;
-    }
-    const action = move.type === "place-tile" ? { action: "place", x: move.x, y: move.y, rotation: game.rotation } :
-      move.type === "pick-tile" ? { action: "choose", tile: move.tile } :
-      move.type === "pass-tile" ? { action: "pass" } : null;
-    if (!action || !playGarden(garden, action, now)) return false;
+  if (game.phase === "garden" && move.type === "garden" && move.gardenTurn === game.garden.turn &&
+      gardenActor(game.garden)?.id === id && playGarden(game.garden, move.move, now)) {
     syncGarden(game, now);
     return true;
   }
@@ -291,19 +232,14 @@ function advance(game, now) {
         }
       }
       if (game.phase === "cubes" && now >= game.dueAt) vote(game, 1, game.dueAt);
-    } else if (game.phase === "landscape") {
-      const installer = playerFor(game, game.install[game.installAt].id);
-      const at = installer.bot ? botDueAt(game, installer) : game.dueAt;
-      if (now >= at) {
-        const open = range(PARK_WIDTH * PARK_HEIGHT).map(position => ({ x: position % PARK_WIDTH, y: position / PARK_WIDTH | 0 }))
-          .filter(({ x, y }) => parkCell(x, y) && !game.features.some(cell => cell.x === x && cell.y === y));
-        const feature = game.random.pick(open);
-        if (feature) act(game, installer.id, { type: "feature", ...feature }, at);
-      }
     } else if (game.phase === "garden") {
-      const before = game.garden.turn;
-      advanceGarden(game.garden, now);
-      if (before !== game.garden.turn) syncGarden(game, now);
+      if (game.garden.phase === "finished") {
+        if (now >= game.dueAt) vote(game, 8, game.dueAt);
+      } else {
+        const before = game.garden.turn;
+        advanceGarden(game.garden, now);
+        if (before !== game.garden.turn) syncGarden(game, now);
+      }
     } else if (game.child) {
       const child = game.child;
       const before = child.state.turn;
@@ -318,54 +254,6 @@ function advance(game, now) {
     }
     if (turn === game.turn) break;
   }
-}
-
-function fieldInfo(game, self) {
-  const garden = game.garden;
-  const actor = garden ? gardenActor(garden) : game.install[game.installAt];
-  const local = actor?.id === self;
-  const terrain = gardenTerrain(game.features, garden?.placements ?? []);
-  const owned = garden?.placements.flatMap(placement => tileFootprint(placement.tile, placement.rotation)
-    .filter(square => square.mark !== "o").map(square => [square.x + placement.x + "," + (square.y + placement.y),
-      { ...placement, mark: square.mark }])) ?? [];
-  const pieceCells = new Map(owned);
-  let tilePattern;
-  if (garden?.phase === "place" && local) {
-    const shape = tileFootprint(actor.tile, game.rotation).filter(square => square.mark !== "o").map(({ x, y }) => [x, y]);
-    tilePattern = board("내 타일 · " + actor.tile + "점", 1, [{
-      ...cell("잔디 타일을 집기", null, "mint"), shape, drag: { type: "place-tile" },
-    }]);
-    tilePattern.style = "mosaic";
-  }
-  const surface = { ...board("공유 공원 판", PARK_WIDTH, range(PARK_WIDTH * PARK_HEIGHT).map(index => {
-    const x = index % PARK_WIDTH;
-    const y = index / PARK_WIDTH | 0;
-    if (!parkCell(x, y)) return cell("", null, "blocked");
-    const feature = terrain.get(index);
-    const piece = pieceCells.get(x + "," + y);
-    const legal = local && (game.phase === "landscape" && !feature ||
-      garden?.phase === "place" && gardenPlacement(actor.tile, game.rotation, x, y, terrain).valid);
-    const text = piece ? piece.mark === "@" ? playerFor(game, piece.id).name : "" : feature === "tree" ? "수목" :
-      feature === "plus" ? "+1" : feature === "minus" ? "−1" : "";
-    const tone = piece ? "mint" : feature === "tree" ? "wood" :
-      feature === "plus" ? "gold" : feature === "minus" ? "red" : legal ? "target" : "paper";
-    const action = legal ? { type: garden ? "place-tile" : "feature", x, y } : undefined;
-    return { ...cell(text, null, tone, action), ...(action && garden && { drop: { x, y } }) };
-  })), style: "mosaic" };
-  const groups = [];
-  if (local && garden?.phase === "choose") groups.push({ label: "선택한 타일의 숫자가 배치 순서와 기본 점수입니다",
-    controls: GARDEN_TILES.map(tile => ({
-      ...control(tile.value + "점 타일", { type: "pick-tile", tile: tile.value }, null, "mint"),
-      shape: tile.cells.filter(square => square.mark !== "o").map(({ x, y }) => [x, y]),
-    })) });
-  if (local && garden?.phase === "place") groups.push({ label: "타일 배치", controls: [
-    control("90° 회전", { type: "turn-tile" }, game.rotation * 90 + "°"),
-    control("이번 배치 패스", { type: "pass-tile" }),
-  ] });
-  return { boards: [...(tilePattern ? [tilePattern] : []), surface], groups,
-    help: !actor ? "공원 설치를 마쳤습니다." : playerFor(game, actor.id).name + " 차례 · " +
-      (garden ? garden.phase === "choose" ? "잔디 타일 공개 선택" : "타일을 끌어 놓거나 가능한 기준 칸을 누르세요." :
-        actor.kind === "tree" ? "가로수를 놓을 칸" : actor.kind === "plus" ? "+1 맨홀을 놓을 칸" : "−1 맨홀을 놓을 칸") };
 }
 
 function view(game, id, now) {
@@ -385,7 +273,7 @@ function view(game, id, now) {
       })) });
     }
     if (player.choices[4] === 1 && game.ballot < 6) {
-      result.boards.push(board("내가 받은 딜러룸 정보", 2, [ballots[5], ballots[6]].map(next =>
+      result.boards.push(board("내가 받은 딜러룸 정보", 2, ballots.slice(5, 8).map(next =>
         cell(next.title, next.details.join(" / "), "purple"))));
     }
     result.help = "각자 선택을 봉인하면 결과를 공개합니다. 점수와 피스, 좌석 우선권은 다음 경기로 이어집니다.";
@@ -398,13 +286,9 @@ function view(game, id, now) {
     result.help = player.cube ? "우선권 " + (game.rank.indexOf(id) + 1) + "위." :
       player.cubeError ? "오답입니다. 다시 셀 수 있습니다." : "층별 투영에 있는 모든 큐브 수를 세세요.";
     if (!player.cube) result.entry = { label: "큐브 수", type: "number", min: 1, max: 250, action: { type: "count" }, field: "value", submitLabel: "수 말하기" };
-  } else if (game.phase === "landscape" || game.phase === "garden") {
-    result.title = "공원 경기 · " + (game.phase === "landscape" ? "설치물 놓기" : "잔디 깔기");
-    const field = fieldInfo(game, id);
-    result.boards = [...field.boards, leaderboard, history];
-    result.groups = field.groups;
-    result.help = field.help;
-    result.dueAt = game.garden?.dueAt ?? game.dueAt;
+  } else if (game.phase === "garden") {
+    result.garden = gardenView(game.garden, id);
+    result.title = "양자택일 · 잔디 깔기";
   } else if (game.child && ["rectangles", "poker"].includes(game.phase)) {
     const child = game.child.descriptor.view(game.child.state, id, now);
     return { ...child, title: "양자택일 · " + child.title, phase: game.phase, boards: [...(child.boards ?? []), leaderboard, history] };

@@ -4,6 +4,7 @@ import { market } from "./economy-market.mjs";
 import { gemsMarket } from "./economy-gems.mjs";
 import { auction } from "./economy-auction.mjs";
 import { hit } from "./economy-hit.mjs";
+import { createGarden, gardenActor, playGarden } from "../garden.mjs";
 
 const players = [{ id: "a", name: "참가 가" }, { id: "b", name: "참가 나" }];
 const setup = { players, seed: 8815, difficulty: "normal", botDifficulty: "normal", rounds: 3, now: 0 };
@@ -131,9 +132,38 @@ test("Either Or carries real actions from reserve ballots through the final card
     either.view(game, "a", now);
   }
   assert.equal(game.phase, "finished");
-  assert.ok(phases.has("landscape"));
   assert.ok(phases.has("garden"));
   assert.ok(phases.has("poker"));
-  assert.ok(game.features.length >= 2);
+  const gardenPhases = [...new Set(game.garden.events.map(event => event.phase))];
+  assert.deepEqual(gardenPhases, ["choose", "stance", "alliance", "equipment", "install", "place"]);
+  assert.ok(game.garden.features.length >= 2);
+  assert.deepEqual(game.garden.seats.map(seat => seat.priority), [1, 2]);
   assert.ok(game.players.every(row => row.choices.length === 10));
+});
+
+test("Garden doubles the tile rather than the manhole and distributes one shared pool", () => {
+  const game = createGarden(players.map((seat, index) => ({ ...seat, priority: index + 1 })), 42, "normal", 0);
+  const act = move => assert.equal(playGarden(game, move, 1), true, JSON.stringify(move));
+  act({ action: "choose", tile: 3 });
+  act({ action: "choose", tile: 3 });
+  act({ action: "decide", value: "attack" });
+  act({ action: "decide", value: "defend" });
+  act({ action: "decide", value: "b" });
+  act({ action: "decide", value: "a" });
+  act({ action: "decide", value: "manholes" });
+  act({ action: "decide", value: "tree" });
+  act({ action: "install", x: 1, y: 1 });
+  act({ action: "install", x: 5, y: 5 });
+  act({ action: "install", x: 6, y: 6 });
+  act({ action: "place", x: 1, y: 1, rotation: 0 });
+  act({ action: "place", x: 3, y: 1, rotation: 0 });
+  assert.equal(game.phase, "share");
+  assert.equal(gardenActor(game).id, "a");
+  assert.equal(game.shares[0].points, 1);
+  assert.deepEqual(game.seats.map(seat => seat.points), [7, 3]);
+  assert.equal(playGarden(game, { action: "share-offer", points: 2 }, 1), false);
+  act({ action: "share-offer", points: 1 });
+  act({ action: "share-accept" });
+  assert.equal(game.phase, "finished");
+  assert.deepEqual(game.seats.map(seat => seat.points), [7, 4]);
 });

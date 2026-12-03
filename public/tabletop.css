@@ -46,6 +46,14 @@
 .garden-tray h3 { color: #f4ebd9; margin: 0; font-size: 15px; font-weight: 800; }
 .garden-tray p { margin: 0; color: var(--muted); font-size: 12px; }
 .garden-tiles, .garden-placement-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.garden-choice { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+.garden-choice small { max-width: 18rem; color: var(--muted); font-size: 11px; }
+.garden-cut-panel { width: 100%; }
+.garden-cut-grid { display: inline-grid; margin-top: 6px; grid-template-columns: repeat(var(--cols), 28px); grid-auto-rows: 28px; gap: 3px; }
+.garden-cut-cell, .garden-cut-fixed { display: grid; place-items: center; padding: 0; border: 1px solid #789250; border-radius: 4px; background: #42663d; color: #f4ebd9; font-size: 12px; }
+.garden-cut-fixed { opacity: .65; }
+.garden-cut-cell[aria-pressed="true"] { background: #502e28; border-color: #c78260; }
+.garden-share-select { color: #f4ebd9; background: #23251d; border: 1px solid var(--line); padding: 8px; }
 .garden-tile-choice {
   display: grid;
   place-items: center;

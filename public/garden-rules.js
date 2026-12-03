@@ -13,7 +13,8 @@ export const GARDEN_TILES = [
   { value: 13, shape: [".####", "##o##", ".##@#", "...#."] },
 ].map(({ value, shape }) => ({
   value,
-  cells: shape.flatMap((row, y) => Array.from(row, (mark, x) => ({ x, y, mark })).filter(cell => cell.mark !== ".")),
+    cells: shape.flatMap((row, y) => Array.from(row, (mark, x) => ({ x, y, mark })).filter(cell => cell.mark !== "."))
+      .map((cell, index) => ({ ...cell, index })),
 }));
 
 export const GARDEN_COLORS = [
@@ -29,28 +30,66 @@ export function parkCell(x, y) {
 
 export const cellKey = (x, y) => y * PARK_WIDTH + x;
 
-export function tileFootprint(value, rotation) {
+export const GARDEN_CHOICES = {
+  stance: { number: 6, title: "공격 또는 방어", options: [
+    { value: "attack", label: "공격", detail: "성공하면 타일 번호 점수 두 배. 실패하면 4점 감점." },
+    { value: "defend", label: "방어", detail: "붙어 있는 잔디를 최대 두 칸 잘라 놓을 수 있어요." },
+  ] },
+  alliance: { number: 7, title: "상생 또는 견제", options: [
+    { value: "pair", label: "상생", detail: "서로 선택한 두 사람이 맞닿은 변의 점수를 나눠요." },
+    { value: "rival", label: "견제", detail: "9명 이하가 배치에 성공하고 나도 성공하면 5점." },
+  ] },
+  equipment: { number: 8, title: "가로수 또는 맨홀", options: [
+    { value: "tree", label: "가로수", detail: "가로수 하나를 판에 놓아요." },
+    { value: "manholes", label: "맨홀", detail: "+1과 −1 맨홀을 하나씩 판에 놓아요." },
+  ] },
+};
+
+export const GARDEN_FEATURE_NAMES = { plus: "+1 맨홀", minus: "−1 맨홀", tree: "가로수" };
+
+export function tileFootprint(value, rotation, trim = []) {
   let cells = GARDEN_TILES.find(tile => tile.value === value).cells;
   for (let step = 0; step < rotation; step += 1) {
     const bottom = Math.max(...cells.map(cell => cell.y));
-    cells = cells.map(({ x, y, mark }) => ({ x: bottom - y, y: x, mark }));
+    cells = cells.map(cell => ({ ...cell, x: bottom - cell.y, y: cell.x }));
   }
-  return cells;
+  return trim.length ? cells.filter(cell => !trim.includes(cell.index)) : cells;
+}
+
+export function validGardenTrim(tile, trim) {
+  if (!Array.isArray(trim) || trim.length > 2 || new Set(trim).size !== trim.length) return false;
+  if (!trim.length) return true;
+  const cells = tileFootprint(tile, 0);
+  const cut = trim.map(index => cells.find(cell => cell.index === index && cell.mark === "#"));
+  const adjacent = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
+  if (cut.some(cell => !cell) || (cut.length === 2 && !adjacent(...cut))) return false;
+  const remaining = cells.filter(cell => cell.mark !== "o" && !trim.includes(cell.index));
+  const connected = [remaining.pop()];
+  for (let i = 0; i < connected.length; i += 1) {
+    for (let j = remaining.length - 1; j >= 0; j -= 1) {
+      if (adjacent(connected[i], remaining[j])) connected.push(...remaining.splice(j, 1));
+    }
+  }
+  return remaining.length === 0;
 }
 
 export function gardenTerrain(features, placements) {
   const terrain = new Map(features.map(feature => [cellKey(feature.x, feature.y), feature.kind]));
   for (const piece of placements) {
-    for (const cell of tileFootprint(piece.tile, piece.rotation)) {
+    for (const cell of tileFootprint(piece.tile, piece.rotation, piece.trim)) {
       if (cell.mark !== "o") terrain.set(cellKey(piece.x + cell.x, piece.y + cell.y), "turf");
     }
   }
   return terrain;
 }
 
-export function gardenPlacement(tile, rotation, x, y, terrain) {
+export function gardenFeatureAllowed(x, y, terrain) {
+  return Number.isInteger(x) && Number.isInteger(y) && parkCell(x, y) && !terrain.has(cellKey(x, y));
+}
+
+export function gardenPlacement(tile, rotation, x, y, terrain, trim = []) {
   let bonus = 0;
-  const cells = tileFootprint(tile, rotation).map(cell => {
+  const cells = tileFootprint(tile, rotation, trim).map(cell => {
     const column = x + cell.x;
     const row = y + cell.y;
     const ground = terrain.get(cellKey(column, row));
@@ -58,5 +97,5 @@ export function gardenPlacement(tile, rotation, x, y, terrain) {
     if (cell.mark !== "o" && (ground === "plus" || ground === "minus")) bonus += ground === "plus" ? 1 : -1;
     return { x: column, y: row, mark: cell.mark, blocked };
   });
-  return { cells, valid: cells.every(cell => !cell.blocked), points: Math.max(0, tile + bonus) };
+  return { cells, valid: cells.every(cell => !cell.blocked), bonus, points: tile + bonus };
 }

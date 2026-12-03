@@ -55,7 +55,7 @@ export function createGardenFlat(canvas) {
       } else token(x, y, kind === "plus" ? "#527967" : "#a05543", kind === "plus" ? "+" : "−", .29);
     }
     for (const piece of pieces) {
-      for (const cell of tileFootprint(piece.tile, piece.rotation)) {
+      for (const cell of tileFootprint(piece.tile, piece.rotation, piece.trim)) {
         const x = piece.x + cell.x;
         const y = piece.y + cell.y;
         if (cell.mark !== "o") {
@@ -67,6 +67,10 @@ export function createGardenFlat(canvas) {
     }
     if (preview) for (const cell of preview.cells) {
       if (cell.blocked || cell.mark !== "o") field(cell.x, cell.y, cell.blocked ? "#cf5245ba" : "#a9d564b5", 2);
+      if (preview.feature && !cell.blocked) {
+        const kind = preview.feature;
+        token(cell.x, cell.y, kind === "minus" ? "#a05543" : "#527946", kind === "tree" ? undefined : kind === "plus" ? "+" : "−", .29);
+      }
     }
   }
 

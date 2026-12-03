@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r12 | Original family games inspired by the previously researched Season 3 catalogue
+> r13 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Build each entry around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -19,6 +19,7 @@
   - Show balances, reservations, rewards, and the applied score bonus. At rematch reset balances to the room's starting count and clear all reservations and bonuses.
 
 - GAMES-7 [o] Either Or runs ten linked votes along with the cube, rectangles, Garden and Poker stages. Keep the chosen reserve, priority, team, information, scoring, and eligibility effects when moving between stages. Generate original boards and content for the site.
+  - After selection five, open the shared Garden table with the current individual scores and cube priority. Garden owns choices six through eight. Add each Garden participant's settled points once and continue at choice nine after the Garden results are shown.
   - At the end of the final stage, display the match outcome. The real match requires at least two occupied seats, with computers added from the lobby.
 
 - GAMES-8 [o] In Flags Around the World, flash local public-domain flag images in a repeated order, then show a short blank interval and a shuffled image-only answer grid. Keep the screen free of country names during observation, selection and feedback. Award a fraction for each correct pick.
@@ -36,10 +37,12 @@
   - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat its own easy, normal or hard level. The seat can return to the room default. Apply each computer's effective level to its timing and decisions. Older preselected series without a default use the resolved game level. Keep the seats and their selections when the group returns to the lobby.
   - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby.
 
-- GAMES-12 [o] Garden is one open tabletop match on an original 114-cell park.
-  - Each seat picks and locks one of seven original tiles by ascending score and then drawn priority. Duplicate choices are allowed. Place in ascending tile number and then drawn priority.
-  - Quarter-turn and snap tiles to the visible board by drag, touch or keyboard. Turf may cover a scoring manhole. Turf cannot overlap existing turf, trees or the edge. Tile holes can surround trees. Preset the landscape for a standalone game.
-  - Show placement order and placed pieces to all players. Score tile value with manhole adjustments, or zero for a pass. End once every seat places or passes.
+- GAMES-12 [o] Standalone Garden and the Garden stage inside Either Or use the same server rules, original 114-cell park and 3D controls. A new standalone room starts at zero points with drawn priority.
+  - Draw on the [episode two transcript](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html). Draft one tile per seat, in ascending incoming score and then priority. Repeat selections are allowed. Collect private attack or defense, cooperation or rivalry, and tree or manhole selections in that order after the draft.
+  - The selected participant places both `+1` and `−1` manholes or one tree on free ground. Complete manhole actions before tree actions. Publicize each installation as it happens. Then place grass tiles in ascending tile number and then priority.
+  - Rotate and place by drag, touch or keyboard. Turf can cover a scoring manhole and holes may surround trees. Blocking and previews use the same geometry. In defense, permit removing up to two adjacent grass cells while retaining one connected tile and its numbered cell. In attack, double the base tile score on success and assign −4 on failure. Add manhole adjustments separately.
+  - Pair players who select each other. Award each successful pair a shared pool of one point per touching edge. One proposes a split and the other accepts it or takes the even split, which is also the time limit fallback. Unmatched participants use rivalry. A successful rivalry player earns five points if nine or fewer placements succeed.
+  - Acceptance runs from both menu entries and checks the same phase order and renderer. Test that a participant's installation becomes visible to another session, blocks an occupied square, and that the prior scores and priority affect the Either Or draft. Test the named penalties, cutting and shared pool without relying on automatic advancement.
 - GAMES-13 [o] Point Gomoku has one shared 13 by 13 board with four blocked corners. The selector alternates and marks three consecutive empty points. Each player privately distributes at least one coin per point. Apply all bids together, with ties going to the player who did not mark the points.
   - Give ten coins per round and carry half of unspent coins. Publicize placed stones while keeping individual bid amounts private. Exactly five stones qualifies as a line. More completed lines break a simultaneous finish. Draw when no line of three empty points remains.
 - GAMES-14 [o] Wall Go uses a shared seven-by-seven grid. Draw seat order. Place square pawns in order and round pawns in reverse order. Move one pawn and build one wall on an open edge of its destination.
@@ -93,6 +96,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r13 261203 GAMES-7✎ GAMES-12✎ Preset standalone terrain and a separate embedded stage → one Garden match, player installations and shared scoring from both entries.
 - r12 261203 GAMES-2✎ GAMES-11✎ GAMES-14✎ GAMES-15✎ GAMES-17+ Configurable counts and one room bot level → reference rounds, tiebreaks and settings per bot seat.
 - r11 261203 GAMES-16+ Replace all question-form substitutes with the documented match interactions.
 - r10 261203 GAMES-1✎ GAMES-2✎ GAMES-9✎ GAMES-11✎ GAMES-12+ GAMES-13+ GAMES-14+ GAMES-15+ Quiz versions → shared Garden, Point Gomoku, Wall Go and Heavy 13 boards. Preselected series and bot autofill → one game at a time with explicit seats.

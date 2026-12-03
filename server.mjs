@@ -216,7 +216,7 @@ function roomState(room, self, now) {
     heavy: room.heavy && heavyTableView(room.heavy, self.id),
     wall: room.wall && wallBoardView(room.wall, self.id),
     gomoku: room.gomoku && gomokuView(room.gomoku, self.id),
-    garden: room.garden && gardenView(room.garden),
+    garden: room.garden && gardenView(room.garden, self.id),
     roulette: room.roulette && rouletteView(room.roulette, self.id),
     match: runningMatch(room, self, now),
     puzzle: puzzle?.view.memory.length ? memoryView(room, self, puzzle, now, reveal) : puzzle && {
@@ -463,7 +463,7 @@ function startGame(room, now) {
   room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
   room.wall = wall ? createWallBoard(room.players, seed, botDifficulty, now) : undefined;
   room.gomoku = gomoku ? createGomoku(room.players, seed, botDifficulty, now) : undefined;
-  room.garden = garden ? createGarden(room.players, seed, level, botDifficulty, now) : undefined;
+  room.garden = garden ? createGarden(room.players, seed, botDifficulty, now) : undefined;
   const gameId = currentGame(room);
   const quiz = observationGames.has(gameId);
   if (gameId === GAME_ID) room.cubeHistory ??= [];
@@ -693,7 +693,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
           409, "이미 지나간 차례예요.");
         need(gardenActor(game)?.id === self.id, 409, "내 차례에만 타일을 사용할 수 있어요.");
-        need(playGarden(game, body.value, now), 400, "타일이 공원 밖으로 나가거나 다른 조각과 겹쳐요.");
+        need(playGarden(game, body.value, now), 400, "현재 차례에서 가능한 선택과 배치 위치를 확인해 주세요.");
         advanceGarden(game, now);
         if (game.phase === "finished") finishGarden(room);
         return sendJson(response, 200, roomState(room, self, now));

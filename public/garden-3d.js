@@ -141,24 +141,23 @@ export function createGarden3D(canvas) {
     mesh(layer, markerInk, markings.get(key), x, y, z, false).rotation.x = -Math.PI / 2;
   }
 
-  function landscape(features) {
-    featuresLayer.clear();
+  function landscape(features, layer = featuresLayer) {
     for (const { x, y, kind } of features) {
       const px = X(x);
       const pz = Z(y);
       if (kind === "tree") {
-        mesh(featuresLayer, coverGeometry, darkFrame, px, .026, pz).scale.set(.72, 1, .72);
-        mesh(featuresLayer, trunk, trunkMat, px, .29, pz);
+        mesh(layer, coverGeometry, darkFrame, px, .026, pz).scale.set(.72, 1, .72);
+        mesh(layer, trunk, trunkMat, px, .29, pz);
         for (const [index, [dx, height, dz, scale]] of [[0,.62,0,1],[-.19,.50,.03,.82],[.16,.48,.11,.86],[.05,.79,-.06,.73]].entries()) {
-          const crown = mesh(featuresLayer, leaves, leafColors[index], px + dx, height, pz + dz);
+          const crown = mesh(layer, leaves, leafColors[index], px + dx, height, pz + dz);
           crown.scale.setScalar(scale);
           crown.rotation.y = (x + y * 3 + index) * .43;
         }
       } else {
-        mesh(featuresLayer, coverGeometry, trim, px, .018, pz);
-        mesh(featuresLayer, markerGeometry, coverMat[kind], px, .054, pz);
-        for (const side of [-1, 1]) mesh(featuresLayer, grate, trim, px + side * .167, .084, pz);
-        number(featuresLayer, kind === "plus" ? "+" : "−", px, .091, pz, "#f7edda");
+        mesh(layer, coverGeometry, trim, px, .018, pz);
+        mesh(layer, markerGeometry, coverMat[kind], px, .054, pz);
+        for (const side of [-1, 1]) mesh(layer, grate, trim, px + side * .167, .084, pz);
+        number(layer, kind === "plus" ? "+" : "−", px, .091, pz, "#f7edda");
       }
     }
   }
@@ -223,6 +222,7 @@ export function createGarden3D(canvas) {
   const ground = new Plane(new Vector3(0, 1, 0), 0);
   const contact = new Vector3();
   let placed = 0;
+  let installed = 0;
   return {
     pick(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -235,10 +235,13 @@ export function createGarden3D(canvas) {
       return x < 0 || y < 0 || x >= PARK_WIDTH || y >= PARK_HEIGHT ? null : { x, y };
     },
     setBoard(features, placements) {
-      if (!placed && !featuresLayer.children.length) landscape(features);
+      if (installed < features.length) {
+        landscape(features.slice(installed));
+        installed = features.length;
+      }
       for (const piece of placements.slice(placed)) {
         const layer = new Group();
-        const cells = tileFootprint(piece.tile, piece.rotation).map(cell => ({ ...cell, x: cell.x + piece.x, y: cell.y + piece.y }));
+        const cells = tileFootprint(piece.tile, piece.rotation, piece.trim).map(cell => ({ ...cell, x: cell.x + piece.x, y: cell.y + piece.y }));
         buildTile(layer, cells, piece.color, piece.tile);
         placeLayer.add(layer);
         if (placed === placements.length - 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -255,7 +258,8 @@ export function createGarden3D(canvas) {
         const floating = new Group();
         floating.position.y = .31;
         if (preview.valid) {
-          buildTile(floating, preview.cells, color, value, true);
+          if (preview.feature) landscape([{ x: preview.x, y: preview.y, kind: preview.feature }], floating);
+          else buildTile(floating, preview.cells, color, value, true);
           for (const cell of preview.cells) {
             if (cell.mark !== "o") mesh(moveLayer, hitSquare, baseHit, X(cell.x), .029, Z(cell.y), false);
           }

@@ -654,19 +654,48 @@ test("one Garden table locks draft picks, rejects overlaps, stays visible at the
   assert.equal(room.garden.seats.find(seat => seat.id === chooser).tile, 3);
   await turn(room, { action: "choose", tile: 5 }, tokens.get(chooser), 409);
   room = await turn(room, { action: "choose", tile: 3 });
+  assert.equal(room.garden.phase, "stance");
+  assert.deepEqual(room.garden.features, []);
+  const attacker = room.garden.activeId;
+  const defender = attacker === chooser ? other : chooser;
+  room = await turn(room, { action: "decide", value: "attack" });
+  assert.equal(room.garden.seats.find(seat => seat.id === attacker).stance, "attack");
+  assert.equal((await request(path, undefined, tokens.get(defender))).garden.seats.find(seat => seat.id === attacker).stance, undefined);
+  room = await turn(room, { action: "decide", value: "defend" });
+  assert.equal(room.garden.phase, "alliance");
+  room = await turn(room, { action: "decide", value: "rival" });
+  room = await turn(room, { action: "decide", value: "rival" });
+  assert.equal(room.garden.phase, "equipment");
+  room = await turn(room, { action: "decide", value: "manholes" });
+  room = await turn(room, { action: "decide", value: "tree" });
+  assert.equal(room.garden.phase, "install");
+  assert.equal(room.garden.feature, "plus");
+  assert.equal(room.garden.activeId, chooser);
+  await turn(room, { action: "install", x: 2, y: 0 }, tokens.get(other), 409);
+  room = await turn(room, { action: "install", x: 2, y: 0 });
+  assert.equal(room.garden.activeId, chooser);
+  assert.equal(room.garden.feature, "minus");
+  await turn(room, { action: "install", x: 2, y: 0 }, tokens.get(chooser), 400);
+  room = await turn(room, { action: "install", x: 3, y: 0 });
+  assert.equal(room.garden.activeId, other);
+  assert.equal(room.garden.feature, "tree");
+  room = await turn(room, { action: "install", x: 4, y: 0 });
+  assert.deepEqual(room.garden.features.map(({ id, kind }) => [id, kind]), [[chooser, "plus"], [chooser, "minus"], [other, "tree"]]);
   assert.equal(room.garden.phase, "place");
   assert.equal(room.garden.activeId, chooser);
   const first = firstPlacement(room.garden, 3, 1);
+  await turn(room, { ...first, trim: [1] }, tokens.get(chooser), 400);
   room = await turn(room, first);
   const peer = await request(path, undefined, tokens.get(other));
   assert.deepEqual(peer.garden.placements, room.garden.placements);
   assert.equal(peer.garden.placements[0].rotation, 1);
   await turn(room, first, tokens.get(other), 400);
   await request(path + "/answer", { round: 0, value: 3, matchId: room.matchId }, host, 409);
-  const second = firstPlacement(room.garden, 3, 2);
+  const second = { ...firstPlacement(room.garden, 3, 2), trim: [1] };
   const finished = await turn(room, second);
   assert.equal(finished.stage, "finished");
   assert.equal(finished.garden.placements.length, 2);
+  assert.deepEqual(finished.garden.placements[1].trim, [1]);
   assert.ok(finished.garden.seats.every(seat => seat.points > 0));
   const waiting = await request(path + "/rematch", {}, host);
   assert.equal(waiting.stage, "lobby");
@@ -724,10 +753,10 @@ test("Garden accepts all sixteen occupied seats and advances chosen bot moves", 
   for (let slot = 2; slot <= 16; slot += 1) await request(path + "/seats", { slot, occupied: true }, token);
   let room = await request(path + "/start", { game: GARDEN_ID }, token);
   assert.equal(room.garden.seats.length, 16);
-  for (let step = 0; step < 33 && room.stage === "question"; step += 1) {
+  for (let step = 0; step < 160 && room.stage === "question"; step += 1) {
     if (room.garden.activeId === state.selfId && room.garden.phase === "choose") {
       room = await request(path + "/turn", gardenMove(room, { action: "choose", tile: 3 }), token);
-    } else if (room.garden.activeId === state.selfId) {
+    } else if (room.garden.activeId === state.selfId && room.garden.phase === "place") {
       room = await request(path + "/turn", gardenMove(room, firstPlacement(room.garden, 3) ?? { action: "pass" }), token);
     } else {
       now = room.garden.dueAt;
