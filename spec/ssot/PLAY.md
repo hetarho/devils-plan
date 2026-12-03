@@ -1,12 +1,12 @@
 # PLAY Brain games
-> r4 | A shared game lobby and an original spatial puzzle for family and friends
+> r5 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
 - PLAY-2 [o] The room host selects three, five, or seven rounds and a difficulty. Cube rounds accept whole-number guesses until each player is correct. Award a fraction of one point based on the order of correct submissions. Earlier solves earn a larger fraction.
 - PLAY-3 [o] The entry flow asks for an ID, shows a live room list, then offers room creation with game settings or entry to a waiting room. The host starts the game from the room lobby.
   - The room list shows the title, occupancy, and whether admission is open.
-  - Capacity of one permits solo practice. Other rooms require at least two players to start and admit up to their chosen capacity, capped at six.
+  - Admit up to the room capacity, bounded by the selected games’ broadcast fields. A series uses the smallest field among its selected games. The host can start with the occupied seats, including one player for practice. The host can add or remove individual computer seats in the lobby. Starting leaves vacant seats empty.
   - The default quiz flow reveals answers once everyone submits or the host reveals after submitting. Games with their own progression follow their catalogue decisions.
 - PLAY-4 [o] Use the Korean wordmark 두뇌게임 for the prototype. Use the generated acrylic cube photograph as supporting art for the cube game selection.
 - PLAY-5 [?] Further visual and interaction feedback after the room flow and gameplay are available.
@@ -20,6 +20,7 @@
 - New player → choose ID → room list → create room and choose game settings or join room → waiting room → host starts → play → results
 
 ## chg
+- r5 261203 PLAY-3✎ Six-seat maximum and automatic fill option → catalogue-based limits and individually managed lobby seats.
 - r4 261203 PLAY-2✎ PLAY-3✎ PLAY-6✎ One submission and host advance → retry until all solve, shared solve order and automatic countdown.
 - r3 261203 Record the evidence, local decisions and acceptance for cube counting.
 - r2 261203 Replace the immediate solo screen with room entry and change the puzzle to continuously rotating total-count assemblies.

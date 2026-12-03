@@ -12,12 +12,14 @@
 |---|---|---|---|---|
 | ARCH | 2 | 2 | - | 0 |
 | DESIGN | 1 | 1 | - | 0 |
-| GAMES | 9 | 9 | - | 0 |
-| PLAY | 4 | 4 | - | 1 |
+| GAMES | 10 | 10 | - | 0 |
+| PLAY | 5 | 5 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 
+| T016 | Play Garden on a shared tabletop and manage occupied room seats | GAMES-12 PLAY-3 | T015 | todo |
+
 ## next
-- no runnable task: plan next with gusta-sketch
+- implement T016
