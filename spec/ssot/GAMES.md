@@ -1,9 +1,9 @@
 # GAMES Game catalogue and series
-> r2 | Original family games inspired by the previously researched Season 3 catalogue
+> r3 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Use original questions, scenarios, art, and round or scoring formats. →! ARCH-4
-  - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table defines this site's game, including adaptations.
+  - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table defines the existing site prototypes. The [broadcast audit](../reports/261203-rules-audit.md) records source evidence, verified gaps, and one check per entry.
 - GAMES-2 [o] Choose one or more games in room settings and play them in the selected order. Apply the same room round count to every game. Let the host choose a fixed difficulty or random. A fixed setting applies to every game. Random draws a difficulty independently at the start of each game, shares it with all players for every round of that game, and draws again on rematch. Show the chosen setting in the lobby and the resolved difficulty during play. Show the order in settings and the lobby.
 - GAMES-3 [o] Every submitted round is scored between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
@@ -11,6 +11,11 @@
 - GAMES-4 [o] Use a new ivory ceramic cube cover and a shared tabletop illustration atlas in the textured design. →! DESIGN-2
 - GAMES-5 [o] List game choices by the first episode in which the reference game was played, then its order within that episode. Show the first episode and match directly below the title in the catalogue and during play.
   - The [episode timeline](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인), the [episode 1 recap](https://onlogon.tistory.com/45), the [episode 2 recap](https://onlogon.tistory.com/46), and the [episode 8 recap](https://onlogon.tistory.com/73) establish the debut episodes. Count the Rectangles was played again in episode 12. The first Divine Test attempt was in episode 8. The [semifinal recap](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인/6일차) places the exile final before the main match.
+
+- GAMES-6 [o] Give each player the room's configured starting pieces, from zero to ten. Default to one in new room forms. Pieces belong to one room series.
+  - On each game's final reveal, award two pieces to first place and one to second place. Equal game scores share the rank and reward. Use competition ranks and require a positive score from play to earn pieces.
+  - Before the first game and during the previous game's final reveal, players may reserve or cancel spending one piece for the upcoming game. Deduct the piece when the game starts and add five points to its score, capped at 100. Include the result in rankings and the series total.
+  - Show balances, reservations, rewards, and the applied score bonus. At rematch reset balances to the room's starting count and clear all reservations and bonuses.
 
 | Reference and verified mechanic | Playable site variant | First episode and match |
 |---|---|---|
@@ -47,5 +52,6 @@
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings
 
 ## chg
+- r3 261203 GAMES-6+ Add room-series pieces, rewards and score bonuses. Link the catalogue audit.
 - r2 261203 Add debut episode and match metadata and allow a per-game random difficulty draw.
 - r1 261203 initial
