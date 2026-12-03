@@ -10,11 +10,6 @@
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T002 | cube02 | gusta-session-start-cube02-6e7bb1ad | 092358e | 2026-12-03T00:47Z |
-
 ## log
 - 261203 T002 done
 - 261203 T001 done
