@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rules28 | ihaelam-ui-MacBookPro | pair | 2026-12-03T10:44Z | 2026-12-03T10:52Z | T015 | gusta-session-start-rules28-2deca217 | 35d1ba6081aa | 6cacfa17fb287ab7cc630664 |
+| rules28 | ihaelam-ui-MacBookPro | pair | 2026-12-03T10:44Z | 2026-12-03T10:56Z | - | gusta-session-start-rules28-2deca217 | 583df915b80e | 6cacfa17fb287ab7cc630664 |
 
 ## unlanded
 | id | tag | branch | commit | at |
@@ -12,8 +12,10 @@
 | T011 | rules28 | gusta-session-start-rules28-2deca217 | bbe21265f99e | 2026-12-03T10:46Z |
 | T012 | rules28 | gusta-session-start-rules28-2deca217 | 07dc8174c58c | 2026-12-03T10:50Z |
 | T013 | rules28 | gusta-session-start-rules28-2deca217 | 9890ba4886e1 | 2026-12-03T10:52Z |
+| T015 | rules28 | gusta-session-start-rules28-2deca217 | 583df915b80e | 2026-12-03T10:56Z |
 
 ## log
+- 261203 T015 done
 - 261203 T013 done
 - 261203 T012 done
 - 261203 T011 done
