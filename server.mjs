@@ -8,6 +8,7 @@ import { GAME_BY_ID, ROULETTE_ID } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
+import { planBotAnswers } from "./games/bots.mjs";
 import { advanceRoulette, createRoulette, playTurn, replaceWithBot, rouletteView, validTurn } from "./games/roulette.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
@@ -54,10 +55,22 @@ function newPlayer(room, value) {
   };
 }
 
+function fillBotSeats(room) {
+  let sequence = 1;
+  while (room.players.length < room.settings.capacity) {
+    const name = "컴퓨터 " + sequence++;
+    if (room.players.some(player => player.name === name)) continue;
+    const bot = newPlayer(room, name);
+    delete bot.token;
+    bot.bot = true;
+    room.players.push(bot);
+  }
+}
+
 function roomSettings(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   need(title.length > 0 && title.length <= 32 && !/[\p{C}]/u.test(title), 400, "방 이름을 1~32자로 입력해 주세요.");
-  const { difficulty, rounds, capacity, startingPieces = 0 } = body;
+  const { difficulty, rounds, capacity, startingPieces = 0, fillBots = false } = body;
   const games = body.games ?? [body.game];
   need(Array.isArray(games) && games.length > 0 && games.length <= GAME_BY_ID.size &&
     new Set(games).size === games.length && games.every(id => GAME_BY_ID.has(id)), 400, "게임을 하나 이상 선택해 주세요.");
@@ -66,7 +79,8 @@ function roomSettings(body) {
   need(Number.isInteger(capacity) && capacity >= 1 && capacity <= 6, 400, "정원은 1~6명으로 설정해 주세요.");
   need(Number.isInteger(startingPieces) && startingPieces >= 0 && startingPieces <= MAX_STARTING_PIECES,
     400, `시작 피스는 0~${MAX_STARTING_PIECES}개로 설정해 주세요.`);
-  return { title, game: games[0], games, difficulty, rounds, capacity, startingPieces };
+  need(typeof fillBots === "boolean", 400, "봇 채우기 설정을 확인해 주세요.");
+  return { title, game: games[0], games, difficulty, rounds, capacity, startingPieces, ...(fillBots && { fillBots }) };
 }
 
 function currentGame(room) {
@@ -133,7 +147,7 @@ function roomState(room, self, now) {
     players: room.players.map(player => {
       const gameScores = room.roundLimit ? [...player.gameScores, gradeValue(player, room)] : player.gameScores;
       return {
-        id: player.id, name: player.name, score: player.score, gameScores,
+        id: player.id, name: player.name, bot: Boolean(player.bot), score: player.score, gameScores,
         pieces: player.pieces, pieceReserved: player.pieceReserved, pieceBonus: player.pieceBonus, piecesEarned: player.piecesEarned,
         totalScore: gameScores.reduce((sum, score) => sum + score, 0),
         submitted: player.answer !== null,
@@ -192,6 +206,14 @@ function submitCube(room, self, value, now) {
   countdownIfSolved(room, now);
 }
 
+function submitQuiz(room, player, value, now) {
+  if (room.cubeOrder) submitCube(room, player, value, now);
+  else {
+    player.answer = value;
+    if (room.players.every(entry => entry.answer !== null)) grade(room);
+  }
+}
+
 function finishRoulette(room) {
   for (const player of room.players) {
     const { survived } = room.roulette.result.find(seat => seat.id === player.id);
@@ -203,6 +225,11 @@ function finishRoulette(room) {
 }
 
 function advanceTimed(room, now) {
+  while (room.stage === "question" && room.botAnswers?.[0]?.at <= now) {
+    const { id, value, at } = room.botAnswers.shift();
+    const bot = room.players.find(player => player.id === id);
+    if (bot?.answer === null) submitQuiz(room, bot, value, at);
+  }
   if (room.stage === "question" && room.roulette) {
     advanceRoulette(room.roulette, now);
     if (room.roulette.result) finishRoulette(room);
@@ -229,7 +256,10 @@ function startRound(room, now) {
   room.nextAt = undefined;
   room.cubeOrder = currentGame(room) === GAME_ID ? [] : undefined;
   room.cubeSeats = room.players.length;
-  const view = room.quiz?.[room.round].view;
+  const puzzle = room.quiz?.[room.round];
+  const view = puzzle?.view;
+  room.botAnswers = puzzle && room.settings.fillBots
+    ? planBotAnswers(room.players, puzzle, room.gameDifficulty, randomInt(2 ** 32), now + memoryDuration(view)) : [];
   room.answerAt = view?.answerWindow ? now + memoryDuration(view) : undefined;
   room.answerUntil = view?.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
@@ -282,10 +312,7 @@ export function createGameServer({ clock = Date.now } = {}) {
 
   async function roomRequest(request, response, { pathname }) {
     let now = clock();
-    for (const [code, room] of rooms) {
-      if (now - room.updated > roomLifetime) rooms.delete(code);
-      else advanceTimed(room, now);
-    }
+    for (const [code, room] of rooms) if (now - room.updated > roomLifetime) rooms.delete(code);
     if (request.method === "GET" && pathname === "/api/rooms") {
       response.setHeader("X-Room-Series", "1");
       const summaries = [...rooms.values()].reverse().map(room => ({
@@ -330,8 +357,11 @@ export function createGameServer({ clock = Date.now } = {}) {
     const token = request.headers.authorization?.match(/^Bearer ([a-f0-9]{48})$/)?.[1];
     const self = token && room.players.find(player => player.token === token);
     need(self, 403, "방에 다시 입장해 주세요.");
-    room.updated = clock();
-    if (!action && request.method === "GET") return sendJson(response, 200, roomState(room, self, now));
+    room.updated = now;
+    if (!action && request.method === "GET") {
+      advanceTimed(room, now);
+      return sendJson(response, 200, roomState(room, self, now));
+    }
     need(request.method === "POST" && action, 405, "지원하지 않는 요청입니다.");
     const body = await readJson(request);
     need(rooms.get(code) === room && room.players.includes(self), 404, "방을 찾을 수 없습니다.");
@@ -340,9 +370,10 @@ export function createGameServer({ clock = Date.now } = {}) {
 
     if (action === "leave") {
       room.players = room.players.filter(player => player !== self);
-      if (!room.players.length) rooms.delete(code);
+      const firstHuman = room.players.find(player => !player.bot);
+      if (!firstHuman) rooms.delete(code);
       else {
-        if (room.hostId === self.id) room.hostId = room.players[0].id;
+        if (room.hostId === self.id) room.hostId = firstHuman.id;
         if (room.stage === "question") {
           if (room.roulette) replaceWithBot(room.roulette, self.id, now);
           else if (room.cubeOrder) countdownIfSolved(room, now);
@@ -386,17 +417,14 @@ export function createGameServer({ clock = Date.now } = {}) {
       const { view } = room.quiz[room.round];
       need(now - room.startedAt >= memoryDuration(view), 409, "관찰 시간이 끝난 뒤 제출할 수 있습니다.");
       need(validAnswer(view.input, body.value), 400, "답안 형식을 다시 확인해 주세요.");
-      if (room.cubeOrder) submitCube(room, self, body.value, now);
-      else {
-        need(self.answer === null || JSON.stringify(self.answer) === JSON.stringify(body.value), 409, "이미 답을 제출했습니다.");
-        self.answer = body.value;
-        if (room.players.every(player => player.answer !== null)) grade(room);
-      }
+      need(self.answer === null || JSON.stringify(self.answer) === JSON.stringify(body.value), 409, "이미 답을 제출했습니다.");
+      submitQuiz(room, self, body.value, now);
     } else {
       need(room.hostId === self.id, 403, "방장만 진행할 수 있습니다.");
       if (action === "start") {
         need(room.stage === "lobby", 409, "이미 게임이 시작됐습니다.");
-        need(room.players.length >= Math.min(2, room.settings.capacity), 409, "두 명 이상 모이면 시작할 수 있습니다.");
+        need(room.settings.fillBots || room.players.length >= Math.min(2, room.settings.capacity), 409, "두 명 이상 모이면 시작할 수 있습니다.");
+        if (room.settings.fillBots) fillBotSeats(room);
         startGame(room, now);
       }
       if (action === "reveal") {
@@ -420,6 +448,8 @@ export function createGameServer({ clock = Date.now } = {}) {
         room.answerAt = undefined;
         room.answerUntil = undefined;
         room.startedAt = undefined;
+        room.botAnswers = [];
+        room.players = room.players.filter(player => !player.bot);
         for (const player of room.players) {
           player.score = 0;
           player.gameScores = [];

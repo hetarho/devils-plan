@@ -91,6 +91,8 @@ legend { margin-bottom: var(--space-2); }
 }
 .settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .settings-grid input, .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
+.bot-setting { display: flex; align-items: center; gap: var(--space-2); }
+.bot-setting input { width: 1rem; height: 1rem; margin: 0; }
 #create-room { white-space: nowrap; }
 .room-table { overflow: hidden; }
 .table-heading, .room-row { display: grid; grid-template-columns: minmax(0,1fr) 100px 104px 76px; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); }

@@ -265,6 +265,48 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   assert.equal(rematch.players[0].totalScore, 0);
 });
 
+test("computer seats fill at start, solve cube rounds, play roulette, and open up on rematch", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const settings = {
+    games: [GAME_ID, ROULETTE_ID], title: "봇 연습", name: "컴퓨터 1", rounds: 3, capacity: 3,
+    difficulty: "easy", fillBots: true,
+  };
+  await request("", { ...settings, fillBots: "true" }, undefined, 400);
+  const { state, token } = await request("", settings, undefined, 201);
+  const path = "/" + state.code;
+  assert.equal(state.players.length, 1);
+  let room = await request(path + "/start", {}, token);
+  assert.deepEqual(room.players.map(player => player.name), ["컴퓨터 1", "컴퓨터 2", "컴퓨터 3"]);
+  assert.deepEqual(room.players.map(player => player.bot), [false, true, true]);
+  await request(path, undefined, undefined, 403);
+  for (let round = 0; round < 3; round += 1) {
+    const step = await request(path + "/answer", { gameIndex: 0, round, value: cubeCount(room.puzzle) }, token);
+    assert.equal(step.stage, "question");
+    now += 20000;
+    room = await request(path, undefined, token);
+    if (room.stage === "countdown") {
+      now = room.nextAt;
+      room = await request(path, undefined, token);
+    }
+  }
+  assert.equal(room.stage, "reveal");
+  assert.equal(room.players.filter(player => player.bot && player.gameScores[0] > 0).length, 2);
+
+  room = await request(path + "/next", { gameIndex: 0, round: 2 }, token);
+  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 5);
+  assert.ok(room.players.filter(player => player.bot).every(player => room.roulette.seats.some(seat => seat.id === player.id)));
+  while (room.stage === "question") {
+    now = room.roulette.dueAt;
+    room = await request(path, undefined, token);
+  }
+  await request(path + "/next", { gameIndex: 1, round: 0 }, token);
+  const again = await request(path + "/rematch", {}, token);
+  assert.equal(again.players.length, 1);
+  assert.equal(again.settings.fillBots, true);
+  await request(path + "/join", { name: "친구" }, undefined, 201);
+});
+
 test("roulette tools are turn-bound, shared actions are public, and private tools are redacted", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);

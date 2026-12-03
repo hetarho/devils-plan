@@ -165,10 +165,14 @@ function renderPieces(target, player) {
   if (description.textContent !== text) description.textContent = text;
 }
 
+function playerName(player) {
+  return player.name + (player.id === room.selfId ? " (나)" : player.bot ? " (봇)" : "");
+}
+
 function renderPlayers(target, players) {
   target.replaceChildren(...players.map((player, index) => {
     const item = document.createElement("li");
-    const name = player.name + (player.id === room.selfId ? " (나)" : "");
+    const name = playerName(player);
     const info = player.id === room.hostId ? "방장" : `${index + 1}번 참가자`;
     item.append(cell(name), cell(player.pieces === undefined ? info : `${info} · 피스 ${player.pieces}개`));
     return item;
@@ -178,13 +182,13 @@ function renderPlayers(target, players) {
 function renderStandings(players, games) {
   const sorted = [...players].sort((a, b) => b.totalScore - a.totalScore);
   const winners = sorted.filter(player => player.totalScore === sorted[0].totalScore);
-  $("winner").textContent = `${winners.length > 1 ? "공동 우승" : "우승"} · ${winners.map(player => player.name).join(", ")}`;
+  $("winner").textContent = `${winners.length > 1 ? "공동 우승" : "우승"} · ${winners.map(playerName).join(", ")}`;
   $("standings").replaceChildren(...sorted.map(player => {
     const rank = sorted.findIndex(other => other.totalScore === player.totalScore) + 1;
     const item = document.createElement("li");
     const row = document.createElement("div");
     row.className = "standing-row";
-    row.append(cell(`${rank}위 · ${player.name}${player.id === room.selfId ? " (나)" : ""}`), cell(`${player.totalScore}점`));
+    row.append(cell(`${rank}위 · ${playerName(player)}`), cell(`${player.totalScore}점`));
     item.append(row);
     if (player.pieces !== undefined) item.append(cell(`보유 피스 ${player.pieces}개`, "standing-pieces"));
     if (games.length > 1) {
@@ -215,9 +219,10 @@ function settingsText(settings, difficulty = settings.difficulty) {
 
 function renderLobby() {
   const host = room.hostId === room.selfId;
-  const canStart = room.players.length >= Math.min(2, room.settings.capacity);
+  const canStart = room.settings.fillBots || room.players.length >= Math.min(2, room.settings.capacity);
   $("lobby-heading").textContent = room.settings.title;
-  $("lobby-settings").textContent = `게임 ${room.settings.games.length}개 · ${settingsText(room.settings)}`;
+  const bots = room.settings.fillBots ? " · 시작할 때 빈자리 봇 채움" : "";
+  $("lobby-settings").textContent = `게임 ${room.settings.games.length}개 · ${settingsText(room.settings)}${bots}`;
   $("lobby-games").replaceChildren(...room.settings.games.map(id => {
     const item = document.createElement("li");
     item.textContent = GAME_BY_ID.get(id).name;
@@ -238,7 +243,7 @@ function renderLobby() {
 
 let countdownTimer;
 
-function renderCubeProgress(show, players, remaining) {
+function renderRoundProgress(show, players, isCube, remaining) {
   const roster = $("solve-order");
   roster.hidden = !show;
   if (show) {
@@ -246,7 +251,9 @@ function renderCubeProgress(show, players, remaining) {
     roster.replaceChildren(...byRank.map(player => {
       const item = document.createElement("li");
       item.toggleAttribute("data-solved", Boolean(player.solveRank));
-      item.append(cell(player.name), cell(player.solveRank ? player.solveRank + "번째 정답" : "푸는 중"));
+      const status = isCube && player.solveRank ? player.solveRank + "번째 정답" :
+        player.submitted ? "제출 완료" : "푸는 중";
+      item.append(cell(playerName(player)), cell(status));
       return item;
     }));
   }
@@ -326,7 +333,7 @@ function renderGame(oldRoom, serverTime) {
     challenge.clear();
   }
   challenge.enable(Boolean(puzzle && stage === "question" && !waiting && puzzle.phase !== "observe"));
-  renderCubeProgress(isCube && !finished, players, countdown ? Math.max(0, nextAt - serverTime) : undefined);
+  renderRoundProgress(!roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
   const deadline = choosingFlags && !waiting ? answerUntil : roulette?.activeId === selfId ? roulette.dueAt : undefined;
   renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
 
@@ -516,6 +523,7 @@ $("settings-form").addEventListener("submit", event => {
       games,
       rounds: Number(data.rounds),
       capacity: Number(data.capacity),
+      fillBots: data.fillBots === "on",
       ...(data.startingPieces !== undefined && { startingPieces: Number(data.startingPieces) }),
       name: playerId,
     });

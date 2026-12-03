@@ -102,6 +102,7 @@
             <input id="starting-pieces" name="startingPieces" type="number" inputmode="numeric" disabled required>
           </label>
         </div>
+        <label class="bot-setting"><input type="checkbox" name="fillBots"> 시작할 때 빈자리를 봇으로 채우기</label>
         <p class="subtle" id="piece-rules" hidden></p>
         <button class="frame primary" type="submit">방 만들기</button>
       </form>
@@ -160,7 +161,7 @@
           </form>
           <p id="answer-clock" class="observation-clock" hidden></p>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
-          <ul id="solve-order" class="players" aria-label="참가자 정답 현황" hidden></ul>
+          <ul id="solve-order" class="players" aria-label="참가자 진행 현황" hidden></ul>
           <div id="result" class="frame reveal-box" role="status" hidden></div>
           <p id="winner" class="winner display-text" hidden></p>
           <ul id="standings" class="players" hidden></ul>
