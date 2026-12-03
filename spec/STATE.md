@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T014 | Recheck the catalogue and raise puzzle difficulty | GAMES | T012 T013 | todo |
 
 ## next
-- gusta-implement-task T014
+- no runnable task: plan next with gusta-sketch
