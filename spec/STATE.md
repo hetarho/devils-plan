@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T016 | Build shared boards and a persistent match lobby | GAMES PLAY | T015 | doing@261203.garden |
 
 ## next
-- implement T016
+- plan and implement the 21 remaining game conversions in reports/261203-tabletop.md
