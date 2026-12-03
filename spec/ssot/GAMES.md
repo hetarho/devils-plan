@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r10 | Original family games inspired by the previously researched Season 3 catalogue
+> r11 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Build each entry around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -50,6 +50,9 @@
   - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. The normal and hard matches play two sets of seven without clearing the stands. Easy plays one set.
   - Rank by least penalty. During a tie the earlier penalty ranks higher. An original hard setup gives each stand one starting rock.
 
+- GAMES-16 [o] Every listed game starts a dedicated playable match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
+  - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
+
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
 | 양자택일, choices with consequences | distinct two-option situations with round-specific payoffs | 1 · 메인 매치 |
@@ -85,6 +88,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r11 261203 GAMES-16+ Replace all question-form substitutes with the documented match interactions.
 - r10 261203 GAMES-1✎ GAMES-2✎ GAMES-9✎ GAMES-11✎ GAMES-12+ GAMES-13+ GAMES-14+ GAMES-15+ Quiz versions → shared Garden, Point Gomoku, Wall Go and Heavy 13 boards. Preselected series and bot autofill → one game at a time with explicit seats.
 - r9 261203 GAMES-9✎ Fixed first seat across rounds → clockwise first-seat rotation. [Second comparison with the supplied rules](../reports/261203-review2.md).
 - r8 261203 GAMES-10✎ GAMES-11✎ Number-order answers → alphabetical Secret Code submissions. Game-linked bot level → separately selectable room bot level. [First comparison with the supplied rules](../reports/261203-review1.md).
