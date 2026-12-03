@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r4 | Original family games inspired by the previously researched Season 3 catalogue
+> r5 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Use original questions, scenarios, art, and round or scoring formats. →! ARCH-4
@@ -18,9 +18,11 @@
   - Before the first game and during the previous game's final reveal, players may reserve or cancel spending one piece for the upcoming game. Deduct the piece when the game starts and add five points to its score, capped at 100. Include the result in rankings and the series total.
   - Show balances, reservations, rewards, and the applied score bonus. At rematch reset balances to the room's starting count and clear all reservations and bonuses.
 
+- GAMES-7 [o] For Either Or, draw one different original situation per round from a shuffled pool of ten. Every player receives the same two options and can submit one choice. Show each option's payoff rules before submission, including the count or balance conditions that affect the reward. After reveal, report how many submissions each option received and the player's reward out of ten. Use submitted choices for the count and the established game scoring for the resulting fraction. Draw anew on rematch.
+
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
-| 양자택일, choices with consequences | simultaneous choices with crowd-dependent returns | 1 · 메인 매치 |
+| 양자택일, choices with consequences | distinct two-option situations with round-specific payoffs | 1 · 메인 매치 |
 | 큐브 세기, count a rotating assembly | retain original generated assemblies in the established studio view | 1 · 메인 매치 미니게임 |
 | 네모 세기, count rectangles with target sum | count on a new number board | 1 · 메인 매치 미니게임 |
 | 잔디 깔기, place tiles for area and features | choose a placement for a footprint and score marked ground | 2 · 메인 매치 미니게임 |
@@ -53,6 +55,7 @@
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings
 
 ## chg
+- r5 261203 GAMES-7+ Draw distinct Either Or situations and show their payoff conditions.
 - r4 261203 GAMES-5✎ Site-specific display names → broadcast names with a site-version label.
 - r3 261203 GAMES-6+ Add room-series pieces, rewards and score bonuses. Link the catalogue audit.
 - r2 261203 Add debut episode and match metadata and allow a per-game random difficulty draw.
