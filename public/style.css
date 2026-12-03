@@ -245,6 +245,18 @@ legend { margin-bottom: var(--space-2); }
 .flag-grid [data-result="missed"] { outline: 2px dashed var(--ink-success); outline-offset: -2px; }
 .flag-grid [data-result="wrong"] { outline: 2px solid #e78f8c; outline-offset: -2px; }
 #answer-clock { margin-top: var(--space-3); }
+.puzzle-grid[data-layout="loop"] { gap: 0; margin-inline: auto; width: min(100%, 440px); }
+.puzzle-grid[data-layout="loop"] .puzzle-tile {
+  aspect-ratio: 1;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  font-size: clamp(11px, 1.7vw, 17px);
+}
+.puzzle-grid[data-layout="loop"] [data-tone="point"] { background: none; color: var(--ink-amber); }
+.puzzle-grid[data-layout="loop"] [data-tone="clue"] { background: none; }
+.puzzle-grid[data-layout="loop"] [data-tone="track"][aria-pressed="false"] { opacity: .45; }
+.puzzle-grid[data-layout="loop"] [data-tone="track"][aria-pressed="true"] { font-weight: 800; }
 .puzzle-tile[data-tone="track"] { color: var(--ink-soft); }
 .puzzle-tile[aria-pressed="true"], .puzzle-options button[aria-pressed="true"] {
   color: var(--ink);

@@ -103,12 +103,13 @@ function matchesRound(room, body) {
     (body.gameIndex === undefined && room.settings.games.length === 1));
 }
 
-function flagView(room, self, puzzle, now, reveal) {
+function memoryView(room, self, puzzle, now, reveal) {
   const { memory, grids, input, ...view } = puzzle.view;
   if (!reveal && now < room.answerAt) {
-    return { ...view, phase: "observe", memory, grids: [], input: { ...input, options: [] } };
+    const observationInput = input.mode === "pick" ? { ...input, options: [] } : input;
+    return { ...view, phase: "observe", memory, grids: [], input: observationInput };
   }
-  if (reveal) {
+  if (reveal && view.answerWindow) {
     const selected = self.answer ?? [];
     const results = grids.map(board => ({
       ...board,
@@ -120,7 +121,7 @@ function flagView(room, self, puzzle, now, reveal) {
     }));
     return { ...view, phase: "result", memory: [], grids: results, input };
   }
-  return { ...view, phase: "choose", memory: [], grids, input, draft: self.flagDraft ?? [] };
+  return { ...view, phase: "choose", memory: [], grids, input, ...(view.answerWindow && { draft: self.flagDraft ?? [] }) };
 }
 
 function roomState(room, self, now) {
@@ -155,7 +156,7 @@ function roomState(room, self, now) {
       };
     }),
     roulette: room.roulette && rouletteView(room.roulette, self.id),
-    puzzle: puzzle?.view.answerWindow ? flagView(room, self, puzzle, now, reveal) : puzzle && {
+    puzzle: puzzle?.view.memory.length ? memoryView(room, self, puzzle, now, reveal) : puzzle && {
       ...puzzle.view,
       ...(reveal && currentGame(room) === GAME_ID && { answer: puzzle.sample }),
     },
@@ -260,7 +261,7 @@ function startRound(room, now) {
   const view = puzzle?.view;
   room.botAnswers = puzzle && room.settings.fillBots
     ? planBotAnswers(room.players, puzzle, room.gameDifficulty, randomInt(2 ** 32), now + memoryDuration(view)) : [];
-  room.answerAt = view?.answerWindow ? now + memoryDuration(view) : undefined;
+  room.answerAt = view?.memory.length ? now + memoryDuration(view) : undefined;
   room.answerUntil = view?.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
     player.answer = null;

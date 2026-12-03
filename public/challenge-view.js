@@ -29,11 +29,12 @@ export function createChallengeView(board, controls, form, cubeHelp) {
       content.append(notes);
     }
 
-    for (const { columns, cells, label } of view.grids) {
+    for (const { columns, cells, label, layout } of view.grids) {
       const block = element("section", "", "puzzle-grid-block");
       if (label) block.append(element("h3", label));
       const grid = element("div", "", "puzzle-grid");
       grid.style.setProperty("--columns", columns);
+      if (layout) grid.dataset.layout = layout;
       grid.classList.toggle("flag-grid", cells.some(cell => cell.image));
       grid.classList.toggle("is-observation", columns === 1);
       for (const [index, cell] of cells.entries()) {
@@ -131,7 +132,8 @@ export function createChallengeView(board, controls, form, cubeHelp) {
         }
         const needed = input.min === input.max ? `${input.max}개` : `${input.min}~${input.max}개`;
         const names = selection.map(id => options.get(id).label);
-        status.textContent = `${selection.length}개 선택 · ${needed} 필요` +
+        const count = view.grids.some(grid => grid.layout === "loop") ? "" : ` · ${needed} 필요`;
+        status.textContent = `${selection.length}개 선택${count}` +
           (input.ordered && names.length && !input.embedded ? ` · ${names.join(" → ")}` : "");
         clear.hidden = !selection.length;
         showForm();
@@ -183,7 +185,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
           board.prepend(clock);
         }
         const remaining = slide.duration - offset;
-        if (view.phase === "observe") clock.textContent = slide.grids.length ? "" : "보기 준비 중";
+        if (view.answerWindow) clock.textContent = slide.grids.length ? "" : "보기 준비 중";
         else clock.textContent = `관찰 중 · ${Math.ceil(remaining / 1000)}초`;
         clock.hidden = !clock.textContent;
         timer = setTimeout(tick, Math.min(remaining + 5, 250));

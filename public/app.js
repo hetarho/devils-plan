@@ -311,7 +311,7 @@ function renderGame(oldRoom, serverTime) {
   const waiting = stage === "question" && room.submitted;
   const isCube = Boolean(puzzle?.board);
   const countdown = stage === "countdown";
-  const choosingFlags = stage === "question" && puzzle?.phase === "choose";
+  const choosingFlags = stage === "question" && Boolean(answerUntil) && puzzle?.phase === "choose";
   const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
 
   if (!finished && activeBoard !== key) {

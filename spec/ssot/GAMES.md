@@ -42,17 +42,17 @@
 | 네모 세기, count rectangles with target sum | count on a new number board | 1 · 메인 매치 미니게임 |
 | 잔디 깔기, place tiles for area and features | choose a placement for a footprint and score marked ground | 2 · 메인 매치 미니게임 |
 | 기억 포커, memorize card positions and form a hand | memorize a card grid and make a poker hand with three shared cards | 2 · 메인 매치 미니게임 |
-| 무거운 13, shared loads and capacity | choose a crate and rack under variable capacities | 2 · 감옥 매치 |
+| 무거운 13, shared loads and capacity | submit a rock and stand and apply placement order, passes and penalties at 13 | 2 · 감옥 매치 |
 | 생활동 비밀금고, solve a hidden physical lock | align a set of original dials under disclosed constraints | 3 · 생활동 히든 스테이지 |
-| 미스터리 거래소, infer changes in stock prices | allocate capital based on a synthetic signal and shared demand | 4 · 메인 매치 |
+| 미스터리 거래소, infer changes in stock prices | allocate capital among variable groups of assets with shared demand | 4 · 메인 매치 |
 | 러시안 룰렛, sequential hidden-state deduction | spend credits and use tools on a shared ring of signal tiles | 5 · 감옥 매치 |
-| 피스 퍼즐, fit pieces to a silhouette | place two generated pieces on a board | 6 · 유배지 매치 |
+| 피스 퍼즐, fit pieces to a silhouette | place two to four generated pieces on a board | 6 · 유배지 매치 |
 | 달라진 그림 찾기, spot changes after memorizing | select changed tiles in an illustrated grid | 6 · 유배지 매치 |
 | 비밀 코드, satisfy filters over a labeled set | use several distinct clues to recover four ordered cards | 7 · 유배지 매치 |
 | 보석 암시장, exchange collectibles | choose a market trade against stock and set rewards | 7 · 메인 매치 |
 | 울타리 치기, close a single loop | use edge counts around cells to draw one closed loop | 8 · 유배지 매치 |
-| 돼지 저금통, track coin movements | memorize updates and recover a named jar's balance | 8 · 감옥 매치 |
-| 신의 시험, complete equal line sums | fill a generated magic square with a fixed set of missing tiles | 8 · 유배지 히든 스테이지 |
+| 돼지 저금통, track coin movements | memorize updates and recover a named jar's count by coin color | 8 · 감옥 매치 |
+| 신의 시험, complete equal line sums | fill missing tiles in generated 3×3 to 7×7 magic squares | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | bid on pieces for marked cells and share tied wins | 9 · 메인 매치 |
 | 대칭 퍼즐, form a symmetrical shape | complete a reflection by selecting missing cells | 10 · 유배지 매치 |
 | 벽바둑 2, enclose territory with walls | choose a gate to close and minimize the connected flag territory | 10 · 감옥 매치 |
@@ -63,8 +63,8 @@
 | HIT, STAY, decide when to draw near a limit | pick how many cards to draw from partially known values | 13 · 메인 매치 |
 | 그라데이션, infer positions or values in sorted containers | predict the missing ordered values using sum clues | 13 · 감옥 매치 |
 | 카드 장기, program movement before play | arrange movement commands on an original route map | 14 · 결승 1회전 |
-| 컬러 링크, connect matching endpoints without overlap | select disjoint paths for original endpoints | 14 · 결승 2회전 |
-| 수식 신호등, infer an expression from symbol feedback | recover an expression using precomputed position and symbol clues | 14 · 결승 3회전 |
+| 컬러 링크, connect matching endpoints without overlap | connect two to four pairs of original endpoints with disjoint paths | 14 · 결승 2회전 |
+| 수식 신호등, infer an expression from symbol feedback | recover a five- to nine-cell expression using position and symbol clues | 14 · 결승 3회전 |
 
 ## flow
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings

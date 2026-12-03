@@ -1,10 +1,11 @@
-import { challenge, fields, grid, memory, number, option, pick, range, sameSet, sum, tile } from "./toolkit.mjs";
+import { memoryPoker } from "./poker.mjs";
+import { loopFence } from "./fence.mjs";
+import { challenge, difficultyValue, fields, grid, memory, number, option, pick, range, sameSet, sum, tile } from "./toolkit.mjs";
 
 const symbolSet = ["◆", "●", "✦", "■", "▲", "◈", "◉", "◇", "✿", "✚", "♢", "❖"];
-const sizeFor = (difficulty, sizes) => sizes[difficulty === "easy" ? 0 : difficulty === "hard" ? 2 : 1];
 
 function rectangleSums(random, difficulty) {
-  const size = sizeFor(difficulty, [4, 5, 6]);
+  const size = difficultyValue(difficulty, [4, 5, 6]);
   const board = range(size * size).map(() => random.int(1, 6));
   const values = [];
   for (let top = 0; top < size; top += 1) {
@@ -27,42 +28,27 @@ function rectangleSums(random, difficulty) {
   });
 }
 
-function matchingHands(random, difficulty) {
-  const size = sizeFor(difficulty, [6, 9, 12]);
-  const values = random.shuffle(range(size).map(index => index + 1));
-  const totals = new Map();
-  values.forEach((a, i) => values.slice(i + 1).forEach((b, j) => {
-    const entries = totals.get(a + b) || [];
-    entries.push([String(i + 1), String(i + j + 2)]);
-    totals.set(a + b, entries);
-  }));
-  const [target, [solution]] = random.pick([...totals].filter(([, entries]) => entries.length === 1));
-  const ids = values.map((_, index) => String(index + 1));
-  return challenge(`숫자 합이 ${target}인 카드 두 장을 고르세요.`, pick(ids.map(id => option(id)), 2, { embedded: true }), solution, {
-    memory: [memory(size * 1100, [`목표 합 ${target} · 카드 위치를 기억하세요.`],
-      [grid(3, values.map((value, index) => tile(`${index + 1} · ${value}`, index % 2 ? "violet" : "amber")))])],
-    grids: [grid(3, ids.map(id => tile(id, "", id)), "카드 뒷면")],
-    explanation: `${solution.join("번과 ")}번 카드의 합이 ${target}입니다.`,
-  });
-}
-
 function coinTrace(random, difficulty) {
-  const count = sizeFor(difficulty, [3, 4, 5]);
-  const jars = ["해", "달", "별"];
-  const balances = jars.map(() => random.int(3, 7));
-  const slides = [memory(3400, [balances.map((value, index) => `${jars[index]} ${value}개`).join("  ·  ")])];
-  const movements = range(count).map(() => {
-    const from = random.pick(range(3).filter(index => balances[index] > 0));
-    const to = random.pick(range(3).filter(index => index !== from));
-    const amount = random.int(1, Math.min(3, balances[from]));
-    balances[from] -= amount;
-    balances[to] += amount;
-    return memory(1800, [`${jars[from]} → ${jars[to]} · 동전 ${amount}개`]);
-  });
-  const jar = random.int(0, 2);
-  return challenge(`'${jars[jar]}' 저금통에 동전이 몇 개 남았나요?`, number(0, 30), balances[jar], {
-    memory: [...slides, ...movements],
-    notes: ["처음에 보였던 수에 이동한 동전을 더하거나 빼세요."],
+  const moves = difficultyValue(difficulty, [4, 6, 8]);
+  const jars = ["해", "달", "별", "구름"].slice(0, difficulty === "easy" ? 3 : 4);
+  const colors = ["흰", "검은"];
+  const balances = jars.map(() => [1, 1]);
+  const slides = [memory(2700, ["모든 저금통은 흰 동전과 검은 동전이 한 개씩 들어 있어요."])];
+  for (let move = 0; move < moves; move += 1) {
+    const jar = random.int(0, jars.length - 1);
+    const amount = random.int(1, 5);
+    const white = random.int(0, amount);
+    const black = amount - white;
+    balances[jar][0] += white;
+    balances[jar][1] += black;
+    slides.push(memory(1900, [], [grid(1, [tile(jars[jar] + " · 흰 동전 +" + white + " · 검은 동전 +" + black)])]));
+  }
+  const jar = random.int(0, jars.length - 1);
+  const color = random.int(0, 1);
+  const answer = balances[jar][color];
+  return challenge(`'${jars[jar]}' 저금통에 ${colors[color]} 동전이 몇 개 있나요?`, number(0, 1 + moves * 5), answer, {
+    memory: slides,
+    notes: ["처음에는 두 색이 한 개씩 들어 있었어요."],
   });
 }
 
@@ -74,51 +60,66 @@ const shapes = [
   [[0, 0], [1, 0], [1, 1]],
 ];
 
-function pieceFit(random) {
-  const size = 5;
-  const pieces = random.shuffle(shapes).slice(0, 2);
+function pieceFit(random, difficulty) {
+  const size = difficultyValue(difficulty, [5, 6, 7]);
+  const pieces = random.shuffle(shapes).slice(0, difficultyValue(difficulty, [2, 3, 4]));
   function placement(piece, anchor) {
     const row = Math.floor(anchor / size), col = anchor % size;
     if (piece.some(([dr, dc]) => row + dr >= size || col + dc >= size)) return null;
     return piece.map(([dr, dc]) => (row + dr) * size + col + dc);
   }
-  const first = random.pick(range(size * size).filter(anchor => placement(pieces[0], anchor)));
-  const a = placement(pieces[0], first);
-  const second = random.pick(range(size * size).filter(anchor => placement(pieces[1], anchor)?.every(index => !a.includes(index))));
-  const target = [...a, ...placement(pieces[1], second)];
-  const options = range(size * size).map(index => option(index, `${Math.floor(index / size) + 1}행 ${index % size + 1}열`));
+  const positions = range(size * size);
+  let anchors = [];
+  let target = [];
+  for (const piece of pieces) {
+    const available = positions.filter(anchor => placement(piece, anchor)?.every(index => !target.includes(index)));
+    if (!available.length) {
+      anchors = [0, 3, 3 * size, 3 * size + 3].slice(0, pieces.length);
+      target = pieces.flatMap((model, i) => placement(model, anchors[i]));
+      break;
+    }
+    const anchor = random.pick(available);
+    anchors.push(anchor);
+    target.push(...placement(piece, anchor));
+  }
+  const labels = ["A", "B", "C", "D"];
+  const options = positions.map(index => option(index, `${Math.floor(index / size) + 1}행 ${index % size + 1}열`));
   const shapeGrid = (piece, label) => grid(3, range(9).map(index =>
     tile(piece.some(([row, col]) => row * 3 + col === index) ? "■" : "·")), label);
-  return challenge("두 조각으로 실루엣을 채우세요.", fields([["조각 A의 왼쪽 위", options], ["조각 B의 왼쪽 위", options]]),
-    [String(first), String(second)], {
+  return challenge(`조각 ${pieces.length}개로 실루엣을 채우세요.`,
+    fields(pieces.map((_, index) => [`조각 ${labels[index]}의 왼쪽 위`, options])), anchors.map(String), {
       notes: ["보이는 방향 그대로 놓습니다. 조각을 담는 직사각형의 왼쪽 위가 기준 칸입니다."],
       grids: [
-        grid(size, range(size * size).map(index => tile(target.includes(index) ? index + 1 : "·", target.includes(index) ? "amber" : "muted")), "목표 실루엣"),
-        shapeGrid(pieces[0], "조각 A"), shapeGrid(pieces[1], "조각 B"),
+        grid(size, positions.map(index => tile(target.includes(index) ? "■" : "·", target.includes(index) ? "amber" : "muted")), "목표 실루엣"),
+        ...pieces.map((piece, index) => shapeGrid(piece, `조각 ${labels[index]}`)),
       ],
       judge(value) {
         const occupied = pieces.map((piece, index) => placement(piece, Number(value[index])));
         const correct = occupied.every(Boolean) && sameSet(occupied.flat(), target);
-        return { points: Number(correct), message: `배치 예시 · A ${options[first].label}, B ${options[second].label}.` };
+        const example = anchors.map((anchor, index) => `${labels[index]} ${options[anchor].label}`);
+        return { points: Number(correct), message: correct ? "실루엣이 완성됐어요." : `배치 예시 · ${example.join(" / ")}` };
       },
     });
 }
 
 function spotDifference(random, difficulty) {
-  const size = sizeFor(difficulty, [3, 4, 5]);
+  const size = difficultyValue(difficulty, [4, 5, 6]);
   const board = range(size * size).map(() => random.pick(symbolSet));
-  const changed = random.shuffle(range(board.length)).slice(0, size - 1);
+  const changed = random.shuffle(range(board.length)).slice(0, difficultyValue(difficulty, [3, 5, 7]));
   const after = board.map((symbol, index) => changed.includes(index) ? random.pick(symbolSet.filter(value => value !== symbol)) : symbol);
   const solution = changed.map(String);
-  return challenge(`달라진 칸 ${changed.length}개를 모두 고르세요.`, pick(board.map((_, index) => option(index)), changed.length, { embedded: true }), solution, {
+  return challenge(`달라진 칸 ${changed.length}개를 모두 고르세요.`, pick(board.map((_, index) => option(index)), changed.length, { min: 1, embedded: true }), solution, {
     memory: [memory(size * 1900, ["처음 그림을 기억하세요."], [grid(size, board.map(symbol => tile(symbol, "amber")))])],
     grids: [grid(size, after.map((symbol, index) => tile(symbol, "amber", index)))],
-    explanation: `바뀐 칸은 ${[...changed].sort((a, b) => a - b).map(index => index + 1).join(", ")}번입니다.`,
+    judge(value) {
+      const matches = value.filter(index => solution.includes(index)).length;
+      return { points: matches / changed.length, message: `${changed.length}곳 중 ${matches}곳을 맞혔어요.` };
+    },
   });
 }
 
 function mirrorTiles(random, difficulty) {
-  const size = sizeFor(difficulty, [3, 4, 5]);
+  const size = difficultyValue(difficulty, [4, 5, 6]);
   const width = 2 * size + 1;
   const source = random.shuffle(range(size * size)).slice(0, 2 * size + 1);
   const missing = random.shuffle(source).slice(0, size);
@@ -185,60 +186,9 @@ function flagMemory(random, difficulty) {
   return puzzle;
 }
 
-function loopFence(random, difficulty) {
-  const dimension = sizeFor(difficulty, [4, 4, 5]);
-  const right = random.int(2, dimension - 1);
-  const bottom = random.int(2, dimension - 1);
-  const top = random.int(0, bottom - 2);
-  const left = random.int(0, right - 2);
-  const width = 2 * dimension - 1;
-  const corners = [top * dimension + left, top * dimension + right, bottom * dimension + left, bottom * dimension + right];
-  const edgeCount = 2 * (right - left + bottom - top);
-  const edges = new Map();
-  const solution = [];
-  const cells = range(width * width).map(index => {
-    const r = Math.floor(index / width), c = index % width;
-    const row = Math.floor(r / 2), col = Math.floor(c / 2);
-    const vertex = row * dimension + col;
-    if (r % 2 === 0 && c % 2 === 0) return tile(corners.includes(vertex) ? "◆" : "·", corners.includes(vertex) ? "amber" : "muted");
-    if (r % 2 && c % 2) return tile("", "empty");
-    const horizontal = r % 2 === 0;
-    const id = String(index);
-    edges.set(id, [vertex, vertex + (horizontal ? 1 : dimension)]);
-    if (horizontal ? (row === top || row === bottom) && left <= col && col < right :
-      (col === left || col === right) && top <= row && row < bottom) solution.push(id);
-    return tile(horizontal ? "━" : "┃", "track", id);
-  });
-  return challenge("표시된 네 점을 모두 지나는 고리를 완성하세요.",
-    pick([...edges.keys()].map(id => option(id)), edgeCount, { embedded: true }), solution, {
-      notes: [`선분 ${edgeCount}개로 끊김이나 갈림이 없는 고리 하나를 만드세요.`],
-      grids: [grid(width, cells, "고리 게임판")],
-      judge(value) {
-        const neighbors = new Map();
-        for (const id of value) {
-          const [a, b] = edges.get(id);
-          neighbors.set(a, [...(neighbors.get(a) || []), b]);
-          neighbors.set(b, [...(neighbors.get(b) || []), a]);
-        }
-        const seen = new Set();
-        const queued = [corners[0]];
-        while (queued.length) {
-          const node = queued.pop();
-          if (seen.has(node)) continue;
-          seen.add(node);
-          queued.push(...(neighbors.get(node) || []));
-        }
-        const correct = value.length === edgeCount && corners.every(corner => neighbors.has(corner)) &&
-          seen.size === neighbors.size && [...neighbors.values()].every(next => next.length === 2);
-        return { points: Number(correct), message: correct ?
-          "한 고리로 연결했고 지정된 네 점을 모두 지났어요." : "네 점을 지나는 고리 하나인지, 갈라지거나 끊긴 선이 없는지 확인해 보세요." };
-      },
-    });
-}
-
 export const visualGames = Object.freeze({
   "rect-sum": rectangleSums,
-  "memory-hands": matchingHands,
+  "memory-hands": memoryPoker,
   "coin-trace": coinTrace,
   "piece-fit": pieceFit,
   "spot-diff": spotDifference,

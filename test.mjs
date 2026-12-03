@@ -119,6 +119,8 @@ test("all catalogue quizzes produce valid samples and bounded grades", () => {
   assert.deepEqual(episodes, episodes.toSorted((a, b) => a - b));
   assert.deepEqual([...new Set(episodes)], Array.from({ length: 14 }, (_, index) => index + 1));
   assert.ok(GAMES.every(game => game.match.length > 0));
+  const exactGames = new Set([GAME_ID, "rect-sum", "memory-hands", "spot-diff", "secret-code", "piece-fit",
+    "loop-fence", "coin-trace", "magic", "symmetric", "flag-memory", "equation-tower", "card-program", "color-path", "equation-code"]);
   for (const { id } of GAMES.filter(game => game.id !== ROULETTE_ID)) {
     for (const difficulty of Object.keys(DIFFICULTIES)) {
       for (let seed = 1; seed <= 60; seed += 1) {
@@ -128,6 +130,7 @@ test("all catalogue quizzes produce valid samples and bounded grades", () => {
           assert.equal(view.answer, undefined, id);
           const grade = judge(sample, [sample], 0);
           assert.ok(grade.points >= 0 && grade.points <= 1, id);
+          if (exactGames.has(id)) assert.equal(grade.points, 1, id + " seed " + seed);
           assert.ok(grade.message.length > 0, id);
           for (const board of view.grids) assert.equal(board.cells.length % board.columns, 0, id);
           if (view.input.embedded) {
@@ -137,6 +140,28 @@ test("all catalogue quizzes produce valid samples and bounded grades", () => {
         }
       }
     }
+  }
+});
+
+test("normal difficulty increases the playable load over easy", () => {
+  const sizes = [
+    [GAME_ID, puzzle => puzzle.view.board.length],
+    ["rect-sum", puzzle => puzzle.view.grids[0].columns],
+    ["memory-hands", puzzle => puzzle.view.memory[0].grids[0].cells.length],
+    ["secret-code", puzzle => puzzle.view.grids[0].cells.length],
+    ["loop-fence", puzzle => puzzle.view.grids[0].columns],
+    ["piece-fit", puzzle => puzzle.view.input.fields.length],
+    ["spot-diff", puzzle => puzzle.view.input.max],
+    ["magic", puzzle => puzzle.view.grids[0].columns],
+    ["flag-memory", puzzle => puzzle.view.input.options.length],
+    ["equation-tower", puzzle => puzzle.view.input.fields.length],
+    ["equation-code", puzzle => puzzle.sample.length],
+    ["market", puzzle => puzzle.view.input.fields.length],
+    ["color-path", puzzle => puzzle.view.grids[0].columns],
+  ];
+  for (const [game, measure] of sizes) {
+    const load = Object.keys(DIFFICULTIES).map(difficulty => measure(createGameQuiz(game, 849, { rounds: 1, difficulty })[0]));
+    assert.ok(load[0] < load[1] && load[1] < load[2], game + ": " + load.join(" < "));
   }
 });
 

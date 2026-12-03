@@ -19,6 +19,7 @@ export function randomSource(seed) {
   };
 }
 
+export const difficultyValue = (difficulty, values) => values[difficulty === "easy" ? 0 : difficulty === "normal" ? 1 : 2];
 export const range = size => Array.from({ length: size }, (_, index) => index);
 export const sum = values => values.reduce((total, value) => total + value, 0);
 export const clamp = value => Math.max(0, Math.min(1, value));
