@@ -45,12 +45,14 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-fullplay-fbe43d5d",
-      "head": "6783685c1b3d5852f73b745d984f9bc1dd3d3694",
+      "head": "4c5472a17f4606b52dcfe45fae120b4527c2721d",
       "land": "main",
       "status": "working",
-      "at": "2026-12-03T12:36:33.688Z",
+      "at": "2026-12-03T12:36:47.583Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "npm test"
+      ]
     }
   },
   "gate": null,
