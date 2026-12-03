@@ -103,6 +103,7 @@ export function createMatchView(target, onPlay) {
         image.draggable = false;
         figure.append(image);
       }
+      if (Number.isInteger(model.imageTurn)) figure.style.rotate = `${model.imageTurn * 90}deg`;
       figure.setAttribute("aria-hidden", "true");
       node.append(figure);
     }
@@ -111,6 +112,10 @@ export function createMatchView(target, onPlay) {
     if (model.detail !== undefined && model.detail !== null && String(model.detail).length) node.append(element("small", model.detail, "match-token-detail"));
     const accessibleName = model.ariaLabel ?? [name, model.detail].filter(value => value !== undefined && value !== null && String(value).length).join(" · ");
     if (interactive) node.setAttribute("aria-label", accessibleName || `자리 ${index + 1}`);
+    else if (model.ariaLabel) {
+      node.setAttribute("role", "img");
+      node.setAttribute("aria-label", model.ariaLabel);
+    }
     return node;
   }
 
@@ -193,6 +198,7 @@ export function createMatchView(target, onPlay) {
     for (const [index, board] of (view.boards ?? []).entries()) {
       const section = element("section", undefined, "match-surface");
       section.dataset.matchStyle = token(board.style) || "table";
+      if (board.scene) section.dataset.matchScene = token(board.scene);
       if (board.label) section.append(element("h3", board.label, "match-caption"));
       const grid = element("div", undefined, "match-grid");
       if (board.label) grid.setAttribute("aria-label", board.label);

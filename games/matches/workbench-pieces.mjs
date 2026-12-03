@@ -76,6 +76,45 @@ function winding(rows) {
   });
 }
 
+function outlines(length, width, area, mirrored = false) {
+  const target = mirrored ? area / 2 : area;
+  const count = mirrored ? length / 2 : length;
+  const found = [];
+  function fill(rows, remaining) {
+    const next = rows.length;
+    if (next === count) {
+      if (!remaining) found.push(mirrored ? [...rows, ...rows.slice().reverse()] : rows);
+      return;
+    }
+    const spare = count - next - 1;
+    const firstSpan = Math.max(2, remaining - spare * width);
+    const lastSpan = Math.min(width, remaining - spare * 2);
+    for (let span = firstSpan; span <= lastSpan; span += 1) {
+      for (let left = 0; left + span <= width; left += 1) {
+        const right = left + span - 1;
+        const previous = rows.at(-1);
+        // Consecutive passes of the winding path must meet at the same edge.
+        if (previous && previous[next % 2] !== (next % 2 ? right : left)) continue;
+        fill([...rows, [left, right]], remaining - span);
+      }
+    }
+  }
+  fill([], target);
+  return found;
+}
+
+function symmetricPaths(width, height, area) {
+  return range(width / 2 - 1).flatMap(index => {
+    const columns = 4 + index * 2;
+    const left = (width - columns) / 2;
+    return outlines(columns, height, area, true).map(profile => winding(profile).map(([y, x]) => [x + left, y]));
+  });
+}
+
+const piecePaths = outlines(5, 7, 27).map(winding);
+const symmetryPaths = new Map([20, 24].map(area => [area, symmetricPaths(8, 6, area)]));
+const vaultPaths = symmetricPaths(6, 6, 24);
+
 function layout(path, sizes, width, height, random, color) {
   let start = 0;
   const pieces = sizes.map((size, piece) => {
@@ -95,15 +134,14 @@ function layout(path, sizes, width, height, random, color) {
 
 function makeLayouts(kind, random) {
   if (kind === "symmetric") {
-    const width = 8;
-    return [
-      { rows: [[2, 5], [2, 5], [2, 5], [2, 5], [2, 5]], sizes: [3, 4, 3, 4, 3, 3] },
-      { rows: [[1, 6], [1, 6], [1, 6], [1, 6]], sizes: [3, 4, 5, 4, 3, 5] },
-      { rows: [[2, 5], [2, 5], [2, 5], [2, 5], [2, 5], [2, 5]], sizes: [3, 4, 5, 4, 5, 3] },
-    ].map(({ rows, sizes }, index) => layout(winding(rows), sizes, width, 6, random, ["blue", "red", "mint"][index]));
+    const sizes = [[3, 4, 3, 4, 3, 3], [3, 4, 5, 4, 3, 5], [3, 4, 5, 4, 5, 3]];
+    const [red, green] = random.shuffle(symmetryPaths.get(24)).slice(0, 2);
+    const paths = [random.pick(symmetryPaths.get(20)), red, green];
+    return sizes.map((set, index) =>
+      layout(paths[index], random.shuffle(set), 8, 6, random, ["blue", "red", "mint"][index]));
   }
-  const path = winding([[1, 5], [0, 5], [0, 5], [0, 5], [0, 3]]);
-  return [layout(path, random.shuffle([3, 4, 3, 4, 3, 4, 3, 3]), 6, 5, random)];
+  const path = random.pick(piecePaths);
+  return [layout(path, random.shuffle([3, 4, 3, 4, 3, 4, 3, 3]), 7, 5, random)];
 }
 
 function emptyLayout(panels) {
@@ -316,25 +354,25 @@ const magicLines = [
   range(magicSize).map(index => (index + 1) * (magicSize - 1)),
 ];
 
-function magicPattern(seed) {
-  const board = Array(magicCells).fill(0);
-  let x = (magicSize - 1) / 2;
-  let y = 0;
-  const shift = seed % 2 ? 1 : -1;
-  for (let value = 1; value <= magicCells; value += 1) {
-    board[y * magicSize + x] = value;
-    const nextY = (y + magicSize - 1) % magicSize;
-    const nextX = (x + shift + magicSize) % magicSize;
-    if (board[nextY * magicSize + nextX]) y = (y + 1) % magicSize;
-    else [x, y] = [nextX, nextY];
-  }
-  return board;
+const magicSlopes = range(magicSize - 1).flatMap(x =>
+  range(magicSize - 1).map(y => [x + 1, y + 1]).filter(([a, b]) => a !== b && (a + b) % magicSize !== 0));
+
+function magicPattern(random) {
+  const [a, b] = random.pick(magicSlopes);
+  const [c, d] = random.pick(magicSlopes.filter(([x, y]) => (a * y - b * x) % magicSize !== 0));
+  const major = random.shuffle(range(magicSize));
+  const minor = random.shuffle(range(magicSize));
+  return range(magicCells).map(cell => {
+    const x = cell % magicSize;
+    const y = Math.floor(cell / magicSize);
+    return magicSize * major[(a * x + b * y) % magicSize] + minor[(c * x + d * y) % magicSize] + 1;
+  });
 }
 
 function createMagic(options) {
-  const solution = magicPattern(options.seed);
-  const initiallyPlaced = options.difficulty === "easy" ? 14 : 0;
   const random = randomSource(options.seed);
+  const solution = magicPattern(random);
+  const initiallyPlaced = options.difficulty === "easy" ? 14 : 0;
   const clues = new Set(random.shuffle(range(magicCells).filter(i => solution[i] > 1)).slice(0, initiallyPlaced));
   const game = racePlayers(options, () => ({
     cells: solution.map((value, index) => value === 1 || clues.has(index) ? value : null),
@@ -401,7 +439,7 @@ function magicBot(game, player) {
 }
 
 const vaultPanel = (random) => layout(
-  winding([[2, 3], [1, 4], [0, 5], [0, 5], [1, 4], [2, 3]]),
+  random.pick(vaultPaths),
   [2, 1, 3, 2, 3, 3, 2, 2, 2, 2, 1, 1], 6, 6, random,
 );
 
@@ -412,7 +450,12 @@ function createVault(options) {
   game.work = emptyLayout(game.panels);
   game.dueAt = options.now + 25 * 60 * 1000;
   game.position = 26;
-  const passage = new Set([26, 20, 19, 13, 7, 8, 9, 10, 11, 5]);
+  let position = game.position;
+  const passage = new Set([position]);
+  for (const step of game.random.shuffle([-6, -6, -6, -6, 1, 1, 1])) {
+    position += step;
+    passage.add(position);
+  }
   const obstacles = range(30).filter(cell => !passage.has(cell));
   const number = options.difficulty === "hard" ? 16 : options.difficulty === "easy" ? 8 : 13;
   game.shelves = new Set(game.random.shuffle(obstacles).slice(0, number));

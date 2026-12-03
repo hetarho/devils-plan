@@ -14,7 +14,8 @@ export function createGameQuiz(game, seed, settings) {
   }
   if (game !== "flag-memory") throw new RangeError("Unsupported observation game: " + game);
   const random = randomSource(seed);
-  return Array.from({ length: settings.rounds }, () => flagMemory(random, settings.difficulty));
+  const history = settings.flagHistory ?? [];
+  return Array.from({ length: settings.rounds }, () => flagMemory(random, settings.difficulty, history));
 }
 
 export { memoryDuration, validAnswer };

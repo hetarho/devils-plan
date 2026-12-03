@@ -251,7 +251,9 @@ function grade(room) {
     if (tied.length > 1) {
       room.flagTie = new Set(tied.map(player => player.id));
       room.flagTieRound = room.roundLimit;
-      room.quiz.push(createGameQuiz("flag-memory", randomInt(2 ** 32), { rounds: 1, difficulty: room.gameDifficulty })[0]);
+      room.quiz.push(createGameQuiz("flag-memory", randomInt(2 ** 32), {
+        rounds: 1, difficulty: room.gameDifficulty, flagHistory: room.flagHistory,
+      })[0]);
       room.roundLimit += 1;
     }
   }
@@ -446,16 +448,22 @@ function startGame(room, now) {
   const heavy = currentGame(room) === HEAVY_ID;
   const botDifficulty = room.settings.botDifficulty ?? level;
   const rules = matches.get(currentGame(room));
+  if (currentGame(room) === "spot-diff") room.spotDeck ??= { seen: new Set() };
   const engine = rules?.create({ players: room.players.map(({ id, name, bot, botDifficulty }) => ({ id, name, bot, botDifficulty })),
-    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty });
+    seed, rounds, matchVariant: room.settings.matchVariant, difficulty: level, now, botDifficulty, spotDeck: room.spotDeck });
   room.match = rules && { rules, game: engine };
   room.roulette = roulette ? createRoulette(room.players, seed, botDifficulty, now) : undefined;
   room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
   room.wall = wall ? createWallBoard(room.players, seed, botDifficulty, now) : undefined;
   room.gomoku = gomoku ? createGomoku(room.players, seed, botDifficulty, now) : undefined;
   room.garden = garden ? createGarden(room.players, seed, level, botDifficulty, now) : undefined;
-  const quiz = observationGames.has(currentGame(room));
-  room.quiz = quiz ? createGameQuiz(currentGame(room), seed, { difficulty: level, rounds }) : null;
+  const gameId = currentGame(room);
+  const quiz = observationGames.has(gameId);
+  if (gameId === GAME_ID) room.cubeHistory ??= [];
+  if (gameId === "flag-memory") room.flagHistory ??= [];
+  room.quiz = quiz ? createGameQuiz(gameId, seed, {
+    difficulty: level, rounds, cubeHistory: room.cubeHistory, flagHistory: room.flagHistory,
+  }) : null;
   room.gameDifficulty = level;
   room.flagTie = undefined;
   room.flagTieRound = undefined;

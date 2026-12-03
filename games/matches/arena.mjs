@@ -1,5 +1,6 @@
 import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
 import { randomSource, range } from "../toolkit.mjs";
+import { drawSpotScene, SPOT_CELL_COUNT, SPOT_DIFFERENCE_COUNT } from "./spot-scenes.mjs";
 
 const botWait = { easy: 2800, normal: 1550, hard: 850 };
 const rankedScores = (seats, value, label) => {
@@ -46,9 +47,22 @@ function rectangleRound(game, now) {
   }
   game.round += 1;
   game.turn += 1;
-  game.numbers = range(game.size ** 2).map(() => game.random.int(game.exile || game.difficulty === "hard" ? -3 : 0, 4));
-  const offset = game.random.int(0, game.numbers.length - 2);
-  game.target = game.numbers[offset] + game.numbers[offset + 1];
+  const { size, random } = game;
+  const blankChance = { easy: 5, normal: 4, hard: 3 }[game.difficulty];
+  const signed = game.exile || game.difficulty === "hard";
+  game.numbers = range(size ** 2).map(() => {
+    if (random.int(1, 10) <= blankChance) return 0;
+    const value = random.int(1, 4);
+    return value * (signed && random.int(1, 3) === 1 ? -1 : 1);
+  });
+  const row = random.int(0, size - 1);
+  const column = random.int(0, size - 1);
+  const height = random.int(1, Math.min(size - row, 3));
+  const width = random.int(1, Math.min(size - column, 3));
+  game.target = 0;
+  for (let y = row; y < row + height; y += 1) {
+    for (let x = column; x < column + width; x += 1) game.target += game.numbers[y * size + x];
+  }
   game.answer = squareCount(game.numbers, game.size, game.target);
   game.buzzer = null;
   game.locked = [];
@@ -185,19 +199,12 @@ const rectangles = {
   },
 };
 
-const props = [
-  "빨간 보온병", "나침반", "솔방울", "파란 머그컵", "배", "자주색 보석", "접은 지도", "실패",
-  "나무 돛단배", "망원경", "탁상 시계", "바이올린", "곤충 브로치", "조개", "열쇠", "쌍안경",
-];
-
 function spotRound(game, now) {
   game.round += 1;
   game.turn += 1;
   game.phase = "observe";
-  game.before = game.random.shuffle(range(props.length));
-  game.after = [...game.before];
-  game.changed = game.random.shuffle(range(props.length)).slice(0, 5);
-  game.changed.forEach((cell, index) => { game.after[cell] = game.before[game.changed[(index + 1) % game.changed.length]]; });
+  const { key, theme, before, after, changed } = drawSpotScene(game.spotDeck, game.random, game.difficulty);
+  Object.assign(game, { sceneKey: key, theme, before, after, changed });
   game.dueAt = now + (game.tieSeats ? 120000 : game.difficulty === "easy" ? 200000 : game.difficulty === "normal" ? 180000 : 100000);
   for (const player of game.seats) {
     player.markers = [];
@@ -228,15 +235,16 @@ function scoreSpot(game, now) {
 const spot = {
   create(settings) {
     const game = base(settings);
+    game.spotDeck = settings.spotDeck ?? { seen: new Set() };
     spotRound(game, settings.now);
     return game;
   },
   act(game, id, move, now) {
     const seat = game.seats.find(player => player.id === id);
     if (!seat || !move || game.phase !== "mark" || seat.locked) return false;
-    if (move.type === "mark" && isIndex(move.cell, props.length)) {
+    if (move.type === "mark" && isIndex(move.cell, SPOT_CELL_COUNT)) {
       if (seat.markers.includes(move.cell)) seat.markers = seat.markers.filter(cell => cell !== move.cell);
-      else if (seat.markers.length < 5) seat.markers.push(move.cell);
+      else if (seat.markers.length < SPOT_DIFFERENCE_COUNT) seat.markers.push(move.cell);
       else return false;
       return true;
     }
@@ -252,7 +260,7 @@ const spot = {
         const level = botLevel(seat, game.botDifficulty);
         const count = { easy: 2, normal: 3, hard: 4 }[level] + (game.tieSeats ? game.random.int(-1, 1) : 0);
         seat.markers = [...game.random.shuffle(game.changed).slice(0, count),
-          ...game.random.shuffle(range(props.length).filter(cell => !game.changed.includes(cell))).slice(0, 5 - count)];
+          ...game.random.shuffle(range(SPOT_CELL_COUNT).filter(cell => !game.changed.includes(cell))).slice(0, SPOT_DIFFERENCE_COUNT - count)];
         this.act(game, seat.id, { type: "lock" }, now);
       }
     }
@@ -273,13 +281,16 @@ const spot = {
     const observe = game.phase === "observe";
     const marking = game.phase === "mark" && !seat.locked;
     const reveal = ["review", "finished"].includes(game.phase);
+    const { theme } = game;
     const scene = observe ? game.before : game.after;
-    const board = game.phase === "curtain" ? [] : [{ label: observe ? "원래 소품 배치" : "바뀐 소품 배치", columns: 4, style: "scene",
-      cells: scene.map((prop, cell) => {
+    const board = game.phase === "curtain" ? [] : [{ label: `${theme.title} · ${observe ? "원래 배치" : "바뀐 배치"}`,
+      columns: 4, style: "scene", scene: theme.id, cells: scene.map((object, cell) => {
         const marked = seat.markers.includes(cell);
         const answer = reveal && game.changed.includes(cell);
-        return { image: "/assets/matches/curios.jpg", sprite: prop, text: marked ? "×" : answer ? "○" : undefined,
-          tone: answer ? "mint" : undefined, ariaLabel: `${Math.floor(cell / 4) + 1}행 ${cell % 4 + 1}열 ${props[prop]}${marked ? " · 표식" : ""}`,
+        const item = object ? theme.names[object.prop] + (object.turn ? ` · ${object.turn * 90}도 방향` : "") : "빈자리";
+        return { ...(object && { image: theme.image, sprite: object.prop, imageTurn: object.turn }),
+          text: marked ? "×" : answer ? "○" : undefined, tone: answer ? "mint" : undefined,
+          ariaLabel: `${Math.floor(cell / 4) + 1}행 ${cell % 4 + 1}열 · ${item}${marked ? " · 표식" : ""}`,
           action: marking ? { type: "mark", cell } : undefined };
       }) }];
     const observingTie = game.round > 3 && !game.tieSeats.has(id);
@@ -288,7 +299,7 @@ const spot = {
       review: "이번 장면 공개", finished: "경기 결과" }[game.phase];
     return { title: game.round > 3 ? `동점 결정전 · ${title}` : title,
       phase: game.phase, dueAt: game.dueAt, boards: board,
-      help: marking ? `표식 ${seat.markers.length}/5 · 다시 누르면 표식을 빼요.` : undefined,
+      help: marking ? `표식 ${seat.markers.length}/${SPOT_DIFFERENCE_COUNT} · 다시 누르면 표식을 빼요.` : undefined,
       groups: marking ? [{ label: "내 표식", controls: [action("표식 고정", "lock")] }] : [],
       results: game.seats.map(player => `${format(player)} · ${player.score}점${reveal ? ` · 이번 장면 ${player.latest ?? 0}곳` : ""}`),
     };

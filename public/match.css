@@ -63,10 +63,25 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }
 .match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; }
-[data-match-style="scene"] { width: min(100%, 540px); justify-self: center; background: #694e36; }
-[data-match-style="scene"] .match-grid { gap: 1px; background: var(--match-paper); border: 4px solid #caa680; }
-[data-match-style="scene"] .match-cell { aspect-ratio: 1; min-height: 0; border-radius: 0; border: 0; background: var(--match-paper); }
-[data-match-style="scene"] .match-token-label { z-index: 1; color: #963a29; font-size: clamp(20px, 4vw, 38px); text-shadow: 0 0 5px #ffdfba; }
+[data-match-style="scene"] { --scene-light: #f2e6ce; --scene-dark: #c9b28d; width: min(100%, 540px); justify-self: center; background: #694e36; }
+[data-match-scene="kitchen"] { --scene-light: #f2e4ce; --scene-dark: #d8bc98; }
+[data-match-scene="coast"] { --scene-light: #edf0e5; --scene-dark: #adc2bf; }
+[data-match-scene="studio"] { --scene-light: #eee8de; --scene-dark: #c4b4a0; }
+[data-match-scene="garden"] { --scene-light: #e8e5ca; --scene-dark: #b6b194; }
+[data-match-scene="travel"] { --scene-light: #eee2c6; --scene-dark: #c4a582; }
+[data-match-style="scene"] .match-grid {
+  gap: 0; border: 4px solid #caa680; border-radius: 4px;
+  background: radial-gradient(ellipse at 40% 32%, var(--scene-light) 18%, var(--scene-dark));
+}
+[data-match-style="scene"] .match-cell {
+  aspect-ratio: 1; min-height: 0; padding: 0; isolation: isolate;
+  border-radius: 0; border: 1px solid #59482e22; background: transparent; box-shadow: none;
+}
+[data-match-style="scene"] .match-picture { inset: 7%; pointer-events: none; }
+[data-match-style="scene"] .match-token-label {
+  z-index: 1; font-size: clamp(24px, 5vw, 49px); line-height: 1;
+  color: #8f2417; text-shadow: 0 0 5px #fff1d9, 0 0 4px #fff1d9;
+}
 [data-match-style="scene"] .match-tone-mint .match-token-label { color: #265f47; }
 .match-entry { display: flex; align-items: end; gap: 9px; flex-wrap: wrap; }
 .match-entry label { display: grid; gap: 4px; max-width: 100%; }

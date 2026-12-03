@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { matches } from "./arena.mjs";
+import { drawSpotScene, SPOT_SCENE_COUNT } from "./spot-scenes.mjs";
+import { randomSource } from "../toolkit.mjs";
 
 const players = [
   { id: "a", name: "하루", bot: false },
@@ -74,14 +76,17 @@ test("rectangle buzzer grants exclusive speech, locks a wrong team and awards on
 test("spot the difference uses actual props, enforces the blackout and only shows private marks before scoring", () => {
   const rule = matches["spot-diff"];
   const game = rule.create(config);
-  const first = rule.view(game, "a").boards[0].cells.map(cell => cell.sprite);
+  const imageKey = cell => `${cell.sprite}/${cell.imageTurn}`;
+  const first = rule.view(game, "a").boards[0].cells.map(imageKey);
   assert.equal(first.length, 16);
-  assert.ok(rule.view(game, "b").boards[0].cells.every(cell => cell.image.endsWith(".jpg")));
-  assert.equal(rule.act(game, "a", { type: "mark", cell: first[0] }, 1), false);
+  const scene = rule.view(game, "b").boards[0].cells;
+  assert.ok(scene.some(cell => cell.image?.endsWith(".webp")));
+  assert.ok(scene.some(cell => !cell.image && cell.ariaLabel.includes("빈자리")));
+  assert.equal(rule.act(game, "a", { type: "mark", cell: 0 }, 1), false);
   rule.advance(game, game.dueAt);
   assert.equal(rule.view(game, "a").boards.length, 0);
   rule.advance(game, game.dueAt);
-  const second = rule.view(game, "a").boards[0].cells.map(cell => cell.sprite);
+  const second = rule.view(game, "a").boards[0].cells.map(imageKey);
   assert.equal(first.filter((cell, index) => cell !== second[index]).length, 5);
   for (const cell of game.changed) assert.ok(rule.act(game, "a", { type: "mark", cell }, 3));
   assert.equal(rule.view(game, "a").boards[0].cells.filter(cell => cell.text === "×").length, 5);
@@ -89,6 +94,30 @@ test("spot the difference uses actual props, enforces the blackout and only show
   assert.ok(rule.act(game, "a", { type: "lock" }, 4));
   assert.ok(rule.act(game, "b", { type: "lock" }, 5));
   assert.equal(game.seats[0].score, 5);
+});
+
+test("spot scenes exhaust a room deck without repetition and each pair differs in exactly five places", () => {
+  const seen = new Set();
+  const deck = { seen };
+  const random = randomSource(1729);
+  let previousTheme;
+  for (let round = 0; round < SPOT_SCENE_COUNT * 2; round += 1) {
+    const { key, theme, before, after, changed } = drawSpotScene(deck, random, ["easy", "normal", "hard"][round % 3]);
+    assert.equal(seen.size, round % SPOT_SCENE_COUNT + 1);
+    assert.ok(seen.has(key));
+    assert.notEqual(theme.id, previousTheme);
+    previousTheme = theme.id;
+    assert.equal(before.length, 16);
+    assert.equal(after.length, 16);
+    assert.equal(changed.length, 5);
+    assert.deepEqual(before.flatMap((item, index) =>
+      item?.prop === after[index]?.prop && item?.turn === after[index]?.turn ? [] : [index]), changed);
+    assert.ok(after.filter(Boolean).every(item => Number.isInteger(item.prop)));
+    assert.equal(changed.filter(index => before[index] === null).length, 1);
+    assert.equal(changed.filter(index => after[index] === null).length, 1);
+    assert.equal(new Set(after.filter(Boolean).map(item => item.prop)).size, after.filter(Boolean).length);
+  }
+  assert.ok(SPOT_SCENE_COUNT >= 50);
 });
 
 test("card janggi masks programmed cards and moves a real pawn on both boards", () => {

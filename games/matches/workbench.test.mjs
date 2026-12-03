@@ -45,26 +45,20 @@ test("Piece Puzzle rotates and places the actual eight connected pieces on priva
 });
 
 test("Piece Puzzle uses an occupied grab point even when the shape origin is outside the recess", () => {
-  const [match, game] = setup("piece-fit", { seed: 42 });
+  const [match, game] = setup("piece-fit", { seed: 1 });
   const panel = game.panels[0];
-  let placed = false;
-  for (const { piece } of panel.pieces) {
-    for (let rotation = 0; rotation < 4 && !placed; rotation += 1) {
-      const view = match.view(game, "a");
-      const source = view.groups[0].controls[piece];
-      // The top-left trim is not a receiver, but a rotated L can occupy its right and bottom neighbors.
-      if (source.shape.every(([x, y]) => panel.target.has(y * panel.width + x))) {
-        const landing = source.drag.grabY * panel.width + source.drag.grabX;
-        const target = view.boards[0].cells[landing];
-        assert.ok(target.drop);
-        perform(match, game, { ...source.drag, ...target.drop });
-        assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
-        placed = true;
-      } else perform(match, game, { type: "rotate", set: 0, piece });
-    }
-    if (placed) break;
-  }
-  assert.equal(placed, true);
+  const piece = 2;
+  const anchor = 15;
+  assert.equal(panel.target.has(anchor), false);
+  perform(match, game, { type: "rotate", set: 0, piece });
+  perform(match, game, { type: "rotate", set: 0, piece });
+  const view = match.view(game, "a");
+  const source = view.groups[0].controls[piece];
+  const landing = anchor + source.drag.grabY * panel.width + source.drag.grabX;
+  const target = view.boards[0].cells[landing];
+  assert.ok(target.drop);
+  perform(match, game, { ...source.drag, ...target.drop });
+  assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
   for (let seed = 1; seed < 20; seed += 1) {
     const [match, game] = setup("piece-fit", { seed });
     const panel = game.panels[0];
@@ -108,14 +102,29 @@ test("Vault exposes the block recess after exploration and awards the token only
   placePanels(match, game);
   perform(match, game, { type: "unlock" });
   assert.equal(match.act(game, "a", { type: "walk", cell: 5 }, 1), false);
-  for (const cell of [20, 19, 13, 7, 8, 9, 10, 11, 5]) perform(match, game, { type: "walk", cell });
+  const paths = [[game.position]];
+  const visited = new Set([game.position]);
+  for (let i = 0; i < paths.length; i += 1) {
+    const path = paths[i];
+    const last = path.at(-1);
+    if (last === 5) {
+      for (const cell of path.slice(1)) perform(match, game, { type: "walk", cell });
+      break;
+    }
+    for (const next of [last - 1, last + 1, last - 6, last + 6]) {
+      if (next < 0 || next >= 30 || visited.has(next) || game.shelves.has(next)) continue;
+      if (Math.abs(last % 6 - next % 6) + Math.abs(Math.floor(last / 6) - Math.floor(next / 6)) !== 1) continue;
+      visited.add(next);
+      paths.push([...path, next]);
+    }
+  }
   assert.deepEqual(game.result.scores, { a: 1 });
 });
 
 test("Divine Test moves unique 1–49 blocks and validates every magic line", () => {
   const [match, game] = setup("magic", { players: players.slice(0, 1) });
   assert.equal(match.act(game, "a", { type: "place", block: 1, cell: 5 }, 1), false);
-  assert.equal(match.act(game, "a", { type: "place", block: 8, cell: 3 }, 1), false);
+  assert.equal(match.act(game, "a", { type: "place", block: 8, cell: game.solution.indexOf(1) }, 1), false);
   for (const [cell, block] of game.solution.entries()) {
     if (block > 1) perform(match, game, { type: "place", cell, block });
   }
@@ -123,6 +132,43 @@ test("Divine Test moves unique 1–49 blocks and validates every magic line", ()
   assert.equal(game.players[0].cells.slice(0, 7).reduce((acc, value) => acc + value, 0), 175);
   perform(match, game, { type: "buzz" });
   assert.deepEqual(game.result.scores, { a: 1 });
+});
+
+test("seeded piece, symmetry, and magic boards have distinct valid solutions", () => {
+  const unique = new Map(["piece-fit", "symmetric", "magic"].map(id => [id, new Set()]));
+  for (let index = 1; index <= 32; index += 1) {
+    const seed = Math.imul(index, 0x9e3779b1) >>> 0;
+    for (const [id, signatures] of unique) {
+      const [match, game] = setup(id, { seed });
+      if (id === "magic") {
+        signatures.add(game.solution.join(","));
+        assert.equal(new Set(game.solution).size, 49);
+        for (const [cell, block] of game.solution.entries()) {
+          if (block !== 1) perform(match, game, { type: "place", cell, block });
+        }
+      } else {
+        signatures.add(game.panels.map(panel => [...panel.target].sort((a, b) => a - b).join(",")).join("/"));
+        for (const panel of game.panels) {
+          for (const piece of panel.pieces) {
+            const remaining = new Set(piece.shape.map(([x, y]) => x + y * 100));
+            const visited = [remaining.values().next().value];
+            remaining.delete(visited[0]);
+            for (let i = 0; i < visited.length; i += 1) {
+              const cell = visited[i];
+              for (const next of [cell - 1, cell + 1, cell - 100, cell + 100]) {
+                if (remaining.delete(next)) visited.push(next);
+              }
+            }
+            assert.equal(remaining.size, 0, id);
+          }
+        }
+        placePanels(match, game);
+      }
+      perform(match, game, { type: "buzz" });
+      assert.equal(game.result.scores.a, 1, id);
+    }
+  }
+  for (const [id, signatures] of unique) assert.ok(signatures.size >= 10, id);
 });
 
 test("Loop Fence accepts a continuous loop of active segments, with visible marks only for the owner", () => {

@@ -63,7 +63,28 @@ function createPuzzle(random, { size, height, min, max }) {
   return { board, answer: count };
 }
 
-export function createQuiz(seed, { rounds, difficulty }) {
+function cubeKey(board) {
+  const last = board.length - 1;
+  const views = [
+    board,
+    board.map((row, x) => row.map((_, z) => board[last - z][x])),
+    board.map((row, x) => row.map((_, z) => board[last - x][last - z])),
+    board.map((row, x) => row.map((_, z) => board[z][last - x])),
+  ];
+  return views.map(view => view.flat().join("")).sort()[0];
+}
+
+export function createQuiz(seed, { rounds, difficulty, cubeHistory = [] }) {
   const random = randomFromSeed(seed);
-  return Array.from({ length: rounds }, () => createPuzzle(random, DIFFICULTIES[difficulty]));
+  return Array.from({ length: rounds }, () => {
+    let puzzle = createPuzzle(random, DIFFICULTIES[difficulty]);
+    let key = cubeKey(puzzle.board);
+    for (let attempt = 0; cubeHistory.includes(key) && attempt < 8; attempt += 1) {
+      puzzle = createPuzzle(random, DIFFICULTIES[difficulty]);
+      key = cubeKey(puzzle.board);
+    }
+    cubeHistory.push(key);
+    if (cubeHistory.length > 24) cubeHistory.shift();
+    return puzzle;
+  });
 }

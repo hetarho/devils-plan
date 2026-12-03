@@ -17,15 +17,19 @@ function flagCell(code, action) {
   return { ...tile("", "flag", action), image: "/assets/flags/" + code + ".png" };
 }
 
-export function flagMemory(random, difficulty) {
+export function flagMemory(random, difficulty, history = []) {
   const { seen, choices, picks, duration, repeats, columns } = flagLevels[difficulty];
   const groups = random.shuffle(flagGroups);
   const candidates = groups.slice(0, 5).flat();
   const focused = candidates.length >= seen + choices - picks ? candidates : groups.slice(0, 7).flat();
   const pool = random.shuffle(difficulty === "hard" ? focused : groups.flat());
-  const sequence = pool.slice(0, seen);
+  const recent = new Set(history.flat());
+  const sequence = [...pool.filter(code => !recent.has(code)), ...pool.filter(code => recent.has(code))].slice(0, seen);
+  history.push(sequence);
+  if (history.length > 4) history.shift();
   const solution = random.shuffle(sequence).slice(0, picks);
-  const options = random.shuffle([...solution, ...pool.slice(seen, seen + choices - picks)]);
+  const observed = new Set(sequence);
+  const options = random.shuffle([...solution, ...pool.filter(code => !observed.has(code)).slice(0, choices - picks)]);
   const slides = sequence.map(code => memory(duration, [], [grid(1, [flagCell(code)])]));
   const puzzle = challenge(
     "앞에서 본 국기 " + picks + "개를 찾으세요.",

@@ -174,6 +174,58 @@ test("normal counting and flag rounds use a larger field than easy", () => {
   for (const values of [cubeSizes, flagSizes]) assert.ok(values[0] < values[1] && values[1] < values[2]);
 });
 
+test("repeated seeds avoid recent cubes and flags while retaining a valid observation set", () => {
+  const cubeHistory = [];
+  const cubes = { difficulty: "easy", rounds: 1, cubeHistory };
+  const first = createGameQuiz(GAME_ID, 230, cubes);
+  const second = createGameQuiz(GAME_ID, 230, cubes);
+  assert.notDeepEqual(first[0].view.board, second[0].view.board);
+
+  const flagHistory = [];
+  for (let round = 0; round < 5; round += 1) {
+    const [puzzle] = createGameQuiz("flag-memory", 250, { difficulty: "normal", rounds: 1, flagHistory });
+    const images = new Set(puzzle.view.memory.flatMap(slide => slide.grids.flatMap(grid => grid.cells.map(cell => cell.image))));
+    const shownAnswers = puzzle.view.grids[0].cells.filter(cell => images.has(cell.image));
+    assert.equal(images.size, 10);
+    assert.equal(puzzle.view.grids[0].cells.length, 25);
+    assert.deepEqual(new Set(shownAnswers.map(cell => cell.action)), new Set(puzzle.sample));
+    assert.equal(new Set(flagHistory.flat()).size, flagHistory.flat().length);
+  }
+});
+
+test("the same lobby deals sixty distinct spot scenes across twenty games", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token } = await request("", { title: "장면 검증", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const scenes = new Set();
+  let lastTheme;
+  async function expire(room) {
+    now = room.match.dueAt;
+    return request(path, undefined, token);
+  }
+  for (let match = 0; match < 20; match += 1) {
+    let room = await request(path + "/start", { game: "spot-diff" }, token);
+    for (let round = 0; round < 3; round += 1) {
+      const board = room.match.boards[0];
+      const empty = board.cells.flatMap((cell, index) => cell.image ? [] : [index]);
+      const key = board.scene + "/" + empty.join(",");
+      assert.ok(!scenes.has(key), key);
+      assert.notEqual(board.scene, lastTheme);
+      scenes.add(key);
+      lastTheme = board.scene;
+      for (const phase of ["curtain", "mark", round === 2 ? "finished" : "review"]) {
+        room = await expire(room);
+        assert.equal(room.match.phase, phase);
+      }
+      if (round < 2) room = await expire(room);
+    }
+    assert.equal(room.stage, "finished");
+    await request(path + "/rematch", {}, token);
+  }
+  assert.equal(scenes.size, 60);
+});
+
 test("computer seats use a separate difficulty across puzzle rounds, roulette, and rematch", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
