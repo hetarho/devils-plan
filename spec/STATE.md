@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T010 | Either Or round variety | GAMES | - | todo |
 
 ## next
-- gusta-implement-task T010
+- no runnable task: plan next with gusta-sketch
