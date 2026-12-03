@@ -1,11 +1,11 @@
 # GAMES Game catalogue and series
-> r5 | Original family games inspired by the previously researched Season 3 catalogue
+> r6 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Use original questions, scenarios, art, and round or scoring formats. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table defines the existing site prototypes. The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
-- GAMES-2 [o] Choose one or more games in room settings and play them in the selected order. Apply the same room round count to every game. Let the host choose a fixed difficulty or random. A fixed setting applies to every game. Random draws a difficulty independently at the start of each game, shares it with all players for every round of that game, and draws again on rematch. Show the chosen setting in the lobby and the resolved difficulty during play. Show the order in settings and the lobby.
-- GAMES-3 [o] Every submitted round is scored between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
+- GAMES-2 [o] Choose one or more games in room settings and play them in the selected order. Apply the room round count to puzzle series. A game with a self-contained match uses its own end condition. Let the host choose a fixed difficulty or random. A fixed setting applies to every game. Random draws a difficulty independently at the start of each game, shares it with all players for every round of that game, and draws again on rematch. Show the chosen setting in the lobby and the resolved difficulty during play. Show the order in settings and the lobby.
+- GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
 - GAMES-4 [o] Use a new ivory ceramic cube cover and a shared tabletop illustration atlas in the textured design. →! DESIGN-2
@@ -20,29 +20,40 @@
 
 - GAMES-7 [o] For Either Or, draw one different original situation per round from a shuffled pool of ten. Every player receives the same two options and can submit one choice. Show each option's payoff rules before submission, including the count or balance conditions that affect the reward. After reveal, report how many submissions each option received and the player's reward out of ten. Use submitted choices for the count and the established game scoring for the resulting fraction. Draw anew on rematch.
 
+- GAMES-8 [o] In Flags Around the World, flash local public-domain flag images in a repeated order, then show a short blank interval and a shuffled image-only answer grid. Keep the screen free of country names during observation, selection and feedback. Award a fraction for each correct pick.
+  - Normal observes ten flags at one second each for three passes, waits five seconds, then finds five targets among 25 choices in up to one minute. Easy observes six flags for two slower passes and finds three among 12. Hard observes twelve flags across two passes and finds six among 30 with more look-alikes. Waiting and answering follow the room clock.
+  - Acceptance: watch the same sequence in two sessions, see a blank interval, submit a mixture of correct and incorrect images for proportionate credit, and confirm the clock can close a round. [Episode 12 captions](https://subtitlely.com/subtitle/b50b8yjzyww4t0yiwuci7v9s) · [Flagpedia assets](https://flagpedia.net/download/images).
+- GAMES-9 [o] Play one turn-based Russian Roulette match on an original digital signal board. Seat room players around a six-position ring and fill open seats with computer players. Every seat starts with 16 private credits. Two concealed penalty tiles move when the ring rotates or tiles are swapped.
+  - Take one action per turn. Inspect two neighboring positions publicly for one credit or privately for two. Rotate the ring one seat for three credits or two for four. Privately contribute one to three credits to a shared pool. Reaching six exchanges the selected two adjacent tiles and resets the pool. Skip exhausted seats and reveal results when three seats exhaust their credits. Players away from penalty tiles receive full play credit.
+  - Show the active seat, current rotation, public inspection results and actor names in a shared history. Record private actions as such for other players. Show private details and remaining credits to their owner. Computer seats act automatically, including a seat vacated during play.
+  - Acceptance: act as two separate players. Only the current seat can spend credits. Verify public actions appear to both players, private information stays with its owner, and the match resolves into series results. [Episode 5 captions](https://www.subtitlecat.com/subs/1791/The.Devil%27s.Plan.S03E05.en.html).
+- GAMES-10 [o] Use the previous standard scale as the easy starting point for simple puzzles. At normal and hard, increase the size, choices, constraints, or information load that players must handle. Use opponent decisions for the challenge in shared games. Check generated puzzles against valid solutions and record mechanical gaps for all catalogue entries. [28-game rules review](../reports/261203-rules28.md).
+  - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
+  - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code gives several clues that identify four cards in ascending order. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
+
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
 | 양자택일, choices with consequences | distinct two-option situations with round-specific payoffs | 1 · 메인 매치 |
-| 큐브 세기, count a rotating assembly | retain original generated assemblies in the established studio view | 1 · 메인 매치 미니게임 |
+| 큐브 세기, count a rotating assembly | retry the shared rotating puzzle until everyone solves, with public solve order and a countdown | 1 · 메인 매치 미니게임 |
 | 네모 세기, count rectangles with target sum | count on a new number board | 1 · 메인 매치 미니게임 |
 | 잔디 깔기, place tiles for area and features | choose a placement for a footprint and score marked ground | 2 · 메인 매치 미니게임 |
-| 기억 포커, memorize card positions and form a hand | select hidden pair positions that match an announced target | 2 · 메인 매치 미니게임 |
+| 기억 포커, memorize card positions and form a hand | memorize a card grid and make a poker hand with three shared cards | 2 · 메인 매치 미니게임 |
 | 무거운 13, shared loads and capacity | choose a crate and rack under variable capacities | 2 · 감옥 매치 |
 | 생활동 비밀금고, solve a hidden physical lock | align a set of original dials under disclosed constraints | 3 · 생활동 히든 스테이지 |
 | 미스터리 거래소, infer changes in stock prices | allocate capital based on a synthetic signal and shared demand | 4 · 메인 매치 |
-| 러시안 룰렛, hidden positions and rotation | combine a rotation and an exit to route through safe indicators | 5 · 감옥 매치 |
+| 러시안 룰렛, sequential hidden-state deduction | spend credits and use tools on a shared ring of signal tiles | 5 · 감옥 매치 |
 | 피스 퍼즐, fit pieces to a silhouette | place two generated pieces on a board | 6 · 유배지 매치 |
 | 달라진 그림 찾기, spot changes after memorizing | select changed tiles in an illustrated grid | 6 · 유배지 매치 |
-| 비밀 코드, satisfy filters over a labeled set | use intersecting properties to select key cards | 7 · 유배지 매치 |
+| 비밀 코드, satisfy filters over a labeled set | use several distinct clues to recover four ordered cards | 7 · 유배지 매치 |
 | 보석 암시장, exchange collectibles | choose a market trade against stock and set rewards | 7 · 메인 매치 |
-| 울타리 치기, close a single loop | select segments that form one loop and satisfy original corner clues | 8 · 유배지 매치 |
+| 울타리 치기, close a single loop | use edge counts around cells to draw one closed loop | 8 · 유배지 매치 |
 | 돼지 저금통, track coin movements | memorize updates and recover a named jar's balance | 8 · 감옥 매치 |
 | 신의 시험, complete equal line sums | fill a generated magic square with a fixed set of missing tiles | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | bid on pieces for marked cells and share tied wins | 9 · 메인 매치 |
 | 대칭 퍼즐, form a symmetrical shape | complete a reflection by selecting missing cells | 10 · 유배지 매치 |
 | 벽바둑 2, enclose territory with walls | choose a gate to close and minimize the connected flag territory | 10 · 감옥 매치 |
 | 히든 워드, infer a related word | recover an original word from staged clues from an offline set | 11 · 메인 매치 |
-| 만국기, recognize flags from memory | recognize previously shown flags in a shuffled set | 12 · 유배지 매치 |
+| 만국기, recognize flags from memory | watch repeated flags and use image-only choices with per-flag scoring | 12 · 유배지 매치 |
 | 수식의 탑, arrange values and operations | choose operators and operands for a valid target | 12 · 감옥 매치 |
 | 포인트 오목, spend points on contested locations | distribute tokens across a contested line to claim connections | 13 · 유배지 최종전 |
 | HIT, STAY, decide when to draw near a limit | pick how many cards to draw from partially known values | 13 · 메인 매치 |
@@ -55,6 +66,7 @@
 - Create room → select and order games → start in lobby → finish each game → add game scores → final standings
 
 ## chg
+- r6 261203 GAMES-2✎ GAMES-3✎ GAMES-8+ GAMES-9+ GAMES-10+ Shared quiz count and scoring → individual game progression and normalized match scoring. Add image-only flag memory, roulette turns, and difficulty and puzzle corrections.
 - r5 261203 GAMES-7+ Draw distinct Either Or situations and show their payoff conditions.
 - r4 261203 GAMES-5✎ Site-specific display names → broadcast names with a site-version label.
 - r3 261203 GAMES-6+ Add room-series pieces, rewards and score bonuses. Link the catalogue audit.

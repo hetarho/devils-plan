@@ -12,12 +12,16 @@
 |---|---|---|---|---|
 | ARCH | 2 | 2 | - | 0 |
 | DESIGN | 1 | 1 | - | 0 |
-| GAMES | 5 | 5 | - | 0 |
-| PLAY | 3 | 3 | - | 1 |
+| GAMES | 6 | 6 | - | 0 |
+| PLAY | 4 | 4 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T011 | Show live cube solves and advance automatically | GAMES PLAY | - | todo |
+| T012 | Run image-only flag memory with partial credit | GAMES | T011 | todo |
+| T013 | Play a shared roulette match with private tools | GAMES | T011 | todo |
+| T014 | Recheck the catalogue and raise puzzle difficulty | GAMES | T012 T013 | todo |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-implement-task T011
