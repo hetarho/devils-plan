@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r2 | A shared game lobby and an original spatial puzzle for family and friends
+> r3 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -11,9 +11,15 @@
 - PLAY-4 [o] Use the Korean wordmark 두뇌게임 for the prototype. Use the generated acrylic cube photograph as supporting art for the cube game selection.
 - PLAY-5 [?] Further visual and interaction feedback after the room flow and gameplay are available.
 
+- PLAY-6 [o] Use the cube game as a reference review example. →! ARCH-4
+  - Reference: The Devil's Plan: Dead Again episode 1 at about 26:55 and the [day-one rule summary](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/1일차#s-3.2.2) support entering the total cube count. The owner confirmed continuous rotation at constant speed.
+  - The site's original assemblies, 12-second revolution, number of rounds, room settings, and one-point scoring define its own play format.
+  - Acceptance: enter through a room, watch the same assembly rotate without input, submit its full count as a number, and verify the revealed total includes hidden cubes.
+
 ## flow
 - New player → choose ID → room list → create room and choose game settings or join room → waiting room → host starts → play → results
 
 ## chg
+- r3 261203 Record the evidence, local decisions and acceptance for cube counting.
 - r2 261203 Replace the immediate solo screen with room entry and change the puzzle to continuously rotating total-count assemblies.
 - r1 261203 initial

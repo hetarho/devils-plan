@@ -5,13 +5,14 @@
 - lang: ko
 - docs: en
 - brief: domain
-- always: ARCH
+- always: ARCH DESIGN
 
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 1 | 1 | - | 0 |
-| PLAY | 2 | 2 | - | 1 |
+| ARCH | 2 | 2 | - | 0 |
+| DESIGN | 1 | 0 | all | 0 |
+| PLAY | 3 | 3 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
@@ -19,4 +20,4 @@
 
 
 ## next
-- Review the room flow and rotating cube puzzle on the LAN preview for further PLAY-5 feedback.
+- Review the live DESIGN preview before closing the design session.
