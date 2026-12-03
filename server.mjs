@@ -639,9 +639,11 @@ export function createGameServer({ clock = Date.now } = {}) {
         need(room.stage === "question" && body.gameIndex === room.gameIndex && matchesMatch(room, body) &&
           body.turn === matchTurn(game), 409, "이미 지나간 차례예요.");
         const move = body.value;
-        const wordHint = currentGame(room) === "word-compass" && game.phase === "hints" && game.speaker === self.id && move?.type === "hint";
-        need(move && typeof move === "object" && !Array.isArray(move) && rules.act(game, self.id, move, now),
-          400, wordHint ? "사전에 있는 새 한글 명사를 입력해 주세요. 비밀 단어는 힌트로 쓸 수 없어요." : "현재 판에서 가능한 행동을 확인해 주세요.");
+        if (!move || typeof move !== "object" || Array.isArray(move) || !rules.act(game, self.id, move, now)) {
+          const hintError = game.phase === "hints" && game.speaker === self.id && move?.type === "hint" ?
+            rules.hintError?.(game, move.value) : undefined;
+          need(false, 400, hintError ?? "현재 판에서 가능한 행동을 확인해 주세요.");
+        }
         if (game.result) finishMatch(room);
         return sendJson(response, 200, roomState(room, self, now));
       }

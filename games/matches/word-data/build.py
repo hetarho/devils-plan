@@ -3,10 +3,12 @@
 import csv
 import gzip
 import json
-import math
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
+
+import numpy as np
 
 
 ANSWERS = """
@@ -19,62 +21,93 @@ ANSWERS = """
 사과 당근 포도 상추 수박 고구마 우동 깍두기 생선 두부 떡 수프
 피아노 박자 악보 음계 소리 합창 북 건반 마이크 무대 가수 음악
 """.split()
-MAX_WORDS = 20000
 KOREAN_WORD = re.compile(r"[가-힣]{1,15}\Z")
 
 
-def read_nouns(path):
-    with open(path, encoding="utf-8") as source:
-        return {row[0] for row in csv.reader(source) if len(row) > 4 and row[4] == "NNG"}
+def read_nouns(paths):
+    nouns = set()
+    compounds = defaultdict(set)
+    for path in paths:
+        with open(path, encoding="utf-8") as source:
+            for row in csv.reader(source):
+                if len(row) < 5 or row[4] not in {"NNG", "NNP"} or not KOREAN_WORD.fullmatch(row[0]):
+                    continue
+                nouns.add(row[0])
+                if len(row) > 11 and row[8] == "Compound":
+                    for part in row[11].split("+"):
+                        word, _, _ = part.partition("/")
+                        compounds[row[0]].add(word)
+    return nouns, compounds
+
+
+def normalized(vector):
+    norm = np.linalg.norm(vector)
+    return vector / norm if norm else None
 
 
 def read_vectors(path, nouns):
     vectors = {}
-    needed = set(ANSWERS)
-    with open(path, "rb") as source:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rb") as source:
         _, dimensions = map(int, next(source).split())
         for line in source:
-            if not line.endswith(b"\n"):
-                break
-            word, values = line.split(maxsplit=1)
+            word, _, values = line.partition(b" ")
             word = word.decode("utf-8", errors="replace")
-            if word not in nouns or word in vectors or not KOREAN_WORD.fullmatch(word):
+            if word not in nouns or word in vectors:
                 continue
-            if len(vectors) >= MAX_WORDS and word not in needed:
-                continue
-            vector = [float(value) for value in values.split()]
-            if len(vector) != dimensions:
-                continue
-            norm = math.sqrt(sum(value * value for value in vector))
-            if norm:
-                vectors[word] = [value / norm for value in vector]
-                needed.discard(word)
-            if len(vectors) >= MAX_WORDS and not needed:
-                break
-    if needed:
-        raise SystemExit(f"Missing answer vectors: {', '.join(sorted(needed))}")
+            raw = np.fromstring(values.decode("ascii"), sep=" ", dtype=np.float32)
+            if raw.size == dimensions:
+                vector = normalized(raw)
+                if vector is not None:
+                    vectors[word] = vector
     return vectors
 
 
+def add_compound_vectors(vectors, nouns, compounds):
+    # Some standalone nouns occur in the corpus only as a part of compounds.
+    sources = defaultdict(list)
+    for compound, parts in compounds.items():
+        if compound in vectors:
+            for part in sorted(parts):
+                if part in nouns and part not in vectors:
+                    sources[part].append(vectors[compound])
+    for word, examples in sources.items():
+        vector = examples[0] if len(examples) == 1 else normalized(np.mean(examples, axis=0))
+        if vector is not None:
+            vectors[word] = vector
+
+
 def build_lookup(vectors):
+    missing = set(ANSWERS).difference(vectors)
+    if missing:
+        raise SystemExit(f"Missing answer vectors: {', '.join(sorted(missing))}")
     words = list(vectors)
+    indices = {word: index for index, word in enumerate(words)}
+    matrix = np.stack(list(vectors.values()))
+    ranks = np.arange(1, len(words))
+    # Use the original rank-based scale with 100 reserved for the hidden word.
+    rank_scores = np.minimum(99, np.rint(100 * (1 - np.sqrt(ranks / len(ranks))))).astype(np.uint8)
+    # Retain strong auto hints and clues on both sides of the 95% threshold for bots.
+    nearby_count = max(80, int(np.count_nonzero(rank_scores >= 94)))
     rows = {}
     for answer in ANSWERS:
-        target = vectors[answer]
-        # Compute cosine similarity once, and keep the order for automatic clues.
-        neighbors = sorted((i for i, word in enumerate(words) if word != answer),
-                           key=lambda i: sum(a * b for a, b in zip(vectors[words[i]], target)), reverse=True)
-        scores = [100] * len(words)
-        for rank, index in enumerate(neighbors, start=1):
-            # Use a rounded rank-based scale with 100 reserved for the hidden word.
-            scores[index] = min(99, round(100 * (1 - math.sqrt(rank / len(neighbors)))))
-        rows[answer] = {"scores": "".join(chr(32 + score) for score in scores), "nearest": neighbors[:80]}
+        index = indices[answer]
+        distances = -(matrix @ matrix[index])
+        neighbors = np.argsort(distances, kind="stable")
+        neighbors = neighbors[neighbors != index]
+        distances_in_order = distances[neighbors]
+        score_ranks = np.searchsorted(distances_in_order, distances_in_order, side="left")
+        scores = np.full(len(words), 132, dtype=np.uint8)
+        scores[neighbors] = rank_scores[score_ranks] + 32
+        rows[answer] = {"scores": scores.tobytes().decode("latin1"), "nearest": neighbors[:nearby_count].tolist()}
     return {"words": words, "answers": rows}
 
 
 if __name__ == "__main__":
     _, vec_path, *noun_paths = sys.argv
-    nouns = set.union(*(read_nouns(path) for path in noun_paths))
-    lookup = build_lookup(read_vectors(vec_path, nouns))
+    nouns, compounds = read_nouns(noun_paths)
+    vectors = read_vectors(vec_path, nouns)
+    add_compound_vectors(vectors, nouns, compounds)
+    lookup = build_lookup(vectors)
     data = json.dumps(lookup, ensure_ascii=False, separators=(",", ":")).encode()
-    Path(__file__).with_name("association.json.gz").write_bytes(gzip.compress(data, mtime=0))
+    Path(__file__).with_name("association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))

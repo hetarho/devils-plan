@@ -128,6 +128,21 @@ test("hidden word keeps envelopes private and opens guessing only when a hint re
   assert.ok(game.result);
 });
 
+test("hidden word scores rare common nouns and proper nouns as hints", () => {
+  for (const word of ["차렵", "모포", "테슬라", "아이폰"]) {
+    const { engine, game } = hiddenWordTable();
+    const speaker = game.speaker;
+    assert.match(engine.hintError(game, "힣힣힣휅"), /유사도 데이터/);
+    assert.match(engine.hintError(game, game.secret), /비밀 단어와 다른/);
+    assert.equal(act(engine, game, speaker, "hint", { value: "힣힣힣휅" }), false);
+    assert.equal(game.hints.length, 0);
+    assert.equal(act(engine, game, speaker, "hint", { value: word }), true, word);
+    assert.equal(game.hints[0].word, word);
+    assert.ok(Number.isInteger(game.hints[0].score));
+    assert.match(engine.hintError(game, word), /이미 공개한/);
+  }
+});
+
 test("hidden word reveals the closest noun on the hint cap or deadline and scores missed stages in order", () => {
   const { engine, game } = hiddenWordTable();
   const speaker = game.speaker;

@@ -16,6 +16,7 @@ const guessTime = 5 * 60000;
 const revealTime = 6500;
 const activeSeats = game => game.seats.filter(seat => !seat.left);
 const noun = value => typeof value === "string" ? value.normalize("NFC").trim() : "";
+const koreanWord = /^[가-힣]{1,15}$/;
 const similarity = (secret, hint) => answers[secret].scores.charCodeAt(wordIndex.get(hint)) - 32;
 
 function openEnvelopes(game) {
@@ -94,8 +95,15 @@ function startGuessing(game, now, revealClosest = false) {
   step(game, "guesses", now, guessTime, botDelay(game));
 }
 
+function hintError(game, word) {
+  if (!koreanWord.test(word)) return "한글 단어 하나를 입력해 주세요.";
+  if (word === game.secret) return "비밀 단어와 다른 단어를 입력해 주세요.";
+  if (game.hints.some(hint => hint.word === word)) return "이미 공개한 힌트예요.";
+  if (!wordIndex.has(word)) return "이 단어의 유사도 데이터가 없어요. 다른 단어를 입력해 주세요.";
+}
+
 function submitHint(game, word, now) {
-  if (!wordIndex.has(word) || word === game.secret || game.hints.some(hint => hint.word === word)) return false;
+  if (hintError(game, word)) return false;
   const score = addHint(game, word);
   if (score >= threshold) startGuessing(game, now);
   else if (game.hints.filter(hint => hint.stage === game.stage).length === hintLimit) startGuessing(game, now, true);
@@ -150,7 +158,7 @@ function submitGuess(game, id, move, now) {
     return true;
   }
   const value = noun(move.value).replace(/\s+/g, "");
-  if (!/^[가-힣]{1,15}$/.test(value)) return false;
+  if (!koreanWord.test(value)) return false;
   if (move.type === "draft-guess" && game.wantExtra.has(id) && !draft) {
     game.drafts.set(id, value);
     return true;
@@ -187,7 +195,7 @@ function titleAndHelp(game, own) {
   if (phase === "hints") {
     const used = game.hints.filter(hint => hint.stage === stage).length;
     return { title: `${period} · ${presenter.name}의 힌트 제시`,
-      help: own === presenter ? `한글 명사를 직접 입력하세요. ${threshold}% 이상이면 추리가 시작됩니다. 이번 차수 힌트 ${used}/${hintLimit}` :
+      help: own === presenter ? `한글 명사를 입력하세요. 고유명사도 쓸 수 있습니다. ${threshold}% 이상이면 추리가 시작됩니다. 이번 차수 힌트 ${used}/${hintLimit}` :
         `출제자가 힌트를 입력하고 있습니다. ${threshold}% 이상이 나오면 추리가 시작됩니다.` };
   }
   if (phase === "guesses") return { title: `${period} · ${presenter.name}의 단어 추리`,
@@ -212,6 +220,9 @@ function playBotGuess(game, seat, now) {
 
 export const hiddenWord = {
   minimumPlayers: 2,
+  hintError(game, value) {
+    return hintError(game, noun(value));
+  },
   create(options) {
     const game = engineGame(options, true);
     const pool = game.random.shuffle(answerWords);
