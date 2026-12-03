@@ -218,12 +218,13 @@ test("one room can play all 28 games in order, including memory rounds and a cro
       assert.equal(room.gameId, game);
       assert.equal(room.round, round);
       assert.equal(room.stage, "question");
-      const { puzzle } = room;
-      const value = game === GAME_ID ? puzzle.board.flat().reduce((sum, level) => sum + level, 0) : exampleAnswer(puzzle.input);
-      const submission = { gameIndex, round, value };
+      let { puzzle } = room;
       const observation = memoryDuration(puzzle);
-      if (observation) await request(path + "/answer", submission, token, 409);
+      if (observation) await request(path + "/answer", { gameIndex, round, value: null }, token, 409);
       now += observation;
+      if (puzzle.phase === "observe") ({ puzzle } = await request(path, undefined, token));
+      const value = game === GAME_ID ? cubeCount(puzzle) : exampleAnswer(puzzle.input);
+      const submission = { gameIndex, round, value };
       if (gameIndex) await request(path + "/answer", { ...submission, gameIndex: gameIndex - 1 }, token, 409);
       await request(path + "/answer", { ...submission, value: { bad: true } }, token, 400);
       const revealed = await request(path + "/answer", submission, token);
@@ -249,6 +250,40 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   assert.deepEqual(rematch.settings.games, games);
   assert.deepEqual(rematch.players[0].gameScores, []);
   assert.equal(rematch.players[0].totalScore, 0);
+});
+
+test("flag observation hides the answer grid and saved selections score at the deadline", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token } = await request("", {
+    game: "flag-memory", title: "국기", name: "방장", rounds: 3, capacity: 1, difficulty: "normal",
+  }, undefined, 201);
+  const path = "/" + state.code;
+  const observing = await request(path + "/start", {}, token);
+  const images = observing.puzzle.memory.flatMap(slide => slide.grids.flatMap(board => board.cells.map(cell => cell.image)));
+  assert.equal(new Set(images).size, 10);
+  assert.equal(images.length, 30);
+  assert.deepEqual(observing.puzzle.input.options, []);
+  assert.deepEqual(observing.puzzle.grids, []);
+  assert.equal(memoryDuration(observing.puzzle), 35000);
+
+  now += 35000;
+  const choosing = await request(path, undefined, token);
+  assert.equal(choosing.puzzle.phase, "choose");
+  assert.deepEqual(choosing.puzzle.memory, []);
+  const options = choosing.puzzle.grids[0].cells;
+  assert.equal(options.length, 25);
+  const target = options.find(cell => images.includes(cell.image));
+  const decoy = options.find(cell => !images.includes(cell.image));
+  const value = [target.action, decoy.action];
+  await request(path + "/draft", { round: 0, value }, token);
+  assert.deepEqual((await request(path, undefined, token)).puzzle.draft, value);
+  now += 60000;
+  const reveal = await request(path, undefined, token);
+  assert.equal(reveal.stage, "reveal");
+  assert.equal(reveal.feedback.points, 0.2);
+  assert.equal(reveal.puzzle.grids[0].cells.find(cell => cell.image === target.image).result, "matched");
+  await request(path + "/answer", { round: 0, value }, token, 409);
 });
 
 test("random difficulty is shared for each game and cleared for a rematch", async t => {

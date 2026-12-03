@@ -34,10 +34,19 @@ export function createChallengeView(board, controls, form, cubeHelp) {
       if (label) block.append(element("h3", label));
       const grid = element("div", "", "puzzle-grid");
       grid.style.setProperty("--columns", columns);
+      grid.classList.toggle("flag-grid", cells.some(cell => cell.image));
+      grid.classList.toggle("is-observation", columns === 1);
       for (const [index, cell] of cells.entries()) {
         const interactive = cell.action !== undefined;
         const entry = element(interactive ? "button" : "div", cell.text, "puzzle-tile");
         if (cell.tone) entry.dataset.tone = cell.tone;
+        if (cell.result) entry.dataset.result = cell.result;
+        if (cell.image) {
+          const img = element("img");
+          img.alt = "";
+          img.src = cell.image;
+          entry.append(img);
+        }
         if (interactive) {
           entry.type = "button";
           entry.dataset.pick = cell.action;
@@ -53,7 +62,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
     board.replaceChildren(content);
   }
 
-  function mount(view, elapsed) {
+  function mount(view, elapsed, onChange) {
     clearTimeout(timer);
     controls.replaceChildren();
     board.replaceChildren();
@@ -61,7 +70,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
     syncSelection = undefined;
     compactLayout = Boolean(view.board);
     const input = view.input;
-    const selection = [];
+    const selection = [...(view.draft ?? [])];
     let onPick;
 
     if (["number", "text"].includes(input.mode)) {
@@ -105,6 +114,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
       const clearSelection = () => {
         selection.length = 0;
         updateSelection();
+        onChange?.([]);
       };
       clear.addEventListener("click", clearSelection);
       canSubmit = () => selection.length >= input.min;
@@ -134,6 +144,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
         else if (input.max === 1) selection.splice(0, selection.length, id);
         else if (selection.length < input.max) selection.push(id);
         updateSelection();
+        onChange?.([...selection]);
       };
       if (!input.embedded) {
         const optionsList = element("div", "", "puzzle-options");
@@ -152,6 +163,9 @@ export function createChallengeView(board, controls, form, cubeHelp) {
     }
 
     ready = false;
+    for (const src of new Set(view.memory.flatMap(slide => slide.grids.flatMap(grid => grid.cells.map(cell => cell.image))))) {
+      if (src) new Image().src = src;
+    }
     const start = performance.now() - Math.max(0, elapsed);
     const clock = element("p", "", "observation-clock");
     let lastSlide;
@@ -169,7 +183,9 @@ export function createChallengeView(board, controls, form, cubeHelp) {
           board.prepend(clock);
         }
         const remaining = slide.duration - offset;
-        clock.textContent = `관찰 중 · ${Math.ceil(remaining / 1000)}초`;
+        if (view.phase === "observe") clock.textContent = slide.grids.length ? "" : "보기 준비 중";
+        else clock.textContent = `관찰 중 · ${Math.ceil(remaining / 1000)}초`;
+        clock.hidden = !clock.textContent;
         timer = setTimeout(tick, Math.min(remaining + 5, 250));
       } else {
         ready = true;

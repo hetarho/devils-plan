@@ -262,8 +262,38 @@ function renderCubeProgress(show, players, remaining) {
   tick();
 }
 
+let answerClockTimer;
+let pendingDraft = Promise.resolve();
+
+function renderAnswerClock(remaining) {
+  clearTimeout(answerClockTimer);
+  const clock = $("answer-clock");
+  clock.hidden = remaining === undefined;
+  if (remaining === undefined) return;
+  const deadline = performance.now() + remaining;
+  function tick() {
+    const left = deadline - performance.now();
+    clock.textContent = Math.max(0, Math.ceil(left / 1000)) + "초 남음";
+    if (left > 0) answerClockTimer = setTimeout(tick, Math.min(left, 200));
+    else poll();
+  }
+  tick();
+}
+
+function flagDraftWriter() {
+  const { code, token } = membership;
+  const position = roundPosition();
+  const startedAt = room.startedAt;
+  return value => {
+    pendingDraft = pendingDraft.then(async () => {
+      if (membership?.token !== token || room?.startedAt !== startedAt || room.submitted) return;
+      await request("/api/rooms/" + code + "/draft", { ...position, value }, token);
+    }).catch(() => {});
+  };
+}
+
 function renderGame(oldRoom, serverTime) {
-  const { stage, players, selfId, hostId, puzzle, round, roundLimit, nextAt, gameId, gameIndex, gameDifficulty, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
   const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
@@ -271,7 +301,8 @@ function renderGame(oldRoom, serverTime) {
   const waiting = stage === "question" && room.submitted;
   const isCube = Boolean(puzzle.board);
   const countdown = stage === "countdown";
-  const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}`;
+  const choosingFlags = stage === "question" && puzzle.phase === "choose";
+  const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}/${puzzle.phase ?? ""}`;
 
   if (!finished && activeBoard !== key) {
     activeBoard = key;
@@ -280,14 +311,15 @@ function renderGame(oldRoom, serverTime) {
     $("board-stage").classList.toggle("is-puzzle", !isCube);
     if (isCube) board.set(puzzle.board, elapsed);
     else board.clear();
-    challenge.mount(puzzle, elapsed);
+    challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
   } else if (finished && activeBoard) {
     activeBoard = undefined;
     board.clear();
     challenge.clear();
   }
-  challenge.enable(stage === "question" && !waiting);
+  challenge.enable(stage === "question" && !waiting && puzzle.phase !== "observe");
   renderCubeProgress(isCube && !finished, players, countdown ? Math.max(0, nextAt - serverTime) : undefined);
+  renderAnswerClock(choosingFlags && !waiting ? answerUntil - serverTime : undefined);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
@@ -328,7 +360,7 @@ function renderGame(oldRoom, serverTime) {
     $("result").replaceChildren(...lines, cell(message, isCube ? "answer-total" : ""));
   }
 
-  $("reveal-now").hidden = !host || !waiting || isCube;
+  $("reveal-now").hidden = !host || !waiting || isCube || Boolean(answerUntil);
   $("next-round").hidden = !host || !revealed;
   $("next-round").textContent = round + 1 < roundLimit ? "다음 문제" :
     gameIndex + 1 < settings.games.length ? "다음 게임" : "최종 결과 보기";

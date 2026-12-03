@@ -9,7 +9,7 @@ import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS } from "./public/pieces
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png" };
 const roomLifetime = 12 * 60 * 60 * 1000;
 const cubeCountdownMs = 3000;
 const difficultyLevels = Object.keys(DIFFICULTIES);
@@ -87,6 +87,26 @@ function matchesRound(room, body) {
     (body.gameIndex === undefined && room.settings.games.length === 1));
 }
 
+function flagView(room, self, puzzle, now, reveal) {
+  const { memory, grids, input, ...view } = puzzle.view;
+  if (!reveal && now < room.answerAt) {
+    return { ...view, phase: "observe", memory, grids: [], input: { ...input, options: [] } };
+  }
+  if (reveal) {
+    const selected = self.answer ?? [];
+    const results = grids.map(board => ({
+      ...board,
+      cells: board.cells.map(({ action, ...cell }) => {
+        const correct = puzzle.sample.includes(action);
+        const picked = selected.includes(action);
+        return { ...cell, result: correct ? picked ? "matched" : "missed" : picked ? "wrong" : undefined };
+      }),
+    }));
+    return { ...view, phase: "result", memory: [], grids: results, input };
+  }
+  return { ...view, phase: "choose", memory: [], grids, input, draft: self.flagDraft ?? [] };
+}
+
 function roomState(room, self, now) {
   const puzzle = room.quiz?.[room.round];
   const reveal = ["countdown", "reveal", "finished"].includes(room.stage);
@@ -96,6 +116,7 @@ function roomState(room, self, now) {
     round: room.round,
     roundLimit: room.roundLimit,
     nextAt: room.nextAt,
+    answerUntil: room.answerUntil,
     settings: room.settings,
     gameIndex: room.gameIndex,
     gameId: currentGame(room),
@@ -118,7 +139,7 @@ function roomState(room, self, now) {
         ...(room.cubeOrder && { solveRank: room.cubeOrder.indexOf(player.id) + 1 || null }),
       };
     }),
-    puzzle: puzzle && {
+    puzzle: puzzle?.view.answerWindow ? flagView(room, self, puzzle, now, reveal) : puzzle && {
       ...puzzle.view,
       ...(reveal && currentGame(room) === GAME_ID && { answer: puzzle.sample }),
     },
@@ -170,6 +191,10 @@ function submitCube(room, self, value, now) {
 }
 
 function advanceTimed(room, now) {
+  if (room.stage === "question" && room.answerUntil && now >= room.answerUntil) {
+    for (const player of room.players) player.answer ??= player.flagDraft?.length ? player.flagDraft : null;
+    grade(room);
+  }
   if (room.stage !== "countdown" || now < room.nextAt) return;
   const nextAt = room.nextAt;
   if (room.round + 1 < room.roundLimit) {
@@ -188,9 +213,13 @@ function startRound(room, now) {
   room.nextAt = undefined;
   room.cubeOrder = currentGame(room) === GAME_ID ? [] : undefined;
   room.cubeSeats = room.players.length;
+  const view = room.quiz[room.round].view;
+  room.answerAt = view.answerWindow ? now + memoryDuration(view) : undefined;
+  room.answerUntil = view.answerWindow ? room.answerAt + view.answerWindow : undefined;
   for (const player of room.players) {
     player.answer = null;
     player.feedback = null;
+    player.flagDraft = null;
   }
 }
 
@@ -262,7 +291,7 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 201, { token: host.token, state: roomState(room, host, now) });
     }
 
-    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|reveal|next|leave|rematch|pieces))?$/);
+    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|draft|reveal|next|leave|rematch|pieces))?$/);
     need(route, 404, "요청한 메뉴가 없습니다.");
     const [, code, action] = route;
     const room = rooms.get(code);
@@ -312,6 +341,15 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 200, roomState(room, self, now));
     }
 
+    if (action === "draft") {
+      need(room.stage === "question" && room.answerUntil && now >= room.answerAt &&
+        self.answer === null && matchesRound(room, body), 409, "지금은 국기를 고를 수 없어요.");
+      const { input } = room.quiz[room.round].view;
+      need(validAnswer({ ...input, min: 0 }, body.value), 400, "국기 선택을 확인해 주세요.");
+      self.flagDraft = body.value;
+      return sendJson(response, 200, {});
+    }
+
     if (action === "answer") {
       need(room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드입니다.");
       const { view } = room.quiz[room.round];
@@ -331,7 +369,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         startGame(room, now);
       }
       if (action === "reveal") {
-        need(!room.cubeOrder && room.stage === "question" && matchesRound(room, body) && self.answer !== null, 409, "진행 중인 라운드에 답을 제출해 주세요.");
+        need(!room.cubeOrder && !room.answerUntil && room.stage === "question" && matchesRound(room, body) && self.answer !== null, 409, "진행 중인 라운드에 답을 제출해 주세요.");
         grade(room);
       }
       if (action === "next") {
@@ -347,6 +385,8 @@ export function createGameServer({ clock = Date.now } = {}) {
         room.quiz = null;
         room.cubeOrder = undefined;
         room.roundLimit = undefined;
+        room.answerAt = undefined;
+        room.answerUntil = undefined;
         room.startedAt = undefined;
         for (const player of room.players) {
           player.score = 0;
@@ -357,6 +397,7 @@ export function createGameServer({ clock = Date.now } = {}) {
           player.piecesEarned = 0;
           player.feedback = null;
           player.answer = null;
+          player.flagDraft = null;
         }
       }
     }
