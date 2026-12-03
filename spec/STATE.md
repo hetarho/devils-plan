@@ -17,7 +17,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 
-| T002 | Room entry and rotating cube puzzle | PLAY-1 PLAY-2 PLAY-3 PLAY-4 | - | todo |
 
 ## next
-- Run T002 and verify both preview addresses.
+- Review the room flow and rotating cube puzzle on the LAN preview for further PLAY-5 feedback.
