@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/design-system.css">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/tabletop.css">
+  <link rel="stylesheet" href="/match.css">
   <script type="importmap">
     {"imports":{"three":"/vendor/three.module.js"}}
   </script>
@@ -148,9 +149,9 @@
           <div id="progress" class="progress" aria-hidden="true"></div>
           <h2 id="question">큐브는 모두 몇 개일까요?</h2>
           <p id="question-help" class="subtle">가려진 큐브도 포함해 숫자를 입력하세요.</p>
-          <form id="answer-form" class="form">
+          <form id="answer-form" class="form" hidden>
             <div id="answer-controls" class="form"></div>
-            <button class="frame primary" type="submit">답 제출하기</button>
+            <button class="frame primary" type="submit">개수 맞히기</button>
           </form>
           <p id="answer-clock" class="observation-clock" hidden></p>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>

@@ -19,12 +19,20 @@ import { advanceWallBoard, createWallBoard, leaveWallBoard, playWallBoard, wallB
 
 import { advanceHeavyTable, createHeavyTable, heavyTableView, leaveHeavyTable, playHeavyTable } from "./games/heavy-table.mjs";
 
+import { matches } from "./games/matches/registry.mjs";
+
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
 const roomLifetime = 12 * 60 * 60 * 1000;
 const cubeCountdownMs = 3000;
 const lobbyCapacity = Math.max(...Array.from(GAME_BY_ID.values(), game => game.seats));
 const difficultyLevels = Object.keys(DIFFICULTIES);
+const observationGames = new Set([GAME_ID, "flag-memory"]);
+const dedicatedGames = new Set([GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID]);
+for (const id of GAME_BY_ID.keys()) {
+  const paths = Number(observationGames.has(id)) + Number(dedicatedGames.has(id)) + Number(matches.has(id));
+  if (paths !== 1) throw new Error("Expected exactly one match engine for " + id);
+}
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -152,6 +160,17 @@ function memoryView(room, self, puzzle, now, reveal) {
   return { ...view, phase: "choose", memory: [], grids, input, ...(view.answerWindow && { draft: self.flagDraft ?? [] }) };
 }
 
+function matchTurn(game) {
+  return `${game.phase ?? ""}/${game.round ?? 0}/${game.turn ?? 0}`;
+}
+
+function runningMatch(room, self, now) {
+  if (!room.match) return undefined;
+  const { rules, game } = room.match;
+  return { ...rules.view(game, self.id, now), turn: matchTurn(game), round: game.round ?? 1,
+    ...(game.result && { phase: "finished" }) };
+}
+
 function roomState(room, self, now) {
   const puzzle = room.quiz?.[room.round];
   const reveal = ["countdown", "reveal", "finished"].includes(room.stage);
@@ -190,6 +209,7 @@ function roomState(room, self, now) {
     gomoku: room.gomoku && gomokuView(room.gomoku, self.id),
     garden: room.garden && gardenView(room.garden),
     roulette: room.roulette && rouletteView(room.roulette, self.id),
+    match: runningMatch(room, self, now),
     puzzle: puzzle?.view.memory.length ? memoryView(room, self, puzzle, now, reveal) : puzzle && {
       ...puzzle.view,
       ...(reveal && currentGame(room) === GAME_ID && { answer: puzzle.sample }),
@@ -302,7 +322,24 @@ function finishHeavyTable(room) {
   room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
 }
 
+function finishMatch(room) {
+  const { scores, messages } = room.match.game.result;
+  for (const player of room.players) {
+    player.score = scores[player.id] ?? 0;
+    player.feedback = { points: player.score, message: messages?.[player.id] ?? "경기 종료" };
+  }
+  awardPieces(room);
+  room.stage = room.gameIndex + 1 < room.settings.games.length ? "reveal" : "finished";
+}
+
+function advanceMatch(room, now) {
+  const { rules, game } = room.match;
+  if (!game.result) rules.advance?.(game, now);
+  if (game.result) finishMatch(room);
+}
+
 function advanceTimed(room, now) {
+  if (room.stage === "question" && room.match) advanceMatch(room, now);
   if (room.stage === "question" && room.heavy) {
     advanceHeavyTable(room.heavy, now);
     if (room.heavy.result) finishHeavyTable(room);
@@ -375,14 +412,19 @@ function startGame(room, now) {
   const wall = currentGame(room) === WALL_ID;
   const heavy = currentGame(room) === HEAVY_ID;
   const botDifficulty = room.settings.botDifficulty ?? level;
+  const rules = matches.get(currentGame(room));
+  const engine = rules?.create({ players: room.players.map(({ id, name, bot }) => ({ id, name, bot })),
+    seed, rounds, difficulty: level, now, botDifficulty });
+  room.match = rules && { rules, game: engine };
   room.roulette = roulette ? createRoulette(room.players, seed, botDifficulty, now) : undefined;
   room.heavy = heavy ? createHeavyTable(room.players, seed, level, botDifficulty, now) : undefined;
   room.wall = wall ? createWallBoard(room.players, seed, botDifficulty, now) : undefined;
   room.gomoku = gomoku ? createGomoku(room.players, seed, botDifficulty, now) : undefined;
   room.garden = garden ? createGarden(room.players, seed, level, botDifficulty, now) : undefined;
-  room.quiz = roulette || garden || gomoku || wall || heavy ? null : createGameQuiz(currentGame(room), seed, { difficulty: level, rounds });
+  const quiz = observationGames.has(currentGame(room));
+  room.quiz = quiz ? createGameQuiz(currentGame(room), seed, { difficulty: level, rounds }) : null;
   room.gameDifficulty = level;
-  room.roundLimit = roulette || garden || gomoku || wall || heavy ? 1 : rounds;
+  room.roundLimit = quiz ? rounds : 1;
   for (const player of room.players) {
     player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
     if (player.pieceReserved) player.pieces -= 1;
@@ -480,7 +522,16 @@ export function createGameServer({ clock = Date.now } = {}) {
       else {
         if (room.hostId === self.id) room.hostId = firstHuman.id;
         if (room.stage === "question") {
-          if (room.heavy) {
+          if (room.match) {
+            const { rules, game } = room.match;
+            if (rules.leave) rules.leave(game, self.id, now);
+            else {
+              game.result = { scores: Object.fromEntries(room.players.map(player => [player.id, 1])),
+                messages: Object.fromEntries(room.players.map(player => [player.id, "상대가 방을 나가 경기가 끝났어요."])) };
+              game.phase = "finished";
+            }
+            if (game.result) finishMatch(room);
+          } else if (room.heavy) {
             leaveHeavyTable(room.heavy, self.id, now);
             if (room.heavy.result) finishHeavyTable(room);
           } else if (room.wall) {
@@ -544,6 +595,15 @@ export function createGameServer({ clock = Date.now } = {}) {
     }
 
     if (action === "turn") {
+      if (room.match) {
+        const { rules, game } = room.match;
+        need(room.stage === "question" && body.gameIndex === room.gameIndex && matchesMatch(room, body) &&
+          body.turn === matchTurn(game), 409, "이미 지나간 차례예요.");
+        need(body.value && typeof body.value === "object" && !Array.isArray(body.value) && rules.act(game, self.id, body.value, now),
+          400, "현재 판에서 가능한 행동을 확인해 주세요.");
+        if (game.result) finishMatch(room);
+        return sendJson(response, 200, roomState(room, self, now));
+      }
       if (room.heavy) {
         const game = room.heavy;
         need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
@@ -600,7 +660,13 @@ export function createGameServer({ clock = Date.now } = {}) {
           const game = GAME_BY_ID.get(body.game);
           need(game, 400, "게임을 하나 골라 주세요.");
           need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
-          room.settings = { ...room.settings, ...matchSettings(body), games: [game.id], game: game.id };
+          need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
+          const settings = matchSettings(game.id === "flag-memory" ? { ...body, rounds: 3 } : body);
+          room.settings = { ...room.settings, ...settings, games: [game.id], game: game.id };
+        }
+        for (const id of room.settings.games) {
+          const game = GAME_BY_ID.get(id);
+          need(room.players.length >= game.minSeats, 409, `${game.name}에는 ${game.minSeats}명 이상이 필요해요.`);
         }
         startGame(room, now);
       }
@@ -619,6 +685,7 @@ export function createGameServer({ clock = Date.now } = {}) {
         room.gameIndex = 0;
         room.gameDifficulty = undefined;
         room.quiz = null;
+        room.match = undefined;
         room.roulette = undefined;
         room.garden = undefined;
         room.gomoku = undefined;

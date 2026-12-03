@@ -16,8 +16,6 @@ function guess({ view, sample }, random, profile) {
   const { input } = view;
   if (random.int(1, 100) <= profile.accuracy) return sample;
   if (input.mode === "number") return wrongNumber(input, sample, random, profile.error);
-  if (input.mode === "text") return "모르겠어요";
-  if (input.mode === "fields") return input.fields.map(field => random.pick(field.options).value);
   return random.shuffle(input.options).slice(0, sample.length).map(option => option.value);
 }
 

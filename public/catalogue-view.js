@@ -30,7 +30,7 @@ export function createCatalogue(list, filters) {
     description.id = `description-${game.id}`;
     description.textContent = game.description;
     const seats = document.createElement("small");
-    seats.textContent = `최대 ${game.seats}명`;
+    seats.textContent = game.minSeats === game.seats ? `${game.seats}명` : `${game.minSeats}~${game.seats}명`;
     caption.append(name, origin, description, seats);
     const input = document.createElement("input");
     input.type = "radio";
@@ -60,7 +60,7 @@ export function createCatalogue(list, filters) {
     },
     setParticipants(count) {
       for (const { card, input, game } of cards.values()) {
-        input.disabled = game.seats < count;
+        input.disabled = game.seats < count || game.minSeats > count;
         if (input.disabled) input.checked = false;
         card.classList.toggle("unavailable", input.disabled);
       }

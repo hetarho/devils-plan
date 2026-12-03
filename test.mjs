@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
 import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
-import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
-import { GAMES, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
+import { createGameQuiz, memoryDuration } from "./games/engine.mjs";
+import { matches } from "./games/matches/registry.mjs";
+import { GAMES, GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
 import { GOMOKU_SIZE, gomokuOptions, gomokuWins } from "./public/gomoku-rules.js";
 import { gardenPlacement, gardenTerrain, PARK_WIDTH, PARK_HEIGHT, parkCell } from "./public/garden-rules.js";
 import { PIECE_BONUS } from "./public/pieces.js";
@@ -113,207 +114,60 @@ test("room discovery, solo capacity, unlimited cube retries, live rankings and c
   assert.equal((await request(soloPath + "/start", {}, solo.token)).stage, "question");
 });
 
-test("all catalogue quizzes produce valid samples and bounded grades", () => {
+test("every catalogue entry starts its own game and former substitutes reject answer submission", async t => {
+  const request = await roomClient(t);
   assert.equal(GAMES.length, 28);
   assert.equal(new Set(GAMES.map(game => game.id)).size, GAMES.length);
-  const episodes = GAMES.map(game => game.episode);
-  assert.deepEqual(episodes, episodes.toSorted((a, b) => a - b));
-  assert.deepEqual([...new Set(episodes)], Array.from({ length: 14 }, (_, index) => index + 1));
-  assert.ok(GAMES.every(game => game.match.length > 0));
-  const exactGames = new Set([GAME_ID, "rect-sum", "memory-hands", "spot-diff", "secret-code", "piece-fit",
-    "loop-fence", "coin-trace", "magic", "symmetric", "flag-memory", "equation-tower", "card-program", "color-path", "equation-code"]);
-  for (const { id } of GAMES.filter(game => ![GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID].includes(game.id))) {
-    for (const difficulty of Object.keys(DIFFICULTIES)) {
-      for (let seed = 1; seed <= 60; seed += 1) {
-        const puzzles = createGameQuiz(id, Math.imul(seed, 2654435761), { difficulty, rounds: 7 });
-        for (const { sample, view, judge } of puzzles) {
-          assert.ok(validAnswer(view.input, sample), `${id} seed ${seed}`);
-          assert.equal(view.answer, undefined, id);
-          const grade = judge(sample, [sample], 0);
-          assert.ok(grade.points >= 0 && grade.points <= 1, id);
-          if (exactGames.has(id)) assert.equal(grade.points, 1, id + " seed " + seed);
-          if (id === "secret-code") {
-            assert.deepEqual(sample, [...sample].sort());
-            assert.equal(judge([...sample].reverse()).points, 0);
-            if (difficulty === "normal") assert.equal(view.input.options.length, 26);
-          }
-          assert.ok(grade.message.length > 0, id);
-          for (const board of view.grids) assert.equal(board.cells.length % board.columns, 0, id);
-          if (view.input.embedded) {
-            const actions = view.grids.flatMap(board => board.cells).filter(cell => cell.action !== undefined);
-            assert.deepEqual(new Set(actions.map(cell => cell.action)), new Set(view.input.options.map(option => option.value)), id);
-          }
-        }
+  assert.equal(matches.size, 21);
+  const dedicated = new Map([[GARDEN_ID, "garden"], [GOMOKU_ID, "gomoku"], [HEAVY_ID, "heavy"], [ROULETTE_ID, "roulette"], [WALL_ID, "wall"]]);
+  for (const { id, minSeats, seats } of GAMES) {
+    const { state, token } = await request("", { title: id, name: "방장" }, undefined, 201);
+    const path = "/" + state.code;
+    if (minSeats === 2) {
+      await request(path + "/start", { game: id }, token, 409);
+      await request(path + "/seats", { slot: 2, occupied: true }, token);
+    }
+    const started = await request(path + "/start", { game: id, difficulty: "normal", rounds: 3 }, token);
+    assert.equal(started.gameId, id);
+    assert.equal(started.players.length, minSeats);
+    assert.ok(seats >= minSeats);
+    if (matches.has(id)) {
+      assert.equal(matches.get(id).minimumPlayers ?? 1, minSeats, id);
+      assert.ok(started.match.title, id);
+      assert.equal(started.puzzle, undefined, id);
+      await request(path + "/answer", { gameIndex: 0, matchId: started.matchId, round: 0, value: 3 }, token, 409);
+      await request(path + "/turn", { gameIndex: 0, matchId: started.matchId, turn: "stale", value: { type: "move" } }, token, 409);
+    } else if (dedicated.has(id)) assert.ok(started[dedicated.get(id)]);
+    else assert.ok(started.puzzle);
+    await request(path + "/leave", {}, token);
+  }
+});
+
+test("all converted matches settle with a full table at both normal and hard difficulty", () => {
+  for (const [id, rules] of matches) {
+    const players = Array.from({ length: GAME_BY_ID.get(id).seats }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+    for (const [seed, difficulty] of [[413, "normal"], [1024, "hard"]]) {
+      const game = rules.create({ players, seed, difficulty, botDifficulty: difficulty, rounds: 5, now: 1000 });
+      let now = 1000;
+      for (let step = 0; !game.result && step < 1100; step += 1) {
+        const dueAt = rules.view(game, players[0].id, now).dueAt;
+        now += Math.max(3000, Math.min(15000, Number.isFinite(dueAt) ? dueAt - now : 5000));
+        rules.advance(game, now);
       }
+      assert.ok(game.result, `${id} ${difficulty} ended in ${game.phase}`);
+      for (const player of players) {
+        const score = game.result.scores[player.id];
+        assert.ok(Number.isFinite(score) && score >= 0 && score <= 1, `${id} ${difficulty} score for ${player.id}`);
+      }
+      assert.ok(rules.view(game, players[0].id, now).title);
     }
   }
 });
 
-test("normal difficulty increases the playable load over easy", () => {
-  const sizes = [
-    [GAME_ID, puzzle => puzzle.view.board.length],
-    ["rect-sum", puzzle => puzzle.view.grids[0].columns],
-    ["memory-hands", puzzle => puzzle.view.memory[0].grids[0].cells.length],
-    ["secret-code", puzzle => puzzle.view.input.options.length],
-    ["loop-fence", puzzle => puzzle.view.grids[0].columns],
-    ["piece-fit", puzzle => puzzle.view.input.fields.length],
-    ["spot-diff", puzzle => puzzle.view.input.max],
-    ["magic", puzzle => puzzle.view.grids[0].columns],
-    ["flag-memory", puzzle => puzzle.view.input.options.length],
-    ["equation-tower", puzzle => puzzle.view.input.fields.length],
-    ["equation-code", puzzle => puzzle.sample.length],
-    ["market", puzzle => puzzle.view.input.fields.length],
-    ["color-path", puzzle => puzzle.view.grids[0].columns],
-  ];
-  for (const [game, measure] of sizes) {
-    const load = Object.keys(DIFFICULTIES).map(difficulty => measure(createGameQuiz(game, 849, { rounds: 1, difficulty })[0]));
-    assert.ok(load[0] < load[1] && load[1] < load[2], game + ": " + load.join(" < "));
-  }
-});
-
-test("Either Or draws distinct situations and scores the choices that were submitted", () => {
-  const situations = new Map();
-  const firstRounds = new Set();
-  for (let index = 0; index < 60; index += 1) {
-    const seed = Math.imul(index, 2654435761);
-    for (const rounds of ROUND_OPTIONS) {
-      const settings = { difficulty: "normal", rounds };
-      const quiz = createGameQuiz("branch-choice", seed, settings);
-      assert.equal(quiz.length, rounds);
-      assert.equal(new Set(quiz.map(({ view }) => view.prompt)).size, rounds);
-      assert.equal(new Set(quiz.map(({ view }) => view.input.options.map(({ label }) => label).join("/"))).size, rounds);
-      assert.deepEqual(quiz.map(({ view }) => view), createGameQuiz("branch-choice", seed, settings).map(({ view }) => view));
-      firstRounds.add(quiz[0].view.prompt);
-      for (const puzzle of quiz) situations.set(puzzle.view.prompt, puzzle);
-    }
-  }
-  assert.equal(situations.size, 10);
-  assert.ok(firstRounds.size > 1);
-
-  for (const { view, judge } of situations.values()) {
-    const { options } = view.input;
-    assert.equal(options.length, 2);
-    assert.ok(options.every(({ detail }) => detail.includes("점")));
-    assert.equal(validAnswer(view.input, options.map(({ value }) => value)), false);
-    const [first, second] = options.map(({ value }) => [value]);
-    for (let players = 1; players <= 6; players += 1) {
-      for (let firstCount = 0; firstCount <= players; firstCount += 1) {
-        const entries = Array.from({ length: players }, (_, index) => index < firstCount ? first : second);
-        for (const answer of new Set(entries)) {
-          const { points, message } = judge(answer, entries);
-          assert.ok(points >= 0 && points <= 1);
-          assert.ok(message.includes(`${options[0].label} ${firstCount}명 · ${options[1].label} ${players - firstCount}명`));
-        }
-      }
-    }
-  }
-
-  const paths = situations.get("등대에 물자를 보내려면 어느 길로 갈까요?");
-  const [coast, forest] = paths.view.input.options.map(({ value }) => [value]);
-  assert.equal(paths.judge(coast, [coast, forest, forest]).points, 1);
-  assert.equal(paths.judge(forest, [coast, forest, forest]).points, 0.2);
-  assert.equal(paths.judge(coast, [coast, forest]).points, 0.5);
-
-  const crossing = situations.get("강 건너로 짐을 옮길 때 무엇을 이용할까요?");
-  const [boat, bridge] = crossing.view.input.options.map(({ value }) => [value]);
-  assert.equal(crossing.judge(boat, [boat, boat, bridge]).points, 1);
-  assert.equal(crossing.judge(boat, [boat, boat, boat]).points, 0.1);
-  assert.equal(crossing.judge(boat, [boat]).points, 0.1);
-  assert.equal(crossing.judge(bridge, [boat, bridge]).points, 0.4);
-});
-
-function exampleAnswer(input) {
-  if (input.mode === "number") return input.min;
-  if (input.mode === "text") return "테스트";
-  if (input.mode === "fields") return input.fields.map(field => field.options[0].value);
-  return input.options.slice(0, input.min).map(option => option.value);
-}
-
-test("one room can play all 28 games in order, including memory rounds and a cross-game rematch", async t => {
-  let now = Date.now();
-  t.mock.method(Date, "now", () => now);
-  const request = await roomClient(t);
-  const games = GAMES.map(game => game.id);
-  const settings = { games, title: "전종목 연습", difficulty: "easy", rounds: 3, capacity: 1, name: "연습자" };
-  for (const invalid of [[], [games[0], games[0]], ["unknown"]]) {
-    await request("", { ...settings, games: invalid }, undefined, 400);
-  }
-  const { state: lobby, token } = await request("", settings, undefined, 201);
-  const path = "/" + lobby.code;
-  let room = await request(path + "/start", {}, token);
-  const recorded = [];
-
-  for (const [gameIndex, game] of games.entries()) {
-    if (game === ROULETTE_ID) {
-      assert.equal(room.roundLimit, 1);
-      assert.equal(room.roulette.seats.length, 1);
-      while (room.stage === "question") {
-        now = room.roulette.dueAt;
-        room = await request(path, undefined, token);
-      }
-      recorded.push(room.players[0].gameScores[gameIndex]);
-      assert.equal(room.roulette.result.length, 1);
-      room = await request(path + "/next", { gameIndex, round: 0 }, token);
-      continue;
-    }
-    if (game === GARDEN_ID) {
-      assert.equal(room.roundLimit, 1);
-      room = await request(path + "/turn", gardenMove(room, { action: "choose", tile: 3 }), token);
-      room = await request(path + "/turn", gardenMove(room, { action: "pass" }), token);
-      assert.equal(room.stage, "reveal");
-      recorded.push(0);
-      room = await request(path + "/next", { gameIndex, round: 0 }, token);
-      continue;
-    }
-    if ([GOMOKU_ID, HEAVY_ID, WALL_ID].includes(game)) {
-      assert.equal(room.roundLimit, 1);
-      while (room.stage === "question") {
-        now = (room.gomoku ?? room.heavy ?? room.wall).dueAt;
-        room = await request(path, undefined, token);
-      }
-      assert.equal(room.stage, "reveal");
-      recorded.push(room.players[0].gameScores[gameIndex]);
-      room = await request(path + "/next", { gameIndex, round: 0 }, token);
-      continue;
-    }
-    let points = 0;
-    for (let round = 0; round < settings.rounds; round += 1) {
-      assert.equal(room.gameIndex, gameIndex);
-      assert.equal(room.gameId, game);
-      assert.equal(room.round, round);
-      assert.equal(room.stage, "question");
-      let { puzzle } = room;
-      const observation = memoryDuration(puzzle);
-      if (observation) await request(path + "/answer", { gameIndex, round, value: null }, token, 409);
-      now += observation;
-      if (puzzle.phase === "observe") ({ puzzle } = await request(path, undefined, token));
-      const value = game === GAME_ID ? cubeCount(puzzle) : exampleAnswer(puzzle.input);
-      const submission = { gameIndex, round, value };
-      if (gameIndex) await request(path + "/answer", { ...submission, gameIndex: gameIndex - 1 }, token, 409);
-      await request(path + "/answer", { ...submission, value: { bad: true } }, token, 400);
-      const revealed = await request(path + "/answer", submission, token);
-      assert.equal(revealed.stage, game === GAME_ID ? "countdown" : "reveal");
-      assert.ok(revealed.feedback.points >= 0 && revealed.feedback.points <= 1, game);
-      if (game === GAME_ID) assert.equal(revealed.feedback.points, 1);
-      points += revealed.feedback.points;
-      assert.deepEqual(revealed.players[0].gameScores, [...recorded, Math.round(points * 100 / settings.rounds)]);
-      if (game === GAME_ID) {
-        now += 3000;
-        room = await request(path, undefined, token);
-        if (room.stage === "reveal") room = await request(path + "/next", { gameIndex, round }, token);
-      } else room = await request(path + "/next", { gameIndex, round }, token);
-    }
-    recorded.push(Math.round(points * 100 / settings.rounds));
-  }
-
-  assert.equal(room.stage, "finished");
-  assert.deepEqual(room.players[0].gameScores, recorded);
-  assert.equal(room.players[0].totalScore, recorded.reduce((sum, score) => sum + score, 0));
-  const rematch = await request(path + "/rematch", {}, token);
-  assert.equal(rematch.stage, "lobby");
-  assert.deepEqual(rematch.settings.games, games);
-  assert.deepEqual(rematch.players[0].gameScores, []);
-  assert.equal(rematch.players[0].totalScore, 0);
+test("normal counting and flag rounds use a larger field than easy", () => {
+  const cubeSizes = Object.keys(DIFFICULTIES).map(difficulty => createGameQuiz(GAME_ID, 849, { rounds: 1, difficulty })[0].view.board.length);
+  const flagSizes = Object.keys(DIFFICULTIES).map(difficulty => createGameQuiz("flag-memory", 849, { rounds: 1, difficulty })[0].view.input.options.length);
+  for (const values of [cubeSizes, flagSizes]) assert.ok(values[0] < values[1] && values[1] < values[2]);
 });
 
 test("computer seats use a separate difficulty across puzzle rounds, roulette, and rematch", async t => {
@@ -495,7 +349,7 @@ test("flag observation hides the answer grid and saved selections score at the d
 test("random difficulty is shared for each game and cleared for a rematch", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
-  const games = [GAME_ID, "rect-sum"];
+  const games = [GAME_ID, "flag-memory"];
   const { state, token: host } = await request("", {
     games, title: "랜덤 대결", difficulty: "random", rounds: 3, capacity: 2, name: "방장",
   }, undefined, 201);
@@ -511,20 +365,25 @@ test("random difficulty is shared for each game and cleared for a rematch", asyn
     for (let round = 0; round < 3; round += 1) {
       assert.equal(room.gameId, id);
       assert.equal(room.gameDifficulty, level);
-      const guestView = await request(path, undefined, guest);
-      assert.equal(guestView.gameDifficulty, level);
-      assert.deepEqual(guestView.puzzle, room.puzzle);
-      const dimensions = id === GAME_ID ? room.puzzle.board.length : room.puzzle.grids[0].columns;
-      assert.equal(dimensions, DIFFICULTIES[level].size);
-      const answer = { gameIndex, round, value: id === GAME_ID ? cubeCount(room.puzzle) : room.puzzle.input.min };
-      await request(path + "/answer", answer, host);
-      await request(path + "/answer", answer, guest);
+      const peer = await request(path, undefined, guest);
+      assert.deepEqual(peer.puzzle, room.puzzle);
+      assert.equal(peer.gameDifficulty, level);
+      const position = { gameIndex, round };
       if (id === GAME_ID) {
+        const value = cubeCount(room.puzzle);
+        await request(path + "/answer", { ...position, value }, host);
+        await request(path + "/answer", { ...position, value }, guest);
         now += 3000;
         room = await request(path, undefined, host);
-        if (round < 2) continue;
+        if (round === 2) room = await request(path + "/next", position, host);
+      } else {
+        now += memoryDuration(room.puzzle);
+        room = await request(path, undefined, host);
+        const value = room.puzzle.input.options.slice(0, room.puzzle.input.min).map(option => option.value);
+        await request(path + "/answer", { ...position, value }, host);
+        await request(path + "/answer", { ...position, value }, guest);
+        room = await request(path + "/next", position, host);
       }
-      room = await request(path + "/next", { gameIndex, round }, host);
     }
   }
   assert.equal(room.stage, "finished");
@@ -541,31 +400,19 @@ function cubeCount(puzzle) {
   return puzzle.board.flat().reduce((total, stack) => total + stack, 0);
 }
 
-function rectangleCount(puzzle) {
-  const { columns, cells } = puzzle.grids[0];
-  const sumGoal = Number(puzzle.prompt.match(/\d+/)[0]);
-  let count = 0;
-  for (let top = 0; top < columns; top += 1) {
-    for (let left = 0; left < columns; left += 1) {
-      for (let bottom = top; bottom < columns; bottom += 1) {
-        for (let right = left; right < columns; right += 1) {
-          let total = 0;
-          for (let row = top; row <= bottom; row += 1) {
-            for (let col = left; col <= right; col += 1) total += Number(cells[row * columns + col].text);
-          }
-          count += Number(total === sumGoal);
-        }
-      }
-    }
-  }
-  return count;
+function observedFlagCodes(puzzle) {
+  return new Set(puzzle.memory.flatMap(slide => slide.grids.flatMap(grid => grid.cells.map(cell => cell.image.split("/").at(-1).replace(".png", "")))));
+}
+
+function flagChoices(puzzle, seen, correct) {
+  return puzzle.input.options.filter(option => seen.has(option.value) === correct).slice(0, puzzle.input.max).map(option => option.value);
 }
 
 test("earned pieces carry to the next game and optional spending affects rankings once", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
   const settings = {
-    games: [GAME_ID, "rect-sum"], title: "피스 검증", difficulty: "easy",
+    games: [GAME_ID, "flag-memory"], title: "피스 검증", difficulty: "easy",
     rounds: 3, capacity: 3, startingPieces: 1, name: "방장",
   };
   for (const invalid of [-1, 11, 1.5, null, "1"]) {
@@ -615,8 +462,11 @@ test("earned pieces carry to the next game and optional spending affects ranking
 
   for (let round = 0; round < 3; round += 1) {
     const position = { gameIndex: 1, round };
-    const correct = rectangleCount(room.puzzle);
-    const wrong = (correct + 1) % 1000;
+    const seen = observedFlagCodes(room.puzzle);
+    now += memoryDuration(room.puzzle);
+    room = await request(path, undefined, host);
+    const correct = flagChoices(room.puzzle, seen, true);
+    const wrong = flagChoices(room.puzzle, seen, false);
     await step("answer", host, position, round === 0 ? correct : wrong);
     await step("answer", guest, position, round === 0 ? correct : wrong);
     room = await step("answer", other, position, wrong);
@@ -633,16 +483,20 @@ test("earned pieces carry to the next game and optional spending affects ranking
 });
 
 test("a score bonus is capped at 100 and joint winners receive the same pieces", async t => {
-  const request = await roomClient(t);
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
   const { state, token: host } = await request("", {
-    game: "rect-sum", title: "공동 순위 검증", difficulty: "easy", rounds: 3, capacity: 2, startingPieces: 1, name: "방장",
+    game: "flag-memory", title: "공동 순위 검증", difficulty: "easy", rounds: 3, capacity: 2, startingPieces: 1, name: "방장",
   }, undefined, 201);
   const path = "/" + state.code;
   const { token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
   await request(path + "/pieces", { gameIndex: 0, use: true }, host);
   let room = await request(path + "/start", {}, host);
   for (let round = 0; round < 3; round += 1) {
-    const value = rectangleCount(room.puzzle);
+    const seen = observedFlagCodes(room.puzzle);
+    now += memoryDuration(room.puzzle);
+    room = await request(path, undefined, host);
+    const value = flagChoices(room.puzzle, seen, true);
     await request(path + "/answer", { round, value }, host);
     await request(path + "/answer", { round, value }, guest);
     room = await request(path + "/next", { round }, host);

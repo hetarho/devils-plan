@@ -1,11 +1,6 @@
 import { createQuiz as generateCubes, GAME_ID, MAX_GUESS } from "../public/puzzles.js";
 import { challenge, number, randomSource, memoryDuration, validAnswer } from "./toolkit.mjs";
-import { visualGames } from "./visual.mjs";
-import { logicGames } from "./logic.mjs";
-import { strategyGames } from "./strategy.mjs";
-import { createEitherOrQuiz } from "./either-or.mjs";
-
-const generators = { ...visualGames, ...logicGames, ...strategyGames };
+import { flagMemory } from "./flags.mjs";
 
 export function createGameQuiz(game, seed, settings) {
   if (game === GAME_ID) {
@@ -17,9 +12,9 @@ export function createGameQuiz(game, seed, settings) {
       return puzzle;
     });
   }
+  if (game !== "flag-memory") throw new RangeError("Unsupported observation game: " + game);
   const random = randomSource(seed);
-  if (game === "branch-choice") return createEitherOrQuiz(random, settings.rounds);
-  return Array.from({ length: settings.rounds }, (_, round) => generators[game](random, settings.difficulty, round));
+  return Array.from({ length: settings.rounds }, () => flagMemory(random, settings.difficulty));
 }
 
 export { memoryDuration, validAnswer };

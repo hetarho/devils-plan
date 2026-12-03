@@ -1,3 +1,4 @@
+import { createMatchView } from "./match-view.js";
 import { GARDEN_COLORS } from "./garden-rules.js";
 import { createHeavyView } from "./heavy-view.js";
 import { createWallView } from "./wall-view.js";
@@ -333,7 +334,7 @@ function flagDraftWriter() {
 }
 
 function renderGame(oldRoom, serverTime) {
-  const { stage, players, selfId, hostId, puzzle, roulette, garden, gomoku, wall, heavy, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, roulette, garden, gomoku, wall, heavy, match, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
   const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
@@ -342,7 +343,7 @@ function renderGame(oldRoom, serverTime) {
   const isCube = Boolean(puzzle?.board);
   const countdown = stage === "countdown";
   const choosingFlags = stage === "question" && Boolean(answerUntil) && puzzle?.phase === "choose";
-  const tabletopState = garden ?? gomoku ?? wall ?? heavy;
+  const tabletopState = garden ?? gomoku ?? wall ?? heavy ?? match;
   const showBoard = !finished || Boolean(tabletopState || roulette);
   const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
 
@@ -359,7 +360,7 @@ function renderGame(oldRoom, serverTime) {
     if (tabletopState) {
       challenge.clear();
       const matchId = room.matchId;
-      const createTable = tabletopViews[gameId];
+      const createTable = tabletopViews[gameId] ?? createMatchView;
       tabletop = createTable($("variant-board"), (trigger, turn, value) =>
         roomAction("turn", trigger, { gameIndex, matchId, turn, value })
       );
@@ -376,12 +377,12 @@ function renderGame(oldRoom, serverTime) {
   }
   if (tabletopState) tabletop?.update(tabletopState, selfId);
   const answerButton = $("answer-form").querySelector('button[type="submit"]');
-  answerButton.textContent = isCube ? "개수 맞히기" : gameId === "flag-memory" ? "고른 국기 확정" : "답 제출하기";
+  answerButton.textContent = isCube ? "개수 맞히기" : "고른 국기 확정";
   challenge.enable(Boolean(puzzle && stage === "question" && !waiting && puzzle.phase !== "observe"));
   renderRoundProgress(!tabletopState && !roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
   const clockedGame = tabletopState ?? roulette;
   const myBid = gomoku?.phase === "bid" && !gomoku.seats.find(seat => seat.id === selfId)?.locked;
-  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
+  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || match || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
   renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
 
   const player = players.find(player => player.id === selfId);
@@ -406,7 +407,7 @@ function renderGame(oldRoom, serverTime) {
 
   const activeSeat = roulette?.seats.find(seat => seat.id === roulette.activeId);
   const roulettePrompt = revealed ? "타일 공개" : roulette?.activeId === selfId ? "내 차례예요" : activeSeat?.name + " 차례";
-  $("question").textContent = finished ? "순위" : garden ? "공원 점수" : gomoku ? "오목 대국" : wall ? "영역 대결" : heavy ? "받침대 대결" : puzzle?.prompt ?? roulettePrompt;
+  $("question").textContent = finished ? "순위" : garden ? "공원 점수" : gomoku ? "오목 대국" : wall ? "영역 대결" : heavy ? "받침대 대결" : match ? "경기 현황" : puzzle?.prompt ?? roulettePrompt;
   $("garden-scores").hidden = !garden;
   if (garden) {
     const ranking = [...garden.seats].filter(seat => !seat.left).sort((a, b) => b.points - a.points || a.priority - b.priority);

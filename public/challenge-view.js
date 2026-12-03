@@ -74,40 +74,21 @@ export function createChallengeView(board, controls, form, cubeHelp) {
     const selection = [...(view.draft ?? [])];
     let onPick;
 
-    if (["number", "text"].includes(input.mode)) {
-      const numeric = input.mode === "number";
+    if (input.mode === "number") {
       const field = element("input");
       field.id = "answer";
       field.required = true;
       field.autocomplete = "off";
-      field.type = numeric ? "number" : "text";
-      const label = element("label", compactLayout ? "전체 큐브 개수" : numeric ? "숫자 답안" : "답안");
+      field.type = "number";
+      field.inputMode = "numeric";
+      field.min = input.min;
+      field.max = input.max;
+      field.step = 1;
+      const label = element("label", "전체 큐브 개수");
       label.htmlFor = field.id;
-      if (numeric) {
-        field.inputMode = "numeric";
-        field.min = input.min;
-        field.max = input.max;
-        field.step = 1;
-      } else field.maxLength = input.max;
       controls.append(label, field);
-      response = () => numeric ? field.valueAsNumber : field.value.trim();
-    } else if (input.mode === "fields") {
-      const fields = input.fields.map((field, index) => {
-        const wrapper = element("div", "", "puzzle-field");
-        const label = element("label", field.label);
-        const select = element("select");
-        select.id = `puzzle-field-${index + 1}`;
-        label.htmlFor = select.id;
-        select.required = true;
-        select.append(new Option("선택해 주세요", ""));
-        for (const option of field.options) select.add(new Option(option.label, option.value));
-        wrapper.append(label, select);
-        controls.append(wrapper);
-        return select;
-      });
-      response = () => fields.map(field => field.value);
+      response = () => field.valueAsNumber;
     } else {
-      const options = new Map(input.options.map(option => [option.value, option]));
       const status = element("p", "", "subtle pick-status");
       status.setAttribute("aria-live", "polite");
       const clear = element("button", "선택 지우기", "muted-button");
@@ -122,19 +103,12 @@ export function createChallengeView(board, controls, form, cubeHelp) {
       response = () => canSubmit() ? [...selection] : undefined;
 
       function updateSelection() {
-        const buttons = [...board.querySelectorAll("[data-pick]"), ...controls.querySelectorAll("[data-pick]")];
-        for (const button of buttons) {
-          const index = selection.indexOf(button.dataset.pick);
-          button.setAttribute("aria-pressed", index >= 0);
-          button.disabled = !allowed || index < 0 && selection.length === input.max && input.max !== 1;
-          if (input.ordered && index >= 0) button.dataset.order = index + 1;
-          else delete button.dataset.order;
+        for (const button of board.querySelectorAll("[data-pick]")) {
+          const selected = selection.includes(button.dataset.pick);
+          button.setAttribute("aria-pressed", selected);
+          button.disabled = !allowed || (!selected && selection.length === input.max);
         }
-        const needed = input.min === input.max ? `${input.max}개` : `${input.min}~${input.max}개`;
-        const names = selection.map(id => options.get(id).label);
-        const count = view.grids.some(grid => grid.layout === "loop") ? "" : ` · ${needed} 필요`;
-        status.textContent = `${selection.length}개 선택${count}` +
-          (input.ordered && names.length && !input.embedded ? ` · ${names.join(" → ")}` : "");
+        status.textContent = `${selection.length}개 선택 · 최대 ${input.max}개`;
         clear.hidden = !selection.length;
         showForm();
       }
@@ -143,23 +117,10 @@ export function createChallengeView(board, controls, form, cubeHelp) {
         if (!allowed || !ready) return;
         const index = selection.indexOf(id);
         if (index >= 0) selection.splice(index, 1);
-        else if (input.max === 1) selection.splice(0, selection.length, id);
         else if (selection.length < input.max) selection.push(id);
         updateSelection();
         onChange?.([...selection]);
       };
-      if (!input.embedded) {
-        const optionsList = element("div", "", "puzzle-options");
-        for (const option of input.options) {
-          const button = element("button", option.label, "frame secondary");
-          button.type = "button";
-          button.dataset.pick = option.value;
-          if (option.detail) button.append(element("small", option.detail));
-          button.addEventListener("click", () => onPick(option.value));
-          optionsList.append(button);
-        }
-        controls.append(optionsList);
-      }
       controls.append(status, clear);
       syncSelection = updateSelection;
     }
@@ -209,7 +170,7 @@ export function createChallengeView(board, controls, form, cubeHelp) {
     },
     read: () => ready && allowed ? response?.() : undefined,
     focus() {
-      if (!form.hidden) (controls.querySelector("input, select, button") || submit).focus({ preventScroll: true });
+      if (!form.hidden) (controls.querySelector("input, button") || submit).focus({ preventScroll: true });
     },
     clear() {
       clearTimeout(timer);

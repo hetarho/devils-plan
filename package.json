@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "test": "node --test test.mjs"
+    "test": "node --test test.mjs games/matches/*.test.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
