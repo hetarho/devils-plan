@@ -18,8 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T008 | Broadcast rules audit and catalogue checklist | GAMES | - | todo |
 | T009 | Room series pieces and rewards | GAMES | T007 T008 | todo |
 
 ## next
-- gusta-implement-task T008
+- gusta-implement-task T009
