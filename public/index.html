@@ -3,107 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111016">
-  <meta name="description" content="큐브를 돌려 보고 층과 색의 단서를 푸는 공간 추리 게임. 혼자 또는 친구와 함께 플레이하세요.">
-  <title>큐브 감식 — Archive Room</title>
+  <meta name="theme-color" content="#121018">
+  <meta name="description" content="가족, 친구와 방을 만들고 함께 즐기는 두뇌게임">
+  <title>두뇌게임</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="wordmark" href="/" aria-label="아카이브 룸 홈">
-        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        Archive<span>Room</span>
+    <div class="shell topbar-inner">
+      <a href="/" class="wordmark" aria-label="두뇌게임 홈">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>두뇌게임
       </a>
-      <nav aria-label="게임 메뉴">
-        <button type="button" class="text-button" id="rules-open">플레이 방법</button>
-        <button type="button" class="room-button" id="room-open"><span class="people-icon" aria-hidden="true"></span><span id="room-open-label">친구와 대결</span></button>
-      </nav>
+      <button type="button" class="secondary" id="player-menu" hidden><span id="player-label"></span> <span aria-hidden="true">↗</span></button>
     </div>
   </header>
 
-  <main class="page">
-    <section class="hero" aria-labelledby="title">
-      <img src="/assets/cube-archive.webp" class="hero-image" alt="" fetchpriority="high">
-      <div class="hero-copy">
-        <p class="category"><span></span>공간 추리</p>
-        <h1 id="title">큐브 감식</h1>
-        <p class="tagline">큐브 더미를 돌려 보고,<br class="mobile-break"> 숨은 층과 색의 관계를 읽어 보세요.</p>
+  <main class="shell">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="identity" class="screen compact" aria-labelledby="identity-heading" hidden>
+      <div class="panel form-panel">
+        <h1 id="identity-heading" tabindex="-1">아이디 설정</h1>
+        <p class="subtle intro">방에 입장할 때 표시할 아이디를 정해 주세요.</p>
+        <form id="identity-form" class="form">
+          <label for="player-name">아이디</label>
+          <div class="name-field">
+            <input id="player-name" name="name" placeholder="아이디 입력" maxlength="16" autocomplete="nickname" required>
+            <span id="name-count" aria-hidden="true">0 / 16</span>
+          </div>
+          <button class="primary" type="submit">방 목록으로</button>
+        </form>
       </div>
     </section>
 
-    <div class="game-layout">
-      <section class="panel board-panel" aria-labelledby="board-heading">
-        <header class="panel-heading">
-          <div>
-            <h2 id="board-heading">관측판</h2>
-            <p class="subtle board-description">모든 큐브는 바닥부터 빈틈없이 쌓여 있어요.</p>
-          </div>
-          <div class="view-count" id="view-count" aria-live="polite"><span></span>시점 1 / 4</div>
-        </header>
-        <div class="board-stage">
-          <canvas id="board" aria-label="보라색과 민트색 큐브를 쌓은 입체 관측판. 아래 시점 버튼으로 다른 방향에서 볼 수 있습니다." role="img"></canvas>
-        </div>
-        <div class="board-footer">
-          <div class="legend" aria-label="큐브 색">
-            <span><i class="violet-dot"></i> 보라색</span><span><i class="mint-dot"></i> 민트색</span>
-          </div>
-          <div class="board-controls">
-            <select id="floor-view" aria-label="볼 층 선택">
-              <option value="all">전체 층</option>
-              <option value="0">1층만</option>
-              <option value="1">2층만</option>
-              <option value="2">3층만</option>
+    <section id="rooms" class="screen" aria-labelledby="rooms-heading" hidden>
+      <header class="screen-heading">
+        <div><h1 id="rooms-heading" tabindex="-1">방 목록</h1><p class="subtle intro">방을 만들거나 친구가 만든 방에 입장하세요.</p></div>
+        <button type="button" class="primary" id="create-room">＋ 방 만들기</button>
+      </header>
+      <div id="invite" class="panel invite" hidden>
+        <p>초대받은 방 <strong id="invite-code"></strong></p>
+        <button type="button" class="secondary" id="join-invite">초대받은 방 입장</button>
+      </div>
+      <div class="panel room-table">
+        <div class="table-heading"><span>방 이름</span><span>인원</span><span>상태</span><span></span></div>
+        <div id="room-list"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="screen settings-screen" aria-labelledby="settings-heading" hidden>
+      <button type="button" class="muted-button" data-back>← 방 목록</button>
+      <header class="screen-heading"><h1 id="settings-heading" tabindex="-1">방 만들기</h1></header>
+      <form id="settings-form" class="panel form-panel form">
+        <label for="room-name">방 이름</label>
+        <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
+        <fieldset>
+          <legend>게임 선택</legend>
+          <label class="game-choice">
+            <img src="/assets/cube-archive.webp" width="104" height="73" alt="">
+            <span><strong>큐브 세기</strong><small>회전하는 3D 블록의 전체 큐브 개수를 맞히세요.</small></span>
+            <input type="radio" name="game" value="cube-count" checked required>
+          </label>
+        </fieldset>
+        <div class="settings-grid">
+          <label>난이도
+            <select name="difficulty">
+              <option value="easy">쉬움</option>
+              <option value="normal" selected>보통</option>
+              <option value="hard">어려움</option>
             </select>
-            <div class="rotate-controls" aria-label="관측판 회전">
-              <button type="button" id="rotate-left" aria-label="왼쪽으로 회전" title="왼쪽으로 회전">↶</button>
-              <button type="button" id="rotate-right" aria-label="오른쪽으로 회전" title="오른쪽으로 회전">↷</button>
-            </div>
+          </label>
+          <label>라운드
+            <select name="rounds">
+              <option value="3">3라운드</option>
+              <option value="5" selected>5라운드</option>
+              <option value="7">7라운드</option>
+            </select>
+          </label>
+          <label>최대 인원
+            <select name="capacity">
+              <option value="1">1명 (혼자 연습)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+              <option value="6" selected>6명</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" type="submit">방 만들기</button>
+      </form>
+    </section>
+
+    <section id="lobby" class="screen settings-screen" aria-labelledby="lobby-heading" hidden>
+      <button type="button" class="muted-button" data-leave>← 방 나가기</button>
+      <header class="screen-heading"><div><h1 id="lobby-heading" tabindex="-1"></h1><p id="lobby-settings" class="subtle intro"></p></div></header>
+      <div class="panel form-panel">
+        <div class="room-code">
+          <div><span class="subtle">방 코드</span><strong id="lobby-code"></strong></div>
+          <button type="button" class="secondary" id="copy-room">초대 링크</button>
+        </div>
+        <input id="invite-link" type="url" aria-label="초대 링크" readonly hidden>
+        <h2 id="players-heading">참가자</h2>
+        <ul id="lobby-players" class="players"></ul>
+        <button type="button" class="primary full" id="start-game" hidden>게임 시작</button>
+        <p id="lobby-status" class="subtle intro" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="game" class="screen" aria-labelledby="game-heading" hidden>
+      <button type="button" class="muted-button" data-leave>← 방 나가기</button>
+      <header class="screen-heading"><div><h1 id="game-heading" tabindex="-1">큐브 세기</h1><p id="game-settings" class="subtle intro"></p></div></header>
+      <div class="game-layout" id="game-layout">
+        <div class="panel board-panel" id="board-panel">
+          <div class="board-stage">
+            <canvas id="board" role="img" aria-label="일정한 속도로 회전하는 3D 큐브 더미"></canvas>
           </div>
         </div>
-      </section>
-
-      <section class="panel question-panel" aria-labelledby="question">
-        <div id="match"></div>
-        <p id="game-error" class="error" role="alert" hidden></p>
-      </section>
-    </div>
+        <aside class="panel answer-panel">
+          <div class="round-row">
+            <span id="round-label"></span>
+            <span id="score-label"></span>
+          </div>
+          <div id="progress" class="progress" aria-hidden="true"></div>
+          <h2 id="question">큐브는 모두 몇 개일까요?</h2>
+          <p id="question-help" class="subtle">가려진 큐브도 포함해 숫자를 입력하세요.</p>
+          <form id="answer-form" class="form">
+            <label for="answer">전체 큐브 개수</label>
+            <input id="answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="숫자 입력" autocomplete="off" required>
+            <button class="primary" type="submit">답 제출하기</button>
+          </form>
+          <p id="answer-status" class="subtle intro" role="status" hidden></p>
+          <div id="result" class="reveal-box" role="status" hidden></div>
+          <ul id="standings" class="players" hidden></ul>
+          <div id="round-actions">
+            <button type="button" class="secondary full" id="reveal-now" hidden>지금 채점하기</button>
+            <button type="button" class="primary full" id="next-round" hidden>다음 문제</button>
+            <button type="button" class="primary full" id="rematch" hidden>다시 대결</button>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
-
-  <dialog id="rules-dialog" class="modal">
-    <div class="modal-heading">
-      <h2>플레이 방법</h2>
-      <form method="dialog"><button class="close-button" aria-label="닫기">×</button></form>
-    </div>
-    <ol class="rules-list">
-      <li>관측판을 회전하면서 큐브의 색과 기둥 높이를 확인하세요. 가려진 큐브는 층을 골라 볼 수 있어요.</li>
-      <li>질문의 조건에 맞는 답을 골라 제출하세요. 정답 하나에 1점, 한 게임은 총 5라운드예요.</li>
-      <li>대결에서는 모두가 같은 문제를 풀어요. 전원이 제출하면 정답이 열리고, 방장이 먼저 채점할 수도 있어요. 점수가 같으면 공동 순위예요.</li>
-    </ol>
-    <form method="dialog"><button class="primary full">알겠어요</button></form>
-  </dialog>
-
-  <dialog id="room-dialog" class="modal">
-    <div class="modal-heading">
-      <h2 id="room-title">친구와 대결</h2>
-      <form method="dialog"><button class="close-button" aria-label="닫기">×</button></form>
-    </div>
-    <div id="room-content"></div>
-    <p id="room-error" class="error" role="alert" hidden></p>
-  </dialog>
-
-  <template id="entry-template">
-    <p class="subtle modal-intro">방 코드를 공유해 함께 플레이하세요. 2~6명이 참여할 수 있어요.</p>
-    <div class="mode-tabs" aria-label="방 메뉴">
-      <button type="button" id="mode-create" aria-pressed="true">방 만들기</button>
-      <button type="button" id="mode-join" aria-pressed="false">코드로 입장</button>
-    </div>
-    <form id="room-form" class="entry-form">
-      <label>별명 <input id="player-name" name="name" placeholder="별명 입력" maxlength="16" autocomplete="nickname" required></label>
-      <label id="join-field" hidden>방 코드 <input id="join-code" name="code" placeholder="숫자 6자리" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" disabled></label>
-      <button id="room-submit" class="primary full">방 만들기</button>
-    </form>
-  </template>
 </body>
 </html>

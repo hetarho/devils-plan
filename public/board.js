@@ -1,116 +1,116 @@
-const palettes = {
-  violet: ["#bca0ff", "#8362cf", "#6647a9", "#d6c2ff"],
-  mint: ["#a1ecd9", "#5dbda9", "#448d89", "#c2f5e8"],
-};
+import { ROTATION_MS } from "./puzzles.js";
 
-export function createBoard(canvas, onRotate) {
+const elevation = Math.PI / 4;
+const tiltSin = Math.sin(elevation);
+const tiltCos = Math.cos(elevation);
+const faceDefinitions = [
+  { normal: [0, 1, 0], fill: "#c9b6ff", points: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]] },
+  { normal: [1, 0, 0], fill: "#9472dc", points: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] },
+  { normal: [-1, 0, 0], fill: "#8163bf", points: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]] },
+  { normal: [0, 0, 1], fill: "#a68ce4", points: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] },
+  { normal: [0, 0, -1], fill: "#7154ad", points: [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]] },
+];
+
+function geometry(board) {
+  const faces = [];
+  const columns = board.flatMap((row, x) => row.flatMap((height, z) => height ? [{ x, z, height }] : []));
+  const minX = Math.min(...columns.map(column => column.x));
+  const maxX = Math.max(...columns.map(column => column.x)) + 1;
+  const minZ = Math.min(...columns.map(column => column.z));
+  const maxZ = Math.max(...columns.map(column => column.z)) + 1;
+  const halfHeight = Math.max(...columns.map(column => column.height)) / 2;
+  const centerX = (minX + maxX) / 2;
+  const centerZ = (minZ + maxZ) / 2;
+
+  for (const { x, z, height } of columns) {
+    for (let y = 0; y < height; y += 1) {
+      for (const { normal, fill, points } of faceDefinitions) {
+        const [dx, dy, dz] = normal;
+        if ((board[x + dx]?.[z + dz] ?? 0) > y + dy) continue;
+        faces.push({
+          normal,
+          fill,
+          points: points.map(([u, v, w]) => [x + u - centerX, y + v - halfHeight, z + w - centerZ]),
+        });
+      }
+    }
+  }
+  return { faces, halfHeight, radius: Math.hypot((maxX - minX) / 2, (maxZ - minZ) / 2) };
+}
+
+export function createBoard(canvas) {
   const context = canvas.getContext("2d");
-  let board = Array.from({ length: 5 }, () => Array.from({ length: 5 }, () => []));
-  let angle = 0;
-  let viewFloor = null;
+  let mesh;
+  let frame;
+  let clockStart;
+  let width = 0;
+  let height = 0;
+  let pixelRatio = 1;
 
-  function polygon(points, fill, stroke, width = 1) {
-    context.beginPath();
-    context.moveTo(...points[0]);
-    for (const point of points.slice(1)) context.lineTo(...point);
-    context.closePath();
-    context.fillStyle = fill;
-    context.fill();
-    if (stroke) {
-      context.strokeStyle = stroke;
-      context.lineWidth = width;
+  function draw(time) {
+    if (!mesh) return;
+    frame = requestAnimationFrame(draw);
+    if (!width || !height) return;
+    const angle = ((time - clockStart) / ROTATION_MS) * Math.PI * 2;
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const { faces, halfHeight, radius } = mesh;
+    const verticalRadius = tiltCos * halfHeight + tiltSin * radius;
+    const scale = Math.min(width * 0.41 / radius, height * 0.4 / verticalRadius, 69);
+    const screenX = width / 2;
+    const screenY = height * 0.49;
+
+    function facing([x, y, z]) {
+      return tiltSin * y + tiltCos * (cos * z - sin * x);
+    }
+    function project([x, y, z]) {
+      return [
+        screenX + (cos * x + sin * z) * scale,
+        screenY - (tiltCos * y - tiltSin * (cos * z - sin * x)) * scale,
+      ];
+    }
+
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const visible = faces
+      .filter(face => facing(face.normal) > 0.0001)
+      .map(face => ({ ...face, depth: face.points.reduce((sum, point) => sum + facing(point), 0) / 4 }))
+      .sort((a, b) => a.depth - b.depth);
+
+    for (const { points, fill } of visible) {
+      const [first, ...rest] = points.map(project);
+      context.beginPath();
+      context.moveTo(...first);
+      for (const point of rest) context.lineTo(...point);
+      context.closePath();
+      context.fillStyle = fill;
+      context.fill();
+      context.lineWidth = 1;
+      context.strokeStyle = "#32254e";
+      context.lineJoin = "round";
       context.stroke();
     }
   }
 
-  function draw() {
-    const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    context.lineJoin = "round";
+  new ResizeObserver(() => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+  }).observe(canvas);
 
-    const n = board.length;
-    const cells = board.flatMap((row, x) => row.map((stack, y) => {
-      const [viewX, viewY] = [
-        [x, y], [n - 1 - y, x], [n - 1 - x, n - 1 - y], [y, n - 1 - x],
-      ][angle];
-      const visible = viewFloor === null ? stack : stack.slice(viewFloor, viewFloor + 1);
-      return { x: viewX, y: viewY, stack: visible };
-    })).sort((a, b) => (a.x + a.y) - (b.x + b.y));
-
-    const floorEdge = n * 0.49;
-    const topEdge = cells.reduce((top, { x, y, stack }) =>
-      Math.min(top, (x + y - n) * 0.49 - stack.length * 0.83), -floorEdge);
-    const bottomEdge = floorEdge + 0.25;
-    const cell = Math.min(width / (n * 2 + 1.6), (height - 45) / (bottomEdge - topEdge), 50);
-    const vertical = cell * 0.83;
-    const startX = width / 2;
-    const startY = (height - (topEdge + bottomEdge) * cell) / 2;
-
-    function point(x, y, z) {
-      return [startX + (x - y) * cell, startY + (x + y - n) * cell * 0.49 - z * vertical];
-    }
-
-    const floor = [point(0, 0, 0), point(n, 0, 0), point(n, n, 0), point(0, n, 0)];
-    context.save();
-    context.shadowColor = "#08040f";
-    context.shadowBlur = 18;
-    context.shadowOffsetY = 13;
-    polygon(floor, "#201931");
-    context.restore();
-    const [back, right, front, left] = floor;
-    const sink = ([x, y]) => [x, y + 7];
-    polygon([left, front, sink(front), sink(left)], "#171322", "#2b213b");
-    polygon([right, front, sink(front), sink(right)], "#100d17", "#2b213b");
-    polygon([back, right, front, left], "#2a2140", "#453757");
-    for (const { x, y, stack } of cells) {
-      polygon([point(x, y, 0), point(x + 1, y, 0), point(x + 1, y + 1, 0), point(x, y + 1, 0)],
-        stack.length ? "#2c2240" : (x + y) % 2 ? "#272035" : "#251e32", "#3b304d", 0.85);
-    }
-
-    for (const { x, y, stack } of cells) {
-      stack.forEach((color, z) => {
-        const [top, wallA, wallB, highlight] = palettes[color];
-        const inset = 0.026;
-        const a = x + inset;
-        const b = y + inset;
-        const c = x + 1 - inset;
-        const d = y + 1 - inset;
-        const high = z + 0.985;
-        const bottom = z + 0.02;
-        const rear = point(a, b, high);
-        const right = point(c, b, high);
-        const front = point(c, d, high);
-        const left = point(a, d, high);
-        const lowFront = point(c, d, bottom);
-        polygon([left, front, lowFront, point(a, d, bottom)], wallA, "#29233f");
-        polygon([right, front, lowFront, point(c, b, bottom)], wallB, "#29233f");
-        polygon([rear, right, front, left], top, highlight, 0.8);
-      });
-    }
-  }
-
-  new ResizeObserver(draw).observe(canvas);
   return {
-    set(next) {
-      if (board === next) return;
-      board = next;
-      angle = 0;
-      viewFloor = null;
-      onRotate(angle);
-      draw();
+    set(board, elapsed) {
+      mesh = geometry(board);
+      clockStart = performance.now() - Math.max(0, elapsed);
+      if (frame === undefined) frame = requestAnimationFrame(draw);
     },
-    showFloor(floor) {
-      viewFloor = floor;
-      draw();
-    },
-    rotate(direction) {
-      angle = (angle + direction + 4) % 4;
-      onRotate(angle);
-      draw();
+    clear() {
+      mesh = undefined;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
+      context.clearRect(0, 0, width, height);
     },
   };
 }
