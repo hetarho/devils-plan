@@ -19,6 +19,22 @@
         "npm test"
       ],
       "landed": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91"
+    },
+    "e84b8ba1c261712d0b220a7d": {
+      "id": "e84b8ba1c261712d0b220a7d",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "garden",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-garden-8c192c5e",
+      "head": "1524ca2269658407f969125f9aa0dc264004b203",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-03T11:51:10.734Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
