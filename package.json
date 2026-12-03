@@ -5,5 +5,8 @@
   "scripts": {
     "dev": "node server.mjs",
     "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
   }
 }

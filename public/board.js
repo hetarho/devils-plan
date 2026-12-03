@@ -4,11 +4,11 @@ const elevation = Math.PI / 4;
 const tiltSin = Math.sin(elevation);
 const tiltCos = Math.cos(elevation);
 const faceDefinitions = [
-  { normal: [0, 1, 0], fill: "#c9b6ff", points: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]] },
-  { normal: [1, 0, 0], fill: "#9472dc", points: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] },
-  { normal: [-1, 0, 0], fill: "#8163bf", points: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]] },
-  { normal: [0, 0, 1], fill: "#a68ce4", points: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] },
-  { normal: [0, 0, -1], fill: "#7154ad", points: [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]] },
+  { normal: [0, 1, 0], fill: "#ded1bc", points: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]] },
+  { normal: [1, 0, 0], fill: "#a59180", points: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] },
+  { normal: [-1, 0, 0], fill: "#8a7975", points: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]] },
+  { normal: [0, 0, 1], fill: "#b9a797", points: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] },
+  { normal: [0, 0, -1], fill: "#766663", points: [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]] },
 ];
 
 function geometry(board) {
@@ -38,7 +38,7 @@ function geometry(board) {
   return { faces, halfHeight, radius: Math.hypot((maxX - minX) / 2, (maxZ - minZ) / 2) };
 }
 
-export function createBoard(canvas) {
+function createCanvasBoard(canvas) {
   const context = canvas.getContext("2d");
   let mesh;
   let frame;
@@ -86,19 +86,27 @@ export function createBoard(canvas) {
       context.fillStyle = fill;
       context.fill();
       context.lineWidth = 1;
-      context.strokeStyle = "#32254e";
+      context.strokeStyle = "#46372b";
       context.lineJoin = "round";
       context.stroke();
     }
   }
 
-  new ResizeObserver(() => {
+  const observer = new ResizeObserver(() => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
-  }).observe(canvas);
+  });
+  observer.observe(canvas);
+
+  function clear() {
+    mesh = undefined;
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    context.clearRect(0, 0, width, height);
+  }
 
   return {
     set(board, elapsed) {
@@ -106,11 +114,58 @@ export function createBoard(canvas) {
       clockStart = performance.now() - Math.max(0, elapsed);
       if (frame === undefined) frame = requestAnimationFrame(draw);
     },
+    clear,
+    dispose() {
+      clear();
+      observer.disconnect();
+    },
+  };
+}
+
+export function createBoard(canvas) {
+  let active = createCanvasBoard(canvas);
+  canvas.dataset.renderer = "canvas";
+  let loading;
+  let round;
+
+  function renderCurrent() {
+    if (round) active.set(round.board, performance.now() - round.start);
+  }
+
+  function loadStudio() {
+    loading = import("./studio-board.js").then(({ createStudioBoard }) => {
+      const next = canvas.cloneNode(false);
+      const studio = createStudioBoard(next);
+      if (!studio) return;
+      next.dataset.renderer = "studio";
+      active.dispose();
+      canvas.replaceWith(next);
+      canvas = next;
+      active = studio;
+      next.addEventListener("webglcontextlost", () => {
+        const replacement = next.cloneNode(false);
+        replacement.dataset.renderer = "canvas";
+        studio.dispose();
+        next.replaceWith(replacement);
+        canvas = replacement;
+        active = createCanvasBoard(canvas);
+        renderCurrent();
+      }, { once: true });
+      renderCurrent();
+    }).catch(() => {
+      // Keep the working Canvas view when the renderer cannot start.
+    });
+  }
+
+  return {
+    set(board, elapsed) {
+      round = { board, start: performance.now() - Math.max(0, elapsed) };
+      renderCurrent();
+      if (!loading) loadStudio();
+    },
     clear() {
-      mesh = undefined;
-      if (frame !== undefined) cancelAnimationFrame(frame);
-      frame = undefined;
-      context.clearRect(0, 0, width, height);
+      round = undefined;
+      active.clear();
     },
   };
 }

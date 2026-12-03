@@ -3,26 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121018">
+  <meta name="theme-color" content="#12100e">
   <meta name="description" content="가족, 친구와 방을 만들고 함께 즐기는 두뇌게임">
   <title>두뇌게임</title>
+  <link rel="stylesheet" href="/assets/design/hahmlet-display.css">
+  <link rel="stylesheet" href="/design-system.css">
   <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {"imports":{"three":"/vendor/three.module.js"}}
+  </script>
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a href="/" class="wordmark" aria-label="두뇌게임 홈">
+      <a href="/" class="wordmark display-text" aria-label="두뇌게임 홈">
         <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>두뇌게임
       </a>
-      <button type="button" class="secondary" id="player-menu" hidden><span id="player-label"></span> <span aria-hidden="true">↗</span></button>
+      <button type="button" class="frame secondary" id="player-menu" hidden><span id="player-label"></span> <span aria-hidden="true">↗</span></button>
     </div>
   </header>
 
   <main class="shell">
     <p id="notice" class="notice" role="status" hidden></p>
     <section id="identity" class="screen compact" aria-labelledby="identity-heading" hidden>
-      <div class="panel form-panel">
+      <div class="frame panel form-panel">
         <h1 id="identity-heading" tabindex="-1">아이디 설정</h1>
         <p class="subtle intro">방에 입장할 때 표시할 아이디를 정해 주세요.</p>
         <form id="identity-form" class="form">
@@ -31,7 +36,7 @@
             <input id="player-name" name="name" placeholder="아이디 입력" maxlength="16" autocomplete="nickname" required>
             <span id="name-count" aria-hidden="true">0 / 16</span>
           </div>
-          <button class="primary" type="submit">방 목록으로</button>
+          <button class="frame primary" type="submit">방 목록으로</button>
         </form>
       </div>
     </section>
@@ -39,13 +44,13 @@
     <section id="rooms" class="screen" aria-labelledby="rooms-heading" hidden>
       <header class="screen-heading">
         <div><h1 id="rooms-heading" tabindex="-1">방 목록</h1><p class="subtle intro">방을 만들거나 친구가 만든 방에 입장하세요.</p></div>
-        <button type="button" class="primary" id="create-room">＋ 방 만들기</button>
+        <button type="button" class="frame primary" id="create-room">＋ 방 만들기</button>
       </header>
-      <div id="invite" class="panel invite" hidden>
+      <div id="invite" class="frame panel invite" hidden>
         <p>초대받은 방 <strong id="invite-code"></strong></p>
-        <button type="button" class="secondary" id="join-invite">초대받은 방 입장</button>
+        <button type="button" class="frame secondary" id="join-invite">초대받은 방 입장</button>
       </div>
-      <div class="panel room-table">
+      <div class="frame panel room-table">
         <div class="table-heading"><span>방 이름</span><span>인원</span><span>상태</span><span></span></div>
         <div id="room-list"></div>
       </div>
@@ -54,14 +59,14 @@
     <section id="settings" class="screen settings-screen" aria-labelledby="settings-heading" hidden>
       <button type="button" class="muted-button" data-back>← 방 목록</button>
       <header class="screen-heading"><h1 id="settings-heading" tabindex="-1">방 만들기</h1></header>
-      <form id="settings-form" class="panel form-panel form">
+      <form id="settings-form" class="frame panel form-panel form">
         <label for="room-name">방 이름</label>
         <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
         <fieldset>
           <legend>게임 선택</legend>
-          <label class="game-choice">
+          <label class="frame game-choice">
             <img src="/assets/cube-archive.webp" width="104" height="73" alt="">
-            <span><strong>큐브 세기</strong><small>회전하는 3D 블록의 전체 큐브 개수를 맞히세요.</small></span>
+            <span><strong class="display-text">큐브 세기</strong><small>회전하는 3D 블록의 전체 큐브 개수를 맞히세요.</small></span>
             <input type="radio" name="game" value="cube-count" checked required>
           </label>
         </fieldset>
@@ -91,22 +96,22 @@
             </select>
           </label>
         </div>
-        <button class="primary" type="submit">방 만들기</button>
+        <button class="frame primary" type="submit">방 만들기</button>
       </form>
     </section>
 
     <section id="lobby" class="screen settings-screen" aria-labelledby="lobby-heading" hidden>
       <button type="button" class="muted-button" data-leave>← 방 나가기</button>
       <header class="screen-heading"><div><h1 id="lobby-heading" tabindex="-1"></h1><p id="lobby-settings" class="subtle intro"></p></div></header>
-      <div class="panel form-panel">
-        <div class="room-code">
+      <div class="frame panel form-panel">
+        <div class="frame room-code">
           <div><span class="subtle">방 코드</span><strong id="lobby-code"></strong></div>
-          <button type="button" class="secondary" id="copy-room">초대 링크</button>
+          <button type="button" class="frame secondary" id="copy-room">초대 링크</button>
         </div>
         <input id="invite-link" type="url" aria-label="초대 링크" readonly hidden>
         <h2 id="players-heading">참가자</h2>
         <ul id="lobby-players" class="players"></ul>
-        <button type="button" class="primary full" id="start-game" hidden>게임 시작</button>
+        <button type="button" class="frame primary full" id="start-game" hidden>게임 시작</button>
         <p id="lobby-status" class="subtle intro" aria-live="polite"></p>
       </div>
     </section>
@@ -115,12 +120,12 @@
       <button type="button" class="muted-button" data-leave>← 방 나가기</button>
       <header class="screen-heading"><div><h1 id="game-heading" tabindex="-1">큐브 세기</h1><p id="game-settings" class="subtle intro"></p></div></header>
       <div class="game-layout" id="game-layout">
-        <div class="panel board-panel" id="board-panel">
+        <div class="frame panel board-panel" id="board-panel">
           <div class="board-stage">
             <canvas id="board" role="img" aria-label="일정한 속도로 회전하는 3D 큐브 더미"></canvas>
           </div>
         </div>
-        <aside class="panel answer-panel">
+        <aside class="frame panel answer-panel">
           <div class="round-row">
             <span id="round-label"></span>
             <span id="score-label"></span>
@@ -131,15 +136,15 @@
           <form id="answer-form" class="form">
             <label for="answer">전체 큐브 개수</label>
             <input id="answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="숫자 입력" autocomplete="off" required>
-            <button class="primary" type="submit">답 제출하기</button>
+            <button class="frame primary" type="submit">답 제출하기</button>
           </form>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
-          <div id="result" class="reveal-box" role="status" hidden></div>
+          <div id="result" class="frame reveal-box" role="status" hidden></div>
           <ul id="standings" class="players" hidden></ul>
           <div id="round-actions">
-            <button type="button" class="secondary full" id="reveal-now" hidden>지금 채점하기</button>
-            <button type="button" class="primary full" id="next-round" hidden>다음 문제</button>
-            <button type="button" class="primary full" id="rematch" hidden>다시 대결</button>
+            <button type="button" class="frame secondary full" id="reveal-now" hidden>지금 채점하기</button>
+            <button type="button" class="frame primary full" id="next-round" hidden>다음 문제</button>
+            <button type="button" class="frame primary full" id="rematch" hidden>다시 대결</button>
           </div>
         </aside>
       </div>

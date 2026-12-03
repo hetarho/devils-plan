@@ -101,7 +101,7 @@ function roomRow(item) {
   name.append(cell(item.code, "row-code"));
   const action = document.createElement("button");
   action.type = "button";
-  action.className = "secondary";
+  action.className = "frame secondary";
   action.textContent = "입장";
   action.dataset.join = item.code;
   action.disabled = !open;
