@@ -10,6 +10,7 @@
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
 - 261203 decided GAMES-6: Starting pieces 0–10 (default one), top two earn two and one, and one reserved piece adds five points up to 100 → a shared optional advantage keeps each game and the existing total score scale intact.
+- 261203 decided GAMES-7: 오리지널 상황 10개에서 3·5·7개를 중복 없이 추첨하고, 각 라운드 보상은 10점 만점으로 환산한다.
 
 ## log
 - 261203 T009 done
