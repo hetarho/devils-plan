@@ -16,7 +16,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T001 | Playable Cube Audit prototype | ARCH-1 ARCH-2 ARCH-3 PLAY-1 PLAY-2 PLAY-3 PLAY-4 | - | todo |
 
 ## next
-- Run T001 and leave its local preview running for design feedback.
+- Review the running prototype and record design feedback for PLAY-5 before adding more games.
