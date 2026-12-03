@@ -1,0 +1,87 @@
+import { GARDEN_COLORS, PARK_HEIGHT, PARK_WIDTH, parkCell, tileFootprint } from "./garden-rules.js";
+
+export function createGardenFlat(canvas) {
+  const ctx = canvas.getContext("2d");
+  let features = [];
+  let pieces = [];
+  let preview = null;
+  let cellSize, left, top;
+
+  function scale() {
+    const { clientWidth, clientHeight } = canvas;
+    cellSize = Math.min(clientWidth / (PARK_WIDTH + 1.7), clientHeight / (PARK_HEIGHT + 1.6));
+    left = (clientWidth - PARK_WIDTH * cellSize) / 2;
+    top = (clientHeight - PARK_HEIGHT * cellSize) / 2;
+  }
+
+  function field(x, y, color, inset = 0) {
+    ctx.fillStyle = color;
+    ctx.fillRect(left + x * cellSize + inset, top + y * cellSize + inset, cellSize - 2 * inset, cellSize - 2 * inset);
+  }
+
+  function token(x, y, color, text, radius, ink = "#f8efda") {
+    const px = left + (x + .5) * cellSize;
+    const py = top + (y + .5) * cellSize;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(px, py, radius * cellSize, 0, 2 * Math.PI);
+    ctx.fill();
+    if (text !== undefined) {
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${Math.max(11, cellSize * .49)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, px, py + 1);
+    }
+  }
+
+  function draw() {
+    scale();
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const pixelRatio = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    ctx.scale(pixelRatio, pixelRatio);
+    ctx.fillStyle = "#513b2a";
+    ctx.fillRect(left - 6, top - 6, PARK_WIDTH * cellSize + 12, PARK_HEIGHT * cellSize + 12);
+    for (let y = 0; y < PARK_HEIGHT; y += 1) for (let x = 0; x < PARK_WIDTH; x += 1) {
+      if (parkCell(x, y)) field(x, y, (x + y) % 2 ? "#b2a990" : "#bdb39a", .55);
+    }
+    for (const { x, y, kind } of features) {
+      if (kind === "tree") {
+        token(x + .08, y + .09, "#394a32", undefined, .35);
+        token(x, y, "#527946", undefined, .32);
+      } else token(x, y, kind === "plus" ? "#527967" : "#a05543", kind === "plus" ? "+" : "−", .29);
+    }
+    for (const piece of pieces) {
+      for (const cell of tileFootprint(piece.tile, piece.rotation)) {
+        const x = piece.x + cell.x;
+        const y = piece.y + cell.y;
+        if (cell.mark !== "o") {
+          field(x, y, GARDEN_COLORS[piece.color]);
+          field(x, y, (x + y) % 2 ? "#70904f" : "#779751", 2);
+        }
+        if (cell.mark === "@") token(x, y, GARDEN_COLORS[piece.color], piece.tile, .32, "#231d12");
+      }
+    }
+    if (preview) for (const cell of preview.cells) {
+      if (cell.blocked || cell.mark !== "o") field(cell.x, cell.y, cell.blocked ? "#cf5245ba" : "#a9d564b5", 2);
+    }
+  }
+
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvas);
+  draw();
+  return {
+    pick(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor((clientX - rect.left - left) / cellSize);
+      const y = Math.floor((clientY - rect.top - top) / cellSize);
+      return x >= 0 && x < PARK_WIDTH && y >= 0 && y < PARK_HEIGHT ? { x, y } : null;
+    },
+    setBoard(next, placed) { features = next; pieces = placed; draw(); },
+    setPreview(next) { preview = next; draw(); },
+    destroy() { observer.disconnect(); },
+  };
+}

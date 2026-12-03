@@ -18,8 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-
-| T016 | Play Garden on a shared tabletop and manage occupied room seats | GAMES-12 PLAY-3 | T015 | todo |
+| T016 | Build shared boards and a persistent match lobby | GAMES PLAY | T015 | doing@261203.garden |
 
 ## next
 - implement T016

@@ -3,7 +3,9 @@ import { once } from "node:events";
 import test from "node:test";
 import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
-import { GAMES, ROULETTE_ID } from "./public/catalog.js";
+import { GAMES, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
+import { GOMOKU_SIZE, gomokuOptions, gomokuWins } from "./public/gomoku-rules.js";
+import { gardenPlacement, gardenTerrain, PARK_WIDTH, PARK_HEIGHT, parkCell } from "./public/garden-rules.js";
 import { PIECE_BONUS } from "./public/pieces.js";
 import { createGameServer } from "./server.mjs";
 import { createQuiz, DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
@@ -55,13 +57,12 @@ test("room discovery, solo capacity, unlimited cube retries, live rankings and c
   const request = await roomClient(t, () => now);
   assert.deepEqual(await request(""), []);
   const settings = { game: GAME_ID, title: "가족 퍼즐방", difficulty: "easy", rounds: 3, capacity: 2 };
-  await request("", { ...settings, capacity: 7, name: "방장" }, null, 400);
+  await request("", { ...settings, capacity: 17, name: "방장" }, null, 400);
   await request("", { ...settings, difficulty: "toString", name: "방장" }, null, 400);
   const owner = await request("", { ...settings, name: "방장" }, null, 201);
   const path = "/" + owner.state.code;
   assert.deepEqual(owner.state.settings, { ...settings, games: [GAME_ID], startingPieces: 0 });
   assert.deepEqual(await request(""), [{ code: owner.state.code, title: settings.title, stage: "lobby", players: 1, capacity: 2 }]);
-  await request(path + "/start", {}, owner.token, 409);
   const guest = await request(path + "/join", { name: "친구" }, null, 201);
   await request(path + "/join", { name: "세 번째" }, null, 409);
   await request(path, undefined, undefined, 403);
@@ -121,7 +122,7 @@ test("all catalogue quizzes produce valid samples and bounded grades", () => {
   assert.ok(GAMES.every(game => game.match.length > 0));
   const exactGames = new Set([GAME_ID, "rect-sum", "memory-hands", "spot-diff", "secret-code", "piece-fit",
     "loop-fence", "coin-trace", "magic", "symmetric", "flag-memory", "equation-tower", "card-program", "color-path", "equation-code"]);
-  for (const { id } of GAMES.filter(game => game.id !== ROULETTE_ID)) {
+  for (const { id } of GAMES.filter(game => ![GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID].includes(game.id))) {
     for (const difficulty of Object.keys(DIFFICULTIES)) {
       for (let seed = 1; seed <= 60; seed += 1) {
         const puzzles = createGameQuiz(id, Math.imul(seed, 2654435761), { difficulty, rounds: 7 });
@@ -245,13 +246,33 @@ test("one room can play all 28 games in order, including memory rounds and a cro
   for (const [gameIndex, game] of games.entries()) {
     if (game === ROULETTE_ID) {
       assert.equal(room.roundLimit, 1);
-      assert.equal(room.roulette.seats.length, 6);
+      assert.equal(room.roulette.seats.length, 1);
       while (room.stage === "question") {
         now = room.roulette.dueAt;
         room = await request(path, undefined, token);
       }
       recorded.push(room.players[0].gameScores[gameIndex]);
-      assert.equal(room.roulette.result.filter(seat => seat.survived).length, 4);
+      assert.equal(room.roulette.result.length, 1);
+      room = await request(path + "/next", { gameIndex, round: 0 }, token);
+      continue;
+    }
+    if (game === GARDEN_ID) {
+      assert.equal(room.roundLimit, 1);
+      room = await request(path + "/turn", gardenMove(room, { action: "choose", tile: 3 }), token);
+      room = await request(path + "/turn", gardenMove(room, { action: "pass" }), token);
+      assert.equal(room.stage, "reveal");
+      recorded.push(0);
+      room = await request(path + "/next", { gameIndex, round: 0 }, token);
+      continue;
+    }
+    if ([GOMOKU_ID, HEAVY_ID, WALL_ID].includes(game)) {
+      assert.equal(room.roundLimit, 1);
+      while (room.stage === "question") {
+        now = (room.gomoku ?? room.heavy ?? room.wall).dueAt;
+        room = await request(path, undefined, token);
+      }
+      assert.equal(room.stage, "reveal");
+      recorded.push(room.players[0].gameScores[gameIndex]);
       room = await request(path + "/next", { gameIndex, round: 0 }, token);
       continue;
     }
@@ -299,10 +320,9 @@ test("computer seats use a separate difficulty across puzzle rounds, roulette, a
   let now = Date.now();
   const request = await roomClient(t, () => now);
   const settings = {
-    games: [GAME_ID, ROULETTE_ID], title: "봇 연습", name: "컴퓨터 1", rounds: 3, capacity: 3,
-    difficulty: "hard", botDifficulty: "easy", fillBots: true,
+    games: [GAME_ID, ROULETTE_ID], title: "봇 연습", name: "컴퓨터 1", rounds: 3, capacity: 4,
+    difficulty: "hard", botDifficulty: "easy",
   };
-  await request("", { ...settings, fillBots: "true" }, undefined, 400);
   for (const botDifficulty of ["random", "toString", null]) {
     await request("", { ...settings, botDifficulty }, undefined, 400);
   }
@@ -310,6 +330,8 @@ test("computer seats use a separate difficulty across puzzle rounds, roulette, a
   const path = "/" + state.code;
   assert.equal(state.players.length, 1);
   assert.equal(state.settings.botDifficulty, "easy");
+  await request(path + "/seats", { slot: 2, occupied: true }, token);
+  await request(path + "/seats", { slot: 4, occupied: true }, token);
   let room = await request(path + "/start", {}, token);
   assert.equal(room.gameDifficulty, "hard");
   assert.equal(room.puzzle.board.length, DIFFICULTIES.hard.size);
@@ -333,7 +355,7 @@ test("computer seats use a separate difficulty across puzzle rounds, roulette, a
   assert.equal(room.players.filter(player => player.bot && player.gameScores[0] > 0).length, 2);
 
   room = await request(path + "/next", { gameIndex: 0, round: 2 }, token);
-  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 5);
+  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 2);
   assert.ok(room.players.filter(player => player.bot).every(player => room.roulette.seats.some(seat => seat.id === player.id)));
   while (room.stage === "question") {
     now = room.roulette.dueAt;
@@ -341,8 +363,8 @@ test("computer seats use a separate difficulty across puzzle rounds, roulette, a
   }
   await request(path + "/next", { gameIndex: 1, round: 0 }, token);
   const again = await request(path + "/rematch", {}, token);
-  assert.equal(again.players.length, 1);
-  assert.equal(again.settings.fillBots, true);
+  assert.equal(again.players.length, 3);
+  assert.deepEqual(again.players.map(player => player.slot), [1, 2, 4]);
   assert.equal(again.settings.botDifficulty, "easy");
   assert.equal(again.settings.difficulty, "hard");
   await request(path + "/join", { name: "친구" }, undefined, 201);
@@ -358,7 +380,7 @@ test("roulette tools are turn-bound, shared actions are public, and private tool
   const { state: guestState, token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
   let room = await request(path + "/start", {}, host);
   assert.equal(room.roulette.credits, 16);
-  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 4);
+  assert.equal(room.roulette.seats.filter(seat => seat.bot).length, 0);
   assert.ok(room.roulette.seats.every(seat => !("credits" in seat)));
   const first = { gameIndex: 0, turn: 1, value: { tool: "private", tile: 5 } };
   await request(path + "/turn", first, guest, 409);
@@ -385,12 +407,12 @@ test("roulette tools are turn-bound, shared actions are public, and private tool
   }
   const beforeRotation = room.roulette.seats.map(seat => seat.tile);
   room = await request(path + "/turn", { gameIndex: 0, turn: room.roulette.turn, value: { tool: "rotate2" } }, host);
-  assert.deepEqual(room.roulette.seats.map(seat => seat.tile), beforeRotation.map((_, i) => beforeRotation[(i + 4) % 6]));
+  assert.deepEqual(room.roulette.seats.map(seat => seat.tile), beforeRotation.map(tile => ((tile - 1 + 4) % 6) + 1));
   while (room.stage === "question") {
     now = room.roulette.dueAt;
     room = await request(path, undefined, host);
   }
-  assert.equal(room.roulette.result.filter(seat => seat.survived).length, 4);
+  assert.equal(room.roulette.result.length, 2);
   assert.equal((await request(path + "/next", { gameIndex: 0, round: 0 }, host)).stage, "finished");
 });
 
@@ -629,4 +651,233 @@ test("a score bonus is capped at 100 and joint winners receive the same pieces",
   assert.deepEqual(room.players.map(player => player.totalScore), [100, 100]);
   assert.deepEqual(room.players.map(player => player.piecesEarned), [2, 2]);
   assert.deepEqual(room.players.map(player => player.pieces), [2, 3]);
+});
+
+function gardenMove(room, value) {
+  return { gameIndex: room.gameIndex, matchId: room.matchId, turn: room.garden.turn, value };
+}
+
+function firstPlacement(view, tile, rotation = 0) {
+  const terrain = gardenTerrain(view.features, view.placements);
+  for (let y = 0; y < PARK_HEIGHT; y += 1) {
+    for (let x = 0; x < PARK_WIDTH; x += 1) {
+      if (gardenPlacement(tile, rotation, x, y, terrain).valid) return { action: "place", x, y, rotation };
+    }
+  }
+}
+
+test("open lobby seats stay empty unless the host adds a bot, and game choice follows the group", async t => {
+  const request = await roomClient(t);
+  const { state, token: host } = await request("", { title: "공원 모임", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  assert.equal(state.settings.capacity, 16);
+  assert.equal(state.gameId, undefined);
+  await request(path + "/start", {}, host, 400);
+  await request(path + "/seats", { slot: 16, occupied: true }, host);
+  const { token: guest, state: joined } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  assert.deepEqual(joined.players.map(player => player.slot), [1, 16, 2]);
+  await request(path + "/seats", { slot: 9, occupied: true }, guest, 403);
+  await request(path + "/start", { game: "card-program" }, host, 409);
+  await request(path + "/seats", { slot: 1, occupied: false }, host, 409);
+  await request(path + "/seats", { slot: 16, occupied: false }, host);
+  await request(path + "/bot-level", { difficulty: "hard" }, host);
+  const garden = await request(path + "/start", { game: GARDEN_ID }, host);
+  assert.equal(garden.garden.seats.length, 2);
+  assert.equal(garden.settings.botDifficulty, "hard");
+  assert.equal(garden.garden.seats.filter(seat => seat.bot).length, 0);
+});
+
+test("one Garden table locks draft picks, rejects overlaps, stays visible at the end and reopens the same lobby", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state: owner, token: host } = await request("", { title: "공원", name: "방장" }, undefined, 201);
+  const path = "/" + owner.code;
+  const { state: friend, token: guest } = await request(path + "/join", { name: "친구" }, undefined, 201);
+  const tokens = new Map([[owner.selfId, host], [friend.selfId, guest]]);
+  const turn = (room, move, token = tokens.get(room.garden.activeId), status = 200) =>
+    request(path + "/turn", gardenMove(room, move), token, status);
+  let room = await request(path + "/start", { game: GARDEN_ID }, host);
+  assert.equal(room.puzzle, undefined);
+  assert.equal(Array.from({ length: PARK_HEIGHT * PARK_WIDTH }, (_, i) => parkCell(i % PARK_WIDTH, Math.floor(i / PARK_WIDTH))).filter(Boolean).length, 114);
+  assert.equal(room.garden.phase, "choose");
+  const chooser = room.garden.activeId;
+  const other = [...tokens.keys()].find(id => id !== chooser);
+  await turn(room, { action: "choose", tile: 3 }, tokens.get(other), 409);
+  room = await turn(room, { action: "choose", tile: 3 });
+  assert.equal(room.garden.seats.find(seat => seat.id === chooser).tile, 3);
+  await turn(room, { action: "choose", tile: 5 }, tokens.get(chooser), 409);
+  room = await turn(room, { action: "choose", tile: 3 });
+  assert.equal(room.garden.phase, "place");
+  assert.equal(room.garden.activeId, chooser);
+  const first = firstPlacement(room.garden, 3, 1);
+  room = await turn(room, first);
+  const peer = await request(path, undefined, tokens.get(other));
+  assert.deepEqual(peer.garden.placements, room.garden.placements);
+  assert.equal(peer.garden.placements[0].rotation, 1);
+  await turn(room, first, tokens.get(other), 400);
+  await request(path + "/answer", { round: 0, value: 3, matchId: room.matchId }, host, 409);
+  const second = firstPlacement(room.garden, 3, 2);
+  const finished = await turn(room, second);
+  assert.equal(finished.stage, "finished");
+  assert.equal(finished.garden.placements.length, 2);
+  assert.ok(finished.garden.seats.every(seat => seat.points > 0));
+  const waiting = await request(path + "/rematch", {}, host);
+  assert.equal(waiting.stage, "lobby");
+  assert.equal(waiting.code, owner.code);
+  assert.equal(waiting.gameId, undefined);
+  assert.deepEqual(waiting.players.map(player => player.id), [owner.selfId, friend.selfId]);
+  now += 1;
+  const roulette = await request(path + "/start", { game: ROULETTE_ID }, host);
+  assert.equal(roulette.roulette.seats.length, 2);
+  assert.equal(roulette.garden, undefined);
+  let final = roulette;
+  while (final.stage === "question") {
+    now = final.roulette.dueAt;
+    final = await request(path, undefined, host);
+  }
+  assert.equal(final.stage, "finished");
+  assert.equal(final.roulette.result.length, 2);
+  assert.equal((await request(path + "/rematch", {}, host)).stage, "lobby");
+});
+
+test("Garden accepts all sixteen occupied seats and advances chosen bot moves", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token } = await request("", { title: "공원", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  for (let slot = 2; slot <= 16; slot += 1) await request(path + "/seats", { slot, occupied: true }, token);
+  let room = await request(path + "/start", { game: GARDEN_ID }, token);
+  assert.equal(room.garden.seats.length, 16);
+  for (let step = 0; step < 33 && room.stage === "question"; step += 1) {
+    if (room.garden.activeId === state.selfId && room.garden.phase === "choose") {
+      room = await request(path + "/turn", gardenMove(room, { action: "choose", tile: 3 }), token);
+    } else if (room.garden.activeId === state.selfId) {
+      room = await request(path + "/turn", gardenMove(room, firstPlacement(room.garden, 3) ?? { action: "pass" }), token);
+    } else {
+      now = room.garden.dueAt;
+      room = await request(path, undefined, token);
+    }
+  }
+  assert.equal(room.stage, "finished");
+  assert.equal(room.garden.events.filter(event => event.action === "choose").length, 16);
+  assert.equal(room.garden.events.filter(event => ["place", "pass"].includes(event.action)).length, 16);
+  assert.ok(room.garden.placements.length > 0);
+});
+
+test("Point Gomoku puts auctioned stones on a shared board and keeps coin bids private", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token: host } = await request("", { title: "오목", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const { state: friend, token: guest } = await request(path + "/join", { name: "상대" }, undefined, 201);
+  const tokens = new Map([[state.selfId, host], [friend.selfId, guest]]);
+  let room = await request(path + "/start", { game: GOMOKU_ID }, host);
+  const turn = (player, value, expected = 200) => request(path + "/turn", {
+    gameIndex: room.gameIndex, matchId: room.matchId, turn: room.gomoku.turn, value,
+  }, tokens.get(player), expected);
+  const first = room.gomoku.activeId;
+  const other = [...tokens.keys()].find(id => id !== first);
+  let [start, middle, end] = gomokuOptions(room.gomoku.board)[0];
+  await turn(other, { action: "target", start, end }, 400);
+  await turn(first, { action: "target", start, end: middle }, 400);
+  room = await turn(first, { action: "target", start, end });
+  await turn(first, { action: "bid", coins: [1, 0, 1] }, 400);
+  room = await turn(first, { action: "bid", coins: [5, 1, 1] });
+  const waiting = await request(path, undefined, tokens.get(other));
+  assert.ok(waiting.gomoku.seats.find(seat => seat.id === first).locked);
+  assert.equal(JSON.stringify(waiting.gomoku).includes("[5,1,1]"), false);
+  assert.equal(waiting.gomoku.board[start], null);
+  await turn(first, { action: "bid", coins: [1, 1, 1] }, 400);
+  room = await turn(other, { action: "bid", coins: [1, 2, 1] });
+  assert.equal(room.gomoku.round, 2);
+  const { color } = room.gomoku.seats.find(seat => seat.id === first);
+  assert.equal(room.gomoku.activeId, other);
+  assert.deepEqual([start, middle, end].map(cell => room.gomoku.board[cell]), [color, 1 - color, 1 - color]);
+  assert.equal(room.gomoku.coins, 13);
+  assert.equal((await request(path, undefined, tokens.get(first))).gomoku.coins, 11);
+  [start, , end] = gomokuOptions(room.gomoku.board).find(line => !line.includes(middle));
+  now += 100;
+  await turn(other, { action: "target", start, end });
+  const result = await request(path + "/leave", {}, tokens.get(first));
+  assert.deepEqual(result, {});
+  assert.deepEqual((await request(path, undefined, tokens.get(other))).gomoku.result.winners, [other]);
+});
+
+test("Point Gomoku counts maximal lines of exactly five stones", () => {
+  const board = Array(GOMOKU_SIZE ** 2).fill(null);
+  const start = GOMOKU_SIZE * 5 + 3;
+  for (let offset = 0; offset < 5; offset += 1) board[start + offset] = 0;
+  assert.equal(gomokuWins(board, 0).length, 1);
+  board[start + 5] = 0;
+  assert.equal(gomokuWins(board, 0).length, 0);
+});
+
+test("Wall Go places pieces in forward and reverse order, moves a piece and builds a shared wall", async t => {
+  const request = await roomClient(t);
+  const { state, token: host } = await request("", { title: "영역 대결", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const { state: friend, token: guest } = await request(path + "/join", { name: "상대" }, undefined, 201);
+  const tokens = new Map([[state.selfId, host], [friend.selfId, guest]]);
+  let room = await request(path + "/start", { game: WALL_ID }, host);
+  const first = room.wall.activeId;
+  const second = [...tokens.keys()].find(id => id !== first);
+  const turn = (player, value, expected = 200) => request(path + "/turn", {
+    gameIndex: room.gameIndex, matchId: room.matchId, turn: room.wall.turn, value,
+  }, tokens.get(player), expected);
+  await turn(second, { action: "setup", cell: 24 }, 400);
+  for (const [player, cell] of [[first, 24], [second, 0], [second, 7], [first, 23]]) {
+    assert.equal(room.wall.activeId, player);
+    room = await turn(player, { action: "setup", cell });
+  }
+  assert.equal(room.wall.phase, "move");
+  await turn(first, { action: "move", from: 24, to: 23 }, 400);
+  room = await turn(first, { action: "move", from: 24, to: 25 });
+  assert.equal(room.wall.phase, "wall");
+  assert.equal(room.wall.moved, 25);
+  await turn(first, { action: "wall", edge: "2:3" }, 400);
+  room = await turn(first, { action: "wall", edge: "25:26" });
+  assert.deepEqual(room.wall.walls, ["25:26"]);
+  const shared = await request(path, undefined, tokens.get(second));
+  assert.deepEqual(shared.wall.walls, room.wall.walls);
+  assert.deepEqual(shared.wall.pieces, room.wall.pieces);
+  assert.equal(shared.wall.activeId, second);
+});
+
+test("Heavy 13 keeps hands private and clears the shared stack at thirteen", async t => {
+  const request = await roomClient(t);
+  const { state, token: host } = await request("", { title: "받침대 대결", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const { state: friend, token: guest } = await request(path + "/join", { name: "상대" }, undefined, 201);
+  const tokens = new Map([[state.selfId, host], [friend.selfId, guest]]);
+  let room = await request(path + "/start", { game: HEAVY_ID, difficulty: "easy" }, host);
+  assert.equal(room.heavy.limit, 7);
+  const turn = (player, value, expected = 200) => request(path + "/turn", {
+    gameIndex: room.gameIndex, matchId: room.matchId, turn: room.heavy.turn, value,
+  }, tokens.get(player), expected);
+  room = await turn(state.selfId, { action: "select", weight: 6, tint: 0 });
+  const privateView = await request(path, undefined, guest);
+  const privateSeat = privateView.heavy.seats.find(seat => seat.id === state.selfId);
+  assert.equal(privateSeat.locked, true);
+  assert.equal(privateSeat.choice, undefined);
+  assert.ok(privateView.heavy.inventory.cards.includes(6));
+  room = await turn(friend.selfId, { action: "select", weight: 6, tint: 0 });
+  const first = room.heavy.activeId;
+  const second = room.heavy.order[1];
+  await turn(second, { action: "place", stack: 0 }, 400);
+  room = await turn(first, { action: "pass" });
+  assert.equal(room.heavy.activeId, second);
+  await turn(second, { action: "place", stack: 1 }, 400);
+  room = await turn(second, { action: "place", stack: 0 });
+  room = await turn(first, { action: "place", stack: 0 });
+  assert.deepEqual(room.heavy.stacks[0], [6, 6]);
+  await turn(state.selfId, { action: "select", weight: 6, tint: 0 }, 400);
+  room = await turn(state.selfId, { action: "select", weight: 1, tint: 0 });
+  room = await turn(friend.selfId, { action: "select", weight: 0, tint: 0 });
+  assert.equal(room.heavy.activeId, state.selfId);
+  room = await turn(state.selfId, { action: "place", stack: 0 });
+  assert.deepEqual(room.heavy.stacks[0], [1]);
+  assert.equal(room.heavy.seats.find(seat => seat.id === state.selfId).penalty, 2);
+  const peer = await request(path, undefined, guest);
+  assert.deepEqual(peer.heavy.stacks, room.heavy.stacks);
+  assert.equal(peer.heavy.placed.at(-1).penalty, 2);
 });

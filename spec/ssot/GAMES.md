@@ -4,7 +4,7 @@
 ## decisions
 - GAMES-1 [o] Provide one original playable entry for every reference in the catalogue below. Build each entry around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The table defines the existing site prototypes. The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
-- GAMES-2 [o] Choose one or more games in room settings and play them in the selected order. Apply the room round count to puzzle series. A game with a self-contained match uses its own end condition. Let the host choose a fixed difficulty or random. A fixed setting applies to every game. Random draws a difficulty independently at the start of each game, shares it with all players for every round of that game, and draws again on rematch. Show the chosen setting in the lobby and the resolved difficulty during play. Show the order in settings and the lobby.
+- GAMES-2 [o] The host picks one game after participants gather in the lobby. Block starts when the occupied count exceeds that game's broadcast field. The same lobby and participants are available after results. The host chooses the game difficulty and, where relevant, the round count. A self-contained match uses its own progression and end condition.
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -31,11 +31,24 @@
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
   - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. The normal deck uses 26 cards. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
 
-- GAMES-11 [o] Offer an optional room setting to fill empty seats with computer players when the host starts. The option allows the host to start alone. Human players can join during the lobby. After starting, display computer players by name and label their results.
+- GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
   - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Let the host choose easy, normal or hard bot difficulty independently of game difficulty at room creation. Default the room bot difficulty to normal, selectable by the host. Apply the chosen level to each bot throughout the series. If an older client omits it, use the resolved game level. Keep game and series rewards and standings consistent during mixed play. Keep the selected room computer seats on rematch.
   - Acceptance: the host adds one computer to a vacant seat, chooses a different bot level, starts with the occupied seats and sees the chosen bot play.
 
-- GAMES-12 [o] Garden is one open tabletop match. Each seat picks and locks one of seven original turf tiles publicly, by ascending series score and then drawn priority. Duplicate choices are allowed. Players place one at a time on a common original 114-cell park, in ascending tile number and then drawn priority. Rotate through quarter turns and snap a tile to the visible board with drag, touch or keyboard. Turf may cover a scoring manhole but cannot overlap turf, trees or the park edge. A hole can surround a tree. Show turn order and placed pieces to all players. Score the tile value with manhole adjustments or zero for a pass. End once every seat has placed or passed. Landscape markers are preset for the standalone match.
+- GAMES-12 [o] Garden is one open tabletop match on an original 114-cell park.
+  - Each seat picks and locks one of seven original tiles by ascending score and then drawn priority. Duplicate choices are allowed. Place in ascending tile number and then drawn priority.
+  - Quarter-turn and snap tiles to the visible board by drag, touch or keyboard. Turf may cover a scoring manhole. Turf cannot overlap existing turf, trees or the edge. Tile holes can surround trees. Preset the landscape for a standalone game.
+  - Show placement order and placed pieces to all players. Score tile value with manhole adjustments, or zero for a pass. End once every seat places or passes.
+- GAMES-13 [o] Point Gomoku has one shared 13 by 13 board with four blocked corners. The selector alternates and marks three consecutive empty points. Each player privately distributes at least one coin per point. Apply all bids together, with ties going to the player who did not mark the points.
+  - Give ten coins per round and carry half of unspent coins. Publicize placed stones while keeping individual bid amounts private. Exactly five stones qualifies as a line. More completed lines break a simultaneous finish. Draw when no line of three empty points remains.
+- GAMES-14 [o] Wall Go uses a shared seven-by-seven grid. Draw seat order. Place square pawns in order and round pawns in reverse order. Move one pawn and build one wall on an open edge of its destination.
+  - Square pawns can advance one or two squares straight. Round pawns take two steps with a turn. Pawns cannot step through each other. Spend the one break on a wall along the chosen move.
+  - Score separable territory by cells and break ties with the largest connected territory. Practice ends after eight turns. A blocked player can pass.
+
+- GAMES-15 [o] Heavy 13 uses three shared stands and private rock and color inventories.
+  - Each player commits a rock with a color chip. Place wild colors first, then higher weights, then seat priority. Allow one pass if another player is still waiting. The wild chip can use any stand.
+  - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. The normal and hard matches play two sets of seven without clearing the stands. Easy plays one set.
+  - Rank by least penalty. During a tie the earlier penalty ranks higher. An original hard setup gives each stand one starting rock.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
@@ -44,7 +57,7 @@
 | 네모 세기, count rectangles with target sum | count on a new number board | 1 · 메인 매치 미니게임 |
 | 잔디 깔기, place tiles for area and features | select a tile in order and place it in the shared 3D park | 2 · 메인 매치 미니게임 |
 | 기억 포커, memorize card positions and form a hand | memorize a card grid and make a poker hand with three shared cards | 2 · 메인 매치 미니게임 |
-| 무거운 13, shared loads and capacity | submit a rock and stand and apply placement order, passes and penalties at 13 | 2 · 감옥 매치 |
+| 무거운 13, shared loads and capacity | commit rock and chip; move a rock to a shared stand and carry the stack to the next round | 2 · 감옥 매치 |
 | 생활동 비밀금고, solve a hidden physical lock | align a set of original dials under disclosed constraints | 3 · 생활동 히든 스테이지 |
 | 미스터리 거래소, infer changes in stock prices | allocate capital among variable groups of assets with shared demand | 4 · 메인 매치 |
 | 러시안 룰렛, sequential hidden-state deduction | spend credits and use tools on a shared ring of signal tiles | 5 · 감옥 매치 |
@@ -57,11 +70,11 @@
 | 신의 시험, complete equal line sums | fill missing tiles in generated 3×3 to 7×7 magic squares | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | bid on pieces for marked cells and share tied wins | 9 · 메인 매치 |
 | 대칭 퍼즐, form a symmetrical shape | complete a reflection by selecting missing cells | 10 · 유배지 매치 |
-| 벽바둑 2, enclose territory with walls | choose a gate to close and minimize the connected flag territory | 10 · 감옥 매치 |
+| 벽바둑 2, enclose territory with walls | move pawns, build walls, and claim enclosed territory | 10 · 감옥 매치 |
 | 히든 워드, infer a related word | recover an original word from staged clues from an offline set | 11 · 메인 매치 |
 | 만국기, recognize flags from memory | watch repeated flags and use image-only choices with per-flag scoring | 12 · 유배지 매치 |
 | 수식의 탑, arrange values and operations | choose operators and operands for a valid target | 12 · 감옥 매치 |
-| 포인트 오목, spend points on contested locations | distribute tokens across a contested line to claim connections | 13 · 유배지 최종전 |
+| 포인트 오목, spend points on contested locations | select three shared points, bid coins privately, and make exactly five | 13 · 유배지 최종전 |
 | HIT, STAY, decide when to draw near a limit | pick how many cards to draw from partially known values | 13 · 메인 매치 |
 | 그라데이션, infer positions or values in sorted containers | predict the missing ordered values using sum clues | 13 · 감옥 매치 |
 | 카드 장기, program movement before play | arrange movement commands on an original route map | 14 · 결승 1회전 |
@@ -69,10 +82,10 @@
 | 수식 신호등, infer an expression from symbol feedback | recover a five- to nine-cell expression using position and symbol clues | 14 · 결승 3회전 |
 
 ## flow
-- Create room → select and order games → start in lobby → finish each game → add game scores → final standings
+- Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
-- r10 261203 GAMES-1✎ GAMES-9✎ GAMES-11✎ GAMES-12+ Record tabletop play, occupied seats, and the shared Garden match.
+- r10 261203 GAMES-1✎ GAMES-2✎ GAMES-9✎ GAMES-11✎ GAMES-12+ GAMES-13+ GAMES-14+ GAMES-15+ Quiz versions → shared Garden, Point Gomoku, Wall Go and Heavy 13 boards. Preselected series and bot autofill → one game at a time with explicit seats.
 - r9 261203 GAMES-9✎ Fixed first seat across rounds → clockwise first-seat rotation. [Second comparison with the supplied rules](../reports/261203-review2.md).
 - r8 261203 GAMES-10✎ GAMES-11✎ Number-order answers → alphabetical Secret Code submissions. Game-linked bot level → separately selectable room bot level. [First comparison with the supplied rules](../reports/261203-review1.md).
 - r7 261203 GAMES-11+ Allow optional computer players in mixed and solo rooms.

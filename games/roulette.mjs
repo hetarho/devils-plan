@@ -16,10 +16,7 @@ export const TOOLS = Object.freeze({
 
 export function createRoulette(players, seed, difficulty, now) {
   const random = randomSource(seed);
-  const fillers = range(seatCount - players.length).map(index => ({
-    id: "roulette-bot-" + (index + 1), name: "테이블 봇 " + (index + 1), bot: true,
-  }));
-  const seats = [players[0], ...random.shuffle([...players.slice(1), ...fillers])].map(({ id, name, bot }) => ({
+  const seats = [players[0], ...random.shuffle(players.slice(1))].map(({ id, name, bot }) => ({
     id, name, bot: Boolean(bot), credits: startingCredits,
   }));
   const penaltyTiles = random.shuffle(range(seatCount)).slice(0, 2);
@@ -47,12 +44,12 @@ export function validTurn(game, value) {
   return (entry.cost ?? amount) <= game.seats[game.current].credits;
 }
 
-function roundFor(turn) {
-  return Math.ceil(turn / seatCount);
+function roundFor(game) {
+  return Math.ceil(game.turn / game.seats.length);
 }
 
 function nextSeat(game, now) {
-  if (game.seats.filter(seat => !seat.credits).length >= 3) {
+  if (game.seats.filter(seat => !seat.credits).length >= Math.min(3, game.seats.length)) {
     game.result = game.seats.map((seat, index) => ({
       id: seat.id, survived: !game.hazards[tileAtSeat(game, index)],
     }));
@@ -60,9 +57,9 @@ function nextSeat(game, now) {
   }
   do {
     game.turn += 1;
-    const firstSeat = roundFor(game.turn) - 1;
-    const turnInRound = (game.turn - 1) % seatCount;
-    game.current = (firstSeat + turnInRound) % seatCount;
+    const firstSeat = roundFor(game) - 1;
+    const turnInRound = (game.turn - 1) % game.seats.length;
+    game.current = (firstSeat + turnInRound) % game.seats.length;
     const seat = game.seats[game.current];
     if (!seat.credits) game.log.push({ turn: game.turn, actor: seat.id, name: seat.name, tool: "pass", label: "자동 패스" });
   } while (!game.seats[game.current].credits);
@@ -135,22 +132,26 @@ export function advanceRoulette(game, now) {
   }
 }
 
-export function replaceWithBot(game, id, now) {
+export function leaveRoulette(game, id, now) {
   const seat = game.seats.find(player => player.id === id);
-  seat.bot = true;
-  if (game.seats[game.current] === seat) game.dueAt = Math.min(game.dueAt, now + botDelay);
+  if (!seat) return;
+  seat.credits = 0;
+  if (game.seats[game.current] === seat) nextSeat(game, now);
 }
 
 export function rouletteView(game, selfId) {
   return {
     credits: game.seats.find(seat => seat.id === selfId)?.credits,
     activeId: game.result ? null : game.seats[game.current].id,
-    round: roundFor(game.turn),
+    round: roundFor(game),
+    tileCount: seatCount,
+    exhaustionLimit: Math.min(3, game.seats.length),
+    positions: range(seatCount).map(index => tileAtSeat(game, index) + 1),
     turn: game.turn,
     dueAt: game.dueAt,
     tools: TOOLS,
     seats: game.seats.map(({ id, name, bot }, index) => ({
-      id, name, bot, tile: tileAtSeat(game, index) + 1,
+      id, name, bot, position: index, tile: tileAtSeat(game, index) + 1,
     })),
     log: game.log.map(event => {
       if (event.actor === selfId || (event.tool !== "private" && event.tool !== "swap" && event.tool !== "pass")) return event;

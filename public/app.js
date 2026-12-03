@@ -1,15 +1,27 @@
+import { GARDEN_COLORS } from "./garden-rules.js";
+import { createHeavyView } from "./heavy-view.js";
+import { createWallView } from "./wall-view.js";
+import { createGomokuView } from "./gomoku-view.js";
+import { createGardenView } from "./garden-view.js";
 import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
 import { DIFFICULTIES } from "./puzzles.js";
-import { GAME_BY_ID, ROULETTE_ID, gameOrigin } from "./catalog.js";
+import { GAME_BY_ID, GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
-import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./pieces.js";
+import { PIECE_BONUS } from "./pieces.js";
 
 const $ = id => document.getElementById(id);
-const screens = ["identity", "rooms", "settings", "lobby", "game"];
+const screens = ["identity", "rooms", "settings", "lobby", "picker", "game"];
+const fixedMatchDifficulty = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
+const tabletopViews = {
+  [GARDEN_ID]: createGardenView,
+  [GOMOKU_ID]: createGomokuView,
+  [WALL_ID]: createWallView,
+  [HEAVY_ID]: createHeavyView,
+};
 const board = createBoard($("board"));
-const catalogue = createCatalogue($("game-catalogue"), $("catalogue-filters"), $("game-order"), $("selection-count"));
+const catalogue = createCatalogue($("game-catalogue"), $("catalogue-filters"));
 const challenge = createChallengeView($("variant-board"), $("answer-controls"), $("answer-form"), $("question-help"));
 const profileKey = "brain-games-id";
 const membershipKey = "brain-games-room";
@@ -24,6 +36,8 @@ let polling = false;
 let revision = 0;
 let renderedRooms;
 let activeBoard;
+let tabletop;
+let lobbySeatsKey;
 let copiedRoomCode;
 let pollingError = false;
 
@@ -61,6 +75,8 @@ function showScreen(next) {
   if (next !== "game") {
     board.clear();
     challenge.clear();
+    tabletop?.destroy();
+    tabletop = undefined;
     activeBoard = undefined;
   }
   if (next === "rooms") renderedRooms = undefined;
@@ -82,14 +98,6 @@ async function request(path, payload, token) {
     const error = new Error(data.message);
     error.status = response.status;
     throw error;
-  }
-  if (path === "/api/rooms" && payload === undefined) {
-    const hasSeriesSettings = response.headers.has("X-Room-Series");
-    const random = $("settings-form").querySelector('[value="random"]');
-    random.hidden = random.disabled = !hasSeriesSettings;
-    $("starting-pieces-field").hidden = !hasSeriesSettings;
-    $("starting-pieces").disabled = !hasSeriesSettings;
-    $("piece-rules").hidden = !hasSeriesSettings;
   }
   return data;
 }
@@ -150,7 +158,7 @@ function renderRoomList(items) {
 }
 
 function renderPieces(target, player) {
-  target.hidden = player.pieces === undefined;
+  target.hidden = room.openLobby || player.pieces === undefined;
   if (target.hidden) return;
   const button = target.querySelector("[data-reserve-piece]");
   button.hidden = room.pieceTarget === null || player.pieces === 0;
@@ -169,12 +177,29 @@ function playerName(player) {
   return player.name + (player.id === room.selfId ? " (나)" : player.bot ? " (봇)" : "");
 }
 
-function renderPlayers(target, players) {
-  target.replaceChildren(...players.map((player, index) => {
+function renderLobbySeats(host) {
+  const { players, code, settings } = room;
+  const key = JSON.stringify([code, host, settings.capacity, players.map(({ id, name, slot, bot }) => [id, name, slot, bot])]);
+  if (lobbySeatsKey === key) return;
+  lobbySeatsKey = key;
+  const target = $("lobby-players");
+  const occupied = new Map(players.map(player => [player.slot, player]));
+  target.replaceChildren(...Array.from({ length: settings.capacity }, (_, index) => {
+    const slot = index + 1;
+    const player = occupied.get(slot);
     const item = document.createElement("li");
-    const name = playerName(player);
-    const info = player.id === room.hostId ? "방장" : `${index + 1}번 참가자`;
-    item.append(cell(name), cell(player.pieces === undefined ? info : `${info} · 피스 ${player.pieces}개`));
+    item.classList.toggle("vacant", !player);
+    item.append(cell(String(slot).padStart(2, "0"), "seat-number"), cell(player ? playerName(player) : "빈자리", "seat-name"));
+    if (player?.id === room.hostId) item.append(cell("방장", "subtle"));
+    if (host && (!player || player.bot)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "frame secondary seat-button";
+      button.textContent = player ? "빼기" : "＋ 봇 추가";
+      button.setAttribute("aria-label", `${slot}번 자리 ${player ? "봇 빼기" : "봇 추가"}`);
+      button.addEventListener("click", () => roomAction("seats", button, { slot, occupied: !player }));
+      item.append(button);
+    }
     return item;
   }));
 }
@@ -210,46 +235,40 @@ function renderStandings(players, games) {
   }));
 }
 
-function usesBots(games, fillBots, capacity) {
-  return (fillBots && capacity > 1) || games.includes(ROULETTE_ID);
-}
-
 function difficultyLabel(difficulty) {
   return difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
 }
 
 function settingsText(settings, difficulty = settings.difficulty) {
-  const parts = [`게임 난이도 ${difficultyLabel(difficulty)}`];
-  if (usesBots(settings.games, settings.fillBots, settings.capacity)) {
-    parts.push(`봇 난이도 ${difficultyLabel(settings.botDifficulty ?? difficulty)}`);
-  }
-  if (settings.games.includes(ROULETTE_ID)) parts.push("룰렛 한 판");
-  if (settings.games.some(game => game !== ROULETTE_ID)) parts.push(`문제 게임 ${settings.rounds}라운드`);
-  return [...parts, `최대 ${settings.capacity}명`].join(" · ");
+  const parts = fixedMatchDifficulty.has(room.gameId) ? [] : [`게임 난이도 ${difficultyLabel(difficulty)}`];
+  if (room.players.some(player => player.bot)) parts.push(`봇 난이도 ${difficultyLabel(settings.botDifficulty ?? difficulty)}`);
+  return parts.join(" · ");
 }
 
 function renderLobby() {
   const host = room.hostId === room.selfId;
-  const canStart = room.settings.fillBots || room.players.length >= Math.min(2, room.settings.capacity);
   $("lobby-heading").textContent = room.settings.title;
-  const bots = room.settings.fillBots && room.settings.capacity > 1 ? " · 시작할 때 빈자리 봇 채움" : "";
-  $("lobby-settings").textContent = `게임 ${room.settings.games.length}개 · ${settingsText(room.settings)}${bots}`;
-  $("lobby-games").replaceChildren(...room.settings.games.map(id => {
-    const item = document.createElement("li");
-    item.textContent = GAME_BY_ID.get(id).name;
-    return item;
-  }));
+  $("lobby-settings").textContent = host ? "참가자가 모이면 할 게임을 골라 시작하세요." : "방장이 고른 게임을 함께 시작해요.";
   $("lobby-code").textContent = room.code;
   $("players-heading").textContent = `참가자 ${room.players.length} / ${room.settings.capacity}명`;
   $("start-game").hidden = !host;
-  $("start-game").disabled = !canStart;
-  $("lobby-status").textContent = host ? canStart ? "" : "두 명 이상 모이면 시작할 수 있어요." : "방장이 게임을 시작하기를 기다리는 중이에요.";
+  $("bot-difficulty-field").hidden = !host;
+  $("bot-difficulty").value = room.settings.botDifficulty ?? "normal";
+  $("lobby-status").textContent = host ? "" : "방장이 게임을 고르기를 기다리는 중이에요.";
   if (copiedRoomCode !== room.code) {
     $("invite-link").hidden = true;
     $("copy-room").textContent = "초대 링크";
   }
-  renderPlayers($("lobby-players"), room.players);
+  renderLobbySeats(host);
   renderPieces($("lobby-pieces"), room.players.find(player => player.id === room.selfId));
+}
+
+function renderPicker() {
+  const count = room.players.length;
+  $("picker-count").textContent = `현재 참가자 ${count}명 · 수용 인원에 맞는 게임을 고르세요.`;
+  catalogue.setParticipants(count);
+  const selected = $("picker-form").elements.game.value;
+  $("round-setting").hidden = [GARDEN_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID].includes(selected);
 }
 
 let countdownTimer;
@@ -314,7 +333,7 @@ function flagDraftWriter() {
 }
 
 function renderGame(oldRoom, serverTime) {
-  const { stage, players, selfId, hostId, puzzle, roulette, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
+  const { stage, players, selfId, hostId, puzzle, roulette, garden, gomoku, wall, heavy, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
   const elapsed = serverTime - room.startedAt;
   const host = selfId === hostId;
   const finished = stage === "finished";
@@ -323,44 +342,62 @@ function renderGame(oldRoom, serverTime) {
   const isCube = Boolean(puzzle?.board);
   const countdown = stage === "countdown";
   const choosingFlags = stage === "question" && Boolean(answerUntil) && puzzle?.phase === "choose";
-  const key = `${room.code}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
+  const tabletopState = garden ?? gomoku ?? wall ?? heavy;
+  const showBoard = !finished || Boolean(tabletopState || roulette);
+  const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}`;
 
-  if (!finished && activeBoard !== key) {
+  if (showBoard && activeBoard !== key) {
     activeBoard = key;
     $("board").hidden = !isCube;
     $("variant-board").hidden = isCube;
     $("board-stage").classList.toggle("is-puzzle", !isCube);
+    $("board-stage").classList.toggle("is-garden", Boolean(garden));
+    tabletop?.destroy();
+    tabletop = undefined;
     if (isCube) board.set(puzzle.board, elapsed);
     else board.clear();
-    if (roulette) {
+    if (tabletopState) {
+      challenge.clear();
+      const matchId = room.matchId;
+      const createTable = tabletopViews[gameId];
+      tabletop = createTable($("variant-board"), (trigger, turn, value) =>
+        roomAction("turn", trigger, { gameIndex, matchId, turn, value })
+      );
+    } else if (roulette) {
       challenge.clear();
       renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
-        roomAction("turn", trigger, { gameIndex, turn: roulette.turn, value });
+        roomAction("turn", trigger, { gameIndex, matchId: room.matchId, turn: roulette.turn, value });
       });
     } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
-  } else if (finished && activeBoard) {
+  } else if (!showBoard && activeBoard) {
     activeBoard = undefined;
     board.clear();
     challenge.clear();
   }
+  if (tabletopState) tabletop?.update(tabletopState, selfId);
+  const answerButton = $("answer-form").querySelector('button[type="submit"]');
+  answerButton.textContent = isCube ? "개수 맞히기" : gameId === "flag-memory" ? "고른 국기 확정" : "답 제출하기";
   challenge.enable(Boolean(puzzle && stage === "question" && !waiting && puzzle.phase !== "observe"));
-  renderRoundProgress(!roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
-  const deadline = choosingFlags && !waiting ? answerUntil : roulette?.activeId === selfId ? roulette.dueAt : undefined;
+  renderRoundProgress(!tabletopState && !roulette && !finished && (isCube || players.length > 1), players, isCube, countdown ? Math.max(0, nextAt - serverTime) : undefined);
+  const clockedGame = tabletopState ?? roulette;
+  const myBid = gomoku?.phase === "bid" && !gomoku.seats.find(seat => seat.id === selfId)?.locked;
+  const deadline = choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || myBid || (heavy?.phase === "select" && !heavy.seats.find(seat => seat.id === selfId)?.locked) ? clockedGame.dueAt : undefined;
   renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
-  $("game-heading").textContent = finished ? "최종 결과" : game.name;
+  $("game-heading").textContent = finished && !tabletopState && !roulette ? "최종 결과" : game.name;
   $("game-origin").hidden = finished;
   $("game-origin").textContent = finished ? "" : gameOrigin(game);
-  $("game-settings").textContent = `${settings.title} · ${settingsText(settings, finished ? undefined : gameDifficulty)}`;
-  $("game-layout").classList.toggle("finished-layout", finished);
-  $("board-panel").hidden = finished;
+  $("game-settings").textContent = [settings.title, settingsText(settings, finished ? undefined : gameDifficulty)].filter(Boolean).join(" · ");
+  $("game-layout").classList.toggle("finished-layout", !showBoard);
+  $("game-layout").classList.toggle("garden-layout", Boolean(tabletopState));
+  $("board-panel").hidden = !showBoard;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
-    `게임 ${gameIndex + 1}/${settings.games.length} · ${roulette ? `${roulette.round ?? 1}라운드 · ${roulette.turn}번째 턴` : `문제 ${round + 1}/${roundLimit}`}`;
-  $("score-label").textContent = !finished && settings.games.length > 1 ?
+    garden ? `배치 ${garden.placements.length}개 · ${garden.seats.length}명` : tabletopState ? `${tabletopState.round}라운드` : `게임 ${gameIndex + 1}/${settings.games.length} · ${roulette ? `${roulette.round ?? 1}라운드 · ${roulette.turn}번째 턴` : `문제 ${round + 1}/${roundLimit}`}`;
+  $("score-label").textContent = garden ? `내 점수 ${garden.seats.find(seat => seat.id === selfId).points}점` : gomoku ? `내 칩 ${gomoku.coins}개` : heavy ? `내 벌점 ${heavy.seats.find(seat => seat.id === selfId).penalty}점` : !finished && settings.games.length > 1 ?
     `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.totalScore}점`;
-  $("progress").hidden = finished || Boolean(roulette);
+  $("progress").hidden = finished || Boolean(tabletopState || roulette);
   $("progress").replaceChildren(...Array.from({ length: roundLimit }, (_, index) => {
     const bar = document.createElement("i");
     bar.className = index < round ? "past" : index === round ? "active" : "";
@@ -369,13 +406,24 @@ function renderGame(oldRoom, serverTime) {
 
   const activeSeat = roulette?.seats.find(seat => seat.id === roulette.activeId);
   const roulettePrompt = revealed ? "타일 공개" : roulette?.activeId === selfId ? "내 차례예요" : activeSeat?.name + " 차례";
-  $("question").textContent = finished ? "순위" : puzzle?.prompt ?? roulettePrompt;
+  $("question").textContent = finished ? "순위" : garden ? "공원 점수" : gomoku ? "오목 대국" : wall ? "영역 대결" : heavy ? "받침대 대결" : puzzle?.prompt ?? roulettePrompt;
+  $("garden-scores").hidden = !garden;
+  if (garden) {
+    const ranking = [...garden.seats].filter(seat => !seat.left).sort((a, b) => b.points - a.points || a.priority - b.priority);
+    $("garden-scores").replaceChildren(...ranking.map(seat => {
+      const row = document.createElement("li");
+      const dot = cell("", "garden-seat-dot");
+      dot.style.backgroundColor = GARDEN_COLORS[seat.color];
+      row.append(dot, cell(playerName(seat)), cell(seat.status ? seat.points + "점" : "대기", "subtle"));
+      return row;
+    }));
+  }
   const submitted = players.filter(player => player.submitted).length;
   let status = waiting ? `답안 제출 완료 · ${submitted} / ${players.length}명` : "";
   if (isCube && stage === "question" && room.feedback) status = room.feedback.message;
   if (countdown) status = "모두 맞혔어요.";
   if (revealed && !host) status = "방장이 다음 단계를 열 때까지 기다려 주세요.";
-  if (finished && !host) status = "방장이 다시 게임을 열 수 있어요.";
+  if (finished && !host) status = room.openLobby ? "방장이 대기실로 돌아갈 때까지 기다려 주세요." : "방장이 다시 게임을 열 수 있어요.";
   $("answer-status").hidden = !status;
   $("answer-status").textContent = status;
 
@@ -394,10 +442,18 @@ function renderGame(oldRoom, serverTime) {
   $("next-round").textContent = round + 1 < roundLimit ? "다음 문제" :
     gameIndex + 1 < settings.games.length ? "다음 게임" : "최종 결과 보기";
   $("rematch").hidden = !host || !finished;
-  $("rematch").textContent = settings.capacity === 1 ? "다시 연습" : "다시 대결";
+  $("rematch").textContent = room.openLobby ? "대기실로 돌아가기" : settings.capacity === 1 ? "다시 연습" : "다시 대결";
   $("winner").hidden = !finished;
-  $("standings").hidden = !finished;
-  if (finished) renderStandings(players, settings.games);
+  $("standings").hidden = !finished || Boolean(garden || heavy);
+  if (finished && garden) {
+    const seats = garden.seats.filter(seat => !seat.left);
+    const high = Math.max(...seats.map(seat => seat.points));
+    const names = seats.filter(seat => seat.points === high).map(playerName);
+    $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
+  } else if (finished && heavy) {
+    const names = heavy.result.winners.map(id => heavy.seats.find(seat => seat.id === id)).map(playerName);
+    $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
+  } else if (finished) renderStandings(players, settings.games);
   renderPieces($("game-pieces"), player);
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");
@@ -411,8 +467,11 @@ function applyRoom(data) {
   const oldRoom = room;
   room = state;
   if (room.stage === "lobby") {
-    renderLobby();
-    showScreen("lobby");
+    if (screen === "picker" && room.hostId === room.selfId) renderPicker();
+    else {
+      renderLobby();
+      showScreen("lobby");
+    }
   } else {
     showScreen("game");
     renderGame(oldRoom, serverTime);
@@ -460,7 +519,7 @@ function joinRoom(code, trigger) {
 
 function roomAction(action, trigger, payload = {}) {
   if (!membership) return;
-  perform(trigger, async () => {
+  return perform(trigger, async () => {
     const data = await request(`/api/rooms/${membership.code}/${action}`, payload, membership.token);
     if (action === "leave") {
       saveMembership(null);
@@ -506,51 +565,38 @@ $("player-menu").addEventListener("click", () => {
   showScreen("identity");
   $("player-name").focus();
 });
-const startingPieces = $("starting-pieces");
-startingPieces.min = 0;
-startingPieces.max = MAX_STARTING_PIECES;
-startingPieces.defaultValue = STARTING_PIECES;
-$("piece-rules").textContent = `게임 1위 ${PIECE_REWARDS[0]}개, 2위 ${PIECE_REWARDS[1]}개 지급 · 피스 1개로 게임 점수 ${PIECE_BONUS}점 추가 (최대 100점)`;
-
 const settingsForm = $("settings-form");
+const pickerForm = $("picker-form");
 
-function syncBotDifficulty() {
-  const { fillBots, capacity } = settingsForm.elements;
-  const disabled = !usesBots(catalogue.selected(), fillBots.checked, Number(capacity.value));
-  $("bot-difficulty-field").hidden = disabled;
-  $("bot-difficulty").disabled = disabled;
-}
-
-settingsForm.addEventListener("change", syncBotDifficulty);
 $("create-room").addEventListener("click", () => {
   showNotice();
-  settingsForm.reset();
-  catalogue.reset();
-  syncBotDifficulty();
   $("room-name").value = `${playerId}님의 방`;
   showScreen("settings");
 });
 settingsForm.addEventListener("submit", event => {
   event.preventDefault();
-  const data = Object.fromEntries(new FormData(event.target));
-  const games = catalogue.selected();
-  if (!games.length) {
-    showNotice("게임을 하나 이상 선택해 주세요.");
-    $("catalogue-filters").firstElementChild.focus();
-    return;
-  }
   perform(event.submitter, async () => {
-    const result = await request("/api/rooms", {
-      ...data,
-      games,
-      rounds: Number(data.rounds),
-      capacity: Number(data.capacity),
-      fillBots: data.fillBots === "on",
-      ...(data.startingPieces !== undefined && { startingPieces: Number(data.startingPieces) }),
-      name: playerId,
-    });
+    const result = await request("/api/rooms", { name: playerId, title: $("room-name").value, botDifficulty: "normal" });
     enterRoom(result);
   });
+});
+$("close-picker").addEventListener("click", () => {
+  showNotice();
+  renderLobby();
+  showScreen("lobby");
+});
+pickerForm.addEventListener("change", renderPicker);
+pickerForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(pickerForm));
+  if (!data.game) {
+    showNotice("게임을 하나 골라 주세요.");
+    return;
+  }
+  roomAction("start", event.submitter, { ...data, rounds: Number(data.rounds) });
+});
+$("bot-difficulty").addEventListener("change", event => {
+  roomAction("bot-level", event.currentTarget, { difficulty: event.currentTarget.value });
 });
 $("room-list").addEventListener("click", event => {
   const button = event.target.closest("[data-join]");
@@ -579,7 +625,17 @@ $("copy-room").addEventListener("click", async () => {
     input.select();
   }
 });
-$("start-game").addEventListener("click", event => roomAction("start", event.currentTarget));
+$("start-game").addEventListener("click", event => {
+  if (!room.openLobby) {
+    roomAction("start", event.currentTarget);
+    return;
+  }
+  showNotice();
+  catalogue.reset();
+  pickerForm.reset();
+  renderPicker();
+  showScreen("picker");
+});
 for (const button of document.querySelectorAll("[data-reserve-piece]")) {
   button.addEventListener("click", () => {
     const player = room.players.find(player => player.id === room.selfId);
@@ -587,7 +643,7 @@ for (const button of document.querySelectorAll("[data-reserve-piece]")) {
   });
 }
 function roundPosition() {
-  return { round: room.round, gameIndex: room.gameIndex };
+  return { round: room.round, gameIndex: room.gameIndex, matchId: room.matchId };
 }
 
 $("answer-form").addEventListener("submit", event => {

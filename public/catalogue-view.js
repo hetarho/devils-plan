@@ -1,37 +1,8 @@
 import { CATEGORIES, GAMES, GAME_BY_ID, gameOrigin } from "./catalog.js";
 
-export function createCatalogue(list, filters, order, count) {
-  let games = [];
+export function createCatalogue(list, filters) {
   let category = "";
   const cards = new Map();
-
-  function renderOrder() {
-    count.textContent = games.length ? `선택한 게임 ${games.length}개` : "게임을 하나 이상 골라 주세요.";
-    order.replaceChildren(...games.map((id, index) => {
-      const item = document.createElement("li");
-      const name = document.createElement("span");
-      name.textContent = GAME_BY_ID.get(id).name;
-      item.append(name);
-      for (const [direction, arrow, label] of [[-1, "↑", "앞으로"], [1, "↓", "뒤로"]]) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "order-button";
-        button.textContent = arrow;
-        button.disabled = index + direction < 0 || index + direction >= games.length;
-        button.setAttribute("aria-label", `${name.textContent} ${label} 이동`);
-        button.addEventListener("click", () => {
-          games.splice(index, 1);
-          games.splice(index + direction, 0, id);
-          renderOrder();
-          const moved = order.children[index + direction];
-          (moved.querySelector(`button[aria-label="${name.textContent} ${label} 이동"]:enabled`) || moved.querySelector("button:enabled"))?.focus();
-        });
-        item.append(button);
-      }
-      return item;
-    }));
-    for (const [id, { input }] of cards) input.checked = games.includes(id);
-  }
 
   function selectCategory(next) {
     category = next;
@@ -58,17 +29,15 @@ export function createCatalogue(list, filters, order, count) {
     const description = document.createElement("small");
     description.id = `description-${game.id}`;
     description.textContent = game.description;
-    caption.append(name, origin, description);
+    const seats = document.createElement("small");
+    seats.textContent = `최대 ${game.seats}명`;
+    caption.append(name, origin, description, seats);
     const input = document.createElement("input");
-    input.type = "checkbox";
+    input.type = "radio";
+    input.name = "game";
     input.value = game.id;
     input.setAttribute("aria-label", game.name);
     input.setAttribute("aria-describedby", `${origin.id} ${description.id}`);
-    input.addEventListener("change", () => {
-      if (input.checked) games.push(game.id);
-      else games.splice(games.indexOf(game.id), 1);
-      renderOrder();
-    });
     card.append(art, caption, input);
     list.append(card);
     cards.set(game.id, { card, input, game });
@@ -86,10 +55,15 @@ export function createCatalogue(list, filters, order, count) {
 
   return {
     reset() {
-      games = ["cube-count"];
-      renderOrder();
+      for (const { input } of cards.values()) input.checked = false;
       selectCategory("");
     },
-    selected: () => [...games],
+    setParticipants(count) {
+      for (const { card, input, game } of cards.values()) {
+        input.disabled = game.seats < count;
+        if (input.disabled) input.checked = false;
+        card.classList.toggle("unavailable", input.disabled);
+      }
+    },
   };
 }

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/assets/design/hahmlet-display.css">
   <link rel="stylesheet" href="/design-system.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tabletop.css">
   <script type="importmap">
     {"imports":{"three":"/vendor/three.module.js"}}
   </script>
@@ -62,56 +63,36 @@
       <form id="settings-form" class="frame panel form-panel form">
         <label for="room-name">방 이름</label>
         <input id="room-name" name="title" placeholder="방 이름 입력" maxlength="32" required>
+        <button class="frame primary" type="submit">방 만들기</button>
+      </form>
+    </section>
+
+    <section id="picker" class="screen catalogue-screen" aria-labelledby="picker-heading" hidden>
+      <button type="button" class="muted-button" id="close-picker">← 대기실</button>
+      <header class="screen-heading"><div><h1 id="picker-heading" tabindex="-1">이번에 할 게임</h1><p class="subtle intro" id="picker-count"></p></div></header>
+      <form id="picker-form" class="frame panel form-panel form">
         <fieldset>
           <legend>게임 선택</legend>
-          <p class="subtle">사이트 버전 28종 중에서 플레이할 게임을 고르세요. 게임당 100점 만점이며 합계가 가장 높은 사람이 우승해요.</p>
-          <div class="game-order frame">
-            <p class="order-title" id="selection-count" aria-live="polite"></p>
-            <ol id="game-order"></ol>
-          </div>
           <div id="catalogue-filters" class="catalogue-filters" role="group" aria-label="게임 종류"></div>
           <div id="game-catalogue" class="game-catalogue"></div>
         </fieldset>
         <div class="settings-grid">
-          <label>게임 난이도
+          <label id="match-difficulty-setting">게임 난이도
             <select name="difficulty">
               <option value="easy">쉬움</option>
               <option value="normal" selected>보통</option>
               <option value="hard">어려움</option>
-              <option value="random" disabled hidden>랜덤 (게임마다 추첨)</option>
             </select>
           </label>
-          <label>게임당 라운드
+          <label id="round-setting">라운드
             <select name="rounds">
               <option value="3">3라운드</option>
               <option value="5" selected>5라운드</option>
               <option value="7">7라운드</option>
             </select>
           </label>
-          <label>최대 인원
-            <select name="capacity">
-              <option value="1">1명 (혼자 연습)</option>
-              <option value="2">2명</option>
-              <option value="3">3명</option>
-              <option value="4">4명</option>
-              <option value="5">5명</option>
-              <option value="6" selected>6명</option>
-            </select>
-          </label>
-          <label id="starting-pieces-field" hidden>시작 피스
-            <input id="starting-pieces" name="startingPieces" type="number" inputmode="numeric" disabled required>
-          </label>
         </div>
-        <label class="bot-setting"><input type="checkbox" name="fillBots"> 시작할 때 빈자리를 봇으로 채우기</label>
-        <label id="bot-difficulty-field" hidden>봇 난이도
-          <select id="bot-difficulty" name="botDifficulty" disabled>
-            <option value="easy">쉬움</option>
-            <option value="normal" selected>보통</option>
-            <option value="hard">어려움</option>
-          </select>
-        </label>
-        <p class="subtle" id="piece-rules" hidden></p>
-        <button class="frame primary" type="submit">방 만들기</button>
+        <button class="frame primary" type="submit">선택한 게임 시작</button>
       </form>
     </section>
 
@@ -124,14 +105,19 @@
           <button type="button" class="frame secondary" id="copy-room">초대 링크</button>
         </div>
         <input id="invite-link" type="url" aria-label="초대 링크" readonly hidden>
-        <h2>진행 순서</h2>
-        <ol id="lobby-games" class="lobby-games"></ol>
         <h2 id="players-heading">참가자</h2>
-        <ul id="lobby-players" class="players"></ul>
+        <ul id="lobby-players" class="players lobby-seats"></ul>
         <div id="lobby-pieces" class="frame piece-panel" hidden>
           <p data-piece-summary role="status"></p>
           <button type="button" class="frame secondary" data-reserve-piece>피스 1개 쓰기</button>
         </div>
+        <label id="bot-difficulty-field" hidden>봇 난이도
+          <select id="bot-difficulty">
+            <option value="easy">쉬움</option>
+            <option value="normal" selected>보통</option>
+            <option value="hard">어려움</option>
+          </select>
+        </label>
         <button type="button" class="frame primary full" id="start-game" hidden>게임 시작</button>
         <p id="lobby-status" class="subtle intro" aria-live="polite"></p>
       </div>
@@ -168,6 +154,7 @@
           </form>
           <p id="answer-clock" class="observation-clock" hidden></p>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
+          <ul id="garden-scores" class="players" aria-label="공원 점수" hidden></ul>
           <ul id="solve-order" class="players" aria-label="참가자 진행 현황" hidden></ul>
           <div id="result" class="frame reveal-box" role="status" hidden></div>
           <p id="winner" class="winner display-text" hidden></p>
