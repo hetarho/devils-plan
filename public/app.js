@@ -487,7 +487,7 @@ function renderGame(oldRoom, serverTime) {
     board.clear();
     challenge.clear();
   }
-  if (tabletopState) tabletop?.update(tabletopState, selfId);
+  if (tabletopState) tabletop?.update(tabletopState, selfId, serverTime);
   const answerButton = $("answer-form").querySelector('button[type="submit"]');
   answerButton.textContent = isCube ? "개수 맞히기" : "고른 국기 확정";
   challenge.enable(Boolean(puzzle && stage === "question" && !waiting && !watchingFlags && puzzle.phase !== "observe" &&

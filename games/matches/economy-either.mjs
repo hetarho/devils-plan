@@ -107,9 +107,11 @@ function openVote(game, index, now) {
   stage(game, "vote", now, 60000);
 }
 
+const cubeTime = 300000;
+
 function beginCubes(game, now) {
   game.cubes = createQuiz(game.seed, { rounds: 1, difficulty: game.difficulty })[0];
-  stage(game, "cubes", now, 300000);
+  stage(game, "cubes", now, cubeTime);
   for (const row of game.players) {
     const [soonest, latest] = cubePace[botLevel(row, game.botDifficulty)];
     row.cubeAt = now + game.random.int(soonest, latest);
@@ -527,14 +529,12 @@ function view(game, id, now) {
         game.ballot === 8 ? `내 피스 ${owned(game, id)}개. 모두 고르면 결과를 공개해요.` : "모두 고르면 결과를 공개해요. 시간이 지나면 자동으로 정해져요."]
       .filter(Boolean).join(" ");
   } else if (game.phase === "cubes") {
-    const height = game.cubes.board;
-    const layers = Math.max(...height.flat());
     const wait = Math.ceil(((player?.cubeLock ?? 0) - now) / 1000);
     result.title = "양자택일 · 미니게임 1 · 큐브 세기";
-    result.boards = [...range(layers).reverse().map(layer => ({ ...board((layer + 1) + "층", height.length,
-      height.flat().map(count => cell("", count > layer ? "큐브" : null, count > layer ? "stone" : "blocked"))), style: "mosaic" })), leaderboard, history];
+    // The same turning cube pile as the Cube Count game: every seat watches one assembly from the moment the stage opened.
+    result.cube = { board: game.cubes.board, startedAt: game.dueAt - cubeTime };
     result.help = (!player ? "관전 중이에요. " : player.cube ? `정답! 우선권 ${game.rank.indexOf(id) + 1}위예요. ` :
-      wait > 0 ? `오답이에요. ${wait}초 뒤에 다시 입력할 수 있어요. ` : "층마다 놓인 큐브를 모두 더해 개수를 입력하세요. 틀리면 20초 동안 입력할 수 없어요. ") +
+      wait > 0 ? `오답이에요. ${wait}초 뒤에 다시 입력할 수 있어요. ` : "돌아가는 큐브 더미를 보고 가려진 큐브까지 모두 세어 개수를 입력하세요. 틀리면 20초 동안 입력할 수 없어요. ") +
       `한 명만 남을 때까지 진행하고, 맞힌 순서가 우선권 순위가 돼요. 우선권은 뒤의 동점 상황에서 앞서요. (${game.rank.length}/${alive(game).length}명 정답)`;
     if (player && !player.cube && wait <= 0) result.entry = { label: "큐브 수", type: "number", min: 1, max: 250, action: { type: "count" }, field: "value", submitLabel: "입력" };
   } else if (game.phase === "captain") {

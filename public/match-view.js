@@ -1,4 +1,5 @@
 import { animate, sound } from "./effects.js";
+import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 
 function element(tag, value, className) {
@@ -70,11 +71,15 @@ function relocated(before, after) {
 }
 
 export function createMatchView(target, onPlay) {
+  // A stage that shows the turning 3D cube pile. It outlives the redraws of the surfaces below it.
+  const cubeStage = element("div", undefined, "match-cube");
+  cubeStage.hidden = true;
+  let cubeBoard, cubeShown;
   const panel = element("section", undefined, "match-panel");
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
   const surfaces = element("div", undefined, "match-surfaces");
-  panel.append(heading, help, surfaces);
+  panel.append(heading, help, cubeStage, surfaces);
   target.replaceChildren(panel);
 
   let current, lastContent, holding, drag, pendingView, working = false;
@@ -240,7 +245,24 @@ export function createMatchView(target, onPlay) {
   panel.addEventListener("pointercancel", () => { release(); flush(); });
   panel.addEventListener("keydown", event => { if (event.key === "Escape") { release(); flush(); } });
 
-  function update(view) {
+  function showCube(cube, serverTime) {
+    const key = cube ? JSON.stringify(cube) : undefined;
+    if (key === cubeShown) return;
+    cubeShown = key;
+    cubeStage.hidden = !cube;
+    if (!cube) return cubeBoard?.clear();
+    if (!cubeBoard) {
+      const canvas = element("canvas");
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "일정한 속도로 회전하는 3D 큐브 더미");
+      cubeStage.append(canvas);
+      cubeBoard = createBoard(canvas);
+    }
+    cubeBoard.set(cube.board, (serverTime ?? cube.startedAt) - cube.startedAt);
+  }
+
+  function update(view, _self, serverTime) {
+    showCube(view.cube, serverTime);
     const content = JSON.stringify(view);
     if (content === lastContent) return;
     const oldEntry = surfaces.querySelector("input");
@@ -406,5 +428,5 @@ export function createMatchView(target, onPlay) {
     return true;
   }
 
-  return { update, destroy() { release(); land(); target.replaceChildren(); } };
+  return { update, destroy() { release(); land(); cubeBoard?.clear(); target.replaceChildren(); } };
 }
