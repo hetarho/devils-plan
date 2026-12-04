@@ -194,6 +194,8 @@ test("repeated seeds avoid recent cubes and flags while retaining a valid observ
     const shownAnswers = puzzle.view.grids[0].cells.filter(cell => images.has(cell.image));
     assert.equal(images.size, 10);
     assert.equal(puzzle.view.grids[0].cells.length, 25);
+    // The broadcast board holds five of the ten flags that were shown, never all of them.
+    assert.equal(shownAnswers.length, 5);
     assert.deepEqual(new Set(shownAnswers.map(cell => cell.action)), new Set(puzzle.sample));
     assert.equal(new Set(flagHistory.flat()).size, flagHistory.flat().length);
   }
