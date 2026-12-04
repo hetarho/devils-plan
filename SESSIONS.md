@@ -4,9 +4,8 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:43Z | - | fix/symmetry-table | e76b595607a6 | 019ef7602c37d28cadfb4b46 |
 | polish | hq-dev1-pve2-vm2 | autopilot | 2026-12-04T08:22Z | 2026-12-04T08:42Z | - | gusta-session-self-improve-polish-f526a778 | e62d18ecc474 | 8f937873b2fc28f811d021d6 |
-| wallfit | hq-dev1-pve2-vm2 | pair | 2026-12-04T08:29Z | 2026-12-04T08:30Z | T040 | gusta-session-start-wallfit-ac22f595 | 6c2555b6f93b | 13a3c7473e5a9f3e5d2ac7e0 |
+| wallfit | hq-dev1-pve2-vm2 | pair | 2026-12-04T08:29Z | 2026-12-04T09:16Z | - | gusta-session-start-wallfit-ac22f595 | ed23903 | 13a3c7473e5a9f3e5d2ac7e0 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -40,8 +39,10 @@
 | T038 | work | gusta-session-self-improve-polish-f526a778 | b87288fe684a | 2026-12-04T08:33Z |
 | T039 | work | gusta-session-self-improve-polish-f526a778 | 40638d855d96 | 2026-12-04T08:34Z |
 | T041 | work | gusta-session-self-improve-polish-f526a778 | 1c799068a4f4 | 2026-12-04T08:40Z |
+| T040 | wallfit | gusta-session-start-wallfit-ac22f595 | ed23903 | 2026-12-04T09:16Z |
 
 ## log
+- 261204 T040 done
 - 261204 T041 integrated
 - 261204 T039 integrated
 - 261204 T038 integrated
@@ -61,4 +62,3 @@
 - 261204 T029 done
 - 261204 T028 done
 - 261204 T027 done
-- 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
