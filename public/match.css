@@ -49,17 +49,17 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-tone-muted { background: #2a3128; color: #b9b5a0; }
 
 /* Card Janggi */
-.match-panel[data-match-layout="janggi"] {
+.match-panel:is([data-match-layout="janggi"], [data-match-layout="poker"], [data-match-layout="code"]) {
   container-type: inline-size;
   background: radial-gradient(ellipse at 22% 18%, #8d633125, transparent 66%), var(--surface-panel);
 }
 [data-match-layout="janggi"] .match-help { max-width: 58ch; line-height: 1.65; }
 @media (max-width: 680px) {
-  .game-layout:has([data-match-layout="janggi"]) > .answer-panel {
+  .game-layout:has([data-match-layout="janggi"], [data-match-layout="poker"], [data-match-layout="code"]) > .answer-panel {
     grid-row: 1;
     padding-block: var(--space-2);
   }
-  .game-layout:has([data-match-layout="janggi"]) :is(#question, #progress) { display: none; }
+  .game-layout:has([data-match-layout="janggi"], [data-match-layout="poker"], [data-match-layout="code"]) :is(#question, #progress) { display: none; }
 }
 .match-janggi-table, .match-janggi-desk { display: grid; align-content: start; gap: 12px; min-width: 0; }
 .match-janggi-desk:empty { display: none; }
@@ -277,6 +277,118 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   border-top: 1px solid #e2b87535;
   padding: 8px 0 0 19px;
   font-size: 12px;
+}
+
+/* Printed decks and placement markers */
+:is([data-match-style^="poker-"], [data-match-style^="code-"]) {
+  background: var(--surface-field);
+  border-color: #bc96505e;
+}
+:is([data-match-style^="poker-"], [data-match-style^="code-"]) .match-caption { font-family: var(--font-display); }
+[data-match-style^="poker-"] .match-grid { max-width: 440px; margin-inline: auto; gap: clamp(5px, 1vw, 10px); }
+[data-match-style^="poker-"] .match-cell { aspect-ratio: 8 / 9; padding: 5px; }
+@container (min-width: 580px) {
+  [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  [data-match-layout="poker"] .match-surfaces > :not([data-match-style^="poker-"]) { grid-column: 1 / -1; }
+}
+@container (max-width: 579px) {
+  [data-match-style="poker-shared"] { order: -1; }
+}
+.match-poker-face, .match-code-card, .match-code-clue {
+  position: relative;
+  border: 1px solid #b88d5a;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 20% 8%, #faf0d7, #d7bf93);
+  box-shadow: inset 0 0 0 2px #fff2d077, 0 2px #735337, 0 4px 6px #0006;
+  color: #322218;
+}
+.match-poker-face.match-tone-red { color: #842a23; }
+.match-poker-face .match-token-label, .match-code-card .match-token-label {
+  position: absolute;
+  inset: 4px auto auto 6px;
+  font: 650 clamp(14px, 2.5vw, 22px)/1 var(--font-display);
+}
+.match-poker-face .match-card-symbol {
+  color: inherit;
+  font: 600 clamp(24px, 5vw, 56px)/1 Georgia, "Times New Roman", serif;
+}
+.match-poker-face .match-token-detail {
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  max-width: calc(100% - 10px);
+  color: #503c2a;
+  font-size: clamp(9px, 1.4vw, 12px);
+}
+.match-poker-back {
+  border: 3px double #b28b58;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(45deg, #ad8c4c27 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, #ad8c4c1c 0 1px, transparent 1px 11px),
+    radial-gradient(ellipse, #444450 13%, #282630 73%);
+  box-shadow: inset 0 0 0 3px #302824, 0 2px #100d0c, 0 4px 7px #0006;
+  color: #f3d6a2;
+  font-family: var(--font-display);
+}
+.match-card-symbol[data-shape="marker"] {
+  order: -1;
+  width: clamp(20px, 4vw, 36px);
+  aspect-ratio: 1;
+  border: 3px double #6f451e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 31% 28%, #f8dfa1, #be8846 54%, #80532a);
+  box-shadow: inset 0 0 0 2px #fff0b380, 0 3px #3b261a, 0 5px 7px #120d0abb;
+}
+.match-poker-marker { gap: 6px; min-height: 44px; }
+
+[data-match-style="code-deck"] .match-grid, [data-match-style="code-rack"] .match-grid {
+  gap: clamp(4px, .8vw, 8px);
+  padding-bottom: 4px;
+}
+.match-code-card {
+  --seal-ink: #60401f;
+  align-items: end;
+  justify-content: end;
+  padding: 4px 7px;
+  min-height: clamp(56px, 8vw, 90px);
+}
+.match-code-card.match-tone-purple { --seal-ink: #654276; }
+.match-code-card.match-tone-mint { --seal-ink: #225b48; }
+.match-code-card.match-tone-blue { --seal-ink: #294f77; }
+.match-code-card.match-tone-red { --seal-ink: #903a2c; }
+.match-code-card .match-token-detail {
+  color: #3a291a;
+  font: 700 clamp(12px, 1.7vw, 17px)/1.2 var(--font-text);
+}
+.match-code-card .match-card-symbol[data-shape] { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; }
+:is(.match-code-card, .match-code-clue) .match-card-symbol[data-shape] {
+  display: block;
+  width: clamp(15px, 3vw, 29px);
+  aspect-ratio: 1;
+  background: linear-gradient(155deg, #ffffff23, transparent 58%, #0005), var(--seal-ink, #654322);
+}
+.match-card-symbol[data-shape="circle"] { border-radius: 50%; }
+.match-card-symbol[data-shape="square"] { border-radius: 2px; }
+.match-card-symbol[data-shape="diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.match-card-symbol[data-shape="triangle"] { clip-path: polygon(50% 4%, 97% 93%, 3% 93%); }
+.match-card-symbol[data-shape="pentagon"] { clip-path: polygon(50% 2%, 98% 36%, 80% 95%, 20% 95%, 2% 36%); }
+.match-code-card[aria-pressed="true"] { outline: 2px solid #fcf0b2; outline-offset: 1px; }
+.match-code-clue { gap: 4px; min-height: 55px; font-size: 12px; }
+.match-code-clue .match-token-detail { font-size: 13px; color: #52361e; }
+.match-code-clue .match-card-symbol[data-shape] { width: 14px; }
+.match-code-empty {
+  min-height: 56px;
+  border-style: dashed;
+  border-color: #a99268;
+  background: var(--surface-field);
+  color: #d3bc95;
+}
+@media (max-width: 480px) {
+  [data-match-style="code-deck"] .match-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 /* Color Link: fourteen piece colours, one per letter A-N. */
 [class*="match-tone-link-"] .match-token-detail { color: inherit; opacity: .82; }

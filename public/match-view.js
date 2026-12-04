@@ -44,8 +44,8 @@ function appendDiagram(parent, destinations) {
 
 // What stands in a place apart from its small print: the piece itself, with and without its colour.
 function looks(model, tone) {
-  const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape];
-  const empty = !face[0].length && !model.image && !model.shape?.length;
+  const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape, model.symbol];
+  const empty = !face[0].length && !model.image && !model.shape?.length && !model.symbol;
   return { sign: JSON.stringify([...face, tone, model.detail]), tone, face: empty ? "" : JSON.stringify([...face, tone]), bare: empty ? "" : JSON.stringify(face) };
 }
 
@@ -198,6 +198,13 @@ export function createMatchView(target, onPlay) {
     }
     appendShape(node, model.shape);
     if (name !== undefined && name !== null && String(name).length) node.append(element("span", name, "match-token-label"));
+    if (model.symbol) {
+      const shape = token(model.symbol);
+      const mark = element("span", shape ? undefined : model.symbol, "match-card-symbol");
+      if (shape) mark.dataset.shape = shape;
+      mark.setAttribute("aria-hidden", "true");
+      node.append(mark);
+    }
     if (model.diagram) appendDiagram(node, model.diagram);
     if (model.detail !== undefined && model.detail !== null && String(model.detail).length) node.append(element("small", model.detail, "match-token-detail"));
     const accessibleName = model.ariaLabel ?? [name, model.detail].filter(value => value !== undefined && value !== null && String(value).length).join(" · ");
