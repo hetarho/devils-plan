@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-04T08:40:56.100Z",
-  "sourceCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+  "snapshotAt": "2026-12-04T08:41:07.832Z",
+  "sourceCommit": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
   "group": {
     "id": "polish",
     "branch": "gusta-session-self-improve-polish-f526a778",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
+      "at": "2026-12-04T08:41:06.844Z",
+      "verified": false,
+      "owner": {
+        "tag": "polish",
+        "branch": "gusta-session-self-improve-polish-f526a778"
+      },
+      "checks": [
+        "npm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -315,6 +334,8 @@
       "submittedBase": "40638d855d96a7665d173ed09d46afa4c523fbf7",
       "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
       "submittedAt": "2026-12-04T08:40:09.727Z",
+      "integratedCommit": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
+      "integratedAt": "2026-12-04T08:40:56.344Z",
       "risk": null,
       "review": {
         "id": "e3597336-5e83-4960-9cb7-eeac8f85f56d",
@@ -371,6 +392,13 @@
           "command": "npm test",
           "startedAt": "2026-12-04T08:40:03.433Z",
           "finishedAt": "2026-12-04T08:40:09.622Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check",
+          "startedAt": "2026-12-04T08:40:56.158Z",
+          "finishedAt": "2026-12-04T08:40:56.164Z"
         }
       ]
     }
@@ -1557,6 +1585,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 58,
+      "at": "2026-12-04T08:40:56.221Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check",
+            "startedAt": "2026-12-04T08:40:56.158Z",
+            "finishedAt": "2026-12-04T08:40:56.164Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 59,
+      "at": "2026-12-04T08:40:56.344Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
+        "integratedAt": "2026-12-04T08:40:56.344Z"
+      }
+    },
+    {
+      "sequence": 60,
+      "at": "2026-12-04T08:41:06.848Z",
+      "type": "group",
+      "group": "polish",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
+          "at": "2026-12-04T08:41:06.844Z",
+          "verified": false,
+          "owner": {
+            "tag": "polish",
+            "branch": "gusta-session-self-improve-polish-f526a778"
+          },
+          "checks": [
+            "npm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
