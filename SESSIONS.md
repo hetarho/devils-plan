@@ -25,6 +25,7 @@
 | T030 | indirect | gusta-session-start-indirect-010d3a3f | f1c6d71f5025 | 2026-12-04T03:18Z |
 
 ## log
+- 261204 design room picker: fade mode highlights across each card and keep the catalogue still during selection
 - 261204 T030 done
 - 261204 T029 done
 - 261204 T028 done
@@ -44,4 +45,3 @@
 - 261203 T003 done
 - 261203 T002 done
 - 261203 T001 done
-- 261203 T026 done
