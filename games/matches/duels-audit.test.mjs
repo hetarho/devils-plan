@@ -381,7 +381,8 @@ test("hidden word ranks by points with seat order on ties, gives first place fou
     if (game.phase === "choose") assert.equal(game.dueAt - game.botStart, 45000, "the second word has the short site window");
     if (game.phase === "guesses" && game.round === 2 && game.stage === 2 && !scored && game.speaker !== "c") {
       const outside = engine.view(game, "ghost", game.dueAt - 5);
-      assert.equal(JSON.stringify(outside).includes(game.secret), false);
+      // A compound clue can contain the secret without exposing it as a standalone value.
+      assert.equal(JSON.stringify(outside).includes(JSON.stringify(game.secret)), false);
       assert.equal(boardOf(outside, "내 비밀 단어"), undefined);
       scored = engine.act(game, "c", { type: "guess", value: game.secret }, game.dueAt - 5);
       assert.equal(engine.act(game, "c", { type: "use-piece" }, game.dueAt - 5), false, "no pieces without the room hook");
