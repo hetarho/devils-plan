@@ -54,6 +54,22 @@
         "npm test"
       ],
       "landed": "4c5472a17f4606b52dcfe45fae120b4527c2721d"
+    },
+    "7e2f16d33a802750b68818e5": {
+      "id": "7e2f16d33a802750b68818e5",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "bcast",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-bcast-bd06ed49",
+      "head": "c7573d186b50a4a54c581d31f1e1900caab15b34",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-04T01:04:18.577Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
