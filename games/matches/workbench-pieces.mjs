@@ -62,7 +62,7 @@ export function raceBoard(game, working) {
   };
 }
 
-function racePlayers(options, prepare) {
+export function racePlayers(options, prepare) {
   const { players, seed, difficulty, now, botDifficulty } = options;
   const random = randomSource(seed);
   return {
@@ -74,7 +74,7 @@ function racePlayers(options, prepare) {
   };
 }
 
-function raceAdvance(game, now, botMove, progress) {
+export function raceAdvance(game, now, botMove, progress) {
   while (game.phase === "work") {
     const player = seated(game).filter(entry => entry.bot && !game.order.includes(entry.id))
       .sort((a, b) => a.next - b.next)[0];
@@ -114,14 +114,12 @@ function winding(rows) {
   });
 }
 
-function outlines(length, width, area, mirror = false) {
-  const target = mirror ? area / 2 : area;
-  const count = mirror ? length / 2 : length;
+function outlines(count, width, target) {
   const found = [];
   function fill(rows, remaining) {
     const next = rows.length;
     if (next === count) {
-      if (!remaining) found.push(mirror ? [...rows, ...rows.slice().reverse()] : rows);
+      if (!remaining) found.push(rows);
       return;
     }
     const spare = count - next - 1;
@@ -141,18 +139,8 @@ function outlines(length, width, area, mirror = false) {
   return found;
 }
 
-function symmetricPaths(width, height, area) {
-  return range(width / 2 - 1).flatMap(index => {
-    const columns = 4 + index * 2;
-    const left = (width - columns) / 2;
-    return outlines(columns, height, area, true).map(profile => winding(profile).map(([y, x]) => [x + left, y]));
-  });
-}
-
 const piecePaths = outlines(5, 7, 27).map(winding);
-const symmetryPaths = new Map([20, 24].map(area => [area, symmetricPaths(8, 6, area)]));
-
-function layout(path, sizes, width, height, random, color, flips = true) {
+function layout(path, sizes, width, height, random) {
   let start = 0;
   const pieces = sizes.map((size, piece) => {
     const chunk = path.slice(start, start + size);
@@ -162,26 +150,18 @@ function layout(path, sizes, width, height, random, color, flips = true) {
     const spread = chunk.map(([x, y]) => [x - left, y - top]);
     const offset = random.int(0, 3);
     const turned = rotateShape(spread, offset);
-    // The symmetry puzzle forbids turning a piece over, as on the broadcast, so its pieces are dealt face up.
-    const handed = flips && chiral(spread);
+    const handed = chiral(spread);
     // A one-sided piece may be lying face down on the tray.
     const flip = handed && random.int(0, 1) === 1;
     return {
-      piece, shape: flip ? mirrored(turned) : turned, handed, tint: color ?? tints[piece % tints.length],
+      piece, shape: flip ? mirrored(turned) : turned, handed, tint: tints[piece % tints.length],
       solution: { anchor: top * width + left, rotation: (rotationSteps - offset) % rotationSteps, flip },
     };
   });
   return { width, height, pieces, target: new Set(path.map(([x, y]) => y * width + x)) };
 }
 
-function makeLayouts(kind, random) {
-  if (kind === "symmetric") {
-    const sizes = [[3, 4, 3, 4, 3, 3], [3, 4, 5, 4, 3, 5], [3, 4, 5, 4, 5, 3]];
-    const [red, green] = random.shuffle(symmetryPaths.get(24)).slice(0, 2);
-    const paths = [random.pick(symmetryPaths.get(20)), red, green];
-    return sizes.map((set, index) =>
-      layout(paths[index], random.shuffle(set), 8, 6, random, ["blue", "red", "mint"][index], false));
-  }
+function makeLayouts(random) {
   const path = random.pick(piecePaths);
   // Eight pieces, as handed out on the broadcast.
   return [layout(path, random.shuffle([3, 4, 3, 4, 3, 4, 3, 3]), 7, 5, random)];
@@ -222,38 +202,6 @@ function tryPlace(panel, state, piece, spot, fixedOutline) {
   state.rotations[piece] = rotation;
   state.flips[piece] = flip;
   return true;
-}
-
-// One joined shape that maps onto itself when folded along a horizontal, vertical or diagonal line.
-function symmetric(panel, state) {
-  if (state.placed.some(spot => !spot)) return false;
-  const cells = paint(panel, state).flatMap((value, index) => value === null ? [] : [index]);
-  const marked = new Set(cells);
-  const points = cells.map(index => [index % panel.width, Math.floor(index / panel.width)]);
-  const left = Math.min(...points.map(([x]) => x));
-  const top = Math.min(...points.map(([, y]) => y));
-  const wide = Math.max(...points.map(([x]) => x)) - left;
-  const tall = Math.max(...points.map(([, y]) => y)) - top;
-  const folds = [(x, y) => [wide - x, y], (x, y) => [x, tall - y],
-    ...(wide === tall ? [(x, y) => [y, x], (x, y) => [tall - y, wide - x]] : [])];
-  if (!folds.some(fold => points.every(([x, y]) => {
-    const [a, b] = fold(x - left, y - top);
-    return marked.has((b + top) * panel.width + a + left);
-  }))) return false;
-  const reached = new Set([cells[0]]);
-  const open = [cells[0]];
-  while (open.length) {
-    const cell = open.pop();
-    const neighbors = [cell - panel.width, cell + panel.width];
-    if (cell % panel.width > 0) neighbors.push(cell - 1);
-    if (cell % panel.width < panel.width - 1) neighbors.push(cell + 1);
-    for (const next of neighbors) {
-      if (reached.has(next) || !marked.has(next)) continue;
-      reached.add(next);
-      open.push(next);
-    }
-  }
-  return reached.size === cells.length;
 }
 
 function workAction(panels, work, data, fixedOutline) {
@@ -341,56 +289,43 @@ function assemblySurface(panel, work, set, disabled, fixedOutline, label) {
   return { boards, groups };
 }
 
-const mosaics = {
-  "piece-fit": {
-    title: "피스 퍼즐", fixed: true, labels: ["조립 틀"],
-    help: "조각 여덟 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춘 뒤 버저를 눌러요. 마지막까지 통과하지 못한 한 명이 떨어져요.",
-    wrong: "아직 완성이 아니에요. 조각 여덟 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.",
-  },
-  symmetric: {
-    title: "대칭 퍼즐", fixed: false, labels: ["청색 공방", "적색 공방", "녹색 공방"],
-    help: "같은 색 조각을 모두 이어 붙여, 반으로 접으면 포개지는 대칭 모양 하나를 만들어요. 조각은 돌릴 수만 있고 뒤집을 수 없어요. " +
-      "세 색을 모두 대칭으로 만들었다고 판단하면 버저를 눌러 확인받아요. 마지막까지 통과하지 못한 한 명이 떨어져요.",
-    wrong: "아직 통과가 아니에요. 세 색 모두 조각이 하나로 이어진 대칭 모양인지 확인해요.",
-  },
+const piecePuzzle = {
+  title: "피스 퍼즐", label: "조립 틀",
+  help: "조각 여덟 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춘 뒤 버저를 눌러요. 마지막까지 통과하지 못한 한 명이 떨어져요.",
+  wrong: "아직 완성이 아니에요. 조각 여덟 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.",
 };
 
-function createMosaic(kind, options) {
-  const panels = makeLayouts(kind, randomSource(options.seed));
+function createMosaic(options) {
+  const panels = makeLayouts(randomSource(options.seed));
   const game = racePlayers(options, () => ({ work: emptyLayout(panels), panel: 0 }));
   game.panels = panels;
-  game.kind = kind;
+  game.kind = "piece-fit";
   return game;
 }
 
-const panelDone = (game, set, player) => mosaics[game.kind].fixed
-  ? player.work[set].placed.every(Boolean) : symmetric(game.panels[set], player.work[set]);
+const panelDone = (set, player) => player.work[set].placed.every(Boolean);
 const mosaicProgress = game => player => sum(game.panels.map((_, set) =>
-  100 * panelDone(game, set, player) + player.work[set].placed.filter(Boolean).length));
+  100 * panelDone(set, player) + player.work[set].placed.filter(Boolean).length));
 
 // As on the broadcast, a player presses the buzzer to have the work checked. Nothing confirms a shape before that.
 function buzzMosaic(game, player) {
-  if (game.panels.every((_, set) => panelDone(game, set, player))) finishSeat(game, player, mosaicProgress(game));
-  else player.message = mosaics[game.kind].wrong;
+  if (game.panels.every((_, set) => panelDone(set, player))) finishSeat(game, player, mosaicProgress(game));
+  else player.message = piecePuzzle.wrong;
 }
 
 function mosaicView(game, id) {
-  const { title, fixed, labels, help } = mosaics[game.kind];
+  const { title, label, help } = piecePuzzle;
   const player = seatOf(game, id);
   const common = { phase: game.phase, round: 1, title };
   if (!player) return {
     ...common, help,
-    boards: [...(fixed ? [surfaceBoard(game.panels[0], emptyLayout(game.panels)[0], 0, true, true, labels[0])] : []),
+    boards: [surfaceBoard(game.panels[0], emptyLayout(game.panels)[0], 0, true, true, label),
       raceBoard(game, "조립 중")],
     groups: [],
   };
   const active = game.phase === "work" && !game.order.includes(id);
   const panelIndex = player.panel;
-  const { boards, groups } = assemblySurface(game.panels[panelIndex], player.work[panelIndex], panelIndex, !active, fixed, labels[panelIndex]);
-  if (game.panels.length > 1 && game.phase === "work") groups.unshift({
-    label: "색 세트",
-    controls: labels.map((label, set) => ({ label, tone: set === panelIndex ? "amber" : "muted", action: { type: "panel", set } })),
-  });
+  const { boards, groups } = assemblySurface(game.panels[panelIndex], player.work[panelIndex], panelIndex, !active, true, label);
   if (active) groups.push({ label: "확인", controls: [{ label: "버저 누르기", tone: "amber", action: { type: "buzz" } }] });
   return {
     ...common, help: player.message ?? help, ...(active ? { dueAt: game.dueAt } : {}),
@@ -407,7 +342,7 @@ function mosaicAction(game, id, data) {
   }
   if (game.order.includes(id)) return false;
   if (data.type === "buzz") buzzMosaic(game, player);
-  else if (workAction(game.panels, player.work, data, mosaics[game.kind].fixed)) player.message = undefined;
+  else if (workAction(game.panels, player.work, data, true)) player.message = undefined;
   else return false;
   return true;
 }
@@ -416,18 +351,18 @@ function mosaicBot(game, player) {
   for (const [set, panel] of game.panels.entries()) {
     const piece = player.work[set].placed.indexOf(null);
     if (piece === -1) continue;
-    tryPlace(panel, player.work[set], piece, panel.pieces[piece].solution, mosaics[game.kind].fixed);
+    tryPlace(panel, player.work[set], piece, panel.pieces[piece].solution, true);
     // A computer presses the buzzer as soon as its last piece is down.
     if (game.panels.every((_, index) => player.work[index].placed.every(Boolean))) buzzMosaic(game, player);
     return;
   }
 }
 
-const mosaicMatch = kind => ({
-  create: options => createMosaic(kind, options), view: mosaicView, act: mosaicAction,
+const mosaicMatch = {
+  create: createMosaic, view: mosaicView, act: mosaicAction,
   advance: (game, now) => raceAdvance(game, now, mosaicBot, mosaicProgress(game)),
   leave: (game, id) => leaveRace(game, id, mosaicProgress(game)),
-});
+};
 
 const magicSize = 7;
 const magicCells = magicSize ** 2;
@@ -918,8 +853,7 @@ function vaultLeave(game, id) {
 }
 
 export const pieceMatches = {
-  "piece-fit": mosaicMatch("piece-fit"),
-  symmetric: mosaicMatch("symmetric"),
+  "piece-fit": mosaicMatch,
   magic: { create: createMagic, view: magicView, act: magicAction, advance: magicAdvance, leave: magicLeave },
   vault: { create: createVault, view: vaultView, act: vaultAction, advance: vaultAdvance, leave: vaultLeave },
 };

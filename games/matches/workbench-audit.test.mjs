@@ -130,55 +130,38 @@ test("A seat that leaves ranks last and the race stops once one seat is still wo
   assert.deepEqual(game.result.scores, { b: 1, a: 0, c: 0 });
 });
 
-function customSymmetry(first, second) {
-  const [match, game] = start("symmetric");
-  const corner = [[0, 0], [1, 0], [0, 1]];
-  game.panels = [{
-    width: 8, height: 6, target: new Set(),
-    pieces: [0, 1].map(piece => ({ piece, shape: corner, handed: false, tint: "blue", solution: { anchor: 0, rotation: 0, flip: false } })),
-  }];
-  for (const player of game.players) {
-    player.work = [{ placed: [null, null], rotations: [0, 0], flips: [false, false] }];
-    player.panel = 0;
-  }
-  for (const [piece, { turns, anchor }] of [first, second].entries()) {
-    for (let turn = 0; turn < turns; turn += 1) ok(match, game, "a", { type: "rotate", set: 0, piece });
-    ok(match, game, "a", { type: "place", set: 0, piece, anchor });
-  }
-  ok(match, game, "a", { type: "buzz" });
-  return game;
-}
-
-test("Symmetry means one joined shape that folds onto itself along a line in any direction", () => {
-  // A staircase that only matches itself after a half turn is not a fold.
-  assert.equal(customSymmetry({ turns: 1, anchor: 0 }, { turns: 3, anchor: 10 }).result, undefined);
-  // Two mirrored halves that do not touch are not one shape.
-  assert.equal(customSymmetry({ turns: 1, anchor: 0 }, { turns: 0, anchor: 3 }).result, undefined);
-  // Left-right, top-bottom and diagonal folds all count.
-  assert.deepEqual(customSymmetry({ turns: 1, anchor: 0 }, { turns: 0, anchor: 2 }).result.ranking, ["a", "b"]);
-  assert.deepEqual(customSymmetry({ turns: 3, anchor: 0 }, { turns: 0, anchor: 16 }).result.ranking, ["a", "b"]);
-  assert.deepEqual(customSymmetry({ turns: 0, anchor: 0 }, { turns: 0, anchor: 9 }).result.ranking, ["a", "b"]);
-});
-
-test("Symmetry Puzzle needs every colour finished and ranks seats by finish order", () => {
+test("Symmetry Puzzle keeps poses private and ranks seats when each buzzer passes", () => {
   const [match, game] = start("symmetric", { players: seats(3) });
-  assert.equal(game.panels.length, 3);
-  assert.equal(interactive(match.view(game, "a")).some(model => model.action?.type === "buzz"), true);
-  // As on the broadcast, the pieces turn but cannot be flipped over.
-  assert.equal(models(match.view(game, "a")).some(model => model.label?.endsWith("뒤집기")), false);
-  no(match, game, "a", { type: "flip", set: 0, piece: 0 });
-  for (const set of [0, 1]) for (const { piece } of game.panels[set].pieces) dragPiece(match, game, "b", set, piece);
-  assert.ok(!JSON.stringify(match.view(game, "b")).includes("대칭 완성"), "the device does not judge a colour for the player");
-  press(match, game, "b", "버저 누르기");
-  assert.equal(game.order.length, 0, "two colours are not enough");
-  assert.match(match.view(game, "b").help, /아직 통과가 아니에요/);
-  for (const { piece } of game.panels[2].pieces) dragPiece(match, game, "b", 2, piece);
-  assert.deepEqual(game.order, [], "the buzzer has to be pressed");
-  press(match, game, "b", "버저 누르기");
-  assert.deepEqual(game.order, ["b"]);
-  solveMosaic(match, game, "c");
-  assert.deepEqual(game.result.ranking, ["b", "c", "a"]);
-  assert.deepEqual(game.result.scores, { b: 1, c: .75, a: 0 });
+  assert.equal(game.sets.length, 3);
+  const original = match.view(game, "a").bench;
+  const pose = { type: "pose", set: 0, piece: 0, x: 1e9, y: -1e9, angle: 721 };
+  no(match, game, "b", { ...pose, flip: true });
+  no(match, game, "b", { ...pose, piece: -1 });
+  ok(match, game, "b", pose);
+  const [clamped] = match.view(game, "b").bench.pieces;
+  assert.ok(clamped.x <= original.width && clamped.y >= 0);
+  assert.equal(clamped.angle, 1);
+  assert.deepEqual(match.view(game, "a").bench, original);
+  assert.equal(match.view(game, "watcher").bench, undefined);
+  for (const id of ["b", "c"]) {
+    for (const [set, panel] of game.sets.entries()) {
+      ok(match, game, id, { type: "panel", set });
+      for (const [piece, { home }] of panel.pieces.entries()) {
+        ok(match, game, id, { type:"pose", set, piece, x:original.width / 2 + home.x,
+          y:original.height / 2 + home.y, angle:home.angle });
+      }
+      assert.ok(!game.order.includes(id));
+      if (set < 2) {
+        ok(match, game, id, { type:"buzz" });
+        assert.match(match.view(game, id).help, /아직 통과/);
+      }
+    }
+    ok(match, game, id, { type:"buzz" });
+    assert.equal(match.view(game, id).bench.locked, true);
+    no(match, game, id, pose);
+  }
+  assert.deepEqual(game.result.ranking, ["b","c","a"]);
+  assert.deepEqual(game.result.scores, { b:1, c:.75, a:0 });
 });
 
 function drawLoop(match, game, id) {

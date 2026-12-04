@@ -102,23 +102,37 @@ test("Piece Puzzle uses an occupied grab point even when the shape origin is out
   }
 });
 
-test("Symmetry requires all three completed and joined sets", () => {
+function solveColor(match, game, set, skip = -1) {
+  perform(match, game, { type: "panel", set });
+  const { width, height } = match.view(game, "a").bench;
+  const angle = 37 * Math.PI / 180;
+  for (const [piece, { home }] of game.sets[set].pieces.entries()) {
+    if (piece === skip) continue;
+    perform(match, game, { type: "pose", set, piece, angle: home.angle + 37,
+      x: width * .52 + home.x * Math.cos(angle) - home.y * Math.sin(angle),
+      y: height * .48 + home.x * Math.sin(angle) + home.y * Math.cos(angle) });
+  }
+}
+
+test("Symmetry checks all three private shapes only at the buzzer", () => {
   const [match, game] = setup("symmetric");
-  perform(match, game, { type: "panel", set: 2 });
-  assert.equal(match.view(game, "a").boards[0].label, "녹색 공방");
-  // As on the broadcast, no piece can be turned over.
-  assert.ok(game.panels.every(panel => panel.pieces.every(piece => !piece.handed && !piece.solution.flip)));
-  assert.equal(match.act(game, "a", { type: "flip", set: 0, piece: 0 }, 1), false);
-  placePanels(match, game, (set, piece) => set === 0 && piece === 0);
-  perform(match, game, { type: "buzz" });
+  const original = match.view(game, "b").bench.pieces;
+  assert.equal(match.act(game, "a", { type:"flip", set:0, piece:0 }), false);
+  for (const angle of [Infinity, NaN, "45"]) {
+    assert.equal(match.act(game, "a", { type:"pose", set:0, piece:0, x:60, y:60, angle }), false);
+  }
+  solveColor(match, game, 0, 0);
+  solveColor(match, game, 1);
+  solveColor(match, game, 2);
+  perform(match, game, { type:"buzz" });
   assert.equal(game.result, undefined);
-  assert.match(match.view(game, "a").help, /아직 통과가 아니에요/);
-  // Nothing confirms a colour before the buzzer: the players judge the symmetry themselves.
-  assert.deepEqual(match.view(game, "a").groups[0].controls.map(control => control.detail), [undefined, undefined, undefined]);
-  placePiece(match, game, 0, 0);
+  assert.match(match.view(game, "a").help, /아직 통과/);
+  solveColor(match, game, 0);
   assert.equal(game.result, undefined);
-  perform(match, game, { type: "buzz" });
-  assert.deepEqual(game.result.scores, { a: 1, b: 0 });
+  assert.deepEqual(match.view(game, "b").bench.pieces, original);
+  assert.ok(!JSON.stringify(match.view(game,"b")).includes('"home"'));
+  perform(match, game, { type:"buzz" });
+  assert.deepEqual(game.result.scores, { a:1, b:0 });
 });
 
 test("Vault follows the outlet, the lit mark and the twelve-piece key before the single challenge", () => {
@@ -171,6 +185,10 @@ test("seeded piece, symmetry, and magic boards have distinct valid solutions", (
         for (const [cell, block] of game.solution.entries()) {
           if (block !== 1) perform(match, game, { type: "place", cell, block });
         }
+      } else if (id === "symmetric") {
+        signatures.add(game.sets.map(set => set.id).join("/"));
+        for (const set of game.sets.keys()) solveColor(match, game, set);
+        perform(match, game, { type: "buzz" });
       } else {
         signatures.add(game.panels.map(panel => [...panel.target].sort((a, b) => a - b).join(",")).join("/"));
         for (const panel of game.panels) {

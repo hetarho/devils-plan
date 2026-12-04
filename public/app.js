@@ -1,3 +1,4 @@
+import { createSymmetryView } from "./symmetry-view.js";
 import { createMatchView } from "./match-view.js";
 import { GARDEN_COLORS } from "./garden-rules.js";
 import { createHeavyView } from "./heavy-view.js";
@@ -30,6 +31,7 @@ const MODES = [
 const MODE_BY_ID = new Map(MODES.map(mode => [mode.id, mode]));
 const fixedMatchDifficulty = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
 const tabletopViews = {
+  symmetric: createSymmetryView,
   "auction-mosaic": createAuctionView,
   "gem-exchange": createGemsView,
   [GOMOKU_ID]: createGomokuView,
