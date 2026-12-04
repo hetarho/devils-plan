@@ -19,7 +19,7 @@
 | id | st |
 |---|---|
 | ui-motion-261204 | converted@261204 |
-| play-sheet-261204 | open@261204 |
+| play-sheet-261204 | converted@261204 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -27,6 +27,7 @@
 | T036 | Defer match views and unopened catalogue work | ARCH | - | todo | - |
 | T037 | Keep Symmetry pieces responsive during drag and drop | ARCH | - | todo | - |
 | T038 | Keep action effects responsive and respect reduced motion | ARCH | - | todo | - |
+| T039 | Keep the play sheet trigger stable | ARCH | - | todo | - |
 
 ## next
 - gusta-implement-task T036

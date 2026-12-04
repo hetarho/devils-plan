@@ -1,11 +1,11 @@
 # REVIEW play-sheet-261204
-> st:open@261204 | scope:public/play.css | at:611c230 | base:ARCH@3
+> st:converted@261204 | scope:public/play.css | at:611c230 | base:ARCH@3
 
 ## summary
 - Preserve the game information button and the stage position when the rules and records move into a modal.
 
 ## findings
-- F1 [?] P2 public/play.css:77,90: bug: Modal opening hides the focused information button and can move the game stage ← native modal closing is unable to restore focus to a hidden button.
+- F1 [o] P2 public/play.css:77,90: bug: Modal opening hides the focused information button and can move the game stage ← native modal closing is unable to restore focus to a hidden button. →T039
 
 ## notes
 - The owner delegated bounded desktop and mobile GUI polish through 21:00 KST.
