@@ -11,13 +11,14 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 3 | 3 | - | 0 |
-| GAMES | 17 | 17 | - | 0 |
+| DESIGN | 4 | 4 | - | 0 |
+| GAMES | 18 | 18 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T029 | Match Card Janggi to Wall Go and fix slot exchanges | DESIGN GAMES | - | todo | - |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-implement-task T029

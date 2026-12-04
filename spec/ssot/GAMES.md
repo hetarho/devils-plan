@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r17 | Original family games inspired by the previously researched Season 3 catalogue
+> r18 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -82,7 +82,8 @@
   - Cube Count plays a single board with the reference lock and closing rule. →=PLAY-6
   - A Gradation match ends when one player wins two duels in a row. The duel winner stays and meets the player who waited longest. A drawn duel is replayed.
 
-- GAMES-18 [o] While programming Card Janggi, drag an available movement card to a numbered slot, move a placed card to another position, or return it to the hand. Support the same actions by selecting a card and its destination with taps or the keyboard. The next card to be played is first. Dropping on an occupied slot inserts at that position and shifts the other cards.
+- GAMES-18 [o] While programming Card Janggi, drag an available movement card to a numbered slot, move a placed card to another position, or return it to the hand. Support the same actions by selecting a card and its destination with taps or the keyboard. The next card to be played is first.
+  - A card from the hand inserts at an occupied slot and shifts later cards. Moving a card between two occupied slots exchanges their positions. The first empty slot appends to the order.
   - The order stays private, with the existing limits for each deck. Sealing ends edits and the existing public reveal rules apply. →! DESIGN-5
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
@@ -120,6 +121,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r18 261204 GAMES-18✎ Insertion for every occupied drop → hand insertion and exchange between occupied slots.
 - r17 261204 GAMES-18+ private movement-card placement and reordering.
 - r16 261204 GAMES-7✎ GAMES-16✎ One ballot for selection three → three steps. Add the Mystery Exchange prize token and holder blackout, one-by-one leftover chips, five fixed differences, buzzers for both piece puzzles and no flipping in Symmetry.
 - r15 261204 GAMES-6✎ GAMES-8✎ GAMES-9✎ GAMES-12✎ GAMES-13✎ GAMES-14✎ GAMES-15✎ GAMES-17✎ Rank pieces 2/1 → reference rewards. Board unstated → only targets shown. Host first → drawn seat, tile per seat. Unmatched as rivalry, limit 9 → leftover pairs, 9/16 of seats. 13×13 blocked → 19×19 open. Squares first → free pawn choice. Hard rocks → none. Two wins → two straight.
