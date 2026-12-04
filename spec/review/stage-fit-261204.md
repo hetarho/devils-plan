@@ -1,11 +1,11 @@
 # REVIEW stage-fit-261204
-> st:open@261204 | scope:public/app.js | at:03d95d5 | base:ARCH@3
+> st:converted@261204 | scope:public/app.js | at:03d95d5 | base:ARCH@3
 
 ## summary
 - Coalesce overlapping fit and clipping observations so active tables do less layout work during size and content changes.
 
 ## findings
-- F1 [?] P2 public/app.js:979–996: Status and board observers call their measurement functions independently ← resize and text updates can repeat the same layout work before the next paint.
+- F1 [o] P2 public/app.js:979–996: Status and board observers call their measurement functions independently ← resize and text updates can repeat the same layout work before the next paint. →T041
 
 ## notes
 - The owner delegated bounded performance and GUI improvements through 21:00 KST. Scope is the existing measurement scheduling only.

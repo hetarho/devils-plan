@@ -20,7 +20,7 @@
 |---|---|
 | ui-motion-261204 | converted@261204 |
 | play-sheet-261204 | converted@261204 |
-| stage-fit-261204 | open@261204 |
+| stage-fit-261204 | converted@261204 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -32,6 +32,7 @@
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | polish | 2 | 4 | 2 | 2 | 2 | 0 | 0 | 2026-12-04T08:29:51.182Z | [history](work/polish.json) |
+| T041 | Reduce duplicate play-stage measurements | ARCH | T036 | todo | - |
 
 ## next
 - inspect work board for remaining tasks
