@@ -1,4 +1,13 @@
-import { CATEGORIES, GAMES, GAME_BY_ID, gameOrigin } from "./catalog.js";
+import { CATEGORIES, GAMES, gameOrigin } from "./catalog.js";
+
+export function createGameArt(game) {
+  const image = document.createElement("img");
+  image.className = "game-art";
+  image.alt = "";
+  image.loading = "lazy";
+  image.src = game.cover;
+  return image;
+}
 
 export function createCatalogue(list, filters) {
   let category = "";
@@ -14,10 +23,6 @@ export function createCatalogue(list, filters) {
   for (const game of GAMES) {
     const card = document.createElement("label");
     card.className = "frame game-choice";
-    const art = document.createElement("span");
-    art.className = game.art < 0 ? "game-art cube-art" : "game-art";
-    art.setAttribute("aria-hidden", "true");
-    if (game.art >= 0) art.style.backgroundPosition = `${game.art % 3 * 50}% ${Math.floor(game.art / 3) * 50}%`;
     const caption = document.createElement("span");
     const name = document.createElement("strong");
     name.className = "display-text";
@@ -40,7 +45,7 @@ export function createCatalogue(list, filters) {
     input.setAttribute("aria-describedby", `${origin.id} ${description.id}`);
     // A partially visible card can be clicked while its radio is outside the scrollport.
     card.addEventListener("click", () => input.focus({ preventScroll: true }));
-    card.append(art, caption, input);
+    card.append(createGameArt(game), caption, input);
     list.append(card);
     cards.set(game.id, { card, input, game });
   }

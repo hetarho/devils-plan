@@ -73,11 +73,9 @@ legend { margin-bottom: var(--space-2); }
   place-self: center;
   width: min(100%, 145px);
   aspect-ratio: 1;
-  background: var(--charcoal-texture) center / cover;
-  background-image: url("/assets/game-catalog.webp");
-  background-size: 300% 300%;
+  object-fit: cover;
+  object-position: 69% center; /* Keep the assembly in frame on the wide Cube Count cover. */
 }
-.cube-art { background-image: url("/assets/cube-cover.webp"); background-size: cover; background-position: 69% center; }
 .game-choice input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--focus); }
 .game-choice strong { font-size: 16px; }
 .game-choice small { display: block; font-size: 12px; font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
