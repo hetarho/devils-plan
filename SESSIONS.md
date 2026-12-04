@@ -20,6 +20,7 @@
 - 261204 decided GAMES-16: 방송에 없거나 딜러 없이는 진행할 수 없는 규칙은 사이트 규칙으로 유지 → 유배지 퍼즐 15분 제한, 보석 암시장 동률 경매 추첨, 시간이 없는 단계의 제한 시간 (alt: 방송대로 제한 없이 진행하거나 합의 투표를 새로 만든다)
 - 261204 decided PLAY-7: 신의 시험은 하루 한 명만 도전 → 근거는 딜러 설명이 아니라 출연자 발언 두 건 (alt: 실패 직후 다른 유배자도 도전)
 - 261204 decided GAMES-16: Owner: pre-author and verify the irregular cuts and sample assembly for each puzzle. At the buzzer judge the assembled silhouette around an arbitrary fold after any rigid motion. Specify and test exactly how much placement error is accepted, including just-outside gaps, overlaps and angular drift. Treat edge snapping and judging as separate tolerances.
+- 261204 decided GAMES-19 T033: 대칭 퍼즐 세트의 조각 수와 가짓수는 요청에 없음 → 색마다 조각 4개, 색마다 직접 만든 세트 3종을 시드로 고름. 모두 사이트 창작이며 방송 도안·개수라고 하지 않음 (alt: 시드로 대칭 실루엣을 무작위로 잘라 세트를 생성)
 
 ## unlanded
 | id | tag | branch | commit | at |
