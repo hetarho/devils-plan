@@ -212,12 +212,14 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-self-improve-polish-f526a778",
-      "head": "343d355a984a17204744a65125013fd761fe9584",
+      "head": "1c799068a4f45f4c2dadb45dfbc6555f646d3469",
       "land": "main",
       "status": "working",
-      "at": "2026-12-04T08:33:18.505Z",
+      "at": "2026-12-04T08:41:04.952Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "npm test"
+      ]
     },
     "13a3c7473e5a9f3e5d2ac7e0": {
       "id": "13a3c7473e5a9f3e5d2ac7e0",
