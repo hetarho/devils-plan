@@ -22,6 +22,7 @@
 - 261204 decided GAMES-16: Owner: pre-author and verify the irregular cuts and sample assembly for each puzzle. At the buzzer judge the assembled silhouette around an arbitrary fold after any rigid motion. Specify and test exactly how much placement error is accepted, including just-outside gaps, overlaps and angular drift. Treat edge snapping and judging as separate tolerances.
 - 261204 decided GAMES-19 T033: 대칭 퍼즐 세트의 조각 수와 가짓수는 요청에 없음 → 색마다 조각 4개, 색마다 직접 만든 세트 3종을 시드로 고름. 모두 사이트 창작이며 방송 도안·개수라고 하지 않음 (alt: 시드로 대칭 실루엣을 무작위로 잘라 세트를 생성)
 - 261204 decided GAMES-19 T032: 작업 중 겹친 배치를 막을지, 손 배치 오차를 어디까지 봐줄지 → 작업 중에는 어디든 놓을 수 있고 버저에서만 겹침·분리·반사 대칭을 판정. 맞춤 보조로 붙인 배치는 항상 통과하고 눈에 보이는 틈·겹침은 탈락 (alt: 겹치게 놓는 순간 서버가 거절)
+- 261204 decided GAMES-19: 한 연결 도형의 기준 → 변을 맞댄 조각만 이어진 것으로 보고 꼭짓점만 닿으면 분리로 판정. 돌려야만 겹치는 회전 대칭은 탈락. 기존 격자판 규칙과 같음 (alt: 꼭짓점 접촉도 연결로 인정)
 
 ## unlanded
 | id | tag | branch | commit | at |
