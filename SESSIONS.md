@@ -30,16 +30,6 @@
 - 261204 decided review/play-sheet-261204: 게임 정보 시트가 벤치와 초점을 움직임 → 열린 동안 정보 버튼을 유지 (alt: 별도 초점 복원 코드 | 현재 동작 유지)
 - 261204 decided review/stage-fit-261204: 게임판과 상태 영역에 중복 레이아웃 발생 → 관측 요청을 프레임 단위로 합침 (alt: 현행 유지 | 배치 방식 재설계)
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T036 | work | gusta-session-self-improve-polish-f526a778 | 03d95d51af2e | 2026-12-04T08:28Z |
-| T037 | work | gusta-session-self-improve-polish-f526a778 | 46924896635d | 2026-12-04T08:29Z |
-| T038 | work | gusta-session-self-improve-polish-f526a778 | b87288fe684a | 2026-12-04T08:33Z |
-| T039 | work | gusta-session-self-improve-polish-f526a778 | 40638d855d96 | 2026-12-04T08:34Z |
-| T041 | work | gusta-session-self-improve-polish-f526a778 | 1c799068a4f4 | 2026-12-04T08:40Z |
-| T040 | wallfit | gusta-session-start-wallfit-ac22f595 | ed23903 | 2026-12-04T09:16Z |
-
 ## log
 - 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
 - 261204 T040 done
