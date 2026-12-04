@@ -97,12 +97,14 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-ttart-c4b9e21f",
-      "head": "bd8c422e65c8c9aa6b721cf0a1cc96d06ac1e93f",
+      "head": "daf32388c28bd17cef18b2f621a0e4e37ca4c609",
       "land": "main",
       "status": "working",
-      "at": "2026-12-04T02:23:55.764Z",
+      "at": "2026-12-04T02:28:09.609Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "npm test"
+      ]
     }
   },
   "gate": null,
