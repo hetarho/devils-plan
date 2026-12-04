@@ -64,10 +64,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-bcast-bd06ed49",
-      "head": "c7573d186b50a4a54c581d31f1e1900caab15b34",
+      "head": "f4137c4c6f297ff0e3b774cb8dee0eadbd6cf21e",
       "land": "main",
       "status": "working",
-      "at": "2026-12-04T01:05:41.950Z",
+      "at": "2026-12-04T01:40:40.017Z",
       "agentChecks": [],
       "verificationCommands": []
     }
