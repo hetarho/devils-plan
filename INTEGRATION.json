@@ -125,6 +125,22 @@
         "npm test"
       ],
       "landed": "87fd149d6e8835254449d2bb9bf75587125f6e8a"
+    },
+    "52e4b83deb2fc2819886d5af": {
+      "id": "52e4b83deb2fc2819886d5af",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "indirect",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-indirect-010d3a3f",
+      "head": "87fd149d6e8835254449d2bb9bf75587125f6e8a",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-04T02:53:22.130Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
