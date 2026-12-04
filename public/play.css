@@ -101,9 +101,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 }
 
 /* Card Janggi: the seats and the board stay one block on the table, cut to the height it has; the cards I arrange are the dock. */
-#game .match-panel[data-match-layout="janggi"] { --board-chrome: 112px; --head-room: 215px; }
+#game .match-panel[data-match-layout="janggi"] { --board-chrome: 112px; --head-room: 215px; --table-min: min(300px, 62cqh); }
 #game .match-janggi-table { width: 100%; justify-items: center; gap: 8px; padding: 0; }
-#game .match-janggi-table > [data-match-style] { max-width: none; width: min(100%, calc((100cqh - var(--board-chrome)) * var(--table-aspect, 1))); }
+/* However little room is left, the board keeps squares a finger can hit and the seats keep their names on one line. */
+#game .match-janggi-table > [data-match-style] { max-width: none; width: min(100%, max(240px, calc((100cqh - var(--board-chrome)) * var(--table-aspect, 1)))); }
+#game .match-janggi-table > [data-match-style="janggi-board"] { width: min(100%, max(156px, calc((100cqh - var(--board-chrome)) * var(--table-aspect, 1)))); }
 #game .match-janggi-desk { width: 100%; }
 /* The status panel keeps its place in the shell whatever a table's own stylesheet asks for. */
 #game > .game-layout > .answer-panel { grid-row: auto; }
@@ -265,6 +267,18 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   /* Puzzle pieces line up six to a row, so a set of six stays on one line. */
   #game .match-rack > .match-control-list:has(.match-shape) { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
   #game .match-rack > .match-control-list:has(.match-shape) > * { min-width: 0; padding-inline: 2px; }
+
+  /* Card Janggi while I order my cards: the seats stand beside the board, so the cards and the seal under it stay in reach. */
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) { --table-min: 196px; --board-chrome: 8px; }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) [data-match-style="janggi-board"] .match-caption { display: none; }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) .match-help { -webkit-line-clamp: 1; }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) .match-janggi-table { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: 10px; }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) .match-janggi-table > [data-match-style="janggi-seats"] { grid-column: 1; width: auto; }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) [data-match-style="janggi-seats"] .match-control-list { grid-template-columns: minmax(0, 1fr); }
+  #game .match-panel[data-match-layout="janggi"]:has([data-match-style="janggi-queue"]) .match-janggi-table > [data-match-style="janggi-board"] { grid-column: 2; width: max(156px, calc((100cqh - var(--board-chrome)) * var(--table-aspect, 1))); }
+  #game .match-panel[data-match-layout="janggi"] .match-janggi-desk { gap: 8px; }
+  #game .match-panel[data-match-layout="janggi"] [data-match-style="janggi-queue"] .match-control { block-size: 64px; }
+  @media (min-width: 380px) { #game .match-panel[data-match-layout="janggi"] [data-match-style="janggi-hand"] .match-control { block-size: 104px; } }
 
   /* Picture tables: the rules fold behind a switch beside the phase line. */
   #game .auc-head { cursor: pointer; }
