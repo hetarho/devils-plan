@@ -1,25 +1,31 @@
 # PLAY Brain games
-> r5 | A shared game lobby and an original spatial puzzle for family and friends
+> r6 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
-- PLAY-2 [o] The room host selects three, five, or seven cube rounds and a difficulty when choosing the game. Cube rounds accept whole-number guesses until each player is correct. Award a fraction of one point based on the order of correct submissions. Earlier solves earn a larger fraction.
+- PLAY-2 [o] Cube Count plays one shared assembly at the difficulty the host chooses. It accepts whole-number guesses until the board closes. Award a fraction of one point based on the order of correct submissions. Earlier solves earn a larger fraction. A preset series started through the older API keeps its three, five or seven cube rounds.
 - PLAY-3 [o] The entry flow asks for an ID, lists open rooms, and lets a player open or enter a named lobby. The host opens the game picker from the lobby, starts one game, and returns the same members to the same lobby after the result.
   - The room list shows the title, occupancy, and whether admission is open.
-  - Admit up to sixteen players in the lobby. A game can start with the occupied seats, including one player for practice, when the count fits its broadcast field. The host can add or remove individual computer seats in the lobby. Starting leaves vacant seats empty.
+  - Admit up to sixteen players in the lobby. A game can start with the occupied seats when the count fits its broadcast field. A game that needs opponents requires two occupied seats. The host can add or remove individual computer seats in the lobby. Starting leaves vacant seats empty.
   - The default quiz flow reveals answers once everyone submits or the host reveals after submitting. Games with their own progression follow their catalogue decisions.
 - PLAY-4 [o] Use the Korean wordmark 두뇌게임 for the prototype. Use the generated acrylic cube photograph as supporting art for the cube game selection.
 - PLAY-5 [?] Further visual and interaction feedback after the room flow and gameplay are available.
 
 - PLAY-6 [o] Use the cube game as a reference review example. →! ARCH-4
   - Reference: The Devil's Plan: Dead Again episode 1 at about 26:55 and the [day-one rule summary](https://d.namu.moe/w/데블스%20플랜%3A%20데드%20어게인/1일차#s-3.2.2) support entering the total cube count. The rules summary records a 20-second lockout after a wrong answer, ranks by the first correct submission, and ends the mini-game when 15 of the 16 players have answered correctly. That order serves as the tiebreaker for the rest of Either Or. The owner confirmed continuous rotation at constant speed.
-  - Keep the original assemblies and 12-second revolution. Show each active player's solved status and order to everyone. Show an incorrect guess's feedback to its author and keep the input open immediately. After all active players solve, show the answer and run a shared three-second countdown. Advance to the next puzzle or the end of the game automatically. Preserve the inter-game results screen and piece reservation when another game follows. Leaving removes the player from the unsolved roster.
-  - Acceptance: enter through a room, watch the same assembly rotate without input, submit a wrong guess and retry on the same assembly. Use a second browser session to verify the first solver is visible, both see the countdown, and the next puzzle opens without clicking.
+  - Keep the original assemblies and 12-second revolution. Show each active player's solved status and order to everyone. Show an incorrect guess's feedback to its author and lock that player's input for 20 seconds. Close the board once every active player but one has solved it and rank the unsolved player last. A lone player closes it by solving. Then show the answer and run a shared three-second countdown. A preset series started through the older API keeps immediate retries and closes when every active player has solved. Advance to the next puzzle or the end of the game automatically. Preserve the inter-game results screen and piece reservation when another game follows. Leaving removes the player from the unsolved roster.
+  - Acceptance: enter through a room, watch the same assembly rotate without input, submit a wrong guess, wait out the 20-second lock and retry on the same assembly. Use a second browser session to verify the first solver is visible, both see the countdown, and the next puzzle opens without clicking.
+
+- PLAY-7 [o] Open a room in one of three modes: casual, tournament or practice.
+  - Casual is the open lobby. The host picks one game at a time and earned pieces carry over to the next game. →~GAMES-6
+  - Tournament takes 2 to 16 players through days of one main match and one prison match in the reference order. Eliminated players wait in exile and one of them can return for the last day. Two finalists play a best-of-three final. `games/tournament.mjs` owns the day order, the cut sizes and the exile, hidden trial and alliance token rules.
+  - Practice is one person's room. It stays off the room list and admits nobody else. Any game can start in it, and computers fill the seats of a game that needs opponents.
 
 ## flow
-- New player → choose ID → room list → open or join a named lobby → host picks one game → play → results → same lobby
+- New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 
 ## chg
+- r6 261204 PLAY-2✎ PLAY-3✎ PLAY-6✎ PLAY-7+ Host-chosen 3, 5 or 7 cube rounds → one board. Immediate retry until all solve → 20-second lock and closing at all but one. One-player starts for every game → two seats for games that need opponents. Add casual, tournament and practice modes.
 - r5 261203 PLAY-3✎ Preselected series and automatic bot fills → persistent lobby and one game at a time with chosen bot seats.
 - r4 261203 PLAY-2✎ PLAY-3✎ PLAY-6✎ One submission and host advance → retry until all solve, shared solve order and automatic countdown.
 - r3 261203 Record the evidence, local decisions and acceptance for cube counting.

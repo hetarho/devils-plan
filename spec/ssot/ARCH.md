@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r2 | Runtime, game source review, and verification
+> r3 | Runtime, game source review, and verification
 
 ## decisions
 - ARCH-1 [o] Use native browser modules and a Node.js HTTP server for the buildless preview. Keep rules shared between solo play and the room server. Store active rooms in process memory.
@@ -7,6 +7,7 @@
 - ARCH-3 [o] Verify puzzle invariants, independent room participants, and browser completion of the solo and room flows.
   - task, before each done commit: `npm test`
   - batch, before code push or final completion: `npm test`
+  - CI, on every push and pull request that changes code: `npm test`
 
 - ARCH-4 [o] For every game derived from a reference, record verification evidence before implementing its rules.
   - Record the episode and time or a direct rules reference alongside each core mechanic. Mark which facts were observed in the footage, stated in the rules or subtitles, supplied by the owner, or established for this site.
@@ -16,5 +17,6 @@
 - ARCH-5 [o] Use the site design system for shared visual primitives. →! DESIGN
 
 ## chg
+- r3 261204 ARCH-3✎ task and batch stages only → task, batch and CI stages.
 - r2 261203 Establish source-backed game acceptance and a shared design system.
 - r1 261203 initial
