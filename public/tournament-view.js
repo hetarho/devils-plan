@@ -173,7 +173,7 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
     } else body.append(make("p", "subtle", "방장이 매치를 시작하기를 기다리는 중이에요."));
     if (game.canTryTrial) {
       const trial = make("div", "frame tour-trial");
-      trial.append(fxSprite(FX.key, "tour-trial-icon"), make("p", "", "유배지에 숨겨진 신의 시험에 도전할 수 있어요. 성공하면 피스 10개와 함께 복귀하고, 실패하면 탈락해요. 토너먼트에서 단 한 명만 통과할 수 있어요."),
+      trial.append(fxSprite(FX.key, "tour-trial-icon"), make("p", "", "유배지에 숨겨진 신의 시험에 도전할 수 있어요. 성공하면 피스 10개와 함께 복귀하고, 실패하면 탈락해요. 하루에 한 명만 도전할 수 있고, 토너먼트에서 단 한 명만 통과할 수 있어요."),
         button("신의 시험 도전", "secondary", onTrial));
       body.append(trial);
     }

@@ -30,7 +30,7 @@ export function createTournament(ids, { seats } = {}) {
   const game = {
     size: ids.length, seats: seats ?? {}, day: 1, round: 0, dayIndex: 0, phase: "day-start",
     alive: [...ids], living: [], prison: [], exile: [], out: [], finalists: [],
-    exileOpen: ids.length > 3, exileGame: 0, trialPassed: false, trialTried: [],
+    exileOpen: ids.length > 3, exileGame: 0, trialPassed: false, trialTried: [], trialDay: 0,
     token: null, stage: null, log: [], finalWins: {}, finalRound: 0, champion: null,
   };
   if (ids.length === 2) {
@@ -220,6 +220,7 @@ export function settleStage(game, ranking, { passed = false, zones } = {}) {
     const [id] = stage.participants;
     game.exile = game.exile.filter(other => other !== id);
     game.trialTried.push(id);
+    game.trialDay = game.day;
     entry.passed = passed;
     if (passed) {
       game.trialPassed = true;
@@ -298,10 +299,11 @@ export function useToken(game, holder, target) {
 }
 
 // One exiled player may try the hidden trial before a main match. Passing returns them, failing removes them.
+// As the broadcast players put it, the trial takes one challenger a day.
 export function canTryTrial(game, id) {
   const cap = game.seats[TOURNAMENT_DAYS[game.dayIndex].main]?.max ?? Infinity;
   const returning = game.exile.length > 1 ? 1 : 0;
-  return game.exileOpen && !game.trialPassed && game.day > 1 && game.exile.includes(id) && !game.trialTried.includes(id) &&
+  return game.exileOpen && !game.trialPassed && game.day > 1 && game.exile.includes(id) && !game.trialTried.includes(id) && game.trialDay !== game.day &&
     ["before-main", "main"].includes(game.phase) && Boolean(game.stage) && game.stage.kind !== "trial" &&
     game.alive.length + 1 <= cap && !(game.lastDay && game.alive.length + 1 + returning > LAST_DAY_FIELD);
 }

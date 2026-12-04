@@ -165,6 +165,15 @@ test("one exiled player may take the trial once, returning on a pass and leaving
   settleStage(failed, [first], { passed: false });
   assert.ok(failed.out.some(entry => entry.id === first && entry.stage === "trial"));
   assert.equal(canTryTrial(failed, first), false);
+  // The trial takes one challenger a day, so the next exile waits for the following day.
+  assert.equal(canTryTrial(failed, second), false);
+  const today = failed.day;
+  for (let step = 0; step < 6 && failed.day === today; step += 1) {
+    if (failed.token) useToken(failed, failed.token.holder, null);
+    else settleStage(failed, failed.stage.participants);
+  }
+  assert.equal(failed.day, today + 1);
+  assert.ok(failed.exile.includes(second));
   assert.ok(canTryTrial(failed, second));
 });
 
