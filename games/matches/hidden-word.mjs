@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { openSync, readFileSync, readSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { botDueAt, botLevel, scheduleBots } from "../bot-level.mjs";
 import {
@@ -9,6 +9,9 @@ import { settle } from "./private-duels.mjs";
 const { words, answers } = JSON.parse(gunzipSync(readFileSync(new URL("./word-data/association.json.gz", import.meta.url))));
 const wordIndex = new Map(words.map((word, index) => [word, index]));
 const answerWords = Object.keys(answers);
+const answerColumns = new Map(answerWords.map((word, column) => [word, column]));
+const scoreFile = openSync(new URL("./word-data/scores.bin", import.meta.url), "r");
+const scoreRows = Array.from({ length: 128 }, () => ({ index: -1, scores: Buffer.alloc(answerWords.length) }));
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const threshold = 95;
 const hintLimit = 10;
@@ -27,21 +30,17 @@ const noun = value => typeof value === "string" ? value.normalize("NFC").trim() 
 const koreanWord = /^[가-힣]{1,15}$/;
 const percent = score => `${score.toFixed(1)}%`;
 
-// The bundled data ranks every noun by closeness to each hidden word. The show's numbers moved in half steps: a near
-// identical word passed 95, clearly related words sat near 80, loose ones near 50 and unrelated ones near 0.
-const lastRank = words.length - 1;
-const scale = [[1, 99.5], [40, 95], [600, 78], [5000, 55], [40000, 20], [lastRank, 0]];
-const places = new Map();
-
 function similarity(secret, hint) {
-  if (secret === hint) return 100;
-  if (!places.has(secret)) places.set(secret, new Map(answers[secret].nearest.map((index, place) => [index, place + 1])));
   const index = wordIndex.get(hint);
-  const stored = answers[secret].scores.charCodeAt(index) - 32;
-  const rank = Math.max(1, Math.min(lastRank, places.get(secret).get(index) ?? lastRank * (1 - stored / 100) ** 2));
-  const upper = Math.max(1, scale.findIndex(([edge]) => rank <= edge));
-  const [[near, high], [far, low]] = [scale[upper - 1], scale[upper]];
-  return Math.round(2 * (high + (low - high) * Math.log(rank / near) / Math.log(far / near))) / 2;
+  const row = scoreRows[index % scoreRows.length];
+  if (row.index !== index) {
+    const width = row.scores.length;
+    if (readSync(scoreFile, row.scores, 0, width, index * width) !== width) {
+      throw new Error("Incomplete Hidden Word score row");
+    }
+    row.index = index;
+  }
+  return row.scores[answerColumns.get(secret)] / 2;
 }
 
 function openEnvelopes(game) {

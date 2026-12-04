@@ -1,26 +1,21 @@
-"""Build the server's hint lookup from Korean fastText and MeCab-Ko-Dic."""
+"""Build the server's hint lookup from Korean language data."""
 
+import argparse
 import csv
 import gzip
 import json
 import re
-import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+from calibration import BASELINE_CURVE, GAME_EXAMPLES, calibrate, half_point_scores, mix, read_examples
+from signals import AssociationSignals, count_sentences, read_dictionary
 
-ANSWERS = """
-도마 접시 냄비 국자 수저 식탁 솥 가위 칫솔 수건 거울 비누
-침대 의자 서랍 이불 창문 베개 가방 상자 상의 모자 바지 양말
-우산 번개 안개 장갑 썰매 서리 난로 바람 장마 홍수 가뭄
-붓 액자 종이 연필 스케치 도서관 책장 사전 공책 포스터 사진 일기
-바퀴 철도 자전거 기차 신호등 택시 배낭 도로 등대 유람선 나침반 지도
-공원 벤치 분수 놀이 연못 갈대 구름 모래 파도 항구 지붕 텐트
-사과 당근 포도 상추 수박 고구마 우동 깍두기 생선 두부 떡 수프
-피아노 박자 악보 음계 소리 합창 북 건반 마이크 무대 가수 음악
-""".split()
+
+DATA_DIR = Path(__file__).parent
+ANSWERS = (DATA_DIR / "answers.txt").read_text(encoding="utf-8").split()
 KOREAN_WORD = re.compile(r"[가-힣]{1,15}\Z")
 
 
@@ -77,37 +72,78 @@ def add_compound_vectors(vectors, nouns, compounds):
             vectors[word] = vector
 
 
-def build_lookup(vectors):
+def rank_lookup(last_rank):
+    ranks = np.arange(1, last_rank + 1)
+    # Use the original rank buckets further down the list.
+    rank_buckets = np.minimum(99, np.rint(100 * (1 - np.sqrt(ranks / last_rank)))).astype(np.uint8)
+    # Retain strong auto hints and clues on both sides of the 95% threshold for bots.
+    nearby_count = max(80, int(np.count_nonzero(rank_buckets >= 94)))
+    bucket_ranks = np.clip(last_rank * (1 - np.arange(100) / 100) ** 2, 1, last_rank)
+    return bucket_ranks[rank_buckets], ranks[:nearby_count]
+
+
+def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
+    if len(ANSWERS) != len(set(ANSWERS)):
+        raise SystemExit("Answer words must be unique")
     missing = set(ANSWERS).difference(vectors)
     if missing:
         raise SystemExit(f"Missing answer vectors: {', '.join(sorted(missing))}")
     words = list(vectors)
     indices = {word: index for index, word in enumerate(words)}
-    matrix = np.stack(list(vectors.values()))
-    ranks = np.arange(1, len(words))
-    # Use the original rank-based scale with 100 reserved for the hidden word.
-    rank_scores = np.minimum(99, np.rint(100 * (1 - np.sqrt(ranks / len(ranks))))).astype(np.uint8)
-    # Retain strong auto hints and clues on both sides of the 95% threshold for bots.
-    nearby_count = max(80, int(np.count_nonzero(rank_scores >= 94)))
-    rows = {}
-    for answer in ANSWERS:
+    if association_for_answer is None:
+        matrix = np.stack(list(vectors.values()))
+        association_for_answer = lambda answer: matrix @ matrix[indices[answer]]
+    last_rank = len(words) - 1
+    bucket_ranks, nearest_ranks = rank_lookup(last_rank)
+    bucket_scores = half_point_scores(bucket_ranks, last_rank, curve)
+    nearest_scores = half_point_scores(nearest_ranks, last_rank, curve)
+    answers = {}
+    scores = np.empty((len(words), len(ANSWERS)), dtype=np.uint8)
+    for column, answer in enumerate(ANSWERS):
         index = indices[answer]
-        distances = -(matrix @ matrix[index])
+        distances = -association_for_answer(answer)
         neighbors = np.argsort(distances, kind="stable")
         neighbors = neighbors[neighbors != index]
         distances_in_order = distances[neighbors]
         score_ranks = np.searchsorted(distances_in_order, distances_in_order, side="left")
-        scores = np.full(len(words), 132, dtype=np.uint8)
-        scores[neighbors] = rank_scores[score_ranks] + 32
-        rows[answer] = {"scores": scores.tobytes().decode("latin1"), "nearest": neighbors[:nearby_count].tolist()}
-    return {"words": words, "answers": rows}
+        nearest = neighbors[:len(nearest_scores)]
+        scores[neighbors, column] = bucket_scores[score_ranks]
+        scores[nearest, column] = nearest_scores
+        scores[index, column] = 200
+        answers[answer] = {"nearest": nearest.tolist()}
+    return words, answers, scores
+
+
+def write_lookup(words, answers, scores):
+    # Store each hint's scores together so checking it against every answer reads one row.
+    scores.tofile(DATA_DIR / "scores.bin")
+    lookup = {"words": words, "answers": answers}
+    data = json.dumps(lookup, ensure_ascii=False, separators=(",", ":")).encode()
+    (DATA_DIR / "association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
 
 
 if __name__ == "__main__":
-    _, vec_path, *noun_paths = sys.argv
-    nouns, compounds = read_nouns(noun_paths)
-    vectors = read_vectors(vec_path, nouns)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("vectors", help="Korean fastText .vec or .vec.gz file")
+    parser.add_argument("nouns", nargs="+", help="MeCab-Ko-Dic seed CSV files")
+    parser.add_argument("--dictionary", help="Korean Basic Dictionary JSON ZIP")
+    parser.add_argument("--corpus", nargs="+", help="Korean Wikipedia parquet shards")
+    args = parser.parse_args()
+    if bool(args.dictionary) != bool(args.corpus):
+        parser.error("--dictionary and --corpus must be provided together")
+    nouns, compounds = read_nouns(args.nouns)
+    vectors = read_vectors(args.vectors, nouns)
     add_compound_vectors(vectors, nouns, compounds)
-    lookup = build_lookup(vectors)
-    data = json.dumps(lookup, ensure_ascii=False, separators=(",", ":")).encode()
-    Path(__file__).with_name("association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
+    association = None
+    curve = BASELINE_CURVE
+    if args.dictionary:
+        examples = read_examples(vectors)
+        reference_words = {answer for answer, _, _ in examples}
+        reference_words.update(answer for answer, _, _, _ in GAME_EXAMPLES)
+        corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
+        definitions, relations = read_dictionary(args.dictionary, vectors)
+        signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
+        buckets, near = rank_lookup(len(vectors) - 1)
+        weights, curve, penalty = calibrate(signals, examples, buckets, len(near))
+        association = lambda answer: mix(signals.for_answer(answer), weights, penalty)
+    write_lookup(*build_lookup(vectors, association, curve))

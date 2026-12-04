@@ -80,6 +80,13 @@ test("piggy banks pass hidden totals and award only a successful live challenge"
 
 const associations = JSON.parse(gunzipSync(readFileSync(new URL("./word-data/association.json.gz", import.meta.url))));
 
+test("hidden word draws 30 distinct words into six envelopes from 500 answers", () => {
+  const { game } = setup("word-compass");
+  assert.equal(Object.keys(associations.answers).length, 500);
+  assert.deepEqual(game.envelopes.map(words => words.length), [5, 5, 5, 5, 5, 5]);
+  assert.equal(new Set(game.envelopes.flat()).size, 30);
+});
+
 function hiddenWordTable(options) {
   const { engine, game } = setup("word-compass", options);
   game.seats.forEach((seat, index) => {
@@ -141,6 +148,12 @@ test("hidden word scores rare common nouns and proper nouns as hints", () => {
     assert.ok(Number.isInteger(game.hints[0].score * 2));
     assert.match(engine.hintError(game, word), /이미 공개한/);
   }
+});
+
+test("hidden word gives a kind of tofu a stronger clue than a food that shares its context", () => {
+  const { similarity } = matches["word-compass"];
+  assert.ok(similarity("두부", "순두부") >= 95);
+  assert.ok(similarity("두부", "소면") < 95);
 });
 
 test("hidden word reveals the closest noun on the hint cap or deadline and scores missed stages in order", () => {
