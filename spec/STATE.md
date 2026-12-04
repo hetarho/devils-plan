@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T031 | Distinguish catalogue game covers | GAMES-4 | - | todo | - |
 
 ## next
-- gusta-implement-task T031
+- no runnable task: plan next with gusta-sketch
