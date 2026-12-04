@@ -395,9 +395,10 @@ test("flag observation hides the answer grid and saved selections score at the d
   assert.equal(images.length, 30);
   assert.deepEqual(observing.puzzle.input.options, []);
   assert.deepEqual(observing.puzzle.grids, []);
-  assert.equal(memoryDuration(observing.puzzle), 40000);
+  // Thirty seconds of flags and the broadcast's five-second wait.
+  assert.equal(memoryDuration(observing.puzzle), 35000);
 
-  now += 40000;
+  now += 35000;
   const choosing = await request(path, undefined, token);
   assert.equal(choosing.puzzle.phase, "choose");
   assert.deepEqual(choosing.puzzle.memory, []);

@@ -7,6 +7,8 @@ const flagGroups = [
   "uy ar sv hn ni gt cr gr", "co ec ve am bg hu ir in ne",
   "bd jp kr vn cn ch tn tr al br za es pt", "bh qa ae kw om jo ps so",
 ].map(group => group.split(" "));
+// The broadcast waits five seconds between the last flag and the answer board.
+const blankTime = 5000;
 const flagLevels = {
   easy: { seen: 6, choices: 12, picks: 3, duration: 1700, repeats: 2, columns: 4 },
   normal: { seen: 10, choices: 25, picks: 5, duration: 1000, repeats: 3, columns: 5 },
@@ -37,7 +39,7 @@ export function flagMemory(random, difficulty, history = []) {
     pick(options.map(code => option(code, "")), picks, { min: 1, embedded: true }),
     solution,
     {
-      memory: [...range(repeats).flatMap(() => slides), memory(10000, [])],
+      memory: [...range(repeats).flatMap(() => slides), memory(blankTime, [])],
       grids: [grid(columns, options.map(code => flagCell(code, code)))],
       judge(value) {
         const hits = value.filter(code => solution.includes(code)).length;
