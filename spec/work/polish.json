@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-04T08:28:32.490Z",
-  "sourceCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+  "snapshotAt": "2026-12-04T08:29:51.182Z",
+  "sourceCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
   "group": {
     "id": "polish",
     "branch": "gusta-session-self-improve-polish-f526a778",
@@ -23,20 +23,14 @@
   },
   "summary": {
     "total": 4,
-    "completed": 1,
-    "remaining": 3,
+    "completed": 2,
+    "remaining": 2,
     "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T037",
-      "title": "Keep Symmetry pieces responsive during drag and drop",
-      "dep": [],
-      "status": "verifying"
-    },
     {
       "id": "T038",
       "title": "Keep action effects responsive and respect reduced motion",
@@ -47,7 +41,7 @@
       "id": "T039",
       "title": "Keep the play sheet trigger stable",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -71,6 +65,8 @@
       "submittedBase": "6c25952705466fffdebc0abbd331b22bb28c7008",
       "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
       "submittedAt": "2026-12-04T08:27:38.410Z",
+      "integratedCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+      "integratedAt": "2026-12-04T08:28:33.027Z",
       "risk": null,
       "review": {
         "id": "e503fc9f-9dd1-4a81-8c5f-b89200703566",
@@ -105,6 +101,13 @@
           "startedAt": "2026-12-04T08:27:32.189Z",
           "finishedAt": "2026-12-04T08:27:38.302Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check",
+          "startedAt": "2026-12-04T08:28:32.610Z",
+          "finishedAt": "2026-12-04T08:28:32.658Z"
+        }
       ]
     },
     {
@@ -119,9 +122,49 @@
       "contributors": [
         "codex-p037"
       ],
-      "status": "verifying",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-04T08:23:32.329Z",
-      "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b"
+      "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b",
+      "verifiedCommit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+      "submittedBase": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+      "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
+      "submittedAt": "2026-12-04T08:28:38.366Z",
+      "risk": null,
+      "review": {
+        "id": "eb0dde86-b512-4fbb-9ccc-e2f829892542",
+        "owner": "codex-r037",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T037 passes pinned review. The release path synchronously samples pointerup and its Shift state, invalidates the scheduled frame, and keeps the candidate visible through acknowledgment. Lock, unrelated pointer cancellation, set changes, and teardown cannot leave a pending drag frame. The existing snap and server geometry contracts stay intact. The verified source matches the submitted code. The receipts show 1,560 to 11 SVG mutations, no unrelated tile writes, desktop and touch interactions, three-color puzzle qualification, and 258 passing tests.",
+        "findings": [],
+        "commit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+        "baseCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+        "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
+        "createdAt": "2026-12-04T08:28:50.779Z",
+        "finishedAt": "2026-12-04T08:29:38.363Z"
+      },
+      "steps": [
+        {
+          "taskId": "T037",
+          "commit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+          "at": "2026-12-04T08:28:38.360Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-04T08:28:32.120Z",
+              "finishedAt": "2026-12-04T08:28:38.274Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-04T08:28:32.120Z",
+          "finishedAt": "2026-12-04T08:28:38.274Z"
+        }
+      ]
     },
     {
       "id": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
@@ -138,6 +181,22 @@
       "status": "doing",
       "createdAt": "2026-12-04T08:27:54.889Z",
       "startCommit": "6c25952705466fffdebc0abbd331b22bb28c7008"
+    },
+    {
+      "id": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "group": "polish",
+      "taskId": "T039",
+      "tasks": [
+        "T039"
+      ],
+      "lane": null,
+      "owner": "codex-p039",
+      "contributors": [
+        "codex-p039"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-04T08:29:01.582Z",
+      "startCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b"
     }
   ],
   "history": [
@@ -436,6 +495,180 @@
       "status": "verifying",
       "changes": {
         "status": "verifying"
+      }
+    },
+    {
+      "sequence": 16,
+      "at": "2026-12-04T08:28:32.789Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check",
+            "startedAt": "2026-12-04T08:28:32.610Z",
+            "finishedAt": "2026-12-04T08:28:32.658Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 17,
+      "at": "2026-12-04T08:28:33.027Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+        "integratedAt": "2026-12-04T08:28:33.027Z"
+      }
+    },
+    {
+      "sequence": 18,
+      "at": "2026-12-04T08:28:38.366Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+        "submittedBase": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+        "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
+        "submittedAt": "2026-12-04T08:28:38.366Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T037",
+            "commit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+            "at": "2026-12-04T08:28:38.360Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:28:32.120Z",
+                "finishedAt": "2026-12-04T08:28:38.274Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:28:32.120Z",
+            "finishedAt": "2026-12-04T08:28:38.274Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 19,
+      "at": "2026-12-04T08:28:50.780Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "eb0dde86-b512-4fbb-9ccc-e2f829892542",
+          "owner": "codex-r037",
+          "status": "reviewing",
+          "commit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+          "baseCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+          "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
+          "createdAt": "2026-12-04T08:28:50.779Z"
+        }
+      }
+    },
+    {
+      "sequence": 20,
+      "at": "2026-12-04T08:29:01.582Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+        "group": "polish",
+        "taskId": "T039",
+        "tasks": [
+          "T039"
+        ],
+        "lane": null,
+        "owner": "codex-p039",
+        "contributors": [
+          "codex-p039"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:29:01.582Z",
+        "startCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b"
+      }
+    },
+    {
+      "sequence": 21,
+      "at": "2026-12-04T08:29:02.444Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 22,
+      "at": "2026-12-04T08:29:38.364Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "eb0dde86-b512-4fbb-9ccc-e2f829892542",
+          "owner": "codex-r037",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T037 passes pinned review. The release path synchronously samples pointerup and its Shift state, invalidates the scheduled frame, and keeps the candidate visible through acknowledgment. Lock, unrelated pointer cancellation, set changes, and teardown cannot leave a pending drag frame. The existing snap and server geometry contracts stay intact. The verified source matches the submitted code. The receipts show 1,560 to 11 SVG mutations, no unrelated tile writes, desktop and touch interactions, three-color puzzle qualification, and 258 passing tests.",
+          "findings": [],
+          "commit": "fc0900c62b3af7380664f5f3f8ca4789dd4caf6d",
+          "baseCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+          "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
+          "createdAt": "2026-12-04T08:28:50.779Z",
+          "finishedAt": "2026-12-04T08:29:38.363Z"
+        }
+      }
+    },
+    {
+      "sequence": 23,
+      "at": "2026-12-04T08:29:49.850Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

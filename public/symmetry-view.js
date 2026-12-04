@@ -12,6 +12,10 @@ function graphic(tag, attrs = {}) {
   for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
   return el;
 }
+function setAttr(el, name, value) {
+  const text = String(value);
+  if (el.getAttribute(name) !== text) el.setAttribute(name, text);
+}
 function button(label, action) {
   const el = node('button', 'sym-button', label);
   el.type = 'button';
@@ -39,6 +43,9 @@ export function createSymmetryView(target, onPlay) {
   defs.append(finish);
   const plane = graphic('g', { class: 'sym-plane' });
   const tiles = graphic('g'), marks = graphic('g', { class: 'sym-snap', 'pointer-events': 'none' });
+  const edgeMark = graphic('line', { visibility: 'hidden' });
+  const cornerMark = graphic('circle', { r: 4, visibility: 'hidden' });
+  marks.append(edgeMark, cornerMark);
   const handle = graphic('g', { class: 'sym-handle', 'aria-label': '선택한 조각 회전 손잡이' });
   const stem = graphic('line', { 'pointer-events': 'none' });
   const knob = graphic('circle', { r: 12 });
@@ -63,7 +70,8 @@ export function createSymmetryView(target, onPlay) {
   panel.append(head, table, dock);
   target.replaceChildren(panel);
   const info = createInfo(panel);
-  let current, selected = -1, activeDrag, sending = false, latest, shownSet, shownModel, shownBoard;
+  let current, selected = -1, activeDrag, pendingPose, sending = false, latest, shownSet, shownModel, shownBoard;
+  const tileNodes = [];
 
   const bench = () => current?.bench;
   let portrait = false;
@@ -81,46 +89,59 @@ export function createSymmetryView(target, onPlay) {
   resize.observe(table);
   const playable = () => bench() && !bench().locked && !sending;
   function choose(piece) {
+    if (piece === selected) return;
     selected = piece;
     draw();
   }
-  function point(event) {
-    return new DOMPoint(event.clientX, event.clientY).matrixTransform(plane.getScreenCTM().inverse());
+  function point(event, inverse) {
+    return new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse);
+  }
+  function drawPiece(el, pose) {
+    setAttr(el, 'transform', 'translate(' + pose.x + ' ' + pose.y + ') rotate(' + pose.angle + ')');
+    setAttr(el.lastElementChild, 'transform', 'rotate(' + (-pose.angle - (portrait ? 90 : 0)) + ')');
+  }
+  function drawHandle(board, piece, { x, y, angle }) {
+    // Anchor the handle in the piece's own frame. It stays on the bench near an outer edge.
+    const radius = Math.max(...piece.outline.map(([a,b]) => Math.hypot(a,b))) + 16;
+    const direction = (angle - 90) * Math.PI / 180;
+    const hx = Math.max(14, Math.min(board.width - 14, x + radius * Math.cos(direction)));
+    const hy = Math.max(14, Math.min(board.height - 14, y + radius * Math.sin(direction)));
+    for (const circle of [hit, knob]) { setAttr(circle, 'cx', hx); setAttr(circle, 'cy', hy); }
+    setAttr(arrow, 'x', hx); setAttr(arrow, 'y', hy);
+    setAttr(stem, 'x1', x + (hx - x) * .76); setAttr(stem, 'y1', y + (hy - y) * .76);
+    setAttr(stem, 'x2', hx); setAttr(stem, 'y2', hy);
+  }
+  function drawMark(mark) {
+    const [a,b] = mark?.points ?? [];
+    setAttr(edgeMark, 'visibility', b ? 'visible' : 'hidden');
+    setAttr(cornerMark, 'visibility', a && !b ? 'visible' : 'hidden');
+    if (b) {
+      setAttr(edgeMark, 'x1', a[0]); setAttr(edgeMark, 'y1', a[1]);
+      setAttr(edgeMark, 'x2', b[0]); setAttr(edgeMark, 'y2', b[1]);
+    } else if (a) {
+      setAttr(cornerMark, 'cx', a[0]); setAttr(cornerMark, 'cy', a[1]);
+    }
   }
   function draw() {
     const board = bench();
     if (!board) return;
     const preview = activeDrag?.preview;
-    for (const el of tiles.children) {
-      const i = Number(el.dataset.piece);
-      const p = i === selected && preview ? preview : board.pieces[i];
-      el.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + p.angle + ')');
-      el.lastElementChild.setAttribute('transform', 'rotate(' + (-p.angle - (portrait ? 90 : 0)) + ')');
-      el.setAttribute('aria-pressed', String(i === selected));
-      el.setAttribute('tabindex', board.locked ? '-1' : '0');
+    const overlay = preview ?? pendingPose;
+    const movingPiece = preview ? selected : pendingPose?.piece;
+    for (const piece of board.pieces) {
+      const el = tileNodes[piece.piece];
+      drawPiece(el, piece.piece === movingPiece ? overlay : piece);
+      setAttr(el, 'aria-pressed', piece.piece === selected);
+      setAttr(el, 'tabindex', board.locked ? -1 : 0);
     }
-    const p = board.pieces[selected];
-    const enabled = p && !board.locked;
+    const piece = board.pieces[selected];
+    const enabled = piece && !board.locked;
     left.disabled = right.disabled = !enabled;
-    hint.textContent = p ? '조각 ' + (selected + 1) : '조각을 선택하세요';
+    const selection = piece ? '조각 ' + (selected + 1) : '조각을 선택하세요';
+    if (hint.textContent !== selection) hint.textContent = selection;
     handle.style.display = enabled ? '' : 'none';
-    if (enabled) {
-      const { x, y, angle } = preview ?? p;
-      // Anchor the handle in the piece's own frame. It stays on the bench near an outer edge.
-      const radius = Math.max(...p.outline.map(([a,b]) => Math.hypot(a,b))) + 16;
-      const direction = (angle - 90) * Math.PI / 180;
-      const hx = Math.max(14, Math.min(board.width - 14, x + radius * Math.cos(direction)));
-      const hy = Math.max(14, Math.min(board.height - 14, y + radius * Math.sin(direction)));
-      for (const circle of [hit, knob]) { circle.setAttribute('cx', hx); circle.setAttribute('cy', hy); }
-      arrow.setAttribute('x', hx); arrow.setAttribute('y', hy);
-      const sx = x + (hx - x) * .76, sy = y + (hy - y) * .76;
-      for (const [key,v] of Object.entries({ x1:sx, y1:sy, x2:hx, y2:hy })) stem.setAttribute(key,v);
-    }
-    marks.replaceChildren();
-    if (preview?.mark) {
-      const [a,b] = preview.mark.points;
-      marks.append(b ? graphic('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]}) : graphic('circle',{cx:a[0],cy:a[1],r:4}));
-    }
+    if (enabled) drawHandle(board, piece, movingPiece === selected ? overlay : piece);
+    drawMark(preview?.mark);
   }
 
   function render(view) {
@@ -128,8 +149,9 @@ export function createSymmetryView(target, onPlay) {
     const board = bench();
     const explanation = view.rules + ' ' + instructions;
     if (ruleText.textContent !== explanation) ruleText.textContent = explanation;
-    if (shownBoard !== JSON.stringify(view.boards)) {
-      shownBoard = JSON.stringify(view.boards);
+    const boardKey = JSON.stringify(view.boards);
+    if (shownBoard !== boardKey) {
+      shownBoard = boardKey;
       const record = node('ul', 'match-results');
       for (const entry of view.boards[0].cells) record.append(node('li', '', entry.text + ' · ' + entry.detail));
       info.replaceChildren(rules, node('h3', '', view.boards[0].label), record);
@@ -144,31 +166,40 @@ export function createSymmetryView(target, onPlay) {
     const message = view.help === view.rules ? '조각을 끌어 옮기고 둥근 손잡이로 돌리세요.' : view.help;
     if (feedback.textContent !== message) feedback.textContent = message;
     feedback.hidden = false;
-    if (shownSet !== board.set || !tiles.children.length) {
-      selected = -1; shownSet = board.set;
-      fitBoard();
-      svg.dataset.tone = board.sets[board.set].tone;
-      colors.replaceChildren(...board.sets.map(({label,tone}, set) => {
+    if (!colors.childElementCount) {
+      colors.append(...board.sets.map(({label,tone}, set) => {
         const tab = button(label, () => send({ type:'panel', set }));
         tab.dataset.tone = tone;
-        tab.setAttribute('aria-pressed', String(set === board.set));
         return tab;
       }));
+    }
+    for (const [set, tab] of Array.from(colors.children).entries()) {
+      setAttr(tab, 'aria-pressed', set === board.set);
+      tab.disabled = board.locked;
+    }
+    if (shownSet !== board.set || !tileNodes.length) {
+      selected = -1; shownSet = board.set;
+      svg.dataset.tone = board.sets[board.set].tone;
+      tileNodes.length = 0;
       tiles.replaceChildren(...board.pieces.map(({piece, outline}) => {
-        const tile = graphic('g', { class:'sym-piece', role:'button', tabindex:'0', 'data-piece':piece,
+        const tile = graphic('g', { class:'sym-piece', role:'button', 'data-piece':piece,
           'aria-label': board.sets[board.set].label + ' 조각 ' + (piece + 1) });
         tile.append(graphic('polygon',{points:outline.map(p => p.join(',')).join(' ')}));
         const label = graphic('text',{'text-anchor':'middle',dy:'.35em','pointer-events':'none'});
         label.textContent = piece + 1; tile.append(label);
+        tileNodes[piece] = tile;
         return tile;
       }));
-    }
-    for (const tab of colors.children) tab.disabled = board.locked;
-    draw();
+      fitBoard();
+    } else draw();
   }
   function update(view) {
     if (activeDrag && view.bench?.set === shownSet && !view.bench.locked) { latest = view; return; }
-    if (activeDrag) cancelDrag();
+    if (activeDrag) {
+      stopDrag();
+      latest = undefined;
+    }
+    if (pendingPose && (view.bench?.set !== pendingPose.set || view.bench.locked)) pendingPose = undefined;
     const key = JSON.stringify([view.bench, view.help, view.boards, view.phase]);
     if (key !== shownModel) { shownModel = key; render(view); }
     else current = view;
@@ -176,8 +207,17 @@ export function createSymmetryView(target, onPlay) {
   async function send(action) {
     if (!playable() || activeDrag) return;
     sending = true;
+    if (action.type === 'pose') {
+      pendingPose = action;
+      applyLatest();
+      draw();
+    }
     try { await onPlay(null, current.turn, action); }
-    finally { sending = false; draw(); }
+    finally {
+      pendingPose = undefined;
+      sending = false;
+      draw();
+    }
   }
   function pose(p) {
     return send({ type:'pose', set:bench().set, piece:selected, x:p.x, y:p.y, angle:p.angle });
@@ -188,15 +228,25 @@ export function createSymmetryView(target, onPlay) {
     return assist ? snap(pieces, selected) : fitPose(pieces[selected]);
   }
   function turn(by) {
-    if (playable() && selected >= 0) void pose(preview({ angle:bench().pieces[selected].angle + by }, false));
+    if (playable() && !activeDrag && selected >= 0) void pose(preview({ angle:bench().pieces[selected].angle + by }, false));
+  }
+  function applyLatest() {
+    if (!latest) return;
+    const view = latest;
+    latest = undefined;
+    update(view);
+  }
+  function stopDrag() {
+    const { pointerId, frame } = activeDrag;
+    activeDrag = undefined;
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    if (svg.hasPointerCapture(pointerId)) svg.releasePointerCapture(pointerId);
+    svg.classList.remove('is-dragging');
   }
   function cancelDrag() {
     if (!activeDrag) return;
-    const { pointerId } = activeDrag;
-    activeDrag = undefined;
-    if (svg.hasPointerCapture(pointerId)) svg.releasePointerCapture(pointerId);
-    svg.classList.remove('is-dragging');
-    if (latest) { const view = latest; latest = undefined; update(view); }
+    stopDrag();
+    applyLatest();
     draw();
   }
   svg.addEventListener('focusin', event => {
@@ -207,37 +257,72 @@ export function createSymmetryView(target, onPlay) {
     if (!playable() || activeDrag || event.button !== 0) return;
     const tile = event.target.closest('[data-piece]'), rotating = handle.contains(event.target);
     if (!tile && !rotating) { choose(-1); return; }
-    if (tile) { choose(Number(tile.dataset.piece)); tiles.append(tile); tile.focus({preventScroll:true}); }
-    const origin = bench().pieces[selected], at = point(event);
-    activeDrag = { pointerId:event.pointerId, origin, start:at, rotating, moved:false };
+    const inverse = plane.getScreenCTM()?.inverse();
+    if (!inverse) return;
+    if (tile) choose(Number(tile.dataset.piece));
+    const origin = bench().pieces[selected];
+    if (!origin) return;
+    const held = tileNodes[selected];
+    if (held !== tiles.lastElementChild) tiles.append(held);
+    held.focus({preventScroll:true});
+    const start = point(event, inverse);
+    activeDrag = { pointerId:event.pointerId, origin, start, rotating, moved:false, samples:[], frame:undefined };
     svg.setPointerCapture(event.pointerId);
     svg.classList.add('is-dragging');
     event.preventDefault();
   });
-  function move(event) {
-    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
-    const { origin, start, rotating } = activeDrag, at = point(event);
-    if (!activeDrag.moved && Math.hypot(at.x-start.x,at.y-start.y) < 1) return;
-    activeDrag.moved = true;
+  function dragPose(drag) {
+    const { origin, start, rotating, samples } = drag;
+    const sample = samples.at(-1);
+    const inverse = plane.getScreenCTM()?.inverse();
+    if (!inverse) return;
+    const at = point(sample, inverse);
+    if (!drag.moved) {
+      // Detect the first meaningful movement even when the pointer returned before this frame.
+      const farEnough = p => Math.hypot(p.x - start.x, p.y - start.y) >= 1;
+      drag.moved = farEnough(at) || samples.some(event => farEnough(point(event, inverse)));
+    }
+    samples.length = 0;
+    if (!drag.moved) return;
     const change = rotating ? { angle:origin.angle + (Math.atan2(at.y-origin.y,at.x-origin.x) - Math.atan2(start.y-origin.y,start.x-origin.x)) * 180 / Math.PI }
       : { x:origin.x + at.x-start.x, y:origin.y + at.y-start.y };
-    activeDrag.preview = preview(change, !event.shiftKey);
-    draw();
+    return preview(change, !sample.shiftKey);
   }
-  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointermove', event => {
+    const drag = activeDrag;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    drag.samples.push(event);
+    if (drag.frame !== undefined) return;
+    drag.frame = requestAnimationFrame(() => {
+      drag.frame = undefined;
+      const pose = dragPose(drag);
+      if (!pose) return;
+      drag.preview = pose;
+      drawPiece(tileNodes[selected], pose);
+      drawHandle(bench(), drag.origin, pose);
+      drawMark(pose.mark);
+    });
+  });
   svg.addEventListener('pointerup', event => {
     if (activeDrag?.pointerId !== event.pointerId) return;
-    move(event);
-    const candidate = activeDrag.preview;
-    cancelDrag();
-    if (candidate && playable()) void pose(candidate);
+    activeDrag.samples.push(event);
+    const candidate = dragPose(activeDrag);
+    if (!candidate) { cancelDrag(); return; }
+    stopDrag();
+    void pose(candidate);
   });
-  svg.addEventListener('pointercancel', cancelDrag);
-  svg.addEventListener('lostpointercapture', event => { if (activeDrag?.pointerId === event.pointerId) cancelDrag(); });
+  function pointerCancelled(event) {
+    if (activeDrag?.pointerId === event.pointerId) cancelDrag();
+  }
+  svg.addEventListener('pointercancel', pointerCancelled);
+  svg.addEventListener('lostpointercapture', pointerCancelled);
   svg.addEventListener('keydown', event => {
+    if (activeDrag) {
+      if (event.key === 'Escape') { event.preventDefault(); cancelDrag(); }
+      return;
+    }
     const el = event.target.closest('[data-piece]');
     if (!el || !playable()) return;
-    if (event.key === 'Escape') { cancelDrag(); return; }
     const minor = event.shiftKey, step = minor ? limits.fineMove : limits.moveStep;
     const p = bench().pieces[Number(el.dataset.piece)];
     const shift = (dx,dy) => ({ x:p.x+(portrait ? dy : dx), y:p.y+(portrait ? -dx : dy) });
@@ -248,5 +333,11 @@ export function createSymmetryView(target, onPlay) {
     event.preventDefault(); choose(p.piece);
     if (change) void pose(preview(change, !minor));
   });
-  return { update, destroy() { resize.disconnect(); cancelDrag(); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() {
+    resize.disconnect();
+    if (activeDrag) stopDrag();
+    current = latest = undefined;
+    info.remove();
+    target.replaceChildren();
+  } };
 }

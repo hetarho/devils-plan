@@ -24,16 +24,14 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T037 | Keep Symmetry pieces responsive during drag and drop | ARCH | - | todo | - |
 | T038 | Keep action effects responsive and respect reduced motion | ARCH | - | todo | - |
 | T039 | Keep the play sheet trigger stable | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| polish | 2 | 4 | 1 | 3 | 2 | 0 | 0 | 2026-12-04T08:28:32.490Z | [history](work/polish.json) |
+| polish | 2 | 4 | 2 | 2 | 2 | 0 | 0 | 2026-12-04T08:29:51.182Z | [history](work/polish.json) |
 
 ## next
 - inspect work board for remaining tasks
-- gusta-implement-task T037
 - gusta-implement-task T038
