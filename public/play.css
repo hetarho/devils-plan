@@ -62,7 +62,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .match-info .auc-record-head { padding: 4px 2px; }
 
 /* A table screen in any window that is not wide: the status is one line over the table, with the way into the game
-   information at its end. Standings, records and results open from it in the sheet. */
+   information at its end. While the sheet borrows that content, its opener stays in place for focus restoration. */
 @media (max-width: 1179px), (max-height: 599px) {
   #game > .game-layout.table-layout { grid-template: "status" auto "stage" minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; }
   #game .table-layout > .board-panel { grid-area: stage; }
@@ -74,7 +74,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
   #game .table-layout > .answer-panel > :is(#question-help, .progress, .play-info),
   #game .garden-layout:not(.finished-layout) > .answer-panel > #question { display: none; }
-  #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner):not([hidden])) > .info-toggle { display: inline-flex; }
+  #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner):not([hidden])) > .info-toggle,
+  #game .table-layout > .answer-panel > .info-toggle[aria-expanded="true"] { display: inline-flex; }
   #game .table-layout #round-actions:has(> :not([hidden])) { display: flex; gap: 8px; margin-top: 2px; }
   #game .table-layout #round-actions > * { flex: 1 1 0; min-height: 36px; padding-block: 3px; }
   #game .table-layout #game-pieces:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; }
@@ -87,7 +88,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .answer-panel > * { flex: none; }
   #game .table-layout > .answer-panel > .play-info { flex: 0 1 auto; min-height: 0; overflow: hidden; align-content: start; }
   #game .table-layout > .answer-panel > .play-info.is-clipped { mask-image: linear-gradient(#000 calc(100% - 46px), #0000); }
-  #game .table-layout > .answer-panel:has(> .play-info.is-clipped) > .info-toggle { display: inline-flex; align-self: start; margin-top: 8px; }
+  #game .table-layout > .answer-panel:has(> .play-info.is-clipped) > .info-toggle,
+  #game .table-layout > .answer-panel > .info-toggle[aria-expanded="true"] { display: inline-flex; align-self: start; margin-top: 8px; }
 }
 #game .info-toggle, .match-help-toggle, .match-chip {
   align-items: center; min-height: 28px; padding: 1px 10px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004;
