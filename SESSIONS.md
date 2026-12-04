@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | fit | hq-dev1-pve2-vm2 | pair | 2026-12-04T05:16Z | 2026-12-04T05:16Z | - | gusta-session-start-fit-c8c2227d | 1c418807bd67 | 6d9f3b45f9e65e5e9793b218 |
-| art | hq-dev1-pve2-vm2 | pair | 2026-12-04T06:00Z | 2026-12-04T06:00Z | T031 | catalogue-game-covers | 3c8dad0c4bed | 592bb274702d5ca1796814c7 |
+| art | hq-dev1-pve2-vm2 | pair | 2026-12-04T06:00Z | 2026-12-04T06:02Z | - | catalogue-game-covers | 588ddfdd81b9 | 592bb274702d5ca1796814c7 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -24,8 +24,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T030 | indirect | gusta-session-start-indirect-010d3a3f | f1c6d71f5025 | 2026-12-04T03:18Z |
+| T031 | art | catalogue-game-covers | 588ddfdd81b9 | 2026-12-04T06:02Z |
 
 ## log
+- 261204 T031 done
 - 261204 design room picker: fade mode highlights across each card and keep the catalogue still during selection
 - 261204 T030 done
 - 261204 T029 done
@@ -45,4 +47,3 @@
 - 261203 T004 done
 - 261203 T003 done
 - 261203 T002 done
-- 261203 T001 done
