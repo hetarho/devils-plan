@@ -2,6 +2,7 @@
 .mode-card {
   --frame-width: var(--frame-medium);
   position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   align-content: start;
@@ -19,9 +20,9 @@
 .mode-card::before {
   content: "";
   position: absolute;
-  inset: -40% -10% auto;
-  height: 90%;
-  background: radial-gradient(ellipse at 50% 60%, var(--mode-glow, #e9b56c55), #0000 68%);
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 85% at 50% 16%, var(--mode-glow, #e9b56c55), transparent);
   opacity: .55;
   transition: opacity .25s;
   pointer-events: none;

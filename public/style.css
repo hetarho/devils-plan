@@ -91,6 +91,8 @@ legend { margin-bottom: var(--space-2); }
 }
 .settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .settings-grid input, .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
+#match-variant-setting:has(select:disabled) { visibility: hidden; }
+#match-format { min-block-size: 1lh; }
 .bot-setting { display: flex; align-items: center; gap: var(--space-2); }
 .bot-setting input { width: 1rem; height: 1rem; margin: 0; }
 #create-room { white-space: nowrap; }
@@ -298,6 +300,7 @@ legend { margin-bottom: var(--space-2); }
   .occupancy, .room-status { font-size: 11px; }
   .settings-grid { gap: var(--space-2); }
   .settings-grid select { padding-inline: var(--space-1); }
+  #match-format { min-block-size: 2lh; }
   .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .board-panel { --frame-width: var(--frame-medium); }
   .board-stage { height: clamp(240px, 72vw, 334px); }
@@ -306,6 +309,7 @@ legend { margin-bottom: var(--space-2); }
   .puzzle-tile { min-height: 34px; padding-inline: 2px; }
 }
 @media (max-width: 360px) {
+  #match-format { min-block-size: 3lh; }
   .screen-heading .primary { padding-inline: var(--space-1); }
   .screen-heading { gap: var(--space-2); }
   .settings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

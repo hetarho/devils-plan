@@ -38,6 +38,8 @@ export function createCatalogue(list, filters) {
     input.value = game.id;
     input.setAttribute("aria-label", game.name);
     input.setAttribute("aria-describedby", `${origin.id} ${description.id}`);
+    // A partially visible card can be clicked while its radio is outside the scrollport.
+    card.addEventListener("click", () => input.focus({ preventScroll: true }));
     card.append(art, caption, input);
     list.append(card);
     cards.set(game.id, { card, input, game });
