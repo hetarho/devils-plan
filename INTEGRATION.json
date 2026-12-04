@@ -144,6 +144,22 @@
       "verificationCommands": [
         "npm test"
       ]
+    },
+    "592bb274702d5ca1796814c7": {
+      "id": "592bb274702d5ca1796814c7",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "art",
+      "kind": "implementation",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "catalogue-game-covers",
+      "head": "3c8dad0c4beded93f9eb41e1f87885321e55f391",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-04T06:00:41.556Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": {
