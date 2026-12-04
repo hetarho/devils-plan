@@ -11,7 +11,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 2 | 2 | - | 0 |
+| DESIGN | 3 | 3 | - | 0 |
 | GAMES | 17 | 17 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 
@@ -19,7 +19,7 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T027 | Card Janggi tabletop and private card editing | DESIGN GAMES | - | todo | - |
-| T028 | Physical auction tokens and code cards | DESIGN | T027 | todo | - |
+| T028 | Physical code cards and poker deck | DESIGN | T027 | todo | - |
 
 ## next
 - gusta-implement-task T027
