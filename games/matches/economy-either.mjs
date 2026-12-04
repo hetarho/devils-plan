@@ -44,6 +44,11 @@ function award(game, id, count) {
   game.awards[id] = (game.awards[id] ?? 0) + count;
 }
 
+// Choice 3 runs in the broadcast order: winning teams, then the captains of losing teams, then the solo players.
+// The team results are revealed together once both team steps are in, before the solo players choose.
+const thirdStep = squad => squad?.won ? 0 : squad ? 1 : 2;
+const thirdWait = ["승리 팀이 선택 3-1을 정하는 중이에요.", "패배 팀 대표가 선택 3-2를 정하는 중이에요.", "개인 참가자가 선택 3-3을 정하는 중이에요."];
+
 // The two options a seat is offered for a numbered choice, or nothing when that seat has no say.
 function ballotFor(game, index, player) {
   const seats = alive(game).length;
@@ -56,6 +61,7 @@ function ballotFor(game, index, player) {
       "혼자 네모 세기를 해요. 이기면 승점 7점, 지면 3점을 잃어요."] };
     case 2: {
       const squad = squadOf(game, player.id);
+      if (thirdStep(squad) !== game.third) return null;
       if (squad?.won) return { title: "선택 3-1 · 독식 또는 헌신", choices: ["독식", "헌신"], idle: 1, details: [
         "대표가 승점 5점, 두 팀원이 1점씩 받아요.", "대표가 승점 1점, 두 팀원이 3점씩 받아요."],
         extra: `${squad.label} 세 명의 다수결로 정해요. 대표는 ${playerFor(game, squad.captain).name}.` };
@@ -151,7 +157,7 @@ function finishChild(game, now) {
     }
     note(game, "네모 세기 종료 · 승리 " + (state.teams.filter(unit => unit.won).map(unit => unit.label).join(", ") || "없음"));
     if (game.squads.length) stage(game, "captain", now, 45000);
-    else openVote(game, 2, now);
+    else openThird(game, now);
   } else if (type === "duel") {
     const winner = state.teams.find(unit => unit.won);
     for (const unit of winner ? state.teams : []) {
@@ -174,12 +180,22 @@ function settleCaptains(game, now) {
     squad.captain = [...squad.members].sort((a, b) => tally(b) - tally(a) || squad.hits[b] - squad.hits[a] || orderOf(game, a) - orderOf(game, b))[0];
     note(game, `${squad.label} 대표 · ${playerFor(game, squad.captain).name}`);
   }
-  openVote(game, 2, now);
+  openThird(game, now);
+}
+
+// Opens one step of choice 3. A step with nobody to ask is passed at once.
+function openThird(game, now, step = 0) {
+  game.ballot = 2;
+  game.third = step;
+  if (voters(game).length) openVote(game, 2, now);
+  else settleThird(game, now);
 }
 
 const captainVoters = game => game.squads.flatMap(squad => squad.members.filter(id => !playerFor(game, id).left && !squad.votes[id]));
 
 function settleThird(game, now) {
+  if (game.third === 2) return settleSolo(game, now);
+  if (game.third === 0) return openThird(game, now, 1);
   for (const squad of game.squads) {
     const members = squad.members.map(id => playerFor(game, id));
     const lead = playerFor(game, squad.captain);
@@ -197,6 +213,10 @@ function settleThird(game, now) {
     }
     note(game, `선택 3 · ${squad.label} ${squad.verdict}`);
   }
+  openThird(game, now, 2);
+}
+
+function settleSolo(game, now) {
   const solo = alive(game).filter(row => row.solo);
   for (const row of solo) if (row.choices[2] !== 0) row.points -= 1;
   const bold = solo.filter(row => row.choices[2] === 0);
@@ -502,7 +522,7 @@ function view(game, id, now) {
         control(ballot.choices[1], { type: "vote", choice: 1 }, ballot.details[1], "mint"),
       ] });
     }
-    result.help = [cardHelp[game.ballot], ballot?.extra, !player ? "관전 중이에요." : !ballot ? "이번 선택은 대표가 정해요. 결과를 기다려 주세요." :
+    result.help = [cardHelp[game.ballot], ballot?.extra, !player ? "관전 중이에요." : !ballot ? (game.ballot === 2 ? thirdWait[game.third] + " " : "") + "결과를 기다려 주세요." :
       chosen !== undefined ? `'${ballot.choices[chosen]}' 선택 완료. 다른 사람을 기다리고 있어요.` :
         game.ballot === 8 ? `내 피스 ${owned(game, id)}개. 모두 고르면 결과를 공개해요.` : "모두 고르면 결과를 공개해요. 시간이 지나면 자동으로 정해져요."]
       .filter(Boolean).join(" ");

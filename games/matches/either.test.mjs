@@ -16,11 +16,15 @@ const no = (game, id, move, now = 5) => assert.equal(either.act(game, id, move, 
 const points = game => Object.fromEntries(game.players.map(row => [row.id, row.points]));
 
 // Everyone answers a numbered choice; `picks` maps an id to option 0 or 1, the rest take `other`.
+// Choice 3 opens in steps, so the seats are asked again until nobody new can answer.
 function vote(game, picks = {}, other = 1, now = 5) {
   const index = game.ballot;
-  for (const row of game.players) {
-    if (game.phase === "vote" && game.ballot === index && row.choices[index] === undefined) {
-      either.act(game, row.id, { type: "vote", choice: picks[row.id] ?? other }, now);
+  for (let asked = true; asked;) {
+    asked = false;
+    for (const row of game.players) {
+      if (game.phase === "vote" && game.ballot === index && row.choices[index] === undefined) {
+        asked = either.act(game, row.id, { type: "vote", choice: picks[row.id] ?? other }, now) || asked;
+      }
     }
   }
 }
@@ -119,13 +123,26 @@ test("choice 2 seats exact teams of three and choice 3 splits by the rectangle r
   for (const id of ["p3", "p4", "p5"]) ok(game, id, { type: "captain", target: "p5" });
   assert.equal(game.phase, "vote");
   assert.deepEqual(game.squads.map(squad => squad.captain), ["p1", "p5"]);
+  // The broadcast order: the winning team chooses first, then the losing captain. Both team results are revealed
+  // together, and only then do the solo seats choose.
   assert.match(either.view(game, "p0", 0).title, /선택 3-1/);
+  for (const id of ["p5", "p6"]) {
+    assert.equal(either.view(game, id, 0).groups.length, 0);
+    assert.match(either.view(game, id, 0).help, /승리 팀이 선택 3-1/);
+    no(game, id, { type: "vote", choice: 0 });
+  }
+  // Winning team: two of three pick 독식.
+  for (const [id, choice] of [["p0", 0], ["p1", 0], ["p2", 1]]) ok(game, id, { type: "vote", choice });
+  assert.deepEqual(points(game), { p0: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: -3, p7: 7 }, "nothing is revealed yet");
   assert.match(either.view(game, "p5", 0).title, /선택 3-2/);
-  assert.match(either.view(game, "p6", 0).title, /선택 3-3/);
   assert.equal(either.view(game, "p3", 0).groups.length, 0);
-  no(game, "p3", { type: "vote", choice: 0 });
-  // Winning team: two of three pick 독식. Losing team: the captain alone picks 질책. Solo seats: one 도전, one 안전.
-  vote(game, { p0: 0, p1: 0, p2: 1, p5: 1, p6: 1, p7: 0 });
+  for (const id of ["p3", "p6"]) no(game, id, { type: "vote", choice: 0 });
+  // Losing team: the captain alone picks 질책.
+  ok(game, "p5", { type: "vote", choice: 1 });
+  assert.deepEqual(points(game), { p0: 1, p1: 5, p2: 1, p3: -2, p4: -2, p5: 0, p6: -3, p7: 7 });
+  assert.match(either.view(game, "p6", 0).title, /선택 3-3/);
+  // Solo seats: one 도전, one 안전.
+  vote(game, { p6: 1, p7: 0 });
   assert.deepEqual(points(game), { p0: 1, p1: 5, p2: 1, p3: -2, p4: -2, p5: 0, p6: -4, p7: 7 });
   assert.deepEqual(game.awards, { p7: 3 });
   assert.equal(game.ballot, 3);
