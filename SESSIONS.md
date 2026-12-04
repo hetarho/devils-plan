@@ -30,7 +30,13 @@
 - 261204 decided review/ui-motion-261204: 첫 화면 지연 로딩, 대칭 퍼즐 드래그, 공유 효과의 관측된 문제 → 세 작업 채택 (alt: 진단만 기록 | 화면 전면 변경)
 - 261204 decided review/play-sheet-261204: 게임 정보 시트가 벤치와 초점을 움직임 → 열린 동안 정보 버튼을 유지 (alt: 별도 초점 복원 코드 | 현재 동작 유지)
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T036 | work | gusta-session-self-improve-polish-f526a778 | 03d95d51af2e | 2026-12-04T08:28Z |
+
 ## log
+- 261204 T036 integrated
 - 261204 gusta-create-task review/ui-motion-261204 T036–T038; planning publication held for the final main update by owner request
 - 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
 - 261204 T035 done
@@ -50,4 +56,3 @@
 - 261204 gusta-update-ssot GAMES PLAY ARCH start
 - 261204 fix gems: exchange history names both seats so the cards cross
 - 261204 fix flags: answer board holds five of the shown flags again
-- 261203 T010 done
