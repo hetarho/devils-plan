@@ -35,13 +35,14 @@
   - Pieces that overlap stay visibly overlapped. Every piece has an accessible name with its colour and number, and its outline stays distinct without colour.
   - A seat that has finished or left sees its bench locked.
 
-- DESIGN-9 [o] Wall Go keeps its board at one size and in one place from the first pawn to the result. Nothing that changes with the turn or the phase takes room from the board or gives it back. →!DESIGN-7 →~GAMES-14
-  - The turn line stays on one line. A long stage name gives way before the name of whose turn it is.
+- DESIGN-9 [o] Wall Go keeps its board at one size and in one place while the game is played, from the first pawn to the settled areas. Nothing that changes with the turn or the phase takes room from the board or gives it back. →!DESIGN-7 →~GAMES-14
+  - The turn line stays on one line. The stage gives way first, then a long name. The step and whose turn it is stay whole.
   - Each seat is a tag of one fixed height: colour, name and one note line. The note shows the wall break left, a confirmed survivor, a seat that left, or the first-round area during the one-on-one. The seat whose turn it is is marked.
-  - My move under the board keeps the height of its tallest state. The prompt, the pawn-kind buttons and the result fit inside it.
+  - My move under the board keeps the height of its tallest state. The prompt, the pawn-kind buttons and the result fit inside it. Beside the board it takes the height that is left.
   - The wall to break is chosen on the board: the walls in the way are marked and pressed. There is no list of buttons for it.
-  - The result is one row per seat: rank, name, area, largest area and outcome.
-  - The first-round areas of all three seats stay in the game information during the one-on-one.
+  - The result is one row per seat: rank, name, area and outcome. The largest area shows only between equal areas, whole or not at all; a row too narrow for it leaves it to the game information.
+  - The areas and largest areas of a settled round stay in the game information: the first round's during the one-on-one, the final ones at the result.
+  - The row the play shell adds above the table once the game is over, with the button that moves on, is not covered: on a narrow screen the table makes room for it.
 
 ## chg
 - r8 261204 DESIGN-7✎ DESIGN-9+ A status line that grows by a row when the turn clock shows → one height with the clock's room kept. Wall Go board that resizes with the seats, the prompt and the buttons → one size and place for the whole game.
