@@ -230,10 +230,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-wallfit-ac22f595",
-      "head": "6c2555b6f93b72a0eb466335f853d07581c6962e",
+      "head": "355e0bfb4c7c539f7e68436a9bfde2394dd4ade4",
       "land": "main",
       "status": "working",
-      "at": "2026-12-04T08:30:28.841Z",
+      "at": "2026-12-04T09:17:25.998Z",
       "agentChecks": [],
       "verificationCommands": []
     }
