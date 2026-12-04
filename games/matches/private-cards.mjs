@@ -3,8 +3,14 @@ import { range, sum } from "../toolkit.mjs";
 import { engineGame, step, botDelay, seatFor, seatName, control, group, board, finish, validIndex } from "./private-common.mjs";
 
 const suits = ["♠", "♥", "♣", "♦"];
+const suitNames = { "♠": "스페이드", "♥": "하트", "♣": "클로버", "♦": "다이아몬드" };
 const deck = suits.flatMap((suit, i) => range(13).map(offset => ({ suit, rank: offset + 2, tone: i % 2 ? "red" : "ink" })));
-const face = ({ suit, rank }) => `${suit} ${({11:"J",12:"Q",13:"K",14:"A"})[rank] ?? rank}`;
+const printedRank = rank => ({ 11: "J", 12: "Q", 13: "K", 14: "A" })[rank] ?? String(rank);
+const face = ({ suit, rank }) => `${suit} ${printedRank(rank)}`;
+const pokerCard = ({ suit, rank, tone }, detail) => ({
+  text: printedRank(rank), symbol: suit, tone, detail, appearance: "poker-face",
+  ariaLabel: [suitNames[suit] + " " + printedRank(rank), detail].filter(Boolean).join(" · "),
+});
 const pokerNames = ["하이 카드", "원 페어", "투 페어", "트리플", "스트레이트", "플러시", "풀 하우스", "포 카드", "스트레이트 플러시"];
 
 function handRank(cards) {
@@ -176,23 +182,26 @@ const poker = {
     const place = index => String.fromCharCode(65 + index);
     const faces = board("16장 게임판", 4, game.open.map((card, index) => {
       const pickers = revealed ? revealed.finalHands.filter(entry => entry.marks.includes(index)).map(entry => name(entry.id)) : [];
+      const marked = marks.includes(index);
       return {
-        text: showCards || revealed ? face(card) : marks.includes(index) ? `${place(index)} · 내 말` : place(index),
-        detail: revealed ? [place(index), ...pickers].join(" · ") : showCards ? place(index) : undefined,
-        tone: pickers.length || marks.includes(index) ? "gold" : showCards || revealed ? card.tone : "card-back",
-        ...(eligible && (marks.length < 2 || marks.includes(index)) && { action: { type: "mark", index }, drop: { index } }),
+        ...(showCards || revealed
+          ? pokerCard(card, [place(index), ...pickers].join(" · "))
+          : { text: marked ? `${place(index)} · 내 말` : place(index), symbol: marked ? "marker" : undefined,
+            appearance: "poker-back", tone: "card-back" }),
+        ...(eligible && (marks.length < 2 || marked) && { action: { type: "mark", index }, drop: { index } }),
       };
-    }), "card-board");
+    }), "poker-board");
     return {
+      layout: "poker",
       title: showCards ? "기억 포커 · 카드 위치를 기억하세요" : game.phase === "mark" ? "기억 포커 · 고를 카드 두 장에 말 놓기" : "기억 포커 · 대결 결과",
       phase: game.phase, dueAt: game.dueAt,
       help: `${rule} · ${game.duel.map(name).join(" ↔ ")} · ${game.set + (revealed ? 0 : 1)}세트. 공유 카드 3장과 합쳐 가장 높은 족보가 되는 두 장을 고르세요. 상대의 말은 공개 전까지 보이지 않아요.`,
-      boards: [ladder, faces, ...(!showCards ? [board("공유 카드", 3, game.shared.map(card => ({ text: face(card), tone: card.tone })), "card-board")] : []),
+      boards: [ladder, faces, ...(!showCards ? [board("공유 카드", 3, game.shared.map(card => pokerCard(card)), "poker-shared")] : []),
         ...(revealed ? [board(revealed.winner ? `${name(revealed.winner)} 승` : "무승부 · 새 카드로 다시 대결해요", 2,
           revealed.finalHands.map(entry => ({ text: `${name(entry.id)} · ${entry.rank.name}`, detail: entry.hand.map(face).join("  ") })))] : [])],
       groups: eligible ? [group(`내 말 · ${2 - marks.length}개 남음`, marks.length === 2 ?
         [control("두 장 확정", { type: "lock" }, "gold")] :
-        [{ label: "말", detail: "가려진 카드 위에 놓기", tone: "gold", drag: { type: "mark" } }])] : [],
+        [{ label: "말", detail: "가려진 카드 위에 놓기", symbol: "marker", appearance: "poker-marker", tone: "gold", drag: { type: "mark" } }])] : [],
       results,
     };
   },
@@ -275,8 +284,14 @@ const poker = {
 };
 
 const forms = ["◆", "●", "▲", "■", "⬟"];
+const formShapes = ["diamond", "circle", "triangle", "square", "pentagon"];
+const formNames = ["마름모", "원", "삼각형", "정사각형", "오각형"];
 const colors = ["amber", "purple", "mint", "blue", "red"];
 const colorNames = ["황동색", "보라색", "청록색", "파란색", "붉은색"];
+const codeCard = card => ({
+  text: card.id, detail: String(card.number), tone: colors[card.color], symbol: formShapes[card.form], appearance: "code-card",
+  ariaLabel: `${card.id} · ${card.number}번 · ${colorNames[card.color]} ${formNames[card.form]}`,
+});
 
 function makeCode(game) {
   const size = 26;
@@ -398,15 +413,21 @@ const code = {
     const activity = game.activity;
     const discarded = game.phase === "pause" && !game.cleared;
     const boards = [
-      board("단서 카드", 3, game.layout.rules.map(rule => ({ text: rule.label, detail: String(rule.value), tone: "blue" }))),
+      board("단서 카드", 3, game.layout.rules.map(rule => {
+        const form = forms.indexOf(rule.value);
+        return {
+          text: rule.label, detail: form === -1 ? String(rule.value) : formNames[form],
+          appearance: "code-clue", symbol: formShapes[form],
+        };
+      }), "code-clues"),
       board("공개 카드", 7, game.layout.deck.map(card => ({
-        text: `${card.id}   ${forms[card.form]}`, detail: String(card.number), tone: colors[card.color],
+        ...codeCard(card),
         ...(canMark && { drag: { type: "place", card: card.id }, action: { type: "pick", card: card.id } }),
-      })), "card-board"),
+      })), "code-deck"),
       ...(marks.length ? [board("내 등록대 · 알파벳순", 4, marks.map((mark, index) => ({
-        text: mark ?? "빈 슬롯", tone: mark ? "gold" : "empty",
+        ...(mark ? codeCard(game.layout.deck[mark.charCodeAt(0) - 65]) : { text: "빈 슬롯", appearance: "code-empty" }),
         ...(canMark && { drop: { index }, ...(mark && { action: { type: "remove", index } }) }),
-      })), "card-board")] : []),
+      })), "code-rack")] : []),
       board("생존 확정 · 잠금", Math.min(4, game.seats.length), game.seats.map(player => ({
         text: player.name, tone: player.solved ? "mint" : undefined,
         detail: player.left ? "자리 비움" : player.solved ? `${game.qualified.indexOf(player.id) + 1}번째 생존 확정` :
@@ -416,6 +437,7 @@ const code = {
       ...(discarded ? [board("풀지 못한 문제의 코드", 1, [{ text: game.layout.solution, detail: "같은 라운드에서 새 문제가 나와요" }])] : []),
     ];
     return {
+      layout: "code",
       title: game.phase === "buzz" ? `${seatName(game, game.buzz)}의 대답 시간 · 10초` : game.phase === "pause" ? "공개 판정" :
         game.phase === "finished" ? "비밀 코드 결과" : `${game.round}라운드 · 조건에 맞는 카드 네 장을 찾으면 버저`,
       phase: game.phase, dueAt: game.dueAt,

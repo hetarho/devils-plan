@@ -20,7 +20,7 @@ The commentary attributes the 95.5% score for 대기 and 열 to connections acro
 - Use the site's original envelope words and room piece balance. The same room policy sets the new-room starting piece and final match rewards.
 - At the 15-minute hint deadline, reveal the closest unused noun as at the ten-hint limit. Prior clues remain public through the presenter's turn. The site rejects the hidden word itself and repeated hints for that word.
 - Use 45-second setup windows and select from the remaining legal choices for an absent participant. Reveal sealed guesses when everyone has submitted or the five-minute deadline expires.
-- The site scores known common and proper nouns using Korean fastText vectors, dictionary senses, and corpus co-occurrence. The score combines those signals with lexical relationships and fits the display scale to broadcast examples. [Data sources and validation](../../games/matches/word-data/README.md)
+- The site scores known common and proper nouns using Korean fastText vectors, dictionary senses, and corpus co-occurrence. The builder follows dictionary concepts into shared Wikipedia articles and compares Korean definitions with multilingual E5. It calibrates the 95% transition and ordinary hint percentages against the observed broadcast scores. [Data sources and validation](../../games/matches/word-data/README.md)
 
 ## parked
 

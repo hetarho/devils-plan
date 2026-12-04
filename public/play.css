@@ -86,6 +86,24 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .match-dock > * { flex: 1 1 auto; min-width: min(100%, 150px); }
 .match-dock > .match-entry, .match-dock > .match-rack { flex-basis: 100%; }
 
+/* Memory Poker: the cards are cut to the height the table has, so all sixteen stay in view. */
+#game .match-table [data-match-style^="poker-"] .match-grid {
+  max-width: max(240px, min(440px, calc((100cqh - var(--board-chrome, 58px) - 24px) * var(--match-columns) / var(--match-rows) * 8 / 9)));
+}
+/* Beside the sixteen cards the shared cards and the verdict share the second column, so the result needs no scroll. */
+@container (min-width: 580px) {
+  #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) > [data-match-style="poker-board"] { grid-row: 1 / span 3; }
+  #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) > :not([data-match-style^="poker-"]) { grid-column: 2; }
+}
+
+/* Card Janggi: the seats and the board stay one block on the table, cut to the height it has; the cards I arrange are the dock. */
+#game .match-panel[data-match-layout="janggi"] { --board-chrome: 112px; --head-room: 215px; }
+#game .match-janggi-table { width: 100%; justify-items: center; gap: 8px; padding: 0; }
+#game .match-janggi-table > [data-match-style] { max-width: none; width: min(100%, calc((100cqh - var(--board-chrome)) * var(--table-aspect, 1))); }
+#game .match-janggi-desk { width: 100%; }
+/* The status panel keeps its place in the shell whatever a table's own stylesheet asks for. */
+#game > .game-layout > .answer-panel { grid-row: auto; }
+
 /* Wall Go and Point Gomoku: the board fills the room the table has; the seats and my tray sit along its far edge. */
 #game #variant-board { grid-template-columns: minmax(0, 1fr); }
 #game #variant-board:has(.board-fit), #game #variant-board:has(.garden-table) { height: 100%; grid-template-rows: minmax(0, 1fr); }
@@ -289,6 +307,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game > .game-layout { grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 320px); gap: 8px; }
   #game > .game-layout.table-layout { grid-template-columns: minmax(0, 1fr) clamp(170px, 24vw, 230px); }
   #game .match-panel { gap: 6px; padding: 8px 10px; --board-chrome: 42px; --head-room: 62px; }
+  #game .match-panel[data-match-layout="janggi"] { --board-chrome: 96px; --head-room: 120px; }
+  #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+  #game [data-match-layout="poker"] .match-surfaces > [data-match-style="poker-shared"] { order: 0; }
+  #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) > [data-match-style="poker-board"] { grid-row: 1 / span 3; }
+  #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) > :not([data-match-style^="poker-"]) { grid-column: 2; }
   #game .match-panel:not(:has(.match-table[hidden])) .match-help { -webkit-line-clamp: 1; }
   /* Every pixel of height goes to the table: the title and the rules move over the dock. */
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {

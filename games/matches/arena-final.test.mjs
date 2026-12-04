@@ -212,7 +212,10 @@ test("card janggi starts with the big piece on the middle of the back row and th
   assert.deepEqual(layout(0).map(pawn => pawn.cell).sort((a, b) => a - b), [1, 2, 3, 7]);
   assert.deepEqual(layout(1).map(pawn => pawn.cell).sort((a, b) => a - b), [22, 26, 27, 28]);
   assert.deepEqual(game.pawns.filter(pawn => pawn.royal).map(pawn => pawn.cell), [2, 27]);
-  assert.equal(matches["card-program"].view(game, "a", 0).boards[0].cells.length, 30);
+  const { cells } = matches["card-program"].view(game, "a", 0).boards[0];
+  assert.equal(cells.length, 30);
+  assert.deepEqual(cells.filter(cell => cell.text).map(cell => cell.text), ["王", "王"]);
+  assert.equal(cells.filter(cell => cell.symbol?.endsWith("-pawn")).length, 6);
 });
 
 test("card janggi cards move one step, a knight jump, to any neighbour, one or two diagonals, or two straight", () => {
@@ -292,6 +295,44 @@ test("card janggi lets the second player set four cards first, reveals both firs
   assert.equal(game.phase, "move");
   assert.equal(game.order[game.active], first);
   assert.match(rule.view(game, first.id, now).groups.find(group => group.label === "공개 이동 카드").controls[game.seats.indexOf(second)].detail, /^산양/);
+});
+
+test("card janggi inserts, exchanges and returns cards only in the owner's unlocked program", () => {
+  const rule = matches["card-program"];
+  const game = setup("card-program", 2);
+  const [first, second] = game.order;
+  const play = (type, details) => rule.act(game, second.id, { type, ...details }, 1);
+  const place = (card, index, from) => play("place-card", { card, index, from });
+
+  assert.equal(place(0, 2), false);
+  assert.equal(place(0, 0), true);
+  assert.equal(place(1, 0), true);
+  assert.equal(place(2, 2), true);
+  assert.deepEqual(second.program, [1, 0, 2]);
+  const queue = rule.view(game, second.id).groups.find(group => group.style === "janggi-queue").controls;
+  assert.deepEqual(queue[0].dropFrom, [1, 2, null]);
+  assert.deepEqual(queue[3].dropFrom, [0, 1, null]);
+  assert.equal(place(0, 0), false);
+  assert.equal(place(2, 0, 2), true);
+  assert.deepEqual(second.program, [2, 0, 1]);
+  assert.equal(place(2, 3, 0), true);
+  assert.equal(place(2, 3, 2), false);
+  assert.deepEqual(second.program, [0, 1, 2]);
+  assert.equal(play("return-card", { card: 2, from: 1 }), false);
+  assert.equal(play("return-card", { card: 1, from: 1 }), true);
+  assert.equal(place(4, 2), true);
+  assert.equal(place(3, 0), true);
+  assert.equal(place(1, 0), false);
+  assert.equal(place(3, 1, 0), true);
+  assert.deepEqual(second.program, [0, 3, 2, 4]);
+  assert.ok(!rule.view(game, first.id).groups.some(group => group.style === "janggi-queue" &&
+    group.controls.some(control => control.drag)));
+  assert.equal(play("seal"), true);
+  assert.equal(play("return-card", { card: 4, from: 3 }), false);
+  janggiProgram(rule, game, first.id, [1, 2, 3, 4, 0]);
+  const revealed = rule.view(game, "spectator").groups.find(group => group.style === "janggi-revealed");
+  assert.match(revealed.controls[game.seats.indexOf(second)].detail, /^수달/);
+  assert.deepEqual(revealed.controls[game.seats.indexOf(second)].diagram, [13, 11, 17, 7]);
 });
 
 test("card janggi hands a late player's move to the rival, using the late player's card and pieces", () => {

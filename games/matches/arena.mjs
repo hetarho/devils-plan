@@ -471,6 +471,8 @@ const moveCards = [
 ];
 const janggiWidth = 5;
 const janggiHeight = 6;
+const factionTones = ["red", "blue"];
+const factionNames = ["적색", "청색"];
 const camp = [2, 27];
 // Big piece first, then the three small pieces beside and in front of it.
 const janggiStart = [[2, 1, 3, 7], [27, 26, 28, 22]];
@@ -581,6 +583,51 @@ function programCount(game, seat) {
   return seat.firstDeck && game.seats.length === 2 && seat !== game.order[0] ? 4 : 5;
 }
 
+function movementCard(card) {
+  return {
+    label: card.name, detail: card.hint, appearance: "janggi-card",
+    diagram: card.offsets.map(([x, y]) => (y + 2) * 5 + x + 2),
+  };
+}
+
+function programControls(game, seat) {
+  const slots = programCount(game, seat);
+  const used = seat.program;
+  const hand = {
+    label: `나만 보는 이동 카드 · ${used.length}/${slots}`, style: "janggi-hand",
+    controls: moveCards.map((card, index) => ({
+      ...movementCard(card), ...action(card.name, "card", { card: index }),
+      ...(used.includes(index) ? { appearance: "janggi-used", diagram: undefined } : {}),
+      drag: { type: "place-card", card: index }, disabled: used.includes(index) || used.length >= slots,
+    })),
+  };
+  const queue = {
+    label: "이동 순서", style: "janggi-queue", columns: slots,
+    controls: range(slots).map(index => {
+      const card = used[index];
+      const dropFrom = range(used.length).filter(from =>
+        from !== index && (card !== undefined || from < used.length - 1));
+      if (used.length < slots) dropFrom.push(null);
+      return {
+        ...(card === undefined ? { appearance: "janggi-empty", label: "빈 슬롯" } : movementCard(moveCards[card])),
+        badge: index + 1,
+        ariaLabel: `${index + 1}번 슬롯 · ${card === undefined ? "비어 있음" : moveCards[card].name + " · " + moveCards[card].hint}`,
+        drag: card === undefined ? undefined : { type: "place-card", card, from: index },
+        ...(index <= used.length && dropFrom.length && { drop: { index }, dropFrom }),
+      };
+    }),
+  };
+  const commands = {
+    label: "", style: "janggi-commands",
+    controls: [
+      { ...action("마지막 카드 빼기", "unpick"), text: "카드 빼기", detail: "선택 카드 또는 마지막 카드",
+        disabled: !used.length, drop: { type: "return-card" }, dropFrom: range(used.length) },
+      { ...action("카드 뒷면으로 고정", "seal"), text: "순서 봉인", disabled: used.length !== slots, tone: "selected" },
+    ],
+  };
+  return [hand, queue, commands];
+}
+
 const janggi = {
   create(settings) {
     const game = base(settings);
@@ -596,6 +643,29 @@ const janggi = {
     if ((game.phase === "program" || (game.phase === "reorder" && mover === seat)) && !seat.locked) {
       if (move.type === "card" && isIndex(move.card, moveCards.length) && !seat.program.includes(move.card) && seat.program.length < programCount(game, seat)) {
         seat.program.push(move.card);
+        return true;
+      }
+      if (move.type === "place-card" && isIndex(move.card, moveCards.length) &&
+          isIndex(move.index, programCount(game, seat)) && move.index <= seat.program.length) {
+        const program = seat.program;
+        const from = program.indexOf(move.card);
+        if (from < 0) {
+          if (move.from !== undefined || program.length >= programCount(game, seat)) return false;
+          program.splice(move.index, 0, move.card);
+        } else if (move.from !== from || move.index === from) {
+          return false;
+        } else if (move.index < program.length) {
+          [program[from], program[move.index]] = [program[move.index], program[from]];
+        } else {
+          if (from === program.length - 1) return false;
+          program.splice(from, 1);
+          program.push(move.card);
+        }
+        return true;
+      }
+      if (move.type === "return-card" && isIndex(move.card, moveCards.length) &&
+          isIndex(move.from, seat.program.length) && seat.program[move.from] === move.card) {
+        seat.program.splice(move.from, 1);
         return true;
       }
       if (move.type === "unpick" && seat.program.length) {
@@ -685,52 +755,59 @@ const janggi = {
     const planning = Boolean(seat) && (game.phase === "program" || (game.phase === "reorder" && mover === seat)) && !seat.locked;
     const moving = Boolean(seat) && ["move", "force"].includes(game.phase) && chooser === seat;
     const moves = moving ? janggiMoves(game, mover) : [];
-    const board = { label: "장기판", style: "chess", columns: janggiWidth, cells: range(janggiWidth * janggiHeight).map(cell => {
+    const board = { label: "장기판", style: "janggi-board", columns: janggiWidth, cells: range(janggiWidth * janggiHeight).map(cell => {
       const pawn = game.pawns.find(piece => piece.cell === cell);
-      const destination = moves.some(move => move.to === cell);
+      const from = moves.filter(move => move.to === cell).map(move => move.from);
       const origin = moves.some(move => move.from === cell);
+      const home = camp.indexOf(cell);
       return {
-        text: pawn ? pawn.royal ? "大" : "●" : camp.includes(cell) ? "진영" : "",
-        tone: pawn ? pawn.faction ? "blue" : "red" : destination ? "target" : undefined,
-        ariaLabel: `${Math.floor(cell / janggiWidth) + 1}행 ${cell % janggiWidth + 1}열${pawn ? ` · ${pawn.royal ? "큰 말" : "작은 말"}` : ""}`,
+        text: pawn?.royal ? "王" : "",
+        symbol: pawn && !pawn.royal ? `${factionTones[pawn.faction]}-pawn` : undefined,
+        appearance: pawn ? pawn.royal ? "janggi-royal" : "janggi-soldier" : undefined,
+        tone: pawn && factionTones[pawn.faction],
+        home: factionTones[home],
+        ariaLabel: [
+          `${Math.floor(cell / janggiWidth) + 1}행 ${cell % janggiWidth + 1}열`,
+          pawn && `${factionNames[pawn.faction]} ${pawn.royal ? "큰 말" : "작은 말"}`,
+          home >= 0 && `${factionNames[home]} 진영`,
+          from.length && (pawn ? "잡을 수 있는 말" : "이동 가능"),
+        ].filter(Boolean).join(" · "),
         drag: origin ? { type: "move", from: cell } : undefined,
-        drop: destination ? { to: cell } : undefined,
+        drop: from.length ? { to: cell } : undefined,
+        dropFrom: from.length ? from : undefined,
       };
     }) };
-    const results = [...game.seats.map(player => `${format(player)} · ${player.score}승`), ...game.log.slice(-3)];
-    const groups = [];
-    if (planning) groups.push({ label: `나만 보는 이동 카드 · ${seat.program.length}/${programCount(game, seat)}`,
-      controls: [...moveCards.map(({ name, hint }, card) => ({ ...action(name, "card", { card }),
-        detail: seat.program.includes(card) ? `${seat.program.indexOf(card) + 1}번째 · ${hint}` : hint,
-        disabled: seat.program.includes(card), tone: seat.program.includes(card) ? "selected" : "paper" })),
-        { ...action("마지막 카드 빼기", "unpick"), disabled: !seat.program.length },
-        { ...action("카드 뒷면으로 고정", "seal"), disabled: seat.program.length !== programCount(game, seat) }] });
-    else if (moving && !moves.length) groups.push({ label: "이동할 수 있는 말이 없어요", controls: [action("차례 넘기기", "pass")] });
+    const groups = planning ? programControls(game, seat) : [];
+    groups.push({ label: "", style: "janggi-seats", controls: game.seats.map((player, index) => ({
+      label: format(player), detail: `${factionNames[index]} · ${player.score}승`,
+      tone: factionTones[index], appearance: "janggi-seat",
+    })) });
+    if (moving && !moves.length) groups.push({ label: "이동할 수 있는 말이 없어요", controls: [action("차례 넘기기", "pass")] });
     if (["move", "force", "reorder"].includes(game.phase)) {
-      groups.push({ label: "공개 이동 카드", controls: game.seats.map(player => ({ label: format(player),
-        detail: liveCard(player) && !(game.phase === "reorder" && player === mover) ?
-          `${liveCard(player).name} · ${liveCard(player).hint} · 뒷면 ${player.program.length - 1}장` : "카드 순서를 다시 정하는 중",
-        tone: player === mover ? "active" : "paper" })) });
-      if (seat?.program.length > 1 && !planning) groups.push({ label: "내 남은 카드 순서",
-        controls: seat.program.slice(1).map(card => ({ label: moveCards[card].name, detail: moveCards[card].hint, tone: "paper" })) });
-      if (moving && moves.length) {
-        const preview = new Set(liveCard(mover).offsets.map(([x, y]) => (y + 2) * 5 + x + 2));
-        board.label = `장기판 · ${liveCard(mover).name} 카드`;
-        return { title: forced ? `${mover.name} 님의 말을 대신 옮기기` : "내 말 이동", phase: game.phase, dueAt: game.dueAt, boards: [board,
-          { label: "현재 카드의 이동 모양", style: "paper", columns: 5, compact: true,
-            cells: range(25).map(index => ({ text: index === 12 ? "말" : preview.has(index) ? "●" : undefined, tone: preview.has(index) ? "target" : undefined })) }],
-          help: forced ? "상대가 시간을 넘겼어요. 상대의 공개 카드대로 상대 말 하나를 골라 옮기세요." :
-            liveCard(mover).slide ? "대각선으로 두 칸 갈 때는 첫 칸이 비어 있어야 해요." : undefined,
-          groups, results };
-      }
+      groups.push({ label: "공개 이동 카드", style: "janggi-revealed", controls: game.seats.map(player => {
+        const card = game.phase === "reorder" && player === mover ? undefined : liveCard(player);
+        return card ? {
+          ...movementCard(card), caption: player === mover ? "현재 차례" : undefined,
+          detail: `${card.name} · ${card.hint} · 뒷면 ${player.program.length - 1}장`,
+          label: format(player), tone: player === mover ? "active" : undefined,
+        } : { label: format(player), detail: "카드 순서를 다시 정하는 중", appearance: "janggi-back" };
+      }) });
+      if (seat?.program.length > 1 && !planning) groups.push({ label: "내 남은 카드 순서", style: "janggi-remaining",
+        controls: seat.program.slice(1).map((card, index) => ({ ...movementCard(moveCards[card]), badge: index + 2 })) });
     }
+    const movingNow = moving && moves.length > 0;
     return {
+      layout: "janggi",
       title: game.phase === "finished" ? "카드 장기 결과" : planning ? "이동 카드 순서 만들기" :
         game.phase === "between" ? "다음 판 준비" : game.phase === "program" ? "상대도 카드 순서를 정하는 중" :
+        movingNow ? forced ? `${mover.name} 님의 말을 대신 옮기기` : "내 말 이동" :
         forced ? `${chooser.name} 님이 ${mover.name} 님의 말을 옮기는 중` : `${mover.name} 차례`,
       phase: game.phase, dueAt: game.dueAt, boards: [board], groups,
-      help: planning ? "상대에게 순서가 보이지 않아요. 한 장씩 순서를 정하세요." : "큰 말을 상대 시작 칸에 들이거나 상대 큰 말을 잡으세요.",
-      results,
+      help: planning ? "카드를 슬롯에 놓으세요. 슬롯끼리 옮기면 두 카드의 순서가 바뀝니다. 왼쪽 카드부터 사용합니다." :
+        movingNow && forced ? "상대가 시간을 넘겼어요. 상대의 공개 카드대로 상대 말을 옮기세요." :
+        movingNow && liveCard(mover).slide ? "대각선으로 두 칸 갈 때는 첫 칸이 비어 있어야 해요." :
+        "큰 말을 상대 진영에 들이거나 상대 큰 말을 잡으세요.",
+      results: game.log.slice(-3),
     };
   },
 };

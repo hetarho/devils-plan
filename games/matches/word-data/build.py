@@ -114,6 +114,40 @@ def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
     return words, answers, scores
 
 
+def build_broadcast_lookup(signals, articles, glosses, examples):
+    from broadcast import collect_samples, evaluate, for_answer
+
+    samples = collect_samples(signals, articles, glosses, examples)
+    model, held_out, fitted = evaluate(samples)
+    observed = samples.expected[samples.kind == "show"]
+    high = observed >= 95
+    for label, predicted in (("Held-out answers", held_out), ("Fitted", fitted)):
+        print(f"{label}: high clues {np.sum(predicted[high] >= 95)}/{high.sum()}, "
+              f"early transitions {np.sum(predicted[~high] >= 95)}/{(~high).sum()}, "
+              f"ordinary MAE {np.abs(predicted[~high] - observed[~high]).mean():.2f}, "
+              f"ordinary mean {predicted[~high].mean():.2f} (broadcast {observed[~high].mean():.2f})")
+    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
+        raise ValueError("Envelope answers must be unique supported nouns")
+    scores = np.empty((len(signals.words), len(ANSWERS)), dtype=np.uint8)
+    answers = {}
+    _, nearest = rank_lookup(len(signals.words) - 1)
+    for column, answer in enumerate(ANSWERS):
+        evidence, direct_order = for_answer(answer, signals, articles, glosses)
+        band = model.near_cutoff(evidence.take(direct_order[:2048]), evidence)
+        encoded = (2 * model.score(evidence, band)).astype(np.uint8)
+        ranked = direct_order[np.argsort(-encoded[direct_order].astype(np.int16), kind="stable")]
+        # Bots need alternatives on both sides of the transition even for very broad answers.
+        strongest = ranked[:len(nearest)]
+        ordinary = ranked[encoded[ranked] < 190][:32]
+        near_cutoff = ranked[(encoded[ranked] >= 190) & (encoded[ranked] <= 192)][:32]
+        keep = np.zeros(len(encoded), dtype=bool)
+        keep[np.concatenate((strongest, ordinary, near_cutoff))] = True
+        answers[answer] = {"nearest": ranked[keep[ranked]].tolist()}
+        encoded[signals.indices[answer]] = 200
+        scores[:, column] = encoded
+    return signals.words, answers, scores
+
+
 def write_lookup(words, answers, scores):
     # Store each hint's scores together so checking it against every answer reads one row.
     scores.tofile(DATA_DIR / "scores.bin")
@@ -128,7 +162,11 @@ if __name__ == "__main__":
     parser.add_argument("nouns", nargs="+", help="MeCab-Ko-Dic seed CSV files")
     parser.add_argument("--dictionary", help="Korean Basic Dictionary JSON ZIP")
     parser.add_argument("--corpus", nargs="+", help="Korean Wikipedia parquet shards")
+    parser.add_argument("--gloss-model", help="Quantized multilingual-e5-small ONNX model")
+    parser.add_argument("--gloss-tokenizer", help="Matching multilingual-e5-small tokenizer JSON")
     args = parser.parse_args()
+    if bool(args.gloss_model) != bool(args.gloss_tokenizer) or (args.gloss_model and not args.dictionary):
+        parser.error("--gloss-model and --gloss-tokenizer require each other, --dictionary and --corpus")
     if bool(args.dictionary) != bool(args.corpus):
         parser.error("--dictionary and --corpus must be provided together")
     nouns, compounds = read_nouns(args.nouns)
@@ -143,6 +181,16 @@ if __name__ == "__main__":
         corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
         definitions, relations = read_dictionary(args.dictionary, vectors)
         signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
+        if args.gloss_model:
+            from articles import ArticleAssociations, article_terms
+            from glosses import GlossNeighbors, encode_glosses
+
+            documents = article_terms(args.corpus, signals.words)
+            articles = ArticleAssociations(documents, signals, definitions)
+            encoded = encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer)
+            glosses = GlossNeighbors(definitions, signals.indices, encoded)
+            write_lookup(*build_broadcast_lookup(signals, articles, glosses, examples))
+            raise SystemExit(0)
         buckets, near = rank_lookup(len(vectors) - 1)
         weights, curve, penalty = calibrate(signals, examples, buckets, len(near))
         association = lambda answer: mix(signals.for_answer(answer), weights, penalty)

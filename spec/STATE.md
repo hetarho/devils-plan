@@ -11,8 +11,8 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 2 | 2 | - | 0 |
-| GAMES | 16 | 16 | - | 0 |
+| DESIGN | 5 | 5 | - | 0 |
+| GAMES | 19 | 19 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 
 ## tasks
@@ -20,4 +20,4 @@
 |---|---|---|---|---|---|
 
 ## next
-- no runnable tasks
+- no runnable task: plan next with gusta-sketch

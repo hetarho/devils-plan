@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r16 | Original family games inspired by the previously researched Season 3 catalogue
+> r19 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -66,6 +66,7 @@
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
+  - Hidden Word recognizes direct and indirect associations through shared concepts. Select its scoring model first by how often observed broadcast clues of 95% or higher reach the guessing phase. Then match the remaining broadcast percentages. Evaluate on entire withheld answer groups and report premature transitions.
   - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidword.md).
   - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](../reports/261204-bcast.md) lists the evidence.
     - Mystery Exchange awards the prize token when any player ends with ten million won or more. A player who holds, buys or sells a secret stock cannot see their cash while it is sealed.
@@ -81,6 +82,10 @@
 - GAMES-17 [o] Each game's regulation rounds, qualification and tiebreaks follow its catalogue entry in `public/catalog.js`. The [round comparison](../reports/261203-rounds.md) is background for them. Variable matches end when they meet their game-specific objective. Keep older series API settings for existing callers.
   - Cube Count plays a single board with the reference lock and closing rule. →=PLAY-6
   - A Gradation match ends when one player wins two duels in a row. The duel winner stays and meets the player who waited longest. A drawn duel is replayed.
+
+- GAMES-18 [o] While programming Card Janggi, drag an available movement card to a numbered slot, move a placed card to another position, or return it to the hand. Support the same actions by selecting a card and its destination with taps or the keyboard. The next card to be played is first.
+  - A card from the hand inserts at an occupied slot and shifts later cards. Moving a card between two occupied slots exchanges their positions. The first empty slot appends to the order.
+  - The order stays private, with the existing limits for each deck. Sealing ends edits and the existing public reveal rules apply. →! DESIGN-5
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
@@ -117,6 +122,9 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r19 261204 GAMES-16✎ Calibrate Hidden Word for broadcast transitions and indirect associations.
+- r18 261204 GAMES-18✎ Insertion for every occupied drop → hand insertion and exchange between occupied slots.
+- r17 261204 GAMES-18+ private movement-card placement and reordering.
 - r16 261204 GAMES-7✎ GAMES-16✎ One ballot for selection three → three steps. Add the Mystery Exchange prize token and holder blackout, one-by-one leftover chips, five fixed differences, buzzers for both piece puzzles and no flipping in Symmetry.
 - r15 261204 GAMES-6✎ GAMES-8✎ GAMES-9✎ GAMES-12✎ GAMES-13✎ GAMES-14✎ GAMES-15✎ GAMES-17✎ Rank pieces 2/1 → reference rewards. Board unstated → only targets shown. Host first → drawn seat, tile per seat. Unmatched as rivalry, limit 9 → leftover pairs, 9/16 of seats. 13×13 blocked → 19×19 open. Squares first → free pawn choice. Hard rocks → none. Two wins → two straight.
 - r14 261203 GAMES-1✎ GAMES-12✎ GAMES-16✎ Standalone Garden and hover-driven placement → Garden inside Either Or with a persistent clicked position.
