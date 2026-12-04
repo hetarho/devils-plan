@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T028 | Physical code cards and poker deck | DESIGN | T027 | doing@261204.ttart | - |
 
 ## next
-- gusta-implement-task T028
+- no runnable task: plan next with gusta-sketch
