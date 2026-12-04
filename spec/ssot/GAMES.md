@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r19 | Original family games inspired by the previously researched Season 3 catalogue
+> r20 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -8,7 +8,7 @@
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
-- GAMES-4 [o] Use a new ivory ceramic cube cover and a shared tabletop illustration atlas in the textured design. →! DESIGN-2
+- GAMES-4 [o] Give each selectable game its own tabletop cover depicting that game's pieces or a recognizable move. Use the same cover in the game picker and tournament introduction. Cube Count uses its ivory ceramic cube assembly. →! DESIGN-2
 - GAMES-5 [o] List game choices by the first episode in which the reference game was played, then its order within that episode. Use the broadcast names as the displayed titles. Show the first episode and match directly below the title in the catalogue and during play.
   - The [episode timeline](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인), the [episode 1 recap](https://onlogon.tistory.com/45), the [episode 2 recap](https://onlogon.tistory.com/46), and the [episode 8 recap](https://onlogon.tistory.com/73) establish the debut episodes. Count the Rectangles was played again in episode 12. The first Divine Test attempt was in episode 8. The [semifinal recap](https://www.namu.moe/w/데블스%20플랜:%20데드%20어게인/6일차) places the exile final before the main match.
   - The captions confirm the order within episodes [7](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html), [8](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E08.en.html), [10](https://subtitlely.com/subtitle/dtbo5m70peekb8l870jponua), and [12](https://subtitlely.com/subtitle/b50b8yjzyww4t0yiwuci7v9s).
@@ -122,6 +122,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r20 261204 GAMES-4✎ Shared catalogue illustrations → a distinct cover for each game in the picker and tournament introduction.
 - r19 261204 GAMES-16✎ Calibrate Hidden Word for broadcast transitions and indirect associations.
 - r18 261204 GAMES-18✎ Insertion for every occupied drop → hand insertion and exchange between occupied slots.
 - r17 261204 GAMES-18+ private movement-card placement and reordering.
