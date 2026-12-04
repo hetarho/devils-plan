@@ -1,10 +1,4 @@
-import { createSymmetryView } from "./symmetry-view.js";
-import { createMatchView } from "./match-view.js";
 import { GARDEN_COLORS } from "./garden-rules.js";
-import { createHeavyView } from "./heavy-view.js";
-import { createWallView } from "./wall-view.js";
-import { createGomokuView } from "./gomoku-view.js";
-import { createGardenView } from "./garden-view.js";
 import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
 import { DIFFICULTIES, GAME_ID } from "./puzzles.js";
@@ -14,8 +8,6 @@ import { createChallengeView } from "./challenge-view.js";
 import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
 import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, installEffects, rain, setSound, sound, soundOn } from "./effects.js";
 import { createTournamentView } from "./tournament-view.js";
-import { createAuctionView } from "./auction-view.js";
-import { createGemsView } from "./gems-view.js";
 import { closeSheet, openSheet, sheetShows } from "./sheet.js";
 
 const $ = id => document.getElementById(id);
@@ -30,16 +22,19 @@ const MODES = [
 ];
 const MODE_BY_ID = new Map(MODES.map(mode => [mode.id, mode]));
 const fixedMatchDifficulty = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
-const tabletopViews = {
-  symmetric: createSymmetryView,
-  "auction-mosaic": createAuctionView,
-  "gem-exchange": createGemsView,
-  [GOMOKU_ID]: createGomokuView,
-  [WALL_ID]: createWallView,
-  [HEAVY_ID]: createHeavyView,
+const tabletopLoaders = {
+  symmetric: () => import("./symmetry-view.js").then(module => module.createSymmetryView),
+  "auction-mosaic": () => import("./auction-view.js").then(module => module.createAuctionView),
+  "gem-exchange": () => import("./gems-view.js").then(module => module.createGemsView),
+  [GOMOKU_ID]: () => import("./gomoku-view.js").then(module => module.createGomokuView),
+  [WALL_ID]: () => import("./wall-view.js").then(module => module.createWallView),
+  [HEAVY_ID]: () => import("./heavy-view.js").then(module => module.createHeavyView),
 };
+const loadGardenView = () => import("./garden-view.js").then(module => module.createGardenView);
+const loadMatchView = () => import("./match-view.js").then(module => module.createMatchView);
+const loadedTabletops = new Map();
 const board = createBoard($("board"));
-const catalogue = createCatalogue($("game-catalogue"), $("catalogue-filters"));
+let catalogue;
 const challenge = createChallengeView($("variant-board"), $("answer-controls"), $("answer-form"), $("question-help"));
 const profileKey = "brain-games-id";
 const membershipKey = "brain-games-room";
@@ -342,6 +337,7 @@ function disableLobbyControls(disabled) {
 
 function openPicker() {
   showNotice();
+  catalogue ??= createCatalogue($("game-catalogue"), $("catalogue-filters"));
   catalogue.reset();
   pickerForm.reset();
   renderPicker();
@@ -441,6 +437,61 @@ function flagDraftWriter() {
   };
 }
 
+function openTabletop(load, onPlay) {
+  const target = $("variant-board");
+  const loaded = loadedTabletops.get(load);
+  if (loaded) return loaded(target, onPlay);
+
+  const placeholder = document.createElement("div");
+  const message = document.createElement("p");
+  message.className = "empty-list";
+  message.setAttribute("role", "status");
+  message.textContent = "게임 화면을 불러오는 중이에요.";
+  placeholder.append(message);
+  target.replaceChildren(placeholder);
+
+  let phase = "loading";
+  let latest, view;
+  load().then(createView => {
+    loadedTabletops.set(load, createView);
+    if (phase === "disposed") return;
+    const { state, selfId, serverTime, receivedAt } = latest;
+    latest = undefined;
+    view = createView(target, onPlay);
+    // Account for time spent waiting for the module, even when the room did not change.
+    view.update(state, selfId, serverTime + performance.now() - receivedAt);
+    phase = "ready";
+  }).catch(error => {
+    if (phase === "disposed") return;
+    phase = "failed";
+    latest = undefined;
+    view?.destroy();
+    view = undefined;
+    console.error("Unable to load the game view", error);
+    message.textContent = "게임 화면을 불러오지 못했어요.";
+    const reload = document.createElement("button");
+    reload.type = "button";
+    reload.className = "frame secondary";
+    reload.textContent = "새로고침";
+    reload.addEventListener("click", () => location.reload());
+    placeholder.append(reload);
+    target.replaceChildren(placeholder);
+  });
+
+  return {
+    update(state, selfId, serverTime) {
+      if (view) view.update(state, selfId, serverTime);
+      else if (phase === "loading") latest = { state, selfId, serverTime, receivedAt: performance.now() };
+    },
+    destroy() {
+      phase = "disposed";
+      latest = undefined;
+      view?.destroy();
+      placeholder.remove();
+    },
+  };
+}
+
 function renderGame(oldRoom, serverTime) {
   const { stage, players, selfId, hostId, puzzle, roulette, gomoku, wall, heavy, match, round, roundLimit, nextAt, answerUntil, gameId, gameIndex, gameDifficulty, settings } = room;
   const garden = match?.garden;
@@ -474,8 +525,8 @@ function renderGame(oldRoom, serverTime) {
     if (tabletopState) {
       challenge.clear();
       const matchId = room.matchId;
-      const createTable = garden ? createGardenView : tabletopViews[gameId] ?? createMatchView;
-      tabletop = createTable($("variant-board"), (trigger, turn, value) => {
+      const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
+      tabletop = openTabletop(load, (trigger, turn, value) => {
         if (garden) {
           if (room.matchId !== matchId || room.match?.garden?.turn !== turn) return;
           return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
@@ -490,6 +541,8 @@ function renderGame(oldRoom, serverTime) {
     } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
   } else if (!showBoard && activeBoard) {
     activeBoard = undefined;
+    tabletop?.destroy();
+    tabletop = undefined;
     $("table-info").replaceChildren();
     board.clear();
     challenge.clear();
