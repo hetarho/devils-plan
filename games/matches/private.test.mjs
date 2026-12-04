@@ -156,6 +156,13 @@ test("hidden word gives a kind of tofu a stronger clue than a food that shares i
   assert.ok(similarity("두부", "소면") < 95);
 });
 
+test("hidden word opens guessing for broadcast clues with playable answers", () => {
+  const { similarity } = matches["word-compass"];
+  for (const [answer, hint] of [["자동차", "바퀴"], ["나침반", "북"], ["서점", "책"], ["서점", "소설"]]) {
+    assert.ok(similarity(answer, hint) >= 95, `${answer} / ${hint}`);
+  }
+});
+
 test("hidden word reveals the closest noun on the hint cap or deadline and scores missed stages in order", () => {
   const { engine, game } = hiddenWordTable();
   const speaker = game.speaker;
