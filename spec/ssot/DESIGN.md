@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r6 | Shared tokens, decorative assets, and game presentation
+> r7 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -25,7 +25,17 @@
   - A game without a table keeps its question and answer in the status panel, beside the board or under it. The panel shows what fits of the players and results, the outcome first; the rest opens in the sheet.
   - A screen that is a list, such as the catalogue or the room list, scrolls as one page and has no second scrolling area inside it. The button that moves on stays in view.
 
+- DESIGN-8 [o] Show the Symmetry Puzzle bench as one free tabletop inside the play shell. Draw the pieces as flat cut tiles in their set colour. →!DESIGN-7 →!GAMES-19
+  - The bench shows one colour set at a time and scales to the room it gets. Every piece stays whole and large enough to grab on a phone. Three colour tabs switch sets, and each set keeps its placements.
+  - The colour tabs, the turn controls and the buzzer sit in the action dock and stay in view. Standings and rules go to the status panel.
+  - The piece in hand lies above the others and shows a turn handle. A drag moves it and the handle turns it freely. Dock buttons and keys turn it by a step. Arrow keys move the focused piece. A modifier key gives a finer step for both.
+  - While a piece is held, mark the edge or corner it is about to settle against.
+  - Show nothing that tells a symmetric shape from any other: no completion mark for a colour, no axis and no target outline.
+  - Pieces that overlap stay visibly overlapped. Every piece has an accessible name with its colour and number, and its outline stays distinct without colour.
+  - A seat that has finished or left sees its bench locked.
+
 ## chg
+- r7 261204 DESIGN-8+ Symmetry Puzzle bench: one free tabletop with colour tabs, a turn handle, snap marks and no symmetry hints.
 - r6 261204 DESIGN-7✎ Zones that scroll inside themselves and a status panel beside the table at every size → one screen with no scrolling: the table and my move stay, what is only consulted opens in a sheet, fit is measured and kept above legible sizes. The catalogue list inside a scrolling page → one page with its start button in view.
 - r5 261204 DESIGN-4✎ DESIGN-7+ Layer tables for the Either Or cube stage → the turning assembly. Page-length game screens → one play shell that fits the viewport: a scaling table, docked actions, and standings, records and rules in the status panel.
 - r4 261204 DESIGN-5✎ Walnut, lacquer and engraved cards → Wall Go palette, matte pieces and diagram-led cards. Highlight all valid slots and keep the board stationary during card edits.

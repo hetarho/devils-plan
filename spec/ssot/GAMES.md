@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r20 | Original family games inspired by the previously researched Season 3 catalogue
+> r21 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -87,6 +87,28 @@
   - A card from the hand inserts at an occupied slot and shifts later cards. Moving a card between two occupied slots exchanges their positions. The first empty slot appends to the order.
   - The order stays private, with the existing limits for each deck. Sealing ends edits and the existing public reveal rules apply. →! DESIGN-5
 
+- GAMES-19 [o] Symmetry Puzzle is played on a private bench without a grid. Each seat gets a blue, a red and a green set of original polygon pieces. Join all pieces of a colour into one shape with mirror symmetry, do so for every colour, then press the buzzer once. →!GAMES-16 →!DESIGN-8
+  - Evidence: the exile match of 재재, 김동재 and 오현민 in the [episode 10 Korean captions](https://subtitlely.com/subtitle/r64v032o1broptj585fesx7o).
+    - Stated by the dealer: complete every colour, press the buzzer once, and no piece may be flipped over. [English captions](https://www.subtitlecat.com/subs/1798/The.Devil%27s.Plan.S03E10.en.html) at 00:21:08.
+    - Described by the players in the Korean captions: 현민 pairs up the angles of the blue pieces, and 동재 compares the angles of the irregular, pointed green pieces. The pieces are therefore slanted polygons joined along oblique edges.
+    - Established for this site: every piece outline, the number of pieces and the sets. A set has a few pieces, four by default. Never present them as the broadcast designs or counts.
+  - Handling: move a piece anywhere on the bench and turn it to any angle, by drag, touch or keyboard. A piece never flips. Pieces may lie over each other while being arranged. Show no grid, target outline or axis.
+  - Each set comes from a library of pre-cut, original polygons with a verified example assembly. Deal a set without changing its cuts. Blue is the easiest, with angles that pair up. Green is the hardest, with irregular pointed pieces. Red sits between them. The seed picks the sets and deals each piece at its own angle, apart from the others. Room difficulty does not change the sets.
+  - Judging happens only at the buzzer. A colour passes when all three hold.
+    - No two of its pieces overlap.
+    - All of its pieces form one connected shape, joined along edges. A shared corner alone does not join.
+    - The joined shape maps onto itself by reflection in a line of any direction. A shape that only matches itself after a turn fails.
+  - Judge the geometry of the submitted placement and nothing else. Any passing arrangement counts, wherever it lies on the bench and whether or not it matches the dealt solution.
+  - Allow small hand-placement errors within measured contact, overlap and reflected-area tolerances in bench coordinates. Test placements on either side of each threshold. Snap distance and angle govern the input aid separately. A visible gap or overlap fails.
+  - Snap aid: a piece released or turned close to another piece of its colour settles edge to edge or corner to corner. The aid only aligns pieces. It never tells whether a shape is symmetric.
+  - The server holds each seat's placements and judges them. A seat's bench reaches no other seat, and the dealt solution reaches no client. Other seats see only the finish order.
+  - Computer seats, rooms, finish-order ranking and the 15-minute cap work as in the other exile races.
+  - The free bench belongs to Symmetry Puzzle alone. Piece Puzzle and the vault key keep their square grids and quarter turns.
+  - Acceptance: play in a room with a second seat, on a phone screen and a desktop screen.
+    - Drag and turn pieces and join an oblique edge with the snap aid.
+    - Buzz with a gap, with an overlap and with a shape that only has turn symmetry. Each buzz leaves the seat in the race.
+    - Finish all three colours in an arrangement placed away from the dealt solution and pass at the buzzer. The other seat sees only the finish order.
+
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
 | 양자택일, choices with consequences | ten linked votes with pieces, team selection and four play stages | 1 · 메인 매치 |
@@ -106,7 +128,7 @@
 | 돼지 저금통, track coin movements | pass concealed banks, declare contents and challenge a claim | 8 · 감옥 매치 |
 | 신의 시험, complete equal line sums | place the numbered blocks around a fixed 1 on a 7×7 board | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | seal named boxes, bid physical denominations and place won shapes on a private board | 9 · 메인 매치 |
-| 대칭 퍼즐, form a symmetrical shape | rotate without flipping, place and join colored pieces into the reflected arrangements, then press the buzzer | 10 · 유배지 매치 |
+| 대칭 퍼즐, form a symmetrical shape | turn original polygon pieces to any angle without flipping, join each colour into one mirror-symmetric shape on a free bench, then press the buzzer | 10 · 유배지 매치 |
 | 벽바둑 2, enclose territory with walls | move pawns, build walls, and claim enclosed territory | 10 · 감옥 매치 |
 | 히든 워드, infer a related word | hide an original word in an envelope and use semantic clues to guess an opponent's word | 11 · 메인 매치 |
 | 만국기, recognize flags from memory | watch repeated flags and use image-only choices with per-flag scoring | 12 · 유배지 매치 |
@@ -122,6 +144,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r21 261204 GAMES-19+ Symmetry Puzzle on an 8×6 square grid with six right-angle polyominoes per colour → a gridless private bench of original polygon pieces turned to any angle, judged by geometry at the buzzer.
 - r20 261204 GAMES-4✎ Shared catalogue illustrations → a distinct cover for each game in the picker and tournament introduction.
 - r19 261204 GAMES-16✎ Calibrate Hidden Word for broadcast transitions and indirect associations.
 - r18 261204 GAMES-18✎ Insertion for every occupied drop → hand insertion and exchange between occupied slots.
