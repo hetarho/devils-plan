@@ -37,8 +37,10 @@
 |---|---|---|---|---|
 | T036 | work | gusta-session-self-improve-polish-f526a778 | 03d95d51af2e | 2026-12-04T08:28Z |
 | T037 | work | gusta-session-self-improve-polish-f526a778 | 46924896635d | 2026-12-04T08:29Z |
+| T038 | work | gusta-session-self-improve-polish-f526a778 | b87288fe684a | 2026-12-04T08:33Z |
 
 ## log
+- 261204 T038 integrated
 - 261204 T037 integrated
 - 261204 T036 integrated
 - 261204 gusta-create-task review/ui-motion-261204 T036–T038; planning publication held for the final main update by owner request
@@ -58,4 +60,3 @@
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
 - 261204 fix flags: blank interval 10s back to the 5s of the episode 12 captions
 - 261204 gusta-update-ssot GAMES PLAY ARCH start
-- 261204 fix gems: exchange history names both seats so the cards cross
