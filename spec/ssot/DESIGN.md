@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r7 | Shared tokens, decorative assets, and game presentation
+> r8 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -22,6 +22,7 @@
   - Only when my own move still does not fit, as on a phone held sideways, does the table scroll, as one piece.
   - Nothing is drawn below a legible size. Board squares stay large enough to press, names stay on one line, and no control is covered or cut off.
   - A wide window keeps the status panel beside the table with the round, the clock and the standings; what does not fit there opens in the sheet. Any narrower window shows the status as one line with the way into the game information, and brings the final result out in the sheet once when the game ends.
+  - The status line keeps one height while a game is played. The turn clock keeps its room while it is not shown, so my turn does not take room from the table.
   - A game without a table keeps its question and answer in the status panel, beside the board or under it. The panel shows what fits of the players and results, the outcome first; the rest opens in the sheet.
   - A screen that is a list, such as the catalogue or the room list, scrolls as one page and has no second scrolling area inside it. The button that moves on stays in view.
 
@@ -34,7 +35,17 @@
   - Pieces that overlap stay visibly overlapped. Every piece has an accessible name with its colour and number, and its outline stays distinct without colour.
   - A seat that has finished or left sees its bench locked.
 
+- DESIGN-9 [o] Wall Go keeps its board at one size and in one place while the game is played, from the first pawn to the settled areas. Nothing that changes with the turn or the phase takes room from the board or gives it back. →!DESIGN-7 →~GAMES-14
+  - The turn line stays on one line. The stage gives way first, then a long name. The step and whose turn it is stay whole.
+  - Each seat is a tag of one fixed height: colour, name and one note line. The note shows the wall break left, a confirmed survivor, a seat that left, or the first-round area during the one-on-one. The seat whose turn it is is marked.
+  - My move under the board keeps the height of its tallest state. The prompt, the pawn-kind buttons and the result fit inside it. Beside the board it takes the height that is left.
+  - The wall to break is chosen on the board: the walls in the way are marked and pressed. There is no list of buttons for it.
+  - The result is one row per seat: rank, name, area and outcome. The largest area shows only between equal areas, whole or not at all; a row too narrow for it leaves it to the game information.
+  - The areas and largest areas of a settled round stay in the game information: the first round's during the one-on-one, the final ones at the result.
+  - The row the play shell adds above the table once the game is over, with the button that moves on, is not covered: on a narrow screen the table makes room for it.
+
 ## chg
+- r8 261204 DESIGN-7✎ DESIGN-9+ A status line that grows by a row when the turn clock shows → one height with the clock's room kept. Wall Go board that resizes with the seats, the prompt and the buttons → one size and place for the whole game.
 - r7 261204 DESIGN-8+ Symmetry Puzzle bench: one free tabletop with colour tabs, a turn handle, snap marks and no symmetry hints.
 - r6 261204 DESIGN-7✎ Zones that scroll inside themselves and a status panel beside the table at every size → one screen with no scrolling: the table and my move stay, what is only consulted opens in a sheet, fit is measured and kept above legible sizes. The catalogue list inside a scrolling page → one page with its start button in view.
 - r5 261204 DESIGN-4✎ DESIGN-7+ Layer tables for the Either Or cube stage → the turning assembly. Page-length game screens → one play shell that fits the viewport: a scaling table, docked actions, and standings, records and rules in the status panel.

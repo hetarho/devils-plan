@@ -77,7 +77,7 @@ const rules = [
 
 export function createWallView(target, onPlay) {
   const stage = item("div", "wall-table");
-  const turn = item("p", "gomoku-message");
+  const turn = item("p", "gomoku-message wall-turn");
   turn.setAttribute("role", "status");
   const tray = item("div", "wall-tray");
   const roster = item("div", "wall-roster");
@@ -87,13 +87,15 @@ export function createWallView(target, onPlay) {
   const wallLayer = item("div", "wall-layer");
   const guide = item("details", "wall-rules");
   guide.append(item("summary", "", "규칙 보기"), ...rules.map(line => item("p", "", line)));
+  // The areas of a settled round are a record: they are kept with the game information, not on the table.
+  const record = item("p", "wall-note");
   frame.append(grid, wallLayer);
   // The board takes whatever room the table has left, so it sits in a box that measures that room.
   const fit = item("div", "board-fit");
   fit.append(frame);
   stage.append(turn, roster, fit, tray);
   const info = createInfo(stage);
-  info.append(guide);
+  info.append(record, guide);
   target.replaceChildren(stage);
 
   let view, self, selected, sending = false, drag, choices, kind;
@@ -189,11 +191,17 @@ export function createWallView(target, onPlay) {
     }
   }
 
-  function score(seat, text) {
+  // One row for a seat when a round is settled. The largest area only decides between equal areas, so it shows then.
+  function score(seat, index, entry, entries, outcome, from = "") {
     const line = item("span", "wall-score");
-    line.append(item("i", `wall-color-${seat.color}`), text);
+    const tied = entries.some(other => other !== entry && other.points === entry.points);
+    line.append(item("b", "", `${index + 1}위`), item("i", `wall-color-${seat.color}`), item("span", "wall-score-name", seat.name));
+    if (!seat.left || entry.points) line.append(item("span", "wall-score-area", `${from}${entry.points}칸`));
+    if (tied) line.append(item("span", "wall-score-top", `· 최대 ${entry.biggest}칸`));
+    line.append(item("strong", "", outcome));
     return line;
   }
+  const areas = entries => entries.map(entry => `${nameOf(entry.id)} ${entry.points}칸(가장 넓은 영역 ${entry.biggest}칸)`).join(" · ");
 
   function showResult() {
     const { scores, winners } = view.result;
@@ -203,16 +211,14 @@ export function createWallView(target, onPlay) {
       const won = winners.includes(seat.id);
       const outcome = seat.left ? "나감" : view.seats.length === 1 ? "연습 끝" :
         trio ? (won ? "생존 · 피스 1개" : "탈락") : won ? (winners.length > 1 ? "무승부" : "승리") : "패배";
-      const area = seat.left && !entry.points ? "" : ` · ${trio && seat.id === view.survivor && view.round === 2 ? "1라운드 " : ""}${entry.points}칸 · 가장 넓은 영역 ${entry.biggest}칸`;
-      tray.append(score(seat, `${index + 1}위 ${seat.name}${area} · ${outcome}`));
+      tray.append(score(seat, index, entry, scores, outcome, trio && seat.id === view.survivor && view.round === 2 ? "1라운드 " : ""));
     }
   }
 
   function showRecap() {
-    tray.append(item("p", "", "1라운드가 끝났어요. 가장 넓은 영역을 차지한 사람이 생존을 확정하고, 남은 두 사람이 곧 1대1을 시작해요."));
     for (const [index, entry] of view.standings.entries()) {
       const seat = view.seats.find(player => player.id === entry.id);
-      tray.append(score(seat, `${index + 1}위 ${seat.name} · ${entry.points}칸 · 가장 넓은 영역 ${entry.biggest}칸${index ? "" : " · 생존 확정"}`));
+      tray.append(score(seat, index, entry, view.standings, index ? "1대1 진출" : "생존 확정"));
     }
   }
 
@@ -233,26 +239,36 @@ export function createWallView(target, onPlay) {
     }
   }
 
+  // The walls in the way of the square I chose stand out on the board; pressing one breaks it and makes the move.
+  function showBreaks() {
+    grid.children[choices[0].to].classList.add("wall-goal");
+    for (const move of choices) {
+      const cells = move.break.split(":").map(cell => label(Number(cell), view.size));
+      const mark = control("wall-edge wall-break", "", () => send(mark, { action: "move", ...move }));
+      mark.setAttribute("aria-label", cells.join(" · ") + " 사이 벽 부수고 이동");
+      edgePosition(mark, move.break, view.size);
+      wallLayer.append(mark);
+    }
+  }
+
   function showTray() {
     tray.replaceChildren();
+    for (const mark of wallLayer.querySelectorAll(".wall-break")) mark.remove();
+    grid.querySelector(".wall-goal")?.classList.remove("wall-goal");
     if (view.phase === "finished") return showResult();
     if (view.phase === "recap") return showRecap();
-    if (view.skipped?.length) tray.append(item("p", "wall-note", `${view.skipped.map(nameOf).join(", ")} 님은 움직일 수 있는 말이 없어 차례를 건너뛰었어요.`));
+    if (view.skipped?.length) tray.append(item("p", "wall-note wall-skip", `움직일 말이 없어 차례를 건너뜀: ${view.skipped.map(nameOf).join(", ")}`));
     if (view.survivor === self) tray.append(item("p", "", "1라운드에서 생존을 확정했어요. 남은 두 사람의 1대1을 지켜보세요."));
     else if (!myTurn()) tray.append(item("p", "", "공유 판에서 상대의 행동을 볼 수 있어요."));
     else if (view.phase === "setup") showSetup();
-    else if (view.phase === "wall") tray.append(item("p", "", "방금 옮긴 말 옆의 표시된 변을 눌러 벽을 세우세요. 남은 시간 안에 세우지 않으면 아무 변에나 세워져요."));
+    else if (view.phase === "wall") tray.append(item("p", "", "방금 옮긴 말 옆에 표시된 변을 눌러 벽을 세우세요. 시간이 지나면 아무 변에나 세워져요."));
     else if (choices?.length) {
-      tray.append(item("p", "", "이동하면서 부술 벽을 고르세요. 벽 부수기는 이번 라운드에 한 번만 쓸 수 있어요."));
-      for (const move of choices) {
-        const cells = move.break.split(":").map(cell => label(Number(cell), view.size));
-        const breakWall = control("frame secondary", cells.join(" · ") + " 사이 벽 부수고 이동", () => send(breakWall, { action: "move", ...move }));
-        tray.append(breakWall);
-      }
+      tray.append(item("p", "", "판에서 붉게 깜빡이는 벽을 누르면 그 벽을 부수고 이동해요. 벽 부수기는 이번 라운드에 한 번만 쓸 수 있어요."));
+      showBreaks();
     } else {
       const breaker = view.seats.find(seat => seat.id === self)?.breaker;
-      tray.append(item("p", "", "내 말을 집어 끌거나, 말을 고른 뒤 이동할 칸을 누르세요." +
-        (breaker ? " 붉게 표시된 칸은 벽 하나를 부숴야 갈 수 있어요." : "")));
+      tray.append(item("p", "", "내 말을 끌거나, 말을 고른 뒤 이동할 칸을 누르세요." +
+        (breaker ? " 붉은 칸은 벽 하나를 부숴야 갈 수 있어요." : "")));
     }
   }
 
@@ -337,8 +353,13 @@ export function createWallView(target, onPlay) {
     const active = view.seats.find(seat => seat.id === view.activeId);
     const stageName = view.seats.length === 1 ? "연습" : view.seats.length === 3 ? (view.duel ? "2라운드 1대1" : "1라운드 3인전") : "1대1";
     const step = view.phase === "setup" ? "말 놓기" : view.phase === "wall" ? "벽 세우기" : "말 이동";
-    turn.textContent = view.phase === "recap" ? "1라운드 영역 정산" : closed ? "영역 정산" :
-      `${stageName} · ${step} · ${myTurn() ? "내 차례" : active.name + " 차례"}`;
+    // The line never needs a second one: the stage gives way first, then a long name. The step and whose turn it is stay.
+    turn.replaceChildren(item("span", "wall-stage", view.phase === "recap" ? "1라운드 영역 정산 · 곧 1대1을 시작해요" : closed ? "영역 정산" : stageName));
+    if (!closed) {
+      turn.append("·", item("span", "wall-step", step), "·");
+      if (myTurn()) turn.append(item("strong", "wall-whose", "내 차례"));
+      else turn.append(item("span", "wall-who", active.name), item("span", "", " 차례"));
+    }
     const pieces = new Map(view.pieces.map(piece => [piece.cell, piece]));
     grid.classList.toggle("can-move", myTurn() && view.phase === "move");
     grid.classList.toggle("wall-closed", closed);
@@ -364,16 +385,18 @@ export function createWallView(target, onPlay) {
       edgePosition(rail, link.edge, view.size);
       return rail;
     }));
+    // Every seat is a tag of one height, with one line for its note, so the roster never moves the board.
     roster.replaceChildren(...view.seats.map(seat => {
-      const name = item("span", "wall-seat");
-      const badge = item("span", `wall-color-${seat.color}`);
-      name.append(badge, document.createTextNode(seat.name + (seat.id === self ? " (나)" : seat.bot ? " (봇)" : "") +
-        (seat.left ? " · 나감" : seat.id === view.survivor && view.phase !== "finished" ? " · 생존 확정" : seat.breaker ? " · 벽 부수기 1회" : "")));
-      return name;
+      const tag = item("span", seat.id === view.activeId ? "wall-seat active" : "wall-seat");
+      const first = closed ? undefined : view.standings?.find(entry => entry.id === seat.id);
+      tag.append(item("i", `wall-color-${seat.color}`), item("b", "", seat.name), item("em", "", seat.id === self ? "나" : seat.bot ? "봇" : ""),
+        item("small", "", seat.left ? "나감" : seat.id === view.survivor && view.phase !== "finished" ? "생존 확정" :
+          seat.breaker ? "벽 부수기 1회" : first ? `1라운드 ${first.points}칸` : ""));
+      return tag;
     }));
-    if (view.standings && !closed) {
-      roster.append(item("p", "wall-note", "1라운드 결과: " + view.standings.map(entry => `${nameOf(entry.id)} ${entry.points}칸`).join(" · ")));
-    }
+    record.textContent = view.phase === "finished" ? "영역 정산: " + areas(view.result.scores) :
+      view.standings ? "1라운드 결과: " + areas(view.standings) : "";
+    record.hidden = !record.textContent;
     showTray();
     if (before) showChanges(before, released);
     else play(frame, [{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });

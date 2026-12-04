@@ -402,19 +402,25 @@ function renderRoundProgress(show, players, isCube, remaining) {
 let answerClockTimer;
 let pendingDraft = Promise.resolve();
 
-function renderAnswerClock(remaining, locked = false) {
+const clockText = seconds => seconds >= 120 ? `${Math.floor(seconds / 60)}분 ${String(seconds % 60).padStart(2, "0")}초 남음` : seconds + "초 남음";
+
+// `idle` is the time left on a turn that is not mine: its clock is not shown, but the status line keeps its room.
+function renderAnswerClock(remaining, locked = false, idle) {
   clearTimeout(answerClockTimer);
   const clock = $("answer-clock");
   clock.hidden = remaining === undefined;
   clock.removeAttribute("data-urgent");
-  if (remaining === undefined) return;
+  clock.toggleAttribute("data-idle", remaining === undefined && idle !== undefined);
+  if (remaining === undefined) {
+    if (idle !== undefined) clock.textContent = clockText(Math.max(0, Math.ceil(idle / 1000)) || 0);
+    return;
+  }
   const deadline = performance.now() + remaining;
   let shown;
   function tick() {
     const left = deadline - performance.now();
     const seconds = Math.max(0, Math.ceil(left / 1000));
-    clock.textContent = locked ? `${seconds}초 뒤에 다시 답할 수 있어요` :
-      seconds >= 120 ? `${Math.floor(seconds / 60)}분 ${String(seconds % 60).padStart(2, "0")}초 남음` : seconds + "초 남음";
+    clock.textContent = locked ? `${seconds}초 뒤에 다시 답할 수 있어요` : clockText(seconds);
     const urgent = !locked && seconds <= 5 && seconds > 0;
     clock.toggleAttribute("data-urgent", urgent);
     if (urgent && seconds !== shown) sound("tick");
@@ -558,7 +564,8 @@ function renderGame(oldRoom, serverTime) {
   const myBid = gomoku?.phase === "bid" && mySeat && !mySeat.locked;
   const myPick = heavy?.phase === "select" && mySeat && !mySeat.locked;
   const deadline = stage !== "question" ? undefined : locked ? room.lockedUntil : choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || (match && !garden) || myBid || myPick ? clockedGame.dueAt : undefined;
-  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime, locked);
+  const turnOfAnother = stage === "question" && !locked && clockedGame ? clockedGame.dueAt - serverTime : undefined;
+  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime, locked, turnOfAnother);
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);

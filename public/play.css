@@ -70,7 +70,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .answer-panel > * { flex: 1 1 100%; margin: 0; order: 6; }
   #game .table-layout > .answer-panel > .round-row { flex: 1 1 auto; order: 1; font-size: 12px; }
   #game .table-layout > .answer-panel > #question { flex: 0 1 auto; order: 2; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #game .table-layout > .answer-panel > #answer-clock { flex: 0 0 auto; order: 3; font-size: 12px; }
+  #game .table-layout > .answer-panel > #answer-clock { flex: 0 0 auto; order: 3; font-size: 12px; min-width: 4.8em; text-align: end; }
+  /* The status line keeps one height: a turn clock that is not running for me keeps its room, unseen. */
+  #game .table-layout > .answer-panel > #answer-clock[hidden][data-idle] { display: block !important; visibility: hidden; }
   #game .table-layout > .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
   #game .table-layout > .answer-panel > :is(#question-help, .progress, .play-info),
   #game .garden-layout:not(.finished-layout) > .answer-panel > #question { display: none; }
@@ -80,6 +82,12 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout #round-actions > * { flex: 1 1 0; min-height: 36px; padding-block: 3px; }
   #game .table-layout #game-pieces:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; }
   #game .table-layout #game-pieces > * { margin: 0; }
+}
+/* A small phone: the status line closes up so the round, my pieces, the clock and the way into the game information
+   stay on one row. */
+@media (max-width: 400px) {
+  #game .table-layout > .answer-panel { gap: 2px 6px; padding-inline: 10px; }
+  #game .table-layout .round-row, #game .table-layout .round-meta { gap: 2px 6px; }
 }
 /* A wide window keeps the status panel beside the table. It shows what fits; the rest opens in the sheet. */
 @media (min-width: 1180px) and (min-height: 600px) {
@@ -220,6 +228,13 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .wall-table > .gomoku-message, #game .gomoku-table > .gomoku-message { grid-area: msg; margin: 0; }
 #game .wall-roster, #game .gomoku-seats { grid-area: seats; margin: 0; }
 #game .wall-tray, #game .gomoku-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
+/* Wall Go keeps its board at one size and place: the rows around the board do not change with the turn or the phase.
+   The tray under the board keeps the height of its tallest state: four lines of prompt, a prompt over the pawn-kind
+   buttons, or three result rows. */
+#game .wall-turn { font-size: clamp(15px, 4.7cqw, 19px); line-height: 1.3; }
+#game .wall-tray { min-height: 84px; gap: 4px 8px; line-height: 20px; }
+#game .wall-tray .wall-kind { min-height: 34px; padding-block: 2px; }
+#game .wall-score { min-height: 24px; }
 .board-fit { grid-area: board; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
 #game .board-fit .wall-frame { width: calc(min(100cqw, 100cqh) - 22px); margin: 0; }
 #game .board-fit .gomoku-grid { width: calc(min(100cqw, 100cqh) - 14px); margin: 0; }
@@ -258,6 +273,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     grid-template: "msg msg" auto "board seats" auto "board tray" minmax(0, 1fr) / minmax(0, 1fr) clamp(230px, 31cqw, 380px);
   }
   #game .wall-tray, #game .gomoku-tray { overflow: hidden auto; scrollbar-width: thin; }
+  #game .wall-tray { min-height: 0; }
+  /* Beside the board the tray has the height to spare, so a result row or the note of a passed turn may take a second line. */
+  #game .wall-score { flex-wrap: wrap; row-gap: 0; }
+  #game .wall-tray .wall-skip { white-space: normal; }
+  #game .wall-score-top { display: inline; }
 
   #game .roulette-table:has(> .roulette-tools) { grid-template-columns: minmax(0, 1fr) minmax(230px, 36%); align-items: center; justify-items: center; }
   #game .roulette-ring { width: min(100%, 520px, calc(100cqh - 110px)); }
@@ -429,6 +449,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   /* Every pixel of height goes to the table: the title and the rules move over the dock. */
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table, #game .gomoku-table { grid-template-areas: "board msg" "board seats" "board tray"; grid-template-rows: auto auto minmax(0, 1fr); }
+    #game .wall-turn { font-size: 15px; }
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
     #game .roulette-ring { width: min(100%, calc(100cqh - 62px)); }
