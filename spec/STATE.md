@@ -19,6 +19,7 @@
 | id | st |
 |---|---|
 | ui-motion-261204 | converted@261204 |
+| play-sheet-261204 | open@261204 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
