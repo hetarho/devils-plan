@@ -981,19 +981,52 @@ new ResizeObserver(measureInfo).observe($("play-info"));
 new MutationObserver(measureInfo).observe($("play-info"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
 // A picture table that stands taller than the stage is drawn smaller, the way a game scales its board to the screen,
 // down to a size that still reads. Only below that does the stage scroll. A match fits itself (match-view.js).
+const boardStage = $("board-stage");
+const variantBoard = $("variant-board");
+let stageFitFrame;
+let fittedStageRect, fittedStageClientWidth, fittedStageClientHeight;
+
 function fitStage() {
-  const stage = $("board-stage"), view = $("variant-board");
   let zoom = 1;
-  const draw = () => { view.style.zoom = zoom === 1 ? "" : zoom; stage.style.setProperty("--stage-zoom", zoom); };
+  const draw = () => {
+    variantBoard.style.zoom = zoom === 1 ? "" : zoom;
+    boardStage.style.setProperty("--stage-zoom", zoom);
+  };
   draw();
-  if (view.hidden || !$("game-layout").classList.contains("table-layout") || view.querySelector(".match-panel")) return;
-  for (let step = 0; step < 4 && zoom > .72 && stage.scrollHeight > stage.clientHeight + 1; step += 1) {
-    zoom = Math.max(.72, Math.floor(zoom * stage.clientHeight / stage.scrollHeight * 100 - 1) / 100);
+  if (variantBoard.hidden || !$("game-layout").classList.contains("table-layout") || variantBoard.querySelector(".match-panel")) return;
+  for (let step = 0; step < 4 && zoom > .72 && boardStage.scrollHeight > boardStage.clientHeight + 1; step += 1) {
+    zoom = Math.max(.72, Math.floor(zoom * boardStage.clientHeight / boardStage.scrollHeight * 100 - 1) / 100);
     draw();
   }
 }
-new ResizeObserver(fitStage).observe($("board-stage"));
-new MutationObserver(fitStage).observe($("variant-board"), { childList: true, subtree: true, characterData: true });
+
+function applyStageFit() {
+  stageFitFrame = undefined;
+  fitStage();
+  fittedStageRect = boardStage.getBoundingClientRect();
+  fittedStageClientWidth = boardStage.clientWidth;
+  fittedStageClientHeight = boardStage.clientHeight;
+}
+
+function fitStageNow() {
+  if (stageFitFrame !== undefined) cancelAnimationFrame(stageFitFrame);
+  applyStageFit();
+}
+
+new ResizeObserver(() => {
+  // The stage can cross a container query boundary even if its rounded client size stays the same.
+  const { width, height } = boardStage.getBoundingClientRect();
+  if (stageFitFrame !== undefined || width !== fittedStageRect?.width || height !== fittedStageRect?.height ||
+      boardStage.clientWidth !== fittedStageClientWidth || boardStage.clientHeight !== fittedStageClientHeight) {
+    fitStageNow();
+  }
+}).observe(boardStage);
+
+new MutationObserver(records => {
+  // Fit a newly mounted or emptied board immediately, including the first view after loading.
+  if (records.some(record => record.target === variantBoard)) fitStageNow();
+  else if (stageFitFrame === undefined) stageFitFrame = requestAnimationFrame(applyStageFit);
+}).observe(variantBoard, { childList: true, subtree: true, characterData: true });
 // The rules line of a picture table folds to two lines on a narrow screen; a tap on its heading opens it.
 $("variant-board").addEventListener("click", event => event.target.closest(".auc-head")?.parentElement.classList.toggle("help-open"));
 

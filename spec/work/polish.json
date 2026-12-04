@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-04T08:34:52.427Z",
-  "sourceCommit": "b87288fe684a66adab12c7ce519dc2e7597f0877",
+  "snapshotAt": "2026-12-04T08:40:56.100Z",
+  "sourceCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
   "group": {
     "id": "polish",
     "branch": "gusta-session-self-improve-polish-f526a778",
@@ -24,23 +24,14 @@
   },
   "summary": {
     "total": 5,
-    "completed": 4,
-    "remaining": 1,
-    "running": 1,
+    "completed": 5,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T041",
-      "title": "Reduce duplicate play-stage measurements",
-      "dep": [
-        "T036"
-      ],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
@@ -257,6 +248,8 @@
       "submittedBase": "343d355a984a17204744a65125013fd761fe9584",
       "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
       "submittedAt": "2026-12-04T08:32:25.253Z",
+      "integratedCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+      "integratedAt": "2026-12-04T08:34:52.685Z",
       "risk": null,
       "review": {
         "id": "6d68c5ec-e265-4cee-82fd-cdb01a597b35",
@@ -293,6 +286,13 @@
           "finishedAt": "2026-12-04T08:32:25.165Z",
           "cached": "2026-12-04T08:31:45.796Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check",
+          "startedAt": "2026-12-04T08:34:52.498Z",
+          "finishedAt": "2026-12-04T08:34:52.505Z"
+        }
       ]
     },
     {
@@ -307,9 +307,72 @@
       "contributors": [
         "codex-p041"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-04T08:32:08.569Z",
-      "startCommit": "343d355a984a17204744a65125013fd761fe9584"
+      "startCommit": "343d355a984a17204744a65125013fd761fe9584",
+      "verifiedCommit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+      "submittedBase": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+      "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
+      "submittedAt": "2026-12-04T08:40:09.727Z",
+      "risk": null,
+      "review": {
+        "id": "e3597336-5e83-4960-9cb7-eeac8f85f56d",
+        "owner": "codex-r041",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T041 now re-fits when a 559px container breakpoint is crossed with unchanged rounded client metrics. The independent isolated Chromium reproduction returned the same two fits, 0.79 zoom and 280px scroll/client height as baseline. The reserved-scrollbar fixture also matches baseline when the outer width stays constant and client width changes. The repeated Auction fixture retains a 37.4% median CDP layout-count reduction with matching zoom/overflow, and the viewport, sheet, match/Cube and quiescence evidence passes. No remaining findings.",
+        "findings": [],
+        "commit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+        "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+        "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
+        "createdAt": "2026-12-04T08:40:19.875Z",
+        "finishedAt": "2026-12-04T08:40:44.572Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "1ce41cb9-ece9-4efb-a7ba-ed1bbe13ccd1",
+          "owner": "codex-r041",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T041 achieves the measured layout-count reduction, but the new resize cache can skip a real layout change and leave the old zoom and scroll state in place.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T041 public/app.js:1003",
+              "message": "The cached clientWidth/clientHeight are rounded integers. At the play shell's fractional 559px container-query boundary, an actual ResizeObserver notification can have the same client dimensions. Isolated Chromium with the checked-in observer and a 559px container query changed the stage width from 559.1875 to 558.796875 (both clientWidth 559 and height 280). The baseline re-fit at 0.79 and showed 280/280 scroll/client height. The candidate did not fit and retained zoom 1 with 350/280 overflow. Preserve the exact size in the cache while retaining the existing scrollbar consideration. Confirm the fractional transition and the original fit-count target on the revised candidate."
+            }
+          ],
+          "commit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+          "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+          "submissionId": "23dd13ae-05db-4048-b842-a993e066f7cc",
+          "createdAt": "2026-12-04T08:36:45.743Z",
+          "finishedAt": "2026-12-04T08:38:14.746Z",
+          "invalidatedAt": "2026-12-04T08:38:38.712Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T041",
+          "commit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+          "at": "2026-12-04T08:40:09.718Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-04T08:40:03.433Z",
+              "finishedAt": "2026-12-04T08:40:09.622Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-04T08:40:03.433Z",
+          "finishedAt": "2026-12-04T08:40:09.622Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1198,6 +1261,298 @@
       "group": "polish",
       "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
       "taskId": "T039",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-04T08:34:52.563Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check",
+            "startedAt": "2026-12-04T08:34:52.498Z",
+            "finishedAt": "2026-12-04T08:34:52.505Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-04T08:34:52.685Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+        "integratedAt": "2026-12-04T08:34:52.685Z"
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-04T08:36:29.393Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-04T08:36:35.637Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+        "submittedBase": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+        "submissionId": "23dd13ae-05db-4048-b842-a993e066f7cc",
+        "submittedAt": "2026-12-04T08:36:35.637Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T041",
+            "commit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+            "at": "2026-12-04T08:36:35.629Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:36:29.493Z",
+                "finishedAt": "2026-12-04T08:36:35.536Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:36:29.493Z",
+            "finishedAt": "2026-12-04T08:36:35.536Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 50,
+      "at": "2026-12-04T08:36:45.743Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1ce41cb9-ece9-4efb-a7ba-ed1bbe13ccd1",
+          "owner": "codex-r041",
+          "status": "reviewing",
+          "commit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+          "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+          "submissionId": "23dd13ae-05db-4048-b842-a993e066f7cc",
+          "createdAt": "2026-12-04T08:36:45.743Z"
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "at": "2026-12-04T08:38:14.747Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T041 achieves the measured layout-count reduction, but the new resize cache can skip a real layout change and leave the old zoom and scroll state in place.",
+        "review": {
+          "id": "1ce41cb9-ece9-4efb-a7ba-ed1bbe13ccd1",
+          "owner": "codex-r041",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T041 achieves the measured layout-count reduction, but the new resize cache can skip a real layout change and leave the old zoom and scroll state in place.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T041 public/app.js:1003",
+              "message": "The cached clientWidth/clientHeight are rounded integers. At the play shell's fractional 559px container-query boundary, an actual ResizeObserver notification can have the same client dimensions. Isolated Chromium with the checked-in observer and a 559px container query changed the stage width from 559.1875 to 558.796875 (both clientWidth 559 and height 280). The baseline re-fit at 0.79 and showed 280/280 scroll/client height. The candidate did not fit and retained zoom 1 with 350/280 overflow. Preserve the exact size in the cache while retaining the existing scrollbar consideration. Confirm the fractional transition and the original fit-count target on the revised candidate."
+            }
+          ],
+          "commit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+          "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+          "submissionId": "23dd13ae-05db-4048-b842-a993e066f7cc",
+          "createdAt": "2026-12-04T08:36:45.743Z",
+          "finishedAt": "2026-12-04T08:38:14.746Z"
+        }
+      }
+    },
+    {
+      "sequence": 52,
+      "at": "2026-12-04T08:38:38.712Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ce41cb9-ece9-4efb-a7ba-ed1bbe13ccd1",
+            "owner": "codex-r041",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T041 achieves the measured layout-count reduction, but the new resize cache can skip a real layout change and leave the old zoom and scroll state in place.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T041 public/app.js:1003",
+                "message": "The cached clientWidth/clientHeight are rounded integers. At the play shell's fractional 559px container-query boundary, an actual ResizeObserver notification can have the same client dimensions. Isolated Chromium with the checked-in observer and a 559px container query changed the stage width from 559.1875 to 558.796875 (both clientWidth 559 and height 280). The baseline re-fit at 0.79 and showed 280/280 scroll/client height. The candidate did not fit and retained zoom 1 with 350/280 overflow. Preserve the exact size in the cache while retaining the existing scrollbar consideration. Confirm the fractional transition and the original fit-count target on the revised candidate."
+              }
+            ],
+            "commit": "df026bbf648e8bff3a973c1ce6c65a757d2ff0eb",
+            "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+            "submissionId": "23dd13ae-05db-4048-b842-a993e066f7cc",
+            "createdAt": "2026-12-04T08:36:45.743Z",
+            "finishedAt": "2026-12-04T08:38:14.746Z",
+            "invalidatedAt": "2026-12-04T08:38:38.712Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 53,
+      "at": "2026-12-04T08:40:03.330Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 54,
+      "at": "2026-12-04T08:40:09.727Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
+        "submittedAt": "2026-12-04T08:40:09.727Z",
+        "steps": [
+          {
+            "taskId": "T041",
+            "commit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+            "at": "2026-12-04T08:40:09.718Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:40:03.433Z",
+                "finishedAt": "2026-12-04T08:40:09.622Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:40:03.433Z",
+            "finishedAt": "2026-12-04T08:40:09.622Z"
+          }
+        ],
+        "verifiedCommit": "6a53226adabf63b2c2264e60160ce1d1cd127db0"
+      }
+    },
+    {
+      "sequence": 55,
+      "at": "2026-12-04T08:40:19.875Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e3597336-5e83-4960-9cb7-eeac8f85f56d",
+          "owner": "codex-r041",
+          "status": "reviewing",
+          "commit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+          "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+          "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
+          "createdAt": "2026-12-04T08:40:19.875Z"
+        }
+      }
+    },
+    {
+      "sequence": 56,
+      "at": "2026-12-04T08:40:44.573Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e3597336-5e83-4960-9cb7-eeac8f85f56d",
+          "owner": "codex-r041",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T041 now re-fits when a 559px container breakpoint is crossed with unchanged rounded client metrics. The independent isolated Chromium reproduction returned the same two fits, 0.79 zoom and 280px scroll/client height as baseline. The reserved-scrollbar fixture also matches baseline when the outer width stays constant and client width changes. The repeated Auction fixture retains a 37.4% median CDP layout-count reduction with matching zoom/overflow, and the viewport, sheet, match/Cube and quiescence evidence passes. No remaining findings.",
+          "findings": [],
+          "commit": "6a53226adabf63b2c2264e60160ce1d1cd127db0",
+          "baseCommit": "40638d855d96a7665d173ed09d46afa4c523fbf7",
+          "submissionId": "7ef0a77d-ef9d-4c29-a152-016b04ecaf4b",
+          "createdAt": "2026-12-04T08:40:19.875Z",
+          "finishedAt": "2026-12-04T08:40:44.572Z"
+        }
+      }
+    },
+    {
+      "sequence": 57,
+      "at": "2026-12-04T08:40:54.758Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

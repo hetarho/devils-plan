@@ -25,12 +25,11 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T041 | Reduce duplicate play-stage measurements | ARCH | T036 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| polish | 2 | 5 | 4 | 1 | 1 | 0 | 0 | 2026-12-04T08:34:52.427Z | [history](work/polish.json) |
+| polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:40:56.100Z | [history](work/polish.json) |
 
 ## next
 - inspect work board for remaining tasks
