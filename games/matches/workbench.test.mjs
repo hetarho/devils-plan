@@ -135,6 +135,31 @@ test("Symmetry checks all three private shapes only at the buzzer", () => {
   assert.deepEqual(game.result.scores, { a:1, b:0 });
 });
 
+test("one invalid colour keeps the whole symmetry buzzer open, with the same feedback", () => {
+  const [match, game] = setup("symmetric", { seed: 7 });
+  assert.equal(game.sets[0].id, "brook");
+  solveColor(match, game, 1);
+  solveColor(match, game, 2);
+  perform(match, game, { type: "panel", set: 0 });
+  const { width, height } = match.view(game, "a").bench;
+  // The blue set consists of two equal-height strips. Slide the first strip sideways to
+  // make a connected staggered outline with half-turn symmetry and no mirror line.
+  const messages = new Set();
+  for (const [dx, dy] of [[0, -8], [0, 8], [22, 0], [0, 0]]) {
+    for (const [piece, { home }] of game.sets[0].pieces.entries()) {
+      perform(match, game, { type: "pose", set: 0, piece, angle: home.angle,
+        x: width / 2 + home.x + (piece < 2 ? dx : 0),
+        y: height / 2 + home.y + (piece < 2 ? dy : 0) });
+    }
+    perform(match, game, { type: "buzz" });
+    if (dx || dy) {
+      assert.equal(game.result, undefined);
+      messages.add(match.view(game, "a").help);
+    } else assert.equal(game.result.scores.a, 1);
+  }
+  assert.equal(messages.size, 1);
+});
+
 test("Vault follows the outlet, the lit mark and the twelve-piece key before the single challenge", () => {
   const [match, game] = setup("vault", { players: players.slice(0, 1) });
   assert.equal(match.act(game, "a", { type: "tear", part: "wall" }, 1), false);
