@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T030 | Calibrate indirect Hidden Word clues | GAMES-16 | - | doing@261204.indirect | - |
 
 ## next
-- gusta-implement-task T030
+- no runnable task: plan next with gusta-sketch
