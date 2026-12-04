@@ -137,8 +137,8 @@
       "branch": "gusta-session-start-indirect-010d3a3f",
       "head": "9fa9fae3c8defabc032b4374bfd7d070090e0042",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-04T03:18:46.287Z",
+      "status": "ready",
+      "at": "2026-12-04T03:18:49.062Z",
       "agentChecks": [],
       "verificationCommands": []
     }
