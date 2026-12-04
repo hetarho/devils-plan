@@ -2,6 +2,7 @@ import { animate, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
+import { closeSheet, openSheet } from "./sheet.js";
 
 function element(tag, value, className) {
   const result = document.createElement(tag);
@@ -102,29 +103,36 @@ export function createMatchView(target, onPlay) {
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
   const surfaces = element("div", undefined, "match-surfaces");
-  // Three zones, the same for every match: the table that scales to the screen, the dock that holds my own actions,
-  // and the standings and records to consult. The last one sits in the side panel when the page has one.
+  // One screen, the same for every match: the table that scales to the room it gets and the dock that holds my move.
+  // What is only consulted is put away: standings and records in the status panel or its sheet, and whatever
+  // else does not fit behind a chip that opens it in the sheet.
   const head = element("div", undefined, "match-head");
   const table = element("div", undefined, "match-table");
   const dock = element("div", undefined, "match-dock");
-  const more = element("button", "자세히", "match-help-toggle");
+  const chips = element("div", undefined, "match-chips");
+  const stash = element("div", undefined, "match-stash");
+  stash.hidden = true;
+  // Everything put away waits on one shelf, so that many pieces can share a single chip and a single sheet.
+  const shelf = element("div", undefined, "match-shelf");
+  stash.append(shelf);
+  const more = element("button", "규칙", "match-help-toggle");
   more.type = "button";
-  more.addEventListener("click", () => more.textContent = help.classList.toggle("match-help-open") ? "접기" : "자세히");
-  // The switch is only offered while the folded rules really hide something.
-  // Which screen shape the side panel folds into a sheet on; the zones are dealt again when it changes.
-  const narrow = matchMedia("(max-width: 760px) and (min-height: 521px)");
+  more.addEventListener("click", () => openSheet("규칙", element("p", help.textContent, "match-help")));
+  // Beside the table the status panel shows standings and records; in any narrower window they wait in its sheet.
+  const wide = matchMedia("(min-width: 1180px) and (min-height: 600px)");
   let lastUpdate;
   const redeal = () => { if (lastUpdate) { lastContent = undefined; update(...lastUpdate); } };
-  narrow.addEventListener("change", redeal);
-  const measureHelp = () => head.classList.toggle("match-help-whole", !help.classList.contains("match-help-open") && help.scrollHeight <= help.clientHeight + 1);
+  wide.addEventListener("change", redeal);
+  // The way into the rules is only offered while the folded line really hides something.
+  const measureHelp = () => head.classList.toggle("match-help-whole", help.scrollHeight <= help.clientHeight + 1);
   const helpWatch = new ResizeObserver(measureHelp);
   helpWatch.observe(help);
   // Card Janggi keeps its seats and board in one block that is never rebuilt while the cards beside it are edited.
   const janggiTable = element("div", undefined, "match-janggi-table");
   const janggiDesk = element("div", undefined, "match-janggi-desk");
-  head.append(heading, help, more);
+  head.append(heading, chips, help, more);
   table.append(cubeStage, surfaces);
-  panel.append(head, table, dock);
+  panel.append(head, table, dock, stash);
   target.replaceChildren(panel);
   const info = createInfo(panel);
   // An entry animation is over once it has run. The class goes with it, so a section that is moved or repainted
@@ -144,6 +152,202 @@ export function createMatchView(target, onPlay) {
   let serial = 0;
   // My own piece, left where the pointer let it go until the table is drawn with the move made.
   let launch;
+  // What the last drawing put where, the pieces of it that may be put away, and the box each waits in.
+  let layout, pieces = [];
+  const holders = new Map();
+
+  const set = (parent, nodes) => {
+    if (nodes.length !== parent.childElementCount || nodes.some((node, index) => node !== parent.children[index])) parent.replaceChildren(...nodes);
+  };
+
+  function holderFor(piece) {
+    let holder = holders.get(piece.id);
+    if (!holder) {
+      holder = element("div", undefined, "match-panel match-put-away");
+      holders.set(piece.id, holder);
+      shelf.append(holder);
+    }
+    holder.dataset.matchLayout = panel.dataset.matchLayout;
+    return holder;
+  }
+
+  // Seats every piece that is not put away, and leaves a chip in the heading for what is. A table piece named in
+  // `beside` stands under my move in the dock column instead of on the table.
+  function arrange(away, beside = new Set()) {
+    const on = node => !away.has(node);
+    const { janggi, tableNodes, tabled, racks, dockNodes } = layout;
+    const seated = [...tableNodes, ...dockNodes];
+    let boards;
+    if (janggi) {
+      // The seats stand over the board, and everything I handle goes to the desk in the dock.
+      boards = seated.filter(node => onJanggiTable(node.dataset.matchStyle)).reverse().filter(on);
+      set(janggiTable, boards);
+      set(janggiDesk, [...racks, ...seated.filter(node => !onJanggiTable(node.dataset.matchStyle))].filter(on));
+      if (janggiTable.parentNode !== surfaces) surfaces.replaceChildren(janggiTable);
+      if (janggiDesk.parentNode !== dock) dock.replaceChildren(janggiDesk);
+    } else {
+      boards = [...tableNodes, ...tabled].filter(node => on(node) && !beside.has(node));
+      set(surfaces, boards);
+      set(dock, [...racks, ...dockNodes, ...[...tableNodes, ...tabled].filter(node => beside.has(node))].filter(on));
+    }
+    const put = pieces.filter(piece => away.has(piece.node));
+    for (const piece of put) set(holderFor(piece), [piece.node]);
+    const ids = put.map(piece => piece.id).join(" ");
+    if (chips.dataset.ids !== ids) {
+      chips.dataset.ids = ids;
+      const chip = (name, title, box) => {
+        const button = element("button", name, "match-chip");
+        button.type = "button";
+        button.addEventListener("click", () => openSheet(title, box()));
+        return button;
+      };
+      // One or two put-away pieces are named on their own chips; more than that share one chip and one sheet.
+      chips.replaceChildren(...(put.length > 2 ? [chip(`접어 둔 것 ${put.length}`, "접어 둔 것", () => shelf)] : put.map(piece => chip(piece.name, piece.name, () => holderFor(piece)))));
+    }
+    dock.hidden = !(janggi ? janggiDesk : dock).childElementCount;
+    // One board of square cells gets a column cut to its shape, and the dock takes the rest of the stage.
+    const lone = janggi ? boards.find(node => node.dataset.matchStyle === "janggi-board") :
+      boards.length === 1 && cubeStage.hidden && squareStyles.has(boards[0].dataset.matchStyle) ? boards[0] : undefined;
+    panel.dataset.table = lone ? "board" : "spread";
+    panel.style.setProperty("--table-aspect", lone ? lone.style.getPropertyValue("--match-columns") / lone.style.getPropertyValue("--match-rows") : 1);
+    panel.style.setProperty("--table-columns", lone ? lone.style.getPropertyValue("--match-columns") : 1);
+    table.hidden = !boards.length && cubeStage.hidden;
+  }
+
+  // A lone board is cut to the room the table really has. Its frame, its caption and the seats that go with it are
+  // measured, and the width that makes its squares fill the height that is left is worked out here, not guessed in CSS.
+  // Card Janggi's seats stand over the board or beside it, whichever leaves the board larger.
+  function gauge() {
+    // Memory Poker's sixteen cards take the height that the surfaces stacked under them leave.
+    const poker = !table.hidden && surfaces.querySelector('[data-match-style="poker-board"]');
+    if (poker) {
+      const left = poker.getBoundingClientRect().left, gap = parseFloat(getComputedStyle(surfaces).rowGap) || 0;
+      const under = [...surfaces.children].filter(node => node !== poker && Math.abs(node.getBoundingClientRect().left - left) < 4);
+      panel.style.setProperty("--table-others", `${Math.ceil(under.reduce((sum, node) => sum + node.getBoundingClientRect().height + gap, 0))}px`);
+    } else panel.style.removeProperty("--table-others");
+    const grid = panel.dataset.table === "board" && !table.hidden && surfaces.querySelector(
+      ':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) > .match-grid');
+    if (!grid) return panel.style.removeProperty("--dock-column");
+    const section = grid.parentNode;
+    const columns = Number(section.style.getPropertyValue("--match-columns")) || 1;
+    const rows = Number(section.style.getPropertyValue("--match-rows")) || 1;
+    const outer = section.getBoundingClientRect(), inner = grid.getBoundingClientRect(), first = grid.firstElementChild.getBoundingClientRect();
+    const style = getComputedStyle(grid);
+    const gapX = parseFloat(style.columnGap) || 0, gapY = parseFloat(style.rowGap) || 0;
+    const ratio = first.width > 4 ? first.height / first.width : 1;
+    const padX = outer.width - inner.width, padY = outer.height - inner.height;
+    const seats = section.parentNode === janggiTable ? janggiTable.querySelector('[data-match-style="janggi-seats"]') : undefined;
+    const tags = seats ? [...seats.querySelectorAll(".match-janggi-seat")] : [];
+    const tag = tags[0]?.getBoundingClientRect().height ?? 0;
+    const roomY = panel.dataset.overflow === "scroll" ? rows * 44 + padY + tag + 8 : table.clientHeight;
+    // The width at which the squares, with their gaps and the frame, come to exactly this height.
+    const widthFor = height => columns * ((height - padY - (rows - 1) * gapY) / rows / ratio) + (columns - 1) * gapX + padX;
+    // Beside the table the dock takes what a board at full height leaves, within what a dock can use.
+    if (panel.dataset.arrange === "side") {
+      const frame = getComputedStyle(panel);
+      const free = panel.clientWidth - parseFloat(frame.paddingLeft) - parseFloat(frame.paddingRight) - (parseFloat(frame.columnGap) || 0);
+      panel.style.setProperty("--dock-column", `${Math.round(Math.max(250, Math.min(440, free - widthFor(roomY) - (seats ? 132 : 0) - 6)))}px`);
+    }
+    const roomX = table.clientWidth;
+    const over = Math.min(roomX, widthFor(roomY - (seats ? tag + 8 : 0)));
+    const beside = seats && roomY >= tags.length * tag + (tags.length - 1) * 6 ? Math.min(roomX - 132, widthFor(roomY)) : 0;
+    janggiTable.dataset.seats = !seats ? "none" : beside > over + 8 ? "beside" : "over";
+    panel.style.setProperty("--board-width", `${Math.max(0, Math.floor(Math.max(over, beside)) - 1)}px`);
+  }
+
+  const spills = node => node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1;
+  // How badly the screen fits. 2: a zone runs over, a board's squares are too small to press although the board could
+  // still be wider, or a name tag is squeezed out of its line. 1: the board is small beside what surrounds it.
+  function pressure() {
+    gauge();
+    if ([panel, table, dock].some(node => !node.hidden && spills(node))) return 2;
+    if (table.hidden) return 0;
+    if ([...table.querySelectorAll(".match-janggi-seat")].some(seat => seat.getBoundingClientRect().width < 100)) return 2;
+    let level = 0;
+    for (const grid of table.querySelectorAll(':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) > .match-grid')) {
+      const cell = grid.firstElementChild?.getBoundingClientRect();
+      if (!cell || grid.parentNode.getBoundingClientRect().width >= table.clientWidth - 12) continue;
+      level = Math.max(level, cell.width < 30 ? 2 : cell.width < 44 ? 1 : 0);
+    }
+    return level;
+  }
+
+  // Fit is measured. The comfortable faces come first, then tighter ones; after that whatever I cannot act on is put
+  // away, least needed first. My move stands beside the table or under it, whichever fits better. Only when even my
+  // own move does not fit does the panel scroll, as one piece.
+  function fit() {
+    if (!layout || drag) return;
+    // My move is whatever the match lets me press, drag or drop on, whether or not it is open right now.
+    const live = new Set(pieces.filter(piece => [...piece.node.querySelectorAll("button, .match-drop")].some(node => controls.has(node))).map(piece => piece.node));
+    const spare = pieces.filter(piece => !live.has(piece.node)).sort((a, b) => a.weight - b.weight || b.order - a.order);
+    // Nothing is measured in mid-flight: a piece still sliding to its place would count as running over.
+    for (const node of panel.querySelectorAll(".match-enter")) node.classList.remove("match-enter");
+    for (const animation of panel.getAnimations({ subtree: true })) {
+      try { animation.finish(); } catch { /* An endless one has no end to jump to. */ }
+    }
+    panel.classList.add("match-measuring");
+    let density = 0;
+    const tighten = level => { density = level; panel.dataset.density = level; };
+    const settle = side => {
+      const away = new Set(), beside = new Set();
+      panel.dataset.overflow = "";
+      panel.dataset.arrange = side ? "side" : "stack";
+      tighten(0);
+      arrange(away, beside);
+      for (let level = pressure(); level; level = pressure()) {
+        if (density < 2) { tighten(density + 1); continue; }
+        // A small board is only worth tighter faces. Putting things away is for what really does not fit.
+        if (level < 2) break;
+        // The picture everyone looks at goes last, and only while I still have a move to make beside it.
+        const next = spare.find(piece => !away.has(piece.node) && (piece.weight < 3 || live.size));
+        if (!next) break;
+        // A reference surface first tries the dock column, where my move often leaves room under it.
+        if (side && !layout.janggi && next.weight === 2 && !beside.has(next.node)) {
+          beside.add(next.node);
+          arrange(away, beside);
+          if (pressure() < 2) continue;
+        }
+        beside.delete(next.node);
+        away.add(next.node);
+        arrange(away, beside);
+      }
+      // With something put away there may be room for the comfortable faces again.
+      while (away.size && density > 0) {
+        tighten(density - 1);
+        if (pressure()) { tighten(density + 1); break; }
+      }
+      const cell = table.hidden ? 0 : table.querySelector(".match-grid > *")?.getBoundingClientRect().width ?? 0;
+      return { side, away, density, level: pressure(), cell };
+    };
+    arrange(new Set());
+    const width = panel.clientWidth, height = panel.clientHeight;
+    const either = !table.hidden && !dock.hidden && width >= 520;
+    let best = settle(either && width >= height * 1.25);
+    if (either && (best.level || best.away.size || best.density)) {
+      // The other arrangement wins when less runs over, less is put away or the faces are roomier; with all that
+      // equal, only a clearly larger board is worth leaving the natural one.
+      const other = settle(!best.side);
+      const marks = run => [run.level > 1 ? 1 : 0, run.away.size, run.density];
+      const gap = marks(other).map((mark, index) => mark - marks(best)[index]).find(Boolean);
+      best = (gap === undefined ? other.cell > best.cell * 1.15 : gap < 0) ? other : settle(best.side);
+    }
+    if (best.level > 1) {
+      panel.dataset.overflow = "scroll";
+      gauge();
+    }
+    for (const [id, holder] of holders) {
+      if (holder.childElementCount && pieces.some(piece => piece.id === id && best.away.has(piece.node))) continue;
+      closeSheet(holder);
+      holder.remove();
+      holders.delete(id);
+    }
+    if (!holders.size) closeSheet(shelf);
+    panel.classList.remove("match-measuring");
+    measureHelp();
+  }
+  // Only the room the panel is given counts. Its own padding changes with the faces, and must not ask for a new fit.
+  const roomWatch = new ResizeObserver(fit);
+  roomWatch.observe(panel, { box: "border-box" });
 
   function land() {
     launch?.ghost.remove();
@@ -502,31 +706,26 @@ export function createMatchView(target, onPlay) {
     const from = new Map([...moves].map(([key, old]) => [key, (launch?.key === old ? launch.ghost : shown.get(old))?.getBoundingClientRect()]));
     const vacated = new Set(moves.values());
     if (vacated.has(launch?.key)) land();
-    const kept = new Set([surfaces, dock, info].flatMap(zone => Array.from(zone.querySelectorAll(".match-entry, .match-results"), node => node.classList[0])));
-    const seated = [...tableNodes, ...dockNodes];
+    const kept = new Set([surfaces, dock, info, stash].flatMap(zone => Array.from(zone.querySelectorAll(".match-entry, .match-results"), node => node.classList[0])));
     // Standings and records leave the table only when something else needs it. With nothing to play on it they stay:
-    // always when I have nothing to press either, and on a narrow screen, where the side panel is a closed sheet.
+    // always when I have nothing to press either, and in a window whose status panel is a single line.
     const bare = !tableNodes.length && cubeStage.hidden;
-    const tabled = bare && (narrow.matches || !racks.length && !dockNodes.length) ? infoNodes : [];
-    if (view.layout === "janggi") {
-      // The seats stand over the board, and everything I handle goes to the desk in the dock.
-      const rows = seated.filter(node => onJanggiTable(node.dataset.matchStyle)).reverse();
-      if (rows.length !== janggiTable.childElementCount || rows.some((row, index) => row !== janggiTable.children[index])) janggiTable.replaceChildren(...rows);
-      janggiDesk.replaceChildren(...racks, ...seated.filter(node => !rows.includes(node)));
-      if (janggiTable.parentNode !== surfaces) surfaces.replaceChildren(janggiTable);
-      if (janggiDesk.parentNode !== dock) dock.replaceChildren(janggiDesk);
-    } else {
-      surfaces.replaceChildren(...tableNodes, ...tabled);
-      dock.replaceChildren(...racks, ...dockNodes);
-    }
+    const tabled = bare && (!wide.matches || !racks.length && !dockNodes.length) ? infoNodes : [];
+    layout = { janggi: view.layout === "janggi", tableNodes, tabled, racks, dockNodes };
     info.replaceChildren(...(tabled.length ? [] : infoNodes));
-    dock.hidden = !(view.layout === "janggi" ? janggiDesk : dock).childElementCount;
-    // One board of square cells gets a column cut to its shape, and the dock takes the rest of the stage.
-    const lone = view.layout === "janggi" ? seated.find(node => node.dataset.matchStyle === "janggi-board") :
-      tableNodes.length === 1 && cubeStage.hidden && squareStyles.has(tableNodes[0].dataset.matchStyle) ? tableNodes[0] : undefined;
-    panel.dataset.table = lone ? "board" : "spread";
-    panel.style.setProperty("--table-aspect", lone ? lone.style.getPropertyValue("--match-columns") / lone.style.getPropertyValue("--match-rows") : 1);
-    table.hidden = bare && !tabled.length;
+    // Every seated piece that is not a form: what it is called on its chip and how soon it may be put away.
+    const named = new Map(surfaceList.map(entry => [entry.section, entry]));
+    const tableSet = new Set(layout.janggi ? [...tableNodes, ...dockNodes].filter(node => onJanggiTable(node.dataset.matchStyle)) : [...tableNodes, ...tabled]);
+    const anchor = layout.janggi ? [...tableSet].find(node => node.dataset.matchStyle === "janggi-board") : [...tableSet][0];
+    pieces = [...tableNodes, ...tabled, ...racks, ...dockNodes].filter(node => !node.matches(".match-entry")).map((node, order) => {
+      const entry = named.get(node);
+      const label = entry?.model.label ? stem(entry.model.label).trim() : "";
+      const record = node.matches(".match-results");
+      const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
+      return { node, order, id: entry?.id ?? "results", name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
+        weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
+    });
+    fit();
     const nodes = [...tableNodes, ...dockNodes, ...infoNodes];
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
@@ -569,7 +768,7 @@ export function createMatchView(target, onPlay) {
 
   // Slides a piece in from where it stood, over whatever lies between. A surface that scrolls keeps its pieces inside.
   function glide(node, section, from) {
-    if (!from || node.closest("[data-rack]") || section.scrollWidth > section.clientWidth + 1 || section.scrollHeight > section.clientHeight + 1) return false;
+    if (!from || !from.width || !node.offsetParent || node.closest("[data-rack]") || section.scrollWidth > section.clientWidth + 1 || section.scrollHeight > section.clientHeight + 1) return false;
     const slide = arrive(node, from, { duration: 340 });
     if (!slide) return false;
     section.classList.add("match-lifted");
@@ -582,5 +781,5 @@ export function createMatchView(target, onPlay) {
     return true;
   }
 
-  return { update, destroy() { release(); land(); cubeBoard?.clear(); helpWatch.disconnect(); narrow.removeEventListener("change", redeal); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() { release(); land(); cubeBoard?.clear(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
 }

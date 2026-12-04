@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r5 | Shared tokens, decorative assets, and game presentation
+> r6 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -14,15 +14,19 @@
   - Make the movement diagram the focal point of each card, with its Korean name and movement instructions on the face. Show the same diagram in private and public play.
   - Highlight every legal card destination during selection or drag, including occupied slots. Keep the board and seats stationary while editing cards. Show legal squares for the selected piece and distinguish captures from empty destinations.
 - DESIGN-6 [o] Use color-coded shape stamps on the primary cards in Secret Code and distinct printed suits, patterned backs and placement markers in Memory Poker. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
-- DESIGN-7 [o] A game screen fills the viewport like a game and never scrolls the page, at desktop and phone sizes alike. Every game uses this one play shell.
+- DESIGN-7 [o] A game screen is one screen: it fills the viewport like a game and is played without scrolling. The page never scrolls, and a screen never has two scrolling areas. Every game uses this one play shell.
   - The title, origin and settings share one compact row above the table. On a small screen the site bar gives way and only its sound switch stays, at the end of that row.
-  - Every table has three zones. The table itself scales to the room it gets. My own actions are docked along its far edge: beside it on a wide stage, under it on a tall one. Standings, records and rules are things to consult and go to the status panel.
-  - The board panel and the status panel sit side by side on a wide screen. On a narrow screen the status panel is one line under the table, and standings, records and rules open from it as a sheet over the table.
-  - Long rules fold to two lines on a small screen and open on request.
-  - A panel scrolls inside itself only when its content still cannot fit.
-  - Lists that grow without bound, such as catalogues and room lists, keep ordinary page scrolling.
+  - The screen holds the table and my move: what everyone looks at and what I can press now. The table scales to the room it gets. My move is docked beside it on a wide stage and under it on a tall one.
+  - Everything else is put away and opened on request: rules, standings, records, and boards or cards that are only there to consult. They open in a sheet, from the bottom edge on a narrow screen and over the table on a wide one. An open sheet is the only thing that scrolls.
+  - Fit is measured, not assumed. When the table and my move do not fit, the screen first tightens its spacing and card faces, tries my move beside the table and under it, then puts away what I cannot act on, least needed first, and leaves a named chip to open it; several put-away pieces share one chip. What I can act on is never put away. A table drawn as one picture is scaled down as a whole instead, no further than it stays readable.
+  - Only when my own move still does not fit, as on a phone held sideways, does the table scroll, as one piece.
+  - Nothing is drawn below a legible size. Board squares stay large enough to press, names stay on one line, and no control is covered or cut off.
+  - A wide window keeps the status panel beside the table with the round, the clock and the standings; what does not fit there opens in the sheet. Any narrower window shows the status as one line with the way into the game information, and brings the final result out in the sheet once when the game ends.
+  - A game without a table keeps its question and answer in the status panel, beside the board or under it. The panel shows what fits of the players and results, the outcome first; the rest opens in the sheet.
+  - A screen that is a list, such as the catalogue or the room list, scrolls as one page and has no second scrolling area inside it. The button that moves on stays in view.
 
 ## chg
+- r6 261204 DESIGN-7✎ Zones that scroll inside themselves and a status panel beside the table at every size → one screen with no scrolling: the table and my move stay, what is only consulted opens in a sheet, fit is measured and kept above legible sizes. The catalogue list inside a scrolling page → one page with its start button in view.
 - r5 261204 DESIGN-4✎ DESIGN-7+ Layer tables for the Either Or cube stage → the turning assembly. Page-length game screens → one play shell that fits the viewport: a scaling table, docked actions, and standings, records and rules in the status panel.
 - r4 261204 DESIGN-5✎ Walnut, lacquer and engraved cards → Wall Go palette, matte pieces and diagram-led cards. Highlight all valid slots and keep the board stationary during card edits.
 - r3 261204 DESIGN-6✎ Auction Bingo tokens and Secret Code stamps → Secret Code stamps and Memory Poker card faces, backs and markers.

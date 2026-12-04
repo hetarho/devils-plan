@@ -51,11 +51,22 @@ legend { margin-bottom: var(--space-2); }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
-  max-height: 555px;
-  overflow: auto;
   padding: 3px;
-  scrollbar-color: #8a6b4b #1c1715;
 }
+/* The catalogue is one page with nothing scrolling inside it. The kinds stay at the top while the games pass under
+   them, and the bar that names the chosen game and starts it stays at the bottom of the window. */
+.catalogue-filters { position: sticky; top: 0; z-index: 3; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2); background: #201b19f5; box-shadow: 0 10px 14px -10px #000c; }
+.picker-bar {
+  position: sticky; bottom: 0; z-index: 4;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2) var(--space-3);
+  margin: var(--space-4) calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-5) var(--space-4);
+  background: #1d1917f7; border-top: 1px solid #dabd8545; box-shadow: 0 -14px 24px #000b;
+}
+.picker-bar > .picker-choice { grid-column: 1 / -1; margin: 0; font: 650 17px/1.3 var(--font-display); color: var(--ink-muted); }
+.picker-bar > .picker-choice.is-chosen { color: var(--ink-amber); }
+.picker-bar > .settings-grid { grid-column: 1; margin: 0; }
+.picker-bar > #match-format { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13px; }
+.picker-bar > .primary { grid-column: 2; align-self: end; min-width: 150px; }
 .game-choice {
   --frame-width: var(--frame-small);
   display: grid;
@@ -301,7 +312,10 @@ legend { margin-bottom: var(--space-2); }
   .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .board-panel { --frame-width: var(--frame-medium); }
   .board-stage { height: clamp(240px, 72vw, 334px); }
-  .game-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 450px; }
+  .game-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picker-bar { margin: var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); grid-template-columns: minmax(0, 1fr) auto; }
+  .picker-bar > .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .picker-bar > .primary { min-width: 0; }
   #variant-board { padding: var(--space-3); }
   .puzzle-tile { min-height: 34px; padding-inline: 2px; }
 }

@@ -185,11 +185,17 @@ button.gem-slot:active { scale: .94; }
 .gem-earn .sprite { --sprite-size: 18px; }
 
 .gem-mine { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(12px, 2vw, 20px); padding: 12px; border: 1px solid #c79a5c; border-radius: 14px; background: linear-gradient(180deg, #5c3a2440, #0007); }
+/* Without my card beside it, as during the bid, the note about my multiplier takes the whole width. */
+.gem-mine:not(:has(> .gem-hand)) { grid-template-columns: minmax(0, 1fr); }
 .gem-hand { display: grid; justify-items: center; align-content: start; max-width: 210px; text-align: center; }
 .gem-side { display: grid; align-content: start; gap: 10px; min-width: 0; }
 .gem-manito { display: flex; align-items: center; gap: 10px; color: #ead6ae; font-size: 13px; line-height: 1.55; }
 .gem-manito .sprite { --sprite-size: 56px; }
-.gem-notes ul { display: grid; gap: 3px; max-height: 150px; margin: 0; padding: 0 0 0 18px; overflow: auto; color: #cdbfa8; font-size: 12px; line-height: 1.55; }
+.gem-notes ul { display: grid; gap: 3px; margin: 0; padding: 0 0 0 18px; color: #cdbfa8; font-size: 12px; line-height: 1.55; }
+.gem-notes .gem-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gem-notes-all { flex: none; min-height: 26px; padding: 1px 10px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004; color: #ead6ae; font: 700 12px/1.4 var(--font-text); cursor: pointer; }
+.gem-notes-all:hover { border-color: #f1d08f; color: #fff1cf; }
+.gem-notes-book ul { font-size: 13px; line-height: 1.7; }
 .gem-confirm { min-height: 50px; font-size: 15px; }
 
 .gem-history, .gem-deck { padding: 12px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; }

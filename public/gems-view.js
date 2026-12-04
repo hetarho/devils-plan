@@ -1,6 +1,7 @@
 import { createInfo } from "./play-info.js";
 import { animate, atlasSprite, burst, sound } from "./effects.js";
 import { arrive } from "./motion.js";
+import { openSheet } from "./sheet.js";
 
 const ATLAS = "/assets/matches/gems-atlas.webp";
 const KINDS = ["다이아", "금", "은", "동", "폭탄"];
@@ -184,11 +185,27 @@ export function createGemsView(target, onPlay) {
       side.append(manito);
     }
     if (me.notes?.length) {
+      // The table shows the latest lines of my notebook. The whole notebook opens in the sheet; it never scrolls here.
       const notes = make("div", "gem-notes");
-      notes.append(make("h3", "gem-caption", "내 수첩 · 내가 직접 본 카드"));
-      const list = make("ul");
-      for (const text of me.notes) list.append(make("li", "", text));
-      notes.append(list);
+      const listing = lines => {
+        const list = make("ul");
+        for (const text of lines) list.append(make("li", "", text));
+        return list;
+      };
+      const caption = make("h3", "gem-caption", "내 수첩 · 내가 직접 본 카드");
+      const recent = 3;
+      if (me.notes.length > recent) {
+        const all = make("button", "gem-notes-all", `전체 ${me.notes.length}줄`);
+        all.type = "button";
+        const lines = [...me.notes];
+        all.addEventListener("click", () => {
+          const book = make("div", "gem-notes gem-notes-book");
+          book.append(listing(lines));
+          openSheet("내 수첩 · 내가 직접 본 카드", book);
+        });
+        caption.append(all);
+      }
+      notes.append(caption, listing(me.notes.slice(-recent)));
       side.append(notes);
     }
     if (view.phase === "round-end" && !me.confirmed) {

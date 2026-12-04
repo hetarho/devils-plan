@@ -11,7 +11,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 5 | 5 | - | 0 |
+| DESIGN | 6 | 6 | - | 0 |
 | GAMES | 19 | 19 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 

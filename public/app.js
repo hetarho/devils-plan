@@ -15,6 +15,7 @@ import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, installEffect
 import { createTournamentView } from "./tournament-view.js";
 import { createAuctionView } from "./auction-view.js";
 import { createGemsView } from "./gems-view.js";
+import { closeSheet, openSheet, sheetShows } from "./sheet.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "picker", "tournament", "game"];
@@ -362,6 +363,8 @@ function renderPicker() {
   $("match-format").textContent = !variant.disabled && variant.value === "exile" ?
     "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : GAME_BY_ID.get(selected)?.format ?? "";
   $("match-format").hidden = !selected;
+  $("picker-choice").textContent = GAME_BY_ID.get(selected)?.name ?? "게임을 골라 주세요";
+  $("picker-choice").classList.toggle("is-chosen", Boolean(selected));
 }
 
 let countdownTimer;
@@ -587,6 +590,7 @@ function renderGame(oldRoom, serverTime) {
   $("rematch").textContent = room.mode === "practice" ? "다른 게임 연습하기" : room.openLobby ? "대기실로 돌아가기" : settings.capacity === 1 ? "다시 연습" : "다시 대결";
   $("settle-stage").hidden = !host || !finished || !tour;
   $("winner").hidden = !finished;
+  announceResult(finished && (tabletopState || roulette) ? `${room.code}/${room.matchId}/${gameIndex}/${room.startedAt}` : undefined);
   $("standings").hidden = !finished || Boolean(heavy);
   if (finished && heavy) {
     const names = heavy.result.winners.map(id => heavy.seats.find(seat => seat.id === id)).map(playerName);
@@ -893,14 +897,50 @@ function showSound() {
   $("sound-toggle").textContent = soundOn() ? "소리 켜짐" : "소리 꺼짐";
   $("sound-toggle").setAttribute("aria-pressed", String(soundOn()));
 }
-// On a narrow screen the standings and records open as a sheet over the table and close again from the same button.
-function showInfoSheet(open) {
-  $("info-toggle").closest(".answer-panel").classList.toggle("info-open", open);
-  $("info-toggle").setAttribute("aria-expanded", String(open));
-  $("info-toggle").textContent = open ? "닫기" : "게임 정보";
+// Standings and records that the screen put away open in the sheet, and go back to the status panel when it closes.
+function showInfoSheet(open, title = "게임 정보") {
+  const info = $("play-info");
+  if (!open) return closeSheet(info);
+  if (sheetShows(info)) return;
+  $("info-toggle").setAttribute("aria-expanded", "true");
+  // In the sheet nothing stays folded: what was asked for is all there.
+  for (const fold of info.querySelectorAll("details")) fold.open = true;
+  openSheet(title, info, () => $("info-toggle").setAttribute("aria-expanded", "false"));
 }
-$("info-toggle").addEventListener("click", () => showInfoSheet($("info-toggle").getAttribute("aria-expanded") !== "true"));
-$("board-panel").addEventListener("pointerdown", () => showInfoSheet(false));
+// A table game ends on its table. Where the status is a single line, the winner and the standings would wait unseen
+// behind "게임 정보", so the result is brought out once, after the table has had its moment.
+let announcedResult, resultTimer;
+function announceResult(key) {
+  if (key === announcedResult) return;
+  announcedResult = key;
+  clearTimeout(resultTimer);
+  if (!key) return;
+  resultTimer = setTimeout(() => {
+    const info = $("play-info");
+    if (announcedResult !== key || screen !== "game" || $("winner").hidden || document.querySelector("dialog[open]")) return;
+    if (info.isConnected && getComputedStyle(info).display === "none") showInfoSheet(true, "최종 결과");
+  }, 1600);
+}
+$("info-toggle").addEventListener("click", () => showInfoSheet(true));
+// Beside the table the status panel shows what fits; it offers the sheet only when something is cut off.
+const measureInfo = () => $("play-info").classList.toggle("is-clipped", !sheetShows($("play-info")) && $("play-info").scrollHeight > $("play-info").clientHeight + 1);
+new ResizeObserver(measureInfo).observe($("play-info"));
+new MutationObserver(measureInfo).observe($("play-info"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+// A picture table that stands taller than the stage is drawn smaller, the way a game scales its board to the screen,
+// down to a size that still reads. Only below that does the stage scroll. A match fits itself (match-view.js).
+function fitStage() {
+  const stage = $("board-stage"), view = $("variant-board");
+  let zoom = 1;
+  const draw = () => { view.style.zoom = zoom === 1 ? "" : zoom; stage.style.setProperty("--stage-zoom", zoom); };
+  draw();
+  if (view.hidden || !$("game-layout").classList.contains("table-layout") || view.querySelector(".match-panel")) return;
+  for (let step = 0; step < 4 && zoom > .72 && stage.scrollHeight > stage.clientHeight + 1; step += 1) {
+    zoom = Math.max(.72, Math.floor(zoom * stage.clientHeight / stage.scrollHeight * 100 - 1) / 100);
+    draw();
+  }
+}
+new ResizeObserver(fitStage).observe($("board-stage"));
+new MutationObserver(fitStage).observe($("variant-board"), { childList: true, subtree: true, characterData: true });
 // The rules line of a picture table folds to two lines on a narrow screen; a tap on its heading opens it.
 $("variant-board").addEventListener("click", event => event.target.closest(".auc-head")?.parentElement.classList.toggle("help-open"));
 
