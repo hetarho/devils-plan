@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { once } from "node:events";
 import test from "node:test";
 import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
@@ -113,6 +115,16 @@ test("room discovery, solo capacity, unlimited cube retries, live rankings and c
   const soloPath = "/" + solo.state.code;
   await request(soloPath + "/join", { name: "친구" }, null, 409);
   assert.equal((await request(soloPath + "/start", {}, solo.token)).stage, "question");
+});
+
+test("every selectable game has its own cover artwork", async () => {
+  const owners = new Map();
+  for (const game of GAMES) {
+    const image = await readFile(new URL(`./public${game.cover}`, import.meta.url));
+    const digest = createHash("sha256").update(image).digest("hex");
+    assert.ok(!owners.has(digest), `${game.name} shares a cover with ${owners.get(digest)}`);
+    owners.set(digest, game.name);
+  }
 });
 
 test("every catalogue entry starts its own game and former substitutes reject answer submission", async t => {

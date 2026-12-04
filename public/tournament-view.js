@@ -1,4 +1,5 @@
 import { GAME_BY_ID } from "./catalog.js";
+import { createGameArt } from "./catalogue-view.js";
 import { FX, animate, banner, burst, flash, fxSprite, rain, sound } from "./effects.js";
 import { places, resettle } from "./motion.js";
 
@@ -10,13 +11,6 @@ function make(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function gameArt(game) {
-  const art = make("span", game.art < 0 ? "game-art cube-art" : "game-art");
-  art.setAttribute("aria-hidden", "true");
-  if (game.art >= 0) art.style.backgroundPosition = `${game.art % 3 * 50}% ${Math.floor(game.art / 3) * 50}%`;
-  return art;
 }
 
 export function createTournamentView(root, { onBegin, onToken, onTrial, onRematch }) {
@@ -155,7 +149,7 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
     if (!stage) return card;
     const info = GAME_BY_ID.get(stage.gameId);
     const bots = stage.participants.every(id => room.players.find(player => player.id === id)?.bot);
-    card.append(gameArt(info));
+    card.append(createGameArt(info));
     const body = make("div", "tour-stage-body");
     const kind = make("p", "tour-kind");
     kind.append(fxSprite(KIND_ICON[stage.kind], "tour-kind-icon"), `${KIND[stage.kind]}${stage.round ? ` ${stage.round}차전` : ""}`);

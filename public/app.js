@@ -356,13 +356,11 @@ function renderPicker() {
   catalogue.setParticipants(practice ? null : count);
   const selected = $("picker-form").elements.game.value;
   const variant = $("picker-form").elements.matchVariant;
-  $("match-variant-setting").hidden = selected !== "rect-sum";
   variant.disabled = selected !== "rect-sum";
   variant.options[1].disabled = !practice && (count < 2 || count > 3);
   if (variant.options[1].disabled) variant.value = "";
   $("match-format").textContent = !variant.disabled && variant.value === "exile" ?
     "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : GAME_BY_ID.get(selected)?.format ?? "";
-  $("match-format").hidden = !selected;
   $("picker-choice").textContent = GAME_BY_ID.get(selected)?.name ?? "게임을 골라 주세요";
   $("picker-choice").classList.toggle("is-chosen", Boolean(selected));
 }

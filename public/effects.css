@@ -106,9 +106,9 @@
 .primary:not(:disabled):not([hidden]) { animation: fx-ready 2.6s ease-in-out infinite; }
 @keyframes fx-ready { 50% { filter: brightness(1.16); } }
 
-.game-choice { transition: translate .16s, box-shadow .2s, filter .2s; }
-.game-choice:hover:not(.unavailable) { translate: 0 -3px; box-shadow: 0 10px 22px #0008, 0 0 16px #e2b06a40; }
-.game-choice:has(:checked) { box-shadow: 0 0 0 2px #f0ce9d, 0 0 26px #e9b56c80; animation: fx-pop .36s cubic-bezier(.2, 1.7, .4, 1); }
+.game-choice { transition: box-shadow .2s; }
+.game-choice:hover:not(.unavailable) { box-shadow: 0 10px 22px #0008, 0 0 16px #e2b06a40; }
+.game-choice:has(:checked) { box-shadow: 0 0 0 2px #f0ce9d, 0 0 26px #e9b56c80; }
 .game-choice .game-art { transition: scale .25s; }
 .game-choice:hover:not(.unavailable) .game-art { scale: 1.06; }
 
