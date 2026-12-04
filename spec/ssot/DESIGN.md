@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r2 | Shared tokens, decorative assets, and game presentation
+> r3 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -11,8 +11,9 @@
   - The lighter cube faces and readable seams stay distinct against the darker game background. A browser without WebGL can still show the same rotating assembly.
 
 - DESIGN-5 [o] Present Card Janggi as a walnut tabletop with two distinguishable sets of lacquer pieces, marked home squares, and parchment movement cards with original animal engravings. Reuse each card's movement diagram in the hand and during public play. Show legal squares for the selected piece and distinguish captures from empty destinations.
-- DESIGN-6 [o] Use shaped tokens and stamps for the primary shape-bearing components in Auction Bingo and Secret Code. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
+- DESIGN-6 [o] Use color-coded shape stamps on the primary cards in Secret Code and distinct printed suits, patterned backs and placement markers in Memory Poker. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
 
 ## chg
+- r3 261204 DESIGN-6✎ Auction Bingo tokens and Secret Code stamps → Secret Code stamps and Memory Poker card faces, backs and markers.
 - r2 261204 DESIGN-5+ Card Janggi table and movement cards. DESIGN-6+ auction tokens and code card stamps.
 - r1 261203 initial
