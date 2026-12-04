@@ -28,6 +28,7 @@
 | T031 | art | catalogue-game-covers | 588ddfdd81b9 | 2026-12-04T06:02Z |
 
 ## log
+- 261204 gusta-update-ssot GAMES DESIGN start
 - 261204 T031 done
 - 261204 design room picker: fade mode highlights across each card and keep the catalogue still during selection
 - 261204 T030 done
@@ -47,4 +48,3 @@
 - 261203 T005 done
 - 261203 T004 done
 - 261203 T003 done
-- 261203 T002 done
