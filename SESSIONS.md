@@ -14,6 +14,7 @@
 - 261204 decided GAMES-12: No source states how 상생 partners form or what an unpaired 상생 player gets, and the broadcast cut that step → keep mutual selection, leftover pairs by placement order and no bonus for one left over (alt: treat the unpaired player as rivalry)
 - 261204 decided GAMES-9: The broadcast table had six players and six chambers; a smaller room has no reference → keep one tile per seat with one penalty below five seats (alt: six fixed positions with empty seats)
 - 261204 decided GAMES-17: Gradation: the wiki and the dealer's result line say two wins in a row, the English rule narration says first to two wins → keep two straight wins (alt: first to two wins)
+- 261204 decided -: Undecided settings version, agent-block and agents → off (package.json has no version), true (CLAUDE.md and AGENTS.md now carry the gusta block) and claude,codex (alt: leave unset | claude only)
 
 ## log
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
