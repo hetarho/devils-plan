@@ -140,7 +140,9 @@ test("market secret hides a stock for the next two rounds, keeps it tradable and
     assert.ok(boardOf(view, "자산 순위").cells.every(cell => cell.detail === "자산 ???"));
     assert.equal(boardOf(view, "자산 순위").cells.length, 3);
     if (round === 2) {
-      assert.match(boardOf(market.view(game, "p0"), "내 계좌").label, /현금 80,000원/);
+      // p0 holds the sealed stock, so the device already hides the cash. p2 holds none and still sees it.
+      assert.match(boardOf(market.view(game, "p0"), "내 계좌").label, /현금 \?\?\?/);
+      assert.match(boardOf(market.view(game, "p2"), "내 계좌").label, /현금 100,000원/);
       assert.equal(market.act(game, "p0", { type: "sell", stock: 3, count: 1 }, 1), true, "hidden stocks still trade");
       assert.equal(market.act(game, "p2", { type: "buy", stock: 3, count: 11 }, 1), false, "a buy fails when cash is short");
       assert.match(boardOf(market.view(game, "p0"), "내 계좌").label, /현금 \?\?\?/);
@@ -206,7 +208,20 @@ test("market ranks by final assets after the 24th repricing, breaks ties by the 
   assert.deepEqual(game.result.pieces, { p0: 3, p3: 1, p2: 0, p1: 0 });
   assert.deepEqual(game.result.scores, { p0: 1, p3: 2 / 3, p2: 1 / 3, p1: 0 });
   assert.match(game.result.messages.p3, /2,000,000원/);
+  assert.equal(game.result.prizeToken, false, "nobody reached ten million won");
   assert.doesNotThrow(() => market.view(game, "p0"));
+});
+
+test("market gives the prize token when someone ends with ten million won or more", () => {
+  const game = open(market, 2);
+  game.rules = game.rules.map((_, index) => idle(index));
+  while (game.round < 24) closeRound(game);
+  game.players[1].balance = 10000000;
+  closeRound(game);
+  assert.equal(game.phase, "finished");
+  assert.equal(game.result.prizeToken, true);
+  assert.match(game.result.messages.p0, /상금의 징표 획득/);
+  assert.match(market.view(game, "p0").help, /상금의 징표/);
 });
 
 test("market keeps running when a trader leaves, ranks the leaver last and serves spectators", () => {

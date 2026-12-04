@@ -13,6 +13,8 @@ const PIECE_ROUNDS = 20;
 const PIECE_CASH = 10000;
 const MAX_ORDER = 10000000;
 const REWARDS = [[6000000, 3], [3000000, 2], [1500000, 1]];
+// The broadcast adds a prize token when any player ends with ten million won or more.
+const PRIZE_ASSETS = 10000000;
 // Fixed price paths for the stock that ignores trading. Each list repeats.
 const waves = [[-700, -1100, 600, 1200], [900, -600, -1200, 700], [-400, -800, -1300, 2400],
   [1000, 800, -1500, -400], [-1300, 400, 1500, -700]];
@@ -27,6 +29,9 @@ const purse = (game, id) => game.pieces?.available(id) ?? 0;
 const holdings = game => labels.map((_, index) => sum(game.players.map(player => player.holdings[index])));
 const hiddenAt = (game, index, round) => game.sealedUntil[index] >= round;
 const visible = (game, index) => game.phase === "finished" || !hiddenAt(game, index, game.round);
+// As on the broadcast, whoever holds, buys or sells a secret stock cannot check their cash or assets while it is sealed.
+const blinded = (game, player) => game.phase !== "finished" &&
+  (player.blind.size > 0 || labels.some((_, index) => player.holdings[index] > 0 && !visible(game, index)));
 const valueOf = (game, player) => player.balance + sum(player.holdings.map((count, index) => count * game.quotes[index]));
 
 // Every game draws its own hidden rules: the seven trigger kinds are dealt to the seven companies and the numbers are
@@ -156,14 +161,15 @@ function conclude(game, now) {
   const rows = standings(game);
   const span = Math.max(1, rows.length - 1);
   const pieces = Object.fromEntries(rows.map(row => [row.id, row.left ? 0 : REWARDS.find(([floor]) => row.value >= floor)?.[1] ?? 0]));
+  const prizeToken = rows.some(row => !row.left && row.value >= PRIZE_ASSETS);
   game.board.ranks = rows;
   stage(game, "finished", now, 0);
   game.result = {
     ranking: rows.map(row => row.id),
     scores: Object.fromEntries(rows.map((row, index) => [row.id, row.left ? 0 : rows.length === 1 ? 1 : (span - index) / span])),
     messages: Object.fromEntries(rows.map((row, index) => [row.id, row.left ? "중간에 자리를 떠나 최하위로 기록됐어요." :
-      (index + 1) + "위 · 최종 자산 " + won(row.value) + (pieces[row.id] ? " · 피스 " + pieces[row.id] + "개 획득" : "")])),
-    pieces,
+      (index + 1) + "위 · 최종 자산 " + won(row.value) + (pieces[row.id] ? " · 피스 " + pieces[row.id] + "개 획득" : "") + (prizeToken ? " · 상금의 징표 획득" : "")])),
+    pieces, prizeToken,
   };
 }
 
@@ -379,8 +385,8 @@ function view(game, id) {
   const groups = [];
   let entry;
   if (player) {
-    const masked = !finished && player.blind.size > 0;
-    boards.push(board("내 계좌 · 현금 " + (masked ? "??? (시크릿 종목을 거래해 가려졌어요)" : won(player.balance)) + " · 피스 " + purse(game, id) + "개", 4,
+    const masked = blinded(game, player);
+    boards.push(board("내 계좌 · 현금 " + (masked ? "??? (시크릿 종목을 갖고 있거나 거래해 가려졌어요)" : won(player.balance)) + " · 피스 " + purse(game, id) + "개", 4,
       labels.map((label, index) => cell(label, player.holdings[index].toLocaleString("ko-KR") + "주", player.holdings[index] ? "mint" : "muted"))));
     if (actionable) {
       const open = visible(game, selected);
@@ -424,13 +430,16 @@ function view(game, id) {
   return {
     title: finished ? "미스터리 거래소 · 최종 결산" : "미스터리 거래소 · " + game.round + "/" + game.limit + "라운드",
     phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
-    help: finished ? "24라운드가 끝나 마지막 주가로 자산을 계산했어요. 모든 규칙을 공개해요." :
+    help: finished ? "24라운드가 끝나 마지막 주가로 자산을 계산했어요. 모든 규칙을 공개해요." +
+        (game.result.prizeToken ? " 최종 자산 " + won(PRIZE_ASSETS) + " 이상인 사람이 나와 상금의 징표를 얻었어요." : "") :
       !player ? "관전 중이에요. 공개된 시세와 순위만 볼 수 있어요." :
       player.ready ? "모두 거래를 마치거나 5분이 지나면 다음 라운드가 열려요." :
-      player.blind.size ? "시크릿 종목을 거래해서 내 현금이 가려졌어요. 그 종목의 시크릿이 풀리면 다시 보여요. 현금이 모자란 매수 주문은 실패해요." :
+      blinded(game, player) ?
+        "시크릿 종목을 갖고 있거나 거래해서 내 현금이 가려졌어요. 그 종목의 시크릿이 풀리면 다시 보여요. 현금이 모자란 매수 주문은 실패해요." :
       "종목을 눌러 사고팔아요. 주가는 라운드가 끝날 때 숨은 규칙대로 바뀌고, 다음 라운드가 열리면 매수·매도량과 보유 총량, 자산 순위가 공개돼요. " +
       (next ? next + "라운드에 규칙이 더 열려요. " : "모든 규칙이 공개됐어요. ") +
-      (game.round <= PIECE_ROUNDS ? "피스는 " + PIECE_ROUNDS + "라운드까지만 쓸 수 있어요." : "피스는 더 쓸 수 없어요."),
+      (game.round <= PIECE_ROUNDS ? "피스는 " + PIECE_ROUNDS + "라운드까지만 쓸 수 있어요." : "피스는 더 쓸 수 없어요.") +
+      " 누구든 최종 자산이 " + won(PRIZE_ASSETS) + " 이상이면 상금의 징표를 얻어요.",
   };
 }
 
