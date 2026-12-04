@@ -87,6 +87,22 @@
       "at": "2026-12-04T02:00:08.883Z",
       "agentChecks": [],
       "verificationCommands": []
+    },
+    "f444794efa13f1ec4176aa81": {
+      "id": "f444794efa13f1ec4176aa81",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "ttart",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-ttart-c4b9e21f",
+      "head": "f4137c4c6f297ff0e3b774cb8dee0eadbd6cf21e",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-04T02:12:26.641Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
