@@ -294,6 +294,37 @@ test("card janggi lets the second player set four cards first, reveals both firs
   assert.match(rule.view(game, first.id, now).groups.find(group => group.label === "공개 이동 카드").controls[game.seats.indexOf(second)].detail, /^산양/);
 });
 
+test("card janggi inserts, reorders and returns cards only in the owner's unlocked program", () => {
+  const rule = matches["card-program"];
+  const game = setup("card-program", 2);
+  const [first, second] = game.order;
+  const play = (type, details) => rule.act(game, second.id, { type, ...details }, 1);
+  const place = (card, index, from) => play("place-card", { card, index, from });
+
+  assert.equal(place(0, 2), false);
+  assert.equal(place(0, 0), true);
+  assert.equal(place(1, 0), true);
+  assert.equal(place(2, 2), true);
+  assert.equal(place(0, 0), false);
+  assert.equal(place(0, 0, 1), true);
+  assert.deepEqual(second.program, [0, 1, 2]);
+  assert.equal(play("return-card", { card: 2, from: 1 }), false);
+  assert.equal(play("return-card", { card: 1, from: 1 }), true);
+  assert.equal(place(4, 2), true);
+  assert.equal(place(3, 0), true);
+  assert.equal(place(1, 0), false);
+  assert.equal(place(3, 3, 0), true);
+  assert.deepEqual(second.program, [0, 2, 4, 3]);
+  assert.ok(!rule.view(game, first.id).groups.some(group => group.style === "janggi-queue" &&
+    group.controls.some(control => control.drag)));
+  assert.equal(play("seal"), true);
+  assert.equal(play("return-card", { card: 3, from: 3 }), false);
+  janggiProgram(rule, game, first.id, [1, 2, 3, 4, 0]);
+  const revealed = rule.view(game, "spectator").groups.find(group => group.style === "janggi-revealed");
+  assert.match(revealed.controls[game.seats.indexOf(second)].detail, /^수달/);
+  assert.deepEqual(revealed.controls[game.seats.indexOf(second)].diagram, [13, 11, 17, 7]);
+});
+
 test("card janggi hands a late player's move to the rival, using the late player's card and pieces", () => {
   const { rule, game, first, second } = janggiDuel();
   const before = game.pawns.filter(pawn => pawn.id === second.id).map(pawn => pawn.cell).sort();

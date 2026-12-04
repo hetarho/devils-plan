@@ -18,7 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T027 | Card Janggi tabletop and private card editing | DESIGN GAMES | - | todo | - |
+| T027 | Card Janggi tabletop and private card editing | DESIGN GAMES | - | doing@261204.ttart | - |
 | T028 | Physical auction tokens and code cards | DESIGN | T027 | todo | - |
 
 ## next

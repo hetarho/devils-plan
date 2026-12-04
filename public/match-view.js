@@ -31,6 +31,17 @@ function appendShape(parent, cells) {
   parent.append(shape);
 }
 
+function appendDiagram(parent, destinations) {
+  const diagram = element("span", undefined, "match-diagram");
+  diagram.setAttribute("aria-hidden", "true");
+  for (const position of [12, ...destinations]) {
+    const mark = element("i", undefined, position === 12 ? "match-diagram-origin" : "match-diagram-landing");
+    mark.style.gridArea = `${Math.floor(position / 5) + 1} / ${position % 5 + 1}`;
+    diagram.append(mark);
+  }
+  parent.append(diagram);
+}
+
 // What stands in a place apart from its small print: the piece itself, with and without its colour.
 function looks(model, tone) {
   const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape];
@@ -105,17 +116,26 @@ export function createMatchView(target, onPlay) {
     }
   }
 
+  const accepts = (model, payload) => model?.drop && (!model.dropFrom || model.dropFrom.includes(payload.from));
+
+  function highlight(payload) {
+    panel.classList.toggle("match-holding", Boolean(payload));
+    for (const node of panel.querySelectorAll(".match-drop")) {
+      node.classList.toggle("match-drop-ready", Boolean(payload && accepts(controls.get(node), payload)));
+    }
+  }
+
   function release() {
     drag?.ghost?.remove();
     drag = undefined;
     if (holding) holding.node.removeAttribute("aria-pressed");
     holding = undefined;
-    panel.classList.remove("match-holding");
+    highlight();
   }
 
   function activate(node, model) {
     if (model.disabled) return;
-    if (holding && model.drop && node !== holding.node) {
+    if (holding && accepts(model, holding.payload) && node !== holding.node) {
       const { payload } = holding;
       release();
       void send(node, { ...payload, ...model.drop });
@@ -125,9 +145,9 @@ export function createMatchView(target, onPlay) {
         release();
         holding = { node, payload: model.drag };
         node.setAttribute("aria-pressed", "true");
-        panel.classList.add("match-holding");
+        highlight(holding.payload);
       }
-    } else if (model.action) {
+    } else if (model.action && !(holding && model.dropFrom)) {
       release();
       void send(node, model.action);
     }
@@ -136,9 +156,11 @@ export function createMatchView(target, onPlay) {
   function control(model, type, index, identity) {
     const interactive = Boolean(model.action || model.drag || model.drop);
     const tone = token(model.tone);
-    const node = element(interactive || type === "control" ? "button" : "div", undefined,
+    const appearance = token(model.appearance);
+    const node = element(interactive || type === "control" && !appearance ? "button" : "div", undefined,
       [`match-${type}`, tone && `match-tone-${tone}`, model.drag && "match-draggable",
-        model.drop && "match-drop"].filter(Boolean).join(" "));
+        model.drop && "match-drop", appearance && `match-${appearance}`].filter(Boolean).join(" "));
+    if (model.home) node.dataset.home = token(model.home);
     if (identity) {
       node.dataset.matchKey = identity;
       drawn.set(identity, looks(model, tone));
@@ -151,6 +173,12 @@ export function createMatchView(target, onPlay) {
     }
     if (interactive) controls.set(node, model);
     const name = model.text ?? model.label;
+    if (model.badge !== undefined) {
+      const badge = element("span", model.badge, "match-badge");
+      badge.setAttribute("aria-hidden", "true");
+      node.append(badge);
+    }
+    if (model.caption) node.append(element("small", model.caption, "match-card-caption"));
     if (model.image?.startsWith("/") && !model.image.startsWith("//")) {
       const figure = element("div", undefined, "match-picture");
       if (Number.isInteger(model.sprite)) {
@@ -170,6 +198,7 @@ export function createMatchView(target, onPlay) {
     }
     appendShape(node, model.shape);
     if (name !== undefined && name !== null && String(name).length) node.append(element("span", name, "match-token-label"));
+    if (model.diagram) appendDiagram(node, model.diagram);
     if (model.detail !== undefined && model.detail !== null && String(model.detail).length) node.append(element("small", model.detail, "match-token-detail"));
     const accessibleName = model.ariaLabel ?? [name, model.detail].filter(value => value !== undefined && value !== null && String(value).length).join(" · ");
     if (interactive) node.setAttribute("aria-label", accessibleName || `자리 ${index + 1}`);
@@ -181,12 +210,13 @@ export function createMatchView(target, onPlay) {
   }
 
   panel.addEventListener("click", event => {
-    if (!suppressSource?.contains(event.target)) return;
+    if (!event.detail || !suppressSource?.contains(event.target)) return;
     suppressSource = undefined;
     event.preventDefault();
     event.stopImmediatePropagation();
   }, { capture: true });
   panel.addEventListener("pointerdown", event => {
+    suppressSource = undefined;
     const source = event.target.closest(".match-draggable");
     if (!source || source.disabled || event.button !== 0 || working) return;
     const payload = controls.get(source)?.drag;
@@ -197,11 +227,14 @@ export function createMatchView(target, onPlay) {
   panel.addEventListener("pointermove", event => {
     if (event.pointerId !== drag?.pointer) return;
     if (!drag.ghost && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 7) {
+      const { width, height } = drag.source.getBoundingClientRect();
       drag.ghost = drag.source.cloneNode(true);
       drag.ghost.classList.add("match-drag-ghost");
       drag.ghost.setAttribute("aria-hidden", "true");
+      drag.ghost.style.width = `${width}px`;
+      drag.ghost.style.height = `${height}px`;
       document.body.append(drag.ghost);
-      panel.classList.add("match-holding");
+      highlight(drag.payload);
     }
     if (drag.ghost) {
       drag.ghost.style.left = `${event.clientX}px`;
@@ -220,12 +253,18 @@ export function createMatchView(target, onPlay) {
     const { payload, ghost, source } = drag;
     if (!ghost) {
       drag = undefined;
+      if (event.pointerType === "touch") {
+        // Complete a tap on a captured pointer even when the browser omits its click.
+        const model = controls.get(source);
+        if (model) activate(source, model);
+        suppressSource = source;
+      }
       flush();
       return;
     }
     const destination = document.elementFromPoint(event.clientX, event.clientY)?.closest(".match-drop");
     const model = controls.get(destination);
-    if (model?.drop && !destination.disabled) {
+    if (destination !== source && accepts(model, payload) && !destination.disabled) {
       land();
       launch = { key: source.dataset.matchKey, ghost };
       drag.ghost = undefined;
@@ -235,7 +274,6 @@ export function createMatchView(target, onPlay) {
     flush();
     // The pointer sequence has already performed the action.
     suppressSource = source;
-    setTimeout(() => { if (suppressSource === source) suppressSource = undefined; }, 0);
   });
   panel.addEventListener("pointercancel", () => { release(); flush(); });
   panel.addEventListener("keydown", event => { if (event.key === "Escape") { release(); flush(); } });
@@ -258,6 +296,7 @@ export function createMatchView(target, onPlay) {
     if (current && current.title !== view.title) animate(heading, "fx-swap");
     lastContent = content;
     current = view;
+    panel.dataset.matchLayout = token(view.layout);
     heading.textContent = view.title ?? "플레이";
     help.textContent = words(view.help) ?? "";
     help.hidden = !help.textContent;
@@ -267,7 +306,7 @@ export function createMatchView(target, onPlay) {
     // or its place among those that were renamed.
     const spare = [...surfaceIds];
     const surfaceList = [...(view.boards ?? []).map(model => ({ kind: "board", model })), ...(view.groups ?? []).map(model => ({ kind: "group", model }))];
-    for (const entry of surfaceList) entry.label = entry.model.label ?? "";
+    for (const entry of surfaceList) entry.label = entry.model.label || entry.model.style || "";
     for (const same of [(a, b) => a === b, (a, b) => stem(a) === stem(b)]) {
       for (const entry of surfaceList) {
         const index = entry.id ? -1 : spare.findIndex(old => old.kind === entry.kind && same(old.label, entry.label));
@@ -304,6 +343,8 @@ export function createMatchView(target, onPlay) {
       const group = surface.model;
       const row = element("section", undefined, "match-controls");
       surface.section = row;
+      if (group.style) row.dataset.matchStyle = token(group.style);
+      if (Number.isInteger(group.columns)) row.style.setProperty("--match-columns", Math.max(1, group.columns));
       if (group.label) row.append(element("h3", group.label, "match-caption"));
       const list = element("div", undefined, "match-control-list");
       list.append(...group.controls.map((model, offset) => control(model, "control", offset, `${surface.id}-${offset}`)));
@@ -354,7 +395,14 @@ export function createMatchView(target, onPlay) {
     const vacated = new Set(moves.values());
     if (vacated.has(launch?.key)) land();
     const kept = new Set(Array.from(surfaces.children, node => node.classList[0]));
-    surfaces.replaceChildren(...racks, ...nodes);
+    if (view.layout === "janggi") {
+      const tableRows = nodes.filter(node => node.matches('[data-match-style="janggi-seats"], [data-match-style="janggi-board"]'));
+      const desk = element("div", undefined, "match-janggi-desk");
+      desk.append(...racks, ...nodes.filter(node => !tableRows.includes(node)));
+      const table = element("div", undefined, "match-janggi-table");
+      table.append(...tableRows.reverse());
+      surfaces.replaceChildren(table, desk);
+    } else surfaces.replaceChildren(...racks, ...nodes);
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
     for (const { id, fresh, section } of surfaceList) {
@@ -382,10 +430,10 @@ export function createMatchView(target, onPlay) {
     for (const list of surfaces.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
     if (oldHolding) {
       const next = keyed.get(oldHolding.node.dataset.matchKey);
-      if (next && JSON.stringify(controls.get(next)?.drag) === JSON.stringify(oldHolding.payload)) {
+      if (next && !next.disabled && JSON.stringify(controls.get(next)?.drag) === JSON.stringify(oldHolding.payload)) {
         holding = { node: next, payload: oldHolding.payload };
         next.setAttribute("aria-pressed", "true");
-        panel.classList.add("match-holding");
+        highlight(holding.payload);
       }
     }
     if (focusKey) (focusKey === "entry" ? surfaces.querySelector("input") : keyed.get(focusKey))?.focus({ preventScroll: true });
