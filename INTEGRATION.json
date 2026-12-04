@@ -194,10 +194,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "fix/symmetry-table",
-      "head": "54e5b75e3d6f1ccca455812146ae68c7c2e3f6c4",
+      "head": "e76b595607a60ad611aeba57b6d90a381409bcea",
       "land": "main",
       "status": "working",
-      "at": "2026-12-04T07:41:33.903Z",
+      "at": "2026-12-04T07:43:00.118Z",
       "agentChecks": [],
       "verificationCommands": []
     }
