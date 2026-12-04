@@ -83,10 +83,11 @@
       "branch": "gusta-session-start-fit-c8c2227d",
       "head": "1c418807bd67e15b9a70aca814226be1d2010ea6",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-04T05:07:49.518Z",
+      "status": "paused",
+      "at": "2026-12-04T05:07:52.259Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     },
     "f444794efa13f1ec4176aa81": {
       "id": "f444794efa13f1ec4176aa81",
