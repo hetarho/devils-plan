@@ -11,13 +11,14 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 7 | 7 | - | 0 |
+| DESIGN | 8 | 8 | - | 0 |
 | GAMES | 21 | 21 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T040 | Steady Wall Go board | DESIGN | - | todo | - |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-implement-task T040
