@@ -1,0 +1,312 @@
+/* Play shell: a game screen fills the viewport like a game and the page itself never scrolls.
+   Every game shares it: a compact title row, the table that scales to the space it gets, my own actions docked
+   along the table's far edge, and a side panel for the clock, standings, records and rules. */
+body:has(#game:not([hidden])) { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body:has(#game:not([hidden])) .topbar { flex: none; }
+body:has(#game:not([hidden])) .topbar-inner { min-height: 44px; width: min(1560px, calc(100% - 28px)); }
+body:has(#game:not([hidden])) .wordmark { font-size: 17px; }
+body:has(#game:not([hidden])) .topbar .secondary { min-height: 30px; padding-block: 2px; font-size: 12px; }
+body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width: min(1560px, calc(100% - 28px)); }
+
+#game:not([hidden]) {
+  height: 100%; margin: 0; padding: 8px 0 12px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 14px; align-items: center;
+}
+#game > [data-leave] { grid-area: 1 / 1; margin: 0; white-space: nowrap; }
+#game > .screen-heading { grid-area: 1 / 2; margin: 0; min-width: 0; }
+#game > .screen-heading > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-width: 0; }
+#game h1 { font-size: clamp(19px, 2.1vw, 26px); line-height: 1.25; }
+#game .game-origin, #game #game-settings, #game .spectator-badge { margin: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+#game > .game-layout {
+  grid-area: 2 / 1 / 3 / -1; height: 100%; min-height: 0; align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 340px); gap: 12px;
+}
+#game > .game-layout.finished-layout { grid-template-columns: minmax(0, 540px); justify-content: center; align-items: start; }
+#game .finished-layout .answer-panel { max-height: 100%; }
+#game .board-panel, #game .answer-panel { min-width: 0; min-height: 0; }
+#game .board-stage, #game .board-stage.is-puzzle {
+  height: 100%; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; container: stage / size;
+}
+
+/* The side panel: round, clock and score first, then whatever the table parks here to be consulted. */
+#game .answer-panel { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 12px 14px 14px; }
+#game .answer-panel h2 { font-size: clamp(17px, 1.7vw, 22px); }
+#game .round-row { flex-wrap: wrap; gap: 2px 10px; }
+#game .round-row > *, #game .round-meta > * { white-space: nowrap; }
+#game .info-toggle { display: none; }
+#game .play-info, #game .table-info { display: grid; gap: 10px; min-width: 0; }
+#game .play-info { margin-top: 12px; }
+#game .play-info > .players { margin: 0; }
+#game .table-info:not(:has(.match-info > *)) { display: none; }
+#game .play-info:not(:has(.match-info > *, .players:not([hidden]))) { display: none; }
+.match-info { display: grid; gap: 8px; min-width: 0; color: #e6dcc6; }
+.match-info:empty { display: none; }
+.match-info .match-surface { padding: 8px; }
+.match-info .match-grid { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+.match-info .match-cell { font-size: 12px; min-height: 30px; }
+.match-info > h3 { margin: 4px 0 0; font-size: 13px; color: #ead6ae; }
+.match-info > .match-results { padding: 8px 10px 8px 26px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; line-height: 1.6; }
+.match-info > details { margin: 0; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; }
+.match-info > details > summary { cursor: pointer; font-size: 13px; font-weight: 750; color: #ead6ae; }
+.match-info .roulette-seats { grid-template-columns: minmax(0, 1fr); }
+.match-info .roulette-seats li { grid-row: auto; grid-column: auto; }
+.match-info .auc-record-grid { min-width: 0; grid-template-columns: minmax(52px, .7fr) repeat(3, minmax(0, 1fr)); }
+.match-info .auc-record-head { padding: 4px 2px; }
+
+/* The zones of a match. Stacked, the table sits over the dock and the panel may grow past the stage, which then scrolls as one. */
+#game #variant-board:has(.match-panel) { min-height: 100cqh; }
+#game .match-panel {
+  min-height: 100cqh; display: grid; gap: 10px; padding: clamp(10px, 1.5vw, 20px);
+  grid-template: "head" auto "table" minmax(var(--table-min), 1fr) "dock" auto / minmax(0, 1fr);
+  --table-min: min(200px, 36cqh);
+}
+#game .match-panel[data-table="board"] { --table-min: min(250px, 52cqh); }
+#game .match-panel:has(.match-table[hidden]) { grid-template: "head" auto "dock" 1fr / minmax(0, 1fr); }
+.match-head { grid-area: head; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: start; }
+.match-head .match-action-heading { grid-column: 1 / -1; }
+#game .match-action-heading { margin: 0 0 4px; font-size: clamp(16px, 1.8vw, 21px); }
+#game .match-help { margin: 0; }
+.match-help-toggle { display: none; align-items: center; padding: 1px 9px; min-height: 26px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004; color: #ead6ae; font-size: 12px; font-weight: 700; }
+.match-table { grid-area: table; min-width: 0; min-height: 0; overflow: hidden auto; scrollbar-width: thin; container-type: size; display: grid; align-content: start; }
+#game .match-panel[data-table="board"] .match-table { align-content: safe center; }
+.match-table .match-cube { height: min(100cqh, 520px); margin: 0; }
+.match-table .match-cube:not([hidden]) + .match-surfaces:empty { display: none; }
+.match-table .match-surfaces { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; align-items: start; justify-items: center; }
+.match-table .match-surface { width: 100%; }
+/* A lone board of square cells takes the height the table has, not a width picked in advance. */
+#game .match-panel[data-table="board"] .match-table .match-surface {
+  max-width: none; width: min(100%, calc((100cqh - var(--board-chrome, 58px)) * var(--match-columns) / var(--match-rows)));
+}
+/* Among other boards it leaves them room: it never stands taller than most of the table. */
+#game .match-panel[data-table="spread"] .match-table :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) {
+  max-width: none; width: min(100%, calc((76cqh - var(--board-chrome, 58px)) * var(--match-columns) / var(--match-rows)));
+}
+.match-dock { grid-area: dock; min-width: 0; min-height: 0; display: flex; flex-wrap: wrap; align-items: stretch; align-content: start; gap: 8px 10px; }
+.match-dock > * { flex: 1 1 auto; min-width: min(100%, 150px); }
+.match-dock > .match-entry, .match-dock > .match-rack { flex-basis: 100%; }
+
+/* Wall Go and Point Gomoku: the board fills the room the table has; the seats and my tray sit along its far edge. */
+#game #variant-board { grid-template-columns: minmax(0, 1fr); }
+#game #variant-board:has(.board-fit), #game #variant-board:has(.garden-table) { height: 100%; grid-template-rows: minmax(0, 1fr); }
+#game .wall-table, #game .gomoku-table {
+  height: 100%; display: grid; gap: 8px 16px; padding: clamp(10px, 1.5vw, 20px);
+  grid-template: "msg" auto "seats" auto "board" minmax(200px, 1fr) "tray" auto / minmax(0, 1fr);
+}
+#game .wall-table > .gomoku-message, #game .gomoku-table > .gomoku-message { grid-area: msg; margin: 0; }
+#game .wall-roster, #game .gomoku-seats { grid-area: seats; margin: 0; }
+#game .wall-tray, #game .gomoku-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
+.board-fit { grid-area: board; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+#game .board-fit .wall-frame { width: calc(min(100cqw, 100cqh) - 22px); margin: 0; }
+#game .board-fit .gomoku-grid { width: calc(min(100cqw, 100cqh) - 14px); margin: 0; }
+
+/* Garden: the park takes the room between the turn bar and the tile tray. */
+#game .garden-table { height: 100%; min-width: 0; display: flex; flex-direction: column; }
+#game .garden-table > * { flex: none; }
+#game .garden-table > .garden-stage { flex: 1 1 0; min-height: 220px; }
+#game .garden-stage .garden-canvas { height: 100%; }
+#game .garden-layout .board-stage.is-garden { overflow: hidden auto; }
+
+/* Picture tables and the remaining tabletops fill the stage and centre what they hold. */
+#game #variant-board:has(.auc, .gem, .heavy-table, .roulette-table) { min-height: 100cqh; }
+#game .auc, #game .gem { align-content: safe center; gap: 10px; padding: clamp(10px, 1.6vw, 20px); }
+#game .heavy-table { display: grid; align-content: safe center; }
+#game .auc-desk > :only-child { grid-column: 1 / -1; }
+#game #variant-board:has(.roulette-table) { grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: clamp(10px, 1.5vw, 20px); }
+#game .roulette-table { align-content: center; }
+#game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 300px))); container-type: inline-size; }
+/* The tiles are cut to the ring they sit on, so a small ring keeps them apart and a large one is not left bare. */
+#game .roulette-token { width: clamp(30px, 15cqw, 78px); font-size: clamp(14px, 5.4cqw, 26px); }
+#game .roulette-hub { font-size: clamp(10px, 3.6cqw, 17px); }
+#game .roulette-token-seat { font-size: clamp(10px, 2.9cqw, 13px); }
+
+/* A wide stage: my actions stand beside the table instead of under it, and nothing has to grow past the stage. */
+@container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+  #game #variant-board:has(.match-panel), #game .match-panel { height: 100cqh; }
+  #game .match-panel:not(:has(.match-table[hidden])):not(:has(.match-dock[hidden])) {
+    grid-template: "head dock" auto "table dock" minmax(0, 1fr) / minmax(0, 1fr) clamp(230px, 31cqw, 380px);
+  }
+  #game .match-panel[data-table="board"]:not(:has(.match-table[hidden])):not(:has(.match-dock[hidden])) {
+    grid-template-columns: min(64%, calc((100cqh - var(--head-room, 150px)) * var(--table-aspect, 1) + 30px)) minmax(230px, 440px);
+    justify-content: center;
+  }
+  #game .match-dock { overflow: hidden auto; scrollbar-width: thin; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-dock { flex-direction: column; flex-wrap: nowrap; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-dock > * { flex: 0 0 auto; min-width: 0; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-dock > .match-controls { padding: 9px 10px; }
+  /* A long tray gives way first: it keeps its own scroll so the buttons under it stay in view. */
+  #game .match-panel:not(:has(.match-table[hidden])) .match-dock > .match-rack:has(> [data-rack]) { flex: 0 1 auto; min-height: 118px; display: flex; flex-direction: column; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-dock > .match-rack > [data-rack] { flex: 0 1 auto; min-height: 0; max-height: none; overflow: hidden auto; scrollbar-width: thin; }
+
+  #game .wall-table, #game .gomoku-table {
+    grid-template: "msg msg" auto "board seats" auto "board tray" minmax(0, 1fr) / minmax(0, 1fr) clamp(230px, 31cqw, 380px);
+  }
+  #game .wall-tray, #game .gomoku-tray { overflow: hidden auto; scrollbar-width: thin; }
+
+  #game .roulette-table:has(> .roulette-tools) { grid-template-columns: minmax(0, 1fr) minmax(230px, 36%); align-items: center; justify-items: center; }
+  #game .roulette-ring { width: min(100%, 520px, calc(100cqh - 110px)); }
+
+  /* Auction Bingo: the lots and my purse and bid on one side, the shared card and the seats on the other. */
+  #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); align-items: start; }
+  #game .auc > .auc-head { grid-column: 1 / -1; }
+  #game .auc > .auc-floor { display: contents; }
+  #game .auc .auc-boxes { grid-column: 1; grid-row: 2; }
+  #game .auc .auc-mine { grid-column: 2; grid-row: 2; justify-self: center; width: min(100%, 236px); }
+  #game .auc > .auc-desk { grid-column: 1; grid-row: 3; }
+  #game .auc > .auc-seats { grid-column: 2; grid-row: 3; justify-content: center; }
+  #game .auc-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Gem Black Market: the market and the seats on one side, my own card and notes on the other. */
+  #game .gem:has(> .gem-mine) { grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr); align-items: start; }
+  #game .gem:has(> .gem-mine) > * { grid-column: 1; }
+  #game .gem:has(> .gem-mine) > .auc-head { grid-column: 1 / -1; }
+  #game .gem > .gem-mine { grid-column: 2; grid-row: 2 / span 3; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  #game .gem:has(> .gem-final) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+  #game .gem:has(> .gem-final) > .auc-head { grid-column: 1 / -1; }
+  #game .gem > .gem-final { grid-column: 1; grid-row: 2 / span 2; }
+  #game .gem:has(> .gem-final) > .gem-market, #game .gem:has(> .gem-final) > .gem-seats { grid-column: 2; }
+}
+/* With a broad stage Auction Bingo takes three columns: the lots, the shared card with the seats, my purse and bid. */
+@container stage (min-width: 860px) and (min-aspect-ratio: 5 / 4) {
+  #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1.7fr) minmax(190px, .8fr) minmax(230px, 1fr); }
+  #game .auc .auc-boxes { grid-row: 2 / span 2; }
+  #game .auc .auc-mine { grid-column: 2; grid-row: 2; }
+  #game .auc > .auc-seats { grid-column: 2; grid-row: 3; }
+  #game .auc > .auc-desk { grid-column: 3; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); align-content: start; }
+}
+
+/* A small screen has no room for the site bar: only its sound switch stays, at the end of the title row. */
+@media (max-width: 760px), (max-height: 520px) {
+  body:has(#game:not([hidden])) .topbar { position: absolute; top: 0; right: 0; z-index: 30; border: 0; background: none; }
+  body:has(#game:not([hidden])) .topbar-inner { width: auto; min-height: 0; margin: 0; padding: 5px 8px 0 0; }
+  body:has(#game:not([hidden])) .wordmark { display: none; }
+  body:has(#game:not([hidden])) main.shell { width: calc(100% - 16px); }
+  #game:not([hidden]) { padding: 6px 0 8px; gap: 6px 10px; }
+  #game > .screen-heading { padding-right: 82px; min-height: 30px; align-items: center; }
+  #game > .screen-heading > div { flex-wrap: nowrap; }
+  #game h1 { flex: none; max-width: 100%; }
+  #game .game-origin { flex: 0 1 auto; min-width: 0; }
+  #game #game-settings { display: none; }
+
+  /* Beside or under a table the status panel is a single line: round, pieces, score, clock and the way into the game information. */
+  #game .table-layout .answer-panel { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 8px; padding: 7px 10px 8px; }
+  #game .table-layout .answer-panel > * { flex: 1 1 100%; margin: 0; order: 5; }
+  #game .table-layout .answer-panel > .round-row { flex: 1 1 auto; order: 1; font-size: 12px; }
+  #game .table-layout .answer-panel > #question { flex: 0 0 auto; order: 2; font-size: 14px; }
+  #game .table-layout .answer-panel > #answer-clock { flex: 0 0 auto; order: 3; font-size: 12px; }
+  #game .table-layout .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
+  #game .garden-layout:not(.finished-layout) .answer-panel > #question, #game .table-layout .answer-panel > #question-help,
+  #game .table-layout .answer-panel > .progress { display: none; }
+
+  /* With a table on screen the rules fold to two lines and open on request. */
+  #game .match-panel:not(:has(.match-table[hidden])) .match-help { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-help.match-help-open { display: block; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-help-toggle { display: inline-flex; }
+  #game .match-panel .match-help-whole .match-help-toggle { display: none; }
+}
+
+/* A narrow, tall screen stacks the table over the status panel. Standings, records and rules open as a sheet over the table. */
+@media (max-width: 760px) and (min-height: 521px) {
+  #game > .game-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+  #game .answer-panel { max-height: 44dvh; padding: 8px 10px 9px; }
+  #game .finished-layout .answer-panel { max-height: none; }
+  #game .game-layout:not(.table-layout) .answer-panel { max-height: 48dvh; }
+  #game .answer-panel:has(.match-info > *, .play-info > .players:not([hidden])) .info-toggle {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; color: #ead6ae; font-size: 12px; font-weight: 700;
+  }
+  #game .play-info { display: none; }
+  #game .answer-panel.info-open { overflow: visible; }
+  #game .answer-panel.info-open .play-info:has(.match-info > *, .players:not([hidden])) {
+    display: grid; position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 20; margin: 0;
+    max-height: 62dvh; overflow: hidden auto; overscroll-behavior: contain; padding: 12px; border: 1px solid #dabd8560; border-radius: 10px;
+    background: #1c1a17fa; box-shadow: 0 -8px 30px #000a;
+  }
+
+  /* Under the table each group of buttons is one labelled row. */
+  #game .match-panel { gap: 8px; padding: 10px; --board-chrome: 42px; }
+  #game .match-table .match-surface { padding: 7px 8px; }
+  #game .match-table .match-caption { margin-bottom: 4px; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack) { display: flex; align-items: center; gap: 8px; padding: 6px 8px; overflow: visible; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack) > .match-caption { flex: none; max-width: 38%; margin: 0; font-size: 12px; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack) > .match-control-list { flex: 1 1 auto; min-width: 0; }
+  /* A long row of buttons is one strip to swipe, so the table keeps its height. */
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack) > .match-control-list:has(> :nth-child(5)) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack) > .match-control-list:has(> :nth-child(5)) > * { flex: none; }
+  #game .match-rack { padding: 7px 8px; }
+  #game .match-rack .match-shape { grid-template: repeat(var(--piece-height), 8px) / repeat(var(--piece-width), 8px); margin: 3px 0; }
+  /* Puzzle pieces line up six to a row, so a set of six stays on one line. */
+  #game .match-rack > .match-control-list:has(.match-shape) { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+  #game .match-rack > .match-control-list:has(.match-shape) > * { min-width: 0; padding-inline: 2px; }
+
+  /* Picture tables: the rules fold behind a switch beside the phase line. */
+  #game .auc-head { cursor: pointer; }
+  #game .auc-head .auc-phase { grid-column: 1; }
+  #game .auc-head::after { content: "자세히"; grid-column: 2; grid-row: 2; justify-self: end; padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; color: #ead6ae; font-size: 12px; font-weight: 700; }
+  #game .auc-help { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #game .help-open .auc-help { display: block; }
+  #game .help-open .auc-head::after { content: "접기"; }
+  #game .auc, #game .gem { gap: 8px; padding: 10px; }
+  /* Auction Bingo: the lots across the top, the shared card beside my purse, my bid under them, the seats on one line. */
+  #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  #game .auc:has(> .auc-floor) > * { grid-column: 1 / -1; }
+  #game .auc > .auc-floor, #game .auc > .auc-desk { display: contents; }
+  #game .auc .auc-boxes, #game .auc .auc-tray, #game .auc .auc-sealed { grid-column: 1 / -1; }
+  #game .auc .auc-box { padding: 6px 4px 8px; }
+  #game .auc .auc-box-art { --sprite-size: min(100%, 92px); width: min(100%, 92px); }
+  #game .auc .auc-mine { grid-column: 1; width: auto; justify-self: stretch; padding: 8px; }
+  #game .auc .auc-purse { grid-column: 2; padding: 8px; }
+  #game .auc .auc-tray { padding: 8px; }
+  #game .auc .auc-coin .sprite { --sprite-size: 40px; }
+  #game .auc .auc-coins { min-height: 44px; }
+  #game .auc .auc-seats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #game .auc .auc-seat { flex: none; }
+  /* Gem Black Market: four places across, the seats on one line, my card beside my notes. */
+  #game .gem-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px 4px; }
+  #game .gem-place-art { top: 26px; }
+  #game .gem .gem-card:not(.gem-card-large) { --card-size: 62px; }
+  #game .gem-place-name { margin-top: 10px; font-size: 12px; }
+  #game .gem-place .gem-hint { font-size: 10px; }
+  #game .gem-peek { min-height: 30px; padding: 1px 8px 1px 2px; }
+  #game .gem-peek .sprite { --sprite-size: 22px; }
+  #game .gem-peek-cost { display: none; }
+  #game .gem-seats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  #game .gem-seat { padding: 6px 3px; }
+  #game .gem-pawn { display: none; }
+  #game .gem-seat-text { text-align: center; }
+  #game .gem-seat-text small { justify-content: center; white-space: nowrap; }
+  #game .gem-mine { grid-template-columns: 112px minmax(0, 1fr); justify-items: stretch; padding: 8px; gap: 10px; }
+  #game .gem-hand { max-width: none; }
+  #game .gem-hand .gem-hint { font-size: 11px; }
+  #game .gem-card-large { --card-size: 96px; }
+  #game .gem-manito { font-size: 12px; line-height: 1.45; gap: 6px; }
+  #game .gem-notes ul { max-height: 84px; }
+  #game .gem-manito .sprite { --sprite-size: 36px; }
+  #game .gem-bid { grid-template-columns: auto minmax(0, 1fr); justify-items: start; padding: 10px; }
+  #game .gem-pouch { --sprite-size: 84px; }
+}
+/* A short screen, such as a phone on its side, keeps the table and the status panel side by side. */
+@media (max-height: 520px) {
+  #game > .game-layout { grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 320px); gap: 8px; }
+  #game > .game-layout.table-layout { grid-template-columns: minmax(0, 1fr) clamp(170px, 24vw, 230px); }
+  #game .match-panel { gap: 6px; padding: 8px 10px; --board-chrome: 42px; --head-room: 62px; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-help { -webkit-line-clamp: 1; }
+  /* Every pixel of height goes to the table: the title and the rules move over the dock. */
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    #game .match-panel:not(:has(.match-table[hidden])):not(:has(.match-dock[hidden])) { grid-template-areas: "table head" "table dock"; }
+    #game .wall-table, #game .gomoku-table { grid-template-areas: "board msg" "board seats" "board tray"; grid-template-rows: auto auto minmax(0, 1fr); }
+    #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
+    #game .roulette-table { padding: 2px 0; }
+    #game .roulette-ring { width: min(100%, calc(100cqh - 62px)); }
+    #game .heavy-table { grid-template: "turn turn" auto "racks seats" auto "racks tray" minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 14px; padding: 8px 12px; height: 100cqh; }
+    #game .heavy-table > :first-child { grid-area: turn; margin: 0; }
+    #game .heavy-racks { grid-area: racks; margin: 0; align-self: center; }
+    #game .heavy-seats { grid-area: seats; margin: 0; }
+    #game .heavy-tray { grid-area: tray; min-height: 0; padding: 0; overflow: hidden auto; scrollbar-width: thin; }
+    #game .garden-table { display: grid; grid-template: "park bar" auto "park order" auto "park tray" minmax(0, 1fr) "park status" auto / minmax(0, 1fr) clamp(200px, 38cqw, 300px); }
+    #game .garden-table > .garden-bar { grid-area: bar; padding: 8px 10px 6px; }
+    #game .garden-table > .garden-order { grid-area: order; flex-wrap: wrap; overflow: visible; padding: 0 10px 6px; }
+    #game .garden-table > .garden-stage { grid-area: park; min-height: 0; }
+    #game .garden-table > .garden-tray { grid-area: tray; min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+    #game .garden-table > .garden-preview-status { grid-area: status; }
+  }
+}

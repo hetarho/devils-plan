@@ -1,5 +1,6 @@
 import { burst, sound } from "./effects.js";
 import { arrive, carry, drop, gap, play, travel } from "./motion.js";
+import { createInfo } from "./play-info.js";
 
 function item(tag, className, text = "") {
   const node = document.createElement(tag);
@@ -87,7 +88,12 @@ export function createWallView(target, onPlay) {
   const guide = item("details", "wall-rules");
   guide.append(item("summary", "", "규칙 보기"), ...rules.map(line => item("p", "", line)));
   frame.append(grid, wallLayer);
-  stage.append(turn, roster, frame, tray, guide);
+  // The board takes whatever room the table has left, so it sits in a box that measures that room.
+  const fit = item("div", "board-fit");
+  fit.append(frame);
+  stage.append(turn, roster, fit, tray);
+  const info = createInfo(stage);
+  info.append(guide);
   target.replaceChildren(stage);
 
   let view, self, selected, sending = false, drag, choices, kind;
@@ -398,6 +404,7 @@ export function createWallView(target, onPlay) {
     },
     destroy() {
       clearTimeout(recapTimer);
+      info.remove();
       target.replaceChildren();
     },
   };

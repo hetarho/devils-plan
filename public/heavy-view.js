@@ -1,5 +1,6 @@
 import { animate, burst, sound } from "./effects.js";
 import { arrive, carry, drop, places, resettle } from "./motion.js";
+import { createInfo } from "./play-info.js";
 
 const shades = ["적색", "녹색", "청색", "무지개"];
 
@@ -35,7 +36,9 @@ export function createHeavyView(target, onPlay) {
     element("p", "", "라운드마다 내 바위가 놓일 차례에 한 번 패스할 수 있어요. 패스한 바위는 나머지가 모두 놓인 뒤에, 먼저 패스한 사람이 가장 나중에 놓여요."),
     element("p", "", "바위를 올려 합이 13 이상이 되면 그 전에 쌓여 있던 바위를 모두 거두고 그 개수만큼 벌점을 받아요. 방금 올린 바위는 남아요. 마지막으로 벌점을 받은 사람이 다음 라운드의 선이에요."),
     element("p", "", "7라운드가 끝나면 카드와 칩을 한 벌 새로 받고, 받침대는 그대로 둔 채 14라운드까지 해요. 벌점이 적을수록 순위가 높고, 벌점이 같으면 더 최근에 벌점을 받은 사람이 아래예요."));
-  table.append(turnLabel, racks, seats, tray, log, rules);
+  table.append(turnLabel, racks, seats, tray);
+  const info = createInfo(table);
+  info.append(log, rules);
   target.replaceChildren(table);
   let view, self, weight, tint, lock, dragging, sending = false;
   // Where my rock was when I let it go, so it reaches the pile from there.
@@ -234,6 +237,6 @@ export function createHeavyView(target, onPlay) {
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
         active.id === self ? "내 차례" : active.name + " 차례" : view.phase === "reveal" ? "색 칩 공개" : "비공개 선택"}`;
     },
-    destroy() { target.replaceChildren(); },
+    destroy() { info.remove(); target.replaceChildren(); },
   };
 }

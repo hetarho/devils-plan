@@ -100,6 +100,8 @@ function showScreen(next) {
     tabletop?.destroy();
     tabletop = undefined;
     activeBoard = undefined;
+    $("table-info").replaceChildren();
+    showInfoSheet(false);
   }
   if (next === "rooms") renderedRooms = undefined;
   $(next + "-heading").focus({ preventScroll: true });
@@ -463,6 +465,7 @@ function renderGame(oldRoom, serverTime) {
     $("board-stage").classList.toggle("is-garden", Boolean(garden));
     tabletop?.destroy();
     tabletop = undefined;
+    if (!roulette) $("table-info").replaceChildren();
     if (isCube) board.set(puzzle.board, elapsed);
     else board.clear();
     if (tabletopState) {
@@ -484,6 +487,7 @@ function renderGame(oldRoom, serverTime) {
     } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
   } else if (!showBoard && activeBoard) {
     activeBoard = undefined;
+    $("table-info").replaceChildren();
     board.clear();
     challenge.clear();
   }
@@ -508,6 +512,7 @@ function renderGame(oldRoom, serverTime) {
   $("game-settings").textContent = [settings.title, settingsText(settings, finished ? undefined : gameDifficulty)].filter(Boolean).join(" · ");
   $("game-layout").classList.toggle("finished-layout", !showBoard);
   $("game-layout").classList.toggle("garden-layout", Boolean(tabletopState));
+  $("game-layout").classList.toggle("table-layout", Boolean(tabletopState || roulette));
   $("board-panel").hidden = !showBoard;
   $("round-label").textContent = finished ? `게임 ${settings.games.length}개 완료` :
     garden ? `배치 ${garden.placements.length}개 · ${garden.seats.length}명` : tabletopState ? `${tabletopState.round}라운드` :
@@ -888,6 +893,17 @@ function showSound() {
   $("sound-toggle").textContent = soundOn() ? "소리 켜짐" : "소리 꺼짐";
   $("sound-toggle").setAttribute("aria-pressed", String(soundOn()));
 }
+// On a narrow screen the standings and records open as a sheet over the table and close again from the same button.
+function showInfoSheet(open) {
+  $("info-toggle").closest(".answer-panel").classList.toggle("info-open", open);
+  $("info-toggle").setAttribute("aria-expanded", String(open));
+  $("info-toggle").textContent = open ? "닫기" : "게임 정보";
+}
+$("info-toggle").addEventListener("click", () => showInfoSheet($("info-toggle").getAttribute("aria-expanded") !== "true"));
+$("board-panel").addEventListener("pointerdown", () => showInfoSheet(false));
+// The rules line of a picture table folds to two lines on a narrow screen; a tap on its heading opens it.
+$("variant-board").addEventListener("click", event => event.target.closest(".auc-head")?.parentElement.classList.toggle("help-open"));
+
 $("sound-toggle").addEventListener("click", () => {
   setSound(!soundOn());
   showSound();

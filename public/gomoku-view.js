@@ -1,5 +1,6 @@
 import { animate, sound } from "./effects.js";
 import { GOMOKU_FIELDS, GOMOKU_SIZE, gomokuField, gomokuSpan } from "./gomoku-rules.js";
+import { createInfo } from "./play-info.js";
 
 function node(tag, className, text = "") {
   const element = document.createElement(tag);
@@ -49,7 +50,12 @@ export function createGomokuView(target, onPlay) {
   const guide = node("details", "gomoku-rules");
   guide.append(node("summary", "", "규칙 보기"), ...rules.map(line => node("p", "", line)));
   tray.append(title, instructions, controls);
-  table.append(message, seats, grid, tray, guide);
+  // The board takes whatever room the table has left, so it sits in a box that measures that room.
+  const fit = node("div", "board-fit");
+  fit.append(grid);
+  table.append(message, seats, fit, tray);
+  const info = createInfo(table);
+  info.append(guide);
   target.replaceChildren(table);
 
   let game, self, focus, anchor, selected, adjusted;
@@ -227,6 +233,6 @@ export function createGomokuView(target, onPlay) {
         setTimeout(() => sound("place"), order * 140 + 180);
       }
     },
-    destroy() { target.replaceChildren(); },
+    destroy() { info.remove(); target.replaceChildren(); },
   };
 }

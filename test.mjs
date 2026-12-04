@@ -685,7 +685,8 @@ test("Either Or is the Garden entry point, with shared installation, draft and p
     for (const token of tokens.values()) await act({ type: "vote", choice: 1 }, token);
   };
   await vote();
-  const cubes = room.match.boards.flatMap(board => board.cells).filter(cell => cell.detail === "큐브").length;
+  // The cube stage sends the pile itself, as stack heights, for the turning 3D view.
+  const cubes = room.match.cube.board.flat().reduce((sum, height) => sum + height, 0);
   // The cube stage closes as soon as all but one seat has the answer, and that order is the priority order.
   await act({ type: "count", value: cubes }, host);
   assert.match(room.match.title, /선택 2/);

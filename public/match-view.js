@@ -1,6 +1,7 @@
 import { animate, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
+import { createInfo } from "./play-info.js";
 
 function element(tag, value, className) {
   const result = document.createElement(tag);
@@ -70,6 +71,16 @@ function relocated(before, after) {
   return moves;
 }
 
+// A board that only reports standings, order or a record of what happened is information to consult, not a place to play.
+// A match can say so itself with `role`; otherwise the board's style and name decide. Anything that can be acted on stays on the table.
+const squareStyles = new Set(["mosaic", "chess", "fence", "scene"]);
+const recordName = /기록|순위|순서|현황|점수|참가자|참가석|사다리|규칙/;
+function informative(board) {
+  if (board.cells.some(cell => cell?.action || cell?.drag || cell?.drop)) return false;
+  if (board.role) return board.role === "info";
+  return board.style === "score-board" || recordName.test(board.label ?? "");
+}
+
 export function createMatchView(target, onPlay) {
   // A stage that shows the turning 3D cube pile. It outlives the redraws of the surfaces below it.
   const cubeStage = element("div", undefined, "match-cube");
@@ -79,8 +90,28 @@ export function createMatchView(target, onPlay) {
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
   const surfaces = element("div", undefined, "match-surfaces");
-  panel.append(heading, help, cubeStage, surfaces);
+  // Three zones, the same for every match: the table that scales to the screen, the dock that holds my own actions,
+  // and the standings and records to consult. The last one sits in the side panel when the page has one.
+  const head = element("div", undefined, "match-head");
+  const table = element("div", undefined, "match-table");
+  const dock = element("div", undefined, "match-dock");
+  const more = element("button", "자세히", "match-help-toggle");
+  more.type = "button";
+  more.addEventListener("click", () => more.textContent = help.classList.toggle("match-help-open") ? "접기" : "자세히");
+  // The switch is only offered while the folded rules really hide something.
+  // Which screen shape the side panel folds into a sheet on; the zones are dealt again when it changes.
+  const narrow = matchMedia("(max-width: 760px) and (min-height: 521px)");
+  let lastUpdate;
+  const redeal = () => { if (lastUpdate) { lastContent = undefined; update(...lastUpdate); } };
+  narrow.addEventListener("change", redeal);
+  const measureHelp = () => head.classList.toggle("match-help-whole", !help.classList.contains("match-help-open") && help.scrollHeight <= help.clientHeight + 1);
+  const helpWatch = new ResizeObserver(measureHelp);
+  helpWatch.observe(help);
+  head.append(heading, help, more);
+  table.append(cubeStage, surfaces);
+  panel.append(head, table, dock);
   target.replaceChildren(panel);
+  const info = createInfo(panel);
 
   let current, lastContent, holding, drag, pendingView, working = false;
   let suppressSource;
@@ -262,10 +293,11 @@ export function createMatchView(target, onPlay) {
   }
 
   function update(view, _self, serverTime) {
+    lastUpdate = [view, _self, serverTime];
     showCube(view.cube, serverTime);
     const content = JSON.stringify(view);
     if (content === lastContent) return;
-    const oldEntry = surfaces.querySelector("input");
+    const oldEntry = dock.querySelector("input");
     const focused = panel.contains(document.activeElement) ? document.activeElement : null;
     const focusKey = focused?.dataset.matchKey;
     const matchTurn = view.turn === current?.turn;
@@ -283,7 +315,10 @@ export function createMatchView(target, onPlay) {
     heading.textContent = view.title ?? "플레이";
     help.textContent = words(view.help) ?? "";
     help.hidden = !help.textContent;
-    const nodes = [];
+    measureHelp();
+    const tableNodes = [];
+    const dockNodes = [];
+    const infoNodes = [];
     const racks = [];
     // A surface is the same one as before when it kept its label, the name its label starts with,
     // or its place among those that were renamed.
@@ -296,7 +331,7 @@ export function createMatchView(target, onPlay) {
         if (index >= 0) entry.id = spare.splice(index, 1)[0].id;
       }
     }
-    const scrolls = new Map([...surfaces.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
+    const scrolls = new Map([...dock.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
     for (const kind of ["board", "group"]) {
       const renamed = surfaceList.filter(entry => entry.kind === kind && !entry.id);
       const left = spare.filter(entry => entry.kind === kind);
@@ -311,6 +346,8 @@ export function createMatchView(target, onPlay) {
       const section = element("section", undefined, "match-surface");
       surface.section = section;
       section.dataset.matchStyle = token(board.style) || "table";
+      section.style.setProperty("--match-columns", Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1);
+      section.style.setProperty("--match-rows", Math.max(1, Math.ceil(board.cells.length / (Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1))));
       if (board.scene) section.dataset.matchScene = token(board.scene);
       if (board.label) section.append(element("h3", board.label, "match-caption"));
       const grid = element("div", undefined, "match-grid");
@@ -320,7 +357,7 @@ export function createMatchView(target, onPlay) {
       if (board.compact) grid.classList.add("match-grid-compact");
       grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`)));
       section.append(grid);
-      nodes.push(section);
+      (informative(board) ? infoNodes : tableNodes).push(section);
     }
     for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
       const group = surface.model;
@@ -334,7 +371,7 @@ export function createMatchView(target, onPlay) {
         row.classList.add("match-rack");
         if (group.controls.length > 18) list.dataset.rack = String(index);
         racks.push(row);
-      } else nodes.push(row);
+      } else dockNodes.push(row);
     }
     if (view.entry) {
       const descriptor = view.entry;
@@ -360,12 +397,12 @@ export function createMatchView(target, onPlay) {
       });
       label.append(input);
       form.append(label, submit);
-      nodes.push(form);
+      dockNodes.push(form);
     }
     if (Array.isArray(view.results) && view.results.length) {
       const list = element("ul", undefined, "match-results");
       list.append(...view.results.map(value => element("li", typeof value === "object" ? [value.label, value.detail, value.text].filter(Boolean).join(" · ") : value)));
-      nodes.push(list);
+      infoNodes.push(list);
     }
     // Where the pieces that moved stood, measured while the last drawing is still on screen.
     const moves = relocated(signatures, drawn);
@@ -375,8 +412,21 @@ export function createMatchView(target, onPlay) {
     const from = new Map([...moves].map(([key, old]) => [key, (launch?.key === old ? launch.ghost : shown.get(old))?.getBoundingClientRect()]));
     const vacated = new Set(moves.values());
     if (vacated.has(launch?.key)) land();
-    const kept = new Set(Array.from(surfaces.children, node => node.classList[0]));
-    surfaces.replaceChildren(...racks, ...nodes);
+    const kept = new Set([surfaces, dock, info].flatMap(zone => Array.from(zone.children, node => node.classList[0])));
+    // Standings and records leave the table only when something else needs it. With nothing to play on it they stay:
+    // always when I have nothing to press either, and on a narrow screen, where the side panel is a closed sheet.
+    const bare = !tableNodes.length && cubeStage.hidden;
+    const tabled = bare && (narrow.matches || !racks.length && !dockNodes.length) ? infoNodes : [];
+    surfaces.replaceChildren(...tableNodes, ...tabled);
+    dock.replaceChildren(...racks, ...dockNodes);
+    info.replaceChildren(...(tabled.length ? [] : infoNodes));
+    dock.hidden = !dock.childElementCount;
+    // One board of square cells gets a column cut to its shape, and the dock takes the rest of the stage.
+    const lone = tableNodes.length === 1 && cubeStage.hidden && squareStyles.has(tableNodes[0].dataset.matchStyle) ? tableNodes[0] : undefined;
+    panel.dataset.table = lone ? "board" : "spread";
+    panel.style.setProperty("--table-aspect", lone ? lone.style.getPropertyValue("--match-columns") / lone.style.getPropertyValue("--match-rows") : 1);
+    table.hidden = bare && !tabled.length;
+    const nodes = [...tableNodes, ...dockNodes, ...infoNodes];
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
     for (const { id, fresh, section } of surfaceList) {
@@ -401,7 +451,7 @@ export function createMatchView(target, onPlay) {
     signatures = drawn;
     shown = keyed;
     surfaceIds = surfaceList.map(({ kind, label, id }) => ({ kind, label, id }));
-    for (const list of surfaces.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
+    for (const list of dock.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
     if (oldHolding) {
       const next = keyed.get(oldHolding.node.dataset.matchKey);
       if (next && JSON.stringify(controls.get(next)?.drag) === JSON.stringify(oldHolding.payload)) {
@@ -410,7 +460,7 @@ export function createMatchView(target, onPlay) {
         panel.classList.add("match-holding");
       }
     }
-    if (focusKey) (focusKey === "entry" ? surfaces.querySelector("input") : keyed.get(focusKey))?.focus({ preventScroll: true });
+    if (focusKey) (focusKey === "entry" ? dock.querySelector("input") : keyed.get(focusKey))?.focus({ preventScroll: true });
   }
 
   // Slides a piece in from where it stood, over whatever lies between. A surface that scrolls keeps its pieces inside.
@@ -428,5 +478,5 @@ export function createMatchView(target, onPlay) {
     return true;
   }
 
-  return { update, destroy() { release(); land(); cubeBoard?.clear(); target.replaceChildren(); } };
+  return { update, destroy() { release(); land(); cubeBoard?.clear(); helpWatch.disconnect(); narrow.removeEventListener("change", redeal); info.remove(); target.replaceChildren(); } };
 }

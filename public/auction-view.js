@@ -1,3 +1,4 @@
+import { createInfo } from "./play-info.js";
 import { animate, atlasSprite, burst, sound } from "./effects.js";
 import { places, resettle } from "./motion.js";
 
@@ -53,6 +54,7 @@ function bingoBoard(card, mask, small) {
 export function createAuctionView(target, onPlay) {
   const root = make("section", "auc");
   target.replaceChildren(root);
+  const info = createInfo(root);
   let current, drawn, working = false;
 
   async function send(trigger, action) {
@@ -278,11 +280,11 @@ export function createAuctionView(target, onPlay) {
       if (table.me && !table.me.dropped) nodes.push(desk(next, table));
       nodes.push(seats(next, table));
     }
-    if (table.record.length) nodes.push(record(next, table));
     // Coins slide between the purse and the bid box instead of swapping places at once.
     const coinKey = node => node.dataset.coin;
     const was = places(root.querySelectorAll("[data-coin]"), coinKey);
     root.replaceChildren(...nodes);
+    info.replaceChildren(...(table.record.length ? [record(next, table)] : []));
     resettle(root.querySelectorAll("[data-coin]"), was, coinKey, { duration: 280 });
     for (const node of root.querySelectorAll("[data-coin]")) node.classList.toggle("auc-fresh", !was.has(coinKey(node)));
 
@@ -301,5 +303,5 @@ export function createAuctionView(target, onPlay) {
     } else if (!previous) for (const node of nodes) node.classList.add("match-enter");
   }
 
-  return { update, destroy() { target.replaceChildren(); } };
+  return { update, destroy() { info.remove(); target.replaceChildren(); } };
 }

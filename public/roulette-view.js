@@ -1,3 +1,4 @@
+import { createInfo } from "./play-info.js";
 import { sound } from "./effects.js";
 import { play } from "./motion.js";
 
@@ -191,7 +192,10 @@ export function renderRoulette(board, view, selfId, onPlay) {
   const seated = view.seats.some(seat => seat.id === selfId);
   const known = records(view);
   const rules = createElement("details", "", "roulette-rules");
-  rules.open = board.querySelector(".roulette-rules")?.open ?? false;
+  // The seats, the record and the rules are things to consult: they go to the side panel, and the ring keeps the table.
+  const info = document.querySelector("#table-info > .roulette-info") ?? createInfo(board);
+  info.classList.add("roulette-info");
+  rules.open = info.querySelector(".roulette-rules")?.open ?? false;
   rules.append(
     createElement("summary", "진행 규칙"),
     createElement("p", `타일 ${view.tileCount}개 가운데 ${view.penaltyCount}개가 숨은 벌점 타일이에요. 내 차례에는 도구 하나를 꼭 써야 하고, 크레딧이 없으면 자동으로 넘어가요. 1번 자리부터 시작해 한 바퀴가 끝날 때마다 시작 자리가 시계 방향으로 한 칸 옮겨 가요.`),
@@ -202,9 +206,9 @@ export function renderRoulette(board, view, selfId, onPlay) {
   const content = [
     createElement("p", seated ? "내 크레딧 " + view.credits + "개" : "관전 중이에요.", "roulette-credits"),
     tabletop(view, selfId, onPlay, known),
-    seatBoard(view, selfId, known),
   ];
-  if (view.opened) content.push(createElement("h3", "타일 공개"), openedList(view, selfId));
+  const notes = [seatBoard(view, selfId, known)];
+  if (view.opened) notes.push(createElement("h3", "타일 공개"), openedList(view, selfId));
   const heading = createElement("h3", "행동 기록");
   const history = createElement("ol", "", "roulette-history");
   for (const event of [...view.log].reverse()) {
@@ -213,9 +217,10 @@ export function renderRoulette(board, view, selfId, onPlay) {
     history.append(item);
   }
   if (!history.children.length) history.append(createElement("li", "첫 행동을 기다리는 중이에요."));
-  content.push(rules, heading, history);
+  notes.push(rules, heading, history);
   const before = drawn.get(board);
   board.replaceChildren(...content);
+  info.replaceChildren(...notes);
   drawn.set(board, { positions: view.positions, known, opened: Boolean(view.opened), turns: view.log.length, seats: view.seats.map(seat => seat.id).join() });
   // A drawing of another game, or of this one from further back, is nothing to move on from.
   if (!before || before.seats !== view.seats.map(seat => seat.id).join() || before.turns > view.log.length) return;
@@ -241,12 +246,14 @@ export function renderRoulette(board, view, selfId, onPlay) {
   if (view.opened && !before.opened) {
     // The ending opens one tile at a time from tile 1. Tiles this viewer had already checked only light up.
     board.classList.add("roulette-opening");
+    info.classList.add("roulette-opening");
     for (const token of ring.querySelectorAll(".roulette-token")) token.classList.toggle("was-known", before.known.has(Number(token.dataset.tile)));
     for (const { tile, penalty } of view.opened) setTimeout(() => sound(penalty ? "bad" : "flip"), (tile - 1) * openingStep + 500);
-    setTimeout(() => board.classList.remove("roulette-opening"), count * openingStep + 1200);
+    setTimeout(() => { board.classList.remove("roulette-opening"); info.classList.remove("roulette-opening"); }, count * openingStep + 1200);
     return;
   }
   board.classList.remove("roulette-opening");
+  info.classList.remove("roulette-opening");
   for (const token of ring.querySelectorAll(".roulette-token")) {
     const tile = Number(token.dataset.tile);
     if (!known.has(tile) || before.known.get(tile) === known.get(tile)) continue;

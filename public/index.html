@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/effects.css">
   <link rel="stylesheet" href="/modes.css">
   <link rel="stylesheet" href="/tables.css">
+  <link rel="stylesheet" href="/play.css">
   <script type="importmap">
     {"imports":{"three":"/vendor/three.module.js"}}
   </script>
@@ -169,7 +170,11 @@
           </form>
           <p id="answer-clock" class="observation-clock" hidden></p>
           <p id="answer-status" class="subtle intro" role="status" hidden></p>
-          <ul id="garden-scores" class="players" aria-label="공원 점수" hidden></ul>
+          <button type="button" id="info-toggle" class="muted-button info-toggle" aria-expanded="false" aria-controls="play-info">게임 정보</button>
+          <div id="play-info" class="play-info">
+            <ul id="garden-scores" class="players" aria-label="공원 점수" hidden></ul>
+            <div id="table-info" class="table-info"></div>
+          </div>
           <ul id="solve-order" class="players" aria-label="참가자 진행 현황" hidden></ul>
           <div id="result" class="frame reveal-box" role="status" hidden></div>
           <p id="winner" class="winner display-text" hidden></p>

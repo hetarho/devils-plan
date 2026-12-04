@@ -1,3 +1,4 @@
+import { createInfo } from "./play-info.js";
 import { animate, atlasSprite, burst, sound } from "./effects.js";
 import { arrive } from "./motion.js";
 
@@ -43,6 +44,7 @@ function cardFace(card, className = "") {
 export function createGemsView(target, onPlay) {
   const root = make("section", "gem");
   target.replaceChildren(root);
+  const info = createInfo(root);
   let current, drawn, working = false;
 
   async function send(trigger, action) {
@@ -110,7 +112,8 @@ export function createGemsView(target, onPlay) {
       if (!buyer) place.append(make("small", "gem-hint", "점수에 반영 안 됨"));
       if (me?.canInspect) {
         const peek = button("gem-peek", { type: "inspect", position }, "flip");
-        peek.append(sprite(PEEK), "피스 1개로 보기");
+        // The short word stays when a narrow table has no room for the whole label.
+        peek.append(sprite(PEEK), make("span", "gem-peek-cost", "피스 1개로 "), "보기");
         peek.setAttribute("aria-label", `피스 1개로 ${buyer ? `구매자 ${position + 1}` : "휴지통"} 카드 몰래 보기`);
         place.append(peek);
       }
@@ -289,9 +292,11 @@ export function createGemsView(target, onPlay) {
     if (table.market.length) nodes.push(market(next, table));
     nodes.push(seats(next, table));
     if (table.me && view.phase !== "finished") nodes.push(mine(next, table));
-    if (table.history?.length) nodes.push(history(table));
-    if (table.deck) nodes.push(deck(table));
+    const notes = [];
+    if (table.history?.length) notes.push(history(table));
+    if (table.deck) notes.push(deck(table));
     root.replaceChildren(...nodes);
+    info.replaceChildren(...notes);
 
     const phaseChanged = previous && (previous.phase !== view.phase || previous.table.round !== table.round);
     if (!previous) for (const node of nodes) node.classList.add("match-enter");
@@ -310,7 +315,7 @@ export function createGemsView(target, onPlay) {
       const turnChanged = previous.table.turnOf !== table.turnOf || previous.table.history?.length !== table.history?.length;
       if (table.history?.length > (previous.table.history?.length ?? 0)) showTrade(table.history.at(-1));
       if (turnChanged) {
-        const moved = root.querySelector(".gem-history li:last-child");
+        const moved = info.querySelector(".gem-history li:last-child");
         if (moved) animate(moved, "fx-pop");
         if (table.me?.isTurn) animate(root.querySelector(".gem-card-large"), "gem-flip");
       }
@@ -318,5 +323,5 @@ export function createGemsView(target, onPlay) {
     }
   }
 
-  return { update, destroy() { target.replaceChildren(); } };
+  return { update, destroy() { info.remove(); target.replaceChildren(); } };
 }

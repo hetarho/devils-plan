@@ -1,3 +1,4 @@
+import { createInfo } from "./play-info.js";
 import {
   GARDEN_COLORS, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, gardenChoices, gardenFeatureAllowed, gardenPlacement,
   gardenTerrain, tileContact, tileFootprint, validGardenTrim,
@@ -78,7 +79,9 @@ export function createGardenView(target, onPlay) {
     element("p", "", "배치는 번호가 작은 타일부터, 번호가 같으면 우선권 순으로 해요. 타일은 돌릴 수 있지만 뒤집을 수 없고, 공원 밖으로 나가거나 다른 타일과 겹칠 수 없어요."),
     element("p", "", "놓으면 타일 번호만큼 승점을 얻고, 놓지 못하면 승점이 없어요. 가로수 위에는 구멍 뚫린 칸만 올 수 있고, 잔디로 맨홀을 덮으면 표시된 만큼 승점이 바뀌어요."),
   );
-  layout.append(bar, order, stage, tray, status, rules, brief);
+  layout.append(bar, order, stage, tray, status);
+  const info = createInfo(layout);
+  info.append(rules, brief);
   target.replaceChildren(layout);
 
   let renderer;
@@ -464,6 +467,7 @@ export function createGardenView(target, onPlay) {
     },
     destroy() {
       destroyed = true;
+      info.remove();
       renderer?.destroy();
       document.removeEventListener("keydown", onKey);
       target.replaceChildren();
