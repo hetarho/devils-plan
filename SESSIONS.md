@@ -16,6 +16,7 @@
 - 261204 decided GAMES-17: Gradation: the wiki and the dealer's result line say two wins in a row, the English rule narration says first to two wins → keep two straight wins (alt: first to two wins)
 - 261204 decided -: Undecided settings version, agent-block and agents → off (package.json has no version), true (CLAUDE.md and AGENTS.md now carry the gusta block) and claude,codex (alt: leave unset | claude only)
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
+- 261204 decided GAMES-16: 방송에 없거나 딜러 없이는 진행할 수 없는 규칙은 사이트 규칙으로 유지 → 유배지 퍼즐 15분 제한, 보석 암시장 동률 경매 추첨, 시간이 없는 단계의 제한 시간 (alt: 방송대로 제한 없이 진행하거나 합의 투표를 새로 만든다)
 
 ## log
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
