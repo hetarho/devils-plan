@@ -15,6 +15,7 @@
 - 261204 decided GAMES-9: The broadcast table had six players and six chambers; a smaller room has no reference → keep one tile per seat with one penalty below five seats (alt: six fixed positions with empty seats)
 - 261204 decided GAMES-17: Gradation: the wiki and the dealer's result line say two wins in a row, the English rule narration says first to two wins → keep two straight wins (alt: first to two wins)
 - 261204 decided -: Undecided settings version, agent-block and agents → off (package.json has no version), true (CLAUDE.md and AGENTS.md now carry the gusta block) and claude,codex (alt: leave unset | claude only)
+- 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
 
 ## log
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
