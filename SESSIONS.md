@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| ttart | hq-dev1-pve2-vm2 | pair | 2026-12-04T02:15Z | 2026-12-04T02:23Z | T028 | gusta-session-start-ttart-c4b9e21f | bd8c422e65c8 | f444794efa13f1ec4176aa81 |
+| ttart | hq-dev1-pve2-vm2 | pair | 2026-12-04T02:15Z | 2026-12-04T02:27Z | - | gusta-session-start-ttart-c4b9e21f | 7057413a507d | f444794efa13f1ec4176aa81 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -23,8 +23,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T027 | ttart | gusta-session-start-ttart-c4b9e21f | 2a78376544c7 | 2026-12-04T02:23Z |
+| T028 | ttart | gusta-session-start-ttart-c4b9e21f | 7057413a507d | 2026-12-04T02:27Z |
 
 ## log
+- 261204 T028 done
 - 261204 T027 done
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
 - 261204 fix flags: blank interval 10s back to the 5s of the episode 12 captions
@@ -44,4 +46,3 @@
 - 261203 T026 done
 - 261203 T025 done
 - 261203 T024 done
-- 261203 T023 done
