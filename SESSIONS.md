@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| jgux | hq-dev1-pve2-vm2 | pair | 2026-12-04T02:36Z | 2026-12-04T02:36Z | T029 | gusta-session-start-jgux-9cc59250 | fe51e71473b0 | 3b5cbc91f20aa58b508e87d7 |
+| jgux | hq-dev1-pve2-vm2 | pair | 2026-12-04T02:36Z | 2026-12-04T02:41Z | - | gusta-session-start-jgux-9cc59250 | 93d4e115b879 | 3b5cbc91f20aa58b508e87d7 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -19,7 +19,13 @@
 - 261204 decided GAMES-16: 방송에 없거나 딜러 없이는 진행할 수 없는 규칙은 사이트 규칙으로 유지 → 유배지 퍼즐 15분 제한, 보석 암시장 동률 경매 추첨, 시간이 없는 단계의 제한 시간 (alt: 방송대로 제한 없이 진행하거나 합의 투표를 새로 만든다)
 - 261204 decided PLAY-7: 신의 시험은 하루 한 명만 도전 → 근거는 딜러 설명이 아니라 출연자 발언 두 건 (alt: 실패 직후 다른 유배자도 도전)
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T029 | jgux | gusta-session-start-jgux-9cc59250 | 93d4e115b879 | 2026-12-04T02:41Z |
+
 ## log
+- 261204 T029 done
 - 261204 T028 done
 - 261204 T027 done
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
@@ -39,4 +45,3 @@
 - 261203 T001 done
 - 261203 T026 done
 - 261203 T025 done
-- 261203 T024 done
