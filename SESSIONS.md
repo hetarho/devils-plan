@@ -27,6 +27,7 @@
 - 261204 decided DESIGN-8 T035: 대칭 퍼즐 작업대 화면 구성 → 한 번에 한 색만 보이고 색 탭 3개로 전환, 받침 없이 조각이 늘 작업대 위에 있음. 손잡이로 자유 회전하고 버튼·키로 단계 회전, 붙을 변·꼭짓점만 표시하고 대칭 여부는 알려 주지 않음 (alt: 세 색을 한 작업대에 모두 펼치고 옆에 받침을 둠)
 - 261204 decided GAMES-19: 요청의 서버 판정/개인정보 보호 유지 읽기 → 지금처럼 서버가 판정하고 자리별 작업대와 정답 배치를 다른 사람·브라우저에 보내지 않는다는 뜻으로 해석. 새 개인정보 정책은 만들지 않음. 방송 근거 중 현민·동재의 각 맞추기는 요청문이 준 자막 읽기를 그대로 적었고 이 세션에서 자막을 다시 열어 보지는 않음 (alt: 개인정보 처리 정책을 따로 정한다)
 - 261204 parked T032 T033 T034 T035: 대칭 퍼즐 기획 커밋 4745f15(GAMES r21, DESIGN r6, T032~T035)를 기획 브랜치 main에 올리지 못함. indirect 세션의 통합 관문 9ec6500c가 verified 단계에서 main을 잠근 채 마감(04:18Z)을 넘겨 멈춰 있어 plan-push가 integration-frozen으로 거절됨. 그 관문을 끝내거나 정리한 뒤 symtable worktree에서 vibe plan-push를 다시 실행하면 T032부터 구현할 수 있음. 태스크 번호는 예약돼 있어 다시 채번하지 않음
+- 261204 decided review/ui-motion-261204: 첫 화면 지연 로딩, 대칭 퍼즐 드래그, 공유 효과의 관측된 문제 → 세 작업 채택 (alt: 진단만 기록 | 화면 전면 변경)
 
 ## log
 - 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
