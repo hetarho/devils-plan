@@ -52,20 +52,16 @@ function spotMarks(rule, game, hits) {
   }
 }
 
-test("spot scenes change in at most five places and the count is not announced", () => {
+test("spot scenes always change in five places and the players are told so", () => {
   const random = randomSource(11);
-  const counts = new Set();
   for (let round = 0; round < 200; round += 1) {
     const { changed } = drawSpotScene({ seen: new Set() }, random, ["easy", "normal", "hard"][round % 3]);
-    assert.ok(changed.length >= 3 && changed.length <= 5);
-    counts.add(changed.length);
+    assert.equal(changed.length, 5);
   }
-  assert.ok(counts.size > 1);
   const rule = matches["spot-diff"];
   const game = setup("spot-diff", 2);
   spotScene(rule, game);
-  assert.ok(!JSON.stringify(rule.view(game, "a", 0)).includes(`${game.changed.length}곳`) || game.changed.length === 5);
-  assert.match(rule.view(game, "a", 0).help, /많아야 5곳/);
+  assert.match(rule.view(game, "a", 0).help, /모두 5곳/);
 });
 
 test("spot rounds wait ten seconds behind the curtain, cap marks at five and score one point per hit without penalty", () => {

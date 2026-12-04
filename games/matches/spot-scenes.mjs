@@ -70,8 +70,8 @@ export function drawSpotScene(deck, random, difficulty) {
     return { prop, turn: theme.directional.has(prop) ? random.int(0, 3) : 0 };
   });
   const after = before.slice();
-  // The table changes in at most five places; players are never told how many.
-  const count = random.int(3, SPOT_DIFFERENCE_COUNT);
+  // As the broadcast dealer states, the table always changes in exactly five places.
+  const count = SPOT_DIFFERENCE_COUNT;
   const occupied = random.shuffle(range(SPOT_CELL_COUNT).filter(cell => before[cell]));
   const rotated = occupied.filter(cell => theme.directional.has(before[cell].prop))
     .slice(0, Math.min(count - 2, difficulty === "hard" ? 2 : difficulty === "normal" ? 1 : 0));

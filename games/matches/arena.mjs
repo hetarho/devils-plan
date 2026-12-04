@@ -452,7 +452,7 @@ const spot = {
       review: "이번 장면 공개", finished: "경기 결과" }[game.phase];
     return { title: game.round > 3 ? `연장전 · ${title}` : title,
       phase: game.phase, dueAt: game.dueAt, boards: board,
-      help: marking ? `바뀐 곳은 많아야 ${SPOT_DIFFERENCE_COUNT}곳이에요. 표식 ${seat.markers.length}/${SPOT_DIFFERENCE_COUNT} · 다시 누르면 표식을 빼요.` :
+      help: marking ? `바뀐 곳은 모두 ${SPOT_DIFFERENCE_COUNT}곳이에요. 표식 ${seat.markers.length}/${SPOT_DIFFERENCE_COUNT} · 다시 누르면 표식을 빼요.` :
         observe ? "가림막이 내려오면 10초 뒤 바뀐 배치가 나와요. 모두 준비되면 바로 넘어가요." : undefined,
       groups: marking ? [{ label: "내 표식", controls: [action("표식 고정", "lock")] }] :
         observe && playing && !seat.ready ? [{ label: "관찰", controls: [action("다 외웠어요", "ready")] }] : [],

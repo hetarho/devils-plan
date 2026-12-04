@@ -98,7 +98,7 @@ test("spot the difference uses actual props, enforces the blackout and only show
   assert.equal(game.seats[0].score, count);
 });
 
-test("spot scenes exhaust a room deck without repetition and each pair differs in three to five places", () => {
+test("spot scenes exhaust a room deck without repetition and each pair differs in exactly five places", () => {
   const seen = new Set();
   const deck = { seen };
   const random = randomSource(1729);
@@ -111,7 +111,7 @@ test("spot scenes exhaust a room deck without repetition and each pair differs i
     previousTheme = theme.id;
     assert.equal(before.length, 16);
     assert.equal(after.length, 16);
-    assert.ok(changed.length >= 3 && changed.length <= 5);
+    assert.equal(changed.length, 5);
     assert.deepEqual(before.flatMap((item, index) =>
       item?.prop === after[index]?.prop && item?.turn === after[index]?.turn ? [] : [index]), changed);
     assert.ok(after.filter(Boolean).every(item => Number.isInteger(item.prop)));
