@@ -18,7 +18,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T040 | Steady Wall Go board | DESIGN | - | doing@261204.wallfit | - |
 
 ## next
-- gusta-implement-task T040
+- no runnable task: plan next with gusta-sketch
