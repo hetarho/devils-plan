@@ -12,6 +12,7 @@
 - 261203 decided GAMES-7: 오리지널 상황 10개에서 3·5·7개를 중복 없이 추첨하고, 각 라운드 보상은 10점 만점으로 환산한다.
 - 261203 decided GAMES-9 GAMES-11 PLAY-6: 큐브는 모든 참가자가 정답을 낼 때까지 유지하고 설정한 문제 수를 다 풀면 결과로 이동합니다. 룰렛은 6석 신호 타일로 진행하며 기타 게임은 방장의 봇 채우기 선택으로 빈자리를 채웁니다.
 - 261204 decided GAMES-12: No source states how 상생 partners form or what an unpaired 상생 player gets, and the broadcast cut that step → keep mutual selection, leftover pairs by placement order and no bonus for one left over (alt: treat the unpaired player as rivalry)
+- 261204 decided GAMES-9: The broadcast table had six players and six chambers; a smaller room has no reference → keep one tile per seat with one penalty below five seats (alt: six fixed positions with empty seats)
 
 ## log
 - 261204 GAMES r14..r15 PLAY r5..r6 ARCH r2..r3 document rules already implemented in be17929 (code first, no tasks)
