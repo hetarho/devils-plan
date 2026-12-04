@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-04T08:28:32.490Z",
+  "sourceCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+  "group": {
+    "id": "polish",
+    "branch": "gusta-session-self-improve-polish-f526a778",
+    "status": "active",
+    "createdAt": "2026-12-04T08:23:18.043Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T036",
+      "T037",
+      "T038",
+      "T039"
+    ]
+  },
+  "summary": {
+    "total": 4,
+    "completed": 1,
+    "remaining": 3,
+    "running": 2,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 1
+  },
+  "tasks": [
+    {
+      "id": "T037",
+      "title": "Keep Symmetry pieces responsive during drag and drop",
+      "dep": [],
+      "status": "verifying"
+    },
+    {
+      "id": "T038",
+      "title": "Keep action effects responsive and respect reduced motion",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T039",
+      "title": "Keep the play sheet trigger stable",
+      "dep": [],
+      "status": "todo"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "group": "polish",
+      "taskId": "T036",
+      "tasks": [
+        "T036"
+      ],
+      "lane": null,
+      "owner": "codex-p036",
+      "contributors": [
+        "codex-p036"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-04T08:23:29.869Z",
+      "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b",
+      "verifiedCommit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+      "submittedBase": "6c25952705466fffdebc0abbd331b22bb28c7008",
+      "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
+      "submittedAt": "2026-12-04T08:27:38.410Z",
+      "risk": null,
+      "review": {
+        "id": "e503fc9f-9dd1-4a81-8c5f-b89200703566",
+        "owner": "codex-r036",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T036 passes the pinned snapshot review. The deferred factory installs only while its owning board remains alive, replays the latest state with elapsed loading time applied, preserves action routing, and presents a reload path on module failure. The worker's evidence confirms the 160,237-byte reduction and representative picker, delayed load, stale room, Roulette, and recovery flows. The submitted app.js blob matches the verified code commit. Node syntax and Git diff checks passed.",
+        "findings": [],
+        "commit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+        "baseCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+        "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
+        "createdAt": "2026-12-04T08:27:43.485Z",
+        "finishedAt": "2026-12-04T08:28:21.618Z"
+      },
+      "steps": [
+        {
+          "taskId": "T036",
+          "commit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+          "at": "2026-12-04T08:27:38.403Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-04T08:27:32.189Z",
+              "finishedAt": "2026-12-04T08:27:38.302Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-04T08:27:32.189Z",
+          "finishedAt": "2026-12-04T08:27:38.302Z"
+        }
+      ]
+    },
+    {
+      "id": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "group": "polish",
+      "taskId": "T037",
+      "tasks": [
+        "T037"
+      ],
+      "lane": null,
+      "owner": "codex-p037",
+      "contributors": [
+        "codex-p037"
+      ],
+      "status": "verifying",
+      "createdAt": "2026-12-04T08:23:32.329Z",
+      "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b"
+    },
+    {
+      "id": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "group": "polish",
+      "taskId": "T038",
+      "tasks": [
+        "T038"
+      ],
+      "lane": null,
+      "owner": "codex-p038",
+      "contributors": [
+        "codex-p038"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-04T08:27:54.889Z",
+      "startCommit": "6c25952705466fffdebc0abbd331b22bb28c7008"
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1,
+      "at": "2026-12-04T08:23:18.066Z",
+      "type": "group",
+      "group": "polish",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "polish",
+        "branch": "gusta-session-self-improve-polish-f526a778",
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:23:18.043Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T036",
+          "T037",
+          "T038"
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-04T08:23:18.098Z",
+      "type": "group",
+      "group": "polish",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 3,
+      "at": "2026-12-04T08:23:29.869Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+        "group": "polish",
+        "taskId": "T036",
+        "tasks": [
+          "T036"
+        ],
+        "lane": null,
+        "owner": "codex-p036",
+        "contributors": [
+          "codex-p036"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:23:29.869Z",
+        "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b"
+      }
+    },
+    {
+      "sequence": 4,
+      "at": "2026-12-04T08:23:30.733Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 5,
+      "at": "2026-12-04T08:23:32.329Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+        "group": "polish",
+        "taskId": "T037",
+        "tasks": [
+          "T037"
+        ],
+        "lane": null,
+        "owner": "codex-p037",
+        "contributors": [
+          "codex-p037"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:23:32.329Z",
+        "startCommit": "a78e58829d79854ffe73472e5854b95da1f45f6b"
+      }
+    },
+    {
+      "sequence": 6,
+      "at": "2026-12-04T08:23:33.173Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 7,
+      "at": "2026-12-04T08:25:58.023Z",
+      "type": "group",
+      "group": "polish",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T036",
+          "T037",
+          "T038",
+          "T039"
+        ]
+      }
+    },
+    {
+      "sequence": 8,
+      "at": "2026-12-04T08:27:32.084Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 9,
+      "at": "2026-12-04T08:27:38.410Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+        "submittedBase": "6c25952705466fffdebc0abbd331b22bb28c7008",
+        "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
+        "submittedAt": "2026-12-04T08:27:38.410Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T036",
+            "commit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+            "at": "2026-12-04T08:27:38.403Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:27:32.189Z",
+                "finishedAt": "2026-12-04T08:27:38.302Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:27:32.189Z",
+            "finishedAt": "2026-12-04T08:27:38.302Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 10,
+      "at": "2026-12-04T08:27:43.485Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e503fc9f-9dd1-4a81-8c5f-b89200703566",
+          "owner": "codex-r036",
+          "status": "reviewing",
+          "commit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+          "baseCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+          "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
+          "createdAt": "2026-12-04T08:27:43.485Z"
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "at": "2026-12-04T08:27:54.889Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+        "group": "polish",
+        "taskId": "T038",
+        "tasks": [
+          "T038"
+        ],
+        "lane": null,
+        "owner": "codex-p038",
+        "contributors": [
+          "codex-p038"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:27:54.889Z",
+        "startCommit": "6c25952705466fffdebc0abbd331b22bb28c7008"
+      }
+    },
+    {
+      "sequence": 12,
+      "at": "2026-12-04T08:27:55.751Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 13,
+      "at": "2026-12-04T08:28:21.618Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e503fc9f-9dd1-4a81-8c5f-b89200703566",
+          "owner": "codex-r036",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T036 passes the pinned snapshot review. The deferred factory installs only while its owning board remains alive, replays the latest state with elapsed loading time applied, preserves action routing, and presents a reload path on module failure. The worker's evidence confirms the 160,237-byte reduction and representative picker, delayed load, stale room, Roulette, and recovery flows. The submitted app.js blob matches the verified code commit. Node syntax and Git diff checks passed.",
+          "findings": [],
+          "commit": "24d33a1ae2c6c0b3baabb9f0c332051e69fc6e89",
+          "baseCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+          "submissionId": "314f9b13-0b9c-4231-8c63-734b4945b031",
+          "createdAt": "2026-12-04T08:27:43.485Z",
+          "finishedAt": "2026-12-04T08:28:21.618Z"
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "at": "2026-12-04T08:28:31.077Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "e9f5f470-c006-45a4-a67d-9e609d6c5a92",
+      "taskId": "T036",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 15,
+      "at": "2026-12-04T08:28:32.021Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    }
+  ]
+}
