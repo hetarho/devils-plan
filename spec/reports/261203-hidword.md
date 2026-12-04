@@ -1,4 +1,4 @@
-# REPORT 261203-hidden-word
+# REPORT 261203-hidword
 > mode:pair | host:local | from:2026-12-03T13:10:00Z | to:2026-12-03T13:20:10Z | push:-
 
 ## done

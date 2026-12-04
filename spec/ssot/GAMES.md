@@ -65,7 +65,7 @@
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
-  - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidden-word.md).
+  - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidword.md).
 
 - GAMES-17 [o] Each game's regulation rounds, qualification and tiebreaks follow its catalogue entry in `public/catalog.js`. The [round comparison](../reports/261203-rounds.md) is background for them. Variable matches end when they meet their game-specific objective. Keep older series API settings for existing callers.
   - Cube Count plays a single board with the reference lock and closing rule. →=PLAY-6
@@ -106,7 +106,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
-- r15 261204 GAMES-6✎ GAMES-8✎ GAMES-9✎ GAMES-12✎ GAMES-13✎ GAMES-14✎ GAMES-15✎ GAMES-17✎ Rank pieces 2 and 1 → reference rewards. Flag board unstated → only targets shown. Six positions, host first → tile per seat, drawn first. Unmatched as rivalry, limit 9 → leftover pairs, 9/16 of seats. 13×13 blocked → 19×19 open. Squares first, two-step round pawn → free choice, optional step. Hard rocks → empty. Round report, all solve, two wins → catalogue, cube lock, two straight.
+- r15 261204 GAMES-6✎ GAMES-8✎ GAMES-9✎ GAMES-12✎ GAMES-13✎ GAMES-14✎ GAMES-15✎ GAMES-17✎ Rank pieces 2/1 → reference rewards. Board unstated → only targets shown. Host first → drawn seat, tile per seat. Unmatched as rivalry, limit 9 → leftover pairs, 9/16 of seats. 13×13 blocked → 19×19 open. Squares first → free pawn choice. Hard rocks → none. Two wins → two straight.
 - r14 261203 GAMES-1✎ GAMES-12✎ GAMES-16✎ Standalone Garden and hover-driven placement → Garden inside Either Or with a persistent clicked position.
 - r13 261203 GAMES-7✎ GAMES-12✎ Preset standalone terrain and a separate embedded stage → one Garden match, player installations and shared scoring from both entries.
 - r12 261203 GAMES-2✎ GAMES-11✎ GAMES-14✎ GAMES-15✎ GAMES-17+ Configurable counts and one room bot level → reference rounds, tiebreaks and settings per bot seat.

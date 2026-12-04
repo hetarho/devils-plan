@@ -4,7 +4,7 @@ The answer pool in `answers.txt` contains 500 original envelope words. The build
 
 `association.json.gz` stores the vocabulary and each answer's closest hints in rank order. The builder converts ranks into half-point percentages and stores each score as a byte from 0 to 200 in `scores.bin`. The current scale anchors rank 53 at 95%. The server reads each hint's row on demand and reuses a fixed set of buffers.
 
-The broadcast describes meaning overlap, co-occurrence, and relationships as its three scoring factors. The model name and combination formula remain unverified. [Broadcast scoring evidence](../../../spec/reports/261203-hidden-word.md)
+The broadcast describes meaning overlap, co-occurrence, and relationships as its three scoring factors. The model name and combination formula remain unverified. [Broadcast scoring evidence](../../../spec/reports/261203-hidword.md)
 
 The meaning signal compares dictionary glosses by sense and discounts senses that align less closely with their headword's fastText vector. Context combines fastText cosine similarity with sentence co-occurrence in Korean Wikipedia. Relationships come from dictionary relations, definitional uses and compound heads. If the best unadjusted gloss match depends on a less typical sense, the fitter can penalize the gap between the unadjusted and adjusted meaning scores. Observed co-occurrence and direct relationships reduce that penalty.
 
