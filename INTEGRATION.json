@@ -172,10 +172,11 @@
       "branch": "gusta-session-start-symtable-60ad38a8",
       "head": "8bdda36657889455c2d18affe58141c51deb32c7",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-04T07:02:48.998Z",
+      "status": "paused",
+      "at": "2026-12-04T07:02:51.723Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": {
