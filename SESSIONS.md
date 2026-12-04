@@ -13,6 +13,7 @@
 - 261203 decided GAMES-9 GAMES-11 PLAY-6: 큐브는 모든 참가자가 정답을 낼 때까지 유지하고 설정한 문제 수를 다 풀면 결과로 이동합니다. 룰렛은 6석 신호 타일로 진행하며 기타 게임은 방장의 봇 채우기 선택으로 빈자리를 채웁니다.
 
 ## log
+- 261204 fix flags: blank interval 10s back to the 5s of the episode 12 captions
 - 261204 gusta-update-ssot GAMES PLAY ARCH start
 - 261204 fix gems: exchange history names both seats so the cards cross
 - 261204 fix flags: answer board holds five of the shown flags again
@@ -32,4 +33,3 @@
 - 261203 T023 done
 - 261203 T022 done
 - 261203 T021 done
-- 261203 T020 done
