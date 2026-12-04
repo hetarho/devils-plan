@@ -29,6 +29,7 @@
 - 261204 parked T032 T033 T034 T035: 대칭 퍼즐 기획 커밋 4745f15(GAMES r21, DESIGN r6, T032~T035)를 기획 브랜치 main에 올리지 못함. indirect 세션의 통합 관문 9ec6500c가 verified 단계에서 main을 잠근 채 마감(04:18Z)을 넘겨 멈춰 있어 plan-push가 integration-frozen으로 거절됨. 그 관문을 끝내거나 정리한 뒤 symtable worktree에서 vibe plan-push를 다시 실행하면 T032부터 구현할 수 있음. 태스크 번호는 예약돼 있어 다시 채번하지 않음
 
 ## log
+- 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
 - 261204 T035 done
 - 261204 T034 done
 - 261204 T033 done
@@ -48,4 +49,3 @@
 - 261204 fix flags: answer board holds five of the shown flags again
 - 261203 T010 done
 - 261203 T009 done
-- 261203 T008 done
