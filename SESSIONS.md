@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| art | hq-dev1-pve2-vm2 | pair | 2026-12-04T06:00Z | 2026-12-04T06:02Z | - | catalogue-game-covers | 588ddfdd81b9 | 592bb274702d5ca1796814c7 |
+| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:41Z | T032 | fix/symmetry-table | 54e5b75e3d6f | 019ef7602c37d28cadfb4b46 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
