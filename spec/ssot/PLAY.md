@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r6 | A shared game lobby and an original spatial puzzle for family and friends
+> r7 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -19,12 +19,14 @@
 - PLAY-7 [o] Open a room in one of three modes: casual, tournament or practice.
   - Casual is the open lobby. The host picks one game at a time and earned pieces carry over to the next game. →~GAMES-6
   - Tournament takes 2 to 16 players through days of one main match and one prison match in the reference order. Eliminated players wait in exile and one of them can return for the last day. Two finalists play a best-of-three final. `games/tournament.mjs` owns the day order, the cut sizes and the exile, hidden trial and alliance token rules.
+    - The hidden trial takes one challenger a day. A tournament keeps no prize pool, so a passer earns the ten pieces whichever reward is chosen.
   - Practice is one person's room. It stays off the room list and admits nobody else. Any game can start in it, and computers fill the seats of a game that needs opponents.
 
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 
 ## chg
+- r7 261204 PLAY-7✎ Any number of trial attempts in a day → one challenger a day.
 - r6 261204 PLAY-2✎ PLAY-3✎ PLAY-6✎ PLAY-7+ Host-chosen 3, 5 or 7 cube rounds → one board. Immediate retry until all solve → 20-second lock and closing at all but one. One-player starts for every game → two seats for games that need opponents. Add casual, tournament and practice modes.
 - r5 261203 PLAY-3✎ Preselected series and automatic bot fills → persistent lobby and one game at a time with chosen bot seats.
 - r4 261203 PLAY-2✎ PLAY-3✎ PLAY-6✎ One submission and host advance → retry until all solve, shared solve order and automatic countdown.

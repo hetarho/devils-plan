@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r15 | Original family games inspired by the previously researched Season 3 catalogue
+> r16 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -24,6 +24,7 @@
   - Show balances, reservations, rewards, and the applied score bonus. A casual room keeps earned balances at rematch. Tournament and practice rooms reset balances to the room's starting count. Every rematch clears reservations and bonuses. →~PLAY-7
 
 - GAMES-7 [o] Either Or runs ten linked votes along with the cube, rectangles, Garden and Poker stages. Keep the chosen reserve, priority, team, information, scoring, and eligibility effects when moving between stages. Generate original boards and content for the site.
+  - Selection three opens in three steps: winning teams first, then the captains of losing teams, then the solo players. Publish the team results together once both team steps are in, before the solo players choose.
   - After selection five, open the shared Garden table with the current individual scores and cube priority. Garden owns choices six through eight. Add each Garden participant's settled points once and continue at choice nine after the Garden results are shown.
   - At the end of the final stage, display the match outcome. The real match requires at least two occupied seats, with computers added from the lobby.
 
@@ -66,6 +67,16 @@
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
   - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidword.md).
+  - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](../reports/261204-bcast.md) lists the evidence.
+    - Mystery Exchange awards the prize token when any player ends with ten million won or more. A player who holds, buys or sells a secret stock cannot see their cash while it is sealed.
+    - HIT, STAY splits a tied pot evenly. Leftover chips go one each to the tied players in order from the first player.
+    - Spot the Difference always changes exactly five places and tells the players so.
+    - Piece Puzzle and Symmetry Puzzle pass a player only at the buzzer. A buzz on unfinished work passes nobody and costs nothing. Symmetry pieces rotate but never flip, and nothing confirms a colour before the buzzer.
+  - Keep these site rules where the broadcast states none or its ruling cannot run without a dealer.
+    - Race puzzles close after 15 minutes and rank unfinished seats by progress.
+    - A deadlocked first-player auction in Gem Black Market is settled by lot. The broadcast settled it by mutual agreement.
+    - Steps with no stated limit get a timer and a default action so that an idle seat cannot stall the table.
+    - Memory Poker shows the cards for 20 seconds at normal difficulty, longer on easy and shorter on hard.
 
 - GAMES-17 [o] Each game's regulation rounds, qualification and tiebreaks follow its catalogue entry in `public/catalog.js`. The [round comparison](../reports/261203-rounds.md) is background for them. Variable matches end when they meet their game-specific objective. Keep older series API settings for existing callers.
   - Cube Count plays a single board with the reference lock and closing rule. →=PLAY-6
@@ -82,15 +93,15 @@
 | 생활동 비밀금고, solve a hidden physical lock | discover the recess, rotate key pieces and navigate past the guarded path | 3 · 생활동 히든 스테이지 |
 | 미스터리 거래소, infer changes in stock prices | buy and sell, research price signals and settle portfolios after the live market | 4 · 메인 매치 |
 | 러시안 룰렛, sequential hidden-state deduction | spend credits and use tools on a shared ring of signal tiles | 5 · 감옥 매치 |
-| 피스 퍼즐, fit pieces to a silhouette | turn and place eight original pieces on the target block silhouette | 6 · 유배지 매치 |
-| 달라진 그림 찾기, spot changes after memorizing | observe a prop installation, wait for the cover, and mark changed spots privately | 6 · 유배지 매치 |
+| 피스 퍼즐, fit pieces to a silhouette | turn and place eight original pieces on the target block silhouette, then press the buzzer | 6 · 유배지 매치 |
+| 달라진 그림 찾기, spot changes after memorizing | observe a prop installation, wait for the cover, and mark the five changed spots privately | 6 · 유배지 매치 |
 | 비밀 코드, satisfy filters over a labeled set | claim the buzzer and privately lock four cards in the labeled rack | 7 · 유배지 매치 |
 | 보석 암시장, exchange collectibles | trade hidden holdings, bid and score actual collections | 7 · 메인 매치 |
 | 울타리 치기, close a single loop | draw a connected loop on the board and mark excluded edges | 8 · 유배지 매치 |
 | 돼지 저금통, track coin movements | pass concealed banks, declare contents and challenge a claim | 8 · 감옥 매치 |
 | 신의 시험, complete equal line sums | place the numbered blocks around a fixed 1 on a 7×7 board | 8 · 유배지 히든 스테이지 |
 | 경매 빙고, bid for shapes toward a board objective | seal named boxes, bid physical denominations and place won shapes on a private board | 9 · 메인 매치 |
-| 대칭 퍼즐, form a symmetrical shape | rotate, place and join colored pieces into the reflected arrangements | 10 · 유배지 매치 |
+| 대칭 퍼즐, form a symmetrical shape | rotate without flipping, place and join colored pieces into the reflected arrangements, then press the buzzer | 10 · 유배지 매치 |
 | 벽바둑 2, enclose territory with walls | move pawns, build walls, and claim enclosed territory | 10 · 감옥 매치 |
 | 히든 워드, infer a related word | hide an original word in an envelope and use semantic clues to guess an opponent's word | 11 · 메인 매치 |
 | 만국기, recognize flags from memory | watch repeated flags and use image-only choices with per-flag scoring | 12 · 유배지 매치 |
@@ -106,6 +117,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r16 261204 GAMES-7✎ GAMES-16✎ One ballot for selection three → three steps. Add the Mystery Exchange prize token and holder blackout, one-by-one leftover chips, five fixed differences, buzzers for both piece puzzles and no flipping in Symmetry.
 - r15 261204 GAMES-6✎ GAMES-8✎ GAMES-9✎ GAMES-12✎ GAMES-13✎ GAMES-14✎ GAMES-15✎ GAMES-17✎ Rank pieces 2/1 → reference rewards. Board unstated → only targets shown. Host first → drawn seat, tile per seat. Unmatched as rivalry, limit 9 → leftover pairs, 9/16 of seats. 13×13 blocked → 19×19 open. Squares first → free pawn choice. Hard rocks → none. Two wins → two straight.
 - r14 261203 GAMES-1✎ GAMES-12✎ GAMES-16✎ Standalone Garden and hover-driven placement → Garden inside Either Or with a persistent clicked position.
 - r13 261203 GAMES-7✎ GAMES-12✎ Preset standalone terrain and a separate embedded stage → one Garden match, player installations and shared scoring from both entries.

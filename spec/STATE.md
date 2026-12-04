@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
 | DESIGN | 1 | 1 | - | 0 |
-| GAMES | 15 | 15 | - | 0 |
-| PLAY | 6 | 6 | - | 1 |
+| GAMES | 16 | 16 | - | 0 |
+| PLAY | 7 | 7 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
