@@ -152,7 +152,7 @@ function symmetricPaths(width, height, area) {
 const piecePaths = outlines(5, 7, 27).map(winding);
 const symmetryPaths = new Map([20, 24].map(area => [area, symmetricPaths(8, 6, area)]));
 
-function layout(path, sizes, width, height, random, color) {
+function layout(path, sizes, width, height, random, color, flips = true) {
   let start = 0;
   const pieces = sizes.map((size, piece) => {
     const chunk = path.slice(start, start + size);
@@ -162,7 +162,8 @@ function layout(path, sizes, width, height, random, color) {
     const spread = chunk.map(([x, y]) => [x - left, y - top]);
     const offset = random.int(0, 3);
     const turned = rotateShape(spread, offset);
-    const handed = chiral(spread);
+    // The symmetry puzzle forbids turning a piece over, as on the broadcast, so its pieces are dealt face up.
+    const handed = flips && chiral(spread);
     // A one-sided piece may be lying face down on the tray.
     const flip = handed && random.int(0, 1) === 1;
     return {
@@ -179,7 +180,7 @@ function makeLayouts(kind, random) {
     const [red, green] = random.shuffle(symmetryPaths.get(24)).slice(0, 2);
     const paths = [random.pick(symmetryPaths.get(20)), red, green];
     return sizes.map((set, index) =>
-      layout(paths[index], random.shuffle(set), 8, 6, random, ["blue", "red", "mint"][index]));
+      layout(paths[index], random.shuffle(set), 8, 6, random, ["blue", "red", "mint"][index], false));
   }
   const path = random.pick(piecePaths);
   // Eight pieces, as handed out on the broadcast.
@@ -331,7 +332,7 @@ function assemblySurface(panel, work, set, disabled, fixedOutline, label) {
       };
     }),
   }, {
-    label: "조각 돌리기 · 뒤집기 · 회수",
+    label: panel.pieces.some(({ handed }) => handed) ? "조각 돌리기 · 뒤집기 · 회수" : "조각 돌리기 · 회수",
     controls: [...panel.pieces.flatMap(({ piece, handed }) => [
       { label: `${piece + 1}번 돌리기`, action: { type: "rotate", set, piece } },
       ...(handed ? [{ label: `${piece + 1}번 뒤집기`, action: { type: "flip", set, piece } }] : []),
@@ -343,11 +344,14 @@ function assemblySurface(panel, work, set, disabled, fixedOutline, label) {
 const mosaics = {
   "piece-fit": {
     title: "피스 퍼즐", fixed: true, labels: ["조립 틀"],
-    help: "조각 여덟 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춰요. 모양이 완성되면 바로 통과하고, 마지막까지 못 맞춘 한 명이 떨어져요.",
+    help: "조각 여덟 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춘 뒤 버저를 눌러요. 마지막까지 통과하지 못한 한 명이 떨어져요.",
+    wrong: "아직 완성이 아니에요. 조각 여덟 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.",
   },
   symmetric: {
     title: "대칭 퍼즐", fixed: false, labels: ["청색 공방", "적색 공방", "녹색 공방"],
-    help: "같은 색 조각을 모두 이어 붙여, 반으로 접으면 포개지는 대칭 모양 하나를 만들어요. 세 색을 모두 대칭으로 만들면 바로 통과하고, 마지막까지 못 만든 한 명이 떨어져요.",
+    help: "같은 색 조각을 모두 이어 붙여, 반으로 접으면 포개지는 대칭 모양 하나를 만들어요. 조각은 돌릴 수만 있고 뒤집을 수 없어요. " +
+      "세 색을 모두 대칭으로 만들었다고 판단하면 버저를 눌러 확인받아요. 마지막까지 통과하지 못한 한 명이 떨어져요.",
+    wrong: "아직 통과가 아니에요. 세 색 모두 조각이 하나로 이어진 대칭 모양인지 확인해요.",
   },
 };
 
@@ -364,9 +368,10 @@ const panelDone = (game, set, player) => mosaics[game.kind].fixed
 const mosaicProgress = game => player => sum(game.panels.map((_, set) =>
   100 * panelDone(game, set, player) + player.work[set].placed.filter(Boolean).length));
 
-// Making the shape is the success itself, so nobody has to call for a check.
-function settleMosaic(game, player) {
+// As on the broadcast, a player presses the buzzer to have the work checked. Nothing confirms a shape before that.
+function buzzMosaic(game, player) {
   if (game.panels.every((_, set) => panelDone(game, set, player))) finishSeat(game, player, mosaicProgress(game));
+  else player.message = mosaics[game.kind].wrong;
 }
 
 function mosaicView(game, id) {
@@ -384,11 +389,9 @@ function mosaicView(game, id) {
   const { boards, groups } = assemblySurface(game.panels[panelIndex], player.work[panelIndex], panelIndex, !active, fixed, labels[panelIndex]);
   if (game.panels.length > 1 && game.phase === "work") groups.unshift({
     label: "색 세트",
-    controls: labels.map((label, set) => ({
-      label, tone: set === panelIndex ? "amber" : "muted", action: { type: "panel", set },
-      detail: panelDone(game, set, player) ? "대칭 완성" : undefined,
-    })),
+    controls: labels.map((label, set) => ({ label, tone: set === panelIndex ? "amber" : "muted", action: { type: "panel", set } })),
   });
+  if (active) groups.push({ label: "확인", controls: [{ label: "버저 누르기", tone: "amber", action: { type: "buzz" } }] });
   return {
     ...common, help: player.message ?? help, ...(active ? { dueAt: game.dueAt } : {}),
     boards: [...boards, raceBoard(game, "조립 중")], groups,
@@ -402,8 +405,10 @@ function mosaicAction(game, id, data) {
     player.panel = data.set;
     return true;
   }
-  if (game.order.includes(id) || !workAction(game.panels, player.work, data, mosaics[game.kind].fixed)) return false;
-  settleMosaic(game, player);
+  if (game.order.includes(id)) return false;
+  if (data.type === "buzz") buzzMosaic(game, player);
+  else if (workAction(game.panels, player.work, data, mosaics[game.kind].fixed)) player.message = undefined;
+  else return false;
   return true;
 }
 
@@ -412,7 +417,8 @@ function mosaicBot(game, player) {
     const piece = player.work[set].placed.indexOf(null);
     if (piece === -1) continue;
     tryPlace(panel, player.work[set], piece, panel.pieces[piece].solution, mosaics[game.kind].fixed);
-    settleMosaic(game, player);
+    // A computer presses the buzzer as soon as its last piece is down.
+    if (game.panels.every((_, index) => player.work[index].placed.every(Boolean))) buzzMosaic(game, player);
     return;
   }
 }

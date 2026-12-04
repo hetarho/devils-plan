@@ -39,6 +39,7 @@ function dragPiece(match, game, id, set, piece) {
 
 function solveMosaic(match, game, id) {
   for (const [set, panel] of game.panels.entries()) for (const { piece } of panel.pieces) dragPiece(match, game, id, set, piece);
+  press(match, game, id, "버저 누르기");
 }
 
 function assertRanking(game, ids) {
@@ -50,12 +51,15 @@ function assertRanking(game, ids) {
   }
 }
 
-test("Piece Puzzle gives eight pieces and passes each seat the moment its shape is made", () => {
+test("Piece Puzzle gives eight pieces and passes a seat when it presses the buzzer on the finished shape", () => {
   const [match, game] = start("piece-fit", { players: seats(4) });
   assert.equal(game.panels.length, 1);
   assert.equal(game.panels[0].pieces.length, 8);
-  assert.equal(interactive(match.view(game, "a")).some(model => model.action?.type === "buzz"), false);
-  solveMosaic(match, game, "c");
+  assert.equal(interactive(match.view(game, "a")).some(model => model.action?.type === "buzz"), true);
+  for (const { piece } of game.panels[0].pieces) dragPiece(match, game, "c", 0, piece);
+  assert.deepEqual(game.order, [], "a finished shape waits for the buzzer");
+  press(match, game, "c", "버저 누르기");
+  assert.deepEqual(game.order, ["c"]);
   assert.equal(game.result, undefined);
   assert.equal(interactive(match.view(game, "c")).length, 0);
   solveMosaic(match, game, "a");
@@ -141,6 +145,7 @@ function customSymmetry(first, second) {
     for (let turn = 0; turn < turns; turn += 1) ok(match, game, "a", { type: "rotate", set: 0, piece });
     ok(match, game, "a", { type: "place", set: 0, piece, anchor });
   }
+  ok(match, game, "a", { type: "buzz" });
   return game;
 }
 
@@ -158,10 +163,18 @@ test("Symmetry means one joined shape that folds onto itself along a line in any
 test("Symmetry Puzzle needs every colour finished and ranks seats by finish order", () => {
   const [match, game] = start("symmetric", { players: seats(3) });
   assert.equal(game.panels.length, 3);
-  assert.equal(interactive(match.view(game, "a")).some(model => model.action?.type === "buzz"), false);
+  assert.equal(interactive(match.view(game, "a")).some(model => model.action?.type === "buzz"), true);
+  // As on the broadcast, the pieces turn but cannot be flipped over.
+  assert.equal(models(match.view(game, "a")).some(model => model.label?.endsWith("뒤집기")), false);
+  no(match, game, "a", { type: "flip", set: 0, piece: 0 });
   for (const set of [0, 1]) for (const { piece } of game.panels[set].pieces) dragPiece(match, game, "b", set, piece);
-  assert.equal(game.order.length, 0);
+  assert.ok(!JSON.stringify(match.view(game, "b")).includes("대칭 완성"), "the device does not judge a colour for the player");
+  press(match, game, "b", "버저 누르기");
+  assert.equal(game.order.length, 0, "two colours are not enough");
+  assert.match(match.view(game, "b").help, /아직 통과가 아니에요/);
   for (const { piece } of game.panels[2].pieces) dragPiece(match, game, "b", 2, piece);
+  assert.deepEqual(game.order, [], "the buzzer has to be pressed");
+  press(match, game, "b", "버저 누르기");
   assert.deepEqual(game.order, ["b"]);
   solveMosaic(match, game, "c");
   assert.deepEqual(game.result.ranking, ["b", "c", "a"]);
@@ -462,8 +475,8 @@ test("Secret Vault closes without a prize when time runs out or the challenger l
 
 test("People who are not seated can watch every stage without seeing private boards or acting", () => {
   const checks = {
-    "piece-fit": [{ type: "place", set: 0, piece: 0, anchor: 8 }, { type: "rotate", set: 0, piece: 0 }],
-    symmetric: [{ type: "panel", set: 1 }, { type: "flip", set: 0, piece: 0 }],
+    "piece-fit": [{ type: "place", set: 0, piece: 0, anchor: 8 }, { type: "rotate", set: 0, piece: 0 }, { type: "buzz" }],
+    symmetric: [{ type: "panel", set: 1 }, { type: "rotate", set: 0, piece: 0 }, { type: "buzz" }],
     "loop-fence": [{ type: "edge", from: 0, to: 1 }, { type: "buzz" }],
     magic: [{ type: "place", cell: 0, block: 5 }, { type: "reward", choice: "pieces" }],
     vault: [{ type: "inspect", part: "vanity" }, { type: "challenge" }, { type: "curse", target: "a" }],

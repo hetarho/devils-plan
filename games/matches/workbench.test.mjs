@@ -42,8 +42,10 @@ test("Piece Puzzle rotates and places the actual eight connected pieces on priva
   assert.equal(game.panels[0].pieces.length, 8);
   assert.equal(match.act(game, "a", { type: "place", set: 0, piece: 0, anchor: -1 }, 1), false);
   assert.equal(match.act(game, "a", { type: "place", set: 0, piece: 100, anchor: 5 }, 1), false);
-  assert.equal(match.act(game, "a", { type: "buzz" }, 1), false);
   placePanels(match, game, (set, piece) => piece === 7);
+  // The buzzer on an unfinished shape passes nobody.
+  perform(match, game, { type: "buzz" });
+  assert.match(match.view(game, "a").help, /아직 완성이 아니에요/);
   assert.equal(game.result, undefined);
   assert.equal(match.view(game, "b").boards[0].cells.some(entry => entry.text), false);
   perform(match, game, { type: "lift", set: 0, piece: 0 });
@@ -52,6 +54,8 @@ test("Piece Puzzle rotates and places the actual eight connected pieces on priva
   assert.equal(game.result, undefined);
   placePiece(match, game, 0, 7);
   assert.equal(match.view(game, "a").boards[0].cells.filter(entry => entry.tone !== "mosaic-void" && entry.tone !== "mosaic-recess").length, 27);
+  assert.equal(game.result, undefined, "the finished shape is checked only at the buzzer");
+  perform(match, game, { type: "buzz" });
   assert.deepEqual(game.result.scores, { a: 1, b: 0 });
   assert.deepEqual(game.result.ranking, ["a", "b"]);
 });
@@ -93,6 +97,7 @@ test("Piece Puzzle uses an occupied grab point even when the shape origin is out
       perform(match, game, { ...source.drag, ...target.drop });
       assert.equal(match.view(game, "a").boards[0].cells[landing].text, piece + 1);
     }
+    perform(match, game, { type: "buzz" });
     assert.equal(game.result.scores.a, 1);
   }
 });
@@ -101,10 +106,18 @@ test("Symmetry requires all three completed and joined sets", () => {
   const [match, game] = setup("symmetric");
   perform(match, game, { type: "panel", set: 2 });
   assert.equal(match.view(game, "a").boards[0].label, "녹색 공방");
+  // As on the broadcast, no piece can be turned over.
+  assert.ok(game.panels.every(panel => panel.pieces.every(piece => !piece.handed && !piece.solution.flip)));
+  assert.equal(match.act(game, "a", { type: "flip", set: 0, piece: 0 }, 1), false);
   placePanels(match, game, (set, piece) => set === 0 && piece === 0);
+  perform(match, game, { type: "buzz" });
   assert.equal(game.result, undefined);
-  assert.deepEqual(match.view(game, "a").groups[0].controls.map(control => control.detail), [undefined, "대칭 완성", "대칭 완성"]);
+  assert.match(match.view(game, "a").help, /아직 통과가 아니에요/);
+  // Nothing confirms a colour before the buzzer: the players judge the symmetry themselves.
+  assert.deepEqual(match.view(game, "a").groups[0].controls.map(control => control.detail), [undefined, undefined, undefined]);
   placePiece(match, game, 0, 0);
+  assert.equal(game.result, undefined);
+  perform(match, game, { type: "buzz" });
   assert.deepEqual(game.result.scores, { a: 1, b: 0 });
 });
 
@@ -175,6 +188,7 @@ test("seeded piece, symmetry, and magic boards have distinct valid solutions", (
           }
         }
         placePanels(match, game);
+        perform(match, game, { type: "buzz" });
       }
       if (id === "magic") perform(match, game, { type: "reward", choice: "pieces" });
       assert.equal(game.result.scores.a, 1, id);
