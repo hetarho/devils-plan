@@ -984,7 +984,7 @@ new MutationObserver(measureInfo).observe($("play-info"), { childList: true, sub
 const boardStage = $("board-stage");
 const variantBoard = $("variant-board");
 let stageFitFrame;
-let fittedStageWidth, fittedStageHeight;
+let fittedStageRect, fittedStageClientWidth, fittedStageClientHeight;
 
 function fitStage() {
   let zoom = 1;
@@ -1003,8 +1003,9 @@ function fitStage() {
 function applyStageFit() {
   stageFitFrame = undefined;
   fitStage();
-  fittedStageWidth = boardStage.clientWidth;
-  fittedStageHeight = boardStage.clientHeight;
+  fittedStageRect = boardStage.getBoundingClientRect();
+  fittedStageClientWidth = boardStage.clientWidth;
+  fittedStageClientHeight = boardStage.clientHeight;
 }
 
 function fitStageNow() {
@@ -1013,8 +1014,10 @@ function fitStageNow() {
 }
 
 new ResizeObserver(() => {
-  // A resize is fitted before paint and can also take care of any queued content changes.
-  if (stageFitFrame !== undefined || boardStage.clientWidth !== fittedStageWidth || boardStage.clientHeight !== fittedStageHeight) {
+  // The stage can cross a container query boundary even if its rounded client size stays the same.
+  const { width, height } = boardStage.getBoundingClientRect();
+  if (stageFitFrame !== undefined || width !== fittedStageRect?.width || height !== fittedStageRect?.height ||
+      boardStage.clientWidth !== fittedStageClientWidth || boardStage.clientHeight !== fittedStageClientHeight) {
     fitStageNow();
   }
 }).observe(boardStage);
