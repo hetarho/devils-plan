@@ -10,6 +10,7 @@ function element(tag, value, className) {
 
 const token = value => typeof value === "string" && /^[a-z][a-z0-9-]+$/.test(value) ? value : "";
 const words = value => Array.isArray(value) ? value.join(" ") : value;
+const onJanggiTable = style => style === "janggi-board" || style === "janggi-seats";
 // The name a surface label opens with, without the counts and notes that change from turn to turn.
 const stem = label => label.split(" · ")[0].replace(/\d+/g, "");
 
@@ -44,7 +45,7 @@ function appendDiagram(parent, destinations) {
 
 // What stands in a place apart from its small print: the piece itself, with and without its colour.
 function looks(model, tone) {
-  const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape, model.symbol];
+  const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape, model.symbol, model.diagram];
   const empty = !face[0].length && !model.image && !model.shape?.length && !model.symbol;
   return { sign: JSON.stringify([...face, tone, model.detail]), tone, face: empty ? "" : JSON.stringify([...face, tone]), bare: empty ? "" : JSON.stringify(face) };
 }
@@ -85,6 +86,8 @@ export function createMatchView(target, onPlay) {
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
   const surfaces = element("div", undefined, "match-surfaces");
+  const janggiTable = element("div", undefined, "match-janggi-table");
+  const janggiDesk = element("div", undefined, "match-janggi-desk");
   panel.append(heading, help, surfaces);
   target.replaceChildren(panel);
 
@@ -116,7 +119,12 @@ export function createMatchView(target, onPlay) {
     }
   }
 
-  const accepts = (model, payload) => model?.drop && (!model.dropFrom || model.dropFrom.includes(payload.from));
+  const accepts = (model, payload) => model?.drop && (!model.dropFrom || model.dropFrom.includes(payload.from ?? null));
+
+  function dropAt(event, source, payload) {
+    const node = document.elementFromPoint(event.clientX, event.clientY)?.closest(".match-drop");
+    if (node && node !== source && !node.disabled && accepts(controls.get(node), payload)) return node;
+  }
 
   function highlight(payload) {
     panel.classList.toggle("match-holding", Boolean(payload));
@@ -127,6 +135,8 @@ export function createMatchView(target, onPlay) {
 
   function release() {
     drag?.ghost?.remove();
+    drag?.over?.classList.remove("match-drop-over");
+    drag?.source.classList.remove("match-drag-source");
     drag = undefined;
     if (holding) holding.node.removeAttribute("aria-pressed");
     holding = undefined;
@@ -241,11 +251,18 @@ export function createMatchView(target, onPlay) {
       drag.ghost.style.width = `${width}px`;
       drag.ghost.style.height = `${height}px`;
       document.body.append(drag.ghost);
+      drag.source.classList.add("match-drag-source");
       highlight(drag.payload);
     }
     if (drag.ghost) {
       drag.ghost.style.left = `${event.clientX}px`;
       drag.ghost.style.top = `${event.clientY}px`;
+      const over = dropAt(event, drag.source, drag.payload);
+      if (over !== drag.over) {
+        drag.over?.classList.remove("match-drop-over");
+        drag.over = over;
+        over?.classList.add("match-drop-over");
+      }
     }
   });
   function flush() {
@@ -269,9 +286,9 @@ export function createMatchView(target, onPlay) {
       flush();
       return;
     }
-    const destination = document.elementFromPoint(event.clientX, event.clientY)?.closest(".match-drop");
-    const model = controls.get(destination);
-    if (destination !== source && accepts(model, payload) && !destination.disabled) {
+    const destination = dropAt(event, source, payload);
+    if (destination) {
+      const model = controls.get(destination);
       land();
       launch = { key: source.dataset.matchKey, ghost };
       drag.ghost = undefined;
@@ -297,6 +314,7 @@ export function createMatchView(target, onPlay) {
     if (drag && matchTurn) { pendingView = view; return; }
     pendingView = undefined;
     release();
+    const previousControls = controls;
     controls = new WeakMap();
     drawn = new Map();
     keyed = new Map();
@@ -330,7 +348,24 @@ export function createMatchView(target, onPlay) {
       }
     }
     const first = !surfaceIds.length;
+    const previousSurfaces = new Map(surfaceIds.map(surface => [surface.id, surface]));
+    function retainTableSection(surface) {
+      if (view.layout !== "janggi" || !onJanggiTable(surface.model.style)) return false;
+      const previous = previousSurfaces.get(surface.id);
+      if (!previous || JSON.stringify(previous.model) !== JSON.stringify(surface.model)) return false;
+      surface.section = previous.section;
+      for (const node of surface.section.querySelectorAll("[data-match-key]")) {
+        const key = node.dataset.matchKey;
+        keyed.set(key, node);
+        drawn.set(key, signatures.get(key));
+        const model = previousControls.get(node);
+        if (model) controls.set(node, model);
+      }
+      nodes.push(surface.section);
+      return true;
+    }
     for (const surface of surfaceList.filter(entry => entry.kind === "board")) {
+      if (retainTableSection(surface)) continue;
       const board = surface.model;
       const section = element("section", undefined, "match-surface");
       surface.section = section;
@@ -347,6 +382,7 @@ export function createMatchView(target, onPlay) {
       nodes.push(section);
     }
     for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
+      if (retainTableSection(surface)) continue;
       const group = surface.model;
       const row = element("section", undefined, "match-controls");
       surface.section = row;
@@ -401,18 +437,18 @@ export function createMatchView(target, onPlay) {
     const from = new Map([...moves].map(([key, old]) => [key, (launch?.key === old ? launch.ghost : shown.get(old))?.getBoundingClientRect()]));
     const vacated = new Set(moves.values());
     if (vacated.has(launch?.key)) land();
-    const kept = new Set(Array.from(surfaces.children, node => node.classList[0]));
+    const kept = new Set([...surfaces.querySelectorAll(".match-entry, .match-results")].map(node => node.classList[0]));
     if (view.layout === "janggi") {
-      const tableRows = nodes.filter(node => node.matches('[data-match-style="janggi-seats"], [data-match-style="janggi-board"]'));
-      const desk = element("div", undefined, "match-janggi-desk");
-      desk.append(...racks, ...nodes.filter(node => !tableRows.includes(node)));
-      const table = element("div", undefined, "match-janggi-table");
-      table.append(...tableRows.reverse());
-      surfaces.replaceChildren(table, desk);
+      const tableRows = nodes.filter(node => onJanggiTable(node.dataset.matchStyle)).reverse();
+      if (tableRows.length !== janggiTable.childElementCount ||
+          tableRows.some((row, index) => row !== janggiTable.children[index])) janggiTable.replaceChildren(...tableRows);
+      janggiDesk.replaceChildren(...racks, ...nodes.filter(node => !tableRows.includes(node)));
+      if (janggiTable.parentNode !== surfaces) surfaces.replaceChildren(janggiTable, janggiDesk);
     } else surfaces.replaceChildren(...racks, ...nodes);
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
     for (const { id, fresh, section } of surfaceList) {
+      if (section === previousSurfaces.get(id)?.section) continue;
       const keys = [...drawn.keys()].filter(key => key.startsWith(id + "-"));
       const changed = keys.filter(key => signatures.get(key)?.sign !== drawn.get(key).sign);
       const turned = key => signatures.has(key) && (signatures.get(key).tone === "card-back") !== (drawn.get(key).tone === "card-back");
@@ -429,11 +465,13 @@ export function createMatchView(target, onPlay) {
         node.classList.add(!old ? "match-arrive" : turned(key) ? "match-flipped" : "match-changed");
       }
     }
-    for (const node of nodes) if (first || !kept.has(node.classList[0])) node.classList.add("match-enter");
+    for (const node of nodes) {
+      if (node.matches(".match-entry, .match-results") && !kept.has(node.classList[0])) node.classList.add("match-enter");
+    }
     if (stirred && stirred <= 8) sound("place");
     signatures = drawn;
     shown = keyed;
-    surfaceIds = surfaceList.map(({ kind, label, id }) => ({ kind, label, id }));
+    surfaceIds = surfaceList.map(({ kind, label, id, model, section }) => ({ kind, label, id, model, section }));
     for (const list of surfaces.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
     if (oldHolding) {
       const next = keyed.get(oldHolding.node.dataset.matchKey);

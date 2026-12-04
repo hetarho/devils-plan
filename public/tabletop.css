@@ -164,26 +164,39 @@
 .gomoku-rules summary { cursor: pointer; }
 .gomoku-rules p { margin: 5px 0 0; }
 
+:root {
+  --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
+  --wall-board-light: #c4b694;
+  --wall-board-dark: #b7aa88;
+  --wall-board-line: #897d61;
+  --wall-frame-shadow: 0 0 0 5px #80705b, 0 5px 0 5px #554739, 0 12px 19px #0e100dba;
+  --wall-piece-blue: #577a89;
+  --wall-piece-blue-shadow: #344f58;
+  --wall-piece-red: #ab675c;
+  --wall-piece-red-shadow: #80453e;
+  --wall-drop-cell: #b9cc8f;
+  --wall-drop-dot: #4e734a;
+}
 #variant-board:has(.wall-table) { padding: 0; }
-.wall-table { background: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f); padding: clamp(12px, 2.5vw, 26px); }
+.wall-table { background: var(--wall-table-surface); padding: clamp(12px, 2.5vw, 26px); }
 .wall-frame {
   position: relative;
   margin: 0 auto;
   width: min(100%, 450px);
   aspect-ratio: 1;
-  box-shadow: 0 0 0 5px #80705b, 0 5px 0 5px #554739, 0 12px 19px #0e100dba;
+  box-shadow: var(--wall-frame-shadow);
   border-radius: 3px;
 }
 .wall-grid { display: grid; grid-template-columns: repeat(7, 1fr); height: 100%; }
 .wall-cell {
-  display: grid; place-items: center; position: relative; background: #b7aa88;
-  border: 1px solid #897d61; font-size: 1px; border-radius: 2px; padding: 0;
+  display: grid; place-items: center; position: relative; background: var(--wall-board-dark);
+  border: 1px solid var(--wall-board-line); font-size: 1px; border-radius: 2px; padding: 0;
 }
-.wall-cell:nth-child(2n) { background: #c4b694; }
+.wall-cell:nth-child(2n) { background: var(--wall-board-light); }
 .wall-cell { transition: background-color .18s; }
 .wall-cell:disabled { opacity: 1; }
-.wall-cell.reachable { background: #b9cc8f; }
-.wall-cell.reachable::before { content: ""; position: absolute; inset: 43%; background: #4e734a; border-radius: 50%; animation: wall-dot .24s cubic-bezier(.2, 1.7, .4, 1) both; }
+.wall-cell.reachable { background: var(--wall-drop-cell); }
+.wall-cell.reachable::before { content: ""; position: absolute; inset: 43%; background: var(--wall-drop-dot); border-radius: 50%; animation: wall-dot .24s cubic-bezier(.2, 1.7, .4, 1) both; }
 .wall-cell.selected { outline: 2px solid #e5d095; outline-offset: -3px; }
 .wall-cell.own-piece { cursor: grab; touch-action: none; }
 /* A pawn in the air passes over its neighbours and the walls. */
@@ -200,9 +213,9 @@
   box-shadow: inset 0 0 0 2px #f7eedc56, 0 3px 0 var(--pawn-shadow), 0 13px 12px #2a221975;
 }
 @keyframes wall-dot { from { scale: 0; } }
-.wall-color-0 { --pawn: #577a89; --pawn-shadow: #344f58; }
+.wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
 .wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
-.wall-color-2 { --pawn: #ab675c; --pawn-shadow: #80453e; }
+.wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
 .wall-layer { position: absolute; inset: 0; pointer-events: none; }
 .wall-edge {
   position: absolute; translate: -50% -50%; width: 13%; height: 2.4%; border-radius: 3px;

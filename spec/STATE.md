@@ -18,7 +18,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T029 | Match Card Janggi to Wall Go and fix slot exchanges | DESIGN GAMES | - | todo | - |
+| T029 | Match Card Janggi to Wall Go and fix slot exchanges | DESIGN GAMES | - | doing@261204.jgux | - |
 
 ## next
 - gusta-implement-task T029

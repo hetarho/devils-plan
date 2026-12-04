@@ -463,11 +463,11 @@ const spot = {
 };
 
 const moveCards = [
-  { name: "수달", art: "otter", hint: "상하좌우 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1]] },
-  { name: "청설모", art: "squirrel", hint: "둘레 8칸 중 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]] },
-  { name: "사슴", art: "deer", hint: "상하좌우 2칸", offsets: [[0,2],[0,-2],[2,0],[-2,0]] },
-  { name: "두루미", art: "crane", hint: "곧게 2칸 간 뒤 옆으로 1칸", offsets: [[2,1],[-2,1],[1,2],[-1,2],[2,-1],[-2,-1],[1,-2],[-1,-2]] },
-  { name: "산양", art: "goral", hint: "대각선 1~2칸", slide: true, offsets: [[1,1],[-1,1],[1,-1],[-1,-1],[2,2],[-2,2],[2,-2],[-2,-2]] },
+  { name: "수달", hint: "상하좌우 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1]] },
+  { name: "청설모", hint: "둘레 8칸 중 1칸", offsets: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]] },
+  { name: "사슴", hint: "상하좌우 2칸", offsets: [[0,2],[0,-2],[2,0],[-2,0]] },
+  { name: "두루미", hint: "곧게 2칸 간 뒤 옆으로 1칸", offsets: [[2,1],[-2,1],[1,2],[-1,2],[2,-1],[-2,-1],[1,-2],[-1,-2]] },
+  { name: "산양", hint: "대각선 1~2칸", slide: true, offsets: [[1,1],[-1,1],[1,-1],[-1,-1],[2,2],[-2,2],[2,-2],[-2,-2]] },
 ];
 const janggiWidth = 5;
 const janggiHeight = 6;
@@ -586,7 +586,6 @@ function programCount(game, seat) {
 function movementCard(card) {
   return {
     label: card.name, detail: card.hint, appearance: "janggi-card",
-    image: `/assets/matches/janggi/${card.art}.webp`,
     diagram: card.offsets.map(([x, y]) => (y + 2) * 5 + x + 2),
   };
 }
@@ -598,7 +597,7 @@ function programControls(game, seat) {
     label: `나만 보는 이동 카드 · ${used.length}/${slots}`, style: "janggi-hand",
     controls: moveCards.map((card, index) => ({
       ...movementCard(card), ...action(card.name, "card", { card: index }),
-      ...(used.includes(index) ? { appearance: "janggi-used", image: undefined, diagram: undefined } : {}),
+      ...(used.includes(index) ? { appearance: "janggi-used", diagram: undefined } : {}),
       drag: { type: "place-card", card: index }, disabled: used.includes(index) || used.length >= slots,
     })),
   };
@@ -606,12 +605,15 @@ function programControls(game, seat) {
     label: "이동 순서", style: "janggi-queue", columns: slots,
     controls: range(slots).map(index => {
       const card = used[index];
+      const dropFrom = range(used.length).filter(from =>
+        from !== index && (card !== undefined || from < used.length - 1));
+      if (used.length < slots) dropFrom.push(null);
       return {
         ...(card === undefined ? { appearance: "janggi-empty", label: "빈 슬롯" } : movementCard(moveCards[card])),
         badge: index + 1,
         ariaLabel: `${index + 1}번 슬롯 · ${card === undefined ? "비어 있음" : moveCards[card].name + " · " + moveCards[card].hint}`,
         drag: card === undefined ? undefined : { type: "place-card", card, from: index },
-        drop: index <= used.length ? { index } : undefined,
+        ...(index <= used.length && dropFrom.length && { drop: { index }, dropFrom }),
       };
     }),
   };
@@ -645,14 +647,20 @@ const janggi = {
       }
       if (move.type === "place-card" && isIndex(move.card, moveCards.length) &&
           isIndex(move.index, programCount(game, seat)) && move.index <= seat.program.length) {
-        const from = seat.program.indexOf(move.card);
+        const program = seat.program;
+        const from = program.indexOf(move.card);
         if (from < 0) {
-          if (move.from !== undefined || seat.program.length >= programCount(game, seat)) return false;
+          if (move.from !== undefined || program.length >= programCount(game, seat)) return false;
+          program.splice(move.index, 0, move.card);
+        } else if (move.from !== from || move.index === from) {
+          return false;
+        } else if (move.index < program.length) {
+          [program[from], program[move.index]] = [program[move.index], program[from]];
         } else {
-          if (move.from !== from || move.index === from) return false;
-          seat.program.splice(from, 1);
+          if (from === program.length - 1) return false;
+          program.splice(from, 1);
+          program.push(move.card);
         }
-        seat.program.splice(move.index, 0, move.card);
         return true;
       }
       if (move.type === "return-card" && isIndex(move.card, moveCards.length) &&
@@ -753,7 +761,8 @@ const janggi = {
       const origin = moves.some(move => move.from === cell);
       const home = camp.indexOf(cell);
       return {
-        text: pawn ? pawn.royal ? "大" : "卒" : "",
+        text: pawn?.royal ? "王" : "",
+        symbol: pawn && !pawn.royal ? `${factionTones[pawn.faction]}-pawn` : undefined,
         appearance: pawn ? pawn.royal ? "janggi-royal" : "janggi-soldier" : undefined,
         tone: pawn && factionTones[pawn.faction],
         home: factionTones[home],
@@ -794,7 +803,7 @@ const janggi = {
         movingNow ? forced ? `${mover.name} 님의 말을 대신 옮기기` : "내 말 이동" :
         forced ? `${chooser.name} 님이 ${mover.name} 님의 말을 옮기는 중` : `${mover.name} 차례`,
       phase: game.phase, dueAt: game.dueAt, boards: [board], groups,
-      help: planning ? "카드를 슬롯에 끌어 놓거나, 카드와 슬롯을 차례로 선택하세요. 왼쪽 카드부터 사용합니다." :
+      help: planning ? "카드를 슬롯에 놓으세요. 슬롯끼리 옮기면 두 카드의 순서가 바뀝니다. 왼쪽 카드부터 사용합니다." :
         movingNow && forced ? "상대가 시간을 넘겼어요. 상대의 공개 카드대로 상대 말을 옮기세요." :
         movingNow && liveCard(mover).slide ? "대각선으로 두 칸 갈 때는 첫 칸이 비어 있어야 해요." :
         "큰 말을 상대 진영에 들이거나 상대 큰 말을 잡으세요.",
