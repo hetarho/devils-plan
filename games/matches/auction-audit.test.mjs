@@ -503,7 +503,8 @@ test("HIT, STAY skips the second betting round after an all-in and settles the s
   assert.deepEqual(showdown([[5, 2, 1], [3, 3, -1], [7, 6, 6]], 8, [[], [1, 2]]), [0, 9, 0]);
   assert.deepEqual(showdown([[7, 6, 6], [5, 2, 1], [3, 3, 2]], 8, []), [0, 5, 4]);
   assert.deepEqual(showdown([[7, 6, 5], [7, 6, 6], [6, 6, 5]], 8, []), [3, 3, 3]);
-  assert.deepEqual(showdown([[5, 2, 1], [4, 3, 1], [3, 3, 2], [1, 1, 1]], 8, [], [3]), [5, 3, 3, 0]);
+  // Two chips are left over from a three-way tie: one each to the first two tied players, in order from the first player.
+  assert.deepEqual(showdown([[5, 2, 1], [4, 3, 1], [3, 3, 2], [1, 1, 1]], 8, [], [3]), [4, 4, 3, 0]);
 });
 
 test("HIT, STAY removes players at zero chips, plays to one survivor and ranks by elimination order", () => {

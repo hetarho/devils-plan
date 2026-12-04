@@ -87,10 +87,11 @@ function showdown(game, now) {
     }
   }
   const share = Math.floor(game.pot / winners.length);
+  const spare = game.pot - share * winners.length;
   const settlement = [];
   for (const [index, row] of winners.entries()) {
-    // Chips that cannot be split evenly go to the tied player seated closest after the first player.
-    const prize = share + (index ? 0 : game.pot - share * winners.length);
+    // As in the broadcast, chips that cannot be split evenly are handed out one at a time, starting with the first player.
+    const prize = share + Number(index < spare);
     row.balance += prize;
     settlement.push({ name: row.name, award: prize, id: row.id });
     append(game, row.name + " · 팟에서 " + prize + "칩" + (winners.length > 1 ? " · 무승부" : ""));
@@ -384,7 +385,7 @@ function view(game, id) {
       finished ? "칩을 늦게 잃을수록 순위가 높아요. 끝까지 남은 한 명이 1위예요." :
       betting ? "선부터 차례로 콜, 레이즈, 폴드 가운데 하나를 골라요. 체크는 없어서 처음 거는 사람도 1칩 이상 걸어야 하고, " +
         "남은 사람 가운데 칩이 가장 적은 사람의 칩 수까지만 걸 수 있어요." :
-      "카드 합이 제한 이하인 사람 중 제한에 가장 가까운 사람이 팟을 가져가요. 합이 같으면 카드가 더 많은 사람이 이기고, 그것도 같으면 팟을 나눠요.",
+      "카드 합이 제한 이하인 사람 중 제한에 가장 가까운 사람이 팟을 가져가요. 합이 같으면 카드가 더 많은 사람이 이기고, 그것도 같으면 팟을 똑같이 나누고, 남는 칩은 선부터 차례로 한 개씩 받아요.",
   };
 }
 
