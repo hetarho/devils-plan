@@ -1,3 +1,4 @@
+import { animate, sound } from "./effects.js";
 import { GOMOKU_FIELDS, GOMOKU_SIZE, gomokuField, gomokuSpan } from "./gomoku-rules.js";
 
 function node(tag, className, text = "") {
@@ -205,6 +206,8 @@ export function createGomokuView(target, onPlay) {
     update(next, selfId) {
       const changed = game?.turn !== next.turn;
       const locked = game?.seats.find(seat => seat.id === selfId)?.locked !== next.seats.find(seat => seat.id === selfId)?.locked;
+      // Stones won in a round are set down one after another.
+      const placed = game ? next.board.flatMap((color, index) => color !== null && game.board[index] === null ? [index] : []) : [];
       game = next;
       self = selfId;
       if (changed) {
@@ -218,6 +221,11 @@ export function createGomokuView(target, onPlay) {
       seats.replaceChildren(...game.seats.map(seat => node("span", seat.color ? "gomoku-white-label" : "gomoku-black-label",
         `${seat.name}${seat.id === self ? " (나)" : seat.bot ? " (봇)" : ""}${seat.id === game.selectorId ? " · 고르는 사람" : ""}${seat.locked && game.phase === "bid" ? " · 완료" : ""}`)));
       updateFields();
+      for (const [order, index] of placed.entries()) {
+        fields[index].style.setProperty("--order", order);
+        animate(fields[index], "gomoku-landed");
+        setTimeout(() => sound("place"), order * 140 + 180);
+      }
     },
     destroy() { target.replaceChildren(); },
   };

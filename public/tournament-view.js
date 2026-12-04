@@ -1,5 +1,6 @@
 import { GAME_BY_ID } from "./catalog.js";
 import { FX, animate, banner, burst, flash, fxSprite, rain, sound } from "./effects.js";
+import { places, resettle } from "./motion.js";
 
 const KIND = { main: "메인 매치", prison: "감옥 매치", exile: "유배지 매치", "exile-final": "유배지 최종전", trial: "신의 시험", final: "결승" };
 const KIND_ICON = { main: FX.laurel, prison: FX.prison, exile: FX.exile, "exile-final": FX.exile, trial: FX.key, final: FX.swords };
@@ -224,7 +225,11 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       const head = make("h3", "tour-zone-title");
       head.append(fxSprite(icon, "tour-zone-icon"), title, make("small", "", `${ids.length}명`));
       const chips = make("div", "tour-chips");
-      if (ids.length) chips.append(...ids.map(id => chip(id)));
+      if (ids.length) chips.append(...ids.map(id => {
+        const seat = chip(id);
+        seat.dataset.seat = id;
+        return seat;
+      }));
       else chips.append(make("span", "subtle", key === "out" ? "아직 탈락자가 없어요." : "비어 있어요."));
       zone.append(head, chips);
       wrap.append(zone);
@@ -268,7 +273,7 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
     }
     if (game.champion && !previous.champion) {
       banner({ title: game.champion === self ? "우승!" : "우승자 탄생", detail: name(game.champion), icon: FX.crown, sound: "win", hold: 2200, fresh: true,
-        effect: () => { burst(null, "crown"); rain(3.2, [FX.sparkle, FX.coin]); } });
+        effect: crest => { burst(crest, "crown"); rain(3.2, [FX.sparkle, FX.coin]); } });
     } else if (game.day !== previous.day) {
       banner({ title: `${game.day}일차`, detail: game.lastDay ? "결승 진출자 두 명을 가리는 마지막 날" : "새로운 하루가 시작됐어요", icon: FX.laurel, sound: "drum" });
     }
@@ -331,7 +336,11 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       const layout = make("div", "tour-layout");
       layout.append(main, side);
       const focused = root.contains(document.activeElement);
+      // Players walk from one house to another when a day settles.
+      const seatKey = node => node.dataset.seat;
+      const was = places(root.querySelectorAll("[data-seat]"), seatKey);
       root.replaceChildren(heading, layout);
+      resettle(root.querySelectorAll("[data-seat]"), was, seatKey, { duration: 520 });
       if (focused) title.focus({ preventScroll: true });
       if (previous && previous.game?.day !== game.day) animate(day, "fx-pop");
       tick();

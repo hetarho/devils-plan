@@ -166,6 +166,8 @@ function startRematch(game, ranked, now) {
   game.survivor = first.id;
   game.firstResult = first;
   game.standings = ranked;
+  // The settled first-round board, kept so each screen can show whose land was whose before the one-on-one is laid out.
+  game.closing = { walls: [...game.walls], pieces: game.pieces.map(piece => ({ ...piece })) };
   layDuel(game, a, b);
   game.turns = 0;
   game.index = 0;
@@ -416,6 +418,6 @@ export function wallBoardView(game, selfId) {
     setupKind: allowed.length === 1 ? allowed[0] : null, setupKinds: allowed,
     moves: mine && game.phase === "move" ? choices(game, seat) : [],
     borders: mine && game.phase === "wall" ? borders(game.walls, game.moved) : [],
-    moved: game.moved, skipped: game.skipped, standings: game.standings, result: game.result,
+    moved: game.moved, skipped: game.skipped, standings: game.standings, closing: game.closing ?? null, result: game.result,
   };
 }

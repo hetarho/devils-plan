@@ -1,4 +1,5 @@
 import { animate, sound } from "./effects.js";
+import { arrive } from "./motion.js";
 
 function element(tag, value, className) {
   const result = document.createElement(tag);
@@ -9,6 +10,8 @@ function element(tag, value, className) {
 
 const token = value => typeof value === "string" && /^[a-z][a-z0-9-]+$/.test(value) ? value : "";
 const words = value => Array.isArray(value) ? value.join(" ") : value;
+// The name a surface label opens with, without the counts and notes that change from turn to turn.
+const stem = label => label.split(" · ")[0].replace(/\d+/g, "");
 
 function appendShape(parent, cells) {
   if (!Array.isArray(cells) || !cells.length) return;
@@ -28,6 +31,44 @@ function appendShape(parent, cells) {
   parent.append(shape);
 }
 
+// What stands in a place apart from its small print: the piece itself, with and without its colour.
+function looks(model, tone) {
+  const face = [String(model.text ?? model.label ?? ""), model.image, model.sprite, model.shape];
+  const empty = !face[0].length && !model.image && !model.shape?.length;
+  return { sign: JSON.stringify([...face, tone, model.detail]), tone, face: empty ? "" : JSON.stringify([...face, tone]), bare: empty ? "" : JSON.stringify(face) };
+}
+
+// Pieces that left one place and turned up in another between two drawings, as new place → old place.
+// A piece that only changed colour where it stands has not moved.
+function relocated(before, after) {
+  const moves = new Map();
+  const taken = new Set();
+  const left = [...before].filter(([key, old]) => old.bare && after.get(key)?.bare !== old.bare);
+  const came = [...after].filter(([key, now]) => now.bare && before.get(key)?.bare !== now.bare);
+  for (const look of ["face", "bare"]) {
+    const gone = new Map();
+    for (const [key, old] of left) if (!taken.has(key)) gone.set(old[look], [...gone.get(old[look]) ?? [], key]);
+    for (const [key, now] of came) {
+      const from = !moves.has(key) && gone.get(now[look])?.shift();
+      if (!from) continue;
+      moves.set(key, from);
+      taken.add(from);
+    }
+  }
+  // When far more appeared and vanished than moved, the table was laid out anew and the look-alikes are a coincidence.
+  if (left.length + came.length - moves.size * 2 > Math.max(6, moves.size * 2)) moves.clear();
+  // A place that shows something else right after is a number ticking over, unless that something moved in too.
+  for (let settled = false; !settled;) {
+    settled = true;
+    for (const [key, from] of moves) {
+      if (!after.get(from)?.face || moves.has(from)) continue;
+      moves.delete(key);
+      settled = false;
+    }
+  }
+  return moves;
+}
+
 export function createMatchView(target, onPlay) {
   const panel = element("section", undefined, "match-panel");
   const heading = element("h2", undefined, "match-action-heading");
@@ -39,8 +80,20 @@ export function createMatchView(target, onPlay) {
   let current, lastContent, holding, drag, pendingView, working = false;
   let suppressSource;
   let controls = new WeakMap();
+  // The last drawing: every keyed place, its node, and the surfaces they stood on.
   let signatures = new Map();
   let drawn = new Map();
+  let shown = new Map();
+  let keyed = new Map();
+  let surfaceIds = [];
+  let serial = 0;
+  // My own piece, left where the pointer let it go until the table is drawn with the move made.
+  let launch;
+
+  function land() {
+    launch?.ghost.remove();
+    launch = undefined;
+  }
 
   async function send(trigger, action) {
     if (working || !action || current.phase === "finished") return;
@@ -88,7 +141,8 @@ export function createMatchView(target, onPlay) {
         model.drop && "match-drop"].filter(Boolean).join(" "));
     if (identity) {
       node.dataset.matchKey = identity;
-      drawn.set(identity, JSON.stringify([model.text ?? model.label, model.detail, tone, model.image, model.sprite, model.shape]));
+      drawn.set(identity, looks(model, tone));
+      keyed.set(identity, node);
     }
     if (node.tagName === "BUTTON") {
       node.type = "button";
@@ -171,8 +225,13 @@ export function createMatchView(target, onPlay) {
     }
     const destination = document.elementFromPoint(event.clientX, event.clientY)?.closest(".match-drop");
     const model = controls.get(destination);
-    release();
-    if (model?.drop && !destination.disabled) void send(destination, { ...payload, ...model.drop });
+    if (model?.drop && !destination.disabled) {
+      land();
+      launch = { key: source.dataset.matchKey, ghost };
+      drag.ghost = undefined;
+      release();
+      void send(destination, { ...payload, ...model.drop }).finally(land);
+    } else release();
     flush();
     // The pointer sequence has already performed the action.
     suppressSource = source;
@@ -195,8 +254,8 @@ export function createMatchView(target, onPlay) {
     release();
     controls = new WeakMap();
     drawn = new Map();
-    const fresh = !current || current.title !== view.title;
-    if (current && fresh) animate(heading, "fx-swap");
+    keyed = new Map();
+    if (current && current.title !== view.title) animate(heading, "fx-swap");
     lastContent = content;
     current = view;
     heading.textContent = view.title ?? "플레이";
@@ -204,9 +263,31 @@ export function createMatchView(target, onPlay) {
     help.hidden = !help.textContent;
     const nodes = [];
     const racks = [];
+    // A surface is the same one as before when it kept its label, the name its label starts with,
+    // or its place among those that were renamed.
+    const spare = [...surfaceIds];
+    const surfaceList = [...(view.boards ?? []).map(model => ({ kind: "board", model })), ...(view.groups ?? []).map(model => ({ kind: "group", model }))];
+    for (const entry of surfaceList) entry.label = entry.model.label ?? "";
+    for (const same of [(a, b) => a === b, (a, b) => stem(a) === stem(b)]) {
+      for (const entry of surfaceList) {
+        const index = entry.id ? -1 : spare.findIndex(old => old.kind === entry.kind && same(old.label, entry.label));
+        if (index >= 0) entry.id = spare.splice(index, 1)[0].id;
+      }
+    }
     const scrolls = new Map([...surfaces.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
-    for (const [index, board] of (view.boards ?? []).entries()) {
+    for (const kind of ["board", "group"]) {
+      const renamed = surfaceList.filter(entry => entry.kind === kind && !entry.id);
+      const left = spare.filter(entry => entry.kind === kind);
+      for (const [index, entry] of renamed.entries()) {
+        entry.fresh = left.length !== renamed.length;
+        entry.id = entry.fresh ? `${kind}${serial += 1}` : left[index].id;
+      }
+    }
+    const first = !surfaceIds.length;
+    for (const surface of surfaceList.filter(entry => entry.kind === "board")) {
+      const board = surface.model;
       const section = element("section", undefined, "match-surface");
+      surface.section = section;
       section.dataset.matchStyle = token(board.style) || "table";
       if (board.scene) section.dataset.matchScene = token(board.scene);
       if (board.label) section.append(element("h3", board.label, "match-caption"));
@@ -215,15 +296,17 @@ export function createMatchView(target, onPlay) {
       const columns = Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1;
       grid.style.setProperty("--match-columns", columns);
       if (board.compact) grid.classList.add("match-grid-compact");
-      grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `board-${index}-${offset}`)));
+      grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`)));
       section.append(grid);
       nodes.push(section);
     }
-    for (const [index, group] of (view.groups ?? []).entries()) {
+    for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
+      const group = surface.model;
       const row = element("section", undefined, "match-controls");
+      surface.section = row;
       if (group.label) row.append(element("h3", group.label, "match-caption"));
       const list = element("div", undefined, "match-control-list");
-      list.append(...group.controls.map((model, offset) => control(model, "control", offset, `group-${index}-${offset}`)));
+      list.append(...group.controls.map((model, offset) => control(model, "control", offset, `${surface.id}-${offset}`)));
       row.append(list);
       if (group.controls.some(model => model.drag)) {
         row.classList.add("match-rack");
@@ -262,26 +345,66 @@ export function createMatchView(target, onPlay) {
       list.append(...view.results.map(value => element("li", typeof value === "object" ? [value.label, value.detail, value.text].filter(Boolean).join(" · ") : value)));
       nodes.push(list);
     }
+    // Where the pieces that moved stood, measured while the last drawing is still on screen.
+    const moves = relocated(signatures, drawn);
+    // Pieces of a surface that was cleared away went with it.
+    const standing = new Set(surfaceList.map(entry => entry.id));
+    for (const [key, old] of moves) if (!standing.has(old.slice(0, old.lastIndexOf("-")))) moves.delete(key);
+    const from = new Map([...moves].map(([key, old]) => [key, (launch?.key === old ? launch.ghost : shown.get(old))?.getBoundingClientRect()]));
+    const vacated = new Set(moves.values());
+    if (vacated.has(launch?.key)) land();
+    const kept = new Set(Array.from(surfaces.children, node => node.classList[0]));
     surfaces.replaceChildren(...racks, ...nodes);
-    // A new scene settles in as a whole. Within a scene only the pieces that changed light up.
-    const changed = fresh ? [] : [...drawn].filter(([key, value]) => signatures.has(key) && signatures.get(key) !== value);
-    if (fresh) for (const node of surfaces.children) node.classList.add("match-enter");
-    else if (changed.length && changed.length <= Math.max(6, drawn.size * .4)) {
-      for (const [key] of changed) surfaces.querySelector(`[data-match-key="${key}"]`)?.classList.add("match-changed");
-      if (changed.length <= 8) sound("place");
+    // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
+    let stirred = 0;
+    for (const { id, fresh, section } of surfaceList) {
+      const keys = [...drawn.keys()].filter(key => key.startsWith(id + "-"));
+      const changed = keys.filter(key => signatures.get(key)?.sign !== drawn.get(key).sign);
+      const turned = key => signatures.has(key) && (signatures.get(key).tone === "card-back") !== (drawn.get(key).tone === "card-back");
+      const loose = changed.filter(key => !moves.has(key) && !turned(key));
+      if (first || fresh || keys.length > 3 && loose.length > keys.length * .6) {
+        section.classList.add("match-enter");
+        continue;
+      }
+      stirred += changed.length;
+      for (const key of changed) {
+        const node = keyed.get(key);
+        const old = signatures.get(key);
+        if (glide(node, section, from.get(key)) || vacated.has(key) && !drawn.get(key).face) continue;
+        node.classList.add(!old ? "match-arrive" : turned(key) ? "match-flipped" : "match-changed");
+      }
     }
+    for (const node of nodes) if (first || !kept.has(node.classList[0])) node.classList.add("match-enter");
+    if (stirred && stirred <= 8) sound("place");
     signatures = drawn;
+    shown = keyed;
+    surfaceIds = surfaceList.map(({ kind, label, id }) => ({ kind, label, id }));
     for (const list of surfaces.querySelectorAll("[data-rack]")) list.scrollTop = scrolls.get(list.dataset.rack) ?? 0;
     if (oldHolding) {
-      const next = surfaces.querySelector(`[data-match-key="${oldHolding.node.dataset.matchKey}"]`);
+      const next = keyed.get(oldHolding.node.dataset.matchKey);
       if (next && JSON.stringify(controls.get(next)?.drag) === JSON.stringify(oldHolding.payload)) {
         holding = { node: next, payload: oldHolding.payload };
         next.setAttribute("aria-pressed", "true");
         panel.classList.add("match-holding");
       }
     }
-    if (focusKey) surfaces.querySelector(`[data-match-key="${focusKey}"]`)?.focus({ preventScroll: true });
+    if (focusKey) (focusKey === "entry" ? surfaces.querySelector("input") : keyed.get(focusKey))?.focus({ preventScroll: true });
   }
 
-  return { update, destroy() { release(); target.replaceChildren(); } };
+  // Slides a piece in from where it stood, over whatever lies between. A surface that scrolls keeps its pieces inside.
+  function glide(node, section, from) {
+    if (!from || node.closest("[data-rack]") || section.scrollWidth > section.clientWidth + 1 || section.scrollHeight > section.clientHeight + 1) return false;
+    const slide = arrive(node, from, { duration: 340 });
+    if (!slide) return false;
+    section.classList.add("match-lifted");
+    node.classList.add("match-moving");
+    const settle = () => {
+      node.classList.remove("match-moving");
+      if (!section.querySelector(".match-moving")) section.classList.remove("match-lifted");
+    };
+    slide.finished.then(settle, settle);
+    return true;
+  }
+
+  return { update, destroy() { release(); land(); target.replaceChildren(); } };
 }

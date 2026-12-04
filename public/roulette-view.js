@@ -1,3 +1,10 @@
+import { sound } from "./effects.js";
+import { play } from "./motion.js";
+
+// What each board showed last, so the next drawing can turn the ring and open tiles from there.
+const drawn = new WeakMap();
+const openingStep = 420;
+
 function createElement(tag, text, className) {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
@@ -35,7 +42,10 @@ function seatBoard(view, selfId, known) {
     let status = "";
     if (result) status = result.survived ? " · 통과" : " · 벌점";
     else if (known.has(seat.tile)) status = known.get(seat.tile) ? " · 확인 기록 벌점" : " · 확인 기록 안전";
-    const tile = createElement("span", seat.tile + "번 타일" + status, "subtle");
+    const tile = createElement("span", seat.tile + "번 타일", "subtle");
+    const verdict = createElement("span", status, "roulette-verdict");
+    verdict.style.setProperty("--order", seat.tile - 1);
+    tile.append(verdict);
     item.append(tile);
     if (actor) item.append(createElement("small", "현재 차례"));
     grid.append(item);
@@ -73,6 +83,8 @@ function tabletop(view, selfId, onPlay, known) {
     const radial = index * 2 * Math.PI / view.tileCount - Math.PI / 2;
     const token = createElement("button", position, "roulette-token");
     token.type = "button";
+    token.dataset.tile = position;
+    token.style.setProperty("--order", position - 1);
     token.style.left = `calc(50% + ${Math.cos(radial) * 34}%)`;
     token.style.top = `calc(50% + ${Math.sin(radial) * 34}%)`;
     const observed = known.get(position);
@@ -167,6 +179,7 @@ function openedList(view, selfId) {
   for (const { tile, id, penalty } of view.opened) {
     const seat = view.seats.find(entry => entry.id === id);
     const item = createElement("li");
+    item.style.setProperty("--order", tile - 1);
     item.append(createElement("strong", `${tile}번 타일 · ${seat ? seat.name + (id === selfId ? " (나)" : "") : "빈자리"}`),
       createElement("span", penalty ? "벌점 타일" : "안전"));
     list.append(item);
@@ -201,5 +214,43 @@ export function renderRoulette(board, view, selfId, onPlay) {
   }
   if (!history.children.length) history.append(createElement("li", "첫 행동을 기다리는 중이에요."));
   content.push(rules, heading, history);
+  const before = drawn.get(board);
   board.replaceChildren(...content);
+  drawn.set(board, { positions: view.positions, known, opened: Boolean(view.opened), turns: view.log.length, seats: view.seats.map(seat => seat.id).join() });
+  // A drawing of another game, or of this one from further back, is nothing to move on from.
+  if (!before || before.seats !== view.seats.map(seat => seat.id).join() || before.turns > view.log.length) return;
+  const ring = board.querySelector(".roulette-ring");
+  const count = view.tileCount;
+  const turned = Array.from({ length: count - 1 }, (_, index) => index + 1)
+    .find(steps => view.positions.every((tile, index) => before.positions[(index - steps + count) % count] === tile));
+  if (turned && before.positions.length === count) {
+    // Each tile rides round the ring to its new place. The name under it belongs to the seat and stays put.
+    const reach = ring.clientWidth * .34;
+    for (const [index, token] of [...ring.querySelectorAll(".roulette-token")].entries()) {
+      const end = index * 2 * Math.PI / count - Math.PI / 2;
+      const arc = Array.from({ length: 13 }, (_, step) => {
+        const angle = end - (1 - step / 12) * turned * 2 * Math.PI / count;
+        return { x: reach * (Math.cos(angle) - Math.cos(end)), y: reach * (Math.sin(angle) - Math.sin(end)) };
+      });
+      const timing = { duration: 380 + turned * 190, easing: "ease-in-out" };
+      play(token, arc.map(({ x, y }) => ({ translate: `calc(-50% + ${x}px) calc(-50% + ${y}px)` })), timing);
+      play(token.querySelector(".roulette-token-seat"), arc.map(({ x, y }) => ({ translate: `calc(-50% - ${x}px) ${4 - y}px` })), timing);
+    }
+    sound("turn");
+  }
+  if (view.opened && !before.opened) {
+    // The ending opens one tile at a time from tile 1. Tiles this viewer had already checked only light up.
+    board.classList.add("roulette-opening");
+    for (const token of ring.querySelectorAll(".roulette-token")) token.classList.toggle("was-known", before.known.has(Number(token.dataset.tile)));
+    for (const { tile, penalty } of view.opened) setTimeout(() => sound(penalty ? "bad" : "flip"), (tile - 1) * openingStep + 500);
+    setTimeout(() => board.classList.remove("roulette-opening"), count * openingStep + 1200);
+    return;
+  }
+  board.classList.remove("roulette-opening");
+  for (const token of ring.querySelectorAll(".roulette-token")) {
+    const tile = Number(token.dataset.tile);
+    if (!known.has(tile) || before.known.get(tile) === known.get(tile)) continue;
+    token.classList.add("roulette-flip");
+    sound("flip");
+  }
 }

@@ -83,6 +83,10 @@
 @keyframes fx-rise { from { opacity: 0; translate: 0 18px; } }
 @keyframes fx-drop { from { opacity: 0; translate: 0 -26px; scale: 1.15; } }
 
+/* Pieces moved from script: a copy in flight, and a piece that follows the pointer. */
+.motion-ghost { position: fixed; z-index: 500; margin: 0; pointer-events: none; }
+.motion-carried { pointer-events: none; }
+
 /* Screens and panels settle in instead of snapping. */
 .screen:not([hidden]) { animation: fx-screen .42s cubic-bezier(.2, .9, .3, 1); }
 @keyframes fx-screen { from { opacity: 0; translate: 0 14px; } }
@@ -146,12 +150,19 @@ button.match-cell:active:not(:disabled), button.match-control:active:not(:disabl
   from { scale: .72; filter: brightness(2.1) saturate(1.4); box-shadow: 0 0 0 3px #ffe2a6, 0 0 30px 8px #ffc15a99; }
   60% { scale: 1.06; }
 }
+/* A piece that moved rides above its table until it lands; a new one pops in; a card turns over. */
+.match-lifted { position: relative; z-index: 3; overflow: visible; }
+.match-moving { z-index: 4; box-shadow: 0 10px 18px #000a; }
+.match-arrive { animation: fx-pop .36s cubic-bezier(.2, 1.5, .4, 1) both; }
+.match-flipped { animation: fx-flip .5s cubic-bezier(.3, 1.3, .5, 1); }
+@keyframes fx-flip { from { rotate: y 180deg; filter: brightness(.6); } 50% { rotate: y 90deg; filter: brightness(1.7); } }
 .match-enter { animation: fx-rise .38s ease-out both; }
 .match-enter:nth-child(2) { animation-delay: .06s; }
 .match-enter:nth-child(3) { animation-delay: .12s; }
 .match-enter:nth-child(n + 4) { animation-delay: .18s; }
-.match-action-heading.fx-swap { animation: fx-swap .5s cubic-bezier(.2, 1.3, .4, 1); }
-@keyframes fx-swap { from { opacity: 0; translate: -18px 0; letter-spacing: .2em; text-shadow: 0 0 22px #ffc15a; } }
+.match-action-heading.fx-swap { animation: fx-swap .45s ease-out; }
+/* The heading changes where it stands: a title that slid sideways dragged the eye across the table every turn. */
+@keyframes fx-swap { from { opacity: .15; text-shadow: 0 0 22px #ffc15a; } }
 
 .sound-toggle { min-width: var(--target-size); padding-inline: var(--space-2); }
 .topbar-actions { display: flex; align-items: center; gap: var(--space-2); }

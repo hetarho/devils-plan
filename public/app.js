@@ -623,20 +623,29 @@ function turnOwner(state) {
   return (state.match?.garden ?? state.gomoku ?? state.wall ?? state.heavy ?? state.match ?? state.roulette)?.activeId;
 }
 
+// How long the table takes to play out its own ending: land being claimed, tiles opening one by one, the last stones landing.
+function closingTime() {
+  if (room.wall) return 1900;
+  if (room.roulette) return room.roulette.tileCount * 420 + 700;
+  if (room.gomoku) return 1000;
+  return 0;
+}
+
 function celebrate(me) {
+  const after = closingTime();
   if (!room.playing) {
-    banner({ title: "매치 종료", icon: FX.laurel, sound: "reveal" });
+    banner({ title: "매치 종료", icon: FX.laurel, sound: "reveal", after });
     return;
   }
   const seated = room.players.filter(player => player.playing !== false);
   const value = player => player.flagHits ?? player.totalScore;
   const rank = seated.filter(player => value(player) > value(me)).length + 1;
   if (rank === 1 && (seated.length > 1 || value(me) > 0)) {
-    banner({ title: seated.length > 1 ? "승리!" : "성공!", icon: FX.trophy, sound: "win", hold: 1500,
-      effect: () => { burst(null, "crown"); rain(2.6, [FX.sparkle]); } });
+    banner({ title: seated.length > 1 ? "승리!" : "성공!", icon: FX.trophy, sound: "win", hold: 1500, after,
+      effect: crest => { burst(crest, "crown"); rain(2.6, [FX.sparkle]); } });
   } else {
     const last = seated.length > 1 && rank === seated.length;
-    banner({ title: seated.length > 1 ? `${rank}위` : "게임 종료", icon: FX.laurel, sound: last ? "lose" : "reveal" });
+    banner({ title: seated.length > 1 ? `${rank}위` : "게임 종료", icon: FX.laurel, sound: last ? "lose" : "reveal", after });
   }
 }
 

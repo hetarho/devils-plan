@@ -1,4 +1,5 @@
 import { animate, atlasSprite, burst, sound } from "./effects.js";
+import { places, resettle } from "./motion.js";
 
 const ATLAS = "/assets/matches/auction-atlas.webp";
 const SHAPES = ["원", "삼각", "별"];
@@ -129,6 +130,7 @@ export function createAuctionView(target, onPlay) {
     const coins = make("div", "auc-coins");
     for (const coin of [...held].sort((a, b) => a.value - b.value)) {
       const node = me.bidding ? button("auc-coin", `${coin.value}원 동전을 입찰함에 넣기`, { type: "coin", coin: coin.id }, "coin") : make("span", "auc-coin");
+      node.dataset.coin = coin.id;
       node.append(sprite(COIN[coin.value]));
       coins.append(node);
     }
@@ -141,7 +143,8 @@ export function createAuctionView(target, onPlay) {
       const inside = make("div", "auc-coins");
       for (const coin of loaded) {
         const node = button("auc-coin", `${coin.value}원 동전을 주머니로 되돌리기`, { type: "coin", coin: coin.id }, "tap");
-        node.append(sprite(COIN[coin.value]));
+        node.dataset.coin = coin.id;
+      node.append(sprite(COIN[coin.value]));
         inside.append(node);
       }
       if (!loaded.length) inside.append(make("span", "auc-hint", "낼 동전을 눌러 담으세요. 낸 동전은 돌려받지 못해요."));
@@ -276,7 +279,12 @@ export function createAuctionView(target, onPlay) {
       nodes.push(seats(next, table));
     }
     if (table.record.length) nodes.push(record(next, table));
+    // Coins slide between the purse and the bid box instead of swapping places at once.
+    const coinKey = node => node.dataset.coin;
+    const was = places(root.querySelectorAll("[data-coin]"), coinKey);
     root.replaceChildren(...nodes);
+    resettle(root.querySelectorAll("[data-coin]"), was, coinKey, { duration: 280 });
+    for (const node of root.querySelectorAll("[data-coin]")) node.classList.toggle("auc-fresh", !was.has(coinKey(node)));
 
     if (previous && previous.phase !== view.phase) {
       animate(phase, "fx-swap");

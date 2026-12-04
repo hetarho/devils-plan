@@ -74,7 +74,8 @@ button.auc-box:hover { translate: 0 -6px; filter: brightness(1.2); box-shadow: 0
 .auc-coins { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 60px; }
 .auc-coin { display: inline-grid; padding: 0; border: 0; background: none; border-radius: 50%; transition: translate .14s, filter .15s, scale .12s; }
 .auc-coin .sprite { --sprite-size: clamp(44px, 7vw, 58px); }
-button.auc-coin { cursor: pointer; animation: fx-pop .35s cubic-bezier(.2, 1.7, .4, 1) both; }
+button.auc-coin { cursor: pointer; }
+button.auc-coin.auc-fresh { animation: fx-pop .35s cubic-bezier(.2, 1.7, .4, 1) both; }
 button.auc-coin:hover { translate: 0 -5px; filter: brightness(1.25) drop-shadow(0 0 8px #ffc15a); }
 button.auc-coin:active { scale: .9; }
 .auc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

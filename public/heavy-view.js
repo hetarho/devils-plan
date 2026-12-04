@@ -1,3 +1,6 @@
+import { animate, burst, sound } from "./effects.js";
+import { arrive, carry, drop, places, resettle } from "./motion.js";
+
 const shades = ["적색", "녹색", "청색", "무지개"];
 
 function element(tag, classes, title = "") {
@@ -35,6 +38,8 @@ export function createHeavyView(target, onPlay) {
   table.append(turnLabel, racks, seats, tray, log, rules);
   target.replaceChildren(table);
   let view, self, weight, tint, lock, dragging, sending = false;
+  // Where my rock was when I let it go, so it reaches the pile from there.
+  let letGo;
 
   function current() {
     return view.seats.find(seat => seat.id === self);
@@ -57,27 +62,51 @@ export function createHeavyView(target, onPlay) {
     }
   }
 
+  function place(plate) {
+    letGo = tray.querySelector(".heavy-lift")?.getBoundingClientRect();
+    return send(plate, { action: "place", stack: Number(plate.dataset.stack) });
+  }
+
   function canPlace(index) {
     return view.phase === "place" && view.activeId === self && [index, 3].includes(current().choice.tint);
   }
 
+  // The newest rock lies on top of its pile.
   function showRacks() {
     racks.replaceChildren(...view.stacks.map((stack, index) => {
-      const plate = button(`heavy-rack heavy-tint-${index}`, "", () => send(plate, { action: "place", stack: index }));
+      const plate = button(`heavy-rack heavy-tint-${index}`, "", () => place(plate));
       plate.dataset.stack = index;
       plate.disabled = !canPlace(index);
       plate.setAttribute("aria-label", `${shades[index]} 받침대 · 무게 합 ${stack.reduce((total, stone) => total + stone, 0)}`);
       const blocks = element("span", "heavy-block-stack");
-      const top = stack.slice(-8);
-      if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
+      const top = stack.slice(-8).reverse();
       blocks.append(...top.map(rock => element("span", "heavy-rock", String(rock))));
+      if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
       plate.append(blocks, element("span", "heavy-plinth", shades[index]),
         element("span", "heavy-weight", `합 ${stack.reduce((total, stone) => total + stone, 0)} · ${stack.length}개`));
       return plate;
     }));
   }
 
-  function showSeats() {
+  // Plays the rock that was just set down: it falls onto its pile, and a pile that grew too heavy is cleared away.
+  function showPlacement(before) {
+    const event = view.placed.at(-1);
+    const from = letGo;
+    letGo = undefined;
+    if (!event || !before || JSON.stringify(before.placed.at(-1)) === JSON.stringify(event) && before.placed.length === view.placed.length) return;
+    const plate = racks.children[event.stack];
+    const rock = plate?.querySelector(".heavy-rock");
+    if (!rock) return;
+    if (!(event.id === self && arrive(rock, from, { duration: 260, scale: 1.15 }))) drop(rock, { height: 46 });
+    if (event.penalty) {
+      animate(plate, "fx-shake");
+      burst(plate.querySelector(".heavy-block-stack"), "tap");
+    }
+    sound(event.penalty ? "bad" : "place");
+  }
+
+  function showSeats(before) {
+    const was = places(seats.children, row => row.dataset.seat);
     const placing = view.phase === "place";
     const ranked = view.phase === "finished" ? view.result.ranking : undefined;
     const ordered = ranked ?? (placing ? [...view.order, ...view.seats.filter(seat => !view.order.includes(seat.id)).map(seat => seat.id)] :
@@ -85,6 +114,7 @@ export function createHeavyView(target, onPlay) {
     seats.replaceChildren(...ordered.map((id, index) => {
       const seat = view.seats.find(member => member.id === id);
       const row = element("li", "");
+      row.dataset.seat = id;
       if (id === view.activeId) row.setAttribute("aria-current", "step");
       if (ranked) row.append(element("span", "heavy-mark", view.result.winners.includes(id) ? "1위" : `${index + 1}위`));
       else if (id === view.firstId) row.append(element("span", "heavy-mark", "선"));
@@ -100,6 +130,9 @@ export function createHeavyView(target, onPlay) {
       } else if (placing) row.append(element("span", "", "배치 완료"));
       return row;
     }));
+    resettle(seats.children, was, row => row.dataset.seat);
+    // Chips and rocks are turned over together when their phase begins.
+    if (before && before.phase !== view.phase) for (const [order, chip] of [...seats.querySelectorAll(".heavy-chip")].entries()) drop(chip, { height: 14, delay: order * 70 });
   }
 
   function showLog() {
@@ -156,18 +189,26 @@ export function createHeavyView(target, onPlay) {
         element("p", "", "바위를 판으로 끌거나 표시된 받침대를 누르세요. 합이 13 이상이면 앞서 쌓인 바위 수만큼 벌점이 붙어요."));
       const rock = button("heavy-rock heavy-lift", String(mine.choice.weight));
       rock.setAttribute("aria-label", `무게 ${mine.choice.weight} 바위 들기`);
+      let hold;
       rock.addEventListener("pointerdown", event => {
-        if (event.button !== 0) return;
+        if (event.button !== 0 || sending) return;
         dragging = event.pointerId;
+        hold = carry(rock, event);
         rock.setPointerCapture(event.pointerId);
       });
+      rock.addEventListener("pointermove", event => { if (event.pointerId === dragging) hold.move(event); });
       rock.addEventListener("pointerup", event => {
         if (event.pointerId !== dragging) return;
         dragging = undefined;
         const rack = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-stack]");
-        if (rack && !rack.disabled) send(rack, { action: "place", stack: Number(rack.dataset.stack) });
+        if (!rack || rack.disabled) return hold.release();
+        // The rock waits where it was let go until the table shows it on the pile.
+        place(rack).finally(() => { if (rock.isConnected) hold.release(); });
       });
-      rock.addEventListener("pointercancel", () => { dragging = undefined; });
+      rock.addEventListener("pointercancel", () => {
+        dragging = undefined;
+        hold?.release();
+      });
       const pass = button("frame secondary", "한 번 패스", () => send(pass, { action: "pass" }));
       pass.disabled = mine.passed || view.order.length <= 1;
       tray.append(rock, pass);
@@ -178,15 +219,17 @@ export function createHeavyView(target, onPlay) {
     update(next, selfId) {
       const changed = view?.turn !== next.turn;
       const mineChanged = view?.seats.find(seat => seat.id === selfId)?.locked !== next.seats.find(seat => seat.id === selfId)?.locked;
+      const before = view;
       view = next;
       self = selfId;
       if (changed) {
         weight = tint = dragging = undefined;
         showRacks();
+        showPlacement(before);
         showLog();
       }
       if (changed || mineChanged) showTray();
-      showSeats();
+      showSeats(before);
       const active = view.seats.find(seat => seat.id === view.activeId);
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
         active.id === self ? "내 차례" : active.name + " 차례" : view.phase === "reveal" ? "색 칩 공개" : "비공개 선택"}`;

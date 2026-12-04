@@ -225,7 +225,11 @@ function nextBanner() {
   node.append(plate);
   document.body.append(node);
   if (cue) sound(cue);
-  if (effect) setTimeout(() => (typeof effect === "function" ? effect() : burst(plate, effect)), 140);
+  // Effects burst from just outside the plate, so a crown or falling shards never cover the words.
+  const middle = plate.offsetLeft + plate.offsetWidth / 2;
+  const crest = { x: middle, y: plate.offsetTop - 66 };
+  const foot = { x: middle, y: plate.offsetTop + plate.offsetHeight + 46 };
+  if (effect) setTimeout(() => (typeof effect === "function" ? effect(crest) : burst(effect === "shatter" ? foot : crest, effect)), 140);
   setTimeout(() => node.classList.add("leaving"), hold);
   setTimeout(() => {
     node.remove();
@@ -235,7 +239,12 @@ function nextBanner() {
 
 // A short announcement across the middle of the screen. Announcements queue up and never block input.
 // `fresh` drops announcements still waiting, so news about the last screen never plays over a new one.
+// `after` holds the announcement back while the table plays out its own ending.
 export function banner(item) {
+  if (item.after) {
+    setTimeout(() => banner({ ...item, after: 0 }), item.after);
+    return;
+  }
   if (item.fresh) queue.length = 0;
   if (queue.length > 3) queue.splice(0, queue.length - 3);
   queue.push(typeof item === "string" ? { title: item } : item);

@@ -1,3 +1,6 @@
+import { burst, sound } from "./effects.js";
+import { arrive, carry, drop, gap, play, travel } from "./motion.js";
+
 function item(tag, className, text = "") {
   const node = document.createElement(tag);
   node.className = className;
@@ -22,6 +25,43 @@ function edgePosition(rail, name, size) {
   rail.classList.toggle("vertical", vertical);
   rail.style.left = ((a % size + b % size + 1) / 2 / size * 100) + "%";
   rail.style.top = ((Math.floor(a / size) + Math.floor(b / size) + 1) / 2 / size * 100) + "%";
+}
+
+const edgeName = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
+const sides = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const recapTime = 3800;
+
+// Every walled-off area that holds one player's pieces only, with each cell's distance from those pieces.
+function territories({ size, walls, pieces }) {
+  const closed = new Set(walls);
+  const near = cell => sides.flatMap(([dx, dy]) => {
+    const x = cell % size + dx;
+    const y = Math.floor(cell / size) + dy;
+    const next = y * size + x;
+    return x < 0 || y < 0 || x >= size || y >= size || closed.has(edgeName(cell, next)) ? [] : [next];
+  });
+  const spread = sources => {
+    const far = new Map(sources.map(cell => [cell, 0]));
+    const queue = [...sources];
+    for (const cell of queue) {
+      for (const next of near(cell)) {
+        if (far.has(next)) continue;
+        far.set(next, far.get(cell) + 1);
+        queue.push(next);
+      }
+    }
+    return far;
+  };
+  const lands = [];
+  const seen = new Set();
+  for (const piece of pieces) {
+    if (seen.has(piece.cell)) continue;
+    const area = spread([piece.cell]);
+    const inside = pieces.filter(other => area.has(other.cell));
+    for (const other of inside) seen.add(other.cell);
+    if (inside.every(other => other.id === piece.id)) lands.push({ color: piece.color, far: spread(inside.map(other => other.cell)) });
+  }
+  return lands;
 }
 
 const kindName = kind => kind === "square" ? "네모 말" : "둥근 말";
@@ -51,6 +91,8 @@ export function createWallView(target, onPlay) {
   target.replaceChildren(stage);
 
   let view, self, selected, sending = false, drag, choices, kind;
+  // Where my own pawn was let go, and the newest state held back while the first round's areas are on show.
+  let letGo, waiting, recapTimer;
   const myTurn = () => view.activeId === self;
   const nameOf = id => view.seats.find(seat => seat.id === id)?.name ?? "";
 
@@ -69,7 +111,8 @@ export function createWallView(target, onPlay) {
     if (!button || !myTurn() || view.phase !== "move" || event.button !== 0 || sending) return;
     const cell = Number(button.dataset.wallCell);
     if (!view.pieces.some(piece => piece.cell === cell && piece.id === self)) return;
-    drag = { cell, x: event.clientX, y: event.clientY };
+    button.classList.add("wall-lifted");
+    drag = { cell, button, x: event.clientX, y: event.clientY, hold: carry(button.firstElementChild, event) };
     selected = cell;
     choices = undefined;
     highlight();
@@ -77,20 +120,37 @@ export function createWallView(target, onPlay) {
     grid.setPointerCapture(event.pointerId);
   }
 
+  function settle({ button, hold }) {
+    hold.release();
+    button.classList.remove("wall-lifted");
+  }
+
   function end(event) {
     if (!drag) return;
-    const from = drag.cell;
-    const dragged = Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= 5;
+    const held = drag;
+    const dragged = Math.hypot(event.clientX - held.x, event.clientY - held.y) >= 5;
     drag = null;
-    if (!dragged) return;
-    const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-wall-cell]");
-    if (cell && Number(cell.dataset.wallCell) !== from) clickCell(Number(cell.dataset.wallCell), cell);
+    const cell = dragged && document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-wall-cell]");
+    const sent = cell && Number(cell.dataset.wallCell) !== held.cell && clickCell(Number(cell.dataset.wallCell), cell);
+    if (!sent) return settle(held);
+    // The pawn stays where it was let go until the board is drawn again with the move made.
+    letGo = { cell: Number(cell.dataset.wallCell), box: held.button.firstElementChild.getBoundingClientRect() };
+    sent.finally(() => {
+      if (!held.button.isConnected) return;
+      letGo = undefined;
+      settle(held);
+    });
   }
 
   grid.addEventListener("pointerdown", start);
+  grid.addEventListener("pointermove", event => drag?.hold.move(event));
   grid.addEventListener("pointerup", end);
-  grid.addEventListener("pointercancel", () => { drag = null; });
+  grid.addEventListener("pointercancel", () => {
+    if (drag) settle(drag);
+    drag = null;
+  });
 
+  // Answers with the request in flight when the press made a move.
   function clickCell(cell, button) {
     if (!myTurn() || sending) return;
     const piece = view.pieces.find(entry => entry.cell === cell);
@@ -105,8 +165,8 @@ export function createWallView(target, onPlay) {
     }
     const options = view.moves.filter(move => move.from === selected && move.to === cell);
     const free = options.find(option => !option.break);
-    if (free) send(button, { action: "move", ...free });
-    else if (options.length) {
+    if (free) return send(button, { action: "move", ...free });
+    if (options.length) {
       choices = [...new Map(options.map(move => [move.break, move])).values()];
       showTray();
     }
@@ -123,16 +183,30 @@ export function createWallView(target, onPlay) {
     }
   }
 
+  function score(seat, text) {
+    const line = item("span", "wall-score");
+    line.append(item("i", `wall-color-${seat.color}`), text);
+    return line;
+  }
+
   function showResult() {
     const { scores, winners } = view.result;
     const trio = view.seats.length === 3;
-    for (const [index, score] of scores.entries()) {
-      const seat = view.seats.find(entry => entry.id === score.id);
+    for (const [index, entry] of scores.entries()) {
+      const seat = view.seats.find(player => player.id === entry.id);
       const won = winners.includes(seat.id);
       const outcome = seat.left ? "나감" : view.seats.length === 1 ? "연습 끝" :
         trio ? (won ? "생존 · 피스 1개" : "탈락") : won ? (winners.length > 1 ? "무승부" : "승리") : "패배";
-      const area = seat.left && !score.points ? "" : ` · ${trio && seat.id === view.survivor && view.round === 2 ? "1라운드 " : ""}${score.points}칸 · 가장 넓은 영역 ${score.biggest}칸`;
-      tray.append(item("span", "wall-score", `${index + 1}위 ${seat.name}${area} · ${outcome}`));
+      const area = seat.left && !entry.points ? "" : ` · ${trio && seat.id === view.survivor && view.round === 2 ? "1라운드 " : ""}${entry.points}칸 · 가장 넓은 영역 ${entry.biggest}칸`;
+      tray.append(score(seat, `${index + 1}위 ${seat.name}${area} · ${outcome}`));
+    }
+  }
+
+  function showRecap() {
+    tray.append(item("p", "", "1라운드가 끝났어요. 가장 넓은 영역을 차지한 사람이 생존을 확정하고, 남은 두 사람이 곧 1대1을 시작해요."));
+    for (const [index, entry] of view.standings.entries()) {
+      const seat = view.seats.find(player => player.id === entry.id);
+      tray.append(score(seat, `${index + 1}위 ${seat.name} · ${entry.points}칸 · 가장 넓은 영역 ${entry.biggest}칸${index ? "" : " · 생존 확정"}`));
     }
   }
 
@@ -156,6 +230,7 @@ export function createWallView(target, onPlay) {
   function showTray() {
     tray.replaceChildren();
     if (view.phase === "finished") return showResult();
+    if (view.phase === "recap") return showRecap();
     if (view.skipped?.length) tray.append(item("p", "wall-note", `${view.skipped.map(nameOf).join(", ")} 님은 움직일 수 있는 말이 없어 차례를 건너뛰었어요.`));
     if (view.survivor === self) tray.append(item("p", "", "1라운드에서 생존을 확정했어요. 남은 두 사람의 1대1을 지켜보세요."));
     else if (!myTurn()) tray.append(item("p", "", "공유 판에서 상대의 행동을 볼 수 있어요."));
@@ -175,54 +250,155 @@ export function createWallView(target, onPlay) {
     }
   }
 
+  // Tints each player's walled-off land, spreading out from their pieces when the round has just closed.
+  function showLands(spreading) {
+    for (const { color, far } of territories(view)) {
+      for (const [cell, steps] of far) {
+        const square = grid.children[cell];
+        square.classList.add("wall-land", `wall-color-${color}`);
+        if (spreading) {
+          square.classList.add("wall-claimed");
+          square.style.setProperty("--wave", steps);
+        }
+      }
+    }
+  }
+
+  // The corner a round pawn turns at, when it did not travel in a straight line.
+  function corner(from, to) {
+    const size = view.size;
+    if (from % size === to % size || Math.floor(from / size) === Math.floor(to / size)) return [];
+    const walls = new Set(view.walls);
+    const taken = new Set(view.pieces.map(piece => piece.cell));
+    const turns = [Math.floor(from / size) * size + to % size, Math.floor(to / size) * size + from % size];
+    const clear = cell => !taken.has(cell) && !walls.has(edgeName(from, cell)) && !walls.has(edgeName(cell, to));
+    return [turns.find(clear) ?? turns[0]];
+  }
+
+  // Plays what changed since the last drawing: a pawn sliding or dropping in, walls rising and breaking.
+  function showChanges(before, released) {
+    const same = (a, b) => a && b && a.id === b.id && a.kind === b.kind;
+    const had = new Map(before.pieces.map(piece => [piece.cell, piece]));
+    const has = new Map(view.pieces.map(piece => [piece.cell, piece]));
+    const gone = before.pieces.filter(piece => !same(piece, has.get(piece.cell)));
+    const come = view.pieces.filter(piece => !same(piece, had.get(piece.cell)));
+    const pawn = cell => grid.children[cell].firstElementChild;
+    let cue;
+    if (gone.length === 1 && come.length === 1 && same(gone[0], come[0])) {
+      const [from, to] = [gone[0].cell, come[0].cell];
+      const square = grid.children[to];
+      const box = square.getBoundingClientRect();
+      const slide = released?.cell === to ? arrive(pawn(to), released.box, { scale: 1.16, duration: 190, easing: "ease-out" }) :
+        travel(pawn(to), [from, ...corner(from, to)].map(cell => gap(grid.children[cell].getBoundingClientRect(), box)));
+      if (slide) {
+        square.classList.add("wall-lifted");
+        slide.finished.then(() => square.classList.remove("wall-lifted"), () => {});
+      }
+      cue = "place";
+    } else {
+      for (const [index, piece] of come.entries()) drop(pawn(piece.cell), { delay: index * 90 });
+      if (come.length) cue = "place";
+    }
+    const old = new Set(before.walls);
+    const kept = new Set(view.walls);
+    for (const rail of wallLayer.querySelectorAll("[data-edge]")) {
+      if (old.has(rail.dataset.edge)) continue;
+      rail.classList.add("wall-built");
+      cue = "place";
+    }
+    for (const name of before.walls) {
+      if (kept.has(name)) continue;
+      const rubble = item("span", "wall-edge wall-broken");
+      edgePosition(rubble, name, view.size);
+      rubble.addEventListener("animationend", () => rubble.remove());
+      wallLayer.append(rubble);
+      burst(rubble, "tap");
+      cue = "drum";
+    }
+    if (cue) sound(cue);
+  }
+
+  function draw(next, selfId, before) {
+    const released = letGo;
+    letGo = undefined;
+    view = next;
+    self = selfId;
+    selected = undefined;
+    choices = undefined;
+    drag = null;
+    kind = view.setupKinds?.[0];
+    const closed = view.phase === "finished" || view.phase === "recap";
+    const active = view.seats.find(seat => seat.id === view.activeId);
+    const stageName = view.seats.length === 1 ? "연습" : view.seats.length === 3 ? (view.duel ? "2라운드 1대1" : "1라운드 3인전") : "1대1";
+    const step = view.phase === "setup" ? "말 놓기" : view.phase === "wall" ? "벽 세우기" : "말 이동";
+    turn.textContent = view.phase === "recap" ? "1라운드 영역 정산" : closed ? "영역 정산" :
+      `${stageName} · ${step} · ${myTurn() ? "내 차례" : active.name + " 차례"}`;
+    const pieces = new Map(view.pieces.map(piece => [piece.cell, piece]));
+    grid.classList.toggle("can-move", myTurn() && view.phase === "move");
+    grid.classList.toggle("wall-closed", closed);
+    grid.replaceChildren(...Array.from({ length: view.size ** 2 }, (_, cell) => {
+      const piece = pieces.get(cell);
+      const button = control("wall-cell", "", () => clickCell(cell, button));
+      button.dataset.wallCell = cell;
+      button.disabled = !myTurn() || !["move", "setup"].includes(view.phase);
+      if (piece) button.append(item("span", `wall-pawn wall-color-${piece.color} ${piece.kind}`));
+      if (piece?.id === self && myTurn() && view.phase === "move") button.classList.add("own-piece");
+      const description = piece ? " · " + nameOf(piece.id) + " " + kindName(piece.kind) : "";
+      button.setAttribute("aria-label", label(cell, view.size) + description);
+      return button;
+    }));
+    wallLayer.replaceChildren(...view.walls.map(wall => {
+      const rail = item("span", "wall-edge");
+      rail.dataset.edge = wall;
+      edgePosition(rail, wall, view.size);
+      return rail;
+    }), ...view.borders.map(link => {
+      const rail = control("wall-edge wall-target", "", () => send(rail, { action: "wall", edge: link.edge }));
+      rail.setAttribute("aria-label", label(link.from, view.size) + " · " + label(link.to, view.size) + " 사이 벽 세우기");
+      edgePosition(rail, link.edge, view.size);
+      return rail;
+    }));
+    roster.replaceChildren(...view.seats.map(seat => {
+      const name = item("span", "wall-seat");
+      const badge = item("span", `wall-color-${seat.color}`);
+      name.append(badge, document.createTextNode(seat.name + (seat.id === self ? " (나)" : seat.bot ? " (봇)" : "") +
+        (seat.left ? " · 나감" : seat.id === view.survivor && view.phase !== "finished" ? " · 생존 확정" : seat.breaker ? " · 벽 부수기 1회" : "")));
+      return name;
+    }));
+    if (view.standings && !closed) {
+      roster.append(item("p", "wall-note", "1라운드 결과: " + view.standings.map(entry => `${nameOf(entry.id)} ${entry.points}칸`).join(" · ")));
+    }
+    showTray();
+    if (before) showChanges(before, released);
+    else play(frame, [{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+    if (closed) showLands(Boolean(before) && before.phase !== view.phase);
+  }
+
+  // The first round's last wall is never on screen otherwise: the board is laid out again for the one-on-one at once.
+  function recap(next, selfId) {
+    const before = view;
+    draw({ ...before, ...next.closing, phase: "recap", activeId: null, moves: [], borders: [], skipped: [],
+      standings: next.standings, survivor: next.survivor }, selfId, before);
+    waiting = [next, selfId];
+    recapTimer = setTimeout(() => {
+      recapTimer = undefined;
+      draw(...waiting);
+    }, recapTime);
+  }
+
   return {
     update(next, selfId) {
-      if (view?.turn === next.turn && JSON.stringify(view.pieces) === JSON.stringify(next.pieces)) return;
-      view = next;
-      self = selfId;
-      selected = undefined;
-      choices = undefined;
-      drag = null;
-      kind = view.setupKinds?.[0];
-      const active = view.seats.find(seat => seat.id === view.activeId);
-      const stageName = view.seats.length === 1 ? "연습" : view.seats.length === 3 ? (view.duel ? "2라운드 1대1" : "1라운드 3인전") : "1대1";
-      const step = view.phase === "setup" ? "말 놓기" : view.phase === "wall" ? "벽 세우기" : "말 이동";
-      turn.textContent = view.phase === "finished" ? "영역 정산" : `${stageName} · ${step} · ${myTurn() ? "내 차례" : active.name + " 차례"}`;
-      const pieces = new Map(view.pieces.map(piece => [piece.cell, piece]));
-      grid.classList.toggle("can-move", myTurn() && view.phase === "move");
-      grid.replaceChildren(...Array.from({ length: view.size ** 2 }, (_, cell) => {
-        const piece = pieces.get(cell);
-        const button = control("wall-cell", "", () => clickCell(cell, button));
-        button.dataset.wallCell = cell;
-        button.disabled = !myTurn() || !["move", "setup"].includes(view.phase);
-        if (piece) button.append(item("span", `wall-pawn wall-color-${piece.color} ${piece.kind}`));
-        if (piece?.id === self && myTurn() && view.phase === "move") button.classList.add("own-piece");
-        const description = piece ? " · " + nameOf(piece.id) + " " + kindName(piece.kind) : "";
-        button.setAttribute("aria-label", label(cell, view.size) + description);
-        return button;
-      }));
-      wallLayer.replaceChildren(...view.walls.map(wall => {
-        const rail = item("span", "wall-edge");
-        edgePosition(rail, wall, view.size);
-        return rail;
-      }), ...view.borders.map(link => {
-        const rail = control("wall-edge wall-target", "", () => send(rail, { action: "wall", edge: link.edge }));
-        rail.setAttribute("aria-label", label(link.from, view.size) + " · " + label(link.to, view.size) + " 사이 벽 세우기");
-        edgePosition(rail, link.edge, view.size);
-        return rail;
-      }));
-      roster.replaceChildren(...view.seats.map(seat => {
-        const name = item("span", "wall-seat");
-        const badge = item("span", `wall-color-${seat.color}`);
-        name.append(badge, document.createTextNode(seat.name + (seat.id === self ? " (나)" : seat.bot ? " (봇)" : "") +
-          (seat.left ? " · 나감" : seat.id === view.survivor && view.phase !== "finished" ? " · 생존 확정" : seat.breaker ? " · 벽 부수기 1회" : "")));
-        return name;
-      }));
-      if (view.standings && view.phase !== "finished") {
-        roster.append(item("p", "wall-note", "1라운드 결과: " + view.standings.map(entry => `${nameOf(entry.id)} ${entry.points}칸`).join(" · ")));
+      if (recapTimer) {
+        waiting = [next, selfId];
+        return;
       }
-      showTray();
+      if (view?.turn === next.turn && JSON.stringify(view.pieces) === JSON.stringify(next.pieces)) return;
+      if (view?.round === 1 && next.round === 2 && next.closing) recap(next, selfId);
+      else draw(next, selfId, view?.round === next.round ? view : undefined);
     },
-    destroy() { target.replaceChildren(); },
+    destroy() {
+      clearTimeout(recapTimer);
+      target.replaceChildren();
+    },
   };
 }

@@ -380,14 +380,27 @@ legend { margin-bottom: var(--space-2); }
   border-radius: 50%;
   border: 2px solid #9c9b84;
   color: #f4ebd7;
-  background: linear-gradient(145deg, #5e6d5d, #333c31 76%);
+  --back: linear-gradient(145deg, #5e6d5d, #333c31 76%);
+  --face: var(--back);
+  background: var(--face);
   box-shadow: 0 4px #20261e, 0 6px 6px #0007;
   font-weight: 750;
   font-size: 19px;
 }
 .roulette-token.is-mine { border-color: #e0c484; }
-.roulette-token.is-safe { background: linear-gradient(145deg, #3c8366, #234937); }
-.roulette-token.is-penalty { background: linear-gradient(145deg, #a3614d, #713b30); }
+.roulette-token.is-safe { --face: linear-gradient(145deg, #3c8366, #234937); }
+.roulette-token.is-penalty { --face: linear-gradient(145deg, #a3614d, #713b30); }
+/* A tile turning over: a check during play, and the ending that opens them one by one from tile 1. */
+.roulette-token.roulette-flip { animation: roulette-turn .5s ease-out; }
+.roulette-opening .roulette-token { animation: roulette-turn .5s ease-out both; animation-delay: calc(var(--order) * 420ms + 400ms); }
+.roulette-opening .roulette-token.was-known { --back: var(--face); }
+.roulette-opening .roulette-verdict, .roulette-opening .roulette-opened li { animation: fx-rise .3s ease-out both; animation-delay: calc(var(--order) * 420ms + 650ms); }
+@keyframes roulette-turn {
+  from { background: var(--back); rotate: y 0deg; }
+  45% { background: var(--back); rotate: y 90deg; filter: brightness(1.8); }
+  46% { background: var(--face); rotate: y 90deg; }
+  to { background: var(--face); rotate: y 0deg; }
+}
 .roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 3px; }
 .roulette-token:enabled:hover { filter: brightness(1.25); }
 .roulette-token-seat {
