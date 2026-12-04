@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:43Z | T035 | fix/symmetry-table | e76b595607a6 | 019ef7602c37d28cadfb4b46 |
+| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:43Z | - | fix/symmetry-table | e76b595607a6 | 019ef7602c37d28cadfb4b46 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -35,8 +35,10 @@
 | T032 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:42Z |
 | T033 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:43Z |
 | T034 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:43Z |
+| T035 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:43Z |
 
 ## log
+- 261204 T035 done
 - 261204 T034 done
 - 261204 T033 done
 - 261204 T032 done
@@ -56,4 +58,3 @@
 - 261203 T010 done
 - 261203 T009 done
 - 261203 T008 done
-- 261203 T007 done
