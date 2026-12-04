@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-04T08:29:51.182Z",
-  "sourceCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+  "snapshotAt": "2026-12-04T08:33:47.310Z",
+  "sourceCommit": "343d355a984a17204744a65125013fd761fe9584",
   "group": {
     "id": "polish",
     "branch": "gusta-session-self-improve-polish-f526a778",
@@ -18,29 +18,32 @@
       "T036",
       "T037",
       "T038",
-      "T039"
+      "T039",
+      "T041"
     ]
   },
   "summary": {
-    "total": 4,
-    "completed": 2,
+    "total": 5,
+    "completed": 3,
     "remaining": 2,
-    "running": 2,
-    "review": 0,
+    "running": 1,
+    "review": 1,
     "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
     {
-      "id": "T038",
-      "title": "Keep action effects responsive and respect reduced motion",
-      "dep": [],
-      "status": "doing"
-    },
-    {
       "id": "T039",
       "title": "Keep the play sheet trigger stable",
       "dep": [],
+      "status": "reviewing"
+    },
+    {
+      "id": "T041",
+      "title": "Reduce duplicate play-stage measurements",
+      "dep": [
+        "T036"
+      ],
       "status": "doing"
     }
   ],
@@ -130,6 +133,8 @@
       "submittedBase": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
       "submissionId": "c7a6b3b9-b296-48d3-ab8c-263a7cac35ef",
       "submittedAt": "2026-12-04T08:28:38.366Z",
+      "integratedCommit": "46924896635dad100e15f72ea601844f3ccc068b",
+      "integratedAt": "2026-12-04T08:29:51.521Z",
       "risk": null,
       "review": {
         "id": "eb0dde86-b512-4fbb-9ccc-e2f829892542",
@@ -164,6 +169,13 @@
           "startedAt": "2026-12-04T08:28:32.120Z",
           "finishedAt": "2026-12-04T08:28:38.274Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check",
+          "startedAt": "2026-12-04T08:29:51.239Z",
+          "finishedAt": "2026-12-04T08:29:51.246Z"
+        }
       ]
     },
     {
@@ -178,9 +190,49 @@
       "contributors": [
         "codex-p038"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-04T08:27:54.889Z",
-      "startCommit": "6c25952705466fffdebc0abbd331b22bb28c7008"
+      "startCommit": "6c25952705466fffdebc0abbd331b22bb28c7008",
+      "verifiedCommit": "c8462f8367b782bb00869708b849910c55608b09",
+      "submittedBase": "46924896635dad100e15f72ea601844f3ccc068b",
+      "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
+      "submittedAt": "2026-12-04T08:31:33.849Z",
+      "risk": null,
+      "review": {
+        "id": "b12c01f2-e5f0-40f5-9220-421303d41b4a",
+        "owner": "codex-r038",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T038 meets its action-effect and reduced-motion acceptance criteria. The worker's Chromium evidence covers the former replay deadline, initial no-layout start, the delayed pseudo-element landing, the countdown, detached fallback, and preserved text/audio. My isolated Chromium probe confirmed that rapid replays use a new animation, a same-name bubbling end event from a child cannot remove it, and cancelling the current animation cleans up its class while the child animation cleans up independently.",
+        "findings": [],
+        "commit": "c8462f8367b782bb00869708b849910c55608b09",
+        "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+        "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
+        "createdAt": "2026-12-04T08:32:30.254Z",
+        "finishedAt": "2026-12-04T08:33:34.710Z"
+      },
+      "steps": [
+        {
+          "taskId": "T038",
+          "commit": "c8462f8367b782bb00869708b849910c55608b09",
+          "at": "2026-12-04T08:31:33.840Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-04T08:31:26.923Z",
+              "finishedAt": "2026-12-04T08:31:33.729Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-04T08:31:26.923Z",
+          "finishedAt": "2026-12-04T08:31:33.729Z"
+        }
+      ]
     },
     {
       "id": "76af6cca-58c7-4237-a8ce-207f4beae36d",
@@ -194,9 +246,63 @@
       "contributors": [
         "codex-p039"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-04T08:29:01.582Z",
-      "startCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b"
+      "startCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
+      "verifiedCommit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+      "submittedBase": "343d355a984a17204744a65125013fd761fe9584",
+      "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
+      "submittedAt": "2026-12-04T08:32:25.253Z",
+      "risk": null,
+      "review": {
+        "id": "6d68c5ec-e265-4cee-82fd-cdb01a597b35",
+        "owner": "codex-r039",
+        "status": "reviewing",
+        "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+        "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+        "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
+        "createdAt": "2026-12-04T08:33:45.343Z"
+      },
+      "steps": [
+        {
+          "taskId": "T039",
+          "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+          "at": "2026-12-04T08:32:25.243Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-04T08:32:25.165Z",
+              "finishedAt": "2026-12-04T08:32:25.165Z",
+              "cached": "2026-12-04T08:31:45.796Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-04T08:32:25.165Z",
+          "finishedAt": "2026-12-04T08:32:25.165Z",
+          "cached": "2026-12-04T08:31:45.796Z"
+        }
+      ]
+    },
+    {
+      "id": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "group": "polish",
+      "taskId": "T041",
+      "tasks": [
+        "T041"
+      ],
+      "lane": null,
+      "owner": "codex-p041",
+      "contributors": [
+        "codex-p041"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-04T08:32:08.569Z",
+      "startCommit": "343d355a984a17204744a65125013fd761fe9584"
     }
   ],
   "history": [
@@ -665,6 +771,353 @@
       "group": "polish",
       "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
       "taskId": "T037",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 24,
+      "at": "2026-12-04T08:29:51.307Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check",
+            "startedAt": "2026-12-04T08:29:51.239Z",
+            "finishedAt": "2026-12-04T08:29:51.246Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 25,
+      "at": "2026-12-04T08:29:51.521Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "8830b030-3009-4d18-bee4-0b8625a3b82b",
+      "taskId": "T037",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "46924896635dad100e15f72ea601844f3ccc068b",
+        "integratedAt": "2026-12-04T08:29:51.521Z"
+      }
+    },
+    {
+      "sequence": 26,
+      "at": "2026-12-04T08:31:26.803Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 27,
+      "at": "2026-12-04T08:31:33.849Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "c8462f8367b782bb00869708b849910c55608b09",
+        "submittedBase": "46924896635dad100e15f72ea601844f3ccc068b",
+        "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
+        "submittedAt": "2026-12-04T08:31:33.849Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T038",
+            "commit": "c8462f8367b782bb00869708b849910c55608b09",
+            "at": "2026-12-04T08:31:33.840Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:31:26.923Z",
+                "finishedAt": "2026-12-04T08:31:33.729Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:31:26.923Z",
+            "finishedAt": "2026-12-04T08:31:33.729Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 28,
+      "at": "2026-12-04T08:31:39.653Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 29,
+      "at": "2026-12-04T08:31:42.533Z",
+      "type": "group",
+      "group": "polish",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T036",
+          "T037",
+          "T038",
+          "T039",
+          "T041"
+        ]
+      }
+    },
+    {
+      "sequence": 30,
+      "at": "2026-12-04T08:31:45.850Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "상위 브랜치의 태스크/STATE를 먼저 정리하고 커밋하세요."
+      }
+    },
+    {
+      "sequence": 31,
+      "at": "2026-12-04T08:32:01.376Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 32,
+      "at": "2026-12-04T08:32:01.434Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked"
+      }
+    },
+    {
+      "sequence": 33,
+      "at": "2026-12-04T08:32:08.570Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ff59f179-a9a7-497a-b335-57e240a39c88",
+        "group": "polish",
+        "taskId": "T041",
+        "tasks": [
+          "T041"
+        ],
+        "lane": null,
+        "owner": "codex-p041",
+        "contributors": [
+          "codex-p041"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-04T08:32:08.569Z",
+        "startCommit": "343d355a984a17204744a65125013fd761fe9584"
+      }
+    },
+    {
+      "sequence": 34,
+      "at": "2026-12-04T08:32:09.381Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "ff59f179-a9a7-497a-b335-57e240a39c88",
+      "taskId": "T041",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 35,
+      "at": "2026-12-04T08:32:23.947Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 36,
+      "at": "2026-12-04T08:32:25.060Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 37,
+      "at": "2026-12-04T08:32:25.253Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+        "submittedBase": "343d355a984a17204744a65125013fd761fe9584",
+        "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
+        "submittedAt": "2026-12-04T08:32:25.253Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T039",
+            "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+            "at": "2026-12-04T08:32:25.243Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-04T08:32:25.165Z",
+                "finishedAt": "2026-12-04T08:32:25.165Z",
+                "cached": "2026-12-04T08:31:45.796Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-04T08:32:25.165Z",
+            "finishedAt": "2026-12-04T08:32:25.165Z",
+            "cached": "2026-12-04T08:31:45.796Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 38,
+      "at": "2026-12-04T08:32:30.254Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b12c01f2-e5f0-40f5-9220-421303d41b4a",
+          "owner": "codex-r038",
+          "status": "reviewing",
+          "commit": "c8462f8367b782bb00869708b849910c55608b09",
+          "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+          "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
+          "createdAt": "2026-12-04T08:32:30.254Z"
+        }
+      }
+    },
+    {
+      "sequence": 39,
+      "at": "2026-12-04T08:33:34.711Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b12c01f2-e5f0-40f5-9220-421303d41b4a",
+          "owner": "codex-r038",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T038 meets its action-effect and reduced-motion acceptance criteria. The worker's Chromium evidence covers the former replay deadline, initial no-layout start, the delayed pseudo-element landing, the countdown, detached fallback, and preserved text/audio. My isolated Chromium probe confirmed that rapid replays use a new animation, a same-name bubbling end event from a child cannot remove it, and cancelling the current animation cleans up its class while the child animation cleans up independently.",
+          "findings": [],
+          "commit": "c8462f8367b782bb00869708b849910c55608b09",
+          "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+          "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
+          "createdAt": "2026-12-04T08:32:30.254Z",
+          "finishedAt": "2026-12-04T08:33:34.710Z"
+        }
+      }
+    },
+    {
+      "sequence": 40,
+      "at": "2026-12-04T08:33:45.343Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6d68c5ec-e265-4cee-82fd-cdb01a597b35",
+          "owner": "codex-r039",
+          "status": "reviewing",
+          "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+          "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+          "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
+          "createdAt": "2026-12-04T08:33:45.343Z"
+        }
+      }
+    },
+    {
+      "sequence": 41,
+      "at": "2026-12-04T08:33:45.534Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
