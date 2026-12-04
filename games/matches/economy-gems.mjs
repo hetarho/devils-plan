@@ -200,7 +200,7 @@ function act(game, id, move, now) {
   return active(game) === player && swap(game, player, move, now);
 }
 
-// One mandatory exchange by the player whose turn it is.
+// One mandatory exchange by the player whose turn it is. Who traded with whom is public, so the record names both ends.
 function swap(game, player, move, now) {
   const given = player.card;
   if (move.type === "trade-seat") {
@@ -208,11 +208,11 @@ function swap(game, player, move, now) {
     if (!other || other === player) return false;
     if (other.card.kind === 4) other.gain += BOMB_BONUS;
     [player.card, other.card] = [other.card, player.card];
-    game.history.push({ text: player.name + " ↔ " + other.name, pass: game.passes });
+    game.history.push({ text: player.name + " ↔ " + other.name, pass: game.passes, actor: player.id, target: other.id });
     jot(player, game.step + "번째 교환 · " + other.name + " 님 카드와 교환: " + title(given) + " 주고 " + title(player.card) + " 받음");
   } else if (move.type === "trade-market" && given.kind !== 4 && int(move.position, 0, places.length - 1)) {
     [player.card, game.market[move.position]] = [game.market[move.position], player.card];
-    game.history.push({ text: player.name + " ↔ " + places[move.position], pass: game.passes });
+    game.history.push({ text: player.name + " ↔ " + places[move.position], pass: game.passes, actor: player.id, position: move.position });
     jot(player, game.step + "번째 교환 · " + places[move.position] + "과 교환: " + title(given) + " 놓고 " + title(player.card) + " 받음");
   } else return false;
   player.memory.add(player.card);

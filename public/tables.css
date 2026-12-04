@@ -159,6 +159,9 @@ button.auc-coin:active { scale: .9; }
 button.gem-slot { cursor: pointer; animation: auc-invite 1.5s ease-in-out infinite; }
 button.gem-slot:hover { translate: 0 -8px; filter: brightness(1.2) drop-shadow(0 0 12px #ffc15a); animation: none; }
 button.gem-slot:active { scale: .94; }
+/* A card on its way across the table passes over the seats between. */
+.gem-slot.gem-crossing { z-index: 5; animation: none; }
+.gem-slot.gem-crossing .gem-card { filter: drop-shadow(0 12px 12px #000a); }
 .gem-swap-tag { position: absolute; bottom: 4px; padding: 1px 10px; border-radius: 999px; background: #f0ce9d; color: #2b1a10; font-size: 11px; font-weight: 800; box-shadow: 0 2px 6px #000a; }
 .gem-peek { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 2px 10px 2px 4px; border: 1px solid #8f7a5c; border-radius: 999px; background: #000a; color: #ead6ae; font-size: 11px; font-weight: 700; cursor: pointer; transition: filter .15s, translate .15s; }
 .gem-peek:hover { translate: 0 -2px; filter: brightness(1.3); }

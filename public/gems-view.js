@@ -1,4 +1,5 @@
 import { animate, atlasSprite, burst, sound } from "./effects.js";
+import { arrive } from "./motion.js";
 
 const ATLAS = "/assets/matches/gems-atlas.webp";
 const KINDS = ["다이아", "금", "은", "동", "폭탄"];
@@ -102,6 +103,7 @@ export function createGemsView(target, onPlay) {
       const swap = me?.isTurn && me.canMarket;
       const card = swap ? button("gem-slot", { type: "trade-market", position }) : make("div", "gem-slot");
       if (swap) card.setAttribute("aria-label", `${buyer ? `구매자 ${position + 1}` : "휴지통"} 카드와 교환`);
+      card.dataset.place = position;
       card.append(cardFace(slot.card));
       if (swap) card.append(make("span", "gem-swap-tag", "교환"));
       place.append(card, make("strong", "gem-place-name", buyer ? `구매자 ${position + 1}` : "휴지통"));
@@ -142,6 +144,7 @@ export function createGemsView(target, onPlay) {
         const swap = me?.isTurn && !own && !seat.left;
         const card = swap ? button("gem-slot", { type: "trade-seat", target: seat.id }) : make("div", "gem-slot");
         if (swap) card.setAttribute("aria-label", `${seat.name} 님 카드와 교환`);
+        card.dataset.seat = seat.id;
         card.append(cardFace(shown));
         if (swap) card.append(make("span", "gem-swap-tag", "교환"));
         item.append(card);
@@ -239,6 +242,24 @@ export function createGemsView(target, onPlay) {
     return list;
   }
 
+  // The two cards of an exchange cross the table to each other's place.
+  function showTrade({ actor, target, position }) {
+    const slots = [...root.querySelectorAll(".gem-slot")];
+    const ends = [slots.find(slot => slot.dataset.seat === actor),
+      slots.find(slot => target === undefined ? slot.dataset.place === String(position) : slot.dataset.seat === target)];
+    if (!ends[0] || !ends[1]) return;
+    const cards = ends.map(slot => slot.querySelector(".gem-card"));
+    const boxes = cards.map(card => card.getBoundingClientRect());
+    for (const [index, card] of cards.entries()) {
+      const flight = arrive(card, boxes[1 - index], { duration: 560, easing: "cubic-bezier(.4, 0, .2, 1)" });
+      if (!flight) continue;
+      ends[index].classList.add("gem-crossing");
+      const settle = () => ends[index].classList.remove("gem-crossing");
+      flight.finished.then(settle, settle);
+    }
+    sound("flip");
+  }
+
   function update(view, selfId) {
     const next = { ...view, selfId };
     const key = JSON.stringify(next);
@@ -287,6 +308,7 @@ export function createGemsView(target, onPlay) {
       }
     } else if (view.phase === "trade") {
       const turnChanged = previous.table.turnOf !== table.turnOf || previous.table.history?.length !== table.history?.length;
+      if (table.history?.length > (previous.table.history?.length ?? 0)) showTrade(table.history.at(-1));
       if (turnChanged) {
         const moved = root.querySelector(".gem-history li:last-child");
         if (moved) animate(moved, "fx-pop");
