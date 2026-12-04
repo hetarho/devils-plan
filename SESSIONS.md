@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:43Z | T033 | fix/symmetry-table | e76b595607a6 | 019ef7602c37d28cadfb4b46 |
+| symtable | hq-dev1-pve2-vm2 | pair | 2026-12-04T07:41Z | 2026-12-04T07:43Z | - | fix/symmetry-table | e76b595607a6 | 019ef7602c37d28cadfb4b46 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -33,8 +33,10 @@
 | T030 | indirect | gusta-session-start-indirect-010d3a3f | f1c6d71f5025 | 2026-12-04T03:18Z |
 | T031 | art | catalogue-game-covers | 588ddfdd81b9 | 2026-12-04T06:02Z |
 | T032 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:42Z |
+| T033 | symtable | fix/symmetry-table | e76b595607a6 | 2026-12-04T07:43Z |
 
 ## log
+- 261204 T033 done
 - 261204 T032 done
 - 261204 plan symmetry bench: GAMES r21 (GAMES-19+) DESIGN r6 (DESIGN-8+) → T032 T033 T034 T035
 - 261204 gusta-update-ssot GAMES DESIGN start
@@ -54,4 +56,3 @@
 - 261203 T008 done
 - 261203 T007 done
 - 261203 T006 done
-- 261203 T005 done
