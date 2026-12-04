@@ -25,7 +25,7 @@ export const fxSprite = (frame, className) => atlasSprite(FX_ATLAS, frame, class
 
 let canvas, context, atlas, atlasReady = false, running = false, last = 0;
 const particles = [];
-const timers = new Set();
+const oneShots = new WeakMap();
 
 function stage() {
   if (canvas) return;
@@ -84,7 +84,6 @@ function frame(now) {
 }
 
 function emit(options) {
-  if (calm.matches) return;
   stage();
   particles.push({
     x: 0, y: 0, vx: 0, vy: 0, gravity: 0, drag: 0, turn: 0, spin: 0, size: 32, life: 1, age: 0, frame: FX.sparkle,
@@ -154,6 +153,7 @@ const kinds = {
 };
 
 export function burst(target, kind = "sparkle") {
+  if (calm.matches) return;
   kinds[kind]?.(point(target));
 }
 
@@ -172,6 +172,7 @@ export function rain(seconds = 2.4, extras = []) {
 }
 
 export function flash(tone = "gold") {
+  if (calm.matches) return;
   const node = document.createElement("div");
   node.className = "fx-flash";
   node.dataset.tone = tone;
@@ -184,13 +185,50 @@ export function flash(tone = "gold") {
 // Restarts a one-shot animation class on an element.
 export function animate(node, name) {
   if (!node) return;
-  node.classList.remove(name);
-  void node.offsetWidth;
+  const replay = node.classList.contains(name);
+  oneShots.get(node)?.get(name)?.();
+  if (calm.matches) return;
+  if (replay) {
+    node.classList.remove(name);
+    void node.offsetWidth;
+  }
+
+  let runs = oneShots.get(node);
+  if (!runs) {
+    runs = new Map();
+    oneShots.set(node, runs);
+  }
+
+  // Stone landings and the countdown use different keyframe and class names.
+  const pseudo = name === "gomoku-landed" ? "::before" : "";
+  let keyframes = name;
+  if (pseudo) keyframes = "gomoku-land";
+  else if (name === "fx-pop" && node.id === "round-countdown") keyframes = "fx-count";
+
+  function started(event) {
+    if (event.target !== node || event.animationName !== keyframes || event.pseudoElement !== pseudo) return;
+    const animation = node.getAnimations({ subtree: Boolean(pseudo) }).find(candidate =>
+      candidate.animationName === keyframes && candidate.effect?.target === node &&
+      (candidate.effect.pseudoElement ?? "") === pseudo);
+    if (!animation) return;
+    node.removeEventListener("animationstart", started);
+    // A finished or cancelled animation can only release the run that captured it.
+    animation.finished.then(done, done);
+  }
+
+  function done() {
+    if (runs.get(name) !== done) return;
+    clearTimeout(timer);
+    node.removeEventListener("animationstart", started);
+    runs.delete(name);
+    if (!runs.size) oneShots.delete(node);
+    node.classList.remove(name);
+  }
+
+  const timer = setTimeout(done, 1400);
+  runs.set(name, done);
+  node.addEventListener("animationstart", started);
   node.classList.add(name);
-  const done = () => node.classList.remove(name);
-  node.addEventListener("animationend", done, { once: true });
-  const timer = setTimeout(() => { timers.delete(timer); done(); }, 1400);
-  timers.add(timer);
 }
 
 const queue = [];
