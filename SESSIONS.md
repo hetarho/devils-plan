@@ -30,6 +30,7 @@
 - 261204 decided review/ui-motion-261204: 첫 화면 지연 로딩, 대칭 퍼즐 드래그, 공유 효과의 관측된 문제 → 세 작업 채택 (alt: 진단만 기록 | 화면 전면 변경)
 
 ## log
+- 261204 gusta-create-task review/ui-motion-261204 T036–T038; planning publication held for the final main update by owner request
 - 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
 - 261204 T035 done
 - 261204 T034 done
@@ -49,4 +50,3 @@
 - 261204 fix gems: exchange history names both seats so the cards cross
 - 261204 fix flags: answer board holds five of the shown flags again
 - 261203 T010 done
-- 261203 T009 done
