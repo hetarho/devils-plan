@@ -72,7 +72,48 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "4163623b-6509-4cc3-bb2b-83e7be146b06",
+    "owner": "bcast",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 2014279
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "ac8ee296ce340f9549c8e8a81080cd96ee69d71a",
+    "cohort": [
+      {
+        "id": "7e2f16d33a802750b68818e5",
+        "tag": "bcast",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-bcast-bd06ed49",
+        "head": "f4137c4c6f297ff0e3b774cb8dee0eadbd6cf21e",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "e84b8ba1c261712d0b220a7d",
+        "tag": "garden",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-garden-8c192c5e",
+        "status": "working",
+        "at": "2026-12-03T12:13:55.719Z",
+        "reason": "no-signal"
+      }
+    ],
+    "at": "2026-12-04T01:41:02.636Z",
+    "deadline": "2026-12-04T02:40:52.999Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "8c79248b-af51-4791-ba72-450b801a785f",
