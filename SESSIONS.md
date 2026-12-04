@@ -42,6 +42,7 @@
 | T040 | wallfit | gusta-session-start-wallfit-ac22f595 | ed23903 | 2026-12-04T09:16Z |
 
 ## log
+- 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
 - 261204 T040 done
 - 261204 T041 integrated
 - 261204 T039 integrated
@@ -61,4 +62,3 @@
 - 261204 T030 done
 - 261204 T029 done
 - 261204 T028 done
-- 261204 T027 done
