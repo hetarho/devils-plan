@@ -99,7 +99,8 @@
     - All of its pieces form one connected shape, joined along edges. A shared corner alone does not join.
     - The joined shape maps onto itself by reflection in a line of any direction. A shape that only matches itself after a turn fails.
   - Judge the geometry of the submitted placement and nothing else. Any passing arrangement counts, wherever it lies on the bench and whether or not it matches the dealt solution.
-  - Allow small hand-placement errors within measured contact, overlap and reflected-area tolerances in bench coordinates. Test placements on either side of each threshold. Snap distance and angle govern the input aid separately. A visible gap or overlap fails.
+  - Physical accuracy is a site rule. Use the same board coordinates at every screen size. Facing edges must meet along a segment at least 0.5% of the bench width long, with a perpendicular gap at most 0.2% of the width along that segment. Total pairwise overlap may occupy at most 0.25% of all piece area. On reflection, at most 0.5% of the assembled area may fall outside its reflected footprint. Equality is accepted. Test both sides of each boundary. Include inner holes in the footprint and ignore internal cuts.
+  - Moving or turning the entire assembly preserves the answer. No absolute angle has a special acceptance range. A relative angle error is judged by the resulting gap and footprint. The input aid can engage from farther away and then straighten the joint before judging.
   - Snap aid: a piece released or turned close to another piece of its colour settles edge to edge or corner to corner. The aid only aligns pieces. It never tells whether a shape is symmetric.
   - The server holds each seat's placements and judges them. A seat's bench reaches no other seat, and the dealt solution reaches no client. Other seats see only the finish order.
   - Computer seats, rooms, finish-order ranking and the 15-minute cap work as in the other exile races.
