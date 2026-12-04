@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-04T08:33:47.310Z",
-  "sourceCommit": "343d355a984a17204744a65125013fd761fe9584",
+  "snapshotAt": "2026-12-04T08:34:52.427Z",
+  "sourceCommit": "b87288fe684a66adab12c7ce519dc2e7597f0877",
   "group": {
     "id": "polish",
     "branch": "gusta-session-self-improve-polish-f526a778",
@@ -24,20 +24,14 @@
   },
   "summary": {
     "total": 5,
-    "completed": 3,
-    "remaining": 2,
+    "completed": 4,
+    "remaining": 1,
     "running": 1,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T039",
-      "title": "Keep the play sheet trigger stable",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T041",
       "title": "Reduce duplicate play-stage measurements",
@@ -198,6 +192,8 @@
       "submittedBase": "46924896635dad100e15f72ea601844f3ccc068b",
       "submissionId": "71d83c30-d41b-4118-ab79-e1c59094670b",
       "submittedAt": "2026-12-04T08:31:33.849Z",
+      "integratedCommit": "b87288fe684a66adab12c7ce519dc2e7597f0877",
+      "integratedAt": "2026-12-04T08:33:47.581Z",
       "risk": null,
       "review": {
         "id": "b12c01f2-e5f0-40f5-9220-421303d41b4a",
@@ -232,6 +228,13 @@
           "startedAt": "2026-12-04T08:31:26.923Z",
           "finishedAt": "2026-12-04T08:31:33.729Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check",
+          "startedAt": "2026-12-04T08:33:47.369Z",
+          "finishedAt": "2026-12-04T08:33:47.375Z"
+        }
       ]
     },
     {
@@ -246,7 +249,7 @@
       "contributors": [
         "codex-p039"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-04T08:29:01.582Z",
       "startCommit": "03d95d51af2e1e40a7e0902b13ce6cb12f860b8b",
@@ -258,11 +261,15 @@
       "review": {
         "id": "6d68c5ec-e265-4cee-82fd-cdb01a597b35",
         "owner": "codex-r039",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T039 keeps the existing table-layout trigger visible through modal close at both breakpoints by using the aria-expanded state already set before content is borrowed and reset after restoration. Closed narrow rules still require content and closed wide rules still require clipping. No changes to dialog, focus, or overflow behavior beyond trigger visibility appear in the submitted patch. The fixed Chromium receipts confirm unchanged stage bounds, restored trigger focus for Escape, button and backdrop, hidden closed triggers without content, sheet-only scrolling for a long record, and reduced-motion behavior. The exact code tree has 258 passing tests.",
+        "findings": [],
         "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
         "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
         "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
-        "createdAt": "2026-12-04T08:33:45.343Z"
+        "createdAt": "2026-12-04T08:33:45.343Z",
+        "finishedAt": "2026-12-04T08:34:41.043Z"
       },
       "steps": [
         {
@@ -1118,6 +1125,79 @@
       "group": "polish",
       "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
       "taskId": "T038",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 42,
+      "at": "2026-12-04T08:33:47.436Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check",
+            "startedAt": "2026-12-04T08:33:47.369Z",
+            "finishedAt": "2026-12-04T08:33:47.375Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 43,
+      "at": "2026-12-04T08:33:47.581Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "484a10ed-c7ab-422f-87c7-8cfbb3e9a312",
+      "taskId": "T038",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "b87288fe684a66adab12c7ce519dc2e7597f0877",
+        "integratedAt": "2026-12-04T08:33:47.581Z"
+      }
+    },
+    {
+      "sequence": 44,
+      "at": "2026-12-04T08:34:41.043Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "6d68c5ec-e265-4cee-82fd-cdb01a597b35",
+          "owner": "codex-r039",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T039 keeps the existing table-layout trigger visible through modal close at both breakpoints by using the aria-expanded state already set before content is borrowed and reset after restoration. Closed narrow rules still require content and closed wide rules still require clipping. No changes to dialog, focus, or overflow behavior beyond trigger visibility appear in the submitted patch. The fixed Chromium receipts confirm unchanged stage bounds, restored trigger focus for Escape, button and backdrop, hidden closed triggers without content, sheet-only scrolling for a long record, and reduced-motion behavior. The exact code tree has 258 passing tests.",
+          "findings": [],
+          "commit": "aa1eb809ab648c98d288bb31dcf13e0c2a3c82e8",
+          "baseCommit": "343d355a984a17204744a65125013fd761fe9584",
+          "submissionId": "9a90bacb-6098-4f37-9f7f-178ca28585a4",
+          "createdAt": "2026-12-04T08:33:45.343Z",
+          "finishedAt": "2026-12-04T08:34:41.043Z"
+        }
+      }
+    },
+    {
+      "sequence": 45,
+      "at": "2026-12-04T08:34:51.079Z",
+      "type": "attempt",
+      "group": "polish",
+      "attemptId": "76af6cca-58c7-4237-a8ce-207f4beae36d",
+      "taskId": "T039",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
