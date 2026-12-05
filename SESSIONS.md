@@ -39,6 +39,7 @@
 - 261205 decided review/safari-screens-261205: Engine-difference findings F14 F15 F17 → rejected: WebKit and Chromium measured equal at 390×700, and ARCH-2 supports current Safari (alt: add fallbacks for Safari before 16)
 - 261205 decided ARCH-2: Supported browsers → current Chromium and current Safari on macOS, iOS and iPadOS, phone-sized touch screen first, as the owner asked on 261205 (alt: keep Chromium only)
 - 261205 parked review/safari-screens-261205: F18 build identity: a new X-Build response header plus an automatic reload on the room list when the build changes needs the owner (recommended: adopt; it stops a stale tab before it breaks)
+- 261205 parked review/safari-screens-261205 ARCH-1: F19 every code push to main rolls out the API and drops every room in play; persisting rooms or gating rollouts changes ARCH-1 or the deploy flow and needs the owner
 
 ## log
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
