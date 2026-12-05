@@ -38,6 +38,7 @@
 - 261205 decided review/safari-screens-261205 T051 T052 T053 T054 T055 T056: Which Safari findings to implement under the owner gusta-self-improve call → F1–F13: recover from failed draws, keep the seat, catch up after a pause, one guarded reload for a stale tab, phone touch fixes, server guards (alt: fix only the tournament screen | wait for a real-device reproduction)
 - 261205 decided review/safari-screens-261205: Engine-difference findings F14 F15 F17 → rejected: WebKit and Chromium measured equal at 390×700, and ARCH-2 supports current Safari (alt: add fallbacks for Safari before 16)
 - 261205 decided ARCH-2: Supported browsers → current Chromium and current Safari on macOS, iOS and iPadOS, phone-sized touch screen first, as the owner asked on 261205 (alt: keep Chromium only)
+- 261205 parked review/safari-screens-261205: F18 build identity: a new X-Build response header plus an automatic reload on the room list when the build changes needs the owner (recommended: adopt; it stops a stale tab before it breaks)
 
 ## log
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
