@@ -307,12 +307,14 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-errs-ee9c541a",
-      "head": "1c5b3e37122d1eed9fbc26b260f23a15732827c8",
+      "head": "6042b6e3638552440ddcdab5bae9a775e54400b2",
       "land": "main",
       "status": "working",
-      "at": "2026-12-05T09:30:26.053Z",
+      "at": "2026-12-05T09:34:04.673Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "npm test"
+      ]
     }
   },
   "gate": null,
