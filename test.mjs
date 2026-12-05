@@ -1138,13 +1138,23 @@ test("an error after the response headers were sent drops that connection and th
   }).listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => server.close());
+  const logged = t.mock.method(console, "error", () => {});
   const site = `http://127.0.0.1:${server.address().port}`;
   const rejected = await fetch(site + "/late").then(response => response.text()).then(() => false, () => true);
   assert.ok(rejected, "the half-sent response is cut off, not completed");
   assert.equal(await (await fetch(site + "/next")).text(), "partialok");
+  assert.equal(logged.mock.calls.length, 1, "the late failure is logged once");
+  assert.equal(logged.mock.calls[0].arguments[0].message, "late failure");
+  logged.mock.resetCalls();
+  let destroyed = 0;
+  failRequest({ headersSent: true, writableEnded: true, destroy: () => { destroyed++; } }, new Error("after end"));
+  assert.equal(destroyed, 0, "a response that already ended is not destroyed");
+  assert.equal(logged.mock.calls.length, 1);
 });
 
-test("the started server survives a stray rejection and closes on SIGTERM", async t => {
+const CHILD_WAIT_MS = 5000;
+
+test("the started server survives a stray rejection and closes on SIGTERM", { timeout: 3 * CHILD_WAIT_MS }, async t => {
   const stray = "setTimeout(() => Promise.reject(new Error('stray rejection')), 100)";
   const child = spawn(process.execPath, ["--import", `data:text/javascript,${encodeURIComponent(stray)}`, "server.mjs"], {
     cwd: new URL(".", import.meta.url), env: { ...process.env, HOST: "127.0.0.1", PORT: "0" }, stdio: ["ignore", "pipe", "pipe"],
@@ -1154,16 +1164,20 @@ test("the started server survives a stray rejection and closes on SIGTERM", asyn
   let errors = "";
   child.stderr.on("data", chunk => { errors += chunk; });
   const port = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("server did not start in time: " + errors)), CHILD_WAIT_MS);
+    t.after(() => clearTimeout(timer));
     child.once("exit", () => reject(new Error("server exited before listening: " + errors)));
     child.stdout.on("data", chunk => {
       output += chunk;
       const match = output.match(/localhost:(\d+)/);
-      if (match) resolve(Number(match[1]));
+      if (match) { clearTimeout(timer); resolve(Number(match[1])); }
     });
   });
   const site = `http://127.0.0.1:${port}`;
   assert.equal((await fetch(site + "/api/rooms")).status, 200);
-  while (!errors.includes("stray rejection")) await new Promise(resolve => setTimeout(resolve, 20));
+  const waitUntil = Date.now() + CHILD_WAIT_MS;
+  while (!errors.includes("stray rejection") && Date.now() < waitUntil) await new Promise(resolve => setTimeout(resolve, 20));
+  assert.ok(errors.includes("stray rejection"), "the stray rejection is logged: " + errors);
   assert.equal(child.exitCode, null, "the process is still running after the rejection");
   assert.equal((await fetch(site + "/api/rooms")).status, 200);
 

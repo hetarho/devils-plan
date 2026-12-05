@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T13:11:54.730Z",
-  "sourceCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+  "snapshotAt": "2026-12-05T13:14:06.849Z",
+  "sourceCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -28,12 +28,12 @@
   },
   "summary": {
     "total": 9,
-    "completed": 6,
-    "remaining": 3,
-    "running": 1,
-    "review": 1,
+    "completed": 7,
+    "remaining": 2,
+    "running": 2,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
     {
@@ -42,7 +42,7 @@
       "dep": [
         "T055"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T058",
@@ -51,14 +51,6 @@
         "T054"
       ],
       "status": "doing"
-    },
-    {
-      "id": "T059",
-      "title": "Server last-resort follow-ups: log a late failure and bound the stop test",
-      "dep": [
-        "T056"
-      ],
-      "status": "ready"
     }
   ],
   "attempts": [
@@ -84,6 +76,8 @@
       "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
       "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
       "submittedAt": "2026-12-05T13:08:01.483Z",
+      "integratedCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+      "integratedAt": "2026-12-05T13:12:01.542Z",
       "risk": null,
       "review": {
         "id": "50e44d94-3c09-4305-a9bb-d55e95d2d732",
@@ -195,6 +189,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T13:07:55.364Z",
           "finishedAt": "2026-12-05T13:08:01.352Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:11:55.273Z",
+          "finishedAt": "2026-12-05T13:12:01.254Z"
         }
       ]
     },
@@ -396,7 +397,7 @@
       "contributors": [
         "guard-worker"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-05T13:08:27.658Z",
       "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
@@ -405,6 +406,19 @@
       "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
       "submittedAt": "2026-12-05T13:10:05.702Z",
       "risk": null,
+      "review": {
+        "id": "9677ced8-8d2a-49a5-87a0-1f9c0eed9af0",
+        "owner": "reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T059 meets all three acceptance items. failRequest now logs the error with console.error when the headers were already sent, and destroys the response only while !writableEnded. Every other path is unchanged: 11 error routes compared base 2957bc3 against db390f4 were identical. The headers-sent test mocks console.error through t.mock, which is restored after the test. It asserts exactly one log carrying the original error, and that an ended (fake) response is not destroyed and is logged once. The started-server test bounds start-up and the stderr wait with CHILD_WAIT_MS = 5000, sets a 15 s timeout, and keeps t.after(SIGKILL). I ran three local variants in scratch copies, outside the repo and uncommitted. With the log removed but the handler kept, the test failed in 5.2 s on the 'stray rejection is logged' assertion. With the handler line removed, it failed in 0.14 s with ECONNRESET. With a SIGTERM handler that never exits, the test was cancelled at 15.0 s. No child server was left behind in any run. npm test passes (266 tests, 0 cancelled).",
+        "findings": [],
+        "commit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+        "baseCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+        "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
+        "createdAt": "2026-12-05T13:12:41.978Z",
+        "finishedAt": "2026-12-05T13:14:00.773Z"
+      },
       "steps": [
         {
           "taskId": "T059",
@@ -426,6 +440,22 @@
           "finishedAt": "2026-12-05T13:10:05.555Z"
         }
       ]
+    },
+    {
+      "id": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "group": "safari",
+      "taskId": "T057",
+      "tasks": [
+        "T057"
+      ],
+      "lane": null,
+      "owner": "hover-worker",
+      "contributors": [
+        "hover-worker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-05T13:12:11.554Z",
+      "startCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c"
     }
   ],
   "history": [
@@ -1622,6 +1652,150 @@
         "T052",
         "T053"
       ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 131,
+      "at": "2026-12-05T13:12:01.327Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:11:55.273Z",
+            "finishedAt": "2026-12-05T13:12:01.254Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 132,
+      "at": "2026-12-05T13:12:01.542Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+        "integratedAt": "2026-12-05T13:12:01.542Z"
+      }
+    },
+    {
+      "sequence": 133,
+      "at": "2026-12-05T13:12:11.554Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+        "group": "safari",
+        "taskId": "T057",
+        "tasks": [
+          "T057"
+        ],
+        "lane": null,
+        "owner": "hover-worker",
+        "contributors": [
+          "hover-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T13:12:11.554Z",
+        "startCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c"
+      }
+    },
+    {
+      "sequence": 134,
+      "at": "2026-12-05T13:12:12.121Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 135,
+      "at": "2026-12-05T13:12:41.978Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9677ced8-8d2a-49a5-87a0-1f9c0eed9af0",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+          "baseCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+          "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
+          "createdAt": "2026-12-05T13:12:41.978Z"
+        }
+      }
+    },
+    {
+      "sequence": 136,
+      "at": "2026-12-05T13:14:00.773Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9677ced8-8d2a-49a5-87a0-1f9c0eed9af0",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T059 meets all three acceptance items. failRequest now logs the error with console.error when the headers were already sent, and destroys the response only while !writableEnded. Every other path is unchanged: 11 error routes compared base 2957bc3 against db390f4 were identical. The headers-sent test mocks console.error through t.mock, which is restored after the test. It asserts exactly one log carrying the original error, and that an ended (fake) response is not destroyed and is logged once. The started-server test bounds start-up and the stderr wait with CHILD_WAIT_MS = 5000, sets a 15 s timeout, and keeps t.after(SIGKILL). I ran three local variants in scratch copies, outside the repo and uncommitted. With the log removed but the handler kept, the test failed in 5.2 s on the 'stray rejection is logged' assertion. With the handler line removed, it failed in 0.14 s with ECONNRESET. With a SIGTERM handler that never exits, the test was cancelled at 15.0 s. No child server was left behind in any run. npm test passes (266 tests, 0 cancelled).",
+          "findings": [],
+          "commit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+          "baseCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+          "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
+          "createdAt": "2026-12-05T13:12:41.978Z",
+          "finishedAt": "2026-12-05T13:14:00.773Z"
+        }
+      }
+    },
+    {
+      "sequence": 137,
+      "at": "2026-12-05T13:14:05.754Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
