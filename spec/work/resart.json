@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T08:52:08.989Z",
-  "sourceCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
+  "snapshotAt": "2026-12-05T09:03:00.699Z",
+  "sourceCommit": "68b14be765e4af7639df71affe030d416a373857",
   "group": {
     "id": "resart",
     "branch": "gusta-session-self-improve-resart-833c60dc",
@@ -11,6 +11,25 @@
       "workers": 3,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "68b14be765e4af7639df71affe030d416a373857",
+      "at": "2026-12-05T09:03:00.129Z",
+      "verified": false,
+      "owner": {
+        "tag": "resart",
+        "branch": "gusta-session-self-improve-resart-833c60dc"
+      },
+      "checks": [
+        "npm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -449,6 +468,8 @@
       "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
       "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
       "submittedAt": "2026-12-05T08:43:38.410Z",
+      "integratedCommit": "68b14be765e4af7639df71affe030d416a373857",
+      "integratedAt": "2026-12-05T08:52:13.927Z",
       "risk": null,
       "review": {
         "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
@@ -498,6 +519,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T08:43:33.648Z",
           "finishedAt": "2026-12-05T08:43:38.263Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:52:09.312Z",
+          "finishedAt": "2026-12-05T08:52:13.653Z"
         }
       ]
     }
@@ -2193,6 +2221,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 74,
+      "at": "2026-12-05T08:52:13.736Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:52:09.312Z",
+            "finishedAt": "2026-12-05T08:52:13.653Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 75,
+      "at": "2026-12-05T08:52:13.927Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "68b14be765e4af7639df71affe030d416a373857",
+        "integratedAt": "2026-12-05T08:52:13.927Z"
+      }
+    },
+    {
+      "sequence": 76,
+      "at": "2026-12-05T09:03:00.131Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "68b14be765e4af7639df71affe030d416a373857",
+          "at": "2026-12-05T09:03:00.129Z",
+          "verified": false,
+          "owner": {
+            "tag": "resart",
+            "branch": "gusta-session-self-improve-resart-833c60dc"
+          },
+          "checks": [
+            "npm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
