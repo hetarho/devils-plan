@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | resart | ihaelam-ui-MacBookPro | autopilot | 2026-12-05T07:49Z | 2026-12-05T07:49Z | - | gusta-session-self-improve-resart-833c60dc | fe4f9959fc29 | 2179067a0cd352b39ae0c9d7 |
-| wordhint | ihaelam-ui-MacBookPro | pair | 2026-12-05T08:30Z | 2026-12-05T08:31Z | T047 | gusta-session-start-wordhint-f7255963 | d946662cb725 | 95a340d9d56399016ab982ff |
+| wordhint | ihaelam-ui-MacBookPro | pair | 2026-12-05T08:30Z | 2026-12-05T08:47Z | - | gusta-session-start-wordhint-f7255963 | 409d6014070e | 95a340d9d56399016ab982ff |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -42,8 +42,10 @@
 | T044 | work | gusta-session-self-improve-resart-833c60dc | f3fceea15426 | 2026-12-05T08:38Z |
 | T043 | work | gusta-session-self-improve-resart-833c60dc | cfe9568ae222 | 2026-12-05T08:45Z |
 | T045 | work | gusta-session-self-improve-resart-833c60dc | cfe9568ae222 | 2026-12-05T08:45Z |
+| T047 | wordhint | gusta-session-start-wordhint-f7255963 | 409d6014070e | 2026-12-05T08:47Z |
 
 ## log
+- 261205 T047 done
 - 261205 T043 T045 integrated
 - 261205 T044 integrated
 - 261205 T042 integrated
@@ -63,4 +65,3 @@
 - 261204 T032 done
 - 261204 plan symmetry bench: GAMES r21 (GAMES-19+) DESIGN r6 (DESIGN-8+) → T032 T033 T034 T035
 - 261204 gusta-update-ssot GAMES DESIGN start
-- 261204 T031 done
