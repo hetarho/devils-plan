@@ -354,7 +354,77 @@
       ]
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "a69df0c3-a730-4e2a-a5c6-2eb06316541b",
+    "owner": "safari",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 94508
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "df2145106dad52922f032351a782bfc572ddb105",
+    "cohort": [
+      {
+        "id": "7ef0845de9abe58ca458da40",
+        "tag": "safari",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-safari-1d238c9c",
+        "head": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
+        "agentChecks": [],
+        "verificationCommands": [
+          "npm test"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "e84b8ba1c261712d0b220a7d",
+        "tag": "garden",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-garden-8c192c5e",
+        "status": "working",
+        "at": "2026-12-03T12:13:55.719Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "592bb274702d5ca1796814c7",
+        "tag": "art",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "catalogue-game-covers",
+        "status": "working",
+        "at": "2026-12-04T06:00:41.556Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "1fdcc419a4cf7256a2fca870",
+        "tag": "symtable",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-symtable-60ad38a8",
+        "status": "paused",
+        "at": "2026-12-04T07:02:51.723Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "13a3c7473e5a9f3e5d2ac7e0",
+        "tag": "wallfit",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-wallfit-ac22f595",
+        "status": "paused",
+        "at": "2026-12-04T09:19:27.278Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-05T13:39:49.394Z",
+    "deadline": "2026-12-05T14:39:39.496Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "f4301784-7d2e-4d2f-948b-f04d83d44873",
