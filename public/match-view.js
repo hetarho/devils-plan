@@ -590,6 +590,17 @@ export function createMatchView(target, onPlay, gameId) {
     showCube(view.cube, serverTime);
     const content = JSON.stringify(view);
     if (content === lastContent) return;
+    try {
+      redraw(view, content);
+    } catch (error) {
+      // A draw that threw must not make the next, identical view look already drawn.
+      lastContent = undefined;
+      panel.classList.remove("match-measuring");
+      throw error;
+    }
+  }
+
+  function redraw(view, content) {
     const oldEntry = dock.querySelector("input");
     const focused = panel.contains(document.activeElement) ? document.activeElement : null;
     const focusKey = focused?.dataset.matchKey;
@@ -812,5 +823,5 @@ export function createMatchView(target, onPlay, gameId) {
     return true;
   }
 
-  return { update, destroy() { release(); land(); cubeBoard?.clear(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() { release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
 }
