@@ -21,10 +21,15 @@
 | ui-motion-261204 | converted@261204 |
 | play-sheet-261204 | converted@261204 |
 | stage-fit-261204 | converted@261204 |
+| picture-props-261205 | converted@261205 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T042 | Picture props on the generic match screen | ARCH | - | todo | match-props |
+| T043 | Picture rocks, chips and stands in Heavy 13 | ARCH | - | todo | table-pieces |
+| T044 | Picture tiles, tools and credits in Russian Roulette | ARCH | - | todo | roulette-tiles |
+| T045 | Picture stones, pawns and the piece count | ARCH | - | todo | table-pieces |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
