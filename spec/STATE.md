@@ -30,6 +30,7 @@
 | T043 | Picture rocks, chips and stands in Heavy 13 | ARCH | - | todo | table-pieces |
 | T044 | Picture tiles, tools and credits in Russian Roulette | ARCH | - | todo | roulette-tiles |
 | T045 | Picture stones, pawns and the piece count | ARCH | - | todo | table-pieces |
+| T046 | Picture cards, chips, piggy banks and coins | ARCH | T042 | todo | card-coin-props |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
