@@ -44,6 +44,7 @@
 - 261205 suggest review/safari-screens-261205: F20 F21 later cycles: a DOM-free room sync module with tests, one engine table in server.mjs, one per-game fact table in the catalogue
 - 261205 decided T053 T055: iPhone-only acceptance lines that no session can observe before landing → moved out of acceptance into each task result as not-run, post-land, owner check; never marked passed (alt: mark them checked as earlier tasks did | block the lanes until a device check)
 - 261205 decided -: Adopted the independent review's follow-ups as F22-F24 -> T057 (hover on touch in shared styles), T058 (match view retries its own redraws), T059 (server late-failure log, bounded stop test). Reason: same failure families as F8/F10/F13, small and behaviour-preserving. Shell lane sent back for two P2 fixes plus the first-draw retry on the tournament-to-match path.
+- 261205 suggest -: Review leftovers, none blocking, for a later cycle: (1) public/modes.css 33-39 mode-card hover looks have no (hover: hover) guard; (2) public/app.js about 575-585: when a view's createView throws on every attempt the table is remounted on every poll and may leave a matchMedia listener and observers behind until the guarded reload, and the comment there describes a placeholder ending that the code does not reach; (3) public/match-view.js: an update that returns early on an already-shown cube does not reset the cube failure count (harmless).
 
 ## unlanded
 | id | tag | branch | commit | at |
