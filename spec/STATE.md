@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T050 | Keep gameplay warnings visible | PLAY | T049 | doing@261205.errs | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -33,4 +32,4 @@
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 
 ## next
-- gusta-implement-task T050
+- no runnable task: plan next with gusta-sketch
