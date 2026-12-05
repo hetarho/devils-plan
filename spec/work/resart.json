@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T08:38:13.060Z",
-  "sourceCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+  "snapshotAt": "2026-12-05T08:45:54.226Z",
+  "sourceCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
   "group": {
     "id": "resart",
     "branch": "gusta-session-self-improve-resart-833c60dc",
@@ -19,33 +19,20 @@
       "T043",
       "T044",
       "T045",
-      "T046"
+      "T046",
+      "T048"
     ]
   },
   "summary": {
-    "total": 5,
-    "completed": 2,
-    "remaining": 3,
-    "running": 2,
-    "review": 0,
+    "total": 6,
+    "completed": 4,
+    "remaining": 2,
+    "running": 0,
+    "review": 2,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T043",
-      "title": "Picture rocks, chips and stands in Heavy 13",
-      "dep": [],
-      "lane": "table-pieces",
-      "status": "doing"
-    },
-    {
-      "id": "T045",
-      "title": "Picture stones, pawns and the piece count",
-      "dep": [],
-      "lane": "table-pieces",
-      "status": "doing"
-    },
     {
       "id": "T046",
       "title": "Picture cards, chips, piggy banks and coins",
@@ -53,7 +40,16 @@
         "T042"
       ],
       "lane": "card-coin-props",
-      "status": "todo"
+      "status": "ready"
+    },
+    {
+      "id": "T048",
+      "title": "Keep the God's Trial board clear of its tile tray on a phone",
+      "dep": [
+        "T044"
+      ],
+      "lane": "match-scroll-fit",
+      "status": "reviewing"
     }
   ],
   "attempts": [
@@ -174,14 +170,34 @@
       "contributors": [
         "w-pieces"
       ],
-      "status": "doing",
-      "reason": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T08:04:28.212Z",
       "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
-      "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
-      "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
-      "submittedAt": "2026-12-05T08:18:28.069Z",
+      "verifiedCommit": "755aef687cc3c8c4751a4113482dd9b249021048",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+      "submittedAt": "2026-12-05T08:41:27.501Z",
       "risk": null,
+      "review": {
+        "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Table-pieces resubmission (delta dd6f120..755aef6: public/heavy-view.js, public/tabletop.css, task records) resolves review 56d957ea. P2: every Heavy 13 picture (rock, stand, chip, first-player marker) and the `+N` badge now has `pointer-events: none`, and the rock and stand boxes clip with `overflow: clip`. No picture reaches past or widens its control. elementFromPoint(...).closest('[data-stack]') and the plate click see only the stand button and its own children (rocks, plinth, weight line), so taps and drops count inside the stand's own box only. JS delta: only an inline z-index (top.length - order) on each pile rock, so the top rock lies over the ones beneath. DOM order, `data-stack`/`data-weight`/`data-tint`/`aria-pressed`, the aria-labels, the lifted rock as the carried button and the arrive/drop targets (first `.heavy-rock` in the plate, seat `.heavy-chip`) are unchanged. The `+N` badge (z 2, after the rocks) overlaps only the bottom two rocks (z 1-2), so it stays on top. Clip: measured on the atlas alpha, 1.06*slab equals each slab's height (rock-0 0.212 vs 0.213 ... rock-6 0.390 vs 0.389), and the 2.5:1 stand box holds the 116% stand art (0.401 of the width), so pile rocks and stands lose at most about 1px of soft edge. The upper rock covers about 23% of the box beneath, and the digit (12px in a box of at least 21.8px) starts below that. The pressed outline and focus ring are the element's own outline, outside its clip. The shadow moved to `filter` on the box, and the carried rock's filter overrides it. Hand chips are 44px. Fit: 0.96 at 1280x720 with the hand open is the designed fitStage scaling ('the table scales to the room it gets'). Text stays above about 10.5px, and the acceptance sizes stay at 1 / 0.98, so I accept it under DESIGN-7. The task records now name each task's own commit.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/tabletop.css (`.heavy-pieces > .heavy-rock > .sprite`, --sprite-size 124%, with the new `overflow: clip` on `.heavy-rock`; T043)",
+            "message": "In the hand, the clip now trims the heaviest rock. rock-6's slab is 0.869 of its frame, so at 124% it is 108% of its button, and about 4% is cut from each rounded end (about 2-3px per side at the 72px max width; rock-5 just fits at 99%). At 72px the hover lift (sprite -3px) also clips about 2-3px off the top of rock-5/rock-6, whose art (32-35px) nearly fills the 34px box. Use a smaller hand sprite size (114% or less), or clip only vertically (`overflow: visible clip`; pointer events are already off), and leave the extra height for the hover lift."
+          }
+        ],
+        "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+        "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+        "createdAt": "2026-12-05T08:41:51.526Z",
+        "finishedAt": "2026-12-05T08:43:32.742Z"
+      },
       "reviewHistory": [
         {
           "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
@@ -230,13 +246,13 @@
         },
         {
           "taskId": "T045",
-          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
-          "at": "2026-12-05T08:18:28.060Z",
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "at": "2026-12-05T08:41:27.482Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-05T08:18:24.093Z",
-              "finishedAt": "2026-12-05T08:18:27.932Z"
+              "startedAt": "2026-12-05T08:41:22.488Z",
+              "finishedAt": "2026-12-05T08:41:27.310Z"
             }
           ]
         }
@@ -244,8 +260,8 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-05T08:18:24.093Z",
-          "finishedAt": "2026-12-05T08:18:27.932Z"
+          "startedAt": "2026-12-05T08:41:22.488Z",
+          "finishedAt": "2026-12-05T08:41:27.310Z"
         }
       ]
     },
@@ -269,6 +285,8 @@
       "submittedBase": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
       "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
       "submittedAt": "2026-12-05T08:36:01.449Z",
+      "integratedCommit": "f3fceea15426194da3f335baf4bf706da0bc5a4e",
+      "integratedAt": "2026-12-05T08:38:19.180Z",
       "risk": null,
       "review": {
         "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
@@ -335,6 +353,108 @@
           "command": "npm test",
           "startedAt": "2026-12-05T08:35:54.194Z",
           "finishedAt": "2026-12-05T08:36:01.134Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:38:13.190Z",
+          "finishedAt": "2026-12-05T08:38:18.855Z"
+        }
+      ]
+    },
+    {
+      "id": "986b6418-f895-448b-b571-7cc020cf8079",
+      "group": "resart",
+      "taskId": "T048",
+      "tasks": [
+        "T048"
+      ],
+      "lane": "match-scroll-fit",
+      "owner": "w-fit",
+      "contributors": [
+        "w-fit"
+      ],
+      "status": "reviewing",
+      "reason": null,
+      "createdAt": "2026-12-05T08:39:06.374Z",
+      "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "verifiedCommit": "782a256513dbd45f10968ac05b4aa3af11441737",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+      "submittedAt": "2026-12-05T08:43:22.287Z",
+      "risk": null,
+      "review": {
+        "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+        "owner": "r-1",
+        "status": "reviewing",
+        "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+        "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+        "createdAt": "2026-12-05T08:43:55.312Z"
+      },
+      "steps": [
+        {
+          "taskId": "T048",
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "at": "2026-12-05T08:43:22.277Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:43:18.062Z",
+              "finishedAt": "2026-12-05T08:43:22.145Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:43:18.062Z",
+          "finishedAt": "2026-12-05T08:43:22.145Z"
+        }
+      ]
+    },
+    {
+      "id": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "group": "resart",
+      "taskId": "T046",
+      "tasks": [
+        "T046"
+      ],
+      "lane": "card-coin-props",
+      "owner": "w-props",
+      "contributors": [
+        "w-props"
+      ],
+      "status": "ready",
+      "reason": null,
+      "createdAt": "2026-12-05T08:39:07.553Z",
+      "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "verifiedCommit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+      "submittedAt": "2026-12-05T08:43:38.410Z",
+      "risk": null,
+      "steps": [
+        {
+          "taskId": "T046",
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "at": "2026-12-05T08:43:38.398Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:43:33.648Z",
+              "finishedAt": "2026-12-05T08:43:38.263Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:43:33.648Z",
+          "finishedAt": "2026-12-05T08:43:38.263Z"
         }
       ]
     }
@@ -1390,6 +1510,439 @@
       "group": "resart",
       "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
       "taskId": "T044",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-05T08:38:18.965Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:38:13.190Z",
+            "finishedAt": "2026-12-05T08:38:18.855Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-05T08:38:19.180Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "f3fceea15426194da3f335baf4bf706da0bc5a4e",
+        "integratedAt": "2026-12-05T08:38:19.180Z"
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-05T08:39:05.882Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T042",
+          "T043",
+          "T044",
+          "T045",
+          "T046",
+          "T048"
+        ]
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-05T08:39:06.374Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "986b6418-f895-448b-b571-7cc020cf8079",
+        "group": "resart",
+        "taskId": "T048",
+        "tasks": [
+          "T048"
+        ],
+        "lane": "match-scroll-fit",
+        "owner": "w-fit",
+        "contributors": [
+          "w-fit"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:39:06.374Z",
+        "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d"
+      }
+    },
+    {
+      "sequence": 50,
+      "at": "2026-12-05T08:39:07.019Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 51,
+      "at": "2026-12-05T08:39:07.553Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+        "group": "resart",
+        "taskId": "T046",
+        "tasks": [
+          "T046"
+        ],
+        "lane": "card-coin-props",
+        "owner": "w-props",
+        "contributors": [
+          "w-props"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:39:07.553Z",
+        "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d"
+      }
+    },
+    {
+      "sequence": 52,
+      "at": "2026-12-05T08:39:08.032Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 53,
+      "at": "2026-12-05T08:39:57.838Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 54,
+      "at": "2026-12-05T08:40:02.252Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 55,
+      "at": "2026-12-05T08:41:22.315Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 56,
+      "at": "2026-12-05T08:41:27.501Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+        "submittedAt": "2026-12-05T08:41:27.501Z",
+        "steps": [
+          {
+            "taskId": "T043",
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "at": "2026-12-05T08:18:28.060Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:18:24.093Z",
+                "finishedAt": "2026-12-05T08:18:27.932Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T045",
+            "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+            "at": "2026-12-05T08:41:27.482Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:41:22.488Z",
+                "finishedAt": "2026-12-05T08:41:27.310Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:41:22.488Z",
+            "finishedAt": "2026-12-05T08:41:27.310Z"
+          }
+        ],
+        "verifiedCommit": "755aef687cc3c8c4751a4113482dd9b249021048"
+      }
+    },
+    {
+      "sequence": 57,
+      "at": "2026-12-05T08:41:51.526Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+          "createdAt": "2026-12-05T08:41:51.526Z"
+        }
+      }
+    },
+    {
+      "sequence": 58,
+      "at": "2026-12-05T08:43:17.932Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 59,
+      "at": "2026-12-05T08:43:22.287Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "782a256513dbd45f10968ac05b4aa3af11441737",
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+        "submittedAt": "2026-12-05T08:43:22.287Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T048",
+            "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+            "at": "2026-12-05T08:43:22.277Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:43:18.062Z",
+                "finishedAt": "2026-12-05T08:43:22.145Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:43:18.062Z",
+            "finishedAt": "2026-12-05T08:43:22.145Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 60,
+      "at": "2026-12-05T08:43:32.742Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Table-pieces resubmission (delta dd6f120..755aef6: public/heavy-view.js, public/tabletop.css, task records) resolves review 56d957ea. P2: every Heavy 13 picture (rock, stand, chip, first-player marker) and the `+N` badge now has `pointer-events: none`, and the rock and stand boxes clip with `overflow: clip`. No picture reaches past or widens its control. elementFromPoint(...).closest('[data-stack]') and the plate click see only the stand button and its own children (rocks, plinth, weight line), so taps and drops count inside the stand's own box only. JS delta: only an inline z-index (top.length - order) on each pile rock, so the top rock lies over the ones beneath. DOM order, `data-stack`/`data-weight`/`data-tint`/`aria-pressed`, the aria-labels, the lifted rock as the carried button and the arrive/drop targets (first `.heavy-rock` in the plate, seat `.heavy-chip`) are unchanged. The `+N` badge (z 2, after the rocks) overlaps only the bottom two rocks (z 1-2), so it stays on top. Clip: measured on the atlas alpha, 1.06*slab equals each slab's height (rock-0 0.212 vs 0.213 ... rock-6 0.390 vs 0.389), and the 2.5:1 stand box holds the 116% stand art (0.401 of the width), so pile rocks and stands lose at most about 1px of soft edge. The upper rock covers about 23% of the box beneath, and the digit (12px in a box of at least 21.8px) starts below that. The pressed outline and focus ring are the element's own outline, outside its clip. The shadow moved to `filter` on the box, and the carried rock's filter overrides it. Hand chips are 44px. Fit: 0.96 at 1280x720 with the hand open is the designed fitStage scaling ('the table scales to the room it gets'). Text stays above about 10.5px, and the acceptance sizes stay at 1 / 0.98, so I accept it under DESIGN-7. The task records now name each task's own commit.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css (`.heavy-pieces > .heavy-rock > .sprite`, --sprite-size 124%, with the new `overflow: clip` on `.heavy-rock`; T043)",
+              "message": "In the hand, the clip now trims the heaviest rock. rock-6's slab is 0.869 of its frame, so at 124% it is 108% of its button, and about 4% is cut from each rounded end (about 2-3px per side at the 72px max width; rock-5 just fits at 99%). At 72px the hover lift (sprite -3px) also clips about 2-3px off the top of rock-5/rock-6, whose art (32-35px) nearly fills the 34px box. Use a smaller hand sprite size (114% or less), or clip only vertically (`overflow: visible clip`; pointer events are already off), and leave the extra height for the hover lift."
+            }
+          ],
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+          "createdAt": "2026-12-05T08:41:51.526Z",
+          "finishedAt": "2026-12-05T08:43:32.742Z"
+        }
+      }
+    },
+    {
+      "sequence": 61,
+      "at": "2026-12-05T08:43:33.521Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 62,
+      "at": "2026-12-05T08:43:38.410Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+        "submittedAt": "2026-12-05T08:43:38.410Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T046",
+            "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+            "at": "2026-12-05T08:43:38.398Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:43:33.648Z",
+                "finishedAt": "2026-12-05T08:43:38.263Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:43:33.648Z",
+            "finishedAt": "2026-12-05T08:43:38.263Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 63,
+      "at": "2026-12-05T08:43:55.312Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+          "createdAt": "2026-12-05T08:43:55.312Z"
+        }
+      }
+    },
+    {
+      "sequence": 64,
+      "at": "2026-12-05T08:45:52.981Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

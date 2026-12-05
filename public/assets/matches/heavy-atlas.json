@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "rock-0",
+    "rock-1",
+    "rock-2",
+    "rock-3",
+    "rock-4",
+    "rock-5",
+    "rock-6",
+    "stand-red",
+    "stand-green",
+    "stand-blue",
+    "chip-red",
+    "chip-green",
+    "chip-blue",
+    "chip-rainbow",
+    "first-player-marker",
+    "rock-card-back"
+  ]
+}

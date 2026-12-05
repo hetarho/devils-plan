@@ -1,8 +1,13 @@
-import { animate, burst, sound } from "./effects.js";
+import { animate, atlasSprite, burst, sound } from "./effects.js";
 import { arrive, carry, drop, places, resettle } from "./motion.js";
 import { createInfo } from "./play-info.js";
 
 const shades = ["적색", "녹색", "청색", "무지개"];
+// Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint) and the first-player marker.
+const ATLAS = "/assets/matches/heavy-atlas.webp";
+const ROCK = 0, STAND = 7, CHIP = 10, FIRST = 14;
+
+const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
 
 function element(tag, classes, title = "") {
   const node = document.createElement(tag);
@@ -15,6 +20,19 @@ function button(classes, text, activate) {
   const node = element("button", classes, text);
   node.type = "button";
   if (activate) node.addEventListener("click", activate);
+  return node;
+}
+
+// A rock picture: the slab grows with its weight and the number is text over it. `--w` sizes the box to the slab.
+function rockPicture(node, weight) {
+  node.style.setProperty("--w", weight);
+  node.prepend(sprite(ROCK + weight));
+  return node;
+}
+
+// A chip picture of its colour. A number or a count is text over it.
+function chipPicture(node, tint) {
+  node.prepend(sprite(CHIP + tint));
   return node;
 }
 
@@ -83,9 +101,16 @@ export function createHeavyView(target, onPlay) {
       plate.setAttribute("aria-label", `${shades[index]} 받침대 · 무게 합 ${stack.reduce((total, stone) => total + stone, 0)}`);
       const blocks = element("span", "heavy-block-stack");
       const top = stack.slice(-8).reverse();
-      blocks.append(...top.map(rock => element("span", "heavy-rock", String(rock))));
+      // Each rock lies over the ones beneath it, so a number is never covered by the rock under it.
+      blocks.append(...top.map((weight, order) => {
+        const picture = rockPicture(element("span", "heavy-rock", String(weight)), weight);
+        picture.style.zIndex = top.length - order;
+        return picture;
+      }));
       if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
-      plate.append(blocks, element("span", "heavy-plinth", shades[index]),
+      const plinth = element("span", "heavy-plinth", shades[index]);
+      plinth.prepend(sprite(STAND + index));
+      plate.append(blocks, plinth,
         element("span", "heavy-weight", `합 ${stack.reduce((total, stone) => total + stone, 0)} · ${stack.length}개`));
       return plate;
     }));
@@ -120,15 +145,24 @@ export function createHeavyView(target, onPlay) {
       row.dataset.seat = id;
       if (id === view.activeId) row.setAttribute("aria-current", "step");
       if (ranked) row.append(element("span", "heavy-mark", view.result.winners.includes(id) ? "1위" : `${index + 1}위`));
-      else if (id === view.firstId) row.append(element("span", "heavy-mark", "선"));
+      else if (id === view.firstId) {
+        const first = element("span", "heavy-first");
+        first.setAttribute("role", "img");
+        first.setAttribute("aria-label", "선");
+        first.append(sprite(FIRST));
+        row.append(first);
+      }
       row.append(element("strong", "", `${view.seats.indexOf(seat) + 1}번 ${seat.name}` + (id === self ? " (나)" : seat.bot ? " (봇)" : "")),
         element("span", "", `벌점 ${seat.penalty}`));
       if (ranked && view.result.pieces[id]) row.append(element("span", "", `피스 +${view.result.pieces[id]}`));
       if (seat.departed) row.append(element("span", "", "나감"));
       else if (view.phase === "select") row.append(element("span", "", seat.locked ? "제출 완료" : "고르는 중"));
-      else if (view.phase === "reveal") row.append(element("span", `heavy-chip heavy-tint-${seat.chip}`, shades[seat.chip]));
+      else if (view.phase === "reveal") row.append(chipPicture(element("span", "heavy-chip"), seat.chip), element("span", "", shades[seat.chip]));
       else if (placing && view.order.includes(seat.id)) {
-        row.append(element("span", `heavy-chip heavy-tint-${seat.choice.tint}`, `${seat.choice.weight}`));
+        const mark = chipPicture(element("span", "heavy-chip", `${seat.choice.weight}`), seat.choice.tint);
+        mark.setAttribute("role", "img");
+        mark.setAttribute("aria-label", `${shades[seat.choice.tint]} 칩 · 무게 ${seat.choice.weight}`);
+        row.append(mark);
         if (seat.passed) row.append(element("span", "", "패스"));
       } else if (placing) row.append(element("span", "", "배치 완료"));
       return row;
@@ -169,14 +203,15 @@ export function createHeavyView(target, onPlay) {
       const cards = element("div", "heavy-pieces");
       const chips = element("div", "heavy-pieces");
       for (const card of view.inventory.cards) {
-        const tile = button("heavy-rock", String(card), () => { weight = card; syncChoice(); });
+        const tile = rockPicture(button("heavy-rock", String(card), () => { weight = card; syncChoice(); }), card);
         tile.dataset.weight = card;
         tile.setAttribute("aria-label", `무게 ${card} 바위`);
         cards.append(tile);
       }
       for (const [color, count] of view.inventory.chips.entries()) {
-        const chip = button(`heavy-chip heavy-tint-${color}`, `${shades[color]} ${count}개`, () => { tint = color; syncChoice(); });
+        const chip = chipPicture(button("heavy-chip", `×${count}`, () => { tint = color; syncChoice(); }), color);
         chip.dataset.tint = color;
+        chip.setAttribute("aria-label", `${shades[color]} 칩 ${count}개`);
         chip.disabled = count === 0;
         chips.append(chip);
       }
@@ -190,7 +225,7 @@ export function createHeavyView(target, onPlay) {
     } else if (view.activeId === self) {
       tray.append(element("h3", "", "받침대에 바위 올리기"),
         element("p", "", "바위를 판으로 끌거나 표시된 받침대를 누르세요. 합이 13 이상이면 앞서 쌓인 바위 수만큼 벌점이 붙어요."));
-      const rock = button("heavy-rock heavy-lift", String(mine.choice.weight));
+      const rock = rockPicture(button("heavy-rock heavy-lift", String(mine.choice.weight)), mine.choice.weight);
       rock.setAttribute("aria-label", `무게 ${mine.choice.weight} 바위 들기`);
       let hold;
       rock.addEventListener("pointerdown", event => {

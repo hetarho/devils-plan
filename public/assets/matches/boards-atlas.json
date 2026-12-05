@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "gomoku-black-stone",
+    "gomoku-ivory-stone",
+    "bet-chip",
+    "chip-stack",
+    "wall-blue-square",
+    "wall-blue-round",
+    "wall-gold-square",
+    "wall-gold-round",
+    "wall-red-square",
+    "wall-red-round",
+    "wall-rubble",
+    "garden-tree",
+    "garden-manhole-plus",
+    "garden-manhole-minus",
+    "spare",
+    "spare"
+  ]
+}
