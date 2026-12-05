@@ -309,8 +309,8 @@
       "branch": "gusta-session-start-errs-ee9c541a",
       "head": "6042b6e3638552440ddcdab5bae9a775e54400b2",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-05T09:34:04.673Z",
+      "status": "ready",
+      "at": "2026-12-05T09:34:07.507Z",
       "agentChecks": [],
       "verificationCommands": [
         "npm test"
