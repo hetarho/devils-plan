@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r22 | Original family games inspired by the previously researched Season 3 catalogue
+> r23 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -56,6 +56,7 @@
 - GAMES-14 [o] Wall Go uses a shared seven-by-seven grid. Draw seat order. Each player places one pawn of either kind in order, then the other pawn in reverse order. A turn moves one pawn and builds one wall on an open edge of its destination within 90 seconds.
   - Square pawns advance one or two squares straight. Round pawns move one square and may then turn left or right for one more. Pawns cannot step through each other. Spend the one break on a wall along the chosen move.
   - End the board as soon as walls separate every player's pawns. Score the cells of the territories a player's pawns stand in and break ties with the largest single territory. A blocked player passes. When the turn time runs out, move a random pawn if none has moved and build the wall on a random open side.
+  - Also end the board when no pawn can move in any area that rivals still share, because no wall can be built there again. Such an area scores for no one. This ending is a site rule: the broadcast rules do not cover pawns stuck together.
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
 
@@ -146,6 +147,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r23 261205 GAMES-14✎ A board where rivals are stuck together in a full area plays on until every player is blocked → the board ends at once and that area scores for no one.
 - r22 261205 GAMES-16✎ Prefer broadcast transitions first → balance transition errors and the full score range, and lead players toward the intended meaning with familiar computer hints.
 - r21 261204 GAMES-19+ Symmetry Puzzle on an 8×6 square grid with six right-angle polyominoes per colour → a gridless private bench of original polygon pieces turned to any angle, judged by geometry at the buzzer.
 - r20 261204 GAMES-4✎ Shared catalogue illustrations → a distinct cover for each game in the picker and tournament introduction.
