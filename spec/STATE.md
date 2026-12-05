@@ -29,6 +29,7 @@
 | T043 | Picture rocks, chips and stands in Heavy 13 | ARCH | - | todo | table-pieces |
 | T045 | Picture stones, pawns and the piece count | ARCH | - | todo | table-pieces |
 | T046 | Picture cards, chips, piggy banks and coins | ARCH | T042 | todo | card-coin-props |
+| T048 | Keep the God's Trial board clear of its tile tray on a phone | ARCH | T044 | todo | match-scroll-fit |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

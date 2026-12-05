@@ -18,6 +18,7 @@
 - F11 [?] P3 games/matches/private-cards.mjs:183–204,292,416–430: Memory Poker and Secret Code card faces are CSS ← owner decision: DESIGN-6 fixes these faces.
 - F12 [x] P3 public/symmetry-view.js:39–43,187: Symmetry pieces are flat SVG polygons ← DESIGN-8 prescribes flat cut tiles; no change.
 - F13 [x] P3 public/effects.js:15–22: A sprite shows nothing until its atlas loads ← the art lands in the same integration as the code, and the CSS-only pictures keep the old gradient underneath.
+- F14 [o] P2 public/play.css:147,181–182: bug: In scroll mode the table row shrinks and the board is painted over the dock, so the panel never scrolls ← on a phone the 7×7 board of God's Trial lies under its number tiles; the owner reported it during this run. →T048
 
 ## notes
 - The owner invoked gusta-self-improve directly on 261205 with this scope: many game objects are still CSS, for example Hidden Word draws envelopes as buttons; use picture resources as widely as possible and have Codex draw them. That invocation delegates bounded local adoption to this run. No standing policy exists, so the defaults apply: 60 minutes of execution from 16:45 KST, single command 15 minutes, no push, no pull request.
@@ -27,3 +28,4 @@
 - DESIGN-5 keeps Wall Go pieces matte red and blue and DESIGN-9 keeps the board size and place; F6 changes only the pawn surface. DESIGN-7 legibility and no page scroll bound every unit.
 - No decision yet says that physical objects are drawn from atlas frames. The owner's request is recorded here; raising it to a DESIGN decision is left as an inbox suggestion.
 - F7 was held at first for time. T042 was submitted 25 minutes into the run, so the coordinator adopted F7 at 17:13 KST as one more unit that follows T042; the opened-bank boards and the per-player hands on the HIT, STAY table stay with F9.
+- F14 came from the owner during the run (17:27 KST): the exile hidden stage overlaps on mobile. A scout reproduced it in a harness and the coordinator in a practice room at 390×844 (33 overlapping pairs, panel not scrolling) and 360×740 (100 pairs). It is a layout bug fix in one stylesheet, so it runs as its own unit after T044, which shares that file.
