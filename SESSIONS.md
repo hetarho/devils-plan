@@ -31,6 +31,7 @@
 - 261204 decided review/stage-fit-261204: 게임판과 상태 영역에 중복 레이아웃 발생 → 관측 요청을 프레임 단위로 합침 (alt: 현행 유지 | 배치 방식 재설계)
 - 261205 decided review/picture-props-261205 T042 T043 T044 T045: Which CSS-drawn game objects get pictures in this run → generic match hook with Hidden Word envelopes and buzzers, Heavy 13, Russian Roulette, Gomoku stones and Wall Go pawns (alt: all seventeen generic games at once | one game only) — owner invoked gusta-self-improve for this scope; visual-only, four file-disjoint units fit the 60 minute default
 - 261205 decided review/picture-props-261205: Publish the planning commit to origin/main with plan-push → kept on the session branch (alt: plan-push now) — task numbers are reserved remotely and the direct invocation grants no remote publication
+- 261205 decided review/picture-props-261205 T046: Adopt F7 in this run after all → yes, as T046 following T042 (alt: leave it for the next run) — T042 was submitted early, the frames already exist in the props atlas, and the unit fits the remaining time
 
 ## log
 - 261205 gusta-create-task review/picture-props-261205 F1-F6 → T042-T045
