@@ -256,7 +256,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 300px))); container-type: inline-size; }
 /* The tiles are cut to the ring they sit on, so a small ring keeps them apart and a large one is not left bare. */
 #game .roulette-token { width: clamp(30px, 15cqw, 78px); font-size: clamp(14px, 5.4cqw, 26px); }
-#game .roulette-hub { font-size: clamp(10px, 3.6cqw, 17px); }
+#game .roulette-hub { font-size: clamp(11px, 4.6cqw, 20px); }
+#game .roulette-token-mark { font-size: clamp(10px, 3.6cqw, 17px); }
 #game .roulette-token-seat { font-size: clamp(10px, 2.9cqw, 13px); }
 
 /* My move stands beside the table when the stage has room for it there (match-view.js decides). */

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T08:34:03.144Z",
-  "sourceCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+  "snapshotAt": "2026-12-05T08:38:13.060Z",
+  "sourceCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
   "group": {
     "id": "resart",
     "branch": "gusta-session-self-improve-resart-833c60dc",
@@ -24,11 +24,11 @@
   },
   "summary": {
     "total": 5,
-    "completed": 1,
-    "remaining": 4,
-    "running": 0,
+    "completed": 2,
+    "remaining": 3,
+    "running": 2,
     "review": 0,
-    "blocked": 3,
+    "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
@@ -37,21 +37,14 @@
       "title": "Picture rocks, chips and stands in Heavy 13",
       "dep": [],
       "lane": "table-pieces",
-      "status": "changes_requested"
-    },
-    {
-      "id": "T044",
-      "title": "Picture tiles, tools and credits in Russian Roulette",
-      "dep": [],
-      "lane": "roulette-tiles",
-      "status": "changes_requested"
+      "status": "doing"
     },
     {
       "id": "T045",
       "title": "Picture stones, pawns and the piece count",
       "dep": [],
       "lane": "table-pieces",
-      "status": "changes_requested"
+      "status": "doing"
     },
     {
       "id": "T046",
@@ -84,6 +77,8 @@
       "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
       "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
       "submittedAt": "2026-12-05T08:24:58.044Z",
+      "integratedCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+      "integratedAt": "2026-12-05T08:34:07.557Z",
       "risk": null,
       "review": {
         "id": "6cc6f702-fcc3-4645-a74f-0ad2144738bc",
@@ -157,6 +152,13 @@
           "startedAt": "2026-12-05T08:24:53.781Z",
           "finishedAt": "2026-12-05T08:24:57.902Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:34:03.224Z",
+          "finishedAt": "2026-12-05T08:34:07.285Z"
+        }
       ]
     },
     {
@@ -172,44 +174,47 @@
       "contributors": [
         "w-pieces"
       ],
-      "status": "changes_requested",
+      "status": "doing",
       "reason": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
       "createdAt": "2026-12-05T08:04:28.212Z",
       "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
-      "verifiedCommit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
       "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
       "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
       "submittedAt": "2026-12-05T08:18:28.069Z",
       "risk": null,
-      "review": {
-        "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
-        "owner": "r-1",
-        "status": "changes_requested",
-        "verdict": "changes_requested",
-        "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
-        "findings": [
-          {
-            "priority": "P2",
-            "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
-            "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
-          },
-          {
-            "priority": "P3",
-            "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
-            "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
-          },
-          {
-            "priority": "P3",
-            "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
-            "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
-          }
-        ],
-        "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
-        "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
-        "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
-        "createdAt": "2026-12-05T08:28:34.700Z",
-        "finishedAt": "2026-12-05T08:33:11.996Z"
-      },
+      "reviewHistory": [
+        {
+          "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
+              "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
+              "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
+              "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
+            }
+          ],
+          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+          "createdAt": "2026-12-05T08:28:34.700Z",
+          "finishedAt": "2026-12-05T08:33:11.996Z",
+          "invalidatedAt": "2026-12-05T08:34:36.425Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
       "steps": [
         {
           "taskId": "T043",
@@ -256,54 +261,71 @@
       "contributors": [
         "w-roulette"
       ],
-      "status": "changes_requested",
-      "reason": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T08:04:29.111Z",
       "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
-      "verifiedCommit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
-      "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
-      "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
-      "submittedAt": "2026-12-05T08:16:34.883Z",
+      "verifiedCommit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+      "submittedBase": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+      "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+      "submittedAt": "2026-12-05T08:36:01.449Z",
       "risk": null,
       "review": {
-        "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+        "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
         "owner": "r-1",
-        "status": "changes_requested",
-        "verdict": "changes_requested",
-        "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
-        "findings": [
-          {
-            "priority": "P2",
-            "where": "public/style.css:513 (T044)",
-            "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
-          },
-          {
-            "priority": "P3",
-            "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
-            "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
-          },
-          {
-            "priority": "P3",
-            "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
-            "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
-          }
-        ],
-        "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
-        "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
-        "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
-        "createdAt": "2026-12-05T08:22:56.581Z",
-        "finishedAt": "2026-12-05T08:27:03.649Z"
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T044 resubmission (delta 88e7276..0cbf089, only public/style.css and the task record) resolves review 609f36dc. P2: the pressed coin no longer sets `outline`. Its ring is `box-shadow: 0 0 0 2px`, 0-2px outside the round edge, so the shared `:focus-visible` outline (2px, offset 4px, #efc58b) now shows on pressed and unpressed coins as a separate outer ring. Dimming moved to `.roulette-coin[aria-pressed=\"false\"] .roulette-coin-art`, so no filter sits on the button that carries the outline. `.roulette-tool[aria-pressed=\"true\"]` still uses border and inset shadow only, so tools keep the focus ring. P3: with `right: -24%` the mark spans 0.86-1.24 of the tile width (0.755-1.24 at the 16px floor on a 33px tile), right of a one-digit number at every clamp. Worked out for 2, 4, 5 and 6 tiles at radius 34% and tile 15cqw: the mark's outer edge stays at most 3.6% of the ring beyond its tile (about 95% at most, inside the ring). It does not reach a neighbouring tile and stays clear of the hub, about 3px at the floor. Its bottom (1.03 x tile) stays above every seat label (tile + 4px), and it is about 0.19 x tile below the start/seat badges. It keeps `pointer-events: none` and `aria-hidden`. The dead tabletop.css `.is-start` rule is left for the coordinator's follow-up. The `at:` line now names dd322e1.",
+        "findings": [],
+        "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+        "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+        "createdAt": "2026-12-05T08:36:27.347Z",
+        "finishedAt": "2026-12-05T08:37:35.728Z"
       },
+      "reviewHistory": [
+        {
+          "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/style.css:513 (T044)",
+              "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
+              "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
+              "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
+            }
+          ],
+          "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+          "createdAt": "2026-12-05T08:22:56.581Z",
+          "finishedAt": "2026-12-05T08:27:03.649Z",
+          "invalidatedAt": "2026-12-05T08:35:51.311Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
       "steps": [
         {
           "taskId": "T044",
-          "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
-          "at": "2026-12-05T08:16:34.873Z",
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "at": "2026-12-05T08:36:01.408Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-05T08:16:30.820Z",
-              "finishedAt": "2026-12-05T08:16:34.738Z"
+              "startedAt": "2026-12-05T08:35:54.194Z",
+              "finishedAt": "2026-12-05T08:36:01.134Z"
             }
           ]
         }
@@ -311,8 +333,8 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-05T08:16:30.820Z",
-          "finishedAt": "2026-12-05T08:16:34.738Z"
+          "startedAt": "2026-12-05T08:35:54.194Z",
+          "finishedAt": "2026-12-05T08:36:01.134Z"
         }
       ]
     }
@@ -1121,6 +1143,253 @@
       "group": "resart",
       "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
       "taskId": "T042",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 37,
+      "at": "2026-12-05T08:34:07.363Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:34:03.224Z",
+            "finishedAt": "2026-12-05T08:34:07.285Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 38,
+      "at": "2026-12-05T08:34:07.557Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "integratedAt": "2026-12-05T08:34:07.557Z"
+      }
+    },
+    {
+      "sequence": 39,
+      "at": "2026-12-05T08:34:36.426Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+            "owner": "r-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
+                "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
+                "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
+                "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
+              }
+            ],
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+            "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+            "createdAt": "2026-12-05T08:28:34.700Z",
+            "finishedAt": "2026-12-05T08:33:11.996Z",
+            "invalidatedAt": "2026-12-05T08:34:36.425Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 40,
+      "at": "2026-12-05T08:35:51.311Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+            "owner": "r-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/style.css:513 (T044)",
+                "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
+                "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
+                "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
+              }
+            ],
+            "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+            "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+            "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+            "createdAt": "2026-12-05T08:22:56.581Z",
+            "finishedAt": "2026-12-05T08:27:03.649Z",
+            "invalidatedAt": "2026-12-05T08:35:51.311Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 41,
+      "at": "2026-12-05T08:35:54.040Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 42,
+      "at": "2026-12-05T08:36:01.449Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+        "submittedAt": "2026-12-05T08:36:01.449Z",
+        "steps": [
+          {
+            "taskId": "T044",
+            "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+            "at": "2026-12-05T08:36:01.408Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:35:54.194Z",
+                "finishedAt": "2026-12-05T08:36:01.134Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:35:54.194Z",
+            "finishedAt": "2026-12-05T08:36:01.134Z"
+          }
+        ],
+        "verifiedCommit": "0cbf08944b1adccd63fab47c2742ff4027c31133"
+      }
+    },
+    {
+      "sequence": 43,
+      "at": "2026-12-05T08:36:27.347Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+          "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+          "createdAt": "2026-12-05T08:36:27.347Z"
+        }
+      }
+    },
+    {
+      "sequence": 44,
+      "at": "2026-12-05T08:37:35.728Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T044 resubmission (delta 88e7276..0cbf089, only public/style.css and the task record) resolves review 609f36dc. P2: the pressed coin no longer sets `outline`. Its ring is `box-shadow: 0 0 0 2px`, 0-2px outside the round edge, so the shared `:focus-visible` outline (2px, offset 4px, #efc58b) now shows on pressed and unpressed coins as a separate outer ring. Dimming moved to `.roulette-coin[aria-pressed=\"false\"] .roulette-coin-art`, so no filter sits on the button that carries the outline. `.roulette-tool[aria-pressed=\"true\"]` still uses border and inset shadow only, so tools keep the focus ring. P3: with `right: -24%` the mark spans 0.86-1.24 of the tile width (0.755-1.24 at the 16px floor on a 33px tile), right of a one-digit number at every clamp. Worked out for 2, 4, 5 and 6 tiles at radius 34% and tile 15cqw: the mark's outer edge stays at most 3.6% of the ring beyond its tile (about 95% at most, inside the ring). It does not reach a neighbouring tile and stays clear of the hub, about 3px at the floor. Its bottom (1.03 x tile) stays above every seat label (tile + 4px), and it is about 0.19 x tile below the start/seat badges. It keeps `pointer-events: none` and `aria-hidden`. The dead tabletop.css `.is-start` rule is left for the coordinator's follow-up. The `at:` line now names dd322e1.",
+          "findings": [],
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+          "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+          "createdAt": "2026-12-05T08:36:27.347Z",
+          "finishedAt": "2026-12-05T08:37:35.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 45,
+      "at": "2026-12-05T08:38:11.727Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
