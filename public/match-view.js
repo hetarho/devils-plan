@@ -305,7 +305,7 @@ export function createMatchView(target, onPlay, gameId) {
     if (!layout || drag) return;
     // My move is whatever the match lets me press, drag or drop on, whether or not it is open right now.
     const live = new Set(pieces.filter(piece => [...piece.node.querySelectorAll("button, .match-drop")].some(node => controls.has(node))).map(piece => piece.node));
-    const spare = pieces.filter(piece => !live.has(piece.node)).sort((a, b) => a.weight - b.weight || b.order - a.order);
+    const spare = pieces.filter(piece => !piece.keepVisible && !live.has(piece.node)).sort((a, b) => a.weight - b.weight || b.order - a.order);
     // Nothing is measured in mid-flight: a piece still sliding to its place would count as running over.
     for (const node of panel.querySelectorAll(".match-enter")) node.classList.remove("match-enter");
     for (const animation of panel.getAnimations({ subtree: true })) {
@@ -626,6 +626,8 @@ export function createMatchView(target, onPlay, gameId) {
         if (index >= 0) entry.id = spare.splice(index, 1)[0].id;
       }
     }
+    // Hidden Word sends hint boards in stage order. Keep the latest public clues on the table.
+    const latestHints = surfaceList.findLast(entry => entry.kind === "board" && /^\d+차 공개 힌트$/.test(entry.label));
     const scrolls = new Map([...dock.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
     for (const kind of ["board", "group"]) {
       const renamed = surfaceList.filter(entry => entry.kind === kind && !entry.id);
@@ -670,7 +672,8 @@ export function createMatchView(target, onPlay, gameId) {
       grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`, board)));
       section.append(grid);
       // A rack is where I lay out my own answer: it belongs with my buttons, not on the shared table.
-      (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
+      if (surface === latestHints) tableNodes.unshift(section);
+      else (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
     }
     for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
       if (retainTableSection(surface)) continue;
@@ -745,10 +748,12 @@ export function createMatchView(target, onPlay, gameId) {
     const anchor = layout.janggi ? [...tableSet].find(node => node.dataset.matchStyle === "janggi-board") : [...tableSet][0];
     pieces = [...tableNodes, ...tabled, ...racks, ...dockNodes].filter(node => !node.matches(".match-entry")).map((node, order) => {
       const entry = named.get(node);
-      const label = entry?.model.label ? stem(entry.model.label).trim() : "";
+      const caption = entry?.model.label ?? "";
+      const label = /^\d+차 공개 (?:힌트|답안)$/.test(caption) ? caption : stem(caption).trim();
       const record = node.matches(".match-results");
       const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
-      return { node, order, id: entry?.id ?? "results", name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
+      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section,
+        name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });
     fit();
