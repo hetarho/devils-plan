@@ -42,7 +42,6 @@
 | T044 | work | gusta-session-self-improve-resart-833c60dc | f3fceea15426 | 2026-12-05T08:38Z |
 | T043 | work | gusta-session-self-improve-resart-833c60dc | cfe9568ae222 | 2026-12-05T08:45Z |
 | T045 | work | gusta-session-self-improve-resart-833c60dc | cfe9568ae222 | 2026-12-05T08:45Z |
-| T047 | wordhint | gusta-session-start-wordhint-f7255963 | 409d6014070e | 2026-12-05T08:47Z |
 
 ## log
 - 261205 T047 done
