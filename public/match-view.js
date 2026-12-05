@@ -130,6 +130,8 @@ export function createMatchView(target, onPlay, gameId) {
   const cubeStage = element("div", undefined, "match-cube");
   cubeStage.hidden = true;
   let cubeBoard, cubeShown;
+  // Cube failures in a row; the first is thrown to the app, which sets the cube again on its next poll.
+  let cubeFailures = 0;
   const panel = element("section", undefined, "match-panel");
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
@@ -594,6 +596,7 @@ export function createMatchView(target, onPlay, gameId) {
     if (!cube) {
       cubeBoard?.clear();
       cubeShown = key;
+      cubeFailures = 0;
       return;
     }
     if (!cubeBoard) {
@@ -610,11 +613,18 @@ export function createMatchView(target, onPlay, gameId) {
     cubeBoard.set(cube.board, (serverTime ?? cube.startedAt) - cube.startedAt);
     // Marked only once it is set, so a throw above leaves the next `update` to set it again.
     cubeShown = key;
+    cubeFailures = 0;
   }
 
   function update(view, _self, serverTime) {
     lastUpdate = [view, _self, serverTime];
-    showCube(view.cube, serverTime);
+    try {
+      showCube(view.cube, serverTime);
+    } catch (error) {
+      // A cube that keeps failing must not keep the table from being drawn without it.
+      if (++cubeFailures < 2) throw error;
+      console.error(error);
+    }
     const content = JSON.stringify(view);
     if (content === lastContent) { clearTimeout(retryTimer); return; }
     try {
