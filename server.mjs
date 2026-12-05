@@ -866,7 +866,8 @@ export function createGameServer({ clock = Date.now } = {}) {
         if (!move || typeof move !== "object" || Array.isArray(move) || !rules.act(game, self.id, move, now)) {
           const hintError = game.phase === "hints" && game.speaker === self.id && move?.type === "hint" ?
             rules.hintError?.(game, move.value) : undefined;
-          need(false, 400, hintError ?? "현재 판에서 가능한 행동을 확인해 주세요.");
+          const moveError = rules.moveError?.(game, self.id, move);
+          need(false, 400, moveError ?? hintError ?? "현재 판에서 가능한 행동을 확인해 주세요.");
         }
         if (game.result) finishMatch(room);
         return sendJson(response, 200, roomState(room, self, now));

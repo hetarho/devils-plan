@@ -631,6 +631,27 @@ function matchMove(room, value) {
   return { gameIndex: room.gameIndex, matchId: room.matchId, turn: room.match.turn, value };
 }
 
+test("equation seal errors explain the invalid equation and preserve the private draft", async t => {
+  const request = await roomClient(t, () => 0);
+  const { state, token: host } = await request("", { title: "수식 신호등", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const { token: guest } = await request(path + "/join", { name: "참가자" }, undefined, 201);
+  let room = await request(path + "/start", { game: "equation-code" }, host);
+  for (const token of "3^3/13=40") {
+    room = await request(path + "/turn", matchMove(room, { type: "tile", token }), host);
+  }
+  const invalid = await request(path + "/turn", matchMove(room, { type: "lock" }), host, 400);
+  assert.match(invalid.message, /등식이 성립하지/);
+  assert.equal(room.match.entry.submitLabel, "입력한 수식 봉인");
+  const after = await request(path, undefined, host);
+  assert.equal(after.match.phase, "seal");
+  assert.equal(after.match.boards.find(board => board.label === "내 조립 슬롯").cells.map(cell => cell.text).join(""), "3^3÷13=40");
+  assert.doesNotMatch((await request(path, undefined, guest)).match.help, /등식이 성립하지/);
+  const sealed = await request(path + "/turn", matchMove(after, { type: "lock", value: "3^3+13=40" }), host);
+  assert.equal(sealed.match.entry, undefined);
+  assert.equal(sealed.match.boards.find(board => board.label === "내 봉인 수식").cells.map(cell => cell.text).join(""), "3^3+13=40");
+});
+
 function gardenMove(room, move) {
   return matchMove(room, { type: "garden", gardenTurn: room.match.garden.turn, move });
 }

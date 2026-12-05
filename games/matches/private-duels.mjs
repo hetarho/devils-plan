@@ -504,8 +504,21 @@ function eqBotGuess(game, seat) {
   return hunt(game, lines, taken, 40000, true) ?? game.random.pick(game.pool);
 }
 
+function equationTarget(game) {
+  if (game.phase === "seal") return game.hidden;
+  if (game.phase === "signals") return game.pending;
+}
+
+function canDraftEquation(game, id) {
+  const target = equationTarget(game);
+  return Boolean(target && seatFor(game, id) && !Object.hasOwn(target, id));
+}
+
 const equation = {
   minimumPlayers: 2,
+  moveError(game, id, move) {
+    if (move?.type === "lock" && canDraftEquation(game, id)) return game.notes[id];
+  },
   create(options) {
     const game = engineGame(options, true);
     game.length = cells;
@@ -517,7 +530,7 @@ const equation = {
     const seated = Boolean(seatFor(game, id));
     const sealed = game.phase === "seal";
     const over = game.phase === "finished";
-    const canDraft = seated && (sealed && !Object.hasOwn(game.hidden, id) || game.phase === "signals" && !Object.hasOwn(game.pending, id));
+    const canDraft = canDraftEquation(game, id);
     const draft = game.drafts[id] ?? "";
     const rows = owner => game.history.filter(line => line.id === owner).flatMap(line => line.marks ?
       [...print(line.guess)].map((text, index) => ({ text, tone: line.marks[index] })) :
@@ -544,16 +557,15 @@ const equation = {
       ...(over ? game.seats.filter(seat => game.hidden[seat.id]).map(seat => board(`${seat.name}의 정답 수식`, game.length,
         [...print(game.hidden[seat.id])].map(text => ({ text, tone: "blue" })))) : [])],
       groups: canDraft ? [group("숫자와 연산 타일", symbols.map(token => control(print(token), { type: "tile", token }, "blue"))),
-        ...(draft.length === game.length ? [group("수식 보드", [control(sealed ? "수식 봉인" : "추측 뒤집어 놓기", { type: "lock" }, "gold")])] : [])] : [],
+        ...(draft.length === game.length ? [group("조립한 수식", [control(sealed ? "수식 봉인" : "추측 뒤집어 놓기", { type: "lock" }, "gold")])] : [])] : [],
       entry: canDraft ? textEntry(sealed ? "봉인할 수식" : "상대 수식 추측", { type: "lock" },
-        sealed ? "수식 봉인" : "추측 뒤집어 놓기", game.length + 4) : undefined,
+        sealed ? "입력한 수식 봉인" : "입력한 추측 뒤집어 놓기", game.length + 4) : undefined,
     };
   },
   act(game, id, move, now) {
-    if (!move || !seatFor(game, id) || !["seal", "signals"].includes(game.phase)) return false;
+    if (!move || !canDraftEquation(game, id)) return false;
     const sealed = game.phase === "seal";
-    const target = sealed ? game.hidden : game.pending;
-    if (Object.hasOwn(target, id)) return false;
+    const target = equationTarget(game);
     if (move.type === "tile" && symbols.includes(move.token) && game.drafts[id].length < game.length) {
       game.drafts[id] += move.token;
       game.notes[id] = undefined;
