@@ -30,6 +30,9 @@
 | T051 | Redraw a screen that failed to draw and open each screen at its top | ARCH | - | todo | shell |
 | T052 | Keep the seat and catch up after a pause or a stale tab | ARCH | T051 | todo | shell |
 | T053 | Phone page shell: no focus zoom, a start-up failure notice, an effects canvas that fits | ARCH | T052 | todo | shell |
+| T057 | Hover looks only where a pointer can hover, in the shared styles | ARCH | T055 | todo | - |
+| T058 | Match view retries the redraws it starts itself and marks the cube after it is set | ARCH | T054 | todo | - |
+| T059 | Server last-resort follow-ups: log a late failure and bound the stop test | ARCH | T056 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
