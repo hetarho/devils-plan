@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T08:45:54.226Z",
-  "sourceCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+  "snapshotAt": "2026-12-05T08:52:00.127Z",
+  "sourceCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
   "group": {
     "id": "resart",
     "branch": "gusta-session-self-improve-resart-833c60dc",
@@ -25,10 +25,10 @@
   },
   "summary": {
     "total": 6,
-    "completed": 4,
-    "remaining": 2,
+    "completed": 5,
+    "remaining": 1,
     "running": 0,
-    "review": 2,
+    "review": 1,
     "blocked": 0,
     "unassigned": 0
   },
@@ -40,16 +40,7 @@
         "T042"
       ],
       "lane": "card-coin-props",
-      "status": "ready"
-    },
-    {
-      "id": "T048",
-      "title": "Keep the God's Trial board clear of its tile tray on a phone",
-      "dep": [
-        "T044"
-      ],
-      "lane": "match-scroll-fit",
-      "status": "reviewing"
+      "status": "approved"
     }
   ],
   "attempts": [
@@ -178,6 +169,8 @@
       "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
       "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
       "submittedAt": "2026-12-05T08:41:27.501Z",
+      "integratedCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+      "integratedAt": "2026-12-05T08:45:59.223Z",
       "risk": null,
       "review": {
         "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
@@ -262,6 +255,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T08:41:22.488Z",
           "finishedAt": "2026-12-05T08:41:27.310Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:45:54.320Z",
+          "finishedAt": "2026-12-05T08:45:58.913Z"
         }
       ]
     },
@@ -375,7 +375,7 @@
       "contributors": [
         "w-fit"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-05T08:39:06.374Z",
       "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
@@ -387,11 +387,26 @@
       "review": {
         "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
         "owner": "r-1",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T048 at 782a256 (0fa5d0d changes only public/play.css; games/, public/*.js and tests untouched). (1) `min-height: auto` applies only under `[data-overflow=\"scroll\"]`, which fit() sets after its measurement: settle() clears the overflow mode before every measurement, so fit() and pressure() never see it. It changes the scroll-mode table row's minimum from 0 to the content's height, so a board taller than its row now makes the panel scroll instead of painting over the dock. This matches gauge(), which already sizes the board for 44px rows in scroll mode (match-view.js roomY). The panel's ResizeObserver watches its border box, which keeps its fixed height, so no fit loop. With `container-type: inline-size` the block size comes from content; cqh users inside the table (cube, poker grid, spread tables) resolve against an ancestor, so there is no cycle. Card Janggi, poker/code and spread boards are bounded by --board-width or cqh widths, so in scroll mode they only scroll where they overlapped before. (2) The tray rule (1,4,0) beats play.css:167 (1,3,0) and match.css:517, and its children rule beats `.match-control` padding and min-width. Density rules touch only section padding and the control min-height (32px at density 2). It is the exact complement of the narrow `:has(.match-shape)` rule at play.css:344-345. Which groups get `data-rack` (a drag group of more than 18 controls): in games/matches, only the God's Trial tray (workbench-pieces.mjs:465, 19-48 tiles) and the piece-puzzle trays (workbench-pieces.mjs:276, every control has `shape`, so `.match-shape` excludes them). The vault tray (:770) has one control. Card Janggi's hand has 5 cards and the Gradation cubes 10, the colour pieces in arena.mjs:1181 are under 18, and every other drag is a board cell. T042 prop pictures go only on non-drag controls, so `.match-picture` is future-proofing. Without `:has()` the whole selector is dropped and the tray keeps the old flex layout, while fix (1) still turns overlap into scroll. A 34px minimum gives about 35px tiles for '49' at 13px type and 32-36px height: legible and pressable. The worker's driver numbers (390x844 fits at density 2 with 0 overlaps; 360x740, 390x664 and 844x390 scroll as one panel) agree with this reading. Computer-use lines remain with the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/play.css:169-172 with public/match-view.js:688 (T048)",
+            "message": "The grid depends on `data-rack`, which disappears once 18 or fewer tiles remain (31 placed). The tray then jumps back to flex tiles with the 47px minimum and 9px padding, widening every tile and re-flowing the rows mid-game. It still fits and nothing breaks, but the tray visibly changes size. If that matters, key the grid to the group itself (a style from the game or a stable class) in a task that may touch match-view.js or the game module."
+          },
+          {
+            "priority": "P3",
+            "where": "spec/tasks/T048.match-scroll-overlap.md (## result limits)",
+            "message": "The limit says `.match-picture` is not in the base yet. T042 is in the base (5d2ce9b), and `.match-picture` was already drawn for server images before that. The exclusion holds by code read either way, because no picture control sits in a drag tray. Correct the sentence."
+          }
+        ],
         "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
         "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
         "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
-        "createdAt": "2026-12-05T08:43:55.312Z"
+        "createdAt": "2026-12-05T08:43:55.312Z",
+        "finishedAt": "2026-12-05T08:46:13.472Z"
       },
       "steps": [
         {
@@ -427,7 +442,7 @@
       "contributors": [
         "w-props"
       ],
-      "status": "ready",
+      "status": "approved",
       "reason": null,
       "createdAt": "2026-12-05T08:39:07.553Z",
       "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
@@ -436,6 +451,35 @@
       "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
       "submittedAt": "2026-12-05T08:43:38.410Z",
       "risk": null,
+      "review": {
+        "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T046 at 70941bf (code 94a70a4 changes only public/match-art.js and public/match.css; match-view.js, games/ and tests untouched). Routing: every rule is keyed by game id. A node spot check of artFor gives: hit -> card-deck, stay -> none, raise 1/4/7 -> chip/none/chip-stack, hand paper/purple -> card-face/card-face-hidden, the reveal drop cell -> card-slot, the log board (paper, no style) and the player table -> none, amber/red 'N번' -> piggy-bank/piggy-bank-passed, empty and gold cells -> none, coin 0/1 -> black/white coin, coin-trace vote -> reset-button, and branch-choice vote, Gradation vote and a Gradation 'N번' cell -> none. Defect class: board cells inherit the T042 `.match-cell.match-prop` overflow clip and the picture's pointer-events none. The cell picture is min(100%, --prop-size), so the grid is not widened. The drop target and the drag source are the cell box. Density 1/2 scales both size and trim. Coin Trace has at most 4 seats (catalog.js:72), so bank cells stay above ~65px at 360 and the 10px trim stays inside the frame's 18.8% transparent top. Light ink: `.match-prop > .match-token-detail` (match.css:447) and `.match-cell.match-prop` colour beat the tone-paper ink rules (match.css:47-48) on later source order at equal or higher specificity, with no @layer or !important. T042 props keep their own explicit label colours. Non-colour cues: the dashed outline on the reveal slot while a card is held, the double ring on the passed bank, and 공개/비공개 text under each card. Accessible names, aria and the cell focus outline are unchanged, because the T042 no-outline rule targets only `.match-control`. The 52px card squares at 390 stay legible (the value at 1.15em, dark on the card face). The worker's runs at 390x844 and 1280x800 show density 0 with no overflow; anything tighter falls to fit()'s density and scroll modes. Computer-use lines remain with the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "scratchpad/t046/hit-bet-390.png vs public/match.css:447 (T046)",
+            "message": "In the worker's betting screenshot the shown card's '공개' is drawn in the old dark paper ink (about #584633) on the dark felt and is barely readable. 비공개 on the purple cards is light. The capture predates the light-detail rule: by cascade, match.css:447 (0,2,0, later) beats match.css:48 (0,2,0), so the final code should draw it light. That text is now the only hidden/shown cue, so the coordinator should confirm '공개' reads light at the integration gate (acceptance line 1)."
+          },
+          {
+            "priority": "P3",
+            "where": "public/match-art.js:59 with public/match.css:469-470 (T046)",
+            "message": "`match-prop-card-face-hidden` carries no style of its own. Hidden and shown cards draw the same card-face frame and differ only by the one-syllable 비 prefix under them. The purple/paper colour cue they had before is gone. This meets the contract ('told apart without colour'), but at a glance all hand cards look alike. Optionally give the hidden class a small mark (a corner seal or eye-off badge) or dim the shown card's frame."
+          },
+          {
+            "priority": "P3",
+            "where": "public/match.css:32 (T046)",
+            "message": "In reveal-card the draggable hand cards are buttons, so `button.match-cell:not(:disabled):hover` still draws its rectangular gold outline around the whole clear cell. Props elsewhere dropped the tile look (T042 removes the outline only for `.match-control`). This is cosmetic only, and the keyboard focus outline on cells should stay."
+          }
+        ],
+        "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+        "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+        "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+        "createdAt": "2026-12-05T08:46:16.333Z",
+        "finishedAt": "2026-12-05T08:51:29.244Z"
+      },
       "steps": [
         {
           "taskId": "T046",
@@ -1943,6 +1987,162 @@
         "T043",
         "T045"
       ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 65,
+      "at": "2026-12-05T08:45:59.000Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:45:54.320Z",
+            "finishedAt": "2026-12-05T08:45:58.913Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 66,
+      "at": "2026-12-05T08:45:59.223Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+        "integratedAt": "2026-12-05T08:45:59.223Z"
+      }
+    },
+    {
+      "sequence": 67,
+      "at": "2026-12-05T08:46:13.472Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T048 at 782a256 (0fa5d0d changes only public/play.css; games/, public/*.js and tests untouched). (1) `min-height: auto` applies only under `[data-overflow=\"scroll\"]`, which fit() sets after its measurement: settle() clears the overflow mode before every measurement, so fit() and pressure() never see it. It changes the scroll-mode table row's minimum from 0 to the content's height, so a board taller than its row now makes the panel scroll instead of painting over the dock. This matches gauge(), which already sizes the board for 44px rows in scroll mode (match-view.js roomY). The panel's ResizeObserver watches its border box, which keeps its fixed height, so no fit loop. With `container-type: inline-size` the block size comes from content; cqh users inside the table (cube, poker grid, spread tables) resolve against an ancestor, so there is no cycle. Card Janggi, poker/code and spread boards are bounded by --board-width or cqh widths, so in scroll mode they only scroll where they overlapped before. (2) The tray rule (1,4,0) beats play.css:167 (1,3,0) and match.css:517, and its children rule beats `.match-control` padding and min-width. Density rules touch only section padding and the control min-height (32px at density 2). It is the exact complement of the narrow `:has(.match-shape)` rule at play.css:344-345. Which groups get `data-rack` (a drag group of more than 18 controls): in games/matches, only the God's Trial tray (workbench-pieces.mjs:465, 19-48 tiles) and the piece-puzzle trays (workbench-pieces.mjs:276, every control has `shape`, so `.match-shape` excludes them). The vault tray (:770) has one control. Card Janggi's hand has 5 cards and the Gradation cubes 10, the colour pieces in arena.mjs:1181 are under 18, and every other drag is a board cell. T042 prop pictures go only on non-drag controls, so `.match-picture` is future-proofing. Without `:has()` the whole selector is dropped and the tray keeps the old flex layout, while fix (1) still turns overlap into scroll. A 34px minimum gives about 35px tiles for '49' at 13px type and 32-36px height: legible and pressable. The worker's driver numbers (390x844 fits at density 2 with 0 overlaps; 360x740, 390x664 and 844x390 scroll as one panel) agree with this reading. Computer-use lines remain with the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/play.css:169-172 with public/match-view.js:688 (T048)",
+              "message": "The grid depends on `data-rack`, which disappears once 18 or fewer tiles remain (31 placed). The tray then jumps back to flex tiles with the 47px minimum and 9px padding, widening every tile and re-flowing the rows mid-game. It still fits and nothing breaks, but the tray visibly changes size. If that matters, key the grid to the group itself (a style from the game or a stable class) in a task that may touch match-view.js or the game module."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T048.match-scroll-overlap.md (## result limits)",
+              "message": "The limit says `.match-picture` is not in the base yet. T042 is in the base (5d2ce9b), and `.match-picture` was already drawn for server images before that. The exclusion holds by code read either way, because no picture control sits in a drag tray. Correct the sentence."
+            }
+          ],
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+          "createdAt": "2026-12-05T08:43:55.312Z",
+          "finishedAt": "2026-12-05T08:46:13.472Z"
+        }
+      }
+    },
+    {
+      "sequence": 68,
+      "at": "2026-12-05T08:46:16.333Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+          "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+          "createdAt": "2026-12-05T08:46:16.333Z"
+        }
+      }
+    },
+    {
+      "sequence": 69,
+      "at": "2026-12-05T08:51:29.244Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T046 at 70941bf (code 94a70a4 changes only public/match-art.js and public/match.css; match-view.js, games/ and tests untouched). Routing: every rule is keyed by game id. A node spot check of artFor gives: hit -> card-deck, stay -> none, raise 1/4/7 -> chip/none/chip-stack, hand paper/purple -> card-face/card-face-hidden, the reveal drop cell -> card-slot, the log board (paper, no style) and the player table -> none, amber/red 'N번' -> piggy-bank/piggy-bank-passed, empty and gold cells -> none, coin 0/1 -> black/white coin, coin-trace vote -> reset-button, and branch-choice vote, Gradation vote and a Gradation 'N번' cell -> none. Defect class: board cells inherit the T042 `.match-cell.match-prop` overflow clip and the picture's pointer-events none. The cell picture is min(100%, --prop-size), so the grid is not widened. The drop target and the drag source are the cell box. Density 1/2 scales both size and trim. Coin Trace has at most 4 seats (catalog.js:72), so bank cells stay above ~65px at 360 and the 10px trim stays inside the frame's 18.8% transparent top. Light ink: `.match-prop > .match-token-detail` (match.css:447) and `.match-cell.match-prop` colour beat the tone-paper ink rules (match.css:47-48) on later source order at equal or higher specificity, with no @layer or !important. T042 props keep their own explicit label colours. Non-colour cues: the dashed outline on the reveal slot while a card is held, the double ring on the passed bank, and 공개/비공개 text under each card. Accessible names, aria and the cell focus outline are unchanged, because the T042 no-outline rule targets only `.match-control`. The 52px card squares at 390 stay legible (the value at 1.15em, dark on the card face). The worker's runs at 390x844 and 1280x800 show density 0 with no overflow; anything tighter falls to fit()'s density and scroll modes. Computer-use lines remain with the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "scratchpad/t046/hit-bet-390.png vs public/match.css:447 (T046)",
+              "message": "In the worker's betting screenshot the shown card's '공개' is drawn in the old dark paper ink (about #584633) on the dark felt and is barely readable. 비공개 on the purple cards is light. The capture predates the light-detail rule: by cascade, match.css:447 (0,2,0, later) beats match.css:48 (0,2,0), so the final code should draw it light. That text is now the only hidden/shown cue, so the coordinator should confirm '공개' reads light at the integration gate (acceptance line 1)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match-art.js:59 with public/match.css:469-470 (T046)",
+              "message": "`match-prop-card-face-hidden` carries no style of its own. Hidden and shown cards draw the same card-face frame and differ only by the one-syllable 비 prefix under them. The purple/paper colour cue they had before is gone. This meets the contract ('told apart without colour'), but at a glance all hand cards look alike. Optionally give the hidden class a small mark (a corner seal or eye-off badge) or dim the shown card's frame."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:32 (T046)",
+              "message": "In reveal-card the draggable hand cards are buttons, so `button.match-cell:not(:disabled):hover` still draws its rectangular gold outline around the whole clear cell. Props elsewhere dropped the tile look (T042 removes the outline only for `.match-control`). This is cosmetic only, and the keyboard focus outline on cells should stay."
+            }
+          ],
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+          "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+          "createdAt": "2026-12-05T08:46:16.333Z",
+          "finishedAt": "2026-12-05T08:51:29.244Z"
+        }
+      }
+    },
+    {
+      "sequence": 70,
+      "at": "2026-12-05T08:51:58.846Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
