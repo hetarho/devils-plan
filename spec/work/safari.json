@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T13:34:10.790Z",
-  "sourceCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+  "snapshotAt": "2026-12-05T13:37:34.872Z",
+  "sourceCommit": "1573a2cbd6f16b35aa9668a994740473fb44ce26",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -11,6 +11,25 @@
       "workers": 3,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "1573a2cbd6f16b35aa9668a994740473fb44ce26",
+      "at": "2026-12-05T13:37:34.348Z",
+      "verified": false,
+      "owner": {
+        "tag": "safari",
+        "branch": "gusta-session-self-improve-safari-1d238c9c"
+      },
+      "checks": [
+        "npm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -372,6 +391,8 @@
       "submittedBase": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
       "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
       "submittedAt": "2026-12-05T13:32:48.347Z",
+      "integratedCommit": "1573a2cbd6f16b35aa9668a994740473fb44ce26",
+      "integratedAt": "2026-12-05T13:34:17.404Z",
       "risk": null,
       "review": {
         "id": "cf200520-90a9-48cc-b7d3-3df9e4e2043c",
@@ -428,6 +449,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T13:32:42.135Z",
           "finishedAt": "2026-12-05T13:32:48.213Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:34:11.090Z",
+          "finishedAt": "2026-12-05T13:34:17.147Z"
         }
       ]
     },
@@ -2368,6 +2396,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 158,
+      "at": "2026-12-05T13:34:17.221Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:34:11.090Z",
+            "finishedAt": "2026-12-05T13:34:17.147Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 159,
+      "at": "2026-12-05T13:34:17.404Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "1573a2cbd6f16b35aa9668a994740473fb44ce26",
+        "integratedAt": "2026-12-05T13:34:17.404Z"
+      }
+    },
+    {
+      "sequence": 160,
+      "at": "2026-12-05T13:37:34.354Z",
+      "type": "group",
+      "group": "safari",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "1573a2cbd6f16b35aa9668a994740473fb44ce26",
+          "at": "2026-12-05T13:37:34.348Z",
+          "verified": false,
+          "owner": {
+            "tag": "safari",
+            "branch": "gusta-session-self-improve-safari-1d238c9c"
+          },
+          "checks": [
+            "npm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
