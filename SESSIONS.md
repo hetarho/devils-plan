@@ -33,6 +33,7 @@
 - 261205 decided review/picture-props-261205 T042 T043 T044 T045: Which CSS-drawn game objects get pictures in this run → generic match hook with Hidden Word envelopes and buzzers, Heavy 13, Russian Roulette, Gomoku stones and Wall Go pawns (alt: all seventeen generic games at once | one game only) — owner invoked gusta-self-improve for this scope; visual-only, four file-disjoint units fit the 60 minute default
 - 261205 decided review/picture-props-261205: Publish the planning commit to origin/main with plan-push → kept on the session branch (alt: plan-push now) — task numbers are reserved remotely and the direct invocation grants no remote publication
 - 261205 decided review/picture-props-261205 T046: Adopt F7 in this run after all → yes, as T046 following T042 (alt: leave it for the next run) — T042 was submitted early, the frames already exist in the props atlas, and the unit fits the remaining time
+- 261205 decided review/picture-props-261205 T048: Fix the God's Trial phone overlap in this run → yes, as T048 (alt: park for a later run) — the owner asked for it during the run and it is a one-stylesheet layout bug reproduced at 390×844 and 360×740
 
 ## unlanded
 | id | tag | branch | commit | at |
