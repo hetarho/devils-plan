@@ -52,6 +52,7 @@
 | T046 | work | gusta-session-self-improve-resart-833c60dc | 68b14be765e4 | 2026-12-05T08:52Z |
 
 ## log
+- 261205 design fence board: rails reach the posts, undrawn edges shown as dashed lines between posts
 - 261205 fix equation-code: show the seal validation reason and distinguish typed submissions
 - 261205 T046 integrated
 - 261205 T048 integrated
@@ -71,4 +72,3 @@
 - 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
 - 261204 T035 done
 - 261204 T034 done
-- 261204 T033 done
