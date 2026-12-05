@@ -37,6 +37,7 @@
 - 261205 decided review/picture-props-261205 T046 T048: Finish T046 after the 60-minute budget ended at 17:45 KST → yes, with T048 (alt: stop at the submitted lanes only) — T046 was mid-implementation at 17:41 and the owner was told then that it would be finished unless they said stop; with the phone checks and closing the run ended at 18:35 KST, 50 minutes over
 - 261205 decided review/safari-screens-261205 T051 T052 T053 T054 T055 T056: Which Safari findings to implement under the owner gusta-self-improve call → F1–F13: recover from failed draws, keep the seat, catch up after a pause, one guarded reload for a stale tab, phone touch fixes, server guards (alt: fix only the tournament screen | wait for a real-device reproduction)
 - 261205 decided review/safari-screens-261205: Engine-difference findings F14 F15 F17 → rejected: WebKit and Chromium measured equal at 390×700, and ARCH-2 supports current Safari (alt: add fallbacks for Safari before 16)
+- 261205 decided ARCH-2: Supported browsers → current Chromium and current Safari on macOS, iOS and iPadOS, phone-sized touch screen first, as the owner asked on 261205 (alt: keep Chromium only)
 
 ## log
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
