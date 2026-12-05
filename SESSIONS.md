@@ -38,8 +38,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T042 | work | gusta-session-self-improve-resart-833c60dc | 5d2ce9b202cf | 2026-12-05T08:34Z |
+| T044 | work | gusta-session-self-improve-resart-833c60dc | f3fceea15426 | 2026-12-05T08:38Z |
 
 ## log
+- 261205 T044 integrated
 - 261205 T042 integrated
 - 261205 gusta-create-task review/picture-props-261205 F1-F6 → T042-T045
 - 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
@@ -59,4 +61,3 @@
 - 261204 gusta-update-ssot GAMES DESIGN start
 - 261204 T031 done
 - 261204 design room picker: fade mode highlights across each card and keep the catalogue still during selection
-- 261204 T030 done
