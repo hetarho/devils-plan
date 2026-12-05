@@ -207,15 +207,15 @@ function proceed(game, now, from) {
   settle(game, map, now);
 }
 
-export function playWallBoard(game, id, move, now) {
+export function playWallBoard(game, id, move, now, reject = () => false) {
   if (game.phase === "finished" || !move || typeof move !== "object") return false;
   const seat = actor(game);
-  if (seat.id !== id || seat.left) return false;
+  if (seat.id !== id || seat.left) return reject("내 차례가 되면 말을 움직일 수 있어요.");
   if (game.phase === "setup" && move.action === "setup") {
     const allowed = setupKinds(game);
     const kind = move.kind ?? allowed[0];
     if (!allowed.includes(kind) || !Number.isInteger(move.cell) || move.cell < 0 || move.cell >= total ||
-      game.pieces.some(piece => piece.cell === move.cell)) return false;
+      game.pieces.some(piece => piece.cell === move.cell)) return reject("놓을 말과 비어 있는 칸을 골라 주세요.");
     game.pieces.push({ id, color: seat.color, kind, cell: move.cell });
     advanceSetup(game, now);
     return true;
@@ -223,7 +223,7 @@ export function playWallBoard(game, id, move, now) {
   if (game.phase === "move" && move.action === "move") {
     const option = choices(game, seat).find(path => path.from === move.from && path.to === move.to &&
       (path.break ?? null) === (move.break ?? null));
-    if (!option) return false;
+    if (!option) return reject("고른 말로 이동할 수 있는 칸을 선택해 주세요.");
     if (option.break) {
       game.walls.delete(option.break);
       seat.breaker = false;
@@ -237,7 +237,7 @@ export function playWallBoard(game, id, move, now) {
   }
   if (game.phase === "wall" && move.action === "wall") {
     const option = borders(game.walls, game.moved).find(link => link.edge === move.edge);
-    if (!option) return false;
+    if (!option) return reject("이동한 칸에 맞닿은 빈 변에 벽을 놓아 주세요.");
     game.walls.add(option.edge);
     game.turns += 1;
     proceed(game, now, game.index + 1);

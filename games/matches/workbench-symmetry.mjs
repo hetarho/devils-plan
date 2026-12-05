@@ -50,15 +50,15 @@ function view(game, id) {
     set: player.panel, pieces: assembled(game, player, player.panel), locked } };
 }
 
-function act(game, id, data) {
+function act(game, id, data, now, reject = () => false) {
   const player = seatOf(game, id);
   if (!player || !data || game.phase !== 'work' || game.order.includes(id)) return false;
   if (data.type === 'buzz') { buzz(game, player); return true; }
   const { set, piece, x, y, angle } = data;
-  if (!Number.isInteger(set) || !game.sets[set]) return false;
+  if (!Number.isInteger(set) || !game.sets[set]) return reject("화면에 표시된 색을 골라 주세요.");
   if (data.type === 'panel') { player.panel = set; return true; }
   if (data.type !== 'pose' || set !== player.panel || !Number.isInteger(piece) ||
-      !game.sets[set].pieces[piece] || 'flip' in data || ![x, y, angle].every(Number.isFinite)) return false;
+      !game.sets[set].pieces[piece] || 'flip' in data || ![x, y, angle].every(Number.isFinite)) return reject('현재 색의 조각은 이동하거나 회전할 수 있어요.');
   player.work[set][piece] = fitPose({ outline: game.sets[set].pieces[piece].outline, x, y, angle: normalAngle(angle) });
   player.message = undefined;
   return true;

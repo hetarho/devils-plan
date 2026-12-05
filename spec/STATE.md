@@ -25,7 +25,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T049 | Explain rejected gameplay actions | PLAY | - | todo | - |
+| T049 | Explain rejected gameplay actions | PLAY | - | doing@261205.errs | - |
 | T050 | Keep gameplay warnings visible | PLAY | T049 | todo | - |
 
 ## work

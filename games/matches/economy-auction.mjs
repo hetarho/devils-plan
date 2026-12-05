@@ -106,7 +106,7 @@ function startAuction(game, now) {
   if (active(game).every(row => row.bid !== null)) settleRound(game, now);
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = game.players.find(row => row.id === id);
   if (!move || !player || player.dropped || game.phase === "finished") return false;
   if (game.phase === "tag") {
@@ -115,16 +115,17 @@ function act(game, id, move, now) {
     if (active(game).every(row => row.shape !== null)) startAuction(game, now);
     return true;
   }
-  if (game.phase !== "auction" || player.bid !== null) return false;
+  if (player.bid !== null) return reject("이번 경매에 이미 입찰했어요.");
+  if (game.phase !== "auction") return reject("경매가 열리면 입찰할 수 있어요.");
   if (move.type === "redeem") {
-    if (!spare(game, player)) return false;
+    if (!spare(game, player)) return reject("1점 토큰으로 바꿀 피스가 없거나 교환 한도에 도달했어요.");
     game.pieces.spend(id);
     player.coins.push({ value: 1, id: bank.length + player.minted });
     player.minted += 1;
     return true;
   }
   if (move.type === "coin" || move.type === "load") {
-    if (!player.coins.some(coin => coin.id === move.coin)) return false;
+    if (!player.coins.some(coin => coin.id === move.coin)) return reject("아직 쓰지 않은 내 토큰을 골라 주세요.");
     if (move.type === "coin" && player.tray.has(move.coin)) player.tray.delete(move.coin);
     else player.tray.add(move.coin);
     return true;
@@ -135,7 +136,7 @@ function act(game, id, move, now) {
     player.tray.clear();
   } else if (move.type === "pass" && !player.coins.length) {
     player.dropped = game.round;
-  } else return false;
+  } else return reject(move.type === "pass" ? "토큰을 모두 쓴 뒤에 입찰을 포기할 수 있어요." : "입찰함에 토큰을 하나 이상 담아 주세요.");
   if (active(game).every(row => row.bid !== null)) settleRound(game, now);
   return true;
 }

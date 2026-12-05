@@ -148,12 +148,20 @@ test("every catalogue entry starts its own game and former substitutes reject an
       assert.equal(matches.get(id).minimumPlayers ?? 1, minSeats, id);
       assert.ok(started.match.title, id);
       assert.equal(started.puzzle, undefined, id);
-      await request(path + "/answer", { gameIndex: 0, matchId: started.matchId, round: 0, value: 3 }, token, 409);
-      await request(path + "/turn", { gameIndex: 0, matchId: started.matchId, turn: "stale", value: { type: "move" } }, token, 409);
     } else if (dedicated.has(id)) assert.ok(started[dedicated.get(id)]);
     else {
       assert.ok(started.puzzle);
       assert.equal(started.roundLimit, id === GAME_ID ? 1 : 3, id);
+    }
+    const board = started.match ?? started[dedicated.get(id)];
+    const position = { gameIndex: started.gameIndex, matchId: started.matchId };
+    if (board) {
+      assert.equal((await request(path + "/answer", { ...position, round: 0, value: 3 }, token, 409)).code, "stale_turn", id);
+      const stale = await request(path + "/turn", { ...position, turn: "stale", value: { type: "move" } }, token, 409);
+      assert.equal(stale.code, "stale_turn", id);
+      const rejected = await request(path + "/turn", { ...position, turn: board.turn, value: [] }, token, 400);
+      assert.equal(rejected.code, "invalid_move", id);
+      assert.match(rejected.message, /화면에서 다시 선택/, id);
     }
     await request(path + "/leave", {}, token);
   }
@@ -323,7 +331,9 @@ test("roulette tools are turn-bound, shared actions are public, and private tool
   };
   await waitFor(state.selfId);
   const first = { gameIndex: 0, turn: room.roulette.turn, value: { tool: "private", tile: 5 } };
-  await request(path + "/turn", first, guest, 409);
+  const unavailable = await request(path + "/turn", first, guest, 409);
+  assert.equal(unavailable.code, "unavailable_move");
+  assert.match(unavailable.message, /내 차례에만/);
   await request(path + "/turn", { ...first, value: { tool: ["private"], tile: 5 } }, host, 400);
   room = await request(path + "/turn", first, host);
   assert.equal(room.roulette.credits, 14);
@@ -641,7 +651,8 @@ test("equation seal errors explain the invalid equation and preserve the private
     room = await request(path + "/turn", matchMove(room, { type: "tile", token }), host);
   }
   const invalid = await request(path + "/turn", matchMove(room, { type: "lock" }), host, 400);
-  assert.match(invalid.message, /등식이 성립하지/);
+  assert.equal(invalid.code, "invalid_move");
+  assert.match(invalid.message, /등호로 나눈 식을 계산했을 때 모두 같은 값/);
   assert.equal(room.match.entry.submitLabel, "입력한 수식 봉인");
   const after = await request(path, undefined, host);
   assert.equal(after.match.phase, "seal");
@@ -650,6 +661,23 @@ test("equation seal errors explain the invalid equation and preserve the private
   const sealed = await request(path + "/turn", matchMove(after, { type: "lock", value: "3^3+13=40" }), host);
   assert.equal(sealed.match.entry, undefined);
   assert.equal(sealed.match.boards.find(board => board.label === "내 봉인 수식").cells.map(cell => cell.text).join(""), "3^3+13=40");
+});
+
+test("rejected board moves explain the rule, and stale actions leave the board alone", async t => {
+  const request = await roomClient(t, () => 0);
+  const { state, token: host } = await request("", { title: "울타리", name: "방장" }, undefined, 201);
+  const path = "/" + state.code;
+  const { token: guest } = await request(path + "/join", { name: "참가자" }, undefined, 201);
+  const room = await request(path + "/start", { game: "loop-fence" }, host);
+  const diagonal = await request(path + "/turn", matchMove(room, { type: "edge", from: 0, to: 2 }), host, 400);
+  assert.equal(diagonal.code, "invalid_move");
+  assert.match(diagonal.message, /가로나 세로로 바로 이웃/);
+  const stale = await request(path + "/turn", { ...matchMove(room, { type: "edge", from: 0, to: 1 }), turn: "stale" }, host, 409);
+  assert.equal(stale.code, "stale_turn");
+  assert.deepEqual((await request(path, undefined, host)).match, room.match);
+  assert.doesNotMatch((await request(path, undefined, guest)).match.help, /가로나 세로로 바로 이웃한 두 점/);
+  const accepted = await request(path + "/turn", matchMove(room, { type: "edge", from: 0, to: 1 }), host);
+  assert.notDeepEqual(accepted.match, room.match);
 });
 
 function gardenMove(room, move) {

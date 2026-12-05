@@ -93,7 +93,7 @@ const solved = (game, player) => closedLoop(player.edges) &&
 const progress = game => player => [...game.hints.values()]
   .filter(({ sides, hint }) => hint && sidesDrawn(player, sides) === hint).length;
 
-function act(game, id, move) {
+function act(game, id, move, now, reject = () => false) {
   const player = seatOf(game, id);
   if (!player || !move || game.phase !== "draw" || game.order.includes(id)) return false;
   if (move.type === "tool" && ["fence", "cross"].includes(move.tool)) player.tool = move.tool;
@@ -104,10 +104,10 @@ function act(game, id, move) {
     const { width, height } = game;
     const { from, to } = move;
     const limit = (width + 1) * (height + 1);
-    if (![from, to].every(point => Number.isInteger(point) && point >= 0 && point < limit)) return false;
+    if (![from, to].every(point => Number.isInteger(point) && point >= 0 && point < limit)) return reject("판 안에서 두 점을 골라 주세요.");
     const xGap = Math.abs(from % (width + 1) - to % (width + 1));
     const yGap = Math.abs(Math.floor(from / (width + 1)) - Math.floor(to / (width + 1)));
-    if (xGap + yGap !== 1) return false;
+    if (xGap + yGap !== 1) return reject("가로나 세로로 바로 이웃한 두 점을 이어 주세요.");
     const [include, exclude] = player.tool === "cross" ? [player.marks, player.edges] : [player.edges, player.marks];
     const code = edgeCode(from, to);
     if (!include.delete(code)) {
@@ -115,7 +115,7 @@ function act(game, id, move) {
       exclude.delete(code);
     }
     player.message = undefined;
-  } else return false;
+  } else return reject("울타리나 × 표시를 놓거나 정답을 확인해 주세요.");
   return true;
 }
 

@@ -360,14 +360,15 @@ function botVote(game, row) {
   }
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = playerFor(game, id);
   if (!player || player.left || !move || typeof move !== "object") return false;
   if (game.phase === "vote") {
-    if (move.type !== "vote" || !int(move.choice, 0, 1) || player.choices[game.ballot] !== undefined || !ballotFor(game, game.ballot, player)) return false;
+    if (player.choices[game.ballot] !== undefined) return reject("이번 선택을 이미 제출했어요.");
+    if (move.type !== "vote" || !int(move.choice, 0, 1) || !ballotFor(game, game.ballot, player)) return reject("이번 투표에서 표시된 선택지 중 하나를 골라 주세요.");
     if (game.ballot === 8) {
       const pledge = move.choice === 0 ? move.pieces ?? 0 : 0;
-      if (!int(pledge, 0, pledgeCap(game, id))) return false;
+      if (!int(pledge, 0, pledgeCap(game, id))) return reject(`바칠 피스는 0~${pledgeCap(game, id)}개 사이에서 골라 주세요.`);
       player.pledge = pledge;
     }
     player.choices[game.ballot] = move.choice;
@@ -375,7 +376,9 @@ function act(game, id, move, now) {
     return true;
   }
   if (game.phase === "cubes") {
-    if (move.type !== "count" || !int(move.value, 1, 250) || player.cube || now < (player.cubeLock ?? 0)) return false;
+    if (player.cube) return reject("이미 큐브 개수를 맞혔어요.");
+    if (now < (player.cubeLock ?? 0)) return reject("재입력 대기 시간이 끝나면 다시 맞힐 수 있어요.");
+    if (move.type !== "count" || !int(move.value, 1, 250)) return reject("큐브 개수는 1~250 사이의 정수로 입력해 주세요.");
     if (move.value === game.cubes.answer) {
       player.cube = true;
       game.rank.push(id);
@@ -393,7 +396,9 @@ function act(game, id, move, now) {
   }
   if (game.phase === "garden") {
     const before = game.garden.turn;
-    if (move.type !== "garden" || move.gardenTurn !== before || !playGarden(game.garden, id, move.move, now)) return false;
+    if (move.type !== "garden") return false;
+    if (move.gardenTurn !== before) return reject("이미 지나간 차례예요.", "stale_turn");
+    if (!playGarden(game.garden, id, move.move, now, false, reject)) return false;
     syncGarden(game, now, before);
     return true;
   }
@@ -407,7 +412,7 @@ function act(game, id, move, now) {
   }
   if (game.child) {
     const mark = childMark(game.child);
-    if (!game.child.descriptor.act(game.child.state, id, move, now)) return false;
+    if (!game.child.descriptor.act(game.child.state, id, move, now, reject)) return false;
     syncChild(game, mark, now);
     return true;
   }

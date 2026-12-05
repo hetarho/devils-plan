@@ -229,7 +229,7 @@ const gradation = {
         ])] : [],
     };
   },
-  act(game, id, action, now) {
+  act(game, id, action, now, reject = () => false) {
     const slot = game.entries[id];
     if (!seatFor(game, id) || !slot || !action) return false;
     if (game.phase === "set-cups" && !slot.locked) {
@@ -239,11 +239,15 @@ const gradation = {
       } else if (action.type === "lock" && slot.tray.length === 7) {
         slot.locked = true;
         if (game.duel.every(other => game.entries[other].locked)) cupsTurn(game, now);
-      } else return false;
+      } else if (action.type === "add") return reject("컵은 최대 일곱 개, 같은 숫자는 두 개까지 담을 수 있어요.");
+      else if (action.type === "lock") return reject("컵 일곱 개를 담은 뒤 확정해 주세요.");
+      else return reject("빼려는 컵을 다시 선택해 주세요.");
       return true;
     }
-    if (game.phase !== "play-cup" || game.actor !== id || action.type !== "cup" ||
-        !validIndex(action.index, slot.tray.length) || slot.used.has(action.index)) return false;
+    if (game.phase !== "play-cup" || game.actor !== id) return reject("내 차례가 되면 컵을 고를 수 있어요.");
+    if (action.type !== "cup" || !validIndex(action.index, slot.tray.length) || slot.used.has(action.index)) {
+      return reject("아직 사용하지 않은 컵을 골라 주세요.");
+    }
     cupsChoose(game, id, action.index, now);
     return true;
   },
@@ -344,7 +348,9 @@ function equationError(value, length) {
   if (/(^|[^0-9])0[0-9]/.test(value)) return "0으로 시작하는 두 자리 이상의 수가 들어 있어요.";
   const [first, ...rest] = value.split("=").map(exact);
   if (!first || rest.includes(null)) return "계산할 수 없는 식이에요. 0으로 나누기, 0의 0제곱, 너무 큰 거듭제곱은 쓸 수 없어요.";
-  if (rest.some(side => side[0] * first[1] !== first[0] * side[1])) return "등식이 성립하지 않아요.";
+  if (rest.some(side => side[0] * first[1] !== first[0] * side[1])) {
+    return "등식이 성립하지 않아요. 등호로 나눈 식을 계산했을 때 모두 같은 값이어야 해요.";
+  }
   return undefined;
 }
 
@@ -516,9 +522,6 @@ function canDraftEquation(game, id) {
 
 const equation = {
   minimumPlayers: 2,
-  moveError(game, id, move) {
-    if (move?.type === "lock" && canDraftEquation(game, id)) return game.notes[id];
-  },
   create(options) {
     const game = engineGame(options, true);
     game.length = cells;
@@ -562,8 +565,8 @@ const equation = {
         sealed ? "입력한 수식 봉인" : "입력한 추측 뒤집어 놓기", game.length + 4) : undefined,
     };
   },
-  act(game, id, move, now) {
-    if (!move || !canDraftEquation(game, id)) return false;
+  act(game, id, move, now, reject = () => false) {
+    if (!move || !canDraftEquation(game, id)) return reject("이미 제출했거나 수식을 입력할 수 있는 단계가 끝났어요.");
     const sealed = game.phase === "seal";
     const target = equationTarget(game);
     if (move.type === "tile" && symbols.includes(move.token) && game.drafts[id].length < game.length) {
@@ -582,7 +585,7 @@ const equation = {
     // An answer must follow the card; a guess only has to fill the cells with the sixteen symbols.
     game.notes[id] = sealed ? equationError(expression, game.length) :
       freeGuess(expression, game.length) ? undefined : `숫자와 기호로 ${game.length}칸을 정확히 채워 주세요.`;
-    if (game.notes[id]) return false;
+    if (game.notes[id]) return reject(game.notes[id]);
     target[id] = expression;
     if (game.seats.every(seat => seat.left || Object.hasOwn(target, seat.id))) {
       if (sealed) eqNext(game, now);
