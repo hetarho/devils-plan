@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-05T11:46:32.190Z",
+  "sourceCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+  "group": {
+    "id": "safari",
+    "branch": "gusta-session-self-improve-safari-1d238c9c",
+    "status": "active",
+    "createdAt": "2026-12-05T11:40:44.773Z",
+    "limits": {
+      "workers": 3,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T051",
+      "T052",
+      "T053",
+      "T054",
+      "T055",
+      "T056"
+    ]
+  },
+  "summary": {
+    "total": 6,
+    "completed": 1,
+    "remaining": 5,
+    "running": 5,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T051",
+      "title": "Redraw a screen that failed to draw and open each screen at its top",
+      "dep": [],
+      "lane": "shell",
+      "status": "doing"
+    },
+    {
+      "id": "T052",
+      "title": "Keep the seat and catch up after a pause or a stale tab",
+      "dep": [
+        "T051"
+      ],
+      "lane": "shell",
+      "status": "doing"
+    },
+    {
+      "id": "T053",
+      "title": "Phone page shell: no focus zoom, a start-up failure notice, an effects canvas that fits",
+      "dep": [
+        "T052"
+      ],
+      "lane": "shell",
+      "status": "doing"
+    },
+    {
+      "id": "T054",
+      "title": "Redraw a failed match table and release the cube renderer",
+      "dep": [],
+      "lane": "views",
+      "status": "doing"
+    },
+    {
+      "id": "T055",
+      "title": "Touch behaviour on game tables",
+      "dep": [
+        "T054"
+      ],
+      "lane": "views",
+      "status": "doing"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "group": "safari",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "lane": "shell",
+      "owner": "shell-worker",
+      "contributors": [
+        "shell-worker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-05T11:40:57.974Z",
+      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+    },
+    {
+      "id": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "group": "safari",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "lane": "views",
+      "owner": "views-worker",
+      "contributors": [
+        "views-worker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-05T11:40:59.075Z",
+      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+    },
+    {
+      "id": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "group": "safari",
+      "taskId": "T056",
+      "tasks": [
+        "T056"
+      ],
+      "lane": null,
+      "owner": "server-worker",
+      "contributors": [
+        "server-worker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T11:41:00.052Z",
+      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+      "verifiedCommit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+      "submittedBase": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+      "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
+      "submittedAt": "2026-12-05T11:43:19.138Z",
+      "risk": null,
+      "review": {
+        "id": "88e06749-2e6f-42cc-99eb-d765fc80f6fd",
+        "owner": "reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T056 meets all three acceptance items. Error replies moved verbatim into failRequest, and a base-versus-commit comparison of 11 error routes returned identical status, headers and body. The start-up block, including the new handlers, only runs when server.mjs is the entry point, so node --test does not install the unhandledRejection or SIGTERM handlers. The child-process test passed 16 runs in parallel, finished in under 0.7 s each and left no process behind.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "server.mjs:684-688 (T056 failRequest)",
+            "message": "When response.headersSent is true, the error is dropped without being logged, and the socket is destroyed even when the response has already ended (writableEnded), which could cut off an unflushed body. No current route can reach this branch, because every sendJson is returned, so this is optional hardening: log the error in this branch and skip destroy() when response.writableEnded is true."
+          },
+          {
+            "priority": "P3",
+            "where": "test.mjs:1166 (T056 SIGTERM test)",
+            "message": "The wait for 'stray rejection' on stderr has no limit, and the test sets no timeout. If a regression stopped the log from appearing, npm test (and CI) would hang instead of failing. Optional fix: pass { timeout: 10000 } to the test or bound the loop."
+          }
+        ],
+        "commit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+        "baseCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+        "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
+        "createdAt": "2026-12-05T11:44:20.172Z",
+        "finishedAt": "2026-12-05T11:46:24.831Z"
+      },
+      "steps": [
+        {
+          "taskId": "T056",
+          "commit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+          "at": "2026-12-05T11:43:19.129Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:43:13.008Z",
+              "finishedAt": "2026-12-05T11:43:19.008Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T11:43:13.008Z",
+          "finishedAt": "2026-12-05T11:43:19.008Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 87,
+      "at": "2026-12-05T11:40:44.802Z",
+      "type": "group",
+      "group": "safari",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "safari",
+        "branch": "gusta-session-self-improve-safari-1d238c9c",
+        "status": "preparing",
+        "createdAt": "2026-12-05T11:40:44.773Z",
+        "limits": {
+          "workers": 3,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T051",
+          "T052",
+          "T053",
+          "T054",
+          "T055",
+          "T056"
+        ]
+      }
+    },
+    {
+      "sequence": 88,
+      "at": "2026-12-05T11:40:44.838Z",
+      "type": "group",
+      "group": "safari",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 89,
+      "at": "2026-12-05T11:40:57.974Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "09294b8a-f185-48de-bafe-78744e2a08a3",
+        "group": "safari",
+        "taskId": "T051",
+        "tasks": [
+          "T051",
+          "T052",
+          "T053"
+        ],
+        "lane": "shell",
+        "owner": "shell-worker",
+        "contributors": [
+          "shell-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T11:40:57.974Z",
+        "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+      }
+    },
+    {
+      "sequence": 90,
+      "at": "2026-12-05T11:40:58.613Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 91,
+      "at": "2026-12-05T11:40:59.075Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+        "group": "safari",
+        "taskId": "T054",
+        "tasks": [
+          "T054",
+          "T055"
+        ],
+        "lane": "views",
+        "owner": "views-worker",
+        "contributors": [
+          "views-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T11:40:59.075Z",
+        "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+      }
+    },
+    {
+      "sequence": 92,
+      "at": "2026-12-05T11:40:59.610Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 93,
+      "at": "2026-12-05T11:41:00.052Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+        "group": "safari",
+        "taskId": "T056",
+        "tasks": [
+          "T056"
+        ],
+        "lane": null,
+        "owner": "server-worker",
+        "contributors": [
+          "server-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T11:41:00.052Z",
+        "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+      }
+    },
+    {
+      "sequence": 94,
+      "at": "2026-12-05T11:41:00.568Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 95,
+      "at": "2026-12-05T11:43:12.882Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 96,
+      "at": "2026-12-05T11:43:19.138Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+        "submittedBase": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+        "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
+        "submittedAt": "2026-12-05T11:43:19.138Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T056",
+            "commit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+            "at": "2026-12-05T11:43:19.129Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:43:13.008Z",
+                "finishedAt": "2026-12-05T11:43:19.008Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T11:43:13.008Z",
+            "finishedAt": "2026-12-05T11:43:19.008Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 97,
+      "at": "2026-12-05T11:44:20.172Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "88e06749-2e6f-42cc-99eb-d765fc80f6fd",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+          "baseCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+          "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
+          "createdAt": "2026-12-05T11:44:20.172Z"
+        }
+      }
+    },
+    {
+      "sequence": 98,
+      "at": "2026-12-05T11:46:24.831Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "88e06749-2e6f-42cc-99eb-d765fc80f6fd",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T056 meets all three acceptance items. Error replies moved verbatim into failRequest, and a base-versus-commit comparison of 11 error routes returned identical status, headers and body. The start-up block, including the new handlers, only runs when server.mjs is the entry point, so node --test does not install the unhandledRejection or SIGTERM handlers. The child-process test passed 16 runs in parallel, finished in under 0.7 s each and left no process behind.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "server.mjs:684-688 (T056 failRequest)",
+              "message": "When response.headersSent is true, the error is dropped without being logged, and the socket is destroyed even when the response has already ended (writableEnded), which could cut off an unflushed body. No current route can reach this branch, because every sendJson is returned, so this is optional hardening: log the error in this branch and skip destroy() when response.writableEnded is true."
+            },
+            {
+              "priority": "P3",
+              "where": "test.mjs:1166 (T056 SIGTERM test)",
+              "message": "The wait for 'stray rejection' on stderr has no limit, and the test sets no timeout. If a regression stopped the log from appearing, npm test (and CI) would hang instead of failing. Optional fix: pass { timeout: 10000 } to the test or bound the loop."
+            }
+          ],
+          "commit": "58b7c0d8efa3627fc3b194a8813f6dab1ebca0c8",
+          "baseCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+          "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
+          "createdAt": "2026-12-05T11:44:20.172Z",
+          "finishedAt": "2026-12-05T11:46:24.831Z"
+        }
+      }
+    },
+    {
+      "sequence": 99,
+      "at": "2026-12-05T11:46:31.062Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
