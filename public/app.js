@@ -38,6 +38,9 @@ let catalogue;
 const challenge = createChallengeView($("variant-board"), $("answer-controls"), $("answer-form"), $("question-help"));
 const profileKey = "brain-games-id";
 const membershipKey = "brain-games-room";
+const reloadKey = "brain-games-reload";
+// A tab whose code is out of date reloads itself at most once in this window.
+const RELOAD_GUARD_MS = 5 * 60 * 1000;
 const invited = new URL(location.href).searchParams.get("room");
 let inviteCode = /^\d{6}$/.test(invited || "") ? invited : null;
 let playerId = readStorage("localStorage", profileKey) || "";
@@ -78,6 +81,26 @@ function writeStorage(storage, key, value) {
     if (value) window[storage].setItem(key, value);
     else window[storage].removeItem(key);
   } catch { /* The current tab can still play. */ }
+}
+
+let reloading = false;
+// Reload once when this tab's code can no longer draw a screen, but only when the page itself can be fetched,
+// so a phone that is offline keeps the screen it has. The membership in sessionStorage brings the player back.
+async function reloadOnce() {
+  if (reloading) return;
+  const last = Number(readStorage("sessionStorage", reloadKey)) || 0;
+  if (Date.now() - last < RELOAD_GUARD_MS) return;
+  reloading = true;
+  try {
+    const response = await fetch(location.href, { cache: "no-store" });
+    if (!response.ok) return;
+  } catch {
+    return;
+  } finally {
+    reloading = false;
+  }
+  writeStorage("sessionStorage", reloadKey, String(Date.now()));
+  location.reload();
 }
 
 function readMembership() {
@@ -526,8 +549,9 @@ function openTabletop(load, onPlay, gameId) {
   target.replaceChildren(placeholder);
 
   let phase = "loading";
-  let latest, view;
+  let latest, view, imported = false;
   load().then(createView => {
+    imported = true;
     loadedTabletops.set(load, createView);
     if (phase === "disposed") return;
     const { state, selfId, serverTime, receivedAt } = latest;
@@ -551,6 +575,7 @@ function openTabletop(load, onPlay, gameId) {
     reload.addEventListener("click", () => location.reload());
     placeholder.append(reload);
     target.replaceChildren(placeholder);
+    if (!imported) reloadOnce();
   });
 
   return {
@@ -872,6 +897,7 @@ async function perform(trigger, operation) {
       console.error("Unable to update the game screen", error);
       message = SCREEN_ERROR;
       screenError = true;
+      if (drawFailures >= 2) reloadOnce();
     }
     if (screen === "game") showGameWarning(message, trigger);
     else showNotice(message);
@@ -1180,6 +1206,8 @@ $("rematch").addEventListener("click", event => roomAction("rematch", event.curr
 
 async function poll() {
   if (busy || polling || (!membership && screen !== "rooms")) return;
+  // A hidden room list waits; inside a room the cadence stays, since turn sounds depend on it.
+  if (!membership && document.hidden) return;
   polling = true;
   const version = revision;
   try {
@@ -1206,7 +1234,9 @@ async function poll() {
       // The room answered but its screen failed to draw: keep polling so the next answer draws it again.
       console.error("Unable to draw the room", error);
       showScreenError();
-    } else if (membership && [403, 404].includes(error.status)) {
+      if (drawFailures >= 2) reloadOnce();
+    } else if (membership && [403, 404].includes(error.status) && error.code !== "connection") {
+      // Only the room server's own answer closes the room; an error page in between keeps the seat.
       saveMembership(null);
       room = undefined;
       drawnRoom = undefined;
@@ -1229,6 +1259,20 @@ else {
   saveMembership(null);
   showScreen("identity");
 }
+// A tab back from the background, from the back-forward cache or from a lost network catches up at once,
+// and redraws an unchanged room so its clocks restart from the fresh server time.
+function catchUp() {
+  drawnRoom = undefined;
+  poll();
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) catchUp();
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) catchUp();
+});
+window.addEventListener("online", catchUp);
+
 async function schedulePoll() {
   try {
     await poll();
