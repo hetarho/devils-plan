@@ -127,6 +127,8 @@ export function createBoard(canvas) {
   canvas.dataset.renderer = "canvas";
   let loading;
   let round;
+  let disposed = false;
+  let lostListener;
 
   function renderCurrent() {
     if (round) active.set(round.board, performance.now() - round.start);
@@ -134,6 +136,7 @@ export function createBoard(canvas) {
 
   function loadStudio() {
     loading = import("./studio-board.js").then(({ createStudioBoard }) => {
+      if (disposed) return;
       const next = canvas.cloneNode(false);
       const studio = createStudioBoard(next);
       if (!studio) return;
@@ -142,7 +145,7 @@ export function createBoard(canvas) {
       canvas.replaceWith(next);
       canvas = next;
       active = studio;
-      next.addEventListener("webglcontextlost", () => {
+      lostListener = () => {
         const replacement = next.cloneNode(false);
         replacement.dataset.renderer = "canvas";
         studio.dispose();
@@ -150,7 +153,8 @@ export function createBoard(canvas) {
         canvas = replacement;
         active = createCanvasBoard(canvas);
         renderCurrent();
-      }, { once: true });
+      };
+      next.addEventListener("webglcontextlost", lostListener, { once: true });
       renderCurrent();
     }).catch(() => {
       // Keep the working Canvas view when the renderer cannot start.
@@ -159,6 +163,7 @@ export function createBoard(canvas) {
 
   return {
     set(board, elapsed) {
+      if (disposed) return;
       round = { board, start: performance.now() - Math.max(0, elapsed) };
       renderCurrent();
       if (!loading) loadStudio();
@@ -166,6 +171,13 @@ export function createBoard(canvas) {
     clear() {
       round = undefined;
       active.clear();
+    },
+    // Gives back the renderer and its WebGL context. A studio module still loading is discarded when it arrives.
+    dispose() {
+      disposed = true;
+      round = undefined;
+      if (lostListener) canvas.removeEventListener("webglcontextlost", lostListener);
+      active.dispose();
     },
   };
 }

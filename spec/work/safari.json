@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T11:58:22.391Z",
-  "sourceCommit": "226c1719780ab61e0928d4387e22ac3989f39e05",
+  "snapshotAt": "2026-12-05T13:02:38.962Z",
+  "sourceCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -25,11 +25,11 @@
   },
   "summary": {
     "total": 6,
-    "completed": 1,
-    "remaining": 5,
+    "completed": 3,
+    "remaining": 3,
     "running": 0,
     "review": 0,
-    "blocked": 5,
+    "blocked": 3,
     "unassigned": 0
   },
   "tasks": [
@@ -38,7 +38,7 @@
       "title": "Redraw a screen that failed to draw and open each screen at its top",
       "dep": [],
       "lane": "shell",
-      "status": "blocked"
+      "status": "changes_requested"
     },
     {
       "id": "T052",
@@ -47,7 +47,7 @@
         "T051"
       ],
       "lane": "shell",
-      "status": "blocked"
+      "status": "changes_requested"
     },
     {
       "id": "T053",
@@ -56,30 +56,14 @@
         "T052"
       ],
       "lane": "shell",
-      "status": "blocked"
-    },
-    {
-      "id": "T054",
-      "title": "Redraw a failed match table and release the cube renderer",
-      "dep": [],
-      "lane": "views",
-      "status": "blocked"
-    },
-    {
-      "id": "T055",
-      "title": "Touch behaviour on game tables",
-      "dep": [
-        "T054"
-      ],
-      "lane": "views",
-      "status": "blocked"
+      "status": "changes_requested"
     }
   ],
   "attempts": [
     {
       "id": "09294b8a-f185-48de-bafe-78744e2a08a3",
       "group": "safari",
-      "taskId": "T051",
+      "taskId": "T053",
       "tasks": [
         "T051",
         "T052",
@@ -90,15 +74,109 @@
       "contributors": [
         "shell-worker"
       ],
-      "status": "blocked",
-      "reason": "T053: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+      "status": "changes_requested",
+      "reason": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
       "createdAt": "2026-12-05T11:40:57.974Z",
-      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+      "verifiedCommit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+      "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
+      "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+      "submittedAt": "2026-12-05T11:59:21.537Z",
+      "risk": null,
+      "review": {
+        "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+        "owner": "reviewer-1",
+        "status": "changes_requested",
+        "verdict": "changes_requested",
+        "summary": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+        "findings": [
+          {
+            "priority": "P2",
+            "where": "public/app.js:615-655 (T051 renderGame)",
+            "message": "T051's retry only works when the throw happens outside renderGame's own mount dedupe. Line 616 sets activeBoard = key before the table is mounted. If mounting throws (a synchronous createView of an already-loaded view returned by openTabletop, challenge.mount, renderRoulette, or board.set for a cube), the next poll retries applyRoom, but the check activeBoard !== key is false, so nothing is mounted. tabletop?.update is then a no-op and renderGame finishes. drawnRoom is set and clearScreenError() removes the warning. The player is left with an empty table and no message until the key changes, which is F1's 'empty game screen that no later poll redraws'. Reproduction: in a cube or flag round, or in a match whose view module is already loaded, make the mount throw once; the second poll ends with #variant-board empty and no game warning. Fix: catch errors in the mount block (lines 615-647), reset activeBoard to undefined, destroy the half-built tabletop and set it to undefined, then rethrow, so the retry mounts again. lobbySeatsKey at public/app.js:304-305 follows the same set-before-draw pattern and could take the same guard."
+          },
+          {
+            "priority": "P2",
+            "where": "public/effects.js:40-49 (T053 effects canvas resize)",
+            "message": "The new early return compares only the backing size and skips context.setTransform as well. In Chromium a page zoom changes innerWidth and devicePixelRatio in inverse proportion, so the rounded backing size usually stays the same. At DPR 1, 1240x640, a zoom to 125% gives innerWidth 992 x 1.25 = 1240 and innerHeight 512 x 1.25 = 640. resize() then returns and the transform stays at the old ratio, so bursts and rain are drawn at 1/1.25 scale toward the top-left. 110% behaves the same; I checked this in an isolated model of resize(). The base code reset the transform on every resize, so this is a desktop regression that breaks the 'no visible desktop change' rule. Fix: skip only when width, height and ratio are all unchanged (keep the last ratio), or always call setTransform and skip only the width/height assignment."
+          },
+          {
+            "priority": "P3",
+            "where": "public/app.js:900 and public/app.js:1230 (T051 perform/clearScreenError)",
+            "message": "perform's catch now sets screenError for any non-RoomRequestError, including action-path bugs that are not draw failures (for example, challenge.focus throwing after a successful applyRoom). The next successful poll calls clearScreenError, which removes that message within 0.4-1.2 s even though nothing was redrawn. Before this change the message stayed until the next action. Consider setting screenError only when the failure came from applyRoom (drawFailures > 0), or clearing only after a draw that follows a failed draw."
+          },
+          {
+            "priority": "P3",
+            "where": "public/app.js:86-104 (T052 reloadOnce)",
+            "message": "The reload guard relies on writeStorage, which fails silently. If sessionStorage can be read but not written (quota) while the membership is already stored, every load that hits the trigger reloads again without limit. Consider reading the stamp back after writing it and skipping the reload when it did not stick. Also note that with a persistent draw bug, as opposed to stale code, the page reloads once every RELOAD_GUARD_MS (five minutes) for as long as the bug lasts. That follows the spec, but the orchestrator should know about it."
+          },
+          {
+            "priority": "P3",
+            "where": "public/app.js:554-579 (T051/T052 openTabletop, pre-existing)",
+            "message": "When a view module loads but its first view.update throws, the .catch shows 'game screen could not be loaded' with a manual reload button and sets phase to 'failed'. imported is true, so reloadOnce is not called, and drawFailures is not incremented. renderGame does not remount because activeBoard is set, so that state is never redrawn automatically, even though T054 now makes the match view safe to call again. This was not introduced here and is outside the impl notes. It is noted because it is the first-match-after-tournament-start path the owner reported. Consider keeping the created view when only the draw threw, so the next update retries."
+          },
+          {
+            "priority": "P3",
+            "where": "public/tournament-view.js:300-302 (T052 countdown re-arm)",
+            "message": "deadline is now recomputed from serverTime on every poll, about every 1.2 s, rather than once per state. Changes in network latency can therefore move the ceil-rounded seconds back by 1 near a boundary. This is cosmetic. A possible fix is to recompute only on catch-up, or only when the new deadline differs by more than about 500 ms."
+          }
+        ],
+        "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+        "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+        "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+        "createdAt": "2026-12-05T11:59:44.485Z",
+        "finishedAt": "2026-12-05T12:02:19.811Z"
+      },
+      "steps": [
+        {
+          "taskId": "T051",
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "at": "2026-12-05T11:59:21.528Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:59:15.248Z",
+              "finishedAt": "2026-12-05T11:59:21.398Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T052",
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "at": "2026-12-05T11:59:21.528Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:59:15.248Z",
+              "finishedAt": "2026-12-05T11:59:21.398Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T053",
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "at": "2026-12-05T11:59:21.528Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:59:15.248Z",
+              "finishedAt": "2026-12-05T11:59:21.398Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T11:59:15.248Z",
+          "finishedAt": "2026-12-05T11:59:21.398Z"
+        }
+      ]
     },
     {
       "id": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
       "group": "safari",
-      "taskId": "T054",
+      "taskId": "T055",
       "tasks": [
         "T054",
         "T055"
@@ -108,10 +186,77 @@
       "contributors": [
         "views-worker"
       ],
-      "status": "blocked",
-      "reason": "T054: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T11:40:59.075Z",
-      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
+      "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+      "verifiedCommit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+      "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
+      "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
+      "submittedAt": "2026-12-05T11:59:24.421Z",
+      "risk": null,
+      "review": {
+        "id": "5390dc6b-d962-4b83-bed5-b8b7ca87e874",
+        "owner": "reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T054 and T055 meet their acceptance. When a match draw throws, lastContent and match-measuring are cleared and the error is rethrown. release() has already cleared drag and holding, and pendingView is unset, so the same view is drawn again on the next app update. The only gap is that controls is a partial map until then, so stale nodes cannot start a drag in the roughly 400 ms before the redraw. board.dispose() removes the context-lost listener before releasing the context. Calling it twice is harmless because the second loss is skipped by isContextLost. A studio module that finishes loading after dispose is discarded, and the app's long-lived board is untouched. A selector-by-selector comparison of match/tabletop/tables/symmetry.css against the base found every rule and declaration kept; the only changes are added declarations, the new touch-action rule, and the :is() splits with equal specificity and order. No :hover remains outside @media (hover: hover). touch-action: manipulation sits only on table roots, and the effective touch-action is the intersection along ancestors, so children that set none or pan-y keep it. npm test passes (266 tests).",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/match-view.js:535-540 and public/match-view.js:150 (T054 flush/redeal)",
+            "message": "A view that was deferred during a drag (pendingView), or redrawn by the wide-media change, is drawn later from flush() or redeal(). The app has already counted that room state as drawn (applyRoom returned normally). If that later draw throws, lastContent is cleared, but the next poll with the same state is deduped by drawnRoom, so the table stays half-drawn until the state changes or the tab catches up. Optional: have the match view retry its own last view on the next frame or the next update call, or report the failure to the app so its drawn state is cleared."
+          },
+          {
+            "priority": "P3",
+            "where": "public/match-view.js:572-586 (T054 showCube)",
+            "message": "showCube records cubeShown = key before cubeBoard.set runs. This is the same set-before-draw pattern this task removes from the table draw: if set throws, the same cube state is skipped on later updates. Optional: assign cubeShown after set succeeds."
+          },
+          {
+            "priority": "P3",
+            "where": "public/effects.css:145-146 (T055 scope gap; hand off to the planner/orchestrator)",
+            "message": "T055 wrapped every hover look in match.css, tabletop.css and tables.css, as its acceptance asks. However, effects.css:145-146 still apply an unconditional :hover brightness, lift and shadow to button.match-cell and button.match-control. On iOS a tapped match control therefore still stays lifted and brightened, so the goal 'a tapped control does not stay lit' is only partly met. The probe checked only the outline. Similar unconditional hover rules remain in play.css:107 (info/help chips), style.css:504 (roulette tokens) and design-system.css:90/95 (.primary/.secondary). effects.css is in the shell lane's touch list, so this needs a planning decision (a follow-up task or an addition to T053) rather than a T055 fix."
+          }
+        ],
+        "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+        "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+        "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
+        "createdAt": "2026-12-05T12:02:24.021Z",
+        "finishedAt": "2026-12-05T12:04:10.174Z"
+      },
+      "steps": [
+        {
+          "taskId": "T054",
+          "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+          "at": "2026-12-05T11:59:24.412Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:59:18.406Z",
+              "finishedAt": "2026-12-05T11:59:24.289Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T055",
+          "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+          "at": "2026-12-05T11:59:24.412Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T11:59:18.406Z",
+              "finishedAt": "2026-12-05T11:59:24.289Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T11:59:18.406Z",
+          "finishedAt": "2026-12-05T11:59:24.289Z"
+        }
+      ]
     },
     {
       "id": "841b688d-8467-46a9-b9a7-f915a25a4b97",
@@ -635,6 +780,347 @@
       "changes": {
         "status": "blocked",
         "reason": "T053: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+      }
+    },
+    {
+      "sequence": 108,
+      "at": "2026-12-05T11:59:15.133Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 109,
+      "at": "2026-12-05T11:59:18.287Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 110,
+      "at": "2026-12-05T11:59:21.537Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T053",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+        "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
+        "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+        "submittedAt": "2026-12-05T11:59:21.537Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T051",
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "at": "2026-12-05T11:59:21.528Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:15.248Z",
+                "finishedAt": "2026-12-05T11:59:21.398Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T052",
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "at": "2026-12-05T11:59:21.528Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:15.248Z",
+                "finishedAt": "2026-12-05T11:59:21.398Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T053",
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "at": "2026-12-05T11:59:21.528Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:15.248Z",
+                "finishedAt": "2026-12-05T11:59:21.398Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T11:59:15.248Z",
+            "finishedAt": "2026-12-05T11:59:21.398Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 111,
+      "at": "2026-12-05T11:59:24.421Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T055",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+        "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
+        "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
+        "submittedAt": "2026-12-05T11:59:24.421Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T054",
+            "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+            "at": "2026-12-05T11:59:24.412Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:18.406Z",
+                "finishedAt": "2026-12-05T11:59:24.289Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T055",
+            "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+            "at": "2026-12-05T11:59:24.412Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:18.406Z",
+                "finishedAt": "2026-12-05T11:59:24.289Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T11:59:18.406Z",
+            "finishedAt": "2026-12-05T11:59:24.289Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 112,
+      "at": "2026-12-05T11:59:44.485Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+          "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+          "createdAt": "2026-12-05T11:59:44.485Z"
+        }
+      }
+    },
+    {
+      "sequence": 113,
+      "at": "2026-12-05T12:02:19.811Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+        "review": {
+          "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+          "owner": "reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/app.js:615-655 (T051 renderGame)",
+              "message": "T051's retry only works when the throw happens outside renderGame's own mount dedupe. Line 616 sets activeBoard = key before the table is mounted. If mounting throws (a synchronous createView of an already-loaded view returned by openTabletop, challenge.mount, renderRoulette, or board.set for a cube), the next poll retries applyRoom, but the check activeBoard !== key is false, so nothing is mounted. tabletop?.update is then a no-op and renderGame finishes. drawnRoom is set and clearScreenError() removes the warning. The player is left with an empty table and no message until the key changes, which is F1's 'empty game screen that no later poll redraws'. Reproduction: in a cube or flag round, or in a match whose view module is already loaded, make the mount throw once; the second poll ends with #variant-board empty and no game warning. Fix: catch errors in the mount block (lines 615-647), reset activeBoard to undefined, destroy the half-built tabletop and set it to undefined, then rethrow, so the retry mounts again. lobbySeatsKey at public/app.js:304-305 follows the same set-before-draw pattern and could take the same guard."
+            },
+            {
+              "priority": "P2",
+              "where": "public/effects.js:40-49 (T053 effects canvas resize)",
+              "message": "The new early return compares only the backing size and skips context.setTransform as well. In Chromium a page zoom changes innerWidth and devicePixelRatio in inverse proportion, so the rounded backing size usually stays the same. At DPR 1, 1240x640, a zoom to 125% gives innerWidth 992 x 1.25 = 1240 and innerHeight 512 x 1.25 = 640. resize() then returns and the transform stays at the old ratio, so bursts and rain are drawn at 1/1.25 scale toward the top-left. 110% behaves the same; I checked this in an isolated model of resize(). The base code reset the transform on every resize, so this is a desktop regression that breaks the 'no visible desktop change' rule. Fix: skip only when width, height and ratio are all unchanged (keep the last ratio), or always call setTransform and skip only the width/height assignment."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:900 and public/app.js:1230 (T051 perform/clearScreenError)",
+              "message": "perform's catch now sets screenError for any non-RoomRequestError, including action-path bugs that are not draw failures (for example, challenge.focus throwing after a successful applyRoom). The next successful poll calls clearScreenError, which removes that message within 0.4-1.2 s even though nothing was redrawn. Before this change the message stayed until the next action. Consider setting screenError only when the failure came from applyRoom (drawFailures > 0), or clearing only after a draw that follows a failed draw."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:86-104 (T052 reloadOnce)",
+              "message": "The reload guard relies on writeStorage, which fails silently. If sessionStorage can be read but not written (quota) while the membership is already stored, every load that hits the trigger reloads again without limit. Consider reading the stamp back after writing it and skipping the reload when it did not stick. Also note that with a persistent draw bug, as opposed to stale code, the page reloads once every RELOAD_GUARD_MS (five minutes) for as long as the bug lasts. That follows the spec, but the orchestrator should know about it."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:554-579 (T051/T052 openTabletop, pre-existing)",
+              "message": "When a view module loads but its first view.update throws, the .catch shows 'game screen could not be loaded' with a manual reload button and sets phase to 'failed'. imported is true, so reloadOnce is not called, and drawFailures is not incremented. renderGame does not remount because activeBoard is set, so that state is never redrawn automatically, even though T054 now makes the match view safe to call again. This was not introduced here and is outside the impl notes. It is noted because it is the first-match-after-tournament-start path the owner reported. Consider keeping the created view when only the draw threw, so the next update retries."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tournament-view.js:300-302 (T052 countdown re-arm)",
+              "message": "deadline is now recomputed from serverTime on every poll, about every 1.2 s, rather than once per state. Changes in network latency can therefore move the ceil-rounded seconds back by 1 near a boundary. This is cosmetic. A possible fix is to recompute only on catch-up, or only when the new deadline differs by more than about 500 ms."
+            }
+          ],
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+          "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+          "createdAt": "2026-12-05T11:59:44.485Z",
+          "finishedAt": "2026-12-05T12:02:19.811Z"
+        }
+      }
+    },
+    {
+      "sequence": 114,
+      "at": "2026-12-05T12:02:24.021Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5390dc6b-d962-4b83-bed5-b8b7ca87e874",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+          "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+          "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
+          "createdAt": "2026-12-05T12:02:24.021Z"
+        }
+      }
+    },
+    {
+      "sequence": 115,
+      "at": "2026-12-05T12:04:10.174Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "5390dc6b-d962-4b83-bed5-b8b7ca87e874",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T054 and T055 meet their acceptance. When a match draw throws, lastContent and match-measuring are cleared and the error is rethrown. release() has already cleared drag and holding, and pendingView is unset, so the same view is drawn again on the next app update. The only gap is that controls is a partial map until then, so stale nodes cannot start a drag in the roughly 400 ms before the redraw. board.dispose() removes the context-lost listener before releasing the context. Calling it twice is harmless because the second loss is skipped by isContextLost. A studio module that finishes loading after dispose is discarded, and the app's long-lived board is untouched. A selector-by-selector comparison of match/tabletop/tables/symmetry.css against the base found every rule and declaration kept; the only changes are added declarations, the new touch-action rule, and the :is() splits with equal specificity and order. No :hover remains outside @media (hover: hover). touch-action: manipulation sits only on table roots, and the effective touch-action is the intersection along ancestors, so children that set none or pan-y keep it. npm test passes (266 tests).",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/match-view.js:535-540 and public/match-view.js:150 (T054 flush/redeal)",
+              "message": "A view that was deferred during a drag (pendingView), or redrawn by the wide-media change, is drawn later from flush() or redeal(). The app has already counted that room state as drawn (applyRoom returned normally). If that later draw throws, lastContent is cleared, but the next poll with the same state is deduped by drawnRoom, so the table stays half-drawn until the state changes or the tab catches up. Optional: have the match view retry its own last view on the next frame or the next update call, or report the failure to the app so its drawn state is cleared."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match-view.js:572-586 (T054 showCube)",
+              "message": "showCube records cubeShown = key before cubeBoard.set runs. This is the same set-before-draw pattern this task removes from the table draw: if set throws, the same cube state is skipped on later updates. Optional: assign cubeShown after set succeeds."
+            },
+            {
+              "priority": "P3",
+              "where": "public/effects.css:145-146 (T055 scope gap; hand off to the planner/orchestrator)",
+              "message": "T055 wrapped every hover look in match.css, tabletop.css and tables.css, as its acceptance asks. However, effects.css:145-146 still apply an unconditional :hover brightness, lift and shadow to button.match-cell and button.match-control. On iOS a tapped match control therefore still stays lifted and brightened, so the goal 'a tapped control does not stay lit' is only partly met. The probe checked only the outline. Similar unconditional hover rules remain in play.css:107 (info/help chips), style.css:504 (roulette tokens) and design-system.css:90/95 (.primary/.secondary). effects.css is in the shell lane's touch list, so this needs a planning decision (a follow-up task or an addition to T053) rather than a T055 fix."
+            }
+          ],
+          "commit": "3c9defd4b14fce4fb5e5ede9750491238be209c6",
+          "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+          "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
+          "createdAt": "2026-12-05T12:02:24.021Z",
+          "finishedAt": "2026-12-05T12:04:10.174Z"
+        }
+      }
+    },
+    {
+      "sequence": 116,
+      "at": "2026-12-05T13:02:37.828Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

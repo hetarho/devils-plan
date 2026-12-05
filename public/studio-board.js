@@ -163,6 +163,8 @@ export function createStudioBoard(canvas) {
       for (const object of scene.children) object.shadow?.dispose();
       environment.dispose();
       renderer.dispose();
+      // Dropping the renderer leaves its context to the garbage collector; Safari allows few at once.
+      if (!context.isContextLost()) renderer.forceContextLoss();
     },
   };
 }
