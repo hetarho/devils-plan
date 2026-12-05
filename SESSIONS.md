@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| errs | ihaelam-ui-MacBookPro | pair | 2026-12-05T09:25Z | 2026-12-05T09:30Z | T050 | gusta-session-start-errs-ee9c541a | 1c5b3e37122d | af733cfca0707626424b1589 |
+| errs | ihaelam-ui-MacBookPro | pair | 2026-12-05T09:25Z | 2026-12-05T09:33Z | - | gusta-session-start-errs-ee9c541a | 4979705ebd3a | af733cfca0707626424b1589 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -51,8 +51,10 @@
 | T048 | work | gusta-session-self-improve-resart-833c60dc | 8518323b46b5 | 2026-12-05T08:52Z |
 | T046 | work | gusta-session-self-improve-resart-833c60dc | 68b14be765e4 | 2026-12-05T08:52Z |
 | T049 | errs | gusta-session-start-errs-ee9c541a | cef508f09f01 | 2026-12-05T09:30Z |
+| T050 | errs | gusta-session-start-errs-ee9c541a | 4979705ebd3a | 2026-12-05T09:33Z |
 
 ## log
+- 261205 T050 done
 - 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
 - 261205 T049 done
 - 261205 design fence board: rails reach the posts, undrawn edges shown as dashed lines between posts
@@ -72,4 +74,3 @@
 - 261204 T037 integrated
 - 261204 T036 integrated
 - 261204 gusta-create-task review/ui-motion-261204 T036–T038; planning publication held for the final main update by owner request
-- 261204 gusta-self-improve: game UI, motion and performance; finish 21:00 KST; hourly session-branch pushes; main at finish only
