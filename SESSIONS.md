@@ -37,6 +37,7 @@
 - 261205 decided review/picture-props-261205 T046 T048: Finish T046 after the 60-minute budget ended at 17:45 KST → yes, with T048 (alt: stop at the submitted lanes only) — T046 was mid-implementation at 17:41 and the owner was told then that it would be finished unless they said stop; with the phone checks and closing the run ended at 18:35 KST, 50 minutes over
 
 ## log
+- 261205 fix hidden-word: keep current public hints visible and preserve stage numbers
 - 261205 T050 done
 - 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
 - 261205 T049 done
@@ -56,4 +57,3 @@
 - 261204 T038 integrated
 - 261204 T037 integrated
 - 261204 T036 integrated
-- 261204 gusta-create-task review/ui-motion-261204 T036–T038; planning publication held for the final main update by owner request
