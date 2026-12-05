@@ -41,6 +41,7 @@
 - 261205 parked review/safari-screens-261205: F18 build identity: a new X-Build response header plus an automatic reload on the room list when the build changes needs the owner (recommended: adopt; it stops a stale tab before it breaks)
 - 261205 parked review/safari-screens-261205 ARCH-1: F19 every code push to main rolls out the API and drops every room in play; persisting rooms or gating rollouts changes ARCH-1 or the deploy flow and needs the owner
 - 261205 parked review/safari-screens-261205: Real Safari could not be driven: turn on Allow remote automation in Safari Settings > Developer to let sessions check real Safari; iPhone-only items (focus zoom, held drag, double tap) await a device check after landing
+- 261205 suggest review/safari-screens-261205: F20 F21 later cycles: a DOM-free room sync module with tests, one engine table in server.mjs, one per-game fact table in the catalogue
 
 ## log
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
