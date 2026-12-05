@@ -35,6 +35,7 @@
 - 261205 decided review/picture-props-261205 T048: Fix the God's Trial phone overlap in this run → yes, as T048 (alt: park for a later run) — the owner asked for it during the run and it is a one-stylesheet layout bug reproduced at 390×844 and 360×740
 - 261205 decided review/picture-props-261205 T046 T048: Finish T046 after the 60-minute budget ended at 17:45 KST → yes, with T048 (alt: stop at the submitted lanes only) — T046 was mid-implementation at 17:41 and the owner was told then that it would be finished unless they said stop; the run ended near 18:15 KST, about 30 minutes over
 - 261205 parked review/picture-props-261205: F9: pictures for the vault room objects and for each player's cards on the HIT, STAY table need either Korean label matching on the client or new per-card cells in the view the server sends. The owner chooses; the second changes the server view and its tests
+- 261205 parked review/picture-props-261205 DESIGN-6: F11: Memory Poker and Secret Code card faces are drawn in CSS and DESIGN-6 fixes how they look. Drawing them from an atlas needs the owner to revise DESIGN-6 first
 
 ## unlanded
 | id | tag | branch | commit | at |
