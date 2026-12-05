@@ -43,6 +43,10 @@ let inviteCode = /^\d{6}$/.test(invited || "") ? invited : null;
 let playerId = readStorage("localStorage", profileKey) || "";
 let membership = readMembership();
 let room;
+// The last room state whose screen finished drawing; a state that failed to draw is drawn again on the next poll.
+let drawnRoom;
+let drawFailures = 0;
+let screenError = false;
 let screen;
 let busy = false;
 let polling = false;
@@ -113,26 +117,50 @@ $("dismiss-game-warning").addEventListener("click", () => {
   trigger.focus({ preventScroll: true });
 });
 
+const SCREEN_ERROR = "게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.";
+
+// One failing cleanup step must not leave the others undone.
+function safely(step) {
+  try { step(); } catch (error) { console.error("Unable to clear the previous screen", error); }
+}
+
 function showScreen(next) {
   if (screen === next) return;
+  const left = screen;
   screen = next;
   for (const id of screens) $(id).hidden = id !== next;
+  // Each screen opens at its top; a game screen never scrolls.
+  window.scrollTo(0, 0);
   $("player-label").textContent = playerId;
   $("player-menu").hidden = !playerId || !["rooms", "settings"].includes(next);
   if (next !== "game") {
     gameConnectionLost = false;
     connectionDismissed = false;
-    showGameWarning();
-    board.clear();
-    challenge.clear();
-    tabletop?.destroy();
+    safely(() => showGameWarning());
+    safely(() => board.clear());
+    safely(() => challenge.clear());
+    safely(() => tabletop?.destroy());
     tabletop = undefined;
     activeBoard = undefined;
-    $("table-info").replaceChildren();
-    showInfoSheet(false);
+    safely(() => $("table-info").replaceChildren());
+    safely(() => showInfoSheet(false));
+    if (left === "game") safely(() => closeSheet());
   }
   if (next === "rooms") renderedRooms = undefined;
-  $(next + "-heading").focus({ preventScroll: true });
+  $(next + "-heading")?.focus({ preventScroll: true });
+}
+
+function showScreenError() {
+  screenError = true;
+  if (screen === "game") showGameWarning(SCREEN_ERROR);
+  else showNotice(SCREEN_ERROR);
+}
+
+function clearScreenError() {
+  if (!screenError) return;
+  screenError = false;
+  if (gameWarning === SCREEN_ERROR) showGameWarning();
+  if ($("notice").textContent === SCREEN_ERROR) showNotice();
 }
 
 class RoomRequestError extends Error {
@@ -710,27 +738,39 @@ function renderGame(oldRoom, serverTime) {
 
 function applyRoom(data) {
   const { serverTime, ...state } = data;
-  if (JSON.stringify(room) === JSON.stringify(state)) return;
+  const key = JSON.stringify(state);
+  if (key === drawnRoom) return;
   const oldRoom = room;
   room = state;
-  if (oldRoom?.code !== room.code || oldRoom?.matchId !== room.matchId) showGameWarning();
-  if (room.stage === "lobby") {
-    if (room.mode === "practice") {
-      if (screen === "picker") renderPicker();
-      else openPicker();
-    } else if (screen === "picker" && room.hostId === room.selfId) renderPicker();
-    else {
-      renderLobby();
-      showScreen("lobby");
+  try {
+    if (oldRoom?.code !== room.code || oldRoom?.matchId !== room.matchId) showGameWarning();
+    if (room.stage === "lobby") {
+      if (room.mode === "practice") {
+        if (screen === "picker") renderPicker();
+        else openPicker();
+      } else if (screen === "picker" && room.hostId === room.selfId) renderPicker();
+      else {
+        renderLobby();
+        showScreen("lobby");
+      }
+    } else if (room.stage === "interlude") {
+      tournamentView.update(room, serverTime);
+      showScreen("tournament");
+    } else {
+      showScreen("game");
+      renderGame(oldRoom, serverTime);
     }
-  } else if (room.stage === "interlude") {
-    tournamentView.update(room, serverTime);
-    showScreen("tournament");
-  } else {
-    showScreen("game");
-    renderGame(oldRoom, serverTime);
+  } catch (error) {
+    drawFailures += 1;
+    throw error;
   }
-  announce(oldRoom?.code === room.code ? oldRoom : undefined);
+  drawnRoom = key;
+  drawFailures = 0;
+  try {
+    announce(oldRoom?.code === room.code ? oldRoom : undefined);
+  } catch (error) {
+    console.error("Unable to announce the room change", error);
+  }
 }
 
 function turnOwner(state) {
@@ -830,7 +870,8 @@ async function perform(trigger, operation) {
         "서버 응답을 받지 못했어요. 연결이 돌아오면 판을 확인한 뒤 다시 시도해 주세요." : error.message;
     } else {
       console.error("Unable to update the game screen", error);
-      message = "게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.";
+      message = SCREEN_ERROR;
+      screenError = true;
     }
     if (screen === "game") showGameWarning(message, trigger);
     else showNotice(message);
@@ -878,6 +919,7 @@ function roomAction(action, trigger, payload = {}) {
     if (action === "leave") {
       saveMembership(null);
       room = undefined;
+      drawnRoom = undefined;
       showRooms();
     } else {
       applyRoom(data);
@@ -1154,13 +1196,20 @@ async function poll() {
       connectionDismissed = false;
       renderGameWarning();
     }
-    if (membership) applyRoom(next);
-    else if (screen === "rooms") renderRoomList(next);
+    if (membership) {
+      applyRoom(next);
+      clearScreenError();
+    } else if (screen === "rooms") renderRoomList(next);
   } catch (error) {
     if (version !== revision) return;
-    if (membership && [403, 404].includes(error.status)) {
+    if (!(error instanceof RoomRequestError)) {
+      // The room answered but its screen failed to draw: keep polling so the next answer draws it again.
+      console.error("Unable to draw the room", error);
+      showScreenError();
+    } else if (membership && [403, 404].includes(error.status)) {
       saveMembership(null);
       room = undefined;
+      drawnRoom = undefined;
       showNotice("이전 방이 닫혔어요. 방 목록에서 다시 입장할 수 있어요.");
       showRooms();
     } else if (screen === "game") {
@@ -1181,7 +1230,10 @@ else {
   showScreen("identity");
 }
 async function schedulePoll() {
-  await poll();
-  setTimeout(schedulePoll, screen === "game" ? 400 : 1200);
+  try {
+    await poll();
+  } finally {
+    setTimeout(schedulePoll, screen === "game" ? 400 : 1200);
+  }
 }
 setTimeout(schedulePoll, 1200);
