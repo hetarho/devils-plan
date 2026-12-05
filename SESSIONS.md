@@ -39,6 +39,7 @@
 - 261205 suggest review/picture-props-261205: F8 and F10 were not started: Gradation cups and cubes, Equation Tower blocks, God's Trial tiles and Equation Code lamps need one more atlas (about 45 minutes with review); the garden tree and manholes already have frames 11-13 in boards-atlas and need what game.feature holds per manhole checked first (about 30 minutes)
 - 261205 suggest review/picture-props-261205: No DESIGN decision says that physical game objects are drawn from atlas frames; this run rests on the owner's request alone. Recording it in DESIGN (atlas contract, values stay as text over the picture) would let later sessions keep it without asking
 - 261205 suggest T046: HIT, STAY at 390 px wide: a shown and a hidden card use the same card face and differ only by the label under them, 공개 or 비공개, drawn at 7.4 px (the generic cell detail size, unchanged by this run). A mark on hidden cards or a larger label would make it readable; Coin Trace bank places have the same 7.4 px label
+- 261205 suggest T043 T048 T044: Small leftovers from review, none blocking: Heavy 13 clips 2-3 px off the ends of the weight-6 rock in the hand; the God's Trial tray changes from the grid back to wider tiles once 18 or fewer tiles remain; public/tabletop.css:388 .roulette-token.is-start is now overridden and can be deleted; God's Trial still scrolls as one panel at 360x740 and 390x664, and making those fit needs a one-row status line or smaller cells, which is the owner's choice
 
 ## unlanded
 | id | tag | branch | commit | at |
