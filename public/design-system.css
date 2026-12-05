@@ -87,12 +87,12 @@ h1:focus { outline: none; }
   color: var(--ink);
   text-shadow: 0 1px 3px #000b;
 }
-.primary:hover:not(:disabled) { background-image: var(--surface-action-active); }
+@media (hover: hover) { .primary:hover:not(:disabled) { background-image: var(--surface-action-active); } }
 .secondary {
   background-image: var(--surface-quiet);
   color: var(--ink-amber);
 }
-.secondary:hover:not(:disabled) { background-image: var(--surface-action); }
+@media (hover: hover) { .secondary:hover:not(:disabled) { background-image: var(--surface-action); } }
 .muted-button {
   border: 0;
   padding-inline: 0;
@@ -100,7 +100,7 @@ h1:focus { outline: none; }
   background: transparent;
   text-align: left;
 }
-.muted-button:hover { color: var(--ink); }
+@media (hover: hover) { .muted-button:hover { color: var(--ink); } }
 .full { width: 100%; }
 
 .subtle { color: var(--ink-muted); font-size: 14px; line-height: 1.65; }
