@@ -99,7 +99,10 @@ async function reloadOnce() {
   } finally {
     reloading = false;
   }
-  writeStorage("sessionStorage", reloadKey, String(Date.now()));
+  const stamp = String(Date.now());
+  writeStorage("sessionStorage", reloadKey, stamp);
+  // Without a stamp that sticks there is no guard, so there is no reload either.
+  if (readStorage("sessionStorage", reloadKey) !== stamp) return;
   location.reload();
 }
 
@@ -302,7 +305,7 @@ function renderLobbySeats(host) {
   const key = JSON.stringify([code, host, settings.capacity, baseline,
     players.map(({ id, name, slot, bot, botDifficulty }) => [id, name, slot, bot, botDifficulty])]);
   if (lobbySeatsKey === key) return;
-  lobbySeatsKey = key;
+  lobbySeatsKey = undefined;
   const target = $("lobby-players");
   const occupied = new Map(players.map(player => [player.slot, player]));
   target.replaceChildren(...Array.from({ length: settings.capacity }, (_, index) => {
@@ -337,6 +340,8 @@ function renderLobbySeats(host) {
     }
     return item;
   }));
+  // Marked only once drawn, so seats that failed to draw are drawn again.
+  lobbySeatsKey = key;
 }
 
 function renderStandings(players, games) {
@@ -565,9 +570,19 @@ function openTabletop(load, onPlay, gameId) {
     if (phase === "disposed") return;
     phase = "failed";
     latest = undefined;
-    view?.destroy();
+    try { view?.destroy(); } catch { /* The view is dropped either way. */ }
     view = undefined;
     console.error("Unable to load the game view", error);
+    if (imported) {
+      // The module loaded but its first draw threw: a failed draw like any other, drawn again on the next poll
+      // and reloaded once at the limit. The placeholder below is left for when both are spent.
+      drawFailures += 1;
+      activeBoard = undefined;
+      drawnRoom = undefined;
+      showScreenError();
+      if (drawFailures < 2) return;
+      reloadOnce();
+    }
     message.textContent = "게임 화면을 불러오지 못했어요.";
     const reload = document.createElement("button");
     reload.type = "button";
@@ -613,37 +628,45 @@ function renderGame(oldRoom, serverTime) {
   const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}/${garden ? "garden" : ""}`;
 
   if (showBoard && activeBoard !== key) {
-    activeBoard = key;
-    $("board").hidden = !isCube;
-    $("variant-board").hidden = isCube;
-    $("board-stage").classList.toggle("is-puzzle", !isCube);
-    $("board-stage").classList.toggle("is-garden", Boolean(garden));
-    tabletop?.destroy();
-    tabletop = undefined;
-    if (!roulette) $("table-info").replaceChildren();
-    if (isCube) board.set(puzzle.board, elapsed);
-    else board.clear();
-    if (tabletopState) {
-      challenge.clear();
-      const matchId = room.matchId;
-      const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
-      tabletop = openTabletop(load, (trigger, turn, value) => {
-        if (garden) {
-          if (room.matchId !== matchId) return;
-          if (room.match?.garden?.turn !== turn) {
-            showGameWarning("판이 바뀌었어요. 지금 화면에서 가능한 행동을 다시 골라 주세요.", trigger);
-            return;
+    try {
+      activeBoard = key;
+      $("board").hidden = !isCube;
+      $("variant-board").hidden = isCube;
+      $("board-stage").classList.toggle("is-puzzle", !isCube);
+      $("board-stage").classList.toggle("is-garden", Boolean(garden));
+      tabletop?.destroy();
+      tabletop = undefined;
+      if (!roulette) $("table-info").replaceChildren();
+      if (isCube) board.set(puzzle.board, elapsed);
+      else board.clear();
+      if (tabletopState) {
+        challenge.clear();
+        const matchId = room.matchId;
+        const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
+        tabletop = openTabletop(load, (trigger, turn, value) => {
+          if (garden) {
+            if (room.matchId !== matchId) return;
+            if (room.match?.garden?.turn !== turn) {
+              showGameWarning("판이 바뀌었어요. 지금 화면에서 가능한 행동을 다시 골라 주세요.", trigger);
+              return;
+            }
+            return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
           }
-          return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
-        }
-        return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
-      }, gameId);
-    } else if (roulette) {
-      challenge.clear();
-      renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
-        roomAction("turn", trigger, { gameIndex, matchId: room.matchId, turn: roulette.turn, value });
-      });
-    } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
+          return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
+        }, gameId);
+      } else if (roulette) {
+        challenge.clear();
+        renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
+          roomAction("turn", trigger, { gameIndex, matchId: room.matchId, turn: roulette.turn, value });
+        });
+      } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
+    } catch (error) {
+      // A table that failed to mount is mounted again on the next draw.
+      activeBoard = undefined;
+      safely(() => tabletop?.destroy());
+      tabletop = undefined;
+      throw error;
+    }
   } else if (!showBoard && activeBoard) {
     activeBoard = undefined;
     tabletop?.destroy();
@@ -897,7 +920,8 @@ async function perform(trigger, operation) {
     } else {
       console.error("Unable to update the game screen", error);
       message = SCREEN_ERROR;
-      screenError = true;
+      // Only a failed draw is cleared by the next good draw; any other error stays until the next action.
+      if (drawFailures > 0) screenError = true;
       if (drawFailures >= 2) reloadOnce();
     }
     if (screen === "game") showGameWarning(message, trigger);

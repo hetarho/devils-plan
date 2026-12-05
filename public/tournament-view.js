@@ -297,7 +297,9 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       room = next;
       const game = room.tournament;
       const key = JSON.stringify([game, room.hostId, room.players.map(player => [player.id, player.name, player.pieces])]);
-      deadline = game.tokenDueAt === undefined ? undefined : performance.now() + (game.tokenDueAt - serverTime);
+      const due = game.tokenDueAt === undefined ? undefined : performance.now() + (game.tokenDueAt - serverTime);
+      // Small differences in latency do not move the countdown, so its seconds never step back.
+      if (due === undefined || deadline === undefined || Math.abs(due - deadline) > 500) deadline = due;
       // An unchanged state is not drawn again, but its countdown restarts from the fresh server time.
       if (key === drawnKey) return tick();
       const previous = announced;
