@@ -42,6 +42,7 @@
 - 261205 parked review/safari-screens-261205 ARCH-1: F19 every code push to main rolls out the API and drops every room in play; persisting rooms or gating rollouts changes ARCH-1 or the deploy flow and needs the owner
 - 261205 parked review/safari-screens-261205: Real Safari could not be driven: turn on Allow remote automation in Safari Settings > Developer to let sessions check real Safari; iPhone-only items (focus zoom, held drag, double tap) await a device check after landing
 - 261205 suggest review/safari-screens-261205: F20 F21 later cycles: a DOM-free room sync module with tests, one engine table in server.mjs, one per-game fact table in the catalogue
+- 261205 decided T053 T055: iPhone-only acceptance lines that no session can observe before landing → moved out of acceptance into each task result as not-run, post-land, owner check; never marked passed (alt: mark them checked as earlier tasks did | block the lanes until a device check)
 
 ## unlanded
 | id | tag | branch | commit | at |
