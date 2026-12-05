@@ -53,6 +53,7 @@
 | T055 | work | gusta-session-self-improve-safari-1d238c9c | 9269bac170fe | 2026-12-05T13:02Z |
 
 ## log
+- 261205 gusta-create-task F22-F24 -> T057 T058 T059; views lane integrated 9269bac; shell lane changes_requested (2 P2)
 - 261205 T054 T055 integrated
 - 261205 T056 integrated
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
@@ -72,4 +73,3 @@
 - 261205 T042 integrated
 - 261205 gusta-create-task review/picture-props-261205 F1-F6 → T042-T045
 - 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
-- 261204 T040 done
