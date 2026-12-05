@@ -149,6 +149,7 @@ function safely(step) {
 
 function showScreen(next) {
   if (screen === next) return;
+  document.documentElement.dataset.started = "true";
   const left = screen;
   screen = next;
   for (const id of screens) $(id).hidden = id !== next;

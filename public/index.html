@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iOS zooms the page when a field under 16px takes focus; a maximum scale stops that and pinch zoom still works.
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+      const viewport = document.querySelector('meta[name="viewport"]');
+      viewport.content += ", maximum-scale=1";
+    }
+  </script>
   <meta name="theme-color" content="#12100e">
   <meta name="description" content="가족, 친구와 방을 만들고 함께 즐기는 두뇌게임">
   <title>두뇌게임</title>
@@ -17,6 +24,32 @@
   <link rel="stylesheet" href="/play.css">
   <script type="importmap">
     {"imports":{"three":"/vendor/three.module.js"}}
+  </script>
+  <script>
+    // Until the app has drawn its first screen, a failure to start says so instead of leaving only the top bar.
+    (() => {
+      const failed = () => {
+        if (document.documentElement.dataset.started) return;
+        const show = () => {
+          const notice = document.getElementById("notice");
+          if (!notice || document.documentElement.dataset.started || notice.querySelector("button")) return;
+          notice.textContent = "화면을 불러오지 못했어요. 새로고침해 주세요. ";
+          const reload = document.createElement("button");
+          reload.type = "button";
+          reload.className = "frame secondary";
+          reload.textContent = "새로고침";
+          reload.addEventListener("click", () => location.reload());
+          notice.append(reload);
+          notice.hidden = false;
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, { once: true });
+        else show();
+      };
+      addEventListener("error", event => {
+        if (event.target === window || event.target instanceof HTMLScriptElement) failed();
+      }, true);
+      addEventListener("unhandledrejection", failed);
+    })();
   </script>
   <script type="module" src="/app.js"></script>
   <link rel="stylesheet" href="/symmetry.css">

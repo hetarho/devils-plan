@@ -39,8 +39,12 @@ function stage() {
   atlas.src = FX_ATLAS;
   const resize = () => {
     const ratio = Math.min(2, devicePixelRatio || 1);
-    canvas.width = innerWidth * ratio;
-    canvas.height = innerHeight * ratio;
+    const width = Math.round(innerWidth * ratio);
+    const height = Math.round(innerHeight * ratio);
+    // Setting the size clears and reallocates the canvas; a resize that keeps it (as a phone toolbar can) does nothing.
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
   addEventListener("resize", resize);
