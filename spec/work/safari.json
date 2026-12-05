@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T13:02:38.962Z",
-  "sourceCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+  "snapshotAt": "2026-12-05T13:11:54.730Z",
+  "sourceCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -20,43 +20,45 @@
       "T053",
       "T054",
       "T055",
-      "T056"
+      "T056",
+      "T057",
+      "T058",
+      "T059"
     ]
   },
   "summary": {
-    "total": 6,
-    "completed": 3,
+    "total": 9,
+    "completed": 6,
     "remaining": 3,
-    "running": 0,
-    "review": 0,
-    "blocked": 3,
-    "unassigned": 0
+    "running": 1,
+    "review": 1,
+    "blocked": 0,
+    "unassigned": 1
   },
   "tasks": [
     {
-      "id": "T051",
-      "title": "Redraw a screen that failed to draw and open each screen at its top",
-      "dep": [],
-      "lane": "shell",
-      "status": "changes_requested"
+      "id": "T057",
+      "title": "Hover looks only where a pointer can hover, in the shared styles",
+      "dep": [
+        "T055"
+      ],
+      "status": "todo"
     },
     {
-      "id": "T052",
-      "title": "Keep the seat and catch up after a pause or a stale tab",
+      "id": "T058",
+      "title": "Match view retries the redraws it starts itself and marks the cube after it is set",
       "dep": [
-        "T051"
+        "T054"
       ],
-      "lane": "shell",
-      "status": "changes_requested"
+      "status": "doing"
     },
     {
-      "id": "T053",
-      "title": "Phone page shell: no focus zoom, a start-up failure notice, an effects canvas that fits",
+      "id": "T059",
+      "title": "Server last-resort follow-ups: log a late failure and bound the stop test",
       "dep": [
-        "T052"
+        "T056"
       ],
-      "lane": "shell",
-      "status": "changes_requested"
+      "status": "ready"
     }
   ],
   "attempts": [
@@ -74,59 +76,82 @@
       "contributors": [
         "shell-worker"
       ],
-      "status": "changes_requested",
-      "reason": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T11:40:57.974Z",
       "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
-      "verifiedCommit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
-      "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
-      "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
-      "submittedAt": "2026-12-05T11:59:21.537Z",
+      "verifiedCommit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+      "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
+      "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
+      "submittedAt": "2026-12-05T13:08:01.483Z",
       "risk": null,
       "review": {
-        "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+        "id": "50e44d94-3c09-4305-a9bb-d55e95d2d732",
         "owner": "reviewer-1",
-        "status": "changes_requested",
-        "verdict": "changes_requested",
-        "summary": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Commit d0ea0ec fixes both P2s from the previous review. renderGame's try covers only the mount block. On a throw it resets activeBoard, destroys and clears the half-built tabletop, then rethrows, so the next poll mounts again. A throw on a later line, such as tabletop.update or the status UI, is outside the try and does not touch a tabletop that mounted. effects.js now skips the resize only when width, height and ratio are all unchanged; the first resize always applies because canvasRatio starts undefined. The earlier P3s are also addressed: perform marks a screen error as clearable only after a failed draw; reloadOnce reads its stamp back before reloading; the token deadline moves only when it is more than 500 ms off; lobbySeatsKey is set after the seats are drawn. After the async catch clears drawnRoom, the next applyRoom calls announce with the same state as old and new, so no banner or sound is repeated. announceResult has its own dedupe, and a remounted match view adds no place sound on its first draw. For a player whose screens draw normally nothing changes: every new branch is on a failure path, and the lobby-seat and effects changes behave the same on success. npm test passes (266 tests) and all changed modules parse.",
         "findings": [
           {
-            "priority": "P2",
-            "where": "public/app.js:615-655 (T051 renderGame)",
-            "message": "T051's retry only works when the throw happens outside renderGame's own mount dedupe. Line 616 sets activeBoard = key before the table is mounted. If mounting throws (a synchronous createView of an already-loaded view returned by openTabletop, challenge.mount, renderRoulette, or board.set for a cube), the next poll retries applyRoom, but the check activeBoard !== key is false, so nothing is mounted. tabletop?.update is then a no-op and renderGame finishes. drawnRoom is set and clearScreenError() removes the warning. The player is left with an empty table and no message until the key changes, which is F1's 'empty game screen that no later poll redraws'. Reproduction: in a cube or flag round, or in a match whose view module is already loaded, make the mount throw once; the second poll ends with #variant-board empty and no game warning. Fix: catch errors in the mount block (lines 615-647), reset activeBoard to undefined, destroy the half-built tabletop and set it to undefined, then rethrow, so the retry mounts again. lobbySeatsKey at public/app.js:304-305 follows the same set-before-draw pattern and could take the same guard."
-          },
-          {
-            "priority": "P2",
-            "where": "public/effects.js:40-49 (T053 effects canvas resize)",
-            "message": "The new early return compares only the backing size and skips context.setTransform as well. In Chromium a page zoom changes innerWidth and devicePixelRatio in inverse proportion, so the rounded backing size usually stays the same. At DPR 1, 1240x640, a zoom to 125% gives innerWidth 992 x 1.25 = 1240 and innerHeight 512 x 1.25 = 640. resize() then returns and the transform stays at the old ratio, so bursts and rain are drawn at 1/1.25 scale toward the top-left. 110% behaves the same; I checked this in an isolated model of resize(). The base code reset the transform on every resize, so this is a desktop regression that breaks the 'no visible desktop change' rule. Fix: skip only when width, height and ratio are all unchanged (keep the last ratio), or always call setTransform and skip only the width/height assignment."
-          },
-          {
             "priority": "P3",
-            "where": "public/app.js:900 and public/app.js:1230 (T051 perform/clearScreenError)",
-            "message": "perform's catch now sets screenError for any non-RoomRequestError, including action-path bugs that are not draw failures (for example, challenge.focus throwing after a successful applyRoom). The next successful poll calls clearScreenError, which removes that message within 0.4-1.2 s even though nothing was redrawn. Before this change the message stayed until the next action. Consider setting screenError only when the failure came from applyRoom (drawFailures > 0), or clearing only after a draw that follows a failed draw."
-          },
-          {
-            "priority": "P3",
-            "where": "public/app.js:86-104 (T052 reloadOnce)",
-            "message": "The reload guard relies on writeStorage, which fails silently. If sessionStorage can be read but not written (quota) while the membership is already stored, every load that hits the trigger reloads again without limit. Consider reading the stamp back after writing it and skipping the reload when it did not stick. Also note that with a persistent draw bug, as opposed to stale code, the page reloads once every RELOAD_GUARD_MS (five minutes) for as long as the bug lasts. That follows the spec, but the orchestrator should know about it."
-          },
-          {
-            "priority": "P3",
-            "where": "public/app.js:554-579 (T051/T052 openTabletop, pre-existing)",
-            "message": "When a view module loads but its first view.update throws, the .catch shows 'game screen could not be loaded' with a manual reload button and sets phase to 'failed'. imported is true, so reloadOnce is not called, and drawFailures is not incremented. renderGame does not remount because activeBoard is set, so that state is never redrawn automatically, even though T054 now makes the match view safe to call again. This was not introduced here and is outside the impl notes. It is noted because it is the first-match-after-tournament-start path the owner reported. Consider keeping the created view when only the draw threw, so the next update retries."
-          },
-          {
-            "priority": "P3",
-            "where": "public/tournament-view.js:300-302 (T052 countdown re-arm)",
-            "message": "deadline is now recomputed from serverTime on every poll, about every 1.2 s, rather than once per state. Changes in network latency can therefore move the ceil-rounded seconds back by 1 near a boundary. This is cosmetic. A possible fix is to recompute only on catch-up, or only when the new deadline differs by more than about 500 ms."
+            "where": "public/app.js:575-585 (T051/T052 openTabletop catch)",
+            "message": "The comment says the placeholder is shown once both the retry and the reload are used up, but that path is effectively unreachable. The .then stores the module in loadedTabletops before the draw, so after the first failed draw every later mount is synchronous. A throw there goes through renderGame's catch, then applyRoom, then the poll catch (screen-error warning, reloadOnce), and never through this .catch, which only shows the placeholder when drawFailures is already 1 or more when the async failure happens. The real steady state for a view whose first draw always throws: the screen-error warning, an empty table, and at most one reload per RELOAD_GUARD_MS (the guard and read-back hold, so reloads never loop). If createView itself throws, a new view is created on every poll (400 ms) until the next guarded reload, and each failed construction may leave its matchMedia listener and observers behind. If only update throws, the view is redrawn each poll as in T051. This matches the spec ('the existing messages stay'). Optional: once drawFailures is 2 or more and the guard blocked the reload, show the existing placeholder with its reload button and stop remounting (or back off), and correct the comment."
           }
         ],
-        "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
-        "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
-        "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
-        "createdAt": "2026-12-05T11:59:44.485Z",
-        "finishedAt": "2026-12-05T12:02:19.811Z"
+        "commit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+        "baseCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+        "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
+        "createdAt": "2026-12-05T13:09:22.183Z",
+        "finishedAt": "2026-12-05T13:11:30.456Z"
       },
+      "reviewHistory": [
+        {
+          "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+          "owner": "reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/app.js:615-655 (T051 renderGame)",
+              "message": "T051's retry only works when the throw happens outside renderGame's own mount dedupe. Line 616 sets activeBoard = key before the table is mounted. If mounting throws (a synchronous createView of an already-loaded view returned by openTabletop, challenge.mount, renderRoulette, or board.set for a cube), the next poll retries applyRoom, but the check activeBoard !== key is false, so nothing is mounted. tabletop?.update is then a no-op and renderGame finishes. drawnRoom is set and clearScreenError() removes the warning. The player is left with an empty table and no message until the key changes, which is F1's 'empty game screen that no later poll redraws'. Reproduction: in a cube or flag round, or in a match whose view module is already loaded, make the mount throw once; the second poll ends with #variant-board empty and no game warning. Fix: catch errors in the mount block (lines 615-647), reset activeBoard to undefined, destroy the half-built tabletop and set it to undefined, then rethrow, so the retry mounts again. lobbySeatsKey at public/app.js:304-305 follows the same set-before-draw pattern and could take the same guard."
+            },
+            {
+              "priority": "P2",
+              "where": "public/effects.js:40-49 (T053 effects canvas resize)",
+              "message": "The new early return compares only the backing size and skips context.setTransform as well. In Chromium a page zoom changes innerWidth and devicePixelRatio in inverse proportion, so the rounded backing size usually stays the same. At DPR 1, 1240x640, a zoom to 125% gives innerWidth 992 x 1.25 = 1240 and innerHeight 512 x 1.25 = 640. resize() then returns and the transform stays at the old ratio, so bursts and rain are drawn at 1/1.25 scale toward the top-left. 110% behaves the same; I checked this in an isolated model of resize(). The base code reset the transform on every resize, so this is a desktop regression that breaks the 'no visible desktop change' rule. Fix: skip only when width, height and ratio are all unchanged (keep the last ratio), or always call setTransform and skip only the width/height assignment."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:900 and public/app.js:1230 (T051 perform/clearScreenError)",
+              "message": "perform's catch now sets screenError for any non-RoomRequestError, including action-path bugs that are not draw failures (for example, challenge.focus throwing after a successful applyRoom). The next successful poll calls clearScreenError, which removes that message within 0.4-1.2 s even though nothing was redrawn. Before this change the message stayed until the next action. Consider setting screenError only when the failure came from applyRoom (drawFailures > 0), or clearing only after a draw that follows a failed draw."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:86-104 (T052 reloadOnce)",
+              "message": "The reload guard relies on writeStorage, which fails silently. If sessionStorage can be read but not written (quota) while the membership is already stored, every load that hits the trigger reloads again without limit. Consider reading the stamp back after writing it and skipping the reload when it did not stick. Also note that with a persistent draw bug, as opposed to stale code, the page reloads once every RELOAD_GUARD_MS (five minutes) for as long as the bug lasts. That follows the spec, but the orchestrator should know about it."
+            },
+            {
+              "priority": "P3",
+              "where": "public/app.js:554-579 (T051/T052 openTabletop, pre-existing)",
+              "message": "When a view module loads but its first view.update throws, the .catch shows 'game screen could not be loaded' with a manual reload button and sets phase to 'failed'. imported is true, so reloadOnce is not called, and drawFailures is not incremented. renderGame does not remount because activeBoard is set, so that state is never redrawn automatically, even though T054 now makes the match view safe to call again. This was not introduced here and is outside the impl notes. It is noted because it is the first-match-after-tournament-start path the owner reported. Consider keeping the created view when only the draw threw, so the next update retries."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tournament-view.js:300-302 (T052 countdown re-arm)",
+              "message": "deadline is now recomputed from serverTime on every poll, about every 1.2 s, rather than once per state. Changes in network latency can therefore move the ceil-rounded seconds back by 1 near a boundary. This is cosmetic. A possible fix is to recompute only on catch-up, or only when the new deadline differs by more than about 500 ms."
+            }
+          ],
+          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+          "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+          "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+          "createdAt": "2026-12-05T11:59:44.485Z",
+          "finishedAt": "2026-12-05T12:02:19.811Z",
+          "invalidatedAt": "2026-12-05T13:07:55.249Z",
+          "invalidationReason": "new submission"
+        }
+      ],
       "steps": [
         {
           "taskId": "T051",
@@ -154,13 +179,13 @@
         },
         {
           "taskId": "T053",
-          "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
-          "at": "2026-12-05T11:59:21.528Z",
+          "commit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+          "at": "2026-12-05T13:08:01.472Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-05T11:59:15.248Z",
-              "finishedAt": "2026-12-05T11:59:21.398Z"
+              "startedAt": "2026-12-05T13:07:55.364Z",
+              "finishedAt": "2026-12-05T13:08:01.352Z"
             }
           ]
         }
@@ -168,8 +193,8 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-05T11:59:15.248Z",
-          "finishedAt": "2026-12-05T11:59:21.398Z"
+          "startedAt": "2026-12-05T13:07:55.364Z",
+          "finishedAt": "2026-12-05T13:08:01.352Z"
         }
       ]
     },
@@ -194,6 +219,8 @@
       "submittedBase": "99e503024ce349a4031bf488ceed78312e12ddaa",
       "submissionId": "1bd0c403-303e-4a79-aa99-593ec2b0f5e6",
       "submittedAt": "2026-12-05T11:59:24.421Z",
+      "integratedCommit": "9269bac170feb7b83df76a4faaabe83fba72b14c",
+      "integratedAt": "2026-12-05T13:02:45.402Z",
       "risk": null,
       "review": {
         "id": "5390dc6b-d962-4b83-bed5-b8b7ca87e874",
@@ -255,6 +282,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T11:59:18.406Z",
           "finishedAt": "2026-12-05T11:59:24.289Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:02:39.272Z",
+          "finishedAt": "2026-12-05T13:02:45.134Z"
         }
       ]
     },
@@ -331,6 +365,65 @@
           "command": "npm test",
           "startedAt": "2026-12-05T11:46:32.256Z",
           "finishedAt": "2026-12-05T11:46:38.178Z"
+        }
+      ]
+    },
+    {
+      "id": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "group": "safari",
+      "taskId": "T058",
+      "tasks": [
+        "T058"
+      ],
+      "lane": null,
+      "owner": "redraw-worker",
+      "contributors": [
+        "redraw-worker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-05T13:08:26.689Z",
+      "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3"
+    },
+    {
+      "id": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "group": "safari",
+      "taskId": "T059",
+      "tasks": [
+        "T059"
+      ],
+      "lane": null,
+      "owner": "guard-worker",
+      "contributors": [
+        "guard-worker"
+      ],
+      "status": "ready",
+      "reason": null,
+      "createdAt": "2026-12-05T13:08:27.658Z",
+      "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+      "verifiedCommit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+      "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
+      "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
+      "submittedAt": "2026-12-05T13:10:05.702Z",
+      "risk": null,
+      "steps": [
+        {
+          "taskId": "T059",
+          "commit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+          "at": "2026-12-05T13:10:05.691Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T13:09:59.243Z",
+              "finishedAt": "2026-12-05T13:10:05.555Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:09:59.243Z",
+          "finishedAt": "2026-12-05T13:10:05.555Z"
         }
       ]
     }
@@ -1116,6 +1209,418 @@
       "tasks": [
         "T054",
         "T055"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 117,
+      "at": "2026-12-05T13:02:45.211Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:02:39.272Z",
+            "finishedAt": "2026-12-05T13:02:45.134Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 118,
+      "at": "2026-12-05T13:02:45.402Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T055",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9269bac170feb7b83df76a4faaabe83fba72b14c",
+        "integratedAt": "2026-12-05T13:02:45.402Z"
+      }
+    },
+    {
+      "sequence": 119,
+      "at": "2026-12-05T13:05:05.056Z",
+      "type": "group",
+      "group": "safari",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T051",
+          "T052",
+          "T053",
+          "T054",
+          "T055",
+          "T056",
+          "T057",
+          "T058",
+          "T059"
+        ]
+      }
+    },
+    {
+      "sequence": 120,
+      "at": "2026-12-05T13:07:55.249Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "cd024a5b-8829-456e-9917-5d540633e42f",
+            "owner": "reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The shell lane (T051-T053) mostly holds: the applyRoom retry, the error-page seat keeping, the catch-up and the guarded reload are sound, the iOS viewport change is limited to iOS, and the start-up notice cannot show on a normal load. Two P2 problems remain. On the game screen, renderGame marks the table as mounted before mounting it, so a throw while mounting is never retried and the retry clears the error notice (T051). On desktop Chromium, the effects canvas stops updating its scale after a page-zoom change (T053). npm test passes (266 tests).",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/app.js:615-655 (T051 renderGame)",
+                "message": "T051's retry only works when the throw happens outside renderGame's own mount dedupe. Line 616 sets activeBoard = key before the table is mounted. If mounting throws (a synchronous createView of an already-loaded view returned by openTabletop, challenge.mount, renderRoulette, or board.set for a cube), the next poll retries applyRoom, but the check activeBoard !== key is false, so nothing is mounted. tabletop?.update is then a no-op and renderGame finishes. drawnRoom is set and clearScreenError() removes the warning. The player is left with an empty table and no message until the key changes, which is F1's 'empty game screen that no later poll redraws'. Reproduction: in a cube or flag round, or in a match whose view module is already loaded, make the mount throw once; the second poll ends with #variant-board empty and no game warning. Fix: catch errors in the mount block (lines 615-647), reset activeBoard to undefined, destroy the half-built tabletop and set it to undefined, then rethrow, so the retry mounts again. lobbySeatsKey at public/app.js:304-305 follows the same set-before-draw pattern and could take the same guard."
+              },
+              {
+                "priority": "P2",
+                "where": "public/effects.js:40-49 (T053 effects canvas resize)",
+                "message": "The new early return compares only the backing size and skips context.setTransform as well. In Chromium a page zoom changes innerWidth and devicePixelRatio in inverse proportion, so the rounded backing size usually stays the same. At DPR 1, 1240x640, a zoom to 125% gives innerWidth 992 x 1.25 = 1240 and innerHeight 512 x 1.25 = 640. resize() then returns and the transform stays at the old ratio, so bursts and rain are drawn at 1/1.25 scale toward the top-left. 110% behaves the same; I checked this in an isolated model of resize(). The base code reset the transform on every resize, so this is a desktop regression that breaks the 'no visible desktop change' rule. Fix: skip only when width, height and ratio are all unchanged (keep the last ratio), or always call setTransform and skip only the width/height assignment."
+              },
+              {
+                "priority": "P3",
+                "where": "public/app.js:900 and public/app.js:1230 (T051 perform/clearScreenError)",
+                "message": "perform's catch now sets screenError for any non-RoomRequestError, including action-path bugs that are not draw failures (for example, challenge.focus throwing after a successful applyRoom). The next successful poll calls clearScreenError, which removes that message within 0.4-1.2 s even though nothing was redrawn. Before this change the message stayed until the next action. Consider setting screenError only when the failure came from applyRoom (drawFailures > 0), or clearing only after a draw that follows a failed draw."
+              },
+              {
+                "priority": "P3",
+                "where": "public/app.js:86-104 (T052 reloadOnce)",
+                "message": "The reload guard relies on writeStorage, which fails silently. If sessionStorage can be read but not written (quota) while the membership is already stored, every load that hits the trigger reloads again without limit. Consider reading the stamp back after writing it and skipping the reload when it did not stick. Also note that with a persistent draw bug, as opposed to stale code, the page reloads once every RELOAD_GUARD_MS (five minutes) for as long as the bug lasts. That follows the spec, but the orchestrator should know about it."
+              },
+              {
+                "priority": "P3",
+                "where": "public/app.js:554-579 (T051/T052 openTabletop, pre-existing)",
+                "message": "When a view module loads but its first view.update throws, the .catch shows 'game screen could not be loaded' with a manual reload button and sets phase to 'failed'. imported is true, so reloadOnce is not called, and drawFailures is not incremented. renderGame does not remount because activeBoard is set, so that state is never redrawn automatically, even though T054 now makes the match view safe to call again. This was not introduced here and is outside the impl notes. It is noted because it is the first-match-after-tournament-start path the owner reported. Consider keeping the created view when only the draw threw, so the next update retries."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tournament-view.js:300-302 (T052 countdown re-arm)",
+                "message": "deadline is now recomputed from serverTime on every poll, about every 1.2 s, rather than once per state. Changes in network latency can therefore move the ceil-rounded seconds back by 1 near a boundary. This is cosmetic. A possible fix is to recompute only on catch-up, or only when the new deadline differs by more than about 500 ms."
+              }
+            ],
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "baseCommit": "99e503024ce349a4031bf488ceed78312e12ddaa",
+            "submissionId": "c8fc5580-a15d-4f5c-abae-339b4edb21bd",
+            "createdAt": "2026-12-05T11:59:44.485Z",
+            "finishedAt": "2026-12-05T12:02:19.811Z",
+            "invalidatedAt": "2026-12-05T13:07:55.249Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 121,
+      "at": "2026-12-05T13:08:01.483Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
+        "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
+        "submittedAt": "2026-12-05T13:08:01.483Z",
+        "steps": [
+          {
+            "taskId": "T051",
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "at": "2026-12-05T11:59:21.528Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:15.248Z",
+                "finishedAt": "2026-12-05T11:59:21.398Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T052",
+            "commit": "d5f1a30d70867aa5149d36aa9e556fc951a2e800",
+            "at": "2026-12-05T11:59:21.528Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T11:59:15.248Z",
+                "finishedAt": "2026-12-05T11:59:21.398Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T053",
+            "commit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+            "at": "2026-12-05T13:08:01.472Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T13:07:55.364Z",
+                "finishedAt": "2026-12-05T13:08:01.352Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:07:55.364Z",
+            "finishedAt": "2026-12-05T13:08:01.352Z"
+          }
+        ],
+        "verifiedCommit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134"
+      }
+    },
+    {
+      "sequence": 122,
+      "at": "2026-12-05T13:08:26.689Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+        "group": "safari",
+        "taskId": "T058",
+        "tasks": [
+          "T058"
+        ],
+        "lane": null,
+        "owner": "redraw-worker",
+        "contributors": [
+          "redraw-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T13:08:26.689Z",
+        "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3"
+      }
+    },
+    {
+      "sequence": 123,
+      "at": "2026-12-05T13:08:27.185Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 124,
+      "at": "2026-12-05T13:08:27.658Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+        "group": "safari",
+        "taskId": "T059",
+        "tasks": [
+          "T059"
+        ],
+        "lane": null,
+        "owner": "guard-worker",
+        "contributors": [
+          "guard-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T13:08:27.658Z",
+        "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3"
+      }
+    },
+    {
+      "sequence": 125,
+      "at": "2026-12-05T13:08:28.163Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 126,
+      "at": "2026-12-05T13:09:22.183Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "50e44d94-3c09-4305-a9bb-d55e95d2d732",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+          "baseCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+          "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
+          "createdAt": "2026-12-05T13:09:22.183Z"
+        }
+      }
+    },
+    {
+      "sequence": 127,
+      "at": "2026-12-05T13:09:59.125Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 128,
+      "at": "2026-12-05T13:10:05.702Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+        "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
+        "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
+        "submittedAt": "2026-12-05T13:10:05.702Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T059",
+            "commit": "db390f420e94e26a282d6ea75b1573323a88eac7",
+            "at": "2026-12-05T13:10:05.691Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T13:09:59.243Z",
+                "finishedAt": "2026-12-05T13:10:05.555Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:09:59.243Z",
+            "finishedAt": "2026-12-05T13:10:05.555Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 129,
+      "at": "2026-12-05T13:11:30.456Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "50e44d94-3c09-4305-a9bb-d55e95d2d732",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Commit d0ea0ec fixes both P2s from the previous review. renderGame's try covers only the mount block. On a throw it resets activeBoard, destroys and clears the half-built tabletop, then rethrows, so the next poll mounts again. A throw on a later line, such as tabletop.update or the status UI, is outside the try and does not touch a tabletop that mounted. effects.js now skips the resize only when width, height and ratio are all unchanged; the first resize always applies because canvasRatio starts undefined. The earlier P3s are also addressed: perform marks a screen error as clearable only after a failed draw; reloadOnce reads its stamp back before reloading; the token deadline moves only when it is more than 500 ms off; lobbySeatsKey is set after the seats are drawn. After the async catch clears drawnRoom, the next applyRoom calls announce with the same state as old and new, so no banner or sound is repeated. announceResult has its own dedupe, and a remounted match view adds no place sound on its first draw. For a player whose screens draw normally nothing changes: every new branch is on a failure path, and the lobby-seat and effects changes behave the same on success. npm test passes (266 tests) and all changed modules parse.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/app.js:575-585 (T051/T052 openTabletop catch)",
+              "message": "The comment says the placeholder is shown once both the retry and the reload are used up, but that path is effectively unreachable. The .then stores the module in loadedTabletops before the draw, so after the first failed draw every later mount is synchronous. A throw there goes through renderGame's catch, then applyRoom, then the poll catch (screen-error warning, reloadOnce), and never through this .catch, which only shows the placeholder when drawFailures is already 1 or more when the async failure happens. The real steady state for a view whose first draw always throws: the screen-error warning, an empty table, and at most one reload per RELOAD_GUARD_MS (the guard and read-back hold, so reloads never loop). If createView itself throws, a new view is created on every poll (400 ms) until the next guarded reload, and each failed construction may leave its matchMedia listener and observers behind. If only update throws, the view is redrawn each poll as in T051. This matches the spec ('the existing messages stay'). Optional: once drawFailures is 2 or more and the guard blocked the reload, show the existing placeholder with its reload button and stop remounting (or back off), and correct the comment."
+            }
+          ],
+          "commit": "d0ea0ecf64929450cbbb1f846c6a8fc80f647134",
+          "baseCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+          "submissionId": "e574afe6-6ec4-42d5-b2cb-ba0792798369",
+          "createdAt": "2026-12-05T13:09:22.183Z",
+          "finishedAt": "2026-12-05T13:11:30.456Z"
+        }
+      }
+    },
+    {
+      "sequence": 130,
+      "at": "2026-12-05T13:11:53.536Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T053",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
       ],
       "previousStatus": "approved",
       "status": "integrating",

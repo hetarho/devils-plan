@@ -297,12 +297,12 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       room = next;
       const game = room.tournament;
       const key = JSON.stringify([game, room.hostId, room.players.map(player => [player.id, player.name, player.pieces])]);
-      if (key === drawnKey) return;
-      drawnKey = key;
+      const due = game.tokenDueAt === undefined ? undefined : performance.now() + (game.tokenDueAt - serverTime);
+      // Small differences in latency do not move the countdown, so its seconds never step back.
+      if (due === undefined || deadline === undefined || Math.abs(due - deadline) > 500) deadline = due;
+      // An unchanged state is not drawn again, but its countdown restarts from the fresh server time.
+      if (key === drawnKey) return tick();
       const previous = announced;
-      announce(game, previous?.code === room.code ? previous.game : undefined);
-      announced = { code: room.code, game };
-      deadline = game.tokenDueAt === undefined ? undefined : performance.now() + (game.tokenDueAt - serverTime);
 
       const [label, icon] = status(game);
       const heading = make("header", "tour-top");
@@ -341,6 +341,14 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       const seatKey = node => node.dataset.seat;
       const was = places(root.querySelectorAll("[data-seat]"), seatKey);
       root.replaceChildren(heading, layout);
+      // Only a finished draw counts: a draw that threw is tried again with the same state.
+      drawnKey = key;
+      announced = { code: room.code, game };
+      try {
+        announce(game, previous?.code === room.code ? previous.game : undefined);
+      } catch (error) {
+        console.error("Unable to announce the tournament change", error);
+      }
       resettle(root.querySelectorAll("[data-seat]"), was, seatKey, { duration: 520 });
       if (focused) title.focus({ preventScroll: true });
       if (previous && previous.game?.day !== game.day) animate(day, "fx-pop");

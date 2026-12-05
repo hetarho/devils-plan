@@ -38,11 +38,18 @@ let catalogue;
 const challenge = createChallengeView($("variant-board"), $("answer-controls"), $("answer-form"), $("question-help"));
 const profileKey = "brain-games-id";
 const membershipKey = "brain-games-room";
+const reloadKey = "brain-games-reload";
+// A tab whose code is out of date reloads itself at most once in this window.
+const RELOAD_GUARD_MS = 5 * 60 * 1000;
 const invited = new URL(location.href).searchParams.get("room");
 let inviteCode = /^\d{6}$/.test(invited || "") ? invited : null;
 let playerId = readStorage("localStorage", profileKey) || "";
 let membership = readMembership();
 let room;
+// The last room state whose screen finished drawing; a state that failed to draw is drawn again on the next poll.
+let drawnRoom;
+let drawFailures = 0;
+let screenError = false;
 let screen;
 let busy = false;
 let polling = false;
@@ -74,6 +81,29 @@ function writeStorage(storage, key, value) {
     if (value) window[storage].setItem(key, value);
     else window[storage].removeItem(key);
   } catch { /* The current tab can still play. */ }
+}
+
+let reloading = false;
+// Reload once when this tab's code can no longer draw a screen, but only when the page itself can be fetched,
+// so a phone that is offline keeps the screen it has. The membership in sessionStorage brings the player back.
+async function reloadOnce() {
+  if (reloading) return;
+  const last = Number(readStorage("sessionStorage", reloadKey)) || 0;
+  if (Date.now() - last < RELOAD_GUARD_MS) return;
+  reloading = true;
+  try {
+    const response = await fetch(location.href, { cache: "no-store" });
+    if (!response.ok) return;
+  } catch {
+    return;
+  } finally {
+    reloading = false;
+  }
+  const stamp = String(Date.now());
+  writeStorage("sessionStorage", reloadKey, stamp);
+  // Without a stamp that sticks there is no guard, so there is no reload either.
+  if (readStorage("sessionStorage", reloadKey) !== stamp) return;
+  location.reload();
 }
 
 function readMembership() {
@@ -113,26 +143,51 @@ $("dismiss-game-warning").addEventListener("click", () => {
   trigger.focus({ preventScroll: true });
 });
 
+const SCREEN_ERROR = "게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.";
+
+// One failing cleanup step must not leave the others undone.
+function safely(step) {
+  try { step(); } catch (error) { console.error("Unable to clear the previous screen", error); }
+}
+
 function showScreen(next) {
   if (screen === next) return;
+  document.documentElement.dataset.started = "true";
+  const left = screen;
   screen = next;
   for (const id of screens) $(id).hidden = id !== next;
+  // Each screen opens at its top; a game screen never scrolls.
+  window.scrollTo(0, 0);
   $("player-label").textContent = playerId;
   $("player-menu").hidden = !playerId || !["rooms", "settings"].includes(next);
   if (next !== "game") {
     gameConnectionLost = false;
     connectionDismissed = false;
-    showGameWarning();
-    board.clear();
-    challenge.clear();
-    tabletop?.destroy();
+    safely(() => showGameWarning());
+    safely(() => board.clear());
+    safely(() => challenge.clear());
+    safely(() => tabletop?.destroy());
     tabletop = undefined;
     activeBoard = undefined;
-    $("table-info").replaceChildren();
-    showInfoSheet(false);
+    safely(() => $("table-info").replaceChildren());
+    safely(() => showInfoSheet(false));
+    if (left === "game") safely(() => closeSheet());
   }
   if (next === "rooms") renderedRooms = undefined;
-  $(next + "-heading").focus({ preventScroll: true });
+  $(next + "-heading")?.focus({ preventScroll: true });
+}
+
+function showScreenError() {
+  screenError = true;
+  if (screen === "game") showGameWarning(SCREEN_ERROR);
+  else showNotice(SCREEN_ERROR);
+}
+
+function clearScreenError() {
+  if (!screenError) return;
+  screenError = false;
+  if (gameWarning === SCREEN_ERROR) showGameWarning();
+  if ($("notice").textContent === SCREEN_ERROR) showNotice();
 }
 
 class RoomRequestError extends Error {
@@ -250,7 +305,7 @@ function renderLobbySeats(host) {
   const key = JSON.stringify([code, host, settings.capacity, baseline,
     players.map(({ id, name, slot, bot, botDifficulty }) => [id, name, slot, bot, botDifficulty])]);
   if (lobbySeatsKey === key) return;
-  lobbySeatsKey = key;
+  lobbySeatsKey = undefined;
   const target = $("lobby-players");
   const occupied = new Map(players.map(player => [player.slot, player]));
   target.replaceChildren(...Array.from({ length: settings.capacity }, (_, index) => {
@@ -285,6 +340,8 @@ function renderLobbySeats(host) {
     }
     return item;
   }));
+  // Marked only once drawn, so seats that failed to draw are drawn again.
+  lobbySeatsKey = key;
 }
 
 function renderStandings(players, games) {
@@ -498,8 +555,9 @@ function openTabletop(load, onPlay, gameId) {
   target.replaceChildren(placeholder);
 
   let phase = "loading";
-  let latest, view;
+  let latest, view, imported = false;
   load().then(createView => {
+    imported = true;
     loadedTabletops.set(load, createView);
     if (phase === "disposed") return;
     const { state, selfId, serverTime, receivedAt } = latest;
@@ -512,9 +570,19 @@ function openTabletop(load, onPlay, gameId) {
     if (phase === "disposed") return;
     phase = "failed";
     latest = undefined;
-    view?.destroy();
+    try { view?.destroy(); } catch { /* The view is dropped either way. */ }
     view = undefined;
     console.error("Unable to load the game view", error);
+    if (imported) {
+      // The module loaded but its first draw threw: a failed draw like any other, drawn again on the next poll
+      // and reloaded once at the limit. The placeholder below is left for when both are spent.
+      drawFailures += 1;
+      activeBoard = undefined;
+      drawnRoom = undefined;
+      showScreenError();
+      if (drawFailures < 2) return;
+      reloadOnce();
+    }
     message.textContent = "게임 화면을 불러오지 못했어요.";
     const reload = document.createElement("button");
     reload.type = "button";
@@ -523,6 +591,7 @@ function openTabletop(load, onPlay, gameId) {
     reload.addEventListener("click", () => location.reload());
     placeholder.append(reload);
     target.replaceChildren(placeholder);
+    if (!imported) reloadOnce();
   });
 
   return {
@@ -559,37 +628,45 @@ function renderGame(oldRoom, serverTime) {
   const key = `${room.code}/${room.matchId}/${gameIndex}/${round}/${room.startedAt}/${puzzle?.phase ?? ""}/${roulette?.turn ?? ""}/${roulette?.result ? "result" : ""}/${garden ? "garden" : ""}`;
 
   if (showBoard && activeBoard !== key) {
-    activeBoard = key;
-    $("board").hidden = !isCube;
-    $("variant-board").hidden = isCube;
-    $("board-stage").classList.toggle("is-puzzle", !isCube);
-    $("board-stage").classList.toggle("is-garden", Boolean(garden));
-    tabletop?.destroy();
-    tabletop = undefined;
-    if (!roulette) $("table-info").replaceChildren();
-    if (isCube) board.set(puzzle.board, elapsed);
-    else board.clear();
-    if (tabletopState) {
-      challenge.clear();
-      const matchId = room.matchId;
-      const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
-      tabletop = openTabletop(load, (trigger, turn, value) => {
-        if (garden) {
-          if (room.matchId !== matchId) return;
-          if (room.match?.garden?.turn !== turn) {
-            showGameWarning("판이 바뀌었어요. 지금 화면에서 가능한 행동을 다시 골라 주세요.", trigger);
-            return;
+    try {
+      activeBoard = key;
+      $("board").hidden = !isCube;
+      $("variant-board").hidden = isCube;
+      $("board-stage").classList.toggle("is-puzzle", !isCube);
+      $("board-stage").classList.toggle("is-garden", Boolean(garden));
+      tabletop?.destroy();
+      tabletop = undefined;
+      if (!roulette) $("table-info").replaceChildren();
+      if (isCube) board.set(puzzle.board, elapsed);
+      else board.clear();
+      if (tabletopState) {
+        challenge.clear();
+        const matchId = room.matchId;
+        const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
+        tabletop = openTabletop(load, (trigger, turn, value) => {
+          if (garden) {
+            if (room.matchId !== matchId) return;
+            if (room.match?.garden?.turn !== turn) {
+              showGameWarning("판이 바뀌었어요. 지금 화면에서 가능한 행동을 다시 골라 주세요.", trigger);
+              return;
+            }
+            return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
           }
-          return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
-        }
-        return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
-      }, gameId);
-    } else if (roulette) {
-      challenge.clear();
-      renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
-        roomAction("turn", trigger, { gameIndex, matchId: room.matchId, turn: roulette.turn, value });
-      });
-    } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
+          return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
+        }, gameId);
+      } else if (roulette) {
+        challenge.clear();
+        renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
+          roomAction("turn", trigger, { gameIndex, matchId: room.matchId, turn: roulette.turn, value });
+        });
+      } else challenge.mount(puzzle, elapsed, choosingFlags ? flagDraftWriter() : undefined);
+    } catch (error) {
+      // A table that failed to mount is mounted again on the next draw.
+      activeBoard = undefined;
+      safely(() => tabletop?.destroy());
+      tabletop = undefined;
+      throw error;
+    }
   } else if (!showBoard && activeBoard) {
     activeBoard = undefined;
     tabletop?.destroy();
@@ -710,27 +787,39 @@ function renderGame(oldRoom, serverTime) {
 
 function applyRoom(data) {
   const { serverTime, ...state } = data;
-  if (JSON.stringify(room) === JSON.stringify(state)) return;
+  const key = JSON.stringify(state);
+  if (key === drawnRoom) return;
   const oldRoom = room;
   room = state;
-  if (oldRoom?.code !== room.code || oldRoom?.matchId !== room.matchId) showGameWarning();
-  if (room.stage === "lobby") {
-    if (room.mode === "practice") {
-      if (screen === "picker") renderPicker();
-      else openPicker();
-    } else if (screen === "picker" && room.hostId === room.selfId) renderPicker();
-    else {
-      renderLobby();
-      showScreen("lobby");
+  try {
+    if (oldRoom?.code !== room.code || oldRoom?.matchId !== room.matchId) showGameWarning();
+    if (room.stage === "lobby") {
+      if (room.mode === "practice") {
+        if (screen === "picker") renderPicker();
+        else openPicker();
+      } else if (screen === "picker" && room.hostId === room.selfId) renderPicker();
+      else {
+        renderLobby();
+        showScreen("lobby");
+      }
+    } else if (room.stage === "interlude") {
+      tournamentView.update(room, serverTime);
+      showScreen("tournament");
+    } else {
+      showScreen("game");
+      renderGame(oldRoom, serverTime);
     }
-  } else if (room.stage === "interlude") {
-    tournamentView.update(room, serverTime);
-    showScreen("tournament");
-  } else {
-    showScreen("game");
-    renderGame(oldRoom, serverTime);
+  } catch (error) {
+    drawFailures += 1;
+    throw error;
   }
-  announce(oldRoom?.code === room.code ? oldRoom : undefined);
+  drawnRoom = key;
+  drawFailures = 0;
+  try {
+    announce(oldRoom?.code === room.code ? oldRoom : undefined);
+  } catch (error) {
+    console.error("Unable to announce the room change", error);
+  }
 }
 
 function turnOwner(state) {
@@ -830,7 +919,10 @@ async function perform(trigger, operation) {
         "서버 응답을 받지 못했어요. 연결이 돌아오면 판을 확인한 뒤 다시 시도해 주세요." : error.message;
     } else {
       console.error("Unable to update the game screen", error);
-      message = "게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.";
+      message = SCREEN_ERROR;
+      // Only a failed draw is cleared by the next good draw; any other error stays until the next action.
+      if (drawFailures > 0) screenError = true;
+      if (drawFailures >= 2) reloadOnce();
     }
     if (screen === "game") showGameWarning(message, trigger);
     else showNotice(message);
@@ -878,6 +970,7 @@ function roomAction(action, trigger, payload = {}) {
     if (action === "leave") {
       saveMembership(null);
       room = undefined;
+      drawnRoom = undefined;
       showRooms();
     } else {
       applyRoom(data);
@@ -1138,6 +1231,8 @@ $("rematch").addEventListener("click", event => roomAction("rematch", event.curr
 
 async function poll() {
   if (busy || polling || (!membership && screen !== "rooms")) return;
+  // A hidden room list waits; inside a room the cadence stays, since turn sounds depend on it.
+  if (!membership && document.hidden) return;
   polling = true;
   const version = revision;
   try {
@@ -1154,13 +1249,22 @@ async function poll() {
       connectionDismissed = false;
       renderGameWarning();
     }
-    if (membership) applyRoom(next);
-    else if (screen === "rooms") renderRoomList(next);
+    if (membership) {
+      applyRoom(next);
+      clearScreenError();
+    } else if (screen === "rooms") renderRoomList(next);
   } catch (error) {
     if (version !== revision) return;
-    if (membership && [403, 404].includes(error.status)) {
+    if (!(error instanceof RoomRequestError)) {
+      // The room answered but its screen failed to draw: keep polling so the next answer draws it again.
+      console.error("Unable to draw the room", error);
+      showScreenError();
+      if (drawFailures >= 2) reloadOnce();
+    } else if (membership && [403, 404].includes(error.status) && error.code !== "connection") {
+      // Only the room server's own answer closes the room; an error page in between keeps the seat.
       saveMembership(null);
       room = undefined;
+      drawnRoom = undefined;
       showNotice("이전 방이 닫혔어요. 방 목록에서 다시 입장할 수 있어요.");
       showRooms();
     } else if (screen === "game") {
@@ -1180,8 +1284,25 @@ else {
   saveMembership(null);
   showScreen("identity");
 }
+// A tab back from the background, from the back-forward cache or from a lost network catches up at once,
+// and redraws an unchanged room so its clocks restart from the fresh server time.
+function catchUp() {
+  drawnRoom = undefined;
+  poll();
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) catchUp();
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) catchUp();
+});
+window.addEventListener("online", catchUp);
+
 async function schedulePoll() {
-  await poll();
-  setTimeout(schedulePoll, screen === "game" ? 400 : 1200);
+  try {
+    await poll();
+  } finally {
+    setTimeout(schedulePoll, screen === "game" ? 400 : 1200);
+  }
 }
 setTimeout(schedulePoll, 1200);
