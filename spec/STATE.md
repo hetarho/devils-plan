@@ -10,7 +10,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 4 | 3 | ARCH-2✎ | 0 |
+| ARCH | 4 | 4 | - | 0 |
 | DESIGN | 8 | 8 | - | 0 |
 | GAMES | 23 | 23 | - | 0 |
 | PLAY | 8 | 8 | - | 1 |
@@ -22,10 +22,17 @@
 | play-sheet-261204 | converted@261204 |
 | stage-fit-261204 | converted@261204 |
 | picture-props-261205 | converted@261205 |
+| safari-screens-261205 | converted@261205 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T051 | Redraw a screen that failed to draw and open each screen at its top | ARCH | - | todo | shell |
+| T052 | Keep the seat and catch up after a pause or a stale tab | ARCH | T051 | todo | shell |
+| T053 | Phone page shell: no focus zoom, a start-up failure notice, an effects canvas that fits | ARCH | T052 | todo | shell |
+| T054 | Redraw a failed match table and release the cube renderer | ARCH | - | todo | views |
+| T055 | Touch behaviour on game tables | ARCH | T054 | todo | views |
+| T056 | Server last-resort guards | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -34,4 +41,4 @@
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
 
 ## next
-- gusta-create-task ARCH
+- gusta-implement-task T051
