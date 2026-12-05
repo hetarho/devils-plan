@@ -33,6 +33,7 @@
 - 261205 decided review/picture-props-261205: Publish the planning commit to origin/main with plan-push → kept on the session branch (alt: plan-push now) — task numbers are reserved remotely and the direct invocation grants no remote publication
 - 261205 decided review/picture-props-261205 T046: Adopt F7 in this run after all → yes, as T046 following T042 (alt: leave it for the next run) — T042 was submitted early, the frames already exist in the props atlas, and the unit fits the remaining time
 - 261205 decided review/picture-props-261205 T048: Fix the God's Trial phone overlap in this run → yes, as T048 (alt: park for a later run) — the owner asked for it during the run and it is a one-stylesheet layout bug reproduced at 390×844 and 360×740
+- 261205 decided review/picture-props-261205 T046 T048: Finish T046 after the 60-minute budget ended at 17:45 KST → yes, with T048 (alt: stop at the submitted lanes only) — T046 was mid-implementation at 17:41 and the owner was told then that it would be finished unless they said stop; the run ended near 18:15 KST, about 30 minutes over
 
 ## unlanded
 | id | tag | branch | commit | at |
