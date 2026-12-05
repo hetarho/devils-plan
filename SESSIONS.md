@@ -47,19 +47,6 @@
 - 261205 suggest -: Review leftovers, none blocking, for a later cycle: (1) public/modes.css 33-39 mode-card hover looks have no (hover: hover) guard; (2) public/app.js about 575-585: when a view's createView throws on every attempt the table is remounted on every poll and may leave a matchMedia listener and observers behind until the guarded reload, and the comment there describes a placeholder ending that the code does not reach; (3) public/match-view.js: an update that returns early on an already-shown cube does not reset the cube failure count (harmless).
 - 261205 parked -: F16 stays open: the :has() re-evaluation dependence could not be measured on an older Safari engine because older Playwright WebKit builds do not install on this macOS; needs a device or simulator on iOS 16 or 17 from the owner.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T056 | work | gusta-session-self-improve-safari-1d238c9c | 614527ed8fff | 2026-12-05T11:46Z |
-| T054 | work | gusta-session-self-improve-safari-1d238c9c | 9269bac170fe | 2026-12-05T13:02Z |
-| T055 | work | gusta-session-self-improve-safari-1d238c9c | 9269bac170fe | 2026-12-05T13:02Z |
-| T051 | work | gusta-session-self-improve-safari-1d238c9c | 2957bc32c6b7 | 2026-12-05T13:12Z |
-| T052 | work | gusta-session-self-improve-safari-1d238c9c | 2957bc32c6b7 | 2026-12-05T13:12Z |
-| T053 | work | gusta-session-self-improve-safari-1d238c9c | 2957bc32c6b7 | 2026-12-05T13:12Z |
-| T059 | work | gusta-session-self-improve-safari-1d238c9c | 872c6d1c4e83 | 2026-12-05T13:14Z |
-| T057 | work | gusta-session-self-improve-safari-1d238c9c | 0273997cedba | 2026-12-05T13:21Z |
-| T058 | work | gusta-session-self-improve-safari-1d238c9c | 1573a2cbd6f1 | 2026-12-05T13:34Z |
-
 ## log
 - 261205 T058 integrated
 - 261205 T057 integrated
