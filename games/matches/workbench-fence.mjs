@@ -146,7 +146,7 @@ function view(game, id) {
     const mark = player.marks.has(code);
     return {
       text: mark ? "×" : horizontal ? "─" : "│",
-      tone: line ? horizontal ? "fence-h-on" : "fence-v-on" : mark ? "fence-cross" : "fence-open",
+      tone: line || !mark ? `fence-${horizontal ? "h" : "v"}-${line ? "on" : "open"}` : "fence-cross",
       ...(active ? { action: { type: "edge", from: start, to } } : {}),
     };
   });
