@@ -13,7 +13,7 @@
 | ARCH | 3 | 3 | - | 0 |
 | DESIGN | 8 | 8 | - | 0 |
 | GAMES | 22 | 22 | - | 0 |
-| PLAY | 7 | 7 | - | 1 |
+| PLAY | 8 | 8 | - | 1 |
 
 ## review
 | id | st |
@@ -25,6 +25,8 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T049 | Explain rejected gameplay actions | PLAY | - | todo | - |
+| T050 | Keep gameplay warnings visible | PLAY | T049 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -32,4 +34,4 @@
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-implement-task T049

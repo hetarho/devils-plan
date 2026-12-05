@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r7 | A shared game lobby and an original spatial puzzle for family and friends
+> r8 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -22,10 +22,15 @@
     - The hidden trial takes one challenger a day. A tournament keeps no prize pool, so a passer earns the ten pieces whichever reward is chosen.
   - Practice is one person's room. It stays off the room list and admits nobody else. Any game can start in it, and computers fill the seats of a game that needs opponents.
 
+- PLAY-8 [o] Show a rejected gameplay action's reason privately in a dismissible warning that stays visible while the player scrolls the board. Keep the player's draft available for correction.
+  - Use the relevant rule or the next available action. Distinguish an outdated turn and a lost connection from a rejected move. Refresh an outdated turn without replaying the action.
+  - Keep ordinary scoring feedback and intentional waits in their game views. Clear an action warning when the player retries, dismisses it, or leaves the match.
+
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 
 ## chg
+- r8 261205 PLAY-8+ Private gameplay warnings and turn refresh.
 - r7 261204 PLAY-7✎ Any number of trial attempts in a day → one challenger a day.
 - r6 261204 PLAY-2✎ PLAY-3✎ PLAY-6✎ PLAY-7+ Host-chosen 3, 5 or 7 cube rounds → one board. Immediate retry until all solve → 20-second lock and closing at all but one. One-player starts for every game → two seats for games that need opponents. Add casual, tournament and practice modes.
 - r5 261203 PLAY-3✎ Preselected series and automatic bot fills → persistent lobby and one game at a time with chosen bot seats.
