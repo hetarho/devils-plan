@@ -38,6 +38,7 @@
 - 261205 parked review/picture-props-261205 DESIGN-6: F11: Memory Poker and Secret Code card faces are drawn in CSS and DESIGN-6 fixes how they look. Drawing them from an atlas needs the owner to revise DESIGN-6 first
 - 261205 suggest review/picture-props-261205: F8 and F10 were not started: Gradation cups and cubes, Equation Tower blocks, God's Trial tiles and Equation Code lamps need one more atlas (about 45 minutes with review); the garden tree and manholes already have frames 11-13 in boards-atlas and need what game.feature holds per manhole checked first (about 30 minutes)
 - 261205 suggest review/picture-props-261205: No DESIGN decision says that physical game objects are drawn from atlas frames; this run rests on the owner's request alone. Recording it in DESIGN (atlas contract, values stay as text over the picture) would let later sessions keep it without asking
+- 261205 suggest T046: HIT, STAY at 390 px wide: a shown and a hidden card use the same card face and differ only by the label under them, 공개 or 비공개, drawn at 7.4 px (the generic cell detail size, unchanged by this run). A mark on hidden cards or a larger label would make it readable; Coin Trace bank places have the same 7.4 px label
 
 ## unlanded
 | id | tag | branch | commit | at |
