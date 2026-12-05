@@ -433,10 +433,10 @@ legend { margin-bottom: var(--space-2); }
 .roulette-token.is-start::after { right: -16%; }
 .roulette-token.is-mine::before { left: -16%; background-position: 0% 100%; }
 .roulette-ring .roulette-token.is-start { box-shadow: none; }
-/* Safe and penalty also differ by a mark, not only by the picture's colour: a tick or a cross on the tile's lower corner. */
+/* Safe and penalty also differ by a mark, not only by the picture's colour: a tick or a cross beside the tile's lower right, clear of the number even on the smallest ring. */
 .roulette-token-mark {
   position: absolute;
-  right: -3%;
+  right: -24%;
   bottom: -3%;
   width: max(16px, 38%);
   aspect-ratio: 1;
@@ -510,8 +510,9 @@ legend { margin-bottom: var(--space-2); }
   text-shadow: 0 1px 2px #000, 0 0 5px #000c;
 }
 .roulette-coin .roulette-coin-art { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; }
-.roulette-coin[aria-pressed="true"] { outline: 2px solid #f6dc9c; outline-offset: -2px; box-shadow: 0 0 10px #f0cd8f99; }
-.roulette-coin[aria-pressed="false"] { filter: saturate(.75) brightness(.85); }
+/* The chosen coin is ringed by a shadow that follows the round button, so the shared keyboard focus outline stays visible on it. */
+.roulette-coin[aria-pressed="true"] { box-shadow: 0 0 0 2px #f6dc9c, 0 0 10px 2px #f0cd8f99; }
+.roulette-coin[aria-pressed="false"] .roulette-coin-art { filter: saturate(.75) brightness(.85); }
 .roulette-tool:disabled { opacity: .45; }
 .roulette-credits { display: flex; align-items: center; gap: 6px; }
 .roulette-credits .roulette-credits-art { --sprite-size: 28px; margin-block: -4px; filter: drop-shadow(0 2px 2px #0009); }
