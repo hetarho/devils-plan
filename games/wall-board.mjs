@@ -11,6 +11,13 @@ const duelCircles = [[8, 40], [12, 36]];
 const breakCost = 2.5;
 const clutter = .8;
 const openBorder = .6;
+// How a computer weighs a board, in cells of lead.
+const decided = 60; // a board that ends won; one that a rival's reply ends lost costs as much
+const closing = .5; // ending a board it trails beats playing on for the same margin
+const cutCost = 100; // each settled cell of its own a move gives up: above decided, so land is never traded for time
+const easySlack = 3.5; // how far below its best move the easy level strays
+const candidates = 6; // moves the hard level reads ahead
+const replies = 3; // rival answers it braces for after each of them
 const botTimes = { easy: 1200, normal: 950, hard: 700 };
 
 function neighbor(cell, [dx, dy]) {
@@ -125,10 +132,13 @@ function regions(open) {
   return { region, sizes };
 }
 
-function territory(game, open = passages(game.walls), pieces = game.pieces) {
+// contested: rivals share an area in which a pawn can still move. Rivals stuck together can never be walled apart.
+function territory(game, walls = game.walls, pieces = game.pieces) {
+  const open = passages(walls);
   const { region, sizes } = regions(open);
   const owners = sizes.map(() => new Set());
   for (const piece of pieces) owners[region[piece.cell]].add(piece.id);
+  const shared = new Set(pieces.filter(piece => owners[region[piece.cell]].size > 1).map(piece => piece.cell));
   const entries = game.seats.filter(seat => playing(game, seat)).map(({ id }) => ({ id, points: 0, biggest: 0 }));
   for (const [index, ids] of owners.entries()) {
     const entry = ids.size === 1 && entries.find(seat => ids.has(seat.id));
@@ -136,7 +146,9 @@ function territory(game, open = passages(game.walls), pieces = game.pieces) {
     entry.points += sizes[index];
     entry.biggest = Math.max(entry.biggest, sizes[index]);
   }
-  return { entries, contested: owners.some(ids => ids.size > 1) };
+  const contested = shared.size > 0 && game.seats.some(seat => playing(game, seat) &&
+    choices(game, seat, walls, pieces).some(move => shared.has(move.from)));
+  return { entries, contested, open };
 }
 
 function finish(game, ranked) {
@@ -288,26 +300,29 @@ function influence(ids, open, pieces) {
   return { owner, counts };
 }
 
-function outlook(game, id, walls, pieces, built) {
-  const open = passages(walls);
-  const map = territory(game, open, pieces);
+// A seat's standing on a board, in cells of lead. reply marks a board the rival moved last.
+function outlook(game, id, walls, pieces, built, reply = false) {
+  const map = territory(game, walls, pieces);
   const mine = map.entries.findIndex(entry => entry.id === id);
-  if (map.entries.length === 1) return map.entries[mine].points;
+  const settled = map.entries[mine].points;
+  if (map.entries.length === 1) return { value: settled, settled, live: true };
   const lead = values => values[mine] - Math.max(...values.filter((_, index) => index !== mine));
   if (!map.contested) {
     const margin = lead(map.entries.map(weight));
-    return margin * 4 + Math.sign(margin) * 60;
+    return { value: margin + (margin > 0 ? decided : margin === 0 ? decided / 2 : reply ? -decided : closing), settled, live: false };
   }
-  const { owner, counts } = influence(map.entries.map(entry => entry.id), open, pieces);
+  const { owner, counts } = influence(map.entries.map(entry => entry.id), map.open, pieces);
   const [a, b] = built ? built.split(":").map(cell => owner[cell]) : [-1, -1];
   let gaps = 0;
   for (let cell = 0; cell < total; cell += 1) {
-    if (owner[cell] === mine) gaps += open[cell].filter(other => owner[other] !== mine).length;
+    if (owner[cell] === mine) gaps += map.open[cell].filter(other => owner[other] !== mine).length;
   }
-  return lead(counts) - gaps * openBorder + (a !== b ? 0 : a === mine ? -clutter : a >= 0 ? clutter / 2 : 0);
+  return { value: lead(counts) - gaps * openBorder + (a !== b ? 0 : a === mine ? -clutter : a >= 0 ? clutter / 2 : 0), settled, live: true };
 }
 
+// Every move and wall a seat can make, best first. toll is what the move itself costs: a spent break and settled land given up.
 function prospects(game, seat, walls, pieces) {
+  const held = territory(game, walls, pieces).entries.find(entry => entry.id === seat.id).points;
   const list = [];
   for (const move of choices(game, seat, walls, pieces)) {
     const moved = pieces.map(piece => piece.cell === move.from ? { ...piece, cell: move.to } : piece);
@@ -315,21 +330,22 @@ function prospects(game, seat, walls, pieces) {
     base.delete(move.break);
     for (const side of borders(base, move.to)) {
       const built = new Set(base).add(side.edge);
-      list.push({ move, edge: side.edge, walls: built, pieces: moved,
-        value: outlook(game, seat.id, built, moved, side.edge) - (move.break ? breakCost : 0) });
+      const { value, settled, live } = outlook(game, seat.id, built, moved, side.edge);
+      const toll = (move.break ? breakCost : 0) + (live ? Math.max(0, held - settled) * cutCost : 0);
+      list.push({ move, edge: side.edge, walls: built, pieces: moved, live, toll, value: value - toll });
     }
   }
   return list.sort((a, b) => b.value - a.value);
 }
 
 function foresight(game, seat, option) {
-  if (!territory(game, passages(option.walls), option.pieces).contested) return option.value;
+  if (!option.live) return option.value;
   const start = game.seats.indexOf(seat);
   for (let step = 1; step < game.seats.length; step += 1) {
     const rival = game.seats[(start + step) % game.seats.length];
     if (!playing(game, rival)) continue;
-    const reply = prospects(game, rival, option.walls, option.pieces)[0];
-    if (reply) return outlook(game, seat.id, reply.walls, reply.pieces) - (option.move.break ? breakCost : 0);
+    const answers = prospects(game, rival, option.walls, option.pieces).slice(0, replies);
+    if (answers.length) return Math.min(...answers.map(reply => outlook(game, seat.id, reply.walls, reply.pieces, null, true).value)) - option.toll;
   }
   return option.value;
 }
@@ -337,13 +353,13 @@ function foresight(game, seat, option) {
 function scheme(game, seat) {
   const level = botLevel(seat, game.difficulty);
   let options = prospects(game, seat, game.walls, game.pieces);
-  if (level === "easy") return game.random.pick(options.slice(0, Math.ceil(options.length / 2)));
   if (level === "hard") {
-    options = options.slice(0, 6);
+    options = options.slice(0, candidates);
     for (const option of options) option.value = foresight(game, seat, option);
     options.sort((a, b) => b.value - a.value);
   }
-  return game.random.pick(options.filter(option => option.value >= options[0].value - (level === "hard" ? 0 : .5)));
+  const near = options.filter(option => option.value >= options[0].value - (level === "easy" ? easySlack : level === "hard" ? 0 : .5));
+  return game.random.pick(level === "easy" ? near.slice(0, Math.ceil(options.length / 2)) : near);
 }
 
 function placement(game, seat) {

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { once } from "node:events";
 import test from "node:test";
 import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
-import { advanceWallBoard, createWallBoard, wallBoardView } from "./games/wall-board.mjs";
+import { advanceWallBoard, createWallBoard, playWallBoard, wallBoardView } from "./games/wall-board.mjs";
 import { createGameQuiz, memoryDuration } from "./games/engine.mjs";
 import { matches } from "./games/matches/registry.mjs";
 import { GAMES, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./public/catalog.js";
@@ -932,6 +932,121 @@ test("three-player Wall Go reserves the first survivor and starts a wall-free re
   for (let step = 0; !game.result && step < 400; step += 1) advanceWallBoard(game, game.dueAt);
   assert.equal(game.result.winners.length, 2);
   assert.equal(game.result.winners[0], view.survivor);
+});
+
+test("Wall Go ends a board once the rivals left sharing an area cannot move", () => {
+  const line = [21, 22, 23, 24, 25, 26, 27].map(cell => `${cell}:${cell + 7}`);
+  const pawn = (seat, cell, kind = "square") => ({ id: seat.id, color: seat.color, kind, cell });
+  const corner = (game, extra) => {
+    game.walls = new Set(["0:7", "1:8", "2:9", "2:3", ...line, ...extra]);
+    game.phase = "move";
+    game.index = 1;
+    const mover = game.seats[1];
+    assert.ok(playWallBoard(game, mover.id, { action: "move", from: 2, to: 1 }, 0));
+    assert.ok(playWallBoard(game, mover.id, { action: "wall", edge: "1:2" }, 0));
+  };
+
+  const duel = createWallBoard([{ id: "a", name: "a" }, { id: "b", name: "b" }], 7, "normal", 0);
+  const [top, bottom] = duel.seats;
+  duel.pieces = [pawn(top, 0), pawn(top, 10), pawn(top, 12, "circle"), pawn(top, 16, "circle"),
+    pawn(bottom, 2), pawn(bottom, 30), pawn(bottom, 38, "circle"), pawn(bottom, 40, "circle")];
+  corner(duel, []);
+  assert.equal(duel.phase, "finished");
+  assert.deepEqual(duel.result.scores.map(({ id, points }) => [id, points]), [[top.id, 25], [bottom.id, 21]]);
+  assert.deepEqual(duel.result.winners, [top.id]);
+
+  for (const breaker of [true, false]) {
+    const trio = createWallBoard(["a", "b", "c"].map(id => ({ id, name: id })), 7, "normal", 0);
+    const [first, second, third] = trio.seats;
+    for (const seat of trio.seats) seat.breaker = breaker;
+    trio.pieces = [pawn(first, 0), pawn(first, 10, "circle"), pawn(second, 2), pawn(second, 30, "circle"), pawn(third, 33), pawn(third, 41, "circle")];
+    corner(trio, ["31:32", "38:39", "45:46"]);
+    if (breaker) {
+      assert.equal(trio.round, 1);
+      assert.equal(wallBoardView(trio, third.id).activeId, third.id);
+    } else {
+      assert.equal(trio.round, 2);
+      assert.deepEqual(trio.standings.map(({ id, points }) => [id, points]), [[first.id, 25], [second.id, 12], [third.id, 9]]);
+    }
+  }
+});
+
+test("Wall Go computers end a board they win and keep the land they have settled", () => {
+  const size = 7;
+  const edge = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
+  const around = cell => [[1, 0], [0, 1], [-1, 0], [0, -1]].map(([dx, dy]) => [cell % size + dx, Math.floor(cell / size) + dy])
+    .filter(([x, y]) => x >= 0 && y >= 0 && x < size && y < size).map(([x, y]) => y * size + x);
+  const lands = (walls, pieces) => {
+    const area = Array(size * size).fill(-1);
+    const sizes = [];
+    for (let first = 0; first < area.length; first += 1) {
+      if (area[first] >= 0) continue;
+      const cells = [first];
+      area[first] = sizes.length;
+      for (const cell of cells) {
+        for (const next of around(cell)) {
+          if (area[next] >= 0 || walls.has(edge(cell, next))) continue;
+          area[next] = sizes.length;
+          cells.push(next);
+        }
+      }
+      sizes.push(cells.length);
+    }
+    const owners = sizes.map(() => new Set());
+    for (const piece of pieces) owners[area[piece.cell]].add(piece.id);
+    const points = new Map();
+    owners.forEach((ids, index) => ids.size === 1 && points.set([...ids][0], (points.get([...ids][0]) ?? 0) + sizes[index]));
+    return { points, apart: owners.every(ids => ids.size < 2) };
+  };
+  const tables = [["easy", "easy"], ["normal", "normal"], ["hard", "hard"], ["easy", "normal", "hard"]];
+  for (const levels of tables) {
+    for (let seed = 1; seed <= 2; seed += 1) {
+      const players = levels.map((botDifficulty, index) => ({ id: "p" + index, name: "p" + index, bot: true, botDifficulty }));
+      const game = createWallBoard(players, seed * 7919, "normal", 0);
+      const label = `${levels.join("/")} seed ${seed * 7919}`;
+      let turns = 0;
+      for (let step = 0; game.phase !== "finished" && step < 2000; step += 1) {
+        if (game.phase !== "move") {
+          advanceWallBoard(game, game.dueAt);
+          continue;
+        }
+        const id = wallBoardView(game, null).activeId;
+        const view = wallBoardView(game, id);
+        const walls = new Set(view.walls);
+        const before = lands(walls, view.pieces).points.get(id) ?? 0;
+        const others = view.seats.filter(seat => seat.id !== id && view.pieces.some(piece => piece.id === seat.id));
+        let keeps = false;
+        let wins = false;
+        for (const move of view.moves) {
+          const pieces = view.pieces.map(piece => piece.cell === move.from ? { ...piece, cell: move.to } : piece);
+          const base = new Set(walls);
+          base.delete(move.break);
+          for (const side of around(move.to).map(cell => edge(move.to, cell)).filter(side => !base.has(side))) {
+            const { points, apart } = lands(new Set(base).add(side), pieces);
+            const mine = points.get(id) ?? 0;
+            keeps ||= mine >= before;
+            wins ||= apart && others.every(seat => mine > (points.get(seat.id) ?? 0));
+          }
+        }
+        const round = game.round;
+        advanceWallBoard(game, game.dueAt);
+        if (game.phase === "wall") advanceWallBoard(game, game.dueAt);
+        turns += 1;
+        const over = game.phase === "finished" || game.round !== round;
+        assert.ok(over || !wins, `${label}: turn ${turns} passed up a winning end`);
+        const after = over ? before : lands(new Set(game.walls), game.pieces).points.get(id) ?? 0;
+        assert.ok(after >= before || !keeps, `${label}: turn ${turns} gave up settled land`);
+        if (over) {
+          const scores = game.round !== round ? game.standings : game.result.scores.filter(score => score.id !== game.firstResult?.id);
+          const settled = scores.reduce((sum, score) => sum + score.points, 0);
+          assert.ok(turns <= 70, `${label}: a board took ${turns} turns`);
+          assert.ok(settled >= 18, `${label}: a board ended with ${settled} settled cells`);
+          turns = 0;
+        }
+      }
+      assert.equal(game.phase, "finished", label);
+    }
+  }
 });
 
 test("Heavy 13 keeps hands private and clears the shared stack at thirteen", async t => {
