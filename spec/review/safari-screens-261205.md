@@ -28,6 +28,9 @@
 - F19 [?] P1 .github/workflows/deploy.yml: every code push to main rolls out the API and drops every room in memory ← ARCH-1 keeps rooms in process memory; changing it or gating rollouts is an owner decision.
 - F20 [?] P2 public/app.js:79–891: request, membership, poll and dedupe logic is interleaved with rendering and has no automated test ← a DOM-free sync module would let `npm test` pin F1, F3 and F4; left for a later cycle because it rewrites a file every session edits.
 - F21 [?] P3 server.mjs:340–890: roulette, gomoku, wall and heavy each repeat in nine if-chains, and a game's facts are spread over seven places ← adding a game touches many files; left for a later cycle.
+- F22 [o] P3 public/effects.css:145–146: hover looks in the shared styles (also effects.css 103–113, design-system.css 90–103, style.css 83 and 504, play.css 107) apply on touch ← a tapped match control or primary button stays lit or lifted on a phone; found by the independent review of T055. →T057
+- F23 [o] P3 public/match-view.js:535–540: a redraw the match view starts itself, after a drag ends or the window changes size, is not retried when it throws, and `cubeShown` is set before the cube is ← the app has already counted that state as drawn; found by the independent review of T054. →T058
+- F24 [o] P3 server.mjs:684–688: a failure after the headers is dropped without a log and destroys a response that had already ended, and the stop test waits without a limit ← a regression would hang `npm test` and CI; found by the independent review of T056. →T059
 
 ## notes
 - The owner called gusta-self-improve on 261205 for Safari screens that do not appear or vanish (example: blank right after a tournament starts), then stability and extensibility refactors, phone first, landing and deploying on main. Session safari, base e6a67ac. Budget: this run, one problem area at a time; the owner's account usage cannot be read from this session.

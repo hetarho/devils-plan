@@ -33,6 +33,9 @@
 | T054 | Redraw a failed match table and release the cube renderer | ARCH | - | todo | views |
 | T055 | Touch behaviour on game tables | ARCH | T054 | todo | views |
 | T056 | Server last-resort guards | ARCH | - | todo | - |
+| T057 | Hover looks only where a pointer can hover, in the shared styles | ARCH | T055 | todo | - |
+| T058 | Match view retries the redraws it starts itself and marks the cube after it is set | ARCH | T054 | todo | - |
+| T059 | Server last-resort follow-ups: log a late failure and bound the stop test | ARCH | T056 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
