@@ -334,33 +334,31 @@
 .heavy-tint-1 { --tint: #73865c; --base: #4a5b3f; }
 .heavy-tint-2 { --tint: #577c8e; --base: #354e5b; }
 .heavy-racks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 2vw, 21px); margin: 12px 0 15px; }
-.heavy-rack { display: grid; align-content: end; gap: 6px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
+.heavy-rack { display: grid; align-content: end; gap: 4px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
 .heavy-rack:enabled { outline: 2px solid var(--tint); cursor: pointer; }
 .heavy-rack:enabled:hover { background: #4b4d37; }
-/* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell; the rock
-   box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows), so a pile of boxes
-   is a pile of slabs. The number is text over the picture. */
-.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: min(100%, 150px); justify-self: center; min-height: 120px; margin-bottom: -8px; padding-top: 5px; }
+/* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell, so the
+   rock box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows) and clips the
+   square to it: a pile of boxes is a pile of slabs, and no picture reaches past its piece or takes a tap outside it. The
+   shadow is drawn on the clipping box, where the clip does not cut it. The number is text over the picture. */
+.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: min(100%, 150px); justify-self: center; min-height: 110px; margin-bottom: -13px; padding-top: 5px; }
 .heavy-rock {
   --slab: calc(.2 + .028 * var(--w, 0));
-  position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; aspect-ratio: calc(1 / (.88 * var(--slab)));
+  position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; width: 100%; aspect-ratio: calc(1 / (1.06 * var(--slab)));
   padding: 0; border: 0; background: none; color: #fff; font-weight: 850; line-height: 1;
-  text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000;
+  text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; filter: drop-shadow(0 3px 3px #000a);
 }
-.heavy-rock > .sprite {
-  --sprite-size: 100%; position: absolute; left: 0; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none;
-  filter: drop-shadow(0 3px 3px #000a);
-}
-.heavy-block-stack .heavy-rock { font-size: 12px; margin-top: -4px; }
-.heavy-block-stack .heavy-rock:first-child { margin-top: 0; }
+.heavy-rock > .sprite { --sprite-size: 100%; position: absolute; left: 0; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
+.heavy-block-stack .heavy-rock { font-size: 12px; margin-top: calc(var(--slab) * -24%); }
+.heavy-block-stack .heavy-rock:first-child { margin-top: calc(var(--slab) * -9%); }
 .heavy-plinth {
-  width: min(100%, 170px); justify-self: center; position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 2.7; color: #fff4e0; font-size: 12px; font-weight: 800; line-height: 1;
-  text-shadow: 0 0 2px #000, 0 1px 2px #000c;
+  width: min(100%, 170px); justify-self: center; position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; aspect-ratio: 2.5; color: #fff4e0; font-size: 12px; font-weight: 800; line-height: 1;
+  text-shadow: 0 0 2px #000, 0 1px 2px #000c; filter: drop-shadow(0 4px 3px #000a);
 }
-.heavy-plinth > .sprite { --sprite-size: 116%; position: absolute; left: -8%; top: 50%; translate: 0 -50%; z-index: -1; filter: drop-shadow(0 4px 3px #000a); }
+.heavy-plinth > .sprite { --sprite-size: 116%; position: absolute; left: -8%; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
 .heavy-weight, .heavy-more { font-variant-numeric: tabular-nums; font-size: 11px; }
 /* Rocks past the eighth are only counted: a badge at the foot of the pile. */
-.heavy-more { position: absolute; right: -4px; bottom: 6px; z-index: 2; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; line-height: 1.3; }
+.heavy-more { position: absolute; right: -4px; bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; line-height: 1.3; }
 .heavy-seats { display: flex; list-style: none; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; }
 .heavy-seats li { display: flex; align-items: center; gap: 6px; border: 1px solid #ffffff28; border-radius: 6px; font-size: 12px; padding: 4px 7px; }
 .heavy-seats li[aria-current] { border-color: #e7c78a; }
@@ -368,22 +366,22 @@
 .heavy-tray h3, .heavy-tray p { margin: 0; flex-basis: 100%; }
 .heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 6px; }
 /* The hand lies in one row: a picture a quarter wider than its button still clears its neighbours (rock-5 beside rock-6). */
-.heavy-pieces > .heavy-rock { flex: 1 1 40px; min-width: 0; max-width: 72px; min-height: 36px; cursor: pointer; }
+.heavy-pieces > .heavy-rock { flex: 1 1 40px; min-width: 0; max-width: 72px; min-height: 34px; cursor: pointer; }
 .heavy-pieces > .heavy-rock > .sprite { --sprite-size: 124%; left: 50%; translate: -50% -50%; transition: translate .14s; }
 .heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); }
-.heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 30px; height: 30px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
+.heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
 .heavy-chip > .sprite { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
-button.heavy-chip { width: 48px; height: 48px; margin: 0; font-size: 16px; }
+button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
 .heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; border-radius: 9px; }
 .heavy-chip[aria-pressed="true"] { border-radius: 50%; }
 .heavy-chip:disabled { opacity: .4; }
 .heavy-lift { flex: none; width: 116px; min-height: 40px; touch-action: none; cursor: grab; }
 .heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; }
-.heavy-lift.motion-carried > .sprite { filter: drop-shadow(0 12px 8px #000b); }
+.heavy-lift.motion-carried { filter: drop-shadow(0 12px 8px #000b); }
 .heavy-log { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; color: #e1cb9f; font-size: 12px; }
 .heavy-mark { border-radius: 4px; padding: 1px 5px; background: #e7c78a; color: #2a2620; font-size: 11px; font-weight: 800; }
 .heavy-first { position: relative; flex: none; width: 24px; height: 24px; margin: -3px; }
-.heavy-first > .sprite { --sprite-size: 100%; filter: drop-shadow(0 2px 2px #000a); }
+.heavy-first > .sprite { --sprite-size: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
 .heavy-rules { margin-top: 10px; color: #d9cbb0; font-size: 12px; }
 .heavy-rules summary { cursor: pointer; font-weight: 750; }
 .heavy-rules p { margin: 6px 0 0; }

@@ -101,7 +101,12 @@ export function createHeavyView(target, onPlay) {
       plate.setAttribute("aria-label", `${shades[index]} 받침대 · 무게 합 ${stack.reduce((total, stone) => total + stone, 0)}`);
       const blocks = element("span", "heavy-block-stack");
       const top = stack.slice(-8).reverse();
-      blocks.append(...top.map(weight => rockPicture(element("span", "heavy-rock", String(weight)), weight)));
+      // Each rock lies over the ones beneath it, so a number is never covered by the rock under it.
+      blocks.append(...top.map((weight, order) => {
+        const picture = rockPicture(element("span", "heavy-rock", String(weight)), weight);
+        picture.style.zIndex = top.length - order;
+        return picture;
+      }));
       if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
       const plinth = element("span", "heavy-plinth", shades[index]);
       plinth.prepend(sprite(STAND + index));
