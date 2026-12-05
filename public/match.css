@@ -470,17 +470,37 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="vault-wall"] .match-cell { min-height: 55px; }
 [data-match-style="tower-board"] .match-grid { gap: 3px 12px; }
 [data-match-style="tower-board"] .match-cell { min-height: clamp(24px, 4vw, 40px); }
+[data-match-style="fence"] { --fence-rail: 4px; }
 [data-match-style="fence"] .match-grid { gap: 0; padding: 4px; background: #dec9a1; }
-[data-match-style="fence"] .match-cell { aspect-ratio: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; padding: 0; color: #242721; background: #dec9a1; }
+[data-match-style="fence"] .match-cell { aspect-ratio: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; padding: 0; color: #242721; background: none; }
+/* A rail runs out of its own cell to the centre of the post cell at each end, so joined rails meet under a post. */
 [data-match-style="fence"] .match-tone-fence-dot::before {
-  content: ""; width: 4px; height: 4px; border-radius: 50%; background: #322c24; position: absolute;
+  content: ""; width: calc(var(--fence-rail) * 2); height: calc(var(--fence-rail) * 2); border-radius: 50%;
+  background: #322c24; position: absolute; z-index: 2;
 }
-[data-match-style="fence"] .match-tone-fence-dot .match-token-label { color: transparent; }
-[data-match-style="fence"] .match-tone-fence-h-on::before, [data-match-style="fence"] .match-tone-fence-v-on::before {
-  content: ""; width: 100%; height: 4px; background: #335845; position: absolute;
+[data-match-style="fence"] :is(.match-tone-fence-dot, [class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"]) .match-token-label { color: transparent; }
+[data-match-style="fence"] :is([class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"])::before {
+  content: ""; position: absolute; pointer-events: none;
 }
-[data-match-style="fence"] .match-tone-fence-v-on::before { height: 100%; width: 4px; }
-[data-match-style="fence"] .match-tone-fence-open { border: 1px dotted #876c484f; }
+[data-match-style="fence"] .match-tone-fence-h-open::before {
+  left: -50%; right: -50%; top: calc(50% - 1px); height: 2px;
+  background: repeating-linear-gradient(90deg, #876c4880 0 4px, transparent 4px 8px);
+}
+[data-match-style="fence"] .match-tone-fence-v-open::before {
+  top: -50%; bottom: -50%; left: calc(50% - 1px); width: 2px;
+  background: repeating-linear-gradient(180deg, #876c4880 0 4px, transparent 4px 8px);
+}
+[data-match-style="fence"] :is(.match-tone-fence-h-on, .match-tone-fence-v-on)::before {
+  background: #335845; border-radius: calc(var(--fence-rail) / 2); z-index: 1;
+}
+[data-match-style="fence"] .match-tone-fence-h-on::before {
+  left: calc(-50% - var(--fence-rail) / 2); right: calc(-50% - var(--fence-rail) / 2);
+  top: calc(50% - var(--fence-rail) / 2); height: var(--fence-rail);
+}
+[data-match-style="fence"] .match-tone-fence-v-on::before {
+  top: calc(-50% - var(--fence-rail) / 2); bottom: calc(-50% - var(--fence-rail) / 2);
+  left: calc(50% - var(--fence-rail) / 2); width: var(--fence-rail);
+}
 [data-match-style="fence"] .match-tone-fence-cross .match-token-label { color: #934936; }
 [data-match-style="fence"] .match-tone-mint { background: #a3b18a; }
 [data-match-style="fence"] .match-tone-red { background: #dba385; }
