@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { createServer } from "node:http";
 import test from "node:test";
 import { createRoulette, playTurn, rouletteView } from "./games/roulette.mjs";
 import { advanceWallBoard, createWallBoard, playWallBoard, wallBoardView } from "./games/wall-board.mjs";
@@ -11,7 +13,7 @@ import { GAMES, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "./
 import { GOMOKU_SIZE, gomokuOptions, gomokuWins } from "./public/gomoku-rules.js";
 import { gardenPlacement, gardenTerrain, PARK_WIDTH, PARK_HEIGHT, parkCell } from "./public/garden-rules.js";
 import { PIECE_BONUS } from "./public/pieces.js";
-import { createGameServer } from "./server.mjs";
+import { createGameServer, failRequest } from "./server.mjs";
 import { createQuiz, DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
 
 test("generated solid assemblies have the correct count and inspectable layers", () => {
@@ -1125,4 +1127,51 @@ test("Heavy 13 keeps hands private and clears the shared stack at thirteen", asy
   const peer = await request(path, undefined, guest);
   assert.deepEqual(peer.heavy.stacks, room.heavy.stacks);
   assert.equal(peer.heavy.placed.at(-1).penalty, 2);
+});
+
+test("an error after the response headers were sent drops that connection and the server keeps answering", async t => {
+  const server = createServer((request, response) => {
+    response.writeHead(200, { "Content-Type": "text/plain" });
+    response.write("partial");
+    if (request.url === "/late") failRequest(response, new Error("late failure"));
+    else response.end("ok");
+  }).listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  const site = `http://127.0.0.1:${server.address().port}`;
+  const rejected = await fetch(site + "/late").then(response => response.text()).then(() => false, () => true);
+  assert.ok(rejected, "the half-sent response is cut off, not completed");
+  assert.equal(await (await fetch(site + "/next")).text(), "partialok");
+});
+
+test("the started server survives a stray rejection and closes on SIGTERM", async t => {
+  const stray = "setTimeout(() => Promise.reject(new Error('stray rejection')), 100)";
+  const child = spawn(process.execPath, ["--import", `data:text/javascript,${encodeURIComponent(stray)}`, "server.mjs"], {
+    cwd: new URL(".", import.meta.url), env: { ...process.env, HOST: "127.0.0.1", PORT: "0" }, stdio: ["ignore", "pipe", "pipe"],
+  });
+  t.after(() => child.kill("SIGKILL"));
+  let output = "";
+  let errors = "";
+  child.stderr.on("data", chunk => { errors += chunk; });
+  const port = await new Promise((resolve, reject) => {
+    child.once("exit", () => reject(new Error("server exited before listening: " + errors)));
+    child.stdout.on("data", chunk => {
+      output += chunk;
+      const match = output.match(/localhost:(\d+)/);
+      if (match) resolve(Number(match[1]));
+    });
+  });
+  const site = `http://127.0.0.1:${port}`;
+  assert.equal((await fetch(site + "/api/rooms")).status, 200);
+  while (!errors.includes("stray rejection")) await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(child.exitCode, null, "the process is still running after the rejection");
+  assert.equal((await fetch(site + "/api/rooms")).status, 200);
+
+  const stopped = once(child, "exit");
+  const started = Date.now();
+  child.kill("SIGTERM");
+  const [code] = await stopped;
+  assert.equal(code, 0);
+  assert.ok(Date.now() - started < 2000);
+  await assert.rejects(fetch(site + "/api/rooms"));
 });

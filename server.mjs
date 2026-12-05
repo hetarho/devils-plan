@@ -671,9 +671,28 @@ function settleTournament(room, now) {
   enterInterlude(room, now);
 }
 
+const SHUTDOWN_GRACE_MS = 5000;
+
 function sendJson(response, status, data) {
+  const body = JSON.stringify(data);
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-  response.end(JSON.stringify(data));
+  response.end(body);
+}
+
+// Internal (exported for tests): turns a handler error into the JSON error reply, or drops the
+// connection when the reply has already started and a second header block is impossible.
+export function failRequest(response, error) {
+  if (response.headersSent) {
+    response.destroy();
+    return;
+  }
+  const status = error.status || (["ENOENT", "EISDIR", "URIError"].includes(error.code || error.name) ? 404 : 500);
+  if (status === 500) console.error(error);
+  sendJson(response, status, {
+    message: status === 500 ? "요청을 처리할 수 없어요. 잠시 후 다시 시도해 주세요." :
+      status === 404 && !error.status ? "페이지를 찾을 수 없습니다." : error.message,
+    ...(error.requestCode && { code: error.requestCode }),
+  });
 }
 
 export function createGameServer({ clock = Date.now } = {}) {
@@ -969,13 +988,7 @@ export function createGameServer({ clock = Date.now } = {}) {
       response.writeHead(200, { "Content-Type": types[extname(file)], "Content-Length": contents.length, "Cache-Control": "no-cache" });
       response.end(request.method === "HEAD" ? undefined : contents);
     } catch (error) {
-      const status = error.status || (["ENOENT", "EISDIR", "URIError"].includes(error.code || error.name) ? 404 : 500);
-      if (status === 500) console.error(error);
-      sendJson(response, status, {
-        message: status === 500 ? "요청을 처리할 수 없어요. 잠시 후 다시 시도해 주세요." :
-          status === 404 && !error.status ? "페이지를 찾을 수 없습니다." : error.message,
-        ...(error.requestCode && { code: error.requestCode }),
-      });
+      failRequest(response, error);
     }
   });
 }
@@ -987,5 +1000,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   server.listen(port, host, () => {
     const urlHost = host === "127.0.0.1" ? "localhost" : host;
     console.log(`두뇌게임 · http://${urlHost}:${server.address().port}`);
+  });
+
+  // Rooms live in this process, so stray failures are logged instead of ending it, and a stop signal
+  // closes the listener first.
+  process.on("unhandledRejection", reason => console.error("unhandledRejection", reason));
+  process.once("SIGTERM", () => {
+    setTimeout(() => process.exit(1), SHUTDOWN_GRACE_MS).unref();
+    server.close(() => process.exit(0));
+    server.closeIdleConnections();
   });
 }
