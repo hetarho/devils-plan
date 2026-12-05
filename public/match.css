@@ -435,14 +435,16 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }
 .match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; }
 /* A prop is a drawn object, not a button face: its picture stands in flow as a square frame of the props atlas, and
-   only the empty margin of that square is trimmed away with negative margins, never by stretching the frame. */
-.match-prop { --prop-size: 84px; --prop-trim: 0px; background: none; border-color: transparent; box-shadow: none; padding: 2px 4px;
-  gap: 1px; justify-content: flex-start; transition: translate .16s, filter .2s; }
-.match-prop > .match-picture { position: relative; inset: auto; flex: none; width: calc(var(--prop-size) * var(--prop-scale, 1)); aspect-ratio: 1;
+   only the empty margin of that square is trimmed away with negative margins, never by stretching the frame. The
+   control clips what is trimmed, so the square neither takes a neighbour's taps nor runs over the dock. */
+.match-prop { --prop-size: 84px; --prop-trim: 0px; }
+.match-control.match-prop, .match-cell.match-prop { background: none; border-color: transparent; box-shadow: none;
+  padding: 2px 4px; gap: 1px; justify-content: flex-start; overflow: clip; transition: translate .16s, filter .2s, scale .12s; }
+.match-prop > .match-picture { position: relative; inset: auto; flex: none; width: calc(var(--prop-size) * var(--prop-scale, 1)); aspect-ratio: 1; pointer-events: none;
   margin-block: calc(var(--prop-trim) * var(--prop-scale, 1) * -1); background-position: var(--prop-frame, 0 0); filter: drop-shadow(0 4px 5px #000a); }
 .match-prop > .match-token-label, .match-prop > .match-token-detail { position: relative; z-index: 1; }
 .match-prop > .match-token-label { text-shadow: 0 1px 2px #000, 0 0 6px #000c; }
-button.match-prop:not(:disabled):hover, button.match-prop:not(:disabled):focus-visible { translate: 0 -4px; filter: brightness(1.12); outline: none; }
+button.match-control.match-prop:not(:disabled):is(:hover, :focus-visible) { translate: 0 -4px; filter: brightness(1.12); box-shadow: none; outline: none; }
 button.match-prop:not(:disabled):focus-visible > .match-picture { filter: drop-shadow(0 0 2px #ffd482) drop-shadow(0 0 7px #ffd482); }
 button.match-prop:not(:disabled):active { translate: 0 1px; }
 button.match-prop:not(:disabled):is(:hover, :active) > .match-picture { background-position: var(--prop-lit, var(--prop-frame, 0 0)); }
@@ -451,15 +453,15 @@ button.match-prop:not(:disabled):is(:hover, :active) > .match-picture { backgrou
 .match-prop-over { display: grid; place-items: center; }
 .match-prop-over > :is(.match-picture, .match-token-label) { grid-area: 1 / 1; }
 .match-prop-over > .match-token-detail { grid-area: 2 / 1; }
-.match-prop-sealed-envelope { --prop-size: 92px; --prop-trim: 21px; }
-.match-prop-mark { position: absolute; z-index: 1; left: 50%; top: calc(2px + 27px * var(--prop-scale, 1)); translate: -50% -50%;
+.match-prop-sealed-envelope { --prop-size: 92px; --prop-trim: 17px; }
+.match-prop-mark { position: absolute; z-index: 1; left: 50%; top: calc(2px + 31px * var(--prop-scale, 1)); translate: -50% -50%;
   color: #ffe9c6; font: 700 calc(17px * var(--prop-scale, 1))/1 var(--font-display, inherit); text-shadow: 0 1px 2px #3b0d0b; pointer-events: none; }
-.match-prop-word-slip { --prop-size: 136px; --prop-trim: 42px; }
+.match-prop-word-slip { --prop-size: 136px; --prop-trim: 36px; }
 .match-prop-word-slip > .match-token-label { width: 76%; color: #3a2a1a; text-shadow: none; font-size: calc(16px * var(--prop-scale, 1)); line-height: 1.1; }
 .match-prop-buzzer { --prop-size: 76px; --prop-trim: 8px; }
 .match-prop-piece-token { --prop-size: 44px; }
 .match-panel[data-density="1"] .match-prop { --prop-scale: .84; }
-.match-panel[data-density="2"] .match-prop { --prop-scale: .68; min-height: 0; }
+.match-panel[data-density="2"] .match-prop { --prop-scale: .68; }
 [data-match-style="scene"] { --scene-light: #f2e6ce; --scene-dark: #c9b28d; width: min(100%, 540px); justify-self: center; background: #694e36; }
 [data-match-scene="kitchen"] { --scene-light: #f2e4ce; --scene-dark: #d8bc98; }
 [data-match-scene="coast"] { --scene-light: #edf0e5; --scene-dark: #adc2bf; }
