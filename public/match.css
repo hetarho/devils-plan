@@ -6,6 +6,8 @@
   padding: clamp(13px, 2.5vw, 27px);
   background: radial-gradient(ellipse at 48% 35%, #333c30, #1f241d 63%, #171a17);
 }
+/* A quick second tap on a table is two presses, not a zoom. Pieces that set `none` or `pan-y` keep it. */
+.match-panel, .wall-table, .gomoku-table, .auc, .gem, .heavy-table, .roulette-table { touch-action: manipulation; }
 .match-action-heading { margin: 0 0 7px; font-size: clamp(18px, 2.5vw, 24px); color: #f1dba9; }
 .match-help { color: #d5ccb6; font-size: 13px; margin: 0 0 16px; white-space: pre-line; }
 .match-surfaces { display: grid; gap: 15px; }
@@ -29,15 +31,15 @@
 .match-grid-compact .match-cell { min-height: 25px; }
 .match-token-label { max-width: 100%; }
 .match-token-detail { max-width: 100%; color: #d9c9a9; font-size: .74em; line-height: 1.32; font-weight: 550; }
-button.match-cell:not(:disabled):hover, button.match-control:not(:disabled):hover, .match-drop-ready:hover { outline: 2px solid #e8c985; outline-offset: -2px; }
+@media (hover: hover) { button.match-cell:not(:disabled):hover, button.match-control:not(:disabled):hover, .match-drop-ready:hover { outline: 2px solid #e8c985; outline-offset: -2px; } }
 button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2px solid #ffd482; outline-offset: -2px; }
 .match-control-list { display: flex; flex-wrap: wrap; gap: 7px; align-items: stretch; }
 .match-control { font-size: 13px; padding: 5px 9px; min-width: 47px; }
 .match-control:disabled { opacity: .55; }
-.match-draggable { touch-action: none; cursor: grab; }
+.match-draggable { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .match-holding .match-drop-ready { box-shadow: inset 0 0 0 1px #a7c685, 0 2px #131811; }
 .match-draggable[aria-pressed="true"] { outline: 2px solid #ead092; outline-offset: -2px; }
-.match-drag-ghost { pointer-events: none; z-index: 500; margin: 0; position: fixed; translate: -50% -50%; opacity: .88; }
+.match-drag-ghost { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; z-index: 500; margin: 0; position: fixed; translate: -50% -50%; opacity: .88; }
 .match-tone-target, .match-tone-selected, .match-tone-active { background: linear-gradient(145deg, #7b7446, #47472b); border-color: #e0c37e; }
 .match-tone-red { background: linear-gradient(160deg, #8e5150, #562e28); }
 .match-tone-blue { background: linear-gradient(160deg, #4c6f88, #2e465c); }
@@ -165,7 +167,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   text-shadow: 0 1px 2px var(--janggi-shadow);
 }
 .match-janggi-royal .match-token-label { width: 74%; border-radius: 10%; font: 650 clamp(17px, 4cqw, 29px)/1 var(--font-display); }
-.match-draggable:hover:is(.match-janggi-royal, .match-janggi-soldier) > span { translate: 0 -7%; }
+@media (hover: hover) { .match-draggable:hover:is(.match-janggi-royal, .match-janggi-soldier) > span { translate: 0 -7%; } }
 .match-holding [data-match-style="janggi-board"] .match-drop-ready::after {
   content: "";
   position: absolute;
@@ -240,11 +242,17 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   outline-offset: -3px;
   box-shadow: inset 0 0 0 2px #637a48, 0 2px #172019;
 }
-[data-match-style="janggi-queue"] .match-drop-over,
-[data-match-style="janggi-queue"] .match-drop-ready:hover {
+[data-match-style="janggi-queue"] .match-drop-over {
   outline: 2px solid #e8efbb;
   outline-offset: -2px;
   background: #62754e;
+}
+@media (hover: hover) {
+  [data-match-style="janggi-queue"] .match-drop-ready:hover {
+    outline: 2px solid #e8efbb;
+    outline-offset: -2px;
+    background: #62754e;
+  }
 }
 [data-match-layout="janggi"] .match-drag-source > :not(.match-badge) { opacity: .38; }
 [data-match-layout="janggi"] .match-drop:not(.match-draggable) { touch-action: manipulation; }
@@ -433,7 +441,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="paper"] .match-grid { padding: 7px; background: #b49566; gap: 2px; }
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }
-.match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
 /* A prop is a drawn object, not a button face: its picture stands in flow as a square frame of the props atlas, and
    only the empty margin of that square is trimmed away with negative margins, never by stretching the frame. The
    control clips what is trimmed, so the square neither takes a neighbour's taps nor runs over the dock. */
@@ -446,10 +454,12 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 /* A tone's dark ink was meant for its paper face, which a prop no longer has. */
 .match-prop > .match-token-detail { color: #d9c9a9; }
 .match-prop > .match-token-label { text-shadow: 0 1px 2px #000, 0 0 6px #000c; }
-button.match-control.match-prop:not(:disabled):is(:hover, :focus-visible) { translate: 0 -4px; filter: brightness(1.12); box-shadow: none; outline: none; }
+button.match-control.match-prop:not(:disabled):focus-visible { translate: 0 -4px; filter: brightness(1.12); box-shadow: none; outline: none; }
+@media (hover: hover) { button.match-control.match-prop:not(:disabled):hover { translate: 0 -4px; filter: brightness(1.12); box-shadow: none; outline: none; } }
 button.match-prop:not(:disabled):focus-visible > .match-picture { filter: drop-shadow(0 0 2px #ffd482) drop-shadow(0 0 7px #ffd482); }
 button.match-prop:not(:disabled):active { translate: 0 1px; }
-button.match-prop:not(:disabled):is(:hover, :active) > .match-picture { background-position: var(--prop-lit, var(--prop-frame, 0 0)); }
+button.match-prop:not(:disabled):active > .match-picture { background-position: var(--prop-lit, var(--prop-frame, 0 0)); }
+@media (hover: hover) { button.match-prop:not(:disabled):hover > .match-picture { background-position: var(--prop-lit, var(--prop-frame, 0 0)); } }
 .match-prop:disabled { opacity: .5; filter: grayscale(.85); }
 /* The label sits on the picture: both share one grid cell, the label above. */
 .match-prop-over { display: grid; place-items: center; }

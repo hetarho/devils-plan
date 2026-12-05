@@ -65,7 +65,8 @@
   background: linear-gradient(150deg, #34392a, #21251c);
   cursor: pointer;
 }
-.garden-tile-choice[aria-pressed="true"], .garden-tile-choice:hover:enabled { border-color: #d9bf85; box-shadow: inset 0 0 0 1px #d9bf8570; }
+.garden-tile-choice[aria-pressed="true"] { border-color: #d9bf85; box-shadow: inset 0 0 0 1px #d9bf8570; }
+@media (hover: hover) { .garden-tile-choice:hover:enabled { border-color: #d9bf85; box-shadow: inset 0 0 0 1px #d9bf8570; } }
 .garden-tile-choice:disabled { opacity: .55; cursor: default; }
 .garden-tile-choice:focus-visible, .garden-action:focus-visible { outline: 2px solid #ecd18d; outline-offset: 2px; }
 .garden-mini-tile {
@@ -89,10 +90,10 @@
 .garden-lift.is-held { cursor: grabbing; box-shadow: inset 0 0 0 1px #a3bb71; }
 
 .garden-action { color: #eae3cd; background: #323528; border: 1px solid #696650; border-radius: 6px; min-height: 36px; padding: 6px 11px; font-size: 12px; font-weight: 700; }
-.garden-action:hover:enabled { background: #494c30; }
+@media (hover: hover) { .garden-action:hover:enabled { background: #494c30; } }
 .garden-action:disabled { opacity: .48; }
 .garden-confirm { color: #241d13; background: #dfc088; border-color: #edcf97; }
-.garden-confirm:hover:enabled { background: #f1d69b; }
+@media (hover: hover) { .garden-confirm:hover:enabled { background: #f1d69b; } }
 .garden-preview-status { min-height: 19px; margin: 0; color: #d7e8b6; background: #191b14; padding: 7px clamp(12px, 2.4vw, 25px) 3px; font-size: 12px; }
 .garden-preview-status.invalid { color: #ffc2ad; }
 .garden-rules { padding: 5px clamp(12px, 2.4vw, 25px) 12px; color: var(--muted); background: #191b14; font-size: 12px; }
@@ -138,8 +139,11 @@
 .gomoku-cell.star:not(.black):not(.ivory)::after { content: ""; position: absolute; inset: 39%; border-radius: 50%; background: #7a5530; }
 .gomoku-cell::before { content: ""; position: absolute; inset: 10%; display: none; border-radius: 50%; }
 .gomoku-cell.hint:not(.marked)::before { display: block; inset: 30%; background: #37635a9c; }
-.gomoku-cell.marked::before, .gomoku-cell.pickable:hover::before, .gomoku-cell.cursor::before {
+.gomoku-cell.marked::before, .gomoku-cell.cursor::before {
   display: block; border: 2px solid #37635a; background: #6d9f749c;
+}
+@media (hover: hover) {
+  .gomoku-cell.pickable:hover::before { display: block; border: 2px solid #37635a; background: #6d9f749c; }
 }
 /* A stone is a picture from the boards atlas. The picture fills 87% of its frame, so the box is 92% of the cell for a stone
    of 80%, and the old shading lies under it at the picture's size until the atlas has loaded. */
@@ -205,7 +209,7 @@
 .wall-cell.reachable { background: var(--wall-drop-cell); }
 .wall-cell.reachable::before { content: ""; position: absolute; inset: 43%; background: var(--wall-drop-dot); border-radius: 50%; animation: wall-dot .24s cubic-bezier(.2, 1.7, .4, 1) both; }
 .wall-cell.selected { outline: 2px solid #e5d095; outline-offset: -3px; }
-.wall-cell.own-piece { cursor: grab; touch-action: none; }
+.wall-cell.own-piece { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* A pawn in the air passes over its neighbours and the walls. */
 .wall-cell.wall-lifted { z-index: 4; }
 /* A pawn is a picture from the boards atlas (the colour by `wall-color-N`, the shape by `circle` or `square`). The picture
@@ -224,7 +228,7 @@
 .wall-pawn.wall-color-1.circle { --pawn-art: 100% 33.333%; }
 .wall-pawn.wall-color-2 { --pawn-art: 0 66.667%; }
 .wall-pawn.wall-color-2.circle { --pawn-art: 33.333% 66.667%; }
-.wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); }
+@media (hover: hover) { .wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); } }
 .wall-pawn.motion-carried { scale: 1.16; cursor: grabbing; transition: scale .12s, filter .12s; filter: drop-shadow(0 12px 7px #2a221980); }
 @keyframes wall-dot { from { scale: 0; } }
 .wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
@@ -253,7 +257,7 @@
   animation: wall-invite .85s ease-in-out infinite alternate;
 }
 .wall-target.vertical { width: 5%; height: 13%; }
-.wall-target:hover { background: #fff4b7; animation: none; }
+@media (hover: hover) { .wall-target:hover { background: #fff4b7; animation: none; } }
 @keyframes wall-invite { to { background: #fff6c4; box-shadow: 0 0 0 2px #3b522860, 0 0 13px 2px #f5e88c; } }
 /* A wall in the way of the square I chose: pressing it breaks it and makes the move. */
 .wall-break {
@@ -263,7 +267,7 @@
 }
 .wall-break.vertical { width: 5%; height: 13%; }
 .wall-break::after { content: ""; position: absolute; inset: -8px; }
-.wall-break:hover { background: #ffc7b6; animation: none; }
+@media (hover: hover) { .wall-break:hover { background: #ffc7b6; animation: none; } }
 @keyframes wall-dare { to { background: #ffd5c7; box-shadow: 0 0 0 2px #5b1f1660, 0 0 13px 2px #ff9d85; } }
 .wall-cell.wall-goal { outline: 2px dashed #8c3f2f; outline-offset: -3px; }
 /* The land each player walled off, shown when a round is settled. */
@@ -336,7 +340,7 @@
 .heavy-racks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 2vw, 21px); margin: 12px 0 15px; }
 .heavy-rack { display: grid; align-content: end; gap: 4px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
 .heavy-rack:enabled { outline: 2px solid var(--tint); cursor: pointer; }
-.heavy-rack:enabled:hover { background: #4b4d37; }
+@media (hover: hover) { .heavy-rack:enabled:hover { background: #4b4d37; } }
 /* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell, so the
    rock box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows) and clips the
    square to it: a pile of boxes is a pile of slabs, and no picture reaches past its piece or takes a tap outside it. The
@@ -368,14 +372,14 @@
 /* The hand lies in one row: a picture a quarter wider than its button still clears its neighbours (rock-5 beside rock-6). */
 .heavy-pieces > .heavy-rock { flex: 1 1 40px; min-width: 0; max-width: 72px; min-height: 34px; cursor: pointer; }
 .heavy-pieces > .heavy-rock > .sprite { --sprite-size: 124%; left: 50%; translate: -50% -50%; transition: translate .14s; }
-.heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); }
+@media (hover: hover) { .heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); } }
 .heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
 .heavy-chip > .sprite { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
 button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
 .heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; border-radius: 9px; }
 .heavy-chip[aria-pressed="true"] { border-radius: 50%; }
 .heavy-chip:disabled { opacity: .4; }
-.heavy-lift { flex: none; width: 116px; min-height: 40px; touch-action: none; cursor: grab; }
+.heavy-lift { flex: none; width: 116px; min-height: 40px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; }
 .heavy-lift.motion-carried { filter: drop-shadow(0 12px 8px #000b); }
 .heavy-log { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; color: #e1cb9f; font-size: 12px; }

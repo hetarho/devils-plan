@@ -709,6 +709,7 @@ export function createMatchView(target, onPlay, gameId) {
       const label = element("label", descriptor.label);
       const input = element("input");
       input.type = descriptor.type === "number" ? "number" : "text";
+      if (input.type === "number") input.inputMode = "numeric";
       input.required = true;
       input.autocomplete = "off";
       input.dataset.matchKey = "entry";
