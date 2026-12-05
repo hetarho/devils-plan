@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T08:52:00.127Z",
-  "sourceCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+  "snapshotAt": "2026-12-05T08:52:08.989Z",
+  "sourceCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
   "group": {
     "id": "resart",
     "branch": "gusta-session-self-improve-resart-833c60dc",
@@ -25,24 +25,14 @@
   },
   "summary": {
     "total": 6,
-    "completed": 5,
-    "remaining": 1,
+    "completed": 6,
+    "remaining": 0,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T046",
-      "title": "Picture cards, chips, piggy banks and coins",
-      "dep": [
-        "T042"
-      ],
-      "lane": "card-coin-props",
-      "status": "approved"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
@@ -383,6 +373,8 @@
       "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
       "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
       "submittedAt": "2026-12-05T08:43:22.287Z",
+      "integratedCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
+      "integratedAt": "2026-12-05T08:52:04.902Z",
       "risk": null,
       "review": {
         "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
@@ -428,6 +420,13 @@
           "startedAt": "2026-12-05T08:43:18.062Z",
           "finishedAt": "2026-12-05T08:43:22.145Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:52:00.208Z",
+          "finishedAt": "2026-12-05T08:52:04.615Z"
+        }
       ]
     },
     {
@@ -442,7 +441,7 @@
       "contributors": [
         "w-props"
       ],
-      "status": "approved",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-05T08:39:07.553Z",
       "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
@@ -2143,6 +2142,53 @@
       "group": "resart",
       "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
       "taskId": "T048",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 71,
+      "at": "2026-12-05T08:52:04.705Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:52:00.208Z",
+            "finishedAt": "2026-12-05T08:52:04.615Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 72,
+      "at": "2026-12-05T08:52:04.902Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
+        "integratedAt": "2026-12-05T08:52:04.902Z"
+      }
+    },
+    {
+      "sequence": 73,
+      "at": "2026-12-05T08:52:07.807Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
