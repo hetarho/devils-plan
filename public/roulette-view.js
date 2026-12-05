@@ -1,6 +1,13 @@
 import { createInfo } from "./play-info.js";
-import { sound } from "./effects.js";
+import { atlasSprite, sound } from "./effects.js";
 import { play } from "./motion.js";
+
+// The roulette atlas is a 4x4 sheet of 512 px cells. The tiles and the hub are cut from it in style.css by the same
+// frame numbers (tile-back 0, tile-safe 1, tile-penalty 2, dial-hub 3); the view places the rest.
+const ATLAS = "/assets/matches/roulette-atlas.webp";
+const TOOL_FRAME = Object.freeze({ public: 4, private: 5, rotate1: 6, rotate2: 7, swap: 8 });
+const COIN_FRAME = 9;
+const STACK_FRAME = 10;
 
 // What each board showed last, so the next drawing can turn the ring and open tiles from there.
 const drawn = new WeakMap();
@@ -91,8 +98,13 @@ function tabletop(view, selfId, onPlay, known) {
     const observed = known.get(position);
     const opened = view.opened?.find(entry => entry.tile === position);
     if (opened || observed !== undefined) {
-      token.classList.toggle("is-penalty", opened ? opened.penalty : observed);
-      token.classList.toggle("is-safe", opened ? !opened.penalty : !observed);
+      const penalty = opened ? opened.penalty : observed;
+      token.classList.toggle("is-penalty", penalty);
+      token.classList.toggle("is-safe", !penalty);
+      // The picture shows the face by colour; the mark tells safe from penalty by shape too. It appears with the face.
+      const mark = createElement("span", penalty ? "✕" : "✓", "roulette-token-mark");
+      mark.setAttribute("aria-hidden", "true");
+      token.append(mark);
     }
     const name = seat ? (seat.id === selfId ? "내 자리" : seat.name) : "빈자리";
     token.setAttribute("aria-label", `${position}번 신호 타일 · ${name}${position === 1 ? " · 공개 시작" : ""}`);
@@ -113,6 +125,7 @@ function tabletop(view, selfId, onPlay, known) {
     const control = createElement("button", item.label, "roulette-tool");
     control.type = "button";
     control.disabled = (item.cost ?? item.min) > view.credits;
+    control.prepend(atlasSprite(ATLAS, TOOL_FRAME[id], "roulette-tool-icon"));
     control.append(createElement("small", (item.cost ?? `${item.min}~${item.max}`) + " 크레딧"));
     control.addEventListener("click", () => {
       tool = id;
@@ -126,6 +139,7 @@ function tabletop(view, selfId, onPlay, known) {
     const coin = createElement("button", String(count), "roulette-coin");
     coin.type = "button";
     coin.setAttribute("aria-label", `크레딧 ${count}개 적립`);
+    coin.prepend(atlasSprite(ATLAS, COIN_FRAME, "roulette-coin-art"));
     coin.addEventListener("click", () => { amount = count; update(); });
     coinButtons.push(coin);
     tokens.append(coin);
@@ -203,10 +217,9 @@ export function renderRoulette(board, view, selfId, onPlay) {
     createElement("p", `${view.exhaustionLimit}명이 크레딧을 다 쓰면 바로 끝나요. 1번 타일 자리부터 시계 방향으로 타일을 열고, 벌점 타일이 놓인 자리가 탈락이에요.${view.seats.length === 1 ? " 혼자 연습할 때는 여섯 칸 신호판에서 빈자리로 벌점 타일을 보내면 돼요." : ""}`),
   );
 
-  const content = [
-    createElement("p", seated ? "내 크레딧 " + view.credits + "개" : "관전 중이에요.", "roulette-credits"),
-    tabletop(view, selfId, onPlay, known),
-  ];
+  const credits = createElement("p", seated ? "내 크레딧 " + view.credits + "개" : "관전 중이에요.", "roulette-credits");
+  if (seated) credits.prepend(atlasSprite(ATLAS, STACK_FRAME, "roulette-credits-art"));
+  const content = [credits, tabletop(view, selfId, onPlay, known)];
   const notes = [seatBoard(view, selfId, known)];
   if (view.opened) notes.push(createElement("h3", "타일 공개"), openedList(view, selfId));
   const heading = createElement("h3", "행동 기록");
