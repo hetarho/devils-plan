@@ -1,9 +1,12 @@
 import { GAME_BY_ID } from "./catalog.js";
 import { createGameArt } from "./catalogue-view.js";
-import { FX, animate, banner, burst, flash, fxSprite, rain, sound } from "./effects.js";
+import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, rain, sound } from "./effects.js";
 import { places, resettle } from "./motion.js";
 
 const KIND = { main: "메인 매치", prison: "감옥 매치", exile: "유배지 매치", "exile-final": "유배지 최종전", trial: "신의 시험", final: "결승" };
+// The piece token of the gems atlas, as the piece count in the site bar (public/app.js).
+const PIECE_ATLAS = "/assets/matches/gems-atlas.webp";
+const PIECE_TOKEN = 8;
 const KIND_ICON = { main: FX.laurel, prison: FX.prison, exile: FX.exile, "exile-final": FX.exile, trial: FX.key, final: FX.swords };
 
 function make(tag, className, text) {
@@ -28,7 +31,11 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
     if (player?.bot) node.dataset.bot = "";
     node.append(make("b", "", name(id)));
     if (extra) node.append(make("small", "", extra));
-    else if (player) node.append(make("small", "", `피스 ${player.pieces}`));
+    else if (player) {
+      const pieces = make("small", "tour-pieces");
+      pieces.append(atlasSprite(PIECE_ATLAS, PIECE_TOKEN), `피스 ${player.pieces}`);
+      node.append(pieces);
+    }
     return node;
   }
 

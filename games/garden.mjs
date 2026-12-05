@@ -131,7 +131,7 @@ function nextSeat(game, now) {
   schedule(game, now);
 }
 
-export function playGarden(game, id, move, now, timedOut = false) {
+export function playGarden(game, id, move, now, timedOut = false, reject = () => false) {
   const seat = game.seats.find(other => other.id === id && !other.left);
   if (!seat || !move || typeof move !== "object" || game.phase === "finished") return false;
   const action = move.action;
@@ -140,7 +140,7 @@ export function playGarden(game, id, move, now, timedOut = false) {
     if (!gardenPending(game).includes(seat)) return false;
     if (game.phase === "pairing") {
       const target = gardenPending(game).find(other => other.id === move.target && other !== seat);
-      if (action !== "propose" || !target) return false;
+      if (action !== "propose" || !target) return reject("아직 짝이 정해지지 않은 다른 참가자를 골라 주세요.");
       seat.proposal = target.id;
       if (target.proposal === seat.id) { joinPair(game, seat, target); lastPair(game); }
     } else {
@@ -151,7 +151,7 @@ export function playGarden(game, id, move, now, timedOut = false) {
     if (!gardenPending(game).length) closeStep(game, now);
     return true;
   }
-  if (gardenActor(game) !== seat) return false;
+  if (gardenActor(game) !== seat) return reject("내 차례가 되면 공원에 놓을 수 있어요.");
   switch (game.phase) {
     case "choose":
       if (action !== "choose" || !GARDEN_TILES.some(tile => tile.value === move.tile)) return false;
@@ -159,7 +159,7 @@ export function playGarden(game, id, move, now, timedOut = false) {
       break;
     case "install": {
       if (action === "skip-install" && timedOut) break;
-      if (action !== "install" || !gardenFeatureAllowed(move.x, move.y, gardenTerrain(game.features, game.placements))) return false;
+      if (action !== "install" || !gardenFeatureAllowed(move.x, move.y, gardenTerrain(game.features, game.placements))) return reject("시설물을 설치할 수 있는 빈 칸을 골라 주세요.");
       game.features.push({ x: move.x, y: move.y, kind: game.install[game.index].kind, id: seat.id });
       break;
     }
@@ -174,7 +174,7 @@ export function playGarden(game, id, move, now, timedOut = false) {
           x < -5 || y < -5 || x >= PARK_WIDTH || y >= PARK_HEIGHT || !validGardenTrim(seat.tile, trim) ||
           (trim.length && seat.stance !== "defend")) return false;
       const placement = gardenPlacement(seat.tile, rotation, x, y, gardenTerrain(game.features, game.placements), trim);
-      if (!placement.valid) return false;
+      if (!placement.valid) return reject("잔디가 판 밖으로 나가거나 다른 잔디 또는 시설물과 겹치지 않는 위치에 놓아 주세요.");
       seat.points = seat.tile * (seat.stance === "attack" ? 2 : 1) + placement.bonus;
       seat.status = "placed";
       game.placements.push({ id: seat.id, tile: seat.tile, rotation, x, y, trim, color: seat.color });
@@ -183,7 +183,7 @@ export function playGarden(game, id, move, now, timedOut = false) {
     case "share": {
       const pair = game.shares[Math.floor(game.index / 2)];
       if (game.index % 2 === 0) {
-        if (action !== "share-offer" || !Number.isInteger(move.points) || move.points < 0 || move.points > pair.points) return false;
+        if (action !== "share-offer" || !Number.isInteger(move.points) || move.points < 0 || move.points > pair.points) return reject(`나눌 점수는 0~${pair.points}점 사이의 정수로 입력해 주세요.`);
         pair.offer = move.points;
       } else {
         if (action !== "share-accept" && action !== "share-even") return false;

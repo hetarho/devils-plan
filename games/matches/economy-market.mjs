@@ -199,9 +199,11 @@ function record(game, player, text) {
   if (player.trades.length > 6) player.trades.shift();
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = seatOf(game, id);
-  if (game.phase !== "trade" || !player || player.left || player.ready || !move) return false;
+  if (!player || player.left || !move) return false;
+  if (player.ready) return reject("이번 라운드의 거래를 이미 마쳤어요.");
+  if (game.phase !== "trade") return reject("거래가 열리면 주문을 낼 수 있어요.");
   if (move.type === "ready") {
     player.ready = true;
     player.order = null;
@@ -209,14 +211,15 @@ function act(game, id, move, now) {
     return true;
   }
   if (move.type === "exchange") {
-    if (game.round > PIECE_ROUNDS || purse(game, id) < 1) return false;
+    if (game.round > PIECE_ROUNDS) return reject("지금은 피스를 현금으로 교환할 수 없어요.");
+    if (purse(game, id) < 1) return reject("교환할 피스가 없어요.");
     game.pieces.spend(id);
     player.balance += PIECE_CASH;
     record(game, player, "피스 1개를 " + won(PIECE_CASH) + "으로 교환");
     return true;
   }
   const { stock } = move;
-  if (!int(stock, 0, labels.length - 1)) return false;
+  if (!int(stock, 0, labels.length - 1)) return reject("거래할 종목을 먼저 골라 주세요.");
   if (move.type === "focus") {
     player.selected = stock;
     player.order = null;
@@ -229,21 +232,22 @@ function act(game, id, move, now) {
   }
   if (move.type === "research") {
     const level = disclosureLevel(game.round);
-    if (game.round > PIECE_ROUNDS || level >= REVEALS.length || (player.research.get(stock) ?? 0) > level || purse(game, id) < 1) return false;
+    if (purse(game, id) < 1) return reject("다음 정보를 확인하려면 피스 1개가 필요해요.");
+    if (game.round > PIECE_ROUNDS || level >= REVEALS.length || (player.research.get(stock) ?? 0) > level) return reject("지금은 이 종목의 정보를 더 확인할 수 없어요.");
     game.pieces.spend(id);
     player.research.set(stock, level + 1);
     record(game, player, "피스 1개로 " + labels[stock] + " 다음 공개 정보 확인");
     return true;
   }
   if (move.type === "seal") {
-    if (!player.seal || game.round >= game.limit) return false;
+    if (!player.seal || game.round >= game.limit) return reject("이미 시크릿을 썼거나 사용할 수 있는 라운드가 끝났어요.");
     player.seal = false;
     game.pendingSeals.add(stock);
     record(game, player, labels[stock] + "에 시크릿 사용");
     return true;
   }
   const { count } = move;
-  if (!int(count, 1, MAX_ORDER)) return false;
+  if (!int(count, 1, MAX_ORDER)) return reject(`주문 수량은 1~${MAX_ORDER}주 사이의 정수로 입력해 주세요.`);
   const amount = game.quotes[stock] * count;
   if (move.type === "buy" && player.balance >= amount) {
     player.balance -= amount;
@@ -253,7 +257,11 @@ function act(game, id, move, now) {
     player.balance += amount;
     player.holdings[stock] -= count;
     game.sells[stock] += count;
-  } else return false;
+  } else if (move.type === "sell") {
+    return reject("보유한 주식보다 많이 팔 수 없어요.");
+  } else if (move.type === "buy") {
+    return reject(visible(game, stock) ? "주문 금액이 보유 현금보다 많아요. 수량을 줄여 주세요." : "이 수량으로 매수할 수 없어요. 수량을 줄여 다시 시도해 주세요.");
+  } else return reject("매수 또는 매도를 골라 주세요.");
   // A fill at a hidden quote would give the quote away through the cash balance, so the balance closes with it.
   if (!visible(game, stock)) player.blind.add(stock);
   record(game, player, (move.type === "buy" ? "매수 " : "매도 ") + labels[stock] + " " + count.toLocaleString("ko-KR") + "주" +

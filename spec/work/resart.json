@@ -1,0 +1,2290 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-05T09:03:00.699Z",
+  "sourceCommit": "68b14be765e4af7639df71affe030d416a373857",
+  "group": {
+    "id": "resart",
+    "branch": "gusta-session-self-improve-resart-833c60dc",
+    "status": "active",
+    "createdAt": "2026-12-05T08:04:13.435Z",
+    "limits": {
+      "workers": 3,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "68b14be765e4af7639df71affe030d416a373857",
+      "at": "2026-12-05T09:03:00.129Z",
+      "verified": false,
+      "owner": {
+        "tag": "resart",
+        "branch": "gusta-session-self-improve-resart-833c60dc"
+      },
+      "checks": [
+        "npm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T042",
+      "T043",
+      "T044",
+      "T045",
+      "T046",
+      "T048"
+    ]
+  },
+  "summary": {
+    "total": 6,
+    "completed": 6,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "group": "resart",
+      "taskId": "T042",
+      "tasks": [
+        "T042"
+      ],
+      "lane": "match-props",
+      "owner": "w-props",
+      "contributors": [
+        "w-props"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T08:04:27.129Z",
+      "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+      "verifiedCommit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+      "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+      "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
+      "submittedAt": "2026-12-05T08:24:58.044Z",
+      "integratedCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+      "integratedAt": "2026-12-05T08:34:07.557Z",
+      "risk": null,
+      "review": {
+        "id": "6cc6f702-fcc3-4645-a74f-0ad2144738bc",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T042 resubmission (delta 2ec4b9e..a9e442f, only public/match.css and the task record). It resolves the three findings of review ef165c6f. P1: the prop control now has `overflow: clip` and its picture `pointer-events: none`. The trimmed square can neither show nor take taps outside its own button, so a tap on a slip or envelope plays that control. P2: clipped content does not add to the dock's scrollable overflow, so fit() measures the control's own box. The worker's real-fit harness shows round 2 choose at 390x844 at density 0 with nothing put away. P3: the hover rule now resets box-shadow at 0,4,1, which beats effects.css 0,3,1. The transition sits at 0,2,0 and so takes effect (with scale). The dead density-2 min-height is gone, and the per-prop sizes again win over the base `.match-prop` rule. Clipping keeps the label: labels are in flow inside the padding box, and a two-line slip word (35px, 24px at density 2) fits the 64px (43.5px) row. Focus-visible stays visible as lift, brightness and the picture glow; the slip has about 9.6px of room above and below its art, and the envelope's glow is trimmed only along its top edge. The envelope seal number is about 1px off the seal centre at every density. The slip's hit area is about 146x70px at density 0 and about 102x50px at density 2.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/match.css:449 (T042)",
+            "message": "The higher-specificity hover rule (line 447, 0,4,1) now beats `button.match-prop:not(:disabled):active { translate: 0 1px; }` (0,3,1). A pressed prop is also hovered, so it stays lifted by -4px and the press-down translate never applies. Press feedback still comes from effects.css `scale: .94`, so this is a dead rule, not a broken state. Raise it to `button.match-control.match-prop:not(:disabled):active` or drop it."
+          }
+        ],
+        "commit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+        "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+        "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
+        "createdAt": "2026-12-05T08:27:06.865Z",
+        "finishedAt": "2026-12-05T08:28:31.616Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "ef165c6f-385a-49fa-acf1-813fc3f41169",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T042 at 2ec4b9e: art rules, frame constants, the game id plumbing (first load and cached loader, no stale id) and the server image/sprite path all read correctly; no change outside touches, games/ tests/ server untouched, node --check clean. The CSS trim is the problem: .match-prop > .match-picture keeps a full square box and pulls it in with negative margins, so a transparent, hit-testable picture box hangs outside the button (word slip 39px above and below, envelope 18px above). Taps land on the neighbouring prop, and in Hidden Word round 2+ the overflow makes fit() see a spilling dock on a tall screen.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "public/match.css:441-442, 454, 457 (T042)",
+              "message": "bug: taps on one word slip or envelope can play the one below it. `.match-prop > .match-picture` is a relatively positioned square trimmed only by negative margin-block, and nothing clips it or turns off its pointer events, so its transparent part stays hit-testable outside the button. Word slip (overlay grid): picture 136px in a 52px row, so it hangs 39px above and 39px below a 58px button. Envelope: 18px above the button. Positioned boxes with z-index auto paint in tree order, so a later row's picture is on top of the lower part of the row above; only the z-index:1 label box escapes. Reproduce: Hidden Word, phase choose, 5 words in two columns (the worker's own choose-390.png layout). Pressing the lower third of the slip '바다' (below the word, about 20px of the 58px slip, plus the side margins beside the word) sends {type:'choose',value:'도서관'}. A secret word is chosen once and cannot be changed. In round 1 the last slip's box also covers the '유사도를 확인할 단어' label text of the probe entry beneath it. The same 11px band hits the envelope below in the 6-envelope two-row layout at 390 wide. This breaks the acceptance line 'choosing sends the same {type:\"choose\",value} move' and DESIGN-7 'no control is covered'. Fix: keep hits inside the button's own box, for example `pointer-events:none` on `.match-prop > .match-picture`, or clip the trimmed square (see the next finding). Check with document.elementFromPoint on the lower part of an upper-row slip at 390x844."
+            },
+            {
+              "priority": "P2",
+              "where": "public/match.css:441-442, 457 with public/match-view.js:284 spills() / fit() (T042)",
+              "message": "The same overflow is measured by fit(). Hidden Word phase choose in round 2 or later has no probe entry, so the '내 봉투' group is the last item in the dock. On a tall screen (stack arrangement, for example 390x844) the last row's slip picture box ends about 25-32px below the dock at density 0 and about 19px at density 2, because the trim scales with --prop-scale. dock.scrollHeight then exceeds clientHeight at every density, so pressure() returns 2. fit() goes to density 2, puts away every spare piece (scores, hint boards, even the anchor) behind chips, and finally sets data-overflow='scroll', so the panel scrolls although everything fits. This breaks DESIGN-7: fit is measured, things are put away only when they really do not fit, and there is no scrolling. Envelopes and buzzers do not reach below their buttons, so only the word slip triggers it. Fix: do not let the trimmed square's box extend outside the control. Either clip it (`overflow: clip` on `.match-prop`, which also stops the hit-testing in the previous finding) or crop the frame in a wrapper sized to the trimmed height that holds the full square inside. Then check round 2 choose at 390x844 at the integration gate."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:439, 445, 462 vs public/effects.css:144, 146 and public/play.css:178 (T042)",
+              "message": "Cascade leftovers. (1) On hover the faceless prop gets back a rectangular `box-shadow: 0 6px 16px #0009, 0 0 14px #e9b56c50` from effects.css:146 (button.match-control:hover:not(:disabled), same specificity, and the prop hover rule does not reset box-shadow), which draws a gold rectangle around an envelope or buzzer. The task note says the prop drops the button shadow. Add `box-shadow: none` to the line 445 hover rule. (2) `.match-prop { transition: ... }` is overridden by effects.css:144 (same specificity, loaded later). `[data-density=\"2\"] .match-prop { min-height: 0 }` is overridden by play.css:178 (#game ... .match-control { min-height: 32px }). Both declarations are dead: drop them or raise their specificity."
+            }
+          ],
+          "commit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+          "baseCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+          "submissionId": "f4722866-608e-4610-83e5-70c92afc4fd7",
+          "createdAt": "2026-12-05T08:12:32.420Z",
+          "finishedAt": "2026-12-05T08:22:07.372Z",
+          "invalidatedAt": "2026-12-05T08:23:12.093Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T042",
+          "commit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+          "at": "2026-12-05T08:24:58.034Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:24:53.781Z",
+              "finishedAt": "2026-12-05T08:24:57.902Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:24:53.781Z",
+          "finishedAt": "2026-12-05T08:24:57.902Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:34:03.224Z",
+          "finishedAt": "2026-12-05T08:34:07.285Z"
+        }
+      ]
+    },
+    {
+      "id": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "group": "resart",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "lane": "table-pieces",
+      "owner": "w-pieces",
+      "contributors": [
+        "w-pieces"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T08:04:28.212Z",
+      "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+      "verifiedCommit": "755aef687cc3c8c4751a4113482dd9b249021048",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+      "submittedAt": "2026-12-05T08:41:27.501Z",
+      "integratedCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+      "integratedAt": "2026-12-05T08:45:59.223Z",
+      "risk": null,
+      "review": {
+        "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Table-pieces resubmission (delta dd6f120..755aef6: public/heavy-view.js, public/tabletop.css, task records) resolves review 56d957ea. P2: every Heavy 13 picture (rock, stand, chip, first-player marker) and the `+N` badge now has `pointer-events: none`, and the rock and stand boxes clip with `overflow: clip`. No picture reaches past or widens its control. elementFromPoint(...).closest('[data-stack]') and the plate click see only the stand button and its own children (rocks, plinth, weight line), so taps and drops count inside the stand's own box only. JS delta: only an inline z-index (top.length - order) on each pile rock, so the top rock lies over the ones beneath. DOM order, `data-stack`/`data-weight`/`data-tint`/`aria-pressed`, the aria-labels, the lifted rock as the carried button and the arrive/drop targets (first `.heavy-rock` in the plate, seat `.heavy-chip`) are unchanged. The `+N` badge (z 2, after the rocks) overlaps only the bottom two rocks (z 1-2), so it stays on top. Clip: measured on the atlas alpha, 1.06*slab equals each slab's height (rock-0 0.212 vs 0.213 ... rock-6 0.390 vs 0.389), and the 2.5:1 stand box holds the 116% stand art (0.401 of the width), so pile rocks and stands lose at most about 1px of soft edge. The upper rock covers about 23% of the box beneath, and the digit (12px in a box of at least 21.8px) starts below that. The pressed outline and focus ring are the element's own outline, outside its clip. The shadow moved to `filter` on the box, and the carried rock's filter overrides it. Hand chips are 44px. Fit: 0.96 at 1280x720 with the hand open is the designed fitStage scaling ('the table scales to the room it gets'). Text stays above about 10.5px, and the acceptance sizes stay at 1 / 0.98, so I accept it under DESIGN-7. The task records now name each task's own commit.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/tabletop.css (`.heavy-pieces > .heavy-rock > .sprite`, --sprite-size 124%, with the new `overflow: clip` on `.heavy-rock`; T043)",
+            "message": "In the hand, the clip now trims the heaviest rock. rock-6's slab is 0.869 of its frame, so at 124% it is 108% of its button, and about 4% is cut from each rounded end (about 2-3px per side at the 72px max width; rock-5 just fits at 99%). At 72px the hover lift (sprite -3px) also clips about 2-3px off the top of rock-5/rock-6, whose art (32-35px) nearly fills the 34px box. Use a smaller hand sprite size (114% or less), or clip only vertically (`overflow: visible clip`; pointer events are already off), and leave the extra height for the hover lift."
+          }
+        ],
+        "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+        "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+        "createdAt": "2026-12-05T08:41:51.526Z",
+        "finishedAt": "2026-12-05T08:43:32.742Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
+              "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
+              "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
+              "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
+            }
+          ],
+          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+          "createdAt": "2026-12-05T08:28:34.700Z",
+          "finishedAt": "2026-12-05T08:33:11.996Z",
+          "invalidatedAt": "2026-12-05T08:34:36.425Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T043",
+          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+          "at": "2026-12-05T08:18:28.060Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:18:24.093Z",
+              "finishedAt": "2026-12-05T08:18:27.932Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T045",
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "at": "2026-12-05T08:41:27.482Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:41:22.488Z",
+              "finishedAt": "2026-12-05T08:41:27.310Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:41:22.488Z",
+          "finishedAt": "2026-12-05T08:41:27.310Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:45:54.320Z",
+          "finishedAt": "2026-12-05T08:45:58.913Z"
+        }
+      ]
+    },
+    {
+      "id": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "group": "resart",
+      "taskId": "T044",
+      "tasks": [
+        "T044"
+      ],
+      "lane": "roulette-tiles",
+      "owner": "w-roulette",
+      "contributors": [
+        "w-roulette"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T08:04:29.111Z",
+      "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+      "verifiedCommit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+      "submittedBase": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+      "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+      "submittedAt": "2026-12-05T08:36:01.449Z",
+      "integratedCommit": "f3fceea15426194da3f335baf4bf706da0bc5a4e",
+      "integratedAt": "2026-12-05T08:38:19.180Z",
+      "risk": null,
+      "review": {
+        "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T044 resubmission (delta 88e7276..0cbf089, only public/style.css and the task record) resolves review 609f36dc. P2: the pressed coin no longer sets `outline`. Its ring is `box-shadow: 0 0 0 2px`, 0-2px outside the round edge, so the shared `:focus-visible` outline (2px, offset 4px, #efc58b) now shows on pressed and unpressed coins as a separate outer ring. Dimming moved to `.roulette-coin[aria-pressed=\"false\"] .roulette-coin-art`, so no filter sits on the button that carries the outline. `.roulette-tool[aria-pressed=\"true\"]` still uses border and inset shadow only, so tools keep the focus ring. P3: with `right: -24%` the mark spans 0.86-1.24 of the tile width (0.755-1.24 at the 16px floor on a 33px tile), right of a one-digit number at every clamp. Worked out for 2, 4, 5 and 6 tiles at radius 34% and tile 15cqw: the mark's outer edge stays at most 3.6% of the ring beyond its tile (about 95% at most, inside the ring). It does not reach a neighbouring tile and stays clear of the hub, about 3px at the floor. Its bottom (1.03 x tile) stays above every seat label (tile + 4px), and it is about 0.19 x tile below the start/seat badges. It keeps `pointer-events: none` and `aria-hidden`. The dead tabletop.css `.is-start` rule is left for the coordinator's follow-up. The `at:` line now names dd322e1.",
+        "findings": [],
+        "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+        "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+        "createdAt": "2026-12-05T08:36:27.347Z",
+        "finishedAt": "2026-12-05T08:37:35.728Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/style.css:513 (T044)",
+              "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
+              "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
+              "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
+            }
+          ],
+          "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+          "createdAt": "2026-12-05T08:22:56.581Z",
+          "finishedAt": "2026-12-05T08:27:03.649Z",
+          "invalidatedAt": "2026-12-05T08:35:51.311Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T044",
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "at": "2026-12-05T08:36:01.408Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:35:54.194Z",
+              "finishedAt": "2026-12-05T08:36:01.134Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:35:54.194Z",
+          "finishedAt": "2026-12-05T08:36:01.134Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:38:13.190Z",
+          "finishedAt": "2026-12-05T08:38:18.855Z"
+        }
+      ]
+    },
+    {
+      "id": "986b6418-f895-448b-b571-7cc020cf8079",
+      "group": "resart",
+      "taskId": "T048",
+      "tasks": [
+        "T048"
+      ],
+      "lane": "match-scroll-fit",
+      "owner": "w-fit",
+      "contributors": [
+        "w-fit"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T08:39:06.374Z",
+      "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "verifiedCommit": "782a256513dbd45f10968ac05b4aa3af11441737",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+      "submittedAt": "2026-12-05T08:43:22.287Z",
+      "integratedCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
+      "integratedAt": "2026-12-05T08:52:04.902Z",
+      "risk": null,
+      "review": {
+        "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T048 at 782a256 (0fa5d0d changes only public/play.css; games/, public/*.js and tests untouched). (1) `min-height: auto` applies only under `[data-overflow=\"scroll\"]`, which fit() sets after its measurement: settle() clears the overflow mode before every measurement, so fit() and pressure() never see it. It changes the scroll-mode table row's minimum from 0 to the content's height, so a board taller than its row now makes the panel scroll instead of painting over the dock. This matches gauge(), which already sizes the board for 44px rows in scroll mode (match-view.js roomY). The panel's ResizeObserver watches its border box, which keeps its fixed height, so no fit loop. With `container-type: inline-size` the block size comes from content; cqh users inside the table (cube, poker grid, spread tables) resolve against an ancestor, so there is no cycle. Card Janggi, poker/code and spread boards are bounded by --board-width or cqh widths, so in scroll mode they only scroll where they overlapped before. (2) The tray rule (1,4,0) beats play.css:167 (1,3,0) and match.css:517, and its children rule beats `.match-control` padding and min-width. Density rules touch only section padding and the control min-height (32px at density 2). It is the exact complement of the narrow `:has(.match-shape)` rule at play.css:344-345. Which groups get `data-rack` (a drag group of more than 18 controls): in games/matches, only the God's Trial tray (workbench-pieces.mjs:465, 19-48 tiles) and the piece-puzzle trays (workbench-pieces.mjs:276, every control has `shape`, so `.match-shape` excludes them). The vault tray (:770) has one control. Card Janggi's hand has 5 cards and the Gradation cubes 10, the colour pieces in arena.mjs:1181 are under 18, and every other drag is a board cell. T042 prop pictures go only on non-drag controls, so `.match-picture` is future-proofing. Without `:has()` the whole selector is dropped and the tray keeps the old flex layout, while fix (1) still turns overlap into scroll. A 34px minimum gives about 35px tiles for '49' at 13px type and 32-36px height: legible and pressable. The worker's driver numbers (390x844 fits at density 2 with 0 overlaps; 360x740, 390x664 and 844x390 scroll as one panel) agree with this reading. Computer-use lines remain with the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/play.css:169-172 with public/match-view.js:688 (T048)",
+            "message": "The grid depends on `data-rack`, which disappears once 18 or fewer tiles remain (31 placed). The tray then jumps back to flex tiles with the 47px minimum and 9px padding, widening every tile and re-flowing the rows mid-game. It still fits and nothing breaks, but the tray visibly changes size. If that matters, key the grid to the group itself (a style from the game or a stable class) in a task that may touch match-view.js or the game module."
+          },
+          {
+            "priority": "P3",
+            "where": "spec/tasks/T048.match-scroll-overlap.md (## result limits)",
+            "message": "The limit says `.match-picture` is not in the base yet. T042 is in the base (5d2ce9b), and `.match-picture` was already drawn for server images before that. The exclusion holds by code read either way, because no picture control sits in a drag tray. Correct the sentence."
+          }
+        ],
+        "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+        "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+        "createdAt": "2026-12-05T08:43:55.312Z",
+        "finishedAt": "2026-12-05T08:46:13.472Z"
+      },
+      "steps": [
+        {
+          "taskId": "T048",
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "at": "2026-12-05T08:43:22.277Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:43:18.062Z",
+              "finishedAt": "2026-12-05T08:43:22.145Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:43:18.062Z",
+          "finishedAt": "2026-12-05T08:43:22.145Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:52:00.208Z",
+          "finishedAt": "2026-12-05T08:52:04.615Z"
+        }
+      ]
+    },
+    {
+      "id": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "group": "resart",
+      "taskId": "T046",
+      "tasks": [
+        "T046"
+      ],
+      "lane": "card-coin-props",
+      "owner": "w-props",
+      "contributors": [
+        "w-props"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-05T08:39:07.553Z",
+      "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "verifiedCommit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+      "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+      "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+      "submittedAt": "2026-12-05T08:43:38.410Z",
+      "integratedCommit": "68b14be765e4af7639df71affe030d416a373857",
+      "integratedAt": "2026-12-05T08:52:13.927Z",
+      "risk": null,
+      "review": {
+        "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+        "owner": "r-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T046 at 70941bf (code 94a70a4 changes only public/match-art.js and public/match.css; match-view.js, games/ and tests untouched). Routing: every rule is keyed by game id. A node spot check of artFor gives: hit -> card-deck, stay -> none, raise 1/4/7 -> chip/none/chip-stack, hand paper/purple -> card-face/card-face-hidden, the reveal drop cell -> card-slot, the log board (paper, no style) and the player table -> none, amber/red 'N번' -> piggy-bank/piggy-bank-passed, empty and gold cells -> none, coin 0/1 -> black/white coin, coin-trace vote -> reset-button, and branch-choice vote, Gradation vote and a Gradation 'N번' cell -> none. Defect class: board cells inherit the T042 `.match-cell.match-prop` overflow clip and the picture's pointer-events none. The cell picture is min(100%, --prop-size), so the grid is not widened. The drop target and the drag source are the cell box. Density 1/2 scales both size and trim. Coin Trace has at most 4 seats (catalog.js:72), so bank cells stay above ~65px at 360 and the 10px trim stays inside the frame's 18.8% transparent top. Light ink: `.match-prop > .match-token-detail` (match.css:447) and `.match-cell.match-prop` colour beat the tone-paper ink rules (match.css:47-48) on later source order at equal or higher specificity, with no @layer or !important. T042 props keep their own explicit label colours. Non-colour cues: the dashed outline on the reveal slot while a card is held, the double ring on the passed bank, and 공개/비공개 text under each card. Accessible names, aria and the cell focus outline are unchanged, because the T042 no-outline rule targets only `.match-control`. The 52px card squares at 390 stay legible (the value at 1.15em, dark on the card face). The worker's runs at 390x844 and 1280x800 show density 0 with no overflow; anything tighter falls to fit()'s density and scroll modes. Computer-use lines remain with the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "scratchpad/t046/hit-bet-390.png vs public/match.css:447 (T046)",
+            "message": "In the worker's betting screenshot the shown card's '공개' is drawn in the old dark paper ink (about #584633) on the dark felt and is barely readable. 비공개 on the purple cards is light. The capture predates the light-detail rule: by cascade, match.css:447 (0,2,0, later) beats match.css:48 (0,2,0), so the final code should draw it light. That text is now the only hidden/shown cue, so the coordinator should confirm '공개' reads light at the integration gate (acceptance line 1)."
+          },
+          {
+            "priority": "P3",
+            "where": "public/match-art.js:59 with public/match.css:469-470 (T046)",
+            "message": "`match-prop-card-face-hidden` carries no style of its own. Hidden and shown cards draw the same card-face frame and differ only by the one-syllable 비 prefix under them. The purple/paper colour cue they had before is gone. This meets the contract ('told apart without colour'), but at a glance all hand cards look alike. Optionally give the hidden class a small mark (a corner seal or eye-off badge) or dim the shown card's frame."
+          },
+          {
+            "priority": "P3",
+            "where": "public/match.css:32 (T046)",
+            "message": "In reveal-card the draggable hand cards are buttons, so `button.match-cell:not(:disabled):hover` still draws its rectangular gold outline around the whole clear cell. Props elsewhere dropped the tile look (T042 removes the outline only for `.match-control`). This is cosmetic only, and the keyboard focus outline on cells should stay."
+          }
+        ],
+        "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+        "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+        "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+        "createdAt": "2026-12-05T08:46:16.333Z",
+        "finishedAt": "2026-12-05T08:51:29.244Z"
+      },
+      "steps": [
+        {
+          "taskId": "T046",
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "at": "2026-12-05T08:43:38.398Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T08:43:33.648Z",
+              "finishedAt": "2026-12-05T08:43:38.263Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:43:33.648Z",
+          "finishedAt": "2026-12-05T08:43:38.263Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T08:52:09.312Z",
+          "finishedAt": "2026-12-05T08:52:13.653Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 4,
+      "at": "2026-12-05T08:04:13.463Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "resart",
+        "branch": "gusta-session-self-improve-resart-833c60dc",
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:04:13.435Z",
+        "limits": {
+          "workers": 3,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T042",
+          "T043",
+          "T044",
+          "T045"
+        ]
+      }
+    },
+    {
+      "sequence": 5,
+      "at": "2026-12-05T08:04:13.506Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 6,
+      "at": "2026-12-05T08:04:27.130Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+        "group": "resart",
+        "taskId": "T042",
+        "tasks": [
+          "T042"
+        ],
+        "lane": "match-props",
+        "owner": "w-props",
+        "contributors": [
+          "w-props"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:04:27.129Z",
+        "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd"
+      }
+    },
+    {
+      "sequence": 7,
+      "at": "2026-12-05T08:04:27.736Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 8,
+      "at": "2026-12-05T08:04:28.213Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T043",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+        "group": "resart",
+        "taskId": "T043",
+        "tasks": [
+          "T043",
+          "T045"
+        ],
+        "lane": "table-pieces",
+        "owner": "w-pieces",
+        "contributors": [
+          "w-pieces"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:04:28.212Z",
+        "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd"
+      }
+    },
+    {
+      "sequence": 9,
+      "at": "2026-12-05T08:04:28.678Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T043",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 10,
+      "at": "2026-12-05T08:04:29.111Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+        "group": "resart",
+        "taskId": "T044",
+        "tasks": [
+          "T044"
+        ],
+        "lane": "roulette-tiles",
+        "owner": "w-roulette",
+        "contributors": [
+          "w-roulette"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:04:29.111Z",
+        "startCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd"
+      }
+    },
+    {
+      "sequence": 11,
+      "at": "2026-12-05T08:04:29.565Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 12,
+      "at": "2026-12-05T08:07:05.099Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 13,
+      "at": "2026-12-05T08:07:06.256Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 14,
+      "at": "2026-12-05T08:10:24.725Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 15,
+      "at": "2026-12-05T08:10:24.807Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T042: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 16,
+      "at": "2026-12-05T08:10:47.960Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "reason": "work submit refuses until every T042 acceptance line is [v]; 5 lines are reviewer code-read or coordinator computer-use at integration and were not observed by the worker. Code committed at 6e45fdf, result at cf39e03. Needs coordinator decision on how handed-off lines are marked."
+      }
+    },
+    {
+      "sequence": 17,
+      "at": "2026-12-05T08:11:44.628Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 18,
+      "at": "2026-12-05T08:11:45.084Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 19,
+      "at": "2026-12-05T08:11:49.223Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+        "submittedBase": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+        "submissionId": "f4722866-608e-4610-83e5-70c92afc4fd7",
+        "submittedAt": "2026-12-05T08:11:49.223Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T042",
+            "commit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+            "at": "2026-12-05T08:11:49.215Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:11:45.213Z",
+                "finishedAt": "2026-12-05T08:11:49.094Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:11:45.213Z",
+            "finishedAt": "2026-12-05T08:11:49.094Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 20,
+      "at": "2026-12-05T08:12:32.420Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ef165c6f-385a-49fa-acf1-813fc3f41169",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+          "baseCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+          "submissionId": "f4722866-608e-4610-83e5-70c92afc4fd7",
+          "createdAt": "2026-12-05T08:12:32.420Z"
+        }
+      }
+    },
+    {
+      "sequence": 21,
+      "at": "2026-12-05T08:13:32.679Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T042",
+          "T043",
+          "T044",
+          "T045",
+          "T046"
+        ]
+      }
+    },
+    {
+      "sequence": 22,
+      "at": "2026-12-05T08:16:30.685Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 23,
+      "at": "2026-12-05T08:16:34.883Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+        "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+        "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+        "submittedAt": "2026-12-05T08:16:34.883Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T044",
+            "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+            "at": "2026-12-05T08:16:34.873Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:16:30.820Z",
+                "finishedAt": "2026-12-05T08:16:34.738Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:16:30.820Z",
+            "finishedAt": "2026-12-05T08:16:34.738Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 24,
+      "at": "2026-12-05T08:18:23.977Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T043",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 25,
+      "at": "2026-12-05T08:18:28.069Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T045",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+        "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+        "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+        "submittedAt": "2026-12-05T08:18:28.069Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T043",
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "at": "2026-12-05T08:18:28.060Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:18:24.093Z",
+                "finishedAt": "2026-12-05T08:18:27.932Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T045",
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "at": "2026-12-05T08:18:28.060Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:18:24.093Z",
+                "finishedAt": "2026-12-05T08:18:27.932Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:18:24.093Z",
+            "finishedAt": "2026-12-05T08:18:27.932Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 26,
+      "at": "2026-12-05T08:22:07.372Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T042 at 2ec4b9e: art rules, frame constants, the game id plumbing (first load and cached loader, no stale id) and the server image/sprite path all read correctly; no change outside touches, games/ tests/ server untouched, node --check clean. The CSS trim is the problem: .match-prop > .match-picture keeps a full square box and pulls it in with negative margins, so a transparent, hit-testable picture box hangs outside the button (word slip 39px above and below, envelope 18px above). Taps land on the neighbouring prop, and in Hidden Word round 2+ the overflow makes fit() see a spilling dock on a tall screen.",
+        "review": {
+          "id": "ef165c6f-385a-49fa-acf1-813fc3f41169",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T042 at 2ec4b9e: art rules, frame constants, the game id plumbing (first load and cached loader, no stale id) and the server image/sprite path all read correctly; no change outside touches, games/ tests/ server untouched, node --check clean. The CSS trim is the problem: .match-prop > .match-picture keeps a full square box and pulls it in with negative margins, so a transparent, hit-testable picture box hangs outside the button (word slip 39px above and below, envelope 18px above). Taps land on the neighbouring prop, and in Hidden Word round 2+ the overflow makes fit() see a spilling dock on a tall screen.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "public/match.css:441-442, 454, 457 (T042)",
+              "message": "bug: taps on one word slip or envelope can play the one below it. `.match-prop > .match-picture` is a relatively positioned square trimmed only by negative margin-block, and nothing clips it or turns off its pointer events, so its transparent part stays hit-testable outside the button. Word slip (overlay grid): picture 136px in a 52px row, so it hangs 39px above and 39px below a 58px button. Envelope: 18px above the button. Positioned boxes with z-index auto paint in tree order, so a later row's picture is on top of the lower part of the row above; only the z-index:1 label box escapes. Reproduce: Hidden Word, phase choose, 5 words in two columns (the worker's own choose-390.png layout). Pressing the lower third of the slip '바다' (below the word, about 20px of the 58px slip, plus the side margins beside the word) sends {type:'choose',value:'도서관'}. A secret word is chosen once and cannot be changed. In round 1 the last slip's box also covers the '유사도를 확인할 단어' label text of the probe entry beneath it. The same 11px band hits the envelope below in the 6-envelope two-row layout at 390 wide. This breaks the acceptance line 'choosing sends the same {type:\"choose\",value} move' and DESIGN-7 'no control is covered'. Fix: keep hits inside the button's own box, for example `pointer-events:none` on `.match-prop > .match-picture`, or clip the trimmed square (see the next finding). Check with document.elementFromPoint on the lower part of an upper-row slip at 390x844."
+            },
+            {
+              "priority": "P2",
+              "where": "public/match.css:441-442, 457 with public/match-view.js:284 spills() / fit() (T042)",
+              "message": "The same overflow is measured by fit(). Hidden Word phase choose in round 2 or later has no probe entry, so the '내 봉투' group is the last item in the dock. On a tall screen (stack arrangement, for example 390x844) the last row's slip picture box ends about 25-32px below the dock at density 0 and about 19px at density 2, because the trim scales with --prop-scale. dock.scrollHeight then exceeds clientHeight at every density, so pressure() returns 2. fit() goes to density 2, puts away every spare piece (scores, hint boards, even the anchor) behind chips, and finally sets data-overflow='scroll', so the panel scrolls although everything fits. This breaks DESIGN-7: fit is measured, things are put away only when they really do not fit, and there is no scrolling. Envelopes and buzzers do not reach below their buttons, so only the word slip triggers it. Fix: do not let the trimmed square's box extend outside the control. Either clip it (`overflow: clip` on `.match-prop`, which also stops the hit-testing in the previous finding) or crop the frame in a wrapper sized to the trimmed height that holds the full square inside. Then check round 2 choose at 390x844 at the integration gate."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:439, 445, 462 vs public/effects.css:144, 146 and public/play.css:178 (T042)",
+              "message": "Cascade leftovers. (1) On hover the faceless prop gets back a rectangular `box-shadow: 0 6px 16px #0009, 0 0 14px #e9b56c50` from effects.css:146 (button.match-control:hover:not(:disabled), same specificity, and the prop hover rule does not reset box-shadow), which draws a gold rectangle around an envelope or buzzer. The task note says the prop drops the button shadow. Add `box-shadow: none` to the line 445 hover rule. (2) `.match-prop { transition: ... }` is overridden by effects.css:144 (same specificity, loaded later). `[data-density=\"2\"] .match-prop { min-height: 0 }` is overridden by play.css:178 (#game ... .match-control { min-height: 32px }). Both declarations are dead: drop them or raise their specificity."
+            }
+          ],
+          "commit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+          "baseCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+          "submissionId": "f4722866-608e-4610-83e5-70c92afc4fd7",
+          "createdAt": "2026-12-05T08:12:32.420Z",
+          "finishedAt": "2026-12-05T08:22:07.372Z"
+        }
+      }
+    },
+    {
+      "sequence": 27,
+      "at": "2026-12-05T08:22:56.581Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+          "createdAt": "2026-12-05T08:22:56.581Z"
+        }
+      }
+    },
+    {
+      "sequence": 28,
+      "at": "2026-12-05T08:23:12.093Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "ef165c6f-385a-49fa-acf1-813fc3f41169",
+            "owner": "r-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T042 at 2ec4b9e: art rules, frame constants, the game id plumbing (first load and cached loader, no stale id) and the server image/sprite path all read correctly; no change outside touches, games/ tests/ server untouched, node --check clean. The CSS trim is the problem: .match-prop > .match-picture keeps a full square box and pulls it in with negative margins, so a transparent, hit-testable picture box hangs outside the button (word slip 39px above and below, envelope 18px above). Taps land on the neighbouring prop, and in Hidden Word round 2+ the overflow makes fit() see a spilling dock on a tall screen.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "public/match.css:441-442, 454, 457 (T042)",
+                "message": "bug: taps on one word slip or envelope can play the one below it. `.match-prop > .match-picture` is a relatively positioned square trimmed only by negative margin-block, and nothing clips it or turns off its pointer events, so its transparent part stays hit-testable outside the button. Word slip (overlay grid): picture 136px in a 52px row, so it hangs 39px above and 39px below a 58px button. Envelope: 18px above the button. Positioned boxes with z-index auto paint in tree order, so a later row's picture is on top of the lower part of the row above; only the z-index:1 label box escapes. Reproduce: Hidden Word, phase choose, 5 words in two columns (the worker's own choose-390.png layout). Pressing the lower third of the slip '바다' (below the word, about 20px of the 58px slip, plus the side margins beside the word) sends {type:'choose',value:'도서관'}. A secret word is chosen once and cannot be changed. In round 1 the last slip's box also covers the '유사도를 확인할 단어' label text of the probe entry beneath it. The same 11px band hits the envelope below in the 6-envelope two-row layout at 390 wide. This breaks the acceptance line 'choosing sends the same {type:\"choose\",value} move' and DESIGN-7 'no control is covered'. Fix: keep hits inside the button's own box, for example `pointer-events:none` on `.match-prop > .match-picture`, or clip the trimmed square (see the next finding). Check with document.elementFromPoint on the lower part of an upper-row slip at 390x844."
+              },
+              {
+                "priority": "P2",
+                "where": "public/match.css:441-442, 457 with public/match-view.js:284 spills() / fit() (T042)",
+                "message": "The same overflow is measured by fit(). Hidden Word phase choose in round 2 or later has no probe entry, so the '내 봉투' group is the last item in the dock. On a tall screen (stack arrangement, for example 390x844) the last row's slip picture box ends about 25-32px below the dock at density 0 and about 19px at density 2, because the trim scales with --prop-scale. dock.scrollHeight then exceeds clientHeight at every density, so pressure() returns 2. fit() goes to density 2, puts away every spare piece (scores, hint boards, even the anchor) behind chips, and finally sets data-overflow='scroll', so the panel scrolls although everything fits. This breaks DESIGN-7: fit is measured, things are put away only when they really do not fit, and there is no scrolling. Envelopes and buzzers do not reach below their buttons, so only the word slip triggers it. Fix: do not let the trimmed square's box extend outside the control. Either clip it (`overflow: clip` on `.match-prop`, which also stops the hit-testing in the previous finding) or crop the frame in a wrapper sized to the trimmed height that holds the full square inside. Then check round 2 choose at 390x844 at the integration gate."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:439, 445, 462 vs public/effects.css:144, 146 and public/play.css:178 (T042)",
+                "message": "Cascade leftovers. (1) On hover the faceless prop gets back a rectangular `box-shadow: 0 6px 16px #0009, 0 0 14px #e9b56c50` from effects.css:146 (button.match-control:hover:not(:disabled), same specificity, and the prop hover rule does not reset box-shadow), which draws a gold rectangle around an envelope or buzzer. The task note says the prop drops the button shadow. Add `box-shadow: none` to the line 445 hover rule. (2) `.match-prop { transition: ... }` is overridden by effects.css:144 (same specificity, loaded later). `[data-density=\"2\"] .match-prop { min-height: 0 }` is overridden by play.css:178 (#game ... .match-control { min-height: 32px }). Both declarations are dead: drop them or raise their specificity."
+              }
+            ],
+            "commit": "2ec4b9e533626b067299cd29ccb515ed5776438e",
+            "baseCommit": "639ea99838f253a3669b7d97130be540e2f6f7bd",
+            "submissionId": "f4722866-608e-4610-83e5-70c92afc4fd7",
+            "createdAt": "2026-12-05T08:12:32.420Z",
+            "finishedAt": "2026-12-05T08:22:07.372Z",
+            "invalidatedAt": "2026-12-05T08:23:12.093Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 29,
+      "at": "2026-12-05T08:24:53.643Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 30,
+      "at": "2026-12-05T08:24:58.044Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+        "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
+        "submittedAt": "2026-12-05T08:24:58.044Z",
+        "steps": [
+          {
+            "taskId": "T042",
+            "commit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+            "at": "2026-12-05T08:24:58.034Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:24:53.781Z",
+                "finishedAt": "2026-12-05T08:24:57.902Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:24:53.781Z",
+            "finishedAt": "2026-12-05T08:24:57.902Z"
+          }
+        ],
+        "verifiedCommit": "a9e442fee12be14fb078928409c2c9c11dad78b2"
+      }
+    },
+    {
+      "sequence": 31,
+      "at": "2026-12-05T08:27:03.650Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+        "review": {
+          "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/style.css:513 (T044)",
+              "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
+              "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
+              "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
+            }
+          ],
+          "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+          "createdAt": "2026-12-05T08:22:56.581Z",
+          "finishedAt": "2026-12-05T08:27:03.649Z"
+        }
+      }
+    },
+    {
+      "sequence": 32,
+      "at": "2026-12-05T08:27:06.865Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6cc6f702-fcc3-4645-a74f-0ad2144738bc",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
+          "createdAt": "2026-12-05T08:27:06.865Z"
+        }
+      }
+    },
+    {
+      "sequence": 33,
+      "at": "2026-12-05T08:28:31.617Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "6cc6f702-fcc3-4645-a74f-0ad2144738bc",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T042 resubmission (delta 2ec4b9e..a9e442f, only public/match.css and the task record). It resolves the three findings of review ef165c6f. P1: the prop control now has `overflow: clip` and its picture `pointer-events: none`. The trimmed square can neither show nor take taps outside its own button, so a tap on a slip or envelope plays that control. P2: clipped content does not add to the dock's scrollable overflow, so fit() measures the control's own box. The worker's real-fit harness shows round 2 choose at 390x844 at density 0 with nothing put away. P3: the hover rule now resets box-shadow at 0,4,1, which beats effects.css 0,3,1. The transition sits at 0,2,0 and so takes effect (with scale). The dead density-2 min-height is gone, and the per-prop sizes again win over the base `.match-prop` rule. Clipping keeps the label: labels are in flow inside the padding box, and a two-line slip word (35px, 24px at density 2) fits the 64px (43.5px) row. Focus-visible stays visible as lift, brightness and the picture glow; the slip has about 9.6px of room above and below its art, and the envelope's glow is trimmed only along its top edge. The envelope seal number is about 1px off the seal centre at every density. The slip's hit area is about 146x70px at density 0 and about 102x50px at density 2.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/match.css:449 (T042)",
+              "message": "The higher-specificity hover rule (line 447, 0,4,1) now beats `button.match-prop:not(:disabled):active { translate: 0 1px; }` (0,3,1). A pressed prop is also hovered, so it stays lifted by -4px and the press-down translate never applies. Press feedback still comes from effects.css `scale: .94`, so this is a dead rule, not a broken state. Raise it to `button.match-control.match-prop:not(:disabled):active` or drop it."
+            }
+          ],
+          "commit": "a9e442fee12be14fb078928409c2c9c11dad78b2",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "7ff6ebec-a5df-4ea4-aa7d-1906a22fad1a",
+          "createdAt": "2026-12-05T08:27:06.865Z",
+          "finishedAt": "2026-12-05T08:28:31.616Z"
+        }
+      }
+    },
+    {
+      "sequence": 34,
+      "at": "2026-12-05T08:28:34.700Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+          "createdAt": "2026-12-05T08:28:34.700Z"
+        }
+      }
+    },
+    {
+      "sequence": 35,
+      "at": "2026-12-05T08:33:11.997Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+        "review": {
+          "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+          "owner": "r-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
+              "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
+              "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
+              "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
+            }
+          ],
+          "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+          "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+          "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+          "createdAt": "2026-12-05T08:28:34.700Z",
+          "finishedAt": "2026-12-05T08:33:11.996Z"
+        }
+      }
+    },
+    {
+      "sequence": 36,
+      "at": "2026-12-05T08:34:02.094Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 37,
+      "at": "2026-12-05T08:34:07.363Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:34:03.224Z",
+            "finishedAt": "2026-12-05T08:34:07.285Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 38,
+      "at": "2026-12-05T08:34:07.557Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "ba84feb0-9d09-40f0-ab45-f9806ba5b588",
+      "taskId": "T042",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "integratedAt": "2026-12-05T08:34:07.557Z"
+      }
+    },
+    {
+      "sequence": 39,
+      "at": "2026-12-05T08:34:36.426Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "56d957ea-ffef-429e-af76-81d0d7b6488d",
+            "owner": "r-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T043 (b11d15e) and T045 (dd6f120), read against 639ea99. Changes stay inside touches: games/, tests, server, wall-view.js and gomoku-view.js are untouched, and node --check is clean. Both atlases are 2048x2048 WebP with alpha (heavy 502 KB, boards 637 KB), and the frame constants match the JSON order (ROCK 0+w for w 0-6, STAND 7+i, CHIP 10+tint, FIRST 14; stones 0/1, bet chip 2, pawns 4-9 by wall-color-N and circle/square). Sprites are square and never 400% on a non-square box. These behave as before: the carried rock is the rock button itself (.motion-carried still has pointer-events none), the arrive target (.heavy-rock in the plate) and seat-chip drop, data-weight/data-tint/data-stack/aria-pressed, chip names (`<shade> 칩 N개`) and disabled at zero. The placing chip now names its colour; `선` is role=img aria-label. Wall Go keeps the frame, grid and cell boxes; the pawn is still the cell's only and first child, hover and carry transforms still apply, and the art is matte (DESIGN-9, DESIGN-5). The Gomoku outlines and the land and five animations still apply, and the five keyframe keeps the drop shadow. Tournament chip keys are unchanged. One pointer-events gap remains in T043.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css (`.heavy-plinth > .sprite`, T043) with public/heavy-view.js place/pointerup",
+                "message": "The stand picture takes pointer events far outside its stand. `.heavy-plinth > .sprite` is a 116%-wide square centred on a plinth with aspect-ratio 2.7, so it reaches 0.395 x the plinth width above and below the plinth. Unlike the rock and chip sprites, it lacks `pointer-events: none`, and the rack button does not clip it. With a 170px plinth it reaches about 38px below the rack's border; with 124px, about 21px. Any tap there is a click on that rack (place), and a drag released there is found by `elementFromPoint(...).closest('[data-stack]')` and placed. Reproduce: a stacked layout with wide racks, such as a portrait tablet around 768x1024 where racks are about 230px and plinths 170px, during my place turn. Tapping a seat name in the first seat row under a stand, or releasing the dragged rock up to about 38px below a stand, puts the rock on that stand. On wide stages it is the empty space under the racks. Placing is irreversible and can cost penalty points, and the drag-and-drop line says drop targets behave as before. Fix: add `pointer-events: none` to `.heavy-plinth > .sprite`, as on `.heavy-rock > .sprite` and `.heavy-chip > .sprite`."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css (`.heavy-rock > .sprite`, `.heavy-lift`, T043), integration fit check",
+                "message": "The rock sprites are full squares on short slab boxes and are not clipped. The lifted rock's 116px sprite hangs about 38px above and below its roughly 40px button. In the stacked layout the tray is last, so that lower part counts in #board-stage scrollHeight and can make fitStage() zoom out in the place phase. In the wide layout the tray is `overflow: hidden auto`, where it can scroll the tray instead. The top rock of an eight-rock pile also reaches above its rack. Pointer events are already off, so this is only a fit question: check the place phase at 390x844 and 1280x800 at the gate. If it zooms or scrolls, clip the rock box (`overflow: clip`) as T042 now does."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/tasks/T043.heavy-rock-pictures.md, spec/tasks/T045.board-piece-pictures.md (## result `at:`)",
+                "message": "`at:` names the commit each task was built on (T043 `639ea99`, T045 `b11d15e`), not the commit that holds it (b11d15e and dd6f120). Anyone reading `at:` to find the change lands one commit early. Record the task's own commit."
+              }
+            ],
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+            "submissionId": "552a1637-8934-4940-a305-70d458ead7c7",
+            "createdAt": "2026-12-05T08:28:34.700Z",
+            "finishedAt": "2026-12-05T08:33:11.996Z",
+            "invalidatedAt": "2026-12-05T08:34:36.425Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 40,
+      "at": "2026-12-05T08:35:51.311Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "609f36dc-c0ee-4f0e-8ba3-bfb6bb1aec33",
+            "owner": "r-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T044 at 88e7276. Frames, flip, moves, names and scope are correct: roulette-atlas.json order matches TOOL_FRAME 4-8, COIN 9, STACK 10 and the CSS positions (0/33.333/66.667/100% row 0 for tiles and hub, 100% 66.667% flag, 0% 100% pawn). The atlas is a 2048x2048 WebP with alpha, 792 KB. games/, tests and server are untouched. The roulette-turn keyframes still switch --back to --face over the atlas layers, and .was-known still works. The tick/cross mark is built from the same opened/observed value as is-safe/is-penalty, waits for the face with the same delay, and is aria-hidden. Badges, mark and hub take no pointer events and stay inside the ring. Number contrast is about 9:1 on the safe face. One regression: the selected credit coin's focus ring is gone.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/style.css:513 (T044)",
+                "message": "Keyboard focus is invisible on the selected credit coin. `.roulette-coin[aria-pressed=\"true\"]` now draws the pressed state with `outline: 2px solid #f6dc9c; outline-offset: -2px`. At specificity 0,2,0 it overrides the shared `:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }` (design-system.css:57). Before T044 the pressed coin used border-color and an inset box-shadow (style.css:442 at 639ea99), so the focus ring still showed. Reproduce: choose '비공개 교환 적립' with the keyboard and Tab into the coins. Coin 1 is pressed by default, so it gains focus with no visible change. Any coin chosen with Enter then loses its ring too. This regresses the focus and aria-pressed states that should stay as before. Fix: draw the pressed state without `outline` (border or box-shadow as before), or add a `.roulette-coin[aria-pressed]:focus-visible` rule that restores the focus outline."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:435 vs public/tabletop.css:349 (T044, hand-off to T043/T045)",
+                "message": "`.roulette-ring .roulette-token.is-start { box-shadow: none; }` exists only to cancel tabletop.css:349. Every .roulette-token sits in .roulette-ring, so that rule is now dead, and a reader of tabletop.css sees a start ring the screen never draws. T043 and T045 both touch tabletop.css. Delete line 349 there, or in a follow-up, and then drop this override. Nothing breaks today."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:437-441 with public/play.css:258 (T044, integration check)",
+                "message": "Heads-up for the computer-use legibility line. On rings under about 260px (phone, token 15cqw of about 33px, number at the 14px floor) the mark keeps its 16px floor (`max(16px, 38%)`) with an opaque disc. It then reaches 2-3px into the lower right of a one-digit tile number, and the flag and pawn badges are about 10px. The number should still read, but check it at 390x844 with six seats. If it crowds, use a smaller floor or move the mark further out."
+              }
+            ],
+            "commit": "88e72760b2ab27f77ca18c99dd7442d850a68955",
+            "baseCommit": "b66d2d293efa8ea9d5f518b73200eac2a7ff0a5f",
+            "submissionId": "653958e3-2ac3-4f18-ae6d-4dff1a602bb5",
+            "createdAt": "2026-12-05T08:22:56.581Z",
+            "finishedAt": "2026-12-05T08:27:03.649Z",
+            "invalidatedAt": "2026-12-05T08:35:51.311Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 41,
+      "at": "2026-12-05T08:35:54.040Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 42,
+      "at": "2026-12-05T08:36:01.449Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+        "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+        "submittedAt": "2026-12-05T08:36:01.449Z",
+        "steps": [
+          {
+            "taskId": "T044",
+            "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+            "at": "2026-12-05T08:36:01.408Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:35:54.194Z",
+                "finishedAt": "2026-12-05T08:36:01.134Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:35:54.194Z",
+            "finishedAt": "2026-12-05T08:36:01.134Z"
+          }
+        ],
+        "verifiedCommit": "0cbf08944b1adccd63fab47c2742ff4027c31133"
+      }
+    },
+    {
+      "sequence": 43,
+      "at": "2026-12-05T08:36:27.347Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+          "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+          "createdAt": "2026-12-05T08:36:27.347Z"
+        }
+      }
+    },
+    {
+      "sequence": 44,
+      "at": "2026-12-05T08:37:35.728Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "fb508970-7619-4624-a06c-1335dc6ed58a",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T044 resubmission (delta 88e7276..0cbf089, only public/style.css and the task record) resolves review 609f36dc. P2: the pressed coin no longer sets `outline`. Its ring is `box-shadow: 0 0 0 2px`, 0-2px outside the round edge, so the shared `:focus-visible` outline (2px, offset 4px, #efc58b) now shows on pressed and unpressed coins as a separate outer ring. Dimming moved to `.roulette-coin[aria-pressed=\"false\"] .roulette-coin-art`, so no filter sits on the button that carries the outline. `.roulette-tool[aria-pressed=\"true\"]` still uses border and inset shadow only, so tools keep the focus ring. P3: with `right: -24%` the mark spans 0.86-1.24 of the tile width (0.755-1.24 at the 16px floor on a 33px tile), right of a one-digit number at every clamp. Worked out for 2, 4, 5 and 6 tiles at radius 34% and tile 15cqw: the mark's outer edge stays at most 3.6% of the ring beyond its tile (about 95% at most, inside the ring). It does not reach a neighbouring tile and stays clear of the hub, about 3px at the floor. Its bottom (1.03 x tile) stays above every seat label (tile + 4px), and it is about 0.19 x tile below the start/seat badges. It keeps `pointer-events: none` and `aria-hidden`. The dead tabletop.css `.is-start` rule is left for the coordinator's follow-up. The `at:` line now names dd322e1.",
+          "findings": [],
+          "commit": "0cbf08944b1adccd63fab47c2742ff4027c31133",
+          "baseCommit": "5d2ce9b202cf6d77ddc1a8e89c1345c412ce5e38",
+          "submissionId": "1524cd67-cae4-4831-bfa9-4bf5aba665d5",
+          "createdAt": "2026-12-05T08:36:27.347Z",
+          "finishedAt": "2026-12-05T08:37:35.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 45,
+      "at": "2026-12-05T08:38:11.727Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-05T08:38:18.965Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:38:13.190Z",
+            "finishedAt": "2026-12-05T08:38:18.855Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-05T08:38:19.180Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "b33e04b1-01be-479c-a781-eb7ea7457a64",
+      "taskId": "T044",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "f3fceea15426194da3f335baf4bf706da0bc5a4e",
+        "integratedAt": "2026-12-05T08:38:19.180Z"
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-05T08:39:05.882Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T042",
+          "T043",
+          "T044",
+          "T045",
+          "T046",
+          "T048"
+        ]
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-05T08:39:06.374Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "986b6418-f895-448b-b571-7cc020cf8079",
+        "group": "resart",
+        "taskId": "T048",
+        "tasks": [
+          "T048"
+        ],
+        "lane": "match-scroll-fit",
+        "owner": "w-fit",
+        "contributors": [
+          "w-fit"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:39:06.374Z",
+        "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d"
+      }
+    },
+    {
+      "sequence": 50,
+      "at": "2026-12-05T08:39:07.019Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 51,
+      "at": "2026-12-05T08:39:07.553Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+        "group": "resart",
+        "taskId": "T046",
+        "tasks": [
+          "T046"
+        ],
+        "lane": "card-coin-props",
+        "owner": "w-props",
+        "contributors": [
+          "w-props"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-05T08:39:07.553Z",
+        "startCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d"
+      }
+    },
+    {
+      "sequence": 52,
+      "at": "2026-12-05T08:39:08.032Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 53,
+      "at": "2026-12-05T08:39:57.838Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 54,
+      "at": "2026-12-05T08:40:02.252Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 55,
+      "at": "2026-12-05T08:41:22.315Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 56,
+      "at": "2026-12-05T08:41:27.501Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+        "submittedAt": "2026-12-05T08:41:27.501Z",
+        "steps": [
+          {
+            "taskId": "T043",
+            "commit": "dd6f1207c27c3d7afdca1692b7db5c9b97327c29",
+            "at": "2026-12-05T08:18:28.060Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:18:24.093Z",
+                "finishedAt": "2026-12-05T08:18:27.932Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T045",
+            "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+            "at": "2026-12-05T08:41:27.482Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:41:22.488Z",
+                "finishedAt": "2026-12-05T08:41:27.310Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:41:22.488Z",
+            "finishedAt": "2026-12-05T08:41:27.310Z"
+          }
+        ],
+        "verifiedCommit": "755aef687cc3c8c4751a4113482dd9b249021048"
+      }
+    },
+    {
+      "sequence": 57,
+      "at": "2026-12-05T08:41:51.526Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+          "createdAt": "2026-12-05T08:41:51.526Z"
+        }
+      }
+    },
+    {
+      "sequence": 58,
+      "at": "2026-12-05T08:43:17.932Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 59,
+      "at": "2026-12-05T08:43:22.287Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "782a256513dbd45f10968ac05b4aa3af11441737",
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+        "submittedAt": "2026-12-05T08:43:22.287Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T048",
+            "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+            "at": "2026-12-05T08:43:22.277Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:43:18.062Z",
+                "finishedAt": "2026-12-05T08:43:22.145Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:43:18.062Z",
+            "finishedAt": "2026-12-05T08:43:22.145Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 60,
+      "at": "2026-12-05T08:43:32.742Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1302d441-09a2-45f4-a9fd-c1c720640688",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Table-pieces resubmission (delta dd6f120..755aef6: public/heavy-view.js, public/tabletop.css, task records) resolves review 56d957ea. P2: every Heavy 13 picture (rock, stand, chip, first-player marker) and the `+N` badge now has `pointer-events: none`, and the rock and stand boxes clip with `overflow: clip`. No picture reaches past or widens its control. elementFromPoint(...).closest('[data-stack]') and the plate click see only the stand button and its own children (rocks, plinth, weight line), so taps and drops count inside the stand's own box only. JS delta: only an inline z-index (top.length - order) on each pile rock, so the top rock lies over the ones beneath. DOM order, `data-stack`/`data-weight`/`data-tint`/`aria-pressed`, the aria-labels, the lifted rock as the carried button and the arrive/drop targets (first `.heavy-rock` in the plate, seat `.heavy-chip`) are unchanged. The `+N` badge (z 2, after the rocks) overlaps only the bottom two rocks (z 1-2), so it stays on top. Clip: measured on the atlas alpha, 1.06*slab equals each slab's height (rock-0 0.212 vs 0.213 ... rock-6 0.390 vs 0.389), and the 2.5:1 stand box holds the 116% stand art (0.401 of the width), so pile rocks and stands lose at most about 1px of soft edge. The upper rock covers about 23% of the box beneath, and the digit (12px in a box of at least 21.8px) starts below that. The pressed outline and focus ring are the element's own outline, outside its clip. The shadow moved to `filter` on the box, and the carried rock's filter overrides it. Hand chips are 44px. Fit: 0.96 at 1280x720 with the hand open is the designed fitStage scaling ('the table scales to the room it gets'). Text stays above about 10.5px, and the acceptance sizes stay at 1 / 0.98, so I accept it under DESIGN-7. The task records now name each task's own commit.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css (`.heavy-pieces > .heavy-rock > .sprite`, --sprite-size 124%, with the new `overflow: clip` on `.heavy-rock`; T043)",
+              "message": "In the hand, the clip now trims the heaviest rock. rock-6's slab is 0.869 of its frame, so at 124% it is 108% of its button, and about 4% is cut from each rounded end (about 2-3px per side at the 72px max width; rock-5 just fits at 99%). At 72px the hover lift (sprite -3px) also clips about 2-3px off the top of rock-5/rock-6, whose art (32-35px) nearly fills the 34px box. Use a smaller hand sprite size (114% or less), or clip only vertically (`overflow: visible clip`; pointer events are already off), and leave the extra height for the hover lift."
+            }
+          ],
+          "commit": "755aef687cc3c8c4751a4113482dd9b249021048",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "d34ddd71-d5ff-40dc-8e5f-c0abd6c531e3",
+          "createdAt": "2026-12-05T08:41:51.526Z",
+          "finishedAt": "2026-12-05T08:43:32.742Z"
+        }
+      }
+    },
+    {
+      "sequence": 61,
+      "at": "2026-12-05T08:43:33.521Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 62,
+      "at": "2026-12-05T08:43:38.410Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+        "submittedBase": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+        "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+        "submittedAt": "2026-12-05T08:43:38.410Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T046",
+            "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+            "at": "2026-12-05T08:43:38.398Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T08:43:33.648Z",
+                "finishedAt": "2026-12-05T08:43:38.263Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:43:33.648Z",
+            "finishedAt": "2026-12-05T08:43:38.263Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 63,
+      "at": "2026-12-05T08:43:55.312Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+          "createdAt": "2026-12-05T08:43:55.312Z"
+        }
+      }
+    },
+    {
+      "sequence": 64,
+      "at": "2026-12-05T08:45:52.981Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 65,
+      "at": "2026-12-05T08:45:59.000Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:45:54.320Z",
+            "finishedAt": "2026-12-05T08:45:58.913Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 66,
+      "at": "2026-12-05T08:45:59.223Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "40cbb0a3-efb8-45db-8d45-88db38030e79",
+      "taskId": "T045",
+      "tasks": [
+        "T043",
+        "T045"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+        "integratedAt": "2026-12-05T08:45:59.223Z"
+      }
+    },
+    {
+      "sequence": 67,
+      "at": "2026-12-05T08:46:13.472Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9dac86bc-e45f-4682-af90-3f5b8557c828",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T048 at 782a256 (0fa5d0d changes only public/play.css; games/, public/*.js and tests untouched). (1) `min-height: auto` applies only under `[data-overflow=\"scroll\"]`, which fit() sets after its measurement: settle() clears the overflow mode before every measurement, so fit() and pressure() never see it. It changes the scroll-mode table row's minimum from 0 to the content's height, so a board taller than its row now makes the panel scroll instead of painting over the dock. This matches gauge(), which already sizes the board for 44px rows in scroll mode (match-view.js roomY). The panel's ResizeObserver watches its border box, which keeps its fixed height, so no fit loop. With `container-type: inline-size` the block size comes from content; cqh users inside the table (cube, poker grid, spread tables) resolve against an ancestor, so there is no cycle. Card Janggi, poker/code and spread boards are bounded by --board-width or cqh widths, so in scroll mode they only scroll where they overlapped before. (2) The tray rule (1,4,0) beats play.css:167 (1,3,0) and match.css:517, and its children rule beats `.match-control` padding and min-width. Density rules touch only section padding and the control min-height (32px at density 2). It is the exact complement of the narrow `:has(.match-shape)` rule at play.css:344-345. Which groups get `data-rack` (a drag group of more than 18 controls): in games/matches, only the God's Trial tray (workbench-pieces.mjs:465, 19-48 tiles) and the piece-puzzle trays (workbench-pieces.mjs:276, every control has `shape`, so `.match-shape` excludes them). The vault tray (:770) has one control. Card Janggi's hand has 5 cards and the Gradation cubes 10, the colour pieces in arena.mjs:1181 are under 18, and every other drag is a board cell. T042 prop pictures go only on non-drag controls, so `.match-picture` is future-proofing. Without `:has()` the whole selector is dropped and the tray keeps the old flex layout, while fix (1) still turns overlap into scroll. A 34px minimum gives about 35px tiles for '49' at 13px type and 32-36px height: legible and pressable. The worker's driver numbers (390x844 fits at density 2 with 0 overlaps; 360x740, 390x664 and 844x390 scroll as one panel) agree with this reading. Computer-use lines remain with the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/play.css:169-172 with public/match-view.js:688 (T048)",
+              "message": "The grid depends on `data-rack`, which disappears once 18 or fewer tiles remain (31 placed). The tray then jumps back to flex tiles with the 47px minimum and 9px padding, widening every tile and re-flowing the rows mid-game. It still fits and nothing breaks, but the tray visibly changes size. If that matters, key the grid to the group itself (a style from the game or a stable class) in a task that may touch match-view.js or the game module."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T048.match-scroll-overlap.md (## result limits)",
+              "message": "The limit says `.match-picture` is not in the base yet. T042 is in the base (5d2ce9b), and `.match-picture` was already drawn for server images before that. The exclusion holds by code read either way, because no picture control sits in a drag tray. Correct the sentence."
+            }
+          ],
+          "commit": "782a256513dbd45f10968ac05b4aa3af11441737",
+          "baseCommit": "eea46b68417c2f3a9a456ecd154fc1cdf8f56c8d",
+          "submissionId": "81781c1a-318c-42d6-97a0-bbde66d003d7",
+          "createdAt": "2026-12-05T08:43:55.312Z",
+          "finishedAt": "2026-12-05T08:46:13.472Z"
+        }
+      }
+    },
+    {
+      "sequence": 68,
+      "at": "2026-12-05T08:46:16.333Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+          "owner": "r-1",
+          "status": "reviewing",
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+          "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+          "createdAt": "2026-12-05T08:46:16.333Z"
+        }
+      }
+    },
+    {
+      "sequence": 69,
+      "at": "2026-12-05T08:51:29.244Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "166e7faa-9a95-43b6-832c-8d550c3a2cc5",
+          "owner": "r-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T046 at 70941bf (code 94a70a4 changes only public/match-art.js and public/match.css; match-view.js, games/ and tests untouched). Routing: every rule is keyed by game id. A node spot check of artFor gives: hit -> card-deck, stay -> none, raise 1/4/7 -> chip/none/chip-stack, hand paper/purple -> card-face/card-face-hidden, the reveal drop cell -> card-slot, the log board (paper, no style) and the player table -> none, amber/red 'N번' -> piggy-bank/piggy-bank-passed, empty and gold cells -> none, coin 0/1 -> black/white coin, coin-trace vote -> reset-button, and branch-choice vote, Gradation vote and a Gradation 'N번' cell -> none. Defect class: board cells inherit the T042 `.match-cell.match-prop` overflow clip and the picture's pointer-events none. The cell picture is min(100%, --prop-size), so the grid is not widened. The drop target and the drag source are the cell box. Density 1/2 scales both size and trim. Coin Trace has at most 4 seats (catalog.js:72), so bank cells stay above ~65px at 360 and the 10px trim stays inside the frame's 18.8% transparent top. Light ink: `.match-prop > .match-token-detail` (match.css:447) and `.match-cell.match-prop` colour beat the tone-paper ink rules (match.css:47-48) on later source order at equal or higher specificity, with no @layer or !important. T042 props keep their own explicit label colours. Non-colour cues: the dashed outline on the reveal slot while a card is held, the double ring on the passed bank, and 공개/비공개 text under each card. Accessible names, aria and the cell focus outline are unchanged, because the T042 no-outline rule targets only `.match-control`. The 52px card squares at 390 stay legible (the value at 1.15em, dark on the card face). The worker's runs at 390x844 and 1280x800 show density 0 with no overflow; anything tighter falls to fit()'s density and scroll modes. Computer-use lines remain with the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "scratchpad/t046/hit-bet-390.png vs public/match.css:447 (T046)",
+              "message": "In the worker's betting screenshot the shown card's '공개' is drawn in the old dark paper ink (about #584633) on the dark felt and is barely readable. 비공개 on the purple cards is light. The capture predates the light-detail rule: by cascade, match.css:447 (0,2,0, later) beats match.css:48 (0,2,0), so the final code should draw it light. That text is now the only hidden/shown cue, so the coordinator should confirm '공개' reads light at the integration gate (acceptance line 1)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match-art.js:59 with public/match.css:469-470 (T046)",
+              "message": "`match-prop-card-face-hidden` carries no style of its own. Hidden and shown cards draw the same card-face frame and differ only by the one-syllable 비 prefix under them. The purple/paper colour cue they had before is gone. This meets the contract ('told apart without colour'), but at a glance all hand cards look alike. Optionally give the hidden class a small mark (a corner seal or eye-off badge) or dim the shown card's frame."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:32 (T046)",
+              "message": "In reveal-card the draggable hand cards are buttons, so `button.match-cell:not(:disabled):hover` still draws its rectangular gold outline around the whole clear cell. Props elsewhere dropped the tile look (T042 removes the outline only for `.match-control`). This is cosmetic only, and the keyboard focus outline on cells should stay."
+            }
+          ],
+          "commit": "70941bf6f7412ed141f27eddc4850e7304bb2967",
+          "baseCommit": "cfe9568ae222cf8f8c37c4a7e6e7a23b9a419bf9",
+          "submissionId": "78306069-0faa-49d2-a120-aa11c485efdd",
+          "createdAt": "2026-12-05T08:46:16.333Z",
+          "finishedAt": "2026-12-05T08:51:29.244Z"
+        }
+      }
+    },
+    {
+      "sequence": 70,
+      "at": "2026-12-05T08:51:58.846Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 71,
+      "at": "2026-12-05T08:52:04.705Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:52:00.208Z",
+            "finishedAt": "2026-12-05T08:52:04.615Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 72,
+      "at": "2026-12-05T08:52:04.902Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "986b6418-f895-448b-b571-7cc020cf8079",
+      "taskId": "T048",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8518323b46b5eae4e18eba1310c1890e66926c78",
+        "integratedAt": "2026-12-05T08:52:04.902Z"
+      }
+    },
+    {
+      "sequence": 73,
+      "at": "2026-12-05T08:52:07.807Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 74,
+      "at": "2026-12-05T08:52:13.736Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T08:52:09.312Z",
+            "finishedAt": "2026-12-05T08:52:13.653Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 75,
+      "at": "2026-12-05T08:52:13.927Z",
+      "type": "attempt",
+      "group": "resart",
+      "attemptId": "2c8bb4ac-9ccf-49e8-ab12-1e451d7612d7",
+      "taskId": "T046",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "68b14be765e4af7639df71affe030d416a373857",
+        "integratedAt": "2026-12-05T08:52:13.927Z"
+      }
+    },
+    {
+      "sequence": 76,
+      "at": "2026-12-05T09:03:00.131Z",
+      "type": "group",
+      "group": "resart",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "68b14be765e4af7639df71affe030d416a373857",
+          "at": "2026-12-05T09:03:00.129Z",
+          "verified": false,
+          "owner": {
+            "tag": "resart",
+            "branch": "gusta-session-self-improve-resart-833c60dc"
+          },
+          "checks": [
+            "npm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}

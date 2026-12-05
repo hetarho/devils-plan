@@ -9,7 +9,7 @@ import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
 import { planBotAnswers } from "./games/bots.mjs";
-import { advanceRoulette, createRoulette, leaveRoulette, playTurn, rouletteView, validTurn } from "./games/roulette.mjs";
+import { advanceRoulette, createRoulette, leaveRoulette, playTurn, rouletteMoveError, rouletteView } from "./games/roulette.mjs";
 
 import { advanceGomoku, createGomoku, gomokuView, leaveGomoku, playGomoku } from "./games/gomoku.mjs";
 
@@ -43,14 +43,15 @@ for (const id of GAME_BY_ID.keys()) {
 }
 
 class RequestError extends Error {
-  constructor(status, message) {
+  constructor(status, message, requestCode) {
     super(message);
     this.status = status;
+    this.requestCode = requestCode;
   }
 }
 
-function need(condition, status, message) {
-  if (!condition) throw new RequestError(status, message);
+function need(condition, status, message, requestCode) {
+  if (!condition) throw new RequestError(status, message, requestCode);
 }
 
 async function readJson(request) {
@@ -849,66 +850,58 @@ export function createGameServer({ clock = Date.now } = {}) {
     }
 
     if (action === "draft") {
-      need(room.stage === "question" && room.answerUntil && now >= room.answerAt &&
-        self.answer === null && matchesRound(room, body) && flagParticipants(room).includes(self), 409, "지금은 국기를 고를 수 없어요.");
+      need(room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드예요.", "stale_turn");
+      need(room.answerUntil && now >= room.answerAt && self.answer === null && flagParticipants(room).includes(self),
+        409, "지금은 국기를 고를 수 없어요. 관찰과 선택 시간을 확인해 주세요.", "unavailable_move");
       const { input } = room.quiz[room.round].view;
-      need(validAnswer({ ...input, min: 0 }, body.value), 400, "국기 선택을 확인해 주세요.");
+      need(validAnswer({ ...input, min: 0 }, body.value), 400, "제시된 국기 중에서 선택해 주세요.", "invalid_move");
       self.flagDraft = body.value;
       return sendJson(response, 200, {});
     }
 
     if (action === "turn") {
+      const board = room.match?.game ?? room.heavy ?? room.wall ?? room.gomoku ?? room.roulette;
+      const turn = room.match ? matchTurn(board) : room.gomoku ? board.revision : board?.turn;
+      need(room.stage === "question" && board && body.gameIndex === room.gameIndex && matchesMatch(room, body) &&
+        body.turn === turn, 409, "이미 지나간 차례예요.", "stale_turn");
+      const move = body.value;
+      need(move && typeof move === "object" && !Array.isArray(move), 400,
+        "게임 조작 값을 읽을 수 없어요. 화면에서 다시 선택해 주세요.", "invalid_move");
+      let rejection;
+      const reject = (message, code = "invalid_move") => {
+        rejection = new RequestError(code === "stale_turn" ? 409 : 400, message, code);
+        return false;
+      };
+      let accepted;
       if (room.match) {
-        const { rules, game } = room.match;
-        need(room.stage === "question" && body.gameIndex === room.gameIndex && matchesMatch(room, body) &&
-          body.turn === matchTurn(game), 409, "이미 지나간 차례예요.");
-        const move = body.value;
-        if (!move || typeof move !== "object" || Array.isArray(move) || !rules.act(game, self.id, move, now)) {
-          const hintError = game.phase === "hints" && game.speaker === self.id && move?.type === "hint" ?
-            rules.hintError?.(game, move.value) : undefined;
-          const moveError = rules.moveError?.(game, self.id, move);
-          need(false, 400, moveError ?? hintError ?? "현재 판에서 가능한 행동을 확인해 주세요.");
-        }
-        if (game.result) finishMatch(room);
-        return sendJson(response, 200, roomState(room, self, now));
+        accepted = room.match.rules.act(board, self.id, move, now, reject);
+      } else if (room.heavy) {
+        accepted = playHeavyTable(board, self.id, move, now, reject);
+      } else if (room.wall) {
+        accepted = playWallBoard(board, self.id, move, now, reject);
+      } else if (room.gomoku) {
+        accepted = playGomoku(board, self.id, move, now, reject);
+      } else {
+        need(board.seats[board.current].id === self.id, 409, "내 차례에만 도구를 쓸 수 있어요.", "unavailable_move");
+        const error = rouletteMoveError(board, move);
+        need(!error, 400, error, "invalid_move");
+        playTurn(board, move, now);
+        accepted = true;
       }
-      if (room.heavy) {
-        const game = room.heavy;
-        need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
-          409, "이미 지나간 차례예요.");
-        need(playHeavyTable(game, self.id, body.value, now), 400, "바위나 받침대 칩을 확인해 주세요.");
-        return sendJson(response, 200, roomState(room, self, now));
-      }
-      if (room.wall) {
-        const game = room.wall;
-        need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
-          409, "이미 지나간 차례예요.");
-        need(playWallBoard(game, self.id, body.value, now), 400, "이동하거나 벽을 놓을 위치를 확인해 주세요.");
-        return sendJson(response, 200, roomState(room, self, now));
-      }
-      if (room.gomoku) {
-        const game = room.gomoku;
-        need(room.stage === "question" && body.gameIndex === room.gameIndex && body.turn === game.revision && matchesMatch(room, body),
-          409, "이미 지나간 차례예요.");
-        need(playGomoku(game, self.id, body.value, now), 400, "선택한 지점과 칩을 확인해 주세요.");
-        return sendJson(response, 200, roomState(room, self, now));
-      }
-      const game = room.roulette;
-      need(room.stage === "question" && game && body.gameIndex === room.gameIndex && body.turn === game.turn && matchesMatch(room, body),
-        409, "이미 지나간 차례예요.");
-      need(game.seats[game.current].id === self.id, 409, "내 차례에만 도구를 쓸 수 있어요.");
-      need(validTurn(game, body.value), 400, "선택한 도구와 크레딧을 확인해 주세요.");
-      playTurn(game, body.value, now);
-      if (game.result) finishRoulette(room);
+      if (!accepted) throw rejection ?? new RequestError(400,
+        "지금은 이 행동을 할 수 없어요. 내 차례와 화면에 표시된 선택지를 확인해 주세요.", "unavailable_move");
+      if (room.match && board.result) finishMatch(room);
+      if (room.roulette && board.result) finishRoulette(room);
       return sendJson(response, 200, roomState(room, self, now));
     }
 
     if (action === "answer") {
-      need(room.quiz && room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드입니다.");
+      need(room.quiz && room.stage === "question" && matchesRound(room, body), 409, "이미 끝난 라운드예요.", "stale_turn");
       need(flagParticipants(room).includes(self), 409, "동점 결정전에는 최하위 동점자만 참가해요.");
       const { view } = room.quiz[room.round];
       need(now - room.startedAt >= memoryDuration(view), 409, "관찰 시간이 끝난 뒤 제출할 수 있습니다.");
-      need(validAnswer(view.input, body.value), 400, "답안 형식을 다시 확인해 주세요.");
+      need(validAnswer(view.input, body.value), 400, view.board ?
+        "큐브 개수는 허용 범위 안의 정수로 입력해 주세요." : "제시된 국기 중에서 요구된 수만큼 골라 주세요.", "invalid_move");
       need(self.answer === null || JSON.stringify(self.answer) === JSON.stringify(body.value), 409, "이미 답을 제출했습니다.");
       submitQuiz(room, self, body.value, now);
     } else {
@@ -978,7 +971,11 @@ export function createGameServer({ clock = Date.now } = {}) {
     } catch (error) {
       const status = error.status || (["ENOENT", "EISDIR", "URIError"].includes(error.code || error.name) ? 404 : 500);
       if (status === 500) console.error(error);
-      sendJson(response, status, { message: status === 500 ? "요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요." : status === 404 && !error.status ? "페이지를 찾을 수 없습니다." : error.message });
+      sendJson(response, status, {
+        message: status === 500 ? "요청을 처리할 수 없어요. 잠시 후 다시 시도해 주세요." :
+          status === 404 && !error.status ? "페이지를 찾을 수 없습니다." : error.message,
+        ...(error.requestCode && { code: error.requestCode }),
+      });
     }
   });
 }

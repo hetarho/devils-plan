@@ -2,6 +2,7 @@ import { animate, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
+import { artFor } from "./match-art.js";
 import { closeSheet, openSheet } from "./sheet.js";
 
 function element(tag, value, className) {
@@ -44,6 +45,31 @@ function appendDiagram(parent, destinations) {
     diagram.append(mark);
   }
   parent.append(diagram);
+}
+
+// A picture in a place: a whole image, or one square frame of a 4×4 sheet. A prop picture keeps its frame in custom
+// properties so the stylesheet can show a lit frame while it is pressed.
+function appendPicture(node, image, sprite, { turn, lit, prop } = {}) {
+  const figure = element("div", undefined, prop ? "match-picture match-prop-picture" : "match-picture");
+  if (Number.isInteger(sprite)) {
+    const at = frame => `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
+    figure.style.backgroundImage = `url("${image}")`;
+    figure.style.backgroundSize = "400% 400%";
+    if (!prop) figure.style.backgroundPosition = at(sprite);
+    else {
+      figure.style.setProperty("--prop-frame", at(sprite));
+      if (Number.isInteger(lit)) figure.style.setProperty("--prop-lit", at(lit));
+    }
+  } else {
+    const picture = element("img");
+    picture.alt = "";
+    picture.src = image;
+    picture.draggable = false;
+    figure.append(picture);
+  }
+  if (Number.isInteger(turn)) figure.style.rotate = `${turn * 90}deg`;
+  figure.setAttribute("aria-hidden", "true");
+  node.append(figure);
 }
 
 // What stands in a place apart from its small print: the piece itself, with and without its colour.
@@ -94,7 +120,7 @@ function informative(board) {
   return board.style === "score-board" || recordName.test(board.label ?? "");
 }
 
-export function createMatchView(target, onPlay) {
+export function createMatchView(target, onPlay, gameId) {
   // A stage that shows the turning 3D cube pile. It outlives the redraws of the surfaces below it.
   const cubeStage = element("div", undefined, "match-cube");
   cubeStage.hidden = true;
@@ -279,7 +305,7 @@ export function createMatchView(target, onPlay) {
     if (!layout || drag) return;
     // My move is whatever the match lets me press, drag or drop on, whether or not it is open right now.
     const live = new Set(pieces.filter(piece => [...piece.node.querySelectorAll("button, .match-drop")].some(node => controls.has(node))).map(piece => piece.node));
-    const spare = pieces.filter(piece => !live.has(piece.node)).sort((a, b) => a.weight - b.weight || b.order - a.order);
+    const spare = pieces.filter(piece => !piece.keepVisible && !live.has(piece.node)).sort((a, b) => a.weight - b.weight || b.order - a.order);
     // Nothing is measured in mid-flight: a piece still sliding to its place would count as running over.
     for (const node of panel.querySelectorAll(".match-enter")) node.classList.remove("match-enter");
     for (const animation of panel.getAnimations({ subtree: true })) {
@@ -408,13 +434,17 @@ export function createMatchView(target, onPlay) {
     }
   }
 
-  function control(model, type, index, identity) {
+  function control(model, type, index, identity, parent) {
     const interactive = Boolean(model.action || model.drag || model.drop);
     const tone = token(model.tone);
     const appearance = token(model.appearance);
+    const served = model.image?.startsWith("/") && !model.image.startsWith("//");
+    // A picture the server names wins; otherwise the art rules may draw the object the move stands for.
+    const art = served ? undefined : artFor(gameId, type, model, parent);
     const node = element(interactive || type === "control" && !appearance ? "button" : "div", undefined,
       [`match-${type}`, tone && `match-tone-${tone}`, model.drag && "match-draggable",
-        model.drop && "match-drop", appearance && `match-${appearance}`].filter(Boolean).join(" "));
+        model.drop && "match-drop", appearance && `match-${appearance}`,
+        art && `match-prop match-prop-${art.prop}`, art?.overlay && "match-prop-over"].filter(Boolean).join(" "));
     if (model.home) node.dataset.home = token(model.home);
     if (identity) {
       node.dataset.matchKey = identity;
@@ -434,22 +464,14 @@ export function createMatchView(target, onPlay) {
       node.append(badge);
     }
     if (model.caption) node.append(element("small", model.caption, "match-card-caption"));
-    if (model.image?.startsWith("/") && !model.image.startsWith("//")) {
-      const figure = element("div", undefined, "match-picture");
-      if (Number.isInteger(model.sprite)) {
-        figure.style.backgroundImage = `url("${model.image}")`;
-        figure.style.backgroundSize = "400% 400%";
-        figure.style.backgroundPosition = `${model.sprite % 4 * 100 / 3}% ${Math.floor(model.sprite / 4) * 100 / 3}%`;
-      } else {
-        const image = element("img");
-        image.alt = "";
-        image.src = model.image;
-        image.draggable = false;
-        figure.append(image);
+    if (served) appendPicture(node, model.image, model.sprite, { turn: model.imageTurn });
+    else if (art) {
+      appendPicture(node, art.atlas, art.frame, { lit: art.lit, prop: art.prop });
+      if (art.mark) {
+        const mark = element("span", art.mark, "match-prop-mark");
+        mark.setAttribute("aria-hidden", "true");
+        node.append(mark);
       }
-      if (Number.isInteger(model.imageTurn)) figure.style.rotate = `${model.imageTurn * 90}deg`;
-      figure.setAttribute("aria-hidden", "true");
-      node.append(figure);
     }
     appendShape(node, model.shape);
     if (name !== undefined && name !== null && String(name).length) node.append(element("span", name, "match-token-label"));
@@ -604,6 +626,8 @@ export function createMatchView(target, onPlay) {
         if (index >= 0) entry.id = spare.splice(index, 1)[0].id;
       }
     }
+    // Hidden Word sends hint boards in stage order. Keep the latest public clues on the table.
+    const latestHints = surfaceList.findLast(entry => entry.kind === "board" && /^\d+차 공개 힌트$/.test(entry.label));
     const scrolls = new Map([...dock.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
     for (const kind of ["board", "group"]) {
       const renamed = surfaceList.filter(entry => entry.kind === kind && !entry.id);
@@ -645,10 +669,11 @@ export function createMatchView(target, onPlay) {
       const columns = Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1;
       grid.style.setProperty("--match-columns", columns);
       if (board.compact) grid.classList.add("match-grid-compact");
-      grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`)));
+      grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`, board)));
       section.append(grid);
       // A rack is where I lay out my own answer: it belongs with my buttons, not on the shared table.
-      (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
+      if (surface === latestHints) tableNodes.unshift(section);
+      else (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
     }
     for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
       if (retainTableSection(surface)) continue;
@@ -659,7 +684,7 @@ export function createMatchView(target, onPlay) {
       if (Number.isInteger(group.columns)) row.style.setProperty("--match-columns", Math.max(1, group.columns));
       if (group.label) row.append(element("h3", group.label, "match-caption"));
       const list = element("div", undefined, "match-control-list");
-      list.append(...group.controls.map((model, offset) => control(model, "control", offset, `${surface.id}-${offset}`)));
+      list.append(...group.controls.map((model, offset) => control(model, "control", offset, `${surface.id}-${offset}`, group)));
       row.append(list);
       if (group.controls.some(model => model.drag)) {
         row.classList.add("match-rack");
@@ -686,7 +711,11 @@ export function createMatchView(target, onPlay) {
       form.addEventListener("submit", event => {
         event.preventDefault();
         const value = input.type === "number" ? input.valueAsNumber : input.value.trim();
-        if (input.type === "text" && !value) return;
+        if (input.type === "text" && !value) {
+          input.value = "";
+          input.reportValidity();
+          return;
+        }
         void send(submit, { ...descriptor.action, [descriptor.field ?? "value"]: value });
       });
       label.append(input);
@@ -719,10 +748,12 @@ export function createMatchView(target, onPlay) {
     const anchor = layout.janggi ? [...tableSet].find(node => node.dataset.matchStyle === "janggi-board") : [...tableSet][0];
     pieces = [...tableNodes, ...tabled, ...racks, ...dockNodes].filter(node => !node.matches(".match-entry")).map((node, order) => {
       const entry = named.get(node);
-      const label = entry?.model.label ? stem(entry.model.label).trim() : "";
+      const caption = entry?.model.label ?? "";
+      const label = /^\d+차 공개 (?:힌트|답안)$/.test(caption) ? caption : stem(caption).trim();
       const record = node.matches(".match-results");
       const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
-      return { node, order, id: entry?.id ?? "results", name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
+      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section,
+        name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });
     fit();

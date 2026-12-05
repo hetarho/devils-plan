@@ -171,18 +171,18 @@ const rectangles = {
     } else rectangleTeams(game, now);
     return game;
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const seat = game.seats.find(player => player.id === id && !player.left);
     if (!seat || !move) return false;
     if (game.phase === "teams" && move.type === "join") {
       if (!rectLoose(game, seat) || move.team === seat.team) return false;
-      if (move.team !== "solo" && (!Number.isInteger(move.team) || move.team < 0 || move.team >= game.tables || rectTable(game, move.team).length >= 3)) return false;
+      if (move.team !== "solo" && (!Number.isInteger(move.team) || move.team < 0 || move.team >= game.tables || rectTable(game, move.team).length >= 3)) return reject("빈자리가 있는 테이블을 골라 주세요.");
       seat.team = move.team === "solo" ? id : move.team;
       rectangleSeated(game, now);
       return true;
     }
     if (game.phase === "race" && move.type === "buzz") {
-      if (!rectOpen(game, rectTeamOf(game, seat))) return false;
+      if (!rectOpen(game, rectTeamOf(game, seat))) return reject("우리 팀이 버저를 누를 수 있는 차례를 기다려 주세요.");
       game.buzzer = id;
       game.buzzed = true;
       game.phase = "guess";
@@ -197,6 +197,7 @@ const rectangles = {
       rectangleSay(game, seat, move.value, now);
       return true;
     }
+    if (game.phase === "guess" && game.buzzer === id && move.type === "say") return reject("직사각형 수는 0~2500 사이의 정수로 입력해 주세요.");
     return false;
   },
   advance(game, now) {
@@ -376,7 +377,7 @@ const spot = {
     spotRound(game, settings.now);
     return game;
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const seat = game.seats.find(player => player.id === id);
     if (!seat || !move || !spotPlaying(game, seat)) return false;
     if (game.phase === "observe" && move.type === "ready" && !seat.ready) {
@@ -384,11 +385,12 @@ const spot = {
       if (game.seats.every(player => player.ready)) spotCurtain(game, now);
       return true;
     }
-    if (game.phase !== "mark" || seat.locked) return false;
+    if (seat.locked) return reject("이미 표시한 위치를 확정했어요.");
+    if (game.phase !== "mark") return reject("그림을 살펴보는 단계가 끝나면 위치를 표시할 수 있어요.");
     if (move.type === "mark" && isIndex(move.cell, SPOT_CELL_COUNT)) {
       if (seat.markers.includes(move.cell)) seat.markers = seat.markers.filter(cell => cell !== move.cell);
       else if (seat.markers.length < SPOT_DIFFERENCE_COUNT) seat.markers.push(move.cell);
-      else return false;
+      else return reject("다른 곳은 다섯 군데까지 표시할 수 있어요. 표시 하나를 지우고 다시 골라 주세요.");
       return true;
     }
     if (move.type !== "lock") return false;
@@ -636,7 +638,7 @@ const janggi = {
     janggiRound(game, settings.now);
     return game;
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const seat = game.seats.find(player => player.id === id);
     if (!seat || !move) return false;
     const mover = game.order[game.active];
@@ -650,7 +652,7 @@ const janggi = {
         const program = seat.program;
         const from = program.indexOf(move.card);
         if (from < 0) {
-          if (move.from !== undefined || program.length >= programCount(game, seat)) return false;
+          if (move.from !== undefined || program.length >= programCount(game, seat)) return reject("카드가 이미 옮겨졌거나 슬롯이 가득 찼어요. 카드와 빈 슬롯을 다시 골라 주세요.");
           program.splice(move.index, 0, move.card);
         } else if (move.from !== from || move.index === from) {
           return false;
@@ -676,14 +678,14 @@ const janggi = {
         closeProgram(game, seat, now);
         return true;
       }
-      return false;
+      return reject(move.type === "seal" ? "필요한 이동 카드를 모두 배치한 뒤 봉인해 주세요." : "아직 쓰지 않은 카드와 배치할 슬롯을 골라 주세요.");
     }
     // After a missed clock the rival moves one of the late player's pieces with the late player's face-up card.
     const chooser = game.phase === "force" ? game.order[1 - game.active] : mover;
     if (!["move", "force"].includes(game.phase) || chooser !== seat) return false;
     const moves = janggiMoves(game, mover);
     if (move.type === "move") {
-      if (!moves.some(item => item.from === move.from && item.to === move.to)) return false;
+      if (!moves.some(item => item.from === move.from && item.to === move.to)) return reject("공개된 이동 카드로 갈 수 있는 칸을 골라 주세요.");
       const pawn = game.pawns.find(piece => piece.cell === move.from);
       const captured = game.pawns.find(piece => piece.cell === move.to);
       if (captured) game.pawns = game.pawns.filter(piece => piece !== captured);
@@ -1068,7 +1070,7 @@ const links = {
     linkRound(game, settings.now, game.random.int(0, game.seats.length - 1));
     return game;
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     if (!move || game.phase === "finished") return false;
     const isMine = game.seats[game.active].id === id;
     if (game.phase === "lead" && isMine && move.type === "lead" && typeof move.first === "boolean") {
@@ -1082,7 +1084,7 @@ const links = {
       }
       const { color, cell } = move;
       if (move.type !== "place" || !isIndex(color, linkTones.length) || game.pairs[color].ends.length >= 2 ||
-        !validLinkCell(game, cell) || tileAt(game, cell) !== -1 || game.used.includes(color)) return false;
+        !validLinkCell(game, cell) || tileAt(game, cell) !== -1 || game.used.includes(color)) return reject("이번 차례에 쓰지 않은 색을 골라 비어 있는 칸에 놓아 주세요.");
       game.pairs[color].ends.push(cell);
       game.used.push(color);
       if (game.used.length === game.needed || !game.pairs.some((pair, index) => !pair.fixed && pair.ends.length < 2 && !game.used.includes(index)) ||
@@ -1125,6 +1127,8 @@ const links = {
       finishLinkRound(game, game.seats.length === 1 ? undefined : game.challenger, "증명을 포기했어요.", now);
       return true;
     }
+    if (move.type === "trace") return reject("현재 경로와 맞닿은 빈 칸이나 연결할 같은 색 끝점을 골라 주세요.");
+    if (move.type === "end-trace") return reject("끝점이 하나인 색은 여섯 칸 이상 이어야 해요.");
     return false;
   },
   advance(game, now) {

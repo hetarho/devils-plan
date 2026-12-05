@@ -66,23 +66,26 @@ function reveal(game, now) {
   }
 }
 
-export function playGomoku(game, id, move, now) {
+export function playGomoku(game, id, move, now, reject = () => false) {
   const player = game.seats.find(seat => seat.id === id);
   if (!player || !move || typeof move !== "object") return false;
   if (game.phase === "target" && move.action === "target") {
-    if (game.seats[game.selector] !== player) return false;
+    if (game.seats[game.selector] !== player) return reject("지점을 고를 차례인 참가자를 기다려 주세요.");
     const line = gomokuLine(game.board, move.start, move.end);
-    if (!line) return false;
+    if (!line) return reject("한 줄에 이어진 빈 지점 세 곳을 골라 주세요.");
     game.marks = line;
     game.phase = "bid";
     game.revision += 1;
     schedule(game, now);
     return true;
   }
-  if (game.phase !== "bid" || move.action !== "bid" || player.bid) return false;
+  if (player.bid) return reject("이미 세 지점의 칩을 제출했어요.");
+  if (game.phase !== "bid" || move.action !== "bid") return reject("지점 세 곳이 정해지면 칩을 걸 수 있어요.");
   const { coins } = move;
-  if (!Array.isArray(coins) || coins.length !== 3 || coins.some(coin => !Number.isInteger(coin) || coin < minimumBid) ||
-      coins.reduce((total, coin) => total + coin, 0) > player.coins) return false;
+  if (!Array.isArray(coins) || coins.length !== 3 || coins.some(coin => !Number.isInteger(coin) || coin < minimumBid)) {
+    return reject(`지점 세 곳에 각각 칩 ${minimumBid}개 이상을 걸어 주세요.`);
+  }
+  if (coins.reduce((total, coin) => total + coin, 0) > player.coins) return reject("걸려는 칩이 보유한 칩보다 많아요.");
   player.bid = coins.slice();
   if (game.seats.every(seat => seat.bid)) reveal(game, now);
   return true;

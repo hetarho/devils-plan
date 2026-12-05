@@ -132,16 +132,17 @@ function afterDraw(game, id, now) {
   else setActor(game, next, now);
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = game.players.find(row => row.id === id);
   if (!player || !move || player.folded || game.phase === "finished" || game.phase === "settle") return false;
   if (game.phase === "reveal-card") {
-    if (player.up !== null || move.type !== "reveal" || !int(move.index, 0, 2)) return false;
+    if (player.up !== null) return reject("이미 공개할 카드를 골랐어요.");
+    if (move.type !== "reveal" || !int(move.index, 0, 2)) return reject("내 카드 세 장 중 공개할 한 장을 골라 주세요.");
     player.up = move.index;
     if (alive(game).every(row => row.up !== null)) beginBids(game, "bid-before", now);
     return true;
   }
-  if (id !== game.active) return false;
+  if (id !== game.active) return reject("내 차례가 되면 베팅하거나 카드를 받을 수 있어요.");
   if (game.phase === "bid-before" || game.phase === "bid-after") {
     if (move.type === "fold") {
       player.folded = true;
@@ -156,7 +157,9 @@ function act(game, id, move, now) {
       // There is no free check: the first bet of a betting round is at least one chip.
       takeChips(game, player, game.wager);
       append(game, player.name + " · 콜 " + game.wager);
-    } else return false;
+    } else if (move.type === "raise") {
+      return reject(ceiling(game) > game.wager ? `베팅은 ${game.wager + 1}~${ceiling(game)}칩 사이에서 올려 주세요.` : "지금은 베팅을 더 올릴 수 없어요.");
+    } else return reject("현재 베팅에 맞는 선택을 골라 주세요.");
     afterWager(game, id, now);
     return true;
   }
@@ -168,7 +171,8 @@ function act(game, id, move, now) {
   } else if (move.type === "stay") {
     player.stayed = true;
     append(game, player.name + " · 스테이");
-  } else return false;
+  } else return reject(move.type === "hit" ? "추가로 받을 카드가 없어요. 스테이를 골라 주세요." :
+    "카드를 받거나 스테이를 골라 주세요.");
   afterDraw(game, id, now);
   return true;
 }
