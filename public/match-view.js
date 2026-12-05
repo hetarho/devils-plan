@@ -686,7 +686,11 @@ export function createMatchView(target, onPlay) {
       form.addEventListener("submit", event => {
         event.preventDefault();
         const value = input.type === "number" ? input.valueAsNumber : input.value.trim();
-        if (input.type === "text" && !value) return;
+        if (input.type === "text" && !value) {
+          input.value = "";
+          input.reportValidity();
+          return;
+        }
         void send(submit, { ...descriptor.action, [descriptor.field ?? "value"]: value });
       });
       label.append(input);

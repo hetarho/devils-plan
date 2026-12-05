@@ -25,7 +25,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T050 | Keep gameplay warnings visible | PLAY | T049 | todo | - |
+| T050 | Keep gameplay warnings visible | PLAY | T049 | doing@261205.errs | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
