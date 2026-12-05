@@ -683,7 +683,8 @@ function sendJson(response, status, data) {
 // connection when the reply has already started and a second header block is impossible.
 export function failRequest(response, error) {
   if (response.headersSent) {
-    response.destroy();
+    console.error(error);
+    if (!response.writableEnded) response.destroy();
     return;
   }
   const status = error.status || (["ENOENT", "EISDIR", "URIError"].includes(error.code || error.name) ? 404 : 500);
