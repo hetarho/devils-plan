@@ -43,7 +43,13 @@
 - 261205 parked review/safari-screens-261205: Real Safari could not be driven: turn on Allow remote automation in Safari Settings > Developer to let sessions check real Safari; iPhone-only items (focus zoom, held drag, double tap) await a device check after landing
 - 261205 suggest review/safari-screens-261205: F20 F21 later cycles: a DOM-free room sync module with tests, one engine table in server.mjs, one per-game fact table in the catalogue
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T056 | work | gusta-session-self-improve-safari-1d238c9c | 614527ed8fff | 2026-12-05T11:46Z |
+
 ## log
+- 261205 T056 integrated
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
 - 261205 gusta-update-ssot ARCH start
 - 261205 resart: owner asked to publish; pushed main fb9aa64..e6a67ac at 19:31 KST after npm test 264 pass and 18 screen flows on e6a67ac; CI/CD run 47509820295 test, build, rollout success; site serves the four atlases; the owner chose to deploy while a 16-player tournament room was open
@@ -63,4 +69,3 @@
 - 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
 - 261204 T040 done
 - 261204 T041 integrated
-- 261204 T039 integrated
