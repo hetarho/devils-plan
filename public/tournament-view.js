@@ -297,9 +297,10 @@ export function createTournamentView(root, { onBegin, onToken, onTrial, onRematc
       room = next;
       const game = room.tournament;
       const key = JSON.stringify([game, room.hostId, room.players.map(player => [player.id, player.name, player.pieces])]);
-      if (key === drawnKey) return;
-      const previous = announced;
       deadline = game.tokenDueAt === undefined ? undefined : performance.now() + (game.tokenDueAt - serverTime);
+      // An unchanged state is not drawn again, but its countdown restarts from the fresh server time.
+      if (key === drawnKey) return tick();
+      const previous = announced;
 
       const [label, icon] = status(game);
       const heading = make("header", "tour-top");
