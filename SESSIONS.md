@@ -36,6 +36,7 @@
 - 261205 suggest T043 T048 T044: Small leftovers from review, none blocking: Heavy 13 clips 2-3 px off the ends of the weight-6 rock in the hand; the God's Trial tray changes from the grid back to wider tiles once 18 or fewer tiles remain; public/tabletop.css:388 .roulette-token.is-start is now overridden and can be deleted; God's Trial still scrolls as one panel at 360x740 and 390x664, and making those fit needs a one-row status line or smaller cells, which is the owner's choice
 - 261205 decided review/picture-props-261205 T046 T048: Finish T046 after the 60-minute budget ended at 17:45 KST → yes, with T048 (alt: stop at the submitted lanes only) — T046 was mid-implementation at 17:41 and the owner was told then that it would be finished unless they said stop; with the phone checks and closing the run ended at 18:35 KST, 50 minutes over
 - 261205 decided review/safari-screens-261205 T051 T052 T053 T054 T055 T056: Which Safari findings to implement under the owner gusta-self-improve call → F1–F13: recover from failed draws, keep the seat, catch up after a pause, one guarded reload for a stale tab, phone touch fixes, server guards (alt: fix only the tournament screen | wait for a real-device reproduction)
+- 261205 decided review/safari-screens-261205: Engine-difference findings F14 F15 F17 → rejected: WebKit and Chromium measured equal at 390×700, and ARCH-2 supports current Safari (alt: add fallbacks for Safari before 16)
 
 ## log
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
