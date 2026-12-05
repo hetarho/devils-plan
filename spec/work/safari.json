@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T13:21:50.796Z",
-  "sourceCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+  "snapshotAt": "2026-12-05T13:34:10.790Z",
+  "sourceCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -28,23 +28,14 @@
   },
   "summary": {
     "total": 9,
-    "completed": 8,
-    "remaining": 1,
-    "running": 1,
+    "completed": 9,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T058",
-      "title": "Match view retries the redraws it starts itself and marks the cube after it is set",
-      "dep": [
-        "T054"
-      ],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "09294b8a-f185-48de-bafe-78744e2a08a3",
@@ -373,9 +364,72 @@
       "contributors": [
         "redraw-worker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T13:08:26.689Z",
-      "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3"
+      "startCommit": "3ab858323697e249d52683cbd00121baa46edfe3",
+      "verifiedCommit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+      "submittedBase": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+      "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
+      "submittedAt": "2026-12-05T13:32:48.347Z",
+      "risk": null,
+      "review": {
+        "id": "cf200520-90a9-48cc-b7d3-3df9e4e2043c",
+        "owner": "reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "c7fb3c8 fixes the P3 from the previous T058 review (a cube that fails every time blocked the table) with no other change. Only public/match-view.js and the task file changed; there is no timer, DOM, class, string or payload change. update wraps showCube in a try. The first consecutive failure is rethrown before content is computed, so lastContent, the T054 throw path and the T058 retry state are exactly as before: the app counts a failed draw and retries on its next poll, and from flush or redeal ownRedraw schedules its bounded retry. From the second consecutive failure the error is logged, cubeShown stays unset, and update goes on to the normal redraw of the same view it was passed. That redraw sets lastContent to that view's content, clears the pending retry on success, and on a table throw keeps T054's clear-and-rethrow. With the app this ends as a drawn table, drawFailures reset and no guarded reload; with ownRedraw it ends as a drawn table on the first retry. Later updates retry the cube because cubeShown is unset. A successful set or a clear resets cubeFailures to 0. When the cube sets normally the counter stays 0 and the try adds nothing, so nothing changes. A minor corner case, not worth a change: a failure followed by a cube identical to the last one shown skips the reset, so the next different cube's first failure is logged instead of thrown, and the table still draws. npm test passes (266 tests) and match-view.js parses.",
+        "findings": [],
+        "commit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+        "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+        "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
+        "createdAt": "2026-12-05T13:33:07.286Z",
+        "finishedAt": "2026-12-05T13:33:46.438Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "ce43c1ca-1ee2-4fe8-b053-87bcb80c955b",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T058 matches its contract. REDRAW_RETRY_MS = 400 and REDRAW_RETRIES = 2. ownRedraw wraps the flush after a drag and the redeal after a size change; on a throw it clears lastContent, logs once, and schedules update(...lastUpdate) with retries - 1. The chain ends after the original attempt plus 2 retries (3 throws, 3 logs). destroy clears the timer first, and nothing can start a new chain after destroy: redeal is unhooked and panel events stop once the panel is removed. A newer successful draw clears the timer, and so does an update whose content is already drawn. A room change into another match destroys the view. The only things that leave a pending retry in place are a newer update that throws (the app path) or one that is deferred by a drag. In both cases the retry fires once more with the latest view and its count still falls, so it stays bounded. When draws succeed nothing changes beyond no-op clearTimeout calls and the later cubeShown assignment. A small bonus: a throw in flush no longer escapes the pointerup handler, which used to skip `suppressSource = source`. Wall Go (벽바둑 2, id boundary) is drawn by wall-view.js, which imports only effects.js, motion.js and play-info.js. Neither the loader map nor any module loads match-view.js for it, so this change cannot affect Wall Go play. Comparing it by code path is an acceptable basis, given the worker found base-versus-base runs noisy. npm test passes (266 tests) and match-view.js parses.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/match-view.js:590-617 (T058 showCube/update)",
+              "message": "update calls showCube before its try. Now that cubeShown is assigned only after cubeBoard.set returns, a cube set that throws every time throws on every update, and the table and dock are never redrawn. Before this change only the first update threw; the next one skipped the cube and drew the table. A single forced throw (the acceptance case) is fine. A persistent one, for example the studio board's instanceColor still being null on an empty board, now turns a missing cube into a missing table plus the app's screen error and guarded reload. In the cube stage both outcomes leave it unplayable, so this is optional. Possible fix: guard showCube inside update (log the error, leave cubeShown unset, still draw the table), or run it after the redraw."
+            }
+          ],
+          "commit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+          "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+          "submissionId": "a34c1501-200a-400d-8626-ccba2ba015c2",
+          "createdAt": "2026-12-05T13:28:35.506Z",
+          "finishedAt": "2026-12-05T13:30:09.662Z",
+          "invalidatedAt": "2026-12-05T13:32:42.017Z",
+          "invalidationReason": "new submission"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T058",
+          "commit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+          "at": "2026-12-05T13:32:48.336Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T13:32:42.135Z",
+              "finishedAt": "2026-12-05T13:32:48.213Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:32:42.135Z",
+          "finishedAt": "2026-12-05T13:32:48.213Z"
+        }
+      ]
     },
     {
       "id": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
@@ -462,6 +516,8 @@
       "submittedBase": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
       "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
       "submittedAt": "2026-12-05T13:20:25.641Z",
+      "integratedCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+      "integratedAt": "2026-12-05T13:21:57.232Z",
       "risk": null,
       "review": {
         "id": "8d1e6295-0b42-468d-b469-845976f269cc",
@@ -501,6 +557,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T13:20:19.658Z",
           "finishedAt": "2026-12-05T13:20:25.487Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:21:51.097Z",
+          "finishedAt": "2026-12-05T13:21:56.979Z"
         }
       ]
     }
@@ -1997,6 +2060,310 @@
       "group": "safari",
       "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
       "taskId": "T057",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 145,
+      "at": "2026-12-05T13:21:57.054Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:21:51.097Z",
+            "finishedAt": "2026-12-05T13:21:56.979Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 146,
+      "at": "2026-12-05T13:21:57.232Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+        "integratedAt": "2026-12-05T13:21:57.232Z"
+      }
+    },
+    {
+      "sequence": 147,
+      "at": "2026-12-05T13:26:54.864Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 148,
+      "at": "2026-12-05T13:26:54.960Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T058: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 149,
+      "at": "2026-12-05T13:27:57.401Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 150,
+      "at": "2026-12-05T13:28:03.532Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+        "submittedBase": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+        "submissionId": "a34c1501-200a-400d-8626-ccba2ba015c2",
+        "submittedAt": "2026-12-05T13:28:03.532Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T058",
+            "commit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+            "at": "2026-12-05T13:28:03.522Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T13:27:57.520Z",
+                "finishedAt": "2026-12-05T13:28:03.396Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:27:57.520Z",
+            "finishedAt": "2026-12-05T13:28:03.396Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 151,
+      "at": "2026-12-05T13:28:35.506Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ce43c1ca-1ee2-4fe8-b053-87bcb80c955b",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+          "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+          "submissionId": "a34c1501-200a-400d-8626-ccba2ba015c2",
+          "createdAt": "2026-12-05T13:28:35.506Z"
+        }
+      }
+    },
+    {
+      "sequence": 152,
+      "at": "2026-12-05T13:30:09.662Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ce43c1ca-1ee2-4fe8-b053-87bcb80c955b",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T058 matches its contract. REDRAW_RETRY_MS = 400 and REDRAW_RETRIES = 2. ownRedraw wraps the flush after a drag and the redeal after a size change; on a throw it clears lastContent, logs once, and schedules update(...lastUpdate) with retries - 1. The chain ends after the original attempt plus 2 retries (3 throws, 3 logs). destroy clears the timer first, and nothing can start a new chain after destroy: redeal is unhooked and panel events stop once the panel is removed. A newer successful draw clears the timer, and so does an update whose content is already drawn. A room change into another match destroys the view. The only things that leave a pending retry in place are a newer update that throws (the app path) or one that is deferred by a drag. In both cases the retry fires once more with the latest view and its count still falls, so it stays bounded. When draws succeed nothing changes beyond no-op clearTimeout calls and the later cubeShown assignment. A small bonus: a throw in flush no longer escapes the pointerup handler, which used to skip `suppressSource = source`. Wall Go (벽바둑 2, id boundary) is drawn by wall-view.js, which imports only effects.js, motion.js and play-info.js. Neither the loader map nor any module loads match-view.js for it, so this change cannot affect Wall Go play. Comparing it by code path is an acceptable basis, given the worker found base-versus-base runs noisy. npm test passes (266 tests) and match-view.js parses.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/match-view.js:590-617 (T058 showCube/update)",
+              "message": "update calls showCube before its try. Now that cubeShown is assigned only after cubeBoard.set returns, a cube set that throws every time throws on every update, and the table and dock are never redrawn. Before this change only the first update threw; the next one skipped the cube and drew the table. A single forced throw (the acceptance case) is fine. A persistent one, for example the studio board's instanceColor still being null on an empty board, now turns a missing cube into a missing table plus the app's screen error and guarded reload. In the cube stage both outcomes leave it unplayable, so this is optional. Possible fix: guard showCube inside update (log the error, leave cubeShown unset, still draw the table), or run it after the redraw."
+            }
+          ],
+          "commit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+          "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+          "submissionId": "a34c1501-200a-400d-8626-ccba2ba015c2",
+          "createdAt": "2026-12-05T13:28:35.506Z",
+          "finishedAt": "2026-12-05T13:30:09.662Z"
+        }
+      }
+    },
+    {
+      "sequence": 153,
+      "at": "2026-12-05T13:32:42.017Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "approved",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "ce43c1ca-1ee2-4fe8-b053-87bcb80c955b",
+            "owner": "reviewer-1",
+            "status": "approved",
+            "verdict": "approved",
+            "summary": "T058 matches its contract. REDRAW_RETRY_MS = 400 and REDRAW_RETRIES = 2. ownRedraw wraps the flush after a drag and the redeal after a size change; on a throw it clears lastContent, logs once, and schedules update(...lastUpdate) with retries - 1. The chain ends after the original attempt plus 2 retries (3 throws, 3 logs). destroy clears the timer first, and nothing can start a new chain after destroy: redeal is unhooked and panel events stop once the panel is removed. A newer successful draw clears the timer, and so does an update whose content is already drawn. A room change into another match destroys the view. The only things that leave a pending retry in place are a newer update that throws (the app path) or one that is deferred by a drag. In both cases the retry fires once more with the latest view and its count still falls, so it stays bounded. When draws succeed nothing changes beyond no-op clearTimeout calls and the later cubeShown assignment. A small bonus: a throw in flush no longer escapes the pointerup handler, which used to skip `suppressSource = source`. Wall Go (벽바둑 2, id boundary) is drawn by wall-view.js, which imports only effects.js, motion.js and play-info.js. Neither the loader map nor any module loads match-view.js for it, so this change cannot affect Wall Go play. Comparing it by code path is an acceptable basis, given the worker found base-versus-base runs noisy. npm test passes (266 tests) and match-view.js parses.",
+            "findings": [
+              {
+                "priority": "P3",
+                "where": "public/match-view.js:590-617 (T058 showCube/update)",
+                "message": "update calls showCube before its try. Now that cubeShown is assigned only after cubeBoard.set returns, a cube set that throws every time throws on every update, and the table and dock are never redrawn. Before this change only the first update threw; the next one skipped the cube and drew the table. A single forced throw (the acceptance case) is fine. A persistent one, for example the studio board's instanceColor still being null on an empty board, now turns a missing cube into a missing table plus the app's screen error and guarded reload. In the cube stage both outcomes leave it unplayable, so this is optional. Possible fix: guard showCube inside update (log the error, leave cubeShown unset, still draw the table), or run it after the redraw."
+              }
+            ],
+            "commit": "3213cf1e826f84c84bb23fee9158e5e53f2251e0",
+            "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+            "submissionId": "a34c1501-200a-400d-8626-ccba2ba015c2",
+            "createdAt": "2026-12-05T13:28:35.506Z",
+            "finishedAt": "2026-12-05T13:30:09.662Z",
+            "invalidatedAt": "2026-12-05T13:32:42.017Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 154,
+      "at": "2026-12-05T13:32:48.348Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
+        "submittedAt": "2026-12-05T13:32:48.347Z",
+        "steps": [
+          {
+            "taskId": "T058",
+            "commit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+            "at": "2026-12-05T13:32:48.336Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T13:32:42.135Z",
+                "finishedAt": "2026-12-05T13:32:48.213Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:32:42.135Z",
+            "finishedAt": "2026-12-05T13:32:48.213Z"
+          }
+        ],
+        "verifiedCommit": "c7fb3c8437a1e544d9edc2c29506981124f3f494"
+      }
+    },
+    {
+      "sequence": 155,
+      "at": "2026-12-05T13:33:07.286Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cf200520-90a9-48cc-b7d3-3df9e4e2043c",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+          "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+          "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
+          "createdAt": "2026-12-05T13:33:07.286Z"
+        }
+      }
+    },
+    {
+      "sequence": 156,
+      "at": "2026-12-05T13:33:46.438Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "cf200520-90a9-48cc-b7d3-3df9e4e2043c",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "c7fb3c8 fixes the P3 from the previous T058 review (a cube that fails every time blocked the table) with no other change. Only public/match-view.js and the task file changed; there is no timer, DOM, class, string or payload change. update wraps showCube in a try. The first consecutive failure is rethrown before content is computed, so lastContent, the T054 throw path and the T058 retry state are exactly as before: the app counts a failed draw and retries on its next poll, and from flush or redeal ownRedraw schedules its bounded retry. From the second consecutive failure the error is logged, cubeShown stays unset, and update goes on to the normal redraw of the same view it was passed. That redraw sets lastContent to that view's content, clears the pending retry on success, and on a table throw keeps T054's clear-and-rethrow. With the app this ends as a drawn table, drawFailures reset and no guarded reload; with ownRedraw it ends as a drawn table on the first retry. Later updates retry the cube because cubeShown is unset. A successful set or a clear resets cubeFailures to 0. When the cube sets normally the counter stays 0 and the try adds nothing, so nothing changes. A minor corner case, not worth a change: a failure followed by a cube identical to the last one shown skips the reset, so the next different cube's first failure is logged instead of thrown, and the table still draws. npm test passes (266 tests) and match-view.js parses.",
+          "findings": [],
+          "commit": "c7fb3c8437a1e544d9edc2c29506981124f3f494",
+          "baseCommit": "0273997cedba7c534c71bea4483a9a4e08a09d2c",
+          "submissionId": "58d5c53c-4038-4a75-afb7-c58caed9f8d8",
+          "createdAt": "2026-12-05T13:33:07.286Z",
+          "finishedAt": "2026-12-05T13:33:46.438Z"
+        }
+      }
+    },
+    {
+      "sequence": 157,
+      "at": "2026-12-05T13:34:09.688Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "16d7cad2-7212-483c-8c94-60bbcbbe7e4b",
+      "taskId": "T058",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

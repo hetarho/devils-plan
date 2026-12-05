@@ -120,11 +120,18 @@ function informative(board) {
   return board.style === "score-board" || recordName.test(board.label ?? "");
 }
 
+// A redraw that the view starts itself (after a drag, after a size change) is tried again this many times,
+// this long apart, when it throws, because the app does not send a state it already counted as drawn again.
+const REDRAW_RETRY_MS = 400;
+const REDRAW_RETRIES = 2;
+
 export function createMatchView(target, onPlay, gameId) {
   // A stage that shows the turning 3D cube pile. It outlives the redraws of the surfaces below it.
   const cubeStage = element("div", undefined, "match-cube");
   cubeStage.hidden = true;
   let cubeBoard, cubeShown;
+  // Cube failures in a row; the first is thrown to the app, which sets the cube again on its next poll.
+  let cubeFailures = 0;
   const panel = element("section", undefined, "match-panel");
   const heading = element("h2", undefined, "match-action-heading");
   const help = element("p", undefined, "match-help");
@@ -147,7 +154,7 @@ export function createMatchView(target, onPlay, gameId) {
   // Beside the table the status panel shows standings and records; in any narrower window they wait in its sheet.
   const wide = matchMedia("(min-width: 1180px) and (min-height: 600px)");
   let lastUpdate;
-  const redeal = () => { if (lastUpdate) { lastContent = undefined; update(...lastUpdate); } };
+  const redeal = () => { if (lastUpdate) { lastContent = undefined; ownRedraw(() => update(...lastUpdate)); } };
   wide.addEventListener("change", redeal);
   // The way into the rules is only offered while the folded line really hides something.
   const measureHelp = () => head.classList.toggle("match-help-whole", help.scrollHeight <= help.clientHeight + 1);
@@ -166,7 +173,7 @@ export function createMatchView(target, onPlay, gameId) {
   const settle = event => { if (event.target.classList.contains("match-enter")) event.target.classList.remove("match-enter"); };
   for (const zone of [panel, info]) zone.addEventListener("animationend", settle);
 
-  let current, lastContent, holding, drag, pendingView, working = false;
+  let current, lastContent, holding, drag, pendingView, retryTimer, working = false;
   let suppressSource;
   let controls = new WeakMap();
   // The last drawing: every keyed place, its node, and the surfaces they stood on.
@@ -536,7 +543,20 @@ export function createMatchView(target, onPlay, gameId) {
     if (!pendingView) return;
     const next = pendingView;
     pendingView = undefined;
-    update(next);
+    ownRedraw(() => update(next));
+  }
+
+  // Runs a redraw that no `update` call from the app is waiting on. A throw is logged and the latest view is drawn
+  // again after REDRAW_RETRY_MS, at most REDRAW_RETRIES times; a newer draw or `destroy` cancels the retry.
+  function ownRedraw(run, retries = REDRAW_RETRIES) {
+    clearTimeout(retryTimer);
+    try {
+      run();
+    } catch (error) {
+      lastContent = undefined;
+      console.error(error);
+      if (retries > 0 && lastUpdate) retryTimer = setTimeout(() => ownRedraw(() => update(...lastUpdate), retries - 1), REDRAW_RETRY_MS);
+    }
   }
 
   panel.addEventListener("pointerup", event => {
@@ -572,26 +592,44 @@ export function createMatchView(target, onPlay, gameId) {
   function showCube(cube, serverTime) {
     const key = cube ? JSON.stringify(cube) : undefined;
     if (key === cubeShown) return;
-    cubeShown = key;
     cubeStage.hidden = !cube;
-    if (!cube) return cubeBoard?.clear();
+    if (!cube) {
+      cubeBoard?.clear();
+      cubeShown = key;
+      cubeFailures = 0;
+      return;
+    }
     if (!cubeBoard) {
-      const canvas = element("canvas");
-      canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", "일정한 속도로 회전하는 3D 큐브 더미");
-      cubeStage.append(canvas);
+      // A canvas left by a failed first try is reused, not stacked.
+      let canvas = cubeStage.querySelector("canvas");
+      if (!canvas) {
+        canvas = element("canvas");
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "일정한 속도로 회전하는 3D 큐브 더미");
+        cubeStage.append(canvas);
+      }
       cubeBoard = createBoard(canvas);
     }
     cubeBoard.set(cube.board, (serverTime ?? cube.startedAt) - cube.startedAt);
+    // Marked only once it is set, so a throw above leaves the next `update` to set it again.
+    cubeShown = key;
+    cubeFailures = 0;
   }
 
   function update(view, _self, serverTime) {
     lastUpdate = [view, _self, serverTime];
-    showCube(view.cube, serverTime);
+    try {
+      showCube(view.cube, serverTime);
+    } catch (error) {
+      // A cube that keeps failing must not keep the table from being drawn without it.
+      if (++cubeFailures < 2) throw error;
+      console.error(error);
+    }
     const content = JSON.stringify(view);
-    if (content === lastContent) return;
+    if (content === lastContent) { clearTimeout(retryTimer); return; }
     try {
       redraw(view, content);
+      if (lastContent === content) clearTimeout(retryTimer);
     } catch (error) {
       // A draw that threw must not make the next, identical view look already drawn.
       lastContent = undefined;
@@ -824,5 +862,5 @@ export function createMatchView(target, onPlay, gameId) {
     return true;
   }
 
-  return { update, destroy() { release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() { clearTimeout(retryTimer); release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
 }

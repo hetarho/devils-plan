@@ -27,14 +27,13 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T058 | Match view retries the redraws it starts itself and marks the cube after it is set | ARCH | T054 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
-| safari | 3 | 9 | 8 | 1 | 1 | 0 | 0 | 2026-12-05T13:21:50.796Z | [history](work/safari.json) |
+| safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:34:10.790Z | [history](work/safari.json) |
 
 ## next
 - inspect work board for remaining tasks
