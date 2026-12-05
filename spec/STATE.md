@@ -38,7 +38,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
-| safari | 3 | 6 | 1 | 5 | 5 | 0 | 0 | 2026-12-05T11:46:32.190Z | [history](work/safari.json) |
+| safari | 3 | 6 | 1 | 5 | 0 | 0 | 5 | 2026-12-05T11:58:22.391Z | [history](work/safari.json) |
 
 ## next
 - inspect work board for remaining tasks

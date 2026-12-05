@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T11:46:32.190Z",
-  "sourceCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
+  "snapshotAt": "2026-12-05T11:58:22.391Z",
+  "sourceCommit": "226c1719780ab61e0928d4387e22ac3989f39e05",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -27,9 +27,9 @@
     "total": 6,
     "completed": 1,
     "remaining": 5,
-    "running": 5,
+    "running": 0,
     "review": 0,
-    "blocked": 0,
+    "blocked": 5,
     "unassigned": 0
   },
   "tasks": [
@@ -38,7 +38,7 @@
       "title": "Redraw a screen that failed to draw and open each screen at its top",
       "dep": [],
       "lane": "shell",
-      "status": "doing"
+      "status": "blocked"
     },
     {
       "id": "T052",
@@ -47,7 +47,7 @@
         "T051"
       ],
       "lane": "shell",
-      "status": "doing"
+      "status": "blocked"
     },
     {
       "id": "T053",
@@ -56,14 +56,14 @@
         "T052"
       ],
       "lane": "shell",
-      "status": "doing"
+      "status": "blocked"
     },
     {
       "id": "T054",
       "title": "Redraw a failed match table and release the cube renderer",
       "dep": [],
       "lane": "views",
-      "status": "doing"
+      "status": "blocked"
     },
     {
       "id": "T055",
@@ -72,7 +72,7 @@
         "T054"
       ],
       "lane": "views",
-      "status": "doing"
+      "status": "blocked"
     }
   ],
   "attempts": [
@@ -90,7 +90,8 @@
       "contributors": [
         "shell-worker"
       ],
-      "status": "doing",
+      "status": "blocked",
+      "reason": "T053: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
       "createdAt": "2026-12-05T11:40:57.974Z",
       "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
     },
@@ -107,7 +108,8 @@
       "contributors": [
         "views-worker"
       ],
-      "status": "doing",
+      "status": "blocked",
+      "reason": "T054: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
       "createdAt": "2026-12-05T11:40:59.075Z",
       "startCommit": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd"
     },
@@ -131,6 +133,8 @@
       "submittedBase": "5df8231e605fcc058b7b90eb0f84f7c4a1d119dd",
       "submissionId": "9064f8ea-3580-403c-8a1c-736e7c9ef870",
       "submittedAt": "2026-12-05T11:43:19.138Z",
+      "integratedCommit": "614527ed8fff3be2c11036cedbfc008da9bf8973",
+      "integratedAt": "2026-12-05T11:46:38.416Z",
       "risk": null,
       "review": {
         "id": "88e06749-2e6f-42cc-99eb-d765fc80f6fd",
@@ -175,6 +179,13 @@
           "command": "npm test",
           "startedAt": "2026-12-05T11:43:13.008Z",
           "finishedAt": "2026-12-05T11:43:19.008Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T11:46:32.256Z",
+          "finishedAt": "2026-12-05T11:46:38.178Z"
         }
       ]
     }
@@ -481,6 +492,149 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 100,
+      "at": "2026-12-05T11:46:38.253Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T11:46:32.256Z",
+            "finishedAt": "2026-12-05T11:46:38.178Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 101,
+      "at": "2026-12-05T11:46:38.416Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "841b688d-8467-46a9-b9a7-f915a25a4b97",
+      "taskId": "T056",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "614527ed8fff3be2c11036cedbfc008da9bf8973",
+        "integratedAt": "2026-12-05T11:46:38.416Z"
+      }
+    },
+    {
+      "sequence": 102,
+      "at": "2026-12-05T11:50:16.568Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 103,
+      "at": "2026-12-05T11:50:16.658Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T051: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 104,
+      "at": "2026-12-05T11:52:50.342Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 105,
+      "at": "2026-12-05T11:52:50.438Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "ac1a2b53-81c3-41ee-869e-fead287fb6c9",
+      "taskId": "T054",
+      "tasks": [
+        "T054",
+        "T055"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T054: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 106,
+      "at": "2026-12-05T11:56:04.268Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 107,
+      "at": "2026-12-05T11:56:04.362Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "09294b8a-f185-48de-bafe-78744e2a08a3",
+      "taskId": "T051",
+      "tasks": [
+        "T051",
+        "T052",
+        "T053"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T053: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
       }
     }
   ]
