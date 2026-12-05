@@ -362,7 +362,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 94508
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "df2145106dad52922f032351a782bfc572ddb105",
     "cohort": [
@@ -421,14 +421,95 @@
     "at": "2026-12-05T13:39:49.394Z",
     "deadline": "2026-12-05T14:39:39.496Z",
     "candidate": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-    "checks": [],
+    "checks": [
+      {
+        "command": "npm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 6056,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "df2145106dad52922f032351a782bfc572ddb105",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
+        "tree": "4bbac68297b6373b287a71ea50b005133441b01e",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-33681458-38ee-48d2-bd1b-8442626e34fd.log",
+        "tail": [
+          "ℹ tests 266",
+          "ℹ suites 0",
+          "ℹ pass 266",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 5827.883542"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
+        "checks": [
+          {
+            "command": "npm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 6056,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "df2145106dad52922f032351a782bfc572ddb105",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
+            "tree": "4bbac68297b6373b287a71ea50b005133441b01e",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-33681458-38ee-48d2-bd1b-8442626e34fd.log",
+            "tail": [
+              "ℹ tests 266",
+              "ℹ suites 0",
+              "ℹ pass 266",
+              "ℹ fail 0",
+              "ℹ cancelled 0",
+              "ℹ skipped 0",
+              "ℹ todo 0",
+              "ℹ duration_ms 5827.883542"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-05T13:40:04.926Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-a69df0c3-a730-4e2a-a5c6-2eb06316541b",
     "branch": "integration/a69df0c3-a730-4e2a-a5c6-2eb06316541b",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
