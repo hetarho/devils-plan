@@ -46,6 +46,7 @@
 - 261205 decided -: Adopted the independent review's follow-ups as F22-F24 -> T057 (hover on touch in shared styles), T058 (match view retries its own redraws), T059 (server late-failure log, bounded stop test). Reason: same failure families as F8/F10/F13, small and behaviour-preserving. Shell lane sent back for two P2 fixes plus the first-draw retry on the tournament-to-match path.
 - 261205 suggest -: Review leftovers, none blocking, for a later cycle: (1) public/modes.css 33-39 mode-card hover looks have no (hover: hover) guard; (2) public/app.js about 575-585: when a view's createView throws on every attempt the table is remounted on every poll and may leave a matchMedia listener and observers behind until the guarded reload, and the comment there describes a placeholder ending that the code does not reach; (3) public/match-view.js: an update that returns early on an already-shown cube does not reset the cube failure count (harmless).
 - 261205 parked -: F16 stays open: the :has() re-evaluation dependence could not be measured on an older Safari engine because older Playwright WebKit builds do not install on this macOS; needs a device or simulator on iOS 16 or 17 from the owner.
+- 261205 parked -: Idle rooms never expire: a room nobody polls stays in memory and in the public room list until the next rollout (cap 200). Found when a post-deploy smoke test left room 374158 behind. Expiring idle rooms changes what players see, so the owner decides.
 
 ## log
 - 261205 T058 integrated
