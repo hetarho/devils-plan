@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T047 | Improve Hidden Word clue usefulness | GAMES | - | doing@261205.wordhint | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -33,4 +32,4 @@
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 
 ## next
-- gusta-implement-task T047
+- no runnable task: plan next with gusta-sketch
