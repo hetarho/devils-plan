@@ -27,7 +27,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T057 | Hover looks only where a pointer can hover, in the shared styles | ARCH | T055 | todo | - |
 | T058 | Match view retries the redraws it starts itself and marks the cube after it is set | ARCH | T054 | todo | - |
 
 ## work
@@ -35,7 +34,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
-| safari | 3 | 9 | 7 | 2 | 2 | 0 | 0 | 2026-12-05T13:14:06.849Z | [history](work/safari.json) |
+| safari | 3 | 9 | 8 | 1 | 1 | 0 | 0 | 2026-12-05T13:21:50.796Z | [history](work/safari.json) |
 
 ## next
 - inspect work board for remaining tasks

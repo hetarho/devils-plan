@@ -80,7 +80,8 @@ legend { margin-bottom: var(--space-2); }
   background-image: var(--surface-quiet);
   cursor: pointer;
 }
-.game-choice:hover, .game-choice:has(:checked) { background-image: var(--surface-action); }
+.game-choice:has(:checked) { background-image: var(--surface-action); }
+@media (hover: hover) { .game-choice:hover { background-image: var(--surface-action); } }
 .game-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
 .game-art {
   grid-column: 1 / -1;
@@ -501,7 +502,7 @@ legend { margin-bottom: var(--space-2); }
   46%, to { opacity: 1; }
 }
 .roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 0; }
-.roulette-token:enabled:hover { filter: brightness(1.25); }
+@media (hover: hover) { .roulette-token:enabled:hover { filter: brightness(1.25); } }
 .roulette-token-seat {
   position: absolute;
   pointer-events: none;

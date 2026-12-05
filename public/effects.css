@@ -100,17 +100,17 @@
   translate: -120% 0;
   pointer-events: none;
 }
-.primary:hover:not(:disabled)::after, .secondary:hover:not(:disabled)::after { translate: 120% 0; transition: translate .6s ease-out; }
-.primary:hover:not(:disabled) { box-shadow: 0 0 18px #e2b06a55; }
+@media (hover: hover) { .primary:hover:not(:disabled)::after, .secondary:hover:not(:disabled)::after { translate: 120% 0; transition: translate .6s ease-out; } }
+@media (hover: hover) { .primary:hover:not(:disabled) { box-shadow: 0 0 18px #e2b06a55; } }
 .primary:active:not(:disabled), .secondary:active:not(:disabled) { scale: .96; filter: brightness(1.25); }
 .primary:not(:disabled):not([hidden]) { animation: fx-ready 2.6s ease-in-out infinite; }
 @keyframes fx-ready { 50% { filter: brightness(1.16); } }
 
 .game-choice { transition: box-shadow .2s; }
-.game-choice:hover:not(.unavailable) { box-shadow: 0 10px 22px #0008, 0 0 16px #e2b06a40; }
+@media (hover: hover) { .game-choice:hover:not(.unavailable) { box-shadow: 0 10px 22px #0008, 0 0 16px #e2b06a40; } }
 .game-choice:has(:checked) { box-shadow: 0 0 0 2px #f0ce9d, 0 0 26px #e9b56c80; }
 .game-choice .game-art { transition: scale .25s; }
-.game-choice:hover:not(.unavailable) .game-art { scale: 1.06; }
+@media (hover: hover) { .game-choice:hover:not(.unavailable) .game-art { scale: 1.06; } }
 
 .lobby-seats li:not(.vacant) { animation: fx-rise .4s cubic-bezier(.2, 1.2, .4, 1) both; }
 .room-row { animation: fx-rise .35s ease-out both; }
@@ -142,8 +142,8 @@
 
 /* Shared match board feedback. */
 .match-cell, .match-control { transition: translate .14s, filter .16s, scale .12s; }
-button.match-cell:hover:not(:disabled) { filter: brightness(1.22); }
-button.match-control:hover:not(:disabled) { translate: 0 -2px; filter: brightness(1.2); box-shadow: 0 6px 16px #0009, 0 0 14px #e9b56c50; }
+@media (hover: hover) { button.match-cell:hover:not(:disabled) { filter: brightness(1.22); } }
+@media (hover: hover) { button.match-control:hover:not(:disabled) { translate: 0 -2px; filter: brightness(1.2); box-shadow: 0 6px 16px #0009, 0 0 14px #e9b56c50; } }
 button.match-cell:active:not(:disabled), button.match-control:active:not(:disabled) { scale: .94; }
 .match-changed { animation: fx-change .6s cubic-bezier(.2, 1.5, .4, 1); }
 @keyframes fx-change {

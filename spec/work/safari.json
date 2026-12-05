@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-05T13:14:06.849Z",
-  "sourceCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+  "snapshotAt": "2026-12-05T13:21:50.796Z",
+  "sourceCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
   "group": {
     "id": "safari",
     "branch": "gusta-session-self-improve-safari-1d238c9c",
@@ -28,22 +28,14 @@
   },
   "summary": {
     "total": 9,
-    "completed": 7,
-    "remaining": 2,
-    "running": 2,
+    "completed": 8,
+    "remaining": 1,
+    "running": 1,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T057",
-      "title": "Hover looks only where a pointer can hover, in the shared styles",
-      "dep": [
-        "T055"
-      ],
-      "status": "doing"
-    },
     {
       "id": "T058",
       "title": "Match view retries the redraws it starts itself and marks the cube after it is set",
@@ -405,6 +397,8 @@
       "submittedBase": "3ab858323697e249d52683cbd00121baa46edfe3",
       "submissionId": "45eea602-fb4d-4bf5-8639-9582e1195aca",
       "submittedAt": "2026-12-05T13:10:05.702Z",
+      "integratedCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+      "integratedAt": "2026-12-05T13:14:13.508Z",
       "risk": null,
       "review": {
         "id": "9677ced8-8d2a-49a5-87a0-1f9c0eed9af0",
@@ -439,6 +433,13 @@
           "startedAt": "2026-12-05T13:09:59.243Z",
           "finishedAt": "2026-12-05T13:10:05.555Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:14:07.146Z",
+          "finishedAt": "2026-12-05T13:14:13.221Z"
+        }
       ]
     },
     {
@@ -453,9 +454,55 @@
       "contributors": [
         "hover-worker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-05T13:12:11.554Z",
-      "startCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c"
+      "startCommit": "2957bc32c6b7d16ad4b58202d6b8f32c9177993c",
+      "verifiedCommit": "b4cae095d6a610936568281376c5d01adda4cd06",
+      "submittedBase": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+      "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
+      "submittedAt": "2026-12-05T13:20:25.641Z",
+      "risk": null,
+      "review": {
+        "id": "8d1e6295-0b42-468d-b469-845976f269cc",
+        "owner": "reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T057 meets its acceptance. The diff against 2957bc3 touches only effects.css, design-system.css, style.css and play.css (plus the task file), and .fx-canvas is untouched. A rule-by-rule comparison that ignores the @media (hover: hover) wrapper and splits selector lists on top-level commas found identical rule sequences and declarations in effects.css, design-system.css and play.css. style.css has the same set of rules; its one ordering change is the split of the shared rule into .game-choice:has(:checked) (outside the media query) followed by .game-choice:hover (inside). Both selectors have specificity (0,2,0) and set the same background-image. They stay adjacent, so their position relative to every other rule is unchanged, and a checked game choice hovered on desktop computes the same background-image as before. The effects.css .game-choice:hover:not(.unavailable) box-shadow (0,3,0) still outranks the checked box-shadow (0,2,0) on hover, as on base. No :hover rule in the four files sits outside @media (hover: hover). npm test passes (266 tests).",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/modes.css:33-39 (outside T057's file list)",
+            "message": "The mode cards (.mode-card:hover lift, glow, ::before and sprite speed) are the last unconditional hover looks in the stylesheets. A tapped mode card leaves the room list, so the sticky look is rarely seen, but on iOS it can still be there when the player comes back. If the goal of not leaving tapped buttons lifted should cover the room list too, wrap these three rules the same way in a follow-up. This is a planning call, because modes.css is not in T057's touch list."
+          }
+        ],
+        "commit": "b4cae095d6a610936568281376c5d01adda4cd06",
+        "baseCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+        "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
+        "createdAt": "2026-12-05T13:20:47.922Z",
+        "finishedAt": "2026-12-05T13:21:44.868Z"
+      },
+      "steps": [
+        {
+          "taskId": "T057",
+          "commit": "b4cae095d6a610936568281376c5d01adda4cd06",
+          "at": "2026-12-05T13:20:25.620Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-05T13:20:19.658Z",
+              "finishedAt": "2026-12-05T13:20:25.487Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-05T13:20:19.658Z",
+          "finishedAt": "2026-12-05T13:20:25.487Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1796,6 +1843,160 @@
       "group": "safari",
       "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
       "taskId": "T059",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 138,
+      "at": "2026-12-05T13:14:13.303Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:14:07.146Z",
+            "finishedAt": "2026-12-05T13:14:13.221Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 139,
+      "at": "2026-12-05T13:14:13.508Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "d93b1426-4514-4bf4-9972-55fe8a0ea114",
+      "taskId": "T059",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+        "integratedAt": "2026-12-05T13:14:13.508Z"
+      }
+    },
+    {
+      "sequence": 140,
+      "at": "2026-12-05T13:20:19.544Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 141,
+      "at": "2026-12-05T13:20:25.641Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "b4cae095d6a610936568281376c5d01adda4cd06",
+        "submittedBase": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+        "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
+        "submittedAt": "2026-12-05T13:20:25.641Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T057",
+            "commit": "b4cae095d6a610936568281376c5d01adda4cd06",
+            "at": "2026-12-05T13:20:25.620Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-05T13:20:19.658Z",
+                "finishedAt": "2026-12-05T13:20:25.487Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-05T13:20:19.658Z",
+            "finishedAt": "2026-12-05T13:20:25.487Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 142,
+      "at": "2026-12-05T13:20:47.922Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "8d1e6295-0b42-468d-b469-845976f269cc",
+          "owner": "reviewer-1",
+          "status": "reviewing",
+          "commit": "b4cae095d6a610936568281376c5d01adda4cd06",
+          "baseCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+          "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
+          "createdAt": "2026-12-05T13:20:47.922Z"
+        }
+      }
+    },
+    {
+      "sequence": 143,
+      "at": "2026-12-05T13:21:44.869Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "8d1e6295-0b42-468d-b469-845976f269cc",
+          "owner": "reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T057 meets its acceptance. The diff against 2957bc3 touches only effects.css, design-system.css, style.css and play.css (plus the task file), and .fx-canvas is untouched. A rule-by-rule comparison that ignores the @media (hover: hover) wrapper and splits selector lists on top-level commas found identical rule sequences and declarations in effects.css, design-system.css and play.css. style.css has the same set of rules; its one ordering change is the split of the shared rule into .game-choice:has(:checked) (outside the media query) followed by .game-choice:hover (inside). Both selectors have specificity (0,2,0) and set the same background-image. They stay adjacent, so their position relative to every other rule is unchanged, and a checked game choice hovered on desktop computes the same background-image as before. The effects.css .game-choice:hover:not(.unavailable) box-shadow (0,3,0) still outranks the checked box-shadow (0,2,0) on hover, as on base. No :hover rule in the four files sits outside @media (hover: hover). npm test passes (266 tests).",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/modes.css:33-39 (outside T057's file list)",
+              "message": "The mode cards (.mode-card:hover lift, glow, ::before and sprite speed) are the last unconditional hover looks in the stylesheets. A tapped mode card leaves the room list, so the sticky look is rarely seen, but on iOS it can still be there when the player comes back. If the goal of not leaving tapped buttons lifted should cover the room list too, wrap these three rules the same way in a follow-up. This is a planning call, because modes.css is not in T057's touch list."
+            }
+          ],
+          "commit": "b4cae095d6a610936568281376c5d01adda4cd06",
+          "baseCommit": "872c6d1c4e838f564d9fabae8dcac0c3b1942858",
+          "submissionId": "b8547cbd-24b9-4f27-a887-21a3a6f08265",
+          "createdAt": "2026-12-05T13:20:47.922Z",
+          "finishedAt": "2026-12-05T13:21:44.868Z"
+        }
+      }
+    },
+    {
+      "sequence": 144,
+      "at": "2026-12-05T13:21:49.731Z",
+      "type": "attempt",
+      "group": "safari",
+      "attemptId": "7bf5314c-3560-4b25-99a8-68e7e9fb402c",
+      "taskId": "T057",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
