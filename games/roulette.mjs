@@ -55,17 +55,29 @@ function inspection(game, tile) {
   return pairAt(game, tile).map(index => ({ tile: index + 1, penalty: game.hazards[index] }));
 }
 
-export function validTurn(game, value) {
-  if (!value || typeof value !== "object" || typeof value.tool !== "string" || !Object.hasOwn(TOOLS, value.tool)) return false;
+export function rouletteMoveError(game, value) {
+  if (!value || typeof value !== "object" || typeof value.tool !== "string" || !Object.hasOwn(TOOLS, value.tool)) {
+    return "사용할 도구를 먼저 골라 주세요.";
+  }
   const { tool, tile, amount } = value;
   const entry = TOOLS[tool];
   const onRing = Number.isInteger(tile) && tile >= 0 && tile < game.size;
-  if (game.pending) return tool === "swap" && onRing;
+  if (game.pending) return tool === "swap" && onRing ? undefined : "바꿀 두 번째 타일을 골라 주세요.";
   const { credits } = game.seats[game.current];
   if (tool === "swap") {
-    return Number.isInteger(amount) && amount >= entry.min && amount <= entry.max && amount <= credits && (tile === undefined || onRing);
+    if (!Number.isInteger(amount) || amount < entry.min || amount > entry.max) {
+      return `교환에 쓸 크레딧을 ${entry.min}~${entry.max}개 사이에서 골라 주세요.`;
+    }
+    if (amount > credits) return "보유한 크레딧보다 많이 쓸 수 없어요.";
+    if (tile !== undefined && !onRing) return "교환할 타일을 원판에서 골라 주세요.";
+  } else {
+    if (entry.pair && !onRing) return "확인할 타일을 원판에서 골라 주세요.";
+    if (entry.cost > credits) return "도구를 쓰기에는 크레딧이 부족해요.";
   }
-  return (!entry.pair || onRing) && entry.cost <= credits;
+}
+
+export function validTurn(game, value) {
+  return !rouletteMoveError(game, value);
 }
 
 function roundFor(game) {

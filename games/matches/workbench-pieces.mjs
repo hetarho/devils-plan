@@ -204,7 +204,7 @@ function tryPlace(panel, state, piece, spot, fixedOutline) {
   return true;
 }
 
-function workAction(panels, work, data, fixedOutline) {
+function workAction(panels, work, data, fixedOutline, heldPose) {
   const { set, piece } = data;
   if (!Number.isInteger(set) || !Number.isInteger(piece) || !panels[set]?.pieces[piece]) return false;
   const panel = panels[set];
@@ -215,7 +215,8 @@ function workAction(panels, work, data, fixedOutline) {
     if (![anchor, grabX, grabY].every(Number.isInteger) || anchor < 0 || anchor >= panel.width * panel.height ||
       grabX < 0 || grabY < 0 || anchor % panel.width < grabX || Math.floor(anchor / panel.width) < grabY) return false;
     const location = anchor - grabY * panel.width - grabX;
-    return tryPlace(panel, state, piece, { anchor: location, rotation: state.rotations[piece], flip: state.flips[piece] }, fixedOutline);
+    const { rotation, flip } = heldPose ?? { rotation: state.rotations[piece], flip: state.flips[piece] };
+    return tryPlace(panel, state, piece, { anchor: location, rotation, flip }, fixedOutline);
   }
   if (data.type === "lift") {
     if (!spot) return false;
@@ -333,7 +334,7 @@ function mosaicView(game, id) {
   };
 }
 
-function mosaicAction(game, id, data) {
+function mosaicAction(game, id, data, now, reject = () => false) {
   const player = seatOf(game, id);
   if (!player || !data || game.phase !== "work") return false;
   if (data.type === "panel" && Number.isInteger(data.set) && game.panels[data.set]) {
@@ -343,7 +344,7 @@ function mosaicAction(game, id, data) {
   if (game.order.includes(id)) return false;
   if (data.type === "buzz") buzzMosaic(game, player);
   else if (workAction(game.panels, player.work, data, true)) player.message = undefined;
-  else return false;
+  else return reject("조각이 윤곽 안에 들어가고 다른 조각과 겹치지 않는지 확인해 주세요.");
   return true;
 }
 
@@ -476,24 +477,24 @@ function magicView(game, id) {
   };
 }
 
-function magicAction(game, id, data, now) {
+function magicAction(game, id, data, now, reject = () => false) {
   const [player] = game.players;
   if (!data || player.id !== id || player.left) return false;
   if (game.phase === "reward") {
-    if (data.type !== "reward" || !["pieces", "token"].includes(data.choice)) return false;
+    if (data.type !== "reward" || !["pieces", "token"].includes(data.choice)) return reject("피스 또는 상금의 징표를 골라 주세요.");
     closeMagic(game, true, data.choice);
     return true;
   }
   if (game.phase !== "work") return false;
   const { block, cell } = data;
-  if (!Number.isInteger(block) || block <= 1 || block > magicCells) return false;
+  if (!Number.isInteger(block) || block <= 1 || block > magicCells) return reject("1은 고정되어 있어요. 다른 숫자 블록을 골라 주세요.");
   const previous = player.cells.indexOf(block);
   if (data.type === "retrieve") {
-    if (previous === -1) return false;
+    if (previous === -1) return reject("보드 위에 놓인 블록만 다시 가져올 수 있어요.");
     player.cells[previous] = null;
     return true;
   }
-  if (data.type !== "place" || !Number.isInteger(cell) || cell < 0 || cell >= magicCells || cell === magicStart) return false;
+  if (data.type !== "place" || !Number.isInteger(cell) || cell < 0 || cell >= magicCells || cell === magicStart) return reject("1이 고정된 칸을 피해서 보드 위에 블록을 놓아 주세요.");
   if (previous !== -1) player.cells[previous] = player.cells[cell];
   player.cells[cell] = block;
   // The test is passed the moment the square is right. There is no separate check to ask for.
@@ -625,14 +626,13 @@ function vaultPass(game, player, note) {
   return true;
 }
 
-function vaultAction(game, id, move) {
+function vaultAction(game, id, move, now, reject = () => false) {
   const player = seatOf(game, id);
   if (!player || !move || game.result) return false;
   const { phase } = game;
   if (move.type === "leave" && ["key", "vault"].includes(phase)) {
     return vaultPass(game, player, phase === "key" ? "열쇠를 맞추지 못하고 돌아왔어요." : "도전하지 않고 돌아왔어요. 상금도 저주도 없어요.");
   }
-  player.passed = false;
   if (phase === "room") {
     if (move.type === "inspect" && move.part === "vanity" && game.outlet === "plain") {
       game.outlet = "dead";
@@ -649,7 +649,8 @@ function vaultAction(game, id, move) {
     } else if (move.type === "tear" && move.part === "wall" && game.mark) {
       game.phase = "key";
       game.message = undefined;
-    } else return false;
+    } else return reject("현재 방에서 살펴볼 수 있는 곳을 골라 주세요.");
+    player.passed = false;
     return true;
   }
   if (phase === "key") {
@@ -658,21 +659,22 @@ function vaultAction(game, id, move) {
     else if (move.type === "mirror" && game.panels[0].pieces[0].handed) game.hand.flip = !game.hand.flip;
     else if (move.type === "place" || move.type === "lift") {
       // A piece taken from the tray goes in the way it is currently held.
-      if (move.type === "place" && state.placed[move.piece] === null) {
-        state.rotations[move.piece] = game.hand.rotation;
-        state.flips[move.piece] = game.hand.flip;
+      const held = move.type === "place" && state.placed[move.piece] === null ? game.hand : undefined;
+      if (move.set !== 0 || !workAction(game.panels, game.work, move, true, held)) {
+        return reject("조각이 열쇠 윤곽 안에 들어가고 다른 조각과 겹치지 않는지 확인해 주세요.");
       }
-      if (!workAction(game.panels, game.work, move, true)) return false;
       if (state.placed.every(Boolean)) {
         game.phase = "vault";
         for (const entry of game.players) entry.passed = false;
       }
-    } else return false;
+    } else return reject("열쇠 조각을 돌리거나 놓을 곳을 골라 주세요.");
+    player.passed = false;
     game.message = undefined;
     return true;
   }
   if (phase === "vault") {
-    if (move.type !== "challenge") return false;
+    if (move.type !== "challenge") return reject("비밀금고에 도전할지 골라 주세요.");
+    player.passed = false;
     game.challenger = id;
     game.phase = "reach";
     game.message = undefined;
@@ -697,10 +699,10 @@ function vaultAction(game, id, move) {
         game.phase = "curse";
         game.message = undefined;
       } else closeVault(game, curseNote(game));
-    } else return false;
+    } else return reject("징표를 꺼내는 방법을 골라 주세요.");
     return true;
   }
-  if (phase !== "curse" || move.type !== "curse" || !residents(game).some(entry => entry.id === move.target)) return false;
+  if (phase !== "curse" || move.type !== "curse" || !residents(game).some(entry => entry.id === move.target)) return reject("화면에 표시된 생활동 주민 중 한 명을 골라 주세요.");
   game.target = move.target;
   closeVault(game, curseNote(game));
   return true;

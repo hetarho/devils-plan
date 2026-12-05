@@ -258,13 +258,13 @@ const banks = {
       ...(game.result && { results: game.result.ranking.map((seat, index) => `${index + 1}위 ${seatName(game, seat)} · ${game.result.messages[seat]}`) }),
     };
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const own = seatFor(game, id);
     if (!move || !own || game.phase === "finished") return false;
     const { phase } = game;
     const amount = Number.isInteger(move.value) && move.value >= 0 && move.value <= 999;
     if (move.type === "vote") {
-      if (!running(game) || game.votes.has(id)) return false;
+      if (!running(game) || game.votes.has(id)) return reject("이 판에는 이미 투표했거나 지금은 투표할 수 없어요.");
       game.votes.add(id);
       if (game.votes.size >= resetNeed(game)) bankHold(game, now);
       return true;
@@ -272,17 +272,19 @@ const banks = {
     if (phase === "deposit" && game.active === id) {
       if (move.type === "coin" && [0, 1].includes(move.index) && [-1, 1].includes(move.delta)) {
         const next = game.deposits[move.index] + move.delta;
-        if (next < 0 || next + game.deposits[1 - move.index] > 5) return false;
+        if (next < 0 || next + game.deposits[1 - move.index] > 5) return reject("저금통에 넣을 동전은 합쳐서 최대 다섯 개예요.");
         game.deposits[move.index] = next;
         return true;
       }
       if (move.type === "pass") {
         const to = seatFor(game, move.to);
-        return !!to && bankPass(game, own, to, now);
+        return (!!to && bankPass(game, own, to, now)) || reject("동전 한 개 이상을 넣고 다른 참가자를 골라 주세요.");
       }
     } else if (phase === "claim" && game.messenger === id && move.type === "claim" && amount) {
       bankClaim(game, move.value, now);
       return true;
+    } else if (phase === "claim" && game.messenger === id && move.type === "claim") {
+      return reject("전달할 동전 수는 0~999 사이의 정수로 입력해 주세요.");
     } else if (phase === "challenge" && game.messenger !== id && !game.heard.has(id)) {
       if (move.type === "challenge") bankJudge(game, now, own);
       else if (move.type === "trust") {
@@ -302,6 +304,8 @@ const banks = {
       game.turn += 1;
       if (game.recital.length === game.banks.length * 2) bankDared(game, now);
       return true;
+    } else if (phase === "recite" && game.darer === id && move.type === "count") {
+      return reject("기억한 동전 수는 0~999 사이의 정수로 입력해 주세요.");
     }
     return false;
   },

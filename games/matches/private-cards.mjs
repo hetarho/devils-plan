@@ -205,17 +205,19 @@ const poker = {
       results,
     };
   },
-  act(game, id, value, now) {
+  act(game, id, value, now, reject = () => false) {
     const seat = seatFor(game, id);
     if (!value || !seat) return false;
     if (game.phase === "mode") {
-      if (value.type !== "mode" || !["pick", "stairs"].includes(value.value) || game.votes[id]) return false;
+      if (game.votes[id]) return reject("이미 대결 방식을 골랐어요.");
+      if (value.type !== "mode" || !["pick", "stairs"].includes(value.value)) return reject("표시된 대결 방식 중 하나를 골라 주세요.");
       game.votes[id] = value.value;
       if (game.seats.every(player => player.left || game.votes[player.id])) pokerMode(game, now);
       return true;
     }
     if (game.phase === "pick") {
-      if (value.type !== "name" || id !== game.challenger || !game.options.includes(value.target)) return false;
+      if (id !== game.challenger) return reject("도전자를 기다려 주세요.");
+      if (value.type !== "name" || !game.options.includes(value.target)) return reject("도전할 수 있는 참가자 중에서 골라 주세요.");
       (game.named[id] ??= []).push(value.target);
       pokerDeal(game, value.target, now);
       return true;
@@ -226,10 +228,11 @@ const poker = {
       const index = marked.indexOf(value.index);
       if (index >= 0) marked.splice(index, 1);
       else if (marked.length < 2) marked.push(value.index);
-      else return false;
+      else return reject("이미 카드 두 장을 골랐어요. 하나를 빼고 다시 골라 주세요.");
       return true;
     }
-    if (value.type !== "lock" || marked.length !== 2) return false;
+    if (value.type === "lock" && marked.length !== 2) return reject("카드 두 장을 고른 뒤 확정해 주세요.");
+    if (value.type !== "lock") return reject("표시된 카드 중에서 다시 골라 주세요.");
     game.locked.add(id);
     if (game.locked.size === 2) pokerReveal(game, now);
     return true;
@@ -449,7 +452,7 @@ const code = {
       entry: answering ? { label: "코드 네 글자 · 알파벳 순서", type: "text", action: { type: "say" }, field: "value", submitLabel: "코드 말하기", maxLength: 4 } : undefined,
     };
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const player = seatFor(game, id);
     if (!move || !player || player.solved || game.waiting.has(id) ||
         (game.phase !== "deduce" && !(game.phase === "buzz" && game.buzz === id))) return false;
@@ -478,14 +481,16 @@ const code = {
       marks[move.index] = null;
       return true;
     }
-    if (!["pick", "place"].includes(move.type) || !game.layout.deck.some(card => card.id === move.card)) return false;
+    if (move.type === "lock" && game.buzz === id) return reject("비밀번호 네 칸을 모두 채운 뒤 제출해 주세요.");
+    if (move.type === "say" && game.buzz === id) return reject("비밀번호는 알파벳 네 글자로 입력해 주세요.");
+    if (!["pick", "place"].includes(move.type) || !game.layout.deck.some(card => card.id === move.card)) return reject("현재 판에 있는 글자 카드를 골라 주세요.");
     const existing = marks.indexOf(move.card);
     if (move.type === "pick" && existing >= 0) {
       marks[existing] = null;
       return true;
     }
     const index = move.type === "place" ? move.index : marks.indexOf(null);
-    if (!validIndex(index, marks.length)) return false;
+    if (!validIndex(index, marks.length)) return reject("글자를 놓을 자리가 없어요. 빈 칸을 만들거나 놓을 자리를 골라 주세요.");
     if (existing >= 0) marks[existing] = null;
     marks[index] = move.card;
     return true;

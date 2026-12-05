@@ -173,11 +173,13 @@ function proceed(game, now) {
   deal(game, now);
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = seatOf(game, id);
   if (!player || player.left || !move || game.phase === "finished") return false;
   if (game.phase === "bid") {
-    if (move.type !== "bid" || !game.bidders.includes(id) || player.bid !== null || !int(move.amount, 0, purse(game, player))) return false;
+    if (!game.bidders.includes(id)) return reject("이번 경매에 참가할 수 있는 자리가 아니에요.");
+    if (player.bid !== null) return reject("이번 경매에 이미 입찰했어요.");
+    if (move.type !== "bid" || !int(move.amount, 0, purse(game, player))) return reject(`입찰할 피스는 0~${purse(game, player)}개 사이에서 골라 주세요.`);
     player.bid = move.amount;
     if (game.bidders.every(other => seatOf(game, other).bid !== null)) closeAuction(game, now);
     return true;
@@ -190,14 +192,17 @@ function act(game, id, move, now) {
   }
   if (game.phase !== "trade") return false;
   if (move.type === "inspect") {
-    if (player.peeked || purse(game, player) < 1 || !int(move.position, 0, places.length - 1)) return false;
+    if (player.peeked) return reject("이번 차례에는 이미 카드 한 장을 확인했어요.");
+    if (purse(game, player) < 1) return reject("카드를 확인하려면 피스 1개가 필요해요.");
+    if (!int(move.position, 0, places.length - 1)) return reject("시장에 놓인 카드 중 하나를 골라 주세요.");
     pay(game, player);
     player.peeked = true;
     player.memory.add(game.market[move.position]);
     jot(player, "피스로 확인한 " + places[move.position] + ": " + title(game.market[move.position]) + " (" + (game.step) + "번째 교환 전)");
     return true;
   }
-  return active(game) === player && swap(game, player, move, now);
+  if (active(game) !== player) return reject("내 차례가 되면 카드를 교환할 수 있어요.");
+  return swap(game, player, move, now) || reject("교환할 수 있는 다른 참가자나 시장 카드를 골라 주세요.");
 }
 
 // One mandatory exchange by the player whose turn it is. Who traded with whom is public, so the record names both ends.

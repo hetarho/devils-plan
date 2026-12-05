@@ -52,6 +52,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) { width: min(100%, 240px); justify-self: center; }
 .match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) .match-grid { grid-template-columns: repeat(var(--match-columns), minmax(0, 1fr)); gap: 2px; }
 .match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) .match-cell { min-height: 0; font-size: 10px; }
+.match-info [data-match-style="fence"] { --fence-rail: 2px; }
 .match-info > h3 { margin: 4px 0 0; font-size: 13px; color: #ead6ae; }
 .match-info > .match-results { padding: 8px 10px 8px 26px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; line-height: 1.6; }
 .match-info > details { margin: 0; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; }

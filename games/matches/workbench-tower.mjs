@@ -229,15 +229,15 @@ function settleBuild(game, now, success) {
   openRound(game, now);
 }
 
-function act(game, id, move, now) {
+function act(game, id, move, now, reject = () => false) {
   const player = game.players.find(entry => entry.id === id);
   if (!player || !competing(game, player) || !move || game.result) return false;
   if (game.phase === "bid") {
-    if (game.attempted.has(id) || game.bids.at(-1)?.limit === 1) return false;
+    if (game.attempted.has(id) || game.bids.at(-1)?.limit === 1) return reject("이번 라운드에는 더 낮은 횟수를 선언할 수 없어요.");
     if (move.type === "skip") {
       // Before any bid this only asks to void the problem; in the undercut window it gives up the one chance.
       const waived = game.bids.length ? game.attempted : game.skipped;
-      if (waived.has(id)) return false;
+      if (waived.has(id)) return reject("이미 이번 문제를 건너뛰기로 했어요.");
       waived.add(id);
       closeBids(game, now);
       return true;
@@ -255,7 +255,8 @@ function act(game, id, move, now) {
   if (game.phase === "declare") {
     if (move.type !== "limit" || game.declarer !== id) return false;
     const best = game.bids.at(-1);
-    if (!Number.isInteger(move.limit) || move.limit < 1 || move.limit > (best ? best.limit - 1 : 14)) return false;
+    const limit = best ? best.limit - 1 : 14;
+    if (!Number.isInteger(move.limit) || move.limit < 1 || move.limit > limit) return reject(`1~${limit}회 사이의 정수를 선언해 주세요.`);
     game.bids.push({ id, limit: move.limit, bonus: best ? 2 : 1 });
     game.log.push(`${player.name} · ${move.limit}회 선언`);
     returnFromBuzzer(game, now, true);
@@ -268,22 +269,22 @@ function act(game, id, move, now) {
   }
   if (move.type === "select") {
     if (!Number.isInteger(move.from) || !Number.isInteger(move.count) ||
-      move.count <= 0 || !game.stacks[move.from] || move.count > game.stacks[move.from].length) return false;
+      move.count <= 0 || !game.stacks[move.from] || move.count > game.stacks[move.from].length) return reject("옮길 탑과 그 탑에 있는 층수를 골라 주세요.");
     game.cut = { from: move.from, count: move.count };
     game.reverse = false;
     return true;
   }
   if (move.type === "reverse") {
-    if (!game.cut || game.cut.count < 2) return false;
+    if (!game.cut || game.cut.count < 2) return reject("두 층 이상을 선택하면 순서를 뒤집을 수 있어요.");
     game.reverse = !game.reverse;
     return true;
   }
   const stackAction = move.type === "stack" ? move : move.type === "place" && game.cut ? {
     ...game.cut, to: move.to, flip: game.reverse,
   } : null;
-  if (!stackAction) return false;
+  if (!stackAction) return reject("옮길 층을 고른 뒤 다른 탑에 놓아 주세요.");
   const next = stackMove(game.stacks, stackAction);
-  if (!next) return false;
+  if (!next) return reject("선택한 층을 놓을 다른 탑을 골라 주세요.");
   game.stacks = next;
   game.turn += 1;
   game.movesUsed += 1;

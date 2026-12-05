@@ -219,8 +219,8 @@ function canSpend(game, id) {
   return !game.spent.has(id) && (game.pieces?.available(id) ?? 0) > 0;
 }
 
-function submitGuess(game, id, move, now) {
-  if (game.guesses.has(id)) return false;
+function submitGuess(game, id, move, now, reject) {
+  if (game.guesses.has(id)) return reject("이미 답을 제출했어요.");
   const draft = game.drafts.get(id);
   if (move.type === "use-piece" && canSpend(game, id) && !draft) {
     game.wantExtra.add(id);
@@ -233,7 +233,9 @@ function submitGuess(game, id, move, now) {
     return true;
   }
   const value = noun(move.value).replace(/\s+/g, "");
-  if (!koreanWord.test(value)) return false;
+  if (move.type === "use-piece" && !canSpend(game, id)) return reject("이 단어에 쓸 수 있는 피스가 없어요.");
+  if (move.type === "extra-guess" && draft && value === draft) return reject("두 번째 답은 첫 번째 답과 다른 단어로 써 주세요.");
+  if (!koreanWord.test(value)) return reject("답은 한글 단어 하나로 입력해 주세요.");
   if (move.type === "draft-guess" && game.wantExtra.has(id) && !draft) {
     game.drafts.set(id, value);
     return true;
@@ -346,14 +348,23 @@ export const hiddenWord = {
     }
     return view;
   },
-  act(game, id, move, now) {
+  act(game, id, move, now, reject = () => false) {
     const own = seatFor(game, id);
     if (!own || !move || now >= game.dueAt) return false;
-    if (game.phase === "envelopes" && move.type === "envelope") return chooseEnvelope(game, own, move.index, now);
-    if (game.phase === "choose" && move.type === "choose") return chooseWord(game, own, noun(move.value), now);
-    if (game.phase === "choose" && game.round === 1 && move.type === "probe") return probeWord(game, own, noun(move.value));
-    if (game.phase === "hints" && id === game.speaker && move.type === "hint") return submitHint(game, noun(move.value), now);
-    if (game.phase === "guesses" && id !== game.speaker) return submitGuess(game, id, move, now);
+    if (game.phase === "envelopes" && move.type === "envelope") {
+      return chooseEnvelope(game, own, move.index, now) || reject("아직 아무도 가져가지 않은 봉투를 골라 주세요.");
+    }
+    if (game.phase === "choose" && move.type === "choose") {
+      return chooseWord(game, own, noun(move.value), now) || reject("이번 라운드에 쓸 수 있는 단어를 내 봉투에서 골라 주세요.");
+    }
+    if (game.phase === "choose" && game.round === 1 && move.type === "probe") {
+      return probeWord(game, own, noun(move.value)) || reject("유사도를 확인할 한글 단어를 하나 입력해 주세요.");
+    }
+    if (game.phase === "hints" && id === game.speaker && move.type === "hint") {
+      const word = noun(move.value);
+      return submitHint(game, word, now) || reject(hintError(game, word));
+    }
+    if (game.phase === "guesses" && id !== game.speaker) return submitGuess(game, id, move, now, reject);
     return false;
   },
   advance(game, now) {

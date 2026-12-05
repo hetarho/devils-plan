@@ -26,8 +26,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T049 | Explain rejected gameplay actions | PLAY | - | todo | - |
-| T050 | Keep gameplay warnings visible | PLAY | T049 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -36,4 +34,4 @@
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
 
 ## next
-- gusta-implement-task T049
+- no runnable task: plan next with gusta-sketch

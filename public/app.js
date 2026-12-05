@@ -53,6 +53,10 @@ let tabletop;
 let lobbySeatsKey;
 let copiedRoomCode;
 let pollingError = false;
+let gameWarning = "";
+let warningTrigger;
+let gameConnectionLost = false;
+let connectionDismissed = false;
 let pendingMode = "casual";
 const tournamentView = createTournamentView($("tournament-root"), {
   onBegin: trigger => roomAction("tournament", trigger, { type: "begin" }),
@@ -86,6 +90,29 @@ function showNotice(message = "") {
   $("notice").hidden = !message;
 }
 
+function renderGameWarning() {
+  const warning = $("game-warning");
+  const label = $("game-warning-text");
+  const connection = !gameWarning && gameConnectionLost && !connectionDismissed;
+  const message = gameWarning || (connection ? "방과의 연결이 끊겨 다시 연결하는 중이에요." : "");
+  warning.hidden = !message;
+  warning.toggleAttribute("data-connection", connection);
+  if (label.textContent !== message) label.textContent = message;
+}
+
+function showGameWarning(message = "", trigger) {
+  gameWarning = message;
+  warningTrigger = trigger;
+  renderGameWarning();
+}
+
+$("dismiss-game-warning").addEventListener("click", () => {
+  const trigger = warningTrigger?.isConnected ? warningTrigger : $("game-heading");
+  connectionDismissed = gameConnectionLost;
+  showGameWarning();
+  trigger.focus({ preventScroll: true });
+});
+
 function showScreen(next) {
   if (screen === next) return;
   screen = next;
@@ -93,6 +120,9 @@ function showScreen(next) {
   $("player-label").textContent = playerId;
   $("player-menu").hidden = !playerId || !["rooms", "settings"].includes(next);
   if (next !== "game") {
+    gameConnectionLost = false;
+    connectionDismissed = false;
+    showGameWarning();
     board.clear();
     challenge.clear();
     tabletop?.destroy();
@@ -106,9 +136,10 @@ function showScreen(next) {
 }
 
 class RoomRequestError extends Error {
-  constructor(message, status) {
+  constructor(message, status, code) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -125,15 +156,15 @@ async function request(path, payload, token) {
       signal: AbortSignal.timeout(6500),
     });
   } catch {
-    throw new RoomRequestError("서버에 연결할 수 없어요. 다시 시도해 주세요.");
+    throw new RoomRequestError("서버에 연결할 수 없어요. 다시 시도해 주세요.", undefined, "connection");
   }
   let data;
   try {
     data = await response.json();
   } catch {
-    throw new RoomRequestError("서버 응답을 읽을 수 없어요. 다시 시도해 주세요.", response.status);
+    throw new RoomRequestError("서버 응답을 읽을 수 없어요. 다시 시도해 주세요.", response.status, "connection");
   }
-  if (!response.ok) throw new RoomRequestError(data.message || "요청을 처리할 수 없어요.", response.status);
+  if (!response.ok) throw new RoomRequestError(data.message || "요청을 처리할 수 없어요.", response.status, data.code);
   return data;
 }
 
@@ -435,11 +466,21 @@ function flagDraftWriter() {
   const { code, token } = membership;
   const position = roundPosition();
   const startedAt = room.startedAt;
+  let selection = 0;
+  const choosing = () => membership?.token === token && room?.matchId === position.matchId &&
+    room.startedAt === startedAt && room.stage === "question" && !room.submitted;
   return value => {
+    const draft = ++selection;
     pendingDraft = pendingDraft.then(async () => {
-      if (membership?.token !== token || room?.startedAt !== startedAt || room.submitted) return;
-      await request("/api/rooms/" + code + "/draft", { ...position, value }, token);
-    }).catch(() => {});
+      if (!choosing()) return;
+      try {
+        await request("/api/rooms/" + code + "/draft", { ...position, value }, token);
+      } catch (error) {
+        if (draft === selection && choosing() && !busy && !gameWarning && error.code !== "stale_turn") {
+          showGameWarning("국기 선택을 저장하지 못했어요. 선택 시간이 끝나기 전에 답을 제출해 주세요.");
+        }
+      }
+    });
   };
 }
 
@@ -534,7 +575,11 @@ function renderGame(oldRoom, serverTime) {
       const load = garden ? loadGardenView : tabletopLoaders[gameId] ?? loadMatchView;
       tabletop = openTabletop(load, (trigger, turn, value) => {
         if (garden) {
-          if (room.matchId !== matchId || room.match?.garden?.turn !== turn) return;
+          if (room.matchId !== matchId) return;
+          if (room.match?.garden?.turn !== turn) {
+            showGameWarning("판이 바뀌었어요. 지금 화면에서 가능한 행동을 다시 골라 주세요.", trigger);
+            return;
+          }
           return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
         }
         return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
@@ -668,6 +713,7 @@ function applyRoom(data) {
   if (JSON.stringify(room) === JSON.stringify(state)) return;
   const oldRoom = room;
   room = state;
+  if (oldRoom?.code !== room.code || oldRoom?.matchId !== room.matchId) showGameWarning();
   if (room.stage === "lobby") {
     if (room.mode === "practice") {
       if (screen === "picker") renderPicker();
@@ -772,16 +818,22 @@ async function perform(trigger, operation) {
   revision += 1;
   pollingError = false;
   showNotice();
+  if (screen === "game") showGameWarning();
   if (trigger) trigger.disabled = true;
   if (screen === "lobby") disableLobbyControls(true);
   try {
     await operation();
   } catch (error) {
-    if (error instanceof RoomRequestError) showNotice(error.message);
-    else {
+    let message;
+    if (error instanceof RoomRequestError) {
+      message = screen === "game" && error.code === "connection" ?
+        "서버 응답을 받지 못했어요. 연결이 돌아오면 판을 확인한 뒤 다시 시도해 주세요." : error.message;
+    } else {
       console.error("Unable to update the game screen", error);
-      showNotice("게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.");
+      message = "게임 화면을 처리하는 중 오류가 났어요. 새로고침 후 다시 시도해 주세요.";
     }
+    if (screen === "game") showGameWarning(message, trigger);
+    else showNotice(message);
   } finally {
     if (trigger) trigger.disabled = false;
     busy = false;
@@ -807,7 +859,22 @@ function joinRoom(code, trigger) {
 function roomAction(action, trigger, payload = {}) {
   if (!membership) return;
   return perform(trigger, async () => {
-    const data = await request(`/api/rooms/${membership.code}/${action}`, payload, membership.token);
+    const { code, token } = membership;
+    const path = `/api/rooms/${code}`;
+    let data;
+    try {
+      data = await request(`${path}/${action}`, payload, token);
+    } catch (error) {
+      if (screen !== "game" || error.code !== "stale_turn") throw error;
+      showGameWarning(`${error.message} 최신 판을 불러오는 중이에요.`, trigger);
+      try {
+        applyRoom(await request(path, undefined, token));
+      } catch {
+        throw new RoomRequestError(`${error.message} 최신 판을 불러오지 못했어요. 연결을 확인해 주세요.`);
+      }
+      if (screen === "game") showGameWarning(`${error.message} 최신 판에서 다시 선택해 주세요.`, trigger);
+      return;
+    }
     if (action === "leave") {
       saveMembership(null);
       room = undefined;
@@ -1082,6 +1149,11 @@ async function poll() {
       pollingError = false;
       showNotice();
     }
+    if (gameConnectionLost) {
+      gameConnectionLost = false;
+      connectionDismissed = false;
+      renderGameWarning();
+    }
     if (membership) applyRoom(next);
     else if (screen === "rooms") renderRoomList(next);
   } catch (error) {
@@ -1091,6 +1163,9 @@ async function poll() {
       room = undefined;
       showNotice("이전 방이 닫혔어요. 방 목록에서 다시 입장할 수 있어요.");
       showRooms();
+    } else if (screen === "game") {
+      gameConnectionLost = true;
+      renderGameWarning();
     } else {
       pollingError = true;
       showNotice(membership ? "방 연결을 복구하는 중이에요." : "방 목록을 불러오는 중이에요.");

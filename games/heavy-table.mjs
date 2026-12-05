@@ -93,21 +93,24 @@ function forced(game, seat) {
   return seat.choice.tint !== wild && (seat.passed || game.queue.length <= 1);
 }
 
-export function playHeavyTable(game, id, move, now) {
+export function playHeavyTable(game, id, move, now, reject = () => false) {
   const seat = game.seats.find(entry => entry.id === id);
   if (!seat || seat.departed || !move || typeof move !== "object") return false;
   if (game.phase === "select" && move.action === "select" && !seat.choice) {
     const { weight, tint } = move;
-    if (!Number.isInteger(weight) || !seat.cards.includes(weight) || !Number.isInteger(tint) || !seat.chips[tint]) return false;
+    if (!Number.isInteger(weight) || !seat.cards.includes(weight)) return reject("아직 쓰지 않은 무게 카드를 골라 주세요.");
+    if (!Number.isInteger(tint) || !seat.chips[tint]) return reject("남아 있는 색 칩을 골라 주세요.");
     seat.cards.splice(seat.cards.indexOf(weight), 1);
     seat.chips[tint] -= 1;
     seat.choice = { weight, tint };
     if (game.seats.every(entry => entry.departed || entry.choice)) startReveal(game, now);
     return true;
   }
-  if (game.phase !== "place" || game.queue[0] !== seat) return false;
+  if (game.phase === "select" && seat.choice) return reject("이미 바위와 색 칩을 골랐어요.");
+  if (game.phase !== "place" || game.queue[0] !== seat) return reject("내 차례가 되면 바위를 올릴 수 있어요.");
   if (move.action === "pass") {
-    if (seat.passed || game.queue.length <= 1) return false;
+    if (seat.passed) return reject("이번 차례에는 이미 한 번 넘겼어요.");
+    if (game.queue.length <= 1) return reject("마지막 순서에는 차례를 넘길 수 없어요.");
     seat.passed = true;
     game.queue.shift();
     const position = game.queue.findIndex(entry => entry.passed);
@@ -117,7 +120,7 @@ export function playHeavyTable(game, id, move, now) {
     return true;
   }
   if (move.action !== "place" || !Number.isInteger(move.stack) || move.stack < 0 || move.stack >= tintCount ||
-    (seat.choice.tint !== wild && seat.choice.tint !== move.stack)) return false;
+    (seat.choice.tint !== wild && seat.choice.tint !== move.stack)) return reject("바위와 같은 색의 받침대를 골라 주세요.");
   const { weight, tint } = seat.choice;
   const stack = game.stacks[move.stack];
   const penalty = sum(stack) + weight >= capacity ? stack.length : 0;
