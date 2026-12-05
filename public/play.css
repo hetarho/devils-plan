@@ -165,6 +165,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .match-stash { display: none; }
 /* A long tray of tiles or pieces is laid out whole: it never scrolls inside the dock. */
 #game .match-rack > .match-control-list[data-rack] { max-height: none; overflow: visible; }
+/* A long tray of plain number tiles is a dense grid, so the board above it keeps its room on a phone. */
+#game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) {
+  --rack-tile-min: 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--rack-tile-min), 1fr)); gap: 5px;
+}
+#game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) > * { min-width: 0; padding-inline: 2px; }
 
 /* Tighter faces, used only when the comfortable ones do not fit. */
 #game .match-panel:is([data-density="1"], [data-density="2"]) { gap: 6px; padding: 8px 10px; }
@@ -179,7 +184,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .match-panel[data-density="2"] :is(.match-surface, .match-controls):not([data-match-style="janggi-board"], [data-match-style="janggi-seats"]) { padding: 5px 6px; }
 /* Only when even my own move cannot fit does the panel scroll, as one piece. */
 #game .match-panel[data-overflow="scroll"] { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; grid-template: "head" auto "table" auto "dock" auto / minmax(0, 1fr) !important; }
-#game .match-panel[data-overflow="scroll"] .match-table { container-type: inline-size; overflow: visible; }
+/* In scroll mode the table keeps its whole height, so the board never paints over the dock and the panel overflows. */
+#game .match-panel[data-overflow="scroll"] .match-table { container-type: inline-size; overflow: visible; min-height: auto; }
 
 /* Memory Poker: the cards are cut to the height the table has, so all sixteen stay in view. */
 #game .match-table [data-match-style^="poker-"] .match-grid {
@@ -256,7 +262,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 300px))); container-type: inline-size; }
 /* The tiles are cut to the ring they sit on, so a small ring keeps them apart and a large one is not left bare. */
 #game .roulette-token { width: clamp(30px, 15cqw, 78px); font-size: clamp(14px, 5.4cqw, 26px); }
-#game .roulette-hub { font-size: clamp(10px, 3.6cqw, 17px); }
+#game .roulette-hub { font-size: clamp(11px, 4.6cqw, 20px); }
+#game .roulette-token-mark { font-size: clamp(10px, 3.6cqw, 17px); }
 #game .roulette-token-seat { font-size: clamp(10px, 2.9cqw, 13px); }
 
 /* My move stands beside the table when the stage has room for it there (match-view.js decides). */

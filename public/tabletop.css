@@ -141,17 +141,19 @@
 .gomoku-cell.marked::before, .gomoku-cell.pickable:hover::before, .gomoku-cell.cursor::before {
   display: block; border: 2px solid #37635a; background: #6d9f749c;
 }
-.gomoku-cell.black::before, .gomoku-cell.ivory::before { display: block; box-shadow: 0 2px 3px #39251baa; border: 0; }
-.gomoku-cell.black::before { background: radial-gradient(circle at 32% 24%, #635d50, #282523 55%, #181612); }
-.gomoku-cell.ivory::before { background: radial-gradient(circle at 33% 21%, #fff6dc, #e2d1ae 57%, #bca383); }
-.gomoku-cell.five::before { outline: 2px solid #7a5233; outline-offset: 2px; }
-.gomoku-cell.recent:not(.five)::before { outline: 1px dashed #805a32; outline-offset: 2px; }
+/* A stone is a picture from the boards atlas. The picture fills 87% of its frame, so the box is 92% of the cell for a stone
+   of 80%, and the old shading lies under it at the picture's size until the atlas has loaded. */
+.gomoku-cell.black::before, .gomoku-cell.ivory::before { display: block; inset: 4%; border: 0; filter: drop-shadow(0 2px 2px #39251baa); }
+.gomoku-cell.black::before { background: var(--boards-atlas) 0 0 / 400% 400% no-repeat, radial-gradient(circle at 32% 24%, #635d50, #282523 55%, #181612) center / 80% 80% no-repeat; }
+.gomoku-cell.ivory::before { background: var(--boards-atlas) 33.333% 0 / 400% 400% no-repeat, radial-gradient(circle at 33% 21%, #fff6dc, #e2d1ae 57%, #bca383) center / 80% 80% no-repeat; }
+.gomoku-cell.five::before { outline: 2px solid #7a5233; outline-offset: 0; }
+.gomoku-cell.recent:not(.five)::before { outline: 1px dashed #805a32; outline-offset: 0; }
 .gomoku-cell.marked:not(.black):not(.ivory)::before { animation: fx-pop .28s cubic-bezier(.2, 1.5, .4, 1); }
 .gomoku-cell.five::before { animation: gomoku-five .8s ease-in-out infinite alternate; }
 .gomoku-cell.gomoku-landed { z-index: 1; }
 .gomoku-cell.gomoku-landed::before { animation: gomoku-land .44s cubic-bezier(.3, .7, .4, 1) both; animation-delay: calc(var(--order, 0) * 140ms); }
 @keyframes gomoku-land { from { translate: 0 -80%; scale: 1.5; opacity: 0; } 62% { translate: 0 0; scale: 1; opacity: 1; } 80% { scale: 1.12; } }
-@keyframes gomoku-five { to { box-shadow: 0 0 0 3px #ffe9b8, 0 0 14px 5px #ffc15a; filter: brightness(1.14); } }
+@keyframes gomoku-five { to { box-shadow: 0 0 0 3px #ffe9b8, 0 0 14px 5px #ffc15a; filter: drop-shadow(0 2px 2px #39251baa) brightness(1.14); } }
 .gomoku-tray { margin-top: 20px; color: #f4e5ca; }
 .gomoku-title { margin: 0 0 4px; font-size: 16px; }
 .gomoku-instructions { font-size: 12px; color: #e2d0b3; margin: 0 0 10px; }
@@ -159,12 +161,17 @@
 .gomoku-vote { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; align-items: center; text-align: center; padding: 5px; background: #282119; border-radius: 5px; }
 .gomoku-vote strong { grid-column: 1 / -1; font-size: 11px; }
 .gomoku-vote button { padding: 4px 8px; min-height: 32px; }
-.gomoku-coin { background: #ae8247; color: #281d11; border-radius: 50%; width: 22px; height: 22px; line-height: 22px; font-weight: 800; font-size: 12px; }
+.gomoku-coin {
+  width: 34px; height: 34px; line-height: 34px; border-radius: 50%; color: #281d11; font-weight: 800; font-size: 12px; text-shadow: 0 1px 0 #ffffff45;
+  background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 98%, #0000) center / 80% 80% no-repeat;
+  filter: drop-shadow(0 2px 2px #0008);
+}
 .gomoku-rules { margin-top: 14px; color: #e2d0b3; font-size: 12px; }
 .gomoku-rules summary { cursor: pointer; }
 .gomoku-rules p { margin: 5px 0 0; }
 
 :root {
+  --boards-atlas: url("/assets/matches/boards-atlas.webp");
   --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
   --wall-board-light: #c4b694;
   --wall-board-dark: #b7aa88;
@@ -201,17 +208,24 @@
 .wall-cell.own-piece { cursor: grab; touch-action: none; }
 /* A pawn in the air passes over its neighbours and the walls. */
 .wall-cell.wall-lifted { z-index: 4; }
+/* A pawn is a picture from the boards atlas (the colour by `wall-color-N`, the shape by `circle` or `square`). The picture
+   fills 86% of its frame, so the span is 71% of the cell for a pawn of 61%. The old colour lies under it, inside the
+   picture, until the atlas has loaded; no box or ring is drawn around it. */
 .wall-pawn {
-  width: 61%; height: 61%; background: var(--pawn); border-radius: 10%;
-  box-shadow: inset 0 0 0 2px #f7eedc56, 0 3px 0 var(--pawn-shadow), 0 5px 5px #362c2159;
-  transition: translate .14s, scale .14s, box-shadow .14s;
+  width: 71%; height: 71%;
+  background: var(--boards-atlas) var(--pawn-art) / 400% 400% no-repeat, linear-gradient(var(--pawn), var(--pawn)) center / 78% 78% no-repeat;
+  filter: drop-shadow(0 3px 2px #362c2180);
+  transition: translate .14s, scale .14s, filter .14s;
 }
-.wall-pawn.circle { border-radius: 50%; }
-.wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; }
-.wall-pawn.motion-carried {
-  scale: 1.16; cursor: grabbing; transition: scale .12s, box-shadow .12s;
-  box-shadow: inset 0 0 0 2px #f7eedc56, 0 3px 0 var(--pawn-shadow), 0 13px 12px #2a221975;
-}
+.wall-pawn.circle { background-image: var(--boards-atlas), radial-gradient(circle closest-side, var(--pawn) 98%, #0000); }
+.wall-pawn.wall-color-0 { --pawn-art: 0 33.333%; }
+.wall-pawn.wall-color-0.circle { --pawn-art: 33.333% 33.333%; }
+.wall-pawn.wall-color-1 { --pawn-art: 66.667% 33.333%; }
+.wall-pawn.wall-color-1.circle { --pawn-art: 100% 33.333%; }
+.wall-pawn.wall-color-2 { --pawn-art: 0 66.667%; }
+.wall-pawn.wall-color-2.circle { --pawn-art: 33.333% 66.667%; }
+.wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); }
+.wall-pawn.motion-carried { scale: 1.16; cursor: grabbing; transition: scale .12s, filter .12s; filter: drop-shadow(0 12px 7px #2a221980); }
 @keyframes wall-dot { from { scale: 0; } }
 .wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
 .wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
@@ -257,7 +271,7 @@
 .wall-closed .wall-cell:nth-child(2n) { background: #aea58e; }
 .wall-closed .wall-cell.wall-land { background: color-mix(in srgb, var(--pawn) 64%, #efe3c2); border-color: color-mix(in srgb, var(--pawn-shadow) 70%, #897d61); }
 .wall-closed .wall-cell.wall-land:nth-child(2n) { background: color-mix(in srgb, var(--pawn) 55%, #f3e8c9); }
-.wall-cell.wall-land .wall-pawn { box-shadow: 0 0 0 2px #fff6df, 0 3px 0 var(--pawn-shadow), 0 5px 5px #362c2159; }
+.wall-cell.wall-land .wall-pawn { filter: drop-shadow(0 0 1px #fff6df) drop-shadow(0 0 2px #fff6df) drop-shadow(0 3px 2px #362c2180); }
 .wall-cell.wall-claimed { animation: wall-claim .6s ease-out both; animation-delay: calc(var(--wave) * 85ms + .3s); }
 @keyframes wall-claim { from { background: #a9a08a; border-color: #897d61; } 40% { filter: brightness(1.4); } }
 /* The turn line is one line: the stage gives way first, then a long name. The step and whose turn it is stay whole. */
@@ -319,30 +333,55 @@
 .heavy-tint-0 { --tint: #a9614b; --base: #6f3c32; }
 .heavy-tint-1 { --tint: #73865c; --base: #4a5b3f; }
 .heavy-tint-2 { --tint: #577c8e; --base: #354e5b; }
-.heavy-tint-3 { --tint: #826495; --base: #5f4771; }
 .heavy-racks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 2vw, 21px); margin: 12px 0 15px; }
-.heavy-rack { display: grid; align-content: end; gap: 6px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
+.heavy-rack { display: grid; align-content: end; gap: 4px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
 .heavy-rack:enabled { outline: 2px solid var(--tint); cursor: pointer; }
 .heavy-rack:enabled:hover { background: #4b4d37; }
-.heavy-block-stack { display: grid; justify-items: center; align-content: end; gap: 2px; min-height: 166px; padding-top: 5px; }
-.heavy-rock { display: grid; min-width: 42px; min-height: 32px; place-items: center; border-radius: 6px 7px 4px 9px; border: 1px solid #b1a08a; color: #fff3de; font-weight: 850; background: linear-gradient(147deg, #80796a, #4b473f 74%); box-shadow: inset 0 -3px #37342b, 0 3px 5px #131611a0; }
-.heavy-block-stack .heavy-rock { min-width: 36px; min-height: 21px; font-size: 11px; }
-.heavy-plinth { display: block; border-radius: 3px; padding: 3px 1px; background: var(--tint); box-shadow: 0 4px var(--base); color: #fff4e0; font-size: 12px; font-weight: 800; }
+/* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell, so the
+   rock box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows) and clips the
+   square to it: a pile of boxes is a pile of slabs, and no picture reaches past its piece or takes a tap outside it. The
+   shadow is drawn on the clipping box, where the clip does not cut it. The number is text over the picture. */
+.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: min(100%, 150px); justify-self: center; min-height: 110px; margin-bottom: -13px; padding-top: 5px; }
+.heavy-rock {
+  --slab: calc(.2 + .028 * var(--w, 0));
+  position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; width: 100%; aspect-ratio: calc(1 / (1.06 * var(--slab)));
+  padding: 0; border: 0; background: none; color: #fff; font-weight: 850; line-height: 1;
+  text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; filter: drop-shadow(0 3px 3px #000a);
+}
+.heavy-rock > .sprite { --sprite-size: 100%; position: absolute; left: 0; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
+.heavy-block-stack .heavy-rock { font-size: 12px; margin-top: calc(var(--slab) * -24%); }
+.heavy-block-stack .heavy-rock:first-child { margin-top: calc(var(--slab) * -9%); }
+.heavy-plinth {
+  width: min(100%, 170px); justify-self: center; position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; aspect-ratio: 2.5; color: #fff4e0; font-size: 12px; font-weight: 800; line-height: 1;
+  text-shadow: 0 0 2px #000, 0 1px 2px #000c; filter: drop-shadow(0 4px 3px #000a);
+}
+.heavy-plinth > .sprite { --sprite-size: 116%; position: absolute; left: -8%; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
 .heavy-weight, .heavy-more { font-variant-numeric: tabular-nums; font-size: 11px; }
+/* Rocks past the eighth are only counted: a badge at the foot of the pile. */
+.heavy-more { position: absolute; right: -4px; bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; line-height: 1.3; }
 .heavy-seats { display: flex; list-style: none; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; }
 .heavy-seats li { display: flex; align-items: center; gap: 6px; border: 1px solid #ffffff28; border-radius: 6px; font-size: 12px; padding: 4px 7px; }
 .heavy-seats li[aria-current] { border-color: #e7c78a; }
 .heavy-tray { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; padding: 9px 0; font-size: 13px; }
 .heavy-tray h3, .heavy-tray p { margin: 0; flex-basis: 100%; }
-.heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 6px; }
-.heavy-chip { display: inline-block; border: 1px solid #e2ccaa75; color: #fff3dd; background: var(--tint); border-radius: 16px; padding: 3px 6px; font-size: 11px; font-weight: 750; }
-button.heavy-chip { min-height: 33px; }
-.heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; }
+.heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 6px; }
+/* The hand lies in one row: a picture a quarter wider than its button still clears its neighbours (rock-5 beside rock-6). */
+.heavy-pieces > .heavy-rock { flex: 1 1 40px; min-width: 0; max-width: 72px; min-height: 34px; cursor: pointer; }
+.heavy-pieces > .heavy-rock > .sprite { --sprite-size: 124%; left: 50%; translate: -50% -50%; transition: translate .14s; }
+.heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); }
+.heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
+.heavy-chip > .sprite { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
+button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
+.heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; border-radius: 9px; }
+.heavy-chip[aria-pressed="true"] { border-radius: 50%; }
 .heavy-chip:disabled { opacity: .4; }
-.heavy-lift { touch-action: none; cursor: grab; }
-.heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; box-shadow: 0 12px 14px #0009; }
+.heavy-lift { flex: none; width: 116px; min-height: 40px; touch-action: none; cursor: grab; }
+.heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; }
+.heavy-lift.motion-carried { filter: drop-shadow(0 12px 8px #000b); }
 .heavy-log { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; color: #e1cb9f; font-size: 12px; }
 .heavy-mark { border-radius: 4px; padding: 1px 5px; background: #e7c78a; color: #2a2620; font-size: 11px; font-weight: 800; }
+.heavy-first { position: relative; flex: none; width: 24px; height: 24px; margin: -3px; }
+.heavy-first > .sprite { --sprite-size: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
 .heavy-rules { margin-top: 10px; color: #d9cbb0; font-size: 12px; }
 .heavy-rules summary { cursor: pointer; font-weight: 750; }
 .heavy-rules p { margin: 6px 0 0; }

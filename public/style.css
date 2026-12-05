@@ -378,17 +378,25 @@ legend { margin-bottom: var(--space-2); }
   box-shadow: inset 0 0 0 5px #82806a, inset 0 0 0 9px #292c27, inset 0 0 38px #000a, 0 8px 0 #141812, 0 14px 24px #080a07b0;
   z-index: -1;
 }
+/* The hub, the tiles and the badges are cut from the roulette atlas (a 4x4 sheet of square frames: position is
+   column * 100/3 % and row * 100/3 %). A frame fills about 86% of its cell and brings its own brass rim and shadow, so no
+   border or disc is drawn around it. The old gradient stays under each picture as a disc that hides behind the rim. */
 .roulette-hub {
   position: absolute;
-  inset: 40% 36%;
+  inset: 33%;
   display: grid;
   place-items: center;
-  border: 1px solid #878171;
-  color: #f2e3c5;
-  background: linear-gradient(150deg, #444b3d, #272e23);
-  border-radius: 50%;
+  padding-inline: 4%;
+  color: #f6e8c9;
+  background:
+    url("/assets/matches/roulette-atlas.webp") 100% 0% / 400% 400% no-repeat,
+    radial-gradient(circle closest-side, #444b3d, #272e23 70%, #0000 72%);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.15;
   font-size: 12px;
-  box-shadow: 0 3px 10px #0009;
+  font-weight: 750;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000a;
   pointer-events: none;
 }
 .roulette-token {
@@ -396,22 +404,60 @@ legend { margin-bottom: var(--space-2); }
   translate: -50% -50%;
   width: clamp(43px, 10vw, 62px);
   aspect-ratio: 1;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  border: 2px solid #9c9b84;
-  color: #f4ebd7;
-  --back: linear-gradient(145deg, #5e6d5d, #333c31 76%);
+  color: #f8f1df;
+  --atlas: url("/assets/matches/roulette-atlas.webp");
+  --disc: radial-gradient(circle closest-side, #5e6d5d, #333c31 70%, #0000 72%) 50% 50% / 100% 100% no-repeat;
+  --back: var(--atlas) 0% 0% / 400% 400% no-repeat, var(--disc);
   --face: var(--back);
   background: var(--face);
-  box-shadow: 0 4px #20261e, 0 6px 6px #0007;
-  font-weight: 750;
+  font-weight: 800;
   font-size: 19px;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000c;
 }
-.roulette-token.is-mine { border-color: #e0c484; }
-.roulette-token.is-safe { --face: linear-gradient(145deg, #3c8366, #234937); }
-.roulette-token.is-penalty { --face: linear-gradient(145deg, #a3614d, #713b30); }
+.roulette-token.is-safe { --face: var(--atlas) 33.333% 0% / 400% 400% no-repeat, radial-gradient(circle closest-side, #3c8366, #234937 70%, #0000 72%) 50% 50% / 100% 100% no-repeat; }
+.roulette-token.is-penalty { --face: var(--atlas) 66.667% 0% / 400% 400% no-repeat, radial-gradient(circle closest-side, #a3614d, #713b30 70%, #0000 72%) 50% 50% / 100% 100% no-repeat; }
+/* The first seat to open and my own seat carry the atlas flag and pawn at the tile's corners; the seat name stays under the tile. */
+.roulette-token.is-start::after, .roulette-token.is-mine::before {
+  content: "";
+  position: absolute;
+  top: -16%;
+  width: 52%;
+  aspect-ratio: 1;
+  background: var(--atlas) 100% 66.667% / 400% 400% no-repeat;
+  filter: drop-shadow(0 1px 1px #000a);
+  pointer-events: none;
+}
+.roulette-token.is-start::after { right: -16%; }
+.roulette-token.is-mine::before { left: -16%; background-position: 0% 100%; }
+.roulette-ring .roulette-token.is-start { box-shadow: none; }
+/* Safe and penalty also differ by a mark, not only by the picture's colour: a tick or a cross beside the tile's lower right, clear of the number even on the smallest ring. */
+.roulette-token-mark {
+  position: absolute;
+  right: -24%;
+  bottom: -3%;
+  width: max(16px, 38%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #e7d7ad;
+  background: #141a15;
+  color: #f8f1df;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  pointer-events: none;
+}
+.roulette-token.is-penalty .roulette-token-mark { background: #4a1a14; }
 /* A tile turning over: a check during play, and the ending that opens them one by one from tile 1. */
 .roulette-token.roulette-flip { animation: roulette-turn .5s ease-out; }
+.roulette-token.roulette-flip .roulette-token-mark { animation: roulette-mark .5s ease-out; }
 .roulette-opening .roulette-token { animation: roulette-turn .5s ease-out both; animation-delay: calc(var(--order) * 420ms + 400ms); }
+.roulette-opening .roulette-token:not(.was-known) .roulette-token-mark { animation: roulette-mark .5s ease-out both; animation-delay: calc(var(--order) * 420ms + 400ms); }
 .roulette-opening .roulette-token.was-known { --back: var(--face); }
 .roulette-opening .roulette-verdict, .roulette-opening .roulette-opened li { animation: fx-rise .3s ease-out both; animation-delay: calc(var(--order) * 420ms + 650ms); }
 @keyframes roulette-turn {
@@ -420,7 +466,12 @@ legend { margin-bottom: var(--space-2); }
   46% { background: var(--face); rotate: y 90deg; }
   to { background: var(--face); rotate: y 0deg; }
 }
-.roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 3px; }
+/* The mark waits for the face: hidden while the back is showing, shown the moment the tile has turned. */
+@keyframes roulette-mark {
+  from, 45% { opacity: 0; }
+  46%, to { opacity: 1; }
+}
+.roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 0; }
 .roulette-token:enabled:hover { filter: brightness(1.25); }
 .roulette-token-seat {
   position: absolute;
@@ -439,9 +490,32 @@ legend { margin-bottom: var(--space-2); }
 .roulette-tool-tray, .roulette-amount { display: flex; flex-wrap: wrap; gap: 6px; }
 .roulette-tool, .roulette-coin { min-height: 36px; padding: 4px 9px; border-radius: 6px; background: #3b4236; color: #fff2d8; border: 1px solid #79725b; font-size: 12px; }
 .roulette-tool small { display: block; font-size: 10px; color: #ddcfae; }
-.roulette-tool[aria-pressed="true"], .roulette-coin[aria-pressed="true"] { border-color: #f0cd8f; box-shadow: inset 0 0 0 1px #f0cd8f; }
-.roulette-coin { border-radius: 50%; background: #665337; min-width: 36px; font-weight: 700; }
+.roulette-tool[aria-pressed="true"] { border-color: #f0cd8f; box-shadow: inset 0 0 0 1px #f0cd8f; }
+/* A tool is its atlas icon beside its label and cost. */
+.roulette-tool { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4px; align-items: center; text-align: left; padding-inline: 6px 8px; }
+.roulette-tool .roulette-tool-icon { --sprite-size: 28px; grid-column: 1; grid-row: 1 / span 2; filter: drop-shadow(0 2px 2px #0009); }
+/* A credit coin is the atlas coin with its count on top; the brass rim brightens when it is the amount chosen. */
+.roulette-coin {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000c;
+}
+.roulette-coin .roulette-coin-art { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; }
+/* The chosen coin is ringed by a shadow that follows the round button, so the shared keyboard focus outline stays visible on it. */
+.roulette-coin[aria-pressed="true"] { box-shadow: 0 0 0 2px #f6dc9c, 0 0 10px 2px #f0cd8f99; }
+.roulette-coin[aria-pressed="false"] .roulette-coin-art { filter: saturate(.75) brightness(.85); }
 .roulette-tool:disabled { opacity: .45; }
+.roulette-credits { display: flex; align-items: center; gap: 6px; }
+.roulette-credits .roulette-credits-art { --sprite-size: 28px; margin-block: -4px; filter: drop-shadow(0 2px 2px #0009); }
 .roulette-hint { color: #f0e7d4; font-size: 12px; }
 
 .lobby-seats .seat-bot-actions {
