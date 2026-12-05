@@ -5,6 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | resart | ihaelam-ui-MacBookPro | autopilot | 2026-12-05T07:49Z | 2026-12-05T07:49Z | - | gusta-session-self-improve-resart-833c60dc | fe4f9959fc29 | 2179067a0cd352b39ae0c9d7 |
+| eqfix | ihaelam-ui-MacBookPro | autopilot | 2026-12-05T08:58Z | 2026-12-05T08:58Z | - | gusta-session-start-eqfix-b77cd4ca | 77232e732ad7 | ba523ecf57471af4b72c45ce |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
