@@ -10,7 +10,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 3 | 3 | - | 0 |
+| ARCH | 4 | 3 | ARCH-2✎ | 0 |
 | DESIGN | 8 | 8 | - | 0 |
 | GAMES | 23 | 23 | - | 0 |
 | PLAY | 8 | 8 | - | 1 |
@@ -34,4 +34,4 @@
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-create-task ARCH
