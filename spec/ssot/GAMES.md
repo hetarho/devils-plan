@@ -149,7 +149,7 @@
 - r22 261205 GAMES-16✎ Prefer broadcast transitions first → balance transition errors and the full score range, and lead players toward the intended meaning with familiar computer hints.
 - r21 261204 GAMES-19+ Symmetry Puzzle on an 8×6 square grid with six right-angle polyominoes per colour → a gridless private bench of original polygon pieces turned to any angle, judged by geometry at the buzzer.
 - r20 261204 GAMES-4✎ Shared catalogue illustrations → a distinct cover for each game in the picker and tournament introduction.
-- r19 261204 GAMES-16✎ Calibrate Hidden Word for broadcast transitions and indirect associations.
+- r19 261204 GAMES-16✎ Hidden Word with unspecified calibration priorities → recognize indirect associations and prioritize broadcast transitions.
 - r18 261204 GAMES-18✎ Insertion for every occupied drop → hand insertion and exchange between occupied slots.
 - r17 261204 GAMES-18+ private movement-card placement and reordering.
 - r16 261204 GAMES-7✎ GAMES-16✎ One ballot for selection three → three steps. Add the Mystery Exchange prize token and holder blackout, one-by-one leftover chips, five fixed differences, buzzers for both piece puzzles and no flipping in Symmetry.

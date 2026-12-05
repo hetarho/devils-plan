@@ -163,6 +163,41 @@ test("hidden word opens guessing for broadcast clues with playable answers", () 
   }
 });
 
+test("hidden word keeps weak contextual clues below stronger everyday clues", () => {
+  const { similarity } = matches["word-compass"];
+  for (const [answer, weak, strong] of [
+    ["여치", ["관고", "여상"], "곤충"],
+    ["빙하", ["염분", "바지선"], "만년설"],
+    ["매미", ["숨", "취객"], "곤충"],
+    ["햄버거", ["찐빵", "스키야키"], "빵"],
+  ]) {
+    assert.ok(similarity(answer, strong) >= 95, `${answer} / ${strong}`);
+    for (const hint of weak) assert.ok(similarity(answer, hint) < 95, `${answer} / ${hint}`);
+  }
+});
+
+test("a normal Hidden Word bot gives an ordinary clue before a decisive clue", () => {
+  for (const [answer, ordinary, decisive] of [
+    ["여치", ["더듬이", "수컷", "울음소리", "뒷다리"], ["곤충", "메뚜기", "귀뚜라미", "사마귀", "베짱이"]],
+    ["형광펜", ["필기", "잉크", "표시"], ["밑줄", "형광", "펜"]],
+  ]) {
+    const { engine, game } = setup("word-compass", { players: [{ ...duo[0], bot: true }, duo[1]] });
+    game.order = ["a", "b"];
+    game.envelopes[0] = [answer, "사과", "북", "도마", "포도"];
+    game.envelopes[1] = ["연필", "차", "인형", "베개", "시계"];
+    assert.ok(act(engine, game, "a", "envelope", { index: 0 }));
+    assert.ok(act(engine, game, "b", "envelope", { index: 1 }));
+    assert.ok(act(engine, game, "a", "choose", { value: answer }));
+    assert.ok(act(engine, game, "b", "choose", { value: "연필" }));
+    engine.advance(game, game.botAt);
+    assert.equal(game.phase, "hints");
+    assert.ok(ordinary.includes(game.hints[0].word), game.hints[0].word);
+    engine.advance(game, game.botAt);
+    assert.equal(game.phase, "guesses");
+    assert.ok(decisive.includes(game.hints[1].word), game.hints[1].word);
+  }
+});
+
 test("hidden word reveals the closest noun on the hint cap or deadline and scores missed stages in order", () => {
   const { engine, game } = hiddenWordTable();
   const speaker = game.speaker;

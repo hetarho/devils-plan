@@ -25,6 +25,8 @@ const prepTime = 30 * 60000;
 const selectionTime = 45000;
 const revealTime = 6500;
 const probeLimit = 60;
+const openingHintsByLevel = { easy: 2, normal: 1, hard: 0 };
+const clueScoreWindow = 10;
 const activeSeats = game => game.seats.filter(seat => !seat.left);
 const noun = value => typeof value === "string" ? value.normalize("NFC").trim() : "";
 const koreanWord = /^[가-힣]{1,15}$/;
@@ -132,6 +134,29 @@ function chooseWord(game, seat, word, now) {
 function unusedNeighbors(game) {
   const used = new Set(game.hints.map(hint => hint.word));
   return answers[game.secret].nearest.map(index => words[index]).filter(word => !used.has(word));
+}
+
+function pickBotHint(game, speaker) {
+  const used = new Set(game.hints.map(hint => hint.word));
+  const shortlist = answers[game.secret].botHints ?? answers[game.secret].nearest;
+  const candidates = shortlist.map(index => words[index]).filter(word => !used.has(word));
+  const level = botLevel(speaker, game.botDifficulty);
+  const stageHints = game.hints.filter(hint => hint.stage === game.stage).length;
+  const opening = stageHints < openingHintsByLevel[level] - (game.stage - 1);
+  const preferred = candidates.filter(word => (similarity(game.secret, word) < threshold) === opening);
+  const pool = preferred.length ? preferred : candidates;
+  if (opening || !game.hints.length || pool.length < 2) return game.random.pick(pool.slice(0, 3));
+
+  // Break close choices in favor of a clue that narrows the possibilities left by the visible scores.
+  const contenders = answerWords.filter(answer => !used.has(answer) && game.hints.every(({ word, score }) =>
+    Math.abs(similarity(answer, word) - score) <= clueScoreWindow));
+  const ranked = pool.slice(0, 6).map((word, index) => {
+    const score = similarity(game.secret, word);
+    const remaining = contenders.filter(answer => answer !== word &&
+      Math.abs(similarity(answer, word) - score) <= clueScoreWindow).length;
+    return { word, cost: remaining + index * contenders.length / 15 };
+  }).sort((a, b) => a.cost - b.cost);
+  return game.random.pick(ranked.slice(0, 2)).word;
 }
 
 function addHint(game, word, automatic = false) {
@@ -347,13 +372,8 @@ export const hiddenWord = {
       const speaker = seatFor(game, game.speaker);
       if (expired) startGuessing(game, now, true);
       else if (ready(speaker)) {
-        const candidates = unusedNeighbors(game);
-        const level = botLevel(speaker, game.botDifficulty);
-        const step = game.hints.filter(hint => hint.stage === game.stage).length;
-        const weaker = level === "easy" && step < 2 || level === "normal" && step === 0;
-        const pool = weaker ? candidates.filter(word => similarity(game.secret, word) < threshold) :
-          candidates.filter(word => similarity(game.secret, word) >= threshold && similarity(game.secret, word) <= threshold + 1);
-        submitHint(game, game.random.pick(pool.length ? pool : candidates.slice(0, 4)), now);
+        const hint = pickBotHint(game, speaker);
+        if (hint) submitHint(game, hint, now);
         if (game.phase === phase) scheduleBots(game, now, botDelay(game));
       }
     } else if (phase === "guesses") {

@@ -37,14 +37,25 @@ class GlossNeighbors:
         self.embeddings = np.stack([vector for _, vector in senses])
         self.size = len(indices)
         self.covered = np.bincount(self.owners, minlength=self.size) > 0
+        self.senses = {indices[word]: np.stack([embeddings[text] for text in texts])
+                       for word, texts in definitions.items()}
 
-    def closest(self, index, count):
-        selected = np.zeros(self.size, dtype=bool)
+    def similarities(self, index, sense=None):
+        best = np.zeros(self.size, dtype=np.float32)
         if self.covered[index]:
-            cosine = self.embeddings @ self.embeddings[self.owners == index].T
-            best = np.full(self.size, -np.inf, dtype=np.float32)
+            query = self.senses[index] if sense is None else self.senses[index][sense:sense + 1]
+            cosine = self.embeddings @ query.T
             np.maximum.at(best, self.owners, cosine.max(axis=1))
-            best[index] = -np.inf
-            closest = np.argsort(-best, kind="stable")[:count]
-            selected[closest] = np.isfinite(best[closest])
-        return selected
+        best[index] = 0
+        return best
+
+    def intended_sense(self, index, peers, category_support):
+        senses = self.senses.get(index)
+        if senses is None or len(senses) == 1:
+            return None
+        nearby = [(senses @ self.senses[peer].T).max(axis=1)
+                  for peer in peers if peer != index and self.covered[peer]]
+        if not nearby:
+            return None
+        support = np.sort(nearby, axis=0)[-3:].mean(axis=0)
+        return int((support + .12 * category_support).argmax())

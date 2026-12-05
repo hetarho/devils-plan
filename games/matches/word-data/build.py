@@ -15,7 +15,8 @@ from signals import AssociationSignals, count_sentences, read_dictionary
 
 
 DATA_DIR = Path(__file__).parent
-ANSWERS = (DATA_DIR / "answers.txt").read_text(encoding="utf-8").split()
+ANSWER_GROUPS = [line.split() for line in (DATA_DIR / "answers.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
+ANSWERS = [word for group in ANSWER_GROUPS for word in group]
 KOREAN_WORD = re.compile(r"[가-힣]{1,15}\Z")
 
 
@@ -114,35 +115,51 @@ def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
     return words, answers, scores
 
 
-def build_broadcast_lookup(signals, articles, glosses, examples):
-    from broadcast import collect_samples, evaluate, for_answer
+def read_reviewed_clues(indices):
+    reviewed = {}
+    with (DATA_DIR / "reviewed-clues.tsv").open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            answer = row["answer"]
+            opening = row["opening"].split()
+            decisive = row["decisive"].split()
+            clues = opening + decisive
+            if (answer not in ANSWERS or answer in reviewed or answer in clues or len(set(clues)) != len(clues)):
+                raise ValueError(f"Invalid reviewed clues for {answer}")
+            reviewed[answer] = ([indices[word] for word in opening], [indices[word] for word in decisive])
+    return reviewed
 
-    samples = collect_samples(signals, articles, glosses, examples)
+
+def build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples):
+    from bot_clues import BotClues
+    from broadcast import BroadcastEvidence, LOW_SCORE, collect_samples, evaluate
+
+    broadcast = BroadcastEvidence(signals, articles, glosses, definitions)
+    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
+    samples = collect_samples(broadcast, examples)
     model, held_out, fitted = evaluate(samples)
     observed = samples.expected[samples.kind == "show"]
     high = observed >= 95
+    low = observed < LOW_SCORE
     for label, predicted in (("Held-out answers", held_out), ("Fitted", fitted)):
+        error = np.abs(predicted - observed)
         print(f"{label}: high clues {np.sum(predicted[high] >= 95)}/{high.sum()}, "
               f"early transitions {np.sum(predicted[~high] >= 95)}/{(~high).sum()}, "
-              f"ordinary MAE {np.abs(predicted[~high] - observed[~high]).mean():.2f}, "
-              f"ordinary mean {predicted[~high].mean():.2f} (broadcast {observed[~high].mean():.2f})")
+              f"ordinary MAE {error[~high].mean():.2f}, low MAE {error[low].mean():.2f}, "
+              f"ordinary mean {predicted[~high].mean():.2f} (broadcast {observed[~high].mean():.2f})", flush=True)
     if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
         raise ValueError("Envelope answers must be unique supported nouns")
     scores = np.empty((len(signals.words), len(ANSWERS)), dtype=np.uint8)
     answers = {}
+    reviewed = read_reviewed_clues(signals.indices)
     _, nearest = rank_lookup(len(signals.words) - 1)
     for column, answer in enumerate(ANSWERS):
-        evidence, direct_order = for_answer(answer, signals, articles, glosses)
-        band = model.near_cutoff(evidence.take(direct_order[:2048]), evidence)
-        encoded = (2 * model.score(evidence, band)).astype(np.uint8)
+        evidence, direct_order = broadcast.for_answer(answer)
+        encoded = (2 * model.score(evidence)).astype(np.uint8)
+        opening, decisive = reviewed.get(answer, ([], []))
+        encoded[decisive] = np.maximum(encoded[decisive], 190)
         ranked = direct_order[np.argsort(-encoded[direct_order].astype(np.int16), kind="stable")]
-        # Bots need alternatives on both sides of the transition even for very broad answers.
-        strongest = ranked[:len(nearest)]
-        ordinary = ranked[encoded[ranked] < 190][:32]
-        near_cutoff = ranked[(encoded[ranked] >= 190) & (encoded[ranked] <= 192)][:32]
-        keep = np.zeros(len(encoded), dtype=bool)
-        keep[np.concatenate((strongest, ordinary, near_cutoff))] = True
-        answers[answer] = {"nearest": ranked[keep[ranked]].tolist()}
+        answers[answer] = {"nearest": ranked[:len(nearest)].tolist(),
+                           "botHints": bot_clues.for_answer(answer, encoded, evidence, opening + decisive)}
         encoded[signals.indices[answer]] = 200
         scores[:, column] = encoded
     return signals.words, answers, scores
@@ -179,7 +196,7 @@ if __name__ == "__main__":
         reference_words = {answer for answer, _, _ in examples}
         reference_words.update(answer for answer, _, _, _ in GAME_EXAMPLES)
         corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
-        definitions, relations = read_dictionary(args.dictionary, vectors)
+        definitions, relations, categories = read_dictionary(args.dictionary, vectors)
         signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
         if args.gloss_model:
             from articles import ArticleAssociations, article_terms
@@ -189,7 +206,7 @@ if __name__ == "__main__":
             articles = ArticleAssociations(documents, signals, definitions)
             encoded = encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer)
             glosses = GlossNeighbors(definitions, signals.indices, encoded)
-            write_lookup(*build_broadcast_lookup(signals, articles, glosses, examples))
+            write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples))
             raise SystemExit(0)
         buckets, near = rank_lookup(len(vectors) - 1)
         weights, curve, penalty = calibrate(signals, examples, buckets, len(near))

@@ -39,6 +39,7 @@ def fields(value):
 
 def read_dictionary(path, vocabulary):
     definitions = defaultdict(list)
+    categories = defaultdict(list)
     relations = defaultdict(dict)
     with ZipFile(path) as archive:
         for member in sorted(archive.namelist()):
@@ -51,19 +52,21 @@ def read_dictionary(path, vocabulary):
                 if not lemmas:
                     continue
                 word = fields(lemmas[0]["feat"]).get("writtenForm")
-                if word not in vocabulary or fields(entry.get("feat")).get("partOfSpeech") != "명사":
+                metadata = fields(entry.get("feat"))
+                if word not in vocabulary or metadata.get("partOfSpeech") != "명사":
                     continue
                 for sense in entries(entry.get("Sense")):
                     definition = fields(sense.get("feat")).get("definition")
                     if definition:
                         definitions[word].append(definition)
+                        categories[word].append(metadata.get("semanticCategory", ""))
                     for related in entries(sense.get("SenseRelation")):
                         relation = fields(related["feat"])
                         kind = relation.get("type")
                         other = relation.get("lemma")
                         if kind in DIRECT_RELATIONS and other in vocabulary:
                             connect(relations, word, other, DIRECT_RELATIONS[kind])
-    return definitions, relations
+    return definitions, relations, categories
 
 
 def connect(relations, left, right, strength):

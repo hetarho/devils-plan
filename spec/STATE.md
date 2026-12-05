@@ -25,7 +25,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T047 | Improve Hidden Word clue usefulness | GAMES | - | todo | - |
+| T047 | Improve Hidden Word clue usefulness | GAMES | - | doing@261205.wordhint | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
