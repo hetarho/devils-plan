@@ -26,7 +26,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T042 | Picture props on the generic match screen | ARCH | - | todo | match-props |
 | T043 | Picture rocks, chips and stands in Heavy 13 | ARCH | - | todo | table-pieces |
 | T044 | Picture tiles, tools and credits in Russian Roulette | ARCH | - | todo | roulette-tiles |
 | T045 | Picture stones, pawns and the piece count | ARCH | - | todo | table-pieces |
@@ -36,6 +35,7 @@
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
+| resart | 3 | 5 | 1 | 4 | 0 | 0 | 3 | 2026-12-05T08:34:03.144Z | [history](work/resart.json) |
 
 ## next
 - inspect work board for remaining tasks

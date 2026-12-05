@@ -443,10 +443,10 @@ function flagDraftWriter() {
   };
 }
 
-function openTabletop(load, onPlay) {
+function openTabletop(load, onPlay, gameId) {
   const target = $("variant-board");
   const loaded = loadedTabletops.get(load);
-  if (loaded) return loaded(target, onPlay);
+  if (loaded) return loaded(target, onPlay, gameId);
 
   const placeholder = document.createElement("div");
   const message = document.createElement("p");
@@ -463,7 +463,7 @@ function openTabletop(load, onPlay) {
     if (phase === "disposed") return;
     const { state, selfId, serverTime, receivedAt } = latest;
     latest = undefined;
-    view = createView(target, onPlay);
+    view = createView(target, onPlay, gameId);
     // Account for time spent waiting for the module, even when the room did not change.
     view.update(state, selfId, serverTime + performance.now() - receivedAt);
     phase = "ready";
@@ -538,7 +538,7 @@ function renderGame(oldRoom, serverTime) {
           return roomAction("turn", trigger, { gameIndex, matchId, turn: room.match.turn, value: { type: "garden", gardenTurn: turn, move: value } });
         }
         return roomAction("turn", trigger, { gameIndex, matchId, turn, value });
-      });
+      }, gameId);
     } else if (roulette) {
       challenge.clear();
       renderRoulette($("variant-board"), roulette, selfId, (trigger, value) => {
