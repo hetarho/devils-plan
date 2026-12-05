@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | ARCH | 3 | 3 | - | 0 |
 | DESIGN | 8 | 8 | - | 0 |
-| GAMES | 21 | 21 | - | 0 |
+| GAMES | 22 | 22 | - | 0 |
 | PLAY | 7 | 7 | - | 1 |
 
 ## review
@@ -25,6 +25,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T047 | Improve Hidden Word clue usefulness | GAMES | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -32,4 +33,4 @@
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 
 ## next
-- inspect work board for remaining tasks
+- gusta-implement-task T047

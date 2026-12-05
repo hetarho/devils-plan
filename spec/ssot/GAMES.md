@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r21 | Original family games inspired by the previously researched Season 3 catalogue
+> r22 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -66,7 +66,8 @@
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](../reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
-  - Hidden Word recognizes direct and indirect associations through shared concepts. Select its scoring model first by how often observed broadcast clues of 95% or higher reach the guessing phase. Then match the remaining broadcast percentages. Evaluate on entire withheld answer groups and report premature transitions.
+  - Hidden Word scores direct and indirect associations through shared concepts. Calibrate against the full range of broadcast scores. Evaluate on entire withheld answer groups and report missed transitions, premature transitions, and per-clue error on ordinary and low scores.
+  - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun.
   - See the [Hidden Word episode evidence and room acceptance](../reports/261203-hidword.md).
   - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](../reports/261204-bcast.md) lists the evidence.
     - Mystery Exchange awards the prize token when any player ends with ten million won or more. A player who holds, buys or sells a secret stock cannot see their cash while it is sealed.
@@ -145,6 +146,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r22 261205 GAMES-16✎ Prefer broadcast transitions first → balance transition errors and the full score range, and lead players toward the intended meaning with familiar computer hints.
 - r21 261204 GAMES-19+ Symmetry Puzzle on an 8×6 square grid with six right-angle polyominoes per colour → a gridless private bench of original polygon pieces turned to any angle, judged by geometry at the buzzer.
 - r20 261204 GAMES-4✎ Shared catalogue illustrations → a distinct cover for each game in the picker and tournament introduction.
 - r19 261204 GAMES-16✎ Calibrate Hidden Word for broadcast transitions and indirect associations.
