@@ -31,6 +31,7 @@
 - 261204 decided review/stage-fit-261204: 게임판과 상태 영역에 중복 레이아웃 발생 → 관측 요청을 프레임 단위로 합침 (alt: 현행 유지 | 배치 방식 재설계)
 
 ## log
+- 261205 gusta-create-task review/picture-props-261205 F1-F6 → T042-T045
 - 261204 fix wall-go: board keeps one size and place; status line keeps the turn clock room (T040, DESIGN r8)
 - 261204 T040 done
 - 261204 T041 integrated
@@ -50,4 +51,3 @@
 - 261204 design room picker: fade mode highlights across each card and keep the catalogue still during selection
 - 261204 T030 done
 - 261204 T029 done
-- 261204 T028 done
