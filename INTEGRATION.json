@@ -290,8 +290,8 @@
       "branch": "gusta-session-start-eqfix-b77cd4ca",
       "head": "77232e732ad7564b83974765b2fe023059b101df",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-05T08:57:31.670Z",
+      "status": "ready",
+      "at": "2026-12-05T08:57:34.407Z",
       "agentChecks": [],
       "verificationCommands": []
     }
