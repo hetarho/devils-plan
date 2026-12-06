@@ -23,8 +23,10 @@ function location(index) {
 // Frames of the boards atlas (assets/matches/boards-atlas.json) this table draws as pictures of its own.
 const BOARDS_ATLAS = "/assets/matches/boards-atlas.webp";
 const BLACK_STONE = 0, IVORY_STONE = 1, CHIP_STACK = 3, TARGET_MARKER = 14;
-// While I bid, my chips on a marked point stand beside it, across the line, so they never cover the next point of the line.
-const across = { 1: [0, -1], [GOMOKU_SIZE]: [-1, 0], [GOMOKU_SIZE + 1]: [.72, -.72], [GOMOKU_SIZE - 1]: [-.72, -.72] };
+// While I bid, my chips on a marked point stand on a free point beside it, so they cover no stone and no other marked point:
+// straight across the line (one step of `across` for its kind of line) when that side is free, else another free neighbour.
+const across = { 1: [0, -1], [GOMOKU_SIZE]: [-1, 0], [GOMOKU_SIZE + 1]: [1, -1], [GOMOKU_SIZE - 1]: [-1, -1] };
+const around = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 
 const starLines = [3, (GOMOKU_SIZE - 1) / 2, GOMOKU_SIZE - 4];
 const stars = new Set(starLines.flatMap(y => starLines.map(x => gomokuField(x, y))));
@@ -65,7 +67,9 @@ export function createGomokuView(target, onPlay) {
   // The board takes whatever room the table has left, so it sits in a box that measures that room.
   const fit = node("div", "board-fit");
   fit.append(grid);
-  table.append(head, seats, fit, tray);
+  // The bid's note, where the stage leaves room above the board (else it stays in the tray).
+  const brief = node("p", "gomoku-brief");
+  table.append(head, seats, fit, brief, tray);
   const info = createInfo(table);
   info.append(guide);
   target.replaceChildren(table);
@@ -137,15 +141,30 @@ export function createGomokuView(target, onPlay) {
     return game.marks.map((cell, index) => mine.locked ? game.bid?.[index] : coins[index]);
   }
 
-  function placeStakes() {
-    let [dx, dy] = across[game.marks[1] - game.marks[0]] ?? [0, -1];
-    const off = cell => {
-      const x = cell % GOMOKU_SIZE + Math.sign(dx), y = Math.floor(cell / GOMOKU_SIZE) + Math.sign(dy);
-      return x < 0 || y < 0 || x >= GOMOKU_SIZE || y >= GOMOKU_SIZE;
-    };
-    if (game.marks.some(off)) [dx, dy] = [-dx, -dy];
-    grid.style.setProperty("--stake-x", dx);
-    grid.style.setProperty("--stake-y", dy);
+  // Where each marked point's chip stands, as a step [dx, dy] to a free point (no stone, not marked, not another chip's,
+  // and nearer to this marked point than to the others), or null when no point beside it is free: then the count is
+  // in the point's row of the tray only. All three take the same side of the line when its points are free.
+  function placeStakes(order) {
+    const points = order.map(cell => [cell % GOMOKU_SIZE, Math.floor(cell / GOMOKU_SIZE)]);
+    const free = (x, y) => { const cell = gomokuField(x, y); return cell >= 0 && game.board[cell] === null && !order.includes(cell); };
+    const [ax, ay] = across[Math.abs(order[1] - order[0])] ?? [0, -1];
+    const sides = [1, -1].sort((a, b) => points.filter(([x, y]) => free(x + b * ax, y + b * ay)).length - points.filter(([x, y]) => free(x + a * ax, y + a * ay)).length);
+    for (const side of sides) if (points.every(([x, y]) => free(x + side * ax, y + side * ay))) return points.map(() => [side * ax, side * ay]);
+    const distance = ([x, y], [px, py]) => (x - px) ** 2 + (y - py) ** 2;
+    const taken = new Set();
+    // Straight across first, then past the end of the line, then the other points touching it, then two points across.
+    const along = [points[1][0] - points[0][0], points[1][1] - points[0][1]];
+    const steps = [...sides.map(side => [side * ax, side * ay]), along, along.map(v => -v), ...around, ...sides.map(side => [2 * side * ax, 2 * side * ay])];
+    return points.map((point, own) => {
+      for (const [dx, dy] of steps) {
+        const spot = [point[0] + dx, point[1] + dy];
+        const cell = gomokuField(...spot);
+        if (!free(...spot) || taken.has(cell) || points.some((other, at) => at !== own && distance(spot, other) <= distance(spot, point))) continue;
+        taken.add(cell);
+        return [dx, dy];
+      }
+      return null;
+    });
   }
 
   function updateFields() {
@@ -155,7 +174,7 @@ export function createGomokuView(target, onPlay) {
     const next = hints();
     const order = game.phase === "bid" ? game.marks : [];
     const staked = stakes();
-    if (order.length) placeStakes();
+    const spots = staked.length ? placeStakes(order) : [];
     for (const [index, field] of fields.entries()) {
       const color = game.board[index];
       const labels = [];
@@ -170,8 +189,13 @@ export function createGomokuView(target, onPlay) {
       const place = order.indexOf(index);
       if (place < 0) delete field.dataset.order;
       else field.dataset.order = place + 1;
-      if (place < 0 || staked[place] === undefined) delete field.dataset.stake;
-      else field.dataset.stake = staked[place];
+      const spot = spots[place];
+      if (place < 0 || staked[place] === undefined || !spot) delete field.dataset.stake;
+      else {
+        field.dataset.stake = staked[place];
+        field.style.setProperty("--stake-x", spot[0]);
+        field.style.setProperty("--stake-y", spot[1]);
+      }
       if (color === 0) labels.push("흑돌");
       if (color === 1) labels.push("백돌");
       if (preview.has(index)) labels.push("선택");
@@ -193,14 +217,19 @@ export function createGomokuView(target, onPlay) {
 
   const spent = bid => bid.reduce((total, coin) => total + coin, 0);
 
-  // My purse beside the steppers: the chips still to place over the round's total, and what the rest carries over.
-  function purse(left, note) {
+  // My purse beside the steppers: the chips still to place over the round's total, and what the rest carries over. The
+  // note is made of parts; a part marked `more` (the least bid, the reason of the tie) gives way in a tray with no room
+  // for it. Where the stage has room above the board the whole note stands there instead (`brief`, play.css).
+  function purse(left, parts) {
     const box = node("div", "gomoku-purse");
     const count = node("p", "gomoku-left");
     count.append(node("strong", "", String(left)), node("span", "", ` / ${game.coins}`));
     box.classList.toggle("is-spent", left < 1);
     box.append(atlasSprite(BOARDS_ATLAS, CHIP_STACK, "gomoku-stack"), node("span", "gomoku-purse-label", left < 1 ? "다 걸었어요" : "남은 칩"), count);
-    return [box, node("p", "gomoku-note", note)];
+    const note = node("p", "gomoku-note");
+    note.append(...parts.map(([text, more]) => more ? node("span", "gomoku-note-more", text) : text));
+    brief.replaceChildren(...parts.map(([text]) => text));
+    return [box, note];
   }
 
   // One row per marked point, numbered as on the board: the point's number, then my chips on it.
@@ -213,13 +242,14 @@ export function createGomokuView(target, onPlay) {
 
   function drawBid() {
     const remaining = game.coins - spent(coins);
-    const tie = game.seats.length === 1 ? "혼자라 모두 내 돌이에요." : game.selectorId === self ? "같은 수면 상대 돌이에요." : "같은 수면 내 돌이에요.";
+    const tie = game.seats.length === 1 ? [["혼자라 모두 내 돌이에요."]] : game.selectorId === self ?
+      [["내가 고른 라운드라 ", true], ["같은 수면 상대 돌이에요."]] : [["상대가 고른 라운드라 ", true], ["같은 수면 내 돌이에요."]];
     for (const [index, group] of adjusted.entries()) {
       group.total.textContent = String(coins[index]);
       group.less.disabled = coins[index] <= 1;
       group.more.disabled = remaining < 1;
     }
-    wallet.replaceChildren(...purse(remaining, `이대로 걸면 다음 라운드는 ${10 + Math.floor(remaining / 2)}개로 시작해요. ${tie}`));
+    wallet.replaceChildren(...purse(remaining, [[`이대로 걸면 다음 라운드는 ${10 + Math.floor(remaining / 2)}개로 시작해요. `], ["지점마다 1개 이상 걸어요. ", true], ...tie]));
     updateFields();
   }
 
@@ -227,6 +257,7 @@ export function createGomokuView(target, onPlay) {
   function drawTray() {
     const mine = game.seats.find(seat => seat.id === self);
     controls.replaceChildren();
+    brief.replaceChildren();
     confirm = undefined;
     adjusted = undefined;
     const betting = game.phase === "bid" && mine;
@@ -252,7 +283,7 @@ export function createGomokuView(target, onPlay) {
       if (mine.locked) {
         const bid = game.bid ?? [];
         votes.append(...game.marks.map((index, offset) => pointRow(index, offset, bid[offset] ?? "?").group));
-        wallet.replaceChildren(...purse(game.coins - spent(bid), "이대로 걸었어요. 돌이 놓일 때까지 기다려 주세요."));
+        wallet.replaceChildren(...purse(game.coins - spent(bid), [["이대로 걸었어요. 돌이 놓일 때까지 기다려 주세요."]]));
         return;
       }
       adjusted = game.marks.map((index, offset) => {
@@ -320,14 +351,33 @@ export function createGomokuView(target, onPlay) {
     if (fresh) animate(last, "fx-rise");
   }
 
+  // The stage, not the page, scrolls so that the finished five stands in the middle of what it shows.
+  function showFive() {
+    const line = game?.result?.lines?.[0];
+    if (!line?.length || !grid.isConnected) return;
+    let box = grid.parentElement;
+    while (box && box !== document.body && !(box.scrollHeight > box.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+    if (!box || box === document.body) return;
+    const ends = [line[0], line.at(-1)].map(cell => fields[cell].getBoundingClientRect());
+    const view = box.getBoundingClientRect();
+    box.scrollTop += (Math.min(...ends.map(end => end.top)) + Math.max(...ends.map(end => end.bottom))) / 2 - (view.top + view.height / 2);
+  }
+  // A held board size stays only while the window keeps the size it had when the game ended.
+  const release = () => table.style.removeProperty("--gomoku-held");
+  addEventListener("resize", release);
+
   return {
     update(next, selfId) {
       const changed = game?.turn !== next.turn;
       const locked = game?.seats.find(seat => seat.id === selfId)?.locked !== next.seats.find(seat => seat.id === selfId)?.locked;
       // Stones won in a round are set down one after another.
       const placed = game ? next.board.flatMap((color, index) => color !== null && game.board[index] === null ? [index] : []) : [];
-      // The board keeps the size it had during the game where the shell's end row leaves the stage too short (play.css).
-      if (game && game.phase !== "finished" && next.phase === "finished") table.style.setProperty("--gomoku-held", `${grid.getBoundingClientRect().width}px`);
+      // The board keeps the size it had during the game where the shell's end row leaves the stage too short (play.css),
+      // until the window changes size; and where the stage scrolls the table, the finished five is brought into view.
+      if (game && game.phase !== "finished" && next.phase === "finished") {
+        table.style.setProperty("--gomoku-held", `${grid.getBoundingClientRect().width}px`);
+        setTimeout(showFive, 400);
+      }
       game = next;
       self = selfId;
       if (changed) {
@@ -349,6 +399,6 @@ export function createGomokuView(target, onPlay) {
         setTimeout(() => sound("place"), order * 140 + 180);
       }
     },
-    destroy() { info.remove(); target.replaceChildren(); },
+    destroy() { removeEventListener("resize", release); info.remove(); target.replaceChildren(); },
   };
 }

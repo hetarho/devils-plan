@@ -190,7 +190,8 @@
 @keyframes gomoku-halo-in { from { opacity: 0; scale: .7; } }
 .gomoku-cell.marked:not(.black):not(.ivory)::before { animation: fx-pop .28s cubic-bezier(.2, 1.5, .4, 1); }
 /* While the chips are bid, a marked point carries its number in the line, the number its stepper carries, and my chips on it
-   stand beside it on a betting chip, across the line (--stake-x and --stake-y), so no number covers the next point. */
+   stand on a betting chip as "×N" on a free point beside it (--stake-x and --stake-y, chosen by the view), so the chip
+   covers no stone and no other marked point: a chip a little wider than a point stops short of the stones around it. */
 .gomoku-grid { --gomoku-cell: calc((min(100cqw, 100cqh) - var(--gomoku-edge, 14px) - 2 * var(--gomoku-pad, 7px)) / var(--gomoku-size, 19)); }
 .gomoku-cell[data-order] { z-index: 2; }
 .gomoku-cell.marked[data-order]::before {
@@ -198,11 +199,11 @@
   color: #fff3d6; font-weight: 850; font-size: max(10px, calc(var(--gomoku-cell) * .62)); line-height: 1; text-shadow: 0 1px 2px #000, 0 0 3px #000c;
 }
 .gomoku-cell.marked[data-stake]:not(.black):not(.ivory)::after {
-  content: attr(data-stake); position: absolute; z-index: 1; inset: auto;
-  left: calc(50% + var(--stake-x, 0) * 92%); top: calc(50% + var(--stake-y, -1) * 92%); translate: -50% -50%;
-  width: max(18px, 118%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  content: "×" attr(data-stake); position: absolute; z-index: 1; inset: auto;
+  left: calc(50% + var(--stake-x, 0) * 100%); top: calc(50% + var(--stake-y, -1) * 100%); translate: -50% -50%;
+  width: 112%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
   background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 90%, #0000);
-  color: #281d11; font-weight: 850; font-size: max(11px, calc(var(--gomoku-cell) * .66)); line-height: 1; text-shadow: 0 1px 0 #ffffff60;
+  color: #281d11; font-weight: 850; font-size: max(10px, calc(var(--gomoku-cell) * .56)); letter-spacing: -.06em; line-height: 1; text-shadow: 0 1px 0 #ffffff60;
   filter: drop-shadow(0 1px 1px #000b); pointer-events: none;
 }
 .gomoku-cell.five::before { animation: gomoku-five .8s ease-in-out infinite alternate; }
@@ -258,6 +259,9 @@
 .gomoku-rules p { margin: 5px 0 0; }
 
 :root {
+/* The note's least bid and the reason of the tie, and the note above the board, show only where play.css finds room. */
+.gomoku-note-more, .gomoku-brief { display: none; }
+.gomoku-brief { margin: 0; font-size: 14px; line-height: 19px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
   --boards-atlas: url("/assets/matches/boards-atlas.webp");
   --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
   --wall-board-light: #c4b694;

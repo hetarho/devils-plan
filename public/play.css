@@ -278,8 +278,17 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .gomoku-table.is-over {
     grid-template: "board" minmax(0, 1fr) "msg" 40px "seats" 22px "tray" calc(var(--gomoku-tray) - 68px) / minmax(0, 1fr);
   }
-  #game .gomoku-table.is-over .board-fit .gomoku-grid { width: var(--gomoku-held, calc(min(100cqw, 100cqh) - var(--gomoku-edge))); }
+  /* The held size never exceeds the room: the view drops it when the window changes size, and until then it is clamped. */
+  #game .gomoku-table.is-over .board-fit .gomoku-grid { width: min(var(--gomoku-held, 100vmax), calc(min(100cqw, 100cqh) - var(--gomoku-edge))); }
   #game .gomoku-table.is-over .gomoku-title { display: none; }
+}
+/* A phone's tall stage leaves room between the seats and the board, which stands on the tray: while I bid, the whole note
+   (what the rest carries over, the least bid, the tie and why) stands there at 14px, over the board's room but clear of
+   the board, so the board keeps its box. The stage is at least 1.88 times as tall as it is wide there, so more than 100px
+   stay free above the board. */
+@container stage (min-width: 340px) and (max-aspect-ratio: 358 / 673) {
+  #game .gomoku-brief:not(:empty) { display: block; grid-area: board; align-self: start; margin-top: 10px; }
+  #game .gomoku-table:has(.gomoku-brief:not(:empty)) .gomoku-note { display: none; }
 }
 /* A stage too narrow for the rows beside the purse stacks them, and the tray takes the height of that. */
 @container stage (max-width: 339px) { #game .gomoku-table { --gomoku-tray: 248px; } }
@@ -332,6 +341,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .gomoku-table > .gomoku-head { display: contents; }
   #game .gomoku-head > .gomoku-message { grid-area: msg; }
   #game .gomoku-head > .gomoku-last { grid-area: last; }
+  /* Beside the board the tray has the height for the whole note at 14px. */
+  #game .gomoku-note { font-size: 14px; line-height: 18px; }
+  #game .gomoku-note-more { display: inline; }
   #game .wall-tray { min-height: 0; }
   /* Beside the board the tray has the height to spare, so a result row or the note of a passed turn may take a second line. */
   #game .wall-score { flex-wrap: wrap; row-gap: 0; }
