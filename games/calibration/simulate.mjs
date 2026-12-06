@@ -27,7 +27,8 @@ import { createPiggyReference, createWordReference } from "./reference-bluff-wor
 import { createEquationReference, createGradationReference } from "./reference-duels.mjs";
 import { createPieceReference, createSymmetryReference } from "./reference-pieces.mjs";
 import { createCardMemoryReference, createCodeReference } from "./reference-cards-memory.mjs";
-import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
+import { createEitherReference } from "./reference-either.mjs";
+import { BOT, meanInterval, playMatch, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
 
@@ -237,6 +238,16 @@ const adapters = {
   // a computer step lands at most 250 ms late; the references act at their own planned times.
   "memory-hands": registry("memory-hands", { seats: 4, reference: createCardMemoryReference, tick: 250 }),
   "secret-code": registry("secret-code", { seats: 4, reference: createCodeReference, tick: 250 }),
+  // Either Or, four seats (create accepts them, and every stage plays at four: Garden scales its rivalry limit to 2):
+  // ten votes, the cube stage, Rectangle Count (team or solo, and the challenge duel), Garden after selection five and
+  // Memory Poker, each seat with the room default of one piece. The match measure is the relative rank of the final
+  // ranking; `stages` adds the bot's rank in the cube stage (its solve order, unsolved seats last in the match's own
+  // shuffled order) and in Garden (its settled Garden points). The clock steps by at most 250 ms, so a computer step
+  // lands at most 250 ms late.
+  "branch-choice": withPieces(registry("branch-choice", { seats: 4, reference: createEitherReference, tick: 250, stages: {
+    cube: game => Object.fromEntries(game.rank.map((id, index) => [id, -index])),
+    garden: game => Object.fromEntries(game.garden.seats.map(seat => [seat.id, seat.points])),
+  } })),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   // Heavy 13, four seats: two sets of seven rounds on three shared stands, ranked by fewest penalties.
@@ -363,6 +374,7 @@ export const signed = value => (value >= 0 ? "+" : "-") + (Math.abs(value) * 100
 export function simulate({ game, matches, seed, levels, seats, variant }) {
   // A variant with its own measure has its own adapter.
   const adapter = adapters[game].variants?.[variant] ?? adapters[game];
+  if (adapter.stages) return runStages(adapter, { name: game, matches, seed, levels, seats });
   if (adapter.registry) return runRegistry(adapter, { name: game, matches, seed, levels, seats, variant });
   if (adapter.quiz) return runQuiz(adapter, { name: game, matches, seed, levels, seats });
   const source = randomSource(seed);
@@ -382,6 +394,25 @@ export function simulate({ game, matches, seed, levels, seats, variant }) {
     const rate = (wins + draws / 2) / matches;
     const [low, high] = wilson(rate, matches);
     lines.push(`${level.padEnd(9)} ${String(wins).padStart(4)} ${String(draws).padStart(5)} ${String(matches - wins - draws).padStart(6)} ${percent(rate)}% ${percent(low)}–${percent(high)}%`);
+  }
+  return lines.join("\n");
+}
+
+// A registry match with measured stages: per level the match rank (as runRegistry) and the bot's rank in each stage.
+function runStages(adapter, { name, matches, seed, levels, seats = adapter.seats }) {
+  const source = randomSource(seed);
+  const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
+  const lines = [`game ${name} | matches ${matches} per level | seed ${seed} | ${seats} seats, bot seat index rotates ` +
+    `0–${seats - 1} among ${seats - 1} reference seats | measure rank, stages ${Object.keys(adapter.stages).join(", ")}`,
+  "level     measure    rate target   95% interval   1/N wins share"];
+  for (const level of levels) {
+    const runs = seeds.map((match, index) => playMatch(adapter, { level, seed: match, index, seats }));
+    for (const [measure, scoresOf] of [["match", game => game.result.scores], ...Object.entries(adapter.stages)]) {
+      const scores = runs.map(scoresOf);
+      const { mean, low, high } = meanInterval(scores.map(row => relativeRank(row)));
+      const wins = scores.reduce((total, row) => total + winShare(row), 0) / matches;
+      lines.push(`${level.padEnd(9)} ${measure.padEnd(8)} ${percent(mean)}% ${percent(.5)}% ${percent(low)}–${percent(high)}% ${percent(wins)}% ${percent(1 / seats)}%`);
+    }
   }
   return lines.join("\n");
 }

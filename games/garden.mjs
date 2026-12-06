@@ -10,7 +10,10 @@ const botTime = levelTable({ beginner: 1500, easy: 1100, normal: 850, hard: 650,
 // Tiles a bot drafts from, by level (null: any tile). No level reads another seat's stance.
 // A beginner reaches for the biggest numbers, which place last and rarely find room. Hard keeps the mid tiles.
 // Expert reads the public draft and takes the least drafted of the tiles that attack for the most and still find room.
-const tilePool = levelTable({ beginner: [9, 11, 13], easy: null, normal: null, hard: [4, 6, 7, 9], expert: [7, 6, 4] });
+// Normal drafts one of the three largest tiles and attacks with any tile (attackUpTo), tuned for GAMES-20.
+const tilePool = levelTable({ beginner: [9, 11, 13], easy: null, normal: [9, 11, 13], hard: [4, 6, 7, 9], expert: [7, 6, 4] });
+// The largest tile a bot attacks with; above it the bot defends.
+const attackUpTo = levelTable({ beginner: 7, easy: 7, normal: 13, hard: 7, expert: 7 });
 
 // Drafted tiles are public (`gardenView` keeps `seat.tile`), so this reads nothing private.
 function leastDrafted(game, pool) {
@@ -250,7 +253,7 @@ function automaticMove(game, seat) {
       if (!seat.bot) return { action: "choose", tile: 3 };
       return { action: "choose", tile: level === "expert" ? leastDrafted(game, tilePool.expert) :
         random.pick(tilePool[level] ?? GARDEN_TILES.map(tile => tile.value)) };
-    case "stance": return { action: "decide", value: seat.bot && seat.tile <= 7 ? "attack" : fallback.stance };
+    case "stance": return { action: "decide", value: seat.bot && seat.tile <= attackUpTo[level] ? "attack" : fallback.stance };
     case "alliance": return { action: "decide", value: seat.bot && random.int(0, 1) ? "pair" : fallback.alliance };
     case "equipment": return { action: "decide", value: seat.bot && random.int(0, 2) ? "manholes" : fallback.equipment };
     case "pairing": {

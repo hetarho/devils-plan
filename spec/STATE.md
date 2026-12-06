@@ -31,7 +31,6 @@
 | T082 | Auction Bingo table that reads on a phone, with the round limit and the lot size on it | DESIGN | T068 T081 | todo | auction-table |
 | T083 | Auction Bingo keeps the last round's prices on the lots and a record that reads | DESIGN | T082 | todo | auction-table |
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
-| T092 | Calibrate Either Or bot levels with its votes, cube stage and Garden | GAMES | T088 T093 | todo | - |
 | T098 | Calibrate Loop Fence and Equation Tower bot levels and close the all-game report | GAMES | T087 T089 T090 T091 T092 T094 T095 T096 T097 T104 | todo | - |
 | T099 | Mystery Exchange prices, cash and orders that read on a phone | DESIGN GAMES | T064 T068 T072 | todo | market-floor |
 | T100 | Mystery Exchange shows the selected stock's rule and the thresholds on the table | DESIGN GAMES | T099 | todo | market-floor |
@@ -49,7 +48,7 @@
 | hud | 2 | 19 | 11 | 8 | 3 | 0 | 0 | 2026-12-06T09:43:57.232Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T092
+- gusta-implement-task T102
 - gusta-implement-task T099
 - gusta-implement-task T082
 - inspect work board for remaining tasks

@@ -12,10 +12,14 @@ const majority = count => Math.floor(count / 2) + 1;
 const half = count => Math.ceil(count / 2);
 const lifeSeats = count => Math.max(1, Math.round(count * 6 / 16));
 const outSeats = count => count >= 5 ? 2 : 1;
-const cubePace = levelTable({ beginner: [29850, 95000], easy: [22000, 70000], normal: [12000, 45000], hard: [6000, 24000],
+const cubePace = levelTable({ beginner: [29850, 95000], easy: [22000, 70000], normal: [12000, 36000], hard: [6000, 24000],
   expert: [4150, 16600] });
 // Chance in twenty that a bot's first cube count is off by one; normal keeps the old one in five.
 const cubeSlip = levelTable({ beginner: 8, easy: 4, normal: 4, hard: 4, expert: 0 });
+// Percent chance that a bot takes the first option of selection 4 (공공의 이익; the others keep 30 in the lower half of
+// the standings and 55 above it) and of selection 5 (점수). Normal takes the points more often (GAMES-20 calibration).
+const publicShare = levelTable({ beginner: null, easy: null, normal: 0, hard: null, expert: null });
+const pointShare = levelTable({ beginner: 85, easy: 85, normal: 100, hard: 85, expert: 85 });
 const zoneNames = { life: "생활동", jail: "감옥동", out: "탈락", left: "기권" };
 
 const playerFor = (game, id) => game.players.find(row => row.id === id);
@@ -346,14 +350,15 @@ function settleMatch(game, now) {
 
 function botVote(game, row) {
   const roll = odds => Number(game.random.int(1, 100) > odds);
+  const level = botLevel(row, game.botDifficulty);
   const order = standings(game);
   const place = order.indexOf(row);
   const squad = squadOf(game, row.id);
   switch (game.ballot) {
     case 1: return { choice: roll(55) };
     case 2: return { choice: squad?.won ? Number(squad.captain !== row.id) : squad ? roll(65) : roll(row.rectWon ? 35 : 15) };
-    case 3: return { choice: roll(place >= order.length / 2 ? 30 : 55) };
-    case 4: return { choice: roll(85) };
+    case 3: return { choice: roll(publicShare[level] ?? (place >= order.length / 2 ? 30 : 55)) };
+    case 4: return { choice: roll(pointShare[level]) };
     case 8: {
       const danger = place >= order.length - quota(game).out;
       return danger && pledgeCap(game, row.id) ? { choice: 0, pieces: pledgeCap(game, row.id) } : { choice: 1 };
