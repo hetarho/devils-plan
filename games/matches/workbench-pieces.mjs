@@ -4,7 +4,14 @@ import { randomSource, range, sum } from "../toolkit.mjs";
 const tints = ["amber", "blue", "red", "mint", "purple", "wood", "stone", "ivory"];
 const rotationSteps = 4;
 // Bot step time per seat level. GAMES-20: normal stands for an average rules-learned player (an estimate).
+// The shared table serves the 신의 시험 challenger and the vault, which have no calibration target (one participant, or
+// computers only at all-computer tables). Piece Puzzle and Symmetry Puzzle take their own tables below.
 export const playerCourses = levelTable({ beginner: 21700, easy: 16000, normal: 11000, hard: 7000, expert: 4850 });
+// Piece Puzzle, per piece placed. GAMES-20 (T097): normal measured against the independent solver in
+// games/calibration/reference-pieces.mjs; the other levels keep the shared values.
+export const pieceCourses = levelTable({ ...playerCourses, normal: 9400 });
+// Symmetry Puzzle, per piece posed (twelve per match). GAMES-20 (T097), as above.
+export const symmetryCourses = levelTable({ ...playerCourses, normal: 15800 });
 // The broadcast set no clock on the exile puzzles. This cap only keeps a room from stalling.
 const raceLimit = 15 * 60 * 1000;
 
@@ -63,25 +70,25 @@ export function raceBoard(game, working) {
   };
 }
 
-export function racePlayers(options, prepare) {
+export function racePlayers(options, prepare, courses = playerCourses) {
   const { players, seed, difficulty, now, botDifficulty } = options;
   const random = randomSource(seed);
   return {
     players: players.map(({ id, name, bot, botDifficulty: level }) => ({
-      id, name, bot, botDifficulty: level, ...prepare(), next: now + playerCourses[botLevel({ botDifficulty: level }, botDifficulty ?? difficulty)],
+      id, name, bot, botDifficulty: level, ...prepare(), next: now + courses[botLevel({ botDifficulty: level }, botDifficulty ?? difficulty)],
     })),
     seats: players.length, phase: "work", round: 1, order: [], gone: [], dueAt: now + raceLimit,
     botDifficulty: botDifficulty ?? difficulty, random,
   };
 }
 
-export function raceAdvance(game, now, botMove, progress) {
+export function raceAdvance(game, now, botMove, progress, courses = playerCourses) {
   while (game.phase === "work") {
     const player = seated(game).filter(entry => entry.bot && !game.order.includes(entry.id))
       .sort((a, b) => a.next - b.next)[0];
     if (player && player.next <= Math.min(now, game.dueAt)) {
       botMove(game, player);
-      player.next += playerCourses[botLevel(player, game.botDifficulty)] + game.random.int(0, 5000);
+      player.next += courses[botLevel(player, game.botDifficulty)] + game.random.int(0, 5000);
     } else {
       if (now >= game.dueAt) closeRace(game, progress, true);
       break;
@@ -299,7 +306,7 @@ const piecePuzzle = {
 
 function createMosaic(options) {
   const panels = makeLayouts(randomSource(options.seed));
-  const game = racePlayers(options, () => ({ work: emptyLayout(panels), panel: 0 }));
+  const game = racePlayers(options, () => ({ work: emptyLayout(panels), panel: 0 }), pieceCourses);
   game.panels = panels;
   game.kind = "piece-fit";
   return game;
@@ -362,7 +369,7 @@ function mosaicBot(game, player) {
 
 const mosaicMatch = {
   create: createMosaic, view: mosaicView, act: mosaicAction,
-  advance: (game, now) => raceAdvance(game, now, mosaicBot, mosaicProgress(game)),
+  advance: (game, now) => raceAdvance(game, now, mosaicBot, mosaicProgress(game), pieceCourses),
   leave: (game, id) => leaveRace(game, id, mosaicProgress(game)),
 };
 

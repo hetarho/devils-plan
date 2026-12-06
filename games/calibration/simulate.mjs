@@ -25,6 +25,7 @@ import { createRectReference, createSpotReference } from "./reference-arena-race
 import { createJanggiReference, createLinkReference } from "./reference-arena-duels.mjs";
 import { createPiggyReference, createWordReference } from "./reference-bluff-word.mjs";
 import { createEquationReference, createGradationReference } from "./reference-duels.mjs";
+import { createPieceReference, createSymmetryReference } from "./reference-pieces.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -223,6 +224,12 @@ const adapters = {
   // Equation Signal, one on one: both seats guess at the same time each round, so no seat leads; the first sole full
   // green row wins and a shared one is replayed. The measure is the win rate.
   "equation-code": registry("equation-code", { seats: 2, reference: createEquationReference }),
+  // Piece Puzzle (four seats) and Symmetry Puzzle (three seats, the catalogue cap): exile races where every match deals
+  // its own board, so N matches are N legal boards. The measure is the relative rank of the finish order (closeRace
+  // scores finishers 1 − place / 2 / (seats − 1) and unfinished seats 0). The clock steps by at most 250 ms, so a
+  // computer step lands at most 250 ms late; the references act at their own planned times.
+  "piece-fit": registry("piece-fit", { seats: 4, reference: createPieceReference, tick: 250 }),
+  symmetric: registry("symmetric", { seats: 3, reference: createSymmetryReference, tick: 250 }),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   // Heavy 13, four seats: two sets of seven rounds on three shared stands, ranked by fewest penalties.
