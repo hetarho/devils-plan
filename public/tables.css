@@ -10,6 +10,8 @@
     radial-gradient(ellipse at 50% 60%, #2b2330, #17131a 70%);
 }
 .auc .sprite, .gem .sprite { filter: drop-shadow(0 4px 6px #000a); }
+/* Auction Bingo breaks lines only between words. */
+.auc { word-break: keep-all; overflow-wrap: break-word; }
 .auc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
 .auc-title { font-size: clamp(20px, 2.8vw, 28px); color: #fff1d0; margin: 0; }
 .auc-rounds { display: flex; gap: 6px; }
@@ -19,7 +21,15 @@
 .auc-phase { grid-column: 1 / -1; color: var(--ink-amber); font-weight: 750; font-size: 15px; }
 .auc-help { grid-column: 1 / -1; color: #cdbfa8; font-size: 13px; line-height: 1.6; }
 .auc-caption { margin: 0 0 8px; color: #ead6ae; font: 700 13px/1.4 var(--font-text); }
-.auc-hint { color: #cdbfa8; font-size: 12px; }
+.auc-hint { color: #cdbfa8; font-size: 13px; }
+/* Auction Bingo's head: the round as text beside its track. */
+.auc .auc-rounds { align-items: center; gap: 8px; }
+.auc-track { display: flex; gap: 6px; }
+.auc-round-text { color: #fff1d0; font-size: 18px; line-height: 1; white-space: nowrap; }
+.auc-count { margin-left: 4px; color: #ffe2a6; font-size: 22px; line-height: 1; text-shadow: 0 0 10px #f0b65e80; }
+.auc-rule { margin: 0; color: #ffe2a6; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.auc-desk > .auc-rule { grid-column: 1 / -1; }
+.auc-desk:not(:has(.auc-tray)) > .auc-purse { grid-column: 1 / -1; }
 
 .auc-floor { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 22px); align-items: start; }
 .auc-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 14px); }
@@ -38,7 +48,7 @@
   text-align: center;
   transition: translate .16s, box-shadow .2s, filter .2s;
 }
-.auc-box-art { --sprite-size: min(100%, 150px); width: min(100%, 150px); }
+.auc-box-art { --sprite-size: min(100%, 150px, 19cqh); width: min(100%, 150px, 19cqh); }
 button.auc-box { cursor: pointer; animation: auc-invite 1.6s ease-in-out infinite; }
 button.auc-box:nth-child(2) { animation-delay: .2s; }
 button.auc-box:nth-child(3) { animation-delay: .4s; }
@@ -48,12 +58,15 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-box-name { display: inline-flex; align-items: center; gap: 6px; font-size: clamp(15px, 2.2vw, 20px); color: #fff1d0; }
 .auc-box-name .sprite { --sprite-size: 26px; }
 .auc-lot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 30px; }
-.auc-lot .sprite { --sprite-size: 30px; animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }
-.auc-tickets { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.auc-ticket { position: relative; display: grid; place-items: center; width: 84px; height: 40px; }
-.auc-ticket .sprite { position: absolute; inset: -22px 0; --sprite-size: 84px; }
-.auc-ticket b { position: relative; translate: 0 -3px; max-width: 58px; margin-left: 10px; overflow: hidden; color: #3a2b1c; font-size: 11px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
-.auc-ticket[data-self] b { color: #8a1f14; }
+.auc-lot { align-items: center; }
+.auc-lot .sprite { --sprite-size: 30px; }
+.auc-arrive .auc-lot .sprite { animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }
+/* The name tags on a lot: one tag a line, the tag picture beside the name, so a crowded lot stays short. */
+.auc-tickets { display: grid; justify-content: center; justify-items: start; gap: 2px; }
+.auc-ticket { display: flex; align-items: center; gap: 4px; height: 24px; }
+.auc-ticket .sprite { --sprite-size: 32px; margin: -4px -4px -4px -6px; }
+.auc-ticket b { color: #f1e6d0; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.auc-ticket[data-self] b { color: #ffd27a; }
 .auc-price { display: grid; justify-items: center; gap: 2px; margin-top: 4px; padding: 6px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
 .auc-price .sprite { --sprite-size: 44px; }
 .auc-stack { display: inline-flex; }
@@ -62,7 +75,8 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 
 .auc-mine { padding: 10px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0005; }
 .auc-bingo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.auc-slot { position: relative; aspect-ratio: 1; animation: fx-rise .4s ease-out both; }
+.auc-slot { position: relative; aspect-ratio: 1; }
+.auc-arrive .auc-slot { animation: fx-rise .4s ease-out both; }
 .auc-slot .sprite { position: absolute; inset: 0; width: 100%; }
 .auc-slot .auc-token { inset: 12%; width: 76%; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
 .auc-slot[data-line]::after { content: ""; position: absolute; inset: 2px; border-radius: 10px; box-shadow: 0 0 0 2px #ffe2a6, 0 0 18px 4px #ffc15a99; pointer-events: none; animation: fx-urgent 1s ease-in-out infinite alternate; }
@@ -81,6 +95,7 @@ button.auc-coin:active { scale: .9; }
 .auc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .auc-seal { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; font-size: 15px; }
 .auc-seal .sprite { --sprite-size: 34px; }
+.auc-actions small { font-size: 13px; }
 .auc-pass { color: var(--ink-error); }
 .auc-sealed { display: flex; align-items: center; gap: 12px; color: #ead6ae; font-size: 14px; }
 .auc-sealed .sprite { --sprite-size: 64px; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1); }
@@ -88,7 +103,7 @@ button.auc-coin:active { scale: .9; }
 .auc-seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .auc-seat { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 6px; padding: 4px 12px 4px 4px; border: 1px solid #6b5a45; border-radius: 999px; background: #0006; font-size: 13px; }
 .auc-seat .sprite { --sprite-size: 34px; grid-row: span 2; }
-.auc-seat small { color: #cdbfa8; font-size: 11px; }
+.auc-seat small { color: #cdbfa8; font-size: 12px; }
 .auc-seat[data-self] { border-color: #f0ce9d; box-shadow: 0 0 12px #e9b56c55; }
 .auc-seat[data-done] small { color: var(--ink-success); }
 .auc-seat[data-out] { opacity: .55; }
@@ -120,9 +135,6 @@ button.auc-coin:active { scale: .9; }
 @media (max-width: 680px) {
   .auc-floor, .auc-desk { grid-template-columns: minmax(0, 1fr); }
   .auc-mine { justify-self: center; width: min(100%, 240px); }
-  .auc-ticket { width: 66px; height: 32px; }
-  .auc-ticket .sprite { --sprite-size: 66px; inset: -17px 0; }
-  .auc-ticket b { max-width: 44px; font-size: 10px; }
 }
 
 /* 보석 암시장 */

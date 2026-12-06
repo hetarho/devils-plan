@@ -305,6 +305,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .auc, #game .gem { align-content: safe center; gap: 10px; padding: clamp(10px, 1.6vw, 20px); }
 #game .heavy-table { display: grid; align-content: safe center; }
 #game .auc-desk > :only-child { grid-column: 1 / -1; }
+/* The page row above the stage names the game, so the auction table drops its own title. */
+#game .auc .auc-title { display: none; }
+#game .auc .auc-head .auc-phase { grid-area: 1 / 1; }
 #game #variant-board:has(.roulette-table) { grid-template-rows: minmax(0, 1fr); gap: 8px; padding: clamp(10px, 1.5vw, 20px); }
 /* The ring is pinned to the top and the tool area under it always keeps its room, so nothing moves the ring between turns. */
 #game .roulette-table { align-content: start; }
@@ -358,10 +361,15 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc > .auc-head { grid-column: 1 / -1; }
   #game .auc > .auc-floor { display: contents; }
   #game .auc .auc-boxes { grid-column: 1; grid-row: 2; }
-  #game .auc .auc-mine { grid-column: 2; grid-row: 2; justify-self: center; width: min(100%, 236px); }
+  #game .auc .auc-mine { grid-column: 2; grid-row: 2; justify-self: center; width: min(100%, 236px, 36cqh); }
   #game .auc > .auc-desk { grid-column: 1; grid-row: 3; }
-  #game .auc > .auc-seats { grid-column: 2; grid-row: 3; justify-content: center; }
+  #game .auc > .auc-seats { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+  #game .auc .auc-seat { min-width: 0; padding-right: 8px; }
+  #game .auc .auc-seat b { min-width: 0; white-space: nowrap; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { padding-block: 2px; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat .sprite { --sprite-size: 28px; }
   #game .auc-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #game .auc .auc-final .auc-bingo-small { width: clamp(60px, 12cqh, 120px); }
 
   /* Gem Black Market: the market and the seats on one side, my own card and notes on the other. */
   #game .gem:has(> .gem-mine) { grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr); align-items: start; }
@@ -385,6 +393,87 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc > .auc-seats { grid-column: 2; grid-row: 3; }
   #game .auc > .auc-desk { grid-column: 3; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; }
   #game .auc .auc-coin .sprite { --sprite-size: clamp(40px, 7.4cqh, 58px); }
+}
+/* A phone on its side: one head row, then the lots beside the shared card with the seats under them, and my coins
+   with my bid in a column of their own, so my bid stays whole beside the table. */
+@container stage (min-width: 640px) and (max-height: 340px) {
+  #game .auc { gap: 6px; padding: 6px 10px; }
+  #game .auc .auc-head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; cursor: pointer; }
+  #game .auc .auc-head .auc-phase { grid-area: 1 / 1; font-size: 15px; white-space: nowrap; }
+  #game .auc .auc-rounds { grid-area: 1 / 2; gap: 6px; }
+  #game .auc .auc-track { gap: 4px; }
+  #game .auc .auc-pip { width: 12px; height: 12px; }
+  #game .auc .auc-head::after { content: "자세히"; grid-area: 1 / 3; padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; color: #ead6ae; font-size: 12px; font-weight: 700; }
+  #game .auc.help-open .auc-head::after { content: "접기"; }
+  #game .auc:not(.help-open) .auc-help { display: none; }
+  #game .auc .auc-head { position: relative; z-index: 4; }
+  #game .auc.help-open .auc-help { position: absolute; top: calc(100% + 4px); left: 0; right: 0; padding: 10px 12px; border: 1px solid #dabd8560; border-radius: 10px; background: #1d1714f2; box-shadow: 0 12px 24px #000c; font-size: 14px; }
+  #game .auc:has(> .auc-floor) {
+    grid-template-columns: minmax(0, 300fr) minmax(150px, 150fr) minmax(0, 330fr); grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "head head head" "lots mine desk" "seats seats desk"; align-items: start; gap: 6px 10px;
+  }
+  #game .auc > .auc-head { grid-area: head; }
+  #game .auc .auc-boxes { grid-area: lots; gap: 6px; }
+  #game .auc .auc-mine { grid-area: mine; justify-self: stretch; width: auto; padding: 6px; }
+  #game .auc .auc-mine .auc-caption { margin-bottom: 4px; font-size: 13px; line-height: 1.3; word-break: keep-all; }
+  #game .auc .auc-bingo { gap: 3px; width: min(100%, 120px); margin-inline: auto; }
+  #game .auc > .auc-seats { grid-area: seats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  #game .auc > .auc-desk { grid-area: desk; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; }
+  #game .auc .auc-box {
+    grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 20px 24px minmax(calc(min(var(--seats, 4), 4) * 17px), auto) 38px;
+    grid-template-areas: "art name" "art lot" "tickets tickets" "price price"; justify-items: start; align-items: center; gap: 1px 6px; padding: 4px 5px; text-align: left;
+  }
+  #game .auc .auc-box-art { grid-area: art; --sprite-size: 40px; width: 40px; margin: -2px; }
+  #game .auc .auc-box-name { grid-area: name; font-size: 16px; }
+  #game .auc .auc-box-name .sprite { display: none; }
+  #game .auc .auc-lot { grid-area: lot; flex-wrap: nowrap; gap: 0; min-height: 0; }
+  #game .auc .auc-lot .sprite { --sprite-size: 18px; }
+  #game .auc .auc-lot .sprite:nth-of-type(n + 2) { display: none; }
+  #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
+  #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13px; }
+  #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #game .auc .auc-tickets { grid-area: tickets; align-self: start; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; width: 100%; }
+  #game .auc .auc-ticket { gap: 3px; height: 17px; }
+  #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
+  #game .auc .auc-ticket b { font-size: 13px; }
+  #game .auc .auc-boxes:has(> :nth-child(1)[data-crowd]) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  #game .auc .auc-boxes:has(> :nth-child(2)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  #game .auc .auc-boxes:has(> :nth-child(3)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
+  #game .auc .auc-box[data-crowd] .auc-tickets { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+  #game .auc .auc-box[data-crowd] .auc-ticket { width: auto; }
+  #game .auc .auc-box[data-crowd] .auc-ticket .sprite { display: none; }
+  #game .auc .auc-box .auc-price { grid-area: price; align-self: stretch; justify-self: stretch; display: flex; align-items: center; gap: 4px; margin: 0; padding: 2px 5px; }
+  #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
+  #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
+  #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
+  #game .auc .auc-purse { padding: 6px 8px; }
+  #game .auc .auc-purse .auc-caption { margin-bottom: 2px; }
+  #game .auc .auc-rule { padding: 0 4px; font-size: 17px; }
+  #game .auc .auc-tray:not(.auc-sealed) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 8px; padding: 4px 8px 6px; }
+  #game .auc .auc-tray > .auc-caption { margin: 0; }
+  #game .auc .auc-tray > .auc-actions { grid-column: 1 / -1; margin-top: 4px; gap: 6px; flex-wrap: nowrap; }
+  #game .auc .auc-tray .auc-hint { font-size: 13px; line-height: 1.3; }
+  #game .auc .auc-actions > * { min-height: 46px; padding: 3px 10px; font-size: 14px; line-height: 1.2; }
+  #game .auc .auc-actions > :not(.auc-seal) { display: grid; justify-items: center; flex: 1 1 0; }
+  #game .auc .auc-actions small { font-size: 13px; }
+  #game .auc .auc-seal { flex: none; }
+  #game .auc .auc-actions:has(> :nth-child(3)) { flex-wrap: wrap; }
+  #game .auc .auc-actions:has(> :nth-child(3)) > .auc-seal { flex: 1 1 100%; justify-content: center; }
+  #game .auc .auc-seal .sprite { --sprite-size: 26px; }
+  #game .auc .auc-coin .sprite { --sprite-size: 36px; }
+  #game .auc .auc-coins { gap: 1px; min-height: 37px; }
+  /* The tag or seal of a seat sits on the plate's top edge, clear of the name. */
+  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 6px 4px 2px; border-radius: 10px; text-align: center; }
+  #game .auc .auc-seat .sprite { position: absolute; top: -9px; right: 3px; --sprite-size: 18px; }
+  #game .auc .auc-seats { row-gap: 8px; padding-top: 4px; }
+  #game .auc .auc-seat b { max-width: 100%; font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #game .auc .auc-seat small { font-size: 13px; line-height: 1.15; word-break: keep-all; }
+  #game .auc .auc-final { gap: 5px; }
+  #game .auc .auc-final-row { gap: 8px; padding: 5px 8px; }
+  #game .auc .auc-final .auc-bingo-small { width: 52px; gap: 1px; }
+  #game .auc .auc-final-text b { font-size: 15px; }
+  #game .auc .auc-final-text small { font-size: 13px; line-height: 1.3; }
+  #game .auc .auc-final-text .sprite { --sprite-size: 16px; }
 }
 
 /* A small screen has no room for the site bar: only its sound switch stays, at the end of the title row. */
@@ -452,38 +541,101 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .help-open .auc-help { display: block; }
   #game .help-open .auc-head::after { content: "접기"; }
   #game .auc, #game .gem { gap: 8px; padding: 10px; }
-  /* Auction Bingo: the lots across the top, the shared card beside my purse, my bid under them, the seats on one line. */
-  #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  /* Auction Bingo: one head row (the phase, the round track with its count, the switch), the three lots side by side,
+     the shared card beside my purse, the one-coin rule and my bid under them, the seats four across. Nothing in it
+     scrolls by itself, and the rules wait behind the switch. */
+  #game .auc { gap: 5px; padding: 6px 8px; }
+  #game .auc .auc-head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  #game .auc .auc-head .auc-phase { grid-area: 1 / 1; font-size: 15px; white-space: nowrap; }
+  #game .auc .auc-rounds { grid-area: 1 / 2; gap: 6px; }
+  #game .auc .auc-track { gap: 4px; }
+  #game .auc .auc-pip { width: 12px; height: 12px; }
+  #game .auc .auc-head::after { grid-area: 1 / 3; }
+  #game .auc:not(.help-open) .auc-help { display: none; }
+  /* The open rules lie over the lots instead of pushing the table down. */
+  #game .auc .auc-head { position: relative; z-index: 4; }
+  #game .auc.help-open .auc-help { position: absolute; top: calc(100% + 4px); left: 0; right: 0; padding: 10px 12px; border: 1px solid #dabd8560; border-radius: 10px; background: #1d1714f2; box-shadow: 0 12px 24px #000c; font-size: 14px; }
+  #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
   #game .auc:has(> .auc-floor) > * { grid-column: 1 / -1; }
   #game .auc > .auc-floor, #game .auc > .auc-desk { display: contents; }
   #game .auc .auc-boxes, #game .auc .auc-tray, #game .auc .auc-sealed { grid-column: 1 / -1; }
-  #game .auc .auc-box { padding: 6px 4px 8px; }
-  #game .auc .auc-box-art { --sprite-size: min(100%, 92px); width: min(100%, 92px); }
-  /* Once name tags hang on the lots, each lot is a row: the box, what it holds, and its tags beside it. */
-  #game .auc .auc-boxes:has(.auc-ticket) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-box { grid-template-columns: 52px auto auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 0 8px; padding: 5px 10px; text-align: left; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-box-art { grid-column: 1; grid-row: 1 / span 3; --sprite-size: 52px; width: 52px; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-box-name { grid-column: 2; grid-row: 1; font-size: 15px; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-lot { grid-column: 3; grid-row: 1; min-height: 0; flex-wrap: nowrap; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-lot .sprite { --sprite-size: 20px; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-hint { grid-column: 4; grid-row: 1; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-tickets { grid-column: 2 / -1; grid-row: 2; justify-content: start; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-tickets:empty { display: none; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-price { grid-column: 2 / -1; grid-row: 3; display: flex; align-items: center; gap: 6px; margin: 2px 0 0; padding: 2px 10px; }
-  #game .auc .auc-boxes:has(.auc-ticket) .auc-price .sprite { --sprite-size: 30px; }
-  #game .auc .auc-mine { grid-column: 1; width: auto; justify-self: stretch; padding: 8px; }
-  #game .auc .auc-purse { grid-column: 2; padding: 8px; }
-  #game .auc .auc-tray { padding: 8px; }
-  /* My bid stays docked at the foot of the table, even when what is above it needs a swipe. */
-  #game .auc .auc-tray:not(.auc-sealed) { position: sticky; bottom: 0; z-index: 3; background: linear-gradient(180deg, #3b2a1f, #1b1512); box-shadow: 0 -10px 18px #000a; }
-  #game .auc .auc-actions { margin-top: 6px; gap: 6px; }
-  #game .auc .auc-actions > * { min-height: 40px; padding-block: 4px; font-size: 13px; }
+  /* A lot: the box with its name and what it pays beside it, the name tags under them in one column. The tag rows
+     keep room for up to four tags, so a lot keeps its box when the tags come out. */
+  #game .auc .auc-boxes { gap: 6px; }
+  #game .auc .auc-box {
+    grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 20px 24px minmax(calc(min(var(--seats, 4), 4) * 17px), auto) 38px;
+    grid-template-areas: "art name" "art lot" "tickets tickets" "price price"; justify-items: start; align-items: center; gap: 1px 6px; padding: 4px 5px; text-align: left;
+  }
+  #game .auc .auc-box-art { grid-area: art; --sprite-size: 40px; width: 40px; margin: -2px; }
+  #game .auc .auc-box-name { grid-area: name; font-size: 16px; }
+  #game .auc .auc-box-name .sprite { display: none; }
+  #game .auc .auc-lot { grid-area: lot; flex-wrap: nowrap; gap: 0; min-height: 0; }
+  #game .auc .auc-lot .sprite { --sprite-size: 18px; margin-left: -9px; }
+  #game .auc .auc-lot .sprite:first-child { margin-left: 0; }
+  #game .auc .auc-lot .sprite:nth-of-type(n + 2) { display: none; }
+  #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
+  #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13.5px; }
+  #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #game .auc .auc-tickets { grid-area: tickets; align-self: start; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; width: 100%; }
+  #game .auc .auc-ticket { gap: 3px; height: 17px; }
+  #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
+  #game .auc .auc-ticket b { font-size: 13.5px; }
+  #game .auc .auc-boxes:has(> :nth-child(1)[data-crowd]) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  #game .auc .auc-boxes:has(> :nth-child(2)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  #game .auc .auc-boxes:has(> :nth-child(3)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
+  #game .auc .auc-box[data-crowd] .auc-tickets { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+  #game .auc .auc-box[data-crowd] .auc-ticket { width: auto; }
+  #game .auc .auc-box[data-crowd] .auc-ticket .sprite { display: none; }
+  #game .auc .auc-box .auc-price { grid-area: price; align-self: stretch; justify-self: stretch; display: flex; align-items: center; gap: 4px; margin: 0; padding: 2px 5px; }
+  #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
+  #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
+  #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
+  #game .auc .auc-mine { grid-column: 1; width: auto; justify-self: stretch; padding: 6px; }
+  #game .auc .auc-mine .auc-caption { margin-bottom: 4px; font-size: 13.5px; line-height: 1.3; word-break: keep-all; }
+  #game .auc .auc-bingo { gap: 3px; }
+  #game .auc .auc-purse { grid-column: 2; padding: 6px 8px; }
+  #game .auc .auc-purse .auc-caption { margin-bottom: 4px; }
+  /* My bid: what is in the box beside its total, the seal and the exchange under them. */
+  #game .auc .auc-tray:not(.auc-sealed) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 8px; padding: 4px 8px 6px; }
+  #game .auc .auc-tray > .auc-caption { margin: 0; }
+  #game .auc .auc-tray > .auc-actions { grid-column: 1 / -1; }
+  #game .auc .auc-tray .auc-hint { font-size: 13.5px; line-height: 1.3; }
+  /* On a narrow stage the rule stands under my coins, beside the bid under them. */
+  #game .auc .auc-rule { grid-column: 2; align-self: center; padding: 0 4px; font-size: 14px; line-height: 1.3; white-space: normal; word-break: keep-all; }
+  #game .auc:has(.auc-rule) .auc-mine { grid-row: span 2; }
+  #game .auc .auc-actions { margin-top: 6px; gap: 6px; flex-wrap: nowrap; }
+  #game .auc .auc-actions > * { min-height: 46px; padding: 3px 10px; font-size: 14px; line-height: 1.2; }
+  #game .auc .auc-actions > :not(.auc-seal) { display: grid; justify-items: center; flex: 1 1 0; }
+  #game .auc .auc-actions small { font-size: 13.5px; }
+  #game .auc .auc-seal { flex: none; }
+  #game .auc .auc-actions:has(> :nth-child(3)) { flex-wrap: wrap; }
+  #game .auc .auc-actions:has(> :nth-child(3)) > .auc-seal { flex: 1 1 100%; justify-content: center; }
   #game .auc .auc-seal .sprite { --sprite-size: 26px; }
   #game .auc .auc-coin .sprite { --sprite-size: 36px; }
-  #game .auc .auc-mine .auc-caption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #game .auc .auc-coins { min-height: 44px; }
-  #game .auc .auc-seats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  #game .auc .auc-seat { flex: none; }
+  #game .auc .auc-coins { gap: 1px; min-height: 37px; }
+  /* The seats four across, a name on one line over its state. */
+  #game .auc .auc-seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  /* The tag or seal of a seat sits on the plate's top edge, clear of the name. */
+  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 6px 4px 2px; border-radius: 10px; text-align: center; }
+  #game .auc .auc-seat .sprite { position: absolute; top: -9px; right: 3px; --sprite-size: 18px; }
+  #game .auc .auc-seats { row-gap: 8px; padding-top: 4px; }
+  #game .auc .auc-seat b { max-width: 100%; font-size: 13.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #game .auc .auc-seat small { font-size: 13.5px; line-height: 1.15; word-break: keep-all; }
+  /* Every word on the table stays at 12px or more when the stage draws the table a little smaller. */
+  #game .auc :is(.auc-hint, .auc-caption, .auc-ticket b, .auc-seat b, .auc-seat small, .auc-actions small) { font-size: 13.5px; }
+  /* The final ranking: a smaller card beside each line, two across when more than four seats played. */
+  #game .auc .auc-final { gap: 5px; }
+  #game .auc .auc-final-row { gap: 10px; padding: 6px 8px; }
+  #game .auc .auc-final .auc-bingo-small { width: 60px; }
+  #game .auc .auc-final-text b { font-size: 16px; }
+  #game .auc .auc-final-text small { font-size: 13.5px; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 4px 6px; padding: 5px 6px; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final .auc-bingo-small { width: 44px; gap: 1px; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-text { display: contents; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-text b { font-size: 15px; line-height: 1.25; word-break: keep-all; overflow-wrap: normal; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-text small { grid-column: 1 / -1; gap: 0 3px; line-height: 1.3; }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-text .sprite { --sprite-size: 16px; }
   /* Gem Black Market: four places across, the seats on one line, my card beside my notes. */
   #game .gem-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px 4px; }
   #game .gem-place-art { top: 26px; }

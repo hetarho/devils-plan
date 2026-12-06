@@ -97,7 +97,14 @@ export function createAuctionView(target, onPlay) {
       else {
         const lot = make("div", "auc-lot");
         for (let count = 0; count < pickers.length; count += 1) lot.append(sprite(TOKEN[shape]));
-        box.append(lot, make("span", "auc-hint", pickers.length ? `낙찰하면 ${name} ${pickers.length}개` : "이름표 없음"));
+        if (pickers.length) {
+          const count = make("b", "auc-count display-text", `×${pickers.length}`);
+          count.setAttribute("aria-hidden", "true");
+          lot.append(count);
+        }
+        box.append(lot, make("span", pickers.length ? "auc-hint auc-pays" : "auc-hint", pickers.length ? `낙찰하면 ${name} ${pickers.length}개` : "이름표 없음"));
+        // More than four tags on one lot: the lot takes a wider column and its tags stand two to a line.
+        if (pickers.length > 4) box.dataset.crowd = "";
         const tickets = make("div", "auc-tickets");
         for (const seat of pickers) {
           const ticket = make("span", "auc-ticket");
@@ -128,7 +135,7 @@ export function createAuctionView(target, onPlay) {
     const held = me.coins.filter(coin => !coin.loaded);
     const loaded = me.coins.filter(coin => coin.loaded);
     const total = list => list.reduce((sum, coin) => sum + coin.value, 0);
-    purse.append(make("h3", "auc-caption", `내 동전 · ${total(held)}원`));
+    purse.append(make("h3", "auc-caption", `내 동전 ${total(held)}원 · ${held.length}개`));
     const coins = make("div", "auc-coins");
     for (const coin of [...held].sort((a, b) => a.value - b.value)) {
       const node = me.bidding ? button("auc-coin", `${coin.value}원 동전을 입찰함에 넣기`, { type: "coin", coin: coin.id }, "coin") : make("span", "auc-coin");
@@ -139,6 +146,10 @@ export function createAuctionView(target, onPlay) {
     if (!held.length) coins.append(make("span", "auc-hint", "남은 동전이 없어요."));
     purse.append(coins);
     wrap.append(purse);
+    // The limit every bid rests on stays beside my bid while I name a lot and while I bid: this round counts as left.
+    if (view.phase === "tag" || view.phase === "auction") {
+      wrap.append(make("p", "auc-rule", `매 라운드 1원 이상 · 남은 라운드 ${table.limit - table.round + 1}`));
+    }
     if (me.bidding) {
       const tray = make("div", "auc-tray");
       tray.append(make("h3", "auc-caption", `입찰함 · ${total(loaded)}원`));
@@ -146,7 +157,7 @@ export function createAuctionView(target, onPlay) {
       for (const coin of loaded) {
         const node = button("auc-coin", `${coin.value}원 동전을 주머니로 되돌리기`, { type: "coin", coin: coin.id }, "tap");
         node.dataset.coin = coin.id;
-      node.append(sprite(COIN[coin.value]));
+        node.append(sprite(COIN[coin.value]));
         inside.append(node);
       }
       if (!loaded.length) inside.append(make("span", "auc-hint", "낼 동전을 눌러 담으세요. 낸 동전은 돌려받지 못해요."));
@@ -158,12 +169,12 @@ export function createAuctionView(target, onPlay) {
       actions.append(seal);
       if (me.pieces) {
         const redeem = button("frame secondary", "", { type: "redeem" }, "coin");
-        redeem.textContent = `피스 1개 → 1원 (남은 피스 ${me.pieces}개)`;
+        redeem.append(make("span", "", "피스 1개 → 1원"), " ", make("small", "", `(남은 피스 ${me.pieces}개)`));
         actions.append(redeem);
       }
       if (!me.coins.length) {
         const pass = button("frame secondary auc-pass", "", { type: "pass" });
-        pass.textContent = "입찰 포기 (바로 최하위)";
+        pass.append(make("span", "", "입찰 포기"), " ", make("small", "", "(바로 최하위)"));
         actions.append(pass);
       }
       tray.append(actions);
@@ -260,15 +271,22 @@ export function createAuctionView(target, onPlay) {
     const title = make("h2", "auc-title display-text", "경매 빙고");
     const rounds = make("div", "auc-rounds");
     rounds.setAttribute("aria-label", `${table.round} / ${table.limit} 라운드`);
+    const track = make("span", "auc-track");
     for (let round = 1; round <= table.limit; round += 1) {
       const pip = make("i", "auc-pip");
       if (round < table.round || view.phase === "finished") pip.dataset.state = "past";
       else if (round === table.round) pip.dataset.state = "now";
-      rounds.append(pip);
+      track.append(pip);
     }
-    const phase = make("p", "auc-phase", `${view.phase === "finished" ? "" : table.round + "라운드 · "}${PHASE[view.phase] ?? ""}`);
+    rounds.append(track, make("b", "auc-round-text display-text", `${table.round} / ${table.limit}`));
+    const phase = make("p", "auc-phase", PHASE[view.phase] ?? "");
     head.append(title, rounds, phase, make("p", "auc-help", Array.isArray(view.help) ? view.help.join(" ") : view.help ?? ""));
 
+    root.style.setProperty("--seats", table.seats.length);
+    root.dataset.seats = table.seats.length;
+    root.dataset.phase = view.phase;
+    // The board slots and the lot tokens rise in on the first draw and when the phase changes, not on every coin tap.
+    root.classList.toggle("auc-arrive", !previous || previous.phase !== view.phase);
     const nodes = [head];
     if (view.phase === "finished") nodes.push(finals(next, table));
     else {
