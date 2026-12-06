@@ -526,7 +526,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 73942
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "82eadb73a9f43061def0892716a8b1b9929335d1",
     "cohort": [
@@ -793,17 +793,18 @@
           "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
         ],
         "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
-        "observed": "Not run at integration stage by this unit; the worker-tier `vibe check --tier task --task T072 -- npm test` passed 275/275 on the working tree before commit",
+        "observed": "The declared batch check passed all 280 tests on the fixed candidate, including the all-bot completion sweep at beginner and expert for each economy match.",
         "evidence": [
-          "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7a63a845-bf76-4df0-93b2-419d5f0a6676.log (task tier, ok, 275 pass)"
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:64",
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:285"
         ],
-        "status": "not-run",
-        "reason": "Integration and batch checks belong to the shared final gate run by the capable host; this unit has no integration candidate. No screen changed, so no browser or computer-use acceptance applies.",
+        "status": "pass",
+        "reason": "Observed the exact candidate's batch log for the command assigned to this criterion.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
         "duplicationReason": ""
       },
       {
@@ -816,19 +817,22 @@
           "Start a game, watch both bots act, then return to the lobby and read both selects"
         ],
         "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
-        "observed": "Not run as a computer-use check; this unit has no computer-use tool. A headless Chrome (Playwright) run read the rendered options (all five labels in order, `기본 ·` first on the seat select) and started a game on both viewports. It did not observe the bots acting or the return to the lobby. Persistence after return is covered by the test.mjs room test (beginner/expert).",
+        "observed": "In Chrome at 390×664 and 1280×900, both selectors listed the five ordered levels. A beginner seat and the inherited expert seat both solved Cube Count and appeared in the standings with 67 and 100 points respectively. Returning to the lobby retained the beginner seat and expert room default. The longest inherited label was clipped in the closed mobile seat select.",
         "evidence": [
-          "spec/tasks/done/T076.lobby-five-levels.md result",
-          "npm test 278 pass",
-          "/tmp/t076/check2.mjs headless Chrome run"
+          "/tmp/devils-botlevel.IdaoYV/cm-set.png",
+          "/tmp/devils-botlevel.IdaoYV/cm2-results.png",
+          "/tmp/devils-botlevel.IdaoYV/cm2-returned.png",
+          "/tmp/devils-botlevel.IdaoYV/cm2-default-returned.png",
+          "/tmp/devils-botlevel.IdaoYV/cd-results.png",
+          "/tmp/devils-botlevel.IdaoYV/cd-return-settled.png"
         ],
-        "status": "not-run",
-        "reason": "Integration stage with owner host on the shared final candidate; this unit has no computer-use tool.",
+        "status": "pass",
+        "reason": "Operated and inspected the live app on the fixed candidate. The local clock advanced the wait for the two bots. A follow-up will expand the inherited label on mobile.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
         "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
       },
       {
