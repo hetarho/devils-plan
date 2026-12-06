@@ -262,6 +262,11 @@ export function createWallView(target, onPlay) {
       const mark = control("wall-edge wall-break", "", () => send(mark, { action: "move", ...move }));
       mark.setAttribute("aria-label", cells.join(" · ") + " 사이 벽 부수고 이동");
       edgePosition(mark, move.break, view.size);
+      // The mark is pressed on the side of the wall away from the pawn that would move, so a press on that pawn
+      // always chooses it or lets it go and never spends the break.
+      const [a] = move.break.split(":").map(Number);
+      const across = mark.classList.contains("vertical") ? cell => cell % view.size : cell => Math.floor(cell / view.size);
+      mark.classList.add(across(move.from) <= across(a) ? "wall-away-after" : "wall-away-before");
       wallLayer.append(mark);
     }
   }

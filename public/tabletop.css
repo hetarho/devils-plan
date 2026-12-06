@@ -378,6 +378,25 @@
 @keyframes wall-invite { to { filter: drop-shadow(0 0 1px #3b5228) brightness(1.2) drop-shadow(0 0 6px #f5e88c); } }
 /* A wall in the way of the square I chose: pressing it breaks it and makes the move. */
 .wall-break { --wall-art: 100% 0; --wall-thick: 3.4cqw; z-index: 2; }
+/* A break mark takes no press over the pawn that would move: on that pawn's side its press area stops 1.8% of the board
+   from the wall, short of the pawn's picture (which starts 2.07% away), and only the far side reaches past the strip. */
+.wall-break { --near: 1.8cqw; }
+.wall-break.wall-away-after::after {
+  inset: calc(2.5cqw - var(--near)) 0 calc(-1 * var(--reach)) 0;
+  clip-path: polygon(var(--near) 0, calc(100% - var(--near)) 0, 100% var(--near), calc(100% - var(--taper)) 100%, var(--taper) 100%, 0 var(--near));
+}
+.wall-break.wall-away-before::after {
+  inset: calc(-1 * var(--reach)) 0 calc(2.5cqw - var(--near)) 0;
+  clip-path: polygon(var(--taper) 0, calc(100% - var(--taper)) 0, 100% calc(100% - var(--near)), calc(100% - var(--near)) 100%, var(--near) 100%, 0 calc(100% - var(--near)));
+}
+.wall-break.vertical.wall-away-after::after {
+  inset: 0 calc(-1 * var(--reach)) 0 calc(2.5cqw - var(--near));
+  clip-path: polygon(0 var(--near), var(--near) 0, 100% var(--taper), 100% calc(100% - var(--taper)), var(--near) 100%, 0 calc(100% - var(--near)));
+}
+.wall-break.vertical.wall-away-before::after {
+  inset: 0 calc(2.5cqw - var(--near)) 0 calc(-1 * var(--reach));
+  clip-path: polygon(0 var(--taper), calc(100% - var(--near)) 0, 100% var(--near), 100% calc(100% - var(--near)), calc(100% - var(--near)) 100%, 0 calc(100% - var(--taper)));
+}
 .wall-break::before { filter: drop-shadow(0 0 2px #e2553a) drop-shadow(0 0 1px #7c2f22); animation: wall-dare .7s ease-in-out infinite alternate; }
 @media (hover: hover) { .wall-break:hover::before { filter: brightness(1.35) drop-shadow(0 0 5px #ff9d85); animation: none; } }
 @keyframes wall-dare { to { filter: brightness(1.3) drop-shadow(0 0 3px #ff7a5c) drop-shadow(0 0 7px #ff9d85); } }
