@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T14:20:57.049Z",
-  "sourceCommit": "6492214dc2a0f6b296caa1ec54bcdd8aec88c7fe",
+  "snapshotAt": "2026-12-06T17:04:18.280Z",
+  "sourceCommit": "fad5e529f952154474ab2c8182175c858d465fe1",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -44,42 +44,14 @@
   },
   "summary": {
     "total": 25,
-    "completed": 16,
-    "remaining": 9,
-    "running": 3,
+    "completed": 19,
+    "remaining": 6,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 6
   },
   "tasks": [
-    {
-      "id": "T082",
-      "title": "Auction Bingo table that reads on a phone, with the round limit and the lot size on it",
-      "dep": [
-        "T068",
-        "T081"
-      ],
-      "lane": "auction-table",
-      "status": "doing"
-    },
-    {
-      "id": "T083",
-      "title": "Auction Bingo keeps the last round's prices on the lots and a record that reads",
-      "dep": [
-        "T082"
-      ],
-      "lane": "auction-table",
-      "status": "doing"
-    },
-    {
-      "id": "T084",
-      "title": "Auction Bingo bid tray, purse, seats and round track drawn as objects",
-      "dep": [
-        "T083"
-      ],
-      "lane": "auction-table",
-      "status": "doing"
-    },
     {
       "id": "T105",
       "title": "Piggy Bank keeps the table, the announcement and the answer in view on a phone",
@@ -1031,6 +1003,8 @@
       "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
       "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
       "submittedAt": "2026-12-06T13:36:28.384Z",
+      "integratedCommit": "cdb7086d7c6ff1c423eb593e6afbc86e8b405cbb",
+      "integratedAt": "2026-12-06T14:21:05.245Z",
       "risk": null,
       "review": {
         "id": "41108619-e369-43ac-b7e1-2b5d2b710927",
@@ -1189,6 +1163,13 @@
           "startedAt": "2026-12-06T13:36:21.142Z",
           "finishedAt": "2026-12-06T13:36:28.235Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T14:20:57.175Z",
+          "finishedAt": "2026-12-06T14:21:04.491Z"
+        }
       ]
     },
     {
@@ -1205,14 +1186,44 @@
       "contributors": [
         "auction-worker"
       ],
-      "status": "doing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-06T09:46:27.220Z",
       "startCommit": "adbac23ebfb5fbae5b92de8df8024bf6b71c7fa5",
-      "submittedBase": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
-      "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
-      "submittedAt": "2026-12-06T12:18:24.441Z",
+      "verifiedCommit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+      "submittedBase": "fad5e529f952154474ab2c8182175c858d465fe1",
+      "submissionId": "9b85aae2-abaf-4429-ace0-908bb0085c76",
+      "submittedAt": "2026-12-06T16:41:53.693Z",
       "risk": null,
+      "review": {
+        "id": "42022856-7a67-4e0e-857d-d9b09716eee8",
+        "owner": "auction-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Round 3 of T082/T083/T084 at de65156, reviewed against fad5e52, scope 2e2116e..de65156. The only code change is public/play.css lines 489-506. All of it sits inside the landscape container query (@container stage (min-width: 640px) and (max-height: 340px), lines 413-507), and every changed selector starts with '#game .auc'. git diff --stat fad5e52...de65156 lists only the lane's files: the auction view, play.css, tables.css, the atlas and the three task files. npm test passes 293, and node --check public/auction-view.js is clean. The round-2 P2 is fixed. At 844x390 with 2, 3 and 4 seats, the zoom per phase is identical with the computers' names, ordinary names (하늘을나는고래, SuperGamer99, nickname1234), the three 16-character names, the T084 test set, and my own 16-character name on the lit plate. It is .90 while players pick names, .87-.90 while bidding (empty and loaded), .89 sealed (injected view), .90 out of coins, .90 at the announcement, and on the final screen 1 with 2 seats and .73 with 3 and 4 seats. The plates stand on one row. Ticket names and hints draw 11.3-11.7px, the same as with the computers' names and as in round 1. The seal is 40-41px. No control is off screen or covered, the stage and page do not scroll, and the gap under the table is 9-25px of stage padding. Round 2 had .75, a 35px seal and a 55px empty band. Costs of the fix: no state text is cut or wrapped, no seal picture leaves its plate or covers a neighbour, and no plates overlap. Short names keep their width and long ones share the rest with '…'. With 5 and 8 seats the layout is unchanged against 2e2116e: zoom .74, two rows, the same boxes. A stylesheet swap on the same DOM with an A/B/A control shows no box change at 390x664, 390x844, 1024x768, 1280x720 and 1280x800 with 4 and 8 seats, nor at 844x390 with 8; the only differences are the status clock's 1px jitter. Gem Black Market at 844x390 is unchanged. The final ranking on a landscape phone keeps names on one line with '…', and places and scores are whole. The open limits are all P3 as they stand.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/play.css:493-495 (landscape query, plates on one row; 246383e state in the width) (T084)",
+            "message": "After I give up and am dropped at 844x390 with 4 seats, my plate's state '입찰 실패 · 최하위' widens my plate to 98px for a 26px name. 'SuperGamer99' and 'nickname1234' are then cut by about 5px ('SuperGamer…', 'nickname12…'). Meanwhile the right half of the stage, where my desk stood, is empty for the rest of the game: the seats keep their left-column grid area (r3/L4-ord-broke/844x390-r2-announce.png; plates in r3/L4-ord-broke/844x390.jsonl). This happens only to a player who is out, and the full names stay in the text. A possible fix is to let the seats span both columns when my desk is gone. Related and cosmetic: with a 16-character name the text runs right up to the plate's inner rim (r3/L4-mix/844x390-r2-tag.png, 'Mmmm…' on the lit plate)."
+          },
+          {
+            "priority": "P3",
+            "where": "844x390 final screen, 5-8 seats (pre-existing; not in this round's diff)",
+            "message": "With 5 and 8 seats the final ranking at 844x390 is zoom .72 and the stage scrolls. With 8 seats it is 227/172px, and the 7th and 8th rows lie below the fold (r3/L8-test/844x390.jsonl and r3/P8-test/844x390.jsonl, identical at 2e2116e). T082's 844x390 line allows content to scroll with the table as one piece, and no control is involved. With 3 and 4 seats the final screen is .73 with names 10.9px and the score line 9.5px, as the worker states, whatever the names (r3/L4-*/844x390.jsonl)."
+          },
+          {
+            "priority": "P3",
+            "where": "worker's named limits (T084 result)",
+            "message": "None of them is more than a P3 as it stands. 1280x720 with 8 seats at .91 and 10.9px is unchanged against round 2 (the swap shows no difference). The lots move once after I give up at 390x664 with 8 seats: a one-off for a player who is out. The final screen at 844x390 is .73 with 3 and 4 seats: no controls, read once, and base .72. The 1px round-7 reading is not visible. The comma after a cut name in the record is cosmetic."
+          }
+        ],
+        "commit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+        "baseCommit": "fad5e529f952154474ab2c8182175c858d465fe1",
+        "submissionId": "9b85aae2-abaf-4429-ace0-908bb0085c76",
+        "createdAt": "2026-12-06T16:42:42.763Z",
+        "finishedAt": "2026-12-06T17:03:47.337Z"
+      },
       "reviewHistory": [
         {
           "id": "f4d0f655-f72b-4181-84d2-26083504656b",
@@ -1274,6 +1285,52 @@
           "finishedAt": "2026-12-06T13:08:04.428Z",
           "invalidatedAt": "2026-12-06T13:26:02.019Z",
           "invalidationReason": "worker resumed or blocked"
+        },
+        {
+          "id": "18471e1a-13d2-4ba7-ab08-63af48e53344",
+          "owner": "auction-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2 of T082/T083/T084 at 2e2116e (lane commits 823d0d6..2e2116e only), reviewed against d683ffb. The lane changes only public/auction-view.js, public/play.css, public/tables.css and the three task files. No games/, server, bot or test file is touched. npm test passes 293, and node --check public/auction-view.js is clean. Moves, aria labels and hidden information are unchanged: the last-round tag matched the record in 171 checks and showed no name. The new tray placeholder is aria-hidden. The atlas is fetched only by this game. Swapping the base stylesheets onto the same DOM, with an A/B/A control, moves no box in Gem Black Market at 390x664, 390x844 or 1280x800. 01e3183 matches only a table holding .auc > .auc-floor. All four round-1 P2s are fixed. (1) Ticket names: 16-character names stay inside their lot with an ellipsis. Nothing spills, including 8 sixteen-character tags on one lot at 390x664, 390x844, 844x390, 1024x768 and 1280x800. (2) Seat plates at 1024x768, 1280x720 and 1280x800 with 8 seats show all six test names whole (plates 102-263px). (3) The record does not overflow with 8 sixteen-character names on one lot: grid 218/218 in the side panel, 330/330 and 500/500 in the sheet. (4) Lot boxes are one set per size and seat count in every non-tag phase, including empty, loaded, sealed and out of coins. The sizes are 390x664 24,155,111x153 (4/8 seats) and 24,157,110x129 (2); 390x844 24,157,110x163 and 110x129; 1280x800 46,218,132x336 and 132x294. The tag phase differs only by the 4px invitation bob. Round-1 P3s: out of coins at 390x664 is zoom .94 with 4 and 8 seats. The wording reads '이번 포함 N라운드', and '지난 라운드' clears the eyelet at 844x390. One new P2 blocks approval. At 844x390 with 4 seats and ordinary player names, the stage zooms to .75 instead of .87-.90, because the name-width plates from a1e5e28 wrap to two rows in the zoom-1 measurement. The result is 9.8px text and a 35px seal above an empty band. The round-7 1px frame and the 2-seat 844x390 swing are not visible in play.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/play.css:434 and 490 (landscape-phone query: name-width seat plates, 16.5px names) with public/app.js:1193-1196 fitStage (T082/T084; DESIGN-7)",
+              "message": "Regression introduced in round 2 and not listed in the limits. At 844x390 with 4 seats and ordinary names a player can type ('하늘을나는고래', 'SuperGamer99', 'nickname1234'), --stage-zoom is .75 in every phase and .73 on the final screen. In round 1 (fa16ace) and in this commit with the bots' short names ('컴퓨터 1'), it is .87-.90 (r2/d4/844x390.jsonl). Drawn sizes at .75: ticket names and hints 9.8px, the seal button 35px tall (r2/t4/844x390.jsonl, r2/b4/844x390.jsonl, r2/t4long/844x390.jsonl). The cause: since a1e5e28, plates are as wide as their names (110/156/178/224px), and in the zoom-1 layout they wrap to two rows (auc 324px against 243px of room, r2/dbg). fitStage only shrinks from the zoom-1 ratio. At .75 the four plates fit in one row, so the table is drawn small above an empty band about a quarter of the stage tall (r2/t4/844x390-r2-bid-one.png, against r2/d4/844x390-r2-bid-one.png). A player sees it whenever a 4-player room has names of about seven or more characters and the phone is held sideways. DESIGN-7 says fit is measured and kept above legible sizes. The lane's own phone floors are 12px text and 40px controls. The base was worse (.72, stage scrolling, 7.9px, r2/base4t), so this is a step back from round 1, not from the base. Fix in the landscape query, without touching the shared fit: keep two to four plates on one row (flex: 1 1 0 with min-width: 0 and the ellipsis already on the name), or cap their width so the zoom-1 layout matches the drawn one."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:658-668 (narrow stage seats) (T084 line 3)",
+              "message": "With 2 to 4 seats at 390 wide, plates are as wide as their names, not 160px or more as the reworded line says. With 4 seats and short names they are 83, 117, 136 and 170px drawn (r2/t4/390x664.jsonl, r2/t4/390x664-r2-bid-one.png). No name is cut in that case. With long names the plates are 169-170px and a name is cut only when it is longer (r2/t4long). The player-facing intent holds, so the line's wording or the CSS should be brought in line. The same applies at 844x390 with 8 seats: 'nickname1234' sits whole in a 98px plate against '105px or more' (r2/t8/844x390.jsonl)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css (wide stage, 8 seats) (T082/T084)",
+              "message": "With 8 seats at 1024x768 and 1280x720 the zoom is .91 and the smallest text is drawn at 10.9px (seat state, '지난 라운드'). The worker disclosed 1280x720. The base was .81-.87 at 9.2px."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css narrow block (T083)",
+              "message": "After I give up and am dropped at 390x664 with 8 seats, my desk disappears and the zoom goes from .94 to 1. The lots then move from 24,155 111x153 to 24,157 110x163, once, for the rest of the game (r2/b8/390x664.jsonl r2-announce). One frame in r2/c8/390x664.jsonl (r6-bid-empty) reads 110x153 against 111x153. That is the worker's 1px limit, and it is not visible."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tables.css:161-162 (T083)",
+              "message": "In the record, a cut name is an inline-block with the comma after it, so the comma stands apart: '하늘을나… ,' (r2/c8 1280x800 side panel). Cosmetic."
+            },
+            {
+              "priority": "P3",
+              "where": "844x390, 2 seats (known limit)",
+              "message": "The worker's open limit was measured. With 2 seats at 844x390 the zoom is .90 in the tag and announcement phases and .87 for part of bidding. The lots change from 95x116 at y159 to 95x112 at y158, which is 4px on a 390px screen (r2/t2, r2/b2). It is barely visible and 844x390 is not one of T083's named sizes. A note only."
+            }
+          ],
+          "commit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0",
+          "baseCommit": "d683ffb0d36287cf4169c0cdf8f722c0786428a0",
+          "submissionId": "5ef02a57-269f-47fa-aaa0-06ed5c0679c4",
+          "createdAt": "2026-12-06T15:18:36.980Z",
+          "finishedAt": "2026-12-06T15:49:01.249Z",
+          "invalidatedAt": "2026-12-06T15:49:56.872Z",
+          "invalidationReason": "worker resumed or blocked"
         }
       ],
       "steps": [
@@ -1303,13 +1360,13 @@
         },
         {
           "taskId": "T084",
-          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
-          "at": "2026-12-06T12:18:24.428Z",
+          "commit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+          "at": "2026-12-06T16:41:53.678Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-06T12:18:17.372Z",
-              "finishedAt": "2026-12-06T12:18:24.293Z"
+              "startedAt": "2026-12-06T16:41:47.332Z",
+              "finishedAt": "2026-12-06T16:41:53.535Z"
             }
           ]
         }
@@ -1317,8 +1374,8 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-06T12:18:17.372Z",
-          "finishedAt": "2026-12-06T12:18:24.293Z"
+          "startedAt": "2026-12-06T16:41:47.332Z",
+          "finishedAt": "2026-12-06T16:41:53.535Z"
         }
       ]
     },
@@ -6960,6 +7017,570 @@
         "T099",
         "T100",
         "T101"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 326,
+      "at": "2026-12-06T14:21:04.671Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T14:20:57.175Z",
+            "finishedAt": "2026-12-06T14:21:04.491Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 327,
+      "at": "2026-12-06T14:21:05.245Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cdb7086d7c6ff1c423eb593e6afbc86e8b405cbb",
+        "integratedAt": "2026-12-06T14:21:05.245Z"
+      }
+    },
+    {
+      "sequence": 328,
+      "at": "2026-12-06T15:06:32.017Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 329,
+      "at": "2026-12-06T15:06:32.122Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T084: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 330,
+      "at": "2026-12-06T15:17:34.160Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 331,
+      "at": "2026-12-06T15:17:40.470Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "d683ffb0d36287cf4169c0cdf8f722c0786428a0",
+        "submissionId": "5ef02a57-269f-47fa-aaa0-06ed5c0679c4",
+        "submittedAt": "2026-12-06T15:17:40.470Z",
+        "steps": [
+          {
+            "taskId": "T082",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T083",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T084",
+            "commit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0",
+            "at": "2026-12-06T15:17:40.457Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T15:17:34.316Z",
+                "finishedAt": "2026-12-06T15:17:40.330Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T15:17:34.316Z",
+            "finishedAt": "2026-12-06T15:17:40.330Z"
+          }
+        ],
+        "verifiedCommit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0"
+      }
+    },
+    {
+      "sequence": 332,
+      "at": "2026-12-06T15:18:36.980Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "18471e1a-13d2-4ba7-ab08-63af48e53344",
+          "owner": "auction-reviewer",
+          "status": "reviewing",
+          "commit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0",
+          "baseCommit": "d683ffb0d36287cf4169c0cdf8f722c0786428a0",
+          "submissionId": "5ef02a57-269f-47fa-aaa0-06ed5c0679c4",
+          "createdAt": "2026-12-06T15:18:36.980Z"
+        }
+      }
+    },
+    {
+      "sequence": 333,
+      "at": "2026-12-06T15:49:01.249Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Round 2 of T082/T083/T084 at 2e2116e (lane commits 823d0d6..2e2116e only), reviewed against d683ffb. The lane changes only public/auction-view.js, public/play.css, public/tables.css and the three task files. No games/, server, bot or test file is touched. npm test passes 293, and node --check public/auction-view.js is clean. Moves, aria labels and hidden information are unchanged: the last-round tag matched the record in 171 checks and showed no name. The new tray placeholder is aria-hidden. The atlas is fetched only by this game. Swapping the base stylesheets onto the same DOM, with an A/B/A control, moves no box in Gem Black Market at 390x664, 390x844 or 1280x800. 01e3183 matches only a table holding .auc > .auc-floor. All four round-1 P2s are fixed. (1) Ticket names: 16-character names stay inside their lot with an ellipsis. Nothing spills, including 8 sixteen-character tags on one lot at 390x664, 390x844, 844x390, 1024x768 and 1280x800. (2) Seat plates at 1024x768, 1280x720 and 1280x800 with 8 seats show all six test names whole (plates 102-263px). (3) The record does not overflow with 8 sixteen-character names on one lot: grid 218/218 in the side panel, 330/330 and 500/500 in the sheet. (4) Lot boxes are one set per size and seat count in every non-tag phase, including empty, loaded, sealed and out of coins. The sizes are 390x664 24,155,111x153 (4/8 seats) and 24,157,110x129 (2); 390x844 24,157,110x163 and 110x129; 1280x800 46,218,132x336 and 132x294. The tag phase differs only by the 4px invitation bob. Round-1 P3s: out of coins at 390x664 is zoom .94 with 4 and 8 seats. The wording reads '이번 포함 N라운드', and '지난 라운드' clears the eyelet at 844x390. One new P2 blocks approval. At 844x390 with 4 seats and ordinary player names, the stage zooms to .75 instead of .87-.90, because the name-width plates from a1e5e28 wrap to two rows in the zoom-1 measurement. The result is 9.8px text and a 35px seal above an empty band. The round-7 1px frame and the 2-seat 844x390 swing are not visible in play.",
+        "review": {
+          "id": "18471e1a-13d2-4ba7-ab08-63af48e53344",
+          "owner": "auction-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2 of T082/T083/T084 at 2e2116e (lane commits 823d0d6..2e2116e only), reviewed against d683ffb. The lane changes only public/auction-view.js, public/play.css, public/tables.css and the three task files. No games/, server, bot or test file is touched. npm test passes 293, and node --check public/auction-view.js is clean. Moves, aria labels and hidden information are unchanged: the last-round tag matched the record in 171 checks and showed no name. The new tray placeholder is aria-hidden. The atlas is fetched only by this game. Swapping the base stylesheets onto the same DOM, with an A/B/A control, moves no box in Gem Black Market at 390x664, 390x844 or 1280x800. 01e3183 matches only a table holding .auc > .auc-floor. All four round-1 P2s are fixed. (1) Ticket names: 16-character names stay inside their lot with an ellipsis. Nothing spills, including 8 sixteen-character tags on one lot at 390x664, 390x844, 844x390, 1024x768 and 1280x800. (2) Seat plates at 1024x768, 1280x720 and 1280x800 with 8 seats show all six test names whole (plates 102-263px). (3) The record does not overflow with 8 sixteen-character names on one lot: grid 218/218 in the side panel, 330/330 and 500/500 in the sheet. (4) Lot boxes are one set per size and seat count in every non-tag phase, including empty, loaded, sealed and out of coins. The sizes are 390x664 24,155,111x153 (4/8 seats) and 24,157,110x129 (2); 390x844 24,157,110x163 and 110x129; 1280x800 46,218,132x336 and 132x294. The tag phase differs only by the 4px invitation bob. Round-1 P3s: out of coins at 390x664 is zoom .94 with 4 and 8 seats. The wording reads '이번 포함 N라운드', and '지난 라운드' clears the eyelet at 844x390. One new P2 blocks approval. At 844x390 with 4 seats and ordinary player names, the stage zooms to .75 instead of .87-.90, because the name-width plates from a1e5e28 wrap to two rows in the zoom-1 measurement. The result is 9.8px text and a 35px seal above an empty band. The round-7 1px frame and the 2-seat 844x390 swing are not visible in play.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/play.css:434 and 490 (landscape-phone query: name-width seat plates, 16.5px names) with public/app.js:1193-1196 fitStage (T082/T084; DESIGN-7)",
+              "message": "Regression introduced in round 2 and not listed in the limits. At 844x390 with 4 seats and ordinary names a player can type ('하늘을나는고래', 'SuperGamer99', 'nickname1234'), --stage-zoom is .75 in every phase and .73 on the final screen. In round 1 (fa16ace) and in this commit with the bots' short names ('컴퓨터 1'), it is .87-.90 (r2/d4/844x390.jsonl). Drawn sizes at .75: ticket names and hints 9.8px, the seal button 35px tall (r2/t4/844x390.jsonl, r2/b4/844x390.jsonl, r2/t4long/844x390.jsonl). The cause: since a1e5e28, plates are as wide as their names (110/156/178/224px), and in the zoom-1 layout they wrap to two rows (auc 324px against 243px of room, r2/dbg). fitStage only shrinks from the zoom-1 ratio. At .75 the four plates fit in one row, so the table is drawn small above an empty band about a quarter of the stage tall (r2/t4/844x390-r2-bid-one.png, against r2/d4/844x390-r2-bid-one.png). A player sees it whenever a 4-player room has names of about seven or more characters and the phone is held sideways. DESIGN-7 says fit is measured and kept above legible sizes. The lane's own phone floors are 12px text and 40px controls. The base was worse (.72, stage scrolling, 7.9px, r2/base4t), so this is a step back from round 1, not from the base. Fix in the landscape query, without touching the shared fit: keep two to four plates on one row (flex: 1 1 0 with min-width: 0 and the ellipsis already on the name), or cap their width so the zoom-1 layout matches the drawn one."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:658-668 (narrow stage seats) (T084 line 3)",
+              "message": "With 2 to 4 seats at 390 wide, plates are as wide as their names, not 160px or more as the reworded line says. With 4 seats and short names they are 83, 117, 136 and 170px drawn (r2/t4/390x664.jsonl, r2/t4/390x664-r2-bid-one.png). No name is cut in that case. With long names the plates are 169-170px and a name is cut only when it is longer (r2/t4long). The player-facing intent holds, so the line's wording or the CSS should be brought in line. The same applies at 844x390 with 8 seats: 'nickname1234' sits whole in a 98px plate against '105px or more' (r2/t8/844x390.jsonl)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css (wide stage, 8 seats) (T082/T084)",
+              "message": "With 8 seats at 1024x768 and 1280x720 the zoom is .91 and the smallest text is drawn at 10.9px (seat state, '지난 라운드'). The worker disclosed 1280x720. The base was .81-.87 at 9.2px."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css narrow block (T083)",
+              "message": "After I give up and am dropped at 390x664 with 8 seats, my desk disappears and the zoom goes from .94 to 1. The lots then move from 24,155 111x153 to 24,157 110x163, once, for the rest of the game (r2/b8/390x664.jsonl r2-announce). One frame in r2/c8/390x664.jsonl (r6-bid-empty) reads 110x153 against 111x153. That is the worker's 1px limit, and it is not visible."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tables.css:161-162 (T083)",
+              "message": "In the record, a cut name is an inline-block with the comma after it, so the comma stands apart: '하늘을나… ,' (r2/c8 1280x800 side panel). Cosmetic."
+            },
+            {
+              "priority": "P3",
+              "where": "844x390, 2 seats (known limit)",
+              "message": "The worker's open limit was measured. With 2 seats at 844x390 the zoom is .90 in the tag and announcement phases and .87 for part of bidding. The lots change from 95x116 at y159 to 95x112 at y158, which is 4px on a 390px screen (r2/t2, r2/b2). It is barely visible and 844x390 is not one of T083's named sizes. A note only."
+            }
+          ],
+          "commit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0",
+          "baseCommit": "d683ffb0d36287cf4169c0cdf8f722c0786428a0",
+          "submissionId": "5ef02a57-269f-47fa-aaa0-06ed5c0679c4",
+          "createdAt": "2026-12-06T15:18:36.980Z",
+          "finishedAt": "2026-12-06T15:49:01.249Z"
+        }
+      }
+    },
+    {
+      "sequence": 334,
+      "at": "2026-12-06T15:49:56.872Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "f4d0f655-f72b-4181-84d2-26083504656b",
+            "owner": "auction-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T082/T083/T084 at fa16ace, reviewed against adbac23. No games/, app.js or test file changed. npm test passes 285, and node --check is clean. Moves, aria labels and hidden information are unchanged. The last-round tag uses only count, secret and cost from table.record.at(-1). In 179 tag checks across 2, 4 and 8 seats, every case appeared (a price, 비공개, 경매 없음, a tie), the tag matched the record each time and no name appeared. The atlas is right: 2048x2048 lossy VP8+ALPH, 310 KB, 10 frames plus 6 empty spares, no alpha at any cell edge, and the frame constants match the manifest. It is fetched only by this game. Swapping in the base play.css and tables.css changes no box in Gem Black Market or in seven other games. The fit is much better than the base: 390x664 with 4 seats is zoom 1 with no scroll, against base .72 with scrolling and 7.2px text. Three P2 problems block approval. (1) Player names: on tickets, seat plates and the record, names that players can type spill over other lots, are cut, or overlap. (2) The side-panel record overflows sideways with ordinary names. (3) At 390x664 and 390x844 the lots move 48-52px every time bidding opens and move back at the announcement.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tables.css:71, public/play.css:593,440 (T082/T084)",
+                "message": "Ticket names on a lot are nowrap with no width limit. The base capped them at 58px with an ellipsis. Repro: 8 seats with names a player can enter (16 characters allowed, server.mjs:75). At 390x664 in bidding, the tickets run out of their lot and print over the next lot's tickets. They also run past the stage's right edge, so who is competing for which lot cannot be read (scratchpad/review-auction/l8long/390x664-r2-bid-empty.png). At 1280x800 the lot columns blow apart: box art and lots overlap each other and the bingo card, and the seats cover a 지난 라운드 tag (l8long/1280x800-r2-bid-one.png). Ordinary names already break it: 'SuperGamer99' spills out of its lot at 1280x800 (l8mid/1280x800-r2-bid-one.png). At 390x664 a ticket has about 80px for the name, so more than about 6 Hangul characters overflow. Fix: keep each ticket name inside its lot. Use min-width:0 on the ticket and overflow:hidden with an ellipsis on the name, or let it wrap between words inside the lot. Show the full name on the seat plate or in the record. Re-measure with 16-character Hangul and Latin names at all six sizes with 4 and 8 seats."
+              },
+              {
+                "priority": "P2",
+                "where": "public/play.css:371 (wide container query), public/play.css:480,646 (T084)",
+                "message": "Seat plates cut names with an ellipsis. At 1280x800 the plate is 97px wide in a two-column grid, so a 7-character name such as '하늘을나는고래', or 'SuperGamer99' or 'nickname_12', shows as '하늘을나는…', 'SuperGa…', 'nicknam…' (l8mid/1280x800-r2-bid-one.png). In the base, seats at 1280x800 were content-sized pills and showed the whole name. At 390x664 every 16-character name is cut. DESIGN-7 says names stay on one line, and the brief asks that names are not cut. Fix: at wide sizes give the plates room for a full name, for example one plate per row, or seats laid along the free width under the desk. At phone sizes keep the ellipsis only as a last resort, and make sure the full name is readable on the same screen (on the ticket)."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tables.css:142-143, public/play.css:62-63 (T083)",
+                "message": "The record overflows sideways with ordinary names. In the 1280x800 side panel, a lot with 8 names including 'SuperGamer99', 'nickname_12' and '하늘을나는고래' gives a grid scrollWidth of 242 against a clientWidth of 218. The cell text overlaps the next column ('하늘을나는고래SuperGamer99하늘을나는고래' is printed across three cells, l8mid/1280x800-r2-bid-one.png). With 16-character names the overlap is worse (l8long/1280x800-r2-bid-one.png). The cause is word-break: keep-all with nbsp-joined names in a 70px column; a single word longer than the column cannot break. T083 requires that nothing overflows sideways in the side panel. The worker measured it only with '컴퓨터 N' names. Fix: let a name that is wider than its cell break inside itself, or clip it with an ellipsis per name. The rule 'no word broken' should apply only to words that fit. Re-measure with 8 such names on one lot at 1280x800, and in the sheet at 390x664 and 1024x768. Those two sheet sizes measured clean with the ordinary names."
+              },
+              {
+                "priority": "P2",
+                "where": "public/play.css:305 (align-content: safe center), public/play.css:552-660 narrow block (T083)",
+                "message": "The lots move every round at 390x664 and 390x844. With 4 seats, the lot boxes are at y=218-222 while names are tagged, y=170 while bidding and y=222 at the announcement: 48-52px each time. It is the same with 2 and 8 seats (8 seats at 390x664: 193-197, then 155-156, then 197, and the width also changes from 110x163 to 111x153 or 131/101x153 when a lot is crowded). The whole table, coins included, slides up when bidding opens and back down for the announcement and the next round, 14 times a game. T083 asks that the lots keep the same boxes across the tag, bidding and announcement phases at these sizes. The worker measured only width and height. The cause is the vertically centred table (safe center) with a desk that is taller while bidding. A quick second tap on the lower edge of a lot, where the last-round tag sits (y 340-380), lands on the first coin row in bidding (y 358-402) and loads a coin. That can be undone. Evidence: l4/390x664-r2-tag.png against l4/390x664-r2-bid-empty.png, and the jump lines in l4/*.jsonl and l8/*.jsonl. Fix: pin the table to the top on a narrow stage, or reserve the desk's bidding height in every phase, so the lots and the purse keep one place. Measure y between phases, not only size. The same mechanism moves the lots 35-72px at 1280x800, which is outside the acceptance sizes but worth fixing at the same time."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:399-488 (landscape-phone container query) (T082)",
+                "message": "On a phone held sideways (844x390), text is still drawn below 12px. With 4 seats the zoom is .87-.92: seat names, 지난 라운드 and hints are 11.3-11.8px, and the seal is 40-42px tall. With 8 seats the zoom is .75-.76: text 9.8-9.9px, and the seal and plaque are 35px tall (l8/844x390-r2-bid-one.png). Out of coins with 4 seats: zoom .80, 10.4px. The base was .72 with the stage scrolling and 7.9px text, so this is an improvement, not a regression. The 844x390 acceptance (controls whole, no second scroller) holds. DESIGN-7 still asks for legible sizes. There is unused room: the desk column under the bid, and the bingo card column. Consider 4-across seats under the desk, or fewer rows of name tags."
+              },
+              {
+                "priority": "P3",
+                "where": "public/auction-view.js:217-231, public/play.css:617-618 (T082)",
+                "message": "The out-of-coins state with 8 seats at 390x664 is zoom .82: text 10.7-11.5px, the disabled seal 38px, the plaque and give-up 43px (l8broke/390x664-r2-broke.png). The base had .82 here too. With 4 seats it is .92 at 12.0px. A player reaches it by spending all coins before round 7 in an 8-seat room while holding a piece. That is rare, but the T082 line asks for zoom .9 or more in the bidding phase with eight seats. A cheap fix: drop the disabled '0원으로 봉인' row when I have no coins (it cannot be pressed), and the purse gap beside the card has room as well."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:451-452,604-605 (T083)",
+                "message": "On the landscape phone, the first letter of '지난 라운드' sits on the tag's eyelet, and '경매 없음' reaches the right edge of the paper. Both stay readable (l4/844x390-r2-bid-one.png). The seat state text ('입찰 봉인') also sits on the plate's lower brass rim at 844x390. These are cosmetic."
+              },
+              {
+                "priority": "P3",
+                "where": "public/auction-view.js:198 (T082)",
+                "message": "'남은 라운드 N' is limit-round+1, so the count includes this round: 7 in round 1 and 1 in round 7. That is the number of 1원 bids still to make, which is correct under the rule (economy-auction.mjs:287). A reader who takes it as rounds after this one would only overestimate by one, which is the safe direction. Optional wording: '이번 포함 남은 라운드 N'. The screen gives no figure for what a rival can bid and no lot suggestion."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:371, public/play.css (wide query) (T084)",
+                "message": "With 8 seats at 1024x768 and 1280x720 the stage draws at .93-.97. The seat state and 지난 라운드 text (12px CSS) are then drawn at 11.2-11.6px. For comparison, the base with 8 seats at 1280x800 drew at .81-.87 with 9.2px text. The lane is 1 there."
+              }
+            ],
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "baseCommit": "5767b14be5c5d463f7740c66cd38a823eedbe04a",
+            "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+            "createdAt": "2026-12-06T13:07:57.423Z",
+            "finishedAt": "2026-12-06T13:08:04.428Z",
+            "invalidatedAt": "2026-12-06T13:26:02.019Z",
+            "invalidationReason": "worker resumed or blocked"
+          },
+          {
+            "id": "18471e1a-13d2-4ba7-ab08-63af48e53344",
+            "owner": "auction-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Round 2 of T082/T083/T084 at 2e2116e (lane commits 823d0d6..2e2116e only), reviewed against d683ffb. The lane changes only public/auction-view.js, public/play.css, public/tables.css and the three task files. No games/, server, bot or test file is touched. npm test passes 293, and node --check public/auction-view.js is clean. Moves, aria labels and hidden information are unchanged: the last-round tag matched the record in 171 checks and showed no name. The new tray placeholder is aria-hidden. The atlas is fetched only by this game. Swapping the base stylesheets onto the same DOM, with an A/B/A control, moves no box in Gem Black Market at 390x664, 390x844 or 1280x800. 01e3183 matches only a table holding .auc > .auc-floor. All four round-1 P2s are fixed. (1) Ticket names: 16-character names stay inside their lot with an ellipsis. Nothing spills, including 8 sixteen-character tags on one lot at 390x664, 390x844, 844x390, 1024x768 and 1280x800. (2) Seat plates at 1024x768, 1280x720 and 1280x800 with 8 seats show all six test names whole (plates 102-263px). (3) The record does not overflow with 8 sixteen-character names on one lot: grid 218/218 in the side panel, 330/330 and 500/500 in the sheet. (4) Lot boxes are one set per size and seat count in every non-tag phase, including empty, loaded, sealed and out of coins. The sizes are 390x664 24,155,111x153 (4/8 seats) and 24,157,110x129 (2); 390x844 24,157,110x163 and 110x129; 1280x800 46,218,132x336 and 132x294. The tag phase differs only by the 4px invitation bob. Round-1 P3s: out of coins at 390x664 is zoom .94 with 4 and 8 seats. The wording reads '이번 포함 N라운드', and '지난 라운드' clears the eyelet at 844x390. One new P2 blocks approval. At 844x390 with 4 seats and ordinary player names, the stage zooms to .75 instead of .87-.90, because the name-width plates from a1e5e28 wrap to two rows in the zoom-1 measurement. The result is 9.8px text and a 35px seal above an empty band. The round-7 1px frame and the 2-seat 844x390 swing are not visible in play.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/play.css:434 and 490 (landscape-phone query: name-width seat plates, 16.5px names) with public/app.js:1193-1196 fitStage (T082/T084; DESIGN-7)",
+                "message": "Regression introduced in round 2 and not listed in the limits. At 844x390 with 4 seats and ordinary names a player can type ('하늘을나는고래', 'SuperGamer99', 'nickname1234'), --stage-zoom is .75 in every phase and .73 on the final screen. In round 1 (fa16ace) and in this commit with the bots' short names ('컴퓨터 1'), it is .87-.90 (r2/d4/844x390.jsonl). Drawn sizes at .75: ticket names and hints 9.8px, the seal button 35px tall (r2/t4/844x390.jsonl, r2/b4/844x390.jsonl, r2/t4long/844x390.jsonl). The cause: since a1e5e28, plates are as wide as their names (110/156/178/224px), and in the zoom-1 layout they wrap to two rows (auc 324px against 243px of room, r2/dbg). fitStage only shrinks from the zoom-1 ratio. At .75 the four plates fit in one row, so the table is drawn small above an empty band about a quarter of the stage tall (r2/t4/844x390-r2-bid-one.png, against r2/d4/844x390-r2-bid-one.png). A player sees it whenever a 4-player room has names of about seven or more characters and the phone is held sideways. DESIGN-7 says fit is measured and kept above legible sizes. The lane's own phone floors are 12px text and 40px controls. The base was worse (.72, stage scrolling, 7.9px, r2/base4t), so this is a step back from round 1, not from the base. Fix in the landscape query, without touching the shared fit: keep two to four plates on one row (flex: 1 1 0 with min-width: 0 and the ellipsis already on the name), or cap their width so the zoom-1 layout matches the drawn one."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:658-668 (narrow stage seats) (T084 line 3)",
+                "message": "With 2 to 4 seats at 390 wide, plates are as wide as their names, not 160px or more as the reworded line says. With 4 seats and short names they are 83, 117, 136 and 170px drawn (r2/t4/390x664.jsonl, r2/t4/390x664-r2-bid-one.png). No name is cut in that case. With long names the plates are 169-170px and a name is cut only when it is longer (r2/t4long). The player-facing intent holds, so the line's wording or the CSS should be brought in line. The same applies at 844x390 with 8 seats: 'nickname1234' sits whole in a 98px plate against '105px or more' (r2/t8/844x390.jsonl)."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css (wide stage, 8 seats) (T082/T084)",
+                "message": "With 8 seats at 1024x768 and 1280x720 the zoom is .91 and the smallest text is drawn at 10.9px (seat state, '지난 라운드'). The worker disclosed 1280x720. The base was .81-.87 at 9.2px."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css narrow block (T083)",
+                "message": "After I give up and am dropped at 390x664 with 8 seats, my desk disappears and the zoom goes from .94 to 1. The lots then move from 24,155 111x153 to 24,157 110x163, once, for the rest of the game (r2/b8/390x664.jsonl r2-announce). One frame in r2/c8/390x664.jsonl (r6-bid-empty) reads 110x153 against 111x153. That is the worker's 1px limit, and it is not visible."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tables.css:161-162 (T083)",
+                "message": "In the record, a cut name is an inline-block with the comma after it, so the comma stands apart: '하늘을나… ,' (r2/c8 1280x800 side panel). Cosmetic."
+              },
+              {
+                "priority": "P3",
+                "where": "844x390, 2 seats (known limit)",
+                "message": "The worker's open limit was measured. With 2 seats at 844x390 the zoom is .90 in the tag and announcement phases and .87 for part of bidding. The lots change from 95x116 at y159 to 95x112 at y158, which is 4px on a 390px screen (r2/t2, r2/b2). It is barely visible and 844x390 is not one of T083's named sizes. A note only."
+              }
+            ],
+            "commit": "2e2116edc5993fcc5be9247bee88fd71aa9bc0b0",
+            "baseCommit": "d683ffb0d36287cf4169c0cdf8f722c0786428a0",
+            "submissionId": "5ef02a57-269f-47fa-aaa0-06ed5c0679c4",
+            "createdAt": "2026-12-06T15:18:36.980Z",
+            "finishedAt": "2026-12-06T15:49:01.249Z",
+            "invalidatedAt": "2026-12-06T15:49:56.872Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 335,
+      "at": "2026-12-06T16:41:47.180Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 336,
+      "at": "2026-12-06T16:41:53.693Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "fad5e529f952154474ab2c8182175c858d465fe1",
+        "submissionId": "9b85aae2-abaf-4429-ace0-908bb0085c76",
+        "submittedAt": "2026-12-06T16:41:53.693Z",
+        "steps": [
+          {
+            "taskId": "T082",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T083",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T084",
+            "commit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+            "at": "2026-12-06T16:41:53.678Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T16:41:47.332Z",
+                "finishedAt": "2026-12-06T16:41:53.535Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T16:41:47.332Z",
+            "finishedAt": "2026-12-06T16:41:53.535Z"
+          }
+        ],
+        "verifiedCommit": "de651563d86b8b47b3f7ed282a6056cda1e48e44"
+      }
+    },
+    {
+      "sequence": 337,
+      "at": "2026-12-06T16:42:42.764Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "42022856-7a67-4e0e-857d-d9b09716eee8",
+          "owner": "auction-reviewer",
+          "status": "reviewing",
+          "commit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+          "baseCommit": "fad5e529f952154474ab2c8182175c858d465fe1",
+          "submissionId": "9b85aae2-abaf-4429-ace0-908bb0085c76",
+          "createdAt": "2026-12-06T16:42:42.763Z"
+        }
+      }
+    },
+    {
+      "sequence": 338,
+      "at": "2026-12-06T17:03:47.337Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "42022856-7a67-4e0e-857d-d9b09716eee8",
+          "owner": "auction-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Round 3 of T082/T083/T084 at de65156, reviewed against fad5e52, scope 2e2116e..de65156. The only code change is public/play.css lines 489-506. All of it sits inside the landscape container query (@container stage (min-width: 640px) and (max-height: 340px), lines 413-507), and every changed selector starts with '#game .auc'. git diff --stat fad5e52...de65156 lists only the lane's files: the auction view, play.css, tables.css, the atlas and the three task files. npm test passes 293, and node --check public/auction-view.js is clean. The round-2 P2 is fixed. At 844x390 with 2, 3 and 4 seats, the zoom per phase is identical with the computers' names, ordinary names (하늘을나는고래, SuperGamer99, nickname1234), the three 16-character names, the T084 test set, and my own 16-character name on the lit plate. It is .90 while players pick names, .87-.90 while bidding (empty and loaded), .89 sealed (injected view), .90 out of coins, .90 at the announcement, and on the final screen 1 with 2 seats and .73 with 3 and 4 seats. The plates stand on one row. Ticket names and hints draw 11.3-11.7px, the same as with the computers' names and as in round 1. The seal is 40-41px. No control is off screen or covered, the stage and page do not scroll, and the gap under the table is 9-25px of stage padding. Round 2 had .75, a 35px seal and a 55px empty band. Costs of the fix: no state text is cut or wrapped, no seal picture leaves its plate or covers a neighbour, and no plates overlap. Short names keep their width and long ones share the rest with '…'. With 5 and 8 seats the layout is unchanged against 2e2116e: zoom .74, two rows, the same boxes. A stylesheet swap on the same DOM with an A/B/A control shows no box change at 390x664, 390x844, 1024x768, 1280x720 and 1280x800 with 4 and 8 seats, nor at 844x390 with 8; the only differences are the status clock's 1px jitter. Gem Black Market at 844x390 is unchanged. The final ranking on a landscape phone keeps names on one line with '…', and places and scores are whole. The open limits are all P3 as they stand.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/play.css:493-495 (landscape query, plates on one row; 246383e state in the width) (T084)",
+              "message": "After I give up and am dropped at 844x390 with 4 seats, my plate's state '입찰 실패 · 최하위' widens my plate to 98px for a 26px name. 'SuperGamer99' and 'nickname1234' are then cut by about 5px ('SuperGamer…', 'nickname12…'). Meanwhile the right half of the stage, where my desk stood, is empty for the rest of the game: the seats keep their left-column grid area (r3/L4-ord-broke/844x390-r2-announce.png; plates in r3/L4-ord-broke/844x390.jsonl). This happens only to a player who is out, and the full names stay in the text. A possible fix is to let the seats span both columns when my desk is gone. Related and cosmetic: with a 16-character name the text runs right up to the plate's inner rim (r3/L4-mix/844x390-r2-tag.png, 'Mmmm…' on the lit plate)."
+            },
+            {
+              "priority": "P3",
+              "where": "844x390 final screen, 5-8 seats (pre-existing; not in this round's diff)",
+              "message": "With 5 and 8 seats the final ranking at 844x390 is zoom .72 and the stage scrolls. With 8 seats it is 227/172px, and the 7th and 8th rows lie below the fold (r3/L8-test/844x390.jsonl and r3/P8-test/844x390.jsonl, identical at 2e2116e). T082's 844x390 line allows content to scroll with the table as one piece, and no control is involved. With 3 and 4 seats the final screen is .73 with names 10.9px and the score line 9.5px, as the worker states, whatever the names (r3/L4-*/844x390.jsonl)."
+            },
+            {
+              "priority": "P3",
+              "where": "worker's named limits (T084 result)",
+              "message": "None of them is more than a P3 as it stands. 1280x720 with 8 seats at .91 and 10.9px is unchanged against round 2 (the swap shows no difference). The lots move once after I give up at 390x664 with 8 seats: a one-off for a player who is out. The final screen at 844x390 is .73 with 3 and 4 seats: no controls, read once, and base .72. The 1px round-7 reading is not visible. The comma after a cut name in the record is cosmetic."
+            }
+          ],
+          "commit": "de651563d86b8b47b3f7ed282a6056cda1e48e44",
+          "baseCommit": "fad5e529f952154474ab2c8182175c858d465fe1",
+          "submissionId": "9b85aae2-abaf-4429-ace0-908bb0085c76",
+          "createdAt": "2026-12-06T16:42:42.763Z",
+          "finishedAt": "2026-12-06T17:03:47.337Z"
+        }
+      }
+    },
+    {
+      "sequence": 339,
+      "at": "2026-12-06T17:04:16.849Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
       ],
       "previousStatus": "approved",
       "status": "integrating",
