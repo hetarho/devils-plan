@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T10:32Z | T094 | gusta-session-start-allcal-94d8067f | d34bf39ca56c | 374d224cf723a1bb068314f2 |
+| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T10:45Z | - | gusta-session-start-allcal-94d8067f | d34bf39ca56c | 374d224cf723a1bb068314f2 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -143,8 +143,10 @@
 | T091 | allcal | gusta-session-start-allcal-94d8067f | 02c0bca90d72 | 2026-12-06T09:58Z |
 | T088 | allcal | gusta-session-start-allcal-94d8067f | c6e82e89c41c | 2026-12-06T10:11Z |
 | T089 | allcal | gusta-session-start-allcal-94d8067f | f3d1baa7ee3d | 2026-12-06T10:32Z |
+| T094 | allcal | gusta-session-start-allcal-94d8067f | d34bf39ca56c | 2026-12-06T10:45Z |
 
 ## log
+- 261206 T094 done
 - 261206 T089 done
 - 261206 T088 done
 - 261206 T091 done
@@ -164,4 +166,3 @@
 - 261206 hud: Gem Black Market approved in round 3 (review df3ef843), integrated at d02b2f9, coordinator screen check ok at 390x664 and 390x844 (round end settles, no page scroll); Gomoku lane submitted at 245268c, review assigned
 - 261206 T067 T068 integrated
 - 261206 hud: HIT, STAY integrated at e6b55dc, coordinator screen check ok (390x664 390x844 844x390 1024x768 1280x800: no page scroll, controls in view); Gomoku lane T080 T081 claimed (attempt debfe1eb); landing parked on stuck gate 67f25e98
-- 261206 T062 T063 T064 integrated
