@@ -1,4 +1,4 @@
-import { scheduleBots } from "../bot-level.mjs";
+import { botLevel, levelTable, scheduleBots } from "../bot-level.mjs";
 import { randomSource } from "../toolkit.mjs";
 
 export const engineGame = ({ players, seed, difficulty, botDifficulty, rounds }, withHouse = false) => {
@@ -17,7 +17,9 @@ export function step(game, phase, now, duration, botDelay = 3000) {
   scheduleBots(game, now, botDelay);
 }
 
-export const botDelay = game => ({ easy: 5200, normal: 3300, hard: 1900 }[game.botDifficulty] ?? 3300);
+// Room bot wait per level; each seat's own level scales it through botDueAt.
+export const privateDelay = levelTable({ beginner: 7050, easy: 5200, normal: 3300, hard: 1900, expert: 1300 });
+export const botDelay = game => privateDelay[botLevel(undefined, game.botDifficulty)];
 export const seatFor = (game, id) => game.seats.find(seat => seat.id === id && !seat.left);
 export const seatName = (game, id) => game.seats.find(seat => seat.id === id)?.name ?? "";
 export const control = (label, action, tone, detail) => ({ label, action, tone, detail });

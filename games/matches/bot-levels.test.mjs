@@ -8,6 +8,7 @@ import { planBotAnswers } from "../bots.mjs";
 import { createGameQuiz } from "../engine.mjs";
 import { createGarden } from "../garden.mjs";
 import { botSchedule } from "./economy-shared.mjs";
+import { privateDelay } from "./private-common.mjs";
 import { matches } from "./registry.mjs";
 
 const fullTable = level => Object.fromEntries(BOT_LEVEL_IDS.map(id => [id, `${id}-${level}`]));
@@ -72,9 +73,10 @@ test("cube and flag bot answers come sooner and are right more often at each hig
   }
 });
 
+const privateMatches = ["memory-hands", "secret-code", "coin-trace", "word-compass", "gradation", "equation-code"];
 // T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
 const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic",
-  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path"]);
+  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path", ...privateMatches]);
 
 test("arena and Garden bot waits get no later from beginner to expert for the same seed", () => {
   const players = Array.from({ length: 6 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
@@ -99,6 +101,18 @@ test("the shared economy bot schedule gets no later from beginner to expert for 
       return game.botAt - game.botStart;
     });
     assert.deepEqual(delays, BOT_LEVEL_IDS.map(level => botSchedule[level]), id);
+  }
+});
+
+test("private duel and Hidden Word bot waits get no later from beginner to expert for the same seed", () => {
+  assert.ok(BOT_LEVEL_IDS.every((level, index) => index === 0 || privateDelay[level] < privateDelay[BOT_LEVEL_IDS[index - 1]]));
+  for (const id of privateMatches) {
+    const players = Array.from({ length: Math.min(4, GAME_BY_ID.get(id).seats) }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+    const waits = BOT_LEVEL_IDS.map(botDifficulty => {
+      const game = matches.get(id).create({ players, seed: 777, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
+      return game.botAt - game.botStart;
+    });
+    assert.ok(waits.every((wait, index) => index === 0 || wait < waits[index - 1]), id + " " + waits);
   }
 });
 
