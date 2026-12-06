@@ -526,7 +526,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 73942
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "82eadb73a9f43061def0892716a8b1b9929335d1",
     "cohort": [
@@ -727,14 +727,183 @@
     "at": "2026-12-06T06:43:46.116Z",
     "deadline": "2026-12-06T13:13:32.785Z",
     "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "npm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 9373,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+        "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
+        "tail": [
+          "ℹ tests 280",
+          "ℹ suites 0",
+          "ℹ pass 280",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 8840.784291"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T071-room-extremes",
+        "scenario": "Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser",
+        "steps": [
+          "Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish"
+        ],
+        "expected": "Bots act at their selected pace and every game reaches valid results",
+        "observed": "Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass)",
+        "evidence": [
+          "vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274"
+        ],
+        "status": "not-run",
+        "reason": "Integration-stage browser acceptance belongs to the shared final gate after T076 exposes extremes in the room API",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T072-integration-gate",
+        "scenario": "All-bot economy tables (HIT, STAY, Gem Black Market, Mystery Exchange, Auction Bingo) at beginner and expert settle with valid results inside the shared integration candidate",
+        "steps": [
+          "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
+        ],
+        "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
+        "observed": "Not run at integration stage by this unit; the worker-tier `vibe check --tier task --task T072 -- npm test` passed 275/275 on the working tree before commit",
+        "evidence": [
+          "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7a63a845-bf76-4df0-93b2-419d5f0a6676.log (task tier, ok, 275 pass)"
+        ],
+        "status": "not-run",
+        "reason": "Integration and batch checks belong to the shared final gate run by the capable host; this unit has no integration candidate. No screen changed, so no browser or computer-use acceptance applies.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T076-lobby-five-levels-ui",
+        "scenario": "On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown.",
+        "steps": [
+          "Open the lobby at 390x780 and at 1280x800 and create a casual room",
+          "Set the room default select to 아주 어려움",
+          "Add a bot and set its seat select to 아주 쉬움",
+          "Start a game, watch both bots act, then return to the lobby and read both selects"
+        ],
+        "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
+        "observed": "Not run as a computer-use check; this unit has no computer-use tool. A headless Chrome (Playwright) run read the rendered options (all five labels in order, `기본 ·` first on the seat select) and started a game on both viewports. It did not observe the bots acting or the return to the lobby. Persistence after return is covered by the test.mjs room test (beginner/expert).",
+        "evidence": [
+          "spec/tasks/done/T076.lobby-five-levels.md result",
+          "npm test 278 pass",
+          "/tmp/t076/check2.mjs headless Chrome run"
+        ],
+        "status": "not-run",
+        "reason": "Integration stage with owner host on the shared final candidate; this unit has no computer-use tool.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
+      },
+      {
+        "id": "T079-screen",
+        "scenario": "No screen acceptance: T079 is a CLI calibration simulation with no browser flow",
+        "steps": [
+          "Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario."
+        ],
+        "expected": "No agent screen acceptance is needed",
+        "observed": "None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output",
+        "evidence": [
+          "vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail",
+          "/tmp/t079/r1.txt and r2.txt cmp identical",
+          "background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty"
+        ],
+        "status": "not-run",
+        "reason": "No screen behavior changed. Bot decision tables and the calibration harness only",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+        "checks": [
+          {
+            "command": "npm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 9373,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+            "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
+            "tail": [
+              "ℹ tests 280",
+              "ℹ suites 0",
+              "ℹ pass 280",
+              "ℹ fail 0",
+              "ℹ cancelled 0",
+              "ℹ skipped 0",
+              "ℹ todo 0",
+              "ℹ duration_ms 8840.784291"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-06T06:44:04.881Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-25e5e49c-d9df-4616-b634-9d3d1e9670f4",
     "branch": "integration/25e5e49c-d9df-4616-b634-9d3d1e9670f4",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
