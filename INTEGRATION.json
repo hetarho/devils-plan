@@ -382,8 +382,8 @@
       "branch": "gusta-session-start-replay-5d2f9f57",
       "head": "09e4f407300671ab54bfc690d6b9d74ed68ae97d",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-06T05:24:40.594Z",
+      "status": "working",
+      "at": "2026-12-06T05:25:06.010Z",
       "agentChecks": [
         {
           "id": "T069-results-replay",
