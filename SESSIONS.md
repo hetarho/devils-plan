@@ -4,8 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
-| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T06:24Z | T079 | gusta-session-start-botlevel-45d54df6 | f6d2ea1cac01 | 29eabb07b3717a0470e9ae5f |
+| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T06:32Z | - | gusta-session-start-botlevel-45d54df6 | f6d2ea1cac01 | 29eabb07b3717a0470e9ae5f |
 | replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:25Z | 2026-12-06T05:25Z | - | gusta-session-start-replay-5d2f9f57 | 09e4f4073006 | 817c579e2c0355b484d835e1 |
 
 ## inbox
@@ -99,8 +98,10 @@
 | T060 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
 | T061 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
 | T078 | botlevel | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 2026-12-06T06:23Z |
+| T079 | botlevel | gusta-session-start-botlevel-45d54df6 | f6d2ea1cac01 | 2026-12-06T06:32Z |
 
 ## log
+- 261206 T079 done
 - 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
 - 261206 T078 done
 - 261206 T060 T061 integrated
@@ -120,4 +121,3 @@
 - 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
 - 261206 gusta-update-ssot PLAY start
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
-- 261206 gusta-update-ssot DESIGN start
