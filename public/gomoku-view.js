@@ -22,7 +22,7 @@ function location(index) {
 
 // Frames of the boards atlas (assets/matches/boards-atlas.json) this table draws as pictures of its own.
 const BOARDS_ATLAS = "/assets/matches/boards-atlas.webp";
-const CHIP_STACK = 3;
+const BLACK_STONE = 0, IVORY_STONE = 1, CHIP_STACK = 3, TARGET_MARKER = 14;
 // While I bid, my chips on a marked point stand beside it, across the line, so they never cover the next point of the line.
 const across = { 1: [0, -1], [GOMOKU_SIZE]: [-1, 0], [GOMOKU_SIZE + 1]: [.72, -.72], [GOMOKU_SIZE - 1]: [-.72, -.72] };
 
@@ -33,6 +33,8 @@ const reasons = {
   blocked: "나란히 비어 있는 세 지점이 더 없어 비겼어요.",
   left: "상대가 나가서 대국이 끝났어요.",
 };
+// The end named on the table, the way the caption words it: a five, a draw by equal fives or by no line left, a rival who left.
+const outcomes = { five: "오목 완성", tie: "같은 수의 오목", blocked: "둘 곳 없음", left: "상대 퇴장" };
 const rules = [
   "19×19 판에서 겨뤄요. 고르는 사람이 가로·세로·대각선 중 한 줄로 나란히 붙은 빈 지점 세 곳을 정하고, 다음 라운드에는 상대가 골라요.",
   "세 지점이 공개되면 두 사람이 지점마다 칩을 걸어요. 더 많이 건 사람의 돌이 놓이고, 같은 수를 걸면 고르지 않은 사람의 돌이 놓여요.",
@@ -275,6 +277,49 @@ export function createGomokuView(target, onPlay) {
     }
   }
 
+  // A seat is its stone, its name, and the marks of the round: the marker of the one who chose the points and a badge
+  // once the bid is sent. The words read as before: "이름 (나) · 고르는 사람 · 완료".
+  function seatTag(seat) {
+    const tag = node("span", `gomoku-seat ${seat.color ? "gomoku-white-label" : "gomoku-black-label"}`);
+    tag.append(atlasSprite(BOARDS_ATLAS, seat.color ? IVORY_STONE : BLACK_STONE, "gomoku-seat-stone"),
+      node("span", "gomoku-seat-name", `${seat.name}${seat.id === self ? " (나)" : seat.bot ? " (봇)" : ""}`));
+    if (seat.id === game.selectorId) {
+      const role = node("span", "gomoku-seat-role");
+      role.append(node("span", "gomoku-gap", " · "), atlasSprite(BOARDS_ATLAS, TARGET_MARKER, "gomoku-seat-marker"), "고르는 사람");
+      tag.append(role);
+    }
+    if (seat.locked && game.phase === "bid") {
+      const done = node("span", "gomoku-seat-done");
+      done.append(node("span", "gomoku-gap", " · "), node("span", "gomoku-badge", "완료"));
+      tag.append(done);
+    }
+    return tag;
+  }
+
+  function ending() {
+    const { winners, reason } = game.result;
+    if (winners.length !== 1 || reason === "tie" || reason === "blocked") return `무승부 · ${outcomes[reason] ?? "대국 종료"}`;
+    return `${nameOf(winners[0])} 승리 · ${outcomes[reason] ?? "대국 종료"}`;
+  }
+
+  // How many of the last round's three points each colour took, counted from the stones on its cells. Only stones:
+  // no chip count of either bid is known here or shown.
+  function drawLast(fresh) {
+    const cells = game.last?.cells ?? [];
+    if (!cells.length) return last.replaceChildren();
+    const mine = game.seats.find(seat => seat.id === self);
+    const count = color => cells.filter(cell => game.board[cell] === color).length;
+    const part = (color, words) => {
+      const span = node("span", "gomoku-last-part");
+      span.append(node("span", "gomoku-dot", " · "), atlasSprite(BOARDS_ATLAS, color ? IVORY_STONE : BLACK_STONE, "gomoku-last-stone"), `${words} ${count(color)}`);
+      return span;
+    };
+    const parts = mine ? [part(mine.color, "내 돌")] : [part(0, "흑돌"), part(1, "백돌")];
+    if (mine && game.seats.length > 1) parts.push(part(1 - mine.color, "상대 돌"));
+    last.replaceChildren("지난 라운드", ...parts);
+    if (fresh) animate(last, "fx-rise");
+  }
+
   return {
     update(next, selfId) {
       const changed = game?.turn !== next.turn;
@@ -292,10 +337,11 @@ export function createGomokuView(target, onPlay) {
       if (changed || locked) drawTray();
       table.classList.toggle("is-over", game.phase === "finished");
       const selector = game.seats.find(seat => seat.id === game.activeId);
-      message.textContent = game.phase === "finished" ? "대국 종료" : game.phase === "bid" ? `${game.round}라운드 · 비공개로 칩 걸기` :
+      message.textContent = game.phase === "finished" ? ending() : game.phase === "bid" ? `${game.round}라운드 · 비공개로 칩 걸기` :
         `${game.round}라운드 · ${selector.id === self ? "내가 고를 차례" : selector.name + " 님이 고를 차례"}`;
-      seats.replaceChildren(...game.seats.map(seat => node("span", seat.color ? "gomoku-white-label" : "gomoku-black-label",
-        `${seat.name}${seat.id === self ? " (나)" : seat.bot ? " (봇)" : ""}${seat.id === game.selectorId ? " · 고르는 사람" : ""}${seat.locked && game.phase === "bid" ? " · 완료" : ""}`)));
+      message.classList.toggle("is-result", game.phase === "finished");
+      seats.replaceChildren(...game.seats.map(seatTag));
+      drawLast(placed.length > 0);
       updateFields();
       for (const [order, index] of placed.entries()) {
         fields[index].style.setProperty("--order", order);
