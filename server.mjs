@@ -5,7 +5,7 @@ import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
 import { BOT_LEVEL_IDS } from "./public/bot-levels.js";
-import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
+import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, practiceSeatCount, seatLimit } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
 
@@ -30,7 +30,6 @@ const roomLifetime = 12 * 60 * 60 * 1000;
 const cubeCountdownMs = 3000;
 const cubeLockMs = 20000;
 const roomModes = ["casual", "tournament", "practice"];
-const practiceField = 4;
 const tokenWaitMs = 60000;
 const tournamentSeats = Object.fromEntries(Array.from(GAME_BY_ID.values(), game => [game.id, { min: game.minSeats, max: game.seats }]));
 tournamentSeats["rect-sum:exile"] = { min: 2, max: 3 };
@@ -534,14 +533,9 @@ function nextRound(room, now) {
 }
 
 // Practice rooms seat computer opponents for games that cannot be played alone.
-const soloGames = new Set([GAME_ID, "rect-sum", "vault", "piece-fit", "spot-diff", "secret-code", "loop-fence", "magic",
-  "symmetric", "flag-memory"]);
-
-function seatPracticeBots(room, game, variant) {
+function seatPracticeBots(room, seatCount) {
   room.players = room.players.filter(player => !player.practice);
-  const field = variant === "exile" ? 2 : soloGames.has(game.id) ? game.minSeats :
-    Math.min(game.seats, Math.max(game.minSeats, practiceField));
-  while (room.players.length < field) {
+  while (room.players.length < seatCount) {
     addBot(room, freeSlot(room));
     room.players.at(-1).practice = true;
   }
@@ -566,17 +560,24 @@ function returnToLobby(room) {
 function openLobbyMatch(room, body) {
   const game = GAME_BY_ID.get(body.game);
   need(game, 400, body.game === "garden" ? "잔디 깔기는 양자택일에서 진행해 주세요." : "게임을 하나 골라 주세요.");
-  if (room.settings.mode === "practice") seatPracticeBots(room, game, body.matchVariant);
-  need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
-  need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
-  const matchVariant = body.matchVariant;
+  const { matchVariant } = body;
+  const practice = room.settings.mode === "practice";
+  const practiceSeats = practice ? practiceSeatCount(game, matchVariant) : 0;
+  const seats = practice
+    ? Math.max(practiceSeats, room.players.filter(player => !player.practice).length)
+    : room.players.length;
+  need(seats <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
+  need(seats >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
   if (matchVariant !== undefined) {
     need(game.id === "rect-sum" && matchVariant === "exile", 400, "게임 진행 방식을 확인해 주세요.");
-    need(room.players.length >= 2 && room.players.length <= 3, 409, "네모 세기 유배지 매치에는 2~3명이 필요해요.");
+    need(seats >= 2 && seats <= 3, 409, "네모 세기 유배지 매치에는 2~3명이 필요해요.");
   }
   const settings = matchSettings({ difficulty: body.difficulty });
+  const botDifficulty = practiceSeats > 1 ? body.botDifficulty : undefined;
+  need(botDifficulty === undefined || BOT_LEVEL_IDS.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
+  if (practice) seatPracticeBots(room, practiceSeats);
   room.settings = { ...room.settings, ...settings, rounds: BROADCAST_ROUNDS[game.id] ?? settings.rounds,
-    games: [game.id], game: game.id, matchVariant };
+    games: [game.id], game: game.id, matchVariant, ...(botDifficulty !== undefined && { botDifficulty }) };
 }
 
 function clearGame(room) {

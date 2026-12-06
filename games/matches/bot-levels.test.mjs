@@ -143,10 +143,10 @@ test("workbench race and Equation Tower bot steps get no later from beginner to 
   assert.deepEqual(["normal", "hard", "expert"].map(level => misreadOdds[level]), [0, 0, 0]);
 });
 
-test("every match settles with all-bot tables at beginner and expert while the game stays normal", () => {
+test("every match settles with all-bot tables at beginner, easy and expert while the game stays normal", () => {
   for (const [id, rules] of matches) {
     const players = Array.from({ length: GAME_BY_ID.get(id).seats }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
-    for (const [seed, botDifficulty] of [[2048, "beginner"], [4096, "expert"]]) {
+    for (const [seed, botDifficulty] of [[2048, "beginner"], [3072, "easy"], [4096, "expert"]]) {
       const game = rules.create({ players, seed, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
       let now = 1000;
       for (let step = 0; !game.result && step < 1100; step += 1) {

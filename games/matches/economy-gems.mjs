@@ -41,6 +41,12 @@ function jot(player, text) {
   player.notes.push(text);
 }
 
+// What a player saw with their own eyes, beside the notebook line: the place (a market position or a seat), the card
+// and the exchange it was seen at. It records the sighting only; where that card is now is never worked out here.
+function sight(player, place, card, step, how) {
+  player.seen.push({ ...place, kind: card.kind, value: card.value, step, how });
+}
+
 function create(options) {
   const game = makeGame(options);
   game.pieces = options.pieces;
@@ -52,7 +58,7 @@ function create(options) {
   const ring = game.random.shuffle(game.players);
   for (const [index, player] of ring.entries()) {
     Object.assign(player, { buddy: ring[(index + 1) % ring.length].id, points: 0, gain: 0, bid: null, card: null, peeked: false, earned: 0,
-      notes: [], memory: new Set(), confirmed: false });
+      notes: [], seen: [], memory: new Set(), confirmed: false });
   }
   if (game.players.some(player => purse(game, player) > 0)) openAuction(game, game.players, options.now);
   else {
@@ -92,7 +98,8 @@ function deal(game, now) {
   const start = game.seatOrder.findIndex(player => player.id === game.first);
   game.order = [...game.seatOrder.slice(start), ...game.seatOrder.slice(0, start)];
   for (const [index, player] of game.order.entries()) {
-    Object.assign(player, { card: pack[index], gain: 0, notes: ["받은 카드: " + title(pack[index])], memory: new Set([pack[index]]), confirmed: false });
+    Object.assign(player, { card: pack[index], gain: 0, notes: ["받은 카드: " + title(pack[index])], seen: [], memory: new Set([pack[index]]), confirmed: false });
+    sight(player, { seat: player.id }, pack[index], 0, "dealt");
   }
   game.market = pack.slice(size);
   game.lead = game.first;
@@ -108,7 +115,10 @@ function deal(game, now) {
 function openTurn(game, now) {
   const player = game.order[game.tradeAt];
   game.step += 1;
-  if (game.step > 1) jot(player, game.step + "번째 교환 차례에 확인한 내 카드: " + title(player.card));
+  if (game.step > 1) {
+    jot(player, game.step + "번째 교환 차례에 확인한 내 카드: " + title(player.card));
+    sight(player, { seat: player.id }, player.card, game.step, "turn");
+  }
   player.memory.add(player.card);
   stage(game, "trade", now, TURN_TIME);
   if (player.left) autoExchange(game, player, now);
@@ -199,6 +209,7 @@ function act(game, id, move, now, reject = () => false) {
     player.peeked = true;
     player.memory.add(game.market[move.position]);
     jot(player, "피스로 확인한 " + places[move.position] + ": " + title(game.market[move.position]) + " (" + (game.step) + "번째 교환 전)");
+    sight(player, { position: move.position }, game.market[move.position], game.step, "peek");
     return true;
   }
   if (active(game) !== player) return reject("내 차례가 되면 카드를 교환할 수 있어요.");
@@ -215,12 +226,15 @@ function swap(game, player, move, now) {
     [player.card, other.card] = [other.card, player.card];
     game.history.push({ text: player.name + " ↔ " + other.name, pass: game.passes, actor: player.id, target: other.id });
     jot(player, game.step + "번째 교환 · " + other.name + " 님 카드와 교환: " + title(given) + " 주고 " + title(player.card) + " 받음");
+    sight(player, { seat: other.id }, given, game.step, "gave");
   } else if (move.type === "trade-market" && given.kind !== 4 && int(move.position, 0, places.length - 1)) {
     [player.card, game.market[move.position]] = [game.market[move.position], player.card];
     game.history.push({ text: player.name + " ↔ " + places[move.position], pass: game.passes, actor: player.id, position: move.position });
     jot(player, game.step + "번째 교환 · " + places[move.position] + "과 교환: " + title(given) + " 놓고 " + title(player.card) + " 받음");
+    sight(player, { position: move.position }, given, game.step, "placed");
   } else return false;
   player.memory.add(player.card);
+  sight(player, { seat: player.id }, player.card, game.step, "received");
   finishTrade(game, now);
   return true;
 }
@@ -387,7 +401,7 @@ function view(game, id) {
       pieces: purse(game, player), canBid: game.phase === "bid" && game.bidders.includes(id) && player.bid === null,
       card: game.market && (isTurn || game.publicCards) ? player.card : null, isTurn, canMarket: isTurn && player.card.kind !== 4,
       canInspect: game.phase === "trade" && !player.peeked && purse(game, player) > 0, confirmed: player.confirmed,
-      buddy: finished ? null : owes, notes: game.market ? player.notes : [],
+      buddy: finished ? null : owes, notes: game.market ? player.notes : [], seen: game.market ? player.seen : [],
     } : null,
     market: (game.market ?? []).map(card => ({ card: game.publicCards ? card : null })),
     seats: game.seatOrder.map((other, index) => {
