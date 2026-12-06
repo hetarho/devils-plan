@@ -26,6 +26,7 @@ import { createJanggiReference, createLinkReference } from "./reference-arena-du
 import { createPiggyReference, createWordReference } from "./reference-bluff-word.mjs";
 import { createEquationReference, createGradationReference } from "./reference-duels.mjs";
 import { createPieceReference, createSymmetryReference } from "./reference-pieces.mjs";
+import { createCardMemoryReference, createCodeReference } from "./reference-cards-memory.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -230,6 +231,12 @@ const adapters = {
   // computer step lands at most 250 ms late; the references act at their own planned times.
   "piece-fit": registry("piece-fit", { seats: 4, reference: createPieceReference, tick: 250 }),
   symmetric: registry("symmetric", { seats: 3, reference: createSymmetryReference, tick: 250 }),
+  // Memory Poker, four seats: a ladder vote, then duels of the two lowest ranks until nobody new falls into them; the
+  // ladder order scores the seats. Secret Code, four seats (the broadcast table): three rounds, the first right code of
+  // each round survives, the measure is the relative rank of the survival order. The clock steps by at most 250 ms, so
+  // a computer step lands at most 250 ms late; the references act at their own planned times.
+  "memory-hands": registry("memory-hands", { seats: 4, reference: createCardMemoryReference, tick: 250 }),
+  "secret-code": registry("secret-code", { seats: 4, reference: createCodeReference, tick: 250 }),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   // Heavy 13, four seats: two sets of seven rounds on three shared stands, ranked by fewest penalties.
