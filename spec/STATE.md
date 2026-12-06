@@ -40,7 +40,6 @@
 | T082 | Auction Bingo table that reads on a phone, with the round limit and the lot size on it | DESIGN | T068 T081 | todo | auction-table |
 | T083 | Auction Bingo keeps the last round's prices on the lots and a record that reads | DESIGN | T082 | todo | auction-table |
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
-| T085 | Choose computer difficulty in practice and read the full level on a phone | GAMES | T076 T069 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -51,6 +50,6 @@
 | hud | 2 | 9 | 2 | 7 | 2 | 0 | 5 | 2026-12-06T06:19:40.660Z | [history](work/hud.json) |
 
 ## next
+- gusta-implement-task T067
 - inspect work board for remaining tasks
 - gusta-implement-task T062 T065
-- gusta-implement-task T085

@@ -3,7 +3,7 @@ import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
 import { DIFFICULTIES, GAME_ID } from "./puzzles.js";
 import { BOT_LEVELS } from "./bot-levels.js";
-import { GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } from "./catalog.js";
+import { GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin, practiceSeatCount } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
 import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
@@ -433,6 +433,7 @@ function openPicker() {
   catalogue ??= createCatalogue($("game-catalogue"), $("catalogue-filters"));
   catalogue.reset();
   pickerForm.reset();
+  practiceBotDifficulty.value = room.settings.botDifficulty ?? "normal";
   renderPicker();
   showScreen("picker");
 }
@@ -450,9 +451,14 @@ function renderPicker() {
   variant.disabled = selected !== "rect-sum";
   variant.options[1].disabled = !practice && (count < 2 || count > 3);
   if (variant.options[1].disabled) variant.value = "";
-  $("match-format").textContent = !variant.disabled && variant.value === "exile" ?
-    "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : GAME_BY_ID.get(selected)?.format ?? "";
-  $("picker-choice").textContent = GAME_BY_ID.get(selected)?.name ?? "게임을 골라 주세요";
+  const game = GAME_BY_ID.get(selected);
+  const progression = variant.disabled ? undefined : variant.value;
+  const showBotLevel = practice && game && practiceSeatCount(game, progression) > count;
+  $("practice-bot-difficulty-setting").hidden = !showBotLevel;
+  practiceBotDifficulty.disabled = !showBotLevel;
+  $("match-format").textContent = progression === "exile" ?
+    "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : game?.format ?? "";
+  $("picker-choice").textContent = game?.name ?? "게임을 골라 주세요";
   $("picker-choice").classList.toggle("is-chosen", Boolean(selected));
 }
 
@@ -1035,6 +1041,8 @@ $("player-menu").addEventListener("click", () => {
 });
 const settingsForm = $("settings-form");
 const pickerForm = $("picker-form");
+const practiceBotDifficulty = $("practice-bot-difficulty");
+practiceBotDifficulty.append(...BOT_LEVELS.map(({ id, label }) => new Option(label, id)));
 
 for (const mode of MODES) {
   const card = document.createElement("button");

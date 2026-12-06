@@ -565,5 +565,7 @@ legend { margin-bottom: var(--space-2); }
   font-size: 12px;
 }
 @media (max-width: 540px) {
-  .lobby-seats .seat-bot-actions { grid-column: 2 / -1; }
+  .lobby-seats .seat-bot-actions { display: contents; }
+  .lobby-seats .seat-difficulty { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .lobby-seats .seat-bot-actions .seat-button { grid-column: 3; grid-row: 1; }
 }

@@ -92,6 +92,15 @@ export const GAMES = [
 
 export const GAME_BY_ID = new Map(GAMES.map(game => [game.id, game]));
 
+const soloPracticeGames = new Set(["cube-count", "rect-sum", "vault", "piece-fit", "spot-diff", "secret-code",
+  "loop-fence", "magic", "symmetric", "flag-memory"]);
+
+export function practiceSeatCount(game, variant) {
+  if (variant === "exile") return 2;
+  if (soloPracticeGames.has(game.id)) return game.minSeats;
+  return Math.min(game.seats, Math.max(game.minSeats, 4));
+}
+
 export function seatLimit(games) {
   return games.length ? Math.min(...games.map(id => GAME_BY_ID.get(id).seats)) : 1;
 }
