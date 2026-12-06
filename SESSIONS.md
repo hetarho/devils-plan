@@ -1,11 +1,6 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
-## active
-| tag | host | mode | since | at | doing | branch | commit | session |
-|---|---|---|---|---|---|---|---|---|
-| botplay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T06:51Z | 2026-12-06T06:57Z | - | gusta-session-start-botplay-beffbd9d | f05eed83ae3e | 0ee929f7cd5a6392d283145c |
-
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
 - 261203 decided GAMES-6: Starting pieces 0–10 (default one), top two earn two and one, and one reserved piece adds five points up to 100 → a shared optional advantage keeps each game and the existing total score scale intact.
@@ -83,6 +78,7 @@
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
 - 261206 suggest -: Russian Roulette: ring tiles are 35px at 390×664 and about 30px at 844×390, under the 44px press target (predates T065/T066; seen in review 381037c8). A follow-up could enlarge the ring on short stages.
 - 261206 parked T065 T066 T062: Landing of Russian Roulette (gate 67f25e98, verified, candidate 80dc9d3, base febc221) cannot finish: local main holds an unpushed landing of another session (8fa03c9, T085), so finish answers land-moved; a verified gate has no abandon/repair. Needs the owner: let local main be set back to febc221 for the landing and then fast-forwarded to the tested merge 3f4177a, or approve a manual ff-merge and push as on 261204. HIT, STAY (e6b55dc) waits behind it. Not worked around.
+- 261206 suggest T067 T068: Gem Black Market, left from review round 3 (P3): nine seats on a wide stage cut computer names to "컴퓨…" when the grid takes a sixth column (public/tables.css:373); peek button 42x20 at 844x390 hides "피스 1개로" (tables.css:455-457); nine-seat market slots 42/39px on phones; the bomb fade also greys fresh pins (tables.css:181); exchange icon touches the stale tag by 2-3px at 844x390.
 
 ## unlanded
 | id | tag | branch | commit | at |
