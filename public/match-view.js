@@ -426,11 +426,17 @@ export function createMatchView(target, onPlay, gameId) {
   }
 
   const spills = node => node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1;
+  // HIT, STAY's seats scroll as one piece inside the table when nothing tighter is left (match.css).
+  const seatSpill = () => [...table.querySelectorAll('[data-match-style="hit-table"]')].reduce((most, node) => Math.max(most, node.scrollHeight - node.clientHeight), 0);
   // How badly the screen fits. 2: a zone runs over, a board's squares are too small to press although the board could
   // still be wider, or a name tag is squeezed out of its line. 1: the board is small beside what surrounds it.
   function pressure() {
     gauge();
-    if ([panel, table, dock].some(node => !node.hidden && spills(node))) return 2;
+    if ([panel, dock].some(node => !node.hidden && spills(node))) return 2;
+    // HIT, STAY never puts its seats or my cards away: when even the tightest faces leave the table taller than its
+    // zone, the table scrolls as one piece (match.css) and my move stays whole beside it or under it.
+    if (!table.hidden && spills(table)) return layout.hit ? 1 : 2;
+    if (layout.hit && seatSpill() > 1) return 1;
     if (table.hidden) return 0;
     if ([...table.querySelectorAll(".match-janggi-seat")].some(seat => seat.getBoundingClientRect().width < 100)) return 2;
     let level = 0;
@@ -487,7 +493,8 @@ export function createMatchView(target, onPlay, gameId) {
         if (pressure()) { tighten(density + 1); break; }
       }
       const cell = table.hidden ? 0 : table.querySelector(".match-grid > *")?.getBoundingClientRect().width ?? 0;
-      return { side, away, density, level: pressure(), cell };
+      const level = pressure();
+      return { side, away, density, level, cell, spill: table.hidden ? 0 : Math.max(0, table.scrollHeight - table.clientHeight) + seatSpill() };
     };
     arrange(new Set());
     const width = panel.clientWidth, height = panel.clientHeight;
@@ -497,7 +504,8 @@ export function createMatchView(target, onPlay, gameId) {
       // The other arrangement wins when less runs over, less is put away or the faces are roomier; with all that
       // equal, only a clearly larger board is worth leaving the natural one.
       const other = settle(!best.side);
-      const marks = run => [run.level > 1 ? 1 : 0, run.away.size, run.density];
+      // For HIT, STAY the arrangement whose table scrolls less wins when all else is equal.
+      const marks = run => [run.level > 1 ? 1 : 0, run.away.size, run.density, ...(layout.hit ? [run.spill] : [])];
       const gap = marks(other).map((mark, index) => mark - marks(best)[index]).find(Boolean);
       best = (gap === undefined ? other.cell > best.cell * 1.15 : gap < 0) ? other : settle(best.side);
     }
@@ -505,6 +513,8 @@ export function createMatchView(target, onPlay, gameId) {
       panel.dataset.overflow = "scroll";
       gauge();
     }
+    // The seats get a scroller of their own only when they really are taller than their place (match.css).
+    panel.toggleAttribute("data-seats-scroll", layout.hit && best.level < 2 && seatSpill() > 1);
     for (const [id, holder] of holders) {
       if (holder.childElementCount && pieces.some(piece => piece.id === id && best.away.has(piece.node))) continue;
       closeSheet(holder);
@@ -515,6 +525,24 @@ export function createMatchView(target, onPlay, gameId) {
     panel.classList.remove("match-measuring");
     measureHelp();
   }
+  // When HIT, STAY's seats scroll, a turn that moves to a seat out of their view brings that seat into it; between turns
+  // the seats stay where the player scrolled them.
+  let turnSeat;
+  function showTurnSeat() {
+    const seats = layout?.hit && !table.hidden ? table.querySelector('[data-match-style="hit-table"]') : null;
+    const turn = seats?.querySelector(".match-seat[data-seat-turn]");
+    const key = turn?.querySelector(".match-seat-name")?.textContent;
+    if (key === turnSeat) return;
+    turnSeat = key;
+    if (!turn || seats.scrollHeight <= seats.clientHeight + 1) return;
+    const view = seats.getBoundingClientRect(), seat = turn.getBoundingClientRect();
+    if (seat.top < view.top) seats.scrollTop -= view.top - seat.top;
+    else if (seat.bottom > view.bottom) seats.scrollTop += Math.min(seat.bottom - view.bottom, seat.top - view.top);
+  }
+  // A seat that grows after the fit (a late font, a longer mark) still gets the seats their scroller.
+  const seatWatch = new ResizeObserver(() => {
+    if (layout?.hit && !panel.classList.contains("match-measuring") && panel.dataset.overflow !== "scroll") panel.toggleAttribute("data-seats-scroll", seatSpill() > 1);
+  });
   // Only the room the panel is given counts. Its own padding changes with the faces, and must not ask for a new fit.
   const roomWatch = new ResizeObserver(fit);
   roomWatch.observe(panel, { box: "border-box" });
@@ -930,7 +958,7 @@ export function createMatchView(target, onPlay, gameId) {
     // always when I have nothing to press either, and in a window whose status panel is a single line.
     const bare = !tableNodes.length && cubeStage.hidden;
     const tabled = bare && (!wide.matches || !racks.length && !dockNodes.length) ? infoNodes : [];
-    layout = { janggi: view.layout === "janggi", tableNodes, tabled, racks, dockNodes };
+    layout = { janggi: view.layout === "janggi", hit: view.layout === "hit", tableNodes, tabled, racks, dockNodes };
     info.replaceChildren(...(tabled.length ? [] : infoNodes));
     // Every seated piece that is not a form: what it is called on its chip and how soon it may be put away.
     const named = new Map(surfaceList.map(entry => [entry.section, entry]));
@@ -948,6 +976,9 @@ export function createMatchView(target, onPlay, gameId) {
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });
     fit();
+    seatWatch.disconnect();
+    if (layout.hit) for (const grid of table.querySelectorAll('[data-match-style="hit-table"] > .match-grid')) seatWatch.observe(grid);
+    showTurnSeat();
     const nodes = [...tableNodes, ...dockNodes, ...infoNodes];
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
@@ -1004,5 +1035,5 @@ export function createMatchView(target, onPlay, gameId) {
     return true;
   }
 
-  return { update, destroy() { clearTimeout(retryTimer); release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() { clearTimeout(retryTimer); release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); seatWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
 }

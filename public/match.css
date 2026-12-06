@@ -737,6 +737,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* The reveal place is one wide slot whose words run beside the picture's width, not squeezed under it. */
 [data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-drop { flex: 1 1 100%; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-drop { word-break: keep-all; }
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] .match-drop > .match-token-label { font-size: 13px; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 58px; --prop-scale: 1; }
 @media (min-width: 900px) { [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 76px; } }
 /* The value fills the card face at every size and never runs past it: 22px on a 58px card, 18px or more on the smallest. */
@@ -750,6 +751,25 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="hit"] .match-dock .match-control { flex: 1 1 0; min-width: 0; }
 [data-match-layout="hit"] .match-dock .match-token-detail { font-size: 12px; }
 
+/* When even the tightest faces leave the seats taller than their zone, the seats scroll as one piece, never the page:
+   the strip and my cards (with the reveal place) stay in view, and my move stays whole beside the table or under it.
+   The view counts that as a small squeeze, not as running over. Should the strip and my cards alone be taller than the
+   zone, the whole table scrolls instead. */
+#game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) .match-table { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; grid-template-rows: auto minmax(0, 1fr); }
+#game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) [data-match-style="hit-table"][data-match-style] { align-self: stretch; min-height: 0; }
+#game .match-panel[data-match-layout="hit"][data-seats-scroll]:not([data-overflow="scroll"]) [data-match-style="hit-table"][data-match-style] { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+@container (min-width: 600px) {
+  #game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) .match-table .match-surfaces { grid-template-rows: auto auto auto minmax(0, 1fr); }
+  #game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) [data-match-style="hit-table"][data-match-style] { grid-row: 2 / -1; }
+}
+/* A wide, low table (a phone on its side while I pick the card to reveal) gives the strip to the seats' column, so my
+   cards and the reveal place stand whole in the other column from the top. */
+@container (min-width: 600px) and (max-height: 320px) {
+  #game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) .match-table .match-surfaces { grid-template-rows: auto auto minmax(0, 1fr); }
+  #game .match-panel[data-match-layout="hit"]:not([data-overflow="scroll"]) [data-match-style="hit-gauge"][data-match-style] { grid-column: 1; grid-row: 1; }
+}
+
 /* A short screen (an iPhone in Safari with its bars: 390×664; a phone held sideways) gives the line of help to the
    table at every face, so the strip keeps one place; the rules button stays beside the title and opens the whole help. */
 @media (max-height: 720px) {
@@ -757,68 +777,77 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="hit"][data-match-layout] .match-help:not([hidden]) { display: none; }
   #game .match-panel[data-match-layout="hit"][data-match-layout] .match-head:not(.match-help-whole) > .match-help:not([hidden]) + .match-help-toggle { grid-row: 1; grid-column: 2; }
 }
-/* Tighter faces on a phone. The seats, the strip and my cards are never put away (the view marks them `keep`), so when
-   the comfortable faces do not fit, these do: a lower strip with numerals still 30px, slimmer plates, smaller cards of
-   mine whose values stay 18px or more, and my move as one row of objects with their words beside them and the raise on
-   one line. */
-@media (max-width: 899px) {
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 8px 1px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 58px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell:is([data-role="limit"], [data-role="sum"]) > .match-token-label { font-size: 30px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] > .match-token-detail { margin-top: -13px; }
-  /* "내 합" stands beside my sum instead of over it. */
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] {
-    display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: center; justify-items: center;
-  }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"]::before { grid-row: 1 / span 2; width: 2em; line-height: 1.2; text-align: center; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"] > .match-token-detail { grid-column: 2; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell:is([data-role="pot"], [data-role="deck"]) { --prop-size: 38px; --prop-trim: 5px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 4px 8px; gap: 1px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-marks { gap: 2px 4px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-bet > .match-seat-icon { width: 16px; height: 16px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-table"] .match-grid { gap: 5px; }
-  /* At the tightest face a stay or a fold is its picture alone (the palm, the tossed cards), so a seat keeps one row
-     of cards and marks; the words stay in the seat's text for assistive technology. */
-  .match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-word { display: none; }
-  .match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-icon { width: 19px; height: 19px; }
-  .match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { width: 18px; height: 25px; }
-  .match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand[data-fan] { --card-width: 18px; }
-  .match-panel[data-match-layout="hit"][data-density="2"] .match-seat-row { min-height: 25px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) :is(.match-seat-name, .match-seat-chips) { font-size: 13px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-row { min-height: 27px; gap: 2px 5px; }
-  .match-panel[data-match-layout="hit"][data-density="1"] [data-match-style="card-board"] .match-prop { --prop-size: 52px; }
-  .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop { --prop-size: 44px; }
-  #game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"][data-match-style] { padding-block: 3px; }
-  /* The heading keeps its gap so the strip keeps its place; the dock closes up to the table instead. */
-  #game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] .match-dock { margin-top: -3px; }
-  #game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] :is(.match-table .match-surfaces, .match-dock) { gap: 5px; }
-  #game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] .match-dock > .match-controls { padding-block: 3px; }
-  /* My hidden cards still differ from my open one by their picture (the ribbon and the shut eye); the words under them
-     go, and stay in each card's text for assistive technology. */
-  .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop:not(.match-drop) > .match-token-detail {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
-  }
-  .match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 18px; height: 18px; font-size: 11px; }
-  .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-grid > .match-cell { min-width: 44px; }
-  /* My move: the section's name stays for assistive technology; each object stands left of its words. */
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-controls > .match-caption {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
-  }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list { justify-content: space-between; gap: 6px; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop {
-    --prop-size: 34px; --prop-scale: 1; --prop-trim: 0px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center;
-    flex: 1 1 0; min-width: 0; column-gap: 4px; min-height: 48px; padding: 2px 3px; text-align: start; word-break: keep-all; overflow-wrap: normal;
-  }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-picture { grid-row: 1 / span 2; margin-block: 0; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.15; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; font-size: 11px; line-height: 1.15; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label:last-child { grid-row: 1 / span 2; align-self: center; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-prop-stay-plaque { --prop-size: 52px; --prop-trim: 11px; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { flex-wrap: nowrap; align-items: center; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
-  #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry button { min-height: 44px; }
+/* Tighter faces at any width, chosen by the height there is. The seats, the strip and my cards are never put away (the
+   view marks them `keep`), so when the comfortable faces do not fit, these do: a lower strip with numerals still 30px,
+   slimmer plates, smaller cards of mine whose values stay 18px or more, and my move as one row of objects with their
+   words beside them and the raise on one line. */
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 8px 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 58px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell:is([data-role="limit"], [data-role="sum"]) > .match-token-label { font-size: 30px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] > .match-token-detail { margin-top: -13px; }
+/* "내 합" stands beside my sum instead of over it. */
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] {
+  display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: center; justify-items: center;
 }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"]::before { grid-row: 1 / span 2; width: 2em; line-height: 1.2; text-align: center; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"] > .match-token-detail { grid-column: 2; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell:is([data-role="pot"], [data-role="deck"]) { --prop-size: 38px; --prop-trim: 5px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 4px 8px; gap: 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-marks { gap: 2px 4px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-bet > .match-seat-icon { width: 16px; height: 16px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-table"] .match-grid { gap: 5px; }
+/* At the tightest face a stay or a fold is its picture alone (the palm, the tossed cards), so a seat keeps one row
+   of cards and marks; the words stay in the seat's text for assistive technology. */
+.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-word { display: none; }
+.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-icon { width: 19px; height: 19px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { width: 18px; height: 25px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand[data-fan] { --card-width: 18px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-row { min-height: 25px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) :is(.match-seat-name, .match-seat-chips) { font-size: 13px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-row { min-height: 27px; gap: 2px 5px; }
+.match-panel[data-match-layout="hit"][data-density="1"] [data-match-style="card-board"] .match-prop { --prop-size: 52px; }
+.match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop { --prop-size: 44px; }
+#game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"][data-match-style] { padding-block: 3px; }
+/* The heading keeps its gap so the strip keeps its place; the dock closes up to the table instead. */
+#game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] .match-dock { margin-top: -3px; }
+#game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] :is(.match-table .match-surfaces, .match-dock) { gap: 5px; }
+#game .match-panel[data-match-layout="hit"][data-match-layout][data-density="2"] .match-dock > .match-controls { padding-block: 3px; }
+/* My hidden cards still differ from my open one by their picture (the ribbon and the shut eye); the words under them
+   go, and stay in each card's text for assistive technology. */
+.match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop:not(.match-drop) > .match-token-detail {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 18px; height: 18px; font-size: 11px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-grid > .match-cell { min-width: 44px; }
+/* My move: the section's name stays for assistive technology; each object stands left of its words. */
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-controls > .match-caption {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list { justify-content: space-between; gap: 6px; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop {
+  --prop-size: 34px; --prop-scale: 1; --prop-trim: 0px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center;
+  flex: 1 1 0; min-width: 0; column-gap: 4px; min-height: 48px; padding: 2px 3px; text-align: start; word-break: keep-all; overflow-wrap: normal;
+}
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-picture { grid-row: 1 / span 2; margin-block: 0; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; font-size: 11px; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label:last-child { grid-row: 1 / span 2; align-self: center; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-prop-stay-plaque { --prop-size: 52px; --prop-trim: 11px; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { flex-wrap: nowrap; align-items: center; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry button { min-height: 44px; }
+/* Beside the table (a phone on its side, a short window) my move is two objects to a row, each whole with its words. */
+#game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+#game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { justify-content: space-between; }
+/* The reveal place is one low row: the empty slot, then its words beside it at 12px or more. */
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; justify-items: start;
+  column-gap: 8px; min-height: 48px; padding: 2px 8px; text-align: start;
+}
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-picture { grid-row: 1 / span 2; width: 34px; margin-block: 0; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { align-self: start; font-size: 12px; line-height: 1.2; }
 
 /* HIT, STAY cues (public/match-view.js, matchCues["draw-limit"]): the seat that took the pot glows, and a card I draw
    turns over from its back as it slides in from the deck. Still with reduced motion. */
