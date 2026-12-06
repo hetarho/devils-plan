@@ -185,6 +185,7 @@
 | T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 
 ## log
+- 261206 deploy 6: Auction Bingo lane (T082 T083 T084) and the close report landed as 3028a77 and pushed; CI 47677053503 test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 after the frontend build shows the new table
 - 261206 T082 T083 T084 integrated
 - 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
 - 261206 T099 T100 T101 integrated
@@ -204,4 +205,3 @@
 - 261206 T097 done
 - 261206 T096 done
 - 261206 T095 done
-- 261206 T094 done
