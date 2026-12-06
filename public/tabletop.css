@@ -327,7 +327,8 @@
 .wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
 .wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
 .wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
-.wall-layer { position: absolute; inset: 0; pointer-events: none; }
+/* The layer measures the board, so a wall's press area can be sized against its squares (1cqw is 1% of the board). */
+.wall-layer { position: absolute; inset: 0; pointer-events: none; container-type: size; }
 .wall-edge {
   position: absolute; translate: -50% -50%; width: 13%; height: 2.4%; border-radius: 3px;
   background: linear-gradient(#686253, #3b382f); border: 1px solid #8b8068;
@@ -344,8 +345,24 @@
   35% { rotate: 7deg; }
   to { opacity: 0; scale: 1.25 .3; rotate: 16deg; }
 }
+/* A wall to build or to break is pressed across its edge, 10px either side of the strip and less on a small board: its
+   press area reaches at most 85% of the strip's thickness into each square, which leaves the middle of a 28px square
+   free. The area tapers along the square's diagonals, so the four edges of one square never take each other's press. */
+.wall-target, .wall-break {
+  --reach: min(10px, 4.25cqw);
+  --taper: calc(1.857cqw + var(--reach));
+  pointer-events: none;
+}
+.wall-target::after, .wall-break::after {
+  content: ""; position: absolute; inset: calc(-2px - var(--reach)) -2px; pointer-events: auto;
+  clip-path: polygon(0 50%, var(--taper) 0, calc(100% - var(--taper)) 0, 100% 50%, calc(100% - var(--taper)) 100%, var(--taper) 100%);
+}
+.wall-target.vertical::after, .wall-break.vertical::after {
+  inset: -2px calc(-2px - var(--reach));
+  clip-path: polygon(50% 0, 100% var(--taper), 100% calc(100% - var(--taper)), 50% 100%, 0 calc(100% - var(--taper)), 0 var(--taper));
+}
 .wall-target {
-  pointer-events: auto; padding: 0; min-height: 0; min-width: 0;
+  padding: 0; min-height: 0; min-width: 0;
   background: #e3e5a6; width: 13%; height: 5%; border: 2px dashed #758448; box-shadow: 0 0 0 2px #3b522860;
   animation: wall-invite .85s ease-in-out infinite alternate;
 }
@@ -354,12 +371,11 @@
 @keyframes wall-invite { to { background: #fff6c4; box-shadow: 0 0 0 2px #3b522860, 0 0 13px 2px #f5e88c; } }
 /* A wall in the way of the square I chose: pressing it breaks it and makes the move. */
 .wall-break {
-  pointer-events: auto; padding: 0; min-height: 0; min-width: 0; z-index: 2;
+  padding: 0; min-height: 0; min-width: 0; z-index: 2;
   background: #e88f78; width: 13%; height: 5%; border: 2px dashed #7c2f22; box-shadow: 0 0 0 2px #5b1f1660;
   animation: wall-dare .7s ease-in-out infinite alternate;
 }
 .wall-break.vertical { width: 5%; height: 13%; }
-.wall-break::after { content: ""; position: absolute; inset: -8px; }
 @media (hover: hover) { .wall-break:hover { background: #ffc7b6; animation: none; } }
 @keyframes wall-dare { to { background: #ffd5c7; box-shadow: 0 0 0 2px #5b1f1660, 0 0 13px 2px #ff9d85; } }
 .wall-cell.wall-goal { outline: 2px dashed #8c3f2f; outline-offset: -3px; }
@@ -385,14 +401,26 @@
   min-width: 0; padding: 3px 7px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
 }
 .wall-seat.active { border-color: #e5d095; background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
-.wall-seat i { grid-area: mark; width: 10px; height: 10px; border: 1px solid #e1d4b87a; border-radius: 2px; background: var(--pawn); }
+.wall-seat { position: relative; }
+/* The seat's mark carries its place in the order of play; the survivor watching the one-on-one carries none. */
+.wall-seat i {
+  grid-area: mark; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid #e1d4b87a; border-radius: 3px;
+  background: var(--pawn); font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000c, 0 0 2px #000a;
+}
+/* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
+:is(.wall-pass-on, .wall-pass-back) .wall-then::after {
+  content: ""; position: absolute; z-index: 1; top: 50%; right: -11.5px; width: 18px; height: 18px; translate: 0 -50%;
+  background: url("/assets/matches/gems-table-atlas.webp") 100% 0 / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
+}
+.wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat em { grid-area: who; font-style: normal; font-size: 11px; color: #cfc3a6; }
-.wall-seat small { grid-area: note; min-height: 1.4em; font-size: 11px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Where three tags do not fit across, as beside the board, each seat is one row with its note at the end. */
 @container seats (max-width: 261px) {
   .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
   .wall-seat small { min-height: 0; text-align: end; }
+  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -11.5px; left: -9px; translate: 0; rotate: 90deg; }
 }
 .wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 21px; font-size: 13px; color: #e4dac8; }
 .wall-tray p { flex-basis: 100%; margin: 0; }
@@ -418,6 +446,14 @@
 }
 .wall-score strong { flex: none; margin-left: auto; color: #ffe5b9; }
 .wall-cell.breaking { background: #d9a48c; }
+/* On a phone held sideways the final result takes the seats' room: each row already carries the colour and the name, and
+   the three rows do not fit under the seats once the shell's row above the table has taken its height. */
+@media (max-height: 520px) {
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    #game .wall-table.wall-over > .wall-roster { display: none; }
+    #game .wall-table.wall-over > .wall-tray { grid-row: seats-start / tray-end; }
+  }
+}
 .wall-cell.breaking::before { background: #8c3f2f; }
 .wall-kind[aria-pressed="true"] { outline: 2px solid #e5d095; outline-offset: 1px; }
 .wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }

@@ -105,6 +105,15 @@ export function createWallView(target, onPlay) {
   const myTurn = () => view.activeId === self;
   const nameOf = id => view.seats.find(seat => seat.id === id)?.name ?? "";
 
+  // Who plays in what order: the drawn seat order, and in the one-on-one after the first round the challenger with more
+  // land first. The survivor watching the one-on-one and a seat that left take no place.
+  function playOrder() {
+    const ids = view.duel && view.standings ? view.standings.slice(1).map(entry => entry.id) : view.seats.map(seat => seat.id);
+    return ids.filter(id => id !== view.survivor && !view.seats.find(seat => seat.id === id)?.left);
+  }
+  // The pawns are placed in that order and then in reverse: the seat placing now has already placed one on the way back.
+  const returning = () => view.pieces.some(piece => piece.id === view.activeId && !(view.duel && piece.kind === "circle"));
+
   async function send(button, move) {
     if (sending || !myTurn()) return;
     sending = true;
@@ -351,6 +360,7 @@ export function createWallView(target, onPlay) {
     drag = null;
     kind = view.setupKinds?.[0];
     const closed = view.phase === "finished" || view.phase === "recap";
+    stage.classList.toggle("wall-over", view.phase === "finished");
     const active = view.seats.find(seat => seat.id === view.activeId);
     const stageName = view.seats.length === 1 ? "연습" : view.seats.length === 3 ? (view.duel ? "2라운드 1대1" : "1라운드 3인전") : "1대1";
     const step = view.phase === "setup" ? "말 놓기" : view.phase === "wall" ? "벽 세우기" : "말 이동";
@@ -386,11 +396,17 @@ export function createWallView(target, onPlay) {
       edgePosition(rail, link.edge, view.size);
       return rail;
     }));
-    // Every seat is a tag of one height, with one line for its note, so the roster never moves the board.
-    roster.replaceChildren(...view.seats.map(seat => {
+    // Every seat is a tag of one height, with one line for its note, so the roster never moves the board. Its mark carries
+    // its place in the order of play, and the tags stand in that order with arrows the way the pawns are being placed.
+    const order = closed ? [] : playOrder();
+    const place = seat => order.includes(seat.id) ? order.indexOf(seat.id) : order.length;
+    roster.className = "wall-roster" + (view.phase === "setup" && order.length > 1 ? ` wall-pass-${returning() ? "back" : "on"}` : "");
+    roster.replaceChildren(...view.seats.slice().sort((a, b) => place(a) - place(b)).map(seat => {
       const tag = item("span", seat.id === view.activeId ? "wall-seat active" : "wall-seat");
       const first = closed ? undefined : view.standings?.find(entry => entry.id === seat.id);
-      tag.append(item("i", `wall-color-${seat.color}`), item("b", "", seat.name), item("em", "", seat.id === self ? "나" : seat.bot ? "봇" : ""),
+      if (place(seat) < order.length - 1) tag.classList.add("wall-then");
+      tag.append(item("i", `wall-color-${seat.color}`, place(seat) < order.length ? String(place(seat) + 1) : ""),
+        item("b", "", seat.name), item("em", "", seat.id === self ? "나" : seat.bot ? "봇" : ""),
         item("small", "", seat.left ? "나감" : seat.id === view.survivor && view.phase !== "finished" ? "생존 확정" :
           seat.breaker ? "벽 부수기 1회" : first ? `1라운드 ${first.points}칸` : ""));
       return tag;
