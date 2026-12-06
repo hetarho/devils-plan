@@ -16,7 +16,7 @@
     "garden-tree",
     "garden-manhole-plus",
     "garden-manhole-minus",
-    "spare",
-    "spare"
+    "gomoku-target-marker",
+    "gomoku-halo"
   ]
 }
