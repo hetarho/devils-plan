@@ -6,7 +6,9 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { BOT_LEVEL_IDS } from "../../public/bot-levels.js";
 import { randomSource } from "../toolkit.mjs";
+import { advanceGomoku, createGomoku, gomokuView, playGomoku } from "../gomoku.mjs";
 import { advanceWallBoard, createWallBoard, playWallBoard, wallBoardView } from "../wall-board.mjs";
+import { createGomokuReference } from "./reference-gomoku.mjs";
 import { createWallReference } from "./reference-wall.mjs";
 
 const BOT = "bot";
@@ -37,6 +39,31 @@ const adapters = {
       return result.winners.length === 1 ? 1 : .5;
     },
   },
+  gomoku: {
+    seats: 2,
+    reference: createGomokuReference,
+    create: (players, seed, first) => createGomoku(players, seed, "normal", 0, undefined, first ? { first } : {}),
+    // Seat 0 marks first. The draw comes from the seed; when it does not give the wanted order, the same seed names the first.
+    lead(game, players, seed, botFirst) {
+      return (game.seats[0].id === BOT) === botFirst ? game : this.create(players, seed, botFirst ? BOT : players[1].id);
+    },
+    // The selector acts while points are marked. While bids are open the reference bids first; its bid stays hidden.
+    active: game => game.phase === "target" ? game.seats[game.selector].id :
+      game.phase === "bid" ? game.seats.find(seat => !seat.bot && !seat.bid)?.id ?? null : null,
+    finished: game => game.result !== null,
+    advance: game => advanceGomoku(game, game.dueAt),
+    view: (game, id) => gomokuView(game, id),
+    act(game, id, move) {
+      let reason = "";
+      const ok = playGomoku(game, id, move, game.dueAt ?? 0, message => { reason = message; return false; });
+      if (!ok) throw new Error(`illegal reference move ${JSON.stringify(move)}: ${reason}`);
+    },
+    // Two winners (a shared finish or no line left) or none count as a draw.
+    outcome({ result }) {
+      if (result.winners.length !== 1) return .5;
+      return result.winners[0] === BOT ? 1 : 0;
+    },
+  },
 };
 
 function play(adapter, level, seed, botFirst) {
@@ -59,7 +86,7 @@ function wilson(rate, n, z = 1.96) {
   const center = rate + z * z / (2 * n);
   const spread = z * Math.sqrt(rate * (1 - rate) / n + z * z / (4 * n * n));
   const scale = 1 + z * z / n;
-  return [(center - spread) / scale, (center + spread) / scale];
+  return [Math.max(0, (center - spread) / scale), Math.min(1, (center + spread) / scale)];
 }
 
 function options(argv) {

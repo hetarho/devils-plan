@@ -13,6 +13,8 @@ const automatedTime = levelTable({ beginner: 1850, easy: 1350, normal: 940, hard
 const targetNoise = levelTable({ beginner: 180, easy: 90, normal: 10, hard: 10, expert: 10 });
 // How much of the rival's shape on a point a bot counts against marking it.
 const targetGuard = levelTable({ beginner: 0, easy: 0, normal: 0, hard: .5, expert: 1 });
+// How many coins a bot's planned budget may stray either way. Beginner bids at random instead.
+const budgetSwing = levelTable({ beginner: 5, easy: 5, normal: 2, hard: 0, expert: 0 });
 
 // The broadcast gave the first choice to whoever had waited longer; options.first names that player, otherwise it is drawn.
 export function createGomoku(players, seed, difficulty, now, pieces, options = {}) {
@@ -163,7 +165,7 @@ function bid(game, seat) {
   const spare = seat.coins - minimumBid * plan.length;
   if (!seat.bot || spare <= 0) return plan;
   const level = botLevel(seat, game.difficulty);
-  if (atMost(level, "easy")) {
+  if (atMost(level, "beginner")) {
     for (let coin = game.random.int(1, Math.min(spare, 6)); coin > 0; coin -= 1) plan[game.random.int(0, 2)] += 1;
     return plan;
   }
@@ -173,7 +175,7 @@ function bid(game, seat) {
     Math.max(defence[index], shape(game.board, cell, rival)) * (atLeast(level, "hard") ? 1 : .7));
   const top = Math.max(...stakes);
   const share = top >= five / 9 ? 1 : top >= 300 ? .75 : top >= 60 ? .5 : top >= 8 ? .35 : .2;
-  const budget = Math.max(0, Math.min(spare, Math.round(spare * share) + (atLeast(level, "hard") ? 0 : game.random.int(-1, 1))));
+  const budget = Math.max(0, Math.min(spare, Math.round(spare * share) + (budgetSwing[level] ? game.random.int(-budgetSwing[level], budgetSwing[level]) : 0)));
   const weights = stakes.map(stake => top >= five / 9 && stake < top / 4 ? 0 : stake + 1);
   const total = weights.reduce((sum, value) => sum + value, 0);
   let left = budget;
