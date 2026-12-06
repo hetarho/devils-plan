@@ -4,6 +4,8 @@ import { arrive } from "./motion.js";
 import { openSheet } from "./sheet.js";
 
 const ATLAS = "/assets/matches/gems-atlas.webp";
+// The second sheet of table props: the catalogue plaque, memo tags, the order arrow, seals and the notebook page.
+const TABLE_ATLAS = "/assets/matches/gems-table-atlas.webp";
 const KINDS = ["다이아", "금", "은", "동", "폭탄"];
 const BACK = 5;
 const TRAY = 6;
@@ -16,8 +18,18 @@ const PEEK = 12;
 const SWAP = 13;
 const SCORE = 14;
 const POUCH = 15;
+const ARROW = 3;
+const DONE = 4;
 
 const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
+const prop = (frame, className) => atlasSprite(TABLE_ATLAS, frame, className);
+
+// This round's exchange order: the base seat order from the round's lead, as economy-gems.mjs deal() builds it.
+// The second pass runs the same order backwards, so every seat exchanges twice a round.
+function roundOrder(table) {
+  const start = Math.max(0, table.seats.findIndex(seat => seat.lead));
+  return [...table.seats.slice(start), ...table.seats.slice(0, start)];
+}
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -96,9 +108,46 @@ export function createGemsView(target, onPlay) {
     return wrap;
   }
 
+  // The cards in play and how one scores, on a plaque over the market: a decision on the table rests on them.
+  function catalogue(table) {
+    const wrap = make("div", "gem-catalogue");
+    // The brass plaque is cut in three so its ends keep their shape on a strip of any length.
+    const plaque = make("span", "gem-catalogue-plaque");
+    plaque.setAttribute("aria-hidden", "true");
+    plaque.append(make("i"), make("i"), make("i"));
+    wrap.append(plaque);
+    const kinds = make("ul", "gem-catalogue-kinds");
+    kinds.setAttribute("aria-label", `이번 판 카드 ${table.deck.flat().length}장`);
+    for (const [kind, values] of table.deck.entries()) {
+      if (!values.length) continue;
+      const item = make("li", "gem-catalogue-kind");
+      item.dataset.kind = kind;
+      item.setAttribute("aria-label", `${KINDS[kind]} ${values.join(", ")}${kind === 0 ? ", 득점하면 피스 +1" : ""}`);
+      item.append(sprite(kind, "gem-catalogue-card"), make("b", "", values.join("·").replaceAll("-", "−")));
+      if (kind === 0) {
+        const bonus = make("small", "gem-catalogue-piece");
+        bonus.append(sprite(PIECE), "+1");
+        item.append(bonus);
+      }
+      kinds.append(item);
+    }
+    // One line in pictures: my card's number times the buyer trays holding the same kind; the bin does not count.
+    const rule = make("p", "gem-catalogue-rule");
+    rule.setAttribute("role", "img");
+    rule.setAttribute("aria-label", "득점은 내 카드 숫자 × 같은 종류 카드가 놓인 구매자 칸 수예요. 휴지통은 세지 않아요.");
+    const card = make("span", "gem-catalogue-mine");
+    card.append(sprite(BACK), make("b", "", "n"));
+    const bin = make("span", "gem-catalogue-bin");
+    bin.append(sprite(BIN));
+    rule.append(card, make("span", "", "숫자 ×"), sprite(TRAY, "gem-catalogue-tray"), make("span", "", "같은 종류 수"), bin, make("span", "", "제외"));
+    wrap.append(kinds, rule);
+    return wrap;
+  }
+
   function market(view, table) {
     const me = table.me;
     const row = make("div", "gem-market");
+    if (table.deck && view.phase !== "finished") row.append(catalogue(table));
     for (const [position, slot] of table.market.entries()) {
       const buyer = position < 3;
       const place = make("div", buyer ? "gem-place" : "gem-place gem-place-bin");
@@ -110,7 +159,7 @@ export function createGemsView(target, onPlay) {
       card.append(cardFace(slot.card));
       if (swap) card.append(make("span", "gem-swap-tag", "교환"));
       place.append(card, make("strong", "gem-place-name", buyer ? `구매자 ${position + 1}` : "휴지통"));
-      if (!buyer) place.append(make("small", "gem-hint", "점수에 반영 안 됨"));
+      if (!buyer) place.append(make("small", "gem-hint gem-bin-note", "점수에 반영 안 됨"));
       if (me?.canInspect) {
         const peek = button("gem-peek", { type: "inspect", position }, "flip");
         // The short word stays when a narrow table has no room for the whole label.
@@ -123,10 +172,12 @@ export function createGemsView(target, onPlay) {
     return row;
   }
 
+  // The seats stand in this round's exchange order once the cards are dealt, numbered from the lead.
   function seats(view, table) {
     const me = table.me;
     const list = make("div", "gem-seats");
-    for (const seat of table.seats) {
+    const dealt = view.phase !== "bid";
+    for (const [index, seat] of (dealt ? roundOrder(table) : table.seats).entries()) {
       const item = make("div", "gem-seat");
       if (seat.id === view.selfId) item.dataset.self = "";
       if (seat.id === table.turnOf) item.dataset.turn = "";
@@ -134,7 +185,7 @@ export function createGemsView(target, onPlay) {
       const head = make("div", "gem-seat-head");
       head.append(sprite(seat.lead ? LEAD : PAWN, "gem-pawn"));
       const text = make("div", "gem-seat-text");
-      text.append(make("b", "", `${seat.order}. ${seat.name}`));
+      text.append(make("b", "", `${dealt ? index + 1 : seat.order}. ${seat.name}`));
       const stats = make("small");
       stats.append(sprite(SCORE), `${seat.points}점 `, sprite(PIECE), `${seat.pieces}`);
       text.append(stats);
@@ -151,9 +202,23 @@ export function createGemsView(target, onPlay) {
         card.dataset.seat = seat.id;
         card.append(cardFace(shown));
         if (swap) card.append(make("span", "gem-swap-tag", "교환"));
+        // Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in the help.
+        if (own && me?.buddy) {
+          const manito = make("span", "gem-mask-chip");
+          manito.setAttribute("role", "img");
+          manito.setAttribute("aria-label", `내 승점은 ${me.buddy} 님의 최종 승점에 곱해져요`);
+          manito.title = `내 승점은 ${me.buddy} 님의 최종 승점에 곱해져요. 내 승점에 누구의 점수가 곱해지는지는 끝날 때 공개돼요.`;
+          manito.append(sprite(MASK), make("b", "", `× ${me.buddy}`));
+          card.append(manito);
+        }
         item.append(card);
         const state = seat.left ? "자리 비움" : seat.id === table.turnOf ? "교환 차례" : seat.lead ? "선 플레이어" : "";
-        if (state) item.append(make("span", "gem-seat-state", state));
+        if (state) {
+          const note = make("span", "gem-seat-state", state);
+          // On a narrow table the track carries the lead and the acting seat, so only an empty seat keeps its line.
+          if (seat.left) note.dataset.left = "";
+          item.append(note);
+        }
         if (seat.earn !== undefined && seat.earn !== null) {
           const gain = seat.earn + (seat.bonus ?? 0);
           const earned = make("span", "gem-earn", `${gain > 0 ? "+" : ""}${gain}점`);
@@ -165,7 +230,60 @@ export function createGemsView(target, onPlay) {
       }
       list.append(item);
     }
+    // A full table of up to nine traders draws its seats smaller so the market and my move stay in view.
+    if (table.seats.length > 6) list.dataset.crowd = "";
     return list;
+  }
+
+  // This round's exchange order as pawns: the lead crowned, the arrows in the pass's direction, the acting seat lit,
+  // the seats done in this pass sealed, who moves next and how many exchanges remain.
+  function track(view, table) {
+    const order = roundOrder(table);
+    const count = order.length;
+    const total = count * 2;
+    const done = Math.min(table.history.length, total);
+    const trading = view.phase === "trade";
+    const run = [...order, ...[...order].reverse()];
+    const reverse = trading ? Boolean(table.pass) : false;
+    const inPass = trading ? done - (reverse ? count : 0) : count;
+    const wrap = make("div", "gem-track");
+    wrap.dataset.pass = reverse ? "reverse" : "forward";
+    wrap.dataset.step = trading ? done + 1 : total;
+    wrap.dataset.total = total;
+    wrap.style.setProperty("--seats", count);
+    const pawns = make("ol", "gem-track-pawns");
+    pawns.setAttribute("aria-label", `이번 라운드 교환 순서 · ${reverse ? "2차 역순" : "1차 정순"}`);
+    for (const [index, seat] of order.entries()) {
+      if (index) {
+        const arrow = make("li", "gem-track-arrow");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.append(prop(ARROW));
+        pawns.append(arrow);
+      }
+      const at = reverse ? count - 1 - index : index;
+      const now = trading && seat.id === table.turnOf;
+      const item = make("li", "gem-track-pawn");
+      item.dataset.seat = seat.id;
+      if (now) item.dataset.state = "now";
+      else if (at < inPass) item.dataset.state = "done";
+      if (seat.id === view.selfId) item.dataset.self = "";
+      item.setAttribute("aria-label", `${index + 1}번 ${seat.name}${seat.lead ? " · 선" : ""}${now ? " · 교환 중" : at < inPass ? " · 이번 차례 끝" : ""}`);
+      item.append(sprite(seat.lead ? LEAD : PAWN, "gem-track-piece"), make("b", "", String(index + 1)));
+      if (item.dataset.state === "done") item.append(prop(DONE, "gem-track-seal"));
+      pawns.append(item);
+    }
+    const counter = make("p", "gem-track-count");
+    const next = trading ? run[done + 1] : null;
+    if (!trading) counter.append(make("b", "display-text", "교환 끝"));
+    else if (done + 1 >= total) counter.append(make("b", "display-text", "마지막 교환"), make("small", "", `${total}/${total}`));
+    else counter.append(make("b", "display-text", `${done + 1}/${total}`), make("small", "", "번째 교환"));
+    const after = make("p", "gem-track-next");
+    if (next) {
+      after.append(make("small", "", done + 1 === count ? "다음 · 2차 시작" : "다음"), make("b", "", next.id === view.selfId ? "나" : next.name));
+      if (next.id === view.selfId) after.dataset.self = "";
+    } else if (trading) after.append(make("small", "", "끝나면"), make("b", "", "정산"));
+    wrap.append(pawns, counter, after);
+    return wrap;
   }
 
   function mine(view, table) {
@@ -179,7 +297,8 @@ export function createGemsView(target, onPlay) {
       wrap.append(hand);
     }
     const side = make("div", "gem-side");
-    if (me.buddy) {
+    // During the bid there is no seat card to carry the mask chip, so the sentence stays here.
+    if (me.buddy && view.phase === "bid") {
       const manito = make("div", "gem-manito");
       manito.append(sprite(MASK), make("p", "", `내 승점은 ${me.buddy} 님의 최종 승점에 곱해져요. 내 승점에 누구의 점수가 곱해지는지는 끝날 때 공개돼요.`));
       side.append(manito);
@@ -192,7 +311,8 @@ export function createGemsView(target, onPlay) {
         for (const text of lines) list.append(make("li", "", text));
         return list;
       };
-      const caption = make("h3", "gem-caption", "내 수첩 · 내가 직접 본 카드");
+      const caption = make("h3", "gem-caption");
+      caption.append(make("span", "", "내 수첩 · 내가 직접 본 카드"));
       const recent = 3;
       if (me.notes.length > recent) {
         const all = make("button", "gem-notes-all", `전체 ${me.notes.length}줄`);
@@ -307,6 +427,7 @@ export function createGemsView(target, onPlay) {
     if (view.phase === "finished" && table.finals) nodes.push(finals(next, table));
     if (view.phase === "bid") nodes.push(bidding(next, table));
     if (table.market.length) nodes.push(market(next, table));
+    if (view.phase === "trade" || view.phase === "round-end") nodes.push(track(next, table));
     nodes.push(seats(next, table));
     if (table.me && view.phase !== "finished") nodes.push(mine(next, table));
     const notes = [];
@@ -334,6 +455,8 @@ export function createGemsView(target, onPlay) {
       if (turnChanged) {
         const moved = info.querySelector(".gem-history li:last-child");
         if (moved) animate(moved, "fx-pop");
+        animate(root.querySelector('.gem-track-pawn[data-state="now"]'), "fx-pop");
+        animate(root.querySelector(".gem-track-count"), "fx-pop");
         if (table.me?.isTurn) animate(root.querySelector(".gem-card-large"), "gem-flip");
       }
       if (table.me?.notes?.length > (previous.table.me?.notes?.length ?? 0)) animate(root.querySelector(".gem-notes li:last-child"), "fx-glow");
