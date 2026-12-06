@@ -1,6 +1,11 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
+## active
+| tag | host | mode | since | at | doing | branch | commit | session |
+|---|---|---|---|---|---|---|---|---|
+| hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
+
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
 - 261203 decided GAMES-6: Starting pieces 0–10 (default one), top two earn two and one, and one reserved piece adds five points up to 100 → a shared optional advantage keeps each game and the existing total score scale intact.
