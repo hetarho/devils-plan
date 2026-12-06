@@ -88,6 +88,7 @@
 - 261206 decided GAMES-20 T086: Multi-seat measure for every non-representative game → average relative rank from the match scores with tied places shared (50% target), the 1/N win share printed alongside (alt: 1/N win share as the primary measure | per-game choice)
 - 261206 decided GAMES-20 T086: Tolerance outside the representative games → normal within 5 points of its target and each level at least as strong as the one below; no beginner/expert bounds (alt: carry beginner ≤30% and expert ≥70% to every game | interval must contain the target)
 - 261206 decided GAMES-20 T086: Calibration table size → 4 seats capped at the game seats (2 for duels, 3 for three-seat games), exile Rectangle Count at the exile capacity 4, Russian Roulette keeps 6 (alt: each broadcast full table | the practice default only)
+- 261206 decided GAMES-20 T086: Seeds and sample → tune on seed 1 with at most 100 matches, verify on seed 2 with 400 normal matches and the first 100 of those seeds for the other levels (alt: 400 matches for every level | a fresh seed per level)
 
 ## unlanded
 | id | tag | branch | commit | at |
