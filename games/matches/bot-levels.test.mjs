@@ -78,9 +78,6 @@ test("cube and flag bot answers come sooner and are right more often at each hig
 
 const privateMatches = ["memory-hands", "secret-code", "coin-trace", "word-compass", "gradation", "equation-code"];
 const raceMatches = ["piece-fit", "magic", "vault", "symmetric", "loop-fence"];
-// T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
-const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic",
-  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path", ...privateMatches, ...raceMatches, "equation-tower"]);
 
 test("arena and Garden bot waits get no later from beginner to expert for the same seed", () => {
   const players = Array.from({ length: 6 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
@@ -146,9 +143,8 @@ test("workbench race and Equation Tower bot steps get no later from beginner to 
   assert.deepEqual(["normal", "hard", "expert"].map(level => misreadOdds[level]), [0, 0, 0]);
 });
 
-test("chosen matches settle with all-bot tables at beginner and expert while the game stays normal", () => {
+test("every match settles with all-bot tables at beginner and expert while the game stays normal", () => {
   for (const [id, rules] of matches) {
-    if (!fiveLevelMatches.has(id)) continue;
     const players = Array.from({ length: GAME_BY_ID.get(id).seats }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
     for (const [seed, botDifficulty] of [[2048, "beginner"], [4096, "expert"]]) {
       const game = rules.create({ players, seed, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
