@@ -475,11 +475,16 @@ function view(game, id) {
     const rewards = [...REWARDS].reverse().map(([floor, count], index) => manwon(floor) + " 이상 " + (index ? "" : "피스 ") + count + "개").join(" · ");
     const facts = { ...cell((next ? "다음 규칙 공개 " + next + "라운드" : "규칙 모두 공개") + " · 피스 사용 " + PIECE_ROUNDS + "라운드까지 · 최종 자산 " +
       rewards + " · 누구든 " + manwon(PRIZE_ASSETS) + " 이상이면 상금의 징표",
-    // The same facts as one row of short terms, which a short phone shows instead (match.css).
-    (next ? "공개 " + next + "R" : "모두 공개") + " · 피스 " + PIECE_ROUNDS + "R까지 · 자산 " + [...REWARDS].reverse().map(([floor]) => man(floor).replace(/만$/, "")).join("/") + "만→피스 " +
+    // The same facts as one row of short terms, which a short phone shows instead (match.css); there the round of the
+    // next opening stands in the rule's legend.
+    "피스 " + PIECE_ROUNDS + "R까지 · 자산 " + [...REWARDS].reverse().map(([floor]) => man(floor).replace(/만$/, "")).join("/") + "만→피스 " +
       [...REWARDS].reverse().map(([, count]) => count).join("/") + " · " + man(PRIZE_ASSETS) + " 징표", "muted"), role: "facts" };
     const own = player ? Math.max(level, player.research.get(selected) ?? 0) : level;
-    boards.push({ ...board(player ? labels[selected] + " 규칙 · ■ 다음 공개 · □ 그다음 공개" + (own > level ? " · 「」 나만 본 부분" : "") : "거래소 안내", 1,
+    // The legend says when the ■ parts open (the stage after what I can see), when what a piece showed me alone opens
+    // to everyone if nothing is left closed for me, or that every part is open.
+    const legend = own < REVEALS.length ? " · ■ " + REVEALS[own] + "R 공개" + (own + 1 < REVEALS.length ? " · □ 그다음 공개" : "") :
+      own > level ? " · 「」 " + REVEALS[level] + "R 공개" : " · 모두 공개";
+    boards.push({ ...board(player ? labels[selected] + " 규칙" + legend + (own > level ? " · 「」 나만 본 부분" : "") : "거래소 안내", 1,
       player ? [{ ...cell(marked(game.rules[selected], level, own), null, own > level ? "gold" : "paper"), role: "rule" }, facts] : [facts]),
     style: "market-rule", keep: true, role: "table" });
   }

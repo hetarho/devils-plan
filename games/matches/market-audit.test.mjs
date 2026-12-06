@@ -231,12 +231,15 @@ test("market table rule shows the selected stock's sentence and marks a preview 
   for (const id of ["p0", "p1"]) assert.equal(market.act(game, id, { type: "focus", stock: 2 }, 1), true);
   const before = cells("p1").rule.text;
   assert.equal(before, listed("p1"), "the table rule is the disclosed sentence of the selected stock");
-  assert.match(table("p1").label, / 규칙 · ■ 다음 공개 · □ 그다음 공개$/);
+  assert.match(table("p1").label, / 규칙 · ■ 5R 공개 · □ 그다음 공개$/, "the legend says when the ■ parts open");
   assert.equal(table("p1").role, "table");
   assert.equal(table("p1").keep, true);
   assert.equal(market.act(game, "p0", { type: "research", stock: 2 }, 1), true);
   // Seat A sees its preview marked with 「」 in gold and named as its own; seat B's table rule has not changed.
   assert.match(table("p0").label, /「」 나만 본 부분/);
+  // Seat A's ■ marks the stage after its preview, so its legend names that stage's round.
+  const own = game.players[0].research.get(2);
+  assert.ok(table("p0").label.includes(own < 4 ? " · ■ " + [5, 10, 15, 20][own] + "R 공개" : " 규칙 · 「」"), table("p0").label);
   assert.equal(cells("p0").rule.tone, "gold");
   assert.match(cells("p0").rule.text, /「[^」]+」/);
   assert.equal(cells("p0").rule.text.replace(/[「」]/g, ""), listed("p0"));
@@ -248,6 +251,14 @@ test("market table rule shows the selected stock's sentence and marks a preview 
   while (game.round < 5) closeRound(game);
   assert.equal(cells("p0").rule.text, cells("p1").rule.text);
   assert.doesNotMatch(table("p0").label, /나만 본/);
+  assert.match(table("p1").label, / 규칙 · ■ 10R 공개 · □ 그다음 공개$/);
+  while (game.round < 15) closeRound(game);
+  assert.match(table("p1").label, / 규칙 · ■ 20R 공개$/, "nothing closed after the last opening");
+  // A preview of the last stage leaves nothing closed for its buyer: the legend says when that part opens to everyone.
+  assert.equal(market.act(game, "p1", { type: "research", stock: 2 }, 1), true);
+  assert.match(table("p1").label, / 규칙 · 「」 20R 공개 · 「」 나만 본 부분$/);
+  while (game.round < 20) closeRound(game);
+  assert.match(table("p1").label, / 규칙 · 모두 공개$/);
   // A spectator has no selected stock: the facts alone, under a plain name.
   assert.deepEqual(market.view(game, "watcher").boards.find(board => board.style === "market-rule").cells.map(cell => cell.role), ["facts"]);
 });
@@ -275,7 +286,8 @@ test("market facts line carries the disclosure rounds, the last piece round, the
   assert.equal(facts(), "다음 규칙 공개 5라운드 · " + amounts);
   // The same figures as one row of short terms, for a short phone.
   const short = "피스 20R까지 · 자산 150/300/600만→피스 1/2/3 · 1천만 징표";
-  assert.equal(cellOf().detail, "공개 5R · " + short);
+  // The round of the next opening is not in it: a short phone shows it in the rule's legend.
+  assert.equal(cellOf().detail, short);
   const seen = new Map([[1, facts()]]);
   while (game.round < 21) {
     closeRound(game);
@@ -284,7 +296,7 @@ test("market facts line carries the disclosure rounds, the last piece round, the
   for (const [round, next] of [[4, 5], [5, 10], [9, 10], [10, 15], [14, 15], [15, 20], [19, 20]]) assert.equal(seen.get(round), "다음 규칙 공개 " + next + "라운드 · " + amounts);
   assert.equal(seen.get(20), "규칙 모두 공개 · " + amounts);
   assert.equal(seen.get(21), "규칙 모두 공개 · " + amounts);
-  assert.equal(cellOf().detail, "모두 공개 · " + short);
+  assert.equal(cellOf().detail, short);
   // The line is plain figures: nothing about my own assets or standing against them.
   assert.doesNotMatch(facts(), /현금|내 |남았|부족/);
   while (!game.result) closeRound(game);
