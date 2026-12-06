@@ -33,6 +33,8 @@
 | T062 | HIT, STAY sends what a drawn table needs | ARCH | - | todo | hit-table |
 | T063 | HIT, STAY table drawn as objects with the limit in front | ARCH | T062 | todo | hit-table |
 | T064 | HIT, STAY names the winner and reacts to hand events | ARCH | T063 | todo | hit-table |
+| T065 | Russian Roulette ring that stays put, with the game's numbers and the costs at hand | ARCH | - | todo | roulette-ring |
+| T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
