@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T09:18Z | T086 | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 374d224cf723a1bb068314f2 |
+| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T09:22Z | - | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 374d224cf723a1bb068314f2 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -103,8 +103,10 @@
 | T064 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
 | T067 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 | T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
+| T086 | allcal | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 2026-12-06T09:22Z |
 
 ## log
+- 261206 T086 done
 - 261206 allcal plan-push pending (integration-frozen): planning commit 6a1f5d2 kept with T086–T098; rerun vibe plan-push after the frozen integration ends
 - 261206 gusta-update-ssot GAMES r26 GAMES-20✎ (all-game normal calibration); gusta-create-task GAMES → T086–T098
 - 261206 hud: deploy 2 live — CI/CD run 47631575437 test/build/rollout success, Workers Builds success; live check at 390x664 of HIT STAY, Russian Roulette and Gem Black Market: no page scroll, no cut names, no control off screen
@@ -124,4 +126,3 @@
 - 261206 T060 T061 integrated
 - 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
 - 261206 T077 done
-- 261206 T076 done
