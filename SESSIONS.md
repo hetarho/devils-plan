@@ -93,6 +93,7 @@
 - 261206 decided GAMES-20 T086 T092: Task split and report → one shared harness task, then one explore task per engine module (two games each where a module holds two), Either Or after Rectangle Count and Memory Poker because it nests them; a new report 261206-gamecal.md, botcal.md left as recorded (alt: one task per game | extend botcal.md)
 - 261206 decided GAMES-20 T087: Strategy reference style → one-step reading of the seat view with about 15% random legal decisions, as the three representative references; puzzle references are bounded solvers whose per-unit times are fixed in their header before the baseline run (alt: deeper search references | one shared noise level per game group)
 - 261206 decided review/play-info-261206 T099 T100 T101: Mystery Exchange screen (F47–F52) → adopted as T099 T100 T101 in lane market-floor: view data in economy-market.mjs and CSS scoped to the game, the shared match view untouched (alt: raise the shared detail-text floor for every match-view game, F53, held for a sweep of its own) ← evidence checked on the scout pictures and the cited lines; rules, prices, masking and bots stay.
+- 261206 parked review/play-info-261206: Mystery Exchange, owner decisions not adopted: a price history per stock; a bar of my assets against the 1.5M/3M/6M/10M thresholds; any preview of the next price from the disclosed rules; whether "살 수 있는 만큼 매수" and "최대 N주" should keep computing the affordable quantity (they do today).
 
 ## unlanded
 | id | tag | branch | commit | at |
