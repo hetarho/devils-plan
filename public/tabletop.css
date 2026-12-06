@@ -173,20 +173,26 @@
 }
 /* A stone is a picture from the boards atlas. The picture fills 87% of its frame, so the box is 92% of the cell for a stone
    of 80%, and the old shading lies under it at the picture's size until the atlas has loaded. */
-.gomoku-cell.black::before, .gomoku-cell.ivory::before { display: block; inset: 4%; border: 0; filter: drop-shadow(0 2px 2px #39251baa); }
+.gomoku-cell.black::before, .gomoku-cell.ivory::before { display: block; inset: 4%; border: 0; border-radius: 50%; filter: drop-shadow(0 2px 2px #39251baa); }
 /* The shading under the picture is a disc: a square of gradient would show its corners around the round stone. */
 .gomoku-cell.black::before { background: var(--boards-atlas) 0 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #3b3631, #1b1815 96%, #0000) center / 80% 80% no-repeat; }
 .gomoku-cell.ivory::before { background: var(--boards-atlas) 33.333% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #f4e8cc, #c8b18c 96%, #0000) center / 80% 80% no-repeat; }
-/* The finished five and the stones of the last round wear the gold halo (frame 15 `gomoku-halo`): the five pulsing, the
-   last round's still and dimmer until the next bids resolve. Its open middle is the size of the stone. */
+/* The stones of the last round wear the gold halo (frame 15 `gomoku-halo`), still and dim, until the next bids resolve; its
+   open middle is the size of the stone. At the end only the finished five wears it, larger and bright with a light ring
+   and a glow around the stone, already in a still frame (reduced motion keeps that); moving, it pulses. */
 .gomoku-cell.five::after, .gomoku-cell.recent::after {
   content: ""; position: absolute; inset: -22%; pointer-events: none; background: var(--boards-atlas) 100% 100% / 400% 400% no-repeat;
 }
-.gomoku-cell.recent:not(.five)::after { opacity: .85; }
+.gomoku-cell.recent:not(.five)::after { opacity: .7; }
+.gomoku-table.is-over .gomoku-cell.recent:not(.five)::after { display: none; }
 .gomoku-cell.five { z-index: 1; }
-.gomoku-cell.five::after { animation: gomoku-halo .8s ease-in-out infinite alternate; }
+/* The other stones lie over the five's glow and halo, so the end covers none of them. */
+.gomoku-table.is-over .gomoku-cell:is(.black, .ivory):not(.five) { z-index: 2; }
+/* The five's stone lies over its own halo, so the halo's light does not tint an ivory stone. */
+.gomoku-cell.five::before { z-index: 1; box-shadow: 0 0 0 2px #fff0c8, 0 0 10px 4px #ffc15ae0; }
+.gomoku-cell.five::after { inset: -38%; filter: drop-shadow(0 0 2px #ffd57a) brightness(1.2); animation: gomoku-halo .8s ease-in-out infinite alternate; }
 .gomoku-cell.gomoku-landed:not(.five)::after { animation: gomoku-halo-in .24s ease-out both; animation-delay: calc(var(--order, 0) * 140ms + 200ms); }
-@keyframes gomoku-halo { from { opacity: .8; scale: .96; } to { opacity: 1; scale: 1.1; filter: brightness(1.3); } }
+@keyframes gomoku-halo { to { scale: 1.12; filter: drop-shadow(0 0 4px #ffd57a) brightness(1.45); } }
 @keyframes gomoku-halo-in { from { opacity: 0; scale: .7; } }
 .gomoku-cell.marked:not(.black):not(.ivory)::before { animation: fx-pop .28s cubic-bezier(.2, 1.5, .4, 1); }
 /* While the chips are bid, a marked point carries its number in the line, the number its stepper carries, and my chips on it
@@ -253,15 +259,15 @@
 .gomoku-purse.is-spent .gomoku-purse-label { color: #ffe5b9; font-weight: 750; }
 .gomoku-purse.is-spent .gomoku-left strong { color: #c7b28c; }
 .gomoku-note { margin: 0; font-size: 12px; line-height: 14px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
+/* The note's least bid and the reason of the tie, and the note above the board, show only where play.css finds room. */
+.gomoku-note-more, .gomoku-brief { display: none; }
+.gomoku-brief { margin: 0; font-size: 14px; line-height: 19px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
 .gomoku-controls > .gomoku-confirm { grid-area: confirm; align-self: end; min-height: 44px; }
 .gomoku-rules { margin-top: 14px; color: #e2d0b3; font-size: 12px; }
 .gomoku-rules summary { cursor: pointer; }
 .gomoku-rules p { margin: 5px 0 0; }
 
 :root {
-/* The note's least bid and the reason of the tie, and the note above the board, show only where play.css finds room. */
-.gomoku-note-more, .gomoku-brief { display: none; }
-.gomoku-brief { margin: 0; font-size: 14px; line-height: 19px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
   --boards-atlas: url("/assets/matches/boards-atlas.webp");
   --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
   --wall-board-light: #c4b694;
