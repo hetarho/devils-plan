@@ -561,6 +561,22 @@
       ],
       "verificationCommands": [],
       "landed": "8fa03c940dbdff779865e4c017943d696c089fdc"
+    },
+    "374d224cf723a1bb068314f2": {
+      "id": "374d224cf723a1bb068314f2",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "allcal",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-allcal-94d8067f",
+      "head": "8fa03c940dbdff779865e4c017943d696c089fdc",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-06T09:06:30.426Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": {
