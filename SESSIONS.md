@@ -94,6 +94,7 @@
 | T077 | botlevel | gusta-session-start-botlevel-45d54df6 | 23f5689ad095 | 2026-12-06T06:08Z |
 
 ## log
+- 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
 - 261206 T077 done
 - 261206 T076 done
 - 261206 T075 done
@@ -113,4 +114,3 @@
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
 - 261206 gusta-create-task review/play-info-261206 start
 - 261205 T058 integrated
-- 261205 T057 integrated
