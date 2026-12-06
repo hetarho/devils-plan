@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
-| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T06:09Z | T078 | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 29eabb07b3717a0470e9ae5f |
+| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T06:23Z | - | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 29eabb07b3717a0470e9ae5f |
 | replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:25Z | 2026-12-06T05:25Z | - | gusta-session-start-replay-5d2f9f57 | 09e4f4073006 | 817c579e2c0355b484d835e1 |
 
 ## inbox
@@ -96,8 +96,10 @@
 | T077 | botlevel | gusta-session-start-botlevel-45d54df6 | 23f5689ad095 | 2026-12-06T06:08Z |
 | T060 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
 | T061 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
+| T078 | botlevel | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 2026-12-06T06:23Z |
 
 ## log
+- 261206 T078 done
 - 261206 T060 T061 integrated
 - 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
 - 261206 T077 done
@@ -117,4 +119,3 @@
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
 - 261206 gusta-update-ssot DESIGN start
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
-- 261206 gusta-create-task review/play-info-261206 start
