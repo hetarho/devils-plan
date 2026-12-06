@@ -231,7 +231,7 @@ test("market table rule shows the selected stock's sentence and marks a preview 
   for (const id of ["p0", "p1"]) assert.equal(market.act(game, id, { type: "focus", stock: 2 }, 1), true);
   const before = cells("p1").rule.text;
   assert.equal(before, listed("p1"), "the table rule is the disclosed sentence of the selected stock");
-  assert.match(table("p1").label, /주가 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분$/);
+  assert.match(table("p1").label, / 규칙 · ■ 다음 공개 · □ 그다음 공개$/);
   assert.equal(table("p1").role, "table");
   assert.equal(table("p1").keep, true);
   assert.equal(market.act(game, "p0", { type: "research", stock: 2 }, 1), true);
@@ -274,7 +274,7 @@ test("market facts line carries the disclosure rounds, the last piece round, the
   const amounts = "피스 사용 20라운드까지 · 최종 자산 150만 원 이상 피스 1개 · 300만 원 이상 2개 · 600만 원 이상 3개 · 누구든 1,000만 원 이상이면 상금의 징표";
   assert.equal(facts(), "다음 규칙 공개 5라운드 · " + amounts);
   // The same figures as one row of short terms, for a short phone.
-  const short = "피스 ~20R · 150/300/600만→1/2/3개 · 1천만 징표";
+  const short = "피스 20R까지 · 자산 150/300/600만→피스 1/2/3 · 1천만 징표";
   assert.equal(cellOf().detail, "공개 5R · " + short);
   const seen = new Map([[1, facts()]]);
   while (game.round < 21) {
