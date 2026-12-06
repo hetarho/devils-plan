@@ -18,6 +18,7 @@ import { createGameQuiz, memoryDuration } from "../engine.mjs";
 import { planBotAnswers } from "../bots.mjs";
 import { createCubeReference, createFlagReference } from "./reference-quiz.mjs";
 import { createGemReference, createHitReference } from "./reference-cards-trade.mjs";
+import { createAuctionReference, createMarketReference } from "./reference-market-auction.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -137,6 +138,10 @@ const adapters = {
   // first-seat auction and lets a seat peek for a piece.
   "draw-limit": withPieces(registry("draw-limit", { seats: 4, reference: createHitReference })),
   "gem-exchange": withPieces(registry("gem-exchange", { seats: 4, reference: createGemReference })),
+  // Mystery Exchange: 24 rounds, each seat with the room default of one piece for research or cash. Auction Bingo: seven
+  // named-box auctions over the public card; a piece can be changed into a 1-won coin.
+  market: withPieces(registry("market", { seats: 4, reference: createMarketReference })),
+  "auction-mosaic": withPieces(registry("auction-mosaic", { seats: 4, reference: createAuctionReference })),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {
