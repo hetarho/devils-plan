@@ -86,6 +86,7 @@
 - 261206 suggest T067 T068: Gem Black Market, left from review round 3 (P3): nine seats on a wide stage cut computer names to "컴퓨…" when the grid takes a sixth column (public/tables.css:373); peek button 42x20 at 844x390 hides "피스 1개로" (tables.css:455-457); nine-seat market slots 42/39px on phones; the bomb fade also greys fresh pins (tables.css:181); exchange icon touches the stale tag by 2-3px at 844x390.
 - 261206 decided T065 T066 T062 T067: Landing past the stuck gate 67f25e98: the owner, asked on 261206, said to push everything including the other session's work → merged local main (T085) into the session branch (5d0283e, npm test 285, screen smoke of five games at three sizes), git merge --ff-only on main and git push origin main febc221..5d0283e (alt: set local main back for the gate; hold deploys). The gate record stays verified and was not edited.
 - 261206 decided GAMES-20 T086: Multi-seat measure for every non-representative game → average relative rank from the match scores with tied places shared (50% target), the 1/N win share printed alongside (alt: 1/N win share as the primary measure | per-game choice)
+- 261206 decided GAMES-20 T086: Tolerance outside the representative games → normal within 5 points of its target and each level at least as strong as the one below; no beginner/expert bounds (alt: carry beginner ≤30% and expert ≥70% to every game | interval must contain the target)
 
 ## unlanded
 | id | tag | branch | commit | at |
