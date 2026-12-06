@@ -1,4 +1,4 @@
-import { animate, sound } from "./effects.js";
+import { FX, animate, banner, burst, flash, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
@@ -68,6 +68,7 @@ function appendSeat(node, seat, cards) {
   if (token(seat.state)) node.dataset.seatState = token(seat.state);
   if (seat.turn) node.dataset.seatTurn = "";
   if (seat.me) node.dataset.seatMe = "";
+  if (Number.isInteger(seat.award)) node.dataset.seatAward = "";
   const plate = element("div", undefined, "match-seat-plate");
   plate.setAttribute("aria-hidden", "true");
   paint(plate, art.plate);
@@ -181,6 +182,59 @@ function informative(board) {
   if (board.role) return board.role === "info";
   return board.style === "score-board" || recordName.test(board.label ?? "");
 }
+
+// Cues a match plays once per event, keyed by game id. Each is called once per drawing with the view drawn before
+// (undefined on the first drawing, which plays nothing), the view just drawn and the panel; it compares the two, so a
+// poll that brings nothing new plays nothing. Banners, flashes and bursts never take a press; all honour reduced motion.
+const boardOf = (view, style) => view?.boards?.find(board => board?.style === style);
+const hitSeats = view => boardOf(view, "hit-table")?.cells ?? [];
+const hitMe = view => hitSeats(view).find(cell => cell?.seat?.me)?.seat;
+const hitFit = view => boardOf(view, "hit-gauge")?.cells.find(cell => cell?.role === "sum")?.tone;
+const hitHand = view => view?.boards?.find(board => board?.style === "card-board" && !board.cells.some(cell => cell?.drop))?.cells.length ?? 0;
+const matchCues = {
+  "draw-limit"(before, after, panel) {
+    if (!before) return;
+    const sameHand = before.round === after.round;
+    const seatNode = index => panel.querySelector(`[data-match-style="hit-table"] > .match-grid > :nth-child(${index + 1})`);
+    // The hand settles: who took the pot and how much, or the split, with coins bursting at each winner's seat.
+    const outcome = after.outcome;
+    if (after.phase === "settle" && before.phase !== "settle" && outcome?.winners?.length) {
+      const [first] = outcome.winners;
+      const mine = outcome.winners.some(winner => hitSeats(after)[winner.seat]?.seat?.me);
+      const why = outcome.contested ? `제한 ${outcome.bound}에 가장 가까운 합` : "나머지가 모두 폴드";
+      banner({ title: outcome.split ? "팟 나눔" : mine ? "팟 획득" : first.name, icon: mine ? FX.crown : FX.coin, sound: mine ? "win" : "coin", hold: 1600,
+        detail: outcome.split ? outcome.winners.map(winner => `${winner.name} ${winner.award}칩`).join(" · ") : `팟 ${first.award}칩 · ${why}` });
+      for (const winner of outcome.winners) {
+        const node = seatNode(winner.seat);
+        if (!node?.offsetParent) continue;
+        animate(node, "hit-win");
+        setTimeout(() => burst(node, "coins"), 380);
+      }
+    }
+    // My chips are gone.
+    if (hitMe(after)?.state === "out" && hitMe(before) && hitMe(before).state !== "out") {
+      banner({ title: "탈락", detail: "칩을 모두 잃었어요.", icon: FX.cracked, tone: "red", sound: "out", effect: "shatter", hold: 1700 });
+      flash("red");
+    }
+    // My sum passes the limit within one hand.
+    if (sameHand && hitFit(after) === "over" && hitFit(before) && hitFit(before) !== "over") {
+      animate(panel.querySelector('[data-match-style="hit-gauge"]'), "fx-shake");
+      flash("red");
+      sound("bad");
+    }
+    // A card I drew slides in from the deck and turns over.
+    const drawn = hitHand(after) - hitHand(before);
+    if (sameHand && after.phase !== "settle" && drawn > 0 && drawn < 3) {
+      const deck = panel.querySelector('[data-match-style="hit-gauge"] [data-role="deck"] > .match-picture')?.getBoundingClientRect();
+      const cards = [...panel.querySelectorAll('[data-match-style="card-board"]:not(:has(.match-drop)) > .match-grid > *')].slice(-drawn);
+      for (const card of cards) {
+        card.classList.remove("match-arrive", "match-changed");
+        arrive(card, deck, { duration: 480, easing: "cubic-bezier(.2, .9, .3, 1)" });
+        animate(card, "hit-card-turn");
+      }
+    }
+  },
+};
 
 // A redraw that the view starts itself (after a drag, after a size change) is tried again this many times,
 // this long apart, when it throws, because the app does not send a state it already counted as drawn again.
@@ -718,6 +772,7 @@ export function createMatchView(target, onPlay, gameId) {
     keyed = new Map();
     if (current && current.title !== view.title) animate(heading, "fx-swap");
     lastContent = content;
+    const previous = current;
     current = view;
     panel.dataset.matchLayout = token(view.layout);
     heading.textContent = view.title ?? "플레이";
@@ -897,6 +952,7 @@ export function createMatchView(target, onPlay, gameId) {
       if (node.matches(".match-entry, .match-results") && !kept.has(node.classList[0])) node.classList.add("match-enter");
     }
     if (stirred && stirred <= 8) sound("place");
+    matchCues[gameId]?.(previous, view, panel);
     signatures = drawn;
     shown = keyed;
     surfaceIds = surfaceList.map(({ kind, label, id, model, section }) => ({ kind, label, id, model, section }));

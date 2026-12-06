@@ -715,9 +715,11 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* My cards and the reveal place keep their caption beside them, not over them, so the table gives the seats that line. */
 #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: 6px; }
 #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-caption { margin: 0; font-size: 12px; line-height: 1.3; word-break: keep-all; }
-[data-match-layout="hit"] [data-match-style="card-board"] .match-grid { justify-content: center; grid-template-columns: repeat(auto-fill, minmax(50px, 62px)); gap: 4px; }
+/* My cards stand in one row that narrows each card to 50px before a sixth one wraps. */
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell { flex: 0 1 62px; min-width: 50px; }
 /* The reveal place is one wide slot whose words run beside the picture's width, not squeezed under it. */
-[data-match-layout="hit"] [data-match-style="card-board"] .match-grid:has(> .match-drop) { grid-template-columns: minmax(0, 1fr); }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-drop { flex: 1 1 100%; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-drop { word-break: keep-all; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 58px; }
 @media (min-width: 900px) { [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 76px; } }
@@ -730,3 +732,19 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="hit"] .match-dock .match-control-list { flex-wrap: nowrap; justify-content: space-around; }
 [data-match-layout="hit"] .match-dock .match-control { flex: 1 1 0; min-width: 0; }
 [data-match-layout="hit"] .match-dock .match-token-detail { font-size: 12px; }
+
+/* HIT, STAY cues (public/match-view.js, matchCues["draw-limit"]): the seat that took the pot glows, and a card I draw
+   turns over from its back as it slides in from the deck. Still with reduced motion. */
+.match-seat[data-seat-award] .match-seat-plate { filter: drop-shadow(0 0 8px #ffd76acc) drop-shadow(0 3px 4px #000a); }
+.match-seat[data-seat-award] .match-seat-award { padding: 0 4px; border-radius: 3px; background: #2a1e0ccc; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .match-seat.hit-win { animation: hit-win 1.3s ease-out; }
+  .match-cell.hit-card-turn { animation: hit-card-turn .5s cubic-bezier(.3, .8, .4, 1); }
+  .hit-card-turn > .match-picture { animation: hit-card-face .5s step-end; }
+  .hit-card-turn > :is(.match-token-label, .match-token-detail) { animation: hit-card-words .5s step-end; }
+}
+@keyframes hit-win { 25% { scale: 1.06; filter: brightness(1.45); } }
+@keyframes hit-card-turn { from { transform: perspective(420px) rotateY(180deg) scale(.82); } }
+/* The back of the props card until the card stands edge-on, then its own face. */
+@keyframes hit-card-face { from { background-position: 100% 66.6667%; } 50% { background-position: var(--prop-frame, 0 0); } }
+@keyframes hit-card-words { from { opacity: 0; } 50% { opacity: 1; } }
