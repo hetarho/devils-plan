@@ -171,8 +171,12 @@
 | T098 | allcal | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 2026-12-06T12:35Z |
 | T102 | work | gusta-session-self-improve-hud-d71cd637 | 6492214dc2a0 | 2026-12-06T13:38Z |
 | T103 | work | gusta-session-self-improve-hud-d71cd637 | 6492214dc2a0 | 2026-12-06T13:38Z |
+| T099 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
+| T100 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
+| T101 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
 
 ## log
+- 261206 T099 T100 T101 integrated
 - 261206 All-game calibration landed by verified fast-forward and deployed at a2be2ec. The stale HUD gate candidate was already on main before landing. Local npm test passed 288/288. GitHub Actions 47657440791 and Cloudflare Workers Builds succeeded for a2be2ec. Production web and both room API paths returned valid HTTP 200 responses.
 - 261206 deploy 4: Wall Go lane (T102 T103) landed by fast-forward to 6492214 and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 1280x800 shows order numbers, arrows and the walls atlas
 - 261206 T102 T103 integrated
@@ -192,4 +196,3 @@
 - 261206 T094 done
 - 261206 T089 done
 - 261206 T088 done
-- 261206 T091 done
