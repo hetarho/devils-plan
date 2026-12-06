@@ -261,14 +261,15 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .auc, #game .gem { align-content: safe center; gap: 10px; padding: clamp(10px, 1.6vw, 20px); }
 #game .heavy-table { display: grid; align-content: safe center; }
 #game .auc-desk > :only-child { grid-column: 1 / -1; }
-#game #variant-board:has(.roulette-table) { grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: clamp(10px, 1.5vw, 20px); }
-#game .roulette-table { align-content: center; }
-#game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 300px))); container-type: inline-size; }
+#game #variant-board:has(.roulette-table) { grid-template-rows: minmax(0, 1fr); gap: 8px; padding: clamp(10px, 1.5vw, 20px); }
+/* The ring is pinned to the top and the tool area under it always keeps its room, so nothing moves the ring between turns. */
+#game .roulette-table { align-content: start; }
+#game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 258px))); container-type: inline-size; }
 /* The tiles are cut to the ring they sit on, so a small ring keeps them apart and a large one is not left bare. */
-#game .roulette-token { width: clamp(30px, 15cqw, 78px); font-size: clamp(14px, 5.4cqw, 26px); }
-#game .roulette-hub { font-size: clamp(11px, 4.6cqw, 20px); }
+#game .roulette-ring { --tile: clamp(30px, 15cqw, 78px); }
+#game .roulette-token { width: var(--tile); font-size: clamp(14px, 5.4cqw, 26px); }
+#game .roulette-hub { font-size: clamp(14px, 4.6cqw, 20px); }
 #game .roulette-token-mark { font-size: clamp(10px, 3.6cqw, 17px); }
-#game .roulette-token-seat { font-size: clamp(10px, 2.9cqw, 13px); }
 
 /* My move stands beside the table when the stage has room for it there (match-view.js decides). */
 #game .match-panel[data-arrange="side"] { grid-template: "head dock" auto "table dock" minmax(96px, 1fr) / minmax(0, 1fr) var(--dock-column, clamp(240px, 36cqw, 400px)); }
@@ -290,8 +291,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .wall-tray .wall-skip { white-space: normal; }
   #game .wall-score-top { display: inline; }
 
-  #game .roulette-table:has(> .roulette-tools) { grid-template-columns: minmax(0, 1fr) minmax(230px, 36%); align-items: center; justify-items: center; }
-  #game .roulette-ring { width: min(100%, 520px, calc(100cqh - 110px)); }
+  #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(230px, 36%); align-content: stretch; align-items: center; justify-items: center; }
+  #game .roulette-ring { width: min(100%, 520px, calc(100cqh - 80px)); }
 
   /* Auction Bingo: the lots and my purse and bid on one side, the shared card and the seats on the other. */
   #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); align-items: start; }
@@ -463,7 +464,14 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     #game .wall-turn { font-size: 15px; }
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
-    #game .roulette-ring { width: min(100%, calc(100cqh - 62px)); }
+    #game .roulette-ring { width: min(100%, calc(100cqh - 40px)); }
+    /* Sideways the tools take two columns beside the ring: the tray, and the hint or coins over my purse and the move.
+       The ring's column keeps room on both sides for the plates that hang outward from the tiles on its slopes. */
+    #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(0, 55%); }
+    #game .roulette-tools { grid-template: "tray act" auto "tray foot" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 0 4px 4px; align-content: center; }
+    #game .roulette-tool-tray { grid-area: tray; align-content: start; }
+    #game .roulette-act { grid-area: act; flex-wrap: wrap; }
+    #game .roulette-foot { grid-area: foot; flex-wrap: wrap; }
     #game .heavy-table { grid-template: "turn turn" auto "racks seats" auto "racks tray" minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 14px; padding: 8px 12px; height: 100cqh; }
     #game .heavy-table > :first-child { grid-area: turn; margin: 0; }
     #game .heavy-racks { grid-area: racks; margin: 0; align-self: center; }

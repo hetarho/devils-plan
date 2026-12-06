@@ -31,8 +31,6 @@
 | T062 | HIT, STAY sends what a drawn table needs | ARCH | - | todo | hit-table |
 | T063 | HIT, STAY table drawn as objects with the limit in front | ARCH | T062 | todo | hit-table |
 | T064 | HIT, STAY names the winner and reacts to hand events | ARCH | T063 | todo | hit-table |
-| T065 | Russian Roulette ring that stays put, with the game's numbers and the costs at hand | ARCH | - | todo | roulette-ring |
-| T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
 | T080 | Point Gomoku board that keeps its size, with the bid at hand | DESIGN | T061 T066 | todo | gomoku-board |
@@ -48,9 +46,9 @@
 | polish | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-04T08:41:07.832Z | [history](work/polish.json) |
 | resart | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-05T09:03:00.699Z | [history](work/resart.json) |
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
-| hud | 2 | 9 | 2 | 7 | 2 | 0 | 5 | 2026-12-06T06:19:40.660Z | [history](work/hud.json) |
+| hud | 2 | 9 | 4 | 5 | 0 | 3 | 2 | 2026-12-06T07:44:01.763Z | [history](work/hud.json) |
 
 ## next
 - inspect work board for remaining tasks
-- gusta-implement-task T062 T065
+- gusta-implement-task T062
 - gusta-implement-task T085

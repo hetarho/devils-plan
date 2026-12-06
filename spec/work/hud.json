@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T06:19:40.660Z",
-  "sourceCommit": "9aa80e4aa1c1346abcdc7ef00618b5d37e689e59",
+  "snapshotAt": "2026-12-06T07:44:01.763Z",
+  "sourceCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -28,11 +28,11 @@
   },
   "summary": {
     "total": 9,
-    "completed": 2,
-    "remaining": 7,
-    "running": 2,
-    "review": 0,
-    "blocked": 5,
+    "completed": 4,
+    "remaining": 5,
+    "running": 0,
+    "review": 3,
+    "blocked": 2,
     "unassigned": 0
   },
   "tasks": [
@@ -41,7 +41,7 @@
       "title": "HIT, STAY sends what a drawn table needs",
       "dep": [],
       "lane": "hit-table",
-      "status": "changes_requested"
+      "status": "ready"
     },
     {
       "id": "T063",
@@ -50,7 +50,7 @@
         "T062"
       ],
       "lane": "hit-table",
-      "status": "changes_requested"
+      "status": "ready"
     },
     {
       "id": "T064",
@@ -59,30 +59,14 @@
         "T063"
       ],
       "lane": "hit-table",
-      "status": "changes_requested"
-    },
-    {
-      "id": "T065",
-      "title": "Russian Roulette ring that stays put, with the game's numbers and the costs at hand",
-      "dep": [],
-      "lane": "roulette-ring",
-      "status": "blocked"
-    },
-    {
-      "id": "T066",
-      "title": "Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome",
-      "dep": [
-        "T065"
-      ],
-      "lane": "roulette-ring",
-      "status": "blocked"
+      "status": "ready"
     },
     {
       "id": "T067",
       "title": "Gem Black Market shows the card values, the scoring rule and the exchange order on the table",
       "dep": [],
       "lane": "gems-market",
-      "status": "doing"
+      "status": "changes_requested"
     },
     {
       "id": "T068",
@@ -91,7 +75,7 @@
         "T067"
       ],
       "lane": "gems-market",
-      "status": "doing"
+      "status": "changes_requested"
     }
   ],
   "attempts": [
@@ -116,6 +100,9 @@
       "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
       "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
       "submittedAt": "2026-12-06T06:13:01.393Z",
+      "integratedCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+      "integratedAt": "2026-12-06T06:19:47.853Z",
+      "cleanedAt": "2026-12-06T06:44:14.632Z",
       "risk": null,
       "review": {
         "id": "aac340f5-61b3-474b-b2eb-6dc68fef1afc",
@@ -263,6 +250,13 @@
           "startedAt": "2026-12-06T06:12:55.148Z",
           "finishedAt": "2026-12-06T06:13:01.239Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T06:19:41.229Z",
+          "finishedAt": "2026-12-06T06:19:47.565Z"
+        }
       ]
     },
     {
@@ -279,59 +273,104 @@
       "contributors": [
         "hit-worker"
       ],
-      "status": "changes_requested",
-      "reason": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+      "status": "ready",
+      "reason": null,
       "createdAt": "2026-12-06T04:56:04.446Z",
       "startCommit": "f3047aea9e4c5287e5fd4a4a3e90917c10fdb457",
-      "verifiedCommit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
-      "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
-      "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
-      "submittedAt": "2026-12-06T05:36:50.763Z",
+      "verifiedCommit": "88ff6d905c824efc200853b06637a337ebcce207",
+      "submittedBase": "febc22181360f27b75a61169cb27898cab53b5a4",
+      "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
+      "submittedAt": "2026-12-06T07:32:41.529Z",
       "risk": null,
-      "review": {
-        "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
-        "owner": "hit-reviewer",
-        "status": "changes_requested",
-        "verdict": "changes_requested",
-        "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
-        "findings": [
-          {
-            "priority": "P2",
-            "where": "T063 public/match-view.js:925, public/match.css:660-676",
-            "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
-          },
-          {
-            "priority": "P2",
-            "where": "T063 public/match.css:639-645 with public/match.css:476",
-            "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
-          },
-          {
-            "priority": "P2",
-            "where": "T063 public/match-view.js:86, public/match.css:685-687",
-            "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
-          },
-          {
-            "priority": "P2",
-            "where": "T064 public/match-view.js:205-212",
-            "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
-          },
-          {
-            "priority": "P3",
-            "where": "T063 public/match-art.js:23, public/match.css:666",
-            "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
-          },
-          {
-            "priority": "P3",
-            "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
-            "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
-          }
-        ],
-        "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
-        "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
-        "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
-        "createdAt": "2026-12-06T05:38:56.594Z",
-        "finishedAt": "2026-12-06T05:50:20.626Z"
-      },
+      "reviewHistory": [
+        {
+          "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+          "owner": "hit-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T063 public/match-view.js:925, public/match.css:660-676",
+              "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:639-645 with public/match.css:476",
+              "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match-view.js:86, public/match.css:685-687",
+              "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
+            },
+            {
+              "priority": "P2",
+              "where": "T064 public/match-view.js:205-212",
+              "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match-art.js:23, public/match.css:666",
+              "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
+            },
+            {
+              "priority": "P3",
+              "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
+              "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
+            }
+          ],
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+          "createdAt": "2026-12-06T05:38:56.594Z",
+          "finishedAt": "2026-12-06T05:50:20.626Z",
+          "invalidatedAt": "2026-12-06T06:28:49.342Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "95714edf-ddeb-46c0-8dd5-d62cdb9e69b7",
+          "owner": "hit-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2 on e11a0ec. All four round-1 P2s are fixed and measured: at 390x664 every seat, the strip and my cards stay in every phase with 2, 4 and 5 seats and no chip; the pot is drawn (38-43px phone, 54-58px wide); no card value is covered in any of 18 walks; the coins start 2ms after the settle banner leaves (banner up 1920ms). No hidden-information leak (65,169 hidden-card mutations, views byte-identical), npm test 269/269, node --check clean, other match games unchanged on one frozen view. But keeping the seats and my cards on the table now pushes my move off screen at 844x390 (every decision turn) and at 1024x768 with five seats, where before the lane the move stayed in view.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:764 (tight faces only under max-width 899px) with games/matches/economy-hit.mjs:344,378 (keep on my cards and seats)",
+              "message": "1024x768 with five seats: on my turns the panel scrolls (bet 693/566, hit-or-stay 617/566) and my move is cut off at the bottom: the stay plaque is half off screen (456x90 out of view), call, max, the raise input and its button are out of view (review-hit/r2/1024x768-5-s5-h1-draw-mine.png). The same five-seat view before the lane (f3047ae) had no scroll and every control in view. The boards marked keep can no longer be put away, and the tighter faces only apply at 899px wide or less, so nothing gives way at a tablet width. DESIGN-7: no control is covered or cut off; the screen holds the table and my move. Needed: let the tighter faces (or the side dock) apply by available height/density at any width, and show 1024x768 and 1280x720 with five seats and a nine-card seat in every phase with all controls in view and centre-hit."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:764-816 (HIT layout at density 1-2) with games/matches/economy-hit.mjs:344,378",
+              "message": "844x390 (phone held sideways), four and five seats: every decision turn opens with my whole move below the fold. First bet: panel 365/245 (4 seats) and 423/243 (5 seats), with 콜, 최대, 폴드, the input and 베팅 all out of view. Hit or stay: panel 316/243, with 히트 and 스테이 out of view. Reveal: the reveal place is out of view (302/245), so dragging a card to it means scrolling mid-drag. There is one scroller (the panel), the page does not scroll and nothing is put away, but nothing on screen shows that a move is waiting (review-hit/r2/844x390-4-s4-h1-bet1-mine.png). Before the lane the bet desk was in view (review-hit/r2/base-844x390-4-b4-h1-bet1-mine.png). DESIGN-7 says the screen holds the table and my move, docked beside it on a wide stage, and only when my move does not fit does the table scroll as one piece, so the move stays in view and the table scrolls. Needed: at a short landscape size, dock my move beside the table (about 700px stands empty to the right of the seats) and let only the table scroll, or tighten until it fits; then show reveal, both bets and hit or stay at 844x390 with every control in view on arrival."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css:764-816",
+              "message": "390x664, five seats with a nine-card seat and three seats holding drawn cards, last bet: the panel overflows by 10px (535/525). Every control stays in view and is hit at its centre (review-hit/r2/390x664-5-s5-h1-bet2-mine.png). The worker already reports this edge."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (HIT card-board drop place)",
+              "message": "The reveal place's label '카드 한 장 공개' is 10px at 390 wide in every seat count. It was the same before the lane, but it is the only text under 11px on the HIT screen; everything else measures 11px or more on phones and 12px or more wide."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css:369-387",
+              "message": "The density-2 trade-offs are acceptable under the contracts. In the seats, stay and fold become the palm token and the fold pile; fold also dims the plate. Every dock control keeps its word (hit, stay, fold, call, raise all labelled in every run). Accessible names stay in the seat and card text, and every in-view target is 44px or more. My hidden cards still differ by the ribbon and shut-eye pin (T063 AC4) once 비공개/공개 is hidden, but at 44px the ribbon is small; a larger ribbon or a short mark would make it unmistakable."
+            }
+          ],
+          "commit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "349a889d-a88d-4e77-b40d-f38f642a8d59",
+          "createdAt": "2026-12-06T06:52:59.305Z",
+          "finishedAt": "2026-12-06T06:53:09.859Z",
+          "invalidatedAt": "2026-12-06T07:32:34.733Z",
+          "invalidationReason": "new submission"
+        }
+      ],
       "steps": [
         {
           "taskId": "T062",
@@ -359,13 +398,13 @@
         },
         {
           "taskId": "T064",
-          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
-          "at": "2026-12-06T05:36:50.753Z",
+          "commit": "88ff6d905c824efc200853b06637a337ebcce207",
+          "at": "2026-12-06T07:32:41.512Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-06T05:36:44.566Z",
-              "finishedAt": "2026-12-06T05:36:50.621Z"
+              "startedAt": "2026-12-06T07:32:34.877Z",
+              "finishedAt": "2026-12-06T07:32:41.339Z"
             }
           ]
         }
@@ -373,15 +412,15 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-06T05:36:44.566Z",
-          "finishedAt": "2026-12-06T05:36:50.621Z"
+          "startedAt": "2026-12-06T07:32:34.877Z",
+          "finishedAt": "2026-12-06T07:32:41.339Z"
         }
       ]
     },
     {
       "id": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
       "group": "hud",
-      "taskId": "T065",
+      "taskId": "T066",
       "tasks": [
         "T065",
         "T066"
@@ -391,15 +430,125 @@
       "contributors": [
         "roulette-worker"
       ],
-      "status": "blocked",
-      "reason": "T065: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-06T05:25:30.243Z",
-      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+      "verifiedCommit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+      "submittedBase": "febc22181360f27b75a61169cb27898cab53b5a4",
+      "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
+      "submittedAt": "2026-12-06T07:28:32.303Z",
+      "risk": null,
+      "review": {
+        "id": "8d55df9d-8de6-40dc-9188-c9e7ddfd46e6",
+        "owner": "roulette-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Both P2s from review 381037c8 are fixed, measured with injected 2-, 4- and 6-seat views at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, with default computer names plus an 11-letter name, and with six-letter names on every seat: 540 states. Plate over tile, plate over plate, plate over tools and plates outside the board are 0 everywhere; 844x390 with six seats was 1-2 before. Every '컴퓨터 n' and six-letter name renders at its full width (390x844: 52/52px and 77/77px; 390x664 and 844x390: 42/42 and 62/62; desktop: 59/59 and 88/88). Only the 11-letter name ends in '…', after six letters. The settled badge never covers a tile or a name and is 20px at phone sizes with 14px art (23/17 at 390x844, 26/20 on desktop). The acting plate is no longer scaled and has a 2px inner frame, a glow and the tile's halo, so it is not marked by colour alone. The ring box is the same in every play phase at each size (844x390: x102 y153 w197). Tools and coins measure 44px or more, the fresh chip label is 14px, and arrows appear only with a rotation chosen (none for two steps on a 2-seat ring, where the tiles do not move). No page or stage scroll, zoom 1. Reduced motion shows all six stamps and the hub at 0ms, against 1334ms with motion. In a live 4-seat game the stamps are in by 944ms and the sheet opens at 1576ms, and rival chips stayed public tools or '비공개 행동' (98/98). roulette-view.js is unchanged. Heavy 13 and Point Gomoku match the febc221 base apart from random names and game phase. npm test: 280 pass; node --check is clean.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "spec/tasks/T066.roulette-turn-on-the-ring.md (result, outcome)",
+            "message": "The outcome still says the acting plate is 'lit (gold glow, larger)' before the later sentence that says it no longer grows. Drop 'larger' so the record matches the code."
+          },
+          {
+            "priority": "P3",
+            "where": "public/style.css (.roulette-chip-art --sprite-size: 1.15em)",
+            "message": "The settled badge's picture is now 14px at 390x664 and 844x390 (about 17px before), and the tool's name for the latest action shows only during the 2.2s fresh chip, as before. The eye, rotation and sealed pictures are still recognisable in screenshots, but on a 1x screen this is the smallest picture on the table. Consider 1.3em if the badge has room."
+          },
+          {
+            "priority": "P3",
+            "where": "public/play.css:264-267 (carried over, predates the lane)",
+            "message": "Tiles are still 35x35px at 390x664 (about 30px at 844x390) when they are pressed for a check or the exchange pair, under the 44px target. Left for a follow-up task, as the worker recorded."
+          }
+        ],
+        "commit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+        "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+        "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
+        "createdAt": "2026-12-06T07:30:52.741Z",
+        "finishedAt": "2026-12-06T07:43:31.330Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "381037c8-5ef6-4bbb-9866-aa3fb77a27f3",
+          "owner": "roulette-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Hidden information holds, and so do the steady ring, the costs at hand, the chips, the arrows, the reveal timing, the atlas and the shared CSS. Two layout defects on phones block approval. A plate carrying the latest action's chip cuts a default computer name to '컴퓨…' at every phone size, with 2 and 6 seats. At 844x390 with six seats the plates overlap tiles in every state.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/style.css:535 (.roulette-plate max-width: max(34cqw, 92px)) with public/roulette-view.js:126-127 (T066)",
+              "message": "The settled action chip sits inside the plate, and the plate is capped at 34% of the ring, so the actor's own name is truncated. Measured with injected views (scratchpad review-roulette/ring.mjs). At 390x844 with six seats the plate is at its cap of 115px and the name is 50px wide for 52px of text, so it reads '컴퓨터 3…' (screenshot s/6-390x844-rival-hidden.png shows '컴퓨…'). At 390x664 and 844x390 the latest actor '컴퓨터 1' reads '컴퓨…' in every state with 2 seats and with 6 seats (s/6-390x664-mine+두칸회전.png, s/6-844x390-rival.png), even though a 2-seat ring has room to spare. Default bot names all start with '컴퓨터', so the seat that just acted, which is what the chip is for, cannot be told apart from the others. That breaks T066's 'name as text' plate line, GAMES-9's 'actor names' and DESIGN-7's legible-size rule. Fix: let a plate grow to fit its name, stud and chip (or set the settled chip outside the plate), and verify no '…' on any '컴퓨터 N' plate at 390x664, 390x844 and 844x390 with 2 and 6 seats, with no plate/tile overlap."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:464-466 (sideways layout: ring min(100%, 100cqh - 40px) beside a 62% tool column) with public/style.css:570 (acting plate scale 1.1) (T066)",
+              "message": "At 844x390 with six seats (injected) the ring is 197px wide and its plates overlap tiles in every state measured. The count is 1 on my turn, with each tool, during the exchange pair choice, after a public check, a rotation or a hidden action, and at the result; it is 2 on a rival's turn. In s/6-844x390-rival.png the lit '컴퓨…' plate covers part of tile 3. T066 asks for six seats without plates overlapping tiles, and DESIGN-7 says no control is covered (tiles are the buttons for checks and the exchange pair). 390x664, 390x844, 1024x768, 1280x720 and 1280x800 measure 0 overlaps. Fix: give the ring more of the sideways width (the tools take 62%) or a smaller plate in that layout, then verify 0 plate/tile and 0 plate/plate overlaps at 844x390 with six seats on my turn, on a rival's turn and at the result."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:563 (.roulette-order font-size: max(11px, .8em))",
+              "message": "The order stud is drawn at 11px at 390x664 and 844x390 and 11.9px at 390x844. Every other text on the table is 12px or more, apart from the existing tile tick and cross at 10px. The order is a fact a player decides on, so consider max(12px, .8em)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:504-510, 614, 625 (opening animation delays)",
+              "message": "With reduced motion the end reveal still appears one seat at a time: six injected seats get their stamps at 435, 602, 752, 919, 1084 and 1234ms, and the hub result at 752ms. Nothing moves, but the final state is not shown at once. Zeroing the delays under prefers-reduced-motion would show it at once."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:264-267 (tile size 15cqw of the ring)",
+              "message": "This predates the lane and the lane improved it slightly. At 390x664 the tiles you press for a check or the exchange pair are 35x35px, and at 844x390 about 30px, under the 44px phone target and DESIGN-7's 'large enough to press'. Worth a follow-up task."
+            }
+          ],
+          "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "d34d8639-4314-4fff-be27-3cc8bb057542",
+          "createdAt": "2026-12-06T06:53:11.824Z",
+          "finishedAt": "2026-12-06T06:53:30.775Z",
+          "invalidatedAt": "2026-12-06T07:27:24.953Z",
+          "invalidationReason": "new submission"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T065",
+          "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+          "at": "2026-12-06T06:25:26.965Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T06:25:20.998Z",
+              "finishedAt": "2026-12-06T06:25:26.824Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T066",
+          "commit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+          "at": "2026-12-06T07:28:32.284Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T07:27:26.814Z",
+              "finishedAt": "2026-12-06T07:28:31.887Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T07:27:26.814Z",
+          "finishedAt": "2026-12-06T07:28:31.887Z"
+        }
+      ]
     },
     {
       "id": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
       "group": "hud",
-      "taskId": "T067",
+      "taskId": "T068",
       "tasks": [
         "T067",
         "T068"
@@ -409,10 +558,105 @@
       "contributors": [
         "gems-worker"
       ],
-      "status": "doing",
-      "reason": null,
+      "status": "changes_requested",
+      "reason": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
       "createdAt": "2026-12-06T05:45:29.205Z",
-      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+      "verifiedCommit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+      "submittedBase": "197835d77fbdc919291e785ae74f4f20556e5612",
+      "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+      "submittedAt": "2026-12-06T06:22:24.240Z",
+      "risk": null,
+      "review": {
+        "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+        "owner": "gems-reviewer",
+        "status": "changes_requested",
+        "verdict": "changes_requested",
+        "summary": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+        "findings": [
+          {
+            "priority": "P2",
+            "where": "T068 public/tables.css:269-271 (.gem-result flex-wrap:nowrap, .gem-result .gem-earn and .gem-bonus white-space:nowrap) and T067 public/tables.css:179 (.gem-seat-text small white-space:nowrap); public/gems-view.js:309-322",
+            "message": "At the round end the result row overflows its seat card and is drawn over the neighbouring seat. This breaks T068 line 3 ('no earn chip wraps' is met, but the chip now covers another seat's outcome) and DESIGN-7 (nothing covered). Measured in real practice games (Chromium; the overflow is how far an element sticks out of its .gem-seat box). (1) Four seats at 390x844: seat 1 shows '+8점 ✦+1 💣+3' and its +3 token sits on my seat's '0점' chip; seat 1's name runs into seat 2 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-round-end-1-9000.png, crop /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-re-seats.png). (2) Two seats at 390x844: '+2점 💣+6' sticks out 15px and the token lands beside the neighbour's '0점', so the round reads '+6 0점' (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M2-390x844-round-end-1-9000.png). (3) Overflow also at 390x664 with 2 seats ('+9점+1+3'), 1024x768 with 2 seats, 390x844 with 9 seats (10px), 844x390 with 9 seats and 390x664 with 9 seats ('+12점+1+6'). (4) In a browser-only injected worst case ('+21점 ✦+1 💣+3' on two seats), the result sticks out 53px at 390x844 and 46px at 844x390, and the names '2. 보석상인긴이름…' and '3. 컴퓨터 2' are drawn over each other (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-L-390x844-bonus.png). Base ebe7593 with the same injection had no overflow at 390x844, 844x390 or 1280x800 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-B-390x844-bonus.png). The nowrap seat stats from T067 also stick out 2-10px on the nine-seat cards at 390x844, 1024x768, 1280x720 and 1280x800, during the trade as well (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M9-1024x768-round-end-1-9000.png). Needed: the result must fit inside its seat. For example, let the bonus token drop to a second line under the earn chip (flex-wrap with a row gap, which is not the chip itself wrapping), or shrink the chip and token in [data-crowd] or narrow seats. Give the seat stats min-width:0 with overflow handling (or a smaller crowd size) instead of plain nowrap. Then re-measure the round end at 390x664, 390x844, 844x390 and 1024x768 with 2, 4 and 9 seats, including a seat with a piece and a bonus."
+          },
+          {
+            "priority": "P2",
+            "where": "T067/T068 public/tables.css:254 (.gem-pin z-index 2, top:-4px, width calc(100% + 16px)), :248 (.gem-mask-chip under it), :165 (.gem-swap-tag z-index 3); public/gems-view.js:278-290",
+            "message": "Pins cover text on the table. (a) My own seat always has a pin (dealt, turn or received) whenever it is not my turn. Its parchment tag is drawn over the manito mask chip, so the partner's name '× 컴퓨터 2' is unreadable. T067 line 4 says the manito is a mask chip with the partner's name beside my seat, and the partner decides my final score. Measured as pin/chip overlap at 390x844 (74x8px; seen in 5 of 6 rival-turn pictures with 4 seats and 6 of 6 with 9), 390x664 (6/6), 844x390 (5/6 with 4 seats, 6/6 with 9), 1024x768 and 1280x720 with 9 seats (6/6), and 1280x720 with 4 seats (3/6). At 1280x800 the overlap is 3px and the chip still reads. Picture: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-myseat.png (from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-rival-1.png). (b) On my turn the swap tag '교환' (z-index 3) is drawn over the stale tag's '그 뒤 교환' at 390x844, so the wording that T068 line 2 relies on (stale by picture and wording) is partly hidden at the moment I choose (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-stale-zoom.png from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-my-rev-1.png). Needed: keep the mask chip clear of the pin, for example by placing the chip under the card or the pin to the other side, or by hiding my own seat's pin when its card is unchanged since 'received'. Keep the stale wording clear of the swap tag, for example by moving the swap tag over the card face rather than the tag, or the stale label above it. Re-measure at 390x664, 390x844 and 844x390 on rival turns and on my turn with a stale pin."
+          },
+          {
+            "priority": "P3",
+            "where": "T068 public/tables.css:261 (.gem-pin-tag small 10.5px), :260 (span 11px)",
+            "message": "The stale words are 10.5px CSS, drawn at 9.2px at 390x664 with 4 seats (zoom .88) and 7.6-7.9px with 9 seats (zoom .72). This is no smaller than what base already drew there (base minimum 7.2-8.2px at 390x664). The lane's trade-phase zoom at 390x664 is actually higher than base (.85-.88 vs .81-.84). So it is not worse than before, but it is the smallest new text. Raise it to 11px, as the other tag words are."
+          },
+          {
+            "priority": "P3",
+            "where": "T067 public/tables.css:325-341 (wide-stage grid)",
+            "message": "On wide stages the new strip and track cost table scale. With 4 seats the trade-phase zoom is .87 vs base .94-.95 at 1024x768 and 1280x720, and .91-.97 vs 1.0 at 1280x800. The 11px seat stats, place names and peek words draw at 9.6px instead of 10.4px, while the 'my card' panel keeps a large empty area (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-1280x800-rival-5.png). Not an acceptance line, since lines 2 and 5 hold at 1280x800, but worth reclaiming."
+          },
+          {
+            "priority": "P3",
+            "where": "T067 public/tables.css:377-390 (sideways stage), public/play.css:387 (existing pattern)",
+            "message": "At 844x390 the rules help is now folded behind the head's '자세히' pseudo-element. The head toggles on click only, has no button and cannot be reached by keyboard. Before the lane the help showed in full at this size (base stage width is 560 or more). The narrow-stage pattern already existed at 390 wide, so this is an extension of an existing gap, not new behaviour. The mask chip keeps the manito sentence in its aria-label/title. The tab order of the seat buttons now follows each round's exchange order. That matches the visual order and the numbering, so I read it as acceptable under 'keyboard use unchanged'."
+          },
+          {
+            "priority": "P3",
+            "where": "T067/T068 public/gems-view.js (no NOTEBOOK frame), public/tables.css:196",
+            "message": "Atlas frame 7 'notebook-page' is drawn but never used. The impl notes list it among the frames T068 uses. At 844x390 with two seats the notebook caption ellipsizes to '내 수…' (one line, as asked, but no longer says what it is)."
+          }
+        ],
+        "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+        "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+        "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+        "createdAt": "2026-12-06T06:53:35.663Z",
+        "finishedAt": "2026-12-06T06:53:39.550Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "f80a48d5-047c-4234-bf23-761c42511d90",
+          "owner": "gems-reviewer",
+          "status": "reviewing",
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "baseCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+          "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+          "createdAt": "2026-12-06T06:23:43.364Z",
+          "invalidatedAt": "2026-12-06T06:52:57.578Z",
+          "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T067",
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "at": "2026-12-06T06:22:24.227Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T06:22:16.885Z",
+              "finishedAt": "2026-12-06T06:22:24.083Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T068",
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "at": "2026-12-06T06:22:24.227Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T06:22:16.885Z",
+              "finishedAt": "2026-12-06T06:22:24.083Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T06:22:16.885Z",
+          "finishedAt": "2026-12-06T06:22:24.083Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1696,6 +1940,1099 @@
       "tasks": [
         "T060",
         "T061"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 210,
+      "at": "2026-12-06T06:19:47.647Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T06:19:41.229Z",
+            "finishedAt": "2026-12-06T06:19:47.565Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 211,
+      "at": "2026-12-06T06:19:47.853Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+        "integratedAt": "2026-12-06T06:19:47.853Z"
+      }
+    },
+    {
+      "sequence": 212,
+      "at": "2026-12-06T06:21:50.540Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 213,
+      "at": "2026-12-06T06:21:50.653Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T067: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 214,
+      "at": "2026-12-06T06:22:16.737Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 215,
+      "at": "2026-12-06T06:22:24.240Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T068",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+        "submittedBase": "197835d77fbdc919291e785ae74f4f20556e5612",
+        "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+        "submittedAt": "2026-12-06T06:22:24.240Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T067",
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "at": "2026-12-06T06:22:24.227Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:22:16.885Z",
+                "finishedAt": "2026-12-06T06:22:24.083Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T068",
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "at": "2026-12-06T06:22:24.227Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:22:16.885Z",
+                "finishedAt": "2026-12-06T06:22:24.083Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T06:22:16.885Z",
+            "finishedAt": "2026-12-06T06:22:24.083Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 216,
+      "at": "2026-12-06T06:23:43.364Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f80a48d5-047c-4234-bf23-761c42511d90",
+          "owner": "gems-reviewer",
+          "status": "reviewing",
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "baseCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+          "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+          "createdAt": "2026-12-06T06:23:43.364Z"
+        }
+      }
+    },
+    {
+      "sequence": 217,
+      "at": "2026-12-06T06:25:20.863Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 218,
+      "at": "2026-12-06T06:25:26.978Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T066",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+        "submittedBase": "197835d77fbdc919291e785ae74f4f20556e5612",
+        "submissionId": "d34d8639-4314-4fff-be27-3cc8bb057542",
+        "submittedAt": "2026-12-06T06:25:26.978Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T065",
+            "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+            "at": "2026-12-06T06:25:26.965Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:25:20.998Z",
+                "finishedAt": "2026-12-06T06:25:26.824Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T066",
+            "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+            "at": "2026-12-06T06:25:26.965Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:25:20.998Z",
+                "finishedAt": "2026-12-06T06:25:26.824Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T06:25:20.998Z",
+            "finishedAt": "2026-12-06T06:25:26.824Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 219,
+      "at": "2026-12-06T06:28:49.342Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+            "owner": "hit-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T063 public/match-view.js:925, public/match.css:660-676",
+                "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
+              },
+              {
+                "priority": "P2",
+                "where": "T063 public/match.css:639-645 with public/match.css:476",
+                "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
+              },
+              {
+                "priority": "P2",
+                "where": "T063 public/match-view.js:86, public/match.css:685-687",
+                "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
+              },
+              {
+                "priority": "P2",
+                "where": "T064 public/match-view.js:205-212",
+                "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
+              },
+              {
+                "priority": "P3",
+                "where": "T063 public/match-art.js:23, public/match.css:666",
+                "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
+              },
+              {
+                "priority": "P3",
+                "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
+                "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
+              }
+            ],
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+            "createdAt": "2026-12-06T05:38:56.594Z",
+            "finishedAt": "2026-12-06T05:50:20.626Z",
+            "invalidatedAt": "2026-12-06T06:28:49.342Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 220,
+      "at": "2026-12-06T06:28:55.348Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "197835d77fbdc919291e785ae74f4f20556e5612",
+        "submissionId": "349a889d-a88d-4e77-b40d-f38f642a8d59",
+        "submittedAt": "2026-12-06T06:28:55.348Z",
+        "steps": [
+          {
+            "taskId": "T062",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T063",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T064",
+            "commit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a",
+            "at": "2026-12-06T06:28:55.336Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:28:49.470Z",
+                "finishedAt": "2026-12-06T06:28:55.195Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T06:28:49.470Z",
+            "finishedAt": "2026-12-06T06:28:55.195Z"
+          }
+        ],
+        "verifiedCommit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a"
+      }
+    },
+    {
+      "sequence": 221,
+      "at": "2026-12-06T06:44:13.823Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 222,
+      "at": "2026-12-06T06:44:14.632Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-06T06:44:14.632Z"
+      }
+    },
+    {
+      "sequence": 223,
+      "at": "2026-12-06T06:52:57.578Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "reviewing",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다.",
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "f80a48d5-047c-4234-bf23-761c42511d90",
+            "owner": "gems-reviewer",
+            "status": "reviewing",
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "baseCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+            "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+            "createdAt": "2026-12-06T06:23:43.364Z",
+            "invalidatedAt": "2026-12-06T06:52:57.578Z",
+            "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 224,
+      "at": "2026-12-06T06:52:59.305Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "95714edf-ddeb-46c0-8dd5-d62cdb9e69b7",
+          "owner": "hit-reviewer",
+          "status": "reviewing",
+          "commit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "349a889d-a88d-4e77-b40d-f38f642a8d59",
+          "createdAt": "2026-12-06T06:52:59.305Z"
+        }
+      }
+    },
+    {
+      "sequence": 225,
+      "at": "2026-12-06T06:53:09.859Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Round 2 on e11a0ec. All four round-1 P2s are fixed and measured: at 390x664 every seat, the strip and my cards stay in every phase with 2, 4 and 5 seats and no chip; the pot is drawn (38-43px phone, 54-58px wide); no card value is covered in any of 18 walks; the coins start 2ms after the settle banner leaves (banner up 1920ms). No hidden-information leak (65,169 hidden-card mutations, views byte-identical), npm test 269/269, node --check clean, other match games unchanged on one frozen view. But keeping the seats and my cards on the table now pushes my move off screen at 844x390 (every decision turn) and at 1024x768 with five seats, where before the lane the move stayed in view.",
+        "review": {
+          "id": "95714edf-ddeb-46c0-8dd5-d62cdb9e69b7",
+          "owner": "hit-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2 on e11a0ec. All four round-1 P2s are fixed and measured: at 390x664 every seat, the strip and my cards stay in every phase with 2, 4 and 5 seats and no chip; the pot is drawn (38-43px phone, 54-58px wide); no card value is covered in any of 18 walks; the coins start 2ms after the settle banner leaves (banner up 1920ms). No hidden-information leak (65,169 hidden-card mutations, views byte-identical), npm test 269/269, node --check clean, other match games unchanged on one frozen view. But keeping the seats and my cards on the table now pushes my move off screen at 844x390 (every decision turn) and at 1024x768 with five seats, where before the lane the move stayed in view.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:764 (tight faces only under max-width 899px) with games/matches/economy-hit.mjs:344,378 (keep on my cards and seats)",
+              "message": "1024x768 with five seats: on my turns the panel scrolls (bet 693/566, hit-or-stay 617/566) and my move is cut off at the bottom: the stay plaque is half off screen (456x90 out of view), call, max, the raise input and its button are out of view (review-hit/r2/1024x768-5-s5-h1-draw-mine.png). The same five-seat view before the lane (f3047ae) had no scroll and every control in view. The boards marked keep can no longer be put away, and the tighter faces only apply at 899px wide or less, so nothing gives way at a tablet width. DESIGN-7: no control is covered or cut off; the screen holds the table and my move. Needed: let the tighter faces (or the side dock) apply by available height/density at any width, and show 1024x768 and 1280x720 with five seats and a nine-card seat in every phase with all controls in view and centre-hit."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:764-816 (HIT layout at density 1-2) with games/matches/economy-hit.mjs:344,378",
+              "message": "844x390 (phone held sideways), four and five seats: every decision turn opens with my whole move below the fold. First bet: panel 365/245 (4 seats) and 423/243 (5 seats), with 콜, 최대, 폴드, the input and 베팅 all out of view. Hit or stay: panel 316/243, with 히트 and 스테이 out of view. Reveal: the reveal place is out of view (302/245), so dragging a card to it means scrolling mid-drag. There is one scroller (the panel), the page does not scroll and nothing is put away, but nothing on screen shows that a move is waiting (review-hit/r2/844x390-4-s4-h1-bet1-mine.png). Before the lane the bet desk was in view (review-hit/r2/base-844x390-4-b4-h1-bet1-mine.png). DESIGN-7 says the screen holds the table and my move, docked beside it on a wide stage, and only when my move does not fit does the table scroll as one piece, so the move stays in view and the table scrolls. Needed: at a short landscape size, dock my move beside the table (about 700px stands empty to the right of the seats) and let only the table scroll, or tighten until it fits; then show reveal, both bets and hit or stay at 844x390 with every control in view on arrival."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css:764-816",
+              "message": "390x664, five seats with a nine-card seat and three seats holding drawn cards, last bet: the panel overflows by 10px (535/525). Every control stays in view and is hit at its centre (review-hit/r2/390x664-5-s5-h1-bet2-mine.png). The worker already reports this edge."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (HIT card-board drop place)",
+              "message": "The reveal place's label '카드 한 장 공개' is 10px at 390 wide in every seat count. It was the same before the lane, but it is the only text under 11px on the HIT screen; everything else measures 11px or more on phones and 12px or more wide."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css:369-387",
+              "message": "The density-2 trade-offs are acceptable under the contracts. In the seats, stay and fold become the palm token and the fold pile; fold also dims the plate. Every dock control keeps its word (hit, stay, fold, call, raise all labelled in every run). Accessible names stay in the seat and card text, and every in-view target is 44px or more. My hidden cards still differ by the ribbon and shut-eye pin (T063 AC4) once 비공개/공개 is hidden, but at 44px the ribbon is small; a larger ribbon or a short mark would make it unmistakable."
+            }
+          ],
+          "commit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "349a889d-a88d-4e77-b40d-f38f642a8d59",
+          "createdAt": "2026-12-06T06:52:59.305Z",
+          "finishedAt": "2026-12-06T06:53:09.859Z"
+        }
+      }
+    },
+    {
+      "sequence": 226,
+      "at": "2026-12-06T06:53:11.824Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "381037c8-5ef6-4bbb-9866-aa3fb77a27f3",
+          "owner": "roulette-reviewer",
+          "status": "reviewing",
+          "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "d34d8639-4314-4fff-be27-3cc8bb057542",
+          "createdAt": "2026-12-06T06:53:11.824Z"
+        }
+      }
+    },
+    {
+      "sequence": 227,
+      "at": "2026-12-06T06:53:30.776Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Hidden information holds, and so do the steady ring, the costs at hand, the chips, the arrows, the reveal timing, the atlas and the shared CSS. Two layout defects on phones block approval. A plate carrying the latest action's chip cuts a default computer name to '컴퓨…' at every phone size, with 2 and 6 seats. At 844x390 with six seats the plates overlap tiles in every state.",
+        "review": {
+          "id": "381037c8-5ef6-4bbb-9866-aa3fb77a27f3",
+          "owner": "roulette-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Hidden information holds, and so do the steady ring, the costs at hand, the chips, the arrows, the reveal timing, the atlas and the shared CSS. Two layout defects on phones block approval. A plate carrying the latest action's chip cuts a default computer name to '컴퓨…' at every phone size, with 2 and 6 seats. At 844x390 with six seats the plates overlap tiles in every state.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/style.css:535 (.roulette-plate max-width: max(34cqw, 92px)) with public/roulette-view.js:126-127 (T066)",
+              "message": "The settled action chip sits inside the plate, and the plate is capped at 34% of the ring, so the actor's own name is truncated. Measured with injected views (scratchpad review-roulette/ring.mjs). At 390x844 with six seats the plate is at its cap of 115px and the name is 50px wide for 52px of text, so it reads '컴퓨터 3…' (screenshot s/6-390x844-rival-hidden.png shows '컴퓨…'). At 390x664 and 844x390 the latest actor '컴퓨터 1' reads '컴퓨…' in every state with 2 seats and with 6 seats (s/6-390x664-mine+두칸회전.png, s/6-844x390-rival.png), even though a 2-seat ring has room to spare. Default bot names all start with '컴퓨터', so the seat that just acted, which is what the chip is for, cannot be told apart from the others. That breaks T066's 'name as text' plate line, GAMES-9's 'actor names' and DESIGN-7's legible-size rule. Fix: let a plate grow to fit its name, stud and chip (or set the settled chip outside the plate), and verify no '…' on any '컴퓨터 N' plate at 390x664, 390x844 and 844x390 with 2 and 6 seats, with no plate/tile overlap."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:464-466 (sideways layout: ring min(100%, 100cqh - 40px) beside a 62% tool column) with public/style.css:570 (acting plate scale 1.1) (T066)",
+              "message": "At 844x390 with six seats (injected) the ring is 197px wide and its plates overlap tiles in every state measured. The count is 1 on my turn, with each tool, during the exchange pair choice, after a public check, a rotation or a hidden action, and at the result; it is 2 on a rival's turn. In s/6-844x390-rival.png the lit '컴퓨…' plate covers part of tile 3. T066 asks for six seats without plates overlapping tiles, and DESIGN-7 says no control is covered (tiles are the buttons for checks and the exchange pair). 390x664, 390x844, 1024x768, 1280x720 and 1280x800 measure 0 overlaps. Fix: give the ring more of the sideways width (the tools take 62%) or a smaller plate in that layout, then verify 0 plate/tile and 0 plate/plate overlaps at 844x390 with six seats on my turn, on a rival's turn and at the result."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:563 (.roulette-order font-size: max(11px, .8em))",
+              "message": "The order stud is drawn at 11px at 390x664 and 844x390 and 11.9px at 390x844. Every other text on the table is 12px or more, apart from the existing tile tick and cross at 10px. The order is a fact a player decides on, so consider max(12px, .8em)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css:504-510, 614, 625 (opening animation delays)",
+              "message": "With reduced motion the end reveal still appears one seat at a time: six injected seats get their stamps at 435, 602, 752, 919, 1084 and 1234ms, and the hub result at 752ms. Nothing moves, but the final state is not shown at once. Zeroing the delays under prefers-reduced-motion would show it at once."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:264-267 (tile size 15cqw of the ring)",
+              "message": "This predates the lane and the lane improved it slightly. At 390x664 the tiles you press for a check or the exchange pair are 35x35px, and at 844x390 about 30px, under the 44px phone target and DESIGN-7's 'large enough to press'. Worth a follow-up task."
+            }
+          ],
+          "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "d34d8639-4314-4fff-be27-3cc8bb057542",
+          "createdAt": "2026-12-06T06:53:11.824Z",
+          "finishedAt": "2026-12-06T06:53:30.775Z"
+        }
+      }
+    },
+    {
+      "sequence": 228,
+      "at": "2026-12-06T06:53:35.663Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+          "owner": "gems-reviewer",
+          "status": "reviewing",
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+          "createdAt": "2026-12-06T06:53:35.663Z"
+        }
+      }
+    },
+    {
+      "sequence": 229,
+      "at": "2026-12-06T06:53:39.550Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+        "review": {
+          "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+          "owner": "gems-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T068 public/tables.css:269-271 (.gem-result flex-wrap:nowrap, .gem-result .gem-earn and .gem-bonus white-space:nowrap) and T067 public/tables.css:179 (.gem-seat-text small white-space:nowrap); public/gems-view.js:309-322",
+              "message": "At the round end the result row overflows its seat card and is drawn over the neighbouring seat. This breaks T068 line 3 ('no earn chip wraps' is met, but the chip now covers another seat's outcome) and DESIGN-7 (nothing covered). Measured in real practice games (Chromium; the overflow is how far an element sticks out of its .gem-seat box). (1) Four seats at 390x844: seat 1 shows '+8점 ✦+1 💣+3' and its +3 token sits on my seat's '0점' chip; seat 1's name runs into seat 2 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-round-end-1-9000.png, crop /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-re-seats.png). (2) Two seats at 390x844: '+2점 💣+6' sticks out 15px and the token lands beside the neighbour's '0점', so the round reads '+6 0점' (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M2-390x844-round-end-1-9000.png). (3) Overflow also at 390x664 with 2 seats ('+9점+1+3'), 1024x768 with 2 seats, 390x844 with 9 seats (10px), 844x390 with 9 seats and 390x664 with 9 seats ('+12점+1+6'). (4) In a browser-only injected worst case ('+21점 ✦+1 💣+3' on two seats), the result sticks out 53px at 390x844 and 46px at 844x390, and the names '2. 보석상인긴이름…' and '3. 컴퓨터 2' are drawn over each other (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-L-390x844-bonus.png). Base ebe7593 with the same injection had no overflow at 390x844, 844x390 or 1280x800 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-B-390x844-bonus.png). The nowrap seat stats from T067 also stick out 2-10px on the nine-seat cards at 390x844, 1024x768, 1280x720 and 1280x800, during the trade as well (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M9-1024x768-round-end-1-9000.png). Needed: the result must fit inside its seat. For example, let the bonus token drop to a second line under the earn chip (flex-wrap with a row gap, which is not the chip itself wrapping), or shrink the chip and token in [data-crowd] or narrow seats. Give the seat stats min-width:0 with overflow handling (or a smaller crowd size) instead of plain nowrap. Then re-measure the round end at 390x664, 390x844, 844x390 and 1024x768 with 2, 4 and 9 seats, including a seat with a piece and a bonus."
+            },
+            {
+              "priority": "P2",
+              "where": "T067/T068 public/tables.css:254 (.gem-pin z-index 2, top:-4px, width calc(100% + 16px)), :248 (.gem-mask-chip under it), :165 (.gem-swap-tag z-index 3); public/gems-view.js:278-290",
+              "message": "Pins cover text on the table. (a) My own seat always has a pin (dealt, turn or received) whenever it is not my turn. Its parchment tag is drawn over the manito mask chip, so the partner's name '× 컴퓨터 2' is unreadable. T067 line 4 says the manito is a mask chip with the partner's name beside my seat, and the partner decides my final score. Measured as pin/chip overlap at 390x844 (74x8px; seen in 5 of 6 rival-turn pictures with 4 seats and 6 of 6 with 9), 390x664 (6/6), 844x390 (5/6 with 4 seats, 6/6 with 9), 1024x768 and 1280x720 with 9 seats (6/6), and 1280x720 with 4 seats (3/6). At 1280x800 the overlap is 3px and the chip still reads. Picture: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-myseat.png (from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-rival-1.png). (b) On my turn the swap tag '교환' (z-index 3) is drawn over the stale tag's '그 뒤 교환' at 390x844, so the wording that T068 line 2 relies on (stale by picture and wording) is partly hidden at the moment I choose (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-stale-zoom.png from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-my-rev-1.png). Needed: keep the mask chip clear of the pin, for example by placing the chip under the card or the pin to the other side, or by hiding my own seat's pin when its card is unchanged since 'received'. Keep the stale wording clear of the swap tag, for example by moving the swap tag over the card face rather than the tag, or the stale label above it. Re-measure at 390x664, 390x844 and 844x390 on rival turns and on my turn with a stale pin."
+            },
+            {
+              "priority": "P3",
+              "where": "T068 public/tables.css:261 (.gem-pin-tag small 10.5px), :260 (span 11px)",
+              "message": "The stale words are 10.5px CSS, drawn at 9.2px at 390x664 with 4 seats (zoom .88) and 7.6-7.9px with 9 seats (zoom .72). This is no smaller than what base already drew there (base minimum 7.2-8.2px at 390x664). The lane's trade-phase zoom at 390x664 is actually higher than base (.85-.88 vs .81-.84). So it is not worse than before, but it is the smallest new text. Raise it to 11px, as the other tag words are."
+            },
+            {
+              "priority": "P3",
+              "where": "T067 public/tables.css:325-341 (wide-stage grid)",
+              "message": "On wide stages the new strip and track cost table scale. With 4 seats the trade-phase zoom is .87 vs base .94-.95 at 1024x768 and 1280x720, and .91-.97 vs 1.0 at 1280x800. The 11px seat stats, place names and peek words draw at 9.6px instead of 10.4px, while the 'my card' panel keeps a large empty area (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-1280x800-rival-5.png). Not an acceptance line, since lines 2 and 5 hold at 1280x800, but worth reclaiming."
+            },
+            {
+              "priority": "P3",
+              "where": "T067 public/tables.css:377-390 (sideways stage), public/play.css:387 (existing pattern)",
+              "message": "At 844x390 the rules help is now folded behind the head's '자세히' pseudo-element. The head toggles on click only, has no button and cannot be reached by keyboard. Before the lane the help showed in full at this size (base stage width is 560 or more). The narrow-stage pattern already existed at 390 wide, so this is an extension of an existing gap, not new behaviour. The mask chip keeps the manito sentence in its aria-label/title. The tab order of the seat buttons now follows each round's exchange order. That matches the visual order and the numbering, so I read it as acceptable under 'keyboard use unchanged'."
+            },
+            {
+              "priority": "P3",
+              "where": "T067/T068 public/gems-view.js (no NOTEBOOK frame), public/tables.css:196",
+              "message": "Atlas frame 7 'notebook-page' is drawn but never used. The impl notes list it among the frames T068 uses. At 844x390 with two seats the notebook caption ellipsizes to '내 수…' (one line, as asked, but no longer says what it is)."
+            }
+          ],
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+          "createdAt": "2026-12-06T06:53:35.663Z",
+          "finishedAt": "2026-12-06T06:53:39.550Z"
+        }
+      }
+    },
+    {
+      "sequence": 230,
+      "at": "2026-12-06T07:27:24.953Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "381037c8-5ef6-4bbb-9866-aa3fb77a27f3",
+            "owner": "roulette-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Hidden information holds, and so do the steady ring, the costs at hand, the chips, the arrows, the reveal timing, the atlas and the shared CSS. Two layout defects on phones block approval. A plate carrying the latest action's chip cuts a default computer name to '컴퓨…' at every phone size, with 2 and 6 seats. At 844x390 with six seats the plates overlap tiles in every state.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/style.css:535 (.roulette-plate max-width: max(34cqw, 92px)) with public/roulette-view.js:126-127 (T066)",
+                "message": "The settled action chip sits inside the plate, and the plate is capped at 34% of the ring, so the actor's own name is truncated. Measured with injected views (scratchpad review-roulette/ring.mjs). At 390x844 with six seats the plate is at its cap of 115px and the name is 50px wide for 52px of text, so it reads '컴퓨터 3…' (screenshot s/6-390x844-rival-hidden.png shows '컴퓨…'). At 390x664 and 844x390 the latest actor '컴퓨터 1' reads '컴퓨…' in every state with 2 seats and with 6 seats (s/6-390x664-mine+두칸회전.png, s/6-844x390-rival.png), even though a 2-seat ring has room to spare. Default bot names all start with '컴퓨터', so the seat that just acted, which is what the chip is for, cannot be told apart from the others. That breaks T066's 'name as text' plate line, GAMES-9's 'actor names' and DESIGN-7's legible-size rule. Fix: let a plate grow to fit its name, stud and chip (or set the settled chip outside the plate), and verify no '…' on any '컴퓨터 N' plate at 390x664, 390x844 and 844x390 with 2 and 6 seats, with no plate/tile overlap."
+              },
+              {
+                "priority": "P2",
+                "where": "public/play.css:464-466 (sideways layout: ring min(100%, 100cqh - 40px) beside a 62% tool column) with public/style.css:570 (acting plate scale 1.1) (T066)",
+                "message": "At 844x390 with six seats (injected) the ring is 197px wide and its plates overlap tiles in every state measured. The count is 1 on my turn, with each tool, during the exchange pair choice, after a public check, a rotation or a hidden action, and at the result; it is 2 on a rival's turn. In s/6-844x390-rival.png the lit '컴퓨…' plate covers part of tile 3. T066 asks for six seats without plates overlapping tiles, and DESIGN-7 says no control is covered (tiles are the buttons for checks and the exchange pair). 390x664, 390x844, 1024x768, 1280x720 and 1280x800 measure 0 overlaps. Fix: give the ring more of the sideways width (the tools take 62%) or a smaller plate in that layout, then verify 0 plate/tile and 0 plate/plate overlaps at 844x390 with six seats on my turn, on a rival's turn and at the result."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:563 (.roulette-order font-size: max(11px, .8em))",
+                "message": "The order stud is drawn at 11px at 390x664 and 844x390 and 11.9px at 390x844. Every other text on the table is 12px or more, apart from the existing tile tick and cross at 10px. The order is a fact a player decides on, so consider max(12px, .8em)."
+              },
+              {
+                "priority": "P3",
+                "where": "public/style.css:504-510, 614, 625 (opening animation delays)",
+                "message": "With reduced motion the end reveal still appears one seat at a time: six injected seats get their stamps at 435, 602, 752, 919, 1084 and 1234ms, and the hub result at 752ms. Nothing moves, but the final state is not shown at once. Zeroing the delays under prefers-reduced-motion would show it at once."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:264-267 (tile size 15cqw of the ring)",
+                "message": "This predates the lane and the lane improved it slightly. At 390x664 the tiles you press for a check or the exchange pair are 35x35px, and at 844x390 about 30px, under the 44px phone target and DESIGN-7's 'large enough to press'. Worth a follow-up task."
+              }
+            ],
+            "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+            "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+            "submissionId": "d34d8639-4314-4fff-be27-3cc8bb057542",
+            "createdAt": "2026-12-06T06:53:11.824Z",
+            "finishedAt": "2026-12-06T06:53:30.775Z",
+            "invalidatedAt": "2026-12-06T07:27:24.953Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 231,
+      "at": "2026-12-06T07:28:32.303Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "febc22181360f27b75a61169cb27898cab53b5a4",
+        "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
+        "submittedAt": "2026-12-06T07:28:32.303Z",
+        "steps": [
+          {
+            "taskId": "T065",
+            "commit": "aba7f37e8800ea6a73be2cd9becf7d40c8f7e387",
+            "at": "2026-12-06T06:25:26.965Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:25:20.998Z",
+                "finishedAt": "2026-12-06T06:25:26.824Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T066",
+            "commit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+            "at": "2026-12-06T07:28:32.284Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T07:27:26.814Z",
+                "finishedAt": "2026-12-06T07:28:31.887Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T07:27:26.814Z",
+            "finishedAt": "2026-12-06T07:28:31.887Z"
+          }
+        ],
+        "verifiedCommit": "009974ab93754c7ecf2b674f57bf10d80d6da029"
+      }
+    },
+    {
+      "sequence": 232,
+      "at": "2026-12-06T07:30:52.741Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "8d55df9d-8de6-40dc-9188-c9e7ddfd46e6",
+          "owner": "roulette-reviewer",
+          "status": "reviewing",
+          "commit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
+          "createdAt": "2026-12-06T07:30:52.741Z"
+        }
+      }
+    },
+    {
+      "sequence": 233,
+      "at": "2026-12-06T07:32:34.733Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+            "owner": "hit-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T063 public/match-view.js:925, public/match.css:660-676",
+                "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
+              },
+              {
+                "priority": "P2",
+                "where": "T063 public/match.css:639-645 with public/match.css:476",
+                "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
+              },
+              {
+                "priority": "P2",
+                "where": "T063 public/match-view.js:86, public/match.css:685-687",
+                "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
+              },
+              {
+                "priority": "P2",
+                "where": "T064 public/match-view.js:205-212",
+                "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
+              },
+              {
+                "priority": "P3",
+                "where": "T063 public/match-art.js:23, public/match.css:666",
+                "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
+              },
+              {
+                "priority": "P3",
+                "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
+                "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
+              }
+            ],
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+            "createdAt": "2026-12-06T05:38:56.594Z",
+            "finishedAt": "2026-12-06T05:50:20.626Z",
+            "invalidatedAt": "2026-12-06T06:28:49.342Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "95714edf-ddeb-46c0-8dd5-d62cdb9e69b7",
+            "owner": "hit-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Round 2 on e11a0ec. All four round-1 P2s are fixed and measured: at 390x664 every seat, the strip and my cards stay in every phase with 2, 4 and 5 seats and no chip; the pot is drawn (38-43px phone, 54-58px wide); no card value is covered in any of 18 walks; the coins start 2ms after the settle banner leaves (banner up 1920ms). No hidden-information leak (65,169 hidden-card mutations, views byte-identical), npm test 269/269, node --check clean, other match games unchanged on one frozen view. But keeping the seats and my cards on the table now pushes my move off screen at 844x390 (every decision turn) and at 1024x768 with five seats, where before the lane the move stayed in view.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T063 public/match.css:764 (tight faces only under max-width 899px) with games/matches/economy-hit.mjs:344,378 (keep on my cards and seats)",
+                "message": "1024x768 with five seats: on my turns the panel scrolls (bet 693/566, hit-or-stay 617/566) and my move is cut off at the bottom: the stay plaque is half off screen (456x90 out of view), call, max, the raise input and its button are out of view (review-hit/r2/1024x768-5-s5-h1-draw-mine.png). The same five-seat view before the lane (f3047ae) had no scroll and every control in view. The boards marked keep can no longer be put away, and the tighter faces only apply at 899px wide or less, so nothing gives way at a tablet width. DESIGN-7: no control is covered or cut off; the screen holds the table and my move. Needed: let the tighter faces (or the side dock) apply by available height/density at any width, and show 1024x768 and 1280x720 with five seats and a nine-card seat in every phase with all controls in view and centre-hit."
+              },
+              {
+                "priority": "P2",
+                "where": "T063 public/match.css:764-816 (HIT layout at density 1-2) with games/matches/economy-hit.mjs:344,378",
+                "message": "844x390 (phone held sideways), four and five seats: every decision turn opens with my whole move below the fold. First bet: panel 365/245 (4 seats) and 423/243 (5 seats), with 콜, 최대, 폴드, the input and 베팅 all out of view. Hit or stay: panel 316/243, with 히트 and 스테이 out of view. Reveal: the reveal place is out of view (302/245), so dragging a card to it means scrolling mid-drag. There is one scroller (the panel), the page does not scroll and nothing is put away, but nothing on screen shows that a move is waiting (review-hit/r2/844x390-4-s4-h1-bet1-mine.png). Before the lane the bet desk was in view (review-hit/r2/base-844x390-4-b4-h1-bet1-mine.png). DESIGN-7 says the screen holds the table and my move, docked beside it on a wide stage, and only when my move does not fit does the table scroll as one piece, so the move stays in view and the table scrolls. Needed: at a short landscape size, dock my move beside the table (about 700px stands empty to the right of the seats) and let only the table scroll, or tighten until it fits; then show reveal, both bets and hit or stay at 844x390 with every control in view on arrival."
+              },
+              {
+                "priority": "P3",
+                "where": "T063 public/match.css:764-816",
+                "message": "390x664, five seats with a nine-card seat and three seats holding drawn cards, last bet: the panel overflows by 10px (535/525). Every control stays in view and is hit at its centre (review-hit/r2/390x664-5-s5-h1-bet2-mine.png). The worker already reports this edge."
+              },
+              {
+                "priority": "P3",
+                "where": "T063 public/match.css (HIT card-board drop place)",
+                "message": "The reveal place's label '카드 한 장 공개' is 10px at 390 wide in every seat count. It was the same before the lane, but it is the only text under 11px on the HIT screen; everything else measures 11px or more on phones and 12px or more wide."
+              },
+              {
+                "priority": "P3",
+                "where": "T063 public/match.css:369-387",
+                "message": "The density-2 trade-offs are acceptable under the contracts. In the seats, stay and fold become the palm token and the fold pile; fold also dims the plate. Every dock control keeps its word (hit, stay, fold, call, raise all labelled in every run). Accessible names stay in the seat and card text, and every in-view target is 44px or more. My hidden cards still differ by the ribbon and shut-eye pin (T063 AC4) once 비공개/공개 is hidden, but at 44px the ribbon is small; a larger ribbon or a short mark would make it unmistakable."
+              }
+            ],
+            "commit": "e11a0ec4b38119aa3cde8f0007fa3a851202f46a",
+            "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+            "submissionId": "349a889d-a88d-4e77-b40d-f38f642a8d59",
+            "createdAt": "2026-12-06T06:52:59.305Z",
+            "finishedAt": "2026-12-06T06:53:09.859Z",
+            "invalidatedAt": "2026-12-06T07:32:34.733Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 234,
+      "at": "2026-12-06T07:32:41.529Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "febc22181360f27b75a61169cb27898cab53b5a4",
+        "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
+        "submittedAt": "2026-12-06T07:32:41.529Z",
+        "steps": [
+          {
+            "taskId": "T062",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T063",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T064",
+            "commit": "88ff6d905c824efc200853b06637a337ebcce207",
+            "at": "2026-12-06T07:32:41.512Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T07:32:34.877Z",
+                "finishedAt": "2026-12-06T07:32:41.339Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T07:32:34.877Z",
+            "finishedAt": "2026-12-06T07:32:41.339Z"
+          }
+        ],
+        "verifiedCommit": "88ff6d905c824efc200853b06637a337ebcce207"
+      }
+    },
+    {
+      "sequence": 235,
+      "at": "2026-12-06T07:43:31.330Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "8d55df9d-8de6-40dc-9188-c9e7ddfd46e6",
+          "owner": "roulette-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Both P2s from review 381037c8 are fixed, measured with injected 2-, 4- and 6-seat views at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, with default computer names plus an 11-letter name, and with six-letter names on every seat: 540 states. Plate over tile, plate over plate, plate over tools and plates outside the board are 0 everywhere; 844x390 with six seats was 1-2 before. Every '컴퓨터 n' and six-letter name renders at its full width (390x844: 52/52px and 77/77px; 390x664 and 844x390: 42/42 and 62/62; desktop: 59/59 and 88/88). Only the 11-letter name ends in '…', after six letters. The settled badge never covers a tile or a name and is 20px at phone sizes with 14px art (23/17 at 390x844, 26/20 on desktop). The acting plate is no longer scaled and has a 2px inner frame, a glow and the tile's halo, so it is not marked by colour alone. The ring box is the same in every play phase at each size (844x390: x102 y153 w197). Tools and coins measure 44px or more, the fresh chip label is 14px, and arrows appear only with a rotation chosen (none for two steps on a 2-seat ring, where the tiles do not move). No page or stage scroll, zoom 1. Reduced motion shows all six stamps and the hub at 0ms, against 1334ms with motion. In a live 4-seat game the stamps are in by 944ms and the sheet opens at 1576ms, and rival chips stayed public tools or '비공개 행동' (98/98). roulette-view.js is unchanged. Heavy 13 and Point Gomoku match the febc221 base apart from random names and game phase. npm test: 280 pass; node --check is clean.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T066.roulette-turn-on-the-ring.md (result, outcome)",
+              "message": "The outcome still says the acting plate is 'lit (gold glow, larger)' before the later sentence that says it no longer grows. Drop 'larger' so the record matches the code."
+            },
+            {
+              "priority": "P3",
+              "where": "public/style.css (.roulette-chip-art --sprite-size: 1.15em)",
+              "message": "The settled badge's picture is now 14px at 390x664 and 844x390 (about 17px before), and the tool's name for the latest action shows only during the 2.2s fresh chip, as before. The eye, rotation and sealed pictures are still recognisable in screenshots, but on a 1x screen this is the smallest picture on the table. Consider 1.3em if the badge has room."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:264-267 (carried over, predates the lane)",
+              "message": "Tiles are still 35x35px at 390x664 (about 30px at 844x390) when they are pressed for a check or the exchange pair, under the 44px target. Left for a follow-up task, as the worker recorded."
+            }
+          ],
+          "commit": "009974ab93754c7ecf2b674f57bf10d80d6da029",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
+          "createdAt": "2026-12-06T07:30:52.741Z",
+          "finishedAt": "2026-12-06T07:43:31.330Z"
+        }
+      }
+    },
+    {
+      "sequence": 236,
+      "at": "2026-12-06T07:44:00.438Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
       ],
       "previousStatus": "approved",
       "status": "integrating",
