@@ -384,23 +384,31 @@ function view(game, id) {
   const secret = !finished && labels.some((_, index) => hiddenAt(game, index, game.round));
   const actionable = Boolean(player) && !finished && !player.left && !player.ready;
   const selected = player?.selected;
+  const count = value => value.toLocaleString("ko-KR") + "주";
+  // A stock tile: the price with last round's move as its own line, the published totals under it and my own holding
+  // as a badge. The accessible name keeps the whole quote line, and my holding now that it has no grid of its own.
   const boards = [
     { ...board((finished ? "최종 시세" : game.round + "라운드 시세판") + " · 주가 · 보유 총량 · 지난 라운드 매수/매도", 2, labels.map((label, index) => {
       const open = visible(game, index);
       const move = Math.sign(sheet.quotes[index] - sheet.prev[index]);
-      return cell(label, open ? (move > 0 ? "▲ " : move < 0 ? "▼ " : "") + won(sheet.quotes[index]) + " · 총 " +
-        sheet.held[index].toLocaleString("ko-KR") + "주 · 매수 " + sheet.buys[index].toLocaleString("ko-KR") + "주 / 매도 " +
-        sheet.sells[index].toLocaleString("ko-KR") + "주" : "??? · 총 ???주 · 매수 ???주 / 매도 ???주",
-      selected === index && actionable ? "selected" : !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
-      actionable ? { type: "focus", stock: index } : undefined);
-    })), style: "market" },
+      const price = open ? (move > 0 ? "▲ " : move < 0 ? "▼ " : "") + won(sheet.quotes[index]) : "???";
+      const totals = open ? "총 " + count(sheet.held[index]) + " · 매수 " + count(sheet.buys[index]) + " / 매도 " + count(sheet.sells[index]) :
+        "총 ???주 · 매수 ???주 / 매도 ???주";
+      const held = player?.holdings[index] ?? 0;
+      return { ...cell(label, price, selected === index && actionable ? "selected" : !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
+        actionable ? { type: "focus", stock: index } : undefined),
+      caption: totals, ...(held ? { badge: "내 " + count(held) } : {}),
+      ariaLabel: [label, price, totals, ...(held ? ["내 " + count(held)] : [])].join(" · ") };
+    })), style: "market", keep: true },
   ];
   const groups = [];
   let entry;
   if (player) {
     const masked = blinded(game, player);
-    boards.push(board("내 계좌 · 현금 " + (masked ? "??? (시크릿 종목을 갖고 있거나 거래해 가려졌어요)" : won(player.balance)) + " · 피스 " + purse(game, id) + "개", 4,
-      labels.map((label, index) => cell(label, player.holdings[index].toLocaleString("ko-KR") + "주", player.holdings[index] ? "mint" : "muted"))));
+    // My cash and pieces: one readout that stays on the table. Under the blackout the amount is "???" and the caption
+    // says why.
+    boards.push({ ...board("내 계좌", 1, [{ ...cell("현금 " + (masked ? "???" : won(player.balance)), "피스 " + purse(game, id) + "개", "ivory"),
+      ...(masked ? { caption: "시크릿 종목을 갖고 있거나 거래해 가려졌어요" } : {}) }]), style: "market-account", keep: true, role: "table" });
     if (actionable) {
       const open = visible(game, selected);
       const held = player.holdings[selected];
@@ -420,7 +428,7 @@ function view(game, id) {
       if (game.round <= PIECE_ROUNDS && level < REVEALS.length && (player.research.get(selected) ?? 0) <= level && purse(game, id) > 0) {
         controls.push(control("피스 1개로 다음 공개 정보 미리 보기", { type: "research", stock: selected }, "나만 확인", "gold"));
       }
-      groups.push({ label: labels[selected] + " 주문 창구" + (open ? "" : " · 시크릿 중이라 가격을 모른 채 거래해요"), controls });
+      groups.push({ label: labels[selected] + " 주문 창구" + (open ? "" : " · 시크릿 중이라 가격을 모른 채 거래해요"), style: "market-order", controls });
       const max = player.order === "buy" ? (hint ? Math.min(MAX_ORDER, affordable) : MAX_ORDER) : Math.min(MAX_ORDER, held);
       if (player.order && max) {
         entry = { label: labels[selected] + (player.order === "buy" ? " 매수" : " 매도") + " 주수", type: "number", min: 1, max, value: 1,
@@ -428,7 +436,7 @@ function view(game, id) {
       }
       const desk = [control("이번 라운드 거래 마치기", { type: "ready" })];
       if (game.round <= PIECE_ROUNDS && purse(game, id) > 0) desk.push(control("피스 1개를 현금으로", { type: "exchange" }, "+" + won(PIECE_CASH), "gold"));
-      groups.push({ label: "거래 데스크", controls: desk });
+      groups.push({ label: "거래 데스크", style: "market-desk", controls: desk });
     }
   }
   boards.push(board("주가 변동 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분", 1, game.rules.map((rule, index) => {
@@ -442,7 +450,7 @@ function view(game, id) {
   const next = REVEALS.find(threshold => threshold > game.round);
   return {
     title: finished ? "미스터리 거래소 · 최종 결산" : "미스터리 거래소 · " + game.round + "/" + game.limit + "라운드",
-    phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
+    layout: "market", phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
     help: finished ? "24라운드가 끝나 마지막 주가로 자산을 계산했어요. 모든 규칙을 공개해요." +
         (game.result.prizeToken ? " 최종 자산 " + won(PRIZE_ASSETS) + " 이상인 사람이 나와 상금의 징표를 얻었어요." : "") :
       !player ? "관전 중이에요. 공개된 시세와 순위만 볼 수 있어요." :

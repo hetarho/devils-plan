@@ -864,3 +864,90 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* The back of the props card (set by the cue from its frame number) until the card stands edge-on, then its own face. */
 @keyframes hit-card-face { from { background-position: var(--card-back-frame, var(--prop-frame, 0 0)); } 50% { background-position: var(--prop-frame, 0 0); } }
 @keyframes hit-card-words { from { opacity: 0; } 50% { opacity: 1; } }
+
+/* Mystery Exchange: a trading floor. Every rule below is keyed by the layout the game sends (`market`) or by its own
+   board and group styles. On the table the seven stock tiles and my account readout share one grid, so the readout
+   takes the eighth place beside the seventh stock; my order window, the desk and the number entry stand under it or
+   beside it. */
+#game .match-panel[data-match-layout="market"][data-match-layout]:is([data-density="1"], [data-density="2"]) { gap: 4px; }
+#game .match-panel[data-match-layout="market"][data-match-layout] .match-table .match-surfaces { gap: 4px; }
+#game .match-panel[data-match-layout="market"][data-match-layout] .match-dock { gap: 3px; }
+.match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, auto); justify-items: stretch; align-items: stretch; }
+@container (min-width: 480px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 700px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+[data-match-layout="market"] .match-surfaces > :is([data-match-style="market"], [data-match-style="market-account"]),
+[data-match-layout="market"] .match-surfaces > :is([data-match-style="market"], [data-match-style="market-account"]) > .match-grid { display: contents; }
+[data-match-layout="market"] .match-surfaces > :not([data-match-style="market"], [data-match-style="market-account"]),
+[data-match-layout="market"] [data-match-style="market"] > .match-caption { grid-column: 1 / -1; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] > .match-caption { margin: 0 0 1px; font-size: 12px; line-height: 1.3; }
+/* The account readout's name stays for assistive technology; on screen the cash says what it is. */
+[data-match-layout="market"] [data-match-style="market-account"] > .match-caption {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* A stock tile: the name and my holding on top, the price under it in the display face, last round's totals last. */
+[data-match-style="market"] .match-cell {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name badge" "price price" "totals totals";
+  align-items: center; justify-items: start; gap: 1px 4px; min-height: 44px; padding: 1px 7px; text-align: start; word-break: keep-all;
+}
+[data-match-style="market"] .match-cell > .match-token-label { grid-area: name; font-size: 13px; line-height: 1.1; }
+[data-match-style="market"] .match-cell > .match-token-detail { grid-area: price; max-width: none; font: 650 17px/1 var(--font-display); color: #fff3d8; white-space: nowrap; }
+[data-match-style="market"] .match-cell > .match-card-caption { grid-area: totals; padding: 0; background: none; color: #e6d8ba; font-size: 11px; font-weight: 600; line-height: 1.15; overflow-wrap: normal; }
+[data-match-style="market"] .match-cell > .match-badge {
+  position: static; grid-area: badge; justify-self: end; min-height: 0; padding: 2px 5px; border-color: #d2b77a; border-radius: 3px;
+  background: #f1e2bd; color: #3a2a17; font-size: 11px; font-weight: 700; line-height: 1.1; white-space: nowrap;
+}
+@media (min-width: 1000px) {
+  [data-match-style="market"] .match-cell { row-gap: 2px; padding: 3px 8px; }
+  [data-match-style="market"] .match-cell > .match-token-label { font-size: 14px; }
+  [data-match-style="market"] .match-cell > .match-token-detail { font-size: 19px; }
+  [data-match-style="market"] .match-cell > .match-card-caption { font-size: 12px; }
+}
+/* My account: the cash in the display face, the pieces under it, and why the cash is hidden while it is. */
+/* The cash and the pieces share a line when they fit (the "???" of the blackout does), so the reason fits under them. */
+[data-match-style="market-account"] .match-cell {
+  flex-flow: row wrap; align-content: center; align-items: baseline; justify-content: start; gap: 0 8px; min-height: 44px; padding: 1px 7px; text-align: start; word-break: keep-all;
+}
+[data-match-style="market-account"] .match-cell > .match-token-label { order: 1; font: 650 15px/1.2 var(--font-display); }
+[data-match-style="market-account"] .match-cell > .match-token-detail { order: 2; max-width: none; font-size: 12px; font-weight: 650; line-height: 1.2; }
+[data-match-style="market-account"] .match-cell > .match-card-caption { order: 3; flex: 1 0 100%; padding: 0; background: none; color: #6a3a24; font-size: 11px; line-height: 1.2; }
+[data-match-style="market-account"] .match-cell > .match-token-label { white-space: nowrap; }
+@media (min-width: 1000px) { [data-match-style="market-account"] .match-cell > .match-token-label { font-size: 17px; } }
+
+/* My move: the window's name over its buttons, the buttons in a grid, the desk as one row, the entry as one row. */
+#game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls:is([data-match-style="market-order"], [data-match-style="market-desk"]) { display: block; padding: 2px 4px; }
+#game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="market-desk"] { padding: 0; border: 0; background: none; }
+#game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock > [data-match-style="market-order"] > .match-caption { max-width: none; margin: 0 0 2px; font-size: 12px; line-height: 1.25; }
+#game .match-panel[data-match-layout="market"] .match-dock > [data-match-style="market-desk"] > .match-caption {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* Three to a row: the plain orders (buy, sell, buy all I can, sell all) a third each; the secret and the piece preview,
+   whose words are long, half each unless all six are there; the desk's two buttons half each. */
+[data-match-layout="market"] .match-dock :is([data-match-style="market-order"], [data-match-style="market-desk"]) > .match-control-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+[data-match-layout="market"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 2; }
+[data-match-layout="market"] .match-dock :is([data-match-style="market-order"] > .match-control-list:not(:has(> :nth-child(6))) > :is(.match-tone-purple, .match-tone-gold), [data-match-style="market-desk"] .match-control) { grid-column: span 3; }
+/* The heading's rules button keeps its look but takes a tap as tall as the other buttons. */
+#game .match-panel[data-match-layout="market"] .match-help-toggle { position: relative; }
+#game .match-panel[data-match-layout="market"] .match-help-toggle::after { content: ""; position: absolute; inset: -8px 0; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-control { min-width: 0; min-height: 44px; padding: 2px 4px; font-size: 13px; line-height: 1.15; word-break: keep-all; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control > .match-token-detail { font-size: 11px; line-height: 1.15; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry { flex-wrap: nowrap; align-items: center; gap: 6px; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry label { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; font-size: 13px; word-break: keep-all; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry button { flex: none; min-height: 44px; }
+/* A phone on its side: the title goes over the table, so my move has the whole height beside it, and the table, which
+   keeps every board, scrolls as one piece when it is taller than its place. */
+@media (max-height: 520px) {
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] { --dock-column: min(400px, 42cqw); }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] { grid-template-areas: "head dock" "table dock"; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table { align-content: start; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) { display: none; }
+  /* Beside the table the plain orders stand four to a row and the long ones two, so the window keeps two rows. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] > .match-control-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 3; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
+  /* My account stands first, so it stays in view while the stocks scroll. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption { order: -2; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell { order: -1; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; }
+  #game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}

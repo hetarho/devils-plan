@@ -111,11 +111,16 @@ test("market publishes gross buy and sell volume, shares held and assets only wh
   assert.equal(market.act(game, "p0", { type: "buy", stock: 1, count: 4 }, 1), true);
   assert.equal(market.act(game, "p0", { type: "sell", stock: 1, count: 3 }, 1), true);
   assert.equal(market.act(game, "p0", { type: "buy", stock: 1, count: 11 }, 1), false);
-  const during = boardOf(market.view(game, "p1"), "시세판").cells[1].detail;
-  assert.equal(during, "10,000원 · 총 0주 · 매수 0주 / 매도 0주");
-  assert.equal(boardOf(market.view(game, "p1"), "내 계좌").cells[1].detail, "0주");
+  const during = boardOf(market.view(game, "p1"), "시세판").cells[1];
+  assert.equal(during.detail, "10,000원");
+  assert.equal(during.caption, "총 0주 · 매수 0주 / 매도 0주");
+  // My holding is a badge on my own tile only: p1 holds none of stock 1, p0 holds the one share it kept.
+  assert.equal(during.badge, undefined);
+  assert.equal(boardOf(market.view(game, "p0"), "시세판").cells[1].badge, "내 1주");
   closeRound(game);
-  assert.equal(boardOf(market.view(game, "p1"), "시세판").cells[1].detail, "10,000원 · 총 1주 · 매수 4주 / 매도 3주");
+  const published = boardOf(market.view(game, "p1"), "시세판").cells[1];
+  assert.equal(published.detail, "10,000원");
+  assert.equal(published.caption, "총 1주 · 매수 4주 / 매도 3주");
   assert.deepEqual(boardOf(market.view(game, "p1"), "자산 순위").cells.map(cell => cell.detail), ["100,000원", "100,000원", "100,000원"]);
   // Large orders are limited by cash and holdings only.
   game.quotes[2] = 100;
@@ -130,30 +135,57 @@ test("market secret hides a stock for the next two rounds, keeps it tradable and
   assert.equal(market.act(game, "p0", { type: "seal", stock: 3 }, 1), true);
   assert.equal(market.act(game, "p1", { type: "seal", stock: 3 }, 1), true);
   assert.equal(market.act(game, "p0", { type: "seal", stock: 4 }, 1), false, "one secret per player");
-  assert.ok(!boardOf(market.view(game, "p2"), "시세판").cells[3].detail.includes("???"), "takes effect next round");
+  const pending = boardOf(market.view(game, "p2"), "시세판").cells[3];
+  assert.ok(![pending.detail, pending.caption].join(" ").includes("???"), "takes effect next round");
   closeRound(game);
   assert.equal(game.players[0].seal || game.players[1].seal, false, "every secret used on the stock is spent");
   for (const round of [2, 3]) {
     assert.equal(game.round, round);
     const view = market.view(game, "p2");
-    assert.equal(boardOf(view, "시세판").cells[3].detail, "??? · 총 ???주 · 매수 ???주 / 매도 ???주");
+    assert.equal(boardOf(view, "시세판").cells[3].detail, "???");
+    assert.equal(boardOf(view, "시세판").cells[3].caption, "총 ???주 · 매수 ???주 / 매도 ???주");
     assert.ok(boardOf(view, "자산 순위").cells.every(cell => cell.detail === "자산 ???"));
     assert.equal(boardOf(view, "자산 순위").cells.length, 3);
     if (round === 2) {
       // p0 holds the sealed stock, so the device already hides the cash. p2 holds none and still sees it.
-      assert.match(boardOf(market.view(game, "p0"), "내 계좌").label, /현금 \?\?\?/);
-      assert.match(boardOf(market.view(game, "p2"), "내 계좌").label, /현금 100,000원/);
+      assert.equal(boardOf(market.view(game, "p0"), "내 계좌").cells[0].text, "현금 ???");
+      assert.match(boardOf(market.view(game, "p0"), "내 계좌").cells[0].caption, /시크릿 종목/);
+      assert.equal(boardOf(market.view(game, "p2"), "내 계좌").cells[0].text, "현금 100,000원");
       assert.equal(market.act(game, "p0", { type: "sell", stock: 3, count: 1 }, 1), true, "hidden stocks still trade");
       assert.equal(market.act(game, "p2", { type: "buy", stock: 3, count: 11 }, 1), false, "a buy fails when cash is short");
-      assert.match(boardOf(market.view(game, "p0"), "내 계좌").label, /현금 \?\?\?/);
+      assert.equal(boardOf(market.view(game, "p0"), "내 계좌").cells[0].text, "현금 ???");
       assert.ok(!JSON.stringify(market.view(game, "p0")).includes("90,000"));
     }
     closeRound(game);
   }
   const after = market.view(game, "p0");
-  assert.equal(boardOf(after, "시세판").cells[3].detail, "10,000원 · 총 1주 · 매수 0주 / 매도 0주");
-  assert.match(boardOf(after, "내 계좌").label, /현금 90,000원/);
+  assert.equal(boardOf(after, "시세판").cells[3].detail, "10,000원");
+  assert.equal(boardOf(after, "시세판").cells[3].caption, "총 1주 · 매수 0주 / 매도 0주");
+  assert.equal(boardOf(after, "내 계좌").cells[0].text, "현금 90,000원");
   assert.ok(boardOf(after, "자산 순위").cells.every(cell => cell.detail === "100,000원"));
+});
+
+test("market tiles carry only my own holdings and no view carries another player's cash", () => {
+  const game = open(market, 3);
+  game.rules = game.rules.map((_, index) => idle(index));
+  assert.equal(market.act(game, "p0", { type: "buy", stock: 1, count: 4 }, 1), true);
+  assert.equal(market.act(game, "p1", { type: "buy", stock: 2, count: 5 }, 1), true);
+  assert.equal(market.act(game, "p1", { type: "buy", stock: 1, count: 2 }, 1), true);
+  const badges = id => boardOf(market.view(game, id), "시세판").cells.map(cell => cell.badge);
+  const names = id => boardOf(market.view(game, id), "시세판").cells.map(cell => cell.ariaLabel);
+  for (const phase of ["during", "after"]) {
+    assert.deepEqual(badges("p0"), [undefined, "내 4주", undefined, undefined, undefined, undefined, undefined], phase);
+    assert.deepEqual(badges("p1"), [undefined, "내 2주", "내 5주", undefined, undefined, undefined, undefined], phase);
+    assert.deepEqual(badges("p2"), Array(7).fill(undefined), phase);
+    assert.ok(!names("p0")[2].includes("내 "), phase);
+    assert.equal(boardOf(market.view(game, "p0"), "내 계좌").cells.length, 1);
+    assert.equal(boardOf(market.view(game, "p0"), "내 계좌").cells[0].text, "현금 60,000원");
+    assert.equal(boardOf(market.view(game, "p1"), "내 계좌").cells[0].text, "현금 30,000원");
+    assert.ok(!JSON.stringify(market.view(game, "p0")).includes("30,000원"), phase);
+    assert.ok(!JSON.stringify(market.view(game, "p1")).includes("60,000원"), phase);
+    assert.ok(!JSON.stringify(market.view(game, "watcher")).includes("내 "), phase);
+    if (phase === "during") closeRound(game);
+  }
 });
 
 test("market pieces buy a private preview or 10,000 cash until round 20 and nobody has pieces without the hook", () => {
