@@ -155,7 +155,7 @@ function wanted(game, player) {
   return shapes.map((_, shape) => Math.max(0, game.card.filter(target => target === shape).length - Math.round(player.guess[shape])));
 }
 
-const push = levelTable({ beginner: .4, easy: .6, normal: 1, hard: 1.3, expert: 1.3 });
+const push = levelTable({ beginner: .4, easy: .6, normal: .4, hard: 1.3, expert: 1.3 });
 
 // `wanted` reads the public card and the seat's own tally of shapes it won.
 function chooseShape(game, player, bot) {

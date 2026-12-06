@@ -9,7 +9,7 @@ const levels = {
   hard: { width: 7, height: 6, clues: 26 },
 };
 // Bot step time per seat level, apart from the board size above. GAMES-20: normal is an average-player estimate.
-export const fenceDelay = levelTable({ beginner: 11150, easy: 8200, normal: 6500, hard: 4600, expert: 3200 });
+export const fenceDelay = levelTable({ beginner: 11150, easy: 8200, normal: 8150, hard: 4600, expert: 3200 });
 const edgeCode = (first, second) => first < second ? `${first}.${second}` : `${second}.${first}`;
 
 function pointsFor(width, column, row) {

@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r25 | Original family games inspired by the previously researched Season 3 catalogue
+> r26 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -125,16 +125,30 @@
     - Buzz with a gap, with an overlap and with a shape that only has turn symmetry. Each buzz leaves the seat in the race.
     - Finish all three colours in an arrangement placed away from the dealt solution and pass at the buzzer. The other seat sees only the finish order.
 
-- GAMES-20 [o] A `normal` bot is an even opponent for an average player who has learned the rules. One on one it targets a 50% average win rate. In a table of N seats it targets the share a symmetric seat gets against a field of such players, such as 1/N of the wins or the middle average rank. A test score such as IQ does not define this player. →! GAMES-11
-  - Estimate: without human match data, report the 50% only as a simulated estimate, never as measured.
-  - Reference player: a separate scripted player that stands in for an average rules-learned player. It plays only legal moves from its own seat's view, with seeded randomness, and shares no decision code with the bots. A bot mirror match never calibrates `normal`.
-  - Representative games: Wall Go and Point Gomoku one on one, and Russian Roulette with six seats. A bot seat plays against reference seats over seeded matches.
-  - Tolerance: over at least 400 seeded matches per representative game, measure each level's win rate against the reference, draws counting half.
-    - One on one: `normal` wins 45–55%, `beginner` at most 30% and `expert` at least 70%.
-    - Russian Roulette: `normal` survives within 5 points of the table's average survival rate. `beginner` survives at least 10 points below it and `expert` at least 10 points above it.
-    - In every representative game the win or survival rate rises with each level.
-  - Puzzle races without opponent decisions are not simulated. Their `normal` solving time is an estimate of an average rules-learned player, and the report says so.
-  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcal.md).
+- GAMES-20 [o] A `normal` bot is an even opponent for an average player who has learned the rules, in every game where a computer seat plays against people. A test score such as IQ does not define this player. →! GAMES-11
+  - Targets, measured with seats and the first turn rotating over the matches:
+    - One on one: a 50% win rate, draws counting half.
+    - A table of N seats: the share a symmetric seat gets against a field of equal players, as an average relative rank of 50% with tied places shared, or 1/N of the wins.
+    - A survival game: the table's symmetric survival rate.
+    - A speed, memory or spatial puzzle: the game's own outcome, such as the first right answer, the finish order or the first score, read as one of the targets above.
+  - Estimate: without human match data, report every rate only as a simulated estimate against a reference player, never as measured.
+  - Reference player: for each game, a separate scripted player or solver that stands in for an average rules-learned player. It acts legally from what its own seat can see, with seeded randomness, and shares no decision code with the bots.
+    - Its rules and times come from the public rules, the visible information and a stated processing unit or solving effort. They are never derived from a bot's current speed or mistake rate, and never picked to reach the target.
+    - A puzzle reference is an independent solver or a bounded solving model that builds a legal answer from the public state. Its solving time is sampled from that model and compared with the bot's action time that decides the race.
+    - Never used: a bot mirror match between levels, a forced win or loss, an answer read from hidden state, or missed actions and timeouts standing in for a person's skill.
+  - Scope: replay the server's own play, action and scoring flow wherever the game allows. Variants with computer seats are measured too, such as the exile Rectangle Count and the Garden and mini games inside Either Or.
+    - A game with one participant, or where computer seats never play against a person, gets no win-rate target. The report gives the reason.
+    - An action, variant or game the simulation does not cover is never reported as calibrated.
+  - Tuning: first reproduce the game's current `normal` rate. When it misses the tolerance, change only that game's `normal` judgment, memory or timing parameters.
+    - The five levels, the level chosen at the start, and each game's rules, scoring and turn flow stay.
+    - Another level changes only as far as needed to restore the order of adjacent levels after `normal` moves.
+    - Calibration code is shared only between games with the same basis or engine. No single win-rate correction is applied across games.
+  - Representative games: Wall Go and Point Gomoku one on one, and Russian Roulette with six seats. Their simulations and measured rates stand as recorded.
+  - Tolerance: tune on short fixed seeds, then verify on independent fixed seeds with at least 400 matches at `normal`. An engine with a single board per match verifies on 400 legal boards.
+    - Every game: `normal` within 5 points of its target, so 45–55% for a win rate or a relative rank, and the table average ±5 points for survival. Each level is at least as strong as the level below it.
+    - Representative games one on one: `beginner` at most 30% and `expert` at least 70%.
+    - Russian Roulette: `beginner` survives at least 10 points below the table's average survival and `expert` at least 10 points above it.
+  - Report: for each game, the measure and target, the comparison group, the seeds and sample, the rates before and after with 95% intervals, the reference method, and what the simulation covers and leaves out. The representative games are in the [bot level calibration report](../reports/261206-botcal.md), every other game is in the [all-game calibration report](../reports/261206-gamecal.md). Both state that a human check is still needed.
   - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
@@ -172,6 +186,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r26 261206 GAMES-20✎ Three representative games calibrated and puzzle races left unsimulated → every game where computer seats play people is calibrated against its own reference player or solver, with per-game targets, scope, tuning limits, 400-match verification and the all-game report.
 - r25 261206 GAMES-11✎ Lobby bot level selection → five levels also available when starting a practice game with computer seats.
 - r24 261206 GAMES-11✎ GAMES-20+ Three bot levels → five ordered levels (`beginner`…`expert`) valid in every game. Add the `normal` strength target against an average rules-learned player, reference-player calibration of representative games and the human check.
 - r23 261205 GAMES-14✎ A board where rivals are stuck together in a full area plays on until every player is blocked → the board ends at once and that area scores for no one.

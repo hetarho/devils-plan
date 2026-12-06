@@ -266,7 +266,7 @@ const bluffs = levelTable({ beginner: 0, easy: 0, normal: 6, hard: 12, expert: 0
 // A roll at or above this opens with a pot-sized bet whatever the hand.
 const rashFrom = levelTable({ beginner: 60, easy: 80, normal: 100, hard: 100, expert: 100 });
 const callMargin = levelTable({ beginner: -.2, easy: -.1, normal: .12, hard: .12, expert: .12 });
-const hitShare = levelTable({ beginner: null, easy: null, normal: .6, hard: .5, expert: .5 });
+const hitShare = levelTable({ beginner: null, easy: null, normal: .65, hard: .5, expert: .5 });
 
 function chooseWager(game, player, bot) {
   const due = game.wager - player.bet;
