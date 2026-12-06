@@ -24,6 +24,7 @@ const insight = levelTable({ beginner: REVEALS.length + 1, easy: 4, normal: 3, h
 const stake = levelTable({ beginner: .15, easy: .3, normal: .6, hard: .9, expert: .9 });
 
 const won = value => value.toLocaleString("ko-KR") + "원";
+const manwon = value => (value / 10000).toLocaleString("ko-KR") + "만 원";
 const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
 const disclosureLevel = round => REVEALS.filter(threshold => round >= threshold).length;
 const seatOf = (game, id) => game.players.find(row => row.id === id);
@@ -97,6 +98,21 @@ function draftRules(random, seats) {
 function sentence(rule, level) {
   return rule.parts.reduce((text, [step, part, glued]) => text + (glued || !text ? "" : " ") +
     (step <= level ? part : part.replace(/\S/g, step === level + 1 ? "■" : "□")), "");
+}
+
+// The same sentence with the parts a piece let this player see before everyone wrapped in 「」.
+function marked(rule, level, own) {
+  let open = false;
+  const text = rule.parts.reduce((text, [step, part, glued]) => {
+    const mine = step > level && step <= own;
+    const mark = mine && !open ? "「" : !mine && open ? "」" : "";
+    open = mine;
+    const shown = step <= own ? part : part.replace(/\S/g, step === own + 1 ? "■" : "□");
+    // A closing mark goes before the space, an opening one after it.
+    const space = glued || !text ? "" : " ";
+    return text + (mark === "」" ? mark + space : space + mark) + shown;
+  }, "");
+  return open ? text + "」" : text;
 }
 
 function standings(game) {
@@ -438,6 +454,19 @@ function view(game, id) {
       if (game.round <= PIECE_ROUNDS && purse(game, id) > 0) desk.push(control("피스 1개를 현금으로", { type: "exchange" }, "+" + won(PIECE_CASH), "gold"));
       groups.push({ label: "거래 데스크", style: "market-desk", controls: desk });
     }
+  }
+  // The rule of the stock I am about to trade, beside my order window, with what a piece let me alone see of it, and
+  // under it the rule facts that decide when to spend a piece, as plain figures. A spectator gets the facts alone.
+  // It is kept on the table, never folded behind a chip; where the table has no room for it the table scrolls (match.css).
+  if (!finished) {
+    const next = REVEALS.find(threshold => threshold > game.round);
+    const rewards = [...REWARDS].reverse().map(([floor, count], index) => manwon(floor) + " 이상 " + (index ? "" : "피스 ") + count + "개").join(" · ");
+    const facts = { ...cell((next ? "다음 규칙 공개 " + next + "라운드" : "규칙 모두 공개") + " · 피스 사용 " + PIECE_ROUNDS + "라운드까지 · 최종 자산 " +
+      rewards + " · 누구든 " + manwon(PRIZE_ASSETS) + " 이상이면 상금의 징표", null, "muted"), role: "facts" };
+    const own = player ? Math.max(level, player.research.get(selected) ?? 0) : level;
+    boards.push({ ...board(player ? labels[selected] + " 주가 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분" + (own > level ? " · 「」 나만 본 부분" : "") : "거래소 안내", 1,
+      player ? [{ ...cell(marked(game.rules[selected], level, own), null, own > level ? "gold" : "paper"), role: "rule" }, facts] : [facts]),
+    style: "market-rule", keep: true, role: "table" });
   }
   boards.push(board("주가 변동 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분", 1, game.rules.map((rule, index) => {
     const own = finished ? level : Math.max(level, player?.research.get(index) ?? 0);

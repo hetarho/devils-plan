@@ -913,6 +913,22 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="market-account"] .match-cell > .match-token-label { white-space: nowrap; }
 @media (min-width: 1000px) { [data-match-style="market-account"] .match-cell > .match-token-label { font-size: 17px; } }
 
+/* The rule of the stock I am about to trade, on a ledger strip, and the rule facts under it as one line of figures. */
+#game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] { padding: 3px 6px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] > .match-caption { margin: 0 0 2px; font-size: 12px; line-height: 1.25; }
+[data-match-style="market-rule"] .match-grid { gap: 2px; }
+[data-match-style="market-rule"] .match-cell {
+  align-items: flex-start; justify-content: center; min-height: 0; padding: 3px 8px; text-align: start; word-break: keep-all; overflow-wrap: normal;
+}
+[data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { font-size: 13px; font-weight: 650; line-height: 1.35; }
+[data-match-style="market-rule"] .match-cell[data-role="rule"].match-tone-gold { color: #fff1cf; border-color: #e7c56d; }
+[data-match-style="market-rule"] .match-cell[data-role="facts"] { padding: 1px 2px; border: 0; background: none; box-shadow: none; color: #e9dcbf; }
+[data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { font-size: 12px; font-weight: 650; line-height: 1.3; }
+@media (min-width: 1000px) {
+  [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { font-size: 15px; }
+  [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { font-size: 13px; }
+}
+
 /* My move: the window's name over its buttons, the buttons in a grid, the desk as one row, the entry as one row. */
 #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls:is([data-match-style="market-order"], [data-match-style="market-desk"]) { display: block; padding: 2px 4px; }
 #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="market-desk"] { padding: 0; border: 0; background: none; }
@@ -945,9 +961,18 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] > .match-control-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 3; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
-  /* My account stands first, so it stays in view while the stocks scroll. */
+  /* The rule of the stock I trade and my account stand first, so they stay in view while the stocks scroll. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-rule"] { order: -3; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption { order: -2; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell { order: -1; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; }
-  #game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
+/* A short phone held upright: my account stands first too, so it stays in view above the stocks when the table scrolls. */
+@media (max-height: 720px) and (max-width: 519px) {
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] > .match-caption { order: -2; }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell { order: -1; }
+}
+/* The table keeps every board, the rule of the stock I trade included, and never puts one behind a chip: when it is
+   taller than its place (a phone on its side, or 390×664 with the rule on it), it scrolls as one piece and my move
+   stays whole beside it or under it. */
+#game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }

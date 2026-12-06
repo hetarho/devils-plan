@@ -215,6 +215,54 @@ test("market pieces buy a private preview or 10,000 cash until round 20 and nobo
   assert.ok(!JSON.stringify(market.view(game, "p0").groups).includes("피스"));
 });
 
+test("market table rule shows the selected stock's sentence and marks a preview for its buyer alone", () => {
+  const game = open(market, 2, { pieces: wallet({ p0: 1, p1: 1 }) });
+  const table = id => market.view(game, id).boards.find(board => board.style === "market-rule");
+  const cells = id => Object.fromEntries(table(id).cells.map(cell => [cell.role, cell]));
+  const listed = id => boardOf(market.view(game, id), "주가 변동 규칙").cells[2].detail;
+  for (const id of ["p0", "p1"]) assert.equal(market.act(game, id, { type: "focus", stock: 2 }, 1), true);
+  const before = cells("p1").rule.text;
+  assert.equal(before, listed("p1"), "the table rule is the disclosed sentence of the selected stock");
+  assert.match(table("p1").label, /주가 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분$/);
+  assert.equal(table("p1").role, "table");
+  assert.equal(table("p1").keep, true);
+  assert.equal(market.act(game, "p0", { type: "research", stock: 2 }, 1), true);
+  // Seat A sees its preview marked with 「」 in gold and named as its own; seat B's table rule has not changed.
+  assert.match(table("p0").label, /「」 나만 본 부분/);
+  assert.equal(cells("p0").rule.tone, "gold");
+  assert.match(cells("p0").rule.text, /「[^」]+」/);
+  assert.equal(cells("p0").rule.text.replace(/[「」]/g, ""), listed("p0"));
+  assert.equal(cells("p1").rule.text, before);
+  assert.notEqual(cells("p1").rule.tone, "gold");
+  assert.doesNotMatch(table("p1").label, /나만 본/);
+  assert.ok(!JSON.stringify(market.view(game, "p1")).includes("「"), "nothing of seat A's preview reaches seat B");
+  // Once round 5 discloses the same part to everyone, nobody has a part of their own left.
+  while (game.round < 5) closeRound(game);
+  assert.equal(cells("p0").rule.text, cells("p1").rule.text);
+  assert.doesNotMatch(table("p0").label, /나만 본/);
+  // A spectator has no selected stock: the facts alone, under a plain name.
+  assert.deepEqual(market.view(game, "watcher").boards.find(board => board.style === "market-rule").cells.map(cell => cell.role), ["facts"]);
+});
+
+test("market facts line carries the disclosure rounds, the last piece round, the piece rewards and the prize token", () => {
+  const game = open(market, 2);
+  const facts = () => market.view(game, "p0").boards.find(board => board.style === "market-rule").cells.find(cell => cell.role === "facts").text;
+  const amounts = "피스 사용 20라운드까지 · 최종 자산 150만 원 이상 피스 1개 · 300만 원 이상 2개 · 600만 원 이상 3개 · 누구든 1,000만 원 이상이면 상금의 징표";
+  assert.equal(facts(), "다음 규칙 공개 5라운드 · " + amounts);
+  const seen = new Map([[1, facts()]]);
+  while (game.round < 21) {
+    closeRound(game);
+    seen.set(game.round, facts());
+  }
+  for (const [round, next] of [[4, 5], [5, 10], [9, 10], [10, 15], [14, 15], [15, 20], [19, 20]]) assert.equal(seen.get(round), "다음 규칙 공개 " + next + "라운드 · " + amounts);
+  assert.equal(seen.get(20), "규칙 모두 공개 · " + amounts);
+  assert.equal(seen.get(21), "규칙 모두 공개 · " + amounts);
+  // The line is plain figures: nothing about my own assets or standing against them.
+  assert.doesNotMatch(facts(), /현금|내 |남았|부족/);
+  while (!game.result) closeRound(game);
+  assert.equal(market.view(game, "p0").boards.find(board => board.style === "market-rule"), undefined);
+});
+
 test("market ranks by final assets after the 24th repricing, breaks ties by the lowest in-game assets and pays pieces", () => {
   const game = open(market, 4);
   game.rules = game.rules.map((_, index) => idle(index));
