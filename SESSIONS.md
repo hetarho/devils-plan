@@ -94,8 +94,11 @@
 | T075 | botlevel | gusta-session-start-botlevel-45d54df6 | 2ee38935c776 | 2026-12-06T05:48Z |
 | T076 | botlevel | gusta-session-start-botlevel-45d54df6 | 82c04eb14548 | 2026-12-06T05:52Z |
 | T077 | botlevel | gusta-session-start-botlevel-45d54df6 | 23f5689ad095 | 2026-12-06T06:08Z |
+| T060 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
+| T061 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
 
 ## log
+- 261206 T060 T061 integrated
 - 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
 - 261206 T077 done
 - 261206 T076 done
@@ -115,4 +118,3 @@
 - 261206 gusta-update-ssot DESIGN start
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
 - 261206 gusta-create-task review/play-info-261206 start
-- 261205 T058 integrated
