@@ -39,6 +39,11 @@
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
 | T079 | Calibrate Russian Roulette bot levels at a six-seat table | GAMES | T078 | todo | - |
 | T069 | Practice results offer 한 판 더 at a chosen difficulty | PLAY | - | todo | - |
+| T080 | Point Gomoku board that keeps its size, with the bid at hand | DESIGN | T061 T066 | todo | gomoku-board |
+| T081 | Point Gomoku seats, marked points and outcomes drawn on the table | DESIGN | T080 | todo | gomoku-board |
+| T082 | Auction Bingo table that reads on a phone, with the round limit and the lot size on it | DESIGN | T068 T081 | todo | auction-table |
+| T083 | Auction Bingo keeps the last round's prices on the lots and a record that reads | DESIGN | T082 | todo | auction-table |
+| T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
