@@ -142,6 +142,7 @@
 - 261206 decided T102 T103: Wall Go lane round 2 approved by independent review 0ea71998 (no P1/P2): break marks take no press over the pawn (690 touch taps, none broke), names keep base room at 390/1024/1280, order-arrow is a walls-atlas frame; integrated as 6492214
 - 261206 suggest T102: P3 left from Wall Go review round 2: at 844x390 the one-row seat form gives a name about 20px less room than before the lane (114-120px vs 140px), so 12-syllable Hangul names and WWWWWWWWWW are cut; fix by dropping the rubble picture from the note in that form (public/tabletop.css:430-461)
 - 261206 decided T105 T106 T107 T108 T109 T110: Owner, 2026-12-06 mid-run: finish only the work already started (Wall Go deploy, Mystery Exchange lane, Auction Bingo lane). Piggy Bank (T105-T107) and Hidden Word (T108-T110) stay todo for a later run; no new scouts. Worker briefs are drafted in the session scratchpad only.
+- 261206 decided T099 T100 T101: Mystery Exchange lane round 3 approved by independent review 41108619 (no P1/P2): cash stays in view at 844x390 for all seven stocks with entry open, fact line whole in rounds 1-21, legend rounds match REVEALS in 103,996 fuzzed legends; integrated as cdb7086, npm test 290/290
 
 ## unlanded
 | id | tag | branch | commit | at |
