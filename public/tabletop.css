@@ -476,7 +476,7 @@ button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
   /* The seat number gives way to the name; it stays in the seat's text. */
   .heavy-slot strong > small:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .heavy-penalty { gap: 2px; line-height: 1.2; }
-  .heavy-penalty b { font-size: 15px; }
+  .heavy-penalty b { font-size: 16px; }
   .heavy-note { padding: 0 3px; border-radius: 6px; line-height: 1.2; }
   .heavy-bet { width: 26px; height: 30px; }
   .heavy-bet.is-empty::before { width: 20px; height: 24px; }
