@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T10:45Z | T095 | gusta-session-start-allcal-94d8067f | 40142587036a | 374d224cf723a1bb068314f2 |
+| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T10:58Z | - | gusta-session-start-allcal-94d8067f | 40142587036a | 374d224cf723a1bb068314f2 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -151,8 +151,10 @@
 | T088 | allcal | gusta-session-start-allcal-94d8067f | c6e82e89c41c | 2026-12-06T10:11Z |
 | T089 | allcal | gusta-session-start-allcal-94d8067f | f3d1baa7ee3d | 2026-12-06T10:32Z |
 | T094 | allcal | gusta-session-start-allcal-94d8067f | d34bf39ca56c | 2026-12-06T10:45Z |
+| T095 | allcal | gusta-session-start-allcal-94d8067f | 40142587036a | 2026-12-06T10:58Z |
 
 ## log
+- 261206 T095 done
 - 261206 T094 done
 - 261206 T089 done
 - 261206 T088 done
@@ -172,4 +174,3 @@
 - 261206 hud: deploy 2 pushed main 5d0283e (Russian Roulette T065 T066, HIT STAY T062-T064, Gem Black Market T067 T068, plus T085 of session botplay), CI run 47631575437; Gomoku review round 1 changes_requested (3 P2) sent back
 - 261206 hud: Gem Black Market approved in round 3 (review df3ef843), integrated at d02b2f9, coordinator screen check ok at 390x664 and 390x844 (round end settles, no page scroll); Gomoku lane submitted at 245268c, review assigned
 - 261206 T067 T068 integrated
-- 261206 hud: HIT, STAY integrated at e6b55dc, coordinator screen check ok (390x664 390x844 844x390 1024x768 1280x800: no page scroll, controls in view); Gomoku lane T080 T081 claimed (attempt debfe1eb); landing parked on stuck gate 67f25e98
