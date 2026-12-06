@@ -531,8 +531,8 @@
       "branch": "gusta-session-start-botplay-beffbd9d",
       "head": "f05eed83ae3e77b9eea093d8d4c1c247ec9fb87c",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-06T06:55:43.493Z",
+      "status": "ready",
+      "at": "2026-12-06T06:55:46.116Z",
       "agentChecks": [
         {
           "id": "T085-practice-picker",
