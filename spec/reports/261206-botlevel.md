@@ -6,6 +6,7 @@
 - task T070: completed · claude/opus@high (226e442b36f9)
 - task T071: completed · claude/opus@high (c2d80102056b)
 - task T072: completed · claude/opus@high (0491fe1a302d)
+- task T073: completed · claude/opus@high (de35ee1cf947)
 
 ## decided
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
