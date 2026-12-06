@@ -23,13 +23,16 @@
 | stage-fit-261204 | converted@261204 |
 | picture-props-261205 | converted@261205 |
 | safari-screens-261205 | converted@261205 |
-| play-info-261206 | ready@261206 |
+| play-info-261206 | converted@261206 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T060 | Heavy 13 stands that read at a glance and stay put | ARCH | - | todo | heavy-table |
 | T061 | Heavy 13 seats as bet slots and a collapse you can see | ARCH | T060 | todo | heavy-table |
+| T062 | HIT, STAY sends what a drawn table needs | ARCH | - | todo | hit-table |
+| T063 | HIT, STAY table drawn as objects with the limit in front | ARCH | T062 | todo | hit-table |
+| T064 | HIT, STAY names the winner and reacts to hand events | ARCH | T063 | todo | hit-table |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
