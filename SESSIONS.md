@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T09:22Z | T087 | gusta-session-start-allcal-94d8067f | bff465ee70ac | 374d224cf723a1bb068314f2 |
+| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T09:30Z | - | gusta-session-start-allcal-94d8067f | bff465ee70ac | 374d224cf723a1bb068314f2 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -110,8 +110,10 @@
 | T067 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 | T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 | T086 | allcal | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 2026-12-06T09:22Z |
+| T087 | allcal | gusta-session-start-allcal-94d8067f | bff465ee70ac | 2026-12-06T09:30Z |
 
 ## log
+- 261206 T087 done
 - 261206 gusta-create-task review/play-info-261206 F54 F56-F60 → T102 T103 (Wall Go, lane wall-board); F55 held
 - 261206 gusta-create-task review/play-info-261206 F47-F52 → T099 T100 T101 (Mystery Exchange, lane market-floor); F53 held
 - 261206 T086 done
@@ -131,4 +133,3 @@
 - 261206 T079 done
 - 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
 - 261206 T078 done
-- 261206 T060 T061 integrated
