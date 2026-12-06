@@ -493,6 +493,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
      own width and the long ones share what is left, cut with an ellipsis. */
   #game .auc .auc-seats { display: grid; grid-auto-flow: column; grid-auto-columns: auto; }
   #game .auc .auc-seat { min-width: 0; max-width: none; }
+  /* With two to four the state counts in a plate's width too, so a short name's "이름표 넣음" stays on one line. */
+  #game .auc:not([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat small { width: auto; }
   /* Five to eight seats stand four a row in the same way. */
   #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seats { display: grid; grid-auto-flow: row; grid-template-columns: repeat(4, auto); }
   #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { min-width: 0; max-width: none; }
