@@ -83,11 +83,6 @@
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
 - 261206 suggest -: Russian Roulette: ring tiles are 35px at 390×664 and about 30px at 844×390, under the 44px press target (predates T065/T066; seen in review 381037c8). A follow-up could enlarge the ring on short stages.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T085 | botplay | gusta-session-start-botplay-beffbd9d | b2d917d827b2 | 2026-12-06T06:55Z |
-
 ## log
 - 261206 hud: deploy 1 done — main febc221 pushed, CI/CD run 47620064550 test/build/rollout success, Workers Builds success, live check of Heavy 13 at 390×664 ok. Reviews: HIT round 2, Gems round 1, Roulette round 1 all changes_requested (two P2 each), fixes assigned
 - 261206 T085 done
