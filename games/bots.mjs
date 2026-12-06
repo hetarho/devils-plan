@@ -2,11 +2,12 @@ import { botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
 // `cube` (ms) and `cubeAccuracy` (%) set Cube Count answers; `quiz` (ms) and `flagAccuracy` (%) set Flags Around the World picks.
+// Rooms with a retry lock use `roomCube` when set. Preset rounds use `cube`.
 // `normal` is calibrated against the reference players of games/calibration/reference-quiz.mjs (GAMES-20, T087).
 const profiles = levelTable({
-  beginner: { cube: [16000, 24500], quiz: [3400, 7500], cubeAccuracy: 20, flagAccuracy: 20, error: 8 },
-  easy: { cube: [12000, 18000], quiz: [2500, 5500], cubeAccuracy: 37, flagAccuracy: 43, error: 6 },
-  normal: { cube: [9000, 15000], quiz: [1800, 4200], cubeAccuracy: 38, flagAccuracy: 81, error: 4 },
+  beginner: { cube: [16000, 24500], roomCube: [18500, 28500], quiz: [3400, 7500], cubeAccuracy: 20, flagAccuracy: 20, error: 8 },
+  easy: { cube: [12000, 18000], roomCube: [17500, 27500], quiz: [2500, 5500], cubeAccuracy: 43, flagAccuracy: 43, error: 6 },
+  normal: { cube: [9000, 15000], roomCube: [17000, 27000], quiz: [1800, 4200], cubeAccuracy: 66, flagAccuracy: 81, error: 4 },
   hard: { cube: [6500, 11500], quiz: [1300, 3200], cubeAccuracy: 84, flagAccuracy: 84, error: 2 },
   expert: { cube: [4200, 7500], quiz: [850, 2100], cubeAccuracy: 95, flagAccuracy: 95, error: 1 },
 });
@@ -40,7 +41,8 @@ export function planBotAnswers(players, puzzle, difficulty, seed, readyAt, cubeL
     if (!bot) continue;
     const profile = profiles[botLevel(player, difficulty)];
     if (puzzle.view.board) {
-      const at = readyAt + random.int(...profile.cube);
+      const time = cubeLock ? profile.roomCube ?? profile.cube : profile.cube;
+      const at = readyAt + random.int(...time);
       // A computer that slips guesses wrong first. Without a lock the slip comes just ahead of its planned answer;
       // where a wrong guess locks the terminal, it answers again only after the lock has passed.
       const miss = random.int(1, 100) > profile.cubeAccuracy;
