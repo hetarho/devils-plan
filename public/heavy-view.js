@@ -1,5 +1,5 @@
-import { animate, atlasSprite, banner, burst, sound } from "./effects.js";
-import { arrive, carry, drop, places, play, resettle } from "./motion.js";
+import { animate, atlasSprite, banner, burst, flash, sound } from "./effects.js";
+import { arrive, carry, drop, fly, play } from "./motion.js";
 import { createInfo } from "./play-info.js";
 
 const shades = ["적색", "녹색", "청색", "무지개"];
@@ -7,9 +7,10 @@ const shades = ["적색", "녹색", "청색", "무지개"];
 const LIMIT = 13;
 const NEAR = 3;
 const total = stack => stack.reduce((sum, stone) => sum + stone, 0);
-// Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint) and the first-player marker.
+// Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint), the first-player marker
+// and the back of a rock card.
 const ATLAS = "/assets/matches/heavy-atlas.webp";
-const ROCK = 0, STAND = 7, CHIP = 10, FIRST = 14;
+const ROCK = 0, STAND = 7, CHIP = 10, FIRST = 14, CARD = 15;
 
 const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
 
@@ -65,6 +66,9 @@ export function createHeavyView(target, onPlay) {
   let view, self, weight, tint, lock, dragging, sending = false;
   // Where my rock was when I let it go, so it reaches the pile from there.
   let letGo;
+  // Rocks still flying off a stand that reached the limit, and the "+N" stamped over it.
+  const flights = new Set();
+  let stamp;
 
   function current() {
     return view.seats.find(seat => seat.id === self);
@@ -129,10 +133,13 @@ export function createHeavyView(target, onPlay) {
       plate.append(blocks, base, element("span", "heavy-weight", `${shades[index]} · 바위 ${stack.length}개`));
       return plate;
     }));
+    // A "+N" still showing stays over its stand when the table is drawn again.
+    if (stamp) racks.children[stamp.stack]?.append(stamp.node);
   }
 
-  // Plays the rock that was just set down: it falls onto its pile, and a pile that grew too heavy is cleared away.
-  function showPlacement(before) {
+  // Plays the rock that was just set down: it falls onto its pile. A pile that reached the limit throws the rocks that
+  // were on it to the player who pays for them.
+  function showPlacement(before, pile) {
     const event = view.placed.at(-1);
     const from = letGo;
     letGo = undefined;
@@ -144,47 +151,137 @@ export function createHeavyView(target, onPlay) {
     if (event.penalty) {
       animate(plate, "fx-shake");
       burst(plate.querySelector(".heavy-block-stack"), "tap");
+      showCollapse(event, plate, pile[event.stack] ?? []);
+      if (event.id === self) flash("red");
     }
     sound(event.penalty ? "bad" : "place");
   }
 
+  // The rocks that were on the stand tumble off and fly to the penalised seat, "+N" is stamped over the stand and the
+  // seat's penalty number pops when they arrive. Nothing flies for viewers who asked for less motion.
+  function showCollapse(event, plate, fallen) {
+    const slot = [...seats.children].find(row => row.dataset.seat === event.id);
+    const score = slot?.querySelector(".heavy-penalty b");
+    const goal = (score ?? slot)?.getBoundingClientRect();
+    if (goal) for (const [order, { node, box }] of fallen.entries()) {
+      const delay = 120 + order * 40;
+      const flight = fly(node, box, goal, { duration: 520, delay, arc: 80, lift: 1.1, fade: true });
+      if (!flight) continue;
+      flights.add(flight);
+      const settle = () => flights.delete(flight);
+      flight.finished.then(settle, settle);
+      const tilt = order % 2 ? 1 : -1;
+      flight.effect.target.animate([{ rotate: "0deg" }, { rotate: `${tilt * 18}deg`, offset: delay / (delay + 520) }, { rotate: `${tilt * 240}deg` }],
+        { duration: delay + 520, easing: "ease-in" });
+    }
+    const mark = element("span", "heavy-stamp display-text", "+" + event.penalty);
+    mark.setAttribute("aria-hidden", "true");
+    plate.append(mark);
+    stamp = { node: mark, stack: event.stack };
+    play(mark, [{ scale: 2.6, opacity: 0, rotate: "-20deg" }, { scale: .9, opacity: 1, rotate: "-9deg", offset: .6 }, { scale: 1, opacity: 1, rotate: "-9deg" }],
+      { duration: 320, delay: 60, easing: "cubic-bezier(.3, .7, .4, 1)", fill: "backwards" });
+    play(mark, [{ opacity: 1 }, { opacity: 0, scale: 1.15 }], { duration: 300, delay: 1350, fill: "forwards" });
+    setTimeout(() => {
+      mark.remove();
+      if (stamp?.node === mark) stamp = undefined;
+    }, 1650);
+    if (score) play(score, [{ scale: 1 }, { scale: 1.9, color: "#ffb39a", offset: .35 }, { scale: 1 }], { duration: 480, delay: 600, easing: "ease-out" });
+  }
+
+  // What a seat has bet this round, drawn as pieces: a face-down rock card once it has locked (my own rock face up), the
+  // chip on it from the reveal, then the rock itself. Pictures only: the words stay in the seat's text.
+  function betPieces(seat, mine) {
+    const pieces = [];
+    const faceUp = view.phase === "place" || mine && seat.choice;
+    if (faceUp && seat.choice) {
+      const rock = rockPicture(element("span", "heavy-rock", String(seat.choice.weight)), seat.choice.weight);
+      rock.setAttribute("aria-hidden", "true");
+      pieces.push(rock);
+    } else if (seat.locked) pieces.push(sprite(CARD, "heavy-card"));
+    const tint = seat.choice?.tint ?? seat.chip;
+    if (tint !== undefined && (view.phase !== "select" || mine)) {
+      const chip = chipPicture(element("span", "heavy-chip"), tint);
+      chip.setAttribute("aria-hidden", "true");
+      pieces.push(chip);
+    }
+    return pieces;
+  }
+
+  // Each seat is a slot at the table: its bet as pieces, the name on one line and the penalty total. A slot keeps its
+  // place on the table for the whole game; the list is still read in placing order, and in rank order at the end.
   function showSeats(before) {
-    const was = places(seats.children, row => row.dataset.seat);
     const placing = view.phase === "place";
     const ranked = view.phase === "finished" ? view.result.ranking : undefined;
     const ordered = ranked ?? (placing ? [...view.order, ...view.seats.filter(seat => !view.order.includes(seat.id)).map(seat => seat.id)] :
       view.seats.map(seat => seat.id));
+    // This round's placing order: who has placed, then who is still to place.
+    const queue = placing ? [...view.placed.filter(event => event.round === view.round).map(event => event.id), ...view.order] : [];
+    const turned = before?.phase === "reveal" && placing;
     seats.replaceChildren(...ordered.map((id, index) => {
       const seat = view.seats.find(member => member.id === id);
-      const row = element("li", "");
+      const mine = id === self;
+      const row = element("li", "heavy-slot");
       row.dataset.seat = id;
+      if (!ranked) row.style.order = view.seats.indexOf(seat);
+      if (mine) row.classList.add("is-me");
       if (id === view.activeId) row.setAttribute("aria-current", "step");
-      if (ranked) row.append(element("span", "heavy-mark", view.result.winners.includes(id) ? "1위" : `${index + 1}위`));
-      else if (id === view.firstId) {
+      const bet = element("span", "heavy-bet");
+      const name = element("strong", "");
+      name.append(element("small", "", `${view.seats.indexOf(seat) + 1}번`), ` ${seat.name}`,
+        mine ? element("small", "", " (나)") : seat.bot ? element("span", "heavy-hint", " (봇)") : "");
+      const penalty = element("span", "heavy-penalty", "벌점 ");
+      penalty.append(element("b", "display-text", String(seat.penalty)));
+      row.append(bet, " ", name, " ", penalty);
+      if (ranked) {
+        bet.append(element("span", "heavy-mark display-text", view.result.winners.includes(id) ? "1위" : `${index + 1}위`));
+        if (view.result.pieces[id]) row.append(" ", element("span", "heavy-note", `피스 +${view.result.pieces[id]}`));
+      } else if (id === view.firstId) {
         const first = element("span", "heavy-first");
         first.setAttribute("role", "img");
         first.setAttribute("aria-label", "선");
         first.append(sprite(FIRST));
         row.append(first);
       }
-      row.append(element("strong", "", `${view.seats.indexOf(seat) + 1}번 ${seat.name}` + (id === self ? " (나)" : seat.bot ? " (봇)" : "")),
-        element("span", "", `벌점 ${seat.penalty}`));
-      if (ranked && view.result.pieces[id]) row.append(element("span", "", `피스 +${view.result.pieces[id]}`));
-      if (seat.departed) row.append(element("span", "", "나감"));
-      else if (view.phase === "select") row.append(element("span", "", seat.locked ? "제출 완료" : "고르는 중"));
-      else if (view.phase === "reveal") row.append(chipPicture(element("span", "heavy-chip"), seat.chip), element("span", "", shades[seat.chip]));
-      else if (placing && view.order.includes(seat.id)) {
-        const mark = chipPicture(element("span", "heavy-chip", `${seat.choice.weight}`), seat.choice.tint);
-        mark.setAttribute("role", "img");
-        mark.setAttribute("aria-label", `${shades[seat.choice.tint]} 칩 · 무게 ${seat.choice.weight}`);
-        row.append(mark);
-        if (seat.passed) row.append(element("span", "", "패스"));
-      } else if (placing) row.append(element("span", "", "배치 완료"));
+      if (seat.departed) {
+        row.classList.add("is-gone");
+        row.append(" ", element("span", "heavy-note", "나감"));
+      } else if (!ranked) {
+        bet.append(...betPieces(seat, mine));
+        if (!bet.children.length) bet.classList.add("is-empty");
+        if (view.phase === "select") row.append(" ", element("span", "heavy-hint", seat.locked ? "제출 완료" : "고르는 중"));
+        else if (view.phase === "reveal") row.append(" ", element("span", "heavy-hint", shades[seat.chip]));
+        else if (placing) {
+          row.append(" ", element("span", "heavy-note", `${queue.indexOf(id) + 1}번째`));
+          if (view.order.includes(id)) {
+            const chip = bet.querySelector(".heavy-chip");
+            chip.removeAttribute("aria-hidden");
+            chip.setAttribute("role", "img");
+            chip.setAttribute("aria-label", `${shades[seat.choice.tint]} 칩 · 무게 ${seat.choice.weight}`);
+            if (seat.passed) bet.append(element("span", "heavy-pass", "패스"));
+          } else {
+            bet.classList.add("is-done");
+            row.append(" ", element("span", "heavy-hint", "배치 완료"));
+          }
+        }
+      }
       return row;
     }));
-    resettle(seats.children, was, row => row.dataset.seat);
-    // Chips and rocks are turned over together when their phase begins.
-    if (before && before.phase !== view.phase) for (const [order, chip] of [...seats.querySelectorAll(".heavy-chip")].entries()) drop(chip, { height: 14, delay: order * 70 });
+    if (!before) return;
+    // The chips are laid on the cards when the reveal begins, and the cards turn over into rocks when placing begins.
+    if (before.phase !== view.phase && view.phase === "reveal") {
+      for (const [order, chip] of [...seats.querySelectorAll(".heavy-bet .heavy-chip")].entries()) drop(chip, { height: 16, delay: order * 70 });
+    }
+    if (turned) for (const [order, rock] of [...seats.querySelectorAll(".heavy-bet .heavy-rock")].entries()) {
+      rock.style.animationDelay = `${order * 60}ms`;
+      rock.classList.add("heavy-flip");
+    }
+    // A seat that has just locked puts its card down.
+    for (const row of seats.children) {
+      const was = before.seats.find(seat => seat.id === row.dataset.seat);
+      if (view.phase === "select" && was && !was.locked && view.seats.find(seat => seat.id === row.dataset.seat)?.locked) drop(row.querySelector(".heavy-bet > *"), { height: 18 });
+    }
+    // The final ranking comes in from the top, one slot after another.
+    if (ranked && before.phase !== "finished") for (const [order, row] of [...seats.children].entries()) play(row, [{ opacity: 0, translate: "0 -10px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: order * 80, fill: "backwards" });
   }
 
   function showLog() {
@@ -283,14 +380,19 @@ export function createHeavyView(target, onPlay) {
       // Round 8 starts the second set: everyone is dealt a new hand and the stands keep their rocks.
       const redealt = Boolean(before && before.round < 8 && next.round === 8 && next.phase === "select");
       if (redealt) banner({ title: "2세트", detail: "바위와 칩을 새로 받았어요 · 받침대는 그대로", sound: "reveal", hold: 1250 });
+      let pile = [];
       if (changed) {
+        // A new state ends any flight still in the air. The rocks drawn now are where a collapse throws them from.
+        for (const flight of flights) flight.cancel();
+        flights.clear();
+        pile = [...racks.children].map(plate => [...plate.querySelectorAll(".heavy-block-stack .heavy-rock")].map(node => ({ node, box: node.getBoundingClientRect() })));
         weight = tint = dragging = undefined;
         showRacks();
-        showPlacement(before);
         showLog();
       }
       if (changed || mineChanged) showTray(redealt);
       showSeats(before);
+      if (changed) showPlacement(before, pile);
       const active = view.seats.find(seat => seat.id === view.activeId);
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
         active.id === self ? "내 차례" : active.name + " 차례" : view.phase === "reveal" ? "색 칩 공개" : "비공개 선택"}`;
