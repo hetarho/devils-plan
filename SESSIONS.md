@@ -99,6 +99,7 @@
 | T078 | botlevel | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 2026-12-06T06:23Z |
 
 ## log
+- 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
 - 261206 T078 done
 - 261206 T060 T061 integrated
 - 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
@@ -118,4 +119,3 @@
 - 261206 gusta-update-ssot PLAY start
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
 - 261206 gusta-update-ssot DESIGN start
-- 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
