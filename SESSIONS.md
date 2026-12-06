@@ -110,6 +110,7 @@
 | T086 | allcal | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 2026-12-06T09:22Z |
 
 ## log
+- 261206 gusta-create-task review/play-info-261206 F54 F56-F60 → T102 T103 (Wall Go, lane wall-board); F55 held
 - 261206 gusta-create-task review/play-info-261206 F47-F52 → T099 T100 T101 (Mystery Exchange, lane market-floor); F53 held
 - 261206 T086 done
 - 261206 allcal plan-push pending (integration-frozen): planning commit 6a1f5d2 kept with T086–T098; rerun vibe plan-push after the frozen integration ends
@@ -129,4 +130,3 @@
 - 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
 - 261206 T078 done
 - 261206 T060 T061 integrated
-- 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
