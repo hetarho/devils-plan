@@ -1005,8 +1005,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
    the object's own box, so it never takes a line of its own and no tile, readout or button grows for it. The plaques and
    the ledger keep their ends unstretched: the plain middle of the object is stretched to the place and its two ends are
    drawn over it. A plaque is drawn as its two halves, each half the tile wide, meeting on the flat centre of its glow,
-   so a lit plaque never shows a seam or a stretched band; the ledger's ends are 0.8 as wide as it is tall. The `!important` beats the 400% sheet size the shared view
-   writes on the picture itself. */
+   so a lit plaque never shows a seam or a stretched band; the ledger's ends are 0.8 as wide as it is tall. Each `!important` on
+   a market picture's sheet size or position beats the 400% sheet size the shared view writes on the picture itself. */
 #game .match-panel[data-match-layout="market"] .match-prop > .match-picture {
   position: absolute; z-index: 0; inset: 0; width: auto; aspect-ratio: auto; margin: 0; filter: none; pointer-events: none;
 }
