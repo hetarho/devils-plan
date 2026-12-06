@@ -1,4 +1,4 @@
-import { botLevel } from "../bot-level.mjs";
+import { atLeast, atMost, botLevel, levelTable } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -18,8 +18,10 @@ const PRIZE_ASSETS = 10000000;
 // Fixed price paths for the stock that ignores trading. Each list repeats.
 const waves = [[-700, -1100, 600, 1200], [900, -600, -1200, 700], [-400, -800, -1300, 2400],
   [1000, 800, -1500, -400], [-1300, 400, 1500, -700]];
-const insight = { easy: 4, normal: 3, hard: 2 };
-const stake = { easy: .3, normal: .6, hard: .9 };
+// The public disclosure stage from which a bot works from a company's rule. A beginner never reaches one, and expert
+// waits for the same stage as hard: no level reads a rule earlier than hard.
+const insight = levelTable({ beginner: REVEALS.length + 1, easy: 4, normal: 3, hard: 2, expert: 2 });
+const stake = levelTable({ beginner: .15, easy: .3, normal: .6, hard: .9, expert: .9 });
 
 const won = value => value.toLocaleString("ko-KR") + "원";
 const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
@@ -299,11 +301,12 @@ function botTrade(game, player, now) {
   const tier = botLevel(player, game.botDifficulty);
   const open = range(labels.length).filter(index => visible(game, index));
   const informed = disclosureLevel(game.round) >= insight[tier];
-  if (tier === "easy" && !informed) {
+  if (atMost(tier, "easy") && !informed) {
     if (!open.length) return;
     const stock = game.random.pick(open);
     for (const index of open) {
-      if (index !== stock && player.holdings[index] && game.quotes[index] < game.prev[index]) {
+      // A beginner holds on to falling shares.
+      if (tier !== "beginner" && index !== stock && player.holdings[index] && game.quotes[index] < game.prev[index]) {
         act(game, player.id, { type: "sell", stock: index, count: Math.min(MAX_ORDER, player.holdings[index]) }, now);
       }
     }
@@ -316,10 +319,10 @@ function botTrade(game, player, now) {
     const secret = game.rules.findIndex(rule => rule.kind === "secret");
     const target = game.rules[secret].other;
     if (player.seal && game.round < game.limit && open.includes(secret) && !hiddenAt(game, target, game.round + 1) &&
-      !game.random.int(0, 2) && act(game, player.id, { type: "seal", stock: target }, now)) views[secret] = game.rules[secret].up / 100;
+      (tier === "expert" || !game.random.int(0, 2)) && act(game, player.id, { type: "seal", stock: target }, now)) views[secret] = game.rules[secret].up / 100;
     const volume = game.rules.findIndex(rule => rule.kind === "volume");
     const rival = game.rules[volume].other;
-    if (tier === "hard" && open.includes(volume) && visible(game, rival)) {
+    if (atLeast(tier, "hard") && open.includes(volume) && visible(game, rival)) {
       // Buying and selling the same shares still counts as buy volume.
       const count = Math.min(Math.floor(player.balance / game.quotes[volume]), game.board.buys[rival] + 5);
       if (count && act(game, player.id, { type: "buy", stock: volume, count }, now)) {
@@ -344,8 +347,10 @@ function botTrade(game, player, now) {
   }
   const picks = open.filter(index => views[index] > 0).sort((a, b) => views[b] - views[a]);
   if (!picks.length) return;
-  const best = picks[picks.length > 1 && player.nerve < .7 ? 1 : 0];
-  const count = Math.min(MAX_ORDER, Math.floor(player.balance * stake[tier] * player.nerve / game.quotes[best]));
+  // Expert keeps no nervous streak: it always buys the best pick with its full stake.
+  const nerve = tier === "expert" ? 1 : player.nerve;
+  const best = picks[picks.length > 1 && nerve < .7 ? 1 : 0];
+  const count = Math.min(MAX_ORDER, Math.floor(player.balance * stake[tier] * nerve / game.quotes[best]));
   if (count) act(game, player.id, { type: "buy", stock: best, count }, now);
 }
 

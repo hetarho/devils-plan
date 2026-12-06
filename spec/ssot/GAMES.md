@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r23 | Original family games inspired by the previously researched Season 3 catalogue
+> r25 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -40,8 +40,21 @@
   - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. The normal deck uses 26 cards. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
 
 - GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
-  - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games. Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat its own easy, normal or hard level. The seat can return to the room default. Apply each computer's effective level to its timing and decisions. Older preselected series without a default use the resolved game level. Keep the seats and their selections when the group returns to the lobby.
-  - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby.
+  - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games.
+  - Bot difficulty has five ordered levels, separate from the three game difficulty levels.
+    | value | label |
+    |---|---|
+    | `beginner` | 아주 쉬움 |
+    | `easy` | 쉬움 |
+    | `normal` | 보통 |
+    | `hard` | 어려움 |
+    | `expert` | 아주 어려움 |
+  - Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat any of the five levels. The seat can return to the room default. Keep the seats and their selections when the group returns to the lobby.
+  - In practice mode, show the five bot levels when the selected game and progression add computer seats. Start practice with the chosen room bot level and keep it when the player returns to the picker or plays the same game again. Keep the game difficulty independent. →~PLAY-7 →~PLAY-9
+  - Compatibility: stored and requested `easy`, `normal` and `hard` keep their names and their place in the order. Older preselected series without a default use the resolved game level. A seat without a valid level uses the room default, then normal. The game difficulty keeps its own three levels.
+  - Every supported game accepts all five levels, both extremes included. Apply each computer's effective level to its solving or answer time and to its decisions. On average a higher level answers no slower and decides no worse than a lower one.
+  - Bots of every level keep the original rules, results and public information. They act only through moves a human seat could make and decide only from what their seat may see.
+  - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby. All-bot tables at `beginner` and at `expert` finish with valid results in every supported game.
 
 - GAMES-12 [o] Start Garden only as the stage after selection five in Either Or, using its current scores, priority and original 114-cell park.
   - Draw on the [episode two transcript](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html). Draft one tile per seat, in ascending incoming score and then priority. Repeat selections are allowed. Collect private attack or defense, mutual benefit (상생) or rivalry (견제), and tree or manhole selections in that order after the draft.
@@ -112,6 +125,18 @@
     - Buzz with a gap, with an overlap and with a shape that only has turn symmetry. Each buzz leaves the seat in the race.
     - Finish all three colours in an arrangement placed away from the dealt solution and pass at the buzzer. The other seat sees only the finish order.
 
+- GAMES-20 [o] A `normal` bot is an even opponent for an average player who has learned the rules. One on one it targets a 50% average win rate. In a table of N seats it targets the share a symmetric seat gets against a field of such players, such as 1/N of the wins or the middle average rank. A test score such as IQ does not define this player. →! GAMES-11
+  - Estimate: without human match data, report the 50% only as a simulated estimate, never as measured.
+  - Reference player: a separate scripted player that stands in for an average rules-learned player. It plays only legal moves from its own seat's view, with seeded randomness, and shares no decision code with the bots. A bot mirror match never calibrates `normal`.
+  - Representative games: Wall Go and Point Gomoku one on one, and Russian Roulette with six seats. A bot seat plays against reference seats over seeded matches.
+  - Tolerance: over at least 400 seeded matches per representative game, measure each level's win rate against the reference, draws counting half.
+    - One on one: `normal` wins 45–55%, `beginner` at most 30% and `expert` at least 70%.
+    - Russian Roulette: `normal` survives within 5 points of the table's average survival rate. `beginner` survives at least 10 points below it and `expert` at least 10 points above it.
+    - In every representative game the win or survival rate rises with each level.
+  - Puzzle races without opponent decisions are not simulated. Their `normal` solving time is an estimate of an average rules-learned player, and the report says so.
+  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcal.md).
+  - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
+
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
 | 양자택일, choices with consequences | ten linked votes with pieces, team selection and four play stages | 1 · 메인 매치 |
@@ -147,6 +172,8 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r25 261206 GAMES-11✎ Lobby bot level selection → five levels also available when starting a practice game with computer seats.
+- r24 261206 GAMES-11✎ GAMES-20+ Three bot levels → five ordered levels (`beginner`…`expert`) valid in every game. Add the `normal` strength target against an average rules-learned player, reference-player calibration of representative games and the human check.
 - r23 261205 GAMES-14✎ A board where rivals are stuck together in a full area plays on until every player is blocked → the board ends at once and that area scores for no one.
 - r22 261205 GAMES-16✎ Prefer broadcast transitions first → balance transition errors and the full score range, and lead players toward the intended meaning with familiar computer hints.
 - r21 261204 GAMES-19+ Symmetry Puzzle on an 8×6 square grid with six right-angle polyominoes per colour → a gridless private bench of original polygon pieces turned to any angle, judged by geometry at the buzzer.

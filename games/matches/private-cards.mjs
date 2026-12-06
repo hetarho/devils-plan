@@ -1,4 +1,4 @@
-import { botLevel, botDueAt, scheduleBots } from "../bot-level.mjs";
+import { botLevel, botDueAt, levelTable, scheduleBots } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { engineGame, step, botDelay, seatFor, seatName, control, group, board, finish, validIndex } from "./private-common.mjs";
 
@@ -118,10 +118,13 @@ function pokerReveal(game, now) {
   step(game, "reveal", now, 6500);
 }
 
+// Face-up positions a bot still recalls from the observation. Expert stops one short of the whole grid: two bots that
+// recall all sixteen always mark the same best pair, and every tied duel is dealt again.
+const pokerRecall = levelTable({ beginner: 2, easy: 4, normal: 8, hard: 14, expert: 15 });
+
 function botPoker(game, id) {
   const candidate = game.random.shuffle(range(game.open.length));
-  const difficulty = botLevel(seatFor(game, id), game.botDifficulty);
-  const likely = candidate.slice(0, difficulty === "easy" ? 4 : difficulty === "hard" ? 14 : 8);
+  const likely = candidate.slice(0, pokerRecall[botLevel(seatFor(game, id), game.botDifficulty)]);
   const pairs = likely.flatMap((a, i) => likely.slice(i + 1).map(b => [a, b]));
   pairs.sort((a, b) => handRank(game.shared.concat(b.map(i => game.open[i]))).value -
     handRank(game.shared.concat(a.map(i => game.open[i]))).value);
@@ -397,6 +400,9 @@ function codeResume(game, now) {
   } else step(game, "pause", now, 4200);
 }
 
+// Chance in 20 that a buzzing bot locks the right four cards; hard already never misses, so expert keeps that rule.
+const codeBest = levelTable({ beginner: 2, easy: 5, normal: 15, hard: 20, expert: 20 });
+
 const code = {
   create(options) {
     const game = engineGame(options);
@@ -505,8 +511,8 @@ const code = {
       const bot = ready.length ? game.random.pick(ready) : null;
       if (bot) {
         code.act(game, bot.id, { type: "buzz" }, now);
-        const difficulty = botLevel(bot, game.botDifficulty);
-        const best = difficulty === "hard" || game.random.int(1, 4) <= (difficulty === "easy" ? 1 : 3);
+        const odds = codeBest[botLevel(bot, game.botDifficulty)];
+        const best = odds >= 20 || game.random.int(1, 20) <= odds;
         game.marks[bot.id] = best ? [...game.layout.solution] : game.random.shuffle(game.layout.deck).slice(0, 4).map(card => card.id).sort();
         checkCode(game, bot.id, now);
       }

@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { advanceWallBoard, createWallBoard, leaveWallBoard, playWallBoard, wallBoardView } from "../wall-board.mjs";
 import { advanceGomoku, createGomoku, gomokuView, leaveGomoku, playGomoku } from "../gomoku.mjs";
+import { BOT_LEVEL_IDS } from "../../public/bot-levels.js";
+import { botDueAt } from "../bot-level.mjs";
 import { GOMOKU_FIELDS, GOMOKU_SIZE, gomokuLine, gomokuOptions, gomokuSpan, gomokuWins } from "../../public/gomoku-rules.js";
 
 const humans = count => ["가", "나", "다"].slice(0, count).map((name, index) => ({ id: "h" + index, name, bot: false }));
 const bots = count => ["가", "나", "다"].slice(0, count).map((name, index) => ({ id: "b" + index, name, bot: true }));
 const cellOf = (x, y) => y * 7 + x;
+const nonIncreasing = times => times.every((time, index) => index === 0 || time <= times[index - 1]);
 const targets = (view, from) => view.moves.filter(move => move.from === from && !move.break).map(move => move.to).sort((a, b) => a - b);
 
 // Lays walls between every pair of neighbouring cells with different labels, except the listed gaps.
@@ -258,7 +261,8 @@ test("Wall Go spectators see only the public board and cannot act", () => {
 });
 
 test("Wall Go bots finish every seat count on a fake clock with an exact ranking", () => {
-  for (const [count, level, seed] of [[1, "normal", 3], [2, "easy", 4], [2, "hard", 5], [3, "normal", 6], [3, "hard", 7]]) {
+  for (const [count, level, seed] of [[1, "normal", 3], [2, "easy", 4], [2, "hard", 5], [3, "normal", 6], [3, "hard", 7],
+    [2, "beginner", 8], [3, "beginner", 9], [2, "expert", 10], [3, "expert", 11]]) {
     const players = bots(count);
     const game = createWallBoard(players, seed, level, 0);
     let now = 0;
@@ -278,6 +282,15 @@ test("Wall Go bots finish every seat count on a fake clock with an exact ranking
       assert.ok(game.standings[0].id === game.survivor && game.standings.length === 3);
     } else if (count === 1) assert.equal(game.turns, 8);
     else assert.ok(scores[0].points > scores[1].points || (scores[0].points === scores[1].points && scores[0].biggest >= scores[1].biggest));
+  }
+});
+
+test("Wall Go bots act no later at each higher level for the same seed and board", () => {
+  for (let seed = 1; seed <= 4; seed += 1) {
+    const times = BOT_LEVEL_IDS.map(level => createWallBoard(bots(2), seed, level, 0).dueAt);
+    assert.ok(nonIncreasing(times), `seed ${seed} ${times}`);
+    const seated = BOT_LEVEL_IDS.map(botDifficulty => createWallBoard(bots(2).map(bot => ({ ...bot, botDifficulty })), seed, "normal", 0).dueAt);
+    assert.ok(nonIncreasing(seated), `seed ${seed} seat levels ${seated}`);
   }
 });
 
@@ -451,7 +464,8 @@ test("Point Gomoku times out after ninety seconds with a random triple and one c
 });
 
 test("Point Gomoku spectators cannot act and bots finish one and two seats on a fake clock", () => {
-  for (const [count, level, seed] of [[1, "normal", 21], [2, "easy", 22], [2, "normal", 23], [2, "hard", 24]]) {
+  for (const [count, level, seed] of [[1, "normal", 21], [2, "easy", 22], [2, "normal", 23], [2, "hard", 24],
+    [2, "beginner", 25], [2, "expert", 26]]) {
     const players = bots(count);
     const game = createGomoku(players, seed, level, 0);
     let now = 0;
@@ -471,5 +485,19 @@ test("Point Gomoku spectators cannot act and bots finish one and two seats on a 
     assert.deepEqual([...game.result.ranking].sort(), players.map(player => player.id).sort());
     if (game.result.winners.length === 1) assert.equal(game.result.ranking[0], game.result.winners[0]);
     assert.ok(game.seats.every(seat => seat.coins >= 10 && seat.coins <= 16));
+  }
+});
+
+test("Point Gomoku bots mark and bid no later at each higher level for the same seed and board", () => {
+  for (let seed = 1; seed <= 4; seed += 1) {
+    const marks = BOT_LEVEL_IDS.map(level => {
+      const game = createGomoku(bots(2), seed, level, 0);
+      return botDueAt(game, game.seats[game.selector], game.difficulty);
+    });
+    assert.ok(nonIncreasing(marks), `seed ${seed} ${marks}`);
+    const players = bots(2);
+    const mixed = createGomoku(players, seed, "normal", 0);
+    const seated = BOT_LEVEL_IDS.map(botDifficulty => botDueAt(mixed, { ...mixed.seats[0], botDifficulty }, mixed.difficulty));
+    assert.ok(nonIncreasing(seated), `seed ${seed} seat levels ${seated}`);
   }
 });

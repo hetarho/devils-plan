@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
+import { BOT_LEVEL_IDS } from "./public/bot-levels.js";
 import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
@@ -118,7 +119,7 @@ function roomSettings(body) {
     400, `정원은 1~${max}명으로 설정해 주세요.`);
   need(Number.isInteger(startingPieces) && startingPieces >= 0 && startingPieces <= MAX_STARTING_PIECES,
     400, `시작 피스는 0~${MAX_STARTING_PIECES}개로 설정해 주세요.`);
-  need(botDifficulty === undefined || difficultyLevels.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
+  need(botDifficulty === undefined || BOT_LEVEL_IDS.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
   return {
     title, game: games[0], games, ...matchSettings(body), capacity: capacity ?? max, startingPieces,
     ...(botDifficulty !== undefined || !games.length ? { botDifficulty: botDifficulty ?? "normal" } : {}),
@@ -546,6 +547,38 @@ function seatPracticeBots(room, game, variant) {
   }
 }
 
+const replayDifficulties = ["easy", "normal", "hard"];
+
+// Back to the open lobby: scores, reservations and bonuses clear, and practice computers leave.
+function returnToLobby(room) {
+  room.stage = "lobby";
+  clearGame(room);
+  room.tournament = undefined;
+  room.tournamentLeft = undefined;
+  room.lastResult = undefined;
+  room.tokenDueAt = undefined;
+  room.players = room.players.filter(player => !player.practice);
+  // Casual rooms keep the pieces earned so far. Other rooms start again from the room setting.
+  if (room.settings.mode !== "casual") for (const player of room.players) player.pieces = room.settings.startingPieces;
+}
+
+// Chooses the one game of an open lobby: seats practice computers, checks the field and sets the match.
+function openLobbyMatch(room, body) {
+  const game = GAME_BY_ID.get(body.game);
+  need(game, 400, body.game === "garden" ? "잔디 깔기는 양자택일에서 진행해 주세요." : "게임을 하나 골라 주세요.");
+  if (room.settings.mode === "practice") seatPracticeBots(room, game, body.matchVariant);
+  need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
+  need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
+  const matchVariant = body.matchVariant;
+  if (matchVariant !== undefined) {
+    need(game.id === "rect-sum" && matchVariant === "exile", 400, "게임 진행 방식을 확인해 주세요.");
+    need(room.players.length >= 2 && room.players.length <= 3, 409, "네모 세기 유배지 매치에는 2~3명이 필요해요.");
+  }
+  const settings = matchSettings({ difficulty: body.difficulty });
+  room.settings = { ...room.settings, ...settings, rounds: BROADCAST_ROUNDS[game.id] ?? settings.rounds,
+    games: [game.id], game: game.id, matchVariant };
+}
+
 function clearGame(room) {
   room.round = 0;
   room.gameIndex = 0;
@@ -727,7 +760,7 @@ export function createGameServer({ clock = Date.now } = {}) {
       return sendJson(response, 201, { token: host.token, state: roomState(room, host, now) });
     }
 
-    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|turn|draft|reveal|next|leave|rematch|pieces|seats|bot-level|tournament))?$/);
+    const route = pathname.match(/^\/api\/rooms\/(\d{6})(?:\/(join|start|answer|turn|draft|reveal|next|leave|rematch|replay|pieces|seats|bot-level|tournament))?$/);
     need(route, 404, "요청한 메뉴가 없습니다.");
     const [, code, action] = route;
     const room = rooms.get(code);
@@ -809,13 +842,13 @@ export function createGameServer({ clock = Date.now } = {}) {
       if (action === "bot-level") {
         const { slot, difficulty } = body;
         if (slot === undefined) {
-          need(difficultyLevels.includes(difficulty), 400, "기본 봇 난이도를 선택해 주세요.");
+          need(BOT_LEVEL_IDS.includes(difficulty), 400, "기본 봇 난이도를 선택해 주세요.");
           room.settings.botDifficulty = difficulty;
         } else {
           need(Number.isInteger(slot) && slot >= 1 && slot <= room.settings.capacity, 400, "봇 자리를 확인해 주세요.");
           const bot = room.players.find(player => player.slot === slot);
           need(bot?.bot, 409, "봇이 있는 자리의 난이도만 바꿀 수 있어요.");
-          need(difficulty === null || difficultyLevels.includes(difficulty), 400, "봇 난이도를 선택해 주세요.");
+          need(difficulty === null || BOT_LEVEL_IDS.includes(difficulty), 400, "봇 난이도를 선택해 주세요.");
           bot.botDifficulty = difficulty ?? undefined;
         }
       } else {
@@ -933,21 +966,7 @@ export function createGameServer({ clock = Date.now } = {}) {
       }
       if (action === "start") {
         need(room.stage === "lobby", 409, "이미 게임이 시작됐습니다.");
-        if (room.openLobby) {
-          const game = GAME_BY_ID.get(body.game);
-          need(game, 400, body.game === "garden" ? "잔디 깔기는 양자택일에서 진행해 주세요." : "게임을 하나 골라 주세요.");
-          if (room.settings.mode === "practice") seatPracticeBots(room, game, body.matchVariant);
-          need(room.players.length <= game.seats, 409, `이 게임에는 최대 ${game.seats}명이 참가할 수 있어요.`);
-          need(room.players.length >= game.minSeats, 409, `이 게임에는 ${game.minSeats}명 이상이 필요해요.`);
-          const matchVariant = body.matchVariant;
-          if (matchVariant !== undefined) {
-            need(game.id === "rect-sum" && matchVariant === "exile", 400, "게임 진행 방식을 확인해 주세요.");
-            need(room.players.length >= 2 && room.players.length <= 3, 409, "네모 세기 유배지 매치에는 2~3명이 필요해요.");
-          }
-          const settings = matchSettings({ difficulty: body.difficulty });
-          room.settings = { ...room.settings, ...settings, rounds: BROADCAST_ROUNDS[game.id] ?? settings.rounds,
-            games: [game.id], game: game.id, matchVariant };
-        }
+        if (room.openLobby) openLobbyMatch(room, body);
         for (const id of room.settings.games) {
           const game = GAME_BY_ID.get(id);
           need(room.players.length >= game.minSeats, 409, `${game.name}에는 ${game.minSeats}명 이상이 필요해요.`);
@@ -964,15 +983,16 @@ export function createGameServer({ clock = Date.now } = {}) {
       }
       if (action === "rematch") {
         need(room.stage === "finished" || (room.tournament && room.stage === "interlude"), 409, "게임을 끝낸 후 다시 시작할 수 있습니다.");
-        room.stage = "lobby";
-        clearGame(room);
-        room.tournament = undefined;
-        room.tournamentLeft = undefined;
-        room.lastResult = undefined;
-        room.tokenDueAt = undefined;
-        room.players = room.players.filter(player => !player.practice);
-        // Casual rooms keep the pieces earned so far. Other rooms start again from the room setting.
-        if (room.settings.mode !== "casual") for (const player of room.players) player.pieces = room.settings.startingPieces;
+        returnToLobby(room);
+      }
+      if (action === "replay") {
+        need(room.settings.mode === "practice", 409, "연습 방에서만 한 판 더를 할 수 있어요.");
+        need(room.stage === "finished", 409, "게임을 끝낸 후 다시 시작할 수 있습니다.");
+        need(replayDifficulties.includes(body.difficulty), 400, "난이도를 선택해 주세요.");
+        const { game, matchVariant } = room.settings;
+        returnToLobby(room);
+        openLobbyMatch(room, { game, difficulty: body.difficulty, matchVariant });
+        startGame(room, now);
       }
     }
     return sendJson(response, 200, roomState(room, self, now));

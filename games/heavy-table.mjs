@@ -1,4 +1,4 @@
-import { botLevel, botDueAt, scheduleBots } from "./bot-level.mjs";
+import { atMost, botLevel, botDueAt, levelTable, scheduleBots } from "./bot-level.mjs";
 import { randomSource, range, sum } from "./toolkit.mjs";
 
 const tintCount = 3;
@@ -12,7 +12,10 @@ const resetInventory = seat => {
   seat.cards = range(7);
   seat.chips = [2, 2, 2, 1];
 };
-const botTimes = { easy: 1150, normal: 920, hard: 650 };
+const botTimes = levelTable({ beginner: 1550, easy: 1150, normal: 920, hard: 650, expert: 450 });
+// How much a bot fears a rival toppling the stand it picks, and the most random weight it adds to a choice.
+const dangerWeight = levelTable({ beginner: 0, easy: 0, normal: 1, hard: 2, expert: 3 });
+const jitter = levelTable({ beginner: 2, easy: 2, normal: 2, hard: 1, expert: 0 });
 
 // The broadcast has no difficulty levels: every level plays the same rule card. `pieces` is unused because no piece is
 // spent in this match. `options.first` names the seat that holds the first-player marker in round one.
@@ -32,7 +35,7 @@ export function createHeavyTable(players, seed, difficulty, botDifficulty, now, 
 
 function schedule(game, now) {
   game.dueAt = now + ({ select: selectTime, reveal: revealTime }[game.phase] ?? placeTime);
-  scheduleBots(game, now, botTimes[game.botDifficulty] ?? botTimes.normal);
+  scheduleBots(game, now, botTimes[botLevel(undefined, game.botDifficulty)]);
 }
 
 // Chips are shown first. The cards and the placement order follow when this short step ends.
@@ -155,15 +158,19 @@ function automated(game, seat) {
     const { weight, tint } = seat.choice;
     const stack = tint === wild ? wildStack(game, weight) : tint;
     const topples = sum(game.stacks[stack]) + weight >= capacity;
-    if (seat.bot && level !== "easy" && topples && !seat.passed && game.queue.length > 1) return { action: "pass" };
+    if (seat.bot && !atMost(level, "easy") && topples && !seat.passed && game.queue.length > 1) return { action: "pass" };
     return { action: "place", stack };
   }
   const kinds = seat.chips.flatMap((amount, tint) => amount ? [tint] : []);
-  if (level === "easy") {
-    const plain = kinds.filter(tint => tint !== wild);
-    return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(plain.length ? plain : kinds) };
-  }
   const totals = game.stacks.map(sum);
+  if (atMost(level, "easy")) {
+    const plain = kinds.filter(tint => tint !== wild);
+    const pool = plain.length ? plain : kinds;
+    // About half the time beginner reads the public stands backwards and picks the colour of the heaviest one.
+    const heaviest = pool.filter(tint => tint === wild || totals[tint] === Math.max(...pool.map(other => totals[other] ?? 0)));
+    const tints = level === "beginner" && heaviest.length && game.random.int(0, 1) ? heaviest : pool;
+    return { action: "select", weight: game.random.pick(seat.cards), tint: game.random.pick(tints) };
+  }
   const rivals = game.seats.filter(entry => !entry.departed).length - 1;
   const options = kinds.flatMap(tint => seat.cards.map(weight => {
     const index = tint === wild ? wildStack(game, weight) : tint;
@@ -172,9 +179,9 @@ function automated(game, seat) {
     if (total >= capacity) return { action: "select", weight, tint, score: -20 - 4 * rocks };
     // A rival who places an equal or heavier rock on the same stand first can push this rock over the limit.
     const exposed = weight > 0 && totals[index] + 2 * weight >= capacity;
-    const danger = exposed && tint !== wild ? Math.min(.8, rivals * (7 - weight) / 21) * (rocks + 1) * (level === "hard" ? 2 : 1) : 0;
+    const danger = exposed && tint !== wild ? Math.min(.8, rivals * (7 - weight) / 21) * (rocks + 1) * dangerWeight[level] : 0;
     return { action: "select", weight, tint, score: (weight ? weight * 1.2 : -2) + (capacity - 1 - total) / 4 - danger -
-      (tint === wild ? 4 : 0) + game.random.int(0, level === "hard" ? 1 : 2) };
+      (tint === wild ? 4 : 0) + game.random.int(0, jitter[level]) };
   }));
   options.sort((a, b) => b.score - a.score);
   const { action, weight, tint } = options[0];

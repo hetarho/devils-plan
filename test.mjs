@@ -266,6 +266,10 @@ test("computer seats use a separate difficulty across puzzle rounds, roulette, a
   for (const botDifficulty of ["random", "toString", null]) {
     await request("", { ...settings, botDifficulty }, undefined, 400);
   }
+  for (const botDifficulty of ["beginner", "normal", "hard", "expert"]) {
+    const created = await request("", { ...settings, botDifficulty }, undefined, 201);
+    assert.equal(created.state.settings.botDifficulty, botDifficulty);
+  }
   const { state, token } = await request("", settings, undefined, 201);
   const path = "/" + state.code;
   assert.equal(state.players.length, 1);
@@ -726,6 +730,8 @@ test("open lobby seats stay empty unless the host adds a bot, and game choice fo
   await request(path + "/start", { game: "card-program" }, host, 409);
   await request(path + "/seats", { slot: 1, occupied: false }, host, 409);
   await request(path + "/seats", { slot: 16, occupied: false }, host);
+  for (const difficulty of ["random", "toString", null, undefined]) await request(path + "/bot-level", { difficulty }, host, 400);
+  await request(path + "/bot-level", { difficulty: "expert" }, host);
   await request(path + "/bot-level", { difficulty: "hard" }, host);
   const match = await request(path + "/start", { game: "branch-choice" }, host);
   assert.equal(match.players.length, 2);
@@ -843,16 +849,17 @@ test("two bot seats use different levels during the same match and keep their ch
   await request(path + "/seats", { slot: 2, occupied: true }, token);
   await request(path + "/seats", { slot: 3, occupied: true }, token);
   await request(path + "/bot-level", { slot: 1, difficulty: "hard" }, token, 409);
-  await request(path + "/bot-level", { slot: 2, difficulty: "easy" }, token);
-  const lobby = await request(path + "/bot-level", { slot: 3, difficulty: "hard" }, token);
+  for (const difficulty of ["random", "toString", "mythic"]) await request(path + "/bot-level", { slot: 2, difficulty }, token, 400);
+  await request(path + "/bot-level", { slot: 2, difficulty: "beginner" }, token);
+  const lobby = await request(path + "/bot-level", { slot: 3, difficulty: "expert" }, token);
   assert.equal(lobby.settings.botDifficulty, "normal");
-  assert.deepEqual(lobby.players.map(player => player.botDifficulty), [undefined, "easy", "hard"]);
+  assert.deepEqual(lobby.players.map(player => player.botDifficulty), [undefined, "beginner", "expert"]);
   const start = await request(path + "/start", { game: GAME_ID, difficulty: "normal", rounds: 7 }, token);
   assert.equal(start.roundLimit, 1);
   now += 11500;
   const running = await request(path, undefined, token);
   assert.equal(running.players.find(player => player.slot === 2).solveRank, null);
-  // The hard computer has answered by now. A wrong guess locks it for 20 seconds like anyone else, so it is
+  // The expert computer has answered by now. A wrong guess locks it for 20 seconds like anyone else, so it is
   // either first or still waiting to answer again.
   const hardRank = running.players.find(player => player.slot === 3).solveRank;
   assert.ok(hardRank === 1 || hardRank === null);
@@ -862,9 +869,9 @@ test("two bot seats use different levels during the same match and keep their ch
   now = start.startedAt + (hardRank ? 21500 : 46000);
   assert.equal((await request(path, undefined, token)).stage, "finished");
   const returned = await request(path + "/rematch", {}, token);
-  assert.deepEqual(returned.players.map(player => player.botDifficulty), [undefined, "easy", "hard"]);
+  assert.deepEqual(returned.players.map(player => player.botDifficulty), [undefined, "beginner", "expert"]);
   const reset = await request(path + "/bot-level", { slot: 2, difficulty: null }, token);
-  assert.deepEqual(reset.players.map(player => player.botDifficulty), [undefined, null, "hard"]);
+  assert.deepEqual(reset.players.map(player => player.botDifficulty), [undefined, null, "expert"]);
 });
 
 test("Point Gomoku puts auctioned stones on a shared board and keeps coin bids private", async t => {

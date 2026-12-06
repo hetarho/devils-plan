@@ -1,0 +1,1707 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-06T06:19:40.660Z",
+  "sourceCommit": "9aa80e4aa1c1346abcdc7ef00618b5d37e689e59",
+  "group": {
+    "id": "hud",
+    "branch": "gusta-session-self-improve-hud-d71cd637",
+    "status": "active",
+    "createdAt": "2026-12-06T04:52:48.311Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T060",
+      "T061",
+      "T062",
+      "T063",
+      "T064",
+      "T065",
+      "T066",
+      "T067",
+      "T068"
+    ]
+  },
+  "summary": {
+    "total": 9,
+    "completed": 2,
+    "remaining": 7,
+    "running": 2,
+    "review": 0,
+    "blocked": 5,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T062",
+      "title": "HIT, STAY sends what a drawn table needs",
+      "dep": [],
+      "lane": "hit-table",
+      "status": "changes_requested"
+    },
+    {
+      "id": "T063",
+      "title": "HIT, STAY table drawn as objects with the limit in front",
+      "dep": [
+        "T062"
+      ],
+      "lane": "hit-table",
+      "status": "changes_requested"
+    },
+    {
+      "id": "T064",
+      "title": "HIT, STAY names the winner and reacts to hand events",
+      "dep": [
+        "T063"
+      ],
+      "lane": "hit-table",
+      "status": "changes_requested"
+    },
+    {
+      "id": "T065",
+      "title": "Russian Roulette ring that stays put, with the game's numbers and the costs at hand",
+      "dep": [],
+      "lane": "roulette-ring",
+      "status": "blocked"
+    },
+    {
+      "id": "T066",
+      "title": "Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome",
+      "dep": [
+        "T065"
+      ],
+      "lane": "roulette-ring",
+      "status": "blocked"
+    },
+    {
+      "id": "T067",
+      "title": "Gem Black Market shows the card values, the scoring rule and the exchange order on the table",
+      "dep": [],
+      "lane": "gems-market",
+      "status": "doing"
+    },
+    {
+      "id": "T068",
+      "title": "Gem Black Market keeps what I saw where I saw it and shows why each seat scored",
+      "dep": [
+        "T067"
+      ],
+      "lane": "gems-market",
+      "status": "doing"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "group": "hud",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "lane": "heavy-table",
+      "owner": "heavy-worker",
+      "contributors": [
+        "heavy-worker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-06T04:52:55.613Z",
+      "startCommit": "6679d1a0208791aa5fdb7d6fc5a5efb4ca19826d",
+      "verifiedCommit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+      "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+      "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+      "submittedAt": "2026-12-06T06:13:01.393Z",
+      "risk": null,
+      "review": {
+        "id": "aac340f5-61b3-474b-b2eb-6dc68fef1afc",
+        "owner": "heavy-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Re-reviewed on the new assignment (base 543d1c3, same commit 01920b9). The upstream change since the first claim is GAMES r24 (five bot levels, GAMES-20). It touches no public/ file or task file. GAMES-11's 'display computer players by name and label their results' is unchanged, and 543d1c3 merges with 01920b9 cleanly, so the measurements of 01920b9 hold. The three round-two P2 findings are fixed, measured on a served copy of 01920b9 with injected 2- and 7-seat states in select, reveal, place and finished phases at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800. (1) At 390x664 the smallest tray control is 44x44 (hand tiles 48px high, chips 44x44); every size has min 44x44. (2) At 844x390 with seven seats every tray control lies whole inside the 96px tray (266-362) and is hit at its centre, in select and place. (3) Every stand caption, including the twelve-rock '적색 · 바위 12개', is whole (15px or more, inside its stand) at all six sizes, 1024x768 and 1280x720 included. No regressions: the page and the stage never scroll and at most one scroller exists (the sideways tray in play.css, words only). The smallest visible text is 12px. Stand plinth tops are identical across all four phases at every size and seat count. The 390x844 and 1280x800 boxes match rounds one and two. The visible '봇' tag shows in every phase with names on one line. Only public/heavy-view.js, public/tabletop.css and the two task files changed since 6679d1a. npm test: 266 pass.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/tabletop.css:500,504",
+            "message": "The short-stage tray rule is written twice with identical declarations under two conditions (@media not (max-height: 520px) + @container stage (max-height: 600px), and the container query excluding the sideways aspect). One condition, or one rule with a combined selector, would say the same thing."
+          }
+        ],
+        "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+        "baseCommit": "543d1c35375bf7638127cad3c474cc5888aae0a7",
+        "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+        "createdAt": "2026-12-06T06:19:00.246Z",
+        "finishedAt": "2026-12-06T06:19:19.020Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+          "owner": "heavy-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "public/tabletop.css:400-404 (T061 .heavy-seats/.heavy-slot), with public/tabletop.css:344 (T060) under public/play.css:464-468",
+              "message": "T060/T061 DESIGN-7 regression in the wide short layout. Repro: practice room at 844x390 (Chromium, touch), inject a seven-seat state (scratchpad/review-heavy/fit.mjs, SEATS=7). Seats grid is 341x227 with 4 rows of 56px slots and overflows the table bottom (366 vs 355); .heavy-tray is 341x0 (scrollHeight 184, clientHeight 0), so every hand rock, chip, '칩과 바위 뒤집어 놓기', the place-phase rock and '한 번 패스' sit at y 399-542 outside the viewport and elementFromPoint misses them: the player cannot act. The turn line ('6 / 14라운드 · 내 차례') is squashed to 0px height (the new overflow:hidden on .heavy-table > .gomoku-message lets the auto row shrink). With SEATS=4 the tray is 69px and in the place phase the rock and the pass button (y 363) are below it, reachable only by scrolling the tray. Base 6679d1a at the same size kept the 4-seat pass button and rock in view (tray 98px) and gave the 7-seat tray 45px. Screens: review-heavy/l7-place.png, l4-place.png, b4-place.png. Fix within tabletop.css: give the heavy seats a compact form scoped to the wide short layout (same @media (max-height:520px) + @container stage (min-width:460px) and (min-aspect-ratio:5/4) condition) so seven slots leave the tray room for the whole hand and the lock/pass buttons (e.g. shorter slots, more columns or a single-line slot), and keep the turn line from collapsing; if play.css:464-468 itself must change, stop and report as the task says. Verify by driver at 844x390 with four and seven seats in select and place phases: every tray control inView and hit at its centre, turn line visible, no page scroll."
+            },
+            {
+              "priority": "P2",
+              "where": "public/heavy-view.js:231 with public/tabletop.css:419 (T061)",
+              "message": "GAMES-11 ('label their results' for computer players): the visible ' (봇)' became .heavy-hint (visually hidden), and in the finished phase the ranking slots are the only per-player result on screen (app.js:776 hides #standings for Heavy 13; the winner line at app.js:778 labels only the winners). Repro: seven-seat finished state at 390x844 (review-heavy/p7-390x844-finished.png): ranks 3-6 show '3번 컴퓨터 2' etc. with no visible bot mark; a human may also be named '컴퓨터 1' (addBot only skips taken names), so the name alone does not label. Every other table (gomoku, garden, roulette, wall, tournament) keeps a visible bot mark. Fix: keep a compact visible bot mark that does not break the one-line name, at least in the ranking (e.g. a small '봇' tag in the note/bet area or restore ' (봇)' in the finished phase where the bet area holds only the rank), and keep the hidden text for the playing phases if desired."
+            },
+            {
+              "priority": "P3",
+              "where": "public/heavy-view.js:381",
+              "message": "T060: the second set's first round is a second hard-coded number (8) beside LIMIT; name it (e.g. SECOND_SET = 8, mirroring games/heavy-table.mjs:66) like LIMIT/NEAR."
+            },
+            {
+              "priority": "P3",
+              "where": "public/heavy-view.js:400",
+              "message": "T061: destroy() does not cancel `flights`; ghosts appended to document.body keep flying up to ~0.8s after the table is unmounted (measured: 3 ghosts right after unmount, 0 after 1.2s). Harmless (pointer-events:none, aria-hidden) but cancelling them in destroy() is cleaner."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css:395-397",
+              "message": "T060: .heavy-more is declared in two consecutive rules (the old shared '.heavy-weight, .heavy-more' line was split); merge them."
+            }
+          ],
+          "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+          "createdAt": "2026-12-06T05:26:31.276Z",
+          "finishedAt": "2026-12-06T05:32:47.759Z",
+          "invalidatedAt": "2026-12-06T05:44:48.613Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "38bef352-f23f-4e76-a526-c3ce9da6e97b",
+          "owner": "heavy-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The round-one P1 and P2 are fixed: at 844x390 and 390x664 with four and seven seats every hand rock, chip, the lock button, the rock to lift and the pass button are in view and hit at their centre, the turn line keeps 29px, the page and stage do not scroll; the 봇 tag is visible in every phase including the ranking with names on one line; destroy() leaves no ghost; 390x844 and 1280x800 measure exactly as in round one. Three P2 remain from the compact rules and an untested tablet size: the hand and chips shrink to 40px at 390 wide, the chips and lock button are cut off at 844x390 with seven seats, and at 1024x768 a twelve-rock stand's caption is clipped.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:491,493 (T060 acceptance 'Hand rocks are at least 44px high ... at 390 wide')",
+              "message": "Inside @container stage (max-height: 600px) the hand tiles become 40px high and the chips 40x40, so at 390x664 (390 wide, the common Safari viewport) the T060 hand line fails (was 48px; chips 44px) and the touch targets fall under 44px. Repro: fit2.mjs SEATS=4 or 7 at 390x664: '무게 0 바위' 43x40, '적색 칩 2개' 40x40. The upright short tray is a fixed 150px and holds 44px rows easily (44 + 4 + 44 = 92px), so keep 44px or more there; if the sideways layout needs smaller pieces, scope the reduction to it and record the size in the result."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:470-493 (T061 compact rules) in the wide short layout of public/play.css:464-468",
+              "message": "DESIGN-7 'no control covered or cut off': at 844x390 with seven seats in the select phase the tray is 286-362 but the chips sit at 330-370 and '칩과 바위 뒤집어 놓기' at 330-374, so their bottom 8-12px is clipped by the tray (screenshot review-heavy/r2-844x390-7-select.png; centres still hit). Four seats and the place phase fit. Fix so the select row fits the 76px tray with seven seats (for example the chips and the lock button on the hand's row or a tighter seat block, such as less gap or four columns while playing), and verify every tray control's whole box lies inside the tray at 844x390 with seven seats."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:349-353 with :394 and :442 (T060 stand sizing; seen at 1024x768)",
+              "message": "At 1024x768 (iPad landscape; the stage is 566px so the compact rules apply) with seven seats and a twelve-rock pile the red stand's caption '적색 · 바위 12개' is clipped to 10px of its 15.6px line box (review-heavy/stand.mjs: caption 367-377 in a rack ending 382; screenshot r2-1024x768-7-place.png shows the lower half cut). The rock count is the penalty a topple would cost, a decision fact DESIGN-7 keeps readable on the table. This was already so at d96497a (caption 7px), which round one did not measure at this size. Meanwhile the tray keeps min-height 202px with about 100px of content. Fix so the pile gives way before the caption (for example give the pile's height formula the caption's real line height, or let the tray release its reserve on a short wide stage), and check 1024x768 and 1280x720 with a twelve-rock pile and seven seats."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T061.heavy-seats-collapse.md:23, spec/tasks/T060.heavy-stand-totals.md (result)",
+              "message": "The T061 outcome still lists '(봇)' among words that 'stay in the seat's text as visually hidden text' before saying a visible tag was added. The T060 outcome says the hand rocks are 48px tiles without noting the 40px short-stage size. Bring both results in line with the code."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css:470-497",
+              "message": "At 844x390 in the finished phase the tray's words show a half-cut line under '경기 종료' (scrollable, no controls; r2-844x390-7-finished.png). At 390x664 with seven seats the stands jump 39px between play and the result (recorded in T061 limits). Both are outside the acceptance sizes; worth smoothing if the tray rules are touched again."
+            }
+          ],
+          "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+          "createdAt": "2026-12-06T05:50:22.894Z",
+          "finishedAt": "2026-12-06T05:51:10.744Z",
+          "invalidatedAt": "2026-12-06T06:12:54.972Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "5343a3e4-42ca-49a6-9c8e-fdfd3805c73d",
+          "owner": "heavy-reviewer",
+          "status": "reviewing",
+          "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+          "createdAt": "2026-12-06T06:13:27.719Z",
+          "invalidatedAt": "2026-12-06T06:18:43.109Z",
+          "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T060",
+          "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+          "at": "2026-12-06T05:24:35.552Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T05:24:29.360Z",
+              "finishedAt": "2026-12-06T05:24:35.419Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T061",
+          "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+          "at": "2026-12-06T06:13:01.381Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T06:12:55.148Z",
+              "finishedAt": "2026-12-06T06:13:01.239Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T06:12:55.148Z",
+          "finishedAt": "2026-12-06T06:13:01.239Z"
+        }
+      ]
+    },
+    {
+      "id": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "group": "hud",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "lane": "hit-table",
+      "owner": "hit-worker",
+      "contributors": [
+        "hit-worker"
+      ],
+      "status": "changes_requested",
+      "reason": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+      "createdAt": "2026-12-06T04:56:04.446Z",
+      "startCommit": "f3047aea9e4c5287e5fd4a4a3e90917c10fdb457",
+      "verifiedCommit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+      "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+      "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+      "submittedAt": "2026-12-06T05:36:50.763Z",
+      "risk": null,
+      "review": {
+        "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+        "owner": "hit-reviewer",
+        "status": "changes_requested",
+        "verdict": "changes_requested",
+        "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+        "findings": [
+          {
+            "priority": "P2",
+            "where": "T063 public/match-view.js:925, public/match.css:660-676",
+            "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
+          },
+          {
+            "priority": "P2",
+            "where": "T063 public/match.css:639-645 with public/match.css:476",
+            "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
+          },
+          {
+            "priority": "P2",
+            "where": "T063 public/match-view.js:86, public/match.css:685-687",
+            "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
+          },
+          {
+            "priority": "P2",
+            "where": "T064 public/match-view.js:205-212",
+            "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
+          },
+          {
+            "priority": "P3",
+            "where": "T063 public/match-art.js:23, public/match.css:666",
+            "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
+          },
+          {
+            "priority": "P3",
+            "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
+            "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
+          }
+        ],
+        "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+        "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+        "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+        "createdAt": "2026-12-06T05:38:56.594Z",
+        "finishedAt": "2026-12-06T05:50:20.626Z"
+      },
+      "steps": [
+        {
+          "taskId": "T062",
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "at": "2026-12-06T05:36:50.753Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T05:36:44.566Z",
+              "finishedAt": "2026-12-06T05:36:50.621Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T063",
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "at": "2026-12-06T05:36:50.753Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T05:36:44.566Z",
+              "finishedAt": "2026-12-06T05:36:50.621Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T064",
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "at": "2026-12-06T05:36:50.753Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T05:36:44.566Z",
+              "finishedAt": "2026-12-06T05:36:50.621Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T05:36:44.566Z",
+          "finishedAt": "2026-12-06T05:36:50.621Z"
+        }
+      ]
+    },
+    {
+      "id": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "group": "hud",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "lane": "roulette-ring",
+      "owner": "roulette-worker",
+      "contributors": [
+        "roulette-worker"
+      ],
+      "status": "blocked",
+      "reason": "T065: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "createdAt": "2026-12-06T05:25:30.243Z",
+      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+    },
+    {
+      "id": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "group": "hud",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "lane": "gems-market",
+      "owner": "gems-worker",
+      "contributors": [
+        "gems-worker"
+      ],
+      "status": "doing",
+      "reason": null,
+      "createdAt": "2026-12-06T05:45:29.205Z",
+      "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+    }
+  ],
+  "history": [
+    {
+      "sequence": 173,
+      "at": "2026-12-06T04:52:48.342Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "hud",
+        "branch": "gusta-session-self-improve-hud-d71cd637",
+        "status": "preparing",
+        "createdAt": "2026-12-06T04:52:48.311Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T060",
+          "T061"
+        ]
+      }
+    },
+    {
+      "sequence": 174,
+      "at": "2026-12-06T04:52:48.385Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 175,
+      "at": "2026-12-06T04:52:55.613Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T060",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+        "group": "hud",
+        "taskId": "T060",
+        "tasks": [
+          "T060",
+          "T061"
+        ],
+        "lane": "heavy-table",
+        "owner": "heavy-worker",
+        "contributors": [
+          "heavy-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T04:52:55.613Z",
+        "startCommit": "6679d1a0208791aa5fdb7d6fc5a5efb4ca19826d"
+      }
+    },
+    {
+      "sequence": 176,
+      "at": "2026-12-06T04:52:56.227Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T060",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 177,
+      "at": "2026-12-06T04:56:03.974Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064"
+        ]
+      }
+    },
+    {
+      "sequence": 178,
+      "at": "2026-12-06T04:56:04.446Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T062",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+        "group": "hud",
+        "taskId": "T062",
+        "tasks": [
+          "T062",
+          "T063",
+          "T064"
+        ],
+        "lane": "hit-table",
+        "owner": "hit-worker",
+        "contributors": [
+          "hit-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T04:56:04.446Z",
+        "startCommit": "f3047aea9e4c5287e5fd4a4a3e90917c10fdb457"
+      }
+    },
+    {
+      "sequence": 179,
+      "at": "2026-12-06T04:56:04.916Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T062",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 180,
+      "at": "2026-12-06T05:05:48.977Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066"
+        ]
+      }
+    },
+    {
+      "sequence": 181,
+      "at": "2026-12-06T05:11:29.030Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068"
+        ]
+      }
+    },
+    {
+      "sequence": 182,
+      "at": "2026-12-06T05:24:29.234Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T060",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 183,
+      "at": "2026-12-06T05:24:35.563Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T061",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+        "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+        "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+        "submittedAt": "2026-12-06T05:24:35.563Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T060",
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "at": "2026-12-06T05:24:35.552Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:24:29.360Z",
+                "finishedAt": "2026-12-06T05:24:35.419Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T061",
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "at": "2026-12-06T05:24:35.552Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:24:29.360Z",
+                "finishedAt": "2026-12-06T05:24:35.419Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T05:24:29.360Z",
+            "finishedAt": "2026-12-06T05:24:35.419Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 184,
+      "at": "2026-12-06T05:25:30.243Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+        "group": "hud",
+        "taskId": "T065",
+        "tasks": [
+          "T065",
+          "T066"
+        ],
+        "lane": "roulette-ring",
+        "owner": "roulette-worker",
+        "contributors": [
+          "roulette-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T05:25:30.243Z",
+        "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+      }
+    },
+    {
+      "sequence": 185,
+      "at": "2026-12-06T05:25:30.781Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 186,
+      "at": "2026-12-06T05:26:31.276Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+          "owner": "heavy-reviewer",
+          "status": "reviewing",
+          "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+          "createdAt": "2026-12-06T05:26:31.276Z"
+        }
+      }
+    },
+    {
+      "sequence": 187,
+      "at": "2026-12-06T05:32:47.759Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+        "review": {
+          "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+          "owner": "heavy-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "public/tabletop.css:400-404 (T061 .heavy-seats/.heavy-slot), with public/tabletop.css:344 (T060) under public/play.css:464-468",
+              "message": "T060/T061 DESIGN-7 regression in the wide short layout. Repro: practice room at 844x390 (Chromium, touch), inject a seven-seat state (scratchpad/review-heavy/fit.mjs, SEATS=7). Seats grid is 341x227 with 4 rows of 56px slots and overflows the table bottom (366 vs 355); .heavy-tray is 341x0 (scrollHeight 184, clientHeight 0), so every hand rock, chip, '칩과 바위 뒤집어 놓기', the place-phase rock and '한 번 패스' sit at y 399-542 outside the viewport and elementFromPoint misses them: the player cannot act. The turn line ('6 / 14라운드 · 내 차례') is squashed to 0px height (the new overflow:hidden on .heavy-table > .gomoku-message lets the auto row shrink). With SEATS=4 the tray is 69px and in the place phase the rock and the pass button (y 363) are below it, reachable only by scrolling the tray. Base 6679d1a at the same size kept the 4-seat pass button and rock in view (tray 98px) and gave the 7-seat tray 45px. Screens: review-heavy/l7-place.png, l4-place.png, b4-place.png. Fix within tabletop.css: give the heavy seats a compact form scoped to the wide short layout (same @media (max-height:520px) + @container stage (min-width:460px) and (min-aspect-ratio:5/4) condition) so seven slots leave the tray room for the whole hand and the lock/pass buttons (e.g. shorter slots, more columns or a single-line slot), and keep the turn line from collapsing; if play.css:464-468 itself must change, stop and report as the task says. Verify by driver at 844x390 with four and seven seats in select and place phases: every tray control inView and hit at its centre, turn line visible, no page scroll."
+            },
+            {
+              "priority": "P2",
+              "where": "public/heavy-view.js:231 with public/tabletop.css:419 (T061)",
+              "message": "GAMES-11 ('label their results' for computer players): the visible ' (봇)' became .heavy-hint (visually hidden), and in the finished phase the ranking slots are the only per-player result on screen (app.js:776 hides #standings for Heavy 13; the winner line at app.js:778 labels only the winners). Repro: seven-seat finished state at 390x844 (review-heavy/p7-390x844-finished.png): ranks 3-6 show '3번 컴퓨터 2' etc. with no visible bot mark; a human may also be named '컴퓨터 1' (addBot only skips taken names), so the name alone does not label. Every other table (gomoku, garden, roulette, wall, tournament) keeps a visible bot mark. Fix: keep a compact visible bot mark that does not break the one-line name, at least in the ranking (e.g. a small '봇' tag in the note/bet area or restore ' (봇)' in the finished phase where the bet area holds only the rank), and keep the hidden text for the playing phases if desired."
+            },
+            {
+              "priority": "P3",
+              "where": "public/heavy-view.js:381",
+              "message": "T060: the second set's first round is a second hard-coded number (8) beside LIMIT; name it (e.g. SECOND_SET = 8, mirroring games/heavy-table.mjs:66) like LIMIT/NEAR."
+            },
+            {
+              "priority": "P3",
+              "where": "public/heavy-view.js:400",
+              "message": "T061: destroy() does not cancel `flights`; ghosts appended to document.body keep flying up to ~0.8s after the table is unmounted (measured: 3 ghosts right after unmount, 0 after 1.2s). Harmless (pointer-events:none, aria-hidden) but cancelling them in destroy() is cleaner."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css:395-397",
+              "message": "T060: .heavy-more is declared in two consecutive rules (the old shared '.heavy-weight, .heavy-more' line was split); merge them."
+            }
+          ],
+          "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+          "createdAt": "2026-12-06T05:26:31.276Z",
+          "finishedAt": "2026-12-06T05:32:47.759Z"
+        }
+      }
+    },
+    {
+      "sequence": 188,
+      "at": "2026-12-06T05:32:57.261Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 189,
+      "at": "2026-12-06T05:36:44.435Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T062",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 190,
+      "at": "2026-12-06T05:36:50.763Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T064",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+        "submittedBase": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+        "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+        "submittedAt": "2026-12-06T05:36:50.763Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T062",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T063",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T064",
+            "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+            "at": "2026-12-06T05:36:50.753Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:36:44.566Z",
+                "finishedAt": "2026-12-06T05:36:50.621Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T05:36:44.566Z",
+            "finishedAt": "2026-12-06T05:36:50.621Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 191,
+      "at": "2026-12-06T05:38:56.594Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+          "owner": "hit-reviewer",
+          "status": "reviewing",
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+          "createdAt": "2026-12-06T05:38:56.594Z"
+        }
+      }
+    },
+    {
+      "sequence": 192,
+      "at": "2026-12-06T05:44:48.613Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+            "owner": "heavy-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "public/tabletop.css:400-404 (T061 .heavy-seats/.heavy-slot), with public/tabletop.css:344 (T060) under public/play.css:464-468",
+                "message": "T060/T061 DESIGN-7 regression in the wide short layout. Repro: practice room at 844x390 (Chromium, touch), inject a seven-seat state (scratchpad/review-heavy/fit.mjs, SEATS=7). Seats grid is 341x227 with 4 rows of 56px slots and overflows the table bottom (366 vs 355); .heavy-tray is 341x0 (scrollHeight 184, clientHeight 0), so every hand rock, chip, '칩과 바위 뒤집어 놓기', the place-phase rock and '한 번 패스' sit at y 399-542 outside the viewport and elementFromPoint misses them: the player cannot act. The turn line ('6 / 14라운드 · 내 차례') is squashed to 0px height (the new overflow:hidden on .heavy-table > .gomoku-message lets the auto row shrink). With SEATS=4 the tray is 69px and in the place phase the rock and the pass button (y 363) are below it, reachable only by scrolling the tray. Base 6679d1a at the same size kept the 4-seat pass button and rock in view (tray 98px) and gave the 7-seat tray 45px. Screens: review-heavy/l7-place.png, l4-place.png, b4-place.png. Fix within tabletop.css: give the heavy seats a compact form scoped to the wide short layout (same @media (max-height:520px) + @container stage (min-width:460px) and (min-aspect-ratio:5/4) condition) so seven slots leave the tray room for the whole hand and the lock/pass buttons (e.g. shorter slots, more columns or a single-line slot), and keep the turn line from collapsing; if play.css:464-468 itself must change, stop and report as the task says. Verify by driver at 844x390 with four and seven seats in select and place phases: every tray control inView and hit at its centre, turn line visible, no page scroll."
+              },
+              {
+                "priority": "P2",
+                "where": "public/heavy-view.js:231 with public/tabletop.css:419 (T061)",
+                "message": "GAMES-11 ('label their results' for computer players): the visible ' (봇)' became .heavy-hint (visually hidden), and in the finished phase the ranking slots are the only per-player result on screen (app.js:776 hides #standings for Heavy 13; the winner line at app.js:778 labels only the winners). Repro: seven-seat finished state at 390x844 (review-heavy/p7-390x844-finished.png): ranks 3-6 show '3번 컴퓨터 2' etc. with no visible bot mark; a human may also be named '컴퓨터 1' (addBot only skips taken names), so the name alone does not label. Every other table (gomoku, garden, roulette, wall, tournament) keeps a visible bot mark. Fix: keep a compact visible bot mark that does not break the one-line name, at least in the ranking (e.g. a small '봇' tag in the note/bet area or restore ' (봇)' in the finished phase where the bet area holds only the rank), and keep the hidden text for the playing phases if desired."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:381",
+                "message": "T060: the second set's first round is a second hard-coded number (8) beside LIMIT; name it (e.g. SECOND_SET = 8, mirroring games/heavy-table.mjs:66) like LIMIT/NEAR."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:400",
+                "message": "T061: destroy() does not cancel `flights`; ghosts appended to document.body keep flying up to ~0.8s after the table is unmounted (measured: 3 ghosts right after unmount, 0 after 1.2s). Harmless (pointer-events:none, aria-hidden) but cancelling them in destroy() is cleaner."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css:395-397",
+                "message": "T060: .heavy-more is declared in two consecutive rules (the old shared '.heavy-weight, .heavy-more' line was split); merge them."
+              }
+            ],
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+            "createdAt": "2026-12-06T05:26:31.276Z",
+            "finishedAt": "2026-12-06T05:32:47.759Z",
+            "invalidatedAt": "2026-12-06T05:44:48.613Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 193,
+      "at": "2026-12-06T05:44:55.037Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+        "submittedAt": "2026-12-06T05:44:55.037Z",
+        "steps": [
+          {
+            "taskId": "T060",
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "at": "2026-12-06T05:24:35.552Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:24:29.360Z",
+                "finishedAt": "2026-12-06T05:24:35.419Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T061",
+            "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+            "at": "2026-12-06T05:44:55.023Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:44:48.758Z",
+                "finishedAt": "2026-12-06T05:44:54.886Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T05:44:48.758Z",
+            "finishedAt": "2026-12-06T05:44:54.886Z"
+          }
+        ],
+        "verifiedCommit": "298b149c71d2eca51ba3bd85771f69e47d63ee82"
+      }
+    },
+    {
+      "sequence": 194,
+      "at": "2026-12-06T05:45:29.205Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+        "group": "hud",
+        "taskId": "T067",
+        "tasks": [
+          "T067",
+          "T068"
+        ],
+        "lane": "gems-market",
+        "owner": "gems-worker",
+        "contributors": [
+          "gems-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T05:45:29.205Z",
+        "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93"
+      }
+    },
+    {
+      "sequence": 195,
+      "at": "2026-12-06T05:45:29.904Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 196,
+      "at": "2026-12-06T05:50:20.626Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+        "review": {
+          "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
+          "owner": "hit-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T062 view data is sound: no leak in any phase (65k hidden-card mutation probes over 2/4/5-seat bot games for every seat and a spectator left every view byte-identical), test diff is additions only, shared files are keyed by game/new fields, other games unchanged. But at the final commit the pot is never drawn (picture 0x0), at 390x664 the seats are put away on every betting turn (and on hit/stay with five seats) against DESIGN-7 r10, overlapped seat cards hide part of each value so −1,1 reads −11, and the settle coin burst draws over the centred banner's title.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T063 public/match-view.js:925, public/match.css:660-676",
+              "message": "At 390x664 (iPhone 13 Safari) fit() puts the seat board behind its '테이블' chip on decision turns. Measured on 2904f31 (Chromium, practice room, panel 525px tall): four seats - bet1-mine and bet2-mine seats 0/4 shown, chip '테이블'; five seats (worker's inject.mjs) - bet1-mine, draw-mine and bet2-mine seats 0/5, while draw-mine leaves ~120px empty between my cards and the dock. Strip stays, page never scrolls, every control is in view and hit at its centre. Rivals' open cards, who folded or stayed and their bets are facts the bet/hit rests on; DESIGN-7 r10 says they are never put away. Needed: keep the seat board on the table (e.g. `keep` on hit-table) and make it fit instead - a compact seat form at density >=1 (one-line plates or three per row), tighter strip/my-cards/bet dock - then show reveal, bet1, draw, bet2 and settle at 390x664 with four and five seats with no seat chip and every control centre-hit. Repro: review-hit/walk.mjs, logs review-hit/a4.log and a5.log, pictures a5-a5-h1-draw-mine.png."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match.css:639-645 with public/match.css:476",
+              "message": "The pot is never drawn. The pot cell is a grid with `grid-template-columns: auto minmax(0,1fr)` and the generic `.match-cell.match-prop > .match-picture { width: min(100%, ...) }` resolves to 0 in an auto column: computed width/height 0px in every phase at 390x844, 390x664 and 1280x800 (review-hit/pot.log probe: pot-tray, pot-pile-small and pot-pile-large all 0x0). The result says 'the pot as a chip pile'; T063's goal and DESIGN-11 need the pot as an object. Worker's earlier s6 capture had the pile, so a later CSS change lost it. Fix: give the picture column a definite size (e.g. `var(--prop-size)` column or explicit width) and verify with a measured box > 0 in each phase."
+            },
+            {
+              "priority": "P2",
+              "where": "T063 public/match-view.js:86, public/match.css:685-687",
+              "message": "With seven or more cards the -4px/-5px overlap covers part of each 12px value, so neighbouring values run together: worker capture c5-c-h1-settle-after.png, 컴퓨터 1 holding 3 −1 1 2 1 −1 1 4 reads '3 −11 2 1 −11 4' (the '1' of '−1' is half under the next card); b5/i7 nine-card seat reads '−12 1 −13 1'. Rivals' open values are what a decision rests on (DESIGN-7 r10 'reads at a glance'; T063 AC3 values as text on small cards). Fix: never let the next card cover a value - size the overlap from the widest value ('−1') plus a gap, or shrink card width / wrap to a second row instead of overlapping - and check a nine-card seat full of −1s at 390x844."
+            },
+            {
+              "priority": "P2",
+              "where": "T064 public/match-view.js:205-212",
+              "message": "The settle banner is centred over the seats at 390x844 and the coin burst starts at the winner's seat 380ms later on the fx canvas (z-index 60, above the banner's 58), so coins and sparkles cover the banner title while it is up (worker c3-c-h1-settle-banner.png: '팟 나눔' unreadable). The banner holds 1600ms + 320ms exit; awards stay on the seats for the whole settle, so the banner's name is the only part at risk. Fix: start the seat burst after the banner leaves (~hold+320ms, still well inside the 8s settle) or keep the burst outside the plate area, and show a frame where the title is readable while coins fly. (Checked: banner, flash and canvas are pointer-events:none, nothing waits on them, the cue compares previous/new views so polls, first draw, mid-settle join and remount play nothing.)"
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match-art.js:23, public/match.css:666",
+              "message": "Polish: the nameplate is the PLATE_BOX crop stretched to any seat aspect, so its rim is thicker on the short sides, and at five seats chips ('29칩'/'30칩') and the last card touch the rim. A nine-slice border-image of the plate frame (DESIGN-3) would keep the rim even. My-card values at density 2 ('−1' at 22px) spill past the narrowed card face (b5-b5-h1-bet2-mine.png). The pot detail '11번 / 째' mid-word break did not reproduce on 2904f31 (it wraps at the space or fits), but re-check after the pot picture comes back and narrows the column."
+            },
+            {
+              "priority": "P3",
+              "where": "T063/T064 public/match.css:749, public/match-view.js:51 and :86, public/match-art.js:106, public/match.css:479-480",
+              "message": "Named constants / leftovers: the hit-card-face keyframe hardcodes the props card-back frame as `100% 66.6667%` (derive it from PROPS['card-back'] as a custom property); `sprite()` repeats appendPicture's frame-position helper; card-gap thresholds and the `chips < 12` pile threshold and cue timings (1600/1700/380/480) are bare numbers. `.match-prop-card-face { --prop-size: 76px }` and `.match-prop-card-slot { --prop-size: 84px }` are now always overridden by the hit card-board rule (only HIT uses those props) and can go. Nothing new runs per redraw for other games beyond a map lookup and a role check."
+            }
+          ],
+          "commit": "2904f31aed9aed20c6698ad34bf9e1454d61ab42",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "18d56b18-6a12-45bc-9be8-fe776d44e1a2",
+          "createdAt": "2026-12-06T05:38:56.594Z",
+          "finishedAt": "2026-12-06T05:50:20.626Z"
+        }
+      }
+    },
+    {
+      "sequence": 197,
+      "at": "2026-12-06T05:50:22.894Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "38bef352-f23f-4e76-a526-c3ce9da6e97b",
+          "owner": "heavy-reviewer",
+          "status": "reviewing",
+          "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+          "createdAt": "2026-12-06T05:50:22.894Z"
+        }
+      }
+    },
+    {
+      "sequence": 198,
+      "at": "2026-12-06T05:51:10.744Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The round-one P1 and P2 are fixed: at 844x390 and 390x664 with four and seven seats every hand rock, chip, the lock button, the rock to lift and the pass button are in view and hit at their centre, the turn line keeps 29px, the page and stage do not scroll; the 봇 tag is visible in every phase including the ranking with names on one line; destroy() leaves no ghost; 390x844 and 1280x800 measure exactly as in round one. Three P2 remain from the compact rules and an untested tablet size: the hand and chips shrink to 40px at 390 wide, the chips and lock button are cut off at 844x390 with seven seats, and at 1024x768 a twelve-rock stand's caption is clipped.",
+        "review": {
+          "id": "38bef352-f23f-4e76-a526-c3ce9da6e97b",
+          "owner": "heavy-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The round-one P1 and P2 are fixed: at 844x390 and 390x664 with four and seven seats every hand rock, chip, the lock button, the rock to lift and the pass button are in view and hit at their centre, the turn line keeps 29px, the page and stage do not scroll; the 봇 tag is visible in every phase including the ranking with names on one line; destroy() leaves no ghost; 390x844 and 1280x800 measure exactly as in round one. Three P2 remain from the compact rules and an untested tablet size: the hand and chips shrink to 40px at 390 wide, the chips and lock button are cut off at 844x390 with seven seats, and at 1024x768 a twelve-rock stand's caption is clipped.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:491,493 (T060 acceptance 'Hand rocks are at least 44px high ... at 390 wide')",
+              "message": "Inside @container stage (max-height: 600px) the hand tiles become 40px high and the chips 40x40, so at 390x664 (390 wide, the common Safari viewport) the T060 hand line fails (was 48px; chips 44px) and the touch targets fall under 44px. Repro: fit2.mjs SEATS=4 or 7 at 390x664: '무게 0 바위' 43x40, '적색 칩 2개' 40x40. The upright short tray is a fixed 150px and holds 44px rows easily (44 + 4 + 44 = 92px), so keep 44px or more there; if the sideways layout needs smaller pieces, scope the reduction to it and record the size in the result."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:470-493 (T061 compact rules) in the wide short layout of public/play.css:464-468",
+              "message": "DESIGN-7 'no control covered or cut off': at 844x390 with seven seats in the select phase the tray is 286-362 but the chips sit at 330-370 and '칩과 바위 뒤집어 놓기' at 330-374, so their bottom 8-12px is clipped by the tray (screenshot review-heavy/r2-844x390-7-select.png; centres still hit). Four seats and the place phase fit. Fix so the select row fits the 76px tray with seven seats (for example the chips and the lock button on the hand's row or a tighter seat block, such as less gap or four columns while playing), and verify every tray control's whole box lies inside the tray at 844x390 with seven seats."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tabletop.css:349-353 with :394 and :442 (T060 stand sizing; seen at 1024x768)",
+              "message": "At 1024x768 (iPad landscape; the stage is 566px so the compact rules apply) with seven seats and a twelve-rock pile the red stand's caption '적색 · 바위 12개' is clipped to 10px of its 15.6px line box (review-heavy/stand.mjs: caption 367-377 in a rack ending 382; screenshot r2-1024x768-7-place.png shows the lower half cut). The rock count is the penalty a topple would cost, a decision fact DESIGN-7 keeps readable on the table. This was already so at d96497a (caption 7px), which round one did not measure at this size. Meanwhile the tray keeps min-height 202px with about 100px of content. Fix so the pile gives way before the caption (for example give the pile's height formula the caption's real line height, or let the tray release its reserve on a short wide stage), and check 1024x768 and 1280x720 with a twelve-rock pile and seven seats."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T061.heavy-seats-collapse.md:23, spec/tasks/T060.heavy-stand-totals.md (result)",
+              "message": "The T061 outcome still lists '(봇)' among words that 'stay in the seat's text as visually hidden text' before saying a visible tag was added. The T060 outcome says the hand rocks are 48px tiles without noting the 40px short-stage size. Bring both results in line with the code."
+            },
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css:470-497",
+              "message": "At 844x390 in the finished phase the tray's words show a half-cut line under '경기 종료' (scrollable, no controls; r2-844x390-7-finished.png). At 390x664 with seven seats the stands jump 39px between play and the result (recorded in T061 limits). Both are outside the acceptance sizes; worth smoothing if the tray rules are touched again."
+            }
+          ],
+          "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+          "createdAt": "2026-12-06T05:50:22.894Z",
+          "finishedAt": "2026-12-06T05:51:10.744Z"
+        }
+      }
+    },
+    {
+      "sequence": 199,
+      "at": "2026-12-06T06:12:50.263Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "Coordinator: yield the worker slot for a moment so the reviewed Heavy 13 fix can be resubmitted; the worker keeps implementing and the attempt returns to doing right after"
+      }
+    },
+    {
+      "sequence": 200,
+      "at": "2026-12-06T06:12:54.972Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+            "owner": "heavy-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "public/tabletop.css:400-404 (T061 .heavy-seats/.heavy-slot), with public/tabletop.css:344 (T060) under public/play.css:464-468",
+                "message": "T060/T061 DESIGN-7 regression in the wide short layout. Repro: practice room at 844x390 (Chromium, touch), inject a seven-seat state (scratchpad/review-heavy/fit.mjs, SEATS=7). Seats grid is 341x227 with 4 rows of 56px slots and overflows the table bottom (366 vs 355); .heavy-tray is 341x0 (scrollHeight 184, clientHeight 0), so every hand rock, chip, '칩과 바위 뒤집어 놓기', the place-phase rock and '한 번 패스' sit at y 399-542 outside the viewport and elementFromPoint misses them: the player cannot act. The turn line ('6 / 14라운드 · 내 차례') is squashed to 0px height (the new overflow:hidden on .heavy-table > .gomoku-message lets the auto row shrink). With SEATS=4 the tray is 69px and in the place phase the rock and the pass button (y 363) are below it, reachable only by scrolling the tray. Base 6679d1a at the same size kept the 4-seat pass button and rock in view (tray 98px) and gave the 7-seat tray 45px. Screens: review-heavy/l7-place.png, l4-place.png, b4-place.png. Fix within tabletop.css: give the heavy seats a compact form scoped to the wide short layout (same @media (max-height:520px) + @container stage (min-width:460px) and (min-aspect-ratio:5/4) condition) so seven slots leave the tray room for the whole hand and the lock/pass buttons (e.g. shorter slots, more columns or a single-line slot), and keep the turn line from collapsing; if play.css:464-468 itself must change, stop and report as the task says. Verify by driver at 844x390 with four and seven seats in select and place phases: every tray control inView and hit at its centre, turn line visible, no page scroll."
+              },
+              {
+                "priority": "P2",
+                "where": "public/heavy-view.js:231 with public/tabletop.css:419 (T061)",
+                "message": "GAMES-11 ('label their results' for computer players): the visible ' (봇)' became .heavy-hint (visually hidden), and in the finished phase the ranking slots are the only per-player result on screen (app.js:776 hides #standings for Heavy 13; the winner line at app.js:778 labels only the winners). Repro: seven-seat finished state at 390x844 (review-heavy/p7-390x844-finished.png): ranks 3-6 show '3번 컴퓨터 2' etc. with no visible bot mark; a human may also be named '컴퓨터 1' (addBot only skips taken names), so the name alone does not label. Every other table (gomoku, garden, roulette, wall, tournament) keeps a visible bot mark. Fix: keep a compact visible bot mark that does not break the one-line name, at least in the ranking (e.g. a small '봇' tag in the note/bet area or restore ' (봇)' in the finished phase where the bet area holds only the rank), and keep the hidden text for the playing phases if desired."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:381",
+                "message": "T060: the second set's first round is a second hard-coded number (8) beside LIMIT; name it (e.g. SECOND_SET = 8, mirroring games/heavy-table.mjs:66) like LIMIT/NEAR."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:400",
+                "message": "T061: destroy() does not cancel `flights`; ghosts appended to document.body keep flying up to ~0.8s after the table is unmounted (measured: 3 ghosts right after unmount, 0 after 1.2s). Harmless (pointer-events:none, aria-hidden) but cancelling them in destroy() is cleaner."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css:395-397",
+                "message": "T060: .heavy-more is declared in two consecutive rules (the old shared '.heavy-weight, .heavy-more' line was split); merge them."
+              }
+            ],
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+            "createdAt": "2026-12-06T05:26:31.276Z",
+            "finishedAt": "2026-12-06T05:32:47.759Z",
+            "invalidatedAt": "2026-12-06T05:44:48.613Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "38bef352-f23f-4e76-a526-c3ce9da6e97b",
+            "owner": "heavy-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The round-one P1 and P2 are fixed: at 844x390 and 390x664 with four and seven seats every hand rock, chip, the lock button, the rock to lift and the pass button are in view and hit at their centre, the turn line keeps 29px, the page and stage do not scroll; the 봇 tag is visible in every phase including the ranking with names on one line; destroy() leaves no ghost; 390x844 and 1280x800 measure exactly as in round one. Three P2 remain from the compact rules and an untested tablet size: the hand and chips shrink to 40px at 390 wide, the chips and lock button are cut off at 844x390 with seven seats, and at 1024x768 a twelve-rock stand's caption is clipped.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:491,493 (T060 acceptance 'Hand rocks are at least 44px high ... at 390 wide')",
+                "message": "Inside @container stage (max-height: 600px) the hand tiles become 40px high and the chips 40x40, so at 390x664 (390 wide, the common Safari viewport) the T060 hand line fails (was 48px; chips 44px) and the touch targets fall under 44px. Repro: fit2.mjs SEATS=4 or 7 at 390x664: '무게 0 바위' 43x40, '적색 칩 2개' 40x40. The upright short tray is a fixed 150px and holds 44px rows easily (44 + 4 + 44 = 92px), so keep 44px or more there; if the sideways layout needs smaller pieces, scope the reduction to it and record the size in the result."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:470-493 (T061 compact rules) in the wide short layout of public/play.css:464-468",
+                "message": "DESIGN-7 'no control covered or cut off': at 844x390 with seven seats in the select phase the tray is 286-362 but the chips sit at 330-370 and '칩과 바위 뒤집어 놓기' at 330-374, so their bottom 8-12px is clipped by the tray (screenshot review-heavy/r2-844x390-7-select.png; centres still hit). Four seats and the place phase fit. Fix so the select row fits the 76px tray with seven seats (for example the chips and the lock button on the hand's row or a tighter seat block, such as less gap or four columns while playing), and verify every tray control's whole box lies inside the tray at 844x390 with seven seats."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:349-353 with :394 and :442 (T060 stand sizing; seen at 1024x768)",
+                "message": "At 1024x768 (iPad landscape; the stage is 566px so the compact rules apply) with seven seats and a twelve-rock pile the red stand's caption '적색 · 바위 12개' is clipped to 10px of its 15.6px line box (review-heavy/stand.mjs: caption 367-377 in a rack ending 382; screenshot r2-1024x768-7-place.png shows the lower half cut). The rock count is the penalty a topple would cost, a decision fact DESIGN-7 keeps readable on the table. This was already so at d96497a (caption 7px), which round one did not measure at this size. Meanwhile the tray keeps min-height 202px with about 100px of content. Fix so the pile gives way before the caption (for example give the pile's height formula the caption's real line height, or let the tray release its reserve on a short wide stage), and check 1024x768 and 1280x720 with a twelve-rock pile and seven seats."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/tasks/T061.heavy-seats-collapse.md:23, spec/tasks/T060.heavy-stand-totals.md (result)",
+                "message": "The T061 outcome still lists '(봇)' among words that 'stay in the seat's text as visually hidden text' before saying a visible tag was added. The T060 outcome says the hand rocks are 48px tiles without noting the 40px short-stage size. Bring both results in line with the code."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css:470-497",
+                "message": "At 844x390 in the finished phase the tray's words show a half-cut line under '경기 종료' (scrollable, no controls; r2-844x390-7-finished.png). At 390x664 with seven seats the stands jump 39px between play and the result (recorded in T061 limits). Both are outside the acceptance sizes; worth smoothing if the tray rules are touched again."
+              }
+            ],
+            "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+            "createdAt": "2026-12-06T05:50:22.894Z",
+            "finishedAt": "2026-12-06T05:51:10.744Z",
+            "invalidatedAt": "2026-12-06T06:12:54.972Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 201,
+      "at": "2026-12-06T06:13:01.393Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+        "submittedAt": "2026-12-06T06:13:01.393Z",
+        "steps": [
+          {
+            "taskId": "T060",
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "at": "2026-12-06T05:24:35.552Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T05:24:29.360Z",
+                "finishedAt": "2026-12-06T05:24:35.419Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T061",
+            "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+            "at": "2026-12-06T06:13:01.381Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:12:55.148Z",
+                "finishedAt": "2026-12-06T06:13:01.239Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T06:12:55.148Z",
+            "finishedAt": "2026-12-06T06:13:01.239Z"
+          }
+        ],
+        "verifiedCommit": "01920b90537e9960a883775bb32ab1ed893d6e3f"
+      }
+    },
+    {
+      "sequence": 202,
+      "at": "2026-12-06T06:13:05.359Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T067",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 203,
+      "at": "2026-12-06T06:13:27.719Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5343a3e4-42ca-49a6-9c8e-fdfd3805c73d",
+          "owner": "heavy-reviewer",
+          "status": "reviewing",
+          "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+          "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+          "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+          "createdAt": "2026-12-06T06:13:27.719Z"
+        }
+      }
+    },
+    {
+      "sequence": 204,
+      "at": "2026-12-06T06:17:22.645Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 205,
+      "at": "2026-12-06T06:17:23.397Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T065",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T065: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 206,
+      "at": "2026-12-06T06:18:43.109Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "reviewing",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다.",
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "01afebf5-89dc-4844-b8d3-c5e0aff7a4db",
+            "owner": "heavy-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Portrait 390x844 and 1280x800 hold up and the overlays are safe, but on a phone held sideways (844x390, the wide short layout) the new 56px two-column seat slots take the right column's height: with seven seats the tray gets 0px, so the hand, the lock button, the rock to lift and the pass button cannot be seen or pressed, and the turn line collapses to 0px; with four seats the place-phase rock and pass button drop below the 69px tray. The final ranking also no longer labels computer players visibly (GAMES-11).",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "public/tabletop.css:400-404 (T061 .heavy-seats/.heavy-slot), with public/tabletop.css:344 (T060) under public/play.css:464-468",
+                "message": "T060/T061 DESIGN-7 regression in the wide short layout. Repro: practice room at 844x390 (Chromium, touch), inject a seven-seat state (scratchpad/review-heavy/fit.mjs, SEATS=7). Seats grid is 341x227 with 4 rows of 56px slots and overflows the table bottom (366 vs 355); .heavy-tray is 341x0 (scrollHeight 184, clientHeight 0), so every hand rock, chip, '칩과 바위 뒤집어 놓기', the place-phase rock and '한 번 패스' sit at y 399-542 outside the viewport and elementFromPoint misses them: the player cannot act. The turn line ('6 / 14라운드 · 내 차례') is squashed to 0px height (the new overflow:hidden on .heavy-table > .gomoku-message lets the auto row shrink). With SEATS=4 the tray is 69px and in the place phase the rock and the pass button (y 363) are below it, reachable only by scrolling the tray. Base 6679d1a at the same size kept the 4-seat pass button and rock in view (tray 98px) and gave the 7-seat tray 45px. Screens: review-heavy/l7-place.png, l4-place.png, b4-place.png. Fix within tabletop.css: give the heavy seats a compact form scoped to the wide short layout (same @media (max-height:520px) + @container stage (min-width:460px) and (min-aspect-ratio:5/4) condition) so seven slots leave the tray room for the whole hand and the lock/pass buttons (e.g. shorter slots, more columns or a single-line slot), and keep the turn line from collapsing; if play.css:464-468 itself must change, stop and report as the task says. Verify by driver at 844x390 with four and seven seats in select and place phases: every tray control inView and hit at its centre, turn line visible, no page scroll."
+              },
+              {
+                "priority": "P2",
+                "where": "public/heavy-view.js:231 with public/tabletop.css:419 (T061)",
+                "message": "GAMES-11 ('label their results' for computer players): the visible ' (봇)' became .heavy-hint (visually hidden), and in the finished phase the ranking slots are the only per-player result on screen (app.js:776 hides #standings for Heavy 13; the winner line at app.js:778 labels only the winners). Repro: seven-seat finished state at 390x844 (review-heavy/p7-390x844-finished.png): ranks 3-6 show '3번 컴퓨터 2' etc. with no visible bot mark; a human may also be named '컴퓨터 1' (addBot only skips taken names), so the name alone does not label. Every other table (gomoku, garden, roulette, wall, tournament) keeps a visible bot mark. Fix: keep a compact visible bot mark that does not break the one-line name, at least in the ranking (e.g. a small '봇' tag in the note/bet area or restore ' (봇)' in the finished phase where the bet area holds only the rank), and keep the hidden text for the playing phases if desired."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:381",
+                "message": "T060: the second set's first round is a second hard-coded number (8) beside LIMIT; name it (e.g. SECOND_SET = 8, mirroring games/heavy-table.mjs:66) like LIMIT/NEAR."
+              },
+              {
+                "priority": "P3",
+                "where": "public/heavy-view.js:400",
+                "message": "T061: destroy() does not cancel `flights`; ghosts appended to document.body keep flying up to ~0.8s after the table is unmounted (measured: 3 ghosts right after unmount, 0 after 1.2s). Harmless (pointer-events:none, aria-hidden) but cancelling them in destroy() is cleaner."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css:395-397",
+                "message": "T060: .heavy-more is declared in two consecutive rules (the old shared '.heavy-weight, .heavy-more' line was split); merge them."
+              }
+            ],
+            "commit": "d96497a7d38f9f7feaed713eddfe57df65bba3ce",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "4414270b-32a7-46f7-87b8-91ba27d69dfc",
+            "createdAt": "2026-12-06T05:26:31.276Z",
+            "finishedAt": "2026-12-06T05:32:47.759Z",
+            "invalidatedAt": "2026-12-06T05:44:48.613Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "38bef352-f23f-4e76-a526-c3ce9da6e97b",
+            "owner": "heavy-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The round-one P1 and P2 are fixed: at 844x390 and 390x664 with four and seven seats every hand rock, chip, the lock button, the rock to lift and the pass button are in view and hit at their centre, the turn line keeps 29px, the page and stage do not scroll; the 봇 tag is visible in every phase including the ranking with names on one line; destroy() leaves no ghost; 390x844 and 1280x800 measure exactly as in round one. Three P2 remain from the compact rules and an untested tablet size: the hand and chips shrink to 40px at 390 wide, the chips and lock button are cut off at 844x390 with seven seats, and at 1024x768 a twelve-rock stand's caption is clipped.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:491,493 (T060 acceptance 'Hand rocks are at least 44px high ... at 390 wide')",
+                "message": "Inside @container stage (max-height: 600px) the hand tiles become 40px high and the chips 40x40, so at 390x664 (390 wide, the common Safari viewport) the T060 hand line fails (was 48px; chips 44px) and the touch targets fall under 44px. Repro: fit2.mjs SEATS=4 or 7 at 390x664: '무게 0 바위' 43x40, '적색 칩 2개' 40x40. The upright short tray is a fixed 150px and holds 44px rows easily (44 + 4 + 44 = 92px), so keep 44px or more there; if the sideways layout needs smaller pieces, scope the reduction to it and record the size in the result."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:470-493 (T061 compact rules) in the wide short layout of public/play.css:464-468",
+                "message": "DESIGN-7 'no control covered or cut off': at 844x390 with seven seats in the select phase the tray is 286-362 but the chips sit at 330-370 and '칩과 바위 뒤집어 놓기' at 330-374, so their bottom 8-12px is clipped by the tray (screenshot review-heavy/r2-844x390-7-select.png; centres still hit). Four seats and the place phase fit. Fix so the select row fits the 76px tray with seven seats (for example the chips and the lock button on the hand's row or a tighter seat block, such as less gap or four columns while playing), and verify every tray control's whole box lies inside the tray at 844x390 with seven seats."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tabletop.css:349-353 with :394 and :442 (T060 stand sizing; seen at 1024x768)",
+                "message": "At 1024x768 (iPad landscape; the stage is 566px so the compact rules apply) with seven seats and a twelve-rock pile the red stand's caption '적색 · 바위 12개' is clipped to 10px of its 15.6px line box (review-heavy/stand.mjs: caption 367-377 in a rack ending 382; screenshot r2-1024x768-7-place.png shows the lower half cut). The rock count is the penalty a topple would cost, a decision fact DESIGN-7 keeps readable on the table. This was already so at d96497a (caption 7px), which round one did not measure at this size. Meanwhile the tray keeps min-height 202px with about 100px of content. Fix so the pile gives way before the caption (for example give the pile's height formula the caption's real line height, or let the tray release its reserve on a short wide stage), and check 1024x768 and 1280x720 with a twelve-rock pile and seven seats."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/tasks/T061.heavy-seats-collapse.md:23, spec/tasks/T060.heavy-stand-totals.md (result)",
+                "message": "The T061 outcome still lists '(봇)' among words that 'stay in the seat's text as visually hidden text' before saying a visible tag was added. The T060 outcome says the hand rocks are 48px tiles without noting the 40px short-stage size. Bring both results in line with the code."
+              },
+              {
+                "priority": "P3",
+                "where": "public/tabletop.css:470-497",
+                "message": "At 844x390 in the finished phase the tray's words show a half-cut line under '경기 종료' (scrollable, no controls; r2-844x390-7-finished.png). At 390x664 with seven seats the stands jump 39px between play and the result (recorded in T061 limits). Both are outside the acceptance sizes; worth smoothing if the tray rules are touched again."
+              }
+            ],
+            "commit": "298b149c71d2eca51ba3bd85771f69e47d63ee82",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "b409a563-1f6a-4dad-a3f8-5a67e49481e5",
+            "createdAt": "2026-12-06T05:50:22.894Z",
+            "finishedAt": "2026-12-06T05:51:10.744Z",
+            "invalidatedAt": "2026-12-06T06:12:54.972Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "5343a3e4-42ca-49a6-9c8e-fdfd3805c73d",
+            "owner": "heavy-reviewer",
+            "status": "reviewing",
+            "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+            "baseCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
+            "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+            "createdAt": "2026-12-06T06:13:27.719Z",
+            "invalidatedAt": "2026-12-06T06:18:43.109Z",
+            "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 207,
+      "at": "2026-12-06T06:19:00.246Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "aac340f5-61b3-474b-b2eb-6dc68fef1afc",
+          "owner": "heavy-reviewer",
+          "status": "reviewing",
+          "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+          "baseCommit": "543d1c35375bf7638127cad3c474cc5888aae0a7",
+          "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+          "createdAt": "2026-12-06T06:19:00.246Z"
+        }
+      }
+    },
+    {
+      "sequence": 208,
+      "at": "2026-12-06T06:19:19.020Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "reason": null,
+        "review": {
+          "id": "aac340f5-61b3-474b-b2eb-6dc68fef1afc",
+          "owner": "heavy-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Re-reviewed on the new assignment (base 543d1c3, same commit 01920b9). The upstream change since the first claim is GAMES r24 (five bot levels, GAMES-20). It touches no public/ file or task file. GAMES-11's 'display computer players by name and label their results' is unchanged, and 543d1c3 merges with 01920b9 cleanly, so the measurements of 01920b9 hold. The three round-two P2 findings are fixed, measured on a served copy of 01920b9 with injected 2- and 7-seat states in select, reveal, place and finished phases at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800. (1) At 390x664 the smallest tray control is 44x44 (hand tiles 48px high, chips 44x44); every size has min 44x44. (2) At 844x390 with seven seats every tray control lies whole inside the 96px tray (266-362) and is hit at its centre, in select and place. (3) Every stand caption, including the twelve-rock '적색 · 바위 12개', is whole (15px or more, inside its stand) at all six sizes, 1024x768 and 1280x720 included. No regressions: the page and the stage never scroll and at most one scroller exists (the sideways tray in play.css, words only). The smallest visible text is 12px. Stand plinth tops are identical across all four phases at every size and seat count. The 390x844 and 1280x800 boxes match rounds one and two. The visible '봇' tag shows in every phase with names on one line. Only public/heavy-view.js, public/tabletop.css and the two task files changed since 6679d1a. npm test: 266 pass.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/tabletop.css:500,504",
+              "message": "The short-stage tray rule is written twice with identical declarations under two conditions (@media not (max-height: 520px) + @container stage (max-height: 600px), and the container query excluding the sideways aspect). One condition, or one rule with a combined selector, would say the same thing."
+            }
+          ],
+          "commit": "01920b90537e9960a883775bb32ab1ed893d6e3f",
+          "baseCommit": "543d1c35375bf7638127cad3c474cc5888aae0a7",
+          "submissionId": "3e219a42-3d1d-462a-b0b1-e80616d5d97e",
+          "createdAt": "2026-12-06T06:19:00.246Z",
+          "finishedAt": "2026-12-06T06:19:19.020Z"
+        }
+      }
+    },
+    {
+      "sequence": 209,
+      "at": "2026-12-06T06:19:39.418Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "2eed75d0-30cf-4d3a-8763-a05c565aed52",
+      "taskId": "T061",
+      "tasks": [
+        "T060",
+        "T061"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

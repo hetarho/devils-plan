@@ -1,5 +1,8 @@
-import { botDueAt, scheduleBots } from "../bot-level.mjs";
+import { botDueAt, botLevel, levelTable, scheduleBots } from "../bot-level.mjs";
 import { randomSource } from "../toolkit.mjs";
+
+// The table's bot pace for a stage. A seat with its own level is scaled from it by `botDueAt`.
+export const botSchedule = levelTable({ beginner: 6100, easy: 4500, normal: 3000, hard: 1800, expert: 1250 });
 
 export function makeGame({ players, seed, difficulty, botDifficulty, now }) {
   return {
@@ -13,7 +16,7 @@ export function stage(game, phase, now, duration = 45000) {
   game.phase = phase;
   game.turn += 1;
   game.dueAt = now + duration;
-  scheduleBots(game, now, { easy: 4500, normal: 3000, hard: 1800 }[game.botDifficulty] ?? 3000);
+  scheduleBots(game, now, botSchedule[botLevel(undefined, game.botDifficulty)]);
 }
 
 export const control = (label, action, detail, tone) => ({ label, action, detail, tone });
