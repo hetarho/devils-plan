@@ -64,6 +64,7 @@
 - 261206 parked review/play-info-261206: F28 shared shell, needs the owner: on a phone the result sheet lists the last record and the deck before the standings, and the status line shows the tournament score ("0점") beside a game own seat score ("5점"), which reads as a contradiction in Gem Black Market. Both are in public/app.js and affect every game.
 
 ## log
+- 261206 gusta-update-ssot PLAY start
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
 - 261206 gusta-update-ssot DESIGN start
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
@@ -83,4 +84,3 @@
 - 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
 - 261205 T049 done
 - 261205 design fence board: rails reach the posts, undrawn edges shown as dashed lines between posts
-- 261205 fix equation-code: show the seal validation reason and distinguish typed submissions
