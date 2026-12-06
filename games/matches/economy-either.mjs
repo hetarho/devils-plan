@@ -1,4 +1,4 @@
-import { botDueAt, botLevel } from "../bot-level.mjs";
+import { botDueAt, botLevel, levelTable } from "../bot-level.mjs";
 import { range } from "../toolkit.mjs";
 import { advanceGarden, createGarden, gardenView, leaveGarden, playGarden } from "../garden.mjs";
 import { createQuiz } from "../../public/puzzles.js";
@@ -12,7 +12,10 @@ const majority = count => Math.floor(count / 2) + 1;
 const half = count => Math.ceil(count / 2);
 const lifeSeats = count => Math.max(1, Math.round(count * 6 / 16));
 const outSeats = count => count >= 5 ? 2 : 1;
-const cubePace = { easy: [22000, 70000], normal: [12000, 45000], hard: [6000, 24000] };
+const cubePace = levelTable({ beginner: [29850, 95000], easy: [22000, 70000], normal: [12000, 45000], hard: [6000, 24000],
+  expert: [4150, 16600] });
+// Chance in twenty that a bot's first cube count is off by one; normal keeps the old one in five.
+const cubeSlip = levelTable({ beginner: 8, easy: 4, normal: 4, hard: 4, expert: 0 });
 const zoneNames = { life: "생활동", jail: "감옥동", out: "탈락", left: "기권" };
 
 const playerFor = (game, id) => game.players.find(row => row.id === id);
@@ -115,7 +118,7 @@ function beginCubes(game, now) {
   for (const row of game.players) {
     const [soonest, latest] = cubePace[botLevel(row, game.botDifficulty)];
     row.cubeAt = now + game.random.int(soonest, latest);
-    row.cubeSlip = game.random.int(1, 5) === 1;
+    row.cubeSlip = game.random.int(1, 20) <= cubeSlip[botLevel(row, game.botDifficulty)];
   }
 }
 

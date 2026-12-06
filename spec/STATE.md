@@ -37,7 +37,6 @@
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
-| T073 | Either Or, Garden and the arena match bots at five levels | GAMES | T070 T072 | todo | - |
 | T074 | Private duel and Hidden Word bots at five levels | GAMES | T070 | todo | - |
 | T075 | Workbench race and Equation Tower bots at five levels | GAMES | T070 | todo | - |
 | T076 | The lobby offers five bot levels and every match runs at all of them | GAMES | T071 T072 T073 T074 T075 | todo | - |

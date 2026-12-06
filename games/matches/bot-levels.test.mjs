@@ -6,6 +6,7 @@ import { GAME_ID } from "../../public/puzzles.js";
 import { atLeast, atMost, BOT_PACE, botLevel, byLevel, levelRank, levelTable } from "../bot-level.mjs";
 import { planBotAnswers } from "../bots.mjs";
 import { createGameQuiz } from "../engine.mjs";
+import { createGarden } from "../garden.mjs";
 import { botSchedule } from "./economy-shared.mjs";
 import { matches } from "./registry.mjs";
 
@@ -72,7 +73,22 @@ test("cube and flag bot answers come sooner and are right more often at each hig
 });
 
 // T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
-const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic"]);
+const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic",
+  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path"]);
+
+test("arena and Garden bot waits get no later from beginner to expert for the same seed", () => {
+  const players = Array.from({ length: 6 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+  for (const id of ["rect-sum", "spot-diff", "card-program", "color-path"]) {
+    const waits = BOT_LEVEL_IDS.map(botDifficulty => {
+      const game = matches.get(id).create({ players: players.slice(0, GAME_BY_ID.get(id).seats), seed: 777, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
+      // Rectangle Count seats each bot at a table after its own wait; the other three keep one table wait.
+      return id === "rect-sum" ? game.seats[0].sitAt - 1000 : game.botWait;
+    });
+    assert.ok(waits.every((wait, index) => index === 0 || wait < waits[index - 1]), id + " " + waits);
+  }
+  const gardenWaits = BOT_LEVEL_IDS.map(botDifficulty => createGarden(players.map(seat => ({ ...seat, botDifficulty })), 777, "normal", 1000).dueAt - 1000);
+  assert.ok(gardenWaits.every((wait, index) => index === 0 || wait < gardenWaits[index - 1]), "garden " + gardenWaits);
+});
 
 test("the shared economy bot schedule gets no later from beginner to expert for the same seed", () => {
   assert.ok(BOT_LEVEL_IDS.every((level, index) => index === 0 || botSchedule[level] < botSchedule[BOT_LEVEL_IDS[index - 1]]));
@@ -99,6 +115,12 @@ test("chosen matches settle with all-bot tables at beginner and expert while the
         rules.advance(game, now);
       }
       assert.ok(game.result, `${id} ${botDifficulty} ended in ${game.phase}`);
+      if (id === "branch-choice") {
+        assert.equal(game.garden.seats.length, 16);
+        assert.equal(game.garden.events.filter(event => event.action === "choose").length, 16);
+        assert.equal(game.garden.events.filter(event => event.action === "place" || event.action === "pass").length, 16);
+        assert.ok(game.garden.placements.length > 0);
+      }
       for (const player of players) {
         const score = game.result.scores[player.id];
         assert.ok(Number.isFinite(score) && score >= 0 && score <= 1, `${id} ${botDifficulty} score for ${player.id}`);
