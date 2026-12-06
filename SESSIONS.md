@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
-| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T05:25Z | T070 | gusta-session-start-botlevel-45d54df6 | 2e8ae40cf36e | 29eabb07b3717a0470e9ae5f |
+| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T05:26Z | - | gusta-session-start-botlevel-45d54df6 | 2e8ae40cf36e | 29eabb07b3717a0470e9ae5f |
 | replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:25Z | 2026-12-06T05:25Z | - | gusta-session-start-replay-5d2f9f57 | 09e4f4073006 | 817c579e2c0355b484d835e1 |
 
 ## inbox
@@ -77,8 +77,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T069 | replay | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 2026-12-06T05:24Z |
+| T070 | botlevel | gusta-session-start-botlevel-45d54df6 | 2e8ae40cf36e | 2026-12-06T05:26Z |
 
 ## log
+- 261206 T070 done
 - 261206 botlevel: re-add two GAMES-20 decided lines without a doubled percent sign
 - 261206 gusta-create-task GAMES r24 → T070 T071 T072 T073 T074 T075 T076 T077 T078 T079
 - 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
@@ -98,4 +100,3 @@
 - 261205 T056 integrated
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
 - 261205 gusta-update-ssot ARCH start
-- 261205 resart: owner asked to publish; pushed main fb9aa64..e6a67ac at 19:31 KST after npm test 264 pass and 18 screen flows on e6a67ac; CI/CD run 47509820295 test, build, rollout success; site serves the four atlases; the owner chose to deploy while a 16-player tournament room was open
