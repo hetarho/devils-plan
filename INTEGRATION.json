@@ -382,8 +382,8 @@
       "branch": "gusta-session-start-replay-5d2f9f57",
       "head": "09e4f407300671ab54bfc690d6b9d74ed68ae97d",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-06T05:24:37.981Z",
+      "status": "paused",
+      "at": "2026-12-06T05:24:40.594Z",
       "agentChecks": [
         {
           "id": "T069-results-replay",
@@ -410,7 +410,8 @@
           "duplicationReason": "No existing browser suite covers the practice results screen, and this check adds no e2e suite."
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     },
     "29eabb07b3717a0470e9ae5f": {
       "id": "29eabb07b3717a0470e9ae5f",
