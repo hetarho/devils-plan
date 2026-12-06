@@ -529,11 +529,36 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-botplay-beffbd9d",
-      "head": "b2d917d827b2f014a520772394567fd9867d5b8f",
+      "head": "f05eed83ae3e77b9eea093d8d4c1c247ec9fb87c",
       "land": "main",
       "status": "working",
-      "at": "2026-12-06T06:51:39.171Z",
-      "agentChecks": [],
+      "at": "2026-12-06T06:55:43.493Z",
+      "agentChecks": [
+        {
+          "id": "T085-practice-picker",
+          "scenario": "Practice offers five computer levels when the game seats opponents, and the longest inherited label fits on mobile.",
+          "steps": [
+            "At a 390 px Chromium viewport choose Cube Count, then both Rectangle Count progressions.",
+            "Choose Russian Roulette and start it with easy game difficulty and expert computers.",
+            "Open a casual lobby, set the room to expert and add a bot using the default."
+          ],
+          "expected": "Solo practice has no bot selector. Practice with opponents offers five ordered levels and starts with the chosen one. The full inherited label fits in its seat select.",
+          "observed": "The solo and main Rectangle Count modes hid the selector, and the exile variant showed it. Russian Roulette started at easy with three expert computers. The inherited expert label used about 114 px of the 141.5 px control.",
+          "evidence": [
+            "/tmp/devils-botlevel.IdaoYV/practice-picker.png",
+            "/tmp/devils-botlevel.IdaoYV/mobile-inherited-level.png",
+            "spec/tasks/done/T085.practice-bot-levels.md"
+          ],
+          "status": "pass",
+          "reason": "Chromium mobile viewport against the local server.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "The browser check covers the picker and the visual width. The deterministic tests cover invalid requests, replay, and returning to the picker."
+        }
+      ],
       "verificationCommands": []
     }
   },
