@@ -43,6 +43,9 @@ function squareCount(numbers, size, target) {
 // against the reference player of games/calibration (GAMES-20); easy and beginner sit just below it to keep the order.
 const rectPace = levelTable({ beginner: [101800, 203550, 6], easy: [75000, 150000, 7], normal: [40000, 100000, 8],
   hard: [18000, 45000, 85], expert: [12450, 31150, 100] });
+// A full team shares its first buzz and any resulting lock. Its normal accuracy is calibrated against a team
+// of three independent reference players (GAMES-20).
+const fullTeamNormalAccuracy = 12;
 const rectAction = (label, type, data = {}) => ({ label, action: { type, ...data } });
 const rectTeamOf = (game, seat) => game.teams.find(team => team.id === seat?.team);
 const rectOpen = (game, team) => Boolean(team) && !team.won && !game.locked.includes(team.id) && team.members.some(seat => !seat.left);
@@ -236,7 +239,10 @@ const rectangles = {
       } else if (game.phase === "guess") {
         const seat = game.seats.find(player => player.id === game.buzzer);
         if (seat.bot && now >= seat.sayAt) {
-          const right = game.random.int(1, 100) <= rectPace[botLevel(seat, game.botDifficulty)][2];
+          const level = botLevel(seat, game.botDifficulty);
+          const fullTeams = !game.drafted && game.teams.length > 1 && game.teams.every(team => team.members.length === 3);
+          const accuracy = level === "normal" && fullTeams ? fullTeamNormalAccuracy : rectPace[level][2];
+          const right = game.random.int(1, 100) <= accuracy;
           this.act(game, seat.id, { type: "say", value: right ? game.answer : game.answer + game.random.pick(game.answer > 1 ? [-2, -1, 1, 2] : [1, 2]) }, seat.sayAt);
         } else if (now >= game.dueAt) rectangleSay(game, seat, null, game.dueAt);
       }

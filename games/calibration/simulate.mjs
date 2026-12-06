@@ -61,6 +61,28 @@ const rectPlaces = game => Object.fromEntries(game.seats.map(seat => {
   return [seat.id, seat.left ? -1 : team.won ? 1000 - team.won : team.score];
 }));
 
+// Two complete three-person teams, one all bots and one all reference players. Rotate the seats and table numbers.
+const rectTeams = registry("rect-sum", {
+  seats: 6, teamSize: 3, reference: createRectReference,
+  players(seats, level, index) {
+    const players = [BOT, "r1", "bot2", "r2", "bot3", "r3"];
+    const from = index % seats;
+    return [...players.slice(from), ...players.slice(0, from)].map(id => ({
+      id, name: id, bot: id.startsWith(BOT), botDifficulty: level,
+    }));
+  },
+  prepare(rules, game, players, index) {
+    for (const player of players) {
+      const team = (Number(player.bot) + index) % 2;
+      if (!rules.act(game, player.id, { type: "join", team }, 0)) throw new Error(`Could not seat ${player.id}`);
+    }
+  },
+  scores: game => Object.fromEntries(game.teams.map(team => [
+    team.members.some(player => player.id === BOT) ? BOT : "reference",
+    team.won ? 1000 - team.won : team.score,
+  ])),
+});
+
 // Demo reference for the harness: on each turn it plays the first control its own view offers, and waits otherwise.
 // It shows the loop works; it is not an average player and its rates are not calibration results.
 const createFirstControlReference = () => ({
@@ -202,10 +224,10 @@ const adapters = {
   // of the seats have won. Ranked by the match's own order (result.ranking): winners by the order they won, then the
   // others by correct calls. The seat index that breaks the last ties in result.ranking is left out, so those ties are
   // shared. result.scores alone would tie the first and second winner. `--variant exile` swaps in the exile match:
-  // one correct call survives, all but one seat survive, measured as survival against that share. Team mode is not
-  // measured: a team result mixes the bot with reference teammates.
+  // one correct call survives, all but one seat survive, measured as survival against that share.
+  // Team mode measures a two-team win rate, a tie counting half.
   "rect-sum": everySeatSolo(registry("rect-sum", { seats: 4, reference: createRectReference, scores: rectPlaces,
-    variants: { exile: registry("rect-sum", { seats: 4, reference: createRectReference, measure: "survival",
+    variants: { team: rectTeams, exile: registry("rect-sum", { seats: 4, reference: createRectReference, measure: "survival",
       survived: game => game.result.scores[BOT] >= 1, average: game => game.needed / game.seats.length }) } })),
   // Spot the Difference: three scenes, five changed cells each, the two lowest seats out, a tie on the line replayed.
   "spot-diff": registry("spot-diff", { seats: 4, reference: createSpotReference }),

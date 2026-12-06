@@ -52,10 +52,11 @@ function rejected(context, id, move, reason) {
 // now + tick; the match advances to it, then each due reference acts on its current view. Stops at game.result.
 export function playMatch(adapter, { level, seed, index, seats, variant }) {
   const rules = registry.get(adapter.game);
-  const players = seatPlayers(seats, level, index);
+  const players = adapter.players?.(seats, level, index) ?? seatPlayers(seats, level, index);
   const settings = { players, seed, difficulty: "normal", botDifficulty: level, now: 0, ...adapter.settings,
     ...(variant && { matchVariant: variant }) };
   const game = rules.create(settings);
+  adapter.prepare?.(rules, game, players, index);
   const context = `${adapter.game} match ${seed} at ${level}`;
   const references = players.filter(player => !player.bot)
     .map((player, order) => [player.id, adapter.reference(player.id, seed * 7 + order + 1, { seats, variant })]);
@@ -96,13 +97,18 @@ export function runRegistry(adapter, { name, matches, seed, levels, seats = adap
   const rules = registry.get(adapter.game);
   if (!rules) throw new Error(`${adapter.game} is not in games/matches/registry.mjs`);
   if (!Number.isInteger(seats) || seats < 2) throw new Error("a calibration table needs at least two seats");
+  const teamSize = adapter.teamSize;
+  if (teamSize && seats !== adapter.seats) throw new Error(`${name} ${variant} requires ${adapter.seats} seats`);
+  const units = teamSize ? seats / teamSize : seats;
+  const table = teamSize ? `${seats} seats, ${teamSize} bots vs ${teamSize} reference players, rotating seats and tables` :
+    `${seats} seats, bot seat index rotates 0–${seats - 1} among ${seats - 1} reference seats`;
   const source = randomSource(seed);
   const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
   const measure = adapter.measure ?? "rank";
   const lines = [`game ${name} (${adapter.game}${variant ? ` ${variant}` : ""}) | matches ${matches} per level | seed ${seed} | ` +
-    `${seats} seats, bot seat index rotates 0–${seats - 1} among ${seats - 1} reference seats | measure ${measure}`];
+    `${table} | measure ${measure}`];
   if (measure === "survival") lines.push("level     survived  rate target   diff   95% interval");
-  else lines.push(`level      rate target   95% interval${seats > 2 ? "   1/N wins share" : ""}`);
+  else lines.push(`level      rate target   95% interval${units > 2 ? "   1/N wins share" : ""}`);
   for (const level of levels) {
     const runs = seeds.map((match, index) => playMatch(adapter, { level, seed: match, index, seats, variant }));
     if (measure === "survival") {
@@ -116,7 +122,7 @@ export function runRegistry(adapter, { name, matches, seed, levels, seats = adap
     const scores = runs.map(game => adapter.scores?.(game) ?? game.result.scores);
     const { mean, low, high } = meanInterval(scores.map(row => relativeRank(row)));
     let line = `${level.padEnd(9)} ${percent(mean)}% ${percent(.5)}% ${percent(low)}–${percent(high)}%`;
-    if (seats > 2) line += ` ${percent(scores.reduce((total, row) => total + winShare(row), 0) / matches)}% ${percent(1 / seats)}%`;
+    if (units > 2) line += ` ${percent(scores.reduce((total, row) => total + winShare(row), 0) / matches)}% ${percent(1 / units)}%`;
     lines.push(line);
   }
   return lines.join("\n");
