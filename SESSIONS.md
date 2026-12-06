@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
-| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T05:35Z | T073 | gusta-session-start-botlevel-45d54df6 | 360993323578 | 29eabb07b3717a0470e9ae5f |
+| botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T05:40Z | - | gusta-session-start-botlevel-45d54df6 | 360993323578 | 29eabb07b3717a0470e9ae5f |
 | replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:25Z | 2026-12-06T05:25Z | - | gusta-session-start-replay-5d2f9f57 | 09e4f4073006 | 817c579e2c0355b484d835e1 |
 
 ## inbox
@@ -82,8 +82,10 @@
 | T070 | botlevel | gusta-session-start-botlevel-45d54df6 | 2e8ae40cf36e | 2026-12-06T05:26Z |
 | T071 | botlevel | gusta-session-start-botlevel-45d54df6 | 7e518428904e | 2026-12-06T05:30Z |
 | T072 | botlevel | gusta-session-start-botlevel-45d54df6 | 91fc351c915a | 2026-12-06T05:35Z |
+| T073 | botlevel | gusta-session-start-botlevel-45d54df6 | 360993323578 | 2026-12-06T05:40Z |
 
 ## log
+- 261206 T073 done
 - 261206 T072 done
 - 261206 T071 done
 - 261206 T070 done
@@ -103,4 +105,3 @@
 - 261205 T051 T052 T053 integrated
 - 261205 gusta-create-task F22-F24 -> T057 T058 T059; views lane integrated 9269bac; shell lane changes_requested (2 P2)
 - 261205 T054 T055 integrated
-- 261205 T056 integrated
