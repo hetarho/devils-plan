@@ -39,8 +39,9 @@ function squareCount(numbers, size, target) {
   return hits;
 }
 
-// Time a bot needs before it trusts its count, and how often that count is right.
-const rectPace = levelTable({ beginner: [101800, 203550, 40], easy: [75000, 150000, 55], normal: [40000, 100000, 70],
+// Time a bot needs before it trusts its count, and how often that count is right. `normal`'s accuracy is calibrated
+// against the reference player of games/calibration (GAMES-20); easy and beginner sit just below it to keep the order.
+const rectPace = levelTable({ beginner: [101800, 203550, 6], easy: [75000, 150000, 7], normal: [40000, 100000, 8],
   hard: [18000, 45000, 85], expert: [12450, 31150, 100] });
 const rectAction = (label, type, data = {}) => ({ label, action: { type, ...data } });
 const rectTeamOf = (game, seat) => game.teams.find(team => team.id === seat?.team);
@@ -369,8 +370,8 @@ function scoreSpot(game, now) {
 }
 
 // Chance in a hundred that a bot finds each changed spot. Expert keeps a small miss so that a table of experts
-// still breaks its tie at the elimination line.
-const spotFind = levelTable({ beginner: 25, easy: 45, normal: 65, hard: 85, expert: 95 });
+// still breaks its tie at the elimination line. `normal` is calibrated against the reference player (GAMES-20).
+const spotFind = levelTable({ beginner: 25, easy: 45, normal: 53, hard: 85, expert: 95 });
 
 const spot = {
   create(settings) {

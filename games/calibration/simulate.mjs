@@ -19,6 +19,7 @@ import { planBotAnswers } from "../bots.mjs";
 import { createCubeReference, createFlagReference } from "./reference-quiz.mjs";
 import { createGemReference, createHitReference } from "./reference-cards-trade.mjs";
 import { createAuctionReference, createMarketReference } from "./reference-market-auction.mjs";
+import { createRectReference, createSpotReference } from "./reference-arena-races.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -41,6 +42,15 @@ const startingPieces = (count = 1) => {
 };
 // A registry adapter whose matches start from the room's piece ledger, fresh for each match.
 const withPieces = adapter => Object.defineProperty(adapter, "settings", { get: () => ({ pieces: startingPieces() }), enumerable: true });
+// A Rectangle Count table where every seat plays alone: the bot and every reference id a table can have (seatPlayers).
+const everySeatSolo = adapter => Object.defineProperty(adapter, "settings",
+  { get: () => ({ rectSolo: [BOT, ...Array.from({ length: 15 }, (_, index) => `r${index + 1}`)] }), enumerable: true });
+
+// Rectangle Count places as scores: a winner scores above every seat that did not win, the earlier winner higher.
+const rectPlaces = game => Object.fromEntries(game.seats.map(seat => {
+  const team = game.teams.find(entry => entry.id === seat.team);
+  return [seat.id, seat.left ? -1 : team.won ? 1000 - team.won : team.score];
+}));
 
 // Demo reference for the harness: on each turn it plays the first control its own view offers, and waits otherwise.
 // It shows the loop works; it is not an average player and its rates are not calibration results.
@@ -142,6 +152,17 @@ const adapters = {
   // named-box auctions over the public card; a piece can be changed into a 1-won coin.
   market: withPieces(registry("market", { seats: 4, reference: createMarketReference })),
   "auction-mosaic": withPieces(registry("auction-mosaic", { seats: 4, reference: createAuctionReference })),
+  // Rectangle Count, individual: every seat plays alone (`rectSolo`), two correct calls win, the match ends when half
+  // of the seats have won. Ranked by the match's own order (result.ranking): winners by the order they won, then the
+  // others by correct calls. The seat index that breaks the last ties in result.ranking is left out, so those ties are
+  // shared. result.scores alone would tie the first and second winner. `--variant exile` swaps in the exile match:
+  // one correct call survives, all but one seat survive, measured as survival against that share. Team mode is not
+  // measured: a team result mixes the bot with reference teammates.
+  "rect-sum": everySeatSolo(registry("rect-sum", { seats: 4, reference: createRectReference, scores: rectPlaces,
+    variants: { exile: registry("rect-sum", { seats: 4, reference: createRectReference, measure: "survival",
+      survived: game => game.result.scores[BOT] >= 1, average: game => game.needed / game.seats.length }) } })),
+  // Spot the Difference: three scenes, five changed cells each, the two lowest seats out, a tie on the line replayed.
+  "spot-diff": registry("spot-diff", { seats: 4, reference: createSpotReference }),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {
@@ -264,7 +285,8 @@ export const percent = value => (value * 100).toFixed(1).padStart(5);
 export const signed = value => (value >= 0 ? "+" : "-") + (Math.abs(value) * 100).toFixed(1).padStart(4);
 
 export function simulate({ game, matches, seed, levels, seats, variant }) {
-  const adapter = adapters[game];
+  // A variant with its own measure has its own adapter.
+  const adapter = adapters[game].variants?.[variant] ?? adapters[game];
   if (adapter.registry) return runRegistry(adapter, { name: game, matches, seed, levels, seats, variant });
   if (adapter.quiz) return runQuiz(adapter, { name: game, matches, seed, levels, seats });
   const source = randomSource(seed);
