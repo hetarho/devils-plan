@@ -75,6 +75,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   /* The status line keeps one height: a turn clock that is not running for me keeps its room, unseen. */
   #game .table-layout > .answer-panel > #answer-clock[hidden][data-idle] { display: block !important; visibility: hidden; }
   #game .table-layout > .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
+  /* The auction's lots keep their place when "게임 정보" appears after the first round: the line has its height already. */
+  #game .table-layout:has(.auc > .auc-floor) > .answer-panel > .round-row { min-height: 28px; }
   #game .table-layout > .answer-panel > :is(#question-help, .progress, .play-info),
   #game .garden-layout:not(.finished-layout) > .answer-panel > #question { display: none; }
   #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner):not([hidden])) > .info-toggle,
