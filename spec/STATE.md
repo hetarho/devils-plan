@@ -37,7 +37,6 @@
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
-| T077 | Calibrate Wall Go bot levels against a reference player | GAMES | T076 | todo | - |
 | T078 | Calibrate Point Gomoku bot levels against a reference player | GAMES | T077 | todo | - |
 | T079 | Calibrate Russian Roulette bot levels at a six-seat table | GAMES | T078 | todo | - |
 | T069 | Practice results offer 한 판 더 at a chosen difficulty | PLAY | - | todo | - |

@@ -1,4 +1,4 @@
-import { atLeast, atMost, botLevel, levelTable } from "./bot-level.mjs";
+import { atLeast, botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
 const size = 7;
@@ -15,10 +15,11 @@ const openBorder = .6;
 const decided = 60; // a board that ends won; one that a rival's reply ends lost costs as much
 const closing = .5; // ending a board it trails beats playing on for the same margin
 const cutCost = 100; // each settled cell of its own a move gives up: above decided, so land is never traded for time
-const easySlack = 3.5; // how far below its best move the easy level strays
 const candidates = 6; // moves the hard level reads ahead
 const replies = 3; // rival answers it braces for after each of them
-const slack = levelTable({ beginner: easySlack * 2, easy: easySlack, normal: .5, hard: 0, expert: 0 });
+// How far below its best move each level strays, calibrated against the reference player (GAMES-20, T077 report).
+// easy also keeps to the better half of its moves; beginner takes any legal move and wall.
+const slack = levelTable({ beginner: Infinity, easy: 7, normal: 4.5, hard: 3, expert: 0 });
 // The levels that read ahead, and how far: expert reads two more moves and braces for one more answer.
 const lookahead = levelTable({ beginner: null, easy: null, normal: null, hard: { candidates, replies },
   expert: { candidates: candidates + 2, replies: replies + 1 } });
@@ -364,7 +365,7 @@ function scheme(game, seat) {
     options.sort((a, b) => b.value - a.value);
   }
   const near = options.filter(option => option.value >= options[0].value - slack[level]);
-  return game.random.pick(atMost(level, "easy") ? near.slice(0, Math.ceil(options.length / 2)) : near);
+  return game.random.pick(level === "easy" ? near.slice(0, Math.ceil(options.length / 2)) : near);
 }
 
 function placement(game, seat) {

@@ -1,0 +1,103 @@
+// Bot level calibration (GAMES-20): one bot seat against reference seats over seeded matches, per bot level.
+// Usage: node games/calibration/simulate.mjs <game> [--matches 400] [--seed 1] [--levels beginner,normal]
+// Not part of `npm test`; a full run takes minutes. The output depends only on the arguments.
+
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { BOT_LEVEL_IDS } from "../../public/bot-levels.js";
+import { randomSource } from "../toolkit.mjs";
+import { advanceWallBoard, createWallBoard, playWallBoard, wallBoardView } from "../wall-board.mjs";
+import { createWallReference } from "./reference-wall.mjs";
+
+const BOT = "bot";
+const steps = 20000;
+
+// One adapter per game: create a table, let the server clock run, show a seat's view, act for a seat, read the outcome.
+// outcome is 1 for a bot win, .5 for a shared win and 0 for a loss.
+const adapters = {
+  wall: {
+    seats: 2,
+    reference: createWallReference,
+    create: (players, seed) => createWallBoard(players, seed, "normal", 0),
+    // Seat 0 leads the one-on-one. The draw is a coin flip of the seed, so reversing the input flips the order.
+    lead(game, players, seed, botFirst) {
+      return (game.seats[0].id === BOT) === botFirst ? game : this.create(players.slice().reverse(), seed);
+    },
+    active: game => wallBoardView(game, null).activeId,
+    finished: game => game.result !== null,
+    advance: game => advanceWallBoard(game, game.dueAt),
+    view: (game, id) => wallBoardView(game, id),
+    act(game, id, move) {
+      let reason = "";
+      const ok = playWallBoard(game, id, move, game.dueAt ?? 0, message => { reason = message; return false; });
+      if (!ok) throw new Error(`illegal reference move ${JSON.stringify(move)}: ${reason}`);
+    },
+    outcome({ result }) {
+      if (!result.winners.includes(BOT)) return 0;
+      return result.winners.length === 1 ? 1 : .5;
+    },
+  },
+};
+
+function play(adapter, level, seed, botFirst) {
+  const players = Array.from({ length: adapter.seats }, (_, index) => index === 0 ?
+    { id: BOT, name: "bot", bot: true, botDifficulty: level } : { id: `ref${index}`, name: `ref${index}`, bot: false });
+  const game = adapter.lead(adapter.create(players, seed), players, seed, botFirst);
+  const references = new Map(players.filter(player => !player.bot).map((player, index) => [player.id, adapter.reference(seed * 7 + index + 1)]));
+  for (let step = 0; step < steps; step += 1) {
+    if (adapter.finished(game)) return adapter.outcome(game);
+    const id = adapter.active(game);
+    const decide = references.get(id);
+    if (decide) adapter.act(game, id, decide(adapter.view(game, id), id));
+    else adapter.advance(game);
+  }
+  throw new Error(`match ${seed} at ${level} did not finish in ${steps} steps`);
+}
+
+// 95% Wilson score interval for a rate over n matches.
+function wilson(rate, n, z = 1.96) {
+  const center = rate + z * z / (2 * n);
+  const spread = z * Math.sqrt(rate * (1 - rate) / n + z * z / (4 * n * n));
+  const scale = 1 + z * z / n;
+  return [(center - spread) / scale, (center + spread) / scale];
+}
+
+function options(argv) {
+  const [game, ...rest] = argv;
+  const flags = { matches: 400, seed: 1, levels: BOT_LEVEL_IDS.join(",") };
+  for (let index = 0; index < rest.length; index += 2) {
+    const name = rest[index].replace(/^--/, "");
+    if (!Object.hasOwn(flags, name)) throw new Error(`unknown option ${rest[index]}`);
+    flags[name] = rest[index + 1];
+  }
+  const levels = String(flags.levels).split(",");
+  if (!adapters[game]) throw new Error(`unknown game ${game}; known: ${Object.keys(adapters).join(", ")}`);
+  if (levels.some(level => !BOT_LEVEL_IDS.includes(level))) throw new Error(`levels are ${BOT_LEVEL_IDS.join(", ")}`);
+  return { game, matches: Number(flags.matches), seed: Number(flags.seed), levels };
+}
+
+const percent = value => (value * 100).toFixed(1).padStart(5);
+
+export function simulate({ game, matches, seed, levels }) {
+  const adapter = adapters[game];
+  const source = randomSource(seed);
+  // Every level meets the same match seeds, so the levels differ only in the bot.
+  const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
+  const lines = [`game ${game} | matches ${matches} per level | seed ${seed} | bot seat alternates first and second`,
+    "level     wins draws losses  rate   95% interval"];
+  for (const level of levels) {
+    let wins = 0;
+    let draws = 0;
+    for (const [index, match] of seeds.entries()) {
+      const outcome = play(adapter, level, match, index % 2 === 0);
+      if (outcome === 1) wins += 1;
+      else if (outcome > 0) draws += 1;
+    }
+    const rate = (wins + draws / 2) / matches;
+    const [low, high] = wilson(rate, matches);
+    lines.push(`${level.padEnd(9)} ${String(wins).padStart(4)} ${String(draws).padStart(5)} ${String(matches - wins - draws).padStart(6)} ${percent(rate)}% ${percent(low)}–${percent(high)}%`);
+  }
+  return lines.join("\n");
+}
+
+if (import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) console.log(simulate(options(process.argv.slice(2))));
