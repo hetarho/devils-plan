@@ -94,6 +94,7 @@
 | T064 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
 
 ## log
+- 261206 hud: HIT, STAY integrated at e6b55dc, coordinator screen check ok (390x664 390x844 844x390 1024x768 1280x800: no page scroll, controls in view); Gomoku lane T080 T081 claimed (attempt debfe1eb); landing parked on stuck gate 67f25e98
 - 261206 T062 T063 T064 integrated
 - 261206 T065 T066 integrated
 - 261206 hud: deploy 1 done — main febc221 pushed, CI/CD run 47620064550 test/build/rollout success, Workers Builds success, live check of Heavy 13 at 390×664 ok. Reviews: HIT round 2, Gems round 1, Roulette round 1 all changes_requested (two P2 each), fixes assigned
@@ -113,4 +114,3 @@
 - 261206 T071 done
 - 261206 T070 done
 - 261206 botlevel: re-add two GAMES-20 decided lines without a doubled percent sign
-- 261206 gusta-create-task GAMES r24 → T070 T071 T072 T073 T074 T075 T076 T077 T078 T079
