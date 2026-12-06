@@ -80,6 +80,7 @@
 - 261206 decided T078 GAMES-20: Point Gomoku 보정 손잡이 → 단계별 예산 흔들림(budgetSwing)만 조정: easy는 무작위 입찰 대신 판세 입찰에 ±5칩, normal ±2칩(이전 ±1), hard·expert 0, beginner는 무작위 입찰 유지. 지점 선택 잡음·가드·가중치는 유지 (alt: normal 지점 선택 잡음을 키운다 | 방어 가중치를 낮춘다)
 - 261206 decided -: play-info-261206 F29–F37 (Point Gomoku) adopted as T080–T081, lane gomoku-board after Heavy 13 and Russian Roulette land. Basis: owner's 261206 delegation; evidence seen by the coordinator (844×390 bid tray cut off and scrolling, board 318px→197px at 390×664, 9px seat dots). Kept: hint dots, next-round sentence, rival's hidden chip count (GAMES-13). Landscape floor follows DESIGN-7 as written.
 - 261206 decided -: play-info-261206 F38–F46 (Auction Bingo) adopted as T082–T084, lane auction-table after the Gems and Gomoku lanes. Last-round prices on the lots adopted for the latest round only; a 'most I can spend' figure not adopted (does the player's sum). T065 acceptance reworded: the ring holds its box in play phases; at the result it moves 12px because the shared status panel grows a practice row (public/app.js, outside the lane). T066/T081: atlas stays lossy under 1 MB (lossless grew the roulette sheet 0.79→2.6 MB).
+- 261206 suggest -: Shell: when a practice game ends the status panel grows a '다른 게임 연습하기' row, so a table moves about 12px at 390×844 and zooms to 0.94 at 844×390 at the result (seen on Russian Roulette, T065). Reserve the row's room or show it in the sheet; T069 (한 판 더) edits the same row.
 
 ## unlanded
 | id | tag | branch | commit | at |
