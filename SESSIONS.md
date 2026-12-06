@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:25Z | 2026-12-06T05:25Z | - | gusta-session-start-replay-5d2f9f57 | 09e4f4073006 | 817c579e2c0355b484d835e1 |
-| botplay | ihaelam-ui-MacBookPro | pair | 2026-12-06T06:51Z | 2026-12-06T06:51Z | T085 | gusta-session-start-botplay-beffbd9d | b2d917d827b2 | 0ee929f7cd5a6392d283145c |
+| botplay | ihaelam-ui-MacBookPro | pair | 2026-12-06T06:51Z | 2026-12-06T06:55Z | - | gusta-session-start-botplay-beffbd9d | b2d917d827b2 | 0ee929f7cd5a6392d283145c |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -83,7 +83,13 @@
 - 261206 decided T079 GAMES-20: Russian Roulette tuning knob → normal slips to a random affordable action 1 turn in 3 (was 1 in 5); expert turns the ring and checks publicly instead of the pool escape and private check, which measured as costing survival; hard keeps them as its step below; beginner and easy stay (alt: a lookahead of the other seats' visible escapes for expert | a recheck after hidden actions — neither raised survival)
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T085 | botplay | gusta-session-start-botplay-beffbd9d | b2d917d827b2 | 2026-12-06T06:55Z |
+
 ## log
+- 261206 T085 done
 - 261206 hud: Heavy 13 (T060 T061) landed on main through the joint gate with replay and botlevel (candidate 82899c4), main pushed as febc221 — first deploy of this run
 - 261206 T079 done
 - 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
@@ -103,4 +109,3 @@
 - 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
 - 261206 T069 done
 - 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
-- 261206 gusta-update-ssot PLAY start
