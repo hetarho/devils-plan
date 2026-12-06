@@ -1,6 +1,6 @@
 import { createInfo } from "./play-info.js";
 import { animate, atlasSprite, burst, sound } from "./effects.js";
-import { arrive } from "./motion.js";
+import { arrive, fly, still } from "./motion.js";
 import { openSheet } from "./sheet.js";
 
 const ATLAS = "/assets/matches/gems-atlas.webp";
@@ -18,8 +18,13 @@ const PEEK = 12;
 const SWAP = 13;
 const SCORE = 14;
 const POUCH = 15;
+const MEMO = 1;
+const MEMO_STALE = 2;
 const ARROW = 3;
 const DONE = 4;
+const SOLD = 5;
+const BLAST = 6;
+const BUYERS = 3;
 
 const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
 const prop = (frame, className) => atlasSprite(TABLE_ATLAS, frame, className);
@@ -30,6 +35,42 @@ function roundOrder(table) {
   const start = Math.max(0, table.seats.findIndex(seat => seat.lead));
   return [...table.seats.slice(start), ...table.seats.slice(0, start)];
 }
+
+// What I saw, one pin per place: the latest sighting of each market position and seat. `after` is how many exchanges the
+// public record held when I saw it (a peek and the look at my own card come before that turn's exchange). The pin goes
+// stale once the record shows an exchange at that place after the sighting. It never follows the card.
+function sightings(table) {
+  const pins = new Map();
+  for (const row of table.me?.seen ?? []) {
+    const key = row.position !== undefined ? "p" + row.position : "s" + row.seat;
+    const after = row.how === "peek" || row.how === "turn" ? row.step - 1 : row.step;
+    const before = pins.get(key);
+    if (!before || after >= before.after) pins.set(key, { ...row, after });
+  }
+  for (const pin of pins.values()) {
+    pin.stale = table.history.slice(pin.after).some(entry => pin.position !== undefined ? entry.position === pin.position :
+      entry.actor === pin.seat || entry.target === pin.seat);
+  }
+  return pins;
+}
+
+// Who leads the next round, as settleRound() in economy-gems.mjs picks it from the open cards: the seat holding the -6
+// trap, else the one holding the -4 trap, else the lead stays.
+function nextLead(table) {
+  const holder = value => table.seats.find(seat => seat.card?.kind === 4 && seat.card.value === value);
+  return holder(-6) ?? holder(-4) ?? table.seats.find(seat => seat.lead);
+}
+
+// How a seat scored at the round end, from the open cards: the number times the buyers of the same kind; a trap costs
+// its number. Answers null when that does not give the score the server counted.
+function product(table, seat) {
+  if (!seat.card) return null;
+  if (seat.card.kind === 4) return seat.earn === seat.card.value ? { trap: true, buyers: [] } : null;
+  const buyers = table.market.slice(0, BUYERS).flatMap((slot, position) => slot.card?.kind === seat.card.kind ? [position] : []);
+  return seat.earn === seat.card.value * buyers.length ? { trap: false, buyers } : null;
+}
+
+const minus = value => String(value).replace("-", "−");
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -81,6 +122,28 @@ export function createGemsView(target, onPlay) {
   }
 
   const nameOf = (table, id) => table.seats.find(seat => seat.id === id)?.name ?? "";
+
+  // A card I saw, pinned to the slot or seat where I saw it: a small face-up card and a parchment tag saying when.
+  // A stale pin is a faded, torn tag that says the place has exchanged since.
+  function pin(slot, row, place) {
+    const node = make("span", "gem-pin");
+    node.id = "gem-pin-" + (row.position !== undefined ? "p" + row.position : "s" + row.seat);
+    if (row.stale) node.dataset.stale = "";
+    const when = row.step ? `${row.step}번째 교환 때` : "처음 받을 때";
+    node.setAttribute("role", "img");
+    node.setAttribute("aria-label", `${place} · ${when} 본 카드: ${KINDS[row.kind]} ${row.value}${row.stale ? " · 그 뒤 교환됨" : ""}`);
+    const face = cardFace(row, "gem-pin-card");
+    face.removeAttribute("role");
+    face.removeAttribute("aria-label");
+    const tag = make("span", "gem-pin-tag");
+    tag.dataset.frame = row.stale ? MEMO_STALE : MEMO;
+    tag.append(make("b", "", row.step ? `${row.step}번째` : "처음"), make("span", "", row.step ? "교환 때" : "받을 때"));
+    if (row.stale) tag.append(make("small", "", "그 뒤 교환"));
+    node.append(face, tag);
+    slot.append(node);
+    if (slot.tagName === "BUTTON") slot.setAttribute("aria-describedby", node.id);
+    return node;
+  }
 
   function bidding(view, table) {
     const wrap = make("div", "gem-bid");
@@ -144,7 +207,7 @@ export function createGemsView(target, onPlay) {
     return wrap;
   }
 
-  function market(view, table) {
+  function market(view, table, pins, sold) {
     const me = table.me;
     const row = make("div", "gem-market");
     if (table.deck && view.phase !== "finished") row.append(catalogue(table));
@@ -157,7 +220,14 @@ export function createGemsView(target, onPlay) {
       if (swap) card.setAttribute("aria-label", `${buyer ? `구매자 ${position + 1}` : "휴지통"} 카드와 교환`);
       card.dataset.place = position;
       card.append(cardFace(slot.card));
+      const seen = view.phase === "trade" && pins.get("p" + position);
+      if (seen) pin(card, seen, buyer ? `구매자 ${position + 1}` : "휴지통");
       if (swap) card.append(make("span", "gem-swap-tag", "교환"));
+      // At the round end a buyer that some seat scored from wears a wax stamp.
+      if (buyer && view.phase === "round-end" && sold.has(position)) {
+        place.dataset.sold = "";
+        place.append(prop(SOLD, "gem-sold"));
+      }
       place.append(card, make("strong", "gem-place-name", buyer ? `구매자 ${position + 1}` : "휴지통"));
       if (!buyer) place.append(make("small", "gem-hint gem-bin-note", "점수에 반영 안 됨"));
       if (me?.canInspect) {
@@ -173,17 +243,21 @@ export function createGemsView(target, onPlay) {
   }
 
   // The seats stand in this round's exchange order once the cards are dealt, numbered from the lead.
-  function seats(view, table) {
+  function seats(view, table, pins) {
     const me = table.me;
     const list = make("div", "gem-seats");
     const dealt = view.phase !== "bid";
+    const settling = view.phase === "round-end";
+    // At the round end the first-player marker moves to the next round's lead once the open cards decide it.
+    const crown = settling && table.round < table.limit ? nextLead(table)?.id : table.seats.find(seat => seat.lead)?.id;
     for (const [index, seat] of (dealt ? roundOrder(table) : table.seats).entries()) {
       const item = make("div", "gem-seat");
       if (seat.id === view.selfId) item.dataset.self = "";
       if (seat.id === table.turnOf) item.dataset.turn = "";
       if (seat.left) item.dataset.left = "";
       const head = make("div", "gem-seat-head");
-      head.append(sprite(seat.lead ? LEAD : PAWN, "gem-pawn"));
+      head.append(sprite(dealt && seat.id === crown ? LEAD : PAWN, "gem-pawn"));
+      if (settling && seat.id === crown && !seat.lead) head.dataset.crowned = "";
       const text = make("div", "gem-seat-text");
       text.append(make("b", "", `${dealt ? index + 1 : seat.order}. ${seat.name}`));
       const stats = make("small");
@@ -201,6 +275,8 @@ export function createGemsView(target, onPlay) {
         if (swap) card.setAttribute("aria-label", `${seat.name} 님 카드와 교환`);
         card.dataset.seat = seat.id;
         card.append(cardFace(shown));
+        const seen = view.phase === "trade" && !(own && me?.isTurn) && pins.get("s" + seat.id);
+        if (seen) pin(card, seen, own ? "내 자리" : seat.name);
         if (swap) card.append(make("span", "gem-swap-tag", "교환"));
         // Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in the help.
         if (own && me?.buddy) {
@@ -220,12 +296,30 @@ export function createGemsView(target, onPlay) {
           item.append(note);
         }
         if (seat.earn !== undefined && seat.earn !== null) {
+          // The settlement: how the card scored under it, then what the round brought.
+          const how = product(table, seat);
+          if (how) {
+            const line = make("b", "gem-product display-text", how.trap ? minus(seat.card.value) : `${seat.card.value} × ${how.buyers.length}`);
+            line.dataset.buyers = how.buyers.join(" ");
+            if (how.trap) line.dataset.trap = "";
+            line.setAttribute("aria-label", how.trap ? `폭탄 ${seat.card.value}점` : `${KINDS[seat.card.kind]} ${seat.card.value} × 같은 종류 구매자 ${how.buyers.length}장`);
+            item.append(line);
+          }
           const gain = seat.earn + (seat.bonus ?? 0);
-          const earned = make("span", "gem-earn", `${gain > 0 ? "+" : ""}${gain}점`);
+          const result = make("span", "gem-result");
+          const earned = make("span", "gem-earn", `${gain > 0 ? "+" : ""}${minus(gain)}점`);
           earned.dataset.tone = gain > 0 ? "good" : gain < 0 ? "bad" : "";
           if (seat.piece) earned.append(sprite(PIECE), "+1");
-          item.append(earned);
-          if (seat.bonus) item.append(make("small", "gem-hint", `폭탄을 남이 가져가 +${seat.bonus}`));
+          result.append(earned);
+          if (seat.bonus) {
+            const bonus = make("span", "gem-bonus");
+            bonus.setAttribute("role", "img");
+            bonus.setAttribute("aria-label", `폭탄을 남이 가져가 +${seat.bonus}`);
+            bonus.title = `폭탄을 남이 가져가 +${seat.bonus}`;
+            bonus.append(sprite(4), `+${seat.bonus}`);
+            result.append(bonus);
+          }
+          item.append(result);
         }
       }
       list.append(item);
@@ -282,6 +376,12 @@ export function createGemsView(target, onPlay) {
       after.append(make("small", "", done + 1 === count ? "다음 · 2차 시작" : "다음"), make("b", "", next.id === view.selfId ? "나" : next.name));
       if (next.id === view.selfId) after.dataset.self = "";
     } else if (trading) after.append(make("small", "", "끝나면"), make("b", "", "정산"));
+    else if (table.round < table.limit) {
+      const lead = nextLead(table);
+      after.append(make("small", "", "다음 라운드 선"), make("b", "", lead?.id === view.selfId ? "나" : lead?.name ?? ""));
+      after.prepend(sprite(LEAD, "gem-track-crown"));
+      after.dataset.lead = "";
+    } else after.append(make("small", "", "마지막 라운드"), make("b", "", "최종 결과로"));
     wrap.append(pawns, counter, after);
     return wrap;
   }
@@ -400,6 +500,78 @@ export function createGemsView(target, onPlay) {
     sound("flip");
   }
 
+  // A peek turns the slot's card face up for a moment, with a sound and a sparkle, then settles into its pin.
+  function reveal(row) {
+    const slot = root.querySelector(`.gem-slot[data-place="${row.position}"]`);
+    const pinned = slot?.querySelector(".gem-pin");
+    if (!pinned || still()) return;
+    const face = cardFace(row, "gem-reveal");
+    face.removeAttribute("role");
+    face.removeAttribute("aria-label");
+    face.setAttribute("aria-hidden", "true");
+    slot.append(face);
+    pinned.classList.add("gem-pin-waiting");
+    animate(face, "gem-flip");
+    sound("reveal");
+    burst(slot, "sparkle");
+    setTimeout(() => {
+      const from = face.getBoundingClientRect();
+      face.remove();
+      pinned.classList.remove("gem-pin-waiting");
+      const small = pinned.querySelector(".gem-pin-card");
+      if (!small?.isConnected) return;
+      arrive(small, from, { scale: from.width / Math.max(1, small.getBoundingClientRect().width), duration: 420 });
+      animate(pinned.querySelector(".gem-pin-tag"), "fx-pop");
+    }, 1000);
+  }
+
+  // The round-end settlement, seat by seat in this round's order: the buyer trays that match light, take their stamp
+  // and send a score gem to the seat; the product and the result come up under the card; a trap shakes and bursts.
+  // It ends well inside the review time, and nothing of it plays under reduced motion.
+  let settleRun = 0;
+  function settle() {
+    const run = ++settleRun;
+    if (still()) return;
+    const rows = [...root.querySelectorAll(".gem-seat")].filter(item => item.querySelector(".gem-result"));
+    const places = [...root.querySelectorAll(".gem-market > .gem-place")];
+    const step = Math.min(650, 7000 / Math.max(1, rows.length));
+    const point = (box, size) => new DOMRect(box.left + box.width / 2 - size / 2, box.top + box.height / 2 - size / 2, size, size);
+    root.classList.add("gem-settling");
+    rows.forEach((item, index) => setTimeout(() => {
+      if (run !== settleRun || !item.isConnected) return;
+      const line = item.querySelector(".gem-product");
+      const card = item.querySelector(".gem-slot .gem-card");
+      const buyers = line?.dataset.buyers ? line.dataset.buyers.split(" ").map(Number) : [];
+      const target = card.getBoundingClientRect();
+      for (const position of buyers) {
+        const place = places[position];
+        if (!place) continue;
+        place.classList.add("gem-stamped");
+        animate(place, "gem-lit");
+        fly(sprite(SCORE, "gem-flying"), point(place.querySelector(".gem-card").getBoundingClientRect(), 30), point(target, 30),
+          { duration: 520, arc: 46 });
+      }
+      item.classList.add("gem-settled");
+      if (line?.dataset.trap !== undefined) {
+        const blast = prop(BLAST, "gem-blast");
+        card.parentElement.append(blast);
+        blast.addEventListener("animationend", () => blast.remove());
+        animate(card, "fx-shake");
+        burst(card, "shatter");
+        sound("bad");
+      } else sound(buyers.length ? "coin" : "tap");
+      const earned = item.querySelector('.gem-earn[data-tone="good"]');
+      if (earned && item.dataset.self !== undefined) burst(earned, "coins");
+    }, 500 + index * step));
+    setTimeout(() => {
+      if (run !== settleRun) return;
+      root.classList.remove("gem-settling");
+      // The first-player marker lands on the next round's lead.
+      animate(root.querySelector("[data-crowned] .gem-pawn"), "fx-pop");
+      animate(root.querySelector(".gem-track-crown"), "fx-pop");
+    }, 500 + rows.length * step + 400);
+  }
+
   function update(view, selfId) {
     const next = { ...view, selfId };
     const key = JSON.stringify(next);
@@ -423,16 +595,21 @@ export function createGemsView(target, onPlay) {
     head.append(make("h2", "auc-title display-text", "보석 암시장"), rounds, phase,
       make("p", "auc-help", Array.isArray(view.help) ? view.help.join("\n") : view.help ?? ""));
 
+    const pins = sightings(table);
+    const sold = new Set(view.phase === "round-end" ? table.seats.flatMap(seat => product(table, seat)?.buyers ?? []) : []);
     const nodes = [head];
     if (view.phase === "finished" && table.finals) nodes.push(finals(next, table));
     if (view.phase === "bid") nodes.push(bidding(next, table));
-    if (table.market.length) nodes.push(market(next, table));
+    if (table.market.length) nodes.push(market(next, table, pins, sold));
     if (view.phase === "trade" || view.phase === "round-end") nodes.push(track(next, table));
-    nodes.push(seats(next, table));
+    nodes.push(seats(next, table, pins));
     if (table.me && view.phase !== "finished") nodes.push(mine(next, table));
     const notes = [];
     if (table.history?.length) notes.push(history(table));
     if (table.deck) notes.push(deck(table));
+    // Any later drawing shows the settlement as it ends; only the change into the round end plays it.
+    settleRun += 1;
+    root.classList.remove("gem-settling");
     root.replaceChildren(...nodes);
     info.replaceChildren(...notes);
 
@@ -443,8 +620,7 @@ export function createGemsView(target, onPlay) {
       if (view.phase === "round-end") {
         sound("reveal");
         for (const card of root.querySelectorAll(".gem-card")) animate(card, "gem-flip");
-        const earned = root.querySelector('.gem-seat[data-self] .gem-earn[data-tone="good"]');
-        if (earned) burst(earned, "coins");
+        settle();
       } else if (view.phase === "trade") {
         sound("flip");
         for (const card of root.querySelectorAll(".gem-card")) animate(card, "fx-drop");
@@ -460,6 +636,10 @@ export function createGemsView(target, onPlay) {
         if (table.me?.isTurn) animate(root.querySelector(".gem-card-large"), "gem-flip");
       }
       if (table.me?.notes?.length > (previous.table.me?.notes?.length ?? 0)) animate(root.querySelector(".gem-notes li:last-child"), "fx-glow");
+      for (const row of (table.me?.seen ?? []).slice(previous.table.me?.seen?.length ?? 0)) {
+        if (row.how === "peek") reveal(row);
+        else animate(root.querySelector(`#gem-pin-${row.position !== undefined ? "p" + row.position : "s" + row.seat}`), "fx-pop");
+      }
     }
   }
 
