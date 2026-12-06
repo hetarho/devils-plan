@@ -10,6 +10,7 @@
 - task T074: completed · claude/opus@high (87dcc6b58a55)
 - task T075: completed · claude/opus@high (300e4df27f12)
 - task T076: completed · claude/sonnet@high (457db4ec8ece)
+- task T077: continue · uncommitted work → refs/gusta/units/botlevel/cfc6bceb-9 · claude/opus@high (3085a55232c8)
 
 ## decided
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -60,6 +61,7 @@
 - 261206 decided T071: Beginner step below easy where easy is already random: Roulette rechecks a tile its own checks show as a penalty about half the time; Heavy 13 picks the heaviest public stand colour about half the time; expert Roulette always deposits as the notes say though 1500-seed survival stays within noise of hard (alt: beginner spends more credits per turn / leave tuning to T079)
 - 261206 decided GAMES-11 T072: 미스터리 거래소 봇이 공개 단계(insight) 이후 규칙 전체를 쓰는 기존 추론 모델 → 유지하고 새 단계로 넓히지 않음(expert는 hard와 같은 단계), 결과 limits에 기록 (alt: 자리가 본 문장 조각만 읽는 게이트로 바꿔 normal·hard 세기를 다시 맞춤)
 - 261206 decided GAMES-11 T074: T074 확장 규칙에서 벗어난 극단값 → Secret Code beginner 정답률 1/10(규칙대로면 0이라 영영 못 풂), Piggy Bank expert slip .03(0이면 점수가 안 나 판이 안 끝남)·beginner는 easy보다 반 단계만 낮춤(한 단계면 전원 음수로 안 끝남), Memory Poker expert 15칸 기억(16이면 expert끼리 늘 무승부 재배분) (alt: 규칙 그대로 두고 종료 장치를 새로 만든다)
+- 261206 decided T077 GAMES-20: Wall Go 보정 손잡이 → 단계별 무작위 여유(slack)와 easy의 상위 절반 제한만 조정: beginner 아무 수, easy 7, normal 4.5, hard 3(expert와 순서를 벌리려고), expert 0. 수읽기·배치·평가 가중치는 유지 (alt: 낮은 단계의 평가 가중치를 약하게)
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -77,6 +79,7 @@
 
 ## checks
 - phase gate 1 36099332: pass (-)
+- phase gate 2 82c04eb1: pass (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
 
