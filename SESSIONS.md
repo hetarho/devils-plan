@@ -67,8 +67,6 @@
 - 261206 decided PLAY-9 T069: 한 판 더의 진행 방식과 화면 → 방금 판의 진행 방식(네모 세기 유배지 매치 등) 유지, 기존 결과 버튼 스타일로 다른 게임 연습하기 옆에 두고 새 이미지 자산은 만들지 않음, 서버에 replay 동작 하나로 처리해 선택 화면이 깜빡이지 않게 함 (alt: 진행 방식도 고르기 | 클라이언트가 rematch 뒤 start를 이어 호출)
 - 261206 decided GAMES-11 T070 T076: 다섯 단계의 값·표시 이름 → 기존 easy/normal/hard 사이 순서를 지키고 양 끝에 `beginner` 아주 쉬움, `expert` 아주 어려움을 더함 (alt: 입문·고수 표시 | very-easy·very-hard 값)
 - 261206 decided GAMES-20 T077 T078 T079: 보정할 대표 게임과 기준 → Wall Go·Point Gomoku 1:1과 6석 Russian Roulette 생존율, 봇 판단 코드와 분리된 각 좌석 시야만 쓰는 스크립트 기준 플레이어 (alt: HIT, STAY | Heavy 13 — 진행 중인 화면 태스크 T060–T064가 같은 파일을 건드림)
-- 261206 decided GAMES-20: 허용 오차 → 게임당 시드 고정 400판, normal 45–55%%, beginner 30%% 이하, expert 70%% 이상, 6석은 평균 생존율 ±5점과 양 끝 ±10점 이상, 단계마다 상승 (alt: 1000판·±3점 | 순서만 확인)
-- 261206 decided GAMES-20: 실제 사람 비교 절차 → 연습 1판을 마친 규칙 숙지 플레이어 10명 이상·게임당 100판 이상, 95%% 구간이 허용 오차를 벗어나면 재조정, 그 전까지 보고서는 시뮬레이션 추정이라고 적음 (alt: 30판 소규모 | 서비스 기록 수집 — 개인정보 정책이 없어 채택하지 않음)
 - 261206 decided GAMES-20 T075: 상대 판단이 없는 퍼즐 경주의 보통 풀이 시간 → 시뮬레이션하지 않고 현재 normal 값을 평균 플레이어 추정치로 유지·보고서에 명시 (alt: 외부 풀이 기록으로 환산 | 사내 측정)
 - 261206 decided T070 T076: 구현 순서와 공용 계약 → public/bot-levels.js 한 목록과 levelTable(키 누락 시 오류)·단계 확장 규칙을 먼저 두고, 게임군별로 양 끝을 붙인 뒤 마지막에 서버·로비에 노출, 5단계 스윕은 games/matches/bot-levels.test.mjs에 둠 (alt: 서버부터 열고 미지원 게임은 fallback | test.mjs 스윕 확장)
 
@@ -78,6 +76,7 @@
 | T069 | replay | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 2026-12-06T05:24Z |
 
 ## log
+- 261206 botlevel: re-add two GAMES-20 decided lines without a doubled percent sign
 - 261206 gusta-create-task GAMES r24 → T070 T071 T072 T073 T074 T075 T076 T077 T078 T079
 - 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
 - 261206 T069 done
@@ -97,4 +96,3 @@
 - 261205 gusta-create-task ARCH review/safari-screens-261205 start
 - 261205 gusta-update-ssot ARCH start
 - 261205 resart: owner asked to publish; pushed main fb9aa64..e6a67ac at 19:31 KST after npm test 264 pass and 18 screen flows on e6a67ac; CI/CD run 47509820295 test, build, rollout success; site serves the four atlases; the owner chose to deploy while a 16-player tournament room was open
-- 261205 fix hidden-word: keep current public hints visible and preserve stage numbers
