@@ -36,6 +36,12 @@
 | T101 | Mystery Exchange stocks, seal, cash and order controls drawn as objects | DESIGN | T100 | todo | market-floor |
 | T102 | Wall Go walls that can be pressed, the turn order on the seats and the final result in view | DESIGN GAMES | T081 | todo | wall-board |
 | T103 | Wall Go seat marks, pawn choices, walls and rubble drawn as objects | DESIGN | T102 | todo | wall-board |
+| T105 | Piggy Bank keeps the table, the announcement and the answer in view on a phone | DESIGN GAMES | T101 | todo | bank-table |
+| T106 | Piggy Bank shows the five-coin limit, what a doubt or a dare did and the score that ends the game | DESIGN GAMES | T105 | todo | bank-table |
+| T107 | Piggy Bank seats, marks, the empty place, the opened bank and the coin tray drawn as objects | DESIGN | T106 | todo | bank-table |
+| T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
+| T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
+| T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
