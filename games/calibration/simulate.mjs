@@ -21,6 +21,7 @@ import { createGemReference, createHitReference } from "./reference-cards-trade.
 import { createAuctionReference, createMarketReference } from "./reference-market-auction.mjs";
 import { createRectReference, createSpotReference } from "./reference-arena-races.mjs";
 import { createJanggiReference, createLinkReference } from "./reference-arena-duels.mjs";
+import { createPiggyReference, createWordReference } from "./reference-bluff-word.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -168,6 +169,13 @@ const adapters = {
   // `leadSeated` keeps the seat order, so the bot (seat index `match % 2`) leads round one in even matches.
   "card-program": registry("card-program", { seats: 2, reference: createJanggiReference, settings: { leadSeated: true } }),
   "color-path": registry("color-path", { seats: 2, reference: createLinkReference, settings: { leadSeated: true } }),
+  // Piggy Bank: passes, declarations and doubts until a seat holds 5 points and one seat is alone in last place. The
+  // clock steps by at most 1 s: a beginner match can run past 50 000 s of table time, and a finer step would pass the
+  // harness step cap.
+  "coin-trace": registry("coin-trace", { seats: 4, reference: createPiggyReference, tick: 1000 }),
+  // Hidden Word: two rounds, every seat presents once per round, up to three stages per word. Each seat starts with the
+  // room default of one piece for a second answer; the references never spend it.
+  "word-compass": withPieces(registry("word-compass", { seats: 4, reference: createWordReference, tick: 1000 })),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {

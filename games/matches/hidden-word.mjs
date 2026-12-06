@@ -28,7 +28,10 @@ const probeLimit = 60;
 // Hard already points straight at the word from the first hint, so expert keeps that rule.
 const openingHintsByLevel = levelTable({ beginner: 3, easy: 2, normal: 1, hard: 0, expert: 0 });
 // Closest-fitting candidates a guessing bot picks among; hard already takes the best fit, so expert keeps it.
-const guessBreadth = levelTable({ beginner: 14, easy: 9, normal: 4, hard: 1, expert: 1 });
+const guessBreadth = levelTable({ beginner: 14, easy: 9, normal: 2, hard: 1, expert: 1 });
+// Share of guesses where the bot writes the best fit outright instead of picking within its breadth. Only normal uses it:
+// its breadth of 2 and of 1 sit far on either side of an even guesser (GAMES-20 calibration).
+const guessFocus = levelTable({ beginner: 0, easy: 0, normal: .7, hard: 0, expert: 0 });
 const clueScoreWindow = 10;
 const activeSeats = game => game.seats.filter(seat => !seat.left);
 const noun = value => typeof value === "string" ? value.normalize("NFC").trim() : "";
@@ -295,7 +298,8 @@ function playBotGuess(game, seat, now) {
   const candidates = answerWords.filter(word => !ruledOut.has(word)).map(word => ({ word,
     error: game.hints.reduce((total, hint) => total + Math.abs(similarity(word, hint.word) - hint.score), 0),
   })).sort((a, b) => a.error - b.error);
-  const choice = game.random.pick(candidates.slice(0, guessBreadth[level]));
+  const focused = guessFocus[level] > 0 && game.random.int(1, 1000) <= guessFocus[level] * 1000;
+  const choice = focused ? candidates[0] : game.random.pick(candidates.slice(0, guessBreadth[level]));
   game.guesses.set(seat.id, [choice.word]);
   maybeScore(game, now);
 }
