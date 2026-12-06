@@ -531,7 +531,7 @@
       "branch": "gusta-session-start-botplay-beffbd9d",
       "head": "f05eed83ae3e77b9eea093d8d4c1c247ec9fb87c",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-06T06:57:28.555Z",
       "agentChecks": [
         {
@@ -559,199 +559,201 @@
           "duplicationReason": "The browser check covers the picker and the visual width. The deterministic tests cover invalid requests, replay, and returning to the picker."
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "8fa03c940dbdff779865e4c017943d696c089fdc"
     }
   },
-  "gate": {
-    "token": "e68b4564-d7fb-460e-980e-c14426c49171",
-    "owner": "botplay",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 22497
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "febc22181360f27b75a61169cb27898cab53b5a4",
-    "cohort": [
-      {
-        "id": "0ee929f7cd5a6392d283145c",
-        "tag": "botplay",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-botplay-beffbd9d",
-        "head": "f05eed83ae3e77b9eea093d8d4c1c247ec9fb87c",
-        "agentChecks": [
-          {
-            "id": "T085-practice-picker",
-            "scenario": "Practice offers five computer levels when the game seats opponents, and the longest inherited label fits on mobile.",
-            "steps": [
-              "At a 390 px Chromium viewport choose Cube Count, then both Rectangle Count progressions.",
-              "Choose Russian Roulette and start it with easy game difficulty and expert computers.",
-              "Open a casual lobby, set the room to expert and add a bot using the default."
-            ],
-            "expected": "Solo practice has no bot selector. Practice with opponents offers five ordered levels and starts with the chosen one. The full inherited label fits in its seat select.",
-            "observed": "The solo and main Rectangle Count modes hid the selector, and the exile variant showed it. Russian Roulette started at easy with three expert computers. The inherited expert label used about 114 px of the 141.5 px control.",
-            "evidence": [
-              "/tmp/devils-botlevel.IdaoYV/practice-picker.png",
-              "/tmp/devils-botlevel.IdaoYV/mobile-inherited-level.png",
-              "spec/tasks/done/T085.practice-bot-levels.md"
-            ],
-            "status": "pass",
-            "reason": "Chromium mobile viewport against the local server.",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "The browser check covers the picker and the visual width. The deterministic tests cover invalid requests, replay, and returning to the picker."
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "e84b8ba1c261712d0b220a7d",
-        "tag": "garden",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-garden-8c192c5e",
-        "status": "working",
-        "at": "2026-12-03T12:13:55.719Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "592bb274702d5ca1796814c7",
-        "tag": "art",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "catalogue-game-covers",
-        "status": "working",
-        "at": "2026-12-04T06:00:41.556Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "1fdcc419a4cf7256a2fca870",
-        "tag": "symtable",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-symtable-60ad38a8",
-        "status": "paused",
-        "at": "2026-12-04T07:02:51.723Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "13a3c7473e5a9f3e5d2ac7e0",
-        "tag": "wallfit",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-wallfit-ac22f595",
-        "status": "paused",
-        "at": "2026-12-04T09:19:27.278Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "7ef0845de9abe58ca458da40",
-        "tag": "safari",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-safari-1d238c9c",
-        "status": "paused",
-        "at": "2026-12-05T13:49:36.458Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-06T06:57:33.098Z",
-    "deadline": "2026-12-06T07:57:23.932Z",
-    "candidate": "8fa03c940dbdff779865e4c017943d696c089fdc",
-    "checks": [
-      {
-        "command": "npm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 10257,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "8fa03c940dbdff779865e4c017943d696c089fdc",
-        "tree": "af7e28987857829c4c8360c163c1d62d1f3cf95f",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-901d3363-af6b-4004-b5e0-3d06e9df3151.log",
-        "tail": [
-          "ℹ tests 280",
-          "ℹ suites 0",
-          "ℹ pass 280",
-          "ℹ fail 0",
-          "ℹ cancelled 0",
-          "ℹ skipped 0",
-          "ℹ todo 0",
-          "ℹ duration_ms 10006.99525"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "8fa03c940dbdff779865e4c017943d696c089fdc",
-        "checks": [
-          {
-            "command": "npm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 10257,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "8fa03c940dbdff779865e4c017943d696c089fdc",
-            "tree": "af7e28987857829c4c8360c163c1d62d1f3cf95f",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-901d3363-af6b-4004-b5e0-3d06e9df3151.log",
-            "tail": [
-              "ℹ tests 280",
-              "ℹ suites 0",
-              "ℹ pass 280",
-              "ℹ fail 0",
-              "ℹ cancelled 0",
-              "ℹ skipped 0",
-              "ℹ todo 0",
-              "ℹ duration_ms 10006.99525"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-06T06:57:53.459Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-e68b4564-d7fb-460e-980e-c14426c49171",
-    "branch": "integration/e68b4564-d7fb-460e-980e-c14426c49171",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "e68b4564-d7fb-460e-980e-c14426c49171",
+      "owner": "botplay",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 22497
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "febc22181360f27b75a61169cb27898cab53b5a4",
+      "cohort": [
+        {
+          "id": "0ee929f7cd5a6392d283145c",
+          "tag": "botplay",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-botplay-beffbd9d",
+          "head": "f05eed83ae3e77b9eea093d8d4c1c247ec9fb87c",
+          "agentChecks": [
+            {
+              "id": "T085-practice-picker",
+              "scenario": "Practice offers five computer levels when the game seats opponents, and the longest inherited label fits on mobile.",
+              "steps": [
+                "At a 390 px Chromium viewport choose Cube Count, then both Rectangle Count progressions.",
+                "Choose Russian Roulette and start it with easy game difficulty and expert computers.",
+                "Open a casual lobby, set the room to expert and add a bot using the default."
+              ],
+              "expected": "Solo practice has no bot selector. Practice with opponents offers five ordered levels and starts with the chosen one. The full inherited label fits in its seat select.",
+              "observed": "The solo and main Rectangle Count modes hid the selector, and the exile variant showed it. Russian Roulette started at easy with three expert computers. The inherited expert label used about 114 px of the 141.5 px control.",
+              "evidence": [
+                "/tmp/devils-botlevel.IdaoYV/practice-picker.png",
+                "/tmp/devils-botlevel.IdaoYV/mobile-inherited-level.png",
+                "spec/tasks/done/T085.practice-bot-levels.md"
+              ],
+              "status": "pass",
+              "reason": "Chromium mobile viewport against the local server.",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "The browser check covers the picker and the visual width. The deterministic tests cover invalid requests, replay, and returning to the picker."
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "e84b8ba1c261712d0b220a7d",
+          "tag": "garden",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-garden-8c192c5e",
+          "status": "working",
+          "at": "2026-12-03T12:13:55.719Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "592bb274702d5ca1796814c7",
+          "tag": "art",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "catalogue-game-covers",
+          "status": "working",
+          "at": "2026-12-04T06:00:41.556Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "1fdcc419a4cf7256a2fca870",
+          "tag": "symtable",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-symtable-60ad38a8",
+          "status": "paused",
+          "at": "2026-12-04T07:02:51.723Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "13a3c7473e5a9f3e5d2ac7e0",
+          "tag": "wallfit",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-wallfit-ac22f595",
+          "status": "paused",
+          "at": "2026-12-04T09:19:27.278Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "7ef0845de9abe58ca458da40",
+          "tag": "safari",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-safari-1d238c9c",
+          "status": "paused",
+          "at": "2026-12-05T13:49:36.458Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-06T06:57:57.558Z",
+      "deadline": "2026-12-06T07:57:23.932Z",
+      "candidate": "8fa03c940dbdff779865e4c017943d696c089fdc",
+      "checks": [
+        {
+          "command": "npm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 10257,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "8fa03c940dbdff779865e4c017943d696c089fdc",
+          "tree": "af7e28987857829c4c8360c163c1d62d1f3cf95f",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-901d3363-af6b-4004-b5e0-3d06e9df3151.log",
+          "tail": [
+            "ℹ tests 280",
+            "ℹ suites 0",
+            "ℹ pass 280",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 10006.99525"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "8fa03c940dbdff779865e4c017943d696c089fdc",
+          "checks": [
+            {
+              "command": "npm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 10257,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "8fa03c940dbdff779865e4c017943d696c089fdc",
+              "tree": "af7e28987857829c4c8360c163c1d62d1f3cf95f",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-901d3363-af6b-4004-b5e0-3d06e9df3151.log",
+              "tail": [
+                "ℹ tests 280",
+                "ℹ suites 0",
+                "ℹ pass 280",
+                "ℹ fail 0",
+                "ℹ cancelled 0",
+                "ℹ skipped 0",
+                "ℹ todo 0",
+                "ℹ duration_ms 10006.99525"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-06T06:57:53.459Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-e68b4564-d7fb-460e-980e-c14426c49171",
+      "branch": "integration/e68b4564-d7fb-460e-980e-c14426c49171",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "25e5e49c-d9df-4616-b634-9d3d1e9670f4",
       "owner": "botlevel",
