@@ -24,6 +24,7 @@ const ARROW = 3;
 const DONE = 4;
 const SOLD = 5;
 const BLAST = 6;
+const NOTEBOOK = 7;
 const BUYERS = 3;
 
 const sprite = (frame, className) => atlasSprite(ATLAS, frame, className);
@@ -210,7 +211,6 @@ export function createGemsView(target, onPlay) {
   function market(view, table, pins, sold) {
     const me = table.me;
     const row = make("div", "gem-market");
-    if (table.deck && view.phase !== "finished") row.append(catalogue(table));
     for (const [position, slot] of table.market.entries()) {
       const buyer = position < 3;
       const place = make("div", buyer ? "gem-place" : "gem-place gem-place-bin");
@@ -260,8 +260,13 @@ export function createGemsView(target, onPlay) {
       if (settling && seat.id === crown && !seat.lead) head.dataset.crowned = "";
       const text = make("div", "gem-seat-text");
       text.append(make("b", "", `${dealt ? index + 1 : seat.order}. ${seat.name}`));
+      // Points and pieces are two pieces of one line: a narrow seat puts the pieces under the points.
       const stats = make("small");
-      stats.append(sprite(SCORE), `${seat.points}점 `, sprite(PIECE), `${seat.pieces}`);
+      const points = make("span", "gem-stat");
+      points.append(sprite(SCORE), `${seat.points}점`);
+      const pieces = make("span", "gem-stat");
+      pieces.append(sprite(PIECE), `${seat.pieces}`);
+      stats.append(points, " ", pieces);
       text.append(stats);
       head.append(text);
       item.append(head);
@@ -278,16 +283,20 @@ export function createGemsView(target, onPlay) {
         const seen = view.phase === "trade" && !(own && me?.isTurn) && pins.get("s" + seat.id);
         if (seen) pin(card, seen, own ? "내 자리" : seat.name);
         if (swap) card.append(make("span", "gem-swap-tag", "교환"));
+        item.append(card);
         // Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in the help.
+        // While cards are exchanged my seat carries a pin, so the chip stands under the card instead of on it.
         if (own && me?.buddy) {
           const manito = make("span", "gem-mask-chip");
           manito.setAttribute("role", "img");
           manito.setAttribute("aria-label", `내 승점은 ${me.buddy} 님의 최종 승점에 곱해져요`);
           manito.title = `내 승점은 ${me.buddy} 님의 최종 승점에 곱해져요. 내 승점에 누구의 점수가 곱해지는지는 끝날 때 공개돼요.`;
           manito.append(sprite(MASK), make("b", "", `× ${me.buddy}`));
-          card.append(manito);
+          if (view.phase === "trade") {
+            manito.dataset.under = "";
+            item.append(manito);
+          } else card.append(manito);
         }
-        item.append(card);
         const state = seat.left ? "자리 비움" : seat.id === table.turnOf ? "교환 차례" : seat.lead ? "선 플레이어" : "";
         if (state) {
           const note = make("span", "gem-seat-state", state);
@@ -412,7 +421,10 @@ export function createGemsView(target, onPlay) {
         return list;
       };
       const caption = make("h3", "gem-caption");
-      caption.append(make("span", "", "내 수첩 · 내가 직접 본 카드"));
+      // "내 수첩" never shortens; the rest of the caption gives way first on a narrow column.
+      const title = make("span", "gem-notes-title");
+      title.append(prop(NOTEBOOK, "gem-notes-icon"), make("b", "", "내 수첩"), make("span", "", " · 내가 직접 본 카드"));
+      caption.append(title);
       const recent = 3;
       if (me.notes.length > recent) {
         const all = make("button", "gem-notes-all", `전체 ${me.notes.length}줄`);
@@ -600,6 +612,8 @@ export function createGemsView(target, onPlay) {
     const nodes = [head];
     if (view.phase === "finished" && table.finals) nodes.push(finals(next, table));
     if (view.phase === "bid") nodes.push(bidding(next, table));
+    // The plaque of the cards in play stands over the market; a wide stage moves it over the exchange order.
+    if (table.market.length && table.deck && view.phase !== "finished") nodes.push(catalogue(table));
     if (table.market.length) nodes.push(market(next, table, pins, sold));
     if (view.phase === "trade" || view.phase === "round-end") nodes.push(track(next, table));
     nodes.push(seats(next, table, pins));
