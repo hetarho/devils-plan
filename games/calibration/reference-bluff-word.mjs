@@ -40,7 +40,6 @@ import { randomSource } from "../toolkit.mjs";
 import { hiddenWord } from "../matches/hidden-word.mjs";
 
 export const noise = .15;
-const resetLoad = 10;
 const controls = view => (view.groups ?? []).flatMap(group => group.controls ?? []).filter(control => control.action);
 const findBoard = (view, label) => (view.boards ?? []).find(board => board.label === label);
 
@@ -67,6 +66,7 @@ export function createPiggyReference(id, seed) {
   let fresh = false;
   let deposit = null;
   const count = bank => counts.get(bank) ?? [1, 1];
+  const resetLoad = random.int(8, 15);
 
   function remember(view) {
     if (view.phase === "reset" || view.phase === "recite") fresh = true;
@@ -100,7 +100,7 @@ export function createPiggyReference(id, seed) {
       const offered = controls(view);
       const find = type => offered.find(control => control.action.type === type);
       const load = [...loads.values()].reduce((total, value) => total + value, 0);
-      if (find("vote") && load >= resetLoad) {
+      if (view.phase === "deposit" && find("vote") && load >= resetLoad) {
         const at = when(`vote:${lastSaid}`, now, [2000, 2000]);
         return { at, move: at > now ? null : find("vote").action };
       }
@@ -124,12 +124,12 @@ export function createPiggyReference(id, seed) {
         if (at > now) return { at, move: null };
         const claim = view.title.match(/(\d+)번 (검정|흰색) (\d+)개/);
         const own = claim && count(Number(claim[1]))[claim[2] === "검정" ? 0 : 1];
-        const doubt = !claim || Math.abs(own - Number(claim[3])) > 1;
+        const doubt = !claim || own !== Number(claim[3]);
         return { at, move: find(doubt ? "challenge" : "trust").action };
       }
       if (find("decline")) {
         const at = when(`dare:${view.title}`, now, [2000, 2000]);
-        return { at, move: at > now ? null : find("decline").action };
+        return { at, move: at > now ? null : find(load < resetLoad ? "dare" : "decline").action };
       }
       const passes = offered.filter(control => control.action.type === "pass");
       const coins = offered.filter(control => control.action.type === "coin" && control.action.delta === 1);
