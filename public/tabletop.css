@@ -417,21 +417,22 @@
 .wall-turn > .wall-who { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
 .wall-whose { font-weight: inherit; color: #ffd98a; }
 /* Seats are tags of one height: the name on one line and one line kept for the note, filled or not. */
-.wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px; margin: 0 0 16px; font-size: 12px; color: #eadcc4; }
+.wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px 3px; margin: 0 0 16px; font-size: 12px; color: #eadcc4; }
 .wall-seat {
-  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 4px;
-  min-width: 0; padding: 3px 4px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
+  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 3px;
+  min-width: 0; padding: 3px 3px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
 }
 .wall-seat.active { border-color: #e5d095; background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
 .wall-seat { position: relative; }
 /* The seat's mark is its two pawns from the boards atlas, the round one behind the square one, and carries its place in
    the order of play over the square pawn; the survivor watching the one-on-one carries none. The pictures overhang the
-   16px box so the pawns are drawn at about 16.5px without making the line taller. */
+   16px box so the pawns are drawn at about 16.5px without making the line taller. The tag's padding and gaps are 3px so
+   the name keeps at least the room it had beside the old 10px colour square. */
 .wall-color-0 { --square-art: 0 33.333%; --circle-art: 33.333% 33.333%; }
 .wall-color-1 { --square-art: 66.667% 33.333%; --circle-art: 100% 33.333%; }
 .wall-color-2 { --square-art: 0 66.667%; --circle-art: 33.333% 66.667%; }
 .wall-seat i, .wall-score i {
-  position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 7px;
+  position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
   font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
 }
 .wall-seat i { grid-area: mark; }
@@ -439,11 +440,11 @@
   content: ""; position: absolute; z-index: -1; top: -1.5px; width: 19px; height: 19px;
   background: var(--boards-atlas) var(--circle-art) / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000a);
 }
-:is(.wall-seat, .wall-score) i::before { left: 5.5px; }
+:is(.wall-seat, .wall-score) i::before { left: 4.5px; }
 :is(.wall-seat, .wall-score) i::after { left: -1.5px; background-position: var(--square-art); }
 /* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
 :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
-  content: ""; position: absolute; z-index: 1; top: 50%; right: -10.5px; width: 16px; height: 16px; translate: 0 -50%;
+  content: ""; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -9px; width: 13px; height: 13px; translate: 0 -50%;
   background: url("/assets/matches/gems-table-atlas.webp") 100% 0 / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
@@ -458,7 +459,7 @@
 @container seats (max-width: 261px) {
   .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
   .wall-seat small { min-height: 0; text-align: end; }
-  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -10.5px; left: -8px; translate: 0; rotate: 90deg; }
+  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -6.5px; translate: 0; rotate: 90deg; }
 }
 .wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 21px; font-size: 13px; color: #e4dac8; }
 .wall-tray p { flex-basis: 100%; margin: 0; }
