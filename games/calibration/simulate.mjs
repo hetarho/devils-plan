@@ -28,6 +28,7 @@ import { createEquationReference, createGradationReference } from "./reference-d
 import { createPieceReference, createSymmetryReference } from "./reference-pieces.mjs";
 import { createCardMemoryReference, createCodeReference } from "./reference-cards-memory.mjs";
 import { createEitherReference } from "./reference-either.mjs";
+import { createFenceReference, createTowerReference } from "./reference-logic.mjs";
 import { BOT, meanInterval, playMatch, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -232,6 +233,14 @@ const adapters = {
   // computer step lands at most 250 ms late; the references act at their own planned times.
   "piece-fit": registry("piece-fit", { seats: 4, reference: createPieceReference, tick: 250 }),
   symmetric: registry("symmetric", { seats: 3, reference: createSymmetryReference, tick: 250 }),
+  // Loop Fence (four seats, the catalogue cap): an exile race where every match deals its own board, so N matches are
+  // N legal boards; measured like the races above. Every computer step is stamped by the match's own advance, which
+  // runs before the references act at a moment, so the clock can jump straight to the next reference action.
+  "loop-fence": registry("loop-fence", { seats: 4, reference: createFenceReference, tick: Infinity }),
+  // Equation Tower (three seats, the catalogue cap): rounds of bid, declare and build on the shared tower until a seat
+  // reaches 7 points; the measure is the relative rank of the match scores. The computer acts at its own stamped
+  // times inside advance; the clock steps by at most 1 s, so a reference sees a new phase at most 1 s late.
+  "equation-tower": registry("equation-tower", { seats: 3, reference: createTowerReference, tick: 1000 }),
   // Memory Poker, four seats: a ladder vote, then duels of the two lowest ranks until nobody new falls into them; the
   // ladder order scores the seats. Secret Code, four seats (the broadcast table): three rounds, the first right code of
   // each round survives, the measure is the relative rank of the survival order. The clock steps by at most 250 ms, so
