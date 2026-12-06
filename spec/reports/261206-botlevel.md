@@ -4,6 +4,7 @@
 ## done
 - planning T070 T071 T072 T073 T074 T075 T076 T077 T078 T079: completed · claude (ae08bc608826)
 - task T070: completed · claude/opus@high (226e442b36f9)
+- task T071: completed · claude/opus@high (c2d80102056b)
 
 ## decided
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -51,6 +52,7 @@
 - 261206 decided T070 T076: 구현 순서와 공용 계약 → public/bot-levels.js 한 목록과 levelTable(키 누락 시 오류)·단계 확장 규칙을 먼저 두고, 게임군별로 양 끝을 붙인 뒤 마지막에 서버·로비에 노출, 5단계 스윕은 games/matches/bot-levels.test.mjs에 둠 (alt: 서버부터 열고 미지원 게임은 fallback | test.mjs 스윕 확장)
 - 261206 decided GAMES-20: 허용 오차 → 게임당 시드 고정 400판, normal 45–55%, beginner 30% 이하, expert 70% 이상, 6석은 평균 생존율 ±5점과 양 끝 ±10점 이상, 단계마다 상승 (alt: 1000판·±3점 | 순서만 확인)
 - 261206 decided GAMES-20: 실제 사람 비교 절차 → 연습 1판을 마친 규칙 숙지 플레이어 10명 이상·게임당 100판 이상, 95% 구간이 허용 오차를 벗어나면 재조정, 그 전까지 보고서는 시뮬레이션 추정이라고 적음 (alt: 30판 소규모 | 서비스 기록 수집 — 개인정보 정책이 없어 채택하지 않음)
+- 261206 decided T071: Beginner step below easy where easy is already random: Roulette rechecks a tile its own checks show as a penalty about half the time; Heavy 13 picks the heaviest public stand colour about half the time; expert Roulette always deposits as the notes say though 1500-seed survival stays within noise of hard (alt: beginner spends more credits per turn / leave tuning to T079)
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -67,6 +69,13 @@
 - 261206 parked review/play-info-261206: F28 shared shell, needs the owner: on a phone the result sheet lists the last record and the deck before the standings, and the status line shows the tournament score ("0점") beside a game own seat score ("5점"), which reads as a contradiction in Gem Black Market. Both are in public/app.js and affect every game.
 
 ## checks
+<!-- gusta:agent-acceptance -->
+Agent acceptance — review missing or incorrect criteria.
+
+| id / stage / owner | scenario | steps | expected | observed | evidence | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T071-room-extremes / integration / host | Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser | Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish | Bots act at their selected pace and every game reaches valid results | Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass) | vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274 | not-run |
+<!-- gusta:agent-acceptance:end -->
 
 ## next
 - continue remaining work
