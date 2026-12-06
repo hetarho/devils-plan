@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | hud | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T04:56Z | 2026-12-06T04:56Z | - | gusta-session-self-improve-hud-d71cd637 | f3047aea9e4c | 6c357d4799db46022e30ff27 |
-| replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:12Z | 2026-12-06T05:16Z | T069 | gusta-session-start-replay-5d2f9f57 | 2de3ed15cd64 | 817c579e2c0355b484d835e1 |
+| replay | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:12Z | 2026-12-06T05:24Z | - | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 817c579e2c0355b484d835e1 |
 | botlevel | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T05:13Z | 2026-12-06T05:13Z | - | gusta-session-start-botlevel-45d54df6 | ab01a2dcab54 | 29eabb07b3717a0470e9ae5f |
 
 ## inbox
@@ -67,7 +67,13 @@
 - 261206 decided PLAY-9 GAMES-11 T069: 한 판 더의 컴퓨터 좌석과 점수 → 연습 시작 때처럼 좌석을 다시 채우고 방 봇 난이도(보통) 유지, 고르는 건 게임 난이도뿐, 점수·조각은 연습 재경기처럼 처음 값으로 (alt: 결과 화면에서 봇 난이도도 고르기 | 점수 누적)
 - 261206 decided PLAY-9 T069: 한 판 더의 진행 방식과 화면 → 방금 판의 진행 방식(네모 세기 유배지 매치 등) 유지, 기존 결과 버튼 스타일로 다른 게임 연습하기 옆에 두고 새 이미지 자산은 만들지 않음, 서버에 replay 동작 하나로 처리해 선택 화면이 깜빡이지 않게 함 (alt: 진행 방식도 고르기 | 클라이언트가 rematch 뒤 start를 이어 호출)
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T069 | replay | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 2026-12-06T05:24Z |
+
 ## log
+- 261206 T069 done
 - 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
 - 261206 gusta-update-ssot PLAY start
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
@@ -87,4 +93,3 @@
 - 261205 fix hidden-word: keep current public hints visible and preserve stage numbers
 - 261205 T050 done
 - 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
-- 261205 T049 done
