@@ -62,6 +62,7 @@
 - 261206 decided DESIGN-7 DESIGN-11: Record the owner 261206 instruction in DESIGN → DESIGN-7 gains "decision facts stay on the table", DESIGN-11 says game objects are pictures (alt: keep it only in the review notes | park for the owner) — DESIGN-7 put "cards only there to consult" away, which would have kept the gem card values off the table; the owner asked three times (261203, 261205, 261206) for pictures instead of CSS.
 - 261206 decided review/play-info-261206 T067 T068: Gem Black Market screen (F23–F27) → adopted as T067 T068; seen cards are pinned where and when I saw them and go stale on a later public exchange (alt: the server follows each seen card to where it is now | keep the notebook only) — following the card would track for the player; the notebook already shows these sightings, far from the slot.
 - 261206 parked review/play-info-261206: F28 shared shell, needs the owner: on a phone the result sheet lists the last record and the deck before the standings, and the status line shows the tournament score ("0점") beside a game own seat score ("5점"), which reads as a contradiction in Gem Black Market. Both are in public/app.js and affect every game.
+- 261206 decided PLAY-9 T069: 연습 한 판 더의 난이도 선택 위치 → 결과 화면 안에서 고르고 바로 시작, 기본은 방금 판의 난이도 (alt: 게임 선택 화면을 그 게임이 고른 채로 다시 열기 | 난이도 묻는 작은 창)
 
 ## log
 - 261206 gusta-update-ssot PLAY start
