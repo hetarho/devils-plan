@@ -452,7 +452,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
   #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
-  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 3px 1px 30%; }
+  /* The words stand clear of the tag's eyelet on the left and of the paper's edge on the right. */
+  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 6px 1px 35%; }
   #game .auc .auc-box .auc-last > small { font-size: 13px; line-height: 1.1; }
   #game .auc .auc-box .auc-last .sprite { --sprite-size: 20px; margin: -2px; }
   #game .auc .auc-box .auc-last > span { line-height: 1.15; white-space: nowrap; }
@@ -478,7 +479,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-actions > .auc-pass { grid-template-columns: auto auto; column-gap: 2px; align-items: center; }
   #game .auc .auc-pass .sprite { grid-row: span 2; --sprite-size: 28px; margin: -6px -2px -6px -6px; }
   /* The tag or seal of a seat sits on the plate's top edge, clear of the name. */
-  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 6px 8px 4px; text-align: center; }
+  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 5px 8px 7px; text-align: center; }
   #game .auc .auc-seat .sprite { position: absolute; top: -9px; right: 3px; --sprite-size: 18px; }
   #game .auc .auc-seats { row-gap: 8px; padding-top: 4px; }
   #game .auc .auc-seat b { max-width: 100%; font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -625,7 +626,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-tray > .auc-actions { grid-column: 1 / -1; }
   #game .auc .auc-tray .auc-hint { font-size: 13.5px; line-height: 1.3; }
   /* On a narrow stage the rule stands under my coins, beside the bid under them. */
-  #game .auc .auc-rule { grid-column: 2; align-self: center; padding: 0 4px; font-size: 14px; line-height: 1.3; white-space: normal; word-break: keep-all; }
+  #game .auc .auc-rule { grid-column: 2; align-self: center; padding: 0 4px; font-size: 14px; line-height: 1.3; white-space: nowrap; }
   #game .auc:has(.auc-rule) .auc-mine { grid-row: span 2; }
   #game .auc .auc-actions { margin-top: 6px; gap: 6px; flex-wrap: nowrap; }
   #game .auc .auc-actions > * { min-height: 46px; padding: 3px 10px; font-size: 14px; line-height: 1.2; }

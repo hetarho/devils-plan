@@ -193,9 +193,9 @@ export function createAuctionView(target, onPlay) {
     if (!held.length) coins.append(make("span", "auc-hint", "남은 동전이 없어요."));
     purse.append(coins);
     wrap.append(purse);
-    // The limit every bid rests on stays beside my bid while I name a lot and while I bid: this round counts as left.
+    // The limit every bid rests on stays beside my bid while I name a lot and while I bid; the count includes this round.
     if (view.phase === "tag" || view.phase === "auction") {
-      wrap.append(make("p", "auc-rule", `매 라운드 1원 이상 · 남은 라운드 ${table.limit - table.round + 1}`));
+      wrap.append(make("p", "auc-rule", `매 라운드 1원 이상 · 이번 포함 ${table.limit - table.round + 1}라운드`));
     }
     if (me.bidding) {
       const tray = make("div", "auc-tray");
@@ -207,16 +207,20 @@ export function createAuctionView(target, onPlay) {
         node.append(sprite(COIN[coin.value]));
         inside.append(node);
       }
-      if (!loaded.length) inside.append(make("span", "auc-hint", "낼 동전을 눌러 담으세요. 낸 동전은 돌려받지 못해요."));
+      if (!me.coins.length) inside.append(make("span", "auc-hint", me.pieces ? "동전이 없어 봉인할 수 없어요. 피스를 1원으로 바꾸거나 입찰을 포기하세요." : "동전이 없어 봉인할 수 없어요. 입찰을 포기하세요."));
+      else if (!loaded.length) inside.append(make("span", "auc-hint", "낼 동전을 눌러 담으세요. 낸 동전은 돌려받지 못해요."));
       // My loaded coins lie on the tray picture.
       const bed = wear(make("div", "auc-tray-bed"), TRAY);
       bed.append(inside);
       tray.append(bed);
       const actions = make("div", "auc-actions");
-      const seal = button("frame primary auc-seal", "", { type: "bid" }, "place");
-      seal.append(sprite(SEAL), `${total(loaded)}원으로 봉인`);
-      seal.disabled = !loaded.length;
-      actions.append(seal);
+      // With no coin at all there is nothing to seal: the hint on the tray says why, and the exchange and giving up stay.
+      if (me.coins.length) {
+        const seal = button("frame primary auc-seal", "", { type: "bid" }, "place");
+        seal.append(sprite(SEAL), `${total(loaded)}원으로 봉인`);
+        seal.disabled = !loaded.length;
+        actions.append(seal);
+      }
       if (me.pieces) {
         // The plaque shows the piece, the arrow and the coin on its left; the words stand on its dark field.
         const redeem = wear(button("auc-plaque", "", { type: "redeem" }, "coin"), PLAQUE);
