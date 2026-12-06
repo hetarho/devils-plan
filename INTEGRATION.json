@@ -519,6 +519,22 @@
       ],
       "verificationCommands": [],
       "landed": "82899c441a3dac2df19874f179b36dc98e98c6d2"
+    },
+    "0ee929f7cd5a6392d283145c": {
+      "id": "0ee929f7cd5a6392d283145c",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "botplay",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-botplay-beffbd9d",
+      "head": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-06T06:50:13.823Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
