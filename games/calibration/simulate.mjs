@@ -20,6 +20,7 @@ import { createCubeReference, createFlagReference } from "./reference-quiz.mjs";
 import { createGemReference, createHitReference } from "./reference-cards-trade.mjs";
 import { createAuctionReference, createMarketReference } from "./reference-market-auction.mjs";
 import { createRectReference, createSpotReference } from "./reference-arena-races.mjs";
+import { createJanggiReference, createLinkReference } from "./reference-arena-duels.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -163,6 +164,10 @@ const adapters = {
       survived: game => game.result.scores[BOT] >= 1, average: game => game.needed / game.seats.length }) } })),
   // Spot the Difference: three scenes, five changed cells each, the two lowest seats out, a tie on the line replayed.
   "spot-diff": registry("spot-diff", { seats: 4, reference: createSpotReference }),
+  // Card Janggi, best of three, and Color Link, best of five (catalogue formats); the measure is the match winner.
+  // `leadSeated` keeps the seat order, so the bot (seat index `match % 2`) leads round one in even matches.
+  "card-program": registry("card-program", { seats: 2, reference: createJanggiReference, settings: { leadSeated: true } }),
+  "color-path": registry("color-path", { seats: 2, reference: createLinkReference, settings: { leadSeated: true } }),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {
