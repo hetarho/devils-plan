@@ -95,6 +95,7 @@
 - 261206 decided review/play-info-261206 T099 T100 T101: Mystery Exchange screen (F47–F52) → adopted as T099 T100 T101 in lane market-floor: view data in economy-market.mjs and CSS scoped to the game, the shared match view untouched (alt: raise the shared detail-text floor for every match-view game, F53, held for a sweep of its own) ← evidence checked on the scout pictures and the cited lines; rules, prices, masking and bots stay.
 - 261206 parked review/play-info-261206: Mystery Exchange, owner decisions not adopted: a price history per stock; a bar of my assets against the 1.5M/3M/6M/10M thresholds; any preview of the next price from the disclosed rules; whether "살 수 있는 만큼 매수" and "최대 N주" should keep computing the affordable quantity (they do today).
 - 261206 decided review/play-info-261206 T102 T103: Wall Go screen (F54 F56–F60) → adopted as T102 T103 in lane wall-board, after the Point Gomoku lane (alt: mirror the shell clock on the table per game, F55, held: the clock is the shell's for every game) ← evidence checked on the scout pictures and the cited lines; rules and moves stay.
+- 261206 parked review/play-info-261206: Wall Go, owner decisions not adopted: marking a region already closed or a running territory count while a round is on; any preview of a wall that would close a region. Across games (F53 F55): the 12px shell clock that is hidden on rivals' turns, and the 7.4px detail text of the shared match view — each needs a task with a sweep of every game.
 
 ## unlanded
 | id | tag | branch | commit | at |
