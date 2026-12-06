@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
-| GAMES | 23 | 23 | - | 0 |
-| PLAY | 8 | 8 | - | 1 |
+| GAMES | 24 | 24 | - | 0 |
+| PLAY | 9 | 9 | - | 1 |
 
 ## review
 | id | st |
@@ -37,6 +37,17 @@
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
+| T069 | Practice results offer 한 판 더 at a chosen difficulty | PLAY | - | todo | - |
+| T070 | Five ordered bot levels in one shared contract | GAMES | - | todo | - |
+| T071 | Point Gomoku, Wall Go, Russian Roulette and Heavy 13 bots at five levels | GAMES | T070 | todo | - |
+| T072 | HIT, STAY, Gem Black Market, Mystery Exchange and Auction Bingo bots at five levels | GAMES | T070 | todo | - |
+| T073 | Either Or, Garden and the arena match bots at five levels | GAMES | T070 T072 | todo | - |
+| T074 | Private duel and Hidden Word bots at five levels | GAMES | T070 | todo | - |
+| T075 | Workbench race and Equation Tower bots at five levels | GAMES | T070 | todo | - |
+| T076 | The lobby offers five bot levels and every match runs at all of them | GAMES | T071 T072 T073 T074 T075 | todo | - |
+| T077 | Calibrate Wall Go bot levels against a reference player | GAMES | T076 | todo | - |
+| T078 | Calibrate Point Gomoku bot levels against a reference player | GAMES | T077 | todo | - |
+| T079 | Calibrate Russian Roulette bot levels at a six-seat table | GAMES | T078 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -46,4 +57,5 @@
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
 
 ## next
+- gusta-implement-task T069
 - gusta-implement-task T060
