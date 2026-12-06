@@ -24,6 +24,9 @@ const insight = levelTable({ beginner: REVEALS.length + 1, easy: 4, normal: 3, h
 const stake = levelTable({ beginner: .15, easy: .3, normal: .6, hard: .9, expert: .9 });
 
 const won = value => value.toLocaleString("ko-KR") + "원";
+const manwon = value => (value / 10000).toLocaleString("ko-KR") + "만 원";
+// The short figure of the fact line on a short phone: 150만, 1천만.
+const man = value => value % 10000000 ? (value / 10000).toLocaleString("ko-KR") + "만" : (value / 10000000).toLocaleString("ko-KR") + "천만";
 const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
 const disclosureLevel = round => REVEALS.filter(threshold => round >= threshold).length;
 const seatOf = (game, id) => game.players.find(row => row.id === id);
@@ -97,6 +100,21 @@ function draftRules(random, seats) {
 function sentence(rule, level) {
   return rule.parts.reduce((text, [step, part, glued]) => text + (glued || !text ? "" : " ") +
     (step <= level ? part : part.replace(/\S/g, step === level + 1 ? "■" : "□")), "");
+}
+
+// The same sentence with the parts a piece let this player see before everyone wrapped in 「」.
+function marked(rule, level, own) {
+  let open = false;
+  const text = rule.parts.reduce((text, [step, part, glued]) => {
+    const mine = step > level && step <= own;
+    const mark = mine && !open ? "「" : !mine && open ? "」" : "";
+    open = mine;
+    const shown = step <= own ? part : part.replace(/\S/g, step === own + 1 ? "■" : "□");
+    // A closing mark goes before the space, an opening one after it.
+    const space = glued || !text ? "" : " ";
+    return text + (mark === "」" ? mark + space : space + mark) + shown;
+  }, "");
+  return open ? text + "」" : text;
 }
 
 function standings(game) {
@@ -384,32 +402,50 @@ function view(game, id) {
   const secret = !finished && labels.some((_, index) => hiddenAt(game, index, game.round));
   const actionable = Boolean(player) && !finished && !player.left && !player.ready;
   const selected = player?.selected;
+  const count = value => value.toLocaleString("ko-KR") + "주";
+  const figure = value => value.toLocaleString("ko-KR");
+  // A stock tile: the price with last round's move as its own line, the published counts under it and my own holding
+  // as a badge. The counts are bare figures in the order the board's label names them (total held, last round's buys,
+  // sells), each in its own place so the screen can tint them apart: the total as the caption, the buys as the symbol,
+  // the sells as `sold` (drawn on the plaque, match-art.js). The accessible name keeps them in full words, with my
+  // holding.
   const boards = [
     { ...board((finished ? "최종 시세" : game.round + "라운드 시세판") + " · 주가 · 보유 총량 · 지난 라운드 매수/매도", 2, labels.map((label, index) => {
       const open = visible(game, index);
       const move = Math.sign(sheet.quotes[index] - sheet.prev[index]);
-      return cell(label, open ? (move > 0 ? "▲ " : move < 0 ? "▼ " : "") + won(sheet.quotes[index]) + " · 총 " +
-        sheet.held[index].toLocaleString("ko-KR") + "주 · 매수 " + sheet.buys[index].toLocaleString("ko-KR") + "주 / 매도 " +
-        sheet.sells[index].toLocaleString("ko-KR") + "주" : "??? · 총 ???주 · 매수 ???주 / 매도 ???주",
-      selected === index && actionable ? "selected" : !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
-      actionable ? { type: "focus", stock: index } : undefined);
-    })), style: "market" },
+      const price = open ? (move > 0 ? "▲ " : move < 0 ? "▼ " : "") + won(sheet.quotes[index]) : "???";
+      const totals = open ? "총 " + count(sheet.held[index]) + " · 매수 " + count(sheet.buys[index]) + " / 매도 " + count(sheet.sells[index]) :
+        "총 ???주 · 매수 ???주 / 매도 ???주";
+      const held = player?.holdings[index] ?? 0;
+      // The tone is always the move (or the seal); the stock I am trading is marked apart, so its move still shows.
+      return { ...cell(label, price, !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
+        actionable ? { type: "focus", stock: index } : undefined),
+      ...(selected === index && actionable ? { appearance: "market-picked" } : {}),
+      caption: open ? figure(sheet.held[index]) : "???", symbol: open ? figure(sheet.buys[index]) : "???", sold: open ? figure(sheet.sells[index]) : "???",
+      ...(held ? { badge: "내 " + count(held) } : {}),
+      ariaLabel: [label, price, totals, ...(held ? ["내 " + count(held)] : [])].join(" · ") };
+    })), style: "market", keep: true },
   ];
   const groups = [];
   let entry;
   if (player) {
     const masked = blinded(game, player);
-    boards.push(board("내 계좌 · 현금 " + (masked ? "??? (시크릿 종목을 갖고 있거나 거래해 가려졌어요)" : won(player.balance)) + " · 피스 " + purse(game, id) + "개", 4,
-      labels.map((label, index) => cell(label, player.holdings[index].toLocaleString("ko-KR") + "주", player.holdings[index] ? "mint" : "muted"))));
+    // My cash and pieces: one readout that stays on the table. Under the blackout the amount is "???" and the caption
+    // says why.
+    boards.push({ ...board("내 계좌", 1, [{ ...cell("현금 " + (masked ? "???" : won(player.balance)), "피스 " + purse(game, id) + "개", "ivory"),
+      ...(masked ? { caption: "시크릿 종목을 갖고 있거나 거래해 가려졌어요" } : {}) }]), style: "market-account", keep: true, role: "table" });
     if (actionable) {
       const open = visible(game, selected);
       const held = player.holdings[selected];
       const affordable = Math.floor(player.balance / game.quotes[selected]);
       const hint = open && !masked;
       const controls = [
-        { ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, hint ? "최대 " + affordable.toLocaleString("ko-KR") + "주" : "현금이 모자라면 실패", "mint"),
-          disabled: hint && !affordable },
-        { ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + held.toLocaleString("ko-KR") + "주", "amber"), disabled: !held },
+        // While the number entry of an order is open, its button closes the entry again without ordering.
+        player.order === "buy" ? control("매수 입력 닫기", { type: "focus", stock: selected }, undefined, "mint") :
+          { ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, hint ? "최대 " + affordable.toLocaleString("ko-KR") + "주" : "현금이 모자라면 실패", "mint"),
+            disabled: hint && !affordable },
+        player.order === "sell" ? control("매도 입력 닫기", { type: "focus", stock: selected }, undefined, "amber") :
+          { ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + held.toLocaleString("ko-KR") + "주", "amber"), disabled: !held },
       ];
       if (hint && affordable) controls.push(control("살 수 있는 만큼 매수", { type: "buy", stock: selected, count: Math.min(MAX_ORDER, affordable) },
         Math.min(MAX_ORDER, affordable).toLocaleString("ko-KR") + "주", "mint"));
@@ -420,7 +456,7 @@ function view(game, id) {
       if (game.round <= PIECE_ROUNDS && level < REVEALS.length && (player.research.get(selected) ?? 0) <= level && purse(game, id) > 0) {
         controls.push(control("피스 1개로 다음 공개 정보 미리 보기", { type: "research", stock: selected }, "나만 확인", "gold"));
       }
-      groups.push({ label: labels[selected] + " 주문 창구" + (open ? "" : " · 시크릿 중이라 가격을 모른 채 거래해요"), controls });
+      groups.push({ label: labels[selected] + " 주문 창구" + (open ? "" : " · 시크릿 중이라 가격을 모른 채 거래해요"), style: "market-order", controls });
       const max = player.order === "buy" ? (hint ? Math.min(MAX_ORDER, affordable) : MAX_ORDER) : Math.min(MAX_ORDER, held);
       if (player.order && max) {
         entry = { label: labels[selected] + (player.order === "buy" ? " 매수" : " 매도") + " 주수", type: "number", min: 1, max, value: 1,
@@ -428,8 +464,29 @@ function view(game, id) {
       }
       const desk = [control("이번 라운드 거래 마치기", { type: "ready" })];
       if (game.round <= PIECE_ROUNDS && purse(game, id) > 0) desk.push(control("피스 1개를 현금으로", { type: "exchange" }, "+" + won(PIECE_CASH), "gold"));
-      groups.push({ label: "거래 데스크", controls: desk });
+      groups.push({ label: "거래 데스크", style: "market-desk", controls: desk });
     }
+  }
+  // The rule of the stock I am about to trade, beside my order window, with what a piece let me alone see of it, and
+  // under it the rule facts that decide when to spend a piece, as plain figures. A spectator gets the facts alone.
+  // It is kept on the table, never folded behind a chip.
+  if (!finished) {
+    const next = REVEALS.find(threshold => threshold > game.round);
+    const rewards = [...REWARDS].reverse().map(([floor, count], index) => manwon(floor) + " 이상 " + (index ? "" : "피스 ") + count + "개").join(" · ");
+    const facts = { ...cell((next ? "다음 규칙 공개 " + next + "라운드" : "규칙 모두 공개") + " · 피스 사용 " + PIECE_ROUNDS + "라운드까지 · 최종 자산 " +
+      rewards + " · 누구든 " + manwon(PRIZE_ASSETS) + " 이상이면 상금의 징표",
+    // The same facts as one row of short terms, which a short phone shows instead (match.css); there the round of the
+    // next opening stands in the rule's legend.
+    "피스 " + PIECE_ROUNDS + "R까지 · 자산 " + [...REWARDS].reverse().map(([floor]) => man(floor).replace(/만$/, "")).join("/") + "만→피스 " +
+      [...REWARDS].reverse().map(([, count]) => count).join("/") + " · " + man(PRIZE_ASSETS) + " 징표", "muted"), role: "facts" };
+    const own = player ? Math.max(level, player.research.get(selected) ?? 0) : level;
+    // The legend says when the ■ parts open (the stage after what I can see), when what a piece showed me alone opens
+    // to everyone if nothing is left closed for me, or that every part is open.
+    const legend = own < REVEALS.length ? " · ■ " + REVEALS[own] + "R 공개" + (own + 1 < REVEALS.length ? " · □ 그다음 공개" : "") :
+      own > level ? " · 「」 " + REVEALS[level] + "R 공개" : " · 모두 공개";
+    boards.push({ ...board(player ? labels[selected] + " 규칙" + legend + (own > level ? " · 「」 나만 본 부분" : "") : "거래소 안내", 1,
+      player ? [{ ...cell(marked(game.rules[selected], level, own), null, own > level ? "gold" : "paper"), role: "rule" }, facts] : [facts]),
+    style: "market-rule", keep: true, role: "table" });
   }
   boards.push(board("주가 변동 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분", 1, game.rules.map((rule, index) => {
     const own = finished ? level : Math.max(level, player?.research.get(index) ?? 0);
@@ -442,7 +499,7 @@ function view(game, id) {
   const next = REVEALS.find(threshold => threshold > game.round);
   return {
     title: finished ? "미스터리 거래소 · 최종 결산" : "미스터리 거래소 · " + game.round + "/" + game.limit + "라운드",
-    phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
+    layout: "market", phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
     help: finished ? "24라운드가 끝나 마지막 주가로 자산을 계산했어요. 모든 규칙을 공개해요." +
         (game.result.prizeToken ? " 최종 자산 " + won(PRIZE_ASSETS) + " 이상인 사람이 나와 상금의 징표를 얻었어요." : "") :
       !player ? "관전 중이에요. 공개된 시세와 순위만 볼 수 있어요." :

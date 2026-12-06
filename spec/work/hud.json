@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T13:38:00.216Z",
-  "sourceCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+  "snapshotAt": "2026-12-06T14:20:57.049Z",
+  "sourceCommit": "6492214dc2a0f6b296caa1ec54bcdd8aec88c7fe",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -44,10 +44,10 @@
   },
   "summary": {
     "total": 25,
-    "completed": 13,
-    "remaining": 12,
+    "completed": 16,
+    "remaining": 9,
     "running": 3,
-    "review": 3,
+    "review": 0,
     "blocked": 0,
     "unassigned": 6
   },
@@ -79,35 +79,6 @@
       ],
       "lane": "auction-table",
       "status": "doing"
-    },
-    {
-      "id": "T099",
-      "title": "Mystery Exchange prices, cash and orders that read on a phone",
-      "dep": [
-        "T064",
-        "T068",
-        "T072"
-      ],
-      "lane": "market-floor",
-      "status": "reviewing"
-    },
-    {
-      "id": "T100",
-      "title": "Mystery Exchange shows the selected stock's rule and the thresholds on the table",
-      "dep": [
-        "T099"
-      ],
-      "lane": "market-floor",
-      "status": "reviewing"
-    },
-    {
-      "id": "T101",
-      "title": "Mystery Exchange stocks, seal, cash and order controls drawn as objects",
-      "dep": [
-        "T100"
-      ],
-      "lane": "market-floor",
-      "status": "reviewing"
     },
     {
       "id": "T105",
@@ -1052,7 +1023,7 @@
       "contributors": [
         "market-worker"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-06T09:24:02.887Z",
       "startCommit": "a5f1df542b703601d92a1733d086b7aee6b5b821",
@@ -1064,11 +1035,26 @@
       "review": {
         "id": "41108619-e369-43ac-b7e1-2b5d2b710927",
         "owner": "market-reviewer",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Round 3: T099/T100/T101 at 7ccf766, compared with base 3d1c2f2. Code changes since 5e257a0: view() only (legend, short facts) and match.css; act, masking, prices, bots, match-view.js and app.js are untouched. Both round-2 P2s are fixed.\n- Cash at 844x390: probed at five points with elementFromPoint for each of the 7 stocks, with the buy and the sell entry open, in three games: the unmodified game, the seeded worst case (with a sealed stock and the cash as ???), and an unmodified game in which I held five stocks and sealed one so the cash was hidden. The cash was ok every time, at 331-357px, 15px, with nothing cut; the one-line blackout reason fits whole. The pinned name+legend, rule and board label were uncovered every time, the selected tile and its price were whole, and the entry and controls were whole. The panel stayed 243/243 and the page 390/390. On the first frame, the cash, a whole row of stocks and the fact line are on screen. Each stock can also be reached and pressed by wheel-scrolling and tapping in the order select, open entry, change stock, including with the entry open. Selection and scroll position carry over to the next round. Keyboard focus lands each tile uncovered. In all 9,325 sentence/legend combinations the view can produce (1,500 seeds, 2-8 seats, every level, with and without a preview), no rule takes more than 2 lines at 844x390.\n- Fact line: the exact strings were measured with a text Range in rounds 1, 5, 10, 15, 20 and 21.\n  - 390x664: '피스 20R까지 · 자산 150/300/600만→피스 1/2/3 · 1천만 징표' is 12px with normal word and letter spacing and ends at 345.7px in a cell that clips at 356px. Cell scrollWidth is 326/326, and it sits on the ledger's top line.\n  - 390x844: the long line ends 7.6-8.6px inside its cell, and its round (5/10/15/20/모두) matches the legend in every one of those rounds.\n- Legend: the 300-game differential fuzz now checks every table-rule legend against REVEALS and the ■/□ actually in the sentence. 103,996 legends were checked, 0 wrong, including after previews at every stage. State and results matched the base over 124,068 steps; 156,039 views were compared, 0 failures and no string leaks.\n- Earlier rounds still hold. Worst case and unmodified game at 390x664 and 390x844 in every phase: no inner scroller, panel 525/525 and 705/705. With a three-line rule (a seeded wave rule previewed at round 5) the panel is the same with sell or buy open. Tiles are 50px (62px from 1000 wide) whether held or sealed, nothing is under 11px, and 1024x768, 1280x720 and 1280x800 put nothing away. npm test passes 290/290, and the new legend asserts state the real REVEALS rounds. The other six match-view games show 0 real computed-style differences with the base match.css swapped in.\nTwo P3s, below.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "public/match.css short-phone block (rule label as the ledger's last row), T100 result 'limits' note",
+            "message": "At 390x664 the rule sentence's last line can run onto the ledger's curled corner, which starts at about 343px. The worker's note says the longest sentences end at 304px; that does not hold. Of the 9,325 sentence/legend combinations, 861 end past 343px:\n- Two-line wave rules in rounds 1-19 end at 350.4px, with the '다' of '되풀이한다' drawn on the curl. Roughly a third of games' wave stocks.\n- One-line follow rules (fully open from round 20, or after a preview) end at 344-356px, with the '%' touching the curl.\nThe text is drawn over the curl art, whole and readable, not hidden or cut. Evidence: r3/fit/zoom-curl-two.png, r3/fit/crop-curl-two.png, r3/fit/zoom-curl-one.png; counts in r3/curl2.mjs output (2L>343: 259, 1L>343: 602)."
+          },
+          {
+            "priority": "P3",
+            "where": "games/matches/economy-market.mjs:485-486 (legend), short form of the facts at 390x664 and 844x390",
+            "message": "After a piece previews a stock in rounds 1-14, that stock's legend names the round its ■ parts open, e.g. '■ 10R 공개 · □ 그다음 공개 · 「」 나만 본 부분' at round 1. While that stock is selected, nothing on a short phone or at 844x390 says the next public opening (5R): the short fact line no longer carries it, and the heading only says 1/24라운드. That opening is when the previewed 「」 part stops being mine alone. The last-stage case does say this ('「」 20R 공개'). The value is one tap away (any other stock shows '■ 5R 공개') and the legend's round is true for this stock, so P3. Consider '「」 5R 공개' in the earlier stages too. Evidence: r3/stress-out/crop-research-664.png."
+          }
+        ],
         "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
         "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
         "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
-        "createdAt": "2026-12-06T13:37:58.753Z"
+        "createdAt": "2026-12-06T13:37:58.753Z",
+        "finishedAt": "2026-12-06T14:19:40.862Z"
       },
       "reviewHistory": [
         {
@@ -1357,6 +1343,8 @@
       "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
       "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
       "submittedAt": "2026-12-06T13:24:48.289Z",
+      "integratedCommit": "6492214dc2a0f6b296caa1ec54bcdd8aec88c7fe",
+      "integratedAt": "2026-12-06T13:38:06.705Z",
       "risk": null,
       "review": {
         "id": "0ea71998-7644-4739-8a87-361614bcfc62",
@@ -1441,6 +1429,13 @@
           "command": "npm test",
           "startedAt": "2026-12-06T13:24:41.135Z",
           "finishedAt": "2026-12-06T13:24:48.128Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T13:38:00.292Z",
+          "finishedAt": "2026-12-06T13:38:06.440Z"
         }
       ]
     }
@@ -6863,6 +6858,108 @@
       "tasks": [
         "T102",
         "T103"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 322,
+      "at": "2026-12-06T13:38:06.513Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T13:38:00.292Z",
+            "finishedAt": "2026-12-06T13:38:06.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 323,
+      "at": "2026-12-06T13:38:06.705Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "6492214dc2a0f6b296caa1ec54bcdd8aec88c7fe",
+        "integratedAt": "2026-12-06T13:38:06.705Z"
+      }
+    },
+    {
+      "sequence": 324,
+      "at": "2026-12-06T14:19:40.862Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "41108619-e369-43ac-b7e1-2b5d2b710927",
+          "owner": "market-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Round 3: T099/T100/T101 at 7ccf766, compared with base 3d1c2f2. Code changes since 5e257a0: view() only (legend, short facts) and match.css; act, masking, prices, bots, match-view.js and app.js are untouched. Both round-2 P2s are fixed.\n- Cash at 844x390: probed at five points with elementFromPoint for each of the 7 stocks, with the buy and the sell entry open, in three games: the unmodified game, the seeded worst case (with a sealed stock and the cash as ???), and an unmodified game in which I held five stocks and sealed one so the cash was hidden. The cash was ok every time, at 331-357px, 15px, with nothing cut; the one-line blackout reason fits whole. The pinned name+legend, rule and board label were uncovered every time, the selected tile and its price were whole, and the entry and controls were whole. The panel stayed 243/243 and the page 390/390. On the first frame, the cash, a whole row of stocks and the fact line are on screen. Each stock can also be reached and pressed by wheel-scrolling and tapping in the order select, open entry, change stock, including with the entry open. Selection and scroll position carry over to the next round. Keyboard focus lands each tile uncovered. In all 9,325 sentence/legend combinations the view can produce (1,500 seeds, 2-8 seats, every level, with and without a preview), no rule takes more than 2 lines at 844x390.\n- Fact line: the exact strings were measured with a text Range in rounds 1, 5, 10, 15, 20 and 21.\n  - 390x664: '피스 20R까지 · 자산 150/300/600만→피스 1/2/3 · 1천만 징표' is 12px with normal word and letter spacing and ends at 345.7px in a cell that clips at 356px. Cell scrollWidth is 326/326, and it sits on the ledger's top line.\n  - 390x844: the long line ends 7.6-8.6px inside its cell, and its round (5/10/15/20/모두) matches the legend in every one of those rounds.\n- Legend: the 300-game differential fuzz now checks every table-rule legend against REVEALS and the ■/□ actually in the sentence. 103,996 legends were checked, 0 wrong, including after previews at every stage. State and results matched the base over 124,068 steps; 156,039 views were compared, 0 failures and no string leaks.\n- Earlier rounds still hold. Worst case and unmodified game at 390x664 and 390x844 in every phase: no inner scroller, panel 525/525 and 705/705. With a three-line rule (a seeded wave rule previewed at round 5) the panel is the same with sell or buy open. Tiles are 50px (62px from 1000 wide) whether held or sealed, nothing is under 11px, and 1024x768, 1280x720 and 1280x800 put nothing away. npm test passes 290/290, and the new legend asserts state the real REVEALS rounds. The other six match-view games show 0 real computed-style differences with the base match.css swapped in.\nTwo P3s, below.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "public/match.css short-phone block (rule label as the ledger's last row), T100 result 'limits' note",
+              "message": "At 390x664 the rule sentence's last line can run onto the ledger's curled corner, which starts at about 343px. The worker's note says the longest sentences end at 304px; that does not hold. Of the 9,325 sentence/legend combinations, 861 end past 343px:\n- Two-line wave rules in rounds 1-19 end at 350.4px, with the '다' of '되풀이한다' drawn on the curl. Roughly a third of games' wave stocks.\n- One-line follow rules (fully open from round 20, or after a preview) end at 344-356px, with the '%' touching the curl.\nThe text is drawn over the curl art, whole and readable, not hidden or cut. Evidence: r3/fit/zoom-curl-two.png, r3/fit/crop-curl-two.png, r3/fit/zoom-curl-one.png; counts in r3/curl2.mjs output (2L>343: 259, 1L>343: 602)."
+            },
+            {
+              "priority": "P3",
+              "where": "games/matches/economy-market.mjs:485-486 (legend), short form of the facts at 390x664 and 844x390",
+              "message": "After a piece previews a stock in rounds 1-14, that stock's legend names the round its ■ parts open, e.g. '■ 10R 공개 · □ 그다음 공개 · 「」 나만 본 부분' at round 1. While that stock is selected, nothing on a short phone or at 844x390 says the next public opening (5R): the short fact line no longer carries it, and the heading only says 1/24라운드. That opening is when the previewed 「」 part stops being mine alone. The last-stage case does say this ('「」 20R 공개'). The value is one tap away (any other stock shows '■ 5R 공개') and the legend's round is true for this stock, so P3. Consider '「」 5R 공개' in the earlier stages too. Evidence: r3/stress-out/crop-research-664.png."
+            }
+          ],
+          "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+          "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+          "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
+          "createdAt": "2026-12-06T13:37:58.753Z",
+          "finishedAt": "2026-12-06T14:19:40.862Z"
+        }
+      }
+    },
+    {
+      "sequence": 325,
+      "at": "2026-12-06T14:20:52.433Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
       ],
       "previousStatus": "approved",
       "status": "integrating",

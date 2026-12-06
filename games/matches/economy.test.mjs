@@ -19,7 +19,7 @@ test("stock orders settle at posted quotes, keep positions private and apply a s
   doMove(market, game, "a", "buy", { stock: 0, count: 5 });
   doMove(market, game, "a", "seal", { stock: 5 });
   assert.equal(market.act(game, "a", { type: "research", stock: 2 }, 1), false, "no pieces without the piece hook");
-  assert.deepEqual(market.view(game, "b").boards[1].cells.map(cell => cell.detail), Array(7).fill("0주"));
+  assert.deepEqual(["b", "a"].map(seat => market.view(game, seat).boards[0].cells.map(cell => cell.badge ?? null)), [Array(7).fill(null), ["내 5주", ...Array(6).fill(null)]]);
   doMove(market, game, "a", "ready");
   assert.equal(market.act(game, "a", { type: "sell", stock: 0, count: 1 }, 10), false);
   doMove(market, game, "b", "ready");
