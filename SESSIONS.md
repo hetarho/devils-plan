@@ -52,6 +52,7 @@
 - 261205 suggest -: Review leftovers, none blocking, for a later cycle: (1) public/modes.css 33-39 mode-card hover looks have no (hover: hover) guard; (2) public/app.js about 575-585: when a view's createView throws on every attempt the table is remounted on every poll and may leave a matchMedia listener and observers behind until the guarded reload, and the comment there describes a placeholder ending that the code does not reach; (3) public/match-view.js: an update that returns early on an already-shown cube does not reset the cube failure count (harmless).
 - 261205 parked -: F16 stays open: the :has() re-evaluation dependence could not be measured on an older Safari engine because older Playwright WebKit builds do not install on this macOS; needs a device or simulator on iOS 16 or 17 from the owner.
 - 261205 parked -: Idle rooms never expire: a room nobody polls stays in memory and in the public room list until the next rollout (cap 200). Found when a post-deploy smoke test left room 374158 behind. Expiring idle rooms changes what players see, so the owner decides.
+- 261206 decided review/play-info-261206 T060 T061: Heavy 13 screen (F1 F3–F7) → adopted as T060 T061 without the outcome preview (alt: adopt the preview too | first unit only) — the stand total against 13 is the fact every choice rests on, and the change keeps rules, moves and the server view.
 
 ## log
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
