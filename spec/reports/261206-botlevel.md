@@ -12,6 +12,7 @@
 - task T076: completed · claude/sonnet@high (457db4ec8ece)
 - task T077: continue · uncommitted work → refs/gusta/units/botlevel/cfc6bceb-9 · claude/opus@high (3085a55232c8)
 - task T077: completed · claude/opus@high (8add538bc029)
+- task T078: completed · claude/opus@high (86f4e8eef204)
 
 ## decided
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -64,6 +65,9 @@
 - 261206 decided GAMES-11 T074: T074 확장 규칙에서 벗어난 극단값 → Secret Code beginner 정답률 1/10(규칙대로면 0이라 영영 못 풂), Piggy Bank expert slip .03(0이면 점수가 안 나 판이 안 끝남)·beginner는 easy보다 반 단계만 낮춤(한 단계면 전원 음수로 안 끝남), Memory Poker expert 15칸 기억(16이면 expert끼리 늘 무승부 재배분) (alt: 규칙 그대로 두고 종료 장치를 새로 만든다)
 - 261206 decided T077 GAMES-20: Wall Go 보정 손잡이 → 단계별 무작위 여유(slack)와 easy의 상위 절반 제한만 조정: beginner 아무 수, easy 7, normal 4.5, hard 3(expert와 순서를 벌리려고), expert 0. 수읽기·배치·평가 가중치는 유지 (alt: 낮은 단계의 평가 가중치를 약하게)
 - 261206 decided T077: 보정 보고서 파일명 261206-botcalibration은 FORMAT 보고서 이름 규칙(태그 2–8자)에 어긋남 → 261206-botcal.md로 바꾸고 GAMES-20 링크와 T078·T079 touches를 경로만 고침 (alt: 세션 보고서 261206-botlevel.md에 합치기)
+- 261206 decided T078 GAMES-20: Point Gomoku 보정 손잡이 → 단계별 예산 흔들림(budgetSwing)만 조정: easy는 무작위 입찰 대신 판세 입찰에 ±5칩, normal ±2칩(이전 ±1), hard·expert 0, beginner는 무작위 입찰 유지. 지점 선택 잡음·가드·가중치는 유지 (alt: normal 지점 선택 잡음을 키운다 | 방어 가중치를 낮춘다)
+- 261206 decided -: play-info-261206 F29–F37 (Point Gomoku) adopted as T080–T081, lane gomoku-board after Heavy 13 and Russian Roulette land. Basis: owner's 261206 delegation; evidence seen by the coordinator (844×390 bid tray cut off and scrolling, board 318px→197px at 390×664, 9px seat dots). Kept: hint dots, next-round sentence, rival's hidden chip count (GAMES-13). Landscape floor follows DESIGN-7 as written.
+- 261206 decided -: play-info-261206 F38–F46 (Auction Bingo) adopted as T082–T084, lane auction-table after the Gems and Gomoku lanes. Last-round prices on the lots adopted for the latest round only; a 'most I can spend' figure not adopted (does the player's sum). T065 acceptance reworded: the ring holds its box in play phases; at the result it moves 12px because the shared status panel grows a practice row (public/app.js, outside the lane). T066/T081: atlas stays lossy under 1 MB (lossless grew the roulette sheet 0.79→2.6 MB).
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
