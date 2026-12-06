@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { BOT_LEVELS, BOT_LEVEL_IDS } from "../../public/bot-levels.js";
+import { GAME_BY_ID } from "../../public/catalog.js";
+import { GAME_ID } from "../../public/puzzles.js";
+import { atLeast, atMost, BOT_PACE, botLevel, byLevel, levelRank, levelTable } from "../bot-level.mjs";
+import { planBotAnswers } from "../bots.mjs";
+import { createGameQuiz } from "../engine.mjs";
+import { matches } from "./registry.mjs";
+
+const fullTable = level => Object.fromEntries(BOT_LEVEL_IDS.map(id => [id, `${id}-${level}`]));
+
+test("the five bot levels keep one order and resolve invalid seats to the fallback, then normal", () => {
+  assert.deepEqual(BOT_LEVEL_IDS, ["beginner", "easy", "normal", "hard", "expert"]);
+  assert.deepEqual(BOT_LEVELS.map(level => level.label), ["아주 쉬움", "쉬움", "보통", "어려움", "아주 어려움"]);
+  for (const level of BOT_LEVEL_IDS) assert.equal(botLevel({ botDifficulty: level }, "easy"), level);
+  for (const invalid of ["random", "toString", "hasOwnProperty", null, undefined, 2, ["hard"]]) {
+    assert.equal(botLevel({ botDifficulty: invalid }, "hard"), "hard", String(invalid));
+    assert.equal(botLevel({ botDifficulty: invalid }, "expert"), "expert", String(invalid));
+    assert.equal(botLevel({ botDifficulty: invalid }, "toString"), "normal", String(invalid));
+  }
+  assert.equal(botLevel({}, undefined), "normal");
+  assert.equal(botLevel(undefined), "normal");
+  assert.deepEqual(BOT_LEVEL_IDS.map(levelRank), [0, 1, 2, 3, 4]);
+  assert.ok(atMost("beginner", "easy") && atMost("easy", "easy") && !atMost("normal", "easy"));
+  assert.ok(atLeast("expert", "hard") && atLeast("hard", "hard") && !atLeast("normal", "hard"));
+  assert.ok(BOT_LEVEL_IDS.every((level, index) => index === 0 || BOT_PACE[level] < BOT_PACE[BOT_LEVEL_IDS[index - 1]]));
+});
+
+test("a level table needs all five levels", () => {
+  const table = levelTable(fullTable("x"));
+  assert.ok(Object.isFrozen(table));
+  assert.equal(byLevel(table, { botDifficulty: "expert" }, "easy"), "expert-x");
+  assert.equal(byLevel(table, { botDifficulty: "random" }, "beginner"), "beginner-x");
+  for (const missing of BOT_LEVEL_IDS) {
+    const { [missing]: _, ...partial } = fullTable("x");
+    assert.throws(() => levelTable(partial), { message: "bot level table needs beginner, easy, normal, hard, expert" }, missing);
+  }
+  assert.throws(() => levelTable({ easy: 1, normal: 1, hard: 1 }), /bot level table needs/);
+});
+
+// One answer summary per level over fixed seeds: the mean time of the answer that counts and the share that is right.
+function answerStats(game, level) {
+  const players = Array.from({ length: 8 }, (_, slot) => ({ id: "b" + slot, bot: true, botDifficulty: level }));
+  let time = 0;
+  let right = 0;
+  let count = 0;
+  for (let seed = 1; seed <= 60; seed += 1) {
+    const [puzzle] = createGameQuiz(game, seed * 7919, { rounds: 1, difficulty: "normal" });
+    const queue = planBotAnswers(players, puzzle, "normal", seed, 0, game === GAME_ID ? 20000 : 0);
+    for (const { id } of players) {
+      const answers = queue.filter(answer => answer.id === id);
+      const final = answers.at(-1);
+      time += final.at;
+      if (game === GAME_ID) right += Number(answers[0].value === puzzle.sample);
+      else right += final.value.filter(value => puzzle.sample.includes(value)).length / final.value.length;
+      count += 1;
+    }
+  }
+  return { time: time / count, right: right / count };
+}
+
+test("cube and flag bot answers come sooner and are right more often at each higher level", () => {
+  for (const game of [GAME_ID, "flag-memory"]) {
+    const stats = Object.fromEntries(BOT_LEVEL_IDS.map(level => [level, answerStats(game, level)]));
+    for (const [lower, higher] of [["beginner", "easy"], ["hard", "expert"]]) {
+      assert.ok(stats[higher].time < stats[lower].time, `${game} ${higher} answers sooner than ${lower}`);
+      assert.ok(stats[higher].right > stats[lower].right, `${game} ${higher} is right more often than ${lower}`);
+    }
+  }
+});
+
+// T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
+const fiveLevelMatches = new Set([]);
+
+test("chosen matches settle with all-bot tables at beginner and expert while the game stays normal", () => {
+  for (const [id, rules] of matches) {
+    if (!fiveLevelMatches.has(id)) continue;
+    const players = Array.from({ length: GAME_BY_ID.get(id).seats }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+    for (const [seed, botDifficulty] of [[2048, "beginner"], [4096, "expert"]]) {
+      const game = rules.create({ players, seed, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
+      let now = 1000;
+      for (let step = 0; !game.result && step < 1100; step += 1) {
+        const dueAt = rules.view(game, players[0].id, now).dueAt;
+        now += Math.max(3000, Math.min(15000, Number.isFinite(dueAt) ? dueAt - now : 5000));
+        rules.advance(game, now);
+      }
+      assert.ok(game.result, `${id} ${botDifficulty} ended in ${game.phase}`);
+      for (const player of players) {
+        const score = game.result.scores[player.id];
+        assert.ok(Number.isFinite(score) && score >= 0 && score <= 1, `${id} ${botDifficulty} score for ${player.id}`);
+      }
+      assert.ok(rules.view(game, players[0].id, now).title);
+    }
+  }
+});

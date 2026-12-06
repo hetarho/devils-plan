@@ -37,7 +37,6 @@
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
-| T070 | Five ordered bot levels in one shared contract | GAMES | - | todo | - |
 | T071 | Point Gomoku, Wall Go, Russian Roulette and Heavy 13 bots at five levels | GAMES | T070 | todo | - |
 | T072 | HIT, STAY, Gem Black Market, Mystery Exchange and Auction Bingo bots at five levels | GAMES | T070 | todo | - |
 | T073 | Either Or, Garden and the arena match bots at five levels | GAMES | T070 T072 | todo | - |
@@ -57,5 +56,6 @@
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
 
 ## next
+- gusta-implement-task T062 T065
 - gusta-implement-task T069
 - gusta-implement-task T060
