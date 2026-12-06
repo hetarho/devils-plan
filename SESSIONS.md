@@ -143,6 +143,7 @@
 - 261206 suggest T102: P3 left from Wall Go review round 2: at 844x390 the one-row seat form gives a name about 20px less room than before the lane (114-120px vs 140px), so 12-syllable Hangul names and WWWWWWWWWW are cut; fix by dropping the rubble picture from the note in that form (public/tabletop.css:430-461)
 - 261206 decided T105 T106 T107 T108 T109 T110: Owner, 2026-12-06 mid-run: finish only the work already started (Wall Go deploy, Mystery Exchange lane, Auction Bingo lane). Piggy Bank (T105-T107) and Hidden Word (T108-T110) stay todo for a later run; no new scouts. Worker briefs are drafted in the session scratchpad only.
 - 261206 decided T099 T100 T101: Mystery Exchange lane round 3 approved by independent review 41108619 (no P1/P2): cash stays in view at 844x390 for all seven stocks with entry open, fact line whole in rounds 1-21, legend rounds match REVEALS in 103,996 fuzzed legends; integrated as cdb7086, npm test 290/290
+- 261206 suggest T100: P3s left from Mystery Exchange review round 3: (1) at 390x664 the rule's last line is drawn over the ledger's curled corner for about 9% of sentences (two-line wave rules end at 350px, curl starts near 343px; text stays readable); (2) after a preview in rounds 1-14 the selected stock's legend names its own opening round and nothing on screen names the next public opening until another stock is tapped (games/matches/economy-market.mjs:485-486)
 
 ## unlanded
 | id | tag | branch | commit | at |
