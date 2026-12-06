@@ -25,6 +25,8 @@ const stake = levelTable({ beginner: .15, easy: .3, normal: .6, hard: .9, expert
 
 const won = value => value.toLocaleString("ko-KR") + "원";
 const manwon = value => (value / 10000).toLocaleString("ko-KR") + "만 원";
+// The short figure of the fact line on a short phone: 150만, 1천만.
+const man = value => value % 10000000 ? (value / 10000).toLocaleString("ko-KR") + "만" : (value / 10000000).toLocaleString("ko-KR") + "천만";
 const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
 const disclosureLevel = round => REVEALS.filter(threshold => round >= threshold).length;
 const seatOf = (game, id) => game.players.find(row => row.id === id);
@@ -433,9 +435,12 @@ function view(game, id) {
       const affordable = Math.floor(player.balance / game.quotes[selected]);
       const hint = open && !masked;
       const controls = [
-        { ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, hint ? "최대 " + affordable.toLocaleString("ko-KR") + "주" : "현금이 모자라면 실패", "mint"),
-          disabled: hint && !affordable },
-        { ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + held.toLocaleString("ko-KR") + "주", "amber"), disabled: !held },
+        // While the number entry of an order is open, its button closes the entry again without ordering.
+        player.order === "buy" ? control("매수 입력 닫기", { type: "focus", stock: selected }, undefined, "mint") :
+          { ...control("매수 주문", { type: "order", stock: selected, side: "buy" }, hint ? "최대 " + affordable.toLocaleString("ko-KR") + "주" : "현금이 모자라면 실패", "mint"),
+            disabled: hint && !affordable },
+        player.order === "sell" ? control("매도 입력 닫기", { type: "focus", stock: selected }, undefined, "amber") :
+          { ...control("매도 주문", { type: "order", stock: selected, side: "sell" }, "보유 " + held.toLocaleString("ko-KR") + "주", "amber"), disabled: !held },
       ];
       if (hint && affordable) controls.push(control("살 수 있는 만큼 매수", { type: "buy", stock: selected, count: Math.min(MAX_ORDER, affordable) },
         Math.min(MAX_ORDER, affordable).toLocaleString("ko-KR") + "주", "mint"));
@@ -464,7 +469,10 @@ function view(game, id) {
     const next = REVEALS.find(threshold => threshold > game.round);
     const rewards = [...REWARDS].reverse().map(([floor, count], index) => manwon(floor) + " 이상 " + (index ? "" : "피스 ") + count + "개").join(" · ");
     const facts = { ...cell((next ? "다음 규칙 공개 " + next + "라운드" : "규칙 모두 공개") + " · 피스 사용 " + PIECE_ROUNDS + "라운드까지 · 최종 자산 " +
-      rewards + " · 누구든 " + manwon(PRIZE_ASSETS) + " 이상이면 상금의 징표", null, "muted"), role: "facts" };
+      rewards + " · 누구든 " + manwon(PRIZE_ASSETS) + " 이상이면 상금의 징표",
+    // The same facts as one row of short terms, which a short phone shows instead (match.css).
+    (next ? "공개 " + next + "R" : "모두 공개") + " · 피스 ~" + PIECE_ROUNDS + "R · " + [...REWARDS].reverse().map(([floor]) => man(floor).replace(/만$/, "")).join("/") + "만→" +
+      [...REWARDS].reverse().map(([, count]) => count).join("/") + "개 · " + man(PRIZE_ASSETS) + " 징표", "muted"), role: "facts" };
     const own = player ? Math.max(level, player.research.get(selected) ?? 0) : level;
     boards.push({ ...board(player ? labels[selected] + " 주가 규칙 · ■ 다음에 공개될 부분 · □ 그 뒤에 공개될 부분" + (own > level ? " · 「」 나만 본 부분" : "") : "거래소 안내", 1,
       player ? [{ ...cell(marked(game.rules[selected], level, own), null, own > level ? "gold" : "paper"), role: "rule" }, facts] : [facts]),
