@@ -177,6 +177,8 @@ button.gem-seat { width: 100%; border-color: #f0ce9d; color: inherit; cursor: po
 @media (hover: hover) { button.gem-seat:hover { translate: 0 -3px; filter: brightness(1.15); animation: none; } }
 button.gem-seat:active { scale: .96; }
 button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px; }
+/* With a bomb in hand the market is out of reach on my turn. */
+.gem-market[data-locked] .gem-slot { filter: grayscale(.7) brightness(.65); }
 .gem-seat-head { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
 .gem-pawn { --sprite-size: 36px; }
 .gem-seat-text { display: grid; min-width: 0; text-align: left; }
@@ -265,7 +267,9 @@ button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px;
 /* On a pinned slot the exchange icon takes the free lower-left corner under the pinned card, off the tag, and the slot
    glows without hopping, so its pin never rises over the line above. */
 .gem-swap-tag.gem-swap-mini { left: 0; bottom: 2px; display: grid; padding: 2px; }
-.gem-swap-mini .sprite { --sprite-size: 16px; }
+.gem-swap-mini .sprite { --sprite-size: 20px; }
+/* A pinned card I can exchange with wears a gold ring, so it reads apart from one I cannot use. */
+:is(button.gem-slot, button.gem-seat .gem-slot):has(> .gem-pin) > .gem-card { outline: 2px solid #ffd78a; outline-offset: 1px; border-radius: 6px; }
 button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 @media (hover: hover) { button.gem-slot:has(> .gem-pin):hover { translate: none; } }
 @keyframes gem-invite { 50% { filter: brightness(1.18) drop-shadow(0 0 10px #ffc15a80); } }
@@ -286,8 +290,7 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 .gem-pin[data-stale] .gem-pin-tag span { display: none; }
 .gem-seats[data-crowd] .gem-pin { top: 0; }
 .gem-seats[data-crowd] .gem-pin-tag { margin-top: 3px; padding-bottom: 3px; }
-.gem-seats[data-crowd] .gem-swap-mini { left: -3px; bottom: 0; }
-.gem-seats[data-crowd] .gem-swap-mini .sprite { --sprite-size: 12px; }
+.gem-seats[data-crowd] .gem-swap-mini { left: -4px; bottom: -2px; padding: 1px; }
 .gem-pin.gem-pin-waiting { visibility: hidden; }
 #game .gem .gem-slot > .gem-reveal { position: absolute; inset: 0; z-index: 3; width: 100%; filter: drop-shadow(0 0 14px #ffd78a); }
 

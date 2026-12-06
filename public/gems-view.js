@@ -220,6 +220,8 @@ export function createGemsView(target, onPlay) {
   function market(view, table, pins, sold) {
     const me = table.me;
     const row = make("div", "gem-market");
+    // On my turn with a bomb in hand the market is out of reach: its slots fade beside the ones I can use.
+    if (me?.isTurn && !me.canMarket && view.phase === "trade") row.dataset.locked = "";
     for (const [position, slot] of table.market.entries()) {
       const buyer = position < 3;
       const place = make("div", buyer ? "gem-place" : "gem-place gem-place-bin");
