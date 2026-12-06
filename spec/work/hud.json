@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T07:44:01.763Z",
-  "sourceCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+  "snapshotAt": "2026-12-06T07:52:29.886Z",
+  "sourceCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -28,45 +28,20 @@
   },
   "summary": {
     "total": 9,
-    "completed": 4,
-    "remaining": 5,
+    "completed": 7,
+    "remaining": 2,
     "running": 0,
-    "review": 3,
-    "blocked": 2,
+    "review": 2,
+    "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T062",
-      "title": "HIT, STAY sends what a drawn table needs",
-      "dep": [],
-      "lane": "hit-table",
-      "status": "ready"
-    },
-    {
-      "id": "T063",
-      "title": "HIT, STAY table drawn as objects with the limit in front",
-      "dep": [
-        "T062"
-      ],
-      "lane": "hit-table",
-      "status": "ready"
-    },
-    {
-      "id": "T064",
-      "title": "HIT, STAY names the winner and reacts to hand events",
-      "dep": [
-        "T063"
-      ],
-      "lane": "hit-table",
-      "status": "ready"
-    },
     {
       "id": "T067",
       "title": "Gem Black Market shows the card values, the scoring rule and the exchange order on the table",
       "dep": [],
       "lane": "gems-market",
-      "status": "changes_requested"
+      "status": "reviewing"
     },
     {
       "id": "T068",
@@ -75,7 +50,7 @@
         "T067"
       ],
       "lane": "gems-market",
-      "status": "changes_requested"
+      "status": "reviewing"
     }
   ],
   "attempts": [
@@ -273,7 +248,7 @@
       "contributors": [
         "hit-worker"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-06T04:56:04.446Z",
       "startCommit": "f3047aea9e4c5287e5fd4a4a3e90917c10fdb457",
@@ -282,6 +257,40 @@
       "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
       "submittedAt": "2026-12-06T07:32:41.529Z",
       "risk": null,
+      "review": {
+        "id": "70bc9549-d853-43cc-a5ee-68706856c7fc",
+        "owner": "hit-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Round 3 on 88ff6d9. Both round-2 P2s are fixed and measured. 1024x768 with five seats (nine-card seat): no scroller in any phase, every control in view, at least 44px and hit at its centre, limit and my sum 30px on my turns. 844x390: page and panel never scroll; my move stands whole beside the table on every decision turn; on the reveal my cards and the reveal place are whole and both tap and mouse drag reveal a card. The only scroller is the seats board (121/81 with four seats, 177/81 with five on my turns), it answers wheel and touch, cut plates show more seats, and the acting seat scrolls into view. The seats scroller never appears at 390x664, 390x844, 1024x768, 1280x720 or 1280x800 with 2, 4 or 5 seats. Round-2 checks still hold: all seats, strip and my cards in every phase, no covered value, pot drawn, banner before coins, no leak (65,169 mutations), npm test 269/269, node --check clean, 그라데이션 and 미스터리 거래소 identical on frozen views at four sizes. Remaining items are P3.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T063 public/match.css (seats scroller, data-seats-scroll) at 844x390",
+            "message": "On my turns at 844x390 the seats view is 81px tall. Two plates are whole, the next row shows only names and chips (32% of the plate), and with five seats the fifth is not in view: seat visible parts [1,1,.32,.32,0] (review-hit/r3/844x390-5-s5-h1-bet2-mine.png). This fits DESIGN-7's allowance of one scrolling area on a phone held sideways, and nothing is put away. Still, the rivals' cards, bets and stay/fold marks for the bet need a scroll. The seat column is about 460px wide, so three plates to a row, or one-line plates at this height, would show every seat at once."
+          },
+          {
+            "priority": "P3",
+            "where": "T063 public/match.css (.match-table overflow: hidden auto under the hit layout)",
+            "message": "While cards and boards animate in at a phase change, the table becomes a second scroller for one ~150ms sample: 177-194 over 174-176 (review-hit/r3 settle4 samples: 7 single samples in about 640, at settle, first bet and hit or stay). This reproduces the worker's 177/174 settle frame. It is transient and nothing scrolls by itself, but for that moment there are two scrolling areas. Clipping the y-overflow that transforms cause (e.g. overflow-y: clip where the seats scroller is the only scroller, or contain: paint on the animating boards) would remove it."
+          },
+          {
+            "priority": "P3",
+            "where": "T063 public/match.css (heading in the side arrangement at 844x390)",
+            "message": "When my move stands beside the table at 844x390, the heading moves into the narrow right column and wraps mid-word: 'HIT, STAY · 1번째 패 · 마지막 베 / 팅' (review-hit/r3/844x390-5-s5-h1-bet2-mine.png). word-break: keep-all on the heading would break at the separators instead."
+          },
+          {
+            "priority": "P3",
+            "where": "T063 public/match.css (density 2 card-board)",
+            "message": "Kept from round 2: at the tightest density my hidden cards differ from the open one only by the small ribbon and shut-eye pin, since 비공개/공개 is hidden. That meets T063's line, but a larger ribbon would make it unmistakable at 44px."
+          }
+        ],
+        "commit": "88ff6d905c824efc200853b06637a337ebcce207",
+        "baseCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+        "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
+        "createdAt": "2026-12-06T07:46:59.296Z",
+        "finishedAt": "2026-12-06T07:47:22.180Z"
+      },
       "reviewHistory": [
         {
           "id": "4239f075-57d3-4d5d-95c2-3a5a6a23d431",
@@ -438,6 +447,8 @@
       "submittedBase": "febc22181360f27b75a61169cb27898cab53b5a4",
       "submissionId": "4ba9c2df-5c94-4143-9483-23936861be2d",
       "submittedAt": "2026-12-06T07:28:32.303Z",
+      "integratedCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+      "integratedAt": "2026-12-06T07:44:09.045Z",
       "risk": null,
       "review": {
         "id": "8d55df9d-8de6-40dc-9188-c9e7ddfd46e6",
@@ -543,6 +554,13 @@
           "startedAt": "2026-12-06T07:27:26.814Z",
           "finishedAt": "2026-12-06T07:28:31.887Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T07:44:02.117Z",
+          "finishedAt": "2026-12-06T07:44:08.770Z"
+        }
       ]
     },
     {
@@ -558,58 +576,23 @@
       "contributors": [
         "gems-worker"
       ],
-      "status": "changes_requested",
-      "reason": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-06T05:45:29.205Z",
       "startCommit": "ebe759325ba0dfb0eba61cc0b4f941cc7cd1ad93",
-      "verifiedCommit": "656ddb0e890d93606d182314f48b4047ac1588bb",
-      "submittedBase": "197835d77fbdc919291e785ae74f4f20556e5612",
-      "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
-      "submittedAt": "2026-12-06T06:22:24.240Z",
+      "verifiedCommit": "429884b45d8f856445a7e73513b9c8cce4708558",
+      "submittedBase": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+      "submissionId": "ceb57746-868f-488f-a18d-aa058955cffd",
+      "submittedAt": "2026-12-06T07:51:17.205Z",
       "risk": null,
       "review": {
-        "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+        "id": "5e2972ac-60b0-43d5-9fef-bf441854b1f1",
         "owner": "gems-reviewer",
-        "status": "changes_requested",
-        "verdict": "changes_requested",
-        "summary": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
-        "findings": [
-          {
-            "priority": "P2",
-            "where": "T068 public/tables.css:269-271 (.gem-result flex-wrap:nowrap, .gem-result .gem-earn and .gem-bonus white-space:nowrap) and T067 public/tables.css:179 (.gem-seat-text small white-space:nowrap); public/gems-view.js:309-322",
-            "message": "At the round end the result row overflows its seat card and is drawn over the neighbouring seat. This breaks T068 line 3 ('no earn chip wraps' is met, but the chip now covers another seat's outcome) and DESIGN-7 (nothing covered). Measured in real practice games (Chromium; the overflow is how far an element sticks out of its .gem-seat box). (1) Four seats at 390x844: seat 1 shows '+8점 ✦+1 💣+3' and its +3 token sits on my seat's '0점' chip; seat 1's name runs into seat 2 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-round-end-1-9000.png, crop /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-re-seats.png). (2) Two seats at 390x844: '+2점 💣+6' sticks out 15px and the token lands beside the neighbour's '0점', so the round reads '+6 0점' (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M2-390x844-round-end-1-9000.png). (3) Overflow also at 390x664 with 2 seats ('+9점+1+3'), 1024x768 with 2 seats, 390x844 with 9 seats (10px), 844x390 with 9 seats and 390x664 with 9 seats ('+12점+1+6'). (4) In a browser-only injected worst case ('+21점 ✦+1 💣+3' on two seats), the result sticks out 53px at 390x844 and 46px at 844x390, and the names '2. 보석상인긴이름…' and '3. 컴퓨터 2' are drawn over each other (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-L-390x844-bonus.png). Base ebe7593 with the same injection had no overflow at 390x844, 844x390 or 1280x800 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-B-390x844-bonus.png). The nowrap seat stats from T067 also stick out 2-10px on the nine-seat cards at 390x844, 1024x768, 1280x720 and 1280x800, during the trade as well (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M9-1024x768-round-end-1-9000.png). Needed: the result must fit inside its seat. For example, let the bonus token drop to a second line under the earn chip (flex-wrap with a row gap, which is not the chip itself wrapping), or shrink the chip and token in [data-crowd] or narrow seats. Give the seat stats min-width:0 with overflow handling (or a smaller crowd size) instead of plain nowrap. Then re-measure the round end at 390x664, 390x844, 844x390 and 1024x768 with 2, 4 and 9 seats, including a seat with a piece and a bonus."
-          },
-          {
-            "priority": "P2",
-            "where": "T067/T068 public/tables.css:254 (.gem-pin z-index 2, top:-4px, width calc(100% + 16px)), :248 (.gem-mask-chip under it), :165 (.gem-swap-tag z-index 3); public/gems-view.js:278-290",
-            "message": "Pins cover text on the table. (a) My own seat always has a pin (dealt, turn or received) whenever it is not my turn. Its parchment tag is drawn over the manito mask chip, so the partner's name '× 컴퓨터 2' is unreadable. T067 line 4 says the manito is a mask chip with the partner's name beside my seat, and the partner decides my final score. Measured as pin/chip overlap at 390x844 (74x8px; seen in 5 of 6 rival-turn pictures with 4 seats and 6 of 6 with 9), 390x664 (6/6), 844x390 (5/6 with 4 seats, 6/6 with 9), 1024x768 and 1280x720 with 9 seats (6/6), and 1280x720 with 4 seats (3/6). At 1280x800 the overlap is 3px and the chip still reads. Picture: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-myseat.png (from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-rival-1.png). (b) On my turn the swap tag '교환' (z-index 3) is drawn over the stale tag's '그 뒤 교환' at 390x844, so the wording that T068 line 2 relies on (stale by picture and wording) is partly hidden at the moment I choose (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-stale-zoom.png from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-my-rev-1.png). Needed: keep the mask chip clear of the pin, for example by placing the chip under the card or the pin to the other side, or by hiding my own seat's pin when its card is unchanged since 'received'. Keep the stale wording clear of the swap tag, for example by moving the swap tag over the card face rather than the tag, or the stale label above it. Re-measure at 390x664, 390x844 and 844x390 on rival turns and on my turn with a stale pin."
-          },
-          {
-            "priority": "P3",
-            "where": "T068 public/tables.css:261 (.gem-pin-tag small 10.5px), :260 (span 11px)",
-            "message": "The stale words are 10.5px CSS, drawn at 9.2px at 390x664 with 4 seats (zoom .88) and 7.6-7.9px with 9 seats (zoom .72). This is no smaller than what base already drew there (base minimum 7.2-8.2px at 390x664). The lane's trade-phase zoom at 390x664 is actually higher than base (.85-.88 vs .81-.84). So it is not worse than before, but it is the smallest new text. Raise it to 11px, as the other tag words are."
-          },
-          {
-            "priority": "P3",
-            "where": "T067 public/tables.css:325-341 (wide-stage grid)",
-            "message": "On wide stages the new strip and track cost table scale. With 4 seats the trade-phase zoom is .87 vs base .94-.95 at 1024x768 and 1280x720, and .91-.97 vs 1.0 at 1280x800. The 11px seat stats, place names and peek words draw at 9.6px instead of 10.4px, while the 'my card' panel keeps a large empty area (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-1280x800-rival-5.png). Not an acceptance line, since lines 2 and 5 hold at 1280x800, but worth reclaiming."
-          },
-          {
-            "priority": "P3",
-            "where": "T067 public/tables.css:377-390 (sideways stage), public/play.css:387 (existing pattern)",
-            "message": "At 844x390 the rules help is now folded behind the head's '자세히' pseudo-element. The head toggles on click only, has no button and cannot be reached by keyboard. Before the lane the help showed in full at this size (base stage width is 560 or more). The narrow-stage pattern already existed at 390 wide, so this is an extension of an existing gap, not new behaviour. The mask chip keeps the manito sentence in its aria-label/title. The tab order of the seat buttons now follows each round's exchange order. That matches the visual order and the numbering, so I read it as acceptable under 'keyboard use unchanged'."
-          },
-          {
-            "priority": "P3",
-            "where": "T067/T068 public/gems-view.js (no NOTEBOOK frame), public/tables.css:196",
-            "message": "Atlas frame 7 'notebook-page' is drawn but never used. The impl notes list it among the frames T068 uses. At 844x390 with two seats the notebook caption ellipsizes to '내 수…' (one line, as asked, but no longer says what it is)."
-          }
-        ],
-        "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
-        "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
-        "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
-        "createdAt": "2026-12-06T06:53:35.663Z",
-        "finishedAt": "2026-12-06T06:53:39.550Z"
+        "status": "reviewing",
+        "commit": "429884b45d8f856445a7e73513b9c8cce4708558",
+        "baseCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+        "submissionId": "ceb57746-868f-488f-a18d-aa058955cffd",
+        "createdAt": "2026-12-06T07:52:28.582Z"
       },
       "reviewHistory": [
         {
@@ -622,6 +605,52 @@
           "createdAt": "2026-12-06T06:23:43.364Z",
           "invalidatedAt": "2026-12-06T06:52:57.578Z",
           "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+        },
+        {
+          "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+          "owner": "gems-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T068 public/tables.css:269-271 (.gem-result flex-wrap:nowrap, .gem-result .gem-earn and .gem-bonus white-space:nowrap) and T067 public/tables.css:179 (.gem-seat-text small white-space:nowrap); public/gems-view.js:309-322",
+              "message": "At the round end the result row overflows its seat card and is drawn over the neighbouring seat. This breaks T068 line 3 ('no earn chip wraps' is met, but the chip now covers another seat's outcome) and DESIGN-7 (nothing covered). Measured in real practice games (Chromium; the overflow is how far an element sticks out of its .gem-seat box). (1) Four seats at 390x844: seat 1 shows '+8점 ✦+1 💣+3' and its +3 token sits on my seat's '0점' chip; seat 1's name runs into seat 2 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-round-end-1-9000.png, crop /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-re-seats.png). (2) Two seats at 390x844: '+2점 💣+6' sticks out 15px and the token lands beside the neighbour's '0점', so the round reads '+6 0점' (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M2-390x844-round-end-1-9000.png). (3) Overflow also at 390x664 with 2 seats ('+9점+1+3'), 1024x768 with 2 seats, 390x844 with 9 seats (10px), 844x390 with 9 seats and 390x664 with 9 seats ('+12점+1+6'). (4) In a browser-only injected worst case ('+21점 ✦+1 💣+3' on two seats), the result sticks out 53px at 390x844 and 46px at 844x390, and the names '2. 보석상인긴이름…' and '3. 컴퓨터 2' are drawn over each other (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-L-390x844-bonus.png). Base ebe7593 with the same injection had no overflow at 390x844, 844x390 or 1280x800 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-B-390x844-bonus.png). The nowrap seat stats from T067 also stick out 2-10px on the nine-seat cards at 390x844, 1024x768, 1280x720 and 1280x800, during the trade as well (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M9-1024x768-round-end-1-9000.png). Needed: the result must fit inside its seat. For example, let the bonus token drop to a second line under the earn chip (flex-wrap with a row gap, which is not the chip itself wrapping), or shrink the chip and token in [data-crowd] or narrow seats. Give the seat stats min-width:0 with overflow handling (or a smaller crowd size) instead of plain nowrap. Then re-measure the round end at 390x664, 390x844, 844x390 and 1024x768 with 2, 4 and 9 seats, including a seat with a piece and a bonus."
+            },
+            {
+              "priority": "P2",
+              "where": "T067/T068 public/tables.css:254 (.gem-pin z-index 2, top:-4px, width calc(100% + 16px)), :248 (.gem-mask-chip under it), :165 (.gem-swap-tag z-index 3); public/gems-view.js:278-290",
+              "message": "Pins cover text on the table. (a) My own seat always has a pin (dealt, turn or received) whenever it is not my turn. Its parchment tag is drawn over the manito mask chip, so the partner's name '× 컴퓨터 2' is unreadable. T067 line 4 says the manito is a mask chip with the partner's name beside my seat, and the partner decides my final score. Measured as pin/chip overlap at 390x844 (74x8px; seen in 5 of 6 rival-turn pictures with 4 seats and 6 of 6 with 9), 390x664 (6/6), 844x390 (5/6 with 4 seats, 6/6 with 9), 1024x768 and 1280x720 with 9 seats (6/6), and 1280x720 with 4 seats (3/6). At 1280x800 the overlap is 3px and the chip still reads. Picture: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-myseat.png (from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-rival-1.png). (b) On my turn the swap tag '교환' (z-index 3) is drawn over the stale tag's '그 뒤 교환' at 390x844, so the wording that T068 line 2 relies on (stale by picture and wording) is partly hidden at the moment I choose (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-stale-zoom.png from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-my-rev-1.png). Needed: keep the mask chip clear of the pin, for example by placing the chip under the card or the pin to the other side, or by hiding my own seat's pin when its card is unchanged since 'received'. Keep the stale wording clear of the swap tag, for example by moving the swap tag over the card face rather than the tag, or the stale label above it. Re-measure at 390x664, 390x844 and 844x390 on rival turns and on my turn with a stale pin."
+            },
+            {
+              "priority": "P3",
+              "where": "T068 public/tables.css:261 (.gem-pin-tag small 10.5px), :260 (span 11px)",
+              "message": "The stale words are 10.5px CSS, drawn at 9.2px at 390x664 with 4 seats (zoom .88) and 7.6-7.9px with 9 seats (zoom .72). This is no smaller than what base already drew there (base minimum 7.2-8.2px at 390x664). The lane's trade-phase zoom at 390x664 is actually higher than base (.85-.88 vs .81-.84). So it is not worse than before, but it is the smallest new text. Raise it to 11px, as the other tag words are."
+            },
+            {
+              "priority": "P3",
+              "where": "T067 public/tables.css:325-341 (wide-stage grid)",
+              "message": "On wide stages the new strip and track cost table scale. With 4 seats the trade-phase zoom is .87 vs base .94-.95 at 1024x768 and 1280x720, and .91-.97 vs 1.0 at 1280x800. The 11px seat stats, place names and peek words draw at 9.6px instead of 10.4px, while the 'my card' panel keeps a large empty area (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-1280x800-rival-5.png). Not an acceptance line, since lines 2 and 5 hold at 1280x800, but worth reclaiming."
+            },
+            {
+              "priority": "P3",
+              "where": "T067 public/tables.css:377-390 (sideways stage), public/play.css:387 (existing pattern)",
+              "message": "At 844x390 the rules help is now folded behind the head's '자세히' pseudo-element. The head toggles on click only, has no button and cannot be reached by keyboard. Before the lane the help showed in full at this size (base stage width is 560 or more). The narrow-stage pattern already existed at 390 wide, so this is an extension of an existing gap, not new behaviour. The mask chip keeps the manito sentence in its aria-label/title. The tab order of the seat buttons now follows each round's exchange order. That matches the visual order and the numbering, so I read it as acceptable under 'keyboard use unchanged'."
+            },
+            {
+              "priority": "P3",
+              "where": "T067/T068 public/gems-view.js (no NOTEBOOK frame), public/tables.css:196",
+              "message": "Atlas frame 7 'notebook-page' is drawn but never used. The impl notes list it among the frames T068 uses. At 844x390 with two seats the notebook caption ellipsizes to '내 수…' (one line, as asked, but no longer says what it is)."
+            }
+          ],
+          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+          "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+          "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+          "createdAt": "2026-12-06T06:53:35.663Z",
+          "finishedAt": "2026-12-06T06:53:39.550Z",
+          "invalidatedAt": "2026-12-06T07:51:10.845Z",
+          "invalidationReason": "new submission"
         }
       ],
       "steps": [
@@ -639,13 +668,13 @@
         },
         {
           "taskId": "T068",
-          "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
-          "at": "2026-12-06T06:22:24.227Z",
+          "commit": "429884b45d8f856445a7e73513b9c8cce4708558",
+          "at": "2026-12-06T07:51:17.192Z",
           "verification": [
             {
               "command": "npm test",
-              "startedAt": "2026-12-06T06:22:16.885Z",
-              "finishedAt": "2026-12-06T06:22:24.083Z"
+              "startedAt": "2026-12-06T07:51:10.972Z",
+              "finishedAt": "2026-12-06T07:51:17.073Z"
             }
           ]
         }
@@ -653,8 +682,8 @@
       "verification": [
         {
           "command": "npm test",
-          "startedAt": "2026-12-06T06:22:16.885Z",
-          "finishedAt": "2026-12-06T06:22:24.083Z"
+          "startedAt": "2026-12-06T07:51:10.972Z",
+          "finishedAt": "2026-12-06T07:51:17.073Z"
         }
       ]
     }
@@ -3033,6 +3062,304 @@
       "tasks": [
         "T065",
         "T066"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 237,
+      "at": "2026-12-06T07:44:08.849Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T07:44:02.117Z",
+            "finishedAt": "2026-12-06T07:44:08.770Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 238,
+      "at": "2026-12-06T07:44:09.045Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+        "integratedAt": "2026-12-06T07:44:09.045Z"
+      }
+    },
+    {
+      "sequence": 239,
+      "at": "2026-12-06T07:46:59.296Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "70bc9549-d853-43cc-a5ee-68706856c7fc",
+          "owner": "hit-reviewer",
+          "status": "reviewing",
+          "commit": "88ff6d905c824efc200853b06637a337ebcce207",
+          "baseCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
+          "createdAt": "2026-12-06T07:46:59.296Z"
+        }
+      }
+    },
+    {
+      "sequence": 240,
+      "at": "2026-12-06T07:47:22.181Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "70bc9549-d853-43cc-a5ee-68706856c7fc",
+          "owner": "hit-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Round 3 on 88ff6d9. Both round-2 P2s are fixed and measured. 1024x768 with five seats (nine-card seat): no scroller in any phase, every control in view, at least 44px and hit at its centre, limit and my sum 30px on my turns. 844x390: page and panel never scroll; my move stands whole beside the table on every decision turn; on the reveal my cards and the reveal place are whole and both tap and mouse drag reveal a card. The only scroller is the seats board (121/81 with four seats, 177/81 with five on my turns), it answers wheel and touch, cut plates show more seats, and the acting seat scrolls into view. The seats scroller never appears at 390x664, 390x844, 1024x768, 1280x720 or 1280x800 with 2, 4 or 5 seats. Round-2 checks still hold: all seats, strip and my cards in every phase, no covered value, pot drawn, banner before coins, no leak (65,169 mutations), npm test 269/269, node --check clean, 그라데이션 and 미스터리 거래소 identical on frozen views at four sizes. Remaining items are P3.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (seats scroller, data-seats-scroll) at 844x390",
+              "message": "On my turns at 844x390 the seats view is 81px tall. Two plates are whole, the next row shows only names and chips (32% of the plate), and with five seats the fifth is not in view: seat visible parts [1,1,.32,.32,0] (review-hit/r3/844x390-5-s5-h1-bet2-mine.png). This fits DESIGN-7's allowance of one scrolling area on a phone held sideways, and nothing is put away. Still, the rivals' cards, bets and stay/fold marks for the bet need a scroll. The seat column is about 460px wide, so three plates to a row, or one-line plates at this height, would show every seat at once."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (.match-table overflow: hidden auto under the hit layout)",
+              "message": "While cards and boards animate in at a phase change, the table becomes a second scroller for one ~150ms sample: 177-194 over 174-176 (review-hit/r3 settle4 samples: 7 single samples in about 640, at settle, first bet and hit or stay). This reproduces the worker's 177/174 settle frame. It is transient and nothing scrolls by itself, but for that moment there are two scrolling areas. Clipping the y-overflow that transforms cause (e.g. overflow-y: clip where the seats scroller is the only scroller, or contain: paint on the animating boards) would remove it."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (heading in the side arrangement at 844x390)",
+              "message": "When my move stands beside the table at 844x390, the heading moves into the narrow right column and wraps mid-word: 'HIT, STAY · 1번째 패 · 마지막 베 / 팅' (review-hit/r3/844x390-5-s5-h1-bet2-mine.png). word-break: keep-all on the heading would break at the separators instead."
+            },
+            {
+              "priority": "P3",
+              "where": "T063 public/match.css (density 2 card-board)",
+              "message": "Kept from round 2: at the tightest density my hidden cards differ from the open one only by the small ribbon and shut-eye pin, since 비공개/공개 is hidden. That meets T063's line, but a larger ribbon would make it unmistakable at 44px."
+            }
+          ],
+          "commit": "88ff6d905c824efc200853b06637a337ebcce207",
+          "baseCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "submissionId": "66b13fdf-598b-4bc4-9036-038717e597df",
+          "createdAt": "2026-12-06T07:46:59.296Z",
+          "finishedAt": "2026-12-06T07:47:22.180Z"
+        }
+      }
+    },
+    {
+      "sequence": 241,
+      "at": "2026-12-06T07:51:10.845Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "f80a48d5-047c-4234-bf23-761c42511d90",
+            "owner": "gems-reviewer",
+            "status": "reviewing",
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "baseCommit": "197835d77fbdc919291e785ae74f4f20556e5612",
+            "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+            "createdAt": "2026-12-06T06:23:43.364Z",
+            "invalidatedAt": "2026-12-06T06:52:57.578Z",
+            "invalidationReason": "리뷰 중 제출 커밋 또는 겹치는 상위 변경이 바뀌었습니다."
+          },
+          {
+            "id": "81b3c73b-24d4-4f88-879c-76d3391feb09",
+            "owner": "gems-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Reviewed 656ddb0 against ebe7593 (T067, T068). The hidden-information side is sound. I played 480 random human-driven games and 48 bot games through economy-gems.mjs at 2 to 9 seats (185,850 views, 262,730 pins, 1,886 peeks, 834 departures). Every seat's table.me.seen matched an independent model of its own sightings exactly. No view held another seat's rows. Spectators and seats that had left got me:null. Market and seat cards stayed hidden during the trade. The client's sightings() marked a pin stale exactly when the public record showed an exchange at that place after the sighting, and every pin that was not stale equalled the card now at that place. The test diff only adds lines. npm test passes (268) and node --check is clean. The move objects and send() are unchanged and no key handler was added. Auction Bingo measures identical before and after at 390x844 and 1280x800, and gems-table-atlas.webp is not fetched there. The atlas meets the contract: 2048x2048, transparent corners, 8 named frames with margins of 33px or more, 8 empty spares, 343 KB, frame constants matching the manifest. The settlement ends at 3.6 s for four seats (worst case 6.75 s for nine), inside the 20 s review, and under reduced motion every result shows at once. The finished screen is the same or better than base everywhere (390x664: 501/485 vs 551/485; 844x390: 278/203 vs 370/203). Two problems a player meets block approval. At the round end, the one-line result row (earn chip, piece and bomb bonus token) runs out of narrow seat cards and over the neighbouring seat's result and name. During every rival's turn on a phone, the pin on my own seat covers the mask chip with my partner's name, and on my turn the swap tag covers the stale tag's wording. Re-claimed after the session moved from 197835d to febc221. That change touches games/matches/economy-gems.mjs only in bot bidding and botExchange (five bot levels). Its hunks are separate from the lane's, and git merge-tree merges it with 656ddb0 without conflict. On the merged tree, economy, market-audit and bot-levels tests pass (38), and the leak probe gives the same clean result. The findings stand.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T068 public/tables.css:269-271 (.gem-result flex-wrap:nowrap, .gem-result .gem-earn and .gem-bonus white-space:nowrap) and T067 public/tables.css:179 (.gem-seat-text small white-space:nowrap); public/gems-view.js:309-322",
+                "message": "At the round end the result row overflows its seat card and is drawn over the neighbouring seat. This breaks T068 line 3 ('no earn chip wraps' is met, but the chip now covers another seat's outcome) and DESIGN-7 (nothing covered). Measured in real practice games (Chromium; the overflow is how far an element sticks out of its .gem-seat box). (1) Four seats at 390x844: seat 1 shows '+8점 ✦+1 💣+3' and its +3 token sits on my seat's '0점' chip; seat 1's name runs into seat 2 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-round-end-1-9000.png, crop /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-re-seats.png). (2) Two seats at 390x844: '+2점 💣+6' sticks out 15px and the token lands beside the neighbour's '0점', so the round reads '+6 0점' (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M2-390x844-round-end-1-9000.png). (3) Overflow also at 390x664 with 2 seats ('+9점+1+3'), 1024x768 with 2 seats, 390x844 with 9 seats (10px), 844x390 with 9 seats and 390x664 with 9 seats ('+12점+1+6'). (4) In a browser-only injected worst case ('+21점 ✦+1 💣+3' on two seats), the result sticks out 53px at 390x844 and 46px at 844x390, and the names '2. 보석상인긴이름…' and '3. 컴퓨터 2' are drawn over each other (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-L-390x844-bonus.png). Base ebe7593 with the same injection had no overflow at 390x844, 844x390 or 1280x800 (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/bonus-B-390x844-bonus.png). The nowrap seat stats from T067 also stick out 2-10px on the nine-seat cards at 390x844, 1024x768, 1280x720 and 1280x800, during the trade as well (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/M9-1024x768-round-end-1-9000.png). Needed: the result must fit inside its seat. For example, let the bonus token drop to a second line under the earn chip (flex-wrap with a row gap, which is not the chip itself wrapping), or shrink the chip and token in [data-crowd] or narrow seats. Give the seat stats min-width:0 with overflow handling (or a smaller crowd size) instead of plain nowrap. Then re-measure the round end at 390x664, 390x844, 844x390 and 1024x768 with 2, 4 and 9 seats, including a seat with a piece and a bonus."
+              },
+              {
+                "priority": "P2",
+                "where": "T067/T068 public/tables.css:254 (.gem-pin z-index 2, top:-4px, width calc(100% + 16px)), :248 (.gem-mask-chip under it), :165 (.gem-swap-tag z-index 3); public/gems-view.js:278-290",
+                "message": "Pins cover text on the table. (a) My own seat always has a pin (dealt, turn or received) whenever it is not my turn. Its parchment tag is drawn over the manito mask chip, so the partner's name '× 컴퓨터 2' is unreadable. T067 line 4 says the manito is a mask chip with the partner's name beside my seat, and the partner decides my final score. Measured as pin/chip overlap at 390x844 (74x8px; seen in 5 of 6 rival-turn pictures with 4 seats and 6 of 6 with 9), 390x664 (6/6), 844x390 (5/6 with 4 seats, 6/6 with 9), 1024x768 and 1280x720 with 9 seats (6/6), and 1280x720 with 4 seats (3/6). At 1280x800 the overlap is 3px and the chip still reads. Picture: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-myseat.png (from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-rival-1.png). (b) On my turn the swap tag '교환' (z-index 3) is drawn over the stale tag's '그 뒤 교환' at 390x844, so the wording that T068 line 2 relies on (stale by picture and wording) is partly hidden at the moment I choose (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/crop-stale-zoom.png from /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-390x844-my-rev-1.png). Needed: keep the mask chip clear of the pin, for example by placing the chip under the card or the pin to the other side, or by hiding my own seat's pin when its card is unchanged since 'received'. Keep the stale wording clear of the swap tag, for example by moving the swap tag over the card face rather than the tag, or the stale label above it. Re-measure at 390x664, 390x844 and 844x390 on rival turns and on my turn with a stale pin."
+              },
+              {
+                "priority": "P3",
+                "where": "T068 public/tables.css:261 (.gem-pin-tag small 10.5px), :260 (span 11px)",
+                "message": "The stale words are 10.5px CSS, drawn at 9.2px at 390x664 with 4 seats (zoom .88) and 7.6-7.9px with 9 seats (zoom .72). This is no smaller than what base already drew there (base minimum 7.2-8.2px at 390x664). The lane's trade-phase zoom at 390x664 is actually higher than base (.85-.88 vs .81-.84). So it is not worse than before, but it is the smallest new text. Raise it to 11px, as the other tag words are."
+              },
+              {
+                "priority": "P3",
+                "where": "T067 public/tables.css:325-341 (wide-stage grid)",
+                "message": "On wide stages the new strip and track cost table scale. With 4 seats the trade-phase zoom is .87 vs base .94-.95 at 1024x768 and 1280x720, and .91-.97 vs 1.0 at 1280x800. The 11px seat stats, place names and peek words draw at 9.6px instead of 10.4px, while the 'my card' panel keeps a large empty area (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gems/shots/L4-1280x800-rival-5.png). Not an acceptance line, since lines 2 and 5 hold at 1280x800, but worth reclaiming."
+              },
+              {
+                "priority": "P3",
+                "where": "T067 public/tables.css:377-390 (sideways stage), public/play.css:387 (existing pattern)",
+                "message": "At 844x390 the rules help is now folded behind the head's '자세히' pseudo-element. The head toggles on click only, has no button and cannot be reached by keyboard. Before the lane the help showed in full at this size (base stage width is 560 or more). The narrow-stage pattern already existed at 390 wide, so this is an extension of an existing gap, not new behaviour. The mask chip keeps the manito sentence in its aria-label/title. The tab order of the seat buttons now follows each round's exchange order. That matches the visual order and the numbering, so I read it as acceptable under 'keyboard use unchanged'."
+              },
+              {
+                "priority": "P3",
+                "where": "T067/T068 public/gems-view.js (no NOTEBOOK frame), public/tables.css:196",
+                "message": "Atlas frame 7 'notebook-page' is drawn but never used. The impl notes list it among the frames T068 uses. At 844x390 with two seats the notebook caption ellipsizes to '내 수…' (one line, as asked, but no longer says what it is)."
+              }
+            ],
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "baseCommit": "febc22181360f27b75a61169cb27898cab53b5a4",
+            "submissionId": "04847f2d-1bf8-4577-a186-f7655e1d69d8",
+            "createdAt": "2026-12-06T06:53:35.663Z",
+            "finishedAt": "2026-12-06T06:53:39.550Z",
+            "invalidatedAt": "2026-12-06T07:51:10.845Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 242,
+      "at": "2026-12-06T07:51:17.205Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+        "submissionId": "ceb57746-868f-488f-a18d-aa058955cffd",
+        "submittedAt": "2026-12-06T07:51:17.205Z",
+        "steps": [
+          {
+            "taskId": "T067",
+            "commit": "656ddb0e890d93606d182314f48b4047ac1588bb",
+            "at": "2026-12-06T06:22:24.227Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T06:22:16.885Z",
+                "finishedAt": "2026-12-06T06:22:24.083Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T068",
+            "commit": "429884b45d8f856445a7e73513b9c8cce4708558",
+            "at": "2026-12-06T07:51:17.192Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T07:51:10.972Z",
+                "finishedAt": "2026-12-06T07:51:17.073Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T07:51:10.972Z",
+            "finishedAt": "2026-12-06T07:51:17.073Z"
+          }
+        ],
+        "verifiedCommit": "429884b45d8f856445a7e73513b9c8cce4708558"
+      }
+    },
+    {
+      "sequence": 243,
+      "at": "2026-12-06T07:52:28.582Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5e2972ac-60b0-43d5-9fef-bf441854b1f1",
+          "owner": "gems-reviewer",
+          "status": "reviewing",
+          "commit": "429884b45d8f856445a7e73513b9c8cce4708558",
+          "baseCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "submissionId": "ceb57746-868f-488f-a18d-aa058955cffd",
+          "createdAt": "2026-12-06T07:52:28.582Z"
+        }
+      }
+    },
+    {
+      "sequence": 244,
+      "at": "2026-12-06T07:52:28.642Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
       ],
       "previousStatus": "approved",
       "status": "integrating",

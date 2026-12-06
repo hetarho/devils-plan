@@ -1,8 +1,8 @@
-import { animate, sound } from "./effects.js";
+import { FX, animate, banner, burst, flash, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
-import { artFor } from "./match-art.js";
+import { PROPS, artFor, frameAt, seatArt } from "./match-art.js";
 import { closeSheet, openSheet } from "./sheet.js";
 
 function element(tag, value, className) {
@@ -47,18 +47,88 @@ function appendDiagram(parent, destinations) {
   parent.append(diagram);
 }
 
+// One square frame of a 4×4 sheet as a small picture: a marker, a token, a chip.
+function sprite(className, { atlas, frame }) {
+  const icon = element("i", undefined, className);
+  icon.style.backgroundImage = `url("${atlas}")`;
+  icon.style.backgroundSize = "400% 400%";
+  icon.style.backgroundPosition = frameAt(frame);
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
+}
+const paint = (node, { image, size, position }) => Object.assign(node.style, { backgroundImage: image, backgroundSize: size, backgroundPosition: position });
+// A hand of this many cards or more is fanned: each card leaves uncovered only what shows its value (match.css).
+const FAN_FROM = 4;
+
+// A seat at a card table, drawn from its `seat` and `cards`: a nameplate with the name and chips on one line, a small
+// card for each card held (a card back where the value is hidden) and a mark for each thing that sets the seat apart,
+// in words as well as pictures. The seat's own text stays in the place for assistive technology; the drawing is hidden from it.
+const seatWords = { choosing: "고르는 중", chosen: "선택 완료", stayed: "스테이", folded: "폴드", out: "탈락", left: "퇴장" };
+function appendSeat(node, seat, cards) {
+  const art = seatArt(seat);
+  node.classList.add("match-seat");
+  if (token(seat.state)) node.dataset.seatState = token(seat.state);
+  if (seat.turn) node.dataset.seatTurn = "";
+  if (seat.me) node.dataset.seatMe = "";
+  if (Number.isInteger(seat.award)) node.dataset.seatAward = "";
+  const plate = element("div", undefined, "match-seat-plate");
+  plate.setAttribute("aria-hidden", "true");
+  paint(plate, art.plate);
+  // The plate's two ends, drawn unstretched over its ends by match.css, keep the rim as thick at the sides as on top.
+  for (const [end, crop] of [["start", art.plateStart], ["end", art.plateEnd]]) {
+    plate.style.setProperty(`--plate-${end}-size`, crop.size);
+    plate.style.setProperty(`--plate-${end}-position`, crop.position);
+  }
+  const head = element("div", undefined, "match-seat-head");
+  if (seat.dealer) {
+    const dealer = sprite("match-seat-dealer", art.dealer);
+    dealer.textContent = "선";
+    head.append(dealer);
+  }
+  if (seat.me) head.append(element("span", "나", "match-seat-me"));
+  head.append(element("b", seat.name, "match-seat-name"), element("span", `${seat.chips}칩`, "match-seat-chips"));
+  const row = element("div", undefined, "match-seat-row");
+  const hand = element("span", undefined, "match-seat-hand");
+  // A long hand overlaps like a fanned hand; the next card never covers a value, however wide ("−1").
+  if (cards.length >= FAN_FROM) hand.dataset.fan = "";
+  for (const card of cards) {
+    const face = typeof card?.face === "string" ? card.face : null;
+    const mini = element("i", face, face === null ? "match-mini-card match-mini-back" : "match-mini-card");
+    paint(mini, art.card(face));
+    if (face?.length > 1) mini.dataset.wide = "";
+    if (card?.drawn) mini.dataset.drawn = "";
+    hand.append(mini);
+  }
+  const marks = element("span", undefined, "match-seat-marks");
+  const mark = (text, name, icon) => {
+    const item = element("span", undefined, `match-seat-mark match-seat-${name}`);
+    if (icon) item.append(sprite("match-seat-icon", icon));
+    item.append(element("span", text, "match-seat-word"));
+    marks.append(item);
+  };
+  if (seat.turn) mark("차례", "turn");
+  if (seatWords[seat.state]) mark(seatWords[seat.state], seat.state, art[seat.state]);
+  if (Number.isInteger(seat.bet) && seat.bet > 0) mark(`${seat.bet}칩`, "bet", art.chip);
+  if (Number.isInteger(seat.sum)) mark(`합 ${seat.sum}`, "sum");
+  if (Number.isInteger(seat.place)) mark(`${seat.place}위`, "place");
+  if (Number.isInteger(seat.award)) mark(`+${seat.award}칩`, "award");
+  if (cards.length) row.append(hand);
+  row.append(marks);
+  plate.append(head, row);
+  node.append(plate);
+}
+
 // A picture in a place: a whole image, or one square frame of a 4×4 sheet. A prop picture keeps its frame in custom
 // properties so the stylesheet can show a lit frame while it is pressed.
 function appendPicture(node, image, sprite, { turn, lit, prop } = {}) {
   const figure = element("div", undefined, prop ? "match-picture match-prop-picture" : "match-picture");
   if (Number.isInteger(sprite)) {
-    const at = frame => `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
     figure.style.backgroundImage = `url("${image}")`;
     figure.style.backgroundSize = "400% 400%";
-    if (!prop) figure.style.backgroundPosition = at(sprite);
+    if (!prop) figure.style.backgroundPosition = frameAt(sprite);
     else {
-      figure.style.setProperty("--prop-frame", at(sprite));
-      if (Number.isInteger(lit)) figure.style.setProperty("--prop-lit", at(lit));
+      figure.style.setProperty("--prop-frame", frameAt(sprite));
+      if (Number.isInteger(lit)) figure.style.setProperty("--prop-lit", frameAt(lit));
     }
   } else {
     const picture = element("img");
@@ -119,6 +189,73 @@ function informative(board) {
   if (board.role) return board.role === "info";
   return board.style === "score-board" || recordName.test(board.label ?? "");
 }
+
+// Cues a match plays once per event, keyed by game id. Each is called once per drawing with the view drawn before
+// (undefined on the first drawing, which plays nothing), the view just drawn and the panel; it compares the two, so a
+// poll that brings nothing new plays nothing. Banners, flashes and bursts never take a press; all honour reduced motion.
+const boardOf = (view, style) => view?.boards?.find(board => board?.style === style);
+const hitSeats = view => boardOf(view, "hit-table")?.cells ?? [];
+const hitMe = view => hitSeats(view).find(cell => cell?.seat?.me)?.seat;
+const hitFit = view => boardOf(view, "hit-gauge")?.cells.find(cell => cell?.role === "sum")?.tone;
+const hitHand = view => view?.boards?.find(board => board?.style === "card-board" && !board.cells.some(cell => cell?.drop))?.cells.length ?? 0;
+// HIT, STAY cue timings, in ms. A banner leaves 320ms after its hold (public/effects.js); the coins at the winning
+// seats wait for it, since the banner lies over the seats on a phone and the coins draw above it.
+const HIT_CUE = { settleHold: 1600, outHold: 1700, bannerLeaves: 320, clearRetry: 200, clearTries: 15, cardSlide: 480 };
+// Calls `play` once no banner is on screen, or gives up after a few tries (the next hand has begun by then).
+function whenBannersClear(play, tries = HIT_CUE.clearTries) {
+  if (!document.querySelector(".fx-banner")) return play();
+  if (tries > 0) setTimeout(() => whenBannersClear(play, tries - 1), HIT_CUE.clearRetry);
+}
+const matchCues = {
+  "draw-limit"(before, after, panel) {
+    if (!before) return;
+    const sameHand = before.round === after.round;
+    const seatNode = index => panel.querySelector(`[data-match-style="hit-table"] > .match-grid > :nth-child(${index + 1})`);
+    // The hand settles: who took the pot and how much, or the split, with coins bursting at each winner's seat.
+    const outcome = after.outcome;
+    if (after.phase === "settle" && before.phase !== "settle" && outcome?.winners?.length) {
+      const [first] = outcome.winners;
+      const mine = outcome.winners.some(winner => hitSeats(after)[winner.seat]?.seat?.me);
+      const why = outcome.contested ? `제한 ${outcome.bound}에 가장 가까운 합` : "나머지가 모두 폴드";
+      banner({ title: outcome.split ? "팟 나눔" : mine ? "팟 획득" : first.name, icon: mine ? FX.crown : FX.coin, sound: mine ? "win" : "coin", hold: HIT_CUE.settleHold,
+        detail: outcome.split ? outcome.winners.map(winner => `${winner.name} ${winner.award}칩`).join(" · ") : `팟 ${first.award}칩 · ${why}` });
+      // The seats are looked up when the coins fly, since a poll may have drawn them again; a seat no longer showing
+      // its award (the next hand has begun) gets nothing.
+      setTimeout(() => whenBannersClear(() => {
+        for (const winner of outcome.winners) {
+          const node = seatNode(winner.seat);
+          if (!node?.offsetParent || !("seatAward" in node.dataset)) continue;
+          animate(node, "hit-win");
+          burst(node, "coins");
+        }
+      }), HIT_CUE.settleHold + HIT_CUE.bannerLeaves);
+    }
+    // My chips are gone.
+    if (hitMe(after)?.state === "out" && hitMe(before) && hitMe(before).state !== "out") {
+      banner({ title: "탈락", detail: "칩을 모두 잃었어요.", icon: FX.cracked, tone: "red", sound: "out", effect: "shatter", hold: HIT_CUE.outHold });
+      flash("red");
+    }
+    // My sum passes the limit within one hand.
+    if (sameHand && hitFit(after) === "over" && hitFit(before) && hitFit(before) !== "over") {
+      animate(panel.querySelector('[data-match-style="hit-gauge"]'), "fx-shake");
+      flash("red");
+      sound("bad");
+    }
+    // A card I drew slides in from the deck and turns over.
+    const drawn = hitHand(after) - hitHand(before);
+    if (sameHand && after.phase !== "settle" && drawn > 0 && drawn < 3) {
+      const deck = panel.querySelector('[data-match-style="hit-gauge"] [data-role="deck"] > .match-picture')?.getBoundingClientRect();
+      const cards = [...panel.querySelectorAll('[data-match-style="card-board"]:not(:has(.match-drop)) > .match-grid > *')].slice(-drawn);
+      for (const card of cards) {
+        card.classList.remove("match-arrive", "match-changed");
+        // It shows the props card back until it stands edge-on (match.css, hit-card-face).
+        card.style.setProperty("--card-back-frame", frameAt(PROPS["card-back"]));
+        arrive(card, deck, { duration: HIT_CUE.cardSlide, easing: "cubic-bezier(.2, .9, .3, 1)" });
+        animate(card, "hit-card-turn");
+      }
+    }
+  },
+};
 
 // A redraw that the view starts itself (after a drag, after a size change) is tried again this many times,
 // this long apart, when it throws, because the app does not send a state it already counted as drawn again.
@@ -289,11 +426,17 @@ export function createMatchView(target, onPlay, gameId) {
   }
 
   const spills = node => node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1;
+  // HIT, STAY's seats scroll as one piece inside the table when nothing tighter is left (match.css).
+  const seatSpill = () => [...table.querySelectorAll('[data-match-style="hit-table"]')].reduce((most, node) => Math.max(most, node.scrollHeight - node.clientHeight), 0);
   // How badly the screen fits. 2: a zone runs over, a board's squares are too small to press although the board could
   // still be wider, or a name tag is squeezed out of its line. 1: the board is small beside what surrounds it.
   function pressure() {
     gauge();
-    if ([panel, table, dock].some(node => !node.hidden && spills(node))) return 2;
+    if ([panel, dock].some(node => !node.hidden && spills(node))) return 2;
+    // HIT, STAY never puts its seats or my cards away: when even the tightest faces leave the table taller than its
+    // zone, the table scrolls as one piece (match.css) and my move stays whole beside it or under it.
+    if (!table.hidden && spills(table)) return layout.hit ? 1 : 2;
+    if (layout.hit && seatSpill() > 1) return 1;
     if (table.hidden) return 0;
     if ([...table.querySelectorAll(".match-janggi-seat")].some(seat => seat.getBoundingClientRect().width < 100)) return 2;
     let level = 0;
@@ -350,7 +493,8 @@ export function createMatchView(target, onPlay, gameId) {
         if (pressure()) { tighten(density + 1); break; }
       }
       const cell = table.hidden ? 0 : table.querySelector(".match-grid > *")?.getBoundingClientRect().width ?? 0;
-      return { side, away, density, level: pressure(), cell };
+      const level = pressure();
+      return { side, away, density, level, cell, spill: table.hidden ? 0 : Math.max(0, table.scrollHeight - table.clientHeight) + seatSpill() };
     };
     arrange(new Set());
     const width = panel.clientWidth, height = panel.clientHeight;
@@ -360,7 +504,8 @@ export function createMatchView(target, onPlay, gameId) {
       // The other arrangement wins when less runs over, less is put away or the faces are roomier; with all that
       // equal, only a clearly larger board is worth leaving the natural one.
       const other = settle(!best.side);
-      const marks = run => [run.level > 1 ? 1 : 0, run.away.size, run.density];
+      // For HIT, STAY the arrangement whose table scrolls less wins when all else is equal.
+      const marks = run => [run.level > 1 ? 1 : 0, run.away.size, run.density, ...(layout.hit ? [run.spill] : [])];
       const gap = marks(other).map((mark, index) => mark - marks(best)[index]).find(Boolean);
       best = (gap === undefined ? other.cell > best.cell * 1.15 : gap < 0) ? other : settle(best.side);
     }
@@ -368,6 +513,8 @@ export function createMatchView(target, onPlay, gameId) {
       panel.dataset.overflow = "scroll";
       gauge();
     }
+    // The seats get a scroller of their own only when they really are taller than their place (match.css).
+    panel.toggleAttribute("data-seats-scroll", layout.hit && best.level < 2 && seatSpill() > 1);
     for (const [id, holder] of holders) {
       if (holder.childElementCount && pieces.some(piece => piece.id === id && best.away.has(piece.node))) continue;
       closeSheet(holder);
@@ -378,6 +525,24 @@ export function createMatchView(target, onPlay, gameId) {
     panel.classList.remove("match-measuring");
     measureHelp();
   }
+  // When HIT, STAY's seats scroll, a turn that moves to a seat out of their view brings that seat into it; between turns
+  // the seats stay where the player scrolled them.
+  let turnSeat;
+  function showTurnSeat() {
+    const seats = layout?.hit && !table.hidden ? table.querySelector('[data-match-style="hit-table"]') : null;
+    const turn = seats?.querySelector(".match-seat[data-seat-turn]");
+    const key = turn?.querySelector(".match-seat-name")?.textContent;
+    if (key === turnSeat) return;
+    turnSeat = key;
+    if (!turn || seats.scrollHeight <= seats.clientHeight + 1) return;
+    const view = seats.getBoundingClientRect(), seat = turn.getBoundingClientRect();
+    if (seat.top < view.top) seats.scrollTop -= view.top - seat.top;
+    else if (seat.bottom > view.bottom) seats.scrollTop += Math.min(seat.bottom - view.bottom, seat.top - view.top);
+  }
+  // A seat that grows after the fit (a late font, a longer mark) still gets the seats their scroller.
+  const seatWatch = new ResizeObserver(() => {
+    if (layout?.hit && !panel.classList.contains("match-measuring") && panel.dataset.overflow !== "scroll") panel.toggleAttribute("data-seats-scroll", seatSpill() > 1);
+  });
   // Only the room the panel is given counts. Its own padding changes with the faces, and must not ask for a new fit.
   const roomWatch = new ResizeObserver(fit);
   roomWatch.observe(panel, { box: "border-box" });
@@ -453,6 +618,7 @@ export function createMatchView(target, onPlay, gameId) {
         model.drop && "match-drop", appearance && `match-${appearance}`,
         art && `match-prop match-prop-${art.prop}`, art?.overlay && "match-prop-over"].filter(Boolean).join(" "));
     if (model.home) node.dataset.home = token(model.home);
+    if (type === "cell" && token(model.role)) node.dataset.role = token(model.role);
     if (identity) {
       node.dataset.matchKey = identity;
       drawn.set(identity, looks(model, tone));
@@ -481,6 +647,7 @@ export function createMatchView(target, onPlay, gameId) {
       }
     }
     appendShape(node, model.shape);
+    if (type === "cell" && model.seat && Array.isArray(model.cards)) appendSeat(node, model.seat, model.cards);
     if (name !== undefined && name !== null && String(name).length) node.append(element("span", name, "match-token-label"));
     if (model.symbol) {
       const shape = token(model.symbol);
@@ -654,6 +821,7 @@ export function createMatchView(target, onPlay, gameId) {
     keyed = new Map();
     if (current && current.title !== view.title) animate(heading, "fx-swap");
     lastContent = content;
+    const previous = current;
     current = view;
     panel.dataset.matchLayout = token(view.layout);
     heading.textContent = view.title ?? "플레이";
@@ -790,7 +958,7 @@ export function createMatchView(target, onPlay, gameId) {
     // always when I have nothing to press either, and in a window whose status panel is a single line.
     const bare = !tableNodes.length && cubeStage.hidden;
     const tabled = bare && (!wide.matches || !racks.length && !dockNodes.length) ? infoNodes : [];
-    layout = { janggi: view.layout === "janggi", tableNodes, tabled, racks, dockNodes };
+    layout = { janggi: view.layout === "janggi", hit: view.layout === "hit", tableNodes, tabled, racks, dockNodes };
     info.replaceChildren(...(tabled.length ? [] : infoNodes));
     // Every seated piece that is not a form: what it is called on its chip and how soon it may be put away.
     const named = new Map(surfaceList.map(entry => [entry.section, entry]));
@@ -802,11 +970,15 @@ export function createMatchView(target, onPlay, gameId) {
       const label = /^\d+차 공개 (?:힌트|답안)$/.test(caption) ? caption : stem(caption).trim();
       const record = node.matches(".match-results");
       const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
-      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section,
+      // A board the match marks `keep` (the HIT, STAY gauge and seats) is never put away, like the latest hints.
+      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section || entry?.model.keep === true,
         name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });
     fit();
+    seatWatch.disconnect();
+    if (layout.hit) for (const grid of table.querySelectorAll('[data-match-style="hit-table"] > .match-grid')) seatWatch.observe(grid);
+    showTurnSeat();
     const nodes = [...tableNodes, ...dockNodes, ...infoNodes];
     // A new surface settles in as a whole. On one that stays, only the pieces that changed move.
     let stirred = 0;
@@ -832,6 +1004,7 @@ export function createMatchView(target, onPlay, gameId) {
       if (node.matches(".match-entry, .match-results") && !kept.has(node.classList[0])) node.classList.add("match-enter");
     }
     if (stirred && stirred <= 8) sound("place");
+    matchCues[gameId]?.(previous, view, panel);
     signatures = drawn;
     shown = keyed;
     surfaceIds = surfaceList.map(({ kind, label, id, model, section }) => ({ kind, label, id, model, section }));
@@ -862,5 +1035,5 @@ export function createMatchView(target, onPlay, gameId) {
     return true;
   }
 
-  return { update, destroy() { clearTimeout(retryTimer); release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
+  return { update, destroy() { clearTimeout(retryTimer); release(); land(); cubeBoard?.dispose(); helpWatch.disconnect(); roomWatch.disconnect(); seatWatch.disconnect(); wide.removeEventListener("change", redeal); closeSheet(shelf); for (const holder of holders.values()) closeSheet(holder); info.remove(); target.replaceChildren(); } };
 }
