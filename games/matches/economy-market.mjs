@@ -18,10 +18,16 @@ const PRIZE_ASSETS = 10000000;
 // Fixed price paths for the stock that ignores trading. Each list repeats.
 const waves = [[-700, -1100, 600, 1200], [900, -600, -1200, 700], [-400, -800, -1300, 2400],
   [1000, 800, -1500, -400], [-1300, 400, 1500, -700]];
-// The public disclosure stage from which a bot works from a company's rule. A beginner never reaches one, and expert
-// waits for the same stage as hard: no level reads a rule earlier than hard.
-const insight = levelTable({ beginner: REVEALS.length + 1, easy: 4, normal: 3, hard: 2, expert: 2 });
+// The public disclosure stage from which a bot works from a company's rule. Beginner, easy and normal never reach
+// one and trade on the quote board alone (GAMES-20, T104: normal read rules from stage 3 and ranked 92% against the
+// reference). Expert waits for the same stage as hard: no level reads a rule earlier than hard.
+const insight = levelTable({ beginner: REVEALS.length + 1, easy: REVEALS.length + 1, normal: REVEALS.length + 1, hard: 2, expert: 2 });
 const stake = levelTable({ beginner: .15, easy: .3, normal: .6, hard: .9, expert: .9 });
+// The chance a bot sells a holding it expects to fall. A beginner holds on to falling shares; easy mostly does too, so
+// that it stays below normal, and normal now and then misses a sale (T104).
+const sellShare = levelTable({ beginner: 0, easy: .1, normal: .95, hard: 1, expert: 1 });
+// Only a level that sometimes holds draws from the match's random source.
+const sells = (game, tier) => sellShare[tier] >= 1 || (sellShare[tier] > 0 && game.random.int(0, 99) < sellShare[tier] * 100);
 
 const won = value => value.toLocaleString("ko-KR") + "원";
 const signed = value => (value < 0 ? "−" : "+") + Math.abs(value);
@@ -305,8 +311,7 @@ function botTrade(game, player, now) {
     if (!open.length) return;
     const stock = game.random.pick(open);
     for (const index of open) {
-      // A beginner holds on to falling shares.
-      if (tier !== "beginner" && index !== stock && player.holdings[index] && game.quotes[index] < game.prev[index]) {
+      if (index !== stock && player.holdings[index] && game.quotes[index] < game.prev[index] && sells(game, tier)) {
         act(game, player.id, { type: "sell", stock: index, count: Math.min(MAX_ORDER, player.holdings[index]) }, now);
       }
     }
@@ -341,7 +346,7 @@ function botTrade(game, player, now) {
     views[band] = null;
   }
   for (const index of range(labels.length)) {
-    if (player.holdings[index] && views[index] !== null && views[index] < 0) {
+    if (player.holdings[index] && views[index] !== null && views[index] < 0 && sells(game, tier)) {
       act(game, player.id, { type: "sell", stock: index, count: Math.min(MAX_ORDER, player.holdings[index]) }, now);
     }
   }

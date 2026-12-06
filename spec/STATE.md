@@ -37,7 +37,6 @@
 | T101 | Mystery Exchange stocks, seal, cash and order controls drawn as objects | DESIGN | T100 | todo | market-floor |
 | T102 | Wall Go walls that can be pressed, the turn order on the seats and the final result in view | DESIGN GAMES | T081 | todo | wall-board |
 | T103 | Wall Go seat marks, pawn choices, walls and rubble drawn as objects | DESIGN | T102 | todo | wall-board |
-| T104 | Calibrate Mystery Exchange bot levels at a four-seat table | GAMES | T091 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -48,6 +47,7 @@
 | hud | 2 | 19 | 11 | 8 | 3 | 0 | 0 | 2026-12-06T09:43:57.232Z | [history](work/hud.json) |
 
 ## next
+- gusta-implement-task T098
 - gusta-implement-task T102
 - gusta-implement-task T099
 - gusta-implement-task T082

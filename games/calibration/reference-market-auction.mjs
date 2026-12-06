@@ -10,6 +10,9 @@
 // - Signals per open stock, read once at the start of each round: the rule sign is the sign of the signed figures
 //   (`+150원`, `−8%`) its view of that stock's rule sentence discloses, when all of them agree and the disclosed sentence
 //   has no "otherwise" branch (그렇지 않으면): a conditional sentence names no sure direction. None otherwise.
+//   A clause that follows a comma and is still hidden (■, □) may be that branch, so a sentence with one names no
+//   sure direction either. (T104 correction: the reference read `+1200원, ■■■ ■■■■ …`, a band rule whose condition
+//   and otherwise branch were still hidden, as a sure rise in rounds 1–4.)
 //   The price sign is the last move on the quote board (▲ up, ▼ down). Its signal is the rule sign, or the price sign
 //   when the rule shows none. A sealed stock (`???`) has no signal.
 // - Trades, in this order each round: it sells every share of a held stock whose signal points down, then buys each
@@ -54,8 +57,10 @@ function readMarket(view) {
     const open = !entry.detail.startsWith("???");
     const sentence = rules.cells[index].detail;
     const signed = sentence.split(/\s+/).filter(token => /^[+−]\d/.test(token)).map(token => token[0] === "+" ? 1 : -1);
-    // A sentence with an "otherwise" branch (그렇지 않으면) is conditional: its disclosed figures name no sure direction.
-    const ruleSign = !sentence.includes("그렇지") && signed.length && signed.every(sign => sign === signed[0]) ? signed[0] : 0;
+    // A sentence with an "otherwise" branch (그렇지 않으면), shown or possibly still hidden after a comma, is
+    // conditional: its disclosed figures name no sure direction.
+    const branch = sentence.includes("그렇지") || /,\s*[■□]/.test(sentence);
+    const ruleSign = !branch && signed.length && signed.every(sign => sign === signed[0]) ? signed[0] : 0;
     const priceSign = entry.detail.startsWith("▲") ? 1 : entry.detail.startsWith("▼") ? -1 : 0;
     return { index, open, focus: entry.action, selected: entry.tone === "selected", price: open ? amount(entry.detail.split("·")[0]) : null,
       held: amount(account.cells[index].detail), signal: open ? ruleSign || priceSign : 0 };
