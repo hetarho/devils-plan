@@ -35,6 +35,8 @@
 | T064 | HIT, STAY names the winner and reacts to hand events | ARCH | T063 | todo | hit-table |
 | T065 | Russian Roulette ring that stays put, with the game's numbers and the costs at hand | ARCH | - | todo | roulette-ring |
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
+| T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
+| T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
