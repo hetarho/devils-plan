@@ -1,5 +1,5 @@
 # REPORT 261206-botlevel
-> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-06T05:13:32.784Z | to:- | push:-
+> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-06T05:13:32.784Z | to:2026-12-06T06:43:32.922Z | push:-
 
 ## done
 - planning T070 T071 T072 T073 T074 T075 T076 T077 T078 T079: completed · claude (ae08bc608826)
@@ -99,6 +99,9 @@ Agent acceptance — review missing or incorrect criteria.
 | T076-lobby-five-levels-ui / integration / host (required) | On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown. | Open the lobby at 390x780 and at 1280x800 and create a casual room<br>Set the room default select to 아주 어려움<br>Add a bot and set its seat select to 아주 쉬움<br>Start a game, watch both bots act, then return to the lobby and read both selects | Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby. | Not run as a computer-use check; this unit has no computer-use tool. A headless Chrome (Playwright) run read the rendered options (all five labels in order, `기본 ·` first on the seat select) and started a game on both viewports. It did not observe the bots acting or the return to the lobby. Persistence after return is covered by the test.mjs room test (beginner/expert). | spec/tasks/done/T076.lobby-five-levels.md result<br>npm test 278 pass<br>/tmp/t076/check2.mjs headless Chrome run<br>duplication No extra e2e suite added; the host acceptance replaces a manual browser pass. | not-run |
 | T079-screen / integration / host | No screen acceptance: T079 is a CLI calibration simulation with no browser flow | Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario. | No agent screen acceptance is needed | None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output | vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail<br>/tmp/t079/r1.txt and r2.txt cmp identical<br>background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty | not-run |
 <!-- gusta:agent-acceptance:end -->
+- time: 1h30m — planning 12m/1, implementation 1h14m/11 (model 1h12m, task checks 2m), gate 0m, CI 0m, host 5m, phase gates 0m/3 (beside units); slowest T079 17m; input 25.5M tokens, cache read 97%
+- task checks: 11 runs, 2m
 
 ## next
-- continue remaining work
+- loop stopped: scope-blocked
+- verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
