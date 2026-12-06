@@ -168,6 +168,7 @@
 | T098 | allcal | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 2026-12-06T12:35Z |
 
 ## log
+- 261206 Final local verification at f9d66e9 passes npm test (288/288), representative seed replay and spec consistency. The three stale-base warnings belong to pending Market and Wall Go UI tasks. The final head is ready; shared integration is owned by the existing verified HUD gate and plan-push remains frozen.
 - 261206 T098 done
 - 261206 T104 done
 - 261206 wall-board submitted 51666cf (review by wall-reviewer running); auction-table submitted fa16ace (review by auction-reviewer queued behind it); market-floor round 2 fixes in work
@@ -187,4 +188,3 @@
 - 261206 hud: Point Gomoku approved in round 2 (review 7a146148), integrated at adbac23 (npm test 285, screen smoke ok); deploy 3 pushed main 5d0283e..adbac23 by the manual route, CI run 47634853855
 - 261206 T080 T081 integrated
 - 261206 T090 done
-- 261206 T087 done
