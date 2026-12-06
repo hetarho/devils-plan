@@ -341,7 +341,7 @@
    stand on its floor, and the tray keeps the room of its tallest state, so nothing on the table moves when the phase
    changes. (The wide, short stage arranges the table in columns instead: play.css.) */
 .heavy-table { grid-template-rows: auto minmax(0, 1fr) auto auto; }
-.heavy-table > .gomoku-message { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.heavy-table > .gomoku-message { min-width: 0; min-height: min-content; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .heavy-racks { --gap: clamp(5px, 2vw, 21px); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 8px 0 10px; }
 /* In the plan of rows the stands measure the room they were given, and a pile scales itself down to fit it. */
 @media not (max-height: 520px) { .heavy-racks { container-type: size; } }
@@ -392,9 +392,8 @@
 @keyframes heavy-warn { to { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) { .heavy-warn { animation: none; } }
 .heavy-weight { overflow: hidden; color: #e8d8b9; font-size: 12px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
-.heavy-more { font-variant-numeric: tabular-nums; font-size: 12px; }
 /* Rocks past the eighth are only counted: a badge beside the foot of the pile, clear of the numbers on it. */
-.heavy-more { position: absolute; left: calc(100% - 8px); bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; line-height: 1.3; }
+.heavy-more { position: absolute; left: calc(100% - 8px); bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.3; }
 /* Seats are slots at the table, two across on a phone: a brass-framed tray holding the seat's bet as pieces, its name
    on one line and its penalty total. Every slot has one height in every phase, and a slot keeps its place on the table. */
 .heavy-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; list-style: none; margin: 4px 0 6px; padding: 0; }
@@ -410,8 +409,11 @@
 /* The seat whose turn it is glows in brass. */
 .heavy-slot[aria-current] { box-shadow: 0 0 0 2px #f0d18b, 0 0 18px 2px #f0c46a5c; }
 .heavy-slot.is-gone { opacity: .55; }
-.heavy-slot strong { grid-area: name; align-self: end; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.3; }
-.heavy-slot strong small { color: #cbb995; font-size: 12px; font-weight: 650; }
+.heavy-slot strong { grid-area: name; align-self: end; display: flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; font-size: 13px; line-height: 1.3; }
+.heavy-slot strong small { flex: none; color: #cbb995; font-size: 12px; font-weight: 650; }
+.heavy-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Computer players carry a tag beside the name in every phase (GAMES-11). */
+.heavy-slot strong .heavy-bot { align-self: center; padding: 0 4px; border-radius: 4px; background: #5b5242; color: #f3e3c4; line-height: 1.35; }
 .heavy-penalty { grid-area: pen; align-self: start; display: flex; align-items: baseline; gap: 3px; min-width: 0; color: #cbb995; font-size: 12px; line-height: 1.2; white-space: nowrap; }
 .heavy-penalty b { display: inline-block; color: #ffe6b8; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
 .heavy-note { grid-area: note; align-self: start; padding: 0 5px; border: 1px solid #e7c78a59; border-radius: 9px; background: #0000005c; color: #f0d6a2; font-size: 12px; line-height: 1.35; white-space: nowrap; }
@@ -462,4 +464,47 @@ button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
 .heavy-rules { margin-top: 10px; color: #d9cbb0; font-size: 12px; }
 .heavy-rules summary { cursor: pointer; font-weight: 750; }
 .heavy-rules p { margin: 6px 0 0; }
+/* A short stage (a phone held sideways, or a phone with its browser bars showing): a seat slot is two short lines, five
+   or more playing seats take three columns, and the tray puts its pieces and buttons before its words so every control
+   stays in view while the words scroll under them. */
+@container stage (max-height: 600px) {
+  .heavy-seats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  /* The final ranking has no controls under it, so it keeps two columns and room for "피스 +N". */
+  .heavy-seats:has(> :nth-child(5)):not(:has(.heavy-mark)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .heavy-slot { --frame-width: 3px; grid-template: "bet name name" 1fr "bet pen note" 1fr / 26px minmax(0, 1fr) auto; gap: 0 4px; height: 36px; padding: 0 3px 0 1px; }
+  .heavy-slot strong { gap: 3px; font-size: 12px; line-height: 1.2; }
+  /* The seat number gives way to the name; it stays in the seat's text. */
+  .heavy-slot strong > small:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heavy-penalty { gap: 2px; line-height: 1.2; }
+  .heavy-penalty b { font-size: 15px; }
+  .heavy-note { padding: 0 3px; border-radius: 6px; line-height: 1.2; }
+  .heavy-bet { width: 26px; height: 30px; }
+  .heavy-bet.is-empty::before { width: 20px; height: 24px; }
+  .heavy-bet > .heavy-card { --sprite-size: 32px; }
+  .heavy-bet > .heavy-rock { width: 30px; height: 28px; font-size: 15px; }
+  .heavy-bet > .heavy-chip { right: -6px; bottom: -4px; width: 16px; height: 16px; }
+  .heavy-bet > .heavy-mark { padding: 1px 3px; font-size: 12px; }
+  .heavy-pass { top: -3px; left: -2px; }
+  .heavy-first { top: -6px; right: -5px; width: 18px; height: 18px; }
+  .heavy-tray { gap: 4px 6px; }
+  .heavy-tray > h3, .heavy-tray > p { order: 1; }
+  .heavy-pieces > .heavy-rock { height: 40px; font-size: 16px; }
+  .heavy-pieces + .heavy-pieces { flex-basis: auto; }
+  button.heavy-chip { width: 40px; height: 40px; }
+}
+/* On a short phone held upright the tray has one height in every phase and scrolls its words. */
+@container stage (max-width: 459px) and (max-height: 600px) {
+  .heavy-tray { height: 150px; min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+}
+/* A phone held sideways (the wide short layout in play.css): the stands measure the stage, less the table's padding,
+   the turn line and the gap under it. */
+@media (max-height: 520px) {
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    .heavy-rack {
+      --room: calc(100cqh - 54px);
+      --stand: min(calc((100cqw - 2 * var(--gap)) / 3 - 8px), 170px, calc((var(--room) - 32px) / 1.4));
+      --pile: min(100%, 150px, calc((var(--room) - var(--stand) / 2.5 - 32px) / 1.6));
+    }
+  }
+}
 .roulette-token.is-start { box-shadow: 0 0 0 3px #1c221d, 0 0 0 5px #d9b56c, 0 6px 6px #0007; }

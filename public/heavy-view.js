@@ -6,6 +6,8 @@ const shades = ["적색", "녹색", "청색", "무지개"];
 // The weight that topples a stand (games/heavy-table.mjs `capacity`). A stand this close to it carries a warning sign.
 const LIMIT = 13;
 const NEAR = 3;
+// Round 8 starts the second set: everyone is dealt a new hand and the stands keep their rocks (games/heavy-table.mjs).
+const SECOND_SET = 8;
 const total = stack => stack.reduce((sum, stone) => sum + stone, 0);
 // Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint), the first-player marker
 // and the back of a rock card.
@@ -69,6 +71,11 @@ export function createHeavyView(target, onPlay) {
   // Rocks still flying off a stand that reached the limit, and the "+N" stamped over it.
   const flights = new Set();
   let stamp;
+  // Ends every rock still flying from a collapse.
+  const land = () => {
+    for (const flight of flights) flight.cancel();
+    flights.clear();
+  };
 
   function current() {
     return view.seats.find(seat => seat.id === self);
@@ -226,9 +233,10 @@ export function createHeavyView(target, onPlay) {
       if (mine) row.classList.add("is-me");
       if (id === view.activeId) row.setAttribute("aria-current", "step");
       const bet = element("span", "heavy-bet");
+      // A long name is cut short; the seat number, "(나)" and the computer tag always show.
       const name = element("strong", "");
-      name.append(element("small", "", `${view.seats.indexOf(seat) + 1}번`), ` ${seat.name}`,
-        mine ? element("small", "", " (나)") : seat.bot ? element("span", "heavy-hint", " (봇)") : "");
+      name.append(element("small", "", `${view.seats.indexOf(seat) + 1}번`), " ", element("span", "heavy-name", seat.name),
+        ...mine ? [element("small", "", " (나)")] : seat.bot ? [" ", element("small", "heavy-bot", "봇")] : []);
       const penalty = element("span", "heavy-penalty", "벌점 ");
       penalty.append(element("b", "display-text", String(seat.penalty)));
       row.append(bet, " ", name, " ", penalty);
@@ -377,14 +385,12 @@ export function createHeavyView(target, onPlay) {
       const before = view;
       view = next;
       self = selfId;
-      // Round 8 starts the second set: everyone is dealt a new hand and the stands keep their rocks.
-      const redealt = Boolean(before && before.round < 8 && next.round === 8 && next.phase === "select");
+      const redealt = Boolean(before && before.round < SECOND_SET && next.round === SECOND_SET && next.phase === "select");
       if (redealt) banner({ title: "2세트", detail: "바위와 칩을 새로 받았어요 · 받침대는 그대로", sound: "reveal", hold: 1250 });
       let pile = [];
       if (changed) {
         // A new state ends any flight still in the air. The rocks drawn now are where a collapse throws them from.
-        for (const flight of flights) flight.cancel();
-        flights.clear();
+        land();
         pile = [...racks.children].map(plate => [...plate.querySelectorAll(".heavy-block-stack .heavy-rock")].map(node => ({ node, box: node.getBoundingClientRect() })));
         weight = tint = dragging = undefined;
         showRacks();
@@ -397,6 +403,10 @@ export function createHeavyView(target, onPlay) {
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
         active.id === self ? "내 차례" : active.name + " 차례" : view.phase === "reveal" ? "색 칩 공개" : "비공개 선택"}`;
     },
-    destroy() { info.remove(); target.replaceChildren(); },
+    destroy() {
+      land();
+      info.remove();
+      target.replaceChildren();
+    },
   };
 }
