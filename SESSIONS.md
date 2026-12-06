@@ -59,6 +59,7 @@
 - 261206 parked review/play-info-261206: Russian Roulette F20 and F21 need the owner: (F20) say on the rotation preview what I recorded about the tile that would arrive at my seat; (F21) mark my ✓/✕ records as uncertain after a rival hidden action. Both make the screen track for the player; recommended no for F20 and a light "?" badge for F21 only if false alarms are acceptable.
 
 ## log
+- 261206 gusta-update-ssot DESIGN start
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
 - 261206 gusta-create-task review/play-info-261206 start
 - 261205 T058 integrated
@@ -78,4 +79,3 @@
 - 261205 design fence board: rails reach the posts, undrawn edges shown as dashed lines between posts
 - 261205 fix equation-code: show the seal validation reason and distinguish typed submissions
 - 261205 T046 integrated
-- 261205 T048 integrated
