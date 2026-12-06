@@ -33,7 +33,6 @@
 | T082 | Auction Bingo table that reads on a phone, with the round limit and the lot size on it | DESIGN | T068 T081 | todo | auction-table |
 | T083 | Auction Bingo keeps the last round's prices on the lots and a record that reads | DESIGN | T082 | todo | auction-table |
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
-| T086 | Shared calibration harness for registry matches and the all-game report | GAMES | - | todo | - |
 | T087 | Calibrate Cube Count and Flags Around the World bot levels | GAMES | T086 | todo | - |
 | T088 | Calibrate Rectangle Count, its exile variant and Spot the Difference bot levels | GAMES | T086 | todo | - |
 | T089 | Calibrate Card Janggi and Color Link bot levels one on one | GAMES | T088 | todo | - |
@@ -56,6 +55,6 @@
 | hud | 2 | 14 | 9 | 5 | 2 | 0 | 0 | 2026-12-06T08:43:56.036Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T086
+- gusta-implement-task T087 T088
 - inspect work board for remaining tasks
 - gusta-implement-task T080
