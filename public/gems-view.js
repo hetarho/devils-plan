@@ -260,14 +260,19 @@ export function createGemsView(target, onPlay) {
     // At the round end the first-player marker moves to the next round's lead once the open cards decide it.
     const crown = settling && table.round < table.limit ? nextLead(table)?.id : table.seats.find(seat => seat.lead)?.id;
     for (const [index, seat] of (dealt ? roundOrder(table) : table.seats).entries()) {
-      const item = make("div", "gem-seat");
+      const own = seat.id === view.selfId;
+      // On my turn the whole tile of a seat I can exchange with is the button, so a full table on a phone still gives
+      // a target the size of the tile. Its parts are spans, as a button holds.
+      const swap = dealt && me?.isTurn && !own && !seat.left;
+      const item = swap ? button("gem-seat", { type: "trade-seat", target: seat.id }) : make("div", "gem-seat");
+      if (swap) item.setAttribute("aria-label", `${seat.name} 님 카드와 교환`);
       if (seat.id === view.selfId) item.dataset.self = "";
       if (seat.id === table.turnOf) item.dataset.turn = "";
       if (seat.left) item.dataset.left = "";
-      const head = make("div", "gem-seat-head");
+      const head = make("span", "gem-seat-head");
       head.append(sprite(dealt && seat.id === crown ? LEAD : PAWN, "gem-pawn"));
       if (settling && seat.id === crown && !seat.lead) head.dataset.crowned = "";
-      const text = make("div", "gem-seat-text");
+      const text = make("span", "gem-seat-text");
       text.append(make("b", "", `${dealt ? index + 1 : seat.order}. ${seat.name}`));
       // Points and pieces are two pieces of one line: a narrow seat puts the pieces under the points.
       const stats = make("small");
@@ -282,15 +287,15 @@ export function createGemsView(target, onPlay) {
       if (view.phase === "bid") {
         item.append(make("span", "gem-seat-state", !seat.bidder ? "재경매 대상 아님" : seat.sealed ? "입찰 봉인" : "입찰 중"));
       } else {
-        const own = seat.id === view.selfId;
         const shown = seat.card ?? (own ? me?.card : null);
-        const swap = me?.isTurn && !own && !seat.left;
-        const card = swap ? button("gem-slot", { type: "trade-seat", target: seat.id }) : make("div", "gem-slot");
-        if (swap) card.setAttribute("aria-label", `${seat.name} 님 카드와 교환`);
+        const card = make("span", "gem-slot");
         card.dataset.seat = seat.id;
         card.append(cardFace(shown));
         const seen = view.phase === "trade" && !(own && me?.isTurn) && pins.get("s" + seat.id);
-        if (seen) pin(card, seen, own ? "내 자리" : seat.name);
+        if (seen) {
+          const node = pin(card, seen, own ? "내 자리" : seat.name);
+          if (swap) item.setAttribute("aria-describedby", node.id);
+        }
         if (swap) swapTag(card, seen);
         item.append(card);
         // Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in the help.

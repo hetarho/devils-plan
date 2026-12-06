@@ -172,6 +172,11 @@ button.gem-slot:active { scale: .94; }
 .gem-seat[data-self] { border-color: #f0ce9d; background: #5c3a2444; }
 .gem-seat[data-turn] { box-shadow: 0 0 0 2px #ffe2a6, 0 0 22px #ffc15a88; animation: fx-urgent 1s ease-in-out infinite alternate; }
 .gem-seat[data-left] { opacity: .5; }
+/* On my turn a seat I can exchange with is a button the size of its tile, lit like the market slots I can use. */
+button.gem-seat { width: 100%; border-color: #f0ce9d; color: inherit; cursor: pointer; animation: gem-invite 1.5s ease-in-out infinite; transition: translate .16s, filter .2s, scale .12s; }
+@media (hover: hover) { button.gem-seat:hover { translate: 0 -3px; filter: brightness(1.15); animation: none; } }
+button.gem-seat:active { scale: .96; }
+button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px; }
 .gem-seat-head { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
 .gem-pawn { --sprite-size: 36px; }
 .gem-seat-text { display: grid; min-width: 0; text-align: left; }
