@@ -143,7 +143,8 @@ button.auc-coin:active { scale: .9; }
 .auc-record-round small { display: inline-flex; align-items: center; gap: 3px; color: #cdbfa8; font-size: 12px; white-space: nowrap; }
 .auc-record-round .sprite { --sprite-size: 16px; }
 .auc-record-cell { display: grid; align-content: start; gap: 1px; min-width: 0; overflow: hidden; padding: 6px 8px; border-radius: 8px; background: #ffffff0d; font-size: 12px; }
-.auc-record-name { display: inline-block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }
+.auc-record-entry { white-space: nowrap; }
+.auc-record-name { display: inline-block; max-width: calc(100% - 5px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }
 .auc-record-cell small { min-width: 0; color: #cdbfa8; font-size: 12px; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
 .auc-record-cell b { display: flex; align-items: center; gap: 4px; color: #ffe2a6; font-size: 13px; white-space: nowrap; }
 .auc-record-cell .sprite { --sprite-size: 22px; margin: -2px; }

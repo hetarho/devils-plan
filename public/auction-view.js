@@ -282,9 +282,14 @@ export function createAuctionView(target, onPlay) {
           if (lot.secret) price.append(sprite(SEAL), "비공개");
           else if (lot.cost === null) price.append("입찰 없음");
           else price.append(sprite(COIN[[10, 5, 3, 2, 1].find(value => value <= lot.cost) ?? 1]), `${lot.cost}원`);
-          // Each name is its own piece: the list breaks only between names, and a name wider than its cell is cut there.
+          // Each name is its own piece with its comma: the list breaks only between names, and a name wider than its
+          // cell is cut there.
           const names = make("small", "", `${lot.count}개 · `);
-          for (const [index, name] of lot.names.entries()) names.append(index ? ", " : "", make("span", "auc-record-name", name));
+          for (const [index, name] of lot.names.entries()) {
+            const entry = make("span", "auc-record-entry");
+            entry.append(make("span", "auc-record-name", name), index < lot.names.length - 1 ? "," : "");
+            names.append(index ? " " : "", entry);
+          }
           cell.append(price, names);
           if (lot.secret) cell.dataset.secret = "";
         }
