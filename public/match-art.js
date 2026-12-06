@@ -12,6 +12,9 @@ export const PROPS = Object.freeze(Object.fromEntries([
 
 const GEMS_PIECE_TOKEN = 8;
 
+// Where one frame of a 4×4 sheet sits, as a CSS background position for a sheet drawn at 400% of its element.
+export const frameAt = frame => `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
+
 // HIT, STAY's own objects. Frame order of hit-atlas.json, the same 4×4 sheet of square cells.
 export const HIT_ATLAS = "/assets/matches/hit-atlas.webp";
 export const HIT = Object.freeze(Object.fromEntries([
@@ -22,6 +25,16 @@ export const HIT = Object.freeze(Object.fromEntries([
 // A nameplate is stretched to its seat and a small card to its slot from this box, so the empty margin never shows.
 const PLATE_BOX = [.07, .33, .93, .672];
 const CARD_BOX = [.191, .066, .812, .932];
+// A stretched nameplate keeps an even rim: its two ends are drawn unstretched over it, each as wide as this share of
+// the seat's height (the rounded corner and the side rim lie well inside it).
+export const PLATE_END = .5;
+const plateEnd = side => {
+  const [left, top, right, bottom] = PLATE_BOX;
+  const width = (bottom - top) * PLATE_END;
+  return side ? [right - width, top, right, bottom] : [left, top, left + width, bottom];
+};
+// A pot of this many chips or more is drawn as the large heap.
+const POT_HEAP_FROM = 12;
 
 // `frame` names the atlas frame when the prop's own name is a variant of it (a hidden card, the bank just passed).
 const prop = (name, overlay, lit, frame = name) => ({ atlas: PROPS_ATLAS, frame: PROPS[frame], prop: name, overlay, ...(lit && { lit: PROPS[lit] }) });
@@ -41,6 +54,8 @@ export function seatArt(seat) {
   const plate = seat.turn ? "seat-plate-lit" : ["folded", "out", "left"].includes(seat.state) ? "seat-plate-dim" : "seat-plate";
   return {
     plate: crop(HIT_ATLAS, HIT[plate], PLATE_BOX),
+    plateStart: crop(HIT_ATLAS, HIT[plate], plateEnd(0)),
+    plateEnd: crop(HIT_ATLAS, HIT[plate], plateEnd(1)),
     card: face => crop(PROPS_ATLAS, PROPS[face === null ? "card-back" : "card-face"], CARD_BOX),
     dealer: { atlas: HIT_ATLAS, frame: HIT["dealer-marker"] },
     chip: { atlas: PROPS_ATLAS, frame: PROPS.chip },
@@ -103,7 +118,7 @@ function cellArt(gameId, model, parent) {
     }
     if (model.role === "pot") {
       const chips = parseInt(model.text, 10) || 0;
-      return hitProp(!chips ? "pot-tray" : chips < 12 ? "pot-pile-small" : "pot-pile-large", false);
+      return hitProp(!chips ? "pot-tray" : chips < POT_HEAP_FROM ? "pot-pile-small" : "pot-pile-large", false);
     }
     if (model.role === "deck") return model.text === "0" ? hitProp("deck-empty", false) : prop("card-deck", false);
   }
