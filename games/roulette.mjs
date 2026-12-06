@@ -1,9 +1,9 @@
-import { botLevel } from "./bot-level.mjs";
+import { atLeast, atMost, botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource, range } from "./toolkit.mjs";
 
 const startingCredits = 16;
 const swapThreshold = 6;
-const botDelay = { easy: 1050, normal: 650, hard: 450 };
+const botDelay = levelTable({ beginner: 1450, easy: 1050, normal: 650, hard: 450, expert: 300 });
 const humanDelay = 60000;
 const choiceDelay = 30000;
 
@@ -194,7 +194,13 @@ function automatedMove(game, seat) {
     { tool: "rotate2" },
     { tool: "swap", tile: random.int(0, size - 1), amount: random.int(1, most) },
   ].filter(value => validTurn(game, value));
-  if (level === "easy" || (level === "normal" && !random.int(0, 4))) return random.pick(available);
+  if (level === "beginner") {
+    // About half the time it checks its own tile again even when its checks already showed a penalty there.
+    const known = knownTiles(game, seat);
+    const recheck = available.filter(({ tool }) => tool === "public" || tool === "private");
+    if (known.get(mine) === true && recheck.length && random.int(0, 1)) return random.pick(recheck);
+  }
+  if (atMost(level, "easy") || (level === "normal" && !random.int(0, 4))) return random.pick(available);
 
   const known = knownTiles(game, seat);
   const after = steps => known.get((mine - steps % size + size) % size);
@@ -204,7 +210,7 @@ function automatedMove(game, seat) {
     // Leave a penalty tile by turning the ring, or quietly by trading it to a neighbour through the shared pool.
     const escape = [next, previous].find(tile => known.get(tile) === false) ?? [next, previous].find(tile => !known.has(tile));
     const deposit = escape === undefined ? undefined : { tool: "swap", tile: escape === next ? mine : previous, amount: most };
-    if (deposit && level === "hard" && seat.credits >= swapThreshold && !random.int(0, 2)) return deposit;
+    if (deposit && seat.credits >= swapThreshold && (level === "expert" || (level === "hard" && !random.int(0, 2)))) return deposit;
     for (const wanted of [false, undefined]) {
       const turn = available.find(({ tool }) => TOOLS[tool].steps % size && after(TOOLS[tool].steps) === wanted);
       if (turn) return turn;
@@ -213,7 +219,7 @@ function automatedMove(game, seat) {
   }
   if (after(0) === undefined) {
     const tile = known.has(next) && !known.has(previous) ? previous : mine;
-    return { tool: level === "hard" && seat.credits > swapThreshold ? "private" : "public", tile };
+    return { tool: atLeast(level, "hard") && seat.credits > swapThreshold ? "private" : "public", tile };
   }
   const unseen = range(size).find(tile => !known.has(tile));
   return { tool: "public", tile: unseen === undefined ? mine : known.has((unseen + 1) % size) ? (unseen + size - 1) % size : unseen };

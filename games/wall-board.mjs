@@ -1,4 +1,4 @@
-import { botLevel } from "./bot-level.mjs";
+import { atLeast, atMost, botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
 const size = 7;
@@ -18,7 +18,11 @@ const cutCost = 100; // each settled cell of its own a move gives up: above deci
 const easySlack = 3.5; // how far below its best move the easy level strays
 const candidates = 6; // moves the hard level reads ahead
 const replies = 3; // rival answers it braces for after each of them
-const botTimes = { easy: 1200, normal: 950, hard: 700 };
+const slack = levelTable({ beginner: easySlack * 2, easy: easySlack, normal: .5, hard: 0, expert: 0 });
+// The levels that read ahead, and how far: expert reads two more moves and braces for one more answer.
+const lookahead = levelTable({ beginner: null, easy: null, normal: null, hard: { candidates, replies },
+  expert: { candidates: candidates + 2, replies: replies + 1 } });
+const botTimes = levelTable({ beginner: 1650, easy: 1200, normal: 950, hard: 700, expert: 500 });
 
 function neighbor(cell, [dx, dy]) {
   const x = cell % size + dx;
@@ -338,13 +342,13 @@ function prospects(game, seat, walls, pieces) {
   return list.sort((a, b) => b.value - a.value);
 }
 
-function foresight(game, seat, option) {
+function foresight(game, seat, option, depth) {
   if (!option.live) return option.value;
   const start = game.seats.indexOf(seat);
   for (let step = 1; step < game.seats.length; step += 1) {
     const rival = game.seats[(start + step) % game.seats.length];
     if (!playing(game, rival)) continue;
-    const answers = prospects(game, rival, option.walls, option.pieces).slice(0, replies);
+    const answers = prospects(game, rival, option.walls, option.pieces).slice(0, depth.replies);
     if (answers.length) return Math.min(...answers.map(reply => outlook(game, seat.id, reply.walls, reply.pieces, null, true).value)) - option.toll;
   }
   return option.value;
@@ -353,13 +357,14 @@ function foresight(game, seat, option) {
 function scheme(game, seat) {
   const level = botLevel(seat, game.difficulty);
   let options = prospects(game, seat, game.walls, game.pieces);
-  if (level === "hard") {
-    options = options.slice(0, candidates);
-    for (const option of options) option.value = foresight(game, seat, option);
+  const depth = lookahead[level];
+  if (depth) {
+    options = options.slice(0, depth.candidates);
+    for (const option of options) option.value = foresight(game, seat, option, depth);
     options.sort((a, b) => b.value - a.value);
   }
-  const near = options.filter(option => option.value >= options[0].value - (level === "easy" ? easySlack : level === "hard" ? 0 : .5));
-  return game.random.pick(level === "easy" ? near.slice(0, Math.ceil(options.length / 2)) : near);
+  const near = options.filter(option => option.value >= options[0].value - slack[level]);
+  return game.random.pick(atMost(level, "easy") ? near.slice(0, Math.ceil(options.length / 2)) : near);
 }
 
 function placement(game, seat) {
@@ -372,7 +377,7 @@ function placement(game, seat) {
     const offset = Math.abs(cell % size - 3) + Math.abs(Math.floor(cell / size) - 3);
     return { cell, value: counts[mine] - Math.max(0, ...counts.filter((_, index) => index !== mine)) - offset / 10 };
   }).sort((a, b) => b.value - a.value);
-  const pool = options.slice(0, level === "hard" ? 2 : level === "normal" ? 5 : Math.ceil(options.length / 2));
+  const pool = options.slice(0, atLeast(level, "hard") ? 2 : level === "normal" ? 5 : Math.ceil(options.length / 2));
   return { action: "setup", kind: game.random.pick(setupKinds(game)), cell: game.random.pick(pool).cell };
 }
 
