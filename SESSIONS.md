@@ -178,8 +178,12 @@
 | T099 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
 | T100 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
 | T101 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
+| T082 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
+| T083 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
+| T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 
 ## log
+- 261206 T082 T083 T084 integrated
 - 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
 - 261206 T099 T100 T101 integrated
 - 261206 All-game calibration landed by verified fast-forward and deployed at a2be2ec. The stale HUD gate candidate was already on main before landing. Local npm test passed 288/288. GitHub Actions 47657440791 and Cloudflare Workers Builds succeeded for a2be2ec. Production web and both room API paths returned valid HTTP 200 responses.
@@ -199,4 +203,3 @@
 - 261206 T096 done
 - 261206 T095 done
 - 261206 T094 done
-- 261206 T089 done
