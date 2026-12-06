@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T08:43:56.036Z",
-  "sourceCommit": "e6b55dcd2b25dee7f1240e2781cdccc4f6c28000",
+  "snapshotAt": "2026-12-06T09:43:57.232Z",
+  "sourceCommit": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -28,38 +28,24 @@
       "T081",
       "T082",
       "T083",
-      "T084"
+      "T084",
+      "T099",
+      "T100",
+      "T101",
+      "T102",
+      "T103"
     ]
   },
   "summary": {
-    "total": 14,
-    "completed": 9,
-    "remaining": 5,
-    "running": 2,
+    "total": 19,
+    "completed": 11,
+    "remaining": 8,
+    "running": 3,
     "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 5
   },
   "tasks": [
-    {
-      "id": "T080",
-      "title": "Point Gomoku board that keeps its size, with the bid at hand",
-      "dep": [
-        "T061",
-        "T066"
-      ],
-      "lane": "gomoku-board",
-      "status": "doing"
-    },
-    {
-      "id": "T081",
-      "title": "Point Gomoku seats, marked points and outcomes drawn on the table",
-      "dep": [
-        "T080"
-      ],
-      "lane": "gomoku-board",
-      "status": "doing"
-    },
     {
       "id": "T082",
       "title": "Auction Bingo table that reads on a phone, with the round limit and the lot size on it",
@@ -86,6 +72,53 @@
         "T083"
       ],
       "lane": "auction-table",
+      "status": "todo"
+    },
+    {
+      "id": "T099",
+      "title": "Mystery Exchange prices, cash and orders that read on a phone",
+      "dep": [
+        "T064",
+        "T068",
+        "T072"
+      ],
+      "lane": "market-floor",
+      "status": "doing"
+    },
+    {
+      "id": "T100",
+      "title": "Mystery Exchange shows the selected stock's rule and the thresholds on the table",
+      "dep": [
+        "T099"
+      ],
+      "lane": "market-floor",
+      "status": "doing"
+    },
+    {
+      "id": "T101",
+      "title": "Mystery Exchange stocks, seal, cash and order controls drawn as objects",
+      "dep": [
+        "T100"
+      ],
+      "lane": "market-floor",
+      "status": "doing"
+    },
+    {
+      "id": "T102",
+      "title": "Wall Go walls that can be pressed, the turn order on the seats and the final result in view",
+      "dep": [
+        "T081"
+      ],
+      "lane": "wall-board",
+      "status": "todo"
+    },
+    {
+      "id": "T103",
+      "title": "Wall Go seat marks, pawn choices, walls and rubble drawn as objects",
+      "dep": [
+        "T102"
+      ],
+      "lane": "wall-board",
       "status": "todo"
     }
   ],
@@ -629,6 +662,8 @@
       "submittedBase": "e6b55dcd2b25dee7f1240e2781cdccc4f6c28000",
       "submissionId": "25d1da2b-a4b8-4118-975a-6f73498f5067",
       "submittedAt": "2026-12-06T08:25:45.080Z",
+      "integratedCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+      "integratedAt": "2026-12-06T08:44:03.204Z",
       "risk": null,
       "review": {
         "id": "df3ef843-9680-4b13-a602-88ee8cf4f806",
@@ -796,12 +831,19 @@
           "startedAt": "2026-12-06T08:25:38.759Z",
           "finishedAt": "2026-12-06T08:25:44.927Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T08:43:56.134Z",
+          "finishedAt": "2026-12-06T08:44:02.870Z"
+        }
       ]
     },
     {
       "id": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
       "group": "hud",
-      "taskId": "T080",
+      "taskId": "T081",
       "tasks": [
         "T080",
         "T081"
@@ -811,9 +853,153 @@
       "contributors": [
         "gomoku-worker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-06T08:02:01.437Z",
-      "startCommit": "e6b55dcd2b25dee7f1240e2781cdccc4f6c28000"
+      "startCommit": "e6b55dcd2b25dee7f1240e2781cdccc4f6c28000",
+      "verifiedCommit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+      "submittedBase": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+      "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
+      "submittedAt": "2026-12-06T09:33:02.136Z",
+      "risk": null,
+      "review": {
+        "id": "7a146148-ff26-46b1-900d-290ff958025d",
+        "owner": "gomoku-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Round 2 on 94b4c28 (session tip 931ef04 is its ancestor). Against the tip, the lane changes only gomoku-view.js, play.css, tabletop.css and the boards atlas and manifest. npm test passes 285 and node --check is clean. The three round-1 P2s are closed, measured as follows. (1) Stake chips: in 14 crafted boards (stones on both sides of horizontal, vertical, diagonal and anti-diagonal lines, both ends blocked, board edges, corners, fully surrounded, mixed, and locked with bid 2/5/3) at 15.19, 16.97 and 15px points, and in real games at all six sizes (bids and locks, rounds 1-8), no chip overlaps a stone, another marked point or the board's edge. Where no point is free the count is in the tray row only. No hint dots exist during a bid. Only my own stakes are in the DOM. (2) The five has a light ring and glow in a still frame and with reduced motion. The last round's halo is drawn at .7 during play and not at all at the end. Stones next to the five are not covered. (3) A resize from 1280x800 to 390x664 at the end gives a 301px grid with no scroll, and back gives 576.6px. Rotations 390x844<->844x390 and 390x664<->664x390, during play and at the end, return the board to the same box. The board box per frame is constant through whole games at every size except the shell's end row at 844x390 and 1024x768 (the base shrinks at 1024x768 too). The note's wording is correct in every form and the brief at 390x844 moves neither the board nor the seats. Wall Go at 390x664 and 844x390, and Heavy 13, HIT STAY and Roulette at 390x844 and 1280x800, are identical to the tip. Five P3 below.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T081 public/gomoku-view.js showFive (setTimeout 400ms after the end)",
+            "message": "At 844x390 the stage always scrolls to centre the five, even when the five is already in view. The scroll then pushes the Hahmlet result line, the last-round line and half the seats above the stage. In /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-a844x390-endboard.png the stage is scrolled 59px. Before the scroll the five's lowest stone was at about y 373 of 390, already whole in view. The caption heading '대국 종료' and its sentence still name the winner, so the outcome is not lost. Fix: scroll only when the five is not wholly in view, and only by the least amount needed. Only the stage scrolls (the page stays 390/390), the scroll happens once, and nothing scrolls at the other sizes (checked at 390x664, 390x844, 1024x768, 1280x720 and 1280x800)."
+          },
+          {
+            "priority": "P3",
+            "where": "T080 public/tabletop.css (.gomoku-cell.marked[data-stake]::after: width 112%, font max(10px, .56 point))",
+            "message": "Reading the stake chips. Each chip goes to the nearest free point, and the tray row is the authoritative count. When both sides of the line are blocked, the middle point's chip sits two points away: (0,-2) on a horizontal line, and 2.83 points away diagonally on a diagonal (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-h/z-d_both_locked.png and z-h_both_ends_locked.png). It can be matched to its point only by elimination. The 'xN' text is about 10px, dark on the chip's dark red centre (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-z-locked390x844.png). Chips on neighbouring points overlap each other by 12% of a point (1.8-3.5px). None of this can lead to a wrong bid: the tray rows carry the numbers and the counts, and the stepper is what changes the bid. A chip never covers a stone or a marked point, and it cannot be mistaken for a stone. A lighter centre or text with more contrast, or a short tether line to its point, would read better."
+          },
+          {
+            "priority": "P3",
+            "where": "T081 public/tabletop.css (.gomoku-cell.five::before/::after, z-index 1 per five cell)",
+            "message": "Each five cell's halo and glow lie over the left part of the five stone before it, so four of the five black stones look slightly brown or lighter. The last stone of the line keeps its full black (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/z-r2five.png from r2-pulse390x844-3.png). They still read as black, and stones beside the five are not tinted, because they sit on z-index 2 at the end. This is cosmetic: drawing the five's stones above all five halos would remove it."
+          },
+          {
+            "priority": "P3",
+            "where": "T080 public/play.css (sideways layout below 844 wide)",
+            "message": "Outside the acceptance sizes: at 664x390 (a 667x375-class phone held sideways), the tray beside the board is 286px tall in a 251px stage. Mid-bid, the steppers of rows 2 and 3 and the confirm button are below the stage's fold until the player scrolls the stage (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-a390x664-r2-resized.png). DESIGN-7 allows this, because the table scrolls as one piece and never the page. A tighter tray at that size would keep the move in view."
+          },
+          {
+            "priority": "P3",
+            "where": "T080 public/gomoku-view.js updateFields",
+            "message": "--stake-x and --stake-y are never removed from a cell after it stops being marked, so stale values build up in inline styles across rounds. Without data-stake they draw nothing and hold only my own directions, so no information leaks, but they could be cleared together with data-stake."
+          }
+        ],
+        "commit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+        "baseCommit": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+        "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
+        "createdAt": "2026-12-06T09:33:37.271Z",
+        "finishedAt": "2026-12-06T09:43:19.290Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "2f962f14-70e6-4440-a09b-2485b2a4949e",
+          "owner": "gomoku-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T080/T081 on 245268c, measured on the tree that merges it with session tip d02b2f9 (merge-tree cde1804, clean; the gem lane's CSS is scoped to .gem). npm test passes 283 on the lane and 285 on the merge; git diff e6b55dc...245268c -- games/ is empty. Most lines hold. In real practice games played to the end at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, a per-frame log of the grid box records one box for the whole game, phase changes included. Two sizes change only at the end: 844x390 (moves down 71px) and 1024x768 (493 to 422px, and the base shrinks the same way, 484 to 413). Point sizes are 15.19, 16.97, 15, 24.66, 24.66 and 28.88px. The page never scrolls. The tray never scrolls inside itself. The only scroller is #board-stage at 844x390 (319/243). The computed zoom stays 1. All 7 bid controls are 44x44 or larger, whole, and hit at their centres, also at 844x390 with the stage scrolled 76px. Seats are 20px stones with 14px names on one line, as black and as ivory. Only my own stakes are in the DOM. Wall Go is identical to the base at four sizes in setup, move and wall. Heavy 13, HIT STAY and Roulette have identical boxes, zoom and scroll. Atlas cells 0-13 differ by at most 1.17/255. Three P2 remain. On the board, my stake chips cover the rival's and my stones next to the marked points while I bid. At the end, the five cannot be told from the last round's stones, and its glow is weaker than the base's. A resize during the end state keeps the held board width, so the board overflows the stage and is cut.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T080 public/tabletop.css:200-207 (.gomoku-cell.marked[data-stake]::after: width max(18px,118%), centre at 50% + stake*92%), public/gomoku-view.js:27 (across), :140-149 (placeStakes flips only at the board edge)",
+              "message": "While I bid (and after I lock), my stake chip for each marked point sits over the neighbouring cell across the line and hides any stone there. Those stones are the facts the bid rests on (DESIGN-7: a fact a decision rests on is never put away; the brief: nothing covered). The chip is 1.18 cells wide and centred 0.92 cells away, so it covers that cell almost entirely. On a diagonal it covers parts of three cells. Reproduce: 390x844 practice, round 3, my diagonal line 179/199/219 (10행9열, 11행10열, 12행11열). Chip 1 covers the black stones on 9행9열 and 9행10열 and the ivory stone on 10행10열, and chip 2 covers the ivory stones on 10행10열 and 10행11열: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/z-lockedL.png (full frame m390x844-lockedL.png). A horizontal line hides the row above it the same way (m1280x800-bid2L.png). Fix: show my count without covering any stone. For example, use a small badge inside the marked cell's own corner, put the chip on a side of the line whose cells are empty, or show the count only in the tray rows and keep the order number on the board. Verify with stones on both sides of a horizontal, a vertical and a diagonal line at 390x664 and 844x390 (15px points) that no stone is under a chip."
+            },
+            {
+              "priority": "P2",
+              "where": "T081 public/tabletop.css:182-189 (five and recent share the frame-15 halo at inset -22%; recent .85, five pulses .8-1 and scale .96-1.1)",
+              "message": "At the end, the finished five reads no differently from the last round's stones, and it is less visible than in the base. Frames of the end board at 390x844 taken every 100ms over a full pulse (pulse-lane-0..7.png; crops zp-lane-0.png and zp-lane-5.png in /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/) show the same thin ~1 CSS px gold rim on the five and on the last round's ivory stones. The pulse cannot be seen at 17px points. With reduced motion (global effects.css rule) the five is a still halo at opacity 1 and the last round's stones are at .85, the same to the eye (pulse-rm-*.png). The base drew a 3px light ring and a 14px glow on the five (pulse-base-3.png). T081 line 2 asks for the last round's halo 'still and dimmer', and a player looking for the winning line has nothing that marks it. Fix: give the five a mark that reads at 15-17px points, such as a larger or brighter halo (inset ~-40%, drop-shadow glow, a pulse amplitude that shows) or the base's ring and glow with the picture. Drop or clearly dim the last-round halo once the game is finished. Verify in a still frame at 390x664 and with prefers-reduced-motion that the five stands out from every other stone."
+            },
+            {
+              "priority": "P2",
+              "where": "T080 public/play.css:281 (is-over grid width var(--gomoku-held)), public/gomoku-view.js:330 (held measured once when the game ends, never cleared)",
+              "message": "The board width held at the end is kept after the stage changes size. Reproduce: finish a game at 1280x800 (held 576.6px), then resize the window to 390x664. The grid stays 576.6px wide in a 358px stage. #board-stage scrolls on both axes (581/454, w587/358). The board is cut off on the right, the end caption is drawn over the board, and the message and seats are pushed below: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r1280-rot.png. This breaks DESIGN-7 (one scroller, nothing cut off). Phone rotation 844x390 to 390x664 at the end stays in bounds (305px grid, cell 15.56). Fix: clamp the held width to the room, for example width: min(var(--gomoku-held), calc(min(100cqw, 100cqh) - var(--gomoku-edge))) with the floor still honoured, or clear --gomoku-held when the stage is resized. Verify a resize from 1280x800 to 390x664 and back during the end state, and a reload."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/gomoku-view.js:216-222",
+              "message": "The note under the purse is correct against games/gomoku.mjs:50,63 and GAMES-13. A tie goes to the player who did not choose ('같은 수면 상대 돌이에요.' when I chose, '내 돌' otherwise, '혼자라 모두 내 돌이에요.' solo), and next round = 10 + floor(left/2). But 'at least 1 chip per point' is now stated nowhere: not in the note, and the rules sheet does not say it either. It is only implied by the minus button greyed at 1. The tie sentence also lost its reason ('내가 고른 라운드라'). The note is 12px. Consider '지점마다 1개 이상' beside the purse label and a 13-14px note. At 390x844 the ~150px between the seats and the board has room for it; the board is width-bound there, so that room cannot grow the board."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/tabletop.css:195-207",
+              "message": "The order number on the marker and my stake chip are both brass rounds with a digit, side by side. At the start every stake is 1, so a vertical line reads '1 ①, 2 ①, 3 ①' (m390x664-0.png), and the two numbers are easy to swap. On a phone both digits are 10-11px (max(10px,.62 cell) and max(11px,.66 cell)). Making the stake distinct, for example with a chip colour that contrasts or a '×N' label, would read better. This fix may fall out of finding 1."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/play.css (sideways end), app.js end row",
+              "message": "At 844x390 the shell's end row moves the board down 71px (y 134 to 205), and the stage is 172px tall for a 305px board, so the finished five is usually below the fold until the player scrolls (m844x390-endboard.png). T080 line 1 does not list 844x390, and DESIGN-7 allows the sideways table to scroll as one piece, so this does not block. Scrolling the stage to bring the five into view when the game ends would help. 1024x768 shrinks the board at the end (493 to 422px), as the base does (484 to 413); this is not a regression. A reload on a finished game at 390x664 draws the board 301px instead of 298px, which is negligible."
+            }
+          ],
+          "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+          "baseCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+          "submissionId": "f1e52929-0807-4bd5-afc5-7ceb278c19dc",
+          "createdAt": "2026-12-06T08:53:47.064Z",
+          "finishedAt": "2026-12-06T09:05:46.002Z",
+          "invalidatedAt": "2026-12-06T09:24:02.378Z",
+          "invalidationReason": "worker resumed or blocked"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T080",
+          "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+          "at": "2026-12-06T08:51:28.553Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T08:51:22.058Z",
+              "finishedAt": "2026-12-06T08:51:28.421Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T081",
+          "commit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+          "at": "2026-12-06T09:33:02.124Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T09:32:55.619Z",
+              "finishedAt": "2026-12-06T09:33:01.993Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T09:32:55.619Z",
+          "finishedAt": "2026-12-06T09:33:01.993Z"
+        }
+      ]
+    },
+    {
+      "id": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "group": "hud",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "lane": "market-floor",
+      "owner": "market-worker",
+      "contributors": [
+        "market-worker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-06T09:24:02.887Z",
+      "startCommit": "a5f1df542b703601d92a1733d086b7aee6b5b821"
     }
   ],
   "history": [
@@ -3926,6 +4112,631 @@
       "tasks": [
         "T067",
         "T068"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 256,
+      "at": "2026-12-06T08:44:02.954Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T08:43:56.134Z",
+            "finishedAt": "2026-12-06T08:44:02.870Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 257,
+      "at": "2026-12-06T08:44:03.204Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+        "integratedAt": "2026-12-06T08:44:03.204Z"
+      }
+    },
+    {
+      "sequence": 258,
+      "at": "2026-12-06T08:51:21.913Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T080",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 259,
+      "at": "2026-12-06T08:51:28.566Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T081",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "245268cb2390e033860fa14a51170cdf2dc89489",
+        "submittedBase": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+        "submissionId": "f1e52929-0807-4bd5-afc5-7ceb278c19dc",
+        "submittedAt": "2026-12-06T08:51:28.566Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T080",
+            "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+            "at": "2026-12-06T08:51:28.553Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T08:51:22.058Z",
+                "finishedAt": "2026-12-06T08:51:28.421Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T081",
+            "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+            "at": "2026-12-06T08:51:28.553Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T08:51:22.058Z",
+                "finishedAt": "2026-12-06T08:51:28.421Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T08:51:22.058Z",
+            "finishedAt": "2026-12-06T08:51:28.421Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 260,
+      "at": "2026-12-06T08:53:47.064Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2f962f14-70e6-4440-a09b-2485b2a4949e",
+          "owner": "gomoku-reviewer",
+          "status": "reviewing",
+          "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+          "baseCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+          "submissionId": "f1e52929-0807-4bd5-afc5-7ceb278c19dc",
+          "createdAt": "2026-12-06T08:53:47.064Z"
+        }
+      }
+    },
+    {
+      "sequence": 261,
+      "at": "2026-12-06T09:05:46.002Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T080/T081 on 245268c, measured on the tree that merges it with session tip d02b2f9 (merge-tree cde1804, clean; the gem lane's CSS is scoped to .gem). npm test passes 283 on the lane and 285 on the merge; git diff e6b55dc...245268c -- games/ is empty. Most lines hold. In real practice games played to the end at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, a per-frame log of the grid box records one box for the whole game, phase changes included. Two sizes change only at the end: 844x390 (moves down 71px) and 1024x768 (493 to 422px, and the base shrinks the same way, 484 to 413). Point sizes are 15.19, 16.97, 15, 24.66, 24.66 and 28.88px. The page never scrolls. The tray never scrolls inside itself. The only scroller is #board-stage at 844x390 (319/243). The computed zoom stays 1. All 7 bid controls are 44x44 or larger, whole, and hit at their centres, also at 844x390 with the stage scrolled 76px. Seats are 20px stones with 14px names on one line, as black and as ivory. Only my own stakes are in the DOM. Wall Go is identical to the base at four sizes in setup, move and wall. Heavy 13, HIT STAY and Roulette have identical boxes, zoom and scroll. Atlas cells 0-13 differ by at most 1.17/255. Three P2 remain. On the board, my stake chips cover the rival's and my stones next to the marked points while I bid. At the end, the five cannot be told from the last round's stones, and its glow is weaker than the base's. A resize during the end state keeps the held board width, so the board overflows the stage and is cut.",
+        "review": {
+          "id": "2f962f14-70e6-4440-a09b-2485b2a4949e",
+          "owner": "gomoku-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T080/T081 on 245268c, measured on the tree that merges it with session tip d02b2f9 (merge-tree cde1804, clean; the gem lane's CSS is scoped to .gem). npm test passes 283 on the lane and 285 on the merge; git diff e6b55dc...245268c -- games/ is empty. Most lines hold. In real practice games played to the end at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, a per-frame log of the grid box records one box for the whole game, phase changes included. Two sizes change only at the end: 844x390 (moves down 71px) and 1024x768 (493 to 422px, and the base shrinks the same way, 484 to 413). Point sizes are 15.19, 16.97, 15, 24.66, 24.66 and 28.88px. The page never scrolls. The tray never scrolls inside itself. The only scroller is #board-stage at 844x390 (319/243). The computed zoom stays 1. All 7 bid controls are 44x44 or larger, whole, and hit at their centres, also at 844x390 with the stage scrolled 76px. Seats are 20px stones with 14px names on one line, as black and as ivory. Only my own stakes are in the DOM. Wall Go is identical to the base at four sizes in setup, move and wall. Heavy 13, HIT STAY and Roulette have identical boxes, zoom and scroll. Atlas cells 0-13 differ by at most 1.17/255. Three P2 remain. On the board, my stake chips cover the rival's and my stones next to the marked points while I bid. At the end, the five cannot be told from the last round's stones, and its glow is weaker than the base's. A resize during the end state keeps the held board width, so the board overflows the stage and is cut.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T080 public/tabletop.css:200-207 (.gomoku-cell.marked[data-stake]::after: width max(18px,118%), centre at 50% + stake*92%), public/gomoku-view.js:27 (across), :140-149 (placeStakes flips only at the board edge)",
+              "message": "While I bid (and after I lock), my stake chip for each marked point sits over the neighbouring cell across the line and hides any stone there. Those stones are the facts the bid rests on (DESIGN-7: a fact a decision rests on is never put away; the brief: nothing covered). The chip is 1.18 cells wide and centred 0.92 cells away, so it covers that cell almost entirely. On a diagonal it covers parts of three cells. Reproduce: 390x844 practice, round 3, my diagonal line 179/199/219 (10행9열, 11행10열, 12행11열). Chip 1 covers the black stones on 9행9열 and 9행10열 and the ivory stone on 10행10열, and chip 2 covers the ivory stones on 10행10열 and 10행11열: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/z-lockedL.png (full frame m390x844-lockedL.png). A horizontal line hides the row above it the same way (m1280x800-bid2L.png). Fix: show my count without covering any stone. For example, use a small badge inside the marked cell's own corner, put the chip on a side of the line whose cells are empty, or show the count only in the tray rows and keep the order number on the board. Verify with stones on both sides of a horizontal, a vertical and a diagonal line at 390x664 and 844x390 (15px points) that no stone is under a chip."
+            },
+            {
+              "priority": "P2",
+              "where": "T081 public/tabletop.css:182-189 (five and recent share the frame-15 halo at inset -22%; recent .85, five pulses .8-1 and scale .96-1.1)",
+              "message": "At the end, the finished five reads no differently from the last round's stones, and it is less visible than in the base. Frames of the end board at 390x844 taken every 100ms over a full pulse (pulse-lane-0..7.png; crops zp-lane-0.png and zp-lane-5.png in /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/) show the same thin ~1 CSS px gold rim on the five and on the last round's ivory stones. The pulse cannot be seen at 17px points. With reduced motion (global effects.css rule) the five is a still halo at opacity 1 and the last round's stones are at .85, the same to the eye (pulse-rm-*.png). The base drew a 3px light ring and a 14px glow on the five (pulse-base-3.png). T081 line 2 asks for the last round's halo 'still and dimmer', and a player looking for the winning line has nothing that marks it. Fix: give the five a mark that reads at 15-17px points, such as a larger or brighter halo (inset ~-40%, drop-shadow glow, a pulse amplitude that shows) or the base's ring and glow with the picture. Drop or clearly dim the last-round halo once the game is finished. Verify in a still frame at 390x664 and with prefers-reduced-motion that the five stands out from every other stone."
+            },
+            {
+              "priority": "P2",
+              "where": "T080 public/play.css:281 (is-over grid width var(--gomoku-held)), public/gomoku-view.js:330 (held measured once when the game ends, never cleared)",
+              "message": "The board width held at the end is kept after the stage changes size. Reproduce: finish a game at 1280x800 (held 576.6px), then resize the window to 390x664. The grid stays 576.6px wide in a 358px stage. #board-stage scrolls on both axes (581/454, w587/358). The board is cut off on the right, the end caption is drawn over the board, and the message and seats are pushed below: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r1280-rot.png. This breaks DESIGN-7 (one scroller, nothing cut off). Phone rotation 844x390 to 390x664 at the end stays in bounds (305px grid, cell 15.56). Fix: clamp the held width to the room, for example width: min(var(--gomoku-held), calc(min(100cqw, 100cqh) - var(--gomoku-edge))) with the floor still honoured, or clear --gomoku-held when the stage is resized. Verify a resize from 1280x800 to 390x664 and back during the end state, and a reload."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/gomoku-view.js:216-222",
+              "message": "The note under the purse is correct against games/gomoku.mjs:50,63 and GAMES-13. A tie goes to the player who did not choose ('같은 수면 상대 돌이에요.' when I chose, '내 돌' otherwise, '혼자라 모두 내 돌이에요.' solo), and next round = 10 + floor(left/2). But 'at least 1 chip per point' is now stated nowhere: not in the note, and the rules sheet does not say it either. It is only implied by the minus button greyed at 1. The tie sentence also lost its reason ('내가 고른 라운드라'). The note is 12px. Consider '지점마다 1개 이상' beside the purse label and a 13-14px note. At 390x844 the ~150px between the seats and the board has room for it; the board is width-bound there, so that room cannot grow the board."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/tabletop.css:195-207",
+              "message": "The order number on the marker and my stake chip are both brass rounds with a digit, side by side. At the start every stake is 1, so a vertical line reads '1 ①, 2 ①, 3 ①' (m390x664-0.png), and the two numbers are easy to swap. On a phone both digits are 10-11px (max(10px,.62 cell) and max(11px,.66 cell)). Making the stake distinct, for example with a chip colour that contrasts or a '×N' label, would read better. This fix may fall out of finding 1."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/play.css (sideways end), app.js end row",
+              "message": "At 844x390 the shell's end row moves the board down 71px (y 134 to 205), and the stage is 172px tall for a 305px board, so the finished five is usually below the fold until the player scrolls (m844x390-endboard.png). T080 line 1 does not list 844x390, and DESIGN-7 allows the sideways table to scroll as one piece, so this does not block. Scrolling the stage to bring the five into view when the game ends would help. 1024x768 shrinks the board at the end (493 to 422px), as the base does (484 to 413); this is not a regression. A reload on a finished game at 390x664 draws the board 301px instead of 298px, which is negligible."
+            }
+          ],
+          "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+          "baseCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+          "submissionId": "f1e52929-0807-4bd5-afc5-7ceb278c19dc",
+          "createdAt": "2026-12-06T08:53:47.064Z",
+          "finishedAt": "2026-12-06T09:05:46.002Z"
+        }
+      }
+    },
+    {
+      "sequence": 262,
+      "at": "2026-12-06T09:23:50.898Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068",
+          "T080",
+          "T081",
+          "T082",
+          "T083",
+          "T084",
+          "T099",
+          "T100",
+          "T101"
+        ]
+      }
+    },
+    {
+      "sequence": 263,
+      "at": "2026-12-06T09:24:02.378Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "2f962f14-70e6-4440-a09b-2485b2a4949e",
+            "owner": "gomoku-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T080/T081 on 245268c, measured on the tree that merges it with session tip d02b2f9 (merge-tree cde1804, clean; the gem lane's CSS is scoped to .gem). npm test passes 283 on the lane and 285 on the merge; git diff e6b55dc...245268c -- games/ is empty. Most lines hold. In real practice games played to the end at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, a per-frame log of the grid box records one box for the whole game, phase changes included. Two sizes change only at the end: 844x390 (moves down 71px) and 1024x768 (493 to 422px, and the base shrinks the same way, 484 to 413). Point sizes are 15.19, 16.97, 15, 24.66, 24.66 and 28.88px. The page never scrolls. The tray never scrolls inside itself. The only scroller is #board-stage at 844x390 (319/243). The computed zoom stays 1. All 7 bid controls are 44x44 or larger, whole, and hit at their centres, also at 844x390 with the stage scrolled 76px. Seats are 20px stones with 14px names on one line, as black and as ivory. Only my own stakes are in the DOM. Wall Go is identical to the base at four sizes in setup, move and wall. Heavy 13, HIT STAY and Roulette have identical boxes, zoom and scroll. Atlas cells 0-13 differ by at most 1.17/255. Three P2 remain. On the board, my stake chips cover the rival's and my stones next to the marked points while I bid. At the end, the five cannot be told from the last round's stones, and its glow is weaker than the base's. A resize during the end state keeps the held board width, so the board overflows the stage and is cut.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T080 public/tabletop.css:200-207 (.gomoku-cell.marked[data-stake]::after: width max(18px,118%), centre at 50% + stake*92%), public/gomoku-view.js:27 (across), :140-149 (placeStakes flips only at the board edge)",
+                "message": "While I bid (and after I lock), my stake chip for each marked point sits over the neighbouring cell across the line and hides any stone there. Those stones are the facts the bid rests on (DESIGN-7: a fact a decision rests on is never put away; the brief: nothing covered). The chip is 1.18 cells wide and centred 0.92 cells away, so it covers that cell almost entirely. On a diagonal it covers parts of three cells. Reproduce: 390x844 practice, round 3, my diagonal line 179/199/219 (10행9열, 11행10열, 12행11열). Chip 1 covers the black stones on 9행9열 and 9행10열 and the ivory stone on 10행10열, and chip 2 covers the ivory stones on 10행10열 and 10행11열: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/z-lockedL.png (full frame m390x844-lockedL.png). A horizontal line hides the row above it the same way (m1280x800-bid2L.png). Fix: show my count without covering any stone. For example, use a small badge inside the marked cell's own corner, put the chip on a side of the line whose cells are empty, or show the count only in the tray rows and keep the order number on the board. Verify with stones on both sides of a horizontal, a vertical and a diagonal line at 390x664 and 844x390 (15px points) that no stone is under a chip."
+              },
+              {
+                "priority": "P2",
+                "where": "T081 public/tabletop.css:182-189 (five and recent share the frame-15 halo at inset -22%; recent .85, five pulses .8-1 and scale .96-1.1)",
+                "message": "At the end, the finished five reads no differently from the last round's stones, and it is less visible than in the base. Frames of the end board at 390x844 taken every 100ms over a full pulse (pulse-lane-0..7.png; crops zp-lane-0.png and zp-lane-5.png in /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/) show the same thin ~1 CSS px gold rim on the five and on the last round's ivory stones. The pulse cannot be seen at 17px points. With reduced motion (global effects.css rule) the five is a still halo at opacity 1 and the last round's stones are at .85, the same to the eye (pulse-rm-*.png). The base drew a 3px light ring and a 14px glow on the five (pulse-base-3.png). T081 line 2 asks for the last round's halo 'still and dimmer', and a player looking for the winning line has nothing that marks it. Fix: give the five a mark that reads at 15-17px points, such as a larger or brighter halo (inset ~-40%, drop-shadow glow, a pulse amplitude that shows) or the base's ring and glow with the picture. Drop or clearly dim the last-round halo once the game is finished. Verify in a still frame at 390x664 and with prefers-reduced-motion that the five stands out from every other stone."
+              },
+              {
+                "priority": "P2",
+                "where": "T080 public/play.css:281 (is-over grid width var(--gomoku-held)), public/gomoku-view.js:330 (held measured once when the game ends, never cleared)",
+                "message": "The board width held at the end is kept after the stage changes size. Reproduce: finish a game at 1280x800 (held 576.6px), then resize the window to 390x664. The grid stays 576.6px wide in a 358px stage. #board-stage scrolls on both axes (581/454, w587/358). The board is cut off on the right, the end caption is drawn over the board, and the message and seats are pushed below: /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r1280-rot.png. This breaks DESIGN-7 (one scroller, nothing cut off). Phone rotation 844x390 to 390x664 at the end stays in bounds (305px grid, cell 15.56). Fix: clamp the held width to the room, for example width: min(var(--gomoku-held), calc(min(100cqw, 100cqh) - var(--gomoku-edge))) with the floor still honoured, or clear --gomoku-held when the stage is resized. Verify a resize from 1280x800 to 390x664 and back during the end state, and a reload."
+              },
+              {
+                "priority": "P3",
+                "where": "T080 public/gomoku-view.js:216-222",
+                "message": "The note under the purse is correct against games/gomoku.mjs:50,63 and GAMES-13. A tie goes to the player who did not choose ('같은 수면 상대 돌이에요.' when I chose, '내 돌' otherwise, '혼자라 모두 내 돌이에요.' solo), and next round = 10 + floor(left/2). But 'at least 1 chip per point' is now stated nowhere: not in the note, and the rules sheet does not say it either. It is only implied by the minus button greyed at 1. The tie sentence also lost its reason ('내가 고른 라운드라'). The note is 12px. Consider '지점마다 1개 이상' beside the purse label and a 13-14px note. At 390x844 the ~150px between the seats and the board has room for it; the board is width-bound there, so that room cannot grow the board."
+              },
+              {
+                "priority": "P3",
+                "where": "T080 public/tabletop.css:195-207",
+                "message": "The order number on the marker and my stake chip are both brass rounds with a digit, side by side. At the start every stake is 1, so a vertical line reads '1 ①, 2 ①, 3 ①' (m390x664-0.png), and the two numbers are easy to swap. On a phone both digits are 10-11px (max(10px,.62 cell) and max(11px,.66 cell)). Making the stake distinct, for example with a chip colour that contrasts or a '×N' label, would read better. This fix may fall out of finding 1."
+              },
+              {
+                "priority": "P3",
+                "where": "T080 public/play.css (sideways end), app.js end row",
+                "message": "At 844x390 the shell's end row moves the board down 71px (y 134 to 205), and the stage is 172px tall for a 305px board, so the finished five is usually below the fold until the player scrolls (m844x390-endboard.png). T080 line 1 does not list 844x390, and DESIGN-7 allows the sideways table to scroll as one piece, so this does not block. Scrolling the stage to bring the five into view when the game ends would help. 1024x768 shrinks the board at the end (493 to 422px), as the base does (484 to 413); this is not a regression. A reload on a finished game at 390x664 draws the board 301px instead of 298px, which is negligible."
+              }
+            ],
+            "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+            "baseCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
+            "submissionId": "f1e52929-0807-4bd5-afc5-7ceb278c19dc",
+            "createdAt": "2026-12-06T08:53:47.064Z",
+            "finishedAt": "2026-12-06T09:05:46.002Z",
+            "invalidatedAt": "2026-12-06T09:24:02.378Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 264,
+      "at": "2026-12-06T09:24:02.887Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+        "group": "hud",
+        "taskId": "T099",
+        "tasks": [
+          "T099",
+          "T100",
+          "T101"
+        ],
+        "lane": "market-floor",
+        "owner": "market-worker",
+        "contributors": [
+          "market-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T09:24:02.887Z",
+        "startCommit": "a5f1df542b703601d92a1733d086b7aee6b5b821"
+      }
+    },
+    {
+      "sequence": 265,
+      "at": "2026-12-06T09:24:03.599Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 266,
+      "at": "2026-12-06T09:27:19.378Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068",
+          "T080",
+          "T081",
+          "T082",
+          "T083",
+          "T084",
+          "T099",
+          "T100",
+          "T101",
+          "T102",
+          "T103"
+        ]
+      }
+    },
+    {
+      "sequence": 267,
+      "at": "2026-12-06T09:30:54.906Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 268,
+      "at": "2026-12-06T09:31:01.682Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "3010c72c0af1e6df5216b4bc1481f1b3854b7282",
+        "submissionId": "6d6823ce-7bf7-47f9-bed3-29f5e63d6d5e",
+        "submittedAt": "2026-12-06T09:31:01.682Z",
+        "steps": [
+          {
+            "taskId": "T080",
+            "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+            "at": "2026-12-06T08:51:28.553Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T08:51:22.058Z",
+                "finishedAt": "2026-12-06T08:51:28.421Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T081",
+            "commit": "731b2f4b1fad571099e38ff0ed8c3d3916c03440",
+            "at": "2026-12-06T09:31:01.669Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T09:30:55.048Z",
+                "finishedAt": "2026-12-06T09:31:01.526Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T09:30:55.048Z",
+            "finishedAt": "2026-12-06T09:31:01.526Z"
+          }
+        ],
+        "verifiedCommit": "731b2f4b1fad571099e38ff0ed8c3d3916c03440"
+      }
+    },
+    {
+      "sequence": 269,
+      "at": "2026-12-06T09:32:55.486Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "ready",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null
+      }
+    },
+    {
+      "sequence": 270,
+      "at": "2026-12-06T09:33:02.136Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+        "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
+        "submittedAt": "2026-12-06T09:33:02.136Z",
+        "steps": [
+          {
+            "taskId": "T080",
+            "commit": "245268cb2390e033860fa14a51170cdf2dc89489",
+            "at": "2026-12-06T08:51:28.553Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T08:51:22.058Z",
+                "finishedAt": "2026-12-06T08:51:28.421Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T081",
+            "commit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+            "at": "2026-12-06T09:33:02.124Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T09:32:55.619Z",
+                "finishedAt": "2026-12-06T09:33:01.993Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T09:32:55.619Z",
+            "finishedAt": "2026-12-06T09:33:01.993Z"
+          }
+        ],
+        "verifiedCommit": "94b4c280b7a21f11d8002601b867a5c533c3ec40"
+      }
+    },
+    {
+      "sequence": 271,
+      "at": "2026-12-06T09:33:37.271Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7a146148-ff26-46b1-900d-290ff958025d",
+          "owner": "gomoku-reviewer",
+          "status": "reviewing",
+          "commit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+          "baseCommit": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+          "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
+          "createdAt": "2026-12-06T09:33:37.271Z"
+        }
+      }
+    },
+    {
+      "sequence": 272,
+      "at": "2026-12-06T09:43:19.291Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "7a146148-ff26-46b1-900d-290ff958025d",
+          "owner": "gomoku-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Round 2 on 94b4c28 (session tip 931ef04 is its ancestor). Against the tip, the lane changes only gomoku-view.js, play.css, tabletop.css and the boards atlas and manifest. npm test passes 285 and node --check is clean. The three round-1 P2s are closed, measured as follows. (1) Stake chips: in 14 crafted boards (stones on both sides of horizontal, vertical, diagonal and anti-diagonal lines, both ends blocked, board edges, corners, fully surrounded, mixed, and locked with bid 2/5/3) at 15.19, 16.97 and 15px points, and in real games at all six sizes (bids and locks, rounds 1-8), no chip overlaps a stone, another marked point or the board's edge. Where no point is free the count is in the tray row only. No hint dots exist during a bid. Only my own stakes are in the DOM. (2) The five has a light ring and glow in a still frame and with reduced motion. The last round's halo is drawn at .7 during play and not at all at the end. Stones next to the five are not covered. (3) A resize from 1280x800 to 390x664 at the end gives a 301px grid with no scroll, and back gives 576.6px. Rotations 390x844<->844x390 and 390x664<->664x390, during play and at the end, return the board to the same box. The board box per frame is constant through whole games at every size except the shell's end row at 844x390 and 1024x768 (the base shrinks at 1024x768 too). The note's wording is correct in every form and the brief at 390x844 moves neither the board nor the seats. Wall Go at 390x664 and 844x390, and Heavy 13, HIT STAY and Roulette at 390x844 and 1280x800, are identical to the tip. Five P3 below.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T081 public/gomoku-view.js showFive (setTimeout 400ms after the end)",
+              "message": "At 844x390 the stage always scrolls to centre the five, even when the five is already in view. The scroll then pushes the Hahmlet result line, the last-round line and half the seats above the stage. In /private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-a844x390-endboard.png the stage is scrolled 59px. Before the scroll the five's lowest stone was at about y 373 of 390, already whole in view. The caption heading '대국 종료' and its sentence still name the winner, so the outcome is not lost. Fix: scroll only when the five is not wholly in view, and only by the least amount needed. Only the stage scrolls (the page stays 390/390), the scroll happens once, and nothing scrolls at the other sizes (checked at 390x664, 390x844, 1024x768, 1280x720 and 1280x800)."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/tabletop.css (.gomoku-cell.marked[data-stake]::after: width 112%, font max(10px, .56 point))",
+              "message": "Reading the stake chips. Each chip goes to the nearest free point, and the tray row is the authoritative count. When both sides of the line are blocked, the middle point's chip sits two points away: (0,-2) on a horizontal line, and 2.83 points away diagonally on a diagonal (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-h/z-d_both_locked.png and z-h_both_ends_locked.png). It can be matched to its point only by elimination. The 'xN' text is about 10px, dark on the chip's dark red centre (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-z-locked390x844.png). Chips on neighbouring points overlap each other by 12% of a point (1.8-3.5px). None of this can lead to a wrong bid: the tray rows carry the numbers and the counts, and the stepper is what changes the bid. A chip never covers a stone or a marked point, and it cannot be mistaken for a stone. A lighter centre or text with more contrast, or a short tether line to its point, would read better."
+            },
+            {
+              "priority": "P3",
+              "where": "T081 public/tabletop.css (.gomoku-cell.five::before/::after, z-index 1 per five cell)",
+              "message": "Each five cell's halo and glow lie over the left part of the five stone before it, so four of the five black stones look slightly brown or lighter. The last stone of the line keeps its full black (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/z-r2five.png from r2-pulse390x844-3.png). They still read as black, and stones beside the five are not tinted, because they sit on z-index 2 at the end. This is cosmetic: drawing the five's stones above all five halos would remove it."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/play.css (sideways layout below 844 wide)",
+              "message": "Outside the acceptance sizes: at 664x390 (a 667x375-class phone held sideways), the tray beside the board is 286px tall in a 251px stage. Mid-bid, the steppers of rows 2 and 3 and the confirm button are below the stage's fold until the player scrolls the stage (/private/tmp/claude-501/-Users-ihaelam-project-devils-plan/819433f0-bd8a-4bc6-a1a7-64d2024b5e85/scratchpad/review-gomoku/shots/r2-a390x664-r2-resized.png). DESIGN-7 allows this, because the table scrolls as one piece and never the page. A tighter tray at that size would keep the move in view."
+            },
+            {
+              "priority": "P3",
+              "where": "T080 public/gomoku-view.js updateFields",
+              "message": "--stake-x and --stake-y are never removed from a cell after it stops being marked, so stale values build up in inline styles across rounds. Without data-stake they draw nothing and hold only my own directions, so no information leaks, but they could be cleared together with data-stake."
+            }
+          ],
+          "commit": "94b4c280b7a21f11d8002601b867a5c533c3ec40",
+          "baseCommit": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+          "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
+          "createdAt": "2026-12-06T09:33:37.271Z",
+          "finishedAt": "2026-12-06T09:43:19.290Z"
+        }
+      }
+    },
+    {
+      "sequence": 273,
+      "at": "2026-12-06T09:43:55.784Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
       ],
       "previousStatus": "approved",
       "status": "integrating",
