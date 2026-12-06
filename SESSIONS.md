@@ -54,6 +54,7 @@
 - 261205 parked -: Idle rooms never expire: a room nobody polls stays in memory and in the public room list until the next rollout (cap 200). Found when a post-deploy smoke test left room 374158 behind. Expiring idle rooms changes what players see, so the owner decides.
 - 261206 decided review/play-info-261206 T060 T061: Heavy 13 screen (F1 F3–F7) → adopted as T060 T061 without the outcome preview (alt: adopt the preview too | first unit only) — the stand total against 13 is the fact every choice rests on, and the change keeps rules, moves and the server view.
 - 261206 decided review/play-info-261206 T062 T063 T064: HIT, STAY seats as pictures (picture-props-261205 F9) → the server sends per-card cells and seat state, additive only, with a new hit-atlas (alt: parse the label text in the browser | keep text seats) — the owner asked for picture seats on 261206; parsing Korean labels is brittle and the labels are pinned by tests.
+- 261206 parked review/play-info-261206: Heavy 13 F2 and F8 need the owner: (F2) preview on each stand of what the held rock would do ("+5 → 15 · 벌점 +2"), recommended no, since the sum is the game; (F8) a full record of every public placement in the sheet, recommended yes if the broadcast table kept placed rocks in view.
 
 ## log
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
