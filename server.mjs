@@ -24,7 +24,7 @@ import {
 } from "./games/tournament.mjs";
 
 const publicRoot = resolve(dirname(fileURLToPath(import.meta.url)), "public");
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json; charset=utf-8" };
 const roomLifetime = 12 * 60 * 60 * 1000;
 const cubeCountdownMs = 3000;
 const cubeLockMs = 20000;

@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r8 | Shared tokens, decorative assets, and game presentation
+> r9 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -44,7 +44,14 @@
   - The areas and largest areas of a settled round stay in the game information: the first round's during the one-on-one, the final ones at the result.
   - The row the play shell adds above the table once the game is over, with the button that moves on, is not covered: on a narrow screen the table makes room for it.
 
+- DESIGN-10 [o] Outside the page the site shows its four-tile mark: the browser tab icon, the home-screen icon and the card a shared link unfolds into. →~PLAY-4 →~DESIGN-2
+  - The mark is the header's 2×2 tiles with the same tilt, the two diagonal tiles lit amber, drawn as a lit object on the charcoal surface. It stays recognisable at 16 px.
+  - The tab icon is a rounded charcoal badge, so it reads on light and dark tab bars. Home-screen icons are opaque and keep the mark inside the central safe circle, so platform masks never cut it.
+  - A shared link shows a 1200×630 card: the wordmark 두뇌게임 in the display face (→!DESIGN-1), the site description, and the mark on the charcoal table. The card's words are set in the font, not drawn into the art.
+  - Adding the site to a home screen keeps it a browser page; it does not become a stand-alone app window.
+
 ## chg
+- r9 261206 DESIGN-10+ Tab icon, home-screen icons and a link preview card with the four-tile mark.
 - r8 261204 DESIGN-7✎ DESIGN-9+ A status line that grows by a row when the turn clock shows → one height with the clock's room kept. Wall Go board that resizes with the seats, the prompt and the buttons → one size and place for the whole game.
 - r7 261204 DESIGN-8+ Symmetry Puzzle bench: one free tabletop with colour tabs, a turn handle, snap marks and no symmetry hints.
 - r6 261204 DESIGN-7✎ Zones that scroll inside themselves and a status panel beside the table at every size → one screen with no scrolling: the table and my move stay, what is only consulted opens in a sheet, fit is measured and kept above legible sizes. The catalogue list inside a scrolling page → one page with its start button in view.
