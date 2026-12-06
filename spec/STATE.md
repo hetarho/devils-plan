@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 24 | 24 | - | 0 |
-| PLAY | 8 | 8 | - | 1 |
+| PLAY | 9 | 9 | - | 1 |
 
 ## review
 | id | st |
@@ -47,6 +47,7 @@
 | T077 | Calibrate Wall Go bot levels against a reference player | GAMES | T076 | todo | - |
 | T078 | Calibrate Point Gomoku bot levels against a reference player | GAMES | T077 | todo | - |
 | T079 | Calibrate Russian Roulette bot levels at a six-seat table | GAMES | T078 | todo | - |
+| T069 | Practice results offer 한 판 더 at a chosen difficulty | PLAY | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -56,4 +57,5 @@
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
 
 ## next
+- gusta-implement-task T069
 - gusta-implement-task T060
