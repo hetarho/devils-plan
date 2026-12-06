@@ -33,19 +33,20 @@
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
 | T088 | Calibrate Rectangle Count, its exile variant and Spot the Difference bot levels | GAMES | T086 | todo | - |
 | T089 | Calibrate Card Janggi and Color Link bot levels one on one | GAMES | T088 | todo | - |
-| T091 | Calibrate Mystery Exchange and Auction Bingo bot levels at a four-seat table | GAMES | T086 | todo | - |
+| T091 | Calibrate Auction Bingo bot levels at a four-seat table, with the market and auction references | GAMES | T086 | todo | - |
 | T092 | Calibrate Either Or bot levels with its votes, cube stage and Garden | GAMES | T088 T093 | todo | - |
 | T093 | Calibrate Memory Poker and Secret Code bot levels | GAMES | T086 | todo | - |
 | T094 | Calibrate Piggy Bank and Hidden Word bot levels at a four-seat table | GAMES | T086 | todo | - |
 | T095 | Calibrate Gradation and Equation Signal bot levels | GAMES | T086 | todo | - |
 | T096 | Calibrate Heavy 13 bot levels at a four-seat table | GAMES | T086 | todo | - |
 | T097 | Calibrate Piece Puzzle and Symmetry Puzzle race bot levels | GAMES | T086 | todo | - |
-| T098 | Calibrate Loop Fence and Equation Tower bot levels and close the all-game report | GAMES | T087 T089 T090 T091 T092 T094 T095 T096 T097 | todo | - |
+| T098 | Calibrate Loop Fence and Equation Tower bot levels and close the all-game report | GAMES | T087 T089 T090 T091 T092 T094 T095 T096 T097 T104 | todo | - |
 | T099 | Mystery Exchange prices, cash and orders that read on a phone | DESIGN GAMES | T064 T068 T072 | todo | market-floor |
 | T100 | Mystery Exchange shows the selected stock's rule and the thresholds on the table | DESIGN GAMES | T099 | todo | market-floor |
 | T101 | Mystery Exchange stocks, seal, cash and order controls drawn as objects | DESIGN | T100 | todo | market-floor |
 | T102 | Wall Go walls that can be pressed, the turn order on the seats and the final result in view | DESIGN GAMES | T081 | todo | wall-board |
 | T103 | Wall Go seat marks, pawn choices, walls and rubble drawn as objects | DESIGN | T102 | todo | wall-board |
+| T104 | Calibrate Mystery Exchange bot levels at a four-seat table | GAMES | T091 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

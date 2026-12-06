@@ -30,7 +30,7 @@
   | 기억 포커 `memory-hands` | `games/matches/private-cards.mjs` | 4 | rank | 50% | T093 |
   | 무거운 13 `shelf` | `games/heavy-table.mjs`, dedicated adapter | 4 | rank or survival | 50% or table survival share | T096 |
   | 생활동 비밀금고 `vault` | `games/matches/workbench-pieces.mjs` | – | – | none | excluded: computers act only when every seat is a computer, and all seats share the outcome |
-  | 미스터리 거래소 `market` | `games/matches/economy-market.mjs` | 4 | rank | 50% | T091 |
+  | 미스터리 거래소 `market` | `games/matches/economy-market.mjs` | 4 | rank | 50% | T104 |
   | 러시안 룰렛 `circuit` | `games/roulette.mjs` | 6 | survival | 66.7% | T079, kept: [botcal](261206-botcal.md) `normal` 68.0% (+1.3) |
   | 피스 퍼즐 `piece-fit` | `games/matches/workbench-pieces.mjs` | 4 | rank by finish | 50% | T097 |
   | 달라진 그림 찾기 `spot-diff` | `games/matches/arena.mjs` | 4 | rank | 50% | T088 |
