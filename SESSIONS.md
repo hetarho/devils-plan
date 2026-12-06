@@ -72,6 +72,7 @@
 - 261206 decided T070 T076: 구현 순서와 공용 계약 → public/bot-levels.js 한 목록과 levelTable(키 누락 시 오류)·단계 확장 규칙을 먼저 두고, 게임군별로 양 끝을 붙인 뒤 마지막에 서버·로비에 노출, 5단계 스윕은 games/matches/bot-levels.test.mjs에 둠 (alt: 서버부터 열고 미지원 게임은 fallback | test.mjs 스윕 확장)
 - 261206 decided GAMES-20: 허용 오차 → 게임당 시드 고정 400판, normal 45–55%, beginner 30% 이하, expert 70% 이상, 6석은 평균 생존율 ±5점과 양 끝 ±10점 이상, 단계마다 상승 (alt: 1000판·±3점 | 순서만 확인)
 - 261206 decided GAMES-20: 실제 사람 비교 절차 → 연습 1판을 마친 규칙 숙지 플레이어 10명 이상·게임당 100판 이상, 95% 구간이 허용 오차를 벗어나면 재조정, 그 전까지 보고서는 시뮬레이션 추정이라고 적음 (alt: 30판 소규모 | 서비스 기록 수집 — 개인정보 정책이 없어 채택하지 않음)
+- 261206 decided T071: Beginner step below easy where easy is already random: Roulette rechecks a tile its own checks show as a penalty about half the time; Heavy 13 picks the heaviest public stand colour about half the time; expert Roulette always deposits as the notes say though 1500-seed survival stays within noise of hard (alt: beginner spends more credits per turn / leave tuning to T079)
 
 ## unlanded
 | id | tag | branch | commit | at |
