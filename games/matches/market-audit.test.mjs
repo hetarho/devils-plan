@@ -27,6 +27,9 @@ function botsOnly(rules, count, extra = {}) {
   return game;
 }
 
+// A stock tile's counts as the screen shows them: total held, last round's buys and sells.
+const counts = cell => [cell.caption, cell.symbol, cell.sold];
+
 test("market opens with seven 10,000 stocks, 100,000 cash, 24 five-minute rounds and one rule of each kind", () => {
   const game = open(market, 3);
   assert.deepEqual(game.quotes, Array(7).fill(10000));
@@ -113,14 +116,17 @@ test("market publishes gross buy and sell volume, shares held and assets only wh
   assert.equal(market.act(game, "p0", { type: "buy", stock: 1, count: 11 }, 1), false);
   const during = boardOf(market.view(game, "p1"), "시세판").cells[1];
   assert.equal(during.detail, "10,000원");
-  assert.equal(during.caption, "총 0주 · 매수 0주 / 매도 0주");
+  // The tile shows the counts as figures (total held, buys, sells); its accessible name keeps them in words.
+  assert.deepEqual(counts(during), ["0", "0", "0"]);
+  assert.match(during.ariaLabel, / · 총 0주 · 매수 0주 \/ 매도 0주$/);
   // My holding is a badge on my own tile only: p1 holds none of stock 1, p0 holds the one share it kept.
   assert.equal(during.badge, undefined);
   assert.equal(boardOf(market.view(game, "p0"), "시세판").cells[1].badge, "내 1주");
   closeRound(game);
   const published = boardOf(market.view(game, "p1"), "시세판").cells[1];
   assert.equal(published.detail, "10,000원");
-  assert.equal(published.caption, "총 1주 · 매수 4주 / 매도 3주");
+  assert.deepEqual(counts(published), ["1", "4", "3"]);
+  assert.match(published.ariaLabel, / · 총 1주 · 매수 4주 \/ 매도 3주$/);
   assert.deepEqual(boardOf(market.view(game, "p1"), "자산 순위").cells.map(cell => cell.detail), ["100,000원", "100,000원", "100,000원"]);
   // Large orders are limited by cash and holdings only.
   game.quotes[2] = 100;
@@ -136,14 +142,15 @@ test("market secret hides a stock for the next two rounds, keeps it tradable and
   assert.equal(market.act(game, "p1", { type: "seal", stock: 3 }, 1), true);
   assert.equal(market.act(game, "p0", { type: "seal", stock: 4 }, 1), false, "one secret per player");
   const pending = boardOf(market.view(game, "p2"), "시세판").cells[3];
-  assert.ok(![pending.detail, pending.caption].join(" ").includes("???"), "takes effect next round");
+  assert.ok(![pending.detail, ...counts(pending)].join(" ").includes("???"), "takes effect next round");
   closeRound(game);
   assert.equal(game.players[0].seal || game.players[1].seal, false, "every secret used on the stock is spent");
   for (const round of [2, 3]) {
     assert.equal(game.round, round);
     const view = market.view(game, "p2");
     assert.equal(boardOf(view, "시세판").cells[3].detail, "???");
-    assert.equal(boardOf(view, "시세판").cells[3].caption, "총 ???주 · 매수 ???주 / 매도 ???주");
+    assert.deepEqual(counts(boardOf(view, "시세판").cells[3]), ["???", "???", "???"]);
+    assert.match(boardOf(view, "시세판").cells[3].ariaLabel, / · 총 \?\?\?주 · 매수 \?\?\?주 \/ 매도 \?\?\?주$/);
     assert.ok(boardOf(view, "자산 순위").cells.every(cell => cell.detail === "자산 ???"));
     assert.equal(boardOf(view, "자산 순위").cells.length, 3);
     if (round === 2) {
@@ -160,7 +167,8 @@ test("market secret hides a stock for the next two rounds, keeps it tradable and
   }
   const after = market.view(game, "p0");
   assert.equal(boardOf(after, "시세판").cells[3].detail, "10,000원");
-  assert.equal(boardOf(after, "시세판").cells[3].caption, "총 1주 · 매수 0주 / 매도 0주");
+  assert.deepEqual(counts(boardOf(after, "시세판").cells[3]), ["1", "0", "0"]);
+  assert.equal(boardOf(after, "시세판").cells[3].ariaLabel, "새벽기획 · 10,000원 · 총 1주 · 매수 0주 / 매도 0주 · 내 1주");
   assert.equal(boardOf(after, "내 계좌").cells[0].text, "현금 90,000원");
   assert.ok(boardOf(after, "자산 순위").cells.every(cell => cell.detail === "100,000원"));
 });

@@ -129,7 +129,9 @@ function marketControl(type, model) {
 // plaque is chosen by the tone the server already sends; the name, the price and the totals stay text over it.
 function marketCell(model, parent) {
   if (parent?.style === "market") {
-    return marketProp(model.tone === "red" ? "stock-plaque-up" : model.tone === "blue" ? "stock-plaque-down" : model.tone === "dark" ? "stock-plaque-sealed" : "stock-plaque");
+    const plaque = marketProp(model.tone === "red" ? "stock-plaque-up" : model.tone === "blue" ? "stock-plaque-down" : model.tone === "dark" ? "stock-plaque-sealed" : "stock-plaque");
+    // Last round's sells, the third of the tile's counts, stand on the plaque as its mark.
+    return model.sold === undefined ? plaque : { ...plaque, mark: String(model.sold) };
   }
   if (parent?.style === "market-account") return marketProp("cash-tray");
   if (parent?.style === "market-rule") {

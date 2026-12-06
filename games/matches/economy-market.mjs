@@ -403,8 +403,12 @@ function view(game, id) {
   const actionable = Boolean(player) && !finished && !player.left && !player.ready;
   const selected = player?.selected;
   const count = value => value.toLocaleString("ko-KR") + "주";
-  // A stock tile: the price with last round's move as its own line, the published totals under it and my own holding
-  // as a badge. The accessible name keeps the whole quote line, and my holding now that it has no grid of its own.
+  const figure = value => value.toLocaleString("ko-KR");
+  // A stock tile: the price with last round's move as its own line, the published counts under it and my own holding
+  // as a badge. The counts are bare figures in the order the board's label names them (total held, last round's buys,
+  // sells), each in its own place so the screen can tint them apart: the total as the caption, the buys as the symbol,
+  // the sells as `sold` (drawn on the plaque, match-art.js). The accessible name keeps them in full words, with my
+  // holding.
   const boards = [
     { ...board((finished ? "최종 시세" : game.round + "라운드 시세판") + " · 주가 · 보유 총량 · 지난 라운드 매수/매도", 2, labels.map((label, index) => {
       const open = visible(game, index);
@@ -417,7 +421,8 @@ function view(game, id) {
       return { ...cell(label, price, !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
         actionable ? { type: "focus", stock: index } : undefined),
       ...(selected === index && actionable ? { appearance: "market-picked" } : {}),
-      caption: totals, ...(held ? { badge: "내 " + count(held) } : {}),
+      caption: open ? figure(sheet.held[index]) : "???", symbol: open ? figure(sheet.buys[index]) : "???", sold: open ? figure(sheet.sells[index]) : "???",
+      ...(held ? { badge: "내 " + count(held) } : {}),
       ariaLabel: [label, price, totals, ...(held ? ["내 " + count(held)] : [])].join(" · ") };
     })), style: "market", keep: true },
   ];
