@@ -159,6 +159,7 @@
 | T093 | allcal | gusta-session-start-allcal-94d8067f | 32f152ad82f8 | 2026-12-06T11:20Z |
 
 ## log
+- 261206 wall-board lane (T102 T103) assigned to wall-worker; scouts started for Piggy Bank and Hidden Word; market-floor in review, auction-table in work
 - 261206 T093 done
 - 261206 T097 done
 - 261206 T096 done
@@ -178,4 +179,3 @@
 - 261206 allcal plan-push pending (integration-frozen): planning commit 6a1f5d2 kept with T086–T098; rerun vibe plan-push after the frozen integration ends
 - 261206 gusta-update-ssot GAMES r26 GAMES-20✎ (all-game normal calibration); gusta-create-task GAMES → T086–T098
 - 261206 hud: deploy 2 live — CI/CD run 47631575437 test/build/rollout success, Workers Builds success; live check at 390x664 of HIT STAY, Russian Roulette and Gem Black Market: no page scroll, no cut names, no control off screen
-- 261206 gusta-update-ssot GAMES start (allcal request: calibrate normal in every other game)
