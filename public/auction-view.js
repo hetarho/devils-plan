@@ -234,6 +234,11 @@ export function createAuctionView(target, onPlay) {
       const sealed = make("div", "auc-tray auc-sealed");
       sealed.append(sprite(SEAL), make("p", "", `${me.bid}원으로 봉인했어요. 다른 참가자를 기다리는 중이에요.`));
       wrap.append(sealed);
+    } else {
+      // An empty place where my bid stands while bidding, so the table keeps one height and the lots one place.
+      const space = make("div", "auc-tray-space");
+      space.setAttribute("aria-hidden", "true");
+      wrap.append(space);
     }
     return wrap;
   }

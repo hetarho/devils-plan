@@ -40,9 +40,9 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
-  padding: 10px 6px 12px;
+  padding: 8px 6px;
   border: 1px solid #e4d4af30;
   border-radius: 12px;
   background: linear-gradient(180deg, #ffffff0d, #0000004d);
@@ -51,7 +51,18 @@
   text-align: center;
   transition: translate .16s, box-shadow .2s, filter .2s;
 }
-.auc-box-art { --sprite-size: min(100%, 150px, 19cqh); width: min(100%, 150px, 19cqh); }
+.auc-box-art { --sprite-size: min(100%, 110px, 11cqh); width: min(100%, 110px, 11cqh); }
+/* A lot keeps one box from phase to phase: a row each for the picture, the name, the tokens, the hint, up to four lines
+   of tags and the price, kept whether or not they hold anything yet. */
+.auc-box {
+  grid-template-rows: auto auto 30px minmax(18px, auto) minmax(calc(min(var(--seats, 4), 4) * 21px), auto) minmax(66px, auto);
+  grid-template-areas: "art" "name" "lot" "hint" "tickets" "price";
+}
+.auc-box-art { grid-area: art; }
+.auc-box-name { grid-area: name; }
+.auc-box > .auc-hint { grid-area: hint; }
+.auc-box .auc-tickets { grid-area: tickets; align-self: start; }
+.auc-box .auc-price { grid-area: price; align-self: center; }
 button.auc-box { cursor: pointer; animation: auc-invite 1.6s ease-in-out infinite; }
 button.auc-box:nth-child(2) { animation-delay: .2s; }
 button.auc-box:nth-child(3) { animation-delay: .4s; }
@@ -60,22 +71,24 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-box[data-mine] { border-color: #f0ce9d; box-shadow: inset 0 0 0 1px #f0ce9d, 0 0 20px #e9b56c55; }
 .auc-box-name { display: inline-flex; align-items: center; gap: 6px; font-size: clamp(15px, 2.2vw, 20px); color: #fff1d0; }
 .auc-box-name .sprite { --sprite-size: 26px; }
-.auc-lot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 30px; }
+.auc-lot { grid-area: lot; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; min-height: 30px; }
+/* The tokens stay on one line: three pictures at most, the "×N" beside them gives the number. */
+.auc-lot .sprite:nth-of-type(n + 4) { display: none; }
 .auc-lot { align-items: center; }
 .auc-lot .sprite { --sprite-size: 30px; }
 .auc-arrive .auc-lot .sprite { animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }
 /* The name tags on a lot: one tag a line, the tag picture beside the name, so a crowded lot stays short. */
 /* A name keeps to one line inside its lot: whole when it fits the lot's width, cut with "…" only when it does not. */
-.auc-tickets { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; width: 100%; min-width: 0; }
-.auc-ticket { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 24px; }
+.auc-tickets { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; width: 100%; min-width: 0; }
+.auc-ticket { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 21px; }
 .auc-ticket .sprite { --sprite-size: 32px; margin: -4px -4px -4px -6px; }
 .auc-ticket b { min-width: 0; overflow: hidden; color: #f1e6d0; font-size: 14px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
 /* More than four tags on one lot stand two to a line, without the tag picture, in the lot's own width. */
 .auc-box[data-crowd] .auc-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; column-gap: 4px; }
 .auc-box[data-crowd] .auc-ticket .sprite { display: none; }
 .auc-ticket[data-self] b { color: #ffd27a; }
-.auc-price { display: grid; justify-items: center; gap: 2px; margin-top: 4px; padding: 6px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
-.auc-price .sprite { --sprite-size: 44px; }
+.auc-price { display: grid; justify-items: center; gap: 0; margin-top: 0; padding: 4px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
+.auc-price .sprite { --sprite-size: 34px; }
 /* The last round's price stands on a paper tag: its cord on the left, the words on the paper. */
 .auc-last { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 4px; row-gap: 0; padding: 4px 10px 4px 46px; border-radius: 0; background-color: transparent; color: #2c1a0c; font-size: 14px; }
 .auc-last > small { grid-column: 1 / -1; color: #5d4129; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
@@ -103,6 +116,7 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-purse > .auc-caption { display: flex; align-items: center; gap: 4px; }
 .auc-pouch { --sprite-size: 34px; margin: -8px -2px -8px -6px; }
 .auc-tray-bed { min-width: 0; padding: 8px 18px; }
+.auc-tray-space { display: none; }
 .auc-tray-bed .auc-hint { color: #f0dcc0; text-shadow: 0 1px 2px #000; }
 .auc-coins { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 60px; }
 .auc-coin { display: inline-grid; padding: 0; border: 0; background: none; border-radius: 50%; transition: translate .14s, filter .15s, scale .12s; }

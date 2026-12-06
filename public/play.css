@@ -304,6 +304,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game #variant-board:has(.auc, .gem, .heavy-table, .roulette-table) { min-height: calc(100cqh / var(--stage-zoom, 1)); }
 #game .auc, #game .gem { align-content: safe center; gap: 10px; padding: clamp(10px, 1.6vw, 20px); }
 #game .heavy-table { display: grid; align-content: safe center; }
+/* The auction table stands at the top of the stage, so a taller desk while bidding never moves the lots. */
+#game .auc { align-content: start; }
 #game .auc-desk > :only-child { grid-column: 1 / -1; }
 /* The page row above the stage names the game, so the auction table drops its own title. */
 #game .auc .auc-title { display: none; }
@@ -359,6 +361,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   /* Auction Bingo: the lots and my purse and bid on one side, the shared card and the seats on the other. */
   #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); align-items: start; }
   #game .auc > .auc-head { grid-column: 1 / -1; }
+  /* The rules sentence keeps two lines in every phase, so the table under it stays in one place. */
+  #game .auc .auc-help { min-height: 3.2em; }
   #game .auc > .auc-floor { display: contents; }
   #game .auc .auc-boxes { grid-column: 1; grid-row: 2; }
   #game .auc .auc-mine { grid-column: 2; grid-row: 2; justify-self: center; width: min(100%, 236px, 36cqh); }
@@ -570,7 +574,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
   #game .auc:has(> .auc-floor) > * { grid-column: 1 / -1; }
   #game .auc > .auc-floor, #game .auc > .auc-desk { display: contents; }
-  #game .auc .auc-boxes, #game .auc .auc-tray, #game .auc .auc-sealed { grid-column: 1 / -1; }
+  #game .auc .auc-boxes, #game .auc .auc-tray, #game .auc .auc-sealed, #game .auc .auc-tray-space { grid-column: 1 / -1; }
+  /* My bid, the sealed note and the empty place for them keep one height, so the table and its zoom stay the same
+     from naming to bidding to the announcement. */
+  #game .auc :is(.auc-tray, .auc-sealed, .auc-tray-space) { min-height: 99px; }
+  #game .auc .auc-tray-space { display: block; }
   /* A lot: the box with its name and what it pays beside it, the name tags under them in one column. The tag rows
      keep room for up to four tags, so a lot keeps its box when the tags come out. */
   #game .auc .auc-boxes { gap: 6px; }
