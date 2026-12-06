@@ -92,6 +92,7 @@
 - 261206 decided GAMES-20 T086 T088: Excluded games → 신의 시험 (one participant) and 생활동 비밀금고 (computers act only when every seat is a computer, all seats share the outcome); Rectangle Count team mode reported as not calibrated (alt: time the vault against a solver | measure a bot-led team against reference teams)
 - 261206 decided GAMES-20 T086 T092: Task split and report → one shared harness task, then one explore task per engine module (two games each where a module holds two), Either Or after Rectangle Count and Memory Poker because it nests them; a new report 261206-gamecal.md, botcal.md left as recorded (alt: one task per game | extend botcal.md)
 - 261206 decided GAMES-20 T087: Strategy reference style → one-step reading of the seat view with about 15% random legal decisions, as the three representative references; puzzle references are bounded solvers whose per-unit times are fixed in their header before the baseline run (alt: deeper search references | one shared noise level per game group)
+- 261206 decided review/play-info-261206 T099 T100 T101: Mystery Exchange screen (F47–F52) → adopted as T099 T100 T101 in lane market-floor: view data in economy-market.mjs and CSS scoped to the game, the shared match view untouched (alt: raise the shared detail-text floor for every match-view game, F53, held for a sweep of its own) ← evidence checked on the scout pictures and the cited lines; rules, prices, masking and bots stay.
 
 ## unlanded
 | id | tag | branch | commit | at |
