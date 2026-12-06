@@ -980,15 +980,37 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] > .match-control-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 3; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
-  /* The rule of the stock I trade stands first and stays pinned while the stocks scroll; my account stands first of the
-     stocks. A tile scrolled into view stops below the rule. */
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] {
-    order: -3; position: sticky; top: 0; z-index: 3; min-height: 74px; box-shadow: 0 6px 6px -4px #000c;
+  /* What stays put while the stocks scroll: at the top the rule's name with its legend, the rule on its ledger page and
+     the board's label (the key to the tiles' figures); at the bottom my cash in one slim row. Each has a fixed height
+     (the rule takes two lines at most at this width), so the next one is pinned right under it, and each is opaque, so
+     the tiles pass under them unseen. Two whole rows of stocks stay in view between them. The fact line stands under
+     the rule in the first frame and scrolls away with the stocks. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] { display: contents; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"]:has(.match-tone-gold)::after { content: none; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] > .match-caption {
+    order: -6; grid-column: 1 / -1; position: sticky; top: 0; z-index: 3; height: 16px; margin: 0; padding: 0 2px; overflow: hidden;
+    background: #232920; box-shadow: 0 3px #232920; color: #e7d3a8; font-size: 12px; line-height: 16px; white-space: nowrap;
   }
-  /* The pinned rule keeps at least its two-line height, so picking another stock does not cover the tile just tapped. */
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table .match-surfaces { padding-bottom: 2px; scroll-padding: 80px 0 2px; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption { order: -2; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell { order: -1; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] {
+    order: -5; grid-column: 1 / -1; display: block; position: sticky; top: 19px; z-index: 3; box-sizing: border-box; height: 40px; overflow: visible;
+  }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop { padding: 3px 12px 3px 18px; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { display: block; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { order: -4; grid-column: 1 / -1; margin: 0; padding: 0 0 0 17px; color: #e6d8ba; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption {
+    order: -3; position: sticky; top: 62px; z-index: 3; height: 16px; margin: 0; padding: 0 2px; overflow: hidden; line-height: 16px; white-space: nowrap;
+    background: #232920; box-shadow: 0 -3px #232920, 0 3px #232920, 0 9px 6px -4px #000c;
+  }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell {
+    order: 1; grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 3; min-height: 0; padding: 3px 40px 3px 8px;
+    box-shadow: 0 -3px #232920, 0 -9px 6px -4px #000c;
+  }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop { align-content: center; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop > .match-token-detail { flex-basis: auto; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { flex: 0 1 auto; padding-right: 0; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-prop > .match-picture { inset: auto 4px 50% auto; translate: 0 50%; width: 30px; height: 20px; }
+  /* A tile scrolled into view stops clear of both. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table .match-surfaces { row-gap: 3px; padding-bottom: 0; scroll-padding: 81px 0 30px; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; }
 }
 /* A short phone held upright: my account stands first too, so it stays in view above the stocks when the table scrolls. */
