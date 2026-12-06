@@ -167,6 +167,7 @@
 | T092 | allcal | gusta-session-start-allcal-94d8067f | f19f587b2326 | 2026-12-06T11:40Z |
 
 ## log
+- 261206 wall-board submitted 51666cf (review by wall-reviewer running); auction-table submitted fa16ace (review by auction-reviewer queued behind it); market-floor round 2 fixes in work
 - 261206 market-floor review round 1 changes_requested; contracts reworded f66fe46; fixes assigned to market-worker (resubmit waits for a worker slot)
 - 261206 gusta-create-task review/play-info-261206 F61–F78: Piggy Bank T105–T107 (bank-table), Hidden Word T108–T110 (word-table) planned at b05fac5; both wait for a worker slot and T101
 - 261206 T092 done
@@ -186,4 +187,3 @@
 - 261206 T087 done
 - 261206 gusta-create-task review/play-info-261206 F54 F56-F60 → T102 T103 (Wall Go, lane wall-board); F55 held
 - 261206 gusta-create-task review/play-info-261206 F47-F52 → T099 T100 T101 (Mystery Exchange, lane market-floor); F53 held
-- 261206 T086 done
