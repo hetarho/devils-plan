@@ -10,7 +10,7 @@ import { createGarden } from "../garden.mjs";
 import { botSchedule } from "./economy-shared.mjs";
 import { privateDelay } from "./private-common.mjs";
 import { fenceDelay } from "./workbench-fence.mjs";
-import { playerCourses } from "./workbench-pieces.mjs";
+import { pieceCourses, playerCourses, symmetryCourses } from "./workbench-pieces.mjs";
 import { botBidDelay, misreadOdds } from "./workbench-tower.mjs";
 import { matches } from "./registry.mjs";
 
@@ -69,7 +69,8 @@ function answerStats(game, level) {
 test("cube and flag bot answers come sooner and are right more often at each higher level", () => {
   for (const game of [GAME_ID, "flag-memory"]) {
     const stats = Object.fromEntries(BOT_LEVEL_IDS.map(level => [level, answerStats(game, level)]));
-    for (const [lower, higher] of [["beginner", "easy"], ["hard", "expert"]]) {
+    // Every adjacent pair, since the calibrated `normal` (T087) moved easy and beginner to keep the order.
+    for (const [lower, higher] of BOT_LEVEL_IDS.slice(1).map((level, index) => [BOT_LEVEL_IDS[index], level])) {
       assert.ok(stats[higher].time < stats[lower].time, `${game} ${higher} answers sooner than ${lower}`);
       assert.ok(stats[higher].right > stats[lower].right, `${game} ${higher} is right more often than ${lower}`);
     }
@@ -120,9 +121,10 @@ test("private duel and Hidden Word bot waits get no later from beginner to exper
 const descending = table => BOT_LEVEL_IDS.every((level, index) => index === 0 || table[level] < table[BOT_LEVEL_IDS[index - 1]]);
 
 test("workbench race and Equation Tower bot steps get no later from beginner to expert and keep normal", () => {
-  assert.ok(descending(playerCourses) && descending(fenceDelay) && descending(botBidDelay));
-  // GAMES-20: the normal race times stand for an average rules-learned player and stay as they were.
-  const normal = { "piece-fit": 11000, magic: 11000, vault: 11000, symmetric: 11000, "loop-fence": 6500 + 8500 };
+  assert.ok([playerCourses, pieceCourses, symmetryCourses, fenceDelay, botBidDelay].every(descending));
+  // GAMES-20: magic and the vault keep the shared normal step; Piece Puzzle and Symmetry Puzzle take their own (T097),
+  // Loop Fence its calibrated step plus the shared start offset (T098).
+  const normal = { "piece-fit": 9400, magic: 11000, vault: 11000, symmetric: 15800, "loop-fence": 8150 + 8500 };
   for (const id of raceMatches) {
     const players = Array.from({ length: Math.min(4, GAME_BY_ID.get(id).seats) }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
     const steps = BOT_LEVEL_IDS.map(botDifficulty => {
@@ -138,6 +140,8 @@ test("workbench race and Equation Tower bot steps get no later from beginner to 
     return game.botAt - game.botStart;
   });
   assert.ok(bids.every((wait, index) => index === 0 || wait < bids[index - 1]), "equation-tower " + bids);
+  // GAMES-20: the calibrated normal bid delay (T098), before the round's 0–3 s draw.
+  assert.equal(botBidDelay.normal, 139000);
   // Misread odds are one in N declarations: beginner more often than easy, normal and above never.
   assert.ok(1 / misreadOdds.beginner > 1 / misreadOdds.easy && misreadOdds.easy > 0);
   assert.deepEqual(["normal", "hard", "expert"].map(level => misreadOdds[level]), [0, 0, 0]);

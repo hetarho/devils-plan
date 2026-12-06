@@ -1,6 +1,6 @@
 import { randomSource } from '../toolkit.mjs';
 import { BENCH, fitPose, joinedGroups, judge, normalAngle, placedOutline } from '../../public/symmetry-rules.js';
-import { racePlayers, raceAdvance, raceBoard, seatOf, finishSeat, leaveRace } from './workbench-pieces.mjs';
+import { racePlayers, raceAdvance, raceBoard, seatOf, finishSeat, leaveRace, symmetryCourses } from './workbench-pieces.mjs';
 import { SYMMETRY_SETS } from './symmetry-sets.mjs';
 
 const colors = [
@@ -22,7 +22,7 @@ function create(options) {
         y: BENCH.height * (.25 + Math.floor(slot / 2) / 2) - (Math.min(...ys) + Math.max(...ys)) / 2, angle };
     });
   });
-  const game = racePlayers(options, () => ({ panel: 0, work: deal.map(poses => poses.map(p => ({ ...p }))), botMoves: 0 }));
+  const game = racePlayers(options, () => ({ panel: 0, work: deal.map(poses => poses.map(p => ({ ...p }))), botMoves: 0 }), symmetryCourses);
   return { ...game, sets };
 }
 
@@ -74,6 +74,6 @@ function botMove(game, player) {
 }
 
 export const symmetryMatch = { create, view, act,
-  advance: (game, now) => raceAdvance(game, now, botMove, progress(game)),
+  advance: (game, now) => raceAdvance(game, now, botMove, progress(game), symmetryCourses),
   leave: (game, id) => leaveRace(game, id, progress(game)),
 };

@@ -120,7 +120,7 @@ function pokerReveal(game, now) {
 
 // Face-up positions a bot still recalls from the observation. Expert stops one short of the whole grid: two bots that
 // recall all sixteen always mark the same best pair, and every tied duel is dealt again.
-const pokerRecall = levelTable({ beginner: 2, easy: 4, normal: 8, hard: 14, expert: 15 });
+const pokerRecall = levelTable({ beginner: 2, easy: 4, normal: 6, hard: 14, expert: 15 });
 
 function botPoker(game, id) {
   const candidate = game.random.shuffle(range(game.open.length));
@@ -354,6 +354,10 @@ function codeEnd(game) {
   game.result.ranking = [...solvers, ...unsolved, ...gone];
 }
 
+// Multiples of the room's private-match delay a bot takes to work out a new problem (GAMES-20 calibration: normal
+// answers sooner than the other levels' 15, at their accuracy below).
+const codeThink = levelTable({ beginner: 15, easy: 15, normal: 10, hard: 15, expert: 15 });
+
 // A round lasts until somebody answers correctly; a problem nobody can still answer is replaced inside the same round.
 function codeRound(game, now) {
   const eligible = game.seats.filter(seat => !seat.left && !seat.solved);
@@ -369,7 +373,7 @@ function codeRound(game, now) {
   game.waiting = new Set();
   game.skips = new Set();
   game.marks = Object.fromEntries(eligible.map(seat => [seat.id, Array(4).fill(null)]));
-  step(game, "deduce", now, 300000, botDelay(game) * 15 + game.random.int(0, 12000));
+  step(game, "deduce", now, 300000, botDelay(game) * codeThink[botLevel(undefined, game.botDifficulty)] + game.random.int(0, 12000));
 }
 
 function checkCode(game, id, now) {

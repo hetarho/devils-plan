@@ -39,9 +39,13 @@ function squareCount(numbers, size, target) {
   return hits;
 }
 
-// Time a bot needs before it trusts its count, and how often that count is right.
-const rectPace = levelTable({ beginner: [101800, 203550, 40], easy: [75000, 150000, 55], normal: [40000, 100000, 70],
+// Time a bot needs before it trusts its count, and how often that count is right. `normal`'s accuracy is calibrated
+// against the reference player of games/calibration (GAMES-20); easy and beginner sit just below it to keep the order.
+const rectPace = levelTable({ beginner: [101800, 203550, 6], easy: [75000, 150000, 7], normal: [40000, 100000, 8],
   hard: [18000, 45000, 85], expert: [12450, 31150, 100] });
+// A full team shares its first buzz and any resulting lock. Its normal accuracy is calibrated against a team
+// of three independent reference players (GAMES-20).
+const fullTeamNormalAccuracy = 12;
 const rectAction = (label, type, data = {}) => ({ label, action: { type, ...data } });
 const rectTeamOf = (game, seat) => game.teams.find(team => team.id === seat?.team);
 const rectOpen = (game, team) => Boolean(team) && !team.won && !game.locked.includes(team.id) && team.members.some(seat => !seat.left);
@@ -235,7 +239,10 @@ const rectangles = {
       } else if (game.phase === "guess") {
         const seat = game.seats.find(player => player.id === game.buzzer);
         if (seat.bot && now >= seat.sayAt) {
-          const right = game.random.int(1, 100) <= rectPace[botLevel(seat, game.botDifficulty)][2];
+          const level = botLevel(seat, game.botDifficulty);
+          const fullTeams = !game.drafted && game.teams.length > 1 && game.teams.every(team => team.members.length === 3);
+          const accuracy = level === "normal" && fullTeams ? fullTeamNormalAccuracy : rectPace[level][2];
+          const right = game.random.int(1, 100) <= accuracy;
           this.act(game, seat.id, { type: "say", value: right ? game.answer : game.answer + game.random.pick(game.answer > 1 ? [-2, -1, 1, 2] : [1, 2]) }, seat.sayAt);
         } else if (now >= game.dueAt) rectangleSay(game, seat, null, game.dueAt);
       }
@@ -369,8 +376,8 @@ function scoreSpot(game, now) {
 }
 
 // Chance in a hundred that a bot finds each changed spot. Expert keeps a small miss so that a table of experts
-// still breaks its tie at the elimination line.
-const spotFind = levelTable({ beginner: 25, easy: 45, normal: 65, hard: 85, expert: 95 });
+// still breaks its tie at the elimination line. `normal` is calibrated against the reference player (GAMES-20).
+const spotFind = levelTable({ beginner: 25, easy: 45, normal: 53, hard: 85, expert: 95 });
 
 const spot = {
   create(settings) {
@@ -519,7 +526,8 @@ function janggiMoves(game, seat, card = liveCard(seat)) {
 }
 
 // How good a move is for the seat that owns the piece: a win, then safety against the rival's face-up card, then captures and approach.
-function janggiWorth(game, seat, move) {
+// `march` adds that much for each step the big piece stands closer to the rival camp.
+function janggiWorth(game, seat, move, march = 0) {
   const rival = game.seats.find(player => player !== seat);
   const pawn = game.pawns.find(piece => piece.cell === move.from);
   const taken = game.pawns.find(piece => piece.cell === move.to);
@@ -534,12 +542,14 @@ function janggiWorth(game, seat, move) {
   const prey = pawns.find(piece => piece.id !== seat.id && piece.royal);
   const hunters = own.filter(piece => !piece.royal);
   const reach = prey && hunters.length ? Math.min(...hunters.map(piece => span(piece.cell, prey.cell))) : span(royal.cell, camp[1 - royal.faction]);
-  return (taken ? 40 : 0) - (own.some(piece => hit(piece.cell)) ? 25 : 0) - 2 * reach;
+  return (taken ? 40 : 0) - (own.some(piece => hit(piece.cell)) ? 25 : 0) - 2 * reach - march * span(royal.cell, camp[1 - royal.faction]);
 }
 
 // Chance in a hundred of a random move, and the random spread added to each move's worth.
-const janggiSlip = levelTable({ beginner: 58, easy: 35, normal: 12, hard: 0, expert: 0 });
+const janggiSlip = levelTable({ beginner: 58, easy: 35, normal: 7, hard: 0, expert: 0 });
 const janggiJitter = levelTable({ beginner: 3, easy: 3, normal: 3, hard: 3, expert: 0 });
+// Weight of the big piece's march toward the rival camp in a move's worth.
+const janggiMarch = levelTable({ beginner: 0, easy: 0, normal: 5, hard: 5, expert: 5 });
 
 // `janggiWorth` reads the rival's live card, which is face up in the move, force and reorder phases.
 function janggiChoice(game, bot, owner, moves) {
@@ -547,15 +557,16 @@ function janggiChoice(game, bot, owner, moves) {
   if (game.random.int(1, 100) <= janggiSlip[level]) return game.random.pick(moves);
   // A bot moving its own piece wants the best move; a bot moving a late rival's piece wants the worst one.
   const sign = bot === owner ? 1 : -1;
-  const scored = moves.map(move => ({ move, value: sign * janggiWorth(game, owner, move) + game.random.int(0, janggiJitter[level]) }));
+  const scored = moves.map(move => ({ move, value: sign * janggiWorth(game, owner, move, janggiMarch[level]) + game.random.int(0, janggiJitter[level]) }));
   return scored.reduce((best, item) => item.value > best.value ? item : best).move;
 }
 
 function janggiPlan(game, seat) {
   const cards = game.random.shuffle(range(moveCards.length));
   // Only in reorder, where the rival's live card is face up; the first program is sealed blind.
-  if (game.phase === "reorder" && atLeast(botLevel(seat, game.botDifficulty), "normal")) {
-    const value = card => Math.max(-999, ...janggiMoves(game, seat, moveCards[card]).map(move => janggiWorth(game, seat, move)));
+  const level = botLevel(seat, game.botDifficulty);
+  if (game.phase === "reorder" && atLeast(level, "normal")) {
+    const value = card => Math.max(-999, ...janggiMoves(game, seat, moveCards[card]).map(move => janggiWorth(game, seat, move, janggiMarch[level])));
     const lead = cards.reduce((best, card) => value(card) > value(best) ? card : best);
     cards.splice(cards.indexOf(lead), 1);
     cards.unshift(lead);
@@ -646,6 +657,9 @@ const janggi = {
   create(settings) {
     const game = base(settings);
     game.seats = game.random.shuffle(game.seats);
+    // Calibration (games/calibration/simulate.mjs) seats the players in the given order, first seat leading round one;
+    // the draw still runs so the rest of the match keeps its random sequence.
+    if (settings.leadSeated) game.seats = settings.players.map(player => game.seats.find(seat => seat.id === player.id));
     game.log = [];
     janggiRound(game, settings.now);
     return game;
@@ -1020,7 +1034,7 @@ function preserveTrace(game, now) {
 // Chances in a hundred that a bot skips its challenge, places loose pieces, or ignores its strong plans.
 const linkLapse = {
   challenge: levelTable({ beginner: 60, easy: 35, normal: 10, hard: 0, expert: 0 }),
-  loose: levelTable({ beginner: 36, easy: 20, normal: 4, hard: 0, expert: 0 }),
+  loose: levelTable({ beginner: 36, easy: 20, normal: 17, hard: 0, expert: 0 }),
   weak: levelTable({ beginner: 100, easy: 100, normal: 50, hard: 0, expert: 0 }),
 };
 
@@ -1087,7 +1101,9 @@ const links = {
     game.boards = [];
     game.presets = game.random.shuffle([0, 1, 1, 2, 2]);
     linkBoard(game);
-    linkRound(game, settings.now, game.random.int(0, game.seats.length - 1));
+    const drawn = game.random.int(0, game.seats.length - 1);
+    // Calibration (games/calibration/simulate.mjs) lets the first seat place first in round one.
+    linkRound(game, settings.now, settings.leadSeated ? 0 : drawn);
     return game;
   },
   act(game, id, move, now, reject = () => false) {

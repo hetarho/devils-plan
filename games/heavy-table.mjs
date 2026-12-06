@@ -13,9 +13,13 @@ const resetInventory = seat => {
   seat.chips = [2, 2, 2, 1];
 };
 const botTimes = levelTable({ beginner: 1550, easy: 1150, normal: 920, hard: 650, expert: 450 });
-// How much a bot fears a rival toppling the stand it picks, and the most random weight it adds to a choice.
-const dangerWeight = levelTable({ beginner: 0, easy: 0, normal: 1, hard: 2, expert: 3 });
+// How much a bot fears a rival toppling the stand it picks, and the most random weight it adds to a choice. Expert fears
+// nothing: against the reference table the fear cost expert its place above hard (GAMES-20 calibration, T096).
+const dangerWeight = levelTable({ beginner: 0, easy: 0, normal: 1, hard: 2, expert: 0 });
 const jitter = levelTable({ beginner: 2, easy: 2, normal: 2, hard: 1, expert: 0 });
+// The share of choices a bot makes the simple way, a random rock with a random plain chip, instead of reading the stands.
+// Beginner and easy always choose this way; normal does on most choices (GAMES-20 calibration, T096).
+const simpleShare = levelTable({ beginner: 1, easy: 1, normal: .8, hard: 0, expert: 0 });
 
 // The broadcast has no difficulty levels: every level plays the same rule card. `pieces` is unused because no piece is
 // spent in this match. `options.first` names the seat that holds the first-player marker in round one.
@@ -163,7 +167,9 @@ function automated(game, seat) {
   }
   const kinds = seat.chips.flatMap((amount, tint) => amount ? [tint] : []);
   const totals = game.stacks.map(sum);
-  if (atMost(level, "easy")) {
+  // Only a level with a share between none and all draws for it, so the other levels keep their random sequence.
+  const share = simpleShare[level];
+  if (share >= 1 || share > 0 && game.random.int(1, 100) <= share * 100) {
     const plain = kinds.filter(tint => tint !== wild);
     const pool = plain.length ? plain : kinds;
     // About half the time beginner reads the public stands backwards and picks the colour of the heaviest one.

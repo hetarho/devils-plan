@@ -712,17 +712,20 @@ test("HIT, STAY seat cards and seat facts show no more than the seat text", () =
   assert.deepEqual(sealed(a.id).map(card => card.face), [null, String(a.hand[1]).replace("-1", "−1"), null]);
   assert.equal(find(hit.view(game, b.id, 5), "테이블").cells[game.players.indexOf(a)].seat.state, "chosen");
 
+  // Two bot tables per size, because one table can end in its first hand without a fold.
   for (const count of [2, 5]) {
-    let now = 0;
-    const run = hit.create({ players: seats(count, true), seed: 4099, difficulty: "normal", botDifficulty: "normal", now });
     const states = new Set();
-    for (let step = 0; step < 60000 && !run.result; step += 1) {
-      now += 1500;
-      hit.advance(run, now);
-      for (const id of ["s0", "s1", "ghost"]) check(run, id);
-      for (const row of find(hit.view(run, "ghost", now), "테이블").cells) states.add(row.seat.state);
+    for (const seed of [4099, 4100]) {
+      let now = 0;
+      const run = hit.create({ players: seats(count, true), seed, difficulty: "normal", botDifficulty: "normal", now });
+      for (let step = 0; step < 60000 && !run.result; step += 1) {
+        now += 1500;
+        hit.advance(run, now);
+        for (const id of ["s0", "s1", "ghost"]) check(run, id);
+        for (const row of find(hit.view(run, "ghost", now), "테이블").cells) states.add(row.seat.state);
+      }
+      check(run, "s0");
     }
-    check(run, "s0");
     assert.ok(["choosing", "stayed", "folded", "out"].every(state => states.has(state)), [...states].join());
   }
 });

@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "stock-plaque",
+    "stock-plaque-up",
+    "stock-plaque-down",
+    "stock-plaque-sealed",
+    "arrow-up",
+    "arrow-down",
+    "cash-tray",
+    "share-certificate",
+    "buy-stamp",
+    "sell-stamp",
+    "market-bell",
+    "rule-ledger",
+    "disclosure-lock",
+    "prize-token",
+    "spare",
+    "spare"
+  ]
+}

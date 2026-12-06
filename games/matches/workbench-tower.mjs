@@ -9,7 +9,7 @@ const target = 7;
 const prize = 3;
 // Site values: time to type the number after the buzzer, and how long bots think.
 const declareTime = 10000;
-export const botBidDelay = levelTable({ beginner: 58350, easy: 43000, normal: 31000, hard: 20000, expert: 13850 });
+export const botBidDelay = levelTable({ beginner: 188000, easy: 163000, normal: 139000, hard: 20000, expert: 13850 });
 // One misread target in this many declarations, 0 for never: the declared limit then runs one move long.
 export const misreadOdds = levelTable({ beginner: 2, easy: 4, normal: 0, hard: 0, expert: 0 });
 const bidDelay = game => botBidDelay[botLevel(undefined, game.botDifficulty)];
