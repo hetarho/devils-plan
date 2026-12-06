@@ -229,6 +229,62 @@ test("practice rooms stay private and seat computers for games that need opponen
   assert.equal(room.settings.rounds, 1);
 });
 
+test("a finished practice game replays at a chosen difficulty in one request", async t => {
+  let now = Date.now();
+  const request = await roomClient(t, () => now);
+  const { state, token } = await request("", { title: "연습", name: "혼자", mode: "practice" }, undefined, 201);
+  const path = "/" + state.code;
+  await request(path + "/replay", { difficulty: "hard" }, token, 409);
+
+  let room = await request(path + "/start", { game: GAME_ID, difficulty: "easy" }, token);
+  const firstMatch = room.matchId;
+  await request(path + "/replay", { difficulty: "hard" }, token, 409);
+  const value = room.puzzle.board.flat().reduce((count, stack) => count + stack, 0);
+  await request(path + "/answer", { round: 0, gameIndex: 0, matchId: room.matchId, value }, token);
+  now += 3000;
+  room = await request(path, undefined, token);
+  assert.equal(room.stage, "finished");
+  assert.ok(room.players[0].totalScore > 0);
+
+  await request(path + "/replay", { difficulty: "random" }, token, 400);
+  await request(path + "/replay", {}, token, 400);
+  assert.equal((await request(path, undefined, token)).stage, "finished");
+
+  room = await request(path + "/replay", { difficulty: "hard" }, token);
+  assert.equal(room.stage, "question");
+  assert.notEqual(room.matchId, firstMatch);
+  assert.equal(room.settings.game, GAME_ID);
+  assert.equal(room.settings.difficulty, "hard");
+  assert.equal(room.players[0].totalScore, 0);
+  assert.equal(room.players[0].pieces, room.settings.startingPieces);
+  assert.equal(room.players.length, 1);
+
+  // A game with opponents seats its computers again at the room bot level. Circuit closes on its timers alone.
+  const other = await request("", { title: "연습", name: "혼자", mode: "practice" }, undefined, 201);
+  const otherPath = "/" + other.state.code;
+  room = await request(otherPath + "/start", { game: "circuit", difficulty: "easy" }, other.token);
+  for (let step = 0; step < 60 && room.stage !== "finished"; step += 1) {
+    now += 60000;
+    room = await request(otherPath, undefined, other.token);
+  }
+  assert.equal(room.stage, "finished");
+  room = await request(otherPath + "/replay", { difficulty: "normal" }, other.token);
+  assert.equal(room.stage, "question");
+  assert.equal(room.settings.game, "circuit");
+  assert.equal(room.settings.difficulty, "normal");
+  assert.deepEqual(room.players.map(player => player.bot), [false, true, true, true]);
+  assert.equal(room.settings.botDifficulty, "normal");
+});
+
+test("replay is refused outside practice rooms", async t => {
+  const now = Date.now();
+  const request = await roomClient(t, () => now);
+  const owner = await request("", { title: "대기실", name: "방장", mode: "casual" }, undefined, 201);
+  const path = "/" + owner.state.code;
+  await request(path + "/start", { game: GAME_ID }, owner.token);
+  await request(path + "/replay", { difficulty: "hard" }, owner.token, 409);
+});
+
 test("a wrong cube answer locks the terminal for twenty seconds and the last unsolved player ranks last", async t => {
   let now = Date.now();
   const request = await roomClient(t, () => now);
