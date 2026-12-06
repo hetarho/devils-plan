@@ -73,6 +73,7 @@
 - 261206 decided GAMES-20: 허용 오차 → 게임당 시드 고정 400판, normal 45–55%, beginner 30% 이하, expert 70% 이상, 6석은 평균 생존율 ±5점과 양 끝 ±10점 이상, 단계마다 상승 (alt: 1000판·±3점 | 순서만 확인)
 - 261206 decided GAMES-20: 실제 사람 비교 절차 → 연습 1판을 마친 규칙 숙지 플레이어 10명 이상·게임당 100판 이상, 95% 구간이 허용 오차를 벗어나면 재조정, 그 전까지 보고서는 시뮬레이션 추정이라고 적음 (alt: 30판 소규모 | 서비스 기록 수집 — 개인정보 정책이 없어 채택하지 않음)
 - 261206 decided T071: Beginner step below easy where easy is already random: Roulette rechecks a tile its own checks show as a penalty about half the time; Heavy 13 picks the heaviest public stand colour about half the time; expert Roulette always deposits as the notes say though 1500-seed survival stays within noise of hard (alt: beginner spends more credits per turn / leave tuning to T079)
+- 261206 decided GAMES-11 T072: 미스터리 거래소 봇이 공개 단계(insight) 이후 규칙 전체를 쓰는 기존 추론 모델 → 유지하고 새 단계로 넓히지 않음(expert는 hard와 같은 단계), 결과 limits에 기록 (alt: 자리가 본 문장 조각만 읽는 게이트로 바꿔 normal·hard 세기를 다시 맞춤)
 
 ## unlanded
 | id | tag | branch | commit | at |
