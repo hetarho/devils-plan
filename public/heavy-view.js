@@ -1,8 +1,12 @@
-import { animate, atlasSprite, burst, sound } from "./effects.js";
-import { arrive, carry, drop, places, resettle } from "./motion.js";
+import { animate, atlasSprite, banner, burst, sound } from "./effects.js";
+import { arrive, carry, drop, places, play, resettle } from "./motion.js";
 import { createInfo } from "./play-info.js";
 
 const shades = ["적색", "녹색", "청색", "무지개"];
+// The weight that topples a stand (games/heavy-table.mjs `capacity`). A stand this close to it carries a warning sign.
+const LIMIT = 13;
+const NEAR = 3;
+const total = stack => stack.reduce((sum, stone) => sum + stone, 0);
 // Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint) and the first-player marker.
 const ATLAS = "/assets/matches/heavy-atlas.webp";
 const ROCK = 0, STAND = 7, CHIP = 10, FIRST = 14;
@@ -98,7 +102,8 @@ export function createHeavyView(target, onPlay) {
       const plate = button(`heavy-rack heavy-tint-${index}`, "", () => place(plate));
       plate.dataset.stack = index;
       plate.disabled = !canPlace(index);
-      plate.setAttribute("aria-label", `${shades[index]} 받침대 · 무게 합 ${stack.reduce((total, stone) => total + stone, 0)}`);
+      const sum = total(stack);
+      plate.setAttribute("aria-label", `${shades[index]} 받침대 · 무게 합 ${sum}`);
       const blocks = element("span", "heavy-block-stack");
       const top = stack.slice(-8).reverse();
       // Each rock lies over the ones beneath it, so a number is never covered by the rock under it.
@@ -108,10 +113,20 @@ export function createHeavyView(target, onPlay) {
         return picture;
       }));
       if (stack.length > top.length) blocks.append(element("span", "heavy-more", "+" + (stack.length - top.length)));
-      const plinth = element("span", "heavy-plinth", shades[index]);
-      plinth.prepend(sprite(STAND + index));
-      plate.append(blocks, plinth,
-        element("span", "heavy-weight", `합 ${stack.reduce((total, stone) => total + stone, 0)} · ${stack.length}개`));
+      // The total against the limit is the stand's face; the colour and the rock count are its caption.
+      const base = element("span", "heavy-base");
+      const plinth = element("span", "heavy-plinth");
+      const face = element("span", "heavy-total display-text");
+      face.append(element("b", "", String(sum)), element("small", "", "/" + LIMIT));
+      plinth.append(sprite(STAND + index), face);
+      base.append(plinth);
+      if (sum >= LIMIT - NEAR) {
+        plate.classList.add("is-near");
+        const warn = element("span", "heavy-warn", "!");
+        warn.setAttribute("aria-hidden", "true");
+        base.append(warn);
+      }
+      plate.append(blocks, base, element("span", "heavy-weight", `${shades[index]} · 바위 ${stack.length}개`));
       return plate;
     }));
   }
@@ -182,7 +197,7 @@ export function createHeavyView(target, onPlay) {
     }));
   }
 
-  function showTray() {
+  function showTray(redealt) {
     tray.replaceChildren();
     lock = undefined;
     const mine = current();
@@ -218,6 +233,11 @@ export function createHeavyView(target, onPlay) {
       lock = button("frame primary", "칩과 바위 뒤집어 놓기", () => send(lock, { action: "select", weight, tint }));
       tray.append(cards, chips, lock);
       syncChoice();
+      // A fresh set is dealt into the hand one piece after another. The pieces grow in place, so a press meant for one
+      // still lands on it while they come in.
+      if (redealt) for (const [order, piece] of [...cards.children, ...chips.children].entries()) {
+        play(piece, [{ scale: .5, opacity: 0 }, { scale: 1.1, opacity: 1, offset: .6 }, { scale: 1 }], { duration: 380, delay: 120 + order * 50, fill: "backwards" });
+      }
     } else if (view.phase === "reveal") {
       tray.append(element("h3", "", "색 칩 공개"), element("p", "", "모두가 낸 색 칩을 먼저 보여 드려요. 곧 바위 카드를 뒤집고 놓는 순서를 정해요."));
     } else if (view.activeId === self && view.forced) {
@@ -260,13 +280,16 @@ export function createHeavyView(target, onPlay) {
       const before = view;
       view = next;
       self = selfId;
+      // Round 8 starts the second set: everyone is dealt a new hand and the stands keep their rocks.
+      const redealt = Boolean(before && before.round < 8 && next.round === 8 && next.phase === "select");
+      if (redealt) banner({ title: "2세트", detail: "바위와 칩을 새로 받았어요 · 받침대는 그대로", sound: "reveal", hold: 1250 });
       if (changed) {
         weight = tint = dragging = undefined;
         showRacks();
         showPlacement(before);
         showLog();
       }
-      if (changed || mineChanged) showTray();
+      if (changed || mineChanged) showTray(redealt);
       showSeats(before);
       const active = view.seats.find(seat => seat.id === view.activeId);
       turnLabel.textContent = view.phase === "finished" ? "벌점 정산" : `${view.round} / ${view.limit}라운드 · ${active ?
