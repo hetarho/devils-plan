@@ -49,6 +49,7 @@
 - 261205 parked -: Idle rooms never expire: a room nobody polls stays in memory and in the public room list until the next rollout (cap 200). Found when a post-deploy smoke test left room 374158 behind. Expiring idle rooms changes what players see, so the owner decides.
 
 ## log
+- 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
 - 261206 gusta-create-task review/play-info-261206 start
 - 261205 T058 integrated
 - 261205 T057 integrated
@@ -68,4 +69,3 @@
 - 261205 fix equation-code: show the seal validation reason and distinguish typed submissions
 - 261205 T046 integrated
 - 261205 T048 integrated
-- 261205 T047 done
