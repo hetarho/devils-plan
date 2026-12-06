@@ -69,6 +69,7 @@
 - 261206 decided GAMES-20 T077 T078 T079: 보정할 대표 게임과 기준 → Wall Go·Point Gomoku 1:1과 6석 Russian Roulette 생존율, 봇 판단 코드와 분리된 각 좌석 시야만 쓰는 스크립트 기준 플레이어 (alt: HIT, STAY | Heavy 13 — 진행 중인 화면 태스크 T060–T064가 같은 파일을 건드림)
 - 261206 decided GAMES-20 T075: 상대 판단이 없는 퍼즐 경주의 보통 풀이 시간 → 시뮬레이션하지 않고 현재 normal 값을 평균 플레이어 추정치로 유지·보고서에 명시 (alt: 외부 풀이 기록으로 환산 | 사내 측정)
 - 261206 decided T070 T076: 구현 순서와 공용 계약 → public/bot-levels.js 한 목록과 levelTable(키 누락 시 오류)·단계 확장 규칙을 먼저 두고, 게임군별로 양 끝을 붙인 뒤 마지막에 서버·로비에 노출, 5단계 스윕은 games/matches/bot-levels.test.mjs에 둠 (alt: 서버부터 열고 미지원 게임은 fallback | test.mjs 스윕 확장)
+- 261206 decided GAMES-20: 허용 오차 → 게임당 시드 고정 400판, normal 45–55%, beginner 30% 이하, expert 70% 이상, 6석은 평균 생존율 ±5점과 양 끝 ±10점 이상, 단계마다 상승 (alt: 1000판·±3점 | 순서만 확인)
 
 ## unlanded
 | id | tag | branch | commit | at |
