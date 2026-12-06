@@ -105,6 +105,7 @@
 | T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 
 ## log
+- 261206 allcal plan-push pending (integration-frozen): planning commit 6a1f5d2 kept with T086–T098; rerun vibe plan-push after the frozen integration ends
 - 261206 gusta-update-ssot GAMES r26 GAMES-20✎ (all-game normal calibration); gusta-create-task GAMES → T086–T098
 - 261206 hud: deploy 2 live — CI/CD run 47631575437 test/build/rollout success, Workers Builds success; live check at 390x664 of HIT STAY, Russian Roulette and Gem Black Market: no page scroll, no cut names, no control off screen
 - 261206 gusta-update-ssot GAMES start (allcal request: calibrate normal in every other game)
@@ -124,4 +125,3 @@
 - 261206 hud: Point Gomoku scouted, F29–F37 adopted, T080–T081 planned; Heavy 13 resubmitted for round-3 review
 - 261206 T077 done
 - 261206 T076 done
-- 261206 T075 done
