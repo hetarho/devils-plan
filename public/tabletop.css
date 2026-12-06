@@ -117,9 +117,18 @@
 }
 
 #variant-board:has(.gomoku-table) { padding: 0; }
-.gomoku-table { background: radial-gradient(ellipse at 50% 25%, #57462e, #31271d 64%, #211b16); padding: clamp(12px, 2.5vw, 26px); }
+.gomoku-table {
+  /* The board's own padding around the outer lines, shared with the layout that keeps the board's least size. */
+  --gomoku-pad: clamp(4px, 1.2vw, 14px);
+  background: radial-gradient(ellipse at 50% 25%, #57462e, #31271d 64%, #211b16); padding: clamp(12px, 2.5vw, 26px);
+}
+.gomoku-head { min-width: 0; }
+.gomoku-table .gomoku-message { line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Who took the last round's points: one line under the message that keeps its room from the first round on. */
+.gomoku-last { display: flex; align-items: center; gap: 0 5px; min-height: 18px; margin: 0; font-size: 14px; line-height: 18px; font-weight: 700; color: #f0dcb6; white-space: nowrap; overflow: hidden; }
 .gomoku-message { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #ffe5b9; }
 .gomoku-seats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #f9e5c1; margin-bottom: 12px; }
+.gomoku-table .gomoku-seats { flex-wrap: nowrap; align-items: center; min-height: 22px; white-space: nowrap; }
 .gomoku-seats span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; border: 1px solid #c5ac82; background: #231f1c; }
 .gomoku-seats .gomoku-white-label::before { background: #e8dcc1; }
 .gomoku-grid {
@@ -127,7 +136,7 @@
   grid-template-columns: repeat(var(--gomoku-size, 19), 1fr);
   width: min(100%, 600px);
   margin: 0 auto;
-  padding: clamp(7px, 1.6vw, 14px);
+  padding: var(--gomoku-pad, clamp(7px, 1.6vw, 14px));
   aspect-ratio: 1;
   border-radius: 7px;
   background: repeating-linear-gradient(87deg, #ffffff00 0 9px, #7d522731 11px 12px), linear-gradient(145deg, #e7bb7a, #bd8853 93%);
@@ -153,23 +162,68 @@
 .gomoku-cell.five::before { outline: 2px solid #7a5233; outline-offset: 0; }
 .gomoku-cell.recent:not(.five)::before { outline: 1px dashed #805a32; outline-offset: 0; }
 .gomoku-cell.marked:not(.black):not(.ivory)::before { animation: fx-pop .28s cubic-bezier(.2, 1.5, .4, 1); }
+/* While the chips are bid, a marked point carries its number in the line, the number its stepper carries, and my chips on it
+   stand beside it on a betting chip, across the line (--stake-x and --stake-y), so no number covers the next point. */
+.gomoku-grid { --gomoku-cell: calc((min(100cqw, 100cqh) - var(--gomoku-edge, 14px) - 2 * var(--gomoku-pad, 7px)) / var(--gomoku-size, 19)); }
+.gomoku-cell[data-order] { z-index: 2; }
+.gomoku-cell.marked[data-order]::before {
+  content: attr(data-order); display: grid; place-items: center;
+  color: #fff3d6; font-weight: 850; font-size: max(10px, calc(var(--gomoku-cell) * .62)); line-height: 1; text-shadow: 0 1px 2px #000, 0 0 3px #000c;
+}
+.gomoku-cell.marked[data-stake]:not(.black):not(.ivory)::after {
+  content: attr(data-stake); position: absolute; z-index: 1; inset: auto;
+  left: calc(50% + var(--stake-x, 0) * 92%); top: calc(50% + var(--stake-y, -1) * 92%); translate: -50% -50%;
+  width: max(18px, 118%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 90%, #0000);
+  color: #281d11; font-weight: 850; font-size: max(11px, calc(var(--gomoku-cell) * .66)); line-height: 1; text-shadow: 0 1px 0 #ffffff60;
+  filter: drop-shadow(0 1px 1px #000b); pointer-events: none;
+}
 .gomoku-cell.five::before { animation: gomoku-five .8s ease-in-out infinite alternate; }
 .gomoku-cell.gomoku-landed { z-index: 1; }
 .gomoku-cell.gomoku-landed::before { animation: gomoku-land .44s cubic-bezier(.3, .7, .4, 1) both; animation-delay: calc(var(--order, 0) * 140ms); }
 @keyframes gomoku-land { from { translate: 0 -80%; scale: 1.5; opacity: 0; } 62% { translate: 0 0; scale: 1; opacity: 1; } 80% { scale: 1.12; } }
 @keyframes gomoku-five { to { box-shadow: 0 0 0 3px #ffe9b8, 0 0 14px 5px #ffc15a; filter: drop-shadow(0 2px 2px #39251baa) brightness(1.14); } }
-.gomoku-tray { margin-top: 20px; color: #f4e5ca; }
+.gomoku-tray { margin-top: 20px; color: #f4e5ca; container-type: inline-size; }
 .gomoku-title { margin: 0 0 4px; font-size: 16px; }
 .gomoku-instructions { font-size: 12px; color: #e2d0b3; margin: 0 0 10px; }
 .gomoku-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
-.gomoku-vote { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; align-items: center; text-align: center; padding: 5px; background: #282119; border-radius: 5px; }
-.gomoku-vote strong { grid-column: 1 / -1; font-size: 11px; }
-.gomoku-vote button { padding: 4px 8px; min-height: 32px; }
+/* My bid: one row per marked point (its number, minus, my chips, plus), my purse and what the rest carries over, and the
+   button that sends it. Under the board the rows stand beside the purse; in a narrow column they stack under it. */
+.gomoku-tray.is-betting .gomoku-controls { display: grid; gap: 4px 10px; align-items: start; grid-template: "wallet" auto "votes" auto "confirm" auto / minmax(0, 1fr); }
+@container (min-width: 320px) {
+  .gomoku-tray.is-betting .gomoku-controls { grid-template: "votes wallet" auto "votes confirm" 1fr / auto minmax(0, 1fr); }
+  .gomoku-tray.is-betting .gomoku-where { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The rows share their columns, so the steppers and the chips line up from point to point. */
+.gomoku-votes { grid-area: votes; display: grid; grid-template-columns: 22px auto repeat(3, auto); gap: 2px 3px; }
+.gomoku-vote {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: 44px; padding: 0 2px;
+  border-radius: 22px; background: linear-gradient(90deg, #0000004d, #00000026);
+}
+.gomoku-where { font-size: 13px; color: #e2d0b3; white-space: nowrap; padding-inline: 4px; }
+.gomoku-vote button { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 20px; line-height: 1; }
+.gomoku-order {
+  width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; font-weight: 850; line-height: 1;
+  color: #fff3d6; background: radial-gradient(circle at 35% 30%, #a77c42, #5d3f1e); box-shadow: 0 0 0 2px #d6ad66, 0 1px 3px #000a;
+}
 .gomoku-coin {
-  width: 34px; height: 34px; line-height: 34px; border-radius: 50%; color: #281d11; font-weight: 800; font-size: 12px; text-shadow: 0 1px 0 #ffffff45;
+  width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; color: #281d11; font-weight: 850; font-size: 15px; text-shadow: 0 1px 0 #ffffff60;
   background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 98%, #0000) center / 80% 80% no-repeat;
   filter: drop-shadow(0 2px 2px #0008);
 }
+.gomoku-vote .gomoku-coin { margin-inline: 1px; }
+.gomoku-wallet { grid-area: wallet; display: grid; gap: 2px; min-width: 0; }
+.gomoku-purse { display: grid; grid-template: "stack label" auto "stack left" auto / auto minmax(0, 1fr); gap: 0 8px; align-items: center; }
+.gomoku-stack { --sprite-size: 38px; grid-area: stack; filter: drop-shadow(0 3px 3px #000a); transition: opacity .2s, filter .2s; }
+.gomoku-purse-label { grid-area: label; font-size: 12px; line-height: 14px; color: #e2d0b3; white-space: nowrap; }
+.gomoku-left { grid-area: left; margin: 0; font-size: 18px; line-height: 24px; font-weight: 750; color: #e2d0b3; white-space: nowrap; }
+.gomoku-left strong { font-family: var(--font-display); font-size: 24px; font-weight: 650; color: #ffe5b9; }
+/* With every chip placed the stack is gone from the purse and the label says so: more than a colour changes. */
+.gomoku-purse.is-spent .gomoku-stack { opacity: .3; filter: grayscale(1); }
+.gomoku-purse.is-spent .gomoku-purse-label { color: #ffe5b9; font-weight: 750; }
+.gomoku-purse.is-spent .gomoku-left strong { color: #c7b28c; }
+.gomoku-note { margin: 0; font-size: 12px; line-height: 14px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
+.gomoku-controls > .gomoku-confirm { grid-area: confirm; align-self: end; min-height: 44px; }
 .gomoku-rules { margin-top: 14px; color: #e2d0b3; font-size: 12px; }
 .gomoku-rules summary { cursor: pointer; }
 .gomoku-rules p { margin: 5px 0 0; }

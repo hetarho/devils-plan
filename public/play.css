@@ -231,13 +231,13 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 /* Wall Go and Point Gomoku: the board fills the room the table has; the seats and my tray sit along its far edge. */
 #game #variant-board { grid-template-columns: minmax(0, 1fr); }
 #game #variant-board:has(.board-fit), #game #variant-board:has(.garden-table) { height: 100%; grid-template-rows: minmax(0, 1fr); }
-#game .wall-table, #game .gomoku-table {
+#game .wall-table {
   height: 100%; display: grid; gap: 8px 16px; padding: clamp(10px, 1.5vw, 20px);
   grid-template: "msg" auto "seats" auto "board" minmax(200px, 1fr) "tray" auto / minmax(0, 1fr);
 }
-#game .wall-table > .gomoku-message, #game .gomoku-table > .gomoku-message { grid-area: msg; margin: 0; }
-#game .wall-roster, #game .gomoku-seats { grid-area: seats; margin: 0; }
-#game .wall-tray, #game .gomoku-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
+#game .wall-table > .gomoku-message { grid-area: msg; margin: 0; }
+#game .wall-roster { grid-area: seats; margin: 0; }
+#game .wall-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
 /* Wall Go keeps its board at one size and place: the rows around the board do not change with the turn or the phase.
    The tray under the board keeps the height of its tallest state: four lines of prompt, a prompt over the pawn-kind
    buttons, or three result rows. */
@@ -247,7 +247,42 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .wall-score { min-height: 24px; }
 .board-fit { grid-area: board; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
 #game .board-fit .wall-frame { width: calc(min(100cqw, 100cqh) - 22px); margin: 0; }
-#game .board-fit .gomoku-grid { width: calc(min(100cqw, 100cqh) - 14px); margin: 0; }
+#game .board-fit .gomoku-grid { width: calc(min(100cqw, 100cqh) - var(--gomoku-edge)); margin: 0; }
+
+/* Point Gomoku keeps its board at one size and place for the whole game, the way Wall Go does: the tray under the board
+   keeps the height of its tallest state, the bid (three stepper rows beside my purse and the button), and the choosing,
+   waiting and end states use the same room. A point is never drawn below --gomoku-point: when the table cannot hold
+   that board, the table grows and the stage scrolls it as one piece, unzoomed, so the points and the tray keep their size. */
+#game #variant-board:has(.gomoku-table) { height: auto; min-height: 100%; zoom: 1 !important; }
+#game .gomoku-table {
+  --gomoku-point: 15px;
+  --gomoku-edge: 6px;
+  --gomoku-tray: 136px;
+  --gomoku-board: calc(var(--gomoku-size, 19) * var(--gomoku-point) + 2 * var(--gomoku-pad) + var(--gomoku-edge));
+  min-height: 100cqh; display: grid; gap: 3px 16px; padding: 4px 10px;
+  grid-template: "msg" auto "seats" auto "board" minmax(var(--gomoku-board), 1fr) "tray" var(--gomoku-tray) / minmax(0, 1fr);
+}
+#game .gomoku-table > .gomoku-head { grid-area: msg; }
+#game .gomoku-seats { grid-area: seats; margin: 0; }
+#game .gomoku-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
+#game .gomoku-tray:not(.is-betting) .gomoku-controls { margin-top: 2px; }
+/* Under the board, the board stands on the tray: the room the table has to spare stays between the seats and the board.
+   When the game is over the play shell adds its row above the table and the stage loses that much at its top; the board
+   stands where it stood. On a stage too short to keep the message and the seats above it as well, they move under the
+   board into the room the bid had (the tray's title gives way, the message names the result), and the board keeps the
+   size it had during the game (--gomoku-held, measured by the view when the game ends). */
+#game .gomoku-table .board-fit { place-items: end center; }
+#game .gomoku-table .board-fit .gomoku-grid { margin-bottom: var(--gomoku-edge); }
+#game .gomoku-table > .gomoku-head { min-height: 40px; }
+@container stage (max-height: 559px) and (max-aspect-ratio: 5 / 4) {
+  #game .gomoku-table.is-over {
+    grid-template: "board" minmax(0, 1fr) "msg" 40px "seats" 22px "tray" calc(var(--gomoku-tray) - 68px) / minmax(0, 1fr);
+  }
+  #game .gomoku-table.is-over .board-fit .gomoku-grid { width: var(--gomoku-held, calc(min(100cqw, 100cqh) - var(--gomoku-edge))); }
+  #game .gomoku-table.is-over .gomoku-title { display: none; }
+}
+/* A stage too narrow for the rows beside the purse stacks them, and the tray takes the height of that. */
+@container stage (max-width: 339px) { #game .gomoku-table { --gomoku-tray: 248px; } }
 
 /* Garden: the park takes the room between the turn bar and the tile tray. */
 #game .garden-table { height: 100%; min-width: 0; display: flex; flex-direction: column; }
@@ -281,10 +316,22 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 
 /* A wide stage: the seats and trays of the other tables stand beside the board. */
 @container stage (min-width: 560px) and (min-aspect-ratio: 5 / 4) {
-  #game .wall-table, #game .gomoku-table {
+  #game .wall-table {
     grid-template: "msg msg" auto "board seats" auto "board tray" minmax(0, 1fr) / minmax(0, 1fr) clamp(230px, 31cqw, 380px);
   }
-  #game .wall-tray, #game .gomoku-tray { overflow: hidden auto; scrollbar-width: thin; }
+  #game .wall-tray { overflow: hidden auto; scrollbar-width: thin; }
+  /* Beside the board the tray takes the height that is left, and holds the bid without scrolling; the seats may take two lines. */
+  #game .gomoku-seats { flex-wrap: wrap; row-gap: 4px; }
+  #game .gomoku-table .board-fit { place-items: center; }
+  #game .gomoku-table .board-fit .gomoku-grid { margin-bottom: 0; }
+  /* The line of the last round stands at the head of that column, so it takes no room from the board. */
+  #game .gomoku-table {
+    gap: 8px 16px; padding: clamp(10px, 1.5vw, 20px);
+    grid-template: "msg msg" auto "board last" auto "board seats" auto "board tray" minmax(0, 1fr) / minmax(0, 1fr) clamp(230px, 31cqw, 380px);
+  }
+  #game .gomoku-table > .gomoku-head { display: contents; }
+  #game .gomoku-head > .gomoku-message { grid-area: msg; }
+  #game .gomoku-head > .gomoku-last { grid-area: last; }
   #game .wall-tray { min-height: 0; }
   /* Beside the board the tray has the height to spare, so a result row or the note of a passed turn may take a second line. */
   #game .wall-score { flex-wrap: wrap; row-gap: 0; }
@@ -460,7 +507,13 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game [data-match-layout="poker"] .match-surfaces:has([data-match-style="poker-shared"]) > :not([data-match-style^="poker-"]) { grid-column: 2; }
   /* Every pixel of height goes to the table: the title and the rules move over the dock. */
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
-    #game .wall-table, #game .gomoku-table { grid-template-areas: "board msg" "board seats" "board tray"; grid-template-rows: auto auto minmax(0, 1fr); }
+    #game .wall-table { grid-template-areas: "board msg" "board seats" "board tray"; grid-template-rows: auto auto minmax(0, 1fr); }
+    /* Sideways the board column is as wide as the board is tall. A board that would fall below its least points makes the
+       table taller than the stage, and the stage scrolls the table as one piece; the tray beside it stays whole in view. */
+    #game .gomoku-table {
+      gap: 3px 16px; padding: 4px 10px; min-height: max(100cqh, var(--gomoku-board) + 8px);
+      grid-template: "board msg" auto "board last" auto "board seats" auto "board tray" minmax(0, 1fr) / max(var(--gomoku-board), 100cqh - 8px) minmax(0, 1fr);
+    }
     #game .wall-turn { font-size: 15px; }
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
