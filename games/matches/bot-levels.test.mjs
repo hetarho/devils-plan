@@ -69,7 +69,8 @@ function answerStats(game, level) {
 test("cube and flag bot answers come sooner and are right more often at each higher level", () => {
   for (const game of [GAME_ID, "flag-memory"]) {
     const stats = Object.fromEntries(BOT_LEVEL_IDS.map(level => [level, answerStats(game, level)]));
-    for (const [lower, higher] of [["beginner", "easy"], ["hard", "expert"]]) {
+    // Every adjacent pair, since the calibrated `normal` (T087) moved easy and beginner to keep the order.
+    for (const [lower, higher] of BOT_LEVEL_IDS.slice(1).map((level, index) => [BOT_LEVEL_IDS[index], level])) {
       assert.ok(stats[higher].time < stats[lower].time, `${game} ${higher} answers sooner than ${lower}`);
       assert.ok(stats[higher].right > stats[lower].right, `${game} ${higher} is right more often than ${lower}`);
     }

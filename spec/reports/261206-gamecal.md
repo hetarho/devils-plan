@@ -3,6 +3,7 @@
 
 ## done
 - task T086: shared calibration harness for registry matches (`games/calibration/harness.mjs`) and this report's inventory (GAMES-20).
+- task T087: Cube Count and Flags Around the World room quiz replays and reference players; `normal` tuned to 54.9% and 52.3% on seed 2 (sections under checks).
 - Every rate in this report is a simulated estimate against a scripted reference player, never a measured human rate. A human check is still needed: no human comparison has been made.
 - Harness (`node games/calibration/simulate.mjs <game> [--matches N] [--seed S] [--levels …] [--seats N] [--variant V]`)
   - A registry adapter names its match in `games/matches/registry.mjs` and a reference factory `createReference(id, seed, options)` returning `{ plan(view, now) }`. A reference sees only `rules.view(game, id, now)` of its own seat and acts through `rules.act`; a rejected move stops the run with its reason.
@@ -23,7 +24,7 @@
   | game | engine | seats | measure | target | owner |
   |---|---|---|---|---|---|
   | 양자택일 `branch-choice` (+ Garden, cube stage, votes) | `games/matches/economy-either.mjs`, `games/garden.mjs` | 4, or the smallest table `create` accepts | rank | 50% | T092 |
-  | 큐브 세기 `cube-count` | `games/engine.mjs` + `games/bots.mjs`, room flow in `server.mjs` | 4 | rank by solve order | 50% | T087 |
+  | 큐브 세기 `cube-count` | `games/engine.mjs` + `games/bots.mjs`, room flow in `server.mjs` | 4 | rank by solve order | 50% | T087: `normal` 54.9% (50.9–59.0%), was 75.2% |
   | 네모 세기 `rect-sum` individual and exile | `games/matches/arena.mjs` | 4 | rank; exile survival | 50%; exile table survival share | T088 (team mode not calibrated) |
   | 기억 포커 `memory-hands` | `games/matches/private-cards.mjs` | 4 | rank | 50% | T093 |
   | 무거운 13 `shelf` | `games/heavy-table.mjs`, dedicated adapter | 4 | rank or survival | 50% or table survival share | T096 |
@@ -41,7 +42,7 @@
   | 대칭 퍼즐 `symmetric` | `games/matches/workbench-symmetry.mjs` | 3 | rank by finish | 50% | T097 |
   | 벽바둑 2 `boundary` | `games/wall-board.mjs` | 2 | win rate | 50% | T077, kept: [botcal](261206-botcal.md) `normal` 50.4% (45.5–55.2%) |
   | 히든 워드 `word-compass` | `games/matches/hidden-word.mjs` | 4 | rank | 50% | T094 |
-  | 만국기 `flag-memory` | `games/engine.mjs` + `games/bots.mjs`, room flow in `server.mjs` | 3 | rank by score | 50% | T087 |
+  | 만국기 `flag-memory` | `games/engine.mjs` + `games/bots.mjs`, room flow in `server.mjs` | 3 | rank by score | 50% | T087: `normal` 52.3% (48.7–56.0%), was 16.6% |
   | 수식의 탑 `equation-tower` | `games/matches/workbench-tower.mjs` | 3 | rank | 50% | T098 |
   | 포인트 오목 `link-auction` | `games/gomoku.mjs` | 2 | win rate | 50% | T078, kept: [botcal](261206-botcal.md) `normal` 51.9% (47.0–56.7%) |
   | HIT, STAY `draw-limit` | `games/matches/economy-hit.mjs` | 4 | rank | 50% | T090 |
@@ -51,8 +52,31 @@
   | 수식 신호등 `equation-code` | `games/matches/private-duels.mjs` | 2 | win rate | 50% | T095 |
   - Rectangle Count team mode and Either Or's nested Rectangle Count duel and Poker stages are measured through T088, T093 and T092; T098 closes the inventory.
   - Tolerance (GAMES-20) outside the representative games: `normal` within 5 points of its target, and each level at least as strong as the level below it.
+- 큐브 세기 Cube Count (T087). A simulated estimate against a scripted reference player; a human check is still needed.
+  - Measure and target: the bot's relative rank by solve order, unsolved seats tied last (the room's points 1 − (rank − 1)/4, unsolved 0), target 50%. The 1/N win share is printed alongside (target 25%).
+  - Comparison group: 4 seats, one bot and three reference seats, the bot's seat index rotating 0–3. Room difficulty `normal`, one board per match (catalogue).
+  - Replay (`node games/calibration/simulate.mjs cube-count`): a dedicated room quiz adapter. Boards from `createGameQuiz` (`games/engine.mjs`), the bot queue from the server's `planBotAnswers` with the 20-second lock, and the `server.mjs` race rules: a wrong answer locks that seat for 20 s, the board closes once all but one seat have solved it. Not replayed: the HTTP room layer, the countdown and the rotating 3D view itself.
+  - Reference (`games/calibration/reference-quiz.mjs`), a bounded counting model over `view.board`, constants fixed before the baseline: 3000 ms to orient, then per occupied column 600 ms plus 300 ms per cube, each unit scaled by a uniform 0.75–1.25, and 1500 ms to enter. A column lower than its neighbour in front of it in the starting view is read one cube short with chance 10%. After a wrong answer it recounts and submits when the recount and the lock are over. On normal boards it is right first time in 73% of 400 boards, median 22.7 s (p10 18.6 s, p90 27.0 s).
+  - Baseline, `--seed 1`, 100 matches: `normal` 72.0% (64.1–79.9%); beginner 30.3%, easy 56.0%, hard 87.7%, expert 95.3%. The `normal` bot answered in 9–15 s, faster than every correct reference, so the rank followed its accuracy alone.
+  - Tried on seed 1 (`normal` rank, 100 matches), timing: cube time 11–17 s 72.0%, 12–18 s 72.0%, 12.5–19 s 70.3%, 15–25 s 59.3%, 17–27 s 51.7%, 18–28 s 46.7%, 19–29 s 43.0%. 17–27 s (mean 22 s, by the reference median) verified at 49.3% (45.1–53.4%) on seed 2 with easy moved to 17.5–27.5 s and beginner to 18.5–28.5 s for the order, but the room test `test.mjs` "computer seats use a separate difficulty…" expects `easy` bots to answer a preset cube between 11.5 s and 20 s, and `test.mjs` is outside T087's touches. Not kept; sent to inbox as a suggest.
+  - Tried on seed 1, judgment with the old timings: `cubeAccuracy` 28 43.3%, 32 47.7%, 36 48.3%, 38 51.0%, 40 51.7%, 42 55.3%. Kept `normal` `cubeAccuracy` 38 with cube time 9–15 s.
+  - Order: easy `cubeAccuracy` moved from 43 to 37, only so that it decides no better than `normal`. Every other cube value stays.
+  - After, `--seed 1`, 100 matches: beginner 30.3%, easy 49.3%, normal 51.0% (42.7–59.3%), hard 87.7%, expert 95.3%.
+  - Verified, `--seed 2`: `normal` 400 matches 54.9% (50.9–59.0%), was 75.2% (71.6–78.9%) with the old values. 100 matches each: beginner 28.7% (21.7–35.6%), easy 47.7% (39.5–55.8%), normal 51.0% (42.8–59.2%), hard 90.0% (84.7–95.3%), expert 97.3% (94.6–100.0%); before: beginner 28.7%, easy 55.0%, normal 72.7%, hard 90.0%, expert 97.3%. Within tolerance at its upper edge (the interval leaves out 50%), levels in order.
+  - The kept `normal` bot answers in 9–15 s and is wrong first 62% of the time, where the reference takes about 22.7 s and is wrong first 27% of the time. The rank is even, but the way the computer plays is not a person's. The timing setting above matches a person better.
+  - Not calibrated: Either Or's own cube stage (`cubePace`, T092) and the preset series without a lock.
+- 만국기 Flags Around the World (T087). A simulated estimate against a scripted reference player; a human check is still needed.
+  - Measure and target: the bot's relative rank by match score (the sum of the per-round fraction of correct picks), ties shared, target 50%. The 1/N win share is printed alongside (target 33.3%).
+  - Comparison group: 3 seats, one bot and two reference seats, the bot's seat index rotating 0–2. Room difficulty `normal`: ten flags shown three times, five targets among 25 choices, a 60-second answer window, three rounds (catalogue).
+  - Replay (`node games/calibration/simulate.mjs flag-memory`): rounds from `createGameQuiz`, the bot answers from `planBotAnswers`, each answer judged with the puzzle's own judge, picks after the window lost. Not replayed: the HTTP room layer and the extra round for tied lowest seats, which adds no score in a lobby room.
+  - Reference, a bounded memory model over the observation slides and the answer grid, constants fixed before the baseline: each exposure stores a flag with chance min(1, 4 / distinct flags) (a working memory of about four items), so a flag shown three times among ten is remembered with chance 1 − 0.6³ = 78.4%. It picks the remembered flags it finds on the grid first and guesses the rest among the other choices, 1000 ms to take in the grid and 2500 ms per pick.
+  - Baseline, `--seed 1`, 100 matches: `normal` 18.0% (12.7–23.3%); beginner 0.0%, easy 0.8%, hard 60.5%, expert 91.8%. Each bot pick is right with its `accuracy` 66%, against the reference's 78% memory plus lucky guesses.
+  - Split: `accuracy` served both games, so the profile now has `cubeAccuracy` and `flagAccuracy` in the same table; both start from the old `accuracy` of each level, and the two games are tuned apart (Cube above, `flagAccuracy` here).
+  - Tried on seed 1 (`normal` rank, 100 matches): `flagAccuracy` 76 35.0%, 78 39.8%, 80 44.8%, 81 47.5%, 82 53.0%. Kept 81, below hard's 84. Answer times do not decide the score and stay.
+  - Verified, `--seed 2`: `normal` 400 matches 52.3% (48.7–56.0%), was 16.6% (13.8–19.3%). 100 matches each: beginner 0.0%, easy 1.0% (0.0–2.2%), normal 57.0% (49.1–64.9%), hard 62.0% (54.4–69.6%), expert 91.0% (87.0–95.0%); before: beginner 0.0%, easy 1.0%, normal 23.5%, hard 62.0%, expert 91.0%. Within tolerance, levels in order. Beginner and easy almost never beat two average players; GAMES-20 sets no bound for them outside the representative games.
+  - Not calibrated: the easy and hard room difficulties of either game.
 - Harness demo (T086), not a calibration result: `node games/calibration/simulate.mjs demo --matches 10 --seed 1` runs HIT, STAY at four seats against a demo reference that plays the first control its view offers. Two runs printed identical output; the reference always hits, so the bot finishes first in every match.
 
 ## next
-- T087–T098: one adapter, reference player and game section per engine module, filling the inventory rows above.
+- T088–T098: one adapter, reference player and game section per engine module, filling the inventory rows above.
 - Human check (GAMES-20): until human play is available, every rate here stays a simulated estimate.

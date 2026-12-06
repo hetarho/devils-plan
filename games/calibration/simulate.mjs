@@ -1,6 +1,7 @@
 // Bot level calibration (GAMES-20): one bot seat against reference seats over seeded matches, per bot level.
 // Usage: node games/calibration/simulate.mjs <game> [--matches 400] [--seed 1] [--levels beginner,normal] [--seats N] [--variant V]
-// --seats and --variant apply to registry adapters (games/matches/registry.mjs, run through harness.mjs).
+// --seats applies to registry adapters (games/matches/registry.mjs, run through harness.mjs) and the room quiz
+// adapters cube-count and flag-memory; --variant to registry adapters only.
 // Not part of `npm test`; a full run takes minutes. The output depends only on the arguments.
 
 import { realpathSync } from "node:fs";
@@ -13,7 +14,10 @@ import { advanceRoulette, createRoulette, playTurn, rouletteMoveError, rouletteV
 import { createGomokuReference } from "./reference-gomoku.mjs";
 import { createRouletteReference } from "./reference-roulette.mjs";
 import { createWallReference } from "./reference-wall.mjs";
-import { BOT, runRegistry } from "./harness.mjs";
+import { createGameQuiz, memoryDuration } from "../engine.mjs";
+import { planBotAnswers } from "../bots.mjs";
+import { createCubeReference, createFlagReference } from "./reference-quiz.mjs";
+import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
 
@@ -25,6 +29,9 @@ const alternate = (adapter, game, players, seed, index) => adapter.lead(game, pl
 // Optional: seats (calibration table), variant, settings for create, tick (ms), measure "rank" | "survival",
 // scores(game) to override the outcome order, survived(game) and average(game) for survival.
 const registry = (game, adapter) => ({ ...adapter, game, registry: true });
+// A room quiz adapter replays a game of the room flow in server.mjs: play(level, seed, index, seats) returns the
+// match scores by seat, and the bot's relative rank is read from them as in harness.mjs.
+const quiz = (game, adapter) => ({ ...adapter, game, quiz: true });
 
 // Demo reference for the harness: on each turn it plays the first control its own view offers, and waits otherwise.
 // It shows the loop works; it is not an average player and its rates are not calibration results.
@@ -35,10 +42,91 @@ const createFirstControlReference = () => ({
   },
 });
 
+// Cube Count and Flags Around the World run in the room flow of server.mjs, not the match registry. These replays copy
+// only its race and scoring rules for a lobby room at room difficulty `normal`; the HTTP room layer is not replayed.
+// The bot queue is the server's own planBotAnswers.
+const cubeLockMs = 20000; // server.mjs cubeLockMs
+
+// Cube Count, one shared board (catalogue: one puzzle). A wrong answer locks that seat for 20 s. The board closes once
+// all but one seat have solved it. Points follow server.mjs submitCube: 1 − (solve rank − 1) / seats, unsolved 0,
+// so the relative rank is the solve order with the unsolved seat last.
+function playCube(level, seed, index, seats) {
+  const players = seatPlayers(seats, level, index);
+  const [puzzle] = createGameQuiz("cube-count", seed, { difficulty: "normal", rounds: 1, cubeHistory: [] });
+  const queue = planBotAnswers(players, puzzle, "normal", seed * 13 + 5, 0, cubeLockMs);
+  const references = new Map(players.filter(player => !player.bot)
+    .map((player, order) => [player.id, { reference: createCubeReference(seed * 7 + order + 1), rejected: [] }]));
+  for (const [id, seat] of references) queue.push({ id, ...seat.reference.plan(puzzle.view, 0) });
+  const position = id => players.findIndex(player => player.id === id);
+  const order = [];
+  const lockedUntil = {};
+  while (queue.length && order.length < Math.max(1, seats - 1)) {
+    queue.sort((first, second) => first.at - second.at || position(first.id) - position(second.id));
+    const { id, at, value } = queue.shift();
+    if (order.includes(id)) continue;
+    if (lockedUntil[id] > at) throw new Error(`cube match ${seed} at ${level}: ${id} answered while locked`);
+    if (value === puzzle.sample) {
+      order.push(id);
+      continue;
+    }
+    lockedUntil[id] = at + cubeLockMs;
+    const seat = references.get(id);
+    if (seat) {
+      seat.rejected.push(value);
+      queue.push({ id, ...seat.reference.plan(puzzle.view, at, seat.rejected) });
+    }
+  }
+  return Object.fromEntries(players.map(({ id }) => [id, order.includes(id) ? 1 - order.indexOf(id) / seats : 0]));
+}
+
+// Flags Around the World, three rounds (catalogue). Each round shows the observation slides, then the answer grid for
+// the answer window. Every seat's picks are judged with the puzzle's own judge (a fraction per correct pick); picks
+// still unsent when the window closes count as made by then. The extra round for tied lowest seats adds no score in a
+// lobby room, so it is not replayed.
+function playFlags(level, seed, index, seats, rounds = 3) {
+  const players = seatPlayers(seats, level, index);
+  const quizRounds = createGameQuiz("flag-memory", seed, { difficulty: "normal", rounds, flagHistory: [] });
+  const references = players.filter(player => !player.bot)
+    .map((player, order) => [player.id, createFlagReference(seed * 7 + order + 1)]);
+  const scores = Object.fromEntries(players.map(({ id }) => [id, 0]));
+  let now = 0;
+  quizRounds.forEach((puzzle, round) => {
+    const readyAt = now + memoryDuration(puzzle.view);
+    const closeAt = readyAt + puzzle.view.answerWindow;
+    const answers = new Map(planBotAnswers(players, puzzle, "normal", seed * 13 + round + 5, readyAt, 0)
+      .filter(answer => answer.at <= closeAt).map(answer => [answer.id, answer.value]));
+    for (const [id, reference] of references) {
+      const { picks } = reference.plan(puzzle.view, readyAt, closeAt);
+      if (picks.length) answers.set(id, picks.map(entry => entry.value));
+    }
+    for (const [id, value] of answers) scores[id] += puzzle.judge(value).points;
+    now = closeAt;
+  });
+  return scores;
+}
+
+function runQuiz(adapter, { name, matches, seed, levels, seats = adapter.seats }) {
+  if (!Number.isInteger(seats) || seats < 2) throw new Error("a calibration table needs at least two seats");
+  const source = randomSource(seed);
+  const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
+  const lines = [`game ${name} (room flow replay) | matches ${matches} per level | seed ${seed} | ` +
+    `${seats} seats, bot seat index rotates 0–${seats - 1} among ${seats - 1} reference seats | measure ${adapter.measure}`,
+  "level      rate target   95% interval   1/N wins share"];
+  for (const level of levels) {
+    const scores = seeds.map((match, index) => adapter.play(level, match, index, seats));
+    const { mean, low, high } = meanInterval(scores.map(row => relativeRank(row)));
+    const wins = scores.reduce((total, row) => total + winShare(row), 0) / matches;
+    lines.push(`${level.padEnd(9)} ${percent(mean)}% ${percent(.5)}% ${percent(low)}–${percent(high)}% ${percent(wins)}% ${percent(1 / seats)}%`);
+  }
+  return lines.join("\n");
+}
+
 const adapters = {
   // HIT, STAY draws its dealer from the seed among the seats, so the first turn moves with the seed while the bot's
   // seat index rotates.
   demo: registry("draw-limit", { seats: 4, reference: createFirstControlReference }),
+  "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
+  "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {
     seats: 2,
     reference: createWallReference,
@@ -149,7 +237,7 @@ function options(argv) {
   const levels = String(flags.levels).split(",");
   if (!adapters[game]) throw new Error(`unknown game ${game}; known: ${Object.keys(adapters).join(", ")}`);
   if (levels.some(level => !BOT_LEVEL_IDS.includes(level))) throw new Error(`levels are ${BOT_LEVEL_IDS.join(", ")}`);
-  if (flags.seats !== undefined && !adapters[game].registry) throw new Error("--seats applies to registry adapters only");
+  if (flags.seats !== undefined && !adapters[game].registry && !adapters[game].quiz) throw new Error("--seats applies to registry and room quiz adapters only");
   if (flags.variant !== undefined && !adapters[game].registry) throw new Error("--variant applies to registry adapters only");
   return { game, matches: Number(flags.matches), seed: Number(flags.seed), levels,
     ...(flags.seats !== undefined && { seats: Number(flags.seats) }), ...(flags.variant !== undefined && { variant: flags.variant }) };
@@ -161,6 +249,7 @@ export const signed = value => (value >= 0 ? "+" : "-") + (Math.abs(value) * 100
 export function simulate({ game, matches, seed, levels, seats, variant }) {
   const adapter = adapters[game];
   if (adapter.registry) return runRegistry(adapter, { name: game, matches, seed, levels, seats, variant });
+  if (adapter.quiz) return runQuiz(adapter, { name: game, matches, seed, levels, seats });
   const source = randomSource(seed);
   // Every level meets the same match seeds, so the levels differ only in the bot.
   const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
