@@ -83,7 +83,14 @@
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
 - 261206 suggest -: Russian Roulette: ring tiles are 35px at 390×664 and about 30px at 844×390, under the 44px press target (predates T065/T066; seen in review 381037c8). A follow-up could enlarge the ring on short stages.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T065 | work | gusta-session-self-improve-hud-d71cd637 | 80dc9d30ac9d | 2026-12-06T07:44Z |
+| T066 | work | gusta-session-self-improve-hud-d71cd637 | 80dc9d30ac9d | 2026-12-06T07:44Z |
+
 ## log
+- 261206 T065 T066 integrated
 - 261206 hud: deploy 1 done — main febc221 pushed, CI/CD run 47620064550 test/build/rollout success, Workers Builds success, live check of Heavy 13 at 390×664 ok. Reviews: HIT round 2, Gems round 1, Roulette round 1 all changes_requested (two P2 each), fixes assigned
 - 261206 T085 done
 - 261206 hud: Heavy 13 (T060 T061) landed on main through the joint gate with replay and botlevel (candidate 82899c4), main pushed as febc221 — first deploy of this run
@@ -103,4 +110,3 @@
 - 261206 botlevel: re-add two GAMES-20 decided lines without a doubled percent sign
 - 261206 gusta-create-task GAMES r24 → T070 T071 T072 T073 T074 T075 T076 T077 T078 T079
 - 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
-- 261206 T069 done
