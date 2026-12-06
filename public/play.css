@@ -484,10 +484,10 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-actions > .auc-pass { grid-template-columns: auto auto; column-gap: 2px; align-items: center; }
   #game .auc .auc-pass .sprite { grid-row: span 2; --sprite-size: 28px; margin: -6px -2px -6px -6px; }
   /* The tag or seal of a seat sits on the plate's top edge, clear of the name. */
-  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 5px 8px 7px; text-align: center; }
+  #game .auc .auc-seat { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 4px 8px 6px; text-align: center; }
   #game .auc .auc-seat .sprite { position: absolute; top: -9px; right: 3px; --sprite-size: 18px; }
   #game .auc .auc-seats { row-gap: 8px; padding-top: 4px; }
-  #game .auc .auc-seat b { max-width: 100%; font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #game .auc .auc-seat b { max-width: 100%; font-size: 16.5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #game .auc .auc-seat small { width: 0; min-width: 100%; font-size: 13px; line-height: 1.15; word-break: keep-all; }
   /* A plate is as wide as its name, from a quarter to half of the row; four short names share a row. */
   #game .auc .auc-seat { flex: 1 1 auto; min-width: calc(25% - 3px); max-width: calc(50% - 2px); }
