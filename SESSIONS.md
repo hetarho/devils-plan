@@ -77,6 +77,7 @@
 - 261206 decided GAMES-11 T074: T074 확장 규칙에서 벗어난 극단값 → Secret Code beginner 정답률 1/10(규칙대로면 0이라 영영 못 풂), Piggy Bank expert slip .03(0이면 점수가 안 나 판이 안 끝남)·beginner는 easy보다 반 단계만 낮춤(한 단계면 전원 음수로 안 끝남), Memory Poker expert 15칸 기억(16이면 expert끼리 늘 무승부 재배분) (alt: 규칙 그대로 두고 종료 장치를 새로 만든다)
 - 261206 decided T077 GAMES-20: Wall Go 보정 손잡이 → 단계별 무작위 여유(slack)와 easy의 상위 절반 제한만 조정: beginner 아무 수, easy 7, normal 4.5, hard 3(expert와 순서를 벌리려고), expert 0. 수읽기·배치·평가 가중치는 유지 (alt: 낮은 단계의 평가 가중치를 약하게)
 - 261206 decided T077: 보정 보고서 파일명 261206-botcalibration은 FORMAT 보고서 이름 규칙(태그 2–8자)에 어긋남 → 261206-botcal.md로 바꾸고 GAMES-20 링크와 T078·T079 touches를 경로만 고침 (alt: 세션 보고서 261206-botlevel.md에 합치기)
+- 261206 decided T078 GAMES-20: Point Gomoku 보정 손잡이 → 단계별 예산 흔들림(budgetSwing)만 조정: easy는 무작위 입찰 대신 판세 입찰에 ±5칩, normal ±2칩(이전 ±1), hard·expert 0, beginner는 무작위 입찰 유지. 지점 선택 잡음·가드·가중치는 유지 (alt: normal 지점 선택 잡음을 키운다 | 방어 가중치를 낮춘다)
 
 ## unlanded
 | id | tag | branch | commit | at |
