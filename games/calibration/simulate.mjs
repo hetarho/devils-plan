@@ -1,7 +1,7 @@
 // Bot level calibration (GAMES-20): one bot seat against reference seats over seeded matches, per bot level.
 // Usage: node games/calibration/simulate.mjs <game> [--matches 400] [--seed 1] [--levels beginner,normal] [--seats N] [--variant V]
-// --seats applies to registry adapters (games/matches/registry.mjs, run through harness.mjs) and the room quiz
-// adapters cube-count and flag-memory; --variant to registry adapters only.
+// --seats applies to registry adapters (games/matches/registry.mjs, run through harness.mjs), the room quiz
+// adapters cube-count and flag-memory and the table adapter shelf; --variant to registry adapters only.
 // Not part of `npm test`; a full run takes minutes. The output depends only on the arguments.
 
 import { realpathSync } from "node:fs";
@@ -11,6 +11,8 @@ import { randomSource } from "../toolkit.mjs";
 import { advanceGomoku, createGomoku, gomokuView, playGomoku } from "../gomoku.mjs";
 import { advanceWallBoard, createWallBoard, playWallBoard, wallBoardView } from "../wall-board.mjs";
 import { advanceRoulette, createRoulette, playTurn, rouletteMoveError, rouletteView } from "../roulette.mjs";
+import { advanceHeavyTable, createHeavyTable, heavyTableView, playHeavyTable } from "../heavy-table.mjs";
+import { createHeavyReference } from "./reference-heavy.mjs";
 import { createGomokuReference } from "./reference-gomoku.mjs";
 import { createRouletteReference } from "./reference-roulette.mjs";
 import { createWallReference } from "./reference-wall.mjs";
@@ -127,11 +129,48 @@ function playFlags(level, seed, index, seats, rounds = 3) {
   return scores;
 }
 
+// Heavy 13 runs on its own table engine (games/heavy-table.mjs), not the match registry. The server advances the table
+// on its clock and seats act through playHeavyTable, as here; the HTTP room layer is not replayed. The bot sits
+// `index % seats` places clockwise from the first-player marker of round one, so every offset gets the same share of
+// matches: the table is created once to learn the seed's seat draw, then again with the marker on the matching seat.
+// The references act as soon as their view offers a decision; the clock then moves to the table's next deadline or
+// the bot's due time. The outcome is game.result.scores: the sole or shared leaders on fewest penalties (the earlier
+// latest penalty ranking higher) score 1 and every other seat 1 − place / (seats − 1), so the measure is the bot's
+// relative rank with tied first places shared, and the 1/N share of first places is printed beside it.
+const heavySteps = 2000;
+
+function playHeavy(level, seed, index, seats) {
+  const players = seatPlayers(seats, level, index);
+  const drawn = createHeavyTable(players, seed, "normal", level, 0).seats.map(seat => seat.id);
+  const first = drawn[(drawn.indexOf(BOT) - index % seats + seats) % seats];
+  const game = createHeavyTable(players, seed, "normal", level, 0, undefined, { first });
+  const references = players.filter(player => !player.bot)
+    .map((player, order) => [player.id, createHeavyReference(player.id, seed * 7 + order + 1)]);
+  let now = 0;
+  for (let step = 0; step < heavySteps; step += 1) {
+    advanceHeavyTable(game, now);
+    if (game.result) return game.result.scores;
+    let acted = false;
+    for (const [id, reference] of references) {
+      const move = reference.move(heavyTableView(game, id));
+      if (!move) continue;
+      let reason = "";
+      if (!playHeavyTable(game, id, move, now, message => { reason = message; return false; })) {
+        throw new Error(`shelf match ${seed} at ${level}: reference ${id} move ${JSON.stringify(move)} rejected: ${reason}`);
+      }
+      acted = true;
+      if (game.result) return game.result.scores;
+    }
+    if (!acted) now = Math.min(game.dueAt, game.botAt > now ? game.botAt : Infinity);
+  }
+  throw new Error(`shelf match ${seed} at ${level} did not finish in ${heavySteps} steps`);
+}
+
 function runQuiz(adapter, { name, matches, seed, levels, seats = adapter.seats }) {
   if (!Number.isInteger(seats) || seats < 2) throw new Error("a calibration table needs at least two seats");
   const source = randomSource(seed);
   const seeds = Array.from({ length: matches }, () => source.int(1, 2147483646));
-  const lines = [`game ${name} (room flow replay) | matches ${matches} per level | seed ${seed} | ` +
+  const lines = [`game ${name} (${adapter.replay ?? "room flow replay"}) | matches ${matches} per level | seed ${seed} | ` +
     `${seats} seats, bot seat index rotates 0–${seats - 1} among ${seats - 1} reference seats | measure ${adapter.measure}`,
   "level      rate target   95% interval   1/N wins share"];
   for (const level of levels) {
@@ -186,6 +225,8 @@ const adapters = {
   "equation-code": registry("equation-code", { seats: 2, reference: createEquationReference }),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
+  // Heavy 13, four seats: two sets of seven rounds on three shared stands, ranked by fewest penalties.
+  shelf: quiz("shelf", { seats: 4, play: playHeavy, replay: "table engine", measure: "rank by penalties and their order" }),
   wall: {
     seats: 2,
     reference: createWallReference,
