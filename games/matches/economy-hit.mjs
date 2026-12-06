@@ -38,6 +38,8 @@ function deal(game, now) {
   game.bound = game.random.int(5, 12);
   game.pot = 0;
   game.active = null;
+  // The settlement of the previous hand is only shown while that hand is settling.
+  game.last = [];
   for (const row of game.players) {
     const ante = game.order.includes(row) ? Math.min(row.balance, game.stake) : 0;
     row.balance -= ante;
@@ -346,10 +348,12 @@ function view(game, id) {
       ...cell("카드 한 장 공개", "내 카드 중 하나를 여기에 옮기기", "target"), drop: { type: "reveal" },
     }]), style: "card-board" });
   }
+  const settled = open ? game.last : [];
   boards.push({ ...board("테이블 · 제한 " + game.bound + " · 팟 " + game.pot + "칩 · 기본 베팅 " + game.stake + "칩", 3, game.players.map(row => {
     const bare = open && game.showHands && !row.folded;
     // Face-up cards are turned over together once everybody has chosen one.
-    const shown = row.hand.map((value, index) => bare || (row.up === index && (!sealed || row.id === id)) ? sign(value) : "▧");
+    const visible = index => bare || (row.up === index && (!sealed || row.id === id));
+    const shown = row.hand.map((value, index) => visible(index) ? sign(value) : "▧");
     shown.push(...row.extra.map(sign));
     const notes = [shown.join(" ")];
     if (bare) notes.push("합 " + currentTotal(row));
@@ -359,8 +363,29 @@ function view(game, id) {
     notes.push(row.left ? "퇴장" : row.eliminated ? "탈락" : row.folded && row.hand.length ? "폴드" :
       sealed && row.hand.length ? row.up === null ? "고르는 중" : "선택 완료" :
       row.id === game.active && !open ? "진행 중" : row.stayed && !open ? "스테이" : "");
-    return cell(row.name + " · " + row.balance + "칩", notes.filter(Boolean).join(" · "), row.id === game.active && !open ? "active" : "wood");
-  })), style: "card-board" });
+    const state = row.left ? "left" : row.eliminated ? "out" : row.folded && row.hand.length ? "folded" :
+      sealed && row.hand.length ? row.up === null ? "choosing" : "chosen" :
+      row.id === game.active && !open ? "" : row.stayed && !open ? "stayed" : "";
+    // A seat that went out in an earlier hand holds no cards; the hand that knocked it out is still shown while it settles.
+    const gone = row.left || (row.eliminated && row.eliminated < game.round);
+    const cards = gone ? [] : [...row.hand.map((value, index) => ({ face: visible(index) ? sign(value) : null, drawn: false })),
+      ...row.extra.map(value => ({ face: sign(value), drawn: true }))];
+    const award = settled.find(entry => entry.id === row.id)?.award;
+    const seat = { name: row.name, chips: row.balance, me: row.id === id, dealer: row.id === game.dealer && !finished,
+      turn: row.id === game.active && !open, state, bet: betting && !row.folded ? row.bet : 0,
+      ...(bare && { sum: currentTotal(row) }), ...(finished && { place: row.place }), ...(game.phase === "settle" && award !== undefined && { award }) };
+    return { ...cell(row.name + " · " + row.balance + "칩", notes.filter(Boolean).join(" · "), row.id === game.active && !open ? "active" : "wood"), cards, seat };
+  })), style: "hit-table" });
+  const gauge = [{ ...cell(String(game.bound), "제한", "gold"), role: "limit" }];
+  if (player?.hand.length) {
+    const gap = game.bound - currentTotal(player);
+    const fit = gap > 0 ? "under" : gap ? "over" : "exact";
+    gauge.push({ ...cell(String(currentTotal(player)).replace("-", "−"), gap > 0 ? gap + " 남음" : gap ? -gap + " 넘음" : "딱 맞음", fit), role: "sum" });
+  }
+  // The base bet rises by one chip every ten hands.
+  gauge.push({ ...cell(game.pot + "칩", "기본 " + game.stake + "칩 · " + (game.stake * 10 + 1) + "번째 패부터 " + (game.stake + 1) + "칩", "wood"), role: "pot" });
+  gauge.push({ ...cell(String(game.deck.length), "장 남음", "paper"), role: "deck" });
+  boards.push({ ...board("이번 패", gauge.length, gauge), style: "hit-gauge", keep: true });
   if (game.log.length) boards.push(board("공개 진행 기록", 3, game.log.slice(-9).map(text => cell(text, null, "paper"))));
   const groups = [];
   let entry;
@@ -383,8 +408,11 @@ function view(game, id) {
       }
     }
   }
+  const outcome = open && settled.length ? { contested: Boolean(game.showHands), bound: game.bound, split: settled.length > 1,
+    winners: settled.map(entry => ({ seat: game.players.findIndex(row => row.id === entry.id), name: entry.name, award: entry.award })) } : undefined;
   return {
     title: "HIT, STAY · " + game.round + "번째 패 · " + names[game.phase], phase: game.phase, dueAt: game.dueAt, boards, groups, entry,
+    layout: "hit", ...(outcome && { outcome }),
     help: pendingReveal ? "내 패에서 공개할 카드 1장을 선택하세요. 모두 고르면 함께 뒤집어요." :
       finished ? "칩을 늦게 잃을수록 순위가 높아요. 끝까지 남은 한 명이 1위예요." :
       betting ? "선부터 차례로 콜, 레이즈, 폴드 가운데 하나를 골라요. 체크는 없어서 처음 거는 사람도 1칩 이상 걸어야 하고, " +

@@ -639,3 +639,131 @@ test("HIT, STAY bots play every phase to a single survivor at 2 and 5 seats", ()
     }
   }
 });
+
+test("HIT, STAY sends a gauge of the limit, my sum, the pot and the deck after the table", () => {
+  const game = open(hit, 3);
+  const [a, b, c] = game.order;
+  rigHand(game, [[4, 2, 1], [3, 3, -1], [5, 5, 5]], 8);
+  const mine = hit.view(game, a.id, 5);
+  assert.equal(mine.layout, "hit");
+  const labels = mine.boards.map(row => row.label);
+  const gauge = find(mine, "이번 패");
+  assert.equal(labels.indexOf(gauge.label), labels.findIndex(label => label.startsWith("테이블")) + 1);
+  assert.deepEqual([gauge.style, gauge.keep], ["hit-gauge", true]);
+  assert.equal(find(mine, "테이블").style, "hit-table");
+  assert.deepEqual(gauge.cells.map(row => row.role), ["limit", "sum", "pot", "deck"]);
+  assert.deepEqual(gauge.cells.map(row => [row.text, row.detail]), [["8", "제한"], ["7", "1 남음"], ["3칩", "기본 1칩 · 11번째 패부터 2칩"],
+    [String(game.deck.length), "장 남음"]]);
+  assert.deepEqual(gauge.cells.slice(0, 2).map(row => row.tone), ["gold", "under"]);
+  assert.ok(gauge.cells.every(row => typeof row.text === "string" && typeof row.detail === "string" && row.tone));
+  const sum = id => find(hit.view(game, id, 5), "이번 패").cells.find(row => row.role === "sum");
+  assert.deepEqual([sum(b.id).text, sum(b.id).detail, sum(b.id).tone], ["5", "3 남음", "under"]);
+  assert.deepEqual([sum(c.id).text, sum(c.id).detail, sum(c.id).tone], ["15", "7 넘음", "over"]);
+  a.extra = [1];
+  assert.deepEqual([sum(a.id).text, sum(a.id).detail, sum(a.id).tone], ["8", "딱 맞음", "exact"]);
+  a.extra = [];
+  b.hand = [-1, -1, -1];
+  assert.deepEqual([sum(b.id).text, sum(b.id).detail], ["−3", "11 남음"]);
+  assert.equal(sum("ghost"), undefined);
+  assert.deepEqual(find(hit.view(game, "ghost", 5), "이번 패").cells.map(row => row.role), ["limit", "pot", "deck"]);
+  game.round = 14;
+  game.stake = 2;
+  assert.equal(find(hit.view(game, "ghost", 5), "이번 패").cells.find(row => row.role === "pot").detail, "기본 2칩 · 21번째 패부터 3칩");
+});
+
+test("HIT, STAY seat cards and seat facts show no more than the seat text", () => {
+  const glyphs = row => row.cards.map(card => card.face ?? "▧").join(" ");
+  const check = (game, viewer) => {
+    const view = hit.view(game, viewer, 5);
+    const table = find(view, "테이블");
+    assert.equal(table.cells.length, game.players.length);
+    for (const [index, row] of table.cells.entries()) {
+      const player = game.players[index];
+      assert.equal(typeof row.detail, "string");
+      assert.ok(Array.isArray(row.cards));
+      if (player.left || (player.eliminated && player.eliminated < game.round)) assert.deepEqual(row.cards, []);
+      else assert.ok(row.detail.startsWith(glyphs(row)), row.detail + " / " + glyphs(row));
+      assert.ok(row.cards.every(card => card.face === null || typeof card.face === "string"));
+      assert.deepEqual(row.cards.map(card => card.drawn), row.cards.map((_, at) => at >= 3));
+      assert.equal(row.seat.name, player.name);
+      assert.equal(row.seat.chips, player.balance);
+      assert.equal(row.seat.me, player.id === viewer);
+      assert.equal("sum" in row.seat, row.detail.includes("합 "));
+      if ("sum" in row.seat) assert.match(row.detail, new RegExp("합 " + row.seat.sum + "( |$)"));
+      assert.equal(row.seat.dealer, / · 선( · |$)/.test(row.detail));
+      assert.equal("place" in row.seat, view.phase === "finished");
+      if (row.seat.bet) assert.match(row.detail, new RegExp("건 칩 " + row.seat.bet));
+      assert.ok(["choosing", "chosen", "stayed", "folded", "out", "left", ""].includes(row.seat.state));
+      const word = { choosing: "고르는 중", chosen: "선택 완료", stayed: "스테이", folded: "폴드", out: "탈락", left: "퇴장" }[row.seat.state];
+      if (word) assert.ok(row.detail.endsWith(word), row.detail);
+      assert.equal(row.seat.turn, row.detail.endsWith("진행 중"));
+    }
+  };
+  const game = open(hit, 3);
+  const [a, b] = game.order;
+  play(hit, game, a.id, "reveal", { index: 1 });
+  for (const id of [a.id, b.id, "ghost"]) check(game, id);
+  const sealed = id => find(hit.view(game, id, 5), "테이블").cells[game.players.indexOf(a)].cards;
+  assert.deepEqual(sealed(b.id).map(card => card.face), [null, null, null]);
+  assert.deepEqual(sealed("ghost").map(card => card.face), [null, null, null]);
+  assert.deepEqual(sealed(a.id).map(card => card.face), [null, String(a.hand[1]).replace("-1", "−1"), null]);
+  assert.equal(find(hit.view(game, b.id, 5), "테이블").cells[game.players.indexOf(a)].seat.state, "chosen");
+
+  for (const count of [2, 5]) {
+    let now = 0;
+    const run = hit.create({ players: seats(count, true), seed: 4099, difficulty: "normal", botDifficulty: "normal", now });
+    const states = new Set();
+    for (let step = 0; step < 60000 && !run.result; step += 1) {
+      now += 1500;
+      hit.advance(run, now);
+      for (const id of ["s0", "s1", "ghost"]) check(run, id);
+      for (const row of find(hit.view(run, "ghost", now), "테이블").cells) states.add(row.seat.state);
+    }
+    check(run, "s0");
+    assert.ok(["choosing", "stayed", "folded", "out"].every(state => states.has(state)), [...states].join());
+  }
+});
+
+test("HIT, STAY names the winners and awards of a settled hand only while it settles and after the finish", () => {
+  const game = open(hit, 3);
+  const [a, b, c] = game.order;
+  rigHand(game, [[4, 2, 1], [3, 3, -1], [5, 5, 5]], 8);
+  assert.equal(game.phase, "bid-before");
+  assert.equal(hit.view(game, a.id, 5).outcome, undefined);
+  play(hit, game, a.id, "fold");
+  play(hit, game, b.id, "fold");
+  assert.equal(game.phase, "settle");
+  const folded = hit.view(game, "ghost", 5);
+  assert.deepEqual(folded.outcome, { contested: false, bound: 8, split: false, winners: [{ seat: game.players.indexOf(c), name: c.name, award: 3 }] });
+  assert.ok(folded.boards.find(row => row.label === "공개 진행 기록").cells.some(row => row.text === c.name + " · 팟에서 3칩"));
+  const seated = find(folded, "테이블").cells;
+  assert.equal(seated[game.players.indexOf(c)].seat.award, 3);
+  assert.ok(seated.filter((_, index) => index !== game.players.indexOf(c)).every(row => !("award" in row.seat)));
+  hit.advance(game, 9000);
+  assert.equal(game.phase, "reveal-card");
+  assert.equal(hit.view(game, a.id, 9000).outcome, undefined);
+  assert.ok(find(hit.view(game, a.id, 9000), "테이블").cells.every(row => !("award" in row.seat)));
+
+  const tie = open(hit, 3);
+  rigHand(tie, [[7, 6, 5], [7, 6, 6], [6, 6, 5]], 8);
+  flatBets(tie);
+  stayAll(tie);
+  flatBets(tie);
+  const split = hit.view(tie, tie.order[0].id, 5).outcome;
+  assert.equal(split.contested, true);
+  assert.equal(split.split, true);
+  assert.deepEqual(split.winners.map(row => [tie.players[row.seat].id, row.name, row.award]), tie.last.map(row => [row.id, row.name, row.award]));
+
+  const end = open(hit, 2);
+  const [x, y] = end.order;
+  rigHand(end, [[4, 3, 1], [4, 4, 4]], 8);
+  play(hit, end, x.id, "raise", { amount: 29 });
+  play(hit, end, y.id, "call");
+  stayAll(end);
+  hit.advance(end, 9000);
+  assert.equal(end.phase, "finished");
+  const final = hit.view(end, "ghost", 9000);
+  assert.deepEqual(final.outcome.winners, [{ seat: end.players.indexOf(x), name: x.name, award: 60 }]);
+  assert.ok(find(final, "테이블").cells.every(row => !("award" in row.seat)));
+  assert.deepEqual(find(final, "테이블").cells.map(row => row.seat.place), end.players.map(row => row.place));
+});
