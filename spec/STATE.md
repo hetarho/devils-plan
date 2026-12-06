@@ -23,10 +23,13 @@
 | stage-fit-261204 | converted@261204 |
 | picture-props-261205 | converted@261205 |
 | safari-screens-261205 | converted@261205 |
+| play-info-261206 | ready@261206 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T060 | Heavy 13 stands that read at a glance and stay put | ARCH | - | todo | heavy-table |
+| T061 | Heavy 13 seats as bet slots and a collapse you can see | ARCH | T060 | todo | heavy-table |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -36,4 +39,4 @@
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
 
 ## next
-- inspect work board for remaining tasks
+- gusta-implement-task T060
