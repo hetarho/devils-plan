@@ -341,7 +341,7 @@ function view(game, id) {
   if (player?.hand.length) {
     boards.push({ ...board("내 카드 · 합 " + currentTotal(player), 5, [...player.hand, ...player.extra].map((value, index) => ({ ...cell(sign(value),
       index === player.up || index >= 3 ? "공개" : "비공개", index === player.up || index >= 3 ? "paper" : "purple"),
-      ...(pendingReveal && { drag: { type: "reveal", index } }) }))), style: "card-board" });
+      ...(pendingReveal && { drag: { type: "reveal", index } }) }))), style: "card-board", keep: true });
   }
   if (pendingReveal) {
     boards.push({ ...board("딜러 앞 공개 자리", 1, [{
@@ -375,7 +375,7 @@ function view(game, id) {
       turn: row.id === game.active && !open, state, bet: betting && !row.folded ? row.bet : 0,
       ...(bare && { sum: currentTotal(row) }), ...(finished && { place: row.place }), ...(game.phase === "settle" && award !== undefined && { award }) };
     return { ...cell(row.name + " · " + row.balance + "칩", notes.filter(Boolean).join(" · "), row.id === game.active && !open ? "active" : "wood"), cards, seat };
-  })), style: "hit-table" });
+  })), style: "hit-table", keep: true });
   const gauge = [{ ...cell(String(game.bound), "제한", "gold"), role: "limit" }];
   if (player?.hand.length) {
     const gap = game.bound - currentTotal(player);

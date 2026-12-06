@@ -651,6 +651,9 @@ test("HIT, STAY sends a gauge of the limit, my sum, the pot and the deck after t
   assert.equal(labels.indexOf(gauge.label), labels.findIndex(label => label.startsWith("테이블")) + 1);
   assert.deepEqual([gauge.style, gauge.keep], ["hit-gauge", true]);
   assert.equal(find(mine, "테이블").style, "hit-table");
+  // Rivals' open cards, folds, stays and bets and my own cards are what a bet or a hit rests on: never put away either.
+  assert.equal(find(mine, "테이블").keep, true);
+  assert.equal(mine.boards.find(row => row.label.startsWith("내 카드")).keep, true);
   assert.deepEqual(gauge.cells.map(row => row.role), ["limit", "sum", "pot", "deck"]);
   assert.deepEqual(gauge.cells.map(row => [row.text, row.detail]), [["8", "제한"], ["7", "1 남음"], ["3칩", "기본 1칩 · 11번째 패부터 2칩"],
     [String(game.deck.length), "장 남음"]]);
