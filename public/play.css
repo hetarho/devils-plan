@@ -376,6 +376,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-seat .sprite { position: absolute; top: -11px; right: 6px; --sprite-size: 26px; }
   #game .auc .auc-seat b { max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { padding-block: 7px 6px; }
+  #game .auc .auc-seat :is(b, small) { line-height: 1.25; }
   #game .auc-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #game .auc .auc-final .auc-bingo-small { width: clamp(60px, 12cqh, 120px); }
 
@@ -484,6 +485,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-seat small { width: 0; min-width: 100%; font-size: 13px; line-height: 1.15; word-break: keep-all; }
   /* A plate is as wide as its name, from a quarter to half of the row; four short names share a row. */
   #game .auc .auc-seat { flex: 1 1 auto; min-width: calc(25% - 3px); max-width: calc(50% - 2px); }
+  /* Five to eight seats stand four a row: a short name keeps its own width and the long ones share what is left. */
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seats { display: grid; grid-template-columns: repeat(4, auto); }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { min-width: 0; max-width: none; }
   #game .auc .auc-final { gap: 5px; }
   #game .auc .auc-final-row { gap: 8px; padding: 5px 8px; }
   #game .auc .auc-final .auc-bingo-small { width: 52px; gap: 1px; }
@@ -652,6 +656,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-seat small { width: 0; min-width: 100%; font-size: 13.5px; line-height: 1.15; word-break: keep-all; }
   /* A plate is as wide as its name, from a quarter to half of the row; four short names share a row. */
   #game .auc .auc-seat { flex: 1 1 auto; min-width: calc(25% - 3px); max-width: calc(50% - 2px); }
+  /* Five to eight seats stand four a row: a short name keeps its own width and the long ones share what is left. */
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seats { display: grid; grid-template-columns: repeat(4, auto); }
+  #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { min-width: 0; max-width: none; }
   /* Every word on the table stays at 12px or more when the stage draws the table a little smaller. */
   #game .auc :is(.auc-hint, .auc-caption, .auc-ticket b, .auc-seat b, .auc-seat small, .auc-actions small) { font-size: 13.5px; }
   /* The final ranking: a smaller card beside each line, two across when more than four seats played. */
