@@ -465,8 +465,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
     #game .roulette-ring { width: min(100%, calc(100cqh - 40px)); }
-    /* Sideways the tools take two columns beside the ring: the tray, and the hint or coins over my purse and the move. */
-    #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(0, 62%); }
+    /* Sideways the tools take two columns beside the ring: the tray, and the hint or coins over my purse and the move.
+       The ring's column keeps room on both sides for the plates that hang outward from the tiles on its slopes. */
+    #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(0, 55%); }
     #game .roulette-tools { grid-template: "tray act" auto "tray foot" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 0 4px 4px; align-content: center; }
     #game .roulette-tool-tray { grid-area: tray; align-content: start; }
     #game .roulette-act { grid-area: act; flex-wrap: wrap; }
