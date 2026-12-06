@@ -165,6 +165,7 @@
 | T092 | allcal | gusta-session-start-allcal-94d8067f | f19f587b2326 | 2026-12-06T11:40Z |
 
 ## log
+- 261206 gusta-create-task review/play-info-261206 F61–F78: Piggy Bank T105–T107 (bank-table), Hidden Word T108–T110 (word-table) planned at b05fac5; both wait for a worker slot and T101
 - 261206 T092 done
 - 261206 wall-board lane (T102 T103) assigned to wall-worker; scouts started for Piggy Bank and Hidden Word; market-floor in review, auction-table in work
 - 261206 T093 done
@@ -184,4 +185,3 @@
 - 261206 gusta-create-task review/play-info-261206 F47-F52 → T099 T100 T101 (Mystery Exchange, lane market-floor); F53 held
 - 261206 T086 done
 - 261206 allcal plan-push pending (integration-frozen): planning commit 6a1f5d2 kept with T086–T098; rerun vibe plan-push after the frozen integration ends
-- 261206 gusta-update-ssot GAMES r26 GAMES-20✎ (all-game normal calibration); gusta-create-task GAMES → T086–T098
