@@ -96,6 +96,7 @@
 - 261206 parked review/play-info-261206: Mystery Exchange, owner decisions not adopted: a price history per stock; a bar of my assets against the 1.5M/3M/6M/10M thresholds; any preview of the next price from the disclosed rules; whether "살 수 있는 만큼 매수" and "최대 N주" should keep computing the affordable quantity (they do today).
 - 261206 decided review/play-info-261206 T102 T103: Wall Go screen (F54 F56–F60) → adopted as T102 T103 in lane wall-board, after the Point Gomoku lane (alt: mirror the shell clock on the table per game, F55, held: the clock is the shell's for every game) ← evidence checked on the scout pictures and the cited lines; rules and moves stay.
 - 261206 parked review/play-info-261206: Wall Go, owner decisions not adopted: marking a region already closed or a running territory count while a round is on; any preview of a wall that would close a region. Across games (F53 F55): the 12px shell clock that is hidden on rivals' turns, and the 7.4px detail text of the shared match view — each needs a task with a sweep of every game.
+- 261206 decided GAMES-20 T087: Cube Count normal knob → cubeAccuracy 66→38 with the old 9–15 s timing (easy cubeAccuracy 43→37 for the order), Flags normal flagAccuracy 66→81 with accuracy split into cubeAccuracy/flagAccuracy; seed 2 normal 54.9% and 52.3% (alt: normal cube time 17–27 s like the reference's 22.7 s median, 49.3% on seed 2, but easy and beginner must slow past 20 s and test.mjs's preset easy-bot window 11.5–20 s is outside T087 touches)
 
 ## unlanded
 | id | tag | branch | commit | at |
