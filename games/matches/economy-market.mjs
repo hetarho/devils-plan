@@ -411,8 +411,10 @@ function view(game, id) {
       const totals = open ? "총 " + count(sheet.held[index]) + " · 매수 " + count(sheet.buys[index]) + " / 매도 " + count(sheet.sells[index]) :
         "총 ???주 · 매수 ???주 / 매도 ???주";
       const held = player?.holdings[index] ?? 0;
-      return { ...cell(label, price, selected === index && actionable ? "selected" : !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
+      // The tone is always the move (or the seal); the stock I am trading is marked apart, so its move still shows.
+      return { ...cell(label, price, !open ? "dark" : move > 0 ? "red" : move < 0 ? "blue" : "muted",
         actionable ? { type: "focus", stock: index } : undefined),
+      ...(selected === index && actionable ? { appearance: "market-picked" } : {}),
       caption: totals, ...(held ? { badge: "내 " + count(held) } : {}),
       ariaLabel: [label, price, totals, ...(held ? ["내 " + count(held)] : [])].join(" · ") };
     })), style: "market", keep: true },

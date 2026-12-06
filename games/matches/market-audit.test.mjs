@@ -244,6 +244,21 @@ test("market table rule shows the selected stock's sentence and marks a preview 
   assert.deepEqual(market.view(game, "watcher").boards.find(board => board.style === "market-rule").cells.map(cell => cell.role), ["facts"]);
 });
 
+test("market tile I trade keeps the tone of its last move and is marked apart", () => {
+  const game = open(market, 2);
+  while (game.round < 3) closeRound(game);
+  const tiles = id => boardOf(market.view(game, id), "시세판").cells;
+  const tone = index => game.board.quotes[index] > game.board.prev[index] ? "red" : game.board.quotes[index] < game.board.prev[index] ? "blue" : "muted";
+  const moved = game.board.quotes.findIndex((quote, index) => quote !== game.board.prev[index]);
+  assert.ok(moved >= 0, "some stock moved");
+  assert.equal(market.act(game, "p0", { type: "focus", stock: moved }, 1), true);
+  tiles("p0").forEach((tile, index) => {
+    assert.equal(tile.tone, tone(index));
+    assert.equal(tile.appearance, index === moved ? "market-picked" : undefined);
+  });
+  assert.ok(tiles("watcher").every(tile => tile.appearance === undefined));
+});
+
 test("market facts line carries the disclosure rounds, the last piece round, the piece rewards and the prize token", () => {
   const game = open(market, 2);
   const facts = () => market.view(game, "p0").boards.find(board => board.style === "market-rule").cells.find(cell => cell.role === "facts").text;

@@ -11,6 +11,17 @@ export const PROPS = Object.freeze(Object.fromEntries([
 ].map((name, index) => [name, index])));
 
 const GEMS_PIECE_TOKEN = 8;
+const AUCTION_ATLAS = "/assets/matches/auction-atlas.webp";
+const AUCTION_SECRET_SEAL = 15;
+
+// Mystery Exchange's own objects. Frame order of market-atlas.json, the same 4×4 sheet of square cells.
+const MARKET_ATLAS = "/assets/matches/market-atlas.webp";
+const MARKET = Object.freeze(Object.fromEntries([
+  "stock-plaque", "stock-plaque-up", "stock-plaque-down", "stock-plaque-sealed", "arrow-up", "arrow-down", "cash-tray", "share-certificate",
+  "buy-stamp", "sell-stamp", "market-bell", "rule-ledger", "disclosure-lock", "prize-token",
+].map((name, index) => [name, index])));
+// The picture lies under the words as a background (match.css), so it never takes a line of its own.
+const marketProp = name => ({ atlas: MARKET_ATLAS, frame: MARKET[name], prop: name, overlay: false });
 
 // Where one frame of a 4×4 sheet sits, as a CSS background position for a sheet drawn at 400% of its element.
 export const frameAt = frame => `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
@@ -97,11 +108,40 @@ export function artFor(gameId, surface, model, parent) {
     if (type === "vote") return prop("reset-button", false);
   }
   if (type === "use-piece" && gameId === "word-compass") return { atlas: GEMS_ATLAS, frame: GEMS_PIECE_TOKEN, prop: "piece-token", overlay: false };
+  if (gameId === "market") return marketControl(type, model);
+  return undefined;
+}
+
+// Mystery Exchange's desk: a stamp for buying and selling, the auction's wax seal for the secret, a piece for what a
+// piece buys and the desk bell for finishing the round. The words stay on the button.
+function marketControl(type, model) {
+  if (type === "order") return marketProp(model.action.side === "sell" ? "sell-stamp" : "buy-stamp");
+  if (type === "buy") return marketProp("buy-stamp");
+  if (type === "sell") return marketProp("sell-stamp");
+  if (type === "seal") return { atlas: AUCTION_ATLAS, frame: AUCTION_SECRET_SEAL, prop: "secret-seal", overlay: false };
+  if (type === "research" || type === "exchange") return { atlas: GEMS_ATLAS, frame: GEMS_PIECE_TOKEN, prop: "piece-token", overlay: false };
+  if (type === "ready") return marketProp("market-bell");
+  return undefined;
+}
+
+// Mystery Exchange's table: each stock on a ticker plaque lit by its last move or shut under the seal, my cash in its
+// tray, the rule of the stock I trade on a ledger page and the rule facts by the lock of what is still closed. The
+// plaque is chosen by the tone the server already sends; the name, the price and the totals stay text over it.
+function marketCell(model, parent) {
+  if (parent?.style === "market") {
+    return marketProp(model.tone === "red" ? "stock-plaque-up" : model.tone === "blue" ? "stock-plaque-down" : model.tone === "dark" ? "stock-plaque-sealed" : "stock-plaque");
+  }
+  if (parent?.style === "market-account") return marketProp("cash-tray");
+  if (parent?.style === "market-rule") {
+    if (model.role === "rule") return marketProp("rule-ledger");
+    if (model.role === "facts") return marketProp("disclosure-lock");
+  }
   return undefined;
 }
 
 // Places on a board. Each rule is keyed by game id: Gradation also lays its cards on a `card-board`.
 function cellArt(gameId, model, parent) {
+  if (gameId === "market") return marketCell(model, parent);
   if (gameId === "draw-limit" && parent?.style === "card-board") {
     if (model.drop?.type === "reveal") return prop("card-slot", false);
     // My hand: shown to all on paper, hidden from the others on purple. The value sits on the card; whether it is

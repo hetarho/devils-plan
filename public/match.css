@@ -976,3 +976,140 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
    taller than its place (a phone on its side, or 390×664 with the rule on it), it scrolls as one piece and my move
    stays whole beside it or under it. */
 #game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* Mystery Exchange's objects (market-atlas). Every picture lies under the words as a background cut from its sheet to
+   the object's own box, so it never takes a line of its own and no tile, readout or button grows for it. The plaques and
+   the ledger keep their ends unstretched: the plain middle of the object is stretched to the place and its two ends are
+   drawn over it, each as wide as the place is tall (the ledger's 0.8 of it). The `!important` beats the 400% sheet size the shared view
+   writes on the picture itself. */
+#game .match-panel[data-match-layout="market"] .match-prop > .match-picture {
+  position: absolute; z-index: 0; inset: 0; width: auto; aspect-ratio: auto; margin: 0; filter: none; pointer-events: none;
+}
+#game .match-panel[data-match-layout="market"] .match-prop > :not(.match-picture) { position: relative; z-index: 1; }
+#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::before,
+#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::after {
+  content: ""; position: absolute; top: 0; bottom: 0; aspect-ratio: var(--cap, 1); background-image: inherit; background-repeat: no-repeat;
+}
+#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::before { left: 0; }
+#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::after { right: 0; }
+
+/* A stock: a ticker plaque, plain, lit red after a rise, lit blue after a fall, or shut under the seal. The plaque runs
+   a little past the tile into the gap, so its brass rim stays clear of the words (the pictures lie under every word,
+   so a rim that meets its neighbour's never covers one). */
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop { border: 0; background: none; box-shadow: none; color: #f4ead8; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-sealed { color: #d8cdb4; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture { inset: -3px; background-size: 1157.062% 1528.358% !important; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture::before,
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture::after { background-size: 1528.358% 1528.358%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture { background-position: 8.979% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture::before { background-position: 1.776% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture::after { background-position: 18.025% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture { background-position: 36.344% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture::before { background-position: 28.527% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture::after { background-position: 44.775% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture { background-position: 63.709% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture::before { background-position: 55.277% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture::after { background-position: 71.526% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture { background-position: 91.074% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::before { background-position: 82.027% 10.031%; }
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::after { background-position: 98.276% 10.031%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > :is(.match-token-label, .match-token-detail, .match-card-caption) { text-shadow: 0 1px 2px #000; }
+/* The stock I am trading: a gold frame and a brighter plaque, over whatever its move lit. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked { box-shadow: 0 0 0 2px #ffd482, 0 0 10px 1px #ffd48288; border-radius: 6px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { filter: var(--plaque-filter); }
+/* Last round's move: an enamel arrow at the right of the price. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue)::after {
+  content: ""; position: absolute; z-index: 1; right: 7px; top: 50%; width: 15px; height: 17px; translate: 0 -38%; pointer-events: none;
+  background: url("/assets/matches/market-atlas.webp") 6.149% 35.329% / 683.761% 606.061% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-tone-blue::after { background-position: 35.432% 34.731%; }
+@media (min-width: 1000px) {
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue)::after { right: 10px; width: 19px; height: 22px; }
+}
+/* My holding: a small share certificate on its badge. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { display: inline-flex; align-items: center; gap: 3px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
+  content: ""; flex: none; width: 14px; height: 10px;
+  background: url("/assets/matches/market-atlas.webp") 97.319% 35.606% / 481.928% 704.225% no-repeat;
+}
+
+/* My account: the ivory readout with the cash tray at its lower right, beside the pieces; under the blackout the reason
+   keeps clear of the tray. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop {
+  color: #372c23; border-color: #e4d4af40; background: linear-gradient(140deg, #eee1be, #caaf86); box-shadow: 0 2px #12151166;
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > * { text-shadow: none; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-token-detail { color: #584633; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { padding-right: 40px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture {
+  inset: auto 3px 3px auto; width: 38px; height: 26px; background-size: 465.116% 683.761% !important; background-position: 65.924% 35.871%; filter: drop-shadow(0 1px 1px #0006);
+}
+@media (min-width: 1000px) {
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture { right: 5px; bottom: 4px; width: 42px; height: 28px; }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { padding-right: 46px; }
+}
+
+/* The rule of the stock I trade on a ledger page; what a piece showed me alone is framed in gold. The page's red margin
+   and curled corner stay in its unstretched ends, clear of the words. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop {
+  --cap: .8; color: #3a2a17; border: 0; background: none; box-shadow: none; padding: 3px 12px 3px 18px;
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop > * { text-shadow: none; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop.match-tone-gold { color: #3a2a17; box-shadow: 0 0 0 2px #e7c56d, 0 0 9px #e7c56d88; border-radius: 4px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture { background-size: 1230.769% 1163.636% !important; background-position: 90.816% 63.782%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::before,
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::after { background-size: 1454.545% 1163.636%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::before { background-position: 82.215% 63.782%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::after { background-position: 98.322% 63.782%; }
+/* The rule facts: the lock of what is still closed before them, the prize token after them. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { padding-left: 17px; color: #e9dcbf; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-disclosure-lock > .match-picture {
+  inset: 2px auto auto 1px; width: 12px; height: 17px; background-size: 869.565% 606.061% !important; background-position: 7.627% 95.509%;
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label::after {
+  content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
+  background: url("/assets/matches/market-atlas.webp") 34.769% 97.678% / 533.333% 492.005% no-repeat;
+}
+
+/* The desk: each button keeps its face and carries its object at its left — a stamp for buying and selling, the wax
+   seal for the secret, a piece for what a piece buys, the bell for finishing the round. */
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop {
+  color: #f4ead8; border-color: #e4d4af40; background: linear-gradient(150deg, #43493c, #272e25 78%); box-shadow: 0 2px #12151166;
+  justify-content: center; padding-left: 24px;
+}
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop.match-tone-mint { background: linear-gradient(160deg, #557a64, #314e40); }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop:is(.match-tone-amber, .match-tone-gold) { background: linear-gradient(160deg, #8d7241, #58482c); }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop.match-tone-purple { background: linear-gradient(160deg, #72638a, #493954); }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture {
+  inset: 50% auto auto 3px; width: 21px; height: 21px; translate: 0 -50%; filter: drop-shadow(0 1px 1px #0008);
+}
+#game .match-panel[data-match-layout="market"] .match-dock .match-prop-buy-stamp > .match-picture { background-size: 544.218% 540.541% !important; background-position: 4.594% 65.337%; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-prop-sell-stamp > .match-picture { background-size: 544.218% 540.541% !important; background-position: 35.222% 65.337%; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-prop-market-bell > .match-picture { background-size: 563.38% 529.801% !important; background-position: 65.198% 65.948%; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-prop-secret-seal > .match-picture { background-size: 558.659% 551.724% !important; background-position: 95.676% 95.939%; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-prop-piece-token > .match-picture { background-size: 547.945% 536.193% !important; background-position: 4.128% 65.489%; }
+@media (min-width: 1000px) {
+  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop { padding-left: 30px; }
+  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture { left: 5px; width: 24px; height: 24px; }
+}
+
+/* When a round opens, a stock that moved lights its plaque once and its arrow rises or drops into place. The cue rides
+   on the shared view's change marks, which a tap does not set, and never covers the price. The shared view finishes
+   every animation each time it measures the screen again and lets only an endless one run (match-view.js `fit`), and
+   it takes the entry mark off the stocks once their entry has run, about 0.38s after a round opens. So the cue is over
+   in 0.36s, and it is endless in form: it plays at the start of a ten-minute cycle and then holds its end, which is the
+   tile's still look. A round lasts five minutes at most and every new drawing makes new tiles, so it never plays twice. */
+@media (prefers-reduced-motion: no-preference) {
+  #game .match-panel[data-match-layout="market"] :is([data-match-style="market"].match-enter .match-cell, [data-match-style="market"] .match-cell.match-changed):is(.match-tone-red, .match-tone-blue) > .match-picture { animation: market-lit 600s linear infinite; }
+  #game .match-panel[data-match-layout="market"] :is([data-match-style="market"].match-enter .match-cell, [data-match-style="market"] .match-cell.match-changed).match-tone-red::after { animation: market-rise 600s linear infinite; }
+  #game .match-panel[data-match-layout="market"] :is([data-match-style="market"].match-enter .match-cell, [data-match-style="market"] .match-cell.match-changed).match-tone-blue::after { animation: market-fall 600s linear infinite; }
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { --plaque-filter: brightness(1.22) saturate(1.1); }
+@keyframes market-lit { 0% { filter: brightness(2) saturate(1.4); animation-timing-function: ease-out; } .06%, 100% { filter: var(--plaque-filter, none); } }
+@keyframes market-rise { 0% { translate: 0 60%; opacity: 0; animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); } .053%, 100% { translate: 0 -38%; opacity: 1; } }
+@keyframes market-fall { 0% { translate: 0 -130%; opacity: 0; animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); } .053%, 100% { translate: 0 -38%; opacity: 1; } }
+/* Beside the table on a phone on its side the buttons are narrow: a smaller object, so no label takes another line. */
+@media (max-height: 520px) {
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop { padding-left: 18px; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop > .match-picture { left: 2px; width: 15px; height: 15px; }
+}
