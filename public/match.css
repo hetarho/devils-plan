@@ -832,6 +832,6 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 @keyframes hit-win { 25% { scale: 1.06; filter: brightness(1.45); } }
 @keyframes hit-card-turn { from { transform: perspective(420px) rotateY(180deg) scale(.82); } }
-/* The back of the props card until the card stands edge-on, then its own face. */
-@keyframes hit-card-face { from { background-position: 100% 66.6667%; } 50% { background-position: var(--prop-frame, 0 0); } }
+/* The back of the props card (set by the cue from its frame number) until the card stands edge-on, then its own face. */
+@keyframes hit-card-face { from { background-position: var(--card-back-frame, var(--prop-frame, 0 0)); } 50% { background-position: var(--prop-frame, 0 0); } }
 @keyframes hit-card-words { from { opacity: 0; } 50% { opacity: 1; } }

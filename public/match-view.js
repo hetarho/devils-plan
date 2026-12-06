@@ -2,7 +2,7 @@ import { FX, animate, banner, burst, flash, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
-import { artFor, frameAt, seatArt } from "./match-art.js";
+import { PROPS, artFor, frameAt, seatArt } from "./match-art.js";
 import { closeSheet, openSheet } from "./sheet.js";
 
 function element(tag, value, className) {
@@ -198,6 +198,14 @@ const hitSeats = view => boardOf(view, "hit-table")?.cells ?? [];
 const hitMe = view => hitSeats(view).find(cell => cell?.seat?.me)?.seat;
 const hitFit = view => boardOf(view, "hit-gauge")?.cells.find(cell => cell?.role === "sum")?.tone;
 const hitHand = view => view?.boards?.find(board => board?.style === "card-board" && !board.cells.some(cell => cell?.drop))?.cells.length ?? 0;
+// HIT, STAY cue timings, in ms. A banner leaves 320ms after its hold (public/effects.js); the coins at the winning
+// seats wait for it, since the banner lies over the seats on a phone and the coins draw above it.
+const HIT_CUE = { settleHold: 1600, outHold: 1700, bannerLeaves: 320, clearRetry: 200, clearTries: 15, cardSlide: 480 };
+// Calls `play` once no banner is on screen, or gives up after a few tries (the next hand has begun by then).
+function whenBannersClear(play, tries = HIT_CUE.clearTries) {
+  if (!document.querySelector(".fx-banner")) return play();
+  if (tries > 0) setTimeout(() => whenBannersClear(play, tries - 1), HIT_CUE.clearRetry);
+}
 const matchCues = {
   "draw-limit"(before, after, panel) {
     if (!before) return;
@@ -209,18 +217,22 @@ const matchCues = {
       const [first] = outcome.winners;
       const mine = outcome.winners.some(winner => hitSeats(after)[winner.seat]?.seat?.me);
       const why = outcome.contested ? `제한 ${outcome.bound}에 가장 가까운 합` : "나머지가 모두 폴드";
-      banner({ title: outcome.split ? "팟 나눔" : mine ? "팟 획득" : first.name, icon: mine ? FX.crown : FX.coin, sound: mine ? "win" : "coin", hold: 1600,
+      banner({ title: outcome.split ? "팟 나눔" : mine ? "팟 획득" : first.name, icon: mine ? FX.crown : FX.coin, sound: mine ? "win" : "coin", hold: HIT_CUE.settleHold,
         detail: outcome.split ? outcome.winners.map(winner => `${winner.name} ${winner.award}칩`).join(" · ") : `팟 ${first.award}칩 · ${why}` });
-      for (const winner of outcome.winners) {
-        const node = seatNode(winner.seat);
-        if (!node?.offsetParent) continue;
-        animate(node, "hit-win");
-        setTimeout(() => burst(node, "coins"), 380);
-      }
+      // The seats are looked up when the coins fly, since a poll may have drawn them again; a seat no longer showing
+      // its award (the next hand has begun) gets nothing.
+      setTimeout(() => whenBannersClear(() => {
+        for (const winner of outcome.winners) {
+          const node = seatNode(winner.seat);
+          if (!node?.offsetParent || !("seatAward" in node.dataset)) continue;
+          animate(node, "hit-win");
+          burst(node, "coins");
+        }
+      }), HIT_CUE.settleHold + HIT_CUE.bannerLeaves);
     }
     // My chips are gone.
     if (hitMe(after)?.state === "out" && hitMe(before) && hitMe(before).state !== "out") {
-      banner({ title: "탈락", detail: "칩을 모두 잃었어요.", icon: FX.cracked, tone: "red", sound: "out", effect: "shatter", hold: 1700 });
+      banner({ title: "탈락", detail: "칩을 모두 잃었어요.", icon: FX.cracked, tone: "red", sound: "out", effect: "shatter", hold: HIT_CUE.outHold });
       flash("red");
     }
     // My sum passes the limit within one hand.
@@ -236,7 +248,9 @@ const matchCues = {
       const cards = [...panel.querySelectorAll('[data-match-style="card-board"]:not(:has(.match-drop)) > .match-grid > *')].slice(-drawn);
       for (const card of cards) {
         card.classList.remove("match-arrive", "match-changed");
-        arrive(card, deck, { duration: 480, easing: "cubic-bezier(.2, .9, .3, 1)" });
+        // It shows the props card back until it stands edge-on (match.css, hit-card-face).
+        card.style.setProperty("--card-back-frame", frameAt(PROPS["card-back"]));
+        arrive(card, deck, { duration: HIT_CUE.cardSlide, easing: "cubic-bezier(.2, .9, .3, 1)" });
         animate(card, "hit-card-turn");
       }
     }
