@@ -650,7 +650,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(7)) > .auc-coin + .auc-coin { margin-left: -10px; }
   #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(9)) > .auc-coin + .auc-coin { margin-left: -16px; }
   #game .auc .auc-actions > .auc-plaque { display: grid; min-width: 0; padding: 3px 6px 3px 0; }
-  #game .auc .auc-actions > .auc-pass { grid-template-columns: auto auto; column-gap: 2px; align-items: center; }
+  /* Giving up has two lines inside a thick frame: they sit closer so the button stays the height of the others and the
+     table keeps its zoom when I am out of coins. */
+  #game .auc .auc-actions > .auc-pass { grid-template-columns: auto auto; column-gap: 2px; align-items: center; padding-block: 0; line-height: 1.1; }
   #game .auc .auc-pass .sprite { grid-row: span 2; --sprite-size: 30px; margin: -6px -2px -6px -6px; }
   /* The seats four across, a name on one line over its state. */
   #game .auc .auc-seats { display: flex; flex-wrap: wrap; gap: 4px; }
