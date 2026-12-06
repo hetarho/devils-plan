@@ -146,6 +146,15 @@ export function createGemsView(target, onPlay) {
     return node;
   }
 
+  // The word on a slot I can exchange with. Under a pin the word would sit on the tag, so a pinned slot carries the
+  // exchange icon in its free lower corner instead; the button's name says the same in both cases.
+  function swapTag(slot, pinned) {
+    if (!pinned) return slot.append(make("span", "gem-swap-tag", "교환"));
+    const tag = make("span", "gem-swap-tag gem-swap-mini");
+    tag.append(sprite(SWAP));
+    slot.append(tag);
+  }
+
   function bidding(view, table) {
     const wrap = make("div", "gem-bid");
     wrap.append(sprite(POUCH, "gem-pouch"));
@@ -222,7 +231,7 @@ export function createGemsView(target, onPlay) {
       card.append(cardFace(slot.card));
       const seen = view.phase === "trade" && pins.get("p" + position);
       if (seen) pin(card, seen, buyer ? `구매자 ${position + 1}` : "휴지통");
-      if (swap) card.append(make("span", "gem-swap-tag", "교환"));
+      if (swap) swapTag(card, seen);
       // At the round end a buyer that some seat scored from wears a wax stamp.
       if (buyer && view.phase === "round-end" && sold.has(position)) {
         place.dataset.sold = "";
@@ -282,7 +291,7 @@ export function createGemsView(target, onPlay) {
         card.append(cardFace(shown));
         const seen = view.phase === "trade" && !(own && me?.isTurn) && pins.get("s" + seat.id);
         if (seen) pin(card, seen, own ? "내 자리" : seat.name);
-        if (swap) card.append(make("span", "gem-swap-tag", "교환"));
+        if (swap) swapTag(card, seen);
         item.append(card);
         // Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in the help.
         // While cards are exchanged my seat carries a pin, so the chip stands under the card instead of on it.
@@ -318,8 +327,15 @@ export function createGemsView(target, onPlay) {
           const result = make("span", "gem-result");
           const earned = make("span", "gem-earn", `${gain > 0 ? "+" : ""}${minus(gain)}점`);
           earned.dataset.tone = gain > 0 ? "good" : gain < 0 ? "bad" : "";
-          if (seat.piece) earned.append(sprite(PIECE), "+1");
           result.append(earned);
+          // The piece and the bomb bonus are tokens of their own, so a narrow seat drops them under the points.
+          if (seat.piece) {
+            const piece = make("span", "gem-bonus gem-bonus-piece");
+            piece.setAttribute("role", "img");
+            piece.setAttribute("aria-label", "피스 +1");
+            piece.append(sprite(PIECE), "+1");
+            result.append(piece);
+          }
           if (seat.bonus) {
             const bonus = make("span", "gem-bonus");
             bonus.setAttribute("role", "img");

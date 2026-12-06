@@ -257,27 +257,47 @@ button.gem-slot:active { scale: .94; }
 .gem-mask-chip[data-under] { position: relative; bottom: auto; left: auto; translate: none; max-width: 100%; margin-top: 2px; padding-right: 4px; letter-spacing: -.02em; }
 .gem-mask-chip[data-under] .sprite { --sprite-size: 14px; }
 
+/* On a pinned slot the exchange icon takes the free lower-left corner under the pinned card, off the tag, and the slot
+   glows without hopping, so its pin never rises over the line above. */
+.gem-swap-tag.gem-swap-mini { left: 0; bottom: 2px; display: grid; padding: 2px; }
+.gem-swap-mini .sprite { --sprite-size: 16px; }
+button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
+@media (hover: hover) { button.gem-slot:has(> .gem-pin):hover { translate: none; } }
+@keyframes gem-invite { 50% { filter: brightness(1.18) drop-shadow(0 0 10px #ffc15a80); } }
+
 /* A card I saw, pinned where I saw it: a small face-up card over the slot's card and a parchment tag saying when.
    The tag is cut from gems-table-atlas frame 1 (frame 2, faded and torn, once the place has exchanged since). */
-.gem-pin { position: absolute; z-index: 2; top: -4px; left: 50%; translate: -50% 0; display: flex; align-items: flex-start; width: calc(100% + 16px); pointer-events: none; filter: drop-shadow(0 3px 4px #000c); }
+.gem-pin { position: absolute; z-index: 2; top: 2px; left: 50%; translate: -50% 0; display: flex; align-items: flex-start; width: calc(100% + 16px); pointer-events: none; filter: drop-shadow(0 3px 4px #000c); }
 #game .gem .gem-slot .gem-pin > .gem-card { flex: none; width: 50%; rotate: -7deg; }
 .gem-pin .gem-card-value { font-size: 12px; }
 .gem-pin-tag { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; min-width: 0; margin: 6px 0 0 -6%; padding: 13% 3px 6px; flex: 1; rotate: 5deg; background: url("/assets/matches/gems-table-atlas.webp") no-repeat; background-size: 867.8% 648.1%; background-position: 35.816% 5.6%; color: #3a2414; line-height: 1.15; text-align: center; white-space: nowrap; }
 .gem-pin-tag[data-frame="2"] { background-position: 64.073% 5.6%; }
 .gem-pin-tag b { font: 800 12px/1.15 var(--font-display); }
 .gem-pin-tag span { font-size: 11px; font-weight: 800; letter-spacing: -.03em; }
-.gem-pin-tag small { margin-top: 1px; padding: 0 3px; border-radius: 3px; background: #5a2f2a; color: #ffe2d6; font-size: 10.5px; font-weight: 800; letter-spacing: -.03em; }
+.gem-pin-tag small { margin-top: 1px; padding: 0 3px; border-radius: 3px; background: #5a2f2a; color: #ffe2d6; font-size: 11px; font-weight: 800; letter-spacing: -.03em; }
 .gem-pin[data-stale] > .gem-card { filter: grayscale(.8) brightness(.7); opacity: .8; }
+/* A stale tag keeps two lines: "n번째" over "그 뒤 교환" (its name still reads the whole sentence), so it ends inside
+   the card like a fresh one. On the small cards of a full table the tag sits higher and tighter. */
+.gem-pin[data-stale] .gem-pin-tag span { display: none; }
+.gem-seats[data-crowd] .gem-pin { top: 0; }
+.gem-seats[data-crowd] .gem-pin-tag { margin-top: 3px; padding-bottom: 3px; }
+.gem-seats[data-crowd] .gem-swap-mini { left: -3px; bottom: 0; }
+.gem-seats[data-crowd] .gem-swap-mini .sprite { --sprite-size: 12px; }
 .gem-pin.gem-pin-waiting { visibility: hidden; }
 #game .gem .gem-slot > .gem-reveal { position: absolute; inset: 0; z-index: 3; width: 100%; filter: drop-shadow(0 0 14px #ffd78a); }
 
 /* The round-end settlement under each card: the product, then the result chip and a trap bonus token. */
 .gem-product { color: #fff1d0; font-size: 16px; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 3px #000; }
 .gem-product[data-trap] { color: #ffab98; }
-.gem-result { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 3px; max-width: 100%; }
+/* The result row wraps between its tokens, never inside one, so it stays inside its own seat. */
+.gem-result { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; max-width: 100%; }
 .gem-result .gem-earn { padding: 1px 7px; white-space: nowrap; }
 .gem-bonus { display: inline-flex; align-items: center; padding: 1px 6px 1px 1px; border: 1px solid #e4523f99; border-radius: 999px; background: #3a1612e6; color: #ffd2c4; font: 800 13px/1.2 var(--font-display); white-space: nowrap; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
 .gem-bonus .sprite { --sprite-size: 20px; }
+/* Narrow seats of a full table: slimmer chips and tokens, so fewer of them drop to a second row. */
+.gem-seats[data-crowd] .gem-result .gem-earn { padding: 1px 5px; font-size: 12px; }
+.gem-seats[data-crowd] .gem-bonus { padding-right: 4px; font-size: 12px; }
+.gem-seats[data-crowd] .gem-bonus .sprite { --sprite-size: 16px; }
 .gem-sold { position: absolute; z-index: 1; right: 2px; bottom: 30%; --sprite-size: clamp(26px, 34%, 40px); width: clamp(26px, 34%, 40px); rotate: -14deg; filter: drop-shadow(0 2px 3px #000b); pointer-events: none; }
 .gem-place.gem-lit .gem-place-art { animation: gem-lit .9s ease-out; }
 @keyframes gem-lit { from { filter: brightness(1.8) drop-shadow(0 0 18px #ffc15a); } }
@@ -433,6 +453,8 @@ button.gem-slot:active { scale: .94; }
   #game .gem .gem-seats[data-crowd] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
   #game .gem .gem-seats[data-crowd] .gem-seat-text b { font-size: 12px; }
   #game .gem:has(> .gem-track) .gem-seats[data-crowd] .gem-card { --card-size: 40px; }
+  #game .gem .gem-result .gem-earn { padding: 1px 5px; }
+  #game .gem .gem-bonus .sprite { --sprite-size: 16px; }
   #game .gem .gem-pawn { display: none; }
   #game .gem:has(> .gem-track) .gem-seat-state:not([data-left]) { display: none; }
   #game .gem .gem-seat-text { text-align: center; }
