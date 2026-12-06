@@ -35,7 +35,6 @@
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
 | T088 | Calibrate Rectangle Count, its exile variant and Spot the Difference bot levels | GAMES | T086 | todo | - |
 | T089 | Calibrate Card Janggi and Color Link bot levels one on one | GAMES | T088 | todo | - |
-| T090 | Calibrate HIT, STAY and Gem Black Market bot levels at a four-seat table | GAMES | T086 | todo | - |
 | T091 | Calibrate Mystery Exchange and Auction Bingo bot levels at a four-seat table | GAMES | T086 | todo | - |
 | T092 | Calibrate Either Or bot levels with its votes, cube stage and Garden | GAMES | T088 T093 | todo | - |
 | T093 | Calibrate Memory Poker and Secret Code bot levels | GAMES | T086 | todo | - |
@@ -54,7 +53,7 @@
 | hud | 2 | 14 | 9 | 5 | 2 | 0 | 0 | 2026-12-06T08:43:56.036Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T090
+- gusta-implement-task T091
 - gusta-implement-task T088
 - inspect work board for remaining tasks
 - gusta-implement-task T080

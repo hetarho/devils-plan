@@ -4,6 +4,7 @@
 ## done
 - task T086: shared calibration harness for registry matches (`games/calibration/harness.mjs`) and this report's inventory (GAMES-20).
 - task T087: Cube Count and Flags Around the World room quiz replays and reference players; `normal` tuned to 54.9% and 52.3% on seed 2 (sections under checks).
+- task T090: HIT, STAY and Gem Black Market registry adapters and reference players; HIT `normal` tuned to 50.3% on seed 2, Gem `normal` kept at 50.7% (sections under checks).
 - Every rate in this report is a simulated estimate against a scripted reference player, never a measured human rate. A human check is still needed: no human comparison has been made.
 - Harness (`node games/calibration/simulate.mjs <game> [--matches N] [--seed S] [--levels …] [--seats N] [--variant V]`)
   - A registry adapter names its match in `games/matches/registry.mjs` and a reference factory `createReference(id, seed, options)` returning `{ plan(view, now) }`. A reference sees only `rules.view(game, id, now)` of its own seat and acts through `rules.act`; a rejected move stops the run with its reason.
@@ -34,7 +35,7 @@
   | 피스 퍼즐 `piece-fit` | `games/matches/workbench-pieces.mjs` | 4 | rank by finish | 50% | T097 |
   | 달라진 그림 찾기 `spot-diff` | `games/matches/arena.mjs` | 4 | rank | 50% | T088 |
   | 비밀 코드 `secret-code` | `games/matches/private-cards.mjs` | 4 | rank by finish | 50% | T093 |
-  | 보석 암시장 `gem-exchange` | `games/matches/economy-gems.mjs` | 4 | rank | 50% | T090 |
+  | 보석 암시장 `gem-exchange` | `games/matches/economy-gems.mjs` | 4 | rank | 50% | T090: `normal` 50.7% (47.0–54.4%), unchanged; levels not separated by the match rank |
   | 울타리 치기 `loop-fence` | `games/matches/workbench-fence.mjs` | 4 | rank by finish | 50% | T098 |
   | 돼지 저금통 `coin-trace` | `games/matches/private-info.mjs` | 4 | rank | 50% | T094 |
   | 신의 시험 `magic` | `games/matches/workbench-pieces.mjs` | 1 | – | none | excluded: one participant |
@@ -45,7 +46,7 @@
   | 만국기 `flag-memory` | `games/engine.mjs` + `games/bots.mjs`, room flow in `server.mjs` | 3 | rank by score | 50% | T087: `normal` 52.3% (48.7–56.0%), was 16.6% |
   | 수식의 탑 `equation-tower` | `games/matches/workbench-tower.mjs` | 3 | rank | 50% | T098 |
   | 포인트 오목 `link-auction` | `games/gomoku.mjs` | 2 | win rate | 50% | T078, kept: [botcal](261206-botcal.md) `normal` 51.9% (47.0–56.7%) |
-  | HIT, STAY `draw-limit` | `games/matches/economy-hit.mjs` | 4 | rank | 50% | T090 |
+  | HIT, STAY `draw-limit` | `games/matches/economy-hit.mjs` | 4 | rank | 50% | T090: `normal` 50.3% (46.5–54.1%), was 52.9% |
   | 그라데이션 `gradation` | `games/matches/private-duels.mjs` | 3 | rank | 50% | T095 |
   | 카드 장기 `card-program` | `games/matches/arena.mjs` | 2 | win rate | 50% | T089 |
   | 컬러 링크 `color-path` | `games/matches/arena.mjs` | 2 | win rate | 50% | T089 |
@@ -75,6 +76,26 @@
   - Tried on seed 1 (`normal` rank, 100 matches): `flagAccuracy` 76 35.0%, 78 39.8%, 80 44.8%, 81 47.5%, 82 53.0%. Kept 81, below hard's 84. Answer times do not decide the score and stay.
   - Verified, `--seed 2`: `normal` 400 matches 52.3% (48.7–56.0%), was 16.6% (13.8–19.3%). 100 matches each: beginner 0.0%, easy 1.0% (0.0–2.2%), normal 57.0% (49.1–64.9%), hard 62.0% (54.4–69.6%), expert 91.0% (87.0–95.0%); before: beginner 0.0%, easy 1.0%, normal 23.5%, hard 62.0%, expert 91.0%. Within tolerance, levels in order. Beginner and easy almost never beat two average players; GAMES-20 sets no bound for them outside the representative games.
   - Not calibrated: the easy and hard room difficulties of either game.
+- HIT, STAY (T090). A simulated estimate against a scripted reference player; a human check is still needed.
+  - Measure and target: the bot's relative rank from the match scores (place by the hand in which a seat lost its last chip, the survivor first), ties shared, target 50%. The 1/N win share is printed alongside (target 25%).
+  - Comparison group: 4 seats, one bot and three reference seats, the bot's seat index rotating 0–3; the dealer is drawn from the match seed. Room difficulty `normal`, every seat starts with the room default of one piece, turned into one chip (31 chips each).
+  - Replay (`node games/calibration/simulate.mjs draw-limit`): the registry match `games/matches/economy-hit.mjs` through `harness.mjs`, its own create, view, act and advance, with the server's bot moves, until one seat holds every chip. Not replayed: the HTTP room layer, seats leaving, and other starting piece counts.
+  - Reference (`games/calibration/reference-cards-trade.mjs` `createHitReference`), fixed before the baseline: from its own view it counts the unseen cards of the public 35-card deck (seven −1, seven 1s down to one 7) less its hand and every face-up card. It turns up a random card. It hits while the share of unseen cards that would put it over the limit is below one half and stays otherwise. Its best-hand chance p is read from 200 seeded deals of the active rivals' hidden cards against its current total. It folds when calling (or the one-chip opening) costs more than p × pot, raises to round(p × pot) when that is above the current bet, and calls otherwise. About 15% of decisions are a random legal move.
+  - Baseline, `--seed 1`, 100 matches: `normal` 58.7% (51.1–66.2%); beginner 39.5%, easy 50.0%, hard 58.3%, expert 62.0%. 400 matches: beginner 31.3%, easy 49.8%, normal 56.6% (52.8–60.5%), hard 60.4%, expert 65.6%. Seed 2, 400 matches: `normal` 52.9% (49.0–56.8%).
+  - Tried on seed 1 (`normal` rank, 100 matches), one value at a time: `callMargin` 0 56.2%, −.05 56.3%; `bluffs` 15 55.0%; `rashFrom` 90 59.8%; `hitShare` .5 65.2%, .65 52.3%, .7 52.5%, .75 48.2%, .8 47.2%. Only `hitShare`, the share of unseen cards that must fit under the limit before `normal` hits, moves the rate.
+  - `hitShare` .7 was verified first: seed 2 400 matches 46.9% (43.1–50.7%), but on the first 100 matches `normal` 43.3% fell below `easy` 47.5%. .65 gave the same seed 1 rate with the smaller change and was verified next; it keeps the order. Kept `normal` `hitShare` .65 (was .6); every other value and level stays.
+  - After, `--seed 1`: 100 matches `normal` 52.3%; 400 matches easy 49.8%, normal 53.2% (49.4–57.1%).
+  - Verified, `--seed 2`: `normal` 400 matches 50.3% (46.5–54.1%), 1/4 win share 29.0%. 100 matches each: beginner 27.3% (20.8–33.9%), easy 47.5% (39.5–55.5%), normal 49.2% (41.8–56.6%), hard 62.3% (54.7–69.9%), expert 66.7% (59.3–74.1%). Within tolerance, levels in order.
+  - Not calibrated: a table with seats leaving, starting pieces other than one, and tables other than four seats.
+- 보석 암시장 Gem Black Market (T090). A simulated estimate against a scripted reference player; a human check is still needed.
+  - Measure and target: the bot's relative rank from the match scores (the final total, own points × the manitto's points), ties shared, target 50%. The 1/N win share is printed alongside (target 25%).
+  - Comparison group: 4 seats, one bot and three reference seats, the bot's seat index rotating 0–3. Every seat starts with the room default of one piece, so the match opens with the first-seat auction and a seat may peek for a piece. Three rounds (catalogue).
+  - Replay (`node games/calibration/simulate.mjs gem-exchange`): the registry match `games/matches/economy-gems.mjs` through `harness.mjs`, with its auction, both exchange passes, round scoring and the manitto product. Not replayed: the HTTP room layer, seats leaving, the time-out exchange and other starting piece counts.
+  - Reference (`createGemReference`), fixed before the baseline: it knows its own card on its turn, its own sightings and the public exchange record; a sighting holds until a later public exchange touches that slot or seat, and every other card is read at the odds of the unaccounted cards. It takes the exchange whose resulting card scores most (value × matching buyer columns, a market exchange counting the card it puts into the slot; a bomb its value). It never peeks, bids 0 in the first-seat auction and confirms each round at once. About 15% of exchanges and bids are a random legal one.
+  - Baseline, `--seed 1`, 100 matches: `normal` 49.7% (42.6–56.8%); beginner 51.7%, easy 52.3%, hard 54.7%, expert 56.3%. 1000 matches: beginner 49.5%, easy 51.1%, normal 51.9% (49.6–54.3%), hard 51.7%, expert 51.6%. Within tolerance, so no value changed.
+  - Verified, `--seed 2`: `normal` 400 matches 50.7% (47.0–54.4%), 1/4 win share 27.3%. 100 matches each: beginner 54.7% (47.3–62.0%), easy 52.0% (44.7–59.3%), normal 52.3% (44.9–59.7%), hard 50.0% (42.5–57.5%), expert 48.0% (40.6–55.4%).
+  - Level order: not shown by the match rank. The levels differ in their own round points (seed 1, 1000 matches, rank by own points alone: beginner 47.9%, easy 46.4%, normal 62.1%, hard 66.7%, expert 71.9%), but the final total multiplies those points by another seat's, and a seat's own points also multiply the total of the seat whose manitto it is. Under the rank, all five levels lie within about 2.5 points of each other, inside the sampling error. Sent to inbox as a suggest; no level changed, because `normal` did not move.
+  - Not calibrated: tables other than four seats, other starting piece counts, and the level order under the match rank.
 - Harness demo (T086), not a calibration result: `node games/calibration/simulate.mjs demo --matches 10 --seed 1` runs HIT, STAY at four seats against a demo reference that plays the first control its view offers. Two runs printed identical output; the reference always hits, so the bot finishes first in every match.
 
 ## next

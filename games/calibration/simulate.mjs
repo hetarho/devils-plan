@@ -17,6 +17,7 @@ import { createWallReference } from "./reference-wall.mjs";
 import { createGameQuiz, memoryDuration } from "../engine.mjs";
 import { planBotAnswers } from "../bots.mjs";
 import { createCubeReference, createFlagReference } from "./reference-quiz.mjs";
+import { createGemReference, createHitReference } from "./reference-cards-trade.mjs";
 import { BOT, meanInterval, relativeRank, runRegistry, seatPlayers, winShare } from "./harness.mjs";
 
 const steps = 20000;
@@ -32,6 +33,13 @@ const registry = (game, adapter) => ({ ...adapter, game, registry: true });
 // A room quiz adapter replays a game of the room flow in server.mjs: play(level, seed, index, seats) returns the
 // match scores by seat, and the bot's relative rank is read from them as in harness.mjs.
 const quiz = (game, adapter) => ({ ...adapter, game, quiz: true });
+// The room's piece ledger for one match: every seat starts with the room default of one piece (GAMES-6).
+const startingPieces = (count = 1) => {
+  const spent = new Map();
+  return { available: id => count - (spent.get(id) ?? 0), spend: id => spent.set(id, (spent.get(id) ?? 0) + 1) };
+};
+// A registry adapter whose matches start from the room's piece ledger, fresh for each match.
+const withPieces = adapter => Object.defineProperty(adapter, "settings", { get: () => ({ pieces: startingPieces() }), enumerable: true });
 
 // Demo reference for the harness: on each turn it plays the first control its own view offers, and waits otherwise.
 // It shows the loop works; it is not an average player and its rates are not calibration results.
@@ -125,6 +133,10 @@ const adapters = {
   // HIT, STAY draws its dealer from the seed among the seats, so the first turn moves with the seed while the bot's
   // seat index rotates.
   demo: registry("draw-limit", { seats: 4, reference: createFirstControlReference }),
+  // HIT, STAY turns each piece into a chip before the first hand (31 chips each); Gem Black Market opens with the
+  // first-seat auction and lets a seat peek for a piece.
+  "draw-limit": withPieces(registry("draw-limit", { seats: 4, reference: createHitReference })),
+  "gem-exchange": withPieces(registry("gem-exchange", { seats: 4, reference: createGemReference })),
   "cube-count": quiz("cube-count", { seats: 4, play: playCube, measure: "rank by solve order" }),
   "flag-memory": quiz("flag-memory", { seats: 3, play: playFlags, measure: "rank by match score" }),
   wall: {
