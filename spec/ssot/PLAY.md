@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r8 | A shared game lobby and an original spatial puzzle for family and friends
+> r9 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -26,10 +26,18 @@
   - Use the relevant rule or the next available action. Distinguish an outdated turn and a lost connection from a rejected move. Refresh an outdated turn without replaying the action.
   - Keep ordinary scoring feedback and intentional waits in their game views. Clear an action warning when the player retries, dismisses it, or leaves the match.
 
+- PLAY-9 [o] A finished practice game offers 한 판 더 beside 다른 게임 연습하기. It starts the same game again at a game difficulty chosen on the results screen, without going through the game picker. →!PLAY-7
+  - The choice lists the game difficulties the game picker offers and preselects the level just played. Choosing 한 판 더 starts the new game at once.
+  - The new game keeps the progression variant just played, such as the Count the Rectangles exile match. Computers fill the seats as at any practice start and keep the room bot level. The choice changes only the game difficulty. →~GAMES-11
+  - The new game starts as a practice rematch does: fresh scores, the room starting pieces, and no reservations or bonuses. →=GAMES-6
+  - Casual and tournament results keep their current actions.
+
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
+- Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r9 261206 PLAY-9+ Practice results offer 한 판 더 for the same game at a game difficulty chosen there.
 - r8 261205 PLAY-8+ Private gameplay warnings and turn refresh.
 - r7 261204 PLAY-7✎ Any number of trial attempts in a day → one challenger a day.
 - r6 261204 PLAY-2✎ PLAY-3✎ PLAY-6✎ PLAY-7+ Host-chosen 3, 5 or 7 cube rounds → one board. Immediate retry until all solve → 20-second lock and closing at all but one. One-player starts for every game → two seats for games that need opponents. Add casual, tournament and practice modes.

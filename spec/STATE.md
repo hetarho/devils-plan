@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 23 | 23 | - | 0 |
-| PLAY | 8 | 8 | - | 1 |
+| PLAY | 9 | 9 | - | 1 |
 
 ## review
 | id | st |
@@ -37,6 +37,7 @@
 | T066 | Russian Roulette ring that shows whose turn it is, the order, the last action and the outcome | ARCH | T065 | todo | roulette-ring |
 | T067 | Gem Black Market shows the card values, the scoring rule and the exchange order on the table | DESIGN | - | todo | gems-market |
 | T068 | Gem Black Market keeps what I saw where I saw it and shows why each seat scored | DESIGN | T067 | todo | gems-market |
+| T069 | Practice results offer 한 판 더 at a chosen difficulty | PLAY | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -46,4 +47,5 @@
 | safari | 3 | 9 | 9 | 0 | 0 | 0 | 0 | 2026-12-05T13:37:34.872Z | [history](work/safari.json) |
 
 ## next
+- gusta-implement-task T069
 - gusta-implement-task T060
