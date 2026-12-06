@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T12:22Z | T098 | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 374d224cf723a1bb068314f2 |
+| allcal | ihaelam-ui-MacBookPro | autopilot | 2026-12-06T09:07Z | 2026-12-06T12:35Z | - | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 374d224cf723a1bb068314f2 |
 
 ## inbox
 - 261203 decided PLAY-4: Initial visual tone → dark violet with an acrylic cube photo for feedback (alt: light table-game treatment)
@@ -170,8 +170,10 @@
 | T093 | allcal | gusta-session-start-allcal-94d8067f | 32f152ad82f8 | 2026-12-06T11:20Z |
 | T092 | allcal | gusta-session-start-allcal-94d8067f | f19f587b2326 | 2026-12-06T11:40Z |
 | T104 | allcal | gusta-session-start-allcal-94d8067f | 06d42cd3e859 | 2026-12-06T12:21Z |
+| T098 | allcal | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 2026-12-06T12:35Z |
 
 ## log
+- 261206 T098 done
 - 261206 T104 done
 - 261206 wall-board submitted 51666cf (review by wall-reviewer running); auction-table submitted fa16ace (review by auction-reviewer queued behind it); market-floor round 2 fixes in work
 - 261206 market-floor review round 1 changes_requested; contracts reworded f66fe46; fixes assigned to market-worker (resubmit waits for a worker slot)
@@ -191,4 +193,3 @@
 - 261206 T080 T081 integrated
 - 261206 T090 done
 - 261206 T087 done
-- 261206 gusta-create-task review/play-info-261206 F54 F56-F60 → T102 T103 (Wall Go, lane wall-board); F55 held
