@@ -73,6 +73,7 @@
 | T069 | replay | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 2026-12-06T05:24Z |
 
 ## log
+- 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
 - 261206 T069 done
 - 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
 - 261206 gusta-update-ssot PLAY start
@@ -92,4 +93,3 @@
 - 261205 resart: owner asked to publish; pushed main fb9aa64..e6a67ac at 19:31 KST after npm test 264 pass and 18 screen flows on e6a67ac; CI/CD run 47509820295 test, build, rollout success; site serves the four atlases; the owner chose to deploy while a 16-player tournament room was open
 - 261205 fix hidden-word: keep current public hints visible and preserve stage numbers
 - 261205 T050 done
-- 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
