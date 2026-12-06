@@ -24,7 +24,10 @@
 .auc-hint { color: #cdbfa8; font-size: 13px; }
 /* Auction Bingo's head: the round as text beside its track. */
 .auc .auc-rounds { align-items: center; gap: 8px; }
-.auc-track { display: flex; gap: 6px; }
+.auc-track { display: flex; gap: 2px; }
+/* The round track is brass markers: stamped for rounds played, glowing for this one. */
+.auc .auc-round-token { --sprite-size: 22px; margin: -3px; }
+.auc .auc-round-token[data-state="now"] { animation: fx-urgent .9s ease-in-out infinite alternate; }
 .auc-round-text { color: #fff1d0; font-size: 18px; line-height: 1; white-space: nowrap; }
 .auc-count { margin-left: 4px; color: #ffe2a6; font-size: 22px; line-height: 1; text-shadow: 0 0 10px #f0b65e80; }
 .auc-rule { margin: 0; color: #ffe2a6; font-size: 14px; font-weight: 800; white-space: nowrap; }
@@ -69,8 +72,9 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-ticket[data-self] b { color: #ffd27a; }
 .auc-price { display: grid; justify-items: center; gap: 2px; margin-top: 4px; padding: 6px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
 .auc-price .sprite { --sprite-size: 44px; }
-.auc-last { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 4px; row-gap: 0; padding: 3px 8px; background: #0007; color: #ead6ae; font-size: 14px; }
-.auc-last > small { grid-column: 1 / -1; color: #cdbfa8; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+/* The last round's price stands on a paper tag: its cord on the left, the words on the paper. */
+.auc-last { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 4px; row-gap: 0; padding: 4px 10px 4px 46px; border-radius: 0; background-color: transparent; color: #2c1a0c; font-size: 14px; }
+.auc-last > small { grid-column: 1 / -1; color: #5d4129; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .auc-last > :last-child:nth-child(2) { grid-column: 1 / -1; }
 .auc-last > span { white-space: nowrap; }
 .auc-last .sprite { --sprite-size: 24px; margin: -2px; }
@@ -90,8 +94,12 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-bingo-small { width: clamp(84px, 16vw, 132px); flex: none; }
 
 .auc-desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 18px); }
-.auc-purse, .auc-tray { min-width: 0; padding: 12px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; }
-.auc-tray { border-color: #c79a5c; background: linear-gradient(180deg, #5c3a2440, #0007); }
+/* My purse and the bid tray are objects on the table, not panels: the pouch by the caption, the coins on the tray. */
+.auc-purse, .auc-tray { min-width: 0; padding: 4px 0; }
+.auc-purse > .auc-caption { display: flex; align-items: center; gap: 4px; }
+.auc-pouch { --sprite-size: 34px; margin: -8px -2px -8px -6px; }
+.auc-tray-bed { min-width: 0; padding: 8px 18px; }
+.auc-tray-bed .auc-hint { color: #f0dcc0; text-shadow: 0 1px 2px #000; }
 .auc-coins { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 60px; }
 .auc-coin { display: inline-grid; padding: 0; border: 0; background: none; border-radius: 50%; transition: translate .14s, filter .15s, scale .12s; }
 .auc-coin .sprite { --sprite-size: clamp(44px, 7vw, 58px); }
@@ -103,15 +111,22 @@ button.auc-coin:active { scale: .9; }
 .auc-seal { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; font-size: 15px; }
 .auc-seal .sprite { --sprite-size: 34px; }
 .auc-actions small { font-size: 13px; }
-.auc-pass { color: var(--ink-error); }
-.auc-sealed { display: flex; align-items: center; gap: 12px; color: #ead6ae; font-size: 14px; }
+.auc-pass { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-error); }
+.auc-pass .sprite { --sprite-size: 34px; margin: -8px -4px -8px -8px; }
+/* The exchange is the brass plaque: piece, arrow and coin on its left, the words on its dark field. */
+.auc-plaque { display: grid; grid-template-columns: 31% minmax(0, 1fr); align-content: center; justify-items: center; min-width: 200px; min-height: 52px; padding: 4px 10px 4px 0; border: 0; background-color: transparent; color: #f6e6c2; font-size: 14px; font-weight: 720; line-height: 1.2; text-shadow: 0 1px 2px #000; transition: filter .15s, scale .12s; }
+.auc-plaque > * { grid-column: 2; }
+@media (hover: hover) { .auc-plaque:hover { filter: brightness(1.15); } }
+.auc-plaque:active { scale: .97; }
+.auc-sealed { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #c79a5c; border-radius: 12px; background: linear-gradient(180deg, #5c3a2440, #0007); color: #ead6ae; font-size: 14px; }
 .auc-sealed .sprite { --sprite-size: 64px; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1); }
 
 .auc-seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.auc-seat { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 6px; padding: 4px 12px 4px 4px; border: 1px solid #6b5a45; border-radius: 999px; background: #0006; font-size: 13px; }
+/* Each seat is a brass nameplate; mine is the warm one. */
+.auc-seat { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 6px; padding: 6px 18px 6px 12px; font-size: 13px; }
 .auc-seat .sprite { --sprite-size: 34px; grid-row: span 2; }
 .auc-seat small { color: #cdbfa8; font-size: 12px; }
-.auc-seat[data-self] { border-color: #f0ce9d; box-shadow: 0 0 12px #e9b56c55; }
+.auc-seat[data-self] b { color: #ffd27a; }
 .auc-seat[data-done] small { color: var(--ink-success); }
 .auc-seat[data-out] { opacity: .55; }
 
