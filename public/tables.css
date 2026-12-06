@@ -55,6 +55,7 @@
 /* A lot keeps one box from phase to phase: a row each for the picture, the name, the tokens, the hint, up to four lines
    of tags and the price, kept whether or not they hold anything yet. */
 .auc-box {
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 30px minmax(18px, auto) minmax(calc(min(var(--seats, 4), 4) * 21px), auto) minmax(66px, auto);
   grid-template-areas: "art" "name" "lot" "hint" "tickets" "price";
 }
@@ -71,9 +72,9 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-box[data-mine] { border-color: #f0ce9d; box-shadow: inset 0 0 0 1px #f0ce9d, 0 0 20px #e9b56c55; }
 .auc-box-name { display: inline-flex; align-items: center; gap: 6px; font-size: clamp(15px, 2.2vw, 20px); color: #fff1d0; }
 .auc-box-name .sprite { --sprite-size: 26px; }
-.auc-lot { grid-area: lot; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; min-height: 30px; }
-/* The tokens stay on one line: three pictures at most, the "×N" beside them gives the number. */
-.auc-lot .sprite:nth-of-type(n + 4) { display: none; }
+.auc-lot { grid-area: lot; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; min-width: 0; max-width: 100%; min-height: 30px; }
+/* The tokens stay on one line inside the lot: two pictures at most, the "×N" beside them gives the number. */
+.auc-lot .sprite:nth-of-type(n + 3) { display: none; }
 .auc-lot { align-items: center; }
 .auc-lot .sprite { --sprite-size: 30px; }
 .auc-arrive .auc-lot .sprite { animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }

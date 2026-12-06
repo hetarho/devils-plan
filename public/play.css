@@ -377,6 +377,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-seat b { max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-seat { padding-block: 7px 6px; }
   #game .auc .auc-seat :is(b, small) { line-height: 1.25; }
+  /* The plates of the last row keep their own width instead of stretching across the row. */
+  #game .auc > .auc-seats::after { content: ""; flex: 100 1 0px; }
   #game .auc-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #game .auc .auc-final .auc-bingo-small { width: clamp(60px, 12cqh, 120px); }
 
@@ -428,6 +430,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-mine .auc-caption { margin-bottom: 4px; font-size: 13px; line-height: 1.3; word-break: keep-all; }
   #game .auc .auc-bingo { gap: 3px; width: min(100%, 120px); margin-inline: auto; }
   #game .auc > .auc-seats { grid-area: seats; display: flex; flex-wrap: wrap; gap: 4px; }
+  #game .auc > .auc-seats::after { display: none; }
   #game .auc > .auc-desk { grid-area: desk; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; }
   #game .auc .auc-box {
     grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 20px 24px minmax(calc(min(var(--seats, 4), 4) * 17px), auto) 38px;
