@@ -120,6 +120,7 @@
 | T081 | work | gusta-session-self-improve-hud-d71cd637 | adbac23ebfb5 | 2026-12-06T09:44Z |
 
 ## log
+- 261206 hud: Point Gomoku approved in round 2 (review 7a146148), integrated at adbac23 (npm test 285, screen smoke ok); deploy 3 pushed main 5d0283e..adbac23 by the manual route, CI run 47634853855
 - 261206 T080 T081 integrated
 - 261206 T090 done
 - 261206 T087 done
@@ -139,4 +140,3 @@
 - 261206 hud: deploy 1 done — main febc221 pushed, CI/CD run 47620064550 test/build/rollout success, Workers Builds success, live check of Heavy 13 at 390×664 ok. Reviews: HIT round 2, Gems round 1, Roulette round 1 all changes_requested (two P2 each), fixes assigned
 - 261206 T085 done
 - 261206 hud: Heavy 13 (T060 T061) landed on main through the joint gate with replay and botlevel (candidate 82899c4), main pushed as febc221 — first deploy of this run
-- 261206 T079 done
