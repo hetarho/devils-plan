@@ -1,4 +1,4 @@
-import { botLevel, botDueAt } from "../bot-level.mjs";
+import { atLeast, atMost, botLevel, botDueAt, levelTable } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import {
   engineGame, step, botDelay, seatFor, seatName, control, group, board, textEntry, validIndex,
@@ -122,14 +122,17 @@ function trays() {
   return trayPool;
 }
 
-// Completes a tray around the cubes already placed. Bots spend the whole total unless they play at the easy level.
+// Total a bot may leave unspent when it fills its tray: easy leaves up to 5, beginner up to 10.
+const traySlack = levelTable({ beginner: 10, easy: 5, normal: 0, hard: 0, expert: 0 });
+
+// Completes a tray around the cubes already placed. Bots from normal up spend the whole total.
 function fillTray(game, seat, placed) {
   const fits = trays().filter(tray => {
     const rest = [...tray];
     return placed.every(value => rest.includes(value) && rest.splice(rest.indexOf(value), 1));
   });
   const best = Math.max(...fits.map(sum));
-  const floor = seat?.bot && level(game, seat) === "easy" ? Math.min(best, cupTotal - 5) : best;
+  const floor = seat?.bot ? Math.min(best, cupTotal - traySlack[level(game, seat)]) : best;
   return [...game.random.pick(fits.filter(tray => sum(tray) >= floor))];
 }
 
@@ -150,16 +153,18 @@ function pickCup(game, seat) {
   const slot = game.entries[game.actor];
   const open = range(7).filter(index => !slot.used.has(index)).sort((a, b) => slot.tray[a] - slot.tray[b]);
   const skill = seat?.bot ? level(game, seat) : "easy";
-  if (skill === "easy") return game.random.pick(open);
+  if (atMost(skill, "easy")) return game.random.pick(open);
   if (!game.shown.length) {
     // Leading shows a colour first, so a low cube is the cheap way to hand the lead over.
-    if (chance(game, skill === "hard" ? .6 : .35)) return open[0];
-    return skill === "hard" && chance(game, .3) ? open.at(-1) : game.random.pick(open);
+    if (chance(game, atLeast(skill, "hard") ? .6 : .35)) return open[0];
+    return atLeast(skill, "hard") && chance(game, .3) ? open.at(-1) : game.random.pick(open);
   }
   const odds = rivalOdds(game, game.shown[0].id, shadeOf(game.shown[0].index));
   const all = sum(odds) || 1;
-  const wins = index => sum(odds.slice(0, slot.tray[index])) / all;
-  return open.find(index => wins(index) >= (skill === "hard" ? .6 : .5)) ?? open[0];
+  // Expert also counts a tie as half a win, since a tie captures nothing and keeps the lead where it was.
+  const tie = skill === "expert" ? .5 : 0;
+  const wins = index => (sum(odds.slice(0, slot.tray[index])) + tie * odds[slot.tray[index]]) / all;
+  return open.find(index => wins(index) >= (atLeast(skill, "hard") ? .6 : .5)) ?? open[0];
 }
 
 const gradation = {
@@ -482,19 +487,23 @@ function hunt(game, clues, taken, budget, loose) {
   return walk(0, sum([...floor.values()]), false);
 }
 
-// A hard bot opens with two free-form rows that test all sixteen symbols; after that bots offer only consistent equations.
+// Consistent equations a bot searches for before it settles for a loose one; easy and beginner never reach this search.
+const huntTries = levelTable({ beginner: 3, easy: 3, normal: 3, hard: 6, expert: 9 });
+
+// Hard and expert bots open with two free-form rows that test all sixteen symbols; after that bots offer only consistent
+// equations. Easy ignores its latest signals and beginner its latest two.
 function eqBotGuess(game, seat) {
   const skill = level(game, seat);
   const lines = game.history.filter(line => line.id === seat.id && line.marks);
   const taken = new Set(lines.map(line => line.guess));
-  if (skill === "easy") {
-    const clues = lines.slice(0, -1);
+  if (atMost(skill, "easy")) {
+    const clues = lines.slice(0, skill === "beginner" ? -2 : -1);
     const fits = game.pool.filter(value => !taken.has(value) && clues.every(line => codeFeedback(value, line.guess).join() === line.marks.join()));
     return fits.length ? game.random.pick(fits) : hunt(game, clues, taken, 20000, true) ?? game.random.pick(game.pool);
   }
   if (skill === "normal" && !lines.length) return game.random.pick(game.pool);
   if (!lines.length) return game.random.shuffle(symbols).slice(0, game.length).join("");
-  if (skill === "hard" && lines.length === 1) {
+  if (atLeast(skill, "hard") && lines.length === 1) {
     const first = lines[0].guess;
     const found = [...first].filter((_, index) => lines[0].marks[index] !== "red");
     const extra = game.random.shuffle(found.length > 1 ? found : [...first]).slice(0, game.length - symbols.length + first.length);
@@ -503,7 +512,7 @@ function eqBotGuess(game, seat) {
       if (tries === 39 || row.every((char, index) => char !== first[index])) return row.join("");
     }
   }
-  for (let tries = 0; tries < (skill === "hard" ? 6 : 3); tries += 1) {
+  for (let tries = 0; tries < huntTries[skill]; tries += 1) {
     const value = hunt(game, lines, taken, 40000, false);
     if (value) return value;
   }

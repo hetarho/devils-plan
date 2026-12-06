@@ -133,7 +133,7 @@
     - Russian Roulette: `normal` survives within 5 points of the table's average survival rate. `beginner` survives at least 10 points below it and `expert` at least 10 points above it.
     - In every representative game the win or survival rate rises with each level.
   - Puzzle races without opponent decisions are not simulated. Their `normal` solving time is an estimate of an average rules-learned player, and the report says so.
-  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcalibration.md).
+  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcal.md).
   - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |

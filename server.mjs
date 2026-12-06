@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIFFICULTIES, GAME_ID, ROUND_OPTIONS } from "./public/puzzles.js";
+import { BOT_LEVEL_IDS } from "./public/bot-levels.js";
 import { BROADCAST_ROUNDS, GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, seatLimit } from "./public/catalog.js";
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from "./public/pieces.js";
 import { createGameQuiz, memoryDuration, validAnswer } from "./games/engine.mjs";
@@ -118,7 +119,7 @@ function roomSettings(body) {
     400, `정원은 1~${max}명으로 설정해 주세요.`);
   need(Number.isInteger(startingPieces) && startingPieces >= 0 && startingPieces <= MAX_STARTING_PIECES,
     400, `시작 피스는 0~${MAX_STARTING_PIECES}개로 설정해 주세요.`);
-  need(botDifficulty === undefined || difficultyLevels.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
+  need(botDifficulty === undefined || BOT_LEVEL_IDS.includes(botDifficulty), 400, "봇 난이도를 선택해 주세요.");
   return {
     title, game: games[0], games, ...matchSettings(body), capacity: capacity ?? max, startingPieces,
     ...(botDifficulty !== undefined || !games.length ? { botDifficulty: botDifficulty ?? "normal" } : {}),
@@ -841,13 +842,13 @@ export function createGameServer({ clock = Date.now } = {}) {
       if (action === "bot-level") {
         const { slot, difficulty } = body;
         if (slot === undefined) {
-          need(difficultyLevels.includes(difficulty), 400, "기본 봇 난이도를 선택해 주세요.");
+          need(BOT_LEVEL_IDS.includes(difficulty), 400, "기본 봇 난이도를 선택해 주세요.");
           room.settings.botDifficulty = difficulty;
         } else {
           need(Number.isInteger(slot) && slot >= 1 && slot <= room.settings.capacity, 400, "봇 자리를 확인해 주세요.");
           const bot = room.players.find(player => player.slot === slot);
           need(bot?.bot, 409, "봇이 있는 자리의 난이도만 바꿀 수 있어요.");
-          need(difficulty === null || difficultyLevels.includes(difficulty), 400, "봇 난이도를 선택해 주세요.");
+          need(difficulty === null || BOT_LEVEL_IDS.includes(difficulty), 400, "봇 난이도를 선택해 주세요.");
           bot.botDifficulty = difficulty ?? undefined;
         }
       } else {

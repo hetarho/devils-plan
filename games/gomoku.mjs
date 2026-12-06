@@ -1,4 +1,4 @@
-import { botLevel, botDueAt, scheduleBots } from "./bot-level.mjs";
+import { atLeast, atMost, botLevel, botDueAt, levelTable, scheduleBots } from "./bot-level.mjs";
 import { GOMOKU_AXES, GOMOKU_FIELDS, GOMOKU_SIZE, gomokuField, gomokuLine, gomokuOptions, gomokuWins } from "../public/gomoku-rules.js";
 import { randomSource } from "./toolkit.mjs";
 
@@ -8,7 +8,13 @@ const minimumBid = 1;
 const returnPieces = 5;
 const five = 10000;
 const patterns = [[], [0, 1, 3], [0, 8, 30], [0, 60, 300], [0, 400, 2000]];
-const automatedTime = { easy: 1350, normal: 940, hard: 700 };
+const automatedTime = levelTable({ beginner: 1850, easy: 1350, normal: 940, hard: 700, expert: 500 });
+// The most random weight added to a line's value when a bot chooses its target, in tenths.
+const targetNoise = levelTable({ beginner: 180, easy: 90, normal: 10, hard: 10, expert: 10 });
+// How much of the rival's shape on a point a bot counts against marking it.
+const targetGuard = levelTable({ beginner: 0, easy: 0, normal: 0, hard: .5, expert: 1 });
+// How many coins a bot's planned budget may stray either way. Beginner bids at random instead.
+const budgetSwing = levelTable({ beginner: 5, easy: 5, normal: 2, hard: 0, expert: 0 });
 
 // The broadcast gave the first choice to whoever had waited longer; options.first names that player, otherwise it is drawn.
 export function createGomoku(players, seed, difficulty, now, pieces, options = {}) {
@@ -22,7 +28,7 @@ export function createGomoku(players, seed, difficulty, now, pieces, options = {
 
 function schedule(game, now) {
   game.dueAt = game.phase === "finished" ? null : now + turnTime;
-  if (game.dueAt !== null) scheduleBots(game, now, automatedTime[game.difficulty] ?? automatedTime.normal);
+  if (game.dueAt !== null) scheduleBots(game, now, automatedTime[botLevel(undefined, game.difficulty)]);
 }
 
 function finish(game, winners, reason, lines = [], left = []) {
@@ -125,12 +131,12 @@ function targets(game, seat) {
   const worth = new Map();
   for (const cell of new Set(options.flat())) {
     worth.set(cell, shape(game.board, cell, seat.color) + centre(cell) -
-      (level === "hard" ? shape(game.board, cell, 1 - seat.color) / 2 : 0));
+      targetGuard[level] * shape(game.board, cell, 1 - seat.color));
   }
   let best = -Infinity;
   let selected;
   for (const line of options) {
-    const value = line.reduce((sum, cell) => sum + worth.get(cell), game.random.int(0, level === "easy" ? 90 : 10) / 10);
+    const value = line.reduce((sum, cell) => sum + worth.get(cell), game.random.int(0, targetNoise[level]) / 10);
     if (value > best) {
       best = value;
       selected = line;
@@ -159,17 +165,17 @@ function bid(game, seat) {
   const spare = seat.coins - minimumBid * plan.length;
   if (!seat.bot || spare <= 0) return plan;
   const level = botLevel(seat, game.difficulty);
-  if (level === "easy") {
+  if (atMost(level, "beginner")) {
     for (let coin = game.random.int(1, Math.min(spare, 6)); coin > 0; coin -= 1) plan[game.random.int(0, 2)] += 1;
     return plan;
   }
   const rival = 1 - seat.color;
   const [attack, defence] = [decisive(game, seat.color), decisive(game, rival)];
   const stakes = game.marks.map((cell, index) => Math.max(attack[index], shape(game.board, cell, seat.color)) +
-    Math.max(defence[index], shape(game.board, cell, rival)) * (level === "hard" ? 1 : .7));
+    Math.max(defence[index], shape(game.board, cell, rival)) * (atLeast(level, "hard") ? 1 : .7));
   const top = Math.max(...stakes);
   const share = top >= five / 9 ? 1 : top >= 300 ? .75 : top >= 60 ? .5 : top >= 8 ? .35 : .2;
-  const budget = Math.max(0, Math.min(spare, Math.round(spare * share) + (level === "hard" ? 0 : game.random.int(-1, 1))));
+  const budget = Math.max(0, Math.min(spare, Math.round(spare * share) + (budgetSwing[level] ? game.random.int(-budgetSwing[level], budgetSwing[level]) : 0)));
   const weights = stakes.map(stake => top >= five / 9 && stake < top / 4 ? 0 : stake + 1);
   const total = weights.reduce((sum, value) => sum + value, 0);
   let left = budget;

@@ -1,9 +1,10 @@
-import { botLevel } from "../bot-level.mjs";
+import { botLevel, levelTable } from "../bot-level.mjs";
 import { randomSource, range, sum } from "../toolkit.mjs";
 
 const tints = ["amber", "blue", "red", "mint", "purple", "wood", "stone", "ivory"];
 const rotationSteps = 4;
-const playerCourses = { easy: 16000, normal: 11000, hard: 7000 };
+// Bot step time per seat level. GAMES-20: normal stands for an average rules-learned player (an estimate).
+export const playerCourses = levelTable({ beginner: 21700, easy: 16000, normal: 11000, hard: 7000, expert: 4850 });
 // The broadcast set no clock on the exile puzzles. This cap only keeps a room from stalling.
 const raceLimit = 15 * 60 * 1000;
 

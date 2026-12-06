@@ -1,6 +1,6 @@
 import { openSync, readFileSync, readSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { botDueAt, botLevel, scheduleBots } from "../bot-level.mjs";
+import { botDueAt, botLevel, levelTable, scheduleBots } from "../bot-level.mjs";
 import {
   board, botDelay, control, engineGame, group, publicScores, seatFor, step, textEntry,
 } from "./private-common.mjs";
@@ -25,7 +25,10 @@ const prepTime = 30 * 60000;
 const selectionTime = 45000;
 const revealTime = 6500;
 const probeLimit = 60;
-const openingHintsByLevel = { easy: 2, normal: 1, hard: 0 };
+// Hard already points straight at the word from the first hint, so expert keeps that rule.
+const openingHintsByLevel = levelTable({ beginner: 3, easy: 2, normal: 1, hard: 0, expert: 0 });
+// Closest-fitting candidates a guessing bot picks among; hard already takes the best fit, so expert keeps it.
+const guessBreadth = levelTable({ beginner: 14, easy: 9, normal: 4, hard: 1, expert: 1 });
 const clueScoreWindow = 10;
 const activeSeats = game => game.seats.filter(seat => !seat.left);
 const noun = value => typeof value === "string" ? value.normalize("NFC").trim() : "";
@@ -292,8 +295,7 @@ function playBotGuess(game, seat, now) {
   const candidates = answerWords.filter(word => !ruledOut.has(word)).map(word => ({ word,
     error: game.hints.reduce((total, hint) => total + Math.abs(similarity(word, hint.word) - hint.score), 0),
   })).sort((a, b) => a.error - b.error);
-  const breadth = { easy: 9, normal: 4, hard: 1 }[level];
-  const choice = game.random.pick(candidates.slice(0, breadth));
+  const choice = game.random.pick(candidates.slice(0, guessBreadth[level]));
   game.guesses.set(seat.id, [choice.word]);
   maybeScore(game, now);
 }

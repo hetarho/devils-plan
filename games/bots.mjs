@@ -1,11 +1,13 @@
-import { botLevel } from "./bot-level.mjs";
+import { botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource } from "./toolkit.mjs";
 
-const profiles = {
+const profiles = levelTable({
+  beginner: { cube: [16000, 24500], quiz: [3400, 7500], accuracy: 20, error: 8 },
   easy: { cube: [12000, 18000], quiz: [2500, 5500], accuracy: 43, error: 6 },
   normal: { cube: [9000, 15000], quiz: [1800, 4200], accuracy: 66, error: 4 },
   hard: { cube: [6500, 11500], quiz: [1300, 3200], accuracy: 84, error: 2 },
-};
+  expert: { cube: [4200, 7500], quiz: [850, 2100], accuracy: 95, error: 1 },
+});
 
 function wrongNumber(input, sample, random, error) {
   const difference = random.int(1, error);
