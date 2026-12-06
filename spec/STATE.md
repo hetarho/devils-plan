@@ -48,6 +48,8 @@
 | T077 | Calibrate Wall Go bot levels against a reference player | GAMES | T076 | todo | - |
 | T078 | Calibrate Point Gomoku bot levels against a reference player | GAMES | T077 | todo | - |
 | T079 | Calibrate Russian Roulette bot levels at a six-seat table | GAMES | T078 | todo | - |
+| T080 | Point Gomoku board that keeps its size, with the bid at hand | DESIGN | T061 T066 | todo | gomoku-board |
+| T081 | Point Gomoku seats, marked points and outcomes drawn on the table | DESIGN | T080 | todo | gomoku-board |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
