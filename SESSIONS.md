@@ -116,8 +116,11 @@
 | T086 | allcal | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 2026-12-06T09:22Z |
 | T087 | allcal | gusta-session-start-allcal-94d8067f | bff465ee70ac | 2026-12-06T09:30Z |
 | T090 | allcal | gusta-session-start-allcal-94d8067f | e3e0310fba02 | 2026-12-06T09:39Z |
+| T080 | work | gusta-session-self-improve-hud-d71cd637 | adbac23ebfb5 | 2026-12-06T09:44Z |
+| T081 | work | gusta-session-self-improve-hud-d71cd637 | adbac23ebfb5 | 2026-12-06T09:44Z |
 
 ## log
+- 261206 T080 T081 integrated
 - 261206 T090 done
 - 261206 T087 done
 - 261206 gusta-create-task review/play-info-261206 F54 F56-F60 → T102 T103 (Wall Go, lane wall-board); F55 held
@@ -137,4 +140,3 @@
 - 261206 T085 done
 - 261206 hud: Heavy 13 (T060 T061) landed on main through the joint gate with replay and botlevel (candidate 82899c4), main pushed as febc221 — first deploy of this run
 - 261206 T079 done
-- 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
