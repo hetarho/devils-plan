@@ -239,12 +239,17 @@ export function createWallView(target, onPlay) {
       return;
     }
     tray.append(item("p", "", "먼저 놓을 말을 고르고 빈칸을 누르세요. 남은 말은 반대 순서로 돌아올 때 놓아요."));
+    const color = view.seats.find(seat => seat.id === self)?.color;
     for (const option of view.setupKinds) {
       const pick = control("frame secondary wall-kind", kindName(option), () => {
         kind = option;
         showTray();
       });
       pick.setAttribute("aria-pressed", String(kind === option));
+      // My own pawn of that kind, as it will stand on the board.
+      const pawn = item("span", `wall-kind-pawn wall-color-${color} ${option}`);
+      pawn.setAttribute("aria-hidden", "true");
+      pick.prepend(pawn);
       tray.append(pick);
     }
   }
@@ -405,10 +410,12 @@ export function createWallView(target, onPlay) {
       const tag = item("span", seat.id === view.activeId ? "wall-seat active" : "wall-seat");
       const first = closed ? undefined : view.standings?.find(entry => entry.id === seat.id);
       if (place(seat) < order.length - 1) tag.classList.add("wall-then");
+      const breaking = !seat.left && !(seat.id === view.survivor && view.phase !== "finished") && seat.breaker;
+      const note = seat.left ? "나감" : seat.id === view.survivor && view.phase !== "finished" ? "생존 확정" :
+        breaking ? "벽 부수기 1회" : first ? `1라운드 ${first.points}칸` : "";
+      // A break still in hand shows the rubble it leaves beside its count.
       tag.append(item("i", `wall-color-${seat.color}`, place(seat) < order.length ? String(place(seat) + 1) : ""),
-        item("b", "", seat.name), item("em", "", seat.id === self ? "나" : seat.bot ? "봇" : ""),
-        item("small", "", seat.left ? "나감" : seat.id === view.survivor && view.phase !== "finished" ? "생존 확정" :
-          seat.breaker ? "벽 부수기 1회" : first ? `1라운드 ${first.points}칸` : ""));
+        item("b", "", seat.name), item("em", "", seat.id === self ? "나" : seat.bot ? "봇" : ""), item("small", breaking ? "wall-breaker" : "", note));
       return tag;
     }));
     record.textContent = view.phase === "finished" ? "영역 정산: " + areas(view.result.scores) :

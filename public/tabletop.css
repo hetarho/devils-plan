@@ -329,15 +329,24 @@
 .wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
 /* The layer measures the board, so a wall's press area can be sized against its squares (1cqw is 1% of the board). */
 .wall-layer { position: absolute; inset: 0; pointer-events: none; container-type: size; }
-.wall-edge {
-  position: absolute; translate: -50% -50%; width: 13%; height: 2.4%; border-radius: 3px;
-  background: linear-gradient(#686253, #3b382f); border: 1px solid #8b8068;
-  box-shadow: 1px 3px 3px #39322472;
+/* Walls are pictures from the walls atlas, lying across their cell from left to right: a built wall (`wall-segment`,
+   `wall-segment-new` for the one just built), a place a wall may go (`wall-slot`) and a wall that may be broken
+   (`wall-cracked`); a broken wall crumbles as the boards atlas's `wall-rubble`. The picture is drawn by `::before` over
+   the whole 512px cell, scaled so the piece (444×88 of the cell) covers the wall's 13% × 2.4% of the board, and turned
+   for an upright edge. */
+.wall-edge { position: absolute; translate: -50% -50%; width: 13%; height: 2.4%; --wall-art: 0 0; --wall-thick: 2.4cqw; }
+.wall-edge::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(13cqw * 512 / 444); height: calc(var(--wall-thick) * 512 / 88);
+  translate: -50% -50%; pointer-events: none;
+  background: url("/assets/matches/walls-atlas.webp") var(--wall-art) / 400% 400% no-repeat;
 }
+.wall-edge.vertical::before { rotate: 90deg; }
 .wall-edge.vertical { width: 2.4%; height: 13%; }
-.wall-edge.wall-built { animation: wall-rise .48s cubic-bezier(.2, 1.5, .4, 1) both; }
+.wall-edge.wall-built { --wall-art: 33.333% 0; animation: wall-rise .48s cubic-bezier(.2, 1.5, .4, 1) both; }
 .wall-edge.vertical.wall-built { animation-name: wall-rise-tall; }
 .wall-edge.wall-broken { animation: wall-crumble .5s ease-in forwards; }
+.wall-edge.wall-broken::before { width: 15cqw; height: 15cqw; translate: -50% -50%; background: var(--boards-atlas) 66.667% 66.667% / 400% 400% no-repeat; }
+.wall-edge.vertical.wall-broken::before { rotate: none; }
 @keyframes wall-rise { from { scale: 0 1.8; filter: brightness(2.8); } 55% { filter: brightness(1.8); } }
 @keyframes wall-rise-tall { from { scale: 1.8 0; filter: brightness(2.8); } 55% { filter: brightness(1.8); } }
 @keyframes wall-crumble {
@@ -351,33 +360,27 @@
 .wall-target, .wall-break {
   --reach: min(10px, 4.25cqw);
   --taper: calc(1.857cqw + var(--reach));
-  pointer-events: none;
+  pointer-events: none; padding: 0; min-height: 0; min-width: 0; width: 13%; height: 5%; border: 0; border-radius: 0; background: none; box-shadow: none;
 }
+.wall-target.vertical, .wall-break.vertical { width: 5%; height: 13%; }
 .wall-target::after, .wall-break::after {
-  content: ""; position: absolute; inset: calc(-2px - var(--reach)) -2px; pointer-events: auto;
+  content: ""; position: absolute; inset: calc(-1 * var(--reach)) 0; pointer-events: auto;
   clip-path: polygon(0 50%, var(--taper) 0, calc(100% - var(--taper)) 0, 100% 50%, calc(100% - var(--taper)) 100%, var(--taper) 100%);
 }
 .wall-target.vertical::after, .wall-break.vertical::after {
-  inset: -2px calc(-2px - var(--reach));
+  inset: 0 calc(-1 * var(--reach));
   clip-path: polygon(50% 0, 100% var(--taper), 100% calc(100% - var(--taper)), 50% 100%, 0 calc(100% - var(--taper)), 0 var(--taper));
 }
-.wall-target {
-  padding: 0; min-height: 0; min-width: 0;
-  background: #e3e5a6; width: 13%; height: 5%; border: 2px dashed #758448; box-shadow: 0 0 0 2px #3b522860;
-  animation: wall-invite .85s ease-in-out infinite alternate;
-}
-.wall-target.vertical { width: 5%; height: 13%; }
-@media (hover: hover) { .wall-target:hover { background: #fff4b7; animation: none; } }
-@keyframes wall-invite { to { background: #fff6c4; box-shadow: 0 0 0 2px #3b522860, 0 0 13px 2px #f5e88c; } }
+/* The place for a wall is drawn a little thicker than the wall, so its lit outline reads on the pale squares. */
+.wall-target { --wall-art: 66.667% 0; --wall-thick: 3.4cqw; }
+.wall-target::before { filter: drop-shadow(0 0 1px #3b5228) drop-shadow(0 0 1px #3b522899); animation: wall-invite .85s ease-in-out infinite alternate; }
+@media (hover: hover) { .wall-target:hover::before { filter: drop-shadow(0 0 1px #3b5228) brightness(1.3) drop-shadow(0 0 5px #f5e88c); animation: none; } }
+@keyframes wall-invite { to { filter: drop-shadow(0 0 1px #3b5228) brightness(1.2) drop-shadow(0 0 6px #f5e88c); } }
 /* A wall in the way of the square I chose: pressing it breaks it and makes the move. */
-.wall-break {
-  padding: 0; min-height: 0; min-width: 0; z-index: 2;
-  background: #e88f78; width: 13%; height: 5%; border: 2px dashed #7c2f22; box-shadow: 0 0 0 2px #5b1f1660;
-  animation: wall-dare .7s ease-in-out infinite alternate;
-}
-.wall-break.vertical { width: 5%; height: 13%; }
-@media (hover: hover) { .wall-break:hover { background: #ffc7b6; animation: none; } }
-@keyframes wall-dare { to { background: #ffd5c7; box-shadow: 0 0 0 2px #5b1f1660, 0 0 13px 2px #ff9d85; } }
+.wall-break { --wall-art: 100% 0; --wall-thick: 3.4cqw; z-index: 2; }
+.wall-break::before { filter: drop-shadow(0 0 2px #e2553a) drop-shadow(0 0 1px #7c2f22); animation: wall-dare .7s ease-in-out infinite alternate; }
+@media (hover: hover) { .wall-break:hover::before { filter: brightness(1.35) drop-shadow(0 0 5px #ff9d85); animation: none; } }
+@keyframes wall-dare { to { filter: brightness(1.3) drop-shadow(0 0 3px #ff7a5c) drop-shadow(0 0 7px #ff9d85); } }
 .wall-cell.wall-goal { outline: 2px dashed #8c3f2f; outline-offset: -3px; }
 /* The land each player walled off, shown when a round is settled. */
 .wall-closed .wall-cell { background: #a59c86; }
@@ -397,30 +400,46 @@
 /* Seats are tags of one height: the name on one line and one line kept for the note, filled or not. */
 .wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px; margin: 0 0 16px; font-size: 12px; color: #eadcc4; }
 .wall-seat {
-  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 5px;
-  min-width: 0; padding: 3px 7px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
+  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 4px;
+  min-width: 0; padding: 3px 4px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
 }
 .wall-seat.active { border-color: #e5d095; background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
 .wall-seat { position: relative; }
-/* The seat's mark carries its place in the order of play; the survivor watching the one-on-one carries none. */
-.wall-seat i {
-  grid-area: mark; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid #e1d4b87a; border-radius: 3px;
-  background: var(--pawn); font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000c, 0 0 2px #000a;
+/* The seat's mark is its two pawns from the boards atlas, the round one behind the square one, and carries its place in
+   the order of play over the square pawn; the survivor watching the one-on-one carries none. The pictures overhang the
+   16px box so the pawns are drawn at about 16.5px without making the line taller. */
+.wall-color-0 { --square-art: 0 33.333%; --circle-art: 33.333% 33.333%; }
+.wall-color-1 { --square-art: 66.667% 33.333%; --circle-art: 100% 33.333%; }
+.wall-color-2 { --square-art: 0 66.667%; --circle-art: 33.333% 66.667%; }
+.wall-seat i, .wall-score i {
+  position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 7px;
+  font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
 }
+.wall-seat i { grid-area: mark; }
+:is(.wall-seat, .wall-score) i::before, :is(.wall-seat, .wall-score) i::after {
+  content: ""; position: absolute; z-index: -1; top: -1.5px; width: 19px; height: 19px;
+  background: var(--boards-atlas) var(--circle-art) / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+}
+:is(.wall-seat, .wall-score) i::before { left: 5.5px; }
+:is(.wall-seat, .wall-score) i::after { left: -1.5px; background-position: var(--square-art); }
 /* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
 :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
-  content: ""; position: absolute; z-index: 1; top: 50%; right: -11.5px; width: 18px; height: 18px; translate: 0 -50%;
+  content: ""; position: absolute; z-index: 1; top: 50%; right: -10.5px; width: 16px; height: 16px; translate: 0 -50%;
   background: url("/assets/matches/gems-table-atlas.webp") 100% 0 / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat em { grid-area: who; font-style: normal; font-size: 11px; color: #cfc3a6; }
 .wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-seat small.wall-breaker::after {
+  content: ""; display: inline-block; width: 15px; height: 8.2px; margin-left: 2px; vertical-align: 0;
+  background: var(--boards-atlas) 66.13% 64.42% / 466.5% 849.8% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+}
 /* Where three tags do not fit across, as beside the board, each seat is one row with its note at the end. */
 @container seats (max-width: 261px) {
   .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
   .wall-seat small { min-height: 0; text-align: end; }
-  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -11.5px; left: -9px; translate: 0; rotate: 90deg; }
+  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -10.5px; left: -8px; translate: 0; rotate: 90deg; }
 }
 .wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 21px; font-size: 13px; color: #e4dac8; }
 .wall-tray p { flex-basis: 100%; margin: 0; }
@@ -435,7 +454,7 @@
 @keyframes wall-settle { from { opacity: 0; translate: 0 -8px; } }
 .wall-score:nth-of-type(2) { animation-delay: .1s; }
 .wall-score:nth-of-type(3) { animation-delay: .2s; }
-.wall-score i { flex: none; width: 10px; height: 10px; border: 1px solid #e1d4b87a; border-radius: 2px; background: var(--pawn); }
+.wall-score i { flex: none; }
 .wall-score b { flex: none; }
 /* Only a long name gives way. The largest area, which decides between equal areas, shows whole or not at all: a row
    too narrow for it leaves it to the game information. */
@@ -456,6 +475,12 @@
 }
 .wall-cell.breaking::before { background: #8c3f2f; }
 .wall-kind[aria-pressed="true"] { outline: 2px solid #e5d095; outline-offset: 1px; }
+/* The pawn-kind buttons show my own pawn of that kind and are a thumb tall; the prompt over them closes its lines up so
+   the tray keeps its height. */
+#game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 14px 0 8px; }
+#game .wall-table .wall-tray:has(.wall-kind) p { line-height: 18px; }
+.wall-kind-pawn { flex: none; width: 30px; height: 30px; background: var(--boards-atlas) var(--square-art) / 400% 400% no-repeat; filter: drop-shadow(0 2px 2px #0009); }
+.wall-kind-pawn.circle { background-position: var(--circle-art); }
 .wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }
 .wall-rules { margin-top: 14px; color: #cfc6b2; font-size: 12px; }
 .wall-rules summary { cursor: pointer; }
