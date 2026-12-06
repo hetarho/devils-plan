@@ -82,23 +82,6 @@
 - 261206 decided T079 GAMES-20: Russian Roulette tuning knob → normal slips to a random affordable action 1 turn in 3 (was 1 in 5); expert turns the ring and checks publicly instead of the pool escape and private check, which measured as costing survival; hard keeps them as its step below; beginner and easy stay (alt: a lookahead of the other seats' visible escapes for expert | a recheck after hidden actions — neither raised survival)
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T069 | replay | gusta-session-start-replay-5d2f9f57 | 333034179db2 | 2026-12-06T05:24Z |
-| T070 | botlevel | gusta-session-start-botlevel-45d54df6 | 2e8ae40cf36e | 2026-12-06T05:26Z |
-| T071 | botlevel | gusta-session-start-botlevel-45d54df6 | 7e518428904e | 2026-12-06T05:30Z |
-| T072 | botlevel | gusta-session-start-botlevel-45d54df6 | 91fc351c915a | 2026-12-06T05:35Z |
-| T073 | botlevel | gusta-session-start-botlevel-45d54df6 | 360993323578 | 2026-12-06T05:40Z |
-| T074 | botlevel | gusta-session-start-botlevel-45d54df6 | 750f603aea1b | 2026-12-06T05:45Z |
-| T075 | botlevel | gusta-session-start-botlevel-45d54df6 | 2ee38935c776 | 2026-12-06T05:48Z |
-| T076 | botlevel | gusta-session-start-botlevel-45d54df6 | 82c04eb14548 | 2026-12-06T05:52Z |
-| T077 | botlevel | gusta-session-start-botlevel-45d54df6 | 23f5689ad095 | 2026-12-06T06:08Z |
-| T060 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
-| T061 | work | gusta-session-self-improve-hud-d71cd637 | 197835d77fbd | 2026-12-06T06:19Z |
-| T078 | botlevel | gusta-session-start-botlevel-45d54df6 | 99e5139262e5 | 2026-12-06T06:23Z |
-| T079 | botlevel | gusta-session-start-botlevel-45d54df6 | f6d2ea1cac01 | 2026-12-06T06:32Z |
-
 ## log
 - 261206 T079 done
 - 261206 hud: Heavy 13 lane (T060 T061) approved in round 3 and integrated at 197835d; session ready; joint gate waits for the live botlevel session (solo refused: spec/STATE.md overlap with replay and botlevel)
