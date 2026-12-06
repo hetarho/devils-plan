@@ -418,7 +418,7 @@ legend { margin-bottom: var(--space-2); }
   place-content: center;
   justify-items: center;
   gap: 3%;
-  padding-inline: 11%;
+  padding-inline: 3.5cqw;
   color: #f6e8c9;
   background:
     url("/assets/matches/roulette-atlas.webp") 100% 0% / 400% 400% no-repeat,
@@ -476,6 +476,8 @@ legend { margin-bottom: var(--space-2); }
 }
 .roulette-token.is-start::after { right: -16%; }
 .roulette-token.is-mine::before { left: -16%; background-position: 0% 100%; }
+/* My pawn stands above the nameplates, so the plate over my tile never hides it. */
+.roulette-token.is-mine { z-index: 4; }
 .roulette-ring .roulette-token.is-start { box-shadow: none; }
 /* Safe and penalty also differ by a mark, not only by the picture's colour: a tick or a cross beside the tile's lower right, clear of the number even on the smallest ring. */
 .roulette-token-mark {
@@ -498,12 +500,14 @@ legend { margin-bottom: var(--space-2); }
 }
 .roulette-token.is-penalty .roulette-token-mark { background: #4a1a14; }
 /* A tile turning over: a check during play, and the ending that opens them one by one from tile 1. */
+/* The ending is paced so that every seat's tile and stamp are on the ring before the result sheet can open over it. */
+.roulette-opening { --open-step: 160ms; --open-start: 200ms; }
 .roulette-token.roulette-flip { animation: roulette-turn .5s ease-out; }
 .roulette-token.roulette-flip .roulette-token-mark { animation: roulette-mark .5s ease-out; }
-.roulette-opening .roulette-token { animation: roulette-turn .5s ease-out both; animation-delay: calc(var(--order) * 420ms + 400ms); }
-.roulette-opening .roulette-token:not(.was-known) .roulette-token-mark { animation: roulette-mark .5s ease-out both; animation-delay: calc(var(--order) * 420ms + 400ms); }
+.roulette-opening .roulette-token { animation: roulette-turn .5s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start)); }
+.roulette-opening .roulette-token:not(.was-known) .roulette-token-mark { animation: roulette-mark .5s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start)); }
 .roulette-opening .roulette-token.was-known { --back: var(--face); }
-.roulette-opening .roulette-verdict, .roulette-opening .roulette-opened li { animation: fx-rise .3s ease-out both; animation-delay: calc(var(--order) * 420ms + 650ms); }
+.roulette-opening .roulette-verdict, .roulette-opening .roulette-opened li { animation: fx-rise .3s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start) + 230ms); }
 @keyframes roulette-turn {
   from { background: var(--back); rotate: y 0deg; }
   45% { background: var(--back); rotate: y 90deg; filter: brightness(1.8); }
@@ -517,18 +521,110 @@ legend { margin-bottom: var(--space-2); }
 }
 .roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 0; }
 @media (hover: hover) { .roulette-token:enabled:hover { filter: brightness(1.25); } }
-.roulette-token-seat {
+/* A seat on the ring is an anchor at its tile's centre holding the seat's nameplate (under the tile, or over it in the
+   upper half), the halo of the acting seat, the chip of the latest action and the stamp of its result. */
+.roulette-seat { position: absolute; width: 0; height: 0; z-index: 2; pointer-events: none; --tile-size: var(--tile, 52px); }
+.roulette-plate {
   position: absolute;
-  pointer-events: none;
-  left: 50%;
-  top: 100%;
-  translate: -50% 4px;
-  border-radius: 5px;
-  padding: 2px 4px;
-  color: #efe7d9;
-  background: #1c221d;
-  font-size: 10px;
+  left: 0;
+  top: calc(var(--tile-size) / 2 + 1px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  max-width: max(34cqw, 92px);
+  height: max(24px, 2.05em);
+  padding: 0 .75em 0 .5em;
+  background-repeat: no-repeat;
+  color: #f8eedb;
+  font-size: clamp(12px, 4.4cqw, 17px);
+  font-weight: 750;
+  line-height: 1;
   white-space: nowrap;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 2px 3px #000a);
+  transition: scale .25s ease-out;
+}
+.roulette-seat.is-above .roulette-plate { top: auto; bottom: calc(var(--tile-size) / 2 + 1px); }
+/* A plate over a tile on the upper slopes leans outward, clear of the tile at the top. */
+.roulette-seat.is-above.is-east .roulette-plate { translate: -44% 0; }
+.roulette-seat.is-above.is-west .roulette-plate { translate: -56% 0; }
+.roulette-plate-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: .15em; }
+/* The seat's place in this round's order, on a brass stud at the plate's left end. */
+.roulette-order {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6dc98, #b98a3e 60%, #6f4f20);
+  color: #22180c;
+  font-size: max(11px, .8em);
+  font-weight: 850;
+  text-shadow: none;
+  box-shadow: 0 1px 2px #000a;
+}
+/* The acting seat: its plate glows and grows, and a dashed brass halo turns round its tile. */
+.roulette-seat.is-acting { z-index: 3; }
+.roulette-seat.is-acting .roulette-plate { scale: 1.1; filter: drop-shadow(0 0 5px #ffd77a) drop-shadow(0 0 2px #ffe9a8); color: #fff6dc; }
+.roulette-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--tile-size) * 1.34);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: max(2px, .9cqw) dashed #f7d983;
+  box-shadow: 0 0 12px #f7d98388, inset 0 0 8px #f7d98366;
+  animation: roulette-halo 7s linear infinite;
+}
+@keyframes roulette-halo { to { rotate: 1turn; } }
+/* The latest action: a chip with the tool's picture and name over the actor's plate, which settles into a small
+   picture at the plate's end until the next action. */
+.roulette-chip { flex: none; display: flex; align-items: center; gap: 4px; }
+.roulette-chip-art { --sprite-size: 1.45em; margin-block: -.3em; filter: drop-shadow(0 1px 2px #000c); }
+.roulette-chip-label { display: none; }
+.roulette-chip.is-pass .roulette-chip-art { filter: grayscale(1) brightness(.8); }
+.roulette-chip.is-fresh {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 4;
+  padding: 4px 10px 4px 5px;
+  border: 1.5px solid #d8b36a;
+  border-radius: 999px;
+  background: linear-gradient(#2c241b, #17120d);
+  box-shadow: 0 4px 14px #000c, 0 0 10px #f0cd8f66;
+  font-size: 14px;
+  color: #fff2d6;
+  animation: roulette-chip-pop .35s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.roulette-chip.is-fresh .roulette-chip-art { --sprite-size: 28px; }
+.roulette-chip.is-fresh .roulette-chip-label { display: inline; }
+.roulette-chip.was-fresh { animation: roulette-chip-settle .3s ease-out; }
+@keyframes roulette-chip-pop { from { scale: .3; opacity: 0; } }
+@keyframes roulette-chip-settle { from { scale: 1.8; } }
+/* At the end each seat is stamped as its tile opens: a laurel round a passing tile, prison bars over a caught one. */
+.roulette-stamp { position: absolute; left: 0; top: 0; translate: -50% -50%; filter: drop-shadow(0 3px 4px #000c); }
+.roulette-stamp.is-pass { --sprite-size: calc(var(--tile-size) * 1.55); }
+.roulette-stamp.is-caught { --sprite-size: calc(var(--tile-size) * 1.02); opacity: .94; }
+.roulette-opening .roulette-stamp { animation: roulette-stamp .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start) + 230ms); }
+@keyframes roulette-stamp { from { scale: 2.2; opacity: 0; } }
+/* While a rotation is chosen: where each tile will land. */
+.roulette-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.roulette-arrows path:not([d^="M0"]) { fill: none; stroke: #f2d48c; stroke-width: 1.15; stroke-linecap: round; stroke-dasharray: 2.2 1.6; opacity: .85; animation: roulette-flow 1s linear infinite; }
+.roulette-arrows path.is-mine { stroke: #fff0b8; stroke-width: 1.7; opacity: 1; }
+.roulette-arrows marker path, .roulette-arrow-start { fill: #f6dc98; }
+@keyframes roulette-flow { to { stroke-dashoffset: -3.8; } }
+/* The hub at the end: my own result in the display face. */
+.roulette-hub-result { font-size: 2em; line-height: 1; font-weight: 650; white-space: nowrap; }
+.roulette-hub.is-result { gap: 6%; }
+.roulette-opening .roulette-hub.is-result > * { animation: fx-rise .35s ease-out both; animation-delay: calc(var(--order, 0) * var(--open-step) + var(--open-start) + 230ms); }
+@media (prefers-reduced-motion: reduce) {
+  .roulette-halo, .roulette-arrows path { animation: none; }
 }
 /* The tool area: the tools, then the hint (or the coins of an exchange), then my purse beside the move it pays for.
    It keeps its room on every turn, so the ring beside or above it stays where it is. */
