@@ -82,6 +82,8 @@ export function createAuctionView(target, onPlay) {
     const row = make("div", "auc-boxes");
     const hidden = view.phase === "tag";
     const lots = view.phase === "announce" || view.phase === "finished" ? table.record.at(-1)?.lots : null;
+    // While I name a lot and bid, the lots keep what the round before posted; the record is the history.
+    const last = view.phase === "tag" || view.phase === "auction" ? table.record.at(-1)?.lots : null;
     for (const [shape, name] of SHAPES.entries()) {
       const pickers = table.seats.filter(seat => seat.shape === shape && !hidden);
       const mine = table.me?.shape === shape;
@@ -123,9 +125,21 @@ export function createAuctionView(target, onPlay) {
         else price.append(coinStack(lotInfo.cost), make("span", "", `낙찰가 ${lotInfo.cost}원`));
         box.append(price);
       }
+      if (last) box.append(lastPrice(last[shape]));
       row.append(box);
     }
     return row;
+  }
+
+  // Only what that round's record holds: no winner's name, and no amount for a secret price.
+  function lastPrice(lotInfo) {
+    const price = make("span", "auc-price auc-last");
+    price.append(make("small", "", "지난 라운드"));
+    if (!lotInfo.count) price.append(make("span", "", "경매 없음"));
+    else if (lotInfo.secret) price.append(sprite(SEAL), make("span", "", "비공개"));
+    else if (lotInfo.cost === null) price.append(make("span", "", "입찰 없음"));
+    else price.append(coinStack(lotInfo.cost), make("span", "", `${lotInfo.cost}원`));
+    return price;
   }
 
   function desk(view, table) {
@@ -208,15 +222,15 @@ export function createAuctionView(target, onPlay) {
     const wrap = make("div", "auc-record");
     wrap.append(make("h3", "auc-caption", "경매 공시"));
     const grid = make("div", "auc-record-grid");
-    grid.append(make("span", "auc-record-head", "라운드"));
     for (const [shape, name] of SHAPES.entries()) {
       const head = make("span", "auc-record-head");
       head.append(sprite(TOKEN[shape]), name);
       grid.append(head);
     }
+    // One row a round: the round and my bid on a line across the shapes, then one cell a shape.
     for (const [index, entry] of table.record.entries()) {
       const round = make("span", "auc-record-round");
-      round.append(make("b", "", `${index + 1}`));
+      round.append(make("b", "", `${index + 1}라운드`));
       if (entry.mine) {
         const mine = make("small");
         mine.append("내 입찰 ", sprite(TOKEN[entry.mine.shape]), `${entry.mine.bid}원`);
@@ -231,7 +245,8 @@ export function createAuctionView(target, onPlay) {
           if (lot.secret) price.append(sprite(SEAL), "비공개");
           else if (lot.cost === null) price.append("입찰 없음");
           else price.append(sprite(COIN[[10, 5, 3, 2, 1].find(value => value <= lot.cost) ?? 1]), `${lot.cost}원`);
-          cell.append(price, make("small", "", `${lot.count}개 · ${lot.names.join(", ")}`));
+          // A name stays on one line (no break inside "컴퓨터 1"); the list wraps between names.
+          cell.append(price, make("small", "", `${lot.count}개 · ${lot.names.map(name => name.replaceAll(" ", "\u00a0")).join(", ")}`));
           if (lot.secret) cell.dataset.secret = "";
         }
         grid.append(cell);

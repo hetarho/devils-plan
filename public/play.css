@@ -59,8 +59,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .match-info > details > summary { cursor: pointer; font-size: 13px; font-weight: 750; color: #ead6ae; }
 .match-info .roulette-seats { grid-template-columns: minmax(0, 1fr); }
 .match-info .roulette-seats li { grid-row: auto; grid-column: auto; }
-.match-info .auc-record-grid { min-width: 0; grid-template-columns: minmax(52px, .7fr) repeat(3, minmax(0, 1fr)); }
 .match-info .auc-record-head { padding: 4px 2px; }
+.match-info .auc-record-cell { padding: 5px 5px; }
 
 /* A table screen in any window that is not wide: the status is one line over the table, with the way into the game
    information at its end. While the sheet borrows that content, its opener stays in place for focus restoration. */
@@ -446,6 +446,10 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
   #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
+  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 5px; }
+  #game .auc .auc-box .auc-last > small { font-size: 13.5px; line-height: 1.1; }
+  #game .auc .auc-box .auc-last .sprite { --sprite-size: 20px; margin: -2px; }
+  #game .auc .auc-box .auc-last > span { line-height: 1.15; white-space: nowrap; }
   #game .auc .auc-purse { padding: 6px 8px; }
   #game .auc .auc-purse .auc-caption { margin-bottom: 2px; }
   #game .auc .auc-rule { padding: 0 4px; font-size: 17px; }
@@ -590,6 +594,10 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
   #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
+  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 5px; }
+  #game .auc .auc-box .auc-last > small { font-size: 13.5px; line-height: 1.1; }
+  #game .auc .auc-box .auc-last .sprite { --sprite-size: 20px; margin: -2px; }
+  #game .auc .auc-box .auc-last > span { line-height: 1.15; white-space: nowrap; }
   #game .auc .auc-mine { grid-column: 1; width: auto; justify-self: stretch; padding: 6px; }
   #game .auc .auc-mine .auc-caption { margin-bottom: 4px; font-size: 13.5px; line-height: 1.3; word-break: keep-all; }
   #game .auc .auc-bingo { gap: 3px; }
