@@ -68,6 +68,7 @@
 - 261206 decided PLAY-9 T069: 한 판 더의 진행 방식과 화면 → 방금 판의 진행 방식(네모 세기 유배지 매치 등) 유지, 기존 결과 버튼 스타일로 다른 게임 연습하기 옆에 두고 새 이미지 자산은 만들지 않음, 서버에 replay 동작 하나로 처리해 선택 화면이 깜빡이지 않게 함 (alt: 진행 방식도 고르기 | 클라이언트가 rematch 뒤 start를 이어 호출)
 
 ## log
+- 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
 - 261206 gusta-update-ssot PLAY start
 - 261206 DESIGN r10 DESIGN-7✎ DESIGN-11+ (owner instruction 261206); tasks in progress T060–T066 already follow it
 - 261206 gusta-update-ssot DESIGN start
@@ -87,4 +88,3 @@
 - 261205 T050 done
 - 261205 resart: replaced own budget line 5b2de3ab, it gave the wrong end time
 - 261205 T049 done
-- 261205 design fence board: rails reach the posts, undrawn edges shown as dashed lines between posts
