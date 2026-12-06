@@ -366,10 +366,11 @@
       "branch": "gusta-session-self-improve-hud-d71cd637",
       "head": "197835d77fbdc919291e785ae74f4f20556e5612",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-06T06:24:59.968Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "82899c441a3dac2df19874f179b36dc98e98c6d2"
     },
     "817c579e2c0355b484d835e1": {
       "id": "817c579e2c0355b484d835e1",
@@ -382,7 +383,7 @@
       "branch": "gusta-session-start-replay-5d2f9f57",
       "head": "09e4f407300671ab54bfc690d6b9d74ed68ae97d",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-06T05:26:20.603Z",
       "agentChecks": [
         {
@@ -411,7 +412,8 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "82899c441a3dac2df19874f179b36dc98e98c6d2"
     },
     "29eabb07b3717a0470e9ae5f": {
       "id": "29eabb07b3717a0470e9ae5f",
@@ -424,7 +426,7 @@
       "branch": "gusta-session-start-botlevel-45d54df6",
       "head": "ccbc2c553945a503741a45a4eddb00a8f02355ea",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-06T06:43:48.803Z",
       "agentChecks": [
         {
@@ -515,401 +517,403 @@
           "duplicationReason": ""
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "82899c441a3dac2df19874f179b36dc98e98c6d2"
     }
   },
-  "gate": {
-    "token": "25e5e49c-d9df-4616-b634-9d3d1e9670f4",
-    "owner": "botlevel",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 73942
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "82eadb73a9f43061def0892716a8b1b9929335d1",
-    "cohort": [
-      {
-        "id": "6c357d4799db46022e30ff27",
-        "tag": "hud",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-hud-d71cd637",
-        "head": "197835d77fbdc919291e785ae74f4f20556e5612",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "817c579e2c0355b484d835e1",
-        "tag": "replay",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-replay-5d2f9f57",
-        "head": "09e4f407300671ab54bfc690d6b9d74ed68ae97d",
-        "agentChecks": [
-          {
-            "id": "T069-results-replay",
-            "scenario": "A finished practice game offers a game-difficulty choice and 한 판 더 beside 다른 게임 연습하기, and pressing it starts the same game at once without the picker.",
-            "steps": [
-              "Create a practice room and play Cube Count at easy to the finished stage.",
-              "Open the results screen at 390x844, 844x390 and 1280x800.",
-              "Select hard and press 한 판 더.",
-              "Repeat on a practice Russian Roulette game with computer seats, and on a casual room."
-            ],
-            "expected": "Practice shows the choice preselected to the level just played with controls 44px or more high and no page scroll. 한 판 더 goes straight to a new question at hard and the picker never appears. Seats are refilled with computers. Casual shows only its existing button.",
-            "observed": "Observed with a Playwright Chromium driver on a live server. Cube Count easy → hard went straight to the new question with no picker shown. Roulette restarted with seats [human, bot, bot, bot]. Casual showed only 대기실로 돌아가기. After the entry animation settled, scrollHeight equalled the viewport at all three sizes, and the select and 한 판 더 measured 44px high.",
-            "evidence": [
-              "spec/tasks/done/T069.practice-play-again.md result: verified line",
-              "games/matches/tournament.test.mjs: practice replay and non-practice refusal tests"
-            ],
-            "status": "pass",
-            "reason": "Chromium driver only. Safari and real touch were not observed, and tournament results were not driven in the browser.",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "worker",
-            "candidate": null,
-            "duplicationReason": "No existing browser suite covers the practice results screen, and this check adds no e2e suite."
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "29eabb07b3717a0470e9ae5f",
-        "tag": "botlevel",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-botlevel-45d54df6",
-        "head": "ccbc2c553945a503741a45a4eddb00a8f02355ea",
-        "agentChecks": [
-          {
-            "id": "T071-room-extremes",
-            "scenario": "Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser",
-            "steps": [
-              "Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish"
-            ],
-            "expected": "Bots act at their selected pace and every game reaches valid results",
-            "observed": "Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass)",
-            "evidence": [
-              "vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274"
-            ],
-            "status": "not-run",
-            "reason": "Integration-stage browser acceptance belongs to the shared final gate after T076 exposes extremes in the room API",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T072-integration-gate",
-            "scenario": "All-bot economy tables (HIT, STAY, Gem Black Market, Mystery Exchange, Auction Bingo) at beginner and expert settle with valid results inside the shared integration candidate",
-            "steps": [
-              "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
-            ],
-            "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
-            "observed": "Not run at integration stage by this unit; the worker-tier `vibe check --tier task --task T072 -- npm test` passed 275/275 on the working tree before commit",
-            "evidence": [
-              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7a63a845-bf76-4df0-93b2-419d5f0a6676.log (task tier, ok, 275 pass)"
-            ],
-            "status": "not-run",
-            "reason": "Integration and batch checks belong to the shared final gate run by the capable host; this unit has no integration candidate. No screen changed, so no browser or computer-use acceptance applies.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T076-lobby-five-levels-ui",
-            "scenario": "On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown.",
-            "steps": [
-              "Open the lobby at 390x780 and at 1280x800 and create a casual room",
-              "Set the room default select to 아주 어려움",
-              "Add a bot and set its seat select to 아주 쉬움",
-              "Start a game, watch both bots act, then return to the lobby and read both selects"
-            ],
-            "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
-            "observed": "Not run as a computer-use check; this unit has no computer-use tool. A headless Chrome (Playwright) run read the rendered options (all five labels in order, `기본 ·` first on the seat select) and started a game on both viewports. It did not observe the bots acting or the return to the lobby. Persistence after return is covered by the test.mjs room test (beginner/expert).",
-            "evidence": [
-              "spec/tasks/done/T076.lobby-five-levels.md result",
-              "npm test 278 pass",
-              "/tmp/t076/check2.mjs headless Chrome run"
-            ],
-            "status": "not-run",
-            "reason": "Integration stage with owner host on the shared final candidate; this unit has no computer-use tool.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
-          },
-          {
-            "id": "T079-screen",
-            "scenario": "No screen acceptance: T079 is a CLI calibration simulation with no browser flow",
-            "steps": [
-              "Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario."
-            ],
-            "expected": "No agent screen acceptance is needed",
-            "observed": "None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output",
-            "evidence": [
-              "vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail",
-              "/tmp/t079/r1.txt and r2.txt cmp identical",
-              "background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty"
-            ],
-            "status": "not-run",
-            "reason": "No screen behavior changed. Bot decision tables and the calibration harness only",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "e84b8ba1c261712d0b220a7d",
-        "tag": "garden",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-garden-8c192c5e",
-        "status": "working",
-        "at": "2026-12-03T12:13:55.719Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "592bb274702d5ca1796814c7",
-        "tag": "art",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "catalogue-game-covers",
-        "status": "working",
-        "at": "2026-12-04T06:00:41.556Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "1fdcc419a4cf7256a2fca870",
-        "tag": "symtable",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-symtable-60ad38a8",
-        "status": "paused",
-        "at": "2026-12-04T07:02:51.723Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "13a3c7473e5a9f3e5d2ac7e0",
-        "tag": "wallfit",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-wallfit-ac22f595",
-        "status": "paused",
-        "at": "2026-12-04T09:19:27.278Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "7ef0845de9abe58ca458da40",
-        "tag": "safari",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-safari-1d238c9c",
-        "status": "paused",
-        "at": "2026-12-05T13:49:36.458Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-06T06:43:46.116Z",
-    "deadline": "2026-12-06T13:13:32.785Z",
-    "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-    "checks": [
-      {
-        "command": "npm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 9373,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-        "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
-        "tail": [
-          "ℹ tests 280",
-          "ℹ suites 0",
-          "ℹ pass 280",
-          "ℹ fail 0",
-          "ℹ cancelled 0",
-          "ℹ skipped 0",
-          "ℹ todo 0",
-          "ℹ duration_ms 8840.784291"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T071-room-extremes",
-        "scenario": "Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser",
-        "steps": [
-          "Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish"
-        ],
-        "expected": "Bots act at their selected pace and every game reaches valid results",
-        "observed": "Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass)",
-        "evidence": [
-          "vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274"
-        ],
-        "status": "not-run",
-        "reason": "Integration-stage browser acceptance belongs to the shared final gate after T076 exposes extremes in the room API",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T072-integration-gate",
-        "scenario": "All-bot economy tables (HIT, STAY, Gem Black Market, Mystery Exchange, Auction Bingo) at beginner and expert settle with valid results inside the shared integration candidate",
-        "steps": [
-          "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
-        ],
-        "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
-        "observed": "The declared batch check passed all 280 tests on the fixed candidate, including the all-bot completion sweep at beginner and expert for each economy match.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:64",
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:285"
-        ],
-        "status": "pass",
-        "reason": "Observed the exact candidate's batch log for the command assigned to this criterion.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T076-lobby-five-levels-ui",
-        "scenario": "On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown.",
-        "steps": [
-          "Open the lobby at 390x780 and at 1280x800 and create a casual room",
-          "Set the room default select to 아주 어려움",
-          "Add a bot and set its seat select to 아주 쉬움",
-          "Start a game, watch both bots act, then return to the lobby and read both selects"
-        ],
-        "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
-        "observed": "In Chrome at 390×664 and 1280×900, both selectors listed the five ordered levels. A beginner seat and the inherited expert seat both solved Cube Count and appeared in the standings with 67 and 100 points respectively. Returning to the lobby retained the beginner seat and expert room default. The longest inherited label was clipped in the closed mobile seat select.",
-        "evidence": [
-          "/tmp/devils-botlevel.IdaoYV/cm-set.png",
-          "/tmp/devils-botlevel.IdaoYV/cm2-results.png",
-          "/tmp/devils-botlevel.IdaoYV/cm2-returned.png",
-          "/tmp/devils-botlevel.IdaoYV/cm2-default-returned.png",
-          "/tmp/devils-botlevel.IdaoYV/cd-results.png",
-          "/tmp/devils-botlevel.IdaoYV/cd-return-settled.png"
-        ],
-        "status": "pass",
-        "reason": "Operated and inspected the live app on the fixed candidate. The local clock advanced the wait for the two bots. A follow-up will expand the inherited label on mobile.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-        "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
-      },
-      {
-        "id": "T079-screen",
-        "scenario": "No screen acceptance: T079 is a CLI calibration simulation with no browser flow",
-        "steps": [
-          "Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario."
-        ],
-        "expected": "No agent screen acceptance is needed",
-        "observed": "None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output",
-        "evidence": [
-          "vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail",
-          "/tmp/t079/r1.txt and r2.txt cmp identical",
-          "background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty"
-        ],
-        "status": "not-run",
-        "reason": "No screen behavior changed. Bot decision tables and the calibration harness only",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-        "checks": [
-          {
-            "command": "npm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 9373,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
-            "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
-            "tail": [
-              "ℹ tests 280",
-              "ℹ suites 0",
-              "ℹ pass 280",
-              "ℹ fail 0",
-              "ℹ cancelled 0",
-              "ℹ skipped 0",
-              "ℹ todo 0",
-              "ℹ duration_ms 8840.784291"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-06T06:44:04.881Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-25e5e49c-d9df-4616-b634-9d3d1e9670f4",
-    "branch": "integration/25e5e49c-d9df-4616-b634-9d3d1e9670f4",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "25e5e49c-d9df-4616-b634-9d3d1e9670f4",
+      "owner": "botlevel",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 73942
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "82eadb73a9f43061def0892716a8b1b9929335d1",
+      "cohort": [
+        {
+          "id": "6c357d4799db46022e30ff27",
+          "tag": "hud",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-hud-d71cd637",
+          "head": "197835d77fbdc919291e785ae74f4f20556e5612",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "817c579e2c0355b484d835e1",
+          "tag": "replay",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-replay-5d2f9f57",
+          "head": "09e4f407300671ab54bfc690d6b9d74ed68ae97d",
+          "agentChecks": [
+            {
+              "id": "T069-results-replay",
+              "scenario": "A finished practice game offers a game-difficulty choice and 한 판 더 beside 다른 게임 연습하기, and pressing it starts the same game at once without the picker.",
+              "steps": [
+                "Create a practice room and play Cube Count at easy to the finished stage.",
+                "Open the results screen at 390x844, 844x390 and 1280x800.",
+                "Select hard and press 한 판 더.",
+                "Repeat on a practice Russian Roulette game with computer seats, and on a casual room."
+              ],
+              "expected": "Practice shows the choice preselected to the level just played with controls 44px or more high and no page scroll. 한 판 더 goes straight to a new question at hard and the picker never appears. Seats are refilled with computers. Casual shows only its existing button.",
+              "observed": "Observed with a Playwright Chromium driver on a live server. Cube Count easy → hard went straight to the new question with no picker shown. Roulette restarted with seats [human, bot, bot, bot]. Casual showed only 대기실로 돌아가기. After the entry animation settled, scrollHeight equalled the viewport at all three sizes, and the select and 한 판 더 measured 44px high.",
+              "evidence": [
+                "spec/tasks/done/T069.practice-play-again.md result: verified line",
+                "games/matches/tournament.test.mjs: practice replay and non-practice refusal tests"
+              ],
+              "status": "pass",
+              "reason": "Chromium driver only. Safari and real touch were not observed, and tournament results were not driven in the browser.",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": "No existing browser suite covers the practice results screen, and this check adds no e2e suite."
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "29eabb07b3717a0470e9ae5f",
+          "tag": "botlevel",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-botlevel-45d54df6",
+          "head": "ccbc2c553945a503741a45a4eddb00a8f02355ea",
+          "agentChecks": [
+            {
+              "id": "T071-room-extremes",
+              "scenario": "Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser",
+              "steps": [
+                "Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish"
+              ],
+              "expected": "Bots act at their selected pace and every game reaches valid results",
+              "observed": "Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass)",
+              "evidence": [
+                "vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274"
+              ],
+              "status": "not-run",
+              "reason": "Integration-stage browser acceptance belongs to the shared final gate after T076 exposes extremes in the room API",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T072-integration-gate",
+              "scenario": "All-bot economy tables (HIT, STAY, Gem Black Market, Mystery Exchange, Auction Bingo) at beginner and expert settle with valid results inside the shared integration candidate",
+              "steps": [
+                "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
+              ],
+              "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
+              "observed": "Not run at integration stage by this unit; the worker-tier `vibe check --tier task --task T072 -- npm test` passed 275/275 on the working tree before commit",
+              "evidence": [
+                "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7a63a845-bf76-4df0-93b2-419d5f0a6676.log (task tier, ok, 275 pass)"
+              ],
+              "status": "not-run",
+              "reason": "Integration and batch checks belong to the shared final gate run by the capable host; this unit has no integration candidate. No screen changed, so no browser or computer-use acceptance applies.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T076-lobby-five-levels-ui",
+              "scenario": "On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown.",
+              "steps": [
+                "Open the lobby at 390x780 and at 1280x800 and create a casual room",
+                "Set the room default select to 아주 어려움",
+                "Add a bot and set its seat select to 아주 쉬움",
+                "Start a game, watch both bots act, then return to the lobby and read both selects"
+              ],
+              "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
+              "observed": "Not run as a computer-use check; this unit has no computer-use tool. A headless Chrome (Playwright) run read the rendered options (all five labels in order, `기본 ·` first on the seat select) and started a game on both viewports. It did not observe the bots acting or the return to the lobby. Persistence after return is covered by the test.mjs room test (beginner/expert).",
+              "evidence": [
+                "spec/tasks/done/T076.lobby-five-levels.md result",
+                "npm test 278 pass",
+                "/tmp/t076/check2.mjs headless Chrome run"
+              ],
+              "status": "not-run",
+              "reason": "Integration stage with owner host on the shared final candidate; this unit has no computer-use tool.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
+            },
+            {
+              "id": "T079-screen",
+              "scenario": "No screen acceptance: T079 is a CLI calibration simulation with no browser flow",
+              "steps": [
+                "Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario."
+              ],
+              "expected": "No agent screen acceptance is needed",
+              "observed": "None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output",
+              "evidence": [
+                "vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail",
+                "/tmp/t079/r1.txt and r2.txt cmp identical",
+                "background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty"
+              ],
+              "status": "not-run",
+              "reason": "No screen behavior changed. Bot decision tables and the calibration harness only",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "e84b8ba1c261712d0b220a7d",
+          "tag": "garden",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-garden-8c192c5e",
+          "status": "working",
+          "at": "2026-12-03T12:13:55.719Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "592bb274702d5ca1796814c7",
+          "tag": "art",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "catalogue-game-covers",
+          "status": "working",
+          "at": "2026-12-04T06:00:41.556Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "1fdcc419a4cf7256a2fca870",
+          "tag": "symtable",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-symtable-60ad38a8",
+          "status": "paused",
+          "at": "2026-12-04T07:02:51.723Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "13a3c7473e5a9f3e5d2ac7e0",
+          "tag": "wallfit",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-wallfit-ac22f595",
+          "status": "paused",
+          "at": "2026-12-04T09:19:27.278Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "7ef0845de9abe58ca458da40",
+          "tag": "safari",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-safari-1d238c9c",
+          "status": "paused",
+          "at": "2026-12-05T13:49:36.458Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-06T06:49:50.382Z",
+      "deadline": "2026-12-06T13:13:32.785Z",
+      "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+      "checks": [
+        {
+          "command": "npm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 9373,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+          "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
+          "tail": [
+            "ℹ tests 280",
+            "ℹ suites 0",
+            "ℹ pass 280",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 8840.784291"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T071-room-extremes",
+          "scenario": "Room table with Point Gomoku, Wall Go, Russian Roulette or Heavy 13 and bot seats set to beginner and expert finishes in the browser",
+          "steps": [
+            "Host a room, add bot seats, set one to beginner and one to expert, start each of the four games and let it finish"
+          ],
+          "expected": "Bots act at their selected pace and every game reaches valid results",
+          "observed": "Not run: this unit changes no screen and the server still accepts only three bot levels until T076; behaviour covered by deterministic all-bot tests at beginner and expert (274/274 npm test pass)",
+          "evidence": [
+            "vibe check --tier task --task T071 -- npm test ok, tree 8ad4a36fb4b3, 274/274"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage browser acceptance belongs to the shared final gate after T076 exposes extremes in the room API",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T072-integration-gate",
+          "scenario": "All-bot economy tables (HIT, STAY, Gem Black Market, Mystery Exchange, Auction Bingo) at beginner and expert settle with valid results inside the shared integration candidate",
+          "steps": [
+            "Host runs the batch gate `npm test` on the integrated candidate that includes commit 0491fe1a302d"
+          ],
+          "expected": "npm test passes, including the five-level sweep in games/matches/bot-levels.test.mjs for draw-limit, gem-exchange, market and auction-mosaic",
+          "observed": "The declared batch check passed all 280 tests on the fixed candidate, including the all-bot completion sweep at beginner and expert for each economy match.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:64",
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log:285"
+          ],
+          "status": "pass",
+          "reason": "Observed the exact candidate's batch log for the command assigned to this criterion.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T076-lobby-five-levels-ui",
+          "scenario": "On a phone-sized and a desktop screen the host sets the room default to 아주 어려움, sets one bot seat to 아주 쉬움, starts, both bots act, and after returning to the lobby both selections are still shown.",
+          "steps": [
+            "Open the lobby at 390x780 and at 1280x800 and create a casual room",
+            "Set the room default select to 아주 어려움",
+            "Add a bot and set its seat select to 아주 쉬움",
+            "Start a game, watch both bots act, then return to the lobby and read both selects"
+          ],
+          "expected": "Both selects list the five GAMES-11 labels in order, the seat select also offers `기본 · <label>`, both bots act at the chosen levels, and both selections persist after returning to the lobby.",
+          "observed": "In Chrome at 390×664 and 1280×900, both selectors listed the five ordered levels. A beginner seat and the inherited expert seat both solved Cube Count and appeared in the standings with 67 and 100 points respectively. Returning to the lobby retained the beginner seat and expert room default. The longest inherited label was clipped in the closed mobile seat select.",
+          "evidence": [
+            "/tmp/devils-botlevel.IdaoYV/cm-set.png",
+            "/tmp/devils-botlevel.IdaoYV/cm2-results.png",
+            "/tmp/devils-botlevel.IdaoYV/cm2-returned.png",
+            "/tmp/devils-botlevel.IdaoYV/cm2-default-returned.png",
+            "/tmp/devils-botlevel.IdaoYV/cd-results.png",
+            "/tmp/devils-botlevel.IdaoYV/cd-return-settled.png"
+          ],
+          "status": "pass",
+          "reason": "Operated and inspected the live app on the fixed candidate. The local clock advanced the wait for the two bots. A follow-up will expand the inherited label on mobile.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+          "duplicationReason": "No extra e2e suite added; the host acceptance replaces a manual browser pass."
+        },
+        {
+          "id": "T079-screen",
+          "scenario": "No screen acceptance: T079 is a CLI calibration simulation with no browser flow",
+          "steps": [
+            "Read the T079 acceptance criteria. All are CLI or document checks with no screen scenario."
+          ],
+          "expected": "No agent screen acceptance is needed",
+          "observed": "None performed. The checks that apply were CLI runs: npm test passed 278/278, and the roulette simulation printed byte-identical output on two runs. The wall/gomoku rerun was stopped at its time limit without output",
+          "evidence": [
+            "vibe check --tier task log check-0b901266-fef7-43a4-bbd4-400a4ec11d9f: 278 pass, 0 fail",
+            "/tmp/t079/r1.txt and r2.txt cmp identical",
+            "background run b60c23wha killed at time limit, /tmp/t079/wall.txt empty"
+          ],
+          "status": "not-run",
+          "reason": "No screen behavior changed. Bot decision tables and the calibration harness only",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+          "checks": [
+            {
+              "command": "npm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 9373,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "82eadb73a9f43061def0892716a8b1b9929335d1",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "82899c441a3dac2df19874f179b36dc98e98c6d2",
+              "tree": "49c2db46cae872b43aeee707177280fbb3e01390",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2ade10c0-f753-44c8-bc64-4243a694deea.log",
+              "tail": [
+                "ℹ tests 280",
+                "ℹ suites 0",
+                "ℹ pass 280",
+                "ℹ fail 0",
+                "ℹ cancelled 0",
+                "ℹ skipped 0",
+                "ℹ todo 0",
+                "ℹ duration_ms 8840.784291"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-06T06:44:04.881Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-25e5e49c-d9df-4616-b634-9d3d1e9670f4",
+      "branch": "integration/25e5e49c-d9df-4616-b634-9d3d1e9670f4",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "a69df0c3-a730-4e2a-a5c6-2eb06316541b",
       "owner": "safari",
