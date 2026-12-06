@@ -1,4 +1,4 @@
-import { botLevel, botDueAt } from "../bot-level.mjs";
+import { atLeast, atMost, botLevel, botDueAt, levelTable } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -15,7 +15,7 @@ const BOMB_BONUS = 3;
 // Fewer traders take two gems fewer per missing seat (both traps stay) and no kind is left with a single card.
 const faces = [[5, 6, 5], [4, 5, 4, 5], [2, 3, 3, 2, 3], [1, 2, 2, 1, 1, 2]];
 const gemCounts = { 2: [2, 0, 2, 0], 3: [2, 0, 3, 0], 4: [2, 0, 2, 2], 5: [2, 0, 3, 2], 6: [2, 2, 2, 2], 7: [2, 2, 2, 3], 8: [2, 2, 3, 3], 9: [2, 2, 3, 4] };
-const bidCap = { easy: 0, normal: 1, hard: 2 };
+const bidCap = levelTable({ beginner: 0, easy: 0, normal: 1, hard: 2, expert: 2 });
 
 const title = card => card.kind === 4 ? "폭탄 " + card.value : names[card.kind] + " " + card.value;
 const face = (card, detail = "") => card ? cell(title(card), detail, card.kind === 4 ? "red" : tones[card.kind]) : cell("뒷면", detail, "dark");
@@ -246,12 +246,19 @@ function autoExchange(game, player, now) {
 function botExchange(game, player, now) {
   const tier = botLevel(player, game.botDifficulty);
   const choices = options(game, player);
-  if (tier === "easy" || tier === "normal" && !game.random.int(0, 3)) return act(game, player.id, game.random.pick(choices).move, now);
   const { memory } = player;
   const hiddenSlot = range(BUYERS).filter(position => !memory.has(game.market[position]));
-  if (!player.peeked && purse(game, player) > 0 && hiddenSlot.length && (tier === "hard" || !game.random.int(0, 2))) {
+  if (atMost(tier, "easy") || tier === "normal" && !game.random.int(0, 3)) {
+    // A beginner pays for a peek and then moves without using it.
+    if (tier === "beginner" && !player.peeked && purse(game, player) > 0 && hiddenSlot.length) {
+      act(game, player.id, { type: "inspect", position: game.random.pick(hiddenSlot) }, now);
+    }
+    return act(game, player.id, game.random.pick(choices).move, now);
+  }
+  if (!player.peeked && purse(game, player) > 0 && hiddenSlot.length && (atLeast(tier, "hard") || !game.random.int(0, 2))) {
     act(game, player.id, { type: "inspect", position: game.random.pick(hiddenSlot) }, now);
   }
+  // `memory` holds only the seat's own cards and the slots it paid to peek, so a hidden slot counts at the pool's odds.
   const pool = game.deck.filter(card => !memory.has(card));
   const buyers = game.market.slice(0, BUYERS);
   const rated = choices.map(choice => {
@@ -264,12 +271,19 @@ function botExchange(game, player, now) {
   return act(game, player.id, game.random.pick(rated.filter(row => row.value === best)).choice.move, now);
 }
 
+// Expert bids its whole cap for the first seat instead of a random amount up to it.
+function botBid(game, player) {
+  const tier = botLevel(player, game.botDifficulty);
+  const cap = Math.min(purse(game, player), bidCap[tier]);
+  return tier === "expert" ? cap : game.random.int(0, cap);
+}
+
 function advance(game, now) {
   for (let index = 0; index < 90 && game.phase !== "finished"; index += 1) {
     const turn = game.turn;
     if (game.phase === "bid") {
       advanceGroup(game, now, player => game.bidders.includes(player.id) && player.bid === null, (match, player, at, bot) =>
-        act(match, player.id, { type: "bid", amount: bot ? match.random.int(0, Math.min(purse(match, player), bidCap[botLevel(player, match.botDifficulty)])) : 0 }, at));
+        act(match, player.id, { type: "bid", amount: bot ? botBid(match, player) : 0 }, at));
     } else if (game.phase === "trade") {
       const player = active(game);
       const at = player.bot ? botDueAt(game, player) : game.dueAt;

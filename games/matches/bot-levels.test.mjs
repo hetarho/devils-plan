@@ -6,6 +6,7 @@ import { GAME_ID } from "../../public/puzzles.js";
 import { atLeast, atMost, BOT_PACE, botLevel, byLevel, levelRank, levelTable } from "../bot-level.mjs";
 import { planBotAnswers } from "../bots.mjs";
 import { createGameQuiz } from "../engine.mjs";
+import { botSchedule } from "./economy-shared.mjs";
 import { matches } from "./registry.mjs";
 
 const fullTable = level => Object.fromEntries(BOT_LEVEL_IDS.map(id => [id, `${id}-${level}`]));
@@ -71,7 +72,19 @@ test("cube and flag bot answers come sooner and are right more often at each hig
 });
 
 // T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
-const fiveLevelMatches = new Set([]);
+const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic"]);
+
+test("the shared economy bot schedule gets no later from beginner to expert for the same seed", () => {
+  assert.ok(BOT_LEVEL_IDS.every((level, index) => index === 0 || botSchedule[level] < botSchedule[BOT_LEVEL_IDS[index - 1]]));
+  for (const id of ["draw-limit", "gem-exchange", "market", "auction-mosaic"]) {
+    const players = Array.from({ length: 4 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+    const delays = BOT_LEVEL_IDS.map(botDifficulty => {
+      const game = matches.get(id).create({ players, seed: 777, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
+      return game.botAt - game.botStart;
+    });
+    assert.deepEqual(delays, BOT_LEVEL_IDS.map(level => botSchedule[level]), id);
+  }
+});
 
 test("chosen matches settle with all-bot tables at beginner and expert while the game stays normal", () => {
   for (const [id, rules] of matches) {

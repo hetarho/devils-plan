@@ -1,4 +1,4 @@
-import { botLevel } from "../bot-level.mjs";
+import { atMost, botLevel, levelTable } from "../bot-level.mjs";
 import { sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -155,9 +155,15 @@ function wanted(game, player) {
   return shapes.map((_, shape) => Math.max(0, game.card.filter(target => target === shape).length - Math.round(player.guess[shape])));
 }
 
+const push = levelTable({ beginner: .4, easy: .6, normal: 1, hard: 1.3, expert: 1.3 });
+
+// `wanted` reads the public card and the seat's own tally of shapes it won.
 function chooseShape(game, player, bot) {
   const needs = wanted(game, player);
-  if (!bot || botLevel(player, game.botDifficulty) === "easy" || !sum(needs)) return game.random.int(0, 2);
+  const level = botLevel(player, game.botDifficulty);
+  if (!bot || atMost(level, "easy") || !sum(needs)) return game.random.int(0, 2);
+  // Expert names the shape its board needs most instead of drawing one in proportion to need.
+  if (level === "expert") return needs.indexOf(Math.max(...needs));
   let roll = game.random.int(1, sum(needs));
   return needs.findIndex(need => (roll -= need) <= 0);
 }
@@ -170,8 +176,10 @@ function chooseCoins(game, player, bot) {
   if (!bot || rivals < 2 || !need) return [coins[0]];
   // Every later round still needs one coin, and a coin cannot be broken into change. Bots keep their pieces for emergencies.
   const usable = Math.max(1, coins.length - later);
-  const push = { easy: .6, normal: 1, hard: 1.3 }[botLevel(player, game.botDifficulty)];
-  const target = later ? Math.max(1, Math.round(money(player) / (later + 1) * push * (Math.min(rivals, need) + game.random.int(0, 2)) / 2)) :
+  const level = botLevel(player, game.botDifficulty);
+  // Expert bids the mean of the random spread lower levels draw.
+  const spread = level === "expert" ? 1 : game.random.int(0, 2);
+  const target = later ? Math.max(1, Math.round(money(player) / (later + 1) * push[level] * (Math.min(rivals, need) + spread) / 2)) :
     money(player);
   let best;
   for (let mask = 1; mask < 1 << coins.length; mask += 1) {
