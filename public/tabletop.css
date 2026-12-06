@@ -337,15 +337,32 @@
 .heavy-tint-0 { --tint: #a9614b; --base: #6f3c32; }
 .heavy-tint-1 { --tint: #73865c; --base: #4a5b3f; }
 .heavy-tint-2 { --tint: #577c8e; --base: #354e5b; }
-.heavy-racks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 2vw, 21px); margin: 12px 0 15px; }
-.heavy-rack { display: grid; align-content: end; gap: 4px; min-width: 0; border: 1px solid #ffffff23; padding: 5px 3px; background: #1518145c; color: #e3d2b3; border-radius: 10px; }
+/* The table is a fixed plan of rows: the turn line, the stands, the seats and the tray. The stands take the free height and
+   stand on its floor, and the tray keeps the room of its tallest state, so nothing on the table moves when the phase
+   changes. (The wide, short stage arranges the table in columns instead: play.css.) */
+.heavy-table { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.heavy-table > .gomoku-message { min-width: 0; min-height: min-content; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.heavy-racks { --gap: clamp(5px, 2vw, 21px); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 8px 0 10px; }
+/* In the plan of rows the stands measure the room they were given, and a pile scales itself down to fit it. */
+@media not (max-height: 520px) { .heavy-racks { container-type: size; } }
+@container stage not ((min-width: 460px) and (min-aspect-ratio: 5 / 4)) { .heavy-racks { container-type: size; } }
+.heavy-rack {
+  /* The stand keeps the width of its column. The pile over it gives way to the height that is left: eight light rocks
+     stand about 1.65 times their width, and the caption, the gaps and the padding take about 38px. */
+  --stand: min(calc((100cqw - 2 * var(--gap)) / 3 - 8px), 170px, calc((100cqh - 32px) / 1.4));
+  --pile: min(100%, 150px, calc((100cqh - var(--stand) / 2.5 - 38px) / 1.65));
+  position: relative; display: grid; align-content: end; gap: 3px; min-width: 0; min-height: 0; border: 1px solid #ffffff1c; padding: 5px 3px 4px;
+  background: radial-gradient(ellipse 80% 40% at 50% 88%, #00000052, #0000 70%), #1518143d; color: #e3d2b3; border-radius: 10px;
+}
+/* A stand is never dimmed: it is the board. Only the outline in its colour says a rock can go there. */
+.heavy-rack:disabled { opacity: 1; }
 .heavy-rack:enabled { outline: 2px solid var(--tint); cursor: pointer; }
 @media (hover: hover) { .heavy-rack:enabled:hover { background: #4b4d37; } }
 /* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell, so the
    rock box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows) and clips the
    square to it: a pile of boxes is a pile of slabs, and no picture reaches past its piece or takes a tap outside it. The
    shadow is drawn on the clipping box, where the clip does not cut it. The number is text over the picture. */
-.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: min(100%, 150px); justify-self: center; min-height: 110px; margin-bottom: -13px; padding-top: 5px; }
+.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: var(--pile); justify-self: center; margin-bottom: calc(var(--pile) * -.11); padding-top: 5px; }
 .heavy-rock {
   --slab: calc(.2 + .028 * var(--w, 0));
   position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; width: 100%; aspect-ratio: calc(1 / (1.06 * var(--slab)));
@@ -353,25 +370,85 @@
   text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; filter: drop-shadow(0 3px 3px #000a);
 }
 .heavy-rock > .sprite { --sprite-size: 100%; position: absolute; left: 0; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
-.heavy-block-stack .heavy-rock { font-size: 12px; margin-top: calc(var(--slab) * -24%); }
+.heavy-block-stack .heavy-rock { font-size: clamp(12px, calc(var(--pile) * .14), 18px); margin-top: calc(var(--slab) * -24%); }
 .heavy-block-stack .heavy-rock:first-child { margin-top: calc(var(--slab) * -9%); }
+.heavy-base { position: relative; justify-self: center; width: min(100%, var(--stand)); }
 .heavy-plinth {
-  width: min(100%, 170px); justify-self: center; position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; aspect-ratio: 2.5; color: #fff4e0; font-size: 12px; font-weight: 800; line-height: 1;
-  text-shadow: 0 0 2px #000, 0 1px 2px #000c; filter: drop-shadow(0 4px 3px #000a);
+  width: 100%; position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; aspect-ratio: 2.5; container-type: inline-size;
+  color: #fff4e0; line-height: 1; text-shadow: 0 0 2px #000, 0 0 6px #000c, 0 2px 2px #000; filter: drop-shadow(0 4px 3px #000a);
 }
 .heavy-plinth > .sprite { --sprite-size: 116%; position: absolute; left: -8%; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
-.heavy-weight, .heavy-more { font-variant-numeric: tabular-nums; font-size: 11px; }
-/* Rocks past the eighth are only counted: a badge at the foot of the pile. */
-.heavy-more { position: absolute; right: -4px; bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; line-height: 1.3; }
-.heavy-seats { display: flex; list-style: none; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; }
-.heavy-seats li { display: flex; align-items: center; gap: 6px; border: 1px solid #ffffff28; border-radius: 6px; font-size: 12px; padding: 4px 7px; }
-.heavy-seats li[aria-current] { border-color: #e7c78a; }
-.heavy-tray { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; padding: 9px 0; font-size: 13px; }
+/* The total against 13 is the largest thing on the stand, in the display face. */
+.heavy-total { display: flex; align-items: baseline; font-size: clamp(26px, 29cqi, 50px); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.heavy-total b { font-weight: inherit; }
+.heavy-total small { font-size: max(22px, .66em); color: #f3e3c4; }
+.heavy-rack.is-near .heavy-total b { color: #ffd27a; }
+/* Within three of the limit the stand carries a warning sign, a shape as well as a colour. */
+.heavy-warn {
+  position: absolute; z-index: 2; top: -15px; right: -3px; display: grid; place-items: end center; width: 26px; height: 23px; padding-bottom: 2px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(#ffd77a, #e0912f); color: #2b1606;
+  font: 900 15px/1 var(--font-text); filter: drop-shadow(0 2px 2px #000a); animation: heavy-warn 1s ease-in-out infinite alternate;
+}
+@keyframes heavy-warn { to { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .heavy-warn { animation: none; } }
+.heavy-weight { min-height: min-content; overflow: hidden; color: #e8d8b9; font-size: 12px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
+/* Rocks past the eighth are only counted: a badge beside the foot of the pile, clear of the numbers on it. */
+.heavy-more { position: absolute; left: calc(100% - 8px); bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+/* Seats are slots at the table, two across on a phone: a brass-framed tray holding the seat's bet as pieces, its name
+   on one line and its penalty total. Every slot has one height in every phase, and a slot keeps its place on the table. */
+.heavy-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; list-style: none; margin: 4px 0 6px; padding: 0; }
+.heavy-slot {
+  --frame-width: var(--frame-small);
+  position: relative; display: grid; grid-template: "bet name name" 1fr "bet pen note" 1fr / 42px minmax(0, 1fr) auto; align-items: center; gap: 0 6px;
+  height: 56px; min-width: 0; padding: 2px 6px 2px 3px; color: #eadcc4;
+  border: var(--frame-width) solid transparent; border-image: var(--frame-texture) var(--frame-slice) round;
+  background: radial-gradient(ellipse 60% 90% at 14% 50%, #00000066, #0000 70%), linear-gradient(#2c2a24, #1d1d1a) padding-box;
+  transition: box-shadow .2s, background-color .2s;
+}
+.heavy-slot.is-me { background: radial-gradient(ellipse 60% 90% at 14% 50%, #00000066, #0000 70%), linear-gradient(#3a3324, #24211b) padding-box; }
+/* The seat whose turn it is glows in brass. */
+.heavy-slot[aria-current] { box-shadow: 0 0 0 2px #f0d18b, 0 0 18px 2px #f0c46a5c; }
+.heavy-slot.is-gone { opacity: .55; }
+.heavy-slot strong { grid-area: name; align-self: end; display: flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; font-size: 13px; line-height: 1.3; }
+.heavy-slot strong small { flex: none; color: #cbb995; font-size: 12px; font-weight: 650; }
+.heavy-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Computer players carry a tag beside the name in every phase (GAMES-11). */
+.heavy-slot strong .heavy-bot { align-self: center; padding: 0 4px; border-radius: 4px; background: #5b5242; color: #f3e3c4; line-height: 1.35; }
+.heavy-penalty { grid-area: pen; align-self: start; display: flex; align-items: baseline; gap: 3px; min-width: 0; color: #cbb995; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.heavy-penalty b { display: inline-block; color: #ffe6b8; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+.heavy-note { grid-area: note; align-self: start; padding: 0 5px; border: 1px solid #e7c78a59; border-radius: 9px; background: #0000005c; color: #f0d6a2; font-size: 12px; line-height: 1.35; white-space: nowrap; }
+/* Words that the pieces replace stay in the seat's text for screen readers. */
+.heavy-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.heavy-bet { grid-area: bet; position: relative; display: grid; place-items: center; width: 42px; height: 44px; perspective: 300px; }
+.heavy-bet.is-empty::before { content: ""; width: 30px; height: 38px; border: 1.5px dashed #ffffff38; border-radius: 6px; }
+.heavy-bet > .heavy-card { --sprite-size: 46px; filter: drop-shadow(0 3px 3px #000a); }
+.heavy-bet > .heavy-rock { width: 42px; height: 44px; aspect-ratio: auto; font-size: 16px; }
+.heavy-bet > .heavy-rock > .sprite { --sprite-size: 100%; left: 50%; translate: -50% -50%; }
+.heavy-bet > .heavy-chip { position: absolute; right: -6px; bottom: -3px; width: 22px; height: 22px; margin: 0; }
+.heavy-bet.is-done > .heavy-rock { opacity: .42; filter: grayscale(.6) drop-shadow(0 3px 3px #000a); }
+.heavy-pass { position: absolute; left: -3px; top: -4px; z-index: 1; padding: 0 3px; border-radius: 4px; background: #7a3a2c; color: #ffe9df; font-size: 12px; font-weight: 750; line-height: 1.3; }
+.heavy-bet > .heavy-mark { padding: 2px 5px; font-size: 17px; }
+.heavy-flip { animation: fx-flip .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+.heavy-first { position: absolute; top: -9px; right: -7px; z-index: 1; width: 24px; height: 24px; }
+.heavy-first > .sprite { --sprite-size: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
+/* "+N" stamped over a stand that reached the limit. */
+.heavy-stamp {
+  position: absolute; z-index: 3; left: 50%; top: 42%; translate: -50% -50%; rotate: -9deg; pointer-events: none;
+  padding: 0 .22em; border: 3px double #ffcfbf; border-radius: 8px; background: #6e1f17d9; color: #fff0e8;
+  font-size: clamp(30px, 10cqi, 52px); line-height: 1.1; text-shadow: 0 2px 0 #3b0d08; box-shadow: 0 0 22px #e2533f99;
+}
+.motion-ghost.heavy-rock { font-size: 13px; }
+/* The tray keeps the height of its tallest state, the choice of a rock and a chip (heading, hand, chips and button). */
+.heavy-tray { display: flex; align-items: start; align-content: start; flex-wrap: wrap; gap: 8px; min-height: 202px; padding: 9px 0; font-size: 13px; }
 .heavy-tray h3, .heavy-tray p { margin: 0; flex-basis: 100%; }
-.heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 6px; }
-/* The hand lies in one row: a picture a quarter wider than its button still clears its neighbours (rock-5 beside rock-6). */
-.heavy-pieces > .heavy-rock { flex: 1 1 40px; min-width: 0; max-width: 72px; min-height: 34px; cursor: pointer; }
-.heavy-pieces > .heavy-rock > .sprite { --sprite-size: 124%; left: 50%; translate: -50% -50%; transition: translate .14s; }
+.heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px; }
+/* The hand lies in one row of tiles a finger can press. The picture is as wide as its tile, which the heaviest slab
+   (rock-6, about nine tenths of its frame) fills without being cut. */
+.heavy-pieces > .heavy-rock {
+  flex: 1 1 0; min-width: 0; max-width: 72px; height: 48px; aspect-ratio: auto; font-size: 17px; cursor: pointer;
+  border-radius: 9px; background: radial-gradient(ellipse 70% 30% at 50% 70%, #0000006b, #0000 75%), #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff17;
+}
+.heavy-pieces > .heavy-rock > .sprite { --sprite-size: 100%; left: 50%; translate: -50% -50%; transition: translate .14s; }
 @media (hover: hover) { .heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); } }
 .heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
 .heavy-chip > .sprite { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
@@ -379,14 +456,69 @@ button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
 .heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; border-radius: 9px; }
 .heavy-chip[aria-pressed="true"] { border-radius: 50%; }
 .heavy-chip:disabled { opacity: .4; }
-.heavy-lift { flex: none; width: 116px; min-height: 40px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.heavy-lift { flex: none; width: 116px; min-height: 44px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; }
 .heavy-lift.motion-carried { filter: drop-shadow(0 12px 8px #000b); }
 .heavy-log { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; color: #e1cb9f; font-size: 12px; }
-.heavy-mark { border-radius: 4px; padding: 1px 5px; background: #e7c78a; color: #2a2620; font-size: 11px; font-weight: 800; }
-.heavy-first { position: relative; flex: none; width: 24px; height: 24px; margin: -3px; }
-.heavy-first > .sprite { --sprite-size: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
+.heavy-mark { border-radius: 4px; padding: 1px 5px; background: #e7c78a; color: #2a2620; font-size: 12px; font-weight: 800; }
 .heavy-rules { margin-top: 10px; color: #d9cbb0; font-size: 12px; }
 .heavy-rules summary { cursor: pointer; font-weight: 750; }
 .heavy-rules p { margin: 6px 0 0; }
+/* A short stage (a phone held sideways, or a phone with its browser bars showing): a seat slot is two short lines, five
+   or more playing seats take three columns, and the tray puts its pieces and buttons before its words so every control
+   stays in view while the words scroll under them. */
+@container stage (max-height: 600px) {
+  .heavy-seats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .heavy-seats:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* In the final ranking a slot that won pieces takes two columns, room for "피스 +N" beside its penalty. */
+  .heavy-seats:has(> :nth-child(5)) > .heavy-slot:has(.heavy-mark):has(> .heavy-note) { grid-column: span 2; }
+  .heavy-slot { --frame-width: 3px; grid-template: "bet name name" 1fr "bet pen note" 1fr / 26px minmax(0, 1fr) auto; gap: 0 4px; height: 36px; padding: 0 3px 0 1px; }
+  .heavy-slot strong { gap: 3px; font-size: 12px; line-height: 1.2; }
+  /* The seat number gives way to the name; it stays in the seat's text. */
+  .heavy-slot strong > small:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heavy-penalty { gap: 2px; line-height: 1.2; }
+  .heavy-penalty b { font-size: 16px; }
+  .heavy-note { padding: 0 3px; border-radius: 6px; line-height: 1.2; }
+  .heavy-bet { width: 26px; height: 30px; }
+  .heavy-bet.is-empty::before { width: 20px; height: 24px; }
+  .heavy-bet > .heavy-card { --sprite-size: 32px; }
+  .heavy-bet > .heavy-rock { width: 30px; height: 28px; font-size: 15px; }
+  .heavy-bet > .heavy-chip { right: -6px; bottom: -4px; width: 16px; height: 16px; }
+  .heavy-bet > .heavy-mark { padding: 1px 3px; font-size: 12px; }
+  .heavy-pass { top: -3px; left: -2px; }
+  .heavy-first { top: -6px; right: -5px; width: 18px; height: 18px; }
+  .heavy-tray { gap: 4px 6px; }
+  .heavy-tray > h3, .heavy-tray > p { order: 1; }
+  /* The four chips share a row with the lock button. */
+  .heavy-pieces + .heavy-pieces { flex-basis: auto; }
+  .heavy-tray > .frame { padding-inline: 8px; }
+}
+/* Outside the sideways layout a short stage gives the tray one smaller height in every phase, enough for the hand and the
+   chips with the lock button (44px rows), and the words scroll under them; the stands keep the rest. */
+@media not (max-height: 520px) {
+  @container stage (max-height: 600px) {
+    .heavy-tray { height: 150px; min-height: 0; padding: 4px 0; overflow: hidden auto; scrollbar-width: thin; }
+  }
+}
+@container stage (max-height: 600px) and (not ((min-width: 460px) and (min-aspect-ratio: 5 / 4))) {
+  .heavy-tray { height: 150px; min-height: 0; padding: 4px 0; overflow: hidden auto; scrollbar-width: thin; }
+}
+/* A phone held sideways (the wide short layout in play.css): the turn line is one smaller line, the seat slots are a
+   little flatter, and the tray holds the hand over the chips and the lock button in 44px rows. The stands measure the
+   stage, less the table's padding, the turn line and the gap under it. */
+@media (max-height: 520px) {
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    .heavy-table > .gomoku-message { font-size: 17px; line-height: 1.2; }
+    .heavy-seats { gap: 2px 3px; }
+    .heavy-slot { --frame-width: 2px; height: 33px; }
+    .heavy-slot strong, .heavy-penalty { line-height: 1.1; }
+    .heavy-penalty b { line-height: .95; }
+    .heavy-pieces > .heavy-rock { height: 44px; }
+    .heavy-rack {
+      --room: calc(100cqh - 45px);
+      --stand: min(calc((100cqw - 2 * var(--gap)) / 3 - 8px), 170px, calc((var(--room) - 32px) / 1.4));
+      --pile: min(100%, 150px, calc((var(--room) - var(--stand) / 2.5 - 38px) / 1.65));
+    }
+  }
+}
 .roulette-token.is-start { box-shadow: 0 0 0 3px #1c221d, 0 0 0 5px #d9b56c, 0 6px 6px #0007; }

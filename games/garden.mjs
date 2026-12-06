@@ -1,4 +1,4 @@
-import { botLevel } from "./bot-level.mjs";
+import { atLeast, atMost, botLevel, levelTable } from "./bot-level.mjs";
 import {
   GARDEN_CHOICES, GARDEN_FEATURE_NAMES, GARDEN_TILES, PARK_HEIGHT, PARK_WIDTH, gardenFeatureAllowed,
   gardenPlacement, gardenRivalLimit, gardenTerrain, tileContact, tileFootprint, validGardenTrim,
@@ -6,7 +6,17 @@ import {
 import { randomSource } from "./toolkit.mjs";
 
 const humanTime = { choose: 90000, stance: 60000, alliance: 60000, pairing: 60000, equipment: 60000, install: 90000, place: 150000, share: 45000 };
-const botTime = { easy: 1100, normal: 850, hard: 650 };
+const botTime = levelTable({ beginner: 1500, easy: 1100, normal: 850, hard: 650, expert: 450 });
+// Tiles a bot drafts from, by level (null: any tile). No level reads another seat's stance.
+// A beginner reaches for the biggest numbers, which place last and rarely find room. Hard keeps the mid tiles.
+// Expert reads the public draft and takes the least drafted of the tiles that attack for the most and still find room.
+const tilePool = levelTable({ beginner: [9, 11, 13], easy: null, normal: null, hard: [4, 6, 7, 9], expert: [7, 6, 4] });
+
+// Drafted tiles are public (`gardenView` keeps `seat.tile`), so this reads nothing private.
+function leastDrafted(game, pool) {
+  const taken = tile => game.seats.filter(seat => seat.tile === tile).length;
+  return pool.reduce((best, tile) => taken(tile) < taken(best) ? tile : best);
+}
 // Choices 6-8 are sealed by everyone at once; the other steps go seat by seat.
 const together = new Set(["stance", "alliance", "pairing", "equipment"]);
 const fallback = { stance: "defend", alliance: "rival", equipment: "tree" };
@@ -237,7 +247,9 @@ function automaticMove(game, seat) {
   const level = botLevel(seat, game.botDifficulty);
   switch (game.phase) {
     case "choose":
-      return { action: "choose", tile: !seat.bot ? 3 : level === "hard" ? random.pick([4, 6, 7, 9]) : random.pick(GARDEN_TILES).value };
+      if (!seat.bot) return { action: "choose", tile: 3 };
+      return { action: "choose", tile: level === "expert" ? leastDrafted(game, tilePool.expert) :
+        random.pick(tilePool[level] ?? GARDEN_TILES.map(tile => tile.value)) };
     case "stance": return { action: "decide", value: seat.bot && seat.tile <= 7 ? "attack" : fallback.stance };
     case "alliance": return { action: "decide", value: seat.bot && random.int(0, 1) ? "pair" : fallback.alliance };
     case "equipment": return { action: "decide", value: seat.bot && random.int(0, 2) ? "manholes" : fallback.equipment };
@@ -264,13 +276,13 @@ function automaticMove(game, seat) {
       if (!seat.bot) return { action: "pass" };
       const terrain = gardenTerrain(game.features, game.placements);
       let moves = legalMoves(seat.tile, terrain);
-      if (seat.stance === "defend" && level !== "easy") {
+      if (seat.stance === "defend" && atLeast(level, "normal")) {
         for (const list of trims(seat.tile)) {
           if (!moves.length) moves = list.flatMap(trim => legalMoves(seat.tile, terrain, trim));
         }
       }
       if (!moves.length) return { action: "pass" };
-      if (level === "easy") return random.pick(moves);
+      if (atMost(level, "easy")) return random.pick(moves);
       const partner = seat.partner && piece(game, game.seats.find(other => other.id === seat.partner));
       const worth = move => move.bonus + tileContact({ tile: seat.tile, ...move }, partner);
       const best = Math.max(...moves.map(worth));

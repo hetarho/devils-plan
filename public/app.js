@@ -2,6 +2,7 @@ import { GARDEN_COLORS } from "./garden-rules.js";
 import { renderRoulette } from "./roulette-view.js";
 import { createBoard } from "./board.js";
 import { DIFFICULTIES, GAME_ID } from "./puzzles.js";
+import { BOT_LEVELS } from "./bot-levels.js";
 import { GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID, gameOrigin } from "./catalog.js";
 import { createCatalogue } from "./catalogue-view.js";
 import { createChallengeView } from "./challenge-view.js";
@@ -315,7 +316,7 @@ function renderLobbySeats(host) {
     item.classList.toggle("vacant", !player);
     item.append(cell(String(slot).padStart(2, "0"), "seat-number"), cell(player ? playerName(player) : "빈자리", "seat-name"));
     if (player?.id === room.hostId) item.append(cell("방장", "subtle"));
-    if (player?.bot && !host) item.append(cell(difficultyLabel(player.botDifficulty ?? baseline), "subtle"));
+    if (player?.bot && !host) item.append(cell(botLevelLabel(player.botDifficulty ?? baseline), "subtle"));
     if (host && (!player || player.bot)) {
       const button = document.createElement("button");
       button.type = "button";
@@ -330,8 +331,8 @@ function renderLobbySeats(host) {
         difficulty.className = "seat-difficulty";
         difficulty.dataset.slot = slot;
         difficulty.setAttribute("aria-label", `${slot}번 자리 봇 난이도`);
-        difficulty.append(new Option(`기본 · ${difficultyLabel(baseline)}`, ""));
-        for (const level of Object.keys(DIFFICULTIES)) difficulty.append(new Option(difficultyLabel(level), level));
+        difficulty.append(new Option(`기본 · ${botLevelLabel(baseline)}`, ""));
+        for (const { id, label } of BOT_LEVELS) difficulty.append(new Option(label, id));
         difficulty.value = player.botDifficulty ?? "";
         difficulty.addEventListener("change", () => roomAction("bot-level", difficulty, { slot, difficulty: difficulty.value || null }));
         actions.append(difficulty, button);
@@ -378,6 +379,10 @@ function renderStandings(players, games) {
   }));
 }
 
+function botLevelLabel(level) {
+  return BOT_LEVELS.find(({ id }) => id === level)?.label ?? difficultyLabel(level);
+}
+
 function difficultyLabel(difficulty) {
   return difficulty === "random" ? "게임마다 랜덤" : DIFFICULTIES[difficulty].label;
 }
@@ -385,7 +390,7 @@ function difficultyLabel(difficulty) {
 function settingsText(settings, difficulty = settings.difficulty) {
   const parts = fixedMatchDifficulty.has(room.gameId) ? [] : [`게임 난이도 ${difficultyLabel(difficulty)}`];
   const levels = new Set(room.players.filter(player => player.bot).map(player => player.botDifficulty ?? settings.botDifficulty ?? difficulty));
-  if (levels.size) parts.push(levels.size === 1 ? `봇 난이도 ${difficultyLabel([...levels][0])}` : "봇 난이도 개별 설정");
+  if (levels.size) parts.push(levels.size === 1 ? `봇 난이도 ${botLevelLabel([...levels][0])}` : "봇 난이도 개별 설정");
   return parts.join(" · ");
 }
 
@@ -770,6 +775,7 @@ function renderGame(oldRoom, serverTime) {
     gameIndex + 1 < settings.games.length ? "다음 게임" : "최종 결과 보기";
   $("rematch").hidden = !host || !finished || tour;
   $("rematch").textContent = room.mode === "practice" ? "다른 게임 연습하기" : room.openLobby ? "대기실로 돌아가기" : settings.capacity === 1 ? "다시 연습" : "다시 대결";
+  renderReplay(host && finished && room.mode === "practice", settings.difficulty);
   $("settle-stage").hidden = !host || !finished || !tour;
   $("winner").hidden = !finished;
   announceResult(finished && (tabletopState || roulette) ? `${room.code}/${room.matchId}/${gameIndex}/${room.startedAt}` : undefined);
@@ -782,6 +788,21 @@ function renderGame(oldRoom, serverTime) {
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");
     $("answer-status").focus({ preventScroll: true });
+  }
+}
+
+// 한 판 더: the picker's difficulty options, preselected to the level just played.
+function renderReplay(visible, played) {
+  $("replay-choice").hidden = !visible;
+  if (!visible) return;
+  const select = $("replay-difficulty");
+  if (!select.options.length) {
+    select.replaceChildren(...Array.from(document.querySelectorAll("#picker-form select[name=difficulty] option"),
+      option => new Option(option.textContent, option.value)));
+  }
+  if (select.dataset.matchId !== String(room.matchId)) {
+    select.dataset.matchId = String(room.matchId);
+    select.value = Array.from(select.options).some(option => option.value === played) ? played : "normal";
   }
 }
 
@@ -1228,6 +1249,7 @@ $("answer-form").addEventListener("submit", event => {
 $("reveal-now").addEventListener("click", event => roomAction("reveal", event.currentTarget, roundPosition()));
 $("next-round").addEventListener("click", event => roomAction("next", event.currentTarget, roundPosition()));
 $("rematch").addEventListener("click", event => roomAction("rematch", event.currentTarget));
+$("replay").addEventListener("click", event => roomAction("replay", event.currentTarget, { difficulty: $("replay-difficulty").value }));
 
 async function poll() {
   if (busy || polling || (!membership && screen !== "rooms")) return;

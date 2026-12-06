@@ -4,10 +4,15 @@ import test from "node:test";
 import { advanceHeavyTable, createHeavyTable, heavyTableView, leaveHeavyTable, playHeavyTable } from "../heavy-table.mjs";
 import { advanceRoulette, createRoulette, leaveRoulette, playTurn, rouletteView, TOOLS, validTurn } from "../roulette.mjs";
 import { HEAVY_ID, ROULETTE_ID } from "../../public/catalog.js";
+import { BOT_LEVEL_IDS } from "../../public/bot-levels.js";
+import { botDueAt } from "../bot-level.mjs";
 import { createGameServer } from "../../server.mjs";
 
 const people = (count, bot = false) => Array.from({ length: count }, (_, index) => ({ id: "p" + index, name: "참가자 " + (index + 1), bot }));
 const [RED, GREEN, BLUE, RAINBOW] = [0, 1, 2, 3];
+// Game difficulty keeps three levels, so a table run at a bot extreme plays the normal game.
+const gameLevel = level => ["easy", "normal", "hard"].includes(level) ? level : "normal";
+const nonIncreasing = times => times.every((time, index) => index === 0 || time <= times[index - 1]);
 
 // Seats are drawn from the seed, so tests address players by their seat at the table.
 function heavyTable(count, options, seed = 7) {
@@ -34,8 +39,8 @@ function placeAll(game, passes = [], wild = {}) {
 }
 
 test("Heavy 13 deals the broadcast set at every level and gives three minutes for the hidden submission", () => {
-  for (const level of ["easy", "normal", "hard"]) {
-    const game = createHeavyTable(people(7), 3, level, level, 1000);
+  for (const level of BOT_LEVEL_IDS) {
+    const game = createHeavyTable(people(7), 3, gameLevel(level), level, 1000);
     assert.deepEqual(game.stacks, [[], [], []], level);
     assert.equal(game.limit, 14);
     assert.equal(game.dueAt, 181000);
@@ -220,8 +225,8 @@ test("Heavy 13 keeps playing when a seat leaves and ranks the leaver last", () =
 
 test("Heavy 13 bots finish fourteen rounds at every table size", () => {
   for (const count of [1, 2, 3, 4, 5, 6, 7]) {
-    for (const level of ["easy", "normal", "hard"]) {
-      const game = createHeavyTable(people(count, true), 40 + count, level, level, 0);
+    for (const level of BOT_LEVEL_IDS) {
+      const game = createHeavyTable(people(count, true), 40 + count, gameLevel(level), level, 0);
       let now = 0;
       for (let step = 0; !game.result && step < 12000; step += 1) {
         now += 350;
@@ -238,6 +243,20 @@ test("Heavy 13 bots finish fourteen rounds at every table size", () => {
       for (const entry of game.placed.filter(entry => entry.penalty)) assert.ok(entry.penalty >= 1);
       assert.ok(game.stacks.every(stack => stack.reduce((total, rock) => total + rock, 0) < 13));
     }
+  }
+});
+
+test("Heavy 13 bots choose no later at each higher level for the same seed and stands", () => {
+  for (let seed = 1; seed <= 4; seed += 1) {
+    const roomLevel = BOT_LEVEL_IDS.map(level => {
+      const game = createHeavyTable(people(4, true), seed, "normal", level, 0);
+      return botDueAt(game, game.seats[0]);
+    });
+    assert.ok(nonIncreasing(roomLevel), `seed ${seed} ${roomLevel}`);
+    const players = BOT_LEVEL_IDS.map((botDifficulty, index) => ({ id: "p" + index, name: "봇", bot: true, botDifficulty }));
+    const mixed = createHeavyTable(players, seed, "normal", "normal", 0);
+    const seats = players.map(player => mixed.seats.find(seat => seat.id === player.id));
+    assert.ok(nonIncreasing(seats.map(seat => botDueAt(mixed, seat))), `seed ${seed} mixed seats`);
   }
 });
 
@@ -420,7 +439,7 @@ test("roulette uses a timed-out seat's cheapest action and ranks a seat that lef
 test("roulette keeps one tile per seat at smaller tables so every penalty lands on a player", () => {
   const expected = { 2: [2, 1, 1], 3: [3, 1, 2], 4: [4, 1, 2], 5: [5, 2, 3], 6: [6, 2, 3] };
   for (const [count, [size, penalties, exhaustion]] of Object.entries(expected)) {
-    for (const level of ["easy", "normal", "hard"]) {
+    for (const level of BOT_LEVEL_IDS) {
       for (let seed = 1; seed <= 6; seed += 1) {
         const game = createRoulette(people(Number(count), true), seed * 17, level, 0);
         assert.deepEqual([game.size, game.hazards.filter(Boolean).length, game.exhaustion], [size, penalties, exhaustion]);
@@ -444,6 +463,18 @@ test("roulette keeps one tile per seat at smaller tables so every penalty lands 
   assert.deepEqual([solo.size, solo.hazards.filter(Boolean).length, solo.exhaustion], [6, 2, 1]);
   for (let now = 0; !solo.result && now < 600000; now += 150) advanceRoulette(solo, now);
   assert.deepEqual([solo.result.length, solo.result.ranking, solo.result.pieces], [1, ["p0"], {}]);
+});
+
+test("roulette bots take their turn no later at each higher level for the same seed and ring", () => {
+  for (let seed = 1; seed <= 4; seed += 1) {
+    const times = BOT_LEVEL_IDS.map(level => createRoulette(people(6, true), seed, level, 0).dueAt);
+    assert.ok(nonIncreasing(times), `seed ${seed} ${times}`);
+    const seated = BOT_LEVEL_IDS.map(botDifficulty => {
+      const game = createRoulette(people(6, true).map(player => ({ ...player, botDifficulty })), seed, "normal", 0);
+      return game.dueAt;
+    });
+    assert.ok(nonIncreasing(seated), `seed ${seed} seat levels ${seated}`);
+  }
 });
 
 async function roomClient(t, clock) {

@@ -1,11 +1,21 @@
-import { botLevel } from "./bot-level.mjs";
+import { botLevel, levelTable } from "./bot-level.mjs";
 import { randomSource, range } from "./toolkit.mjs";
 
 const startingCredits = 16;
 const swapThreshold = 6;
-const botDelay = { easy: 1050, normal: 650, hard: 450 };
+const botDelay = levelTable({ beginner: 1450, easy: 1050, normal: 650, hard: 450, expert: 300 });
 const humanDelay = 60000;
 const choiceDelay = 30000;
+// Bot level calibration (GAMES-20, T079, spec/reports/261206-botcal.md) against five reference seats.
+// Chance of a random affordable action instead of the level's rule.
+const slip = levelTable({ beginner: 1, easy: 1, normal: 1 / 3, hard: 0, expert: 0 });
+// Chance that a seat on a tile its checks showed as a penalty checks that tile again instead of leaving.
+const doubt = levelTable({ beginner: .5, easy: 0, normal: 0, hard: 0, expert: 0 });
+// Chance of leaving a penalty tile through the shared pool instead of turning the ring, and whether an unseen tile is
+// checked privately while credits last. Both cost survival in the calibration, so `expert` turns the ring and checks
+// publicly, and `hard` keeps them as its step below.
+const quietEscape = levelTable({ beginner: 0, easy: 0, normal: 0, hard: 1 / 3, expert: 0 });
+const privateCheck = levelTable({ beginner: false, easy: false, normal: false, hard: true, expert: false });
 
 export const TOOLS = Object.freeze({
   public: { label: "공개 확인", cost: 1, pair: true },
@@ -194,9 +204,15 @@ function automatedMove(game, seat) {
     { tool: "rotate2" },
     { tool: "swap", tile: random.int(0, size - 1), amount: random.int(1, most) },
   ].filter(value => validTurn(game, value));
-  if (level === "easy" || (level === "normal" && !random.int(0, 4))) return random.pick(available);
-
+  const chance = value => value >= 1 || (value > 0 && random.int(0, 999) < value * 1000);
   const known = knownTiles(game, seat);
+  if (doubt[level] && known.get(mine) === true) {
+    // It checks its own tile again even when its checks already showed a penalty there.
+    const recheck = available.filter(({ tool }) => tool === "public" || tool === "private");
+    if (recheck.length && chance(doubt[level])) return random.pick(recheck);
+  }
+  if (chance(slip[level])) return random.pick(available);
+
   const after = steps => known.get((mine - steps % size + size) % size);
   const next = (mine + 1) % size;
   const previous = (mine + size - 1) % size;
@@ -204,7 +220,7 @@ function automatedMove(game, seat) {
     // Leave a penalty tile by turning the ring, or quietly by trading it to a neighbour through the shared pool.
     const escape = [next, previous].find(tile => known.get(tile) === false) ?? [next, previous].find(tile => !known.has(tile));
     const deposit = escape === undefined ? undefined : { tool: "swap", tile: escape === next ? mine : previous, amount: most };
-    if (deposit && level === "hard" && seat.credits >= swapThreshold && !random.int(0, 2)) return deposit;
+    if (deposit && seat.credits >= swapThreshold && chance(quietEscape[level])) return deposit;
     for (const wanted of [false, undefined]) {
       const turn = available.find(({ tool }) => TOOLS[tool].steps % size && after(TOOLS[tool].steps) === wanted);
       if (turn) return turn;
@@ -213,7 +229,7 @@ function automatedMove(game, seat) {
   }
   if (after(0) === undefined) {
     const tile = known.has(next) && !known.has(previous) ? previous : mine;
-    return { tool: level === "hard" && seat.credits > swapThreshold ? "private" : "public", tile };
+    return { tool: privateCheck[level] && seat.credits > swapThreshold ? "private" : "public", tile };
   }
   const unseen = range(size).find(tile => !known.has(tile));
   return { tool: "public", tile: unseen === undefined ? mine : known.has((unseen + 1) % size) ? (unseen + size - 1) % size : unseen };

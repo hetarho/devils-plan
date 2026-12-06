@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r24 | Original family games inspired by the previously researched Season 3 catalogue
+> r25 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -50,6 +50,7 @@
     | `hard` | 어려움 |
     | `expert` | 아주 어려움 |
   - Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat any of the five levels. The seat can return to the room default. Keep the seats and their selections when the group returns to the lobby.
+  - In practice mode, show the five bot levels when the selected game and progression add computer seats. Start practice with the chosen room bot level and keep it when the player returns to the picker or plays the same game again. Keep the game difficulty independent. →~PLAY-7 →~PLAY-9
   - Compatibility: stored and requested `easy`, `normal` and `hard` keep their names and their place in the order. Older preselected series without a default use the resolved game level. A seat without a valid level uses the room default, then normal. The game difficulty keeps its own three levels.
   - Every supported game accepts all five levels, both extremes included. Apply each computer's effective level to its solving or answer time and to its decisions. On average a higher level answers no slower and decides no worse than a lower one.
   - Bots of every level keep the original rules, results and public information. They act only through moves a human seat could make and decide only from what their seat may see.
@@ -133,7 +134,7 @@
     - Russian Roulette: `normal` survives within 5 points of the table's average survival rate. `beginner` survives at least 10 points below it and `expert` at least 10 points above it.
     - In every representative game the win or survival rate rises with each level.
   - Puzzle races without opponent decisions are not simulated. Their `normal` solving time is an estimate of an average rules-learned player, and the report says so.
-  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcalibration.md).
+  - Report: the seeds, match counts, measured rates and their 95% intervals, the reference player's rules, the simulation scope and the limits of the estimate go in the [bot level calibration report](../reports/261206-botcal.md).
   - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
@@ -171,6 +172,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r25 261206 GAMES-11✎ Lobby bot level selection → five levels also available when starting a practice game with computer seats.
 - r24 261206 GAMES-11✎ GAMES-20+ Three bot levels → five ordered levels (`beginner`…`expert`) valid in every game. Add the `normal` strength target against an average rules-learned player, reference-player calibration of representative games and the human check.
 - r23 261205 GAMES-14✎ A board where rivals are stuck together in a full area plays on until every player is blocked → the board ends at once and that area scores for no one.
 - r22 261205 GAMES-16✎ Prefer broadcast transitions first → balance transition errors and the full score range, and lead players toward the intended meaning with familiar computer hints.

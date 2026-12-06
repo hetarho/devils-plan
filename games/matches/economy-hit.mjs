@@ -1,4 +1,4 @@
-import { botLevel, botDueAt } from "../bot-level.mjs";
+import { atLeast, atMost, botLevel, botDueAt, levelTable } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
 import { advanceGroup, board, cell, control, int, makeGame, stage } from "./economy-shared.mjs";
 
@@ -259,22 +259,32 @@ function equity(game, player) {
   return chance;
 }
 
+// Bluffs are noise against a table that reads only pot odds, so expert drops them as well.
+const bluffs = levelTable({ beginner: 0, easy: 0, normal: 6, hard: 12, expert: 0 });
+// A roll at or above this opens with a pot-sized bet whatever the hand.
+const rashFrom = levelTable({ beginner: 60, easy: 80, normal: 100, hard: 100, expert: 100 });
+const callMargin = levelTable({ beginner: -.2, easy: -.1, normal: .12, hard: .12, expert: .12 });
+const hitShare = levelTable({ beginner: null, easy: null, normal: .6, hard: .5, expert: .5 });
+
 function chooseWager(game, player, bot) {
   const due = game.wager - player.bet;
   // An absent player puts in the smallest opening bet but never pays to follow somebody else's bet.
   if (!bot) return game.wager ? { type: "fold" } : { type: "raise", amount: 1 };
   const level = botLevel(player, game.botDifficulty);
   const limit = ceiling(game);
-  const read = level !== "easy" && game.phase === "bid-after" ? equity(game, player) : potential(game, player);
+  // Both reads use only the seat's own hand and the cards shown on the table (`unseen`).
+  // Expert already weighs the shown cards before the draw, half and half with its own gap.
+  const read = atLeast(level, "normal") && game.phase === "bid-after" ? equity(game, player) :
+    level === "expert" ? (potential(game, player) + equity(game, player)) / 2 : potential(game, player);
   const power = due * 2 > game.pot ? read * .85 : read;
   const roll = game.random.int(0, 99);
-  const bluff = { easy: 0, normal: 6, hard: 12 }[level];
+  const bluff = bluffs[level];
   const sized = share => ({ type: "raise", amount: Math.max(game.wager + 1, Math.min(limit, game.wager + Math.max(1, Math.round(game.pot * share)))) });
   if (!game.wager) {
     if (power >= .8) return sized(roll < 50 ? .5 : 1);
     if (power >= .55 && roll < 50) return sized(.34);
     if (power < .2) return roll < bluff * 2 ? sized(.75) : { type: "fold" };
-    return level === "easy" && roll >= 80 ? sized(1) : { type: "raise", amount: 1 };
+    return roll >= rashFrom[level] ? sized(1) : { type: "raise", amount: 1 };
   }
   if (game.wager < limit) {
     if (power >= .85 && roll < 70) return sized(1);
@@ -282,23 +292,27 @@ function chooseWager(game, player, bot) {
     if (power < .2 && roll < bluff) return sized(1);
   }
   const price = due / (game.pot + due);
-  if (power >= price + (level === "easy" ? -.1 : .12) || (due <= game.stake && power >= .25)) return { type: "call" };
+  if (power >= price + callMargin[level] || (due <= game.stake && power >= .25)) return { type: "call" };
   return { type: "fold" };
 }
 
 function chooseAction(game, player, bot) {
   const level = botLevel(player, game.botDifficulty);
   if (game.phase === "reveal-card") {
-    return { type: "reveal", index: bot && level === "hard" ? player.hand.indexOf(Math.min(...player.hand)) : game.random.int(0, 2) };
+    return { type: "reveal", index: bot && atLeast(level, "hard") ? player.hand.indexOf(Math.min(...player.hand)) : game.random.int(0, 2) };
   }
   if (game.phase !== "draw") return chooseWager(game, player, bot);
   const gap = game.bound - currentTotal(player);
   if (!bot || !game.deck.length || !gap) return { type: "stay" };
   // A busted hand loses nothing by drawing again, and a −1 can bring it back under the limit.
-  if (gap < 0) return { type: level !== "easy" && gap >= -2 ? "hit" : "stay" };
-  if (level === "easy") return { type: gap >= 3 ? "hit" : "stay" };
+  if (gap < 0) return { type: atLeast(level, "normal") && gap >= -2 ? "hit" : "stay" };
+  if (atMost(level, "easy")) {
+    const hit = gap >= 3;
+    // A beginner gets the simple rule backwards one time in three.
+    return { type: hit !== (level === "beginner" && !game.random.int(0, 2)) ? "hit" : "stay" };
+  }
   const rest = unseen(game, player);
-  return { type: rest.filter(card => card <= gap).length / rest.length >= (level === "hard" ? .5 : .6) ? "hit" : "stay" };
+  return { type: rest.filter(card => card <= gap).length / rest.length >= hitShare[level] ? "hit" : "stay" };
 }
 
 function advance(game, now) {

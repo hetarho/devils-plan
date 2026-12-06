@@ -1,4 +1,4 @@
-import { botDueAt, botLevel } from "../bot-level.mjs";
+import { botDueAt, botLevel, levelTable } from "../bot-level.mjs";
 import {
   engineGame, step, botDelay, seatFor, seatName, control, group, board, numberEntry,
 } from "./private-common.mjs";
@@ -9,11 +9,13 @@ const target = 5, claimTime = 20000, doubtTime = 10000, prize = 3;
 // The rule card gives no limit for these steps; the site caps them so an idle seat cannot stall the table.
 const depositTime = 45000, dareTime = 15000, reciteTime = 90000;
 // Bot memory: odds that hearing a deposit blurs one remembered bank, that the bot notices the blur, and that it bluffs anyway.
-const slip = { easy: .22, normal: .13, hard: .06 };
-const aware = { easy: .8, normal: .92, hard: 1 };
-const gamble = { easy: .1, normal: .04, hard: 0 };
+// Expert slips at half the hard rate, so an all-bot table still scores: points only come from mistakes. Beginner sits half
+// a step below easy; a full step left all-beginner tables failing challenges until no seat could reach the target.
+const slip = levelTable({ beginner: .27, easy: .22, normal: .13, hard: .06, expert: .03 });
+const aware = levelTable({ beginner: .74, easy: .8, normal: .92, hard: 1, expert: 1 });
+const gamble = levelTable({ beginner: .13, easy: .1, normal: .04, hard: 0, expert: 0 });
 // Deposits in play before a bot that lost count starts pressing the reset button.
-const weary = { easy: 4, normal: 6, hard: 9 };
+const weary = levelTable({ beginner: 3, easy: 4, normal: 6, hard: 9, expert: 12 });
 
 const present = game => game.seats.filter(seat => !seat.left);
 const bankFind = (game, id) => game.banks.find(bank => bank.id === id);

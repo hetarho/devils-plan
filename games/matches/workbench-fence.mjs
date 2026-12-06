@@ -1,13 +1,15 @@
-import { botLevel } from "../bot-level.mjs";
+import { botLevel, levelTable } from "../bot-level.mjs";
 import { range, randomSource } from "../toolkit.mjs";
 import { closeRace, finishSeat, leaveRace, raceBoard, seatOf } from "./workbench-pieces.mjs";
 
 // The broadcast named no grid size or clock, so the sizes here are the site's own difficulty steps.
 const levels = {
-  easy: { width: 4, height: 4, clues: 16, botDelay: 8200 },
-  normal: { width: 5, height: 5, clues: 19, botDelay: 6500 },
-  hard: { width: 7, height: 6, clues: 26, botDelay: 4600 },
+  easy: { width: 4, height: 4, clues: 16 },
+  normal: { width: 5, height: 5, clues: 19 },
+  hard: { width: 7, height: 6, clues: 26 },
 };
+// Bot step time per seat level, apart from the board size above. GAMES-20: normal is an average-player estimate.
+export const fenceDelay = levelTable({ beginner: 11150, easy: 8200, normal: 6500, hard: 4600, expert: 3200 });
 const edgeCode = (first, second) => first < second ? `${first}.${second}` : `${second}.${first}`;
 
 function pointsFor(width, column, row) {
@@ -80,7 +82,7 @@ function create(options) {
     order: [], gone: [], dueAt: now + 15 * 60 * 1000, botDifficulty,
     players: players.map(({ id, name, bot, botDifficulty: level }, index) => ({
       id, name, bot, edges: new Set(), marks: new Set(), tool: "fence", botStep: 0, botDifficulty: level,
-      next: now + levels[botLevel({ botDifficulty: level }, botDifficulty)].botDelay + 8500 + 600 * index,
+      next: now + fenceDelay[botLevel({ botDifficulty: level }, botDifficulty)] + 8500 + 600 * index,
       message: undefined,
     })),
   };
@@ -176,7 +178,7 @@ function advance(game, now) {
       const [from, to] = edge.split(".").map(Number);
       act(game, player.id, { type: "edge", from, to });
     }
-    player.next += levels[botLevel(player, game.botDifficulty)].botDelay + game.random.int(0, 950);
+    player.next += fenceDelay[botLevel(player, game.botDifficulty)] + game.random.int(0, 950);
   }
   if (game.phase === "draw" && now >= game.dueAt) closeRace(game, progress(game), true);
 }
