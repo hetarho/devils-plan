@@ -875,6 +875,11 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, auto); justify-items: stretch; align-items: stretch; }
 @container (min-width: 480px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (min-width: 700px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* On a wide screen the board and my order window start at the top instead of floating in the middle of the felt. */
+@media (min-width: 1000px) {
+  #game .match-panel[data-match-layout="market"] .match-table { align-content: start; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock { justify-content: start; }
+}
 [data-match-layout="market"] .match-surfaces > :is([data-match-style="market"], [data-match-style="market-account"]),
 [data-match-layout="market"] .match-surfaces > :is([data-match-style="market"], [data-match-style="market-account"]) > .match-grid { display: contents; }
 [data-match-layout="market"] .match-surfaces > :not([data-match-style="market"], [data-match-style="market-account"]),
@@ -962,19 +967,25 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"] .match-dock > .match-entry label { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; font-size: 13px; word-break: keep-all; }
 #game .match-panel[data-match-layout="market"] .match-dock > .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
 #game .match-panel[data-match-layout="market"] .match-dock > .match-entry button { flex: none; min-height: 44px; }
-/* A phone on its side: the title goes over the table, so my move has the whole height beside it, and the table, which
-   keeps every board, scrolls as one piece when it is taller than its place. */
+/* A phone on its side: the title goes over my move, so the table has the whole height beside it, and the table, which
+   keeps every board, scrolls as one piece when it is taller than its place, the rule of the stock I trade pinned at
+   its top so it stays in view with my move while the stocks scroll under it. */
 @media (max-height: 520px) {
   #game .match-panel[data-match-layout="market"][data-arrange="side"] { --dock-column: min(400px, 42cqw); }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] { grid-template-areas: "head dock" "table dock"; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] { grid-template-areas: "table head" "table dock"; grid-template-rows: auto minmax(0, 1fr); }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table { align-content: start; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) { display: none; }
   /* Beside the table the plain orders stand four to a row and the long ones two, so the window keeps two rows. */
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] > .match-control-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 3; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
-  /* The rule of the stock I trade and my account stand first, so they stay in view while the stocks scroll. */
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-rule"] { order: -3; }
+  /* The rule of the stock I trade stands first and stays pinned while the stocks scroll; my account stands first of the
+     stocks. A tile scrolled into view stops below the rule. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] {
+    order: -3; position: sticky; top: 0; z-index: 3; min-height: 74px; box-shadow: 0 6px 6px -4px #000c;
+  }
+  /* The pinned rule keeps at least its two-line height, so picking another stock does not cover the tile just tapped. */
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table .match-surfaces { padding-bottom: 2px; scroll-padding: 80px 0 2px; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption { order: -2; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell { order: -1; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; }
