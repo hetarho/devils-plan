@@ -1,0 +1,21 @@
+# REVIEW play-info-261206
+> st:ready@261206 | scope:public/heavy-view.js public/tabletop.css public/match-view.js public/match-art.js public/match.css games/matches/economy-hit.mjs public/assets/matches | at:c18846b | base:ARCH@4
+
+## summary
+- Game by game: put the facts a player decides on where the decision is made and at a size that reads at a glance, and draw the objects that are still CSS boxes and text as game objects.
+
+## findings
+- F1 [o] P2 public/heavy-view.js:98–114 public/tabletop.css:341,358–363 public/design-system.css:56: Heavy 13 shows each stand's total as 11px text under the stand, dims the whole stand to 54% while the player chooses, and never shows the limit 13 beside it ← the total against 13 drives every choice in the game.
+- F2 [?] P3 public/heavy-view.js:226–228: Heavy 13 could preview the result of placing the held rock on each stand ("+5 → 15 · 벌점 +2") ← owner decision: the screen would do the sum for the player, and what the broadcast table showed is not verified.
+- F3 [o] P3 public/heavy-view.js:96–134,155–156: When a stand reaches 13 the removed rocks vanish at once, the penalty number changes silently at 12px and "+N" exists only in the log behind 게임 정보 ← the one dramatic event of the game is not shown, and players miss who was penalised and by how much.
+- F4 [o] P3 public/tabletop.css:340,348,369 public/play.css:259: The Heavy 13 table is centred and its tray changes height with the phase, so the stands move 46–111px every few seconds while empty room stays above and below ← the stands are the board; they should stay put and take the free room.
+- F5 [o] P3 public/heavy-view.js:136–173,199–202 public/tabletop.css:366–368,376,386–387: Heavy 13 seats are bordered 12px text pills that slide through each other at each phase change, a committed rock is a 26px chip with a 12px digit, the penalty total is 12px, and my own locked rock is not shown ← the seats look like a web list, and penalties and the placing order are the second thing a player reads.
+- F6 [o] P3 public/heavy-view.js:257–274: The re-deal before round 8 has no signal: the hand is simply full again ← a player plans the first seven rounds around running out of rocks.
+- F7 [o] P3 public/tabletop.css:373–374,379: Hand rocks are 43×34px with 13px numbers at 390 wide, under the 44px of the chips beside them, and the weight 6 rock is still clipped ← the hand is the main control of the select phase.
+- F8 [?] P3 public/heavy-view.js:175–183: The sheet lists only the latest round's placements although every placement is public ← owner decision: a full public record is a memory aid the broadcast players may not have had.
+
+## notes
+- The owner invoked gusta-self-improve directly on 261206 with this scope: look at the games one at a time, judge whether the information needed to play is placed well (example: in HIT, STAY the limit number is small text), fix what needs fixing, deploy, and repeat with the next game; also replace what is still CSS-only and looks like a web page (example: in HIT, STAY the deck is a picture but the stay button and the seats are CSS). That invocation delegates bounded adoption to this run and asks for a deploy after each game, so pushing main after each landed game is the owner's request for this run only. The owner set the budget as account usage up to 95% instead of the default 60 minutes; this session cannot read account usage, so each game is landed and deployed before the next one starts.
+- Scout base c18846b. One read-only scout per game plays a practice room at 390×844 and 1280×800 and measures font sizes. The coordinator looks at the cited screenshots and lines before adopting.
+- Kept by every adopted finding: game rules, scoring, bot behaviour, moves sent, accessible names, keyboard and drag behaviour, `npm test`, DESIGN-7 (one screen, no page scroll, nothing below a legible size), DESIGN-1 (Hahmlet for prominent results). Each unit is one revert.
+- Heavy 13 (F1–F8): the coordinator saw F1, F4 and F5 in the scout's 390×844 captures (stands 합 11 · 3개 at 11px and dimmed during selection; seat pills overlapping mid-slide) and read the cited lines. F1 is adopted without the outcome preview, which is F2. Seats reuse frames already in the heavy atlas (`rock-card-back`, `rock-0`…`rock-6`, chips, `first-player-marker`); the atlas is full, so no new art in this unit.
