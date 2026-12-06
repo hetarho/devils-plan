@@ -74,6 +74,7 @@
 - 261206 decided GAMES-20: 실제 사람 비교 절차 → 연습 1판을 마친 규칙 숙지 플레이어 10명 이상·게임당 100판 이상, 95% 구간이 허용 오차를 벗어나면 재조정, 그 전까지 보고서는 시뮬레이션 추정이라고 적음 (alt: 30판 소규모 | 서비스 기록 수집 — 개인정보 정책이 없어 채택하지 않음)
 - 261206 decided T071: Beginner step below easy where easy is already random: Roulette rechecks a tile its own checks show as a penalty about half the time; Heavy 13 picks the heaviest public stand colour about half the time; expert Roulette always deposits as the notes say though 1500-seed survival stays within noise of hard (alt: beginner spends more credits per turn / leave tuning to T079)
 - 261206 decided GAMES-11 T072: 미스터리 거래소 봇이 공개 단계(insight) 이후 규칙 전체를 쓰는 기존 추론 모델 → 유지하고 새 단계로 넓히지 않음(expert는 hard와 같은 단계), 결과 limits에 기록 (alt: 자리가 본 문장 조각만 읽는 게이트로 바꿔 normal·hard 세기를 다시 맞춤)
+- 261206 decided GAMES-11 T074: T074 확장 규칙에서 벗어난 극단값 → Secret Code beginner 정답률 1/10(규칙대로면 0이라 영영 못 풂), Piggy Bank expert slip .03(0이면 점수가 안 나 판이 안 끝남)·beginner는 easy보다 반 단계만 낮춤(한 단계면 전원 음수로 안 끝남), Memory Poker expert 15칸 기억(16이면 expert끼리 늘 무승부 재배분) (alt: 규칙 그대로 두고 종료 장치를 새로 만든다)
 
 ## unlanded
 | id | tag | branch | commit | at |
