@@ -82,6 +82,7 @@
 - 261206 suggest -: Shell: when a practice game ends the status panel grows a '다른 게임 연습하기' row, so a table moves about 12px at 390×844 and zooms to 0.94 at 844×390 at the result (seen on Russian Roulette, T065). Reserve the row's room or show it in the sheet; T069 (한 판 더) edits the same row.
 - 261206 decided T079 GAMES-20: Russian Roulette tuning knob → normal slips to a random affordable action 1 turn in 3 (was 1 in 5); expert turns the ring and checks publicly instead of the pool escape and private check, which measured as costing survival; hard keeps them as its step below; beginner and easy stay (alt: a lookahead of the other seats' visible escapes for expert | a recheck after hidden actions — neither raised survival)
 - 261206 suggest T079 GAMES-20: Russian Roulette expert misses the GAMES-20 +10-point survival tolerance: 400 matches seed 1 give +6.1 (72.8% vs 66.7%), and the best setting tried reaches only +3.1 over 3000 matches, because every turn costs a credit, hidden exchanges and other seats' ring turns move penalties after a seat's last move. Plan either a stronger expert rule (e.g. credit timing toward the end) or a roulette-specific expert tolerance in GAMES-20. See spec/reports/261206-botcal.md.
+- 261206 suggest -: Russian Roulette: ring tiles are 35px at 390×664 and about 30px at 844×390, under the 44px press target (predates T065/T066; seen in review 381037c8). A follow-up could enlarge the ring on short stages.
 
 ## unlanded
 | id | tag | branch | commit | at |
