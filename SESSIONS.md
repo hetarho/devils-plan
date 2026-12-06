@@ -92,8 +92,11 @@
 | T062 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
 | T063 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
 | T064 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
+| T067 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
+| T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 
 ## log
+- 261206 T067 T068 integrated
 - 261206 hud: HIT, STAY integrated at e6b55dc, coordinator screen check ok (390x664 390x844 844x390 1024x768 1280x800: no page scroll, controls in view); Gomoku lane T080 T081 claimed (attempt debfe1eb); landing parked on stuck gate 67f25e98
 - 261206 T062 T063 T064 integrated
 - 261206 T065 T066 integrated
@@ -113,4 +116,3 @@
 - 261206 T072 done
 - 261206 T071 done
 - 261206 T070 done
-- 261206 botlevel: re-add two GAMES-20 decided lines without a doubled percent sign
