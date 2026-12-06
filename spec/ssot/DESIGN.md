@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r9 | Shared tokens, decorative assets, and game presentation
+> r10 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -18,6 +18,7 @@
   - The title, origin and settings share one compact row above the table. On a small screen the site bar gives way and only its sound switch stays, at the end of that row.
   - The screen holds the table and my move: what everyone looks at and what I can press now. The table scales to the room it gets. My move is docked beside it on a wide stage and under it on a tall one.
   - Everything else is put away and opened on request: rules, standings, records, and boards or cards that are only there to consult. They open in a sheet, from the bottom edge on a narrow screen and over the table on a wide one. An open sheet is the only thing that scrolls.
+  - A fact that a decision on the table rests on belongs to the table: a limit, a running total, a cost, the values in play, whose turn it is and the order, and the outcome of a round. It is shown where the move is made, at a size that reads at a glance. It is never put away, left inside a caption or shown only in the sheet.
   - Fit is measured, not assumed. When the table and my move do not fit, the screen first tightens its spacing and card faces, tries my move beside the table and under it, then puts away what I cannot act on, least needed first, and leaves a named chip to open it; several put-away pieces share one chip. What I can act on is never put away. A table drawn as one picture is scaled down as a whole instead, no further than it stays readable.
   - Only when my own move still does not fit, as on a phone held sideways, does the table scroll, as one piece.
   - Nothing is drawn below a legible size. Board squares stay large enough to press, names stay on one line, and no control is covered or cut off.
@@ -45,12 +46,14 @@
   - The row the play shell adds above the table once the game is over, with the button that moves on, is not covered: on a narrow screen the table makes room for it.
 
 - DESIGN-10 [o] Outside the page the site shows its four-tile mark: the browser tab icon, the home-screen icon and the card a shared link unfolds into. →~PLAY-4 →~DESIGN-2
+- DESIGN-11 [o] Draw the objects of a game as pictures from the generated atlases: cards, chips, pieces, seats and their markers, and a control that stands for an object. A value a player reads stays text over the picture. Plain boxes and glyph text do not stand in for an object. An object whose look another decision fixes keeps that look. →~DESIGN-5 →~DESIGN-6 →~DESIGN-8
   - The mark is the header's 2×2 tiles with the same tilt, the two diagonal tiles lit amber, drawn as a lit object on the charcoal surface. It stays recognisable at 16 px.
   - The tab icon is a rounded charcoal badge, so it reads on light and dark tab bars. Home-screen icons are opaque and keep the mark inside the central safe circle, so platform masks never cut it.
   - A shared link shows a 1200×630 card: the wordmark 두뇌게임 in the display face (→!DESIGN-1), the site description, and the mark on the charcoal table. The card's words are set in the font, not drawn into the art.
   - Adding the site to a home screen keeps it a browser page; it does not become a stand-alone app window.
 
 ## chg
+- r10 261206 DESIGN-7✎ DESIGN-11+ Facts a decision rests on put away or left in captions with what is only consulted → shown on the table where the move is made and never put away. Game objects drawn as pictures from the atlases, read values as text over them.
 - r9 261206 DESIGN-10+ Tab icon, home-screen icons and a link preview card with the four-tile mark.
 - r8 261204 DESIGN-7✎ DESIGN-9+ A status line that grows by a row when the turn clock shows → one height with the clock's room kept. Wall Go board that resizes with the seats, the prompt and the buttons → one size and place for the whole game.
 - r7 261204 DESIGN-8+ Symmetry Puzzle bench: one free tabletop with colour tabs, a turn handle, snap marks and no symmetry hints.
