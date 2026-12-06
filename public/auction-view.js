@@ -136,7 +136,7 @@ export function createAuctionView(target, onPlay) {
           lot.append(count);
         }
         box.append(lot, make("span", pickers.length ? "auc-hint auc-pays" : "auc-hint", pickers.length ? `낙찰하면 ${name} ${pickers.length}개` : "이름표 없음"));
-        // More than four tags on one lot: the lot takes a wider column and its tags stand two to a line.
+        // More than four tags on one lot: its tags stand two to a line inside the same box.
         if (pickers.length > 4) box.dataset.crowd = "";
         const tickets = make("div", "auc-tickets");
         for (const seat of pickers) {
