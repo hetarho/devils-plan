@@ -445,7 +445,7 @@
 /* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
 :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
   content: ""; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -9px; width: 13px; height: 13px; translate: 0 -50%;
-  background: url("/assets/matches/gems-table-atlas.webp") 100% 0 / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
+  background: url("/assets/matches/walls-atlas.webp") 0 33.333% / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
