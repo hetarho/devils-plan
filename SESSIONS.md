@@ -63,6 +63,7 @@
 - 261206 decided review/play-info-261206 T067 T068: Gem Black Market screen (F23–F27) → adopted as T067 T068; seen cards are pinned where and when I saw them and go stale on a later public exchange (alt: the server follows each seen card to where it is now | keep the notebook only) — following the card would track for the player; the notebook already shows these sightings, far from the slot.
 - 261206 parked review/play-info-261206: F28 shared shell, needs the owner: on a phone the result sheet lists the last record and the deck before the standings, and the status line shows the tournament score ("0점") beside a game own seat score ("5점"), which reads as a contradiction in Gem Black Market. Both are in public/app.js and affect every game.
 - 261206 decided PLAY-9 T069: 연습 한 판 더의 난이도 선택 위치 → 결과 화면 안에서 고르고 바로 시작, 기본은 방금 판의 난이도 (alt: 게임 선택 화면을 그 게임이 고른 채로 다시 열기 | 난이도 묻는 작은 창)
+- 261206 decided PLAY-9 T069: 한 판 더의 난이도 목록 → 게임 선택 화면과 같은 쉬움·보통·어려움(선택 화면에 랜덤이 없어 랜덤 없음), 난이도가 플레이를 바꾸지 않는 오목·러시안 룰렛·벽 바둑도 선택 화면처럼 같은 선택을 보여 줌 (alt: 랜덤 추가 | 고정 난이도 게임은 선택 숨기기)
 
 ## log
 - 261206 gusta-update-ssot PLAY start
