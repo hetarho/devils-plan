@@ -503,3 +503,54 @@ test("gem bots finish a whole game alone at the smallest and largest tables, wit
     assert.ok(Object.values(game.result.pieces).every(count => Number.isInteger(count) && count >= 0));
   }
 });
+
+test("gem view sends only my own sightings with their place, card and exchange step, never where a card went later", () => {
+  const pieces = wallet({ p0: 1, p1: 1, p2: 1, p3: 1 });
+  const { game, card } = table(4, { pieces });
+  for (const id of ["p0", "p1", "p2", "p3"]) gemsMarket.act(game, id, { type: "bid", amount: 0 }, 1);
+  assert.equal(game.phase, "trade");
+  const [first, second, third] = game.order;
+  first.card = card(2, 3);
+  second.card = card(3, 1);
+  game.market[1] = card(0, 6);
+  game.market[2] = card(3, 2);
+  const seenBy = id => gemsMarket.view(game, id).table.me.seen;
+  assert.deepEqual(seenBy(first.id).map(row => row.how), ["dealt"]);
+  assert.equal(gemsMarket.act(game, first.id, { type: "inspect", position: 1 }, 1), true);
+  assert.deepEqual(seenBy(first.id).at(-1), { position: 1, kind: 0, value: 6, step: 1, how: "peek" });
+  assert.equal(gemsMarket.act(game, first.id, { type: "trade-seat", target: second.id }, 1), true);
+  assert.deepEqual(seenBy(first.id).slice(-2), [
+    { seat: second.id, kind: 2, value: 3, step: 1, how: "gave" },
+    { seat: first.id, kind: 3, value: 1, step: 1, how: "received" },
+  ]);
+  // The second trader moves the card I gave into buyer 3. My record still says where and when I saw it.
+  assert.equal(gemsMarket.act(game, second.id, { type: "trade-market", position: 2 }, 2), true);
+  assert.deepEqual(seenBy(second.id).filter(row => row.position === 2), [{ position: 2, kind: 2, value: 3, step: 2, how: "placed" }]);
+  assert.deepEqual(seenBy(first.id).find(row => row.seat === second.id), { seat: second.id, kind: 2, value: 3, step: 1, how: "gave" });
+  assert.ok(!seenBy(first.id).some(row => row.position === 2), "the card is not followed to where it went");
+  // Nobody else holds my peek or my trade; the receiver learns nothing until the own turn; a spectator holds nothing.
+  assert.ok(!seenBy(third.id).some(row => row.position === 1 || row.seat === second.id || row.seat === first.id));
+  assert.ok(seenBy(second.id).every(row => row.how !== "peek"));
+  assert.equal(seenBy(second.id).filter(row => row.how === "received").length, 1);
+  assert.deepEqual(seenBy(third.id).at(-1), { seat: third.id, kind: third.card.kind, value: third.card.value, step: 3, how: "turn" });
+  assert.equal(gemsMarket.view(game, "watcher").table.me, null);
+  for (const player of game.players) {
+    assert.ok(seenBy(player.id).every(row => (row.seat === undefined) !== (row.position === undefined)), "one place per sighting");
+  }
+});
+
+test("gem sightings start again with each round's deal", () => {
+  const { game } = table(3);
+  for (let step = 0; step < 6; step += 1) {
+    const actor = game.order[game.tradeAt];
+    const other = game.order.find(player => player !== actor);
+    assert.equal(gemsMarket.act(game, actor.id, { type: "trade-seat", target: other.id }, 1), true);
+  }
+  assert.equal(game.phase, "round-end");
+  assert.ok(gemsMarket.view(game, "p0").table.me.seen.length > 1);
+  for (const player of game.players) gemsMarket.act(game, player.id, { type: "confirm" }, 2);
+  assert.equal(game.round, 2);
+  for (const player of game.players) {
+    assert.deepEqual(gemsMarket.view(game, player.id).table.me.seen.map(row => row.how), ["dealt"]);
+  }
+});
