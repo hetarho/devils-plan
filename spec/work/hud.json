@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-06T09:43:57.232Z",
-  "sourceCommit": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
+  "snapshotAt": "2026-12-06T13:38:00.216Z",
+  "sourceCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
   "group": {
     "id": "hud",
     "branch": "gusta-session-self-improve-hud-d71cd637",
@@ -33,17 +33,23 @@
       "T100",
       "T101",
       "T102",
-      "T103"
+      "T103",
+      "T105",
+      "T106",
+      "T107",
+      "T108",
+      "T109",
+      "T110"
     ]
   },
   "summary": {
-    "total": 19,
-    "completed": 11,
-    "remaining": 8,
+    "total": 25,
+    "completed": 13,
+    "remaining": 12,
     "running": 3,
-    "review": 0,
+    "review": 3,
     "blocked": 0,
-    "unassigned": 5
+    "unassigned": 6
   },
   "tasks": [
     {
@@ -54,7 +60,7 @@
         "T081"
       ],
       "lane": "auction-table",
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T083",
@@ -63,7 +69,7 @@
         "T082"
       ],
       "lane": "auction-table",
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T084",
@@ -72,7 +78,7 @@
         "T083"
       ],
       "lane": "auction-table",
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T099",
@@ -83,7 +89,7 @@
         "T072"
       ],
       "lane": "market-floor",
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T100",
@@ -92,7 +98,7 @@
         "T099"
       ],
       "lane": "market-floor",
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T101",
@@ -101,24 +107,60 @@
         "T100"
       ],
       "lane": "market-floor",
-      "status": "doing"
+      "status": "reviewing"
     },
     {
-      "id": "T102",
-      "title": "Wall Go walls that can be pressed, the turn order on the seats and the final result in view",
+      "id": "T105",
+      "title": "Piggy Bank keeps the table, the announcement and the answer in view on a phone",
       "dep": [
-        "T081"
+        "T101"
       ],
-      "lane": "wall-board",
+      "lane": "bank-table",
       "status": "todo"
     },
     {
-      "id": "T103",
-      "title": "Wall Go seat marks, pawn choices, walls and rubble drawn as objects",
+      "id": "T106",
+      "title": "Piggy Bank shows the five-coin limit, what a doubt or a dare did and the score that ends the game",
       "dep": [
-        "T102"
+        "T105"
       ],
-      "lane": "wall-board",
+      "lane": "bank-table",
+      "status": "todo"
+    },
+    {
+      "id": "T107",
+      "title": "Piggy Bank seats, marks, the empty place, the opened bank and the coin tray drawn as objects",
+      "dep": [
+        "T106"
+      ],
+      "lane": "bank-table",
+      "status": "todo"
+    },
+    {
+      "id": "T108",
+      "title": "Hidden Word keeps every hint and answer on the table at a size that reads",
+      "dep": [
+        "T101"
+      ],
+      "lane": "word-table",
+      "status": "todo"
+    },
+    {
+      "id": "T109",
+      "title": "Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide",
+      "dep": [
+        "T108"
+      ],
+      "lane": "word-table",
+      "status": "todo"
+    },
+    {
+      "id": "T110",
+      "title": "Hidden Word hints, answers, my word, the count and the seats drawn as objects",
+      "dep": [
+        "T109"
+      ],
+      "lane": "word-table",
       "status": "todo"
     }
   ],
@@ -327,6 +369,7 @@
       "submittedAt": "2026-12-06T07:32:41.529Z",
       "integratedCommit": "e6b55dcd2b25dee7f1240e2781cdccc4f6c28000",
       "integratedAt": "2026-12-06T07:52:36.611Z",
+      "cleanedAt": "2026-12-06T12:39:34.824Z",
       "risk": null,
       "review": {
         "id": "70bc9549-d853-43cc-a5ee-68706856c7fc",
@@ -527,6 +570,7 @@
       "submittedAt": "2026-12-06T07:28:32.303Z",
       "integratedCommit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
       "integratedAt": "2026-12-06T07:44:09.045Z",
+      "cleanedAt": "2026-12-06T12:39:35.681Z",
       "risk": null,
       "review": {
         "id": "8d55df9d-8de6-40dc-9188-c9e7ddfd46e6",
@@ -664,6 +708,7 @@
       "submittedAt": "2026-12-06T08:25:45.080Z",
       "integratedCommit": "d02b2f99ff5ff2d7ca6bcdccd6e22019785308f2",
       "integratedAt": "2026-12-06T08:44:03.204Z",
+      "cleanedAt": "2026-12-06T12:39:36.671Z",
       "risk": null,
       "review": {
         "id": "df3ef843-9680-4b13-a602-88ee8cf4f806",
@@ -861,6 +906,9 @@
       "submittedBase": "931ef04a8e43c4b4efa084fc5219ae594dff4d93",
       "submissionId": "41222b59-ac3a-4178-919f-a9208f23e760",
       "submittedAt": "2026-12-06T09:33:02.136Z",
+      "integratedCommit": "adbac23ebfb5fbae5b92de8df8024bf6b71c7fa5",
+      "integratedAt": "2026-12-06T09:44:04.648Z",
+      "cleanedAt": "2026-12-06T12:39:38.246Z",
       "risk": null,
       "review": {
         "id": "7a146148-ff26-46b1-900d-290ff958025d",
@@ -981,12 +1029,19 @@
           "startedAt": "2026-12-06T09:32:55.619Z",
           "finishedAt": "2026-12-06T09:33:01.993Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T09:43:57.330Z",
+          "finishedAt": "2026-12-06T09:44:04.314Z"
+        }
       ]
     },
     {
       "id": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
       "group": "hud",
-      "taskId": "T099",
+      "taskId": "T101",
       "tasks": [
         "T099",
         "T100",
@@ -997,9 +1052,397 @@
       "contributors": [
         "market-worker"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-06T09:24:02.887Z",
-      "startCommit": "a5f1df542b703601d92a1733d086b7aee6b5b821"
+      "startCommit": "a5f1df542b703601d92a1733d086b7aee6b5b821",
+      "verifiedCommit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+      "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+      "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
+      "submittedAt": "2026-12-06T13:36:28.384Z",
+      "risk": null,
+      "review": {
+        "id": "41108619-e369-43ac-b7e1-2b5d2b710927",
+        "owner": "market-reviewer",
+        "status": "reviewing",
+        "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+        "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+        "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
+        "createdAt": "2026-12-06T13:37:58.753Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "1396b201-a139-446f-b05e-0d3c96fc4c7d",
+          "owner": "market-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T099/T100/T101 at 0bd39e7 against base 673b2bc. Rules, prices, bots and masking are unchanged. A differential fuzz ran 300 games: 2-8 seats, mixed humans and bots, all five levels, a piece hook on and off, seals, research, exchanges, failed and oversize orders, leaves and timeouts, 124,068 steps. Base and lane gave identical state and act results at every step. 156,039 seat and spectator views were compared, and every lane string is either in the base view or is a known new label. Badges are my own only, cash is ??? exactly when the base hides it, the table rule equals my own seven-rule sentence, spectators get no rule cell or badges, and the ranking is identical. The close button sends the existing focus move, and no new move or state field was added. npm test passes 290. The rewritten tests state the same facts; economy.test.mjs changes line 22 only. The atlas is a lossy VP8+ALPH WebP, 2048x2048, 413,682 bytes, with 14 frames and 2 empty spares. Every picture sits inside its cell with zero alpha at the cell edge, and the frame constants match the manifest. The six other match-view games show no difference: swapping in the base match.css on the same DOM changes no computed style, and the same atlases load. The cue lasts about 0.37s, does not replay on taps, does not run under reduced motion, keeps every price drawn and causes no layout jump. When idle, no animation runs and the style/layout counts equal the base's. Three P2 fit problems appear in ordinary game states.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T099 line 4 / T101 line 4 at 844x390: public/match.css:950-975 (side arrangement under max-height:520px) and the dock under the blackout",
+              "message": "Reproduced in an unmodified practice game at 844x390. In round 1, buy 3 shares of stock 2 and seal it. In round 3, with the stock sealed and held and my cash ???, tap 매도 주문. The panel switches to data-overflow=scroll (panel 475/243; 484/243 when more stocks are held). The order window, the number entry and the desk drop below the table, out of view, and nothing on screen can be pressed. Tapping 매수 주문 in the same state stays whole (243/243). The acceptance line requires the page not to scroll and the order controls and entry to stay whole at 844x390. Fix the dock height in this state (blackout labels plus 매도 입력 닫기 plus the entry) so the panel never falls back to scroll. Then re-measure the sell and buy entries with a sealed held stock. Evidence: review-market/seal/a844-r3-sell.png, seal/a844.log, seal/b844.log, stress-out/spreadseal-844x390.log."
+            },
+            {
+              "priority": "P2",
+              "where": "T099 line 4 / T100 line 4 / T101 line 4 at 390x664 and 390x844: public/match.css:120, 262-275, 286-333 (held tiles are 3 lines, 49-53px; a sealed held tile is 61-65px)",
+              "message": "Nothing may scroll inside the panel on a phone held upright, but the table (.match-surfaces) scrolls inside itself in ordinary states. (a) Unmodified game at 390x664, round 3, holding 4 stocks at 1 share and 3 shares of a sealed stock: surfaces 332/319 in every phase, and the fact line is cut in half at the table's bottom edge (seal/b664-r3-sell.png). (b) Six stocks at 1 share each, 5-digit prices: 390x844 with the entry open on stock 0 gives 384/368, and after research 399/386. At 390x664, stock 4's entry gives 319/317. (c) Plausible late-game numbers: six holdings up to 76,543 shares, prices up to 234,567, cash 1,234,567. This gives 351/317 at 390x664 in every phase and 403/368 at 390x844 with the entry open. The worker's tightest case, two held rows with 10px left, is not the worst case: holding most stocks is normal play. Make every phase fit with held and sealed-held tiles in all four rows, or report the measured heights as the impl notes ask. Evidence: stress-out/spread-*.log, spreadseal-*.log, real-*.log (state seeded in a scratch copy only)."
+            },
+            {
+              "priority": "P2",
+              "where": "T100 line 1 at 844x390 / DESIGN-7 (a fact a decision rests on is shown where the move is made): public/match.css:106-109",
+              "message": "At 844x390 the rule board is ordered first in the scrolling table. In the first frame, 1 of 7 prices is fully visible; the base showed all 7 tiles. I selected each stock as a player would (scroll to it, tap) and opened the buy entry. For stocks 2-6 the selected stock's rule is 0% visible. For stocks 1-6, no scroll position shows the rule and the selected tile's price together: at scrollTop 0 the picked price is 0% visible (side/lane.log, side/lane-stock4-entry.png). The CSS comment says the rule and account 'stay in view while the stocks scroll', but they scroll away with the table. The result ticks line 1 at 844x390 'with the number entry open' while noting that the table has scrolled. Make the rule of the selected stock readable beside the order window at 844x390, for example in the dock column or kept in view. If it cannot fit, untick the line and hand the tradeoff to planning with the measured heights."
+            },
+            {
+              "priority": "P3",
+              "where": "games/matches/economy-market.mjs:120-121 (short fact line)",
+              "message": "The values are correct against REVEALS, PIECE_ROUNDS, REWARDS and PRIZE_ASSETS: 공개 5R at round 1, 10R at round 5, 15R at round 10, 모두 공개 at rounds 20 and 21, ~20R, and 1천만. In '150/300/600만→1/2/3개', though, neither '최종 자산' nor '피스' appears, so a player can read it as a cost rather than a reward. '~20R' is terse. The long form (390x844 and wider) is clear."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:309-322 (rule paragraph on a short phone)",
+              "message": "At 390x664 the label, the ■/□/「」 legend and the sentence run together as one paragraph, and '부분' breaks across lines as '부 / 분'. The legend's ■ and □ sit right before the sentence's own ■■■■■, and the label colour (#6a3a24 vs #3a2a17) barely separates them. Start the sentence on its own line or add a clear separator. Research parts are told apart: 「」 and the gold frame show inside the ledger (crops-research664.png)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:1149-1150 (규칙 toggle on a short phone)",
+              "message": "The toggle is 26px tall, and its ::after reaches 9px above, which lies outside the panel. elementFromPoint at -5px returns the panel frame, so the real tap area is about 35-39px at 390x664 (about 42px at 844x390), not 44. It overlaps no other control. It opens the shared sheet with the full, unchanged help sentence."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:304-305, 253-254 and the sealed plaque",
+              "message": "At 15px on phones the stamps on the order buttons read as small pins, not stamps. On a sealed tile I hold at 390 wide, the ??? totals wrap with a lone '주' on the second line over the wax seal (seal/b664-r3-sell.png). At 1280x800 about 100px of empty table stands above the market board (full/1280x800-6-round2.png). The note that there is one !important is inaccurate: match.css has 9 !important declarations, all under #game .match-panel[data-match-layout=market], and none leaks."
+            }
+          ],
+          "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+          "baseCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+          "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+          "createdAt": "2026-12-06T11:24:21.891Z",
+          "finishedAt": "2026-12-06T11:54:57.851Z",
+          "invalidatedAt": "2026-12-06T12:17:17.031Z",
+          "invalidationReason": "worker resumed or blocked"
+        },
+        {
+          "id": "40f1da85-203e-4438-ba5a-9e9da700092f",
+          "owner": "market-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2: T099/T100/T101 at 5e257a0, compared with base f66fe46. Its games/ and public/ trees equal 673b2bc, and match-view.js and app.js are untouched. All three round-1 P2s are fixed, which I measured.\n- 844x390, unmodified sealed-and-held game: the panel stays 243/243 with the sell and the buy entry open.\n- 390x664, same game: the table is 306/306.\n- Seeded worst case (every stock held at 99,999, one sealed, prices up to 999,999원, cash 99,999,999원, cash shown as ???): 390x664 and 390x844 have no inner scroller in any phase. Tiles are 50px (62px from 1000 wide) whether held or sealed. No tile line wraps, is cut or overlaps another, and nothing on the panel is under 11px; one-digit holdings measure the same. At 844x390 the panel never becomes a scroller, and the entry and controls are whole for all 7 stocks, buy and sell, after research and while waiting.\n- 1024x768 and 1280x720/800 put nothing away.\n- At 844x390 the rule, the selected tile and the entry are in view together for each of the 7 stocks.\nRules, prices, bots and masking are still untouched:\n- A 300-game differential fuzz gave identical state and results over 124,068 steps.\n- 156,039 views were compared: the counts are the base's figures, and each tile's accessible name is the base's full words plus my holding. No string leaks.\n- npm test passes 290. The rewritten asserts state the same facts, and economy.test.mjs is unchanged since round 1.\n- The other six match-view games show no computed-style difference with the base CSS swapped in, and load the same atlases.\n- The cue still plays about 0.37s once per round opening, does not replay on taps and does not run under reduced motion.\nTwo P2s remain. Both are costs of this round's fit: at 844x390 the pinned rule now covers my cash while I trade the 4th to 7th stocks, and the short fact line is clipped at 390x664 from round 5 on.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T099 line 2 / DESIGN-7 at 844x390: public/match.css side-arrangement block (sticky market-rule: position: sticky; top: 0; z-index: 3; min-height: 74px)",
+              "message": "At 844x390 the rule is now pinned over the top of the scrolling table, and my account readout sits in the first row under it. Selecting a stock as a player would (scrolling to it, tapping, opening its entry) covers the cash readout. For stocks 4 and 5 (새벽기획, 해솔금융; scrollTop 41/95) 2 of 5 probe points are covered. For stocks 6 and 7 (모래전자, 타래연구; scrollTop 95/95) the whole cash readout (현금 100,000원 · 피스 N개) is hidden under the rule. The same holds with the seeded late-game numbers. The pinned rule leaves room for about two rows of tiles, so no scroll position shows my cash and a stock in rows 3-4 together. In round 1 the cash stayed in view for every stock at this size. Cash is a running total a buy decision rests on (DESIGN-7). T099 line 2 says it stays on the table in every phase and with the entry open, at the five sizes. Keep the cash in view with the pinned rule at 844x390, for example inside the pinned block or in the order window. Then re-measure all 7 stocks with the entry open. Evidence: r2/side/shots.log, r2/side/shots-s6-buy.png (no cash on screen), r2/side/shots-s3-buy.png."
+            },
+            {
+              "priority": "P2",
+              "where": "T100 line 3 at 390x664: games/matches/economy-market.mjs:479-480 (short fact line), public/match.css short-phone facts rule (white-space: nowrap; letter-spacing: -.4px; word-spacing: -2px)",
+              "message": "The short fact line fits only the round 1 form. Measured with a text Range against the facts cell, which clips it:\n- Round 1, '공개 5R · …': text right 353.2px against the cell's 356px (2.8px spare). Its last word '징표' runs under the ledger's curled corner.\n- Rounds 5-19, '공개 10R/15R/20R · …': the text ends at 358.9px against the clip at 356px. The cell's scrollWidth is 329 against clientWidth 326, so the final '표' of '1천만 징표' is cut.\n- Rounds 20-24, '모두 공개 · …': cell scrollWidth 328/326, also cut.\nThis is the prize-token fact, on a target phone, for most of the game. The -2px word spacing also makes the line read as one run ('공개10R·피스20R까지·자산150/300/600만→피스1/2/3·1천만징표'). Make the longest round's form fit with its spaces, then re-measure at rounds 1, 5, 10, 20 and 21. Evidence: r2/full/crop-664-r5.png, r2/full/crop-664-r21.png, r2/full/crop-664-r1.png, r2/facts-r7-facts.png; measurement in r2/facts.mjs (rounds 1 and 7)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css 844x390 pinned rule",
+              "message": "At 844x390 three things scroll under the pinned rule. (1) The board's label, which is the only key to the bare counts '99,999 · 99,999 / 99,999', so a player who has scrolled sees figures without their names. (2) A tile scrolled under the rule cannot be pressed until it is scrolled back: at scrollTop 60 the hit test at tile 1's centre returns match-surfaces. (3) Partly covered tiles peek out under the rule's shadow. Every stock can still be reached and its price read whole by scrolling. The first frame shows the account, 동백물류 and the next row (파도전력, 유리정밀) whole. The heading, the 규칙 toggle and the order window stay whole and pressable."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css short-phone facts",
+              "message": "On a short phone the fact line's padlock and prize-token pictures are no longer drawn (lock box 0x0, display none; ::after display none). They are still drawn at 844x390 and wider. This is the worker's own T101 addition, not an acceptance line."
+            }
+          ],
+          "commit": "5e257a0a90aeb4f23d674d66c426798c88547a7c",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "d6730cc7-b67f-4669-bcaa-b4cd3f130568",
+          "createdAt": "2026-12-06T12:57:20.823Z",
+          "finishedAt": "2026-12-06T13:07:53.270Z",
+          "invalidatedAt": "2026-12-06T13:10:32.795Z",
+          "invalidationReason": "worker resumed or blocked"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T099",
+          "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+          "at": "2026-12-06T11:22:43.043Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T11:22:36.736Z",
+              "finishedAt": "2026-12-06T11:22:42.911Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T100",
+          "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+          "at": "2026-12-06T11:22:43.043Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T11:22:36.736Z",
+              "finishedAt": "2026-12-06T11:22:42.911Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T101",
+          "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+          "at": "2026-12-06T13:36:28.370Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T13:36:21.142Z",
+              "finishedAt": "2026-12-06T13:36:28.235Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T13:36:21.142Z",
+          "finishedAt": "2026-12-06T13:36:28.235Z"
+        }
+      ]
+    },
+    {
+      "id": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "group": "hud",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "lane": "auction-table",
+      "owner": "auction-worker",
+      "contributors": [
+        "auction-worker"
+      ],
+      "status": "doing",
+      "reason": null,
+      "createdAt": "2026-12-06T09:46:27.220Z",
+      "startCommit": "adbac23ebfb5fbae5b92de8df8024bf6b71c7fa5",
+      "submittedBase": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+      "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+      "submittedAt": "2026-12-06T12:18:24.441Z",
+      "risk": null,
+      "reviewHistory": [
+        {
+          "id": "f4d0f655-f72b-4181-84d2-26083504656b",
+          "owner": "auction-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T082/T083/T084 at fa16ace, reviewed against adbac23. No games/, app.js or test file changed. npm test passes 285, and node --check is clean. Moves, aria labels and hidden information are unchanged. The last-round tag uses only count, secret and cost from table.record.at(-1). In 179 tag checks across 2, 4 and 8 seats, every case appeared (a price, 비공개, 경매 없음, a tie), the tag matched the record each time and no name appeared. The atlas is right: 2048x2048 lossy VP8+ALPH, 310 KB, 10 frames plus 6 empty spares, no alpha at any cell edge, and the frame constants match the manifest. It is fetched only by this game. Swapping in the base play.css and tables.css changes no box in Gem Black Market or in seven other games. The fit is much better than the base: 390x664 with 4 seats is zoom 1 with no scroll, against base .72 with scrolling and 7.2px text. Three P2 problems block approval. (1) Player names: on tickets, seat plates and the record, names that players can type spill over other lots, are cut, or overlap. (2) The side-panel record overflows sideways with ordinary names. (3) At 390x664 and 390x844 the lots move 48-52px every time bidding opens and move back at the announcement.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tables.css:71, public/play.css:593,440 (T082/T084)",
+              "message": "Ticket names on a lot are nowrap with no width limit. The base capped them at 58px with an ellipsis. Repro: 8 seats with names a player can enter (16 characters allowed, server.mjs:75). At 390x664 in bidding, the tickets run out of their lot and print over the next lot's tickets. They also run past the stage's right edge, so who is competing for which lot cannot be read (scratchpad/review-auction/l8long/390x664-r2-bid-empty.png). At 1280x800 the lot columns blow apart: box art and lots overlap each other and the bingo card, and the seats cover a 지난 라운드 tag (l8long/1280x800-r2-bid-one.png). Ordinary names already break it: 'SuperGamer99' spills out of its lot at 1280x800 (l8mid/1280x800-r2-bid-one.png). At 390x664 a ticket has about 80px for the name, so more than about 6 Hangul characters overflow. Fix: keep each ticket name inside its lot. Use min-width:0 on the ticket and overflow:hidden with an ellipsis on the name, or let it wrap between words inside the lot. Show the full name on the seat plate or in the record. Re-measure with 16-character Hangul and Latin names at all six sizes with 4 and 8 seats."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:371 (wide container query), public/play.css:480,646 (T084)",
+              "message": "Seat plates cut names with an ellipsis. At 1280x800 the plate is 97px wide in a two-column grid, so a 7-character name such as '하늘을나는고래', or 'SuperGamer99' or 'nickname_12', shows as '하늘을나는…', 'SuperGa…', 'nicknam…' (l8mid/1280x800-r2-bid-one.png). In the base, seats at 1280x800 were content-sized pills and showed the whole name. At 390x664 every 16-character name is cut. DESIGN-7 says names stay on one line, and the brief asks that names are not cut. Fix: at wide sizes give the plates room for a full name, for example one plate per row, or seats laid along the free width under the desk. At phone sizes keep the ellipsis only as a last resort, and make sure the full name is readable on the same screen (on the ticket)."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tables.css:142-143, public/play.css:62-63 (T083)",
+              "message": "The record overflows sideways with ordinary names. In the 1280x800 side panel, a lot with 8 names including 'SuperGamer99', 'nickname_12' and '하늘을나는고래' gives a grid scrollWidth of 242 against a clientWidth of 218. The cell text overlaps the next column ('하늘을나는고래SuperGamer99하늘을나는고래' is printed across three cells, l8mid/1280x800-r2-bid-one.png). With 16-character names the overlap is worse (l8long/1280x800-r2-bid-one.png). The cause is word-break: keep-all with nbsp-joined names in a 70px column; a single word longer than the column cannot break. T083 requires that nothing overflows sideways in the side panel. The worker measured it only with '컴퓨터 N' names. Fix: let a name that is wider than its cell break inside itself, or clip it with an ellipsis per name. The rule 'no word broken' should apply only to words that fit. Re-measure with 8 such names on one lot at 1280x800, and in the sheet at 390x664 and 1024x768. Those two sheet sizes measured clean with the ordinary names."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:305 (align-content: safe center), public/play.css:552-660 narrow block (T083)",
+              "message": "The lots move every round at 390x664 and 390x844. With 4 seats, the lot boxes are at y=218-222 while names are tagged, y=170 while bidding and y=222 at the announcement: 48-52px each time. It is the same with 2 and 8 seats (8 seats at 390x664: 193-197, then 155-156, then 197, and the width also changes from 110x163 to 111x153 or 131/101x153 when a lot is crowded). The whole table, coins included, slides up when bidding opens and back down for the announcement and the next round, 14 times a game. T083 asks that the lots keep the same boxes across the tag, bidding and announcement phases at these sizes. The worker measured only width and height. The cause is the vertically centred table (safe center) with a desk that is taller while bidding. A quick second tap on the lower edge of a lot, where the last-round tag sits (y 340-380), lands on the first coin row in bidding (y 358-402) and loads a coin. That can be undone. Evidence: l4/390x664-r2-tag.png against l4/390x664-r2-bid-empty.png, and the jump lines in l4/*.jsonl and l8/*.jsonl. Fix: pin the table to the top on a narrow stage, or reserve the desk's bidding height in every phase, so the lots and the purse keep one place. Measure y between phases, not only size. The same mechanism moves the lots 35-72px at 1280x800, which is outside the acceptance sizes but worth fixing at the same time."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:399-488 (landscape-phone container query) (T082)",
+              "message": "On a phone held sideways (844x390), text is still drawn below 12px. With 4 seats the zoom is .87-.92: seat names, 지난 라운드 and hints are 11.3-11.8px, and the seal is 40-42px tall. With 8 seats the zoom is .75-.76: text 9.8-9.9px, and the seal and plaque are 35px tall (l8/844x390-r2-bid-one.png). Out of coins with 4 seats: zoom .80, 10.4px. The base was .72 with the stage scrolling and 7.9px text, so this is an improvement, not a regression. The 844x390 acceptance (controls whole, no second scroller) holds. DESIGN-7 still asks for legible sizes. There is unused room: the desk column under the bid, and the bingo card column. Consider 4-across seats under the desk, or fewer rows of name tags."
+            },
+            {
+              "priority": "P3",
+              "where": "public/auction-view.js:217-231, public/play.css:617-618 (T082)",
+              "message": "The out-of-coins state with 8 seats at 390x664 is zoom .82: text 10.7-11.5px, the disabled seal 38px, the plaque and give-up 43px (l8broke/390x664-r2-broke.png). The base had .82 here too. With 4 seats it is .92 at 12.0px. A player reaches it by spending all coins before round 7 in an 8-seat room while holding a piece. That is rare, but the T082 line asks for zoom .9 or more in the bidding phase with eight seats. A cheap fix: drop the disabled '0원으로 봉인' row when I have no coins (it cannot be pressed), and the purse gap beside the card has room as well."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:451-452,604-605 (T083)",
+              "message": "On the landscape phone, the first letter of '지난 라운드' sits on the tag's eyelet, and '경매 없음' reaches the right edge of the paper. Both stay readable (l4/844x390-r2-bid-one.png). The seat state text ('입찰 봉인') also sits on the plate's lower brass rim at 844x390. These are cosmetic."
+            },
+            {
+              "priority": "P3",
+              "where": "public/auction-view.js:198 (T082)",
+              "message": "'남은 라운드 N' is limit-round+1, so the count includes this round: 7 in round 1 and 1 in round 7. That is the number of 1원 bids still to make, which is correct under the rule (economy-auction.mjs:287). A reader who takes it as rounds after this one would only overestimate by one, which is the safe direction. Optional wording: '이번 포함 남은 라운드 N'. The screen gives no figure for what a rival can bid and no lot suggestion."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:371, public/play.css (wide query) (T084)",
+              "message": "With 8 seats at 1024x768 and 1280x720 the stage draws at .93-.97. The seat state and 지난 라운드 text (12px CSS) are then drawn at 11.2-11.6px. For comparison, the base with 8 seats at 1280x800 drew at .81-.87 with 9.2px text. The lane is 1 there."
+            }
+          ],
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "baseCommit": "5767b14be5c5d463f7740c66cd38a823eedbe04a",
+          "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+          "createdAt": "2026-12-06T13:07:57.423Z",
+          "finishedAt": "2026-12-06T13:08:04.428Z",
+          "invalidatedAt": "2026-12-06T13:26:02.019Z",
+          "invalidationReason": "worker resumed or blocked"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T082",
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "at": "2026-12-06T12:18:24.428Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T12:18:17.372Z",
+              "finishedAt": "2026-12-06T12:18:24.293Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T083",
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "at": "2026-12-06T12:18:24.428Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T12:18:17.372Z",
+              "finishedAt": "2026-12-06T12:18:24.293Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T084",
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "at": "2026-12-06T12:18:24.428Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T12:18:17.372Z",
+              "finishedAt": "2026-12-06T12:18:24.293Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T12:18:17.372Z",
+          "finishedAt": "2026-12-06T12:18:24.293Z"
+        }
+      ]
+    },
+    {
+      "id": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "group": "hud",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "lane": "wall-board",
+      "owner": "wall-worker",
+      "contributors": [
+        "wall-worker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-06T11:24:22.491Z",
+      "startCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+      "verifiedCommit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+      "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+      "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
+      "submittedAt": "2026-12-06T13:24:48.289Z",
+      "risk": null,
+      "review": {
+        "id": "0ea71998-7644-4739-8a87-361614bcfc62",
+        "owner": "wall-reviewer",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Round 2 of T102/T103 at c997d0d. Reviewed 51666cf..c997d0d (93534a0, 90d7fe8, dded28c); games/, test.mjs, play.css and app.js are untouched against 673b2bc. The round-1 P2 is fixed. In 8 round-1 games with real touch taps (3 at 390x664, 3 at 390x844, 3 at 844x390) I made 69 break offers. They covered upright and level walls, wall-away-after and wall-away-before, square and round pawns, inner, edge and corner squares, and offers with two marks. Taps: 621 on my selected pawn (centre, the four edge midpoints 1px inside the picture, the four corners), 0 broke a wall; 69 on my other pawn at its point nearest a mark, all selected that pawn and 0 broke. A 0.5px scan over every pawn picture on the board, mine and rivals', found 0 points on a break mark. The first break point is 16.75/17/10.5px from my pawn's centre. All 8 far-side taps 6px past the strip broke the wall. The strip and the far side take the press (break reach 10-10.25px, 8.5px at 844x390, 0 on the pawn's side); Enter on the mark breaks; a tap at the pawn centre cancels. The square beyond a breakable wall is always on the move's path, so no pawn can stand there, under the rules and in the base alike. Wall targets did not change: reach 10-10.25px (8.5px at 844x390), 0 wrong points, no square middle hit, and every centre tap built its own wall (one log mismatch was a computer's wall landing in the same 700ms window). Whole games at all six sizes against the base: board box, tag heights, tray and recap are the same in every phase. There is no page scroll and no second scroller, and at 844x390 all result rows are in view. Order numbers are 1o2o3o3b2b1b from the first placement, moves cycle, the one-on-one has #1 = the larger-land challenger and the survivor carries no number. Space and Enter work. Reduced motion is unchanged. Every non-wall rule of tabletop.css parses identically (259/259). With my name set, name room is 65/53/49px against the base's 64/52/48, and none of 15 probe names that fit the base is cut at 390x664, 390x844, 1024x768, 1280x720 or 1280x800. The arrow and the order number cover no text. The re-encoded walls atlas is 2048x2048 VP8+ALPH, 92,740 bytes. Its four wall frames look the same as before at drawn and large size, order-arrow is frame 4, the other 11 cells are empty, and the manifest matches the CSS (0 33.333% = frame 4). A Wall Go game now fetches walls-atlas and boards-atlas, plus gems-atlas for the shell's piece chip in the header, which the base fetches too and which is outside the table; I read the contract line as the worker does. gems-table-atlas is no longer fetched. npm test passes 285, and node --check is clean. One P3 remains.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T102 name-room line / public/tabletop.css:430-445 (.wall-seat i 16px + 6px margin) with :459-461 (one-row seat form under @container seats max-width 261px) and the rubble picture after '벽 부수기 1회'",
+            "message": "At 844x390 the seats use the one-row form, where the name column is max-content and the note takes the rest. In round 1 a long name has about 20px less room than in the base: the 16-syllable probe gets 114-120px in the lane against 140px in the base. The 16px pawn mark and the 17px rubble picture next to the note take the room. Names that fit the base and are cut in the lane: '가나다라마바사아자차카타' (12 syllables, 125/120px) and 'WWWWWWWWWW' (121/120px). Names up to 11 syllables and 'haeram_the_player' are whole in both. The contract's listed sizes (390, 1024, 1280) all keep at least the base room. Only very long names (the lobby allows 16 characters) are affected, so this does not block. If the line 'at least the room it had before the lane' is meant for every size, give the one-row form the base's room, for example by dropping the rubble picture in the one-row note. Probe: review-wall/r2/namefit844.mjs."
+          }
+        ],
+        "commit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+        "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+        "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
+        "createdAt": "2026-12-06T13:26:26.299Z",
+        "finishedAt": "2026-12-06T13:37:55.586Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "39def4c8-a84b-46ac-898e-99eeac60531a",
+          "owner": "wall-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T102/T103 at 51666cf against base 673b2bc. Measured in Playwright Chromium practice games played through both rounds at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, lane against base. Wall targets: across 30-37 of my wall turns per size, the reach beyond the strip is 10-10.25px (8.5px at 844x390). The nearest-mark scan found 0 wrong points, no square middle takes a press, and a press at each target's centre (touch tap on phone sizes) built exactly that wall every time (about 200 presses, 0 mismatches). Space on a focused target, Space on a cell and Enter on a break mark still work. Order of play: a pure-model simulation of 600 all-bot games (300 two-seat, 300 three-seat with the one-on-one, 200 with a seat leaving) derived the numbers and pass direction exactly as playOrder/returning do, with 0 mismatches. In the browser, every size showed 1o 2o 3o 3b 2b 1b from the very first placement, cyclic movers, a one-on-one led by #1 = standings[1], and the survivor last with no number. No view field is needed. The board box, tag heights (41.2, or 25.8 in the one-row form), turn line, tray and recap are identical to the base in every phase at all six sizes (only 0.1px tray rounding differs). No page scroll and no second scroller. At 844x390 game end, all three result rows are in view (base: tray 23.8px, two rows off screen) and the board keeps the base's 124.6px. The other games are unchanged: every non-wall rule of tabletop.css parses identically (259/259), and Point Gomoku and Heavy 13 boxes match. The atlas is 2048x2048 VP8+ALPH, 62,028 bytes, with 4 frames inside their cells and 12 empty spare cells. Under reduced motion the pulse, rise and crumble run for 0.01ms, and nothing is hidden. npm test passes 285, and node --check is clean. One P2: the break mark's widened press area now reaches within a few px of the centre of my own selected pawn, so a press on my pawn breaks the wall.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T102 line 1 / public/tabletop.css:360-371 (.wall-break::after press area, --reach) with public/wall-view.js:258-266 (showBreaks) and 172-183 (clickCell reselect)",
+              "message": "When a break is offered, the break mark takes a press inside my own selected pawn, close to its centre. The press spends the round's only break, and it cannot be undone. Setup: practice game, my turn, select a pawn with a wall on one side, and press the square behind that wall (a one-step break). The wall that may be broken lies on the pawn's own edge. The worker found the same overlap and recorded it under limits. Measured with elementFromPoint, stepping from the selected pawn's centre toward the wall: at 390x844 the first point that lands on the break is 5px from the pawn's centre (base 8px), at 390x664 4.5px (base 7.5px), and at 844x390 1px (base 2.5px). The break area covers 21-22% of the pawn picture. A real touch tap at 5.5px / 5px / 1.5px from the pawn's centre broke the wall, moved the pawn and cleared '벽 부수기 1회' (logs/bt-*.txt). At 844x390 a press on the pawn 1.5px off its centre breaks the wall. The normal ways to change your mind are pressing the same pawn again to cancel or pressing the other pawn. A press at the exact centre still cancels. The base already had this risk, but the lane brings it closer to the pawn's centre at every phone size. Fix: the break mark must not take presses over the square of the pawn that moves. For example, extend its press area only toward the far side of the wall, away from the selected pawn's square. Or let my own pawns' squares take the press first, for example by clipping the break mark's ::after on the side of a .wall-cell.selected / own-piece square. Then measure again at 390x664, 390x844 and 844x390 that a press anywhere on my own pawn's picture reselects it and never breaks. This departs from the literal 'break mark 10px either side' in T102 line 1. The coordinator should reword that line for break marks: 10px across on the destination side, none over my own pawn. Screenshots: review-wall/shots/bt-L390x844-offered.png, bt-L390x844-pressed.png, bt-L844x390-offered.png."
+            },
+            {
+              "priority": "P3",
+              "where": "T103 line 4 / public/tabletop.css:402-418 (.wall-seat padding 4px, gap 4px; .wall-seat i 16px + margin-right 7px)",
+              "message": "The 16px mark with its 7px right margin takes 5px of name room from every tag, compared with the base: 59 vs 64px at 390 wide, 47 vs 52px at 1024x768, and 43 vs 48px at 1280x720/1280x800 (namefit.mjs swaps the name text in a live tag). These names were whole in the base and are cut with an ellipsis in the lane: at 390x664/390x844 '해람해람해람' (6 syllables) and 'haeram01'; at 1024x768 '해람해람해' (5 syllables); at 1280x720 and 1280x800 'haeram' (6 lowercase letters). At the two common desktop sizes a six-letter Latin name loses its tail, and only 4 Hangul syllables fit. The bot names '컴퓨터 1/2' stay whole. The names stay on one line, so DESIGN-7 is still met. Suggest reclaiming the room: drop or shrink the 7px margin, for example by overhanging the round pawn into the padding instead, or narrow the 'who' column. Then check that a 6-letter Latin name and a 5-syllable Hangul name fit at 1280x800, as in the base."
+            },
+            {
+              "priority": "P3",
+              "where": "T102 line 2 / public/tabletop.css:426-428 (.wall-then::after background gems-table-atlas.webp)",
+              "message": "The pass-direction arrow loads the whole gems-table-atlas.webp sheet (342,674 bytes) in every Wall Go game for one 16px arrow. The base never fetched it for Wall Go: response logs show 8/8 base runs without it and 6/6 lane runs with it. It is not the 1 MB sheet, and the arrow reads well (shots/L390x844-setup-kind.png, L844x390-setup-kind.png). Still, a player who never opens Gems downloads 343 KB for it. Suggest drawing the arrow into a spare cell of walls-atlas, which has 12 empty cells and is already loaded."
+            }
+          ],
+          "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "38272f3f-6e98-47ee-b17f-66112287c371",
+          "createdAt": "2026-12-06T12:18:15.605Z",
+          "finishedAt": "2026-12-06T12:57:19.465Z",
+          "invalidatedAt": "2026-12-06T12:58:29.197Z",
+          "invalidationReason": "worker resumed or blocked"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T102",
+          "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+          "at": "2026-12-06T12:16:26.732Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T12:16:17.026Z",
+              "finishedAt": "2026-12-06T12:16:26.560Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T103",
+          "commit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+          "at": "2026-12-06T13:24:48.275Z",
+          "verification": [
+            {
+              "command": "npm test",
+              "startedAt": "2026-12-06T13:24:41.135Z",
+              "finishedAt": "2026-12-06T13:24:48.128Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm test",
+          "startedAt": "2026-12-06T13:24:41.135Z",
+          "finishedAt": "2026-12-06T13:24:48.128Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -4737,6 +5180,1689 @@
       "tasks": [
         "T080",
         "T081"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 274,
+      "at": "2026-12-06T09:44:04.407Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T09:43:57.330Z",
+            "finishedAt": "2026-12-06T09:44:04.314Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 275,
+      "at": "2026-12-06T09:44:04.648Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "adbac23ebfb5fbae5b92de8df8024bf6b71c7fa5",
+        "integratedAt": "2026-12-06T09:44:04.648Z"
+      }
+    },
+    {
+      "sequence": 276,
+      "at": "2026-12-06T09:46:27.220Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T082",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+        "group": "hud",
+        "taskId": "T082",
+        "tasks": [
+          "T082",
+          "T083",
+          "T084"
+        ],
+        "lane": "auction-table",
+        "owner": "auction-worker",
+        "contributors": [
+          "auction-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T09:46:27.220Z",
+        "startCommit": "adbac23ebfb5fbae5b92de8df8024bf6b71c7fa5"
+      }
+    },
+    {
+      "sequence": 277,
+      "at": "2026-12-06T09:46:27.772Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T082",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 278,
+      "at": "2026-12-06T09:55:18.372Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 279,
+      "at": "2026-12-06T10:37:54.217Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 280,
+      "at": "2026-12-06T10:37:54.474Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T099: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 281,
+      "at": "2026-12-06T11:17:20.064Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 282,
+      "at": "2026-12-06T11:17:20.183Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T099: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+      }
+    },
+    {
+      "sequence": 283,
+      "at": "2026-12-06T11:22:36.606Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T099",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 284,
+      "at": "2026-12-06T11:22:43.059Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T101",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "0bd39e75964e954767d3813029127b0cc0972687",
+        "submittedBase": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+        "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+        "submittedAt": "2026-12-06T11:22:43.059Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T099",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T100",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T101",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T11:22:36.736Z",
+            "finishedAt": "2026-12-06T11:22:42.911Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 285,
+      "at": "2026-12-06T11:24:21.891Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1396b201-a139-446f-b05e-0d3c96fc4c7d",
+          "owner": "market-reviewer",
+          "status": "reviewing",
+          "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+          "baseCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+          "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+          "createdAt": "2026-12-06T11:24:21.891Z"
+        }
+      }
+    },
+    {
+      "sequence": 286,
+      "at": "2026-12-06T11:24:22.491Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T102",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+        "group": "hud",
+        "taskId": "T102",
+        "tasks": [
+          "T102",
+          "T103"
+        ],
+        "lane": "wall-board",
+        "owner": "wall-worker",
+        "contributors": [
+          "wall-worker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-06T11:24:22.491Z",
+        "startCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33"
+      }
+    },
+    {
+      "sequence": 287,
+      "at": "2026-12-06T11:24:23.500Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T102",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 288,
+      "at": "2026-12-06T11:50:27.867Z",
+      "type": "group",
+      "group": "hud",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068",
+          "T080",
+          "T081",
+          "T082",
+          "T083",
+          "T084",
+          "T099",
+          "T100",
+          "T101",
+          "T102",
+          "T103",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ]
+      }
+    },
+    {
+      "sequence": 289,
+      "at": "2026-12-06T11:54:57.851Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T099/T100/T101 at 0bd39e7 against base 673b2bc. Rules, prices, bots and masking are unchanged. A differential fuzz ran 300 games: 2-8 seats, mixed humans and bots, all five levels, a piece hook on and off, seals, research, exchanges, failed and oversize orders, leaves and timeouts, 124,068 steps. Base and lane gave identical state and act results at every step. 156,039 seat and spectator views were compared, and every lane string is either in the base view or is a known new label. Badges are my own only, cash is ??? exactly when the base hides it, the table rule equals my own seven-rule sentence, spectators get no rule cell or badges, and the ranking is identical. The close button sends the existing focus move, and no new move or state field was added. npm test passes 290. The rewritten tests state the same facts; economy.test.mjs changes line 22 only. The atlas is a lossy VP8+ALPH WebP, 2048x2048, 413,682 bytes, with 14 frames and 2 empty spares. Every picture sits inside its cell with zero alpha at the cell edge, and the frame constants match the manifest. The six other match-view games show no difference: swapping in the base match.css on the same DOM changes no computed style, and the same atlases load. The cue lasts about 0.37s, does not replay on taps, does not run under reduced motion, keeps every price drawn and causes no layout jump. When idle, no animation runs and the style/layout counts equal the base's. Three P2 fit problems appear in ordinary game states.",
+        "review": {
+          "id": "1396b201-a139-446f-b05e-0d3c96fc4c7d",
+          "owner": "market-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T099/T100/T101 at 0bd39e7 against base 673b2bc. Rules, prices, bots and masking are unchanged. A differential fuzz ran 300 games: 2-8 seats, mixed humans and bots, all five levels, a piece hook on and off, seals, research, exchanges, failed and oversize orders, leaves and timeouts, 124,068 steps. Base and lane gave identical state and act results at every step. 156,039 seat and spectator views were compared, and every lane string is either in the base view or is a known new label. Badges are my own only, cash is ??? exactly when the base hides it, the table rule equals my own seven-rule sentence, spectators get no rule cell or badges, and the ranking is identical. The close button sends the existing focus move, and no new move or state field was added. npm test passes 290. The rewritten tests state the same facts; economy.test.mjs changes line 22 only. The atlas is a lossy VP8+ALPH WebP, 2048x2048, 413,682 bytes, with 14 frames and 2 empty spares. Every picture sits inside its cell with zero alpha at the cell edge, and the frame constants match the manifest. The six other match-view games show no difference: swapping in the base match.css on the same DOM changes no computed style, and the same atlases load. The cue lasts about 0.37s, does not replay on taps, does not run under reduced motion, keeps every price drawn and causes no layout jump. When idle, no animation runs and the style/layout counts equal the base's. Three P2 fit problems appear in ordinary game states.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T099 line 4 / T101 line 4 at 844x390: public/match.css:950-975 (side arrangement under max-height:520px) and the dock under the blackout",
+              "message": "Reproduced in an unmodified practice game at 844x390. In round 1, buy 3 shares of stock 2 and seal it. In round 3, with the stock sealed and held and my cash ???, tap 매도 주문. The panel switches to data-overflow=scroll (panel 475/243; 484/243 when more stocks are held). The order window, the number entry and the desk drop below the table, out of view, and nothing on screen can be pressed. Tapping 매수 주문 in the same state stays whole (243/243). The acceptance line requires the page not to scroll and the order controls and entry to stay whole at 844x390. Fix the dock height in this state (blackout labels plus 매도 입력 닫기 plus the entry) so the panel never falls back to scroll. Then re-measure the sell and buy entries with a sealed held stock. Evidence: review-market/seal/a844-r3-sell.png, seal/a844.log, seal/b844.log, stress-out/spreadseal-844x390.log."
+            },
+            {
+              "priority": "P2",
+              "where": "T099 line 4 / T100 line 4 / T101 line 4 at 390x664 and 390x844: public/match.css:120, 262-275, 286-333 (held tiles are 3 lines, 49-53px; a sealed held tile is 61-65px)",
+              "message": "Nothing may scroll inside the panel on a phone held upright, but the table (.match-surfaces) scrolls inside itself in ordinary states. (a) Unmodified game at 390x664, round 3, holding 4 stocks at 1 share and 3 shares of a sealed stock: surfaces 332/319 in every phase, and the fact line is cut in half at the table's bottom edge (seal/b664-r3-sell.png). (b) Six stocks at 1 share each, 5-digit prices: 390x844 with the entry open on stock 0 gives 384/368, and after research 399/386. At 390x664, stock 4's entry gives 319/317. (c) Plausible late-game numbers: six holdings up to 76,543 shares, prices up to 234,567, cash 1,234,567. This gives 351/317 at 390x664 in every phase and 403/368 at 390x844 with the entry open. The worker's tightest case, two held rows with 10px left, is not the worst case: holding most stocks is normal play. Make every phase fit with held and sealed-held tiles in all four rows, or report the measured heights as the impl notes ask. Evidence: stress-out/spread-*.log, spreadseal-*.log, real-*.log (state seeded in a scratch copy only)."
+            },
+            {
+              "priority": "P2",
+              "where": "T100 line 1 at 844x390 / DESIGN-7 (a fact a decision rests on is shown where the move is made): public/match.css:106-109",
+              "message": "At 844x390 the rule board is ordered first in the scrolling table. In the first frame, 1 of 7 prices is fully visible; the base showed all 7 tiles. I selected each stock as a player would (scroll to it, tap) and opened the buy entry. For stocks 2-6 the selected stock's rule is 0% visible. For stocks 1-6, no scroll position shows the rule and the selected tile's price together: at scrollTop 0 the picked price is 0% visible (side/lane.log, side/lane-stock4-entry.png). The CSS comment says the rule and account 'stay in view while the stocks scroll', but they scroll away with the table. The result ticks line 1 at 844x390 'with the number entry open' while noting that the table has scrolled. Make the rule of the selected stock readable beside the order window at 844x390, for example in the dock column or kept in view. If it cannot fit, untick the line and hand the tradeoff to planning with the measured heights."
+            },
+            {
+              "priority": "P3",
+              "where": "games/matches/economy-market.mjs:120-121 (short fact line)",
+              "message": "The values are correct against REVEALS, PIECE_ROUNDS, REWARDS and PRIZE_ASSETS: 공개 5R at round 1, 10R at round 5, 15R at round 10, 모두 공개 at rounds 20 and 21, ~20R, and 1천만. In '150/300/600만→1/2/3개', though, neither '최종 자산' nor '피스' appears, so a player can read it as a cost rather than a reward. '~20R' is terse. The long form (390x844 and wider) is clear."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:309-322 (rule paragraph on a short phone)",
+              "message": "At 390x664 the label, the ■/□/「」 legend and the sentence run together as one paragraph, and '부분' breaks across lines as '부 / 분'. The legend's ■ and □ sit right before the sentence's own ■■■■■, and the label colour (#6a3a24 vs #3a2a17) barely separates them. Start the sentence on its own line or add a clear separator. Research parts are told apart: 「」 and the gold frame show inside the ledger (crops-research664.png)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:1149-1150 (규칙 toggle on a short phone)",
+              "message": "The toggle is 26px tall, and its ::after reaches 9px above, which lies outside the panel. elementFromPoint at -5px returns the panel frame, so the real tap area is about 35-39px at 390x664 (about 42px at 844x390), not 44. It overlaps no other control. It opens the shared sheet with the full, unchanged help sentence."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css:304-305, 253-254 and the sealed plaque",
+              "message": "At 15px on phones the stamps on the order buttons read as small pins, not stamps. On a sealed tile I hold at 390 wide, the ??? totals wrap with a lone '주' on the second line over the wax seal (seal/b664-r3-sell.png). At 1280x800 about 100px of empty table stands above the market board (full/1280x800-6-round2.png). The note that there is one !important is inaccurate: match.css has 9 !important declarations, all under #game .match-panel[data-match-layout=market], and none leaks."
+            }
+          ],
+          "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+          "baseCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+          "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+          "createdAt": "2026-12-06T11:24:21.891Z",
+          "finishedAt": "2026-12-06T11:54:57.851Z"
+        }
+      }
+    },
+    {
+      "sequence": 290,
+      "at": "2026-12-06T12:16:16.590Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T102",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 291,
+      "at": "2026-12-06T12:16:26.748Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T103",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "51666cf4608280393f94592c0f88aeded389ab1a",
+        "submittedBase": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+        "submissionId": "38272f3f-6e98-47ee-b17f-66112287c371",
+        "submittedAt": "2026-12-06T12:16:26.748Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T102",
+            "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+            "at": "2026-12-06T12:16:26.732Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:16:17.026Z",
+                "finishedAt": "2026-12-06T12:16:26.560Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T103",
+            "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+            "at": "2026-12-06T12:16:26.732Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:16:17.026Z",
+                "finishedAt": "2026-12-06T12:16:26.560Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T12:16:17.026Z",
+            "finishedAt": "2026-12-06T12:16:26.560Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 292,
+      "at": "2026-12-06T12:17:17.032Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1396b201-a139-446f-b05e-0d3c96fc4c7d",
+            "owner": "market-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T099/T100/T101 at 0bd39e7 against base 673b2bc. Rules, prices, bots and masking are unchanged. A differential fuzz ran 300 games: 2-8 seats, mixed humans and bots, all five levels, a piece hook on and off, seals, research, exchanges, failed and oversize orders, leaves and timeouts, 124,068 steps. Base and lane gave identical state and act results at every step. 156,039 seat and spectator views were compared, and every lane string is either in the base view or is a known new label. Badges are my own only, cash is ??? exactly when the base hides it, the table rule equals my own seven-rule sentence, spectators get no rule cell or badges, and the ranking is identical. The close button sends the existing focus move, and no new move or state field was added. npm test passes 290. The rewritten tests state the same facts; economy.test.mjs changes line 22 only. The atlas is a lossy VP8+ALPH WebP, 2048x2048, 413,682 bytes, with 14 frames and 2 empty spares. Every picture sits inside its cell with zero alpha at the cell edge, and the frame constants match the manifest. The six other match-view games show no difference: swapping in the base match.css on the same DOM changes no computed style, and the same atlases load. The cue lasts about 0.37s, does not replay on taps, does not run under reduced motion, keeps every price drawn and causes no layout jump. When idle, no animation runs and the style/layout counts equal the base's. Three P2 fit problems appear in ordinary game states.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T099 line 4 / T101 line 4 at 844x390: public/match.css:950-975 (side arrangement under max-height:520px) and the dock under the blackout",
+                "message": "Reproduced in an unmodified practice game at 844x390. In round 1, buy 3 shares of stock 2 and seal it. In round 3, with the stock sealed and held and my cash ???, tap 매도 주문. The panel switches to data-overflow=scroll (panel 475/243; 484/243 when more stocks are held). The order window, the number entry and the desk drop below the table, out of view, and nothing on screen can be pressed. Tapping 매수 주문 in the same state stays whole (243/243). The acceptance line requires the page not to scroll and the order controls and entry to stay whole at 844x390. Fix the dock height in this state (blackout labels plus 매도 입력 닫기 plus the entry) so the panel never falls back to scroll. Then re-measure the sell and buy entries with a sealed held stock. Evidence: review-market/seal/a844-r3-sell.png, seal/a844.log, seal/b844.log, stress-out/spreadseal-844x390.log."
+              },
+              {
+                "priority": "P2",
+                "where": "T099 line 4 / T100 line 4 / T101 line 4 at 390x664 and 390x844: public/match.css:120, 262-275, 286-333 (held tiles are 3 lines, 49-53px; a sealed held tile is 61-65px)",
+                "message": "Nothing may scroll inside the panel on a phone held upright, but the table (.match-surfaces) scrolls inside itself in ordinary states. (a) Unmodified game at 390x664, round 3, holding 4 stocks at 1 share and 3 shares of a sealed stock: surfaces 332/319 in every phase, and the fact line is cut in half at the table's bottom edge (seal/b664-r3-sell.png). (b) Six stocks at 1 share each, 5-digit prices: 390x844 with the entry open on stock 0 gives 384/368, and after research 399/386. At 390x664, stock 4's entry gives 319/317. (c) Plausible late-game numbers: six holdings up to 76,543 shares, prices up to 234,567, cash 1,234,567. This gives 351/317 at 390x664 in every phase and 403/368 at 390x844 with the entry open. The worker's tightest case, two held rows with 10px left, is not the worst case: holding most stocks is normal play. Make every phase fit with held and sealed-held tiles in all four rows, or report the measured heights as the impl notes ask. Evidence: stress-out/spread-*.log, spreadseal-*.log, real-*.log (state seeded in a scratch copy only)."
+              },
+              {
+                "priority": "P2",
+                "where": "T100 line 1 at 844x390 / DESIGN-7 (a fact a decision rests on is shown where the move is made): public/match.css:106-109",
+                "message": "At 844x390 the rule board is ordered first in the scrolling table. In the first frame, 1 of 7 prices is fully visible; the base showed all 7 tiles. I selected each stock as a player would (scroll to it, tap) and opened the buy entry. For stocks 2-6 the selected stock's rule is 0% visible. For stocks 1-6, no scroll position shows the rule and the selected tile's price together: at scrollTop 0 the picked price is 0% visible (side/lane.log, side/lane-stock4-entry.png). The CSS comment says the rule and account 'stay in view while the stocks scroll', but they scroll away with the table. The result ticks line 1 at 844x390 'with the number entry open' while noting that the table has scrolled. Make the rule of the selected stock readable beside the order window at 844x390, for example in the dock column or kept in view. If it cannot fit, untick the line and hand the tradeoff to planning with the measured heights."
+              },
+              {
+                "priority": "P3",
+                "where": "games/matches/economy-market.mjs:120-121 (short fact line)",
+                "message": "The values are correct against REVEALS, PIECE_ROUNDS, REWARDS and PRIZE_ASSETS: 공개 5R at round 1, 10R at round 5, 15R at round 10, 모두 공개 at rounds 20 and 21, ~20R, and 1천만. In '150/300/600만→1/2/3개', though, neither '최종 자산' nor '피스' appears, so a player can read it as a cost rather than a reward. '~20R' is terse. The long form (390x844 and wider) is clear."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:309-322 (rule paragraph on a short phone)",
+                "message": "At 390x664 the label, the ■/□/「」 legend and the sentence run together as one paragraph, and '부분' breaks across lines as '부 / 분'. The legend's ■ and □ sit right before the sentence's own ■■■■■, and the label colour (#6a3a24 vs #3a2a17) barely separates them. Start the sentence on its own line or add a clear separator. Research parts are told apart: 「」 and the gold frame show inside the ledger (crops-research664.png)."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:1149-1150 (규칙 toggle on a short phone)",
+                "message": "The toggle is 26px tall, and its ::after reaches 9px above, which lies outside the panel. elementFromPoint at -5px returns the panel frame, so the real tap area is about 35-39px at 390x664 (about 42px at 844x390), not 44. It overlaps no other control. It opens the shared sheet with the full, unchanged help sentence."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:304-305, 253-254 and the sealed plaque",
+                "message": "At 15px on phones the stamps on the order buttons read as small pins, not stamps. On a sealed tile I hold at 390 wide, the ??? totals wrap with a lone '주' on the second line over the wax seal (seal/b664-r3-sell.png). At 1280x800 about 100px of empty table stands above the market board (full/1280x800-6-round2.png). The note that there is one !important is inaccurate: match.css has 9 !important declarations, all under #game .match-panel[data-match-layout=market], and none leaks."
+              }
+            ],
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "baseCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+            "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+            "createdAt": "2026-12-06T11:24:21.891Z",
+            "finishedAt": "2026-12-06T11:54:57.851Z",
+            "invalidatedAt": "2026-12-06T12:17:17.031Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 293,
+      "at": "2026-12-06T12:18:15.605Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "39def4c8-a84b-46ac-898e-99eeac60531a",
+          "owner": "wall-reviewer",
+          "status": "reviewing",
+          "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "38272f3f-6e98-47ee-b17f-66112287c371",
+          "createdAt": "2026-12-06T12:18:15.605Z"
+        }
+      }
+    },
+    {
+      "sequence": 294,
+      "at": "2026-12-06T12:18:17.239Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T082",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 295,
+      "at": "2026-12-06T12:18:24.441Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T084",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+        "submittedBase": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+        "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+        "submittedAt": "2026-12-06T12:18:24.441Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T082",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T083",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T084",
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "at": "2026-12-06T12:18:24.428Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:18:17.372Z",
+                "finishedAt": "2026-12-06T12:18:24.293Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T12:18:17.372Z",
+            "finishedAt": "2026-12-06T12:18:24.293Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 296,
+      "at": "2026-12-06T12:39:33.887Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 297,
+      "at": "2026-12-06T12:39:34.824Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "364bf601-e07c-43e4-9dbc-aa19ef61823f",
+      "taskId": "T064",
+      "tasks": [
+        "T062",
+        "T063",
+        "T064"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-06T12:39:34.824Z"
+      }
+    },
+    {
+      "sequence": 298,
+      "at": "2026-12-06T12:39:34.856Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 299,
+      "at": "2026-12-06T12:39:35.681Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "d5d5fdf8-cfe1-49ac-8981-369f15c93625",
+      "taskId": "T066",
+      "tasks": [
+        "T065",
+        "T066"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-06T12:39:35.681Z"
+      }
+    },
+    {
+      "sequence": 300,
+      "at": "2026-12-06T12:39:35.710Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 301,
+      "at": "2026-12-06T12:39:36.671Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "4d5f8e5e-9428-4ff7-9c24-e89e2f1588bf",
+      "taskId": "T068",
+      "tasks": [
+        "T067",
+        "T068"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-06T12:39:36.671Z"
+      }
+    },
+    {
+      "sequence": 302,
+      "at": "2026-12-06T12:39:36.700Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 303,
+      "at": "2026-12-06T12:39:38.246Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "debfe1eb-c840-42f5-9b5a-3559c46eb901",
+      "taskId": "T081",
+      "tasks": [
+        "T080",
+        "T081"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-06T12:39:38.246Z"
+      }
+    },
+    {
+      "sequence": 304,
+      "at": "2026-12-06T12:54:16.129Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 305,
+      "at": "2026-12-06T12:54:22.821Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+        "submissionId": "d6730cc7-b67f-4669-bcaa-b4cd3f130568",
+        "submittedAt": "2026-12-06T12:54:22.820Z",
+        "steps": [
+          {
+            "taskId": "T099",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T100",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T101",
+            "commit": "5e257a0a90aeb4f23d674d66c426798c88547a7c",
+            "at": "2026-12-06T12:54:22.803Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:54:16.266Z",
+                "finishedAt": "2026-12-06T12:54:22.671Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T12:54:16.266Z",
+            "finishedAt": "2026-12-06T12:54:22.671Z"
+          }
+        ],
+        "verifiedCommit": "5e257a0a90aeb4f23d674d66c426798c88547a7c"
+      }
+    },
+    {
+      "sequence": 306,
+      "at": "2026-12-06T12:57:19.465Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T102/T103 at 51666cf against base 673b2bc. Measured in Playwright Chromium practice games played through both rounds at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, lane against base. Wall targets: across 30-37 of my wall turns per size, the reach beyond the strip is 10-10.25px (8.5px at 844x390). The nearest-mark scan found 0 wrong points, no square middle takes a press, and a press at each target's centre (touch tap on phone sizes) built exactly that wall every time (about 200 presses, 0 mismatches). Space on a focused target, Space on a cell and Enter on a break mark still work. Order of play: a pure-model simulation of 600 all-bot games (300 two-seat, 300 three-seat with the one-on-one, 200 with a seat leaving) derived the numbers and pass direction exactly as playOrder/returning do, with 0 mismatches. In the browser, every size showed 1o 2o 3o 3b 2b 1b from the very first placement, cyclic movers, a one-on-one led by #1 = standings[1], and the survivor last with no number. No view field is needed. The board box, tag heights (41.2, or 25.8 in the one-row form), turn line, tray and recap are identical to the base in every phase at all six sizes (only 0.1px tray rounding differs). No page scroll and no second scroller. At 844x390 game end, all three result rows are in view (base: tray 23.8px, two rows off screen) and the board keeps the base's 124.6px. The other games are unchanged: every non-wall rule of tabletop.css parses identically (259/259), and Point Gomoku and Heavy 13 boxes match. The atlas is 2048x2048 VP8+ALPH, 62,028 bytes, with 4 frames inside their cells and 12 empty spare cells. Under reduced motion the pulse, rise and crumble run for 0.01ms, and nothing is hidden. npm test passes 285, and node --check is clean. One P2: the break mark's widened press area now reaches within a few px of the centre of my own selected pawn, so a press on my pawn breaks the wall.",
+        "review": {
+          "id": "39def4c8-a84b-46ac-898e-99eeac60531a",
+          "owner": "wall-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T102/T103 at 51666cf against base 673b2bc. Measured in Playwright Chromium practice games played through both rounds at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, lane against base. Wall targets: across 30-37 of my wall turns per size, the reach beyond the strip is 10-10.25px (8.5px at 844x390). The nearest-mark scan found 0 wrong points, no square middle takes a press, and a press at each target's centre (touch tap on phone sizes) built exactly that wall every time (about 200 presses, 0 mismatches). Space on a focused target, Space on a cell and Enter on a break mark still work. Order of play: a pure-model simulation of 600 all-bot games (300 two-seat, 300 three-seat with the one-on-one, 200 with a seat leaving) derived the numbers and pass direction exactly as playOrder/returning do, with 0 mismatches. In the browser, every size showed 1o 2o 3o 3b 2b 1b from the very first placement, cyclic movers, a one-on-one led by #1 = standings[1], and the survivor last with no number. No view field is needed. The board box, tag heights (41.2, or 25.8 in the one-row form), turn line, tray and recap are identical to the base in every phase at all six sizes (only 0.1px tray rounding differs). No page scroll and no second scroller. At 844x390 game end, all three result rows are in view (base: tray 23.8px, two rows off screen) and the board keeps the base's 124.6px. The other games are unchanged: every non-wall rule of tabletop.css parses identically (259/259), and Point Gomoku and Heavy 13 boxes match. The atlas is 2048x2048 VP8+ALPH, 62,028 bytes, with 4 frames inside their cells and 12 empty spare cells. Under reduced motion the pulse, rise and crumble run for 0.01ms, and nothing is hidden. npm test passes 285, and node --check is clean. One P2: the break mark's widened press area now reaches within a few px of the centre of my own selected pawn, so a press on my pawn breaks the wall.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T102 line 1 / public/tabletop.css:360-371 (.wall-break::after press area, --reach) with public/wall-view.js:258-266 (showBreaks) and 172-183 (clickCell reselect)",
+              "message": "When a break is offered, the break mark takes a press inside my own selected pawn, close to its centre. The press spends the round's only break, and it cannot be undone. Setup: practice game, my turn, select a pawn with a wall on one side, and press the square behind that wall (a one-step break). The wall that may be broken lies on the pawn's own edge. The worker found the same overlap and recorded it under limits. Measured with elementFromPoint, stepping from the selected pawn's centre toward the wall: at 390x844 the first point that lands on the break is 5px from the pawn's centre (base 8px), at 390x664 4.5px (base 7.5px), and at 844x390 1px (base 2.5px). The break area covers 21-22% of the pawn picture. A real touch tap at 5.5px / 5px / 1.5px from the pawn's centre broke the wall, moved the pawn and cleared '벽 부수기 1회' (logs/bt-*.txt). At 844x390 a press on the pawn 1.5px off its centre breaks the wall. The normal ways to change your mind are pressing the same pawn again to cancel or pressing the other pawn. A press at the exact centre still cancels. The base already had this risk, but the lane brings it closer to the pawn's centre at every phone size. Fix: the break mark must not take presses over the square of the pawn that moves. For example, extend its press area only toward the far side of the wall, away from the selected pawn's square. Or let my own pawns' squares take the press first, for example by clipping the break mark's ::after on the side of a .wall-cell.selected / own-piece square. Then measure again at 390x664, 390x844 and 844x390 that a press anywhere on my own pawn's picture reselects it and never breaks. This departs from the literal 'break mark 10px either side' in T102 line 1. The coordinator should reword that line for break marks: 10px across on the destination side, none over my own pawn. Screenshots: review-wall/shots/bt-L390x844-offered.png, bt-L390x844-pressed.png, bt-L844x390-offered.png."
+            },
+            {
+              "priority": "P3",
+              "where": "T103 line 4 / public/tabletop.css:402-418 (.wall-seat padding 4px, gap 4px; .wall-seat i 16px + margin-right 7px)",
+              "message": "The 16px mark with its 7px right margin takes 5px of name room from every tag, compared with the base: 59 vs 64px at 390 wide, 47 vs 52px at 1024x768, and 43 vs 48px at 1280x720/1280x800 (namefit.mjs swaps the name text in a live tag). These names were whole in the base and are cut with an ellipsis in the lane: at 390x664/390x844 '해람해람해람' (6 syllables) and 'haeram01'; at 1024x768 '해람해람해' (5 syllables); at 1280x720 and 1280x800 'haeram' (6 lowercase letters). At the two common desktop sizes a six-letter Latin name loses its tail, and only 4 Hangul syllables fit. The bot names '컴퓨터 1/2' stay whole. The names stay on one line, so DESIGN-7 is still met. Suggest reclaiming the room: drop or shrink the 7px margin, for example by overhanging the round pawn into the padding instead, or narrow the 'who' column. Then check that a 6-letter Latin name and a 5-syllable Hangul name fit at 1280x800, as in the base."
+            },
+            {
+              "priority": "P3",
+              "where": "T102 line 2 / public/tabletop.css:426-428 (.wall-then::after background gems-table-atlas.webp)",
+              "message": "The pass-direction arrow loads the whole gems-table-atlas.webp sheet (342,674 bytes) in every Wall Go game for one 16px arrow. The base never fetched it for Wall Go: response logs show 8/8 base runs without it and 6/6 lane runs with it. It is not the 1 MB sheet, and the arrow reads well (shots/L390x844-setup-kind.png, L844x390-setup-kind.png). Still, a player who never opens Gems downloads 343 KB for it. Suggest drawing the arrow into a spare cell of walls-atlas, which has 12 empty cells and is already loaded."
+            }
+          ],
+          "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "38272f3f-6e98-47ee-b17f-66112287c371",
+          "createdAt": "2026-12-06T12:18:15.605Z",
+          "finishedAt": "2026-12-06T12:57:19.465Z"
+        }
+      }
+    },
+    {
+      "sequence": 307,
+      "at": "2026-12-06T12:57:20.823Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "40f1da85-203e-4438-ba5a-9e9da700092f",
+          "owner": "market-reviewer",
+          "status": "reviewing",
+          "commit": "5e257a0a90aeb4f23d674d66c426798c88547a7c",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "d6730cc7-b67f-4669-bcaa-b4cd3f130568",
+          "createdAt": "2026-12-06T12:57:20.823Z"
+        }
+      }
+    },
+    {
+      "sequence": 308,
+      "at": "2026-12-06T12:58:29.197Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "39def4c8-a84b-46ac-898e-99eeac60531a",
+            "owner": "wall-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T102/T103 at 51666cf against base 673b2bc. Measured in Playwright Chromium practice games played through both rounds at 390x664, 390x844, 844x390, 1024x768, 1280x720 and 1280x800, lane against base. Wall targets: across 30-37 of my wall turns per size, the reach beyond the strip is 10-10.25px (8.5px at 844x390). The nearest-mark scan found 0 wrong points, no square middle takes a press, and a press at each target's centre (touch tap on phone sizes) built exactly that wall every time (about 200 presses, 0 mismatches). Space on a focused target, Space on a cell and Enter on a break mark still work. Order of play: a pure-model simulation of 600 all-bot games (300 two-seat, 300 three-seat with the one-on-one, 200 with a seat leaving) derived the numbers and pass direction exactly as playOrder/returning do, with 0 mismatches. In the browser, every size showed 1o 2o 3o 3b 2b 1b from the very first placement, cyclic movers, a one-on-one led by #1 = standings[1], and the survivor last with no number. No view field is needed. The board box, tag heights (41.2, or 25.8 in the one-row form), turn line, tray and recap are identical to the base in every phase at all six sizes (only 0.1px tray rounding differs). No page scroll and no second scroller. At 844x390 game end, all three result rows are in view (base: tray 23.8px, two rows off screen) and the board keeps the base's 124.6px. The other games are unchanged: every non-wall rule of tabletop.css parses identically (259/259), and Point Gomoku and Heavy 13 boxes match. The atlas is 2048x2048 VP8+ALPH, 62,028 bytes, with 4 frames inside their cells and 12 empty spare cells. Under reduced motion the pulse, rise and crumble run for 0.01ms, and nothing is hidden. npm test passes 285, and node --check is clean. One P2: the break mark's widened press area now reaches within a few px of the centre of my own selected pawn, so a press on my pawn breaks the wall.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T102 line 1 / public/tabletop.css:360-371 (.wall-break::after press area, --reach) with public/wall-view.js:258-266 (showBreaks) and 172-183 (clickCell reselect)",
+                "message": "When a break is offered, the break mark takes a press inside my own selected pawn, close to its centre. The press spends the round's only break, and it cannot be undone. Setup: practice game, my turn, select a pawn with a wall on one side, and press the square behind that wall (a one-step break). The wall that may be broken lies on the pawn's own edge. The worker found the same overlap and recorded it under limits. Measured with elementFromPoint, stepping from the selected pawn's centre toward the wall: at 390x844 the first point that lands on the break is 5px from the pawn's centre (base 8px), at 390x664 4.5px (base 7.5px), and at 844x390 1px (base 2.5px). The break area covers 21-22% of the pawn picture. A real touch tap at 5.5px / 5px / 1.5px from the pawn's centre broke the wall, moved the pawn and cleared '벽 부수기 1회' (logs/bt-*.txt). At 844x390 a press on the pawn 1.5px off its centre breaks the wall. The normal ways to change your mind are pressing the same pawn again to cancel or pressing the other pawn. A press at the exact centre still cancels. The base already had this risk, but the lane brings it closer to the pawn's centre at every phone size. Fix: the break mark must not take presses over the square of the pawn that moves. For example, extend its press area only toward the far side of the wall, away from the selected pawn's square. Or let my own pawns' squares take the press first, for example by clipping the break mark's ::after on the side of a .wall-cell.selected / own-piece square. Then measure again at 390x664, 390x844 and 844x390 that a press anywhere on my own pawn's picture reselects it and never breaks. This departs from the literal 'break mark 10px either side' in T102 line 1. The coordinator should reword that line for break marks: 10px across on the destination side, none over my own pawn. Screenshots: review-wall/shots/bt-L390x844-offered.png, bt-L390x844-pressed.png, bt-L844x390-offered.png."
+              },
+              {
+                "priority": "P3",
+                "where": "T103 line 4 / public/tabletop.css:402-418 (.wall-seat padding 4px, gap 4px; .wall-seat i 16px + margin-right 7px)",
+                "message": "The 16px mark with its 7px right margin takes 5px of name room from every tag, compared with the base: 59 vs 64px at 390 wide, 47 vs 52px at 1024x768, and 43 vs 48px at 1280x720/1280x800 (namefit.mjs swaps the name text in a live tag). These names were whole in the base and are cut with an ellipsis in the lane: at 390x664/390x844 '해람해람해람' (6 syllables) and 'haeram01'; at 1024x768 '해람해람해' (5 syllables); at 1280x720 and 1280x800 'haeram' (6 lowercase letters). At the two common desktop sizes a six-letter Latin name loses its tail, and only 4 Hangul syllables fit. The bot names '컴퓨터 1/2' stay whole. The names stay on one line, so DESIGN-7 is still met. Suggest reclaiming the room: drop or shrink the 7px margin, for example by overhanging the round pawn into the padding instead, or narrow the 'who' column. Then check that a 6-letter Latin name and a 5-syllable Hangul name fit at 1280x800, as in the base."
+              },
+              {
+                "priority": "P3",
+                "where": "T102 line 2 / public/tabletop.css:426-428 (.wall-then::after background gems-table-atlas.webp)",
+                "message": "The pass-direction arrow loads the whole gems-table-atlas.webp sheet (342,674 bytes) in every Wall Go game for one 16px arrow. The base never fetched it for Wall Go: response logs show 8/8 base runs without it and 6/6 lane runs with it. It is not the 1 MB sheet, and the arrow reads well (shots/L390x844-setup-kind.png, L844x390-setup-kind.png). Still, a player who never opens Gems downloads 343 KB for it. Suggest drawing the arrow into a spare cell of walls-atlas, which has 12 empty cells and is already loaded."
+              }
+            ],
+            "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+            "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+            "submissionId": "38272f3f-6e98-47ee-b17f-66112287c371",
+            "createdAt": "2026-12-06T12:18:15.605Z",
+            "finishedAt": "2026-12-06T12:57:19.465Z",
+            "invalidatedAt": "2026-12-06T12:58:29.197Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 309,
+      "at": "2026-12-06T13:07:53.270Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Round 2: T099/T100/T101 at 5e257a0, compared with base f66fe46. Its games/ and public/ trees equal 673b2bc, and match-view.js and app.js are untouched. All three round-1 P2s are fixed, which I measured.\n- 844x390, unmodified sealed-and-held game: the panel stays 243/243 with the sell and the buy entry open.\n- 390x664, same game: the table is 306/306.\n- Seeded worst case (every stock held at 99,999, one sealed, prices up to 999,999원, cash 99,999,999원, cash shown as ???): 390x664 and 390x844 have no inner scroller in any phase. Tiles are 50px (62px from 1000 wide) whether held or sealed. No tile line wraps, is cut or overlaps another, and nothing on the panel is under 11px; one-digit holdings measure the same. At 844x390 the panel never becomes a scroller, and the entry and controls are whole for all 7 stocks, buy and sell, after research and while waiting.\n- 1024x768 and 1280x720/800 put nothing away.\n- At 844x390 the rule, the selected tile and the entry are in view together for each of the 7 stocks.\nRules, prices, bots and masking are still untouched:\n- A 300-game differential fuzz gave identical state and results over 124,068 steps.\n- 156,039 views were compared: the counts are the base's figures, and each tile's accessible name is the base's full words plus my holding. No string leaks.\n- npm test passes 290. The rewritten asserts state the same facts, and economy.test.mjs is unchanged since round 1.\n- The other six match-view games show no computed-style difference with the base CSS swapped in, and load the same atlases.\n- The cue still plays about 0.37s once per round opening, does not replay on taps and does not run under reduced motion.\nTwo P2s remain. Both are costs of this round's fit: at 844x390 the pinned rule now covers my cash while I trade the 4th to 7th stocks, and the short fact line is clipped at 390x664 from round 5 on.",
+        "review": {
+          "id": "40f1da85-203e-4438-ba5a-9e9da700092f",
+          "owner": "market-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Round 2: T099/T100/T101 at 5e257a0, compared with base f66fe46. Its games/ and public/ trees equal 673b2bc, and match-view.js and app.js are untouched. All three round-1 P2s are fixed, which I measured.\n- 844x390, unmodified sealed-and-held game: the panel stays 243/243 with the sell and the buy entry open.\n- 390x664, same game: the table is 306/306.\n- Seeded worst case (every stock held at 99,999, one sealed, prices up to 999,999원, cash 99,999,999원, cash shown as ???): 390x664 and 390x844 have no inner scroller in any phase. Tiles are 50px (62px from 1000 wide) whether held or sealed. No tile line wraps, is cut or overlaps another, and nothing on the panel is under 11px; one-digit holdings measure the same. At 844x390 the panel never becomes a scroller, and the entry and controls are whole for all 7 stocks, buy and sell, after research and while waiting.\n- 1024x768 and 1280x720/800 put nothing away.\n- At 844x390 the rule, the selected tile and the entry are in view together for each of the 7 stocks.\nRules, prices, bots and masking are still untouched:\n- A 300-game differential fuzz gave identical state and results over 124,068 steps.\n- 156,039 views were compared: the counts are the base's figures, and each tile's accessible name is the base's full words plus my holding. No string leaks.\n- npm test passes 290. The rewritten asserts state the same facts, and economy.test.mjs is unchanged since round 1.\n- The other six match-view games show no computed-style difference with the base CSS swapped in, and load the same atlases.\n- The cue still plays about 0.37s once per round opening, does not replay on taps and does not run under reduced motion.\nTwo P2s remain. Both are costs of this round's fit: at 844x390 the pinned rule now covers my cash while I trade the 4th to 7th stocks, and the short fact line is clipped at 390x664 from round 5 on.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T099 line 2 / DESIGN-7 at 844x390: public/match.css side-arrangement block (sticky market-rule: position: sticky; top: 0; z-index: 3; min-height: 74px)",
+              "message": "At 844x390 the rule is now pinned over the top of the scrolling table, and my account readout sits in the first row under it. Selecting a stock as a player would (scrolling to it, tapping, opening its entry) covers the cash readout. For stocks 4 and 5 (새벽기획, 해솔금융; scrollTop 41/95) 2 of 5 probe points are covered. For stocks 6 and 7 (모래전자, 타래연구; scrollTop 95/95) the whole cash readout (현금 100,000원 · 피스 N개) is hidden under the rule. The same holds with the seeded late-game numbers. The pinned rule leaves room for about two rows of tiles, so no scroll position shows my cash and a stock in rows 3-4 together. In round 1 the cash stayed in view for every stock at this size. Cash is a running total a buy decision rests on (DESIGN-7). T099 line 2 says it stays on the table in every phase and with the entry open, at the five sizes. Keep the cash in view with the pinned rule at 844x390, for example inside the pinned block or in the order window. Then re-measure all 7 stocks with the entry open. Evidence: r2/side/shots.log, r2/side/shots-s6-buy.png (no cash on screen), r2/side/shots-s3-buy.png."
+            },
+            {
+              "priority": "P2",
+              "where": "T100 line 3 at 390x664: games/matches/economy-market.mjs:479-480 (short fact line), public/match.css short-phone facts rule (white-space: nowrap; letter-spacing: -.4px; word-spacing: -2px)",
+              "message": "The short fact line fits only the round 1 form. Measured with a text Range against the facts cell, which clips it:\n- Round 1, '공개 5R · …': text right 353.2px against the cell's 356px (2.8px spare). Its last word '징표' runs under the ledger's curled corner.\n- Rounds 5-19, '공개 10R/15R/20R · …': the text ends at 358.9px against the clip at 356px. The cell's scrollWidth is 329 against clientWidth 326, so the final '표' of '1천만 징표' is cut.\n- Rounds 20-24, '모두 공개 · …': cell scrollWidth 328/326, also cut.\nThis is the prize-token fact, on a target phone, for most of the game. The -2px word spacing also makes the line read as one run ('공개10R·피스20R까지·자산150/300/600만→피스1/2/3·1천만징표'). Make the longest round's form fit with its spaces, then re-measure at rounds 1, 5, 10, 20 and 21. Evidence: r2/full/crop-664-r5.png, r2/full/crop-664-r21.png, r2/full/crop-664-r1.png, r2/facts-r7-facts.png; measurement in r2/facts.mjs (rounds 1 and 7)."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css 844x390 pinned rule",
+              "message": "At 844x390 three things scroll under the pinned rule. (1) The board's label, which is the only key to the bare counts '99,999 · 99,999 / 99,999', so a player who has scrolled sees figures without their names. (2) A tile scrolled under the rule cannot be pressed until it is scrolled back: at scrollTop 60 the hit test at tile 1's centre returns match-surfaces. (3) Partly covered tiles peek out under the rule's shadow. Every stock can still be reached and its price read whole by scrolling. The first frame shows the account, 동백물류 and the next row (파도전력, 유리정밀) whole. The heading, the 규칙 toggle and the order window stay whole and pressable."
+            },
+            {
+              "priority": "P3",
+              "where": "public/match.css short-phone facts",
+              "message": "On a short phone the fact line's padlock and prize-token pictures are no longer drawn (lock box 0x0, display none; ::after display none). They are still drawn at 844x390 and wider. This is the worker's own T101 addition, not an acceptance line."
+            }
+          ],
+          "commit": "5e257a0a90aeb4f23d674d66c426798c88547a7c",
+          "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+          "submissionId": "d6730cc7-b67f-4669-bcaa-b4cd3f130568",
+          "createdAt": "2026-12-06T12:57:20.823Z",
+          "finishedAt": "2026-12-06T13:07:53.270Z"
+        }
+      }
+    },
+    {
+      "sequence": 310,
+      "at": "2026-12-06T13:07:57.423Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f4d0f655-f72b-4181-84d2-26083504656b",
+          "owner": "auction-reviewer",
+          "status": "reviewing",
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "baseCommit": "5767b14be5c5d463f7740c66cd38a823eedbe04a",
+          "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+          "createdAt": "2026-12-06T13:07:57.423Z"
+        }
+      }
+    },
+    {
+      "sequence": 311,
+      "at": "2026-12-06T13:08:04.428Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T082/T083/T084 at fa16ace, reviewed against adbac23. No games/, app.js or test file changed. npm test passes 285, and node --check is clean. Moves, aria labels and hidden information are unchanged. The last-round tag uses only count, secret and cost from table.record.at(-1). In 179 tag checks across 2, 4 and 8 seats, every case appeared (a price, 비공개, 경매 없음, a tie), the tag matched the record each time and no name appeared. The atlas is right: 2048x2048 lossy VP8+ALPH, 310 KB, 10 frames plus 6 empty spares, no alpha at any cell edge, and the frame constants match the manifest. It is fetched only by this game. Swapping in the base play.css and tables.css changes no box in Gem Black Market or in seven other games. The fit is much better than the base: 390x664 with 4 seats is zoom 1 with no scroll, against base .72 with scrolling and 7.2px text. Three P2 problems block approval. (1) Player names: on tickets, seat plates and the record, names that players can type spill over other lots, are cut, or overlap. (2) The side-panel record overflows sideways with ordinary names. (3) At 390x664 and 390x844 the lots move 48-52px every time bidding opens and move back at the announcement.",
+        "review": {
+          "id": "f4d0f655-f72b-4181-84d2-26083504656b",
+          "owner": "auction-reviewer",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T082/T083/T084 at fa16ace, reviewed against adbac23. No games/, app.js or test file changed. npm test passes 285, and node --check is clean. Moves, aria labels and hidden information are unchanged. The last-round tag uses only count, secret and cost from table.record.at(-1). In 179 tag checks across 2, 4 and 8 seats, every case appeared (a price, 비공개, 경매 없음, a tie), the tag matched the record each time and no name appeared. The atlas is right: 2048x2048 lossy VP8+ALPH, 310 KB, 10 frames plus 6 empty spares, no alpha at any cell edge, and the frame constants match the manifest. It is fetched only by this game. Swapping in the base play.css and tables.css changes no box in Gem Black Market or in seven other games. The fit is much better than the base: 390x664 with 4 seats is zoom 1 with no scroll, against base .72 with scrolling and 7.2px text. Three P2 problems block approval. (1) Player names: on tickets, seat plates and the record, names that players can type spill over other lots, are cut, or overlap. (2) The side-panel record overflows sideways with ordinary names. (3) At 390x664 and 390x844 the lots move 48-52px every time bidding opens and move back at the announcement.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "public/tables.css:71, public/play.css:593,440 (T082/T084)",
+              "message": "Ticket names on a lot are nowrap with no width limit. The base capped them at 58px with an ellipsis. Repro: 8 seats with names a player can enter (16 characters allowed, server.mjs:75). At 390x664 in bidding, the tickets run out of their lot and print over the next lot's tickets. They also run past the stage's right edge, so who is competing for which lot cannot be read (scratchpad/review-auction/l8long/390x664-r2-bid-empty.png). At 1280x800 the lot columns blow apart: box art and lots overlap each other and the bingo card, and the seats cover a 지난 라운드 tag (l8long/1280x800-r2-bid-one.png). Ordinary names already break it: 'SuperGamer99' spills out of its lot at 1280x800 (l8mid/1280x800-r2-bid-one.png). At 390x664 a ticket has about 80px for the name, so more than about 6 Hangul characters overflow. Fix: keep each ticket name inside its lot. Use min-width:0 on the ticket and overflow:hidden with an ellipsis on the name, or let it wrap between words inside the lot. Show the full name on the seat plate or in the record. Re-measure with 16-character Hangul and Latin names at all six sizes with 4 and 8 seats."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:371 (wide container query), public/play.css:480,646 (T084)",
+              "message": "Seat plates cut names with an ellipsis. At 1280x800 the plate is 97px wide in a two-column grid, so a 7-character name such as '하늘을나는고래', or 'SuperGamer99' or 'nickname_12', shows as '하늘을나는…', 'SuperGa…', 'nicknam…' (l8mid/1280x800-r2-bid-one.png). In the base, seats at 1280x800 were content-sized pills and showed the whole name. At 390x664 every 16-character name is cut. DESIGN-7 says names stay on one line, and the brief asks that names are not cut. Fix: at wide sizes give the plates room for a full name, for example one plate per row, or seats laid along the free width under the desk. At phone sizes keep the ellipsis only as a last resort, and make sure the full name is readable on the same screen (on the ticket)."
+            },
+            {
+              "priority": "P2",
+              "where": "public/tables.css:142-143, public/play.css:62-63 (T083)",
+              "message": "The record overflows sideways with ordinary names. In the 1280x800 side panel, a lot with 8 names including 'SuperGamer99', 'nickname_12' and '하늘을나는고래' gives a grid scrollWidth of 242 against a clientWidth of 218. The cell text overlaps the next column ('하늘을나는고래SuperGamer99하늘을나는고래' is printed across three cells, l8mid/1280x800-r2-bid-one.png). With 16-character names the overlap is worse (l8long/1280x800-r2-bid-one.png). The cause is word-break: keep-all with nbsp-joined names in a 70px column; a single word longer than the column cannot break. T083 requires that nothing overflows sideways in the side panel. The worker measured it only with '컴퓨터 N' names. Fix: let a name that is wider than its cell break inside itself, or clip it with an ellipsis per name. The rule 'no word broken' should apply only to words that fit. Re-measure with 8 such names on one lot at 1280x800, and in the sheet at 390x664 and 1024x768. Those two sheet sizes measured clean with the ordinary names."
+            },
+            {
+              "priority": "P2",
+              "where": "public/play.css:305 (align-content: safe center), public/play.css:552-660 narrow block (T083)",
+              "message": "The lots move every round at 390x664 and 390x844. With 4 seats, the lot boxes are at y=218-222 while names are tagged, y=170 while bidding and y=222 at the announcement: 48-52px each time. It is the same with 2 and 8 seats (8 seats at 390x664: 193-197, then 155-156, then 197, and the width also changes from 110x163 to 111x153 or 131/101x153 when a lot is crowded). The whole table, coins included, slides up when bidding opens and back down for the announcement and the next round, 14 times a game. T083 asks that the lots keep the same boxes across the tag, bidding and announcement phases at these sizes. The worker measured only width and height. The cause is the vertically centred table (safe center) with a desk that is taller while bidding. A quick second tap on the lower edge of a lot, where the last-round tag sits (y 340-380), lands on the first coin row in bidding (y 358-402) and loads a coin. That can be undone. Evidence: l4/390x664-r2-tag.png against l4/390x664-r2-bid-empty.png, and the jump lines in l4/*.jsonl and l8/*.jsonl. Fix: pin the table to the top on a narrow stage, or reserve the desk's bidding height in every phase, so the lots and the purse keep one place. Measure y between phases, not only size. The same mechanism moves the lots 35-72px at 1280x800, which is outside the acceptance sizes but worth fixing at the same time."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:399-488 (landscape-phone container query) (T082)",
+              "message": "On a phone held sideways (844x390), text is still drawn below 12px. With 4 seats the zoom is .87-.92: seat names, 지난 라운드 and hints are 11.3-11.8px, and the seal is 40-42px tall. With 8 seats the zoom is .75-.76: text 9.8-9.9px, and the seal and plaque are 35px tall (l8/844x390-r2-bid-one.png). Out of coins with 4 seats: zoom .80, 10.4px. The base was .72 with the stage scrolling and 7.9px text, so this is an improvement, not a regression. The 844x390 acceptance (controls whole, no second scroller) holds. DESIGN-7 still asks for legible sizes. There is unused room: the desk column under the bid, and the bingo card column. Consider 4-across seats under the desk, or fewer rows of name tags."
+            },
+            {
+              "priority": "P3",
+              "where": "public/auction-view.js:217-231, public/play.css:617-618 (T082)",
+              "message": "The out-of-coins state with 8 seats at 390x664 is zoom .82: text 10.7-11.5px, the disabled seal 38px, the plaque and give-up 43px (l8broke/390x664-r2-broke.png). The base had .82 here too. With 4 seats it is .92 at 12.0px. A player reaches it by spending all coins before round 7 in an 8-seat room while holding a piece. That is rare, but the T082 line asks for zoom .9 or more in the bidding phase with eight seats. A cheap fix: drop the disabled '0원으로 봉인' row when I have no coins (it cannot be pressed), and the purse gap beside the card has room as well."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:451-452,604-605 (T083)",
+              "message": "On the landscape phone, the first letter of '지난 라운드' sits on the tag's eyelet, and '경매 없음' reaches the right edge of the paper. Both stay readable (l4/844x390-r2-bid-one.png). The seat state text ('입찰 봉인') also sits on the plate's lower brass rim at 844x390. These are cosmetic."
+            },
+            {
+              "priority": "P3",
+              "where": "public/auction-view.js:198 (T082)",
+              "message": "'남은 라운드 N' is limit-round+1, so the count includes this round: 7 in round 1 and 1 in round 7. That is the number of 1원 bids still to make, which is correct under the rule (economy-auction.mjs:287). A reader who takes it as rounds after this one would only overestimate by one, which is the safe direction. Optional wording: '이번 포함 남은 라운드 N'. The screen gives no figure for what a rival can bid and no lot suggestion."
+            },
+            {
+              "priority": "P3",
+              "where": "public/play.css:371, public/play.css (wide query) (T084)",
+              "message": "With 8 seats at 1024x768 and 1280x720 the stage draws at .93-.97. The seat state and 지난 라운드 text (12px CSS) are then drawn at 11.2-11.6px. For comparison, the base with 8 seats at 1280x800 drew at .81-.87 with 9.2px text. The lane is 1 there."
+            }
+          ],
+          "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+          "baseCommit": "5767b14be5c5d463f7740c66cd38a823eedbe04a",
+          "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+          "createdAt": "2026-12-06T13:07:57.423Z",
+          "finishedAt": "2026-12-06T13:08:04.428Z"
+        }
+      }
+    },
+    {
+      "sequence": 312,
+      "at": "2026-12-06T13:10:32.795Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1396b201-a139-446f-b05e-0d3c96fc4c7d",
+            "owner": "market-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T099/T100/T101 at 0bd39e7 against base 673b2bc. Rules, prices, bots and masking are unchanged. A differential fuzz ran 300 games: 2-8 seats, mixed humans and bots, all five levels, a piece hook on and off, seals, research, exchanges, failed and oversize orders, leaves and timeouts, 124,068 steps. Base and lane gave identical state and act results at every step. 156,039 seat and spectator views were compared, and every lane string is either in the base view or is a known new label. Badges are my own only, cash is ??? exactly when the base hides it, the table rule equals my own seven-rule sentence, spectators get no rule cell or badges, and the ranking is identical. The close button sends the existing focus move, and no new move or state field was added. npm test passes 290. The rewritten tests state the same facts; economy.test.mjs changes line 22 only. The atlas is a lossy VP8+ALPH WebP, 2048x2048, 413,682 bytes, with 14 frames and 2 empty spares. Every picture sits inside its cell with zero alpha at the cell edge, and the frame constants match the manifest. The six other match-view games show no difference: swapping in the base match.css on the same DOM changes no computed style, and the same atlases load. The cue lasts about 0.37s, does not replay on taps, does not run under reduced motion, keeps every price drawn and causes no layout jump. When idle, no animation runs and the style/layout counts equal the base's. Three P2 fit problems appear in ordinary game states.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T099 line 4 / T101 line 4 at 844x390: public/match.css:950-975 (side arrangement under max-height:520px) and the dock under the blackout",
+                "message": "Reproduced in an unmodified practice game at 844x390. In round 1, buy 3 shares of stock 2 and seal it. In round 3, with the stock sealed and held and my cash ???, tap 매도 주문. The panel switches to data-overflow=scroll (panel 475/243; 484/243 when more stocks are held). The order window, the number entry and the desk drop below the table, out of view, and nothing on screen can be pressed. Tapping 매수 주문 in the same state stays whole (243/243). The acceptance line requires the page not to scroll and the order controls and entry to stay whole at 844x390. Fix the dock height in this state (blackout labels plus 매도 입력 닫기 plus the entry) so the panel never falls back to scroll. Then re-measure the sell and buy entries with a sealed held stock. Evidence: review-market/seal/a844-r3-sell.png, seal/a844.log, seal/b844.log, stress-out/spreadseal-844x390.log."
+              },
+              {
+                "priority": "P2",
+                "where": "T099 line 4 / T100 line 4 / T101 line 4 at 390x664 and 390x844: public/match.css:120, 262-275, 286-333 (held tiles are 3 lines, 49-53px; a sealed held tile is 61-65px)",
+                "message": "Nothing may scroll inside the panel on a phone held upright, but the table (.match-surfaces) scrolls inside itself in ordinary states. (a) Unmodified game at 390x664, round 3, holding 4 stocks at 1 share and 3 shares of a sealed stock: surfaces 332/319 in every phase, and the fact line is cut in half at the table's bottom edge (seal/b664-r3-sell.png). (b) Six stocks at 1 share each, 5-digit prices: 390x844 with the entry open on stock 0 gives 384/368, and after research 399/386. At 390x664, stock 4's entry gives 319/317. (c) Plausible late-game numbers: six holdings up to 76,543 shares, prices up to 234,567, cash 1,234,567. This gives 351/317 at 390x664 in every phase and 403/368 at 390x844 with the entry open. The worker's tightest case, two held rows with 10px left, is not the worst case: holding most stocks is normal play. Make every phase fit with held and sealed-held tiles in all four rows, or report the measured heights as the impl notes ask. Evidence: stress-out/spread-*.log, spreadseal-*.log, real-*.log (state seeded in a scratch copy only)."
+              },
+              {
+                "priority": "P2",
+                "where": "T100 line 1 at 844x390 / DESIGN-7 (a fact a decision rests on is shown where the move is made): public/match.css:106-109",
+                "message": "At 844x390 the rule board is ordered first in the scrolling table. In the first frame, 1 of 7 prices is fully visible; the base showed all 7 tiles. I selected each stock as a player would (scroll to it, tap) and opened the buy entry. For stocks 2-6 the selected stock's rule is 0% visible. For stocks 1-6, no scroll position shows the rule and the selected tile's price together: at scrollTop 0 the picked price is 0% visible (side/lane.log, side/lane-stock4-entry.png). The CSS comment says the rule and account 'stay in view while the stocks scroll', but they scroll away with the table. The result ticks line 1 at 844x390 'with the number entry open' while noting that the table has scrolled. Make the rule of the selected stock readable beside the order window at 844x390, for example in the dock column or kept in view. If it cannot fit, untick the line and hand the tradeoff to planning with the measured heights."
+              },
+              {
+                "priority": "P3",
+                "where": "games/matches/economy-market.mjs:120-121 (short fact line)",
+                "message": "The values are correct against REVEALS, PIECE_ROUNDS, REWARDS and PRIZE_ASSETS: 공개 5R at round 1, 10R at round 5, 15R at round 10, 모두 공개 at rounds 20 and 21, ~20R, and 1천만. In '150/300/600만→1/2/3개', though, neither '최종 자산' nor '피스' appears, so a player can read it as a cost rather than a reward. '~20R' is terse. The long form (390x844 and wider) is clear."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:309-322 (rule paragraph on a short phone)",
+                "message": "At 390x664 the label, the ■/□/「」 legend and the sentence run together as one paragraph, and '부분' breaks across lines as '부 / 분'. The legend's ■ and □ sit right before the sentence's own ■■■■■, and the label colour (#6a3a24 vs #3a2a17) barely separates them. Start the sentence on its own line or add a clear separator. Research parts are told apart: 「」 and the gold frame show inside the ledger (crops-research664.png)."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:1149-1150 (규칙 toggle on a short phone)",
+                "message": "The toggle is 26px tall, and its ::after reaches 9px above, which lies outside the panel. elementFromPoint at -5px returns the panel frame, so the real tap area is about 35-39px at 390x664 (about 42px at 844x390), not 44. It overlaps no other control. It opens the shared sheet with the full, unchanged help sentence."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css:304-305, 253-254 and the sealed plaque",
+                "message": "At 15px on phones the stamps on the order buttons read as small pins, not stamps. On a sealed tile I hold at 390 wide, the ??? totals wrap with a lone '주' on the second line over the wax seal (seal/b664-r3-sell.png). At 1280x800 about 100px of empty table stands above the market board (full/1280x800-6-round2.png). The note that there is one !important is inaccurate: match.css has 9 !important declarations, all under #game .match-panel[data-match-layout=market], and none leaks."
+              }
+            ],
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "baseCommit": "673b2bcae3a1948d57b48e95d430272df9c7ba33",
+            "submissionId": "87fae182-e7b0-40a8-83c7-11babf0534b0",
+            "createdAt": "2026-12-06T11:24:21.891Z",
+            "finishedAt": "2026-12-06T11:54:57.851Z",
+            "invalidatedAt": "2026-12-06T12:17:17.031Z",
+            "invalidationReason": "worker resumed or blocked"
+          },
+          {
+            "id": "40f1da85-203e-4438-ba5a-9e9da700092f",
+            "owner": "market-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Round 2: T099/T100/T101 at 5e257a0, compared with base f66fe46. Its games/ and public/ trees equal 673b2bc, and match-view.js and app.js are untouched. All three round-1 P2s are fixed, which I measured.\n- 844x390, unmodified sealed-and-held game: the panel stays 243/243 with the sell and the buy entry open.\n- 390x664, same game: the table is 306/306.\n- Seeded worst case (every stock held at 99,999, one sealed, prices up to 999,999원, cash 99,999,999원, cash shown as ???): 390x664 and 390x844 have no inner scroller in any phase. Tiles are 50px (62px from 1000 wide) whether held or sealed. No tile line wraps, is cut or overlaps another, and nothing on the panel is under 11px; one-digit holdings measure the same. At 844x390 the panel never becomes a scroller, and the entry and controls are whole for all 7 stocks, buy and sell, after research and while waiting.\n- 1024x768 and 1280x720/800 put nothing away.\n- At 844x390 the rule, the selected tile and the entry are in view together for each of the 7 stocks.\nRules, prices, bots and masking are still untouched:\n- A 300-game differential fuzz gave identical state and results over 124,068 steps.\n- 156,039 views were compared: the counts are the base's figures, and each tile's accessible name is the base's full words plus my holding. No string leaks.\n- npm test passes 290. The rewritten asserts state the same facts, and economy.test.mjs is unchanged since round 1.\n- The other six match-view games show no computed-style difference with the base CSS swapped in, and load the same atlases.\n- The cue still plays about 0.37s once per round opening, does not replay on taps and does not run under reduced motion.\nTwo P2s remain. Both are costs of this round's fit: at 844x390 the pinned rule now covers my cash while I trade the 4th to 7th stocks, and the short fact line is clipped at 390x664 from round 5 on.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T099 line 2 / DESIGN-7 at 844x390: public/match.css side-arrangement block (sticky market-rule: position: sticky; top: 0; z-index: 3; min-height: 74px)",
+                "message": "At 844x390 the rule is now pinned over the top of the scrolling table, and my account readout sits in the first row under it. Selecting a stock as a player would (scrolling to it, tapping, opening its entry) covers the cash readout. For stocks 4 and 5 (새벽기획, 해솔금융; scrollTop 41/95) 2 of 5 probe points are covered. For stocks 6 and 7 (모래전자, 타래연구; scrollTop 95/95) the whole cash readout (현금 100,000원 · 피스 N개) is hidden under the rule. The same holds with the seeded late-game numbers. The pinned rule leaves room for about two rows of tiles, so no scroll position shows my cash and a stock in rows 3-4 together. In round 1 the cash stayed in view for every stock at this size. Cash is a running total a buy decision rests on (DESIGN-7). T099 line 2 says it stays on the table in every phase and with the entry open, at the five sizes. Keep the cash in view with the pinned rule at 844x390, for example inside the pinned block or in the order window. Then re-measure all 7 stocks with the entry open. Evidence: r2/side/shots.log, r2/side/shots-s6-buy.png (no cash on screen), r2/side/shots-s3-buy.png."
+              },
+              {
+                "priority": "P2",
+                "where": "T100 line 3 at 390x664: games/matches/economy-market.mjs:479-480 (short fact line), public/match.css short-phone facts rule (white-space: nowrap; letter-spacing: -.4px; word-spacing: -2px)",
+                "message": "The short fact line fits only the round 1 form. Measured with a text Range against the facts cell, which clips it:\n- Round 1, '공개 5R · …': text right 353.2px against the cell's 356px (2.8px spare). Its last word '징표' runs under the ledger's curled corner.\n- Rounds 5-19, '공개 10R/15R/20R · …': the text ends at 358.9px against the clip at 356px. The cell's scrollWidth is 329 against clientWidth 326, so the final '표' of '1천만 징표' is cut.\n- Rounds 20-24, '모두 공개 · …': cell scrollWidth 328/326, also cut.\nThis is the prize-token fact, on a target phone, for most of the game. The -2px word spacing also makes the line read as one run ('공개10R·피스20R까지·자산150/300/600만→피스1/2/3·1천만징표'). Make the longest round's form fit with its spaces, then re-measure at rounds 1, 5, 10, 20 and 21. Evidence: r2/full/crop-664-r5.png, r2/full/crop-664-r21.png, r2/full/crop-664-r1.png, r2/facts-r7-facts.png; measurement in r2/facts.mjs (rounds 1 and 7)."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css 844x390 pinned rule",
+                "message": "At 844x390 three things scroll under the pinned rule. (1) The board's label, which is the only key to the bare counts '99,999 · 99,999 / 99,999', so a player who has scrolled sees figures without their names. (2) A tile scrolled under the rule cannot be pressed until it is scrolled back: at scrollTop 60 the hit test at tile 1's centre returns match-surfaces. (3) Partly covered tiles peek out under the rule's shadow. Every stock can still be reached and its price read whole by scrolling. The first frame shows the account, 동백물류 and the next row (파도전력, 유리정밀) whole. The heading, the 규칙 toggle and the order window stay whole and pressable."
+              },
+              {
+                "priority": "P3",
+                "where": "public/match.css short-phone facts",
+                "message": "On a short phone the fact line's padlock and prize-token pictures are no longer drawn (lock box 0x0, display none; ::after display none). They are still drawn at 844x390 and wider. This is the worker's own T101 addition, not an acceptance line."
+              }
+            ],
+            "commit": "5e257a0a90aeb4f23d674d66c426798c88547a7c",
+            "baseCommit": "f66fe463ba4894ec5c86f98de00bb210e88e8d9a",
+            "submissionId": "d6730cc7-b67f-4669-bcaa-b4cd3f130568",
+            "createdAt": "2026-12-06T12:57:20.823Z",
+            "finishedAt": "2026-12-06T13:07:53.270Z",
+            "invalidatedAt": "2026-12-06T13:10:32.795Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 313,
+      "at": "2026-12-06T13:24:40.970Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 314,
+      "at": "2026-12-06T13:24:48.289Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+        "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
+        "submittedAt": "2026-12-06T13:24:48.289Z",
+        "steps": [
+          {
+            "taskId": "T102",
+            "commit": "51666cf4608280393f94592c0f88aeded389ab1a",
+            "at": "2026-12-06T12:16:26.732Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T12:16:17.026Z",
+                "finishedAt": "2026-12-06T12:16:26.560Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T103",
+            "commit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+            "at": "2026-12-06T13:24:48.275Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T13:24:41.135Z",
+                "finishedAt": "2026-12-06T13:24:48.128Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T13:24:41.135Z",
+            "finishedAt": "2026-12-06T13:24:48.128Z"
+          }
+        ],
+        "verifiedCommit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e"
+      }
+    },
+    {
+      "sequence": 315,
+      "at": "2026-12-06T13:26:02.019Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "0de71442-9e5d-4159-b7a8-bfeb1a5a517c",
+      "taskId": "T084",
+      "tasks": [
+        "T082",
+        "T083",
+        "T084"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "f4d0f655-f72b-4181-84d2-26083504656b",
+            "owner": "auction-reviewer",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T082/T083/T084 at fa16ace, reviewed against adbac23. No games/, app.js or test file changed. npm test passes 285, and node --check is clean. Moves, aria labels and hidden information are unchanged. The last-round tag uses only count, secret and cost from table.record.at(-1). In 179 tag checks across 2, 4 and 8 seats, every case appeared (a price, 비공개, 경매 없음, a tie), the tag matched the record each time and no name appeared. The atlas is right: 2048x2048 lossy VP8+ALPH, 310 KB, 10 frames plus 6 empty spares, no alpha at any cell edge, and the frame constants match the manifest. It is fetched only by this game. Swapping in the base play.css and tables.css changes no box in Gem Black Market or in seven other games. The fit is much better than the base: 390x664 with 4 seats is zoom 1 with no scroll, against base .72 with scrolling and 7.2px text. Three P2 problems block approval. (1) Player names: on tickets, seat plates and the record, names that players can type spill over other lots, are cut, or overlap. (2) The side-panel record overflows sideways with ordinary names. (3) At 390x664 and 390x844 the lots move 48-52px every time bidding opens and move back at the announcement.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "public/tables.css:71, public/play.css:593,440 (T082/T084)",
+                "message": "Ticket names on a lot are nowrap with no width limit. The base capped them at 58px with an ellipsis. Repro: 8 seats with names a player can enter (16 characters allowed, server.mjs:75). At 390x664 in bidding, the tickets run out of their lot and print over the next lot's tickets. They also run past the stage's right edge, so who is competing for which lot cannot be read (scratchpad/review-auction/l8long/390x664-r2-bid-empty.png). At 1280x800 the lot columns blow apart: box art and lots overlap each other and the bingo card, and the seats cover a 지난 라운드 tag (l8long/1280x800-r2-bid-one.png). Ordinary names already break it: 'SuperGamer99' spills out of its lot at 1280x800 (l8mid/1280x800-r2-bid-one.png). At 390x664 a ticket has about 80px for the name, so more than about 6 Hangul characters overflow. Fix: keep each ticket name inside its lot. Use min-width:0 on the ticket and overflow:hidden with an ellipsis on the name, or let it wrap between words inside the lot. Show the full name on the seat plate or in the record. Re-measure with 16-character Hangul and Latin names at all six sizes with 4 and 8 seats."
+              },
+              {
+                "priority": "P2",
+                "where": "public/play.css:371 (wide container query), public/play.css:480,646 (T084)",
+                "message": "Seat plates cut names with an ellipsis. At 1280x800 the plate is 97px wide in a two-column grid, so a 7-character name such as '하늘을나는고래', or 'SuperGamer99' or 'nickname_12', shows as '하늘을나는…', 'SuperGa…', 'nicknam…' (l8mid/1280x800-r2-bid-one.png). In the base, seats at 1280x800 were content-sized pills and showed the whole name. At 390x664 every 16-character name is cut. DESIGN-7 says names stay on one line, and the brief asks that names are not cut. Fix: at wide sizes give the plates room for a full name, for example one plate per row, or seats laid along the free width under the desk. At phone sizes keep the ellipsis only as a last resort, and make sure the full name is readable on the same screen (on the ticket)."
+              },
+              {
+                "priority": "P2",
+                "where": "public/tables.css:142-143, public/play.css:62-63 (T083)",
+                "message": "The record overflows sideways with ordinary names. In the 1280x800 side panel, a lot with 8 names including 'SuperGamer99', 'nickname_12' and '하늘을나는고래' gives a grid scrollWidth of 242 against a clientWidth of 218. The cell text overlaps the next column ('하늘을나는고래SuperGamer99하늘을나는고래' is printed across three cells, l8mid/1280x800-r2-bid-one.png). With 16-character names the overlap is worse (l8long/1280x800-r2-bid-one.png). The cause is word-break: keep-all with nbsp-joined names in a 70px column; a single word longer than the column cannot break. T083 requires that nothing overflows sideways in the side panel. The worker measured it only with '컴퓨터 N' names. Fix: let a name that is wider than its cell break inside itself, or clip it with an ellipsis per name. The rule 'no word broken' should apply only to words that fit. Re-measure with 8 such names on one lot at 1280x800, and in the sheet at 390x664 and 1024x768. Those two sheet sizes measured clean with the ordinary names."
+              },
+              {
+                "priority": "P2",
+                "where": "public/play.css:305 (align-content: safe center), public/play.css:552-660 narrow block (T083)",
+                "message": "The lots move every round at 390x664 and 390x844. With 4 seats, the lot boxes are at y=218-222 while names are tagged, y=170 while bidding and y=222 at the announcement: 48-52px each time. It is the same with 2 and 8 seats (8 seats at 390x664: 193-197, then 155-156, then 197, and the width also changes from 110x163 to 111x153 or 131/101x153 when a lot is crowded). The whole table, coins included, slides up when bidding opens and back down for the announcement and the next round, 14 times a game. T083 asks that the lots keep the same boxes across the tag, bidding and announcement phases at these sizes. The worker measured only width and height. The cause is the vertically centred table (safe center) with a desk that is taller while bidding. A quick second tap on the lower edge of a lot, where the last-round tag sits (y 340-380), lands on the first coin row in bidding (y 358-402) and loads a coin. That can be undone. Evidence: l4/390x664-r2-tag.png against l4/390x664-r2-bid-empty.png, and the jump lines in l4/*.jsonl and l8/*.jsonl. Fix: pin the table to the top on a narrow stage, or reserve the desk's bidding height in every phase, so the lots and the purse keep one place. Measure y between phases, not only size. The same mechanism moves the lots 35-72px at 1280x800, which is outside the acceptance sizes but worth fixing at the same time."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:399-488 (landscape-phone container query) (T082)",
+                "message": "On a phone held sideways (844x390), text is still drawn below 12px. With 4 seats the zoom is .87-.92: seat names, 지난 라운드 and hints are 11.3-11.8px, and the seal is 40-42px tall. With 8 seats the zoom is .75-.76: text 9.8-9.9px, and the seal and plaque are 35px tall (l8/844x390-r2-bid-one.png). Out of coins with 4 seats: zoom .80, 10.4px. The base was .72 with the stage scrolling and 7.9px text, so this is an improvement, not a regression. The 844x390 acceptance (controls whole, no second scroller) holds. DESIGN-7 still asks for legible sizes. There is unused room: the desk column under the bid, and the bingo card column. Consider 4-across seats under the desk, or fewer rows of name tags."
+              },
+              {
+                "priority": "P3",
+                "where": "public/auction-view.js:217-231, public/play.css:617-618 (T082)",
+                "message": "The out-of-coins state with 8 seats at 390x664 is zoom .82: text 10.7-11.5px, the disabled seal 38px, the plaque and give-up 43px (l8broke/390x664-r2-broke.png). The base had .82 here too. With 4 seats it is .92 at 12.0px. A player reaches it by spending all coins before round 7 in an 8-seat room while holding a piece. That is rare, but the T082 line asks for zoom .9 or more in the bidding phase with eight seats. A cheap fix: drop the disabled '0원으로 봉인' row when I have no coins (it cannot be pressed), and the purse gap beside the card has room as well."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:451-452,604-605 (T083)",
+                "message": "On the landscape phone, the first letter of '지난 라운드' sits on the tag's eyelet, and '경매 없음' reaches the right edge of the paper. Both stay readable (l4/844x390-r2-bid-one.png). The seat state text ('입찰 봉인') also sits on the plate's lower brass rim at 844x390. These are cosmetic."
+              },
+              {
+                "priority": "P3",
+                "where": "public/auction-view.js:198 (T082)",
+                "message": "'남은 라운드 N' is limit-round+1, so the count includes this round: 7 in round 1 and 1 in round 7. That is the number of 1원 bids still to make, which is correct under the rule (economy-auction.mjs:287). A reader who takes it as rounds after this one would only overestimate by one, which is the safe direction. Optional wording: '이번 포함 남은 라운드 N'. The screen gives no figure for what a rival can bid and no lot suggestion."
+              },
+              {
+                "priority": "P3",
+                "where": "public/play.css:371, public/play.css (wide query) (T084)",
+                "message": "With 8 seats at 1024x768 and 1280x720 the stage draws at .93-.97. The seat state and 지난 라운드 text (12px CSS) are then drawn at 11.2-11.6px. For comparison, the base with 8 seats at 1280x800 drew at .81-.87 with 9.2px text. The lane is 1 there."
+              }
+            ],
+            "commit": "fa16ace405b2ddd753a758db7123cd4355dec8f3",
+            "baseCommit": "5767b14be5c5d463f7740c66cd38a823eedbe04a",
+            "submissionId": "d14aaf93-4b82-4666-8e17-958a3da74163",
+            "createdAt": "2026-12-06T13:07:57.423Z",
+            "finishedAt": "2026-12-06T13:08:04.428Z",
+            "invalidatedAt": "2026-12-06T13:26:02.019Z",
+            "invalidationReason": "worker resumed or blocked"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 316,
+      "at": "2026-12-06T13:26:26.299Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "0ea71998-7644-4739-8a87-361614bcfc62",
+          "owner": "wall-reviewer",
+          "status": "reviewing",
+          "commit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+          "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+          "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
+          "createdAt": "2026-12-06T13:26:26.299Z"
+        }
+      }
+    },
+    {
+      "sequence": 317,
+      "at": "2026-12-06T13:36:20.976Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 318,
+      "at": "2026-12-06T13:36:28.384Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+        "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
+        "submittedAt": "2026-12-06T13:36:28.384Z",
+        "steps": [
+          {
+            "taskId": "T099",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T100",
+            "commit": "0bd39e75964e954767d3813029127b0cc0972687",
+            "at": "2026-12-06T11:22:43.043Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T11:22:36.736Z",
+                "finishedAt": "2026-12-06T11:22:42.911Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T101",
+            "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+            "at": "2026-12-06T13:36:28.370Z",
+            "verification": [
+              {
+                "command": "npm test",
+                "startedAt": "2026-12-06T13:36:21.142Z",
+                "finishedAt": "2026-12-06T13:36:28.235Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm test",
+            "startedAt": "2026-12-06T13:36:21.142Z",
+            "finishedAt": "2026-12-06T13:36:28.235Z"
+          }
+        ],
+        "verifiedCommit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a"
+      }
+    },
+    {
+      "sequence": 319,
+      "at": "2026-12-06T13:37:55.586Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "0ea71998-7644-4739-8a87-361614bcfc62",
+          "owner": "wall-reviewer",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Round 2 of T102/T103 at c997d0d. Reviewed 51666cf..c997d0d (93534a0, 90d7fe8, dded28c); games/, test.mjs, play.css and app.js are untouched against 673b2bc. The round-1 P2 is fixed. In 8 round-1 games with real touch taps (3 at 390x664, 3 at 390x844, 3 at 844x390) I made 69 break offers. They covered upright and level walls, wall-away-after and wall-away-before, square and round pawns, inner, edge and corner squares, and offers with two marks. Taps: 621 on my selected pawn (centre, the four edge midpoints 1px inside the picture, the four corners), 0 broke a wall; 69 on my other pawn at its point nearest a mark, all selected that pawn and 0 broke. A 0.5px scan over every pawn picture on the board, mine and rivals', found 0 points on a break mark. The first break point is 16.75/17/10.5px from my pawn's centre. All 8 far-side taps 6px past the strip broke the wall. The strip and the far side take the press (break reach 10-10.25px, 8.5px at 844x390, 0 on the pawn's side); Enter on the mark breaks; a tap at the pawn centre cancels. The square beyond a breakable wall is always on the move's path, so no pawn can stand there, under the rules and in the base alike. Wall targets did not change: reach 10-10.25px (8.5px at 844x390), 0 wrong points, no square middle hit, and every centre tap built its own wall (one log mismatch was a computer's wall landing in the same 700ms window). Whole games at all six sizes against the base: board box, tag heights, tray and recap are the same in every phase. There is no page scroll and no second scroller, and at 844x390 all result rows are in view. Order numbers are 1o2o3o3b2b1b from the first placement, moves cycle, the one-on-one has #1 = the larger-land challenger and the survivor carries no number. Space and Enter work. Reduced motion is unchanged. Every non-wall rule of tabletop.css parses identically (259/259). With my name set, name room is 65/53/49px against the base's 64/52/48, and none of 15 probe names that fit the base is cut at 390x664, 390x844, 1024x768, 1280x720 or 1280x800. The arrow and the order number cover no text. The re-encoded walls atlas is 2048x2048 VP8+ALPH, 92,740 bytes. Its four wall frames look the same as before at drawn and large size, order-arrow is frame 4, the other 11 cells are empty, and the manifest matches the CSS (0 33.333% = frame 4). A Wall Go game now fetches walls-atlas and boards-atlas, plus gems-atlas for the shell's piece chip in the header, which the base fetches too and which is outside the table; I read the contract line as the worker does. gems-table-atlas is no longer fetched. npm test passes 285, and node --check is clean. One P3 remains.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T102 name-room line / public/tabletop.css:430-445 (.wall-seat i 16px + 6px margin) with :459-461 (one-row seat form under @container seats max-width 261px) and the rubble picture after '벽 부수기 1회'",
+              "message": "At 844x390 the seats use the one-row form, where the name column is max-content and the note takes the rest. In round 1 a long name has about 20px less room than in the base: the 16-syllable probe gets 114-120px in the lane against 140px in the base. The 16px pawn mark and the 17px rubble picture next to the note take the room. Names that fit the base and are cut in the lane: '가나다라마바사아자차카타' (12 syllables, 125/120px) and 'WWWWWWWWWW' (121/120px). Names up to 11 syllables and 'haeram_the_player' are whole in both. The contract's listed sizes (390, 1024, 1280) all keep at least the base room. Only very long names (the lobby allows 16 characters) are affected, so this does not block. If the line 'at least the room it had before the lane' is meant for every size, give the one-row form the base's room, for example by dropping the rubble picture in the one-row note. Probe: review-wall/r2/namefit844.mjs."
+            }
+          ],
+          "commit": "c997d0dc16d1ab07d81bc561ae53dccba715f88e",
+          "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+          "submissionId": "97e8a864-7052-46fe-9229-16b4f824fda3",
+          "createdAt": "2026-12-06T13:26:26.299Z",
+          "finishedAt": "2026-12-06T13:37:55.586Z"
+        }
+      }
+    },
+    {
+      "sequence": 320,
+      "at": "2026-12-06T13:37:58.753Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "f08d704d-4d9c-490d-bf05-50f96b36cbcb",
+      "taskId": "T101",
+      "tasks": [
+        "T099",
+        "T100",
+        "T101"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "41108619-e369-43ac-b7e1-2b5d2b710927",
+          "owner": "market-reviewer",
+          "status": "reviewing",
+          "commit": "7ccf76620f3c0dcc19f90ffb5e329f798167ca4a",
+          "baseCommit": "3d1c2f29e4fdb1ea43dcd4a55cf62aaf03b7a111",
+          "submissionId": "cbbc55c1-1d5a-4e1c-ab36-76e20d7dfff3",
+          "createdAt": "2026-12-06T13:37:58.753Z"
+        }
+      }
+    },
+    {
+      "sequence": 321,
+      "at": "2026-12-06T13:37:58.807Z",
+      "type": "attempt",
+      "group": "hud",
+      "attemptId": "02851623-9c17-4fbe-81de-4e2e1e5734a8",
+      "taskId": "T103",
+      "tasks": [
+        "T102",
+        "T103"
       ],
       "previousStatus": "approved",
       "status": "integrating",
