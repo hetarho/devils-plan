@@ -217,8 +217,15 @@ test("practice rooms stay private and seat computers for games that need opponen
   assert.deepEqual(await request(""), []);
   await request(path + "/join", { name: "친구" }, undefined, 409);
 
-  let room = await request(path + "/start", { game: "market" }, token);
+  await request(path + "/start", { game: "market", difficulty: "hard", botDifficulty: "random" }, token, 400);
+  const unchanged = await request(path, undefined, token);
+  assert.equal(unchanged.stage, "lobby");
+  assert.equal(unchanged.players.length, 1);
+  assert.equal(unchanged.settings.botDifficulty, "normal");
+  let room = await request(path + "/start", { game: "market", difficulty: "hard", botDifficulty: "beginner" }, token);
   assert.equal(room.stage, "question");
+  assert.equal(room.settings.difficulty, "hard");
+  assert.equal(room.settings.botDifficulty, "beginner");
   assert.equal(room.players.length, 4);
   assert.deepEqual(room.players.map(player => player.bot), [false, true, true, true]);
   await request(path + "/leave", {}, token);
@@ -262,7 +269,7 @@ test("a finished practice game replays at a chosen difficulty in one request", a
   // A game with opponents seats its computers again at the room bot level. Circuit closes on its timers alone.
   const other = await request("", { title: "연습", name: "혼자", mode: "practice" }, undefined, 201);
   const otherPath = "/" + other.state.code;
-  room = await request(otherPath + "/start", { game: "circuit", difficulty: "easy" }, other.token);
+  room = await request(otherPath + "/start", { game: "circuit", difficulty: "easy", botDifficulty: "expert" }, other.token);
   for (let step = 0; step < 60 && room.stage !== "finished"; step += 1) {
     now += 60000;
     room = await request(otherPath, undefined, other.token);
@@ -273,7 +280,16 @@ test("a finished practice game replays at a chosen difficulty in one request", a
   assert.equal(room.settings.game, "circuit");
   assert.equal(room.settings.difficulty, "normal");
   assert.deepEqual(room.players.map(player => player.bot), [false, true, true, true]);
-  assert.equal(room.settings.botDifficulty, "normal");
+  assert.equal(room.settings.botDifficulty, "expert");
+  for (let step = 0; step < 60 && room.stage !== "finished"; step += 1) {
+    now += 60000;
+    room = await request(otherPath, undefined, other.token);
+  }
+  assert.equal(room.stage, "finished");
+  const picker = await request(otherPath + "/rematch", {}, other.token);
+  assert.equal(picker.settings.botDifficulty, "expert");
+  room = await request(otherPath + "/start", { game: "boundary" }, other.token);
+  assert.equal(room.settings.botDifficulty, "expert");
 });
 
 test("replay is refused outside practice rooms", async t => {
