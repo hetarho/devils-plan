@@ -105,6 +105,7 @@
 | T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
 
 ## log
+- 261206 gusta-update-ssot GAMES r26 GAMES-20✎ (all-game normal calibration); gusta-create-task GAMES → T086–T098
 - 261206 hud: deploy 2 live — CI/CD run 47631575437 test/build/rollout success, Workers Builds success; live check at 390x664 of HIT STAY, Russian Roulette and Gem Black Market: no page scroll, no cut names, no control off screen
 - 261206 gusta-update-ssot GAMES start (allcal request: calibrate normal in every other game)
 - 261206 hud: deploy 2 pushed main 5d0283e (Russian Roulette T065 T066, HIT STAY T062-T064, Gem Black Market T067 T068, plus T085 of session botplay), CI run 47631575437; Gomoku review round 1 changes_requested (3 P2) sent back
@@ -124,4 +125,3 @@
 - 261206 T077 done
 - 261206 T076 done
 - 261206 T075 done
-- 261206 T074 done
