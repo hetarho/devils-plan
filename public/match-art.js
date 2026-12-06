@@ -12,8 +12,42 @@ export const PROPS = Object.freeze(Object.fromEntries([
 
 const GEMS_PIECE_TOKEN = 8;
 
+// HIT, STAY's own objects. Frame order of hit-atlas.json, the same 4×4 sheet of square cells.
+export const HIT_ATLAS = "/assets/matches/hit-atlas.webp";
+export const HIT = Object.freeze(Object.fromEntries([
+  "seat-plate", "seat-plate-lit", "seat-plate-dim", "dealer-marker", "limit-plaque", "limit-plaque-exact", "limit-plaque-over", "pot-tray",
+  "pot-pile-small", "pot-pile-large", "stay-plaque", "stay-plaque-lit", "stay-token", "fold-pile", "card-face-private", "deck-empty",
+].map((name, index) => [name, index])));
+// Where a flat object lies inside its square cell, as [left, top, right, bottom] fractions, measured on the atlases.
+// A nameplate is stretched to its seat and a small card to its slot from this box, so the empty margin never shows.
+const PLATE_BOX = [.07, .33, .93, .672];
+const CARD_BOX = [.191, .066, .812, .932];
+
 // `frame` names the atlas frame when the prop's own name is a variant of it (a hidden card, the bank just passed).
 const prop = (name, overlay, lit, frame = name) => ({ atlas: PROPS_ATLAS, frame: PROPS[frame], prop: name, overlay, ...(lit && { lit: PROPS[lit] }) });
+const hitProp = (name, overlay, lit, frame = name) => ({ atlas: HIT_ATLAS, frame: HIT[frame], prop: name, overlay, ...(lit && { lit: HIT[lit] }) });
+
+// One frame of a 4×4 sheet cut to `box` and stretched over a whole element: CSS background size and position.
+export function crop(atlas, frame, box) {
+  const [left, top, right, bottom] = box;
+  const along = (offset, span) => `${(offset / (4 - span) * 100).toFixed(3)}%`;
+  return { image: `url("${atlas}")`, size: `${(400 / (right - left)).toFixed(3)}% ${(400 / (bottom - top)).toFixed(3)}%`,
+    position: `${along(frame % 4 + left, right - left)} ${along(Math.floor(frame / 4) + top, bottom - top)}` };
+}
+
+// A HIT, STAY seat drawn from the fields only that game sends (`seat` and `cards` on a table cell): its nameplate, a
+// small card for each card it holds, and the marks beside them. Every frame is a picture; the words stay text.
+export function seatArt(seat) {
+  const plate = seat.turn ? "seat-plate-lit" : ["folded", "out", "left"].includes(seat.state) ? "seat-plate-dim" : "seat-plate";
+  return {
+    plate: crop(HIT_ATLAS, HIT[plate], PLATE_BOX),
+    card: face => crop(PROPS_ATLAS, PROPS[face === null ? "card-back" : "card-face"], CARD_BOX),
+    dealer: { atlas: HIT_ATLAS, frame: HIT["dealer-marker"] },
+    chip: { atlas: PROPS_ATLAS, frame: PROPS.chip },
+    stayed: { atlas: HIT_ATLAS, frame: HIT["stay-token"] },
+    folded: { atlas: HIT_ATLAS, frame: HIT["fold-pile"] },
+  };
+}
 
 // `surface` is "cell" or "control"; `parent` is the board or group the model sits in.
 // Returns { atlas, frame, prop, overlay[, lit, mark] }, or undefined to draw the place as before.
@@ -32,6 +66,7 @@ export function artFor(gameId, surface, model, parent) {
   if (gameId === "coin-trace" && (type === "challenge" || type === "dare")) return prop("buzzer", false, "buzzer-lit");
   if (gameId === "draw-limit") {
     if (type === "hit") return prop("card-deck", false);
+    if (type === "stay") return hitProp("stay-plaque", false, "stay-plaque-lit");
     if (type === "fold") return prop("card-back", false);
     if (type === "call") return prop("chip", false);
     if (type === "raise") {
@@ -56,7 +91,21 @@ function cellArt(gameId, model, parent) {
     if (model.drop?.type === "reveal") return prop("card-slot", false);
     // My hand: shown to all on paper, hidden from the others on purple. The value sits on the card; whether it is
     // shown stays written under it, so the two are told apart without colour.
-    if (!model.drop && (model.tone === "paper" || model.tone === "purple")) return prop(model.tone === "purple" ? "card-face-hidden" : "card-face", true, undefined, "card-face");
+    if (!model.drop && model.tone === "purple") return hitProp("card-face-private", true);
+    if (!model.drop && model.tone === "paper") return prop("card-face", true);
+  }
+  // The gauge strip: the limit on a medallion that lights up at my exact sum and cracks once I am over it, the pot
+  // in its tray, the deck in its tray.
+  if (gameId === "draw-limit" && parent?.style === "hit-gauge") {
+    if (model.role === "limit") {
+      const fit = parent.cells.find(other => other?.role === "sum")?.tone;
+      return hitProp(fit === "over" ? "limit-plaque-over" : fit === "exact" ? "limit-plaque-exact" : "limit-plaque", true);
+    }
+    if (model.role === "pot") {
+      const chips = parseInt(model.text, 10) || 0;
+      return hitProp(!chips ? "pot-tray" : chips < 12 ? "pot-pile-small" : "pot-pile-large", false);
+    }
+    if (model.role === "deck") return model.text === "0" ? hitProp("deck-empty", false) : prop("card-deck", false);
   }
   // A bank on the table: its number on the pig, its place under it. The bank just passed gets a ring as well as red.
   if (gameId === "coin-trace" && (model.tone === "amber" || model.tone === "red") && /^\d+번$/.test(String(model.text ?? ""))) {

@@ -2,7 +2,7 @@ import { animate, sound } from "./effects.js";
 import { createBoard } from "./board.js";
 import { arrive } from "./motion.js";
 import { createInfo } from "./play-info.js";
-import { artFor } from "./match-art.js";
+import { artFor, seatArt } from "./match-art.js";
 import { closeSheet, openSheet } from "./sheet.js";
 
 function element(tag, value, className) {
@@ -45,6 +45,68 @@ function appendDiagram(parent, destinations) {
     diagram.append(mark);
   }
   parent.append(diagram);
+}
+
+// One square frame of a 4×4 sheet as a small picture: a marker, a token, a chip.
+function sprite(className, { atlas, frame }) {
+  const icon = element("i", undefined, className);
+  icon.style.backgroundImage = `url("${atlas}")`;
+  icon.style.backgroundSize = "400% 400%";
+  icon.style.backgroundPosition = `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
+}
+const paint = (node, { image, size, position }) => Object.assign(node.style, { backgroundImage: image, backgroundSize: size, backgroundPosition: position });
+
+// A seat at a card table, drawn from its `seat` and `cards`: a nameplate with the name and chips on one line, a small
+// card for each card held (a card back where the value is hidden) and a mark for each thing that sets the seat apart,
+// in words as well as pictures. The seat's own text stays in the place for assistive technology; the drawing is hidden from it.
+const seatWords = { choosing: "고르는 중", chosen: "선택 완료", stayed: "스테이", folded: "폴드", out: "탈락", left: "퇴장" };
+function appendSeat(node, seat, cards) {
+  const art = seatArt(seat);
+  node.classList.add("match-seat");
+  if (token(seat.state)) node.dataset.seatState = token(seat.state);
+  if (seat.turn) node.dataset.seatTurn = "";
+  if (seat.me) node.dataset.seatMe = "";
+  const plate = element("div", undefined, "match-seat-plate");
+  plate.setAttribute("aria-hidden", "true");
+  paint(plate, art.plate);
+  const head = element("div", undefined, "match-seat-head");
+  if (seat.dealer) {
+    const dealer = sprite("match-seat-dealer", art.dealer);
+    dealer.textContent = "선";
+    head.append(dealer);
+  }
+  if (seat.me) head.append(element("span", "나", "match-seat-me"));
+  head.append(element("b", seat.name, "match-seat-name"), element("span", `${seat.chips}칩`, "match-seat-chips"));
+  const row = element("div", undefined, "match-seat-row");
+  const hand = element("span", undefined, "match-seat-hand");
+  // A long hand overlaps like a fanned hand; every value stays in the uncovered corner of its card.
+  hand.style.setProperty("--card-gap", cards.length > 7 ? "-5px" : cards.length > 6 ? "-4px" : cards.length > 4 ? "-2px" : "2px");
+  for (const card of cards) {
+    const face = typeof card?.face === "string" ? card.face : null;
+    const mini = element("i", face, face === null ? "match-mini-card match-mini-back" : "match-mini-card");
+    paint(mini, art.card(face));
+    if (card?.drawn) mini.dataset.drawn = "";
+    hand.append(mini);
+  }
+  const marks = element("span", undefined, "match-seat-marks");
+  const mark = (text, name, icon) => {
+    const item = element("span", undefined, `match-seat-mark match-seat-${name}`);
+    if (icon) item.append(sprite("match-seat-icon", icon));
+    item.append(text);
+    marks.append(item);
+  };
+  if (seat.turn) mark("차례", "turn");
+  if (seatWords[seat.state]) mark(seatWords[seat.state], seat.state, art[seat.state]);
+  if (Number.isInteger(seat.bet) && seat.bet > 0) mark(`${seat.bet}칩`, "bet", art.chip);
+  if (Number.isInteger(seat.sum)) mark(`합 ${seat.sum}`, "sum");
+  if (Number.isInteger(seat.place)) mark(`${seat.place}위`, "place");
+  if (Number.isInteger(seat.award)) mark(`+${seat.award}칩`, "award");
+  if (cards.length) row.append(hand);
+  row.append(marks);
+  plate.append(head, row);
+  node.append(plate);
 }
 
 // A picture in a place: a whole image, or one square frame of a 4×4 sheet. A prop picture keeps its frame in custom
@@ -453,6 +515,7 @@ export function createMatchView(target, onPlay, gameId) {
         model.drop && "match-drop", appearance && `match-${appearance}`,
         art && `match-prop match-prop-${art.prop}`, art?.overlay && "match-prop-over"].filter(Boolean).join(" "));
     if (model.home) node.dataset.home = token(model.home);
+    if (type === "cell" && token(model.role)) node.dataset.role = token(model.role);
     if (identity) {
       node.dataset.matchKey = identity;
       drawn.set(identity, looks(model, tone));
@@ -481,6 +544,7 @@ export function createMatchView(target, onPlay, gameId) {
       }
     }
     appendShape(node, model.shape);
+    if (type === "cell" && model.seat && Array.isArray(model.cards)) appendSeat(node, model.seat, model.cards);
     if (name !== undefined && name !== null && String(name).length) node.append(element("span", name, "match-token-label"));
     if (model.symbol) {
       const shape = token(model.symbol);
@@ -802,7 +866,8 @@ export function createMatchView(target, onPlay, gameId) {
       const label = /^\d+차 공개 (?:힌트|답안)$/.test(caption) ? caption : stem(caption).trim();
       const record = node.matches(".match-results");
       const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
-      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section,
+      // A board the match marks `keep` (the HIT, STAY gauge) is never put away, like the latest hints.
+      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section || entry?.model.keep === true,
         name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });
