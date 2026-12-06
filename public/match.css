@@ -1018,8 +1018,16 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* The stock I am trading: a gold frame and a brighter plaque, over whatever its move lit. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked { box-shadow: 0 0 0 2px #ffd482, 0 0 10px 1px #ffd48288; border-radius: 6px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { filter: var(--plaque-filter); }
-/* Last round's move shows by the plaque's light and the ▲/▼ the view puts beside the price; the tile draws no arrow
-   picture of its own, which read poorly over a lit plaque and could not sit beside a price of any length. */
+/* Last round's move: the plaque's light, the ▲/▼ the view puts before the price and, from 1000px wide, an enamel
+   arrow right after the price, lifted off the lit plaque by a pale rim. Below that the price line has no room for it. */
+@media (min-width: 1000px) {
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue) > .match-token-detail::after {
+    content: ""; display: inline-block; width: 18px; height: 20px; margin-left: 6px; vertical-align: -2px;
+    background: url("/assets/matches/market-atlas.webp") 6.149% 35.329% / 683.761% 606.061% no-repeat;
+    filter: drop-shadow(0 0 1px #fff4d8) drop-shadow(0 0 1px #fff4d8) drop-shadow(0 1px 2px #000c);
+  }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-tone-blue > .match-token-detail::after { background-position: 35.432% 34.731%; }
+}
 /* My holding: a small share certificate on its badge. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { display: inline-flex; align-items: center; gap: 3px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
@@ -1146,7 +1154,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:has(> .match-badge) { padding-block: 2px; row-gap: 0; }
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:has(> .match-badge) > .match-picture { inset: -4px -2px; }
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout][data-match-layout] .match-dock > [data-match-style="market-order"] > .match-caption {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    margin: 0 0 2px; font-size: 12px; line-height: 1.2;
   }
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock:has(> .match-entry) > [data-match-style="market-desk"] { display: none; }
   /* Smaller objects on the buttons, and with all six orders the four plain ones stand four to a row and the two long
