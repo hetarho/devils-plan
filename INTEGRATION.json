@@ -573,10 +573,11 @@
       "branch": "gusta-session-start-allcal-94d8067f",
       "head": "ba7503b3c94fcae6cd14a5da1ad15555eb502c42",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-06T12:39:28.231Z",
+      "status": "paused",
+      "at": "2026-12-06T12:39:30.844Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": {
