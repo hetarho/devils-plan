@@ -56,6 +56,7 @@
 - 261206 decided review/play-info-261206 T062 T063 T064: HIT, STAY seats as pictures (picture-props-261205 F9) → the server sends per-card cells and seat state, additive only, with a new hit-atlas (alt: parse the label text in the browser | keep text seats) — the owner asked for picture seats on 261206; parsing Korean labels is brittle and the labels are pinned by tests.
 - 261206 parked review/play-info-261206: Heavy 13 F2 and F8 need the owner: (F2) preview on each stand of what the held rock would do ("+5 → 15 · 벌점 +2"), recommended no, since the sum is the game; (F8) a full record of every public placement in the sheet, recommended yes if the broadcast table kept placed rocks in view.
 - 261206 decided review/play-info-261206 T065 T066: Russian Roulette screen (F14–F19 F22) → adopted as T065 T066, rotation preview as arrows only (alt: also restate my record of the arriving tile | no preview) — the ring never showed whose turn it was and moved at every turn; the order is derived from the round, so the server view gains nothing.
+- 261206 parked review/play-info-261206: Russian Roulette F20 and F21 need the owner: (F20) say on the rotation preview what I recorded about the tile that would arrive at my seat; (F21) mark my ✓/✕ records as uncertain after a rival hidden action. Both make the screen track for the player; recommended no for F20 and a light "?" badge for F21 only if false alarms are acceptable.
 
 ## log
 - 261206 review/play-info-261206 F1 F3-F7 → T060 T061 (lane heavy-table)
