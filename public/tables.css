@@ -30,7 +30,7 @@
 .auc .auc-round-token[data-state="now"] { animation: fx-urgent .9s ease-in-out infinite alternate; }
 .auc-round-text { color: #fff1d0; font-size: 18px; line-height: 1; white-space: nowrap; }
 .auc-count { margin-left: 4px; color: #ffe2a6; font-size: 22px; line-height: 1; text-shadow: 0 0 10px #f0b65e80; }
-.auc-rule { margin: 0; color: #ffe2a6; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.auc-rule { margin: 0; color: #ffe2a6; font-size: 15px; font-weight: 800; white-space: nowrap; }
 .auc-desk > .auc-rule { grid-column: 1 / -1; }
 .auc-desk:not(:has(.auc-tray)) > .auc-purse { grid-column: 1 / -1; }
 
