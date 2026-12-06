@@ -33,6 +33,9 @@
 | T082 | Auction Bingo table that reads on a phone, with the round limit and the lot size on it | DESIGN | T068 T081 | todo | auction-table |
 | T083 | Auction Bingo keeps the last round's prices on the lots and a record that reads | DESIGN | T082 | todo | auction-table |
 | T084 | Auction Bingo bid tray, purse, seats and round track drawn as objects | DESIGN | T083 | todo | auction-table |
+| T099 | Mystery Exchange prices, cash and orders that read on a phone | DESIGN GAMES | T064 T068 T072 | todo | market-floor |
+| T100 | Mystery Exchange shows the selected stock's rule and the thresholds on the table | DESIGN GAMES | T099 | todo | market-floor |
+| T101 | Mystery Exchange stocks, seal, cash and order controls drawn as objects | DESIGN | T100 | todo | market-floor |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
