@@ -380,11 +380,36 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-replay-5d2f9f57",
-      "head": "2de3ed15cd64ac1ab792bd96f3ef273521b73244",
+      "head": "6617c4b3796bce2c4e550cf3c404c0107d23f7fa",
       "land": "main",
       "status": "working",
-      "at": "2026-12-06T05:16:37.514Z",
-      "agentChecks": [],
+      "at": "2026-12-06T05:24:28.702Z",
+      "agentChecks": [
+        {
+          "id": "T069-results-replay",
+          "scenario": "A finished practice game offers a game-difficulty choice and 한 판 더 beside 다른 게임 연습하기, and pressing it starts the same game at once without the picker.",
+          "steps": [
+            "Create a practice room and play Cube Count at easy to the finished stage.",
+            "Open the results screen at 390x844, 844x390 and 1280x800.",
+            "Select hard and press 한 판 더.",
+            "Repeat on a practice Russian Roulette game with computer seats, and on a casual room."
+          ],
+          "expected": "Practice shows the choice preselected to the level just played with controls 44px or more high and no page scroll. 한 판 더 goes straight to a new question at hard and the picker never appears. Seats are refilled with computers. Casual shows only its existing button.",
+          "observed": "Observed with a Playwright Chromium driver on a live server. Cube Count easy → hard went straight to the new question with no picker shown. Roulette restarted with seats [human, bot, bot, bot]. Casual showed only 대기실로 돌아가기. After the entry animation settled, scrollHeight equalled the viewport at all three sizes, and the select and 한 판 더 measured 44px high.",
+          "evidence": [
+            "spec/tasks/done/T069.practice-play-again.md result: verified line",
+            "games/matches/tournament.test.mjs: practice replay and non-practice refusal tests"
+          ],
+          "status": "pass",
+          "reason": "Chromium driver only. Safari and real touch were not observed, and tournament results were not driven in the browser.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": "No existing browser suite covers the practice results screen, and this check adds no e2e suite."
+        }
+      ],
       "verificationCommands": []
     },
     "29eabb07b3717a0470e9ae5f": {
