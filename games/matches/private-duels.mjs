@@ -122,10 +122,11 @@ function trays() {
   return trayPool;
 }
 
-// Total a bot may leave unspent when it fills its tray: easy leaves up to 5, beginner up to 10.
-const traySlack = levelTable({ beginner: 10, easy: 5, normal: 0, hard: 0, expert: 0 });
+// Total a bot may leave unspent when it fills its tray: normal up to 3, easy up to 5, beginner up to 10 (normal calibrated,
+// GAMES-20).
+const traySlack = levelTable({ beginner: 10, easy: 5, normal: 3, hard: 0, expert: 0 });
 
-// Completes a tray around the cubes already placed. Bots from normal up spend the whole total.
+// Completes a tray around the cubes already placed. Hard and expert bots spend the whole total.
 function fillTray(game, seat, placed) {
   const fits = trays().filter(tray => {
     const rest = [...tray];
@@ -161,9 +162,9 @@ function pickCup(game, seat) {
   }
   const odds = rivalOdds(game, game.shown[0].id, shadeOf(game.shown[0].index));
   const all = sum(odds) || 1;
-  // Expert also counts a tie as half a win, since a tie captures nothing and keeps the lead where it was.
-  const tie = skill === "expert" ? .5 : 0;
-  const wins = index => (sum(odds.slice(0, slot.tray[index])) + tie * odds[slot.tray[index]]) / all;
+  // A tie captures nothing, so only a larger cube counts as a win. Counting a tie as half a win made expert weaker than
+  // hard against the calibration reference (GAMES-20), so expert follows as hard does.
+  const wins = index => sum(odds.slice(0, slot.tray[index])) / all;
   return open.find(index => wins(index) >= (atLeast(skill, "hard") ? .6 : .5)) ?? open[0];
 }
 
@@ -490,7 +491,11 @@ function hunt(game, clues, taken, budget, loose) {
 // Consistent equations a bot searches for before it settles for a loose one; easy and beginner never reach this search.
 const huntTries = levelTable({ beginner: 3, easy: 3, normal: 3, hard: 6, expert: 9 });
 
-// Hard and expert bots open with two free-form rows that test all sixteen symbols; after that bots offer only consistent
+// Share of normal bots' first guesses that are a free-form row of nine different symbols instead of an equation from
+// the pool (normal calibrated, GAMES-20).
+const normalOpenRow = .5;
+
+// Hard and expert bots open with two free-form rows that test all sixteen symbols, normal sometimes with one; after that bots offer only consistent
 // equations. Easy ignores its latest signals and beginner its latest two.
 function eqBotGuess(game, seat) {
   const skill = level(game, seat);
@@ -501,7 +506,7 @@ function eqBotGuess(game, seat) {
     const fits = game.pool.filter(value => !taken.has(value) && clues.every(line => codeFeedback(value, line.guess).join() === line.marks.join()));
     return fits.length ? game.random.pick(fits) : hunt(game, clues, taken, 20000, true) ?? game.random.pick(game.pool);
   }
-  if (skill === "normal" && !lines.length) return game.random.pick(game.pool);
+  if (skill === "normal" && !lines.length && !chance(game, normalOpenRow)) return game.random.pick(game.pool);
   if (!lines.length) return game.random.shuffle(symbols).slice(0, game.length).join("");
   if (atLeast(skill, "hard") && lines.length === 1) {
     const first = lines[0].guess;
