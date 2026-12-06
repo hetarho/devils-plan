@@ -9,6 +9,9 @@ import { createGameQuiz } from "../engine.mjs";
 import { createGarden } from "../garden.mjs";
 import { botSchedule } from "./economy-shared.mjs";
 import { privateDelay } from "./private-common.mjs";
+import { fenceDelay } from "./workbench-fence.mjs";
+import { playerCourses } from "./workbench-pieces.mjs";
+import { botBidDelay, misreadOdds } from "./workbench-tower.mjs";
 import { matches } from "./registry.mjs";
 
 const fullTable = level => Object.fromEntries(BOT_LEVEL_IDS.map(id => [id, `${id}-${level}`]));
@@ -74,9 +77,10 @@ test("cube and flag bot answers come sooner and are right more often at each hig
 });
 
 const privateMatches = ["memory-hands", "secret-code", "coin-trace", "word-compass", "gradation", "equation-code"];
+const raceMatches = ["piece-fit", "magic", "vault", "symmetric", "loop-fence"];
 // T072–T075 add each converted match id here; T076 removes the set so every match runs both extremes.
 const fiveLevelMatches = new Set(["draw-limit", "gem-exchange", "market", "auction-mosaic",
-  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path", ...privateMatches]);
+  "branch-choice", "rect-sum", "spot-diff", "card-program", "color-path", ...privateMatches, ...raceMatches, "equation-tower"]);
 
 test("arena and Garden bot waits get no later from beginner to expert for the same seed", () => {
   const players = Array.from({ length: 6 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
@@ -114,6 +118,32 @@ test("private duel and Hidden Word bot waits get no later from beginner to exper
     });
     assert.ok(waits.every((wait, index) => index === 0 || wait < waits[index - 1]), id + " " + waits);
   }
+});
+
+const descending = table => BOT_LEVEL_IDS.every((level, index) => index === 0 || table[level] < table[BOT_LEVEL_IDS[index - 1]]);
+
+test("workbench race and Equation Tower bot steps get no later from beginner to expert and keep normal", () => {
+  assert.ok(descending(playerCourses) && descending(fenceDelay) && descending(botBidDelay));
+  // GAMES-20: the normal race times stand for an average rules-learned player and stay as they were.
+  const normal = { "piece-fit": 11000, magic: 11000, vault: 11000, symmetric: 11000, "loop-fence": 6500 + 8500 };
+  for (const id of raceMatches) {
+    const players = Array.from({ length: Math.min(4, GAME_BY_ID.get(id).seats) }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+    const steps = BOT_LEVEL_IDS.map(botDifficulty => {
+      const game = matches.get(id).create({ players, seed: 777, difficulty: "normal", botDifficulty, rounds: 5, now: 1000 });
+      return (id === "vault" ? game.next : game.players[0].next) - 1000;
+    });
+    assert.ok(steps.every((wait, index) => index === 0 || wait < steps[index - 1]), id + " " + steps);
+    assert.equal(steps[BOT_LEVEL_IDS.indexOf("normal")], normal[id], id);
+  }
+  const players = Array.from({ length: 4 }, (_, slot) => ({ id: "p" + slot, name: "봇 " + slot, bot: true }));
+  const bids = BOT_LEVEL_IDS.map(botDifficulty => {
+    const game = matches.get("equation-tower").create({ players, seed: 777, difficulty: "normal", botDifficulty, now: 1000 });
+    return game.botAt - game.botStart;
+  });
+  assert.ok(bids.every((wait, index) => index === 0 || wait < bids[index - 1]), "equation-tower " + bids);
+  // Misread odds are one in N declarations: beginner more often than easy, normal and above never.
+  assert.ok(1 / misreadOdds.beginner > 1 / misreadOdds.easy && misreadOdds.easy > 0);
+  assert.deepEqual(["normal", "hard", "expert"].map(level => misreadOdds[level]), [0, 0, 0]);
 });
 
 test("chosen matches settle with all-bot tables at beginner and expert while the game stays normal", () => {
