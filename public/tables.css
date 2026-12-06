@@ -65,10 +65,14 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-lot .sprite { --sprite-size: 30px; }
 .auc-arrive .auc-lot .sprite { animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }
 /* The name tags on a lot: one tag a line, the tag picture beside the name, so a crowded lot stays short. */
-.auc-tickets { display: grid; justify-content: center; justify-items: start; gap: 2px; }
-.auc-ticket { display: flex; align-items: center; gap: 4px; height: 24px; }
+/* A name keeps to one line inside its lot: whole when it fits the lot's width, cut with "…" only when it does not. */
+.auc-tickets { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; width: 100%; min-width: 0; }
+.auc-ticket { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 24px; }
 .auc-ticket .sprite { --sprite-size: 32px; margin: -4px -4px -4px -6px; }
-.auc-ticket b { color: #f1e6d0; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.auc-ticket b { min-width: 0; overflow: hidden; color: #f1e6d0; font-size: 14px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+/* More than four tags on one lot stand two to a line, without the tag picture, in the lot's own width. */
+.auc-box[data-crowd] .auc-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; column-gap: 4px; }
+.auc-box[data-crowd] .auc-ticket .sprite { display: none; }
 .auc-ticket[data-self] b { color: #ffd27a; }
 .auc-price { display: grid; justify-items: center; gap: 2px; margin-top: 4px; padding: 6px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
 .auc-price .sprite { --sprite-size: 44px; }

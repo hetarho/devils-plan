@@ -434,16 +434,12 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
   #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13px; }
   #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  #game .auc .auc-tickets { grid-area: tickets; align-self: start; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; width: 100%; }
+  #game .auc .auc-tickets { grid-area: tickets; align-self: start; justify-items: start; gap: 0; }
   #game .auc .auc-ticket { gap: 3px; height: 17px; }
   #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
   #game .auc .auc-ticket b { font-size: 13px; }
-  #game .auc .auc-boxes:has(> :nth-child(1)[data-crowd]) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
-  #game .auc .auc-boxes:has(> :nth-child(2)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
-  #game .auc .auc-boxes:has(> :nth-child(3)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
-  #game .auc .auc-box[data-crowd] .auc-tickets { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
-  #game .auc .auc-box[data-crowd] .auc-ticket { width: auto; }
-  #game .auc .auc-box[data-crowd] .auc-ticket .sprite { display: none; }
+  /* A crowded lot keeps its column: its tags stand two to a line at 13px. */
+  #game .auc .auc-box[data-crowd] .auc-ticket b { font-size: 13px; }
   #game .auc .auc-box .auc-price { grid-area: price; align-self: stretch; justify-self: stretch; display: flex; align-items: center; gap: 4px; margin: 0; padding: 2px 5px; }
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
@@ -587,16 +583,12 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
   #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13.5px; }
   #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  #game .auc .auc-tickets { grid-area: tickets; align-self: start; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; width: 100%; }
+  #game .auc .auc-tickets { grid-area: tickets; align-self: start; justify-items: start; gap: 0; }
   #game .auc .auc-ticket { gap: 3px; height: 17px; }
   #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
   #game .auc .auc-ticket b { font-size: 13.5px; }
-  #game .auc .auc-boxes:has(> :nth-child(1)[data-crowd]) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
-  #game .auc .auc-boxes:has(> :nth-child(2)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
-  #game .auc .auc-boxes:has(> :nth-child(3)[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
-  #game .auc .auc-box[data-crowd] .auc-tickets { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
-  #game .auc .auc-box[data-crowd] .auc-ticket { width: auto; }
-  #game .auc .auc-box[data-crowd] .auc-ticket .sprite { display: none; }
+  /* A crowded lot keeps its column: its tags stand two to a line at 13px. */
+  #game .auc .auc-box[data-crowd] .auc-ticket b { font-size: 13px; }
   #game .auc .auc-box .auc-price { grid-area: price; align-self: stretch; justify-self: stretch; display: flex; align-items: center; gap: 4px; margin: 0; padding: 2px 5px; }
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
