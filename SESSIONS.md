@@ -90,6 +90,7 @@
 | T085 | botplay | gusta-session-start-botplay-beffbd9d | b2d917d827b2 | 2026-12-06T06:55Z |
 
 ## log
+- 261206 hud: deploy 1 done — main febc221 pushed, CI/CD run 47620064550 test/build/rollout success, Workers Builds success, live check of Heavy 13 at 390×664 ok. Reviews: HIT round 2, Gems round 1, Roulette round 1 all changes_requested (two P2 each), fixes assigned
 - 261206 T085 done
 - 261206 hud: Heavy 13 (T060 T061) landed on main through the joint gate with replay and botlevel (candidate 82899c4), main pushed as febc221 — first deploy of this run
 - 261206 T079 done
@@ -109,4 +110,3 @@
 - 261206 gusta-create-task GAMES r24 → T070 T071 T072 T073 T074 T075 T076 T077 T078 T079
 - 261206 gusta-update-ssot GAMES r24: GAMES-11✎ five bot levels, GAMES-20+ normal strength target and calibration
 - 261206 T069 done
-- 261206 gusta-update-ssot PLAY r9 PLAY-9+ practice 한 판 더; gusta-create-task T069
