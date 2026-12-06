@@ -6,6 +6,7 @@ import { play } from "./motion.js";
 // frame numbers (tile-back 0, tile-safe 1, tile-penalty 2, dial-hub 3); the view places the rest.
 const ATLAS = "/assets/matches/roulette-atlas.webp";
 const TOOL_FRAME = Object.freeze({ public: 4, private: 5, rotate1: 6, rotate2: 7, swap: 8 });
+const PENALTY_FRAME = 2;
 const COIN_FRAME = 9;
 const STACK_FRAME = 10;
 
@@ -61,11 +62,46 @@ function seatBoard(view, selfId, known) {
   return grid;
 }
 
+// The hub holds the two numbers every spend is weighed against: how many penalty tiles hide in the ring, and how many
+// players running out of credits ends the game. The round is in the status line.
+function hubFacts(view) {
+  const hub = createElement("div", "", "roulette-hub");
+  const count = createElement("span", "", "roulette-hub-count");
+  for (let index = 0; index < view.penaltyCount; index += 1) count.append(atlasSprite(ATLAS, PENALTY_FRAME, "roulette-hub-tile"));
+  count.append(createElement("span", "벌점 타일", "roulette-hub-word"), createElement("b", String(view.penaltyCount)));
+  hub.append(count, createElement("span", `${view.exhaustionLimit}명\u00a0소진\u00a0시 공개`, "roulette-hub-end"));
+  return hub;
+}
+
+// My purse stands over the tools it pays for. Only my own credits are shown: a rival's are private.
+function purse(view, seated) {
+  const credits = createElement("p", "", "roulette-credits");
+  if (!seated) {
+    credits.textContent = "관전 중이에요.";
+    return credits;
+  }
+  credits.append(atlasSprite(ATLAS, STACK_FRAME, "roulette-credits-art"), createElement("span", "내 크레딧", "roulette-credits-word"),
+    createElement("b", String(view.credits)), "개");
+  return credits;
+}
+
+// A cost is drawn as that many coins with the number beside them; a tool I cannot pay for says so.
+function costMark(item, credits) {
+  const cost = createElement("span", "", "roulette-cost");
+  const coins = createElement("span", "", "roulette-cost-coins");
+  for (let index = 0; index < (item.cost ?? item.min); index += 1) coins.append(atlasSprite(ATLAS, COIN_FRAME, "roulette-cost-coin"));
+  cost.append(coins, createElement("b", String(item.cost ?? `${item.min}~${item.max}`)));
+  if ((item.cost ?? item.min) > credits) cost.append(createElement("em", "부족"));
+  return cost;
+}
+
 function tabletop(view, selfId, onPlay, known) {
   const table = createElement("div", "", "roulette-table");
   const ring = createElement("div", "", "roulette-ring");
-  const hub = createElement("strong", "라운드 " + view.round, "roulette-hub");
+  const hub = hubFacts(view);
   const active = view.activeId === selfId;
+  const seated = view.seats.some(seat => seat.id === selfId);
+  // The tool area is always there, so the ring keeps its place when the turn changes hands.
   const controls = createElement("div", "", "roulette-tools");
   const toolTray = createElement("div", "", "roulette-tool-tray");
   toolTray.setAttribute("role", "group");
@@ -73,10 +109,20 @@ function tabletop(view, selfId, onPlay, known) {
   const tokens = createElement("div", "", "roulette-amount");
   tokens.setAttribute("role", "group");
   tokens.setAttribute("aria-label", "적립 크레딧");
+  const act = createElement("div", "", "roulette-act");
+  const foot = createElement("div", "", "roulette-foot");
   const hint = createElement("p", "", "roulette-hint");
   hint.setAttribute("role", "status");
   const apply = createElement("button", view.choosing ? "두 타일 맞바꾸기" : "도구 사용", "frame primary");
   apply.type = "button";
+  // The button keeps its name; what it leaves in my purse is said on it and read as its description.
+  const left = createElement("small", "", "roulette-left");
+  left.id = "roulette-left";
+  if (!view.choosing) {
+    apply.setAttribute("aria-label", apply.textContent);
+    apply.setAttribute("aria-describedby", left.id);
+    apply.append(left);
+  }
 
   let tool = view.choosing ? "swap" : undefined;
   let tile;
@@ -122,11 +168,12 @@ function tabletop(view, selfId, onPlay, known) {
   table.append(ring);
 
   for (const [id, item] of Object.entries(view.tools)) {
-    const control = createElement("button", item.label, "roulette-tool");
+    const control = createElement("button", "", "roulette-tool");
     control.type = "button";
     control.disabled = (item.cost ?? item.min) > view.credits;
-    control.prepend(atlasSprite(ATLAS, TOOL_FRAME[id], "roulette-tool-icon"));
-    control.append(createElement("small", (item.cost ?? `${item.min}~${item.max}`) + " 크레딧"));
+    control.setAttribute("aria-label", `${item.label} ${item.cost ?? `${item.min}~${item.max}`} 크레딧${control.disabled ? " · 크레딧 부족" : ""}`);
+    control.append(atlasSprite(ATLAS, TOOL_FRAME[id], "roulette-tool-icon"), createElement("span", item.label, "roulette-tool-name"),
+      costMark(item, view.credits));
     control.addEventListener("click", () => {
       tool = id;
       tile = undefined;
@@ -158,18 +205,33 @@ function tabletop(view, selfId, onPlay, known) {
     }
     tokens.hidden = tool !== "swap" || view.choosing;
     apply.disabled = !action || (picking && tile === undefined);
+    const spend = !action ? undefined : action.cost ?? amount;
+    left.textContent = spend === undefined ? "도구를 고르세요" : `남는 크레딧 ${view.credits - spend}`;
     const chosen = tile === undefined ? "판에서 이어진 두 타일의 시작점을 고르세요." : `${tile + 1}번과 ${next + 1}번 타일`;
-    hint.textContent = view.choosing ? `교환 크레딧이 6에 닿아 교환권을 얻었어요. 맞바꿀 두 타일을 정하세요. ${chosen}` :
+    hint.textContent = view.choosing ? `교환권을 얻었어요. ${chosen}` :
       !action ? "사용할 도구를 고르세요." : action.pair ? chosen : action.steps ?
         `신호판을 시계 방향으로 ${action.steps}칸 돌려요.` :
-        `크레딧 ${amount}개를 몰래 적립해요. 모두가 적립한 합이 6에 닿으면 내가 두 타일을 맞바꿔요.`;
+        "합이 6에 닿으면 내가 두 타일을 맞바꿔요.";
   }
 
+  // Off my turn, and while I name the two tiles of an exchange, the tools stay in their place but out of reach,
+  // and the line under them says whose move the table is waiting for. My purse sits beside the move it pays for.
+  if (!active || view.choosing) toolTray.inert = true;
+  foot.append(purse(view, seated));
   if (active) {
-    if (view.choosing) controls.append(hint, apply);
-    else controls.append(toolTray, tokens, hint, apply);
-    table.append(controls);
+    if (!view.choosing) act.append(tokens);
+    act.append(hint);
+    foot.append(apply);
+  } else {
+    const actor = view.seats.find(seat => seat.id === view.activeId);
+    const waiting = createElement("p", "", "roulette-waiting");
+    waiting.setAttribute("role", "status");
+    if (view.result) waiting.append(createElement("b", "타일 공개"), createElement("span", "게임이 끝났어요"));
+    else waiting.append(createElement("b", actor ? actor.name : "다음 차례"), createElement("span", "차례 · 대기"));
+    act.append(waiting);
   }
+  controls.append(toolTray, act, foot);
+  table.append(controls);
   update();
   return table;
 }
@@ -203,7 +265,6 @@ function openedList(view, selfId) {
 }
 
 export function renderRoulette(board, view, selfId, onPlay) {
-  const seated = view.seats.some(seat => seat.id === selfId);
   const known = records(view);
   const rules = createElement("details", "", "roulette-rules");
   // The seats, the record and the rules are things to consult: they go to the side panel, and the ring keeps the table.
@@ -217,9 +278,7 @@ export function renderRoulette(board, view, selfId, onPlay) {
     createElement("p", `${view.exhaustionLimit}명이 크레딧을 다 쓰면 바로 끝나요. 1번 타일 자리부터 시계 방향으로 타일을 열고, 벌점 타일이 놓인 자리가 탈락이에요.${view.seats.length === 1 ? " 혼자 연습할 때는 여섯 칸 신호판에서 빈자리로 벌점 타일을 보내면 돼요." : ""}`),
   );
 
-  const credits = createElement("p", seated ? "내 크레딧 " + view.credits + "개" : "관전 중이에요.", "roulette-credits");
-  if (seated) credits.prepend(atlasSprite(ATLAS, STACK_FRAME, "roulette-credits-art"));
-  const content = [credits, tabletop(view, selfId, onPlay, known)];
+  const content = [tabletop(view, selfId, onPlay, known)];
   const notes = [seatBoard(view, selfId, known)];
   if (view.opened) notes.push(createElement("h3", "타일 공개"), openedList(view, selfId));
   const heading = createElement("h3", "행동 기록");
