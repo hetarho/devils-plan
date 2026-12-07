@@ -1946,7 +1946,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 84067
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
     "cohort": [
@@ -2236,15 +2236,18 @@
           "Not run: this unit has no integration tool and the port has no web or server screen yet"
         ],
         "expected": "Left to the shared final gate",
-        "observed": "not run",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+        "observed": "The Heavy 13 browser scenario drove the real room server and web client through both sets and showed the same final standing to two seats.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
+          "tests/e2e/games/shelf.spec.ts"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "host",
-        "candidate": null,
+        "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
         "duplicationReason": ""
       },
       {
@@ -2255,17 +2258,18 @@
           "Run the spec in the final Chromium suite"
         ],
         "expected": "Both sessions reach the ranking with the same standings",
-        "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+        "observed": "Chromium on the fixed candidate played 14 rounds. Both seats committed rocks and chips, opened the second set and received the same sorted standings and penalty totals.",
         "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
           "tests/e2e/games/shelf.spec.ts"
         ],
-        "status": "not-run",
-        "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
         "duplicationReason": ""
       },
       {
@@ -2276,15 +2280,24 @@
           "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
         ],
         "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-        "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+        "observed": "The Chromium suite and the WebKit Roulette scenario passed on this candidate. Both local servers used seed 12345678 and the same seats. At 390×664, 844×390 and 1280×800 I compared tool selection, public check, masked and owner views of a private check, rotation, exchange and tile reveal. Text for the phase and the outcomes agreed, with the two adjacent tile numbers listed in a different order in the exchange hint. The React game has larger controls and the shared information panel. The board and action controls fit each viewport without page scroll after layout settled.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/circuit-candidate-webkit.log",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual-candidate.log",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/legacy.json",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate.json",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-private-masked-390x664.png",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-exchange-844x390.png",
+          "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-result-1280x800.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
         "duplicationReason": ""
       }
     ],
