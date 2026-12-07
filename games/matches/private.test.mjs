@@ -236,6 +236,37 @@ test("hidden word reveals the closest noun on the hint cap or deadline and score
   assert.equal(game.speaker, guesser);
 });
 
+test("hidden word keeps the hint count, the threshold and the stake on a kept gauge that follows the rules", () => {
+  const { engine, game } = hiddenWordTable();
+  const speaker = game.speaker;
+  const guesser = duo.find(seat => seat.id !== speaker).id;
+  const gauge = (id, at = 100) => titles(engine.view(game, id, at), "판돈");
+  const texts = board => board.cells.map(cell => cell.text);
+  for (const id of [speaker, guesser]) {
+    assert.deepEqual([gauge(id).style, gauge(id).role, gauge(id).keep], ["word-gauge", "table", true]);
+    assert.deepEqual(texts(gauge(id)), ["0/10", "95% 이상이면 바로 추리", "맞히면 +1점", "아무도 못 맞히면 출제자 +1점"]);
+  }
+  assert.doesNotMatch(engine.view(game, speaker, 100).help, /\d+\/10/);
+  // The count and the threshold are the ones the rules play with: the tenth weak hint and a 95% hint open the guessing.
+  const weak = hintAt(game.secret, score => score < 95).slice(0, 10);
+  for (const [index, value] of weak.slice(0, 9).entries()) {
+    assert.equal(act(engine, game, speaker, "hint", { value }), true);
+    assert.equal(gauge(guesser).cells[0].text, `${index + 1}/10`);
+  }
+  assert.equal(game.phase, "hints");
+  assert.equal(act(engine, game, speaker, "hint", { value: weak[9] }), true);
+  assert.equal(game.phase, "guesses");
+  assert.deepEqual(texts(gauge(guesser)), ["맞히면 +1점", "아무도 못 맞히면 출제자 +1점"]);
+  // Stage 3 of round 2: a right answer earns 2, a missed stage gives the setter 3 × 2.
+  game.round = 2;
+  game.stage = 3;
+  assert.deepEqual(texts(gauge(guesser)), ["맞히면 +2점", "아무도 못 맞히면 출제자 +6점"]);
+  const before = game.seats.find(seat => seat.id === speaker).points;
+  expire(engine, game);
+  assert.equal(game.seats.find(seat => seat.id === speaker).points - before, 6);
+  assert.equal(titles(engine.view(game, guesser, 0), "판돈"), undefined, "the reveal has its own result");
+});
+
 test("hidden word seals both guesses, spends one piece per word, and keeps the same envelopes in round two", () => {
   const third = { id: "c", name: "고래" };
   const balances = new Map([...duo, third].map(seat => [seat.id, 2]));

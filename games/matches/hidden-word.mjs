@@ -121,12 +121,22 @@ function probeWord(game, seat, word) {
   return true;
 }
 
+// The last checks lie on the table where my word is chosen: my words once, then each checked word on its own line over
+// its similarity to each of them, so a long checked word stays whole and the columns stay my words.
+function recentProbeBoard(game, seat) {
+  const own = game.envelopes[seat.envelope];
+  return { ...board("최근 확인한 단어", own.length, [...own.map(word => ({ text: word, tone: "gold", role: "own" })),
+    ...seat.probes.slice(-3).reverse().flatMap(row => [{ text: row.word, detail: row.scores ? undefined : "유사도 데이터 없음", role: "probe" },
+      ...(row.scores ?? []).map(score => ({ text: percent(score), tone: score >= threshold ? "mint" : undefined, role: "score" }))])], "word-recent"), role: "table" };
+}
+
+// The whole record is consulted in the sheet or the side panel, one column per word of mine at every size.
 function probeBoard(game, seat) {
   const own = game.envelopes[seat.envelope];
-  return board("내 유사도 확인 기록", own.length + 1, [{ text: "확인한 단어", tone: "muted" },
+  return { ...board("내 유사도 확인 기록", own.length + 1, [{ text: "확인한 단어", tone: "muted" },
     ...own.map(word => ({ text: word, tone: "gold", detail: word === seat.firstWord ? "1라운드 사용" : undefined })),
     ...seat.probes.flatMap(row => [{ text: row.word, detail: row.scores ? undefined : "유사도 데이터 없음" },
-      ...own.map((_, index) => row.scores ? { text: percent(row.scores[index]), tone: row.scores[index] >= threshold ? "mint" : undefined } : {})])]);
+      ...own.map((_, index) => row.scores ? { text: percent(row.scores[index]), tone: row.scores[index] >= threshold ? "mint" : undefined } : {})])], "word-probes"), role: "info" };
 }
 
 function chooseWord(game, seat, word, now) {
@@ -281,10 +291,9 @@ function titleAndHelp(game, own) {
   const presenter = seatFor(game, speaker);
   const period = `${round}라운드 · ${stage}차`;
   if (phase === "hints") {
-    const used = game.hints.filter(hint => hint.stage === stage).length;
     return { title: `${period} · ${presenter.name}의 힌트 제시`,
       help: own === presenter ? `한글 명사를 입력해요. 고유명사도 쓸 수 있어요. ${threshold}% 이상이면 바로 추리가 시작돼요. ` +
-        `${hintLimit}개 안에 나오지 않거나 시간이 끝나면 가장 가까운 단어가 공개돼요. 이번 차수 힌트 ${used}/${hintLimit}` :
+        `${hintLimit}개 안에 나오지 않거나 시간이 끝나면 가장 가까운 단어가 공개돼요.` :
         `출제자가 힌트를 입력하고 있어요. ${threshold}% 이상이 나오거나 힌트 ${hintLimit}개가 끝나면 추리가 시작돼요.` };
   }
   if (phase === "guesses") return { title: `${period} · ${presenter.name}의 단어 추리`,
@@ -293,6 +302,33 @@ function titleAndHelp(game, own) {
   const last = game.history.at(-1);
   return { title: game.showSecret ? `${period} · 정답 ${game.secret}` : `${period} · 정답자 없음`,
     help: last.presenterPoints ? `${presenter.name} +${last.presenterPoints}점` : undefined };
+}
+
+// What the hint and the answer rest on, kept on the table: the hints of this stage against the limit and the threshold
+// while hints are given, and the points at stake (scoreGuesses) while hints are given and answers written.
+function gaugeBoard(game) {
+  const { stage, round, phase } = game;
+  const cells = phase === "hints" ? [
+    { text: `${game.hints.filter(hint => hint.stage === stage).length}/${hintLimit}`, detail: "힌트", role: "count" },
+    { text: `${threshold}% 이상이면 바로 추리`, role: "threshold" },
+  ] : [];
+  cells.push({ text: `맞히면 +${round}점`, role: "stake", tone: "mint" },
+    { text: `아무도 못 맞히면 출제자 +${stage * round}점`, role: "stake" });
+  return { ...board("판돈", cells.length, cells, "word-gauge"), role: "table", keep: true };
+}
+
+// The seats on the table in seat order, with their match points, mine marked, the seat setting now and the seats that
+// have set this round. The order of the seats still to set is not shown: nobody has seen it yet. Neither the label nor
+// the style reads as a roster to the shared fit, which would put the seats away first; on an upright phone the answers
+// of earlier stages go before them.
+function seatBoard(game, own) {
+  const setting = ["hints", "guesses", "scored"].includes(game.phase) ? game.speaker : undefined;
+  const done = new Set(setting ? game.order.slice(0, game.order.indexOf(setting)) : []);
+  return { ...board("자리", game.seats.length, game.seats.map(seat => {
+    const mark = seat.id === setting ? "출제 중" : done.has(seat.id) ? "출제 완료" : undefined;
+    return { text: seat.name, detail: seat.left ? "자리 비움" : `${seat.points}점`, tone: seat.left ? "empty" : undefined,
+      role: seat === own ? "me" : "seat", caption: seat === own ? ["나", mark].filter(Boolean).join(" · ") : mark };
+  }), "word-players"), role: "table" };
 }
 
 // Every hint of the word in play is one record, in the order given, each stage opened by its mark. It never leaves the table.
@@ -358,9 +394,13 @@ export const hiddenWord = {
     const own = seatFor(game, id);
     const { phase, stage, speaker } = game;
     const isPresenter = id === speaker;
-    const boards = [publicScores(game)];
+    const boards = [];
     const view = { ...titleAndHelp(game, own), phase, dueAt: phase === "finished" ? undefined : game.dueAt, boards, layout: "word" };
+    if (phase === "hints" || phase === "guesses") boards.push(gaugeBoard(game));
     if (phase === "scored") boards.push(resultBoard(game));
+    // The seats stand first on screen (match.css) but after the gauge or the reveal here, so that the shared fit takes
+    // the answers and my word away before them.
+    boards.push(phase === "finished" ? publicScores(game) : seatBoard(game, own));
     // My own word comes first so that it can stand in the header line of the hints (match.css).
     if (own?.word) boards.push(board("내 비밀 단어", 1, [{ text: own.word, tone: "gold" }], "word-secret"));
     if (game.hints.length) boards.push(hintBoard(game));
@@ -372,6 +412,7 @@ export const hiddenWord = {
     if (phase === "choose" && !own.word) view.groups = [group("내 봉투", wordChoices(game, own)
       .map(word => control(word, { type: "choose", value: word }, "gold")))];
     if (phase === "choose" && game.round === 1) view.entry = textEntry("유사도를 확인할 단어", { type: "probe" }, "유사도 확인", 15);
+    if (own.probes?.length && phase === "choose") boards.push(recentProbeBoard(game, own));
     if (own.probes?.length && (phase === "choose" || phase === "hints" && isPresenter)) boards.push(probeBoard(game, own));
     if (phase === "hints" && isPresenter) view.entry = textEntry("힌트 단어", { type: "hint" }, "유사도 공개", 15);
     if (phase === "guesses" && !isPresenter && !game.guesses.has(id)) {
