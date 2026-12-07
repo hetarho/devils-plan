@@ -225,6 +225,12 @@ function Rack({
   );
 }
 
+/** A rock flying off a collapsed stand: its animation and the copy that flies (a cancelled flight never removes it). */
+interface Flying {
+  cancel: () => void;
+  ghost: Element | null;
+}
+
 interface Fallen {
   node: Node;
   box: Box;
@@ -264,7 +270,7 @@ export function ShelfGame({
   const letGo = useRef<DOMRect | undefined>(undefined);
   // The rocks each stand drew last, kept so a collapse throws them from where they lay.
   const piles = useRef<Fallen[][]>([]);
-  const flights = useRef(new Set<{ cancel: () => void }>());
+  const flights = useRef(new Set<Flying>());
   const timers = useRef<number[]>([]);
   const dragging = useRef<number | undefined>(undefined);
   const hold = useRef<Carry | undefined>(undefined);
@@ -274,7 +280,10 @@ export function ShelfGame({
   const kind = trayKind(heavy, selfId);
 
   const land = useCallback(() => {
-    for (const flight of flights.current) flight.cancel();
+    for (const flight of flights.current) {
+      flight.cancel();
+      flight.ghost?.remove();
+    }
     flights.current.clear();
   }, []);
 
@@ -302,7 +311,10 @@ export function ShelfGame({
     const going = flights.current;
     return () => {
       for (const timer of waiting) window.clearTimeout(timer);
-      for (const flight of going) flight.cancel();
+      for (const flight of going) {
+        flight.cancel();
+        flight.ghost?.remove();
+      }
       going.clear();
     };
   }, []);
@@ -439,14 +451,21 @@ export function ShelfGame({
             fade: true,
           });
           if (!flight) continue;
-          flights.current.add(flight);
+          const last = document.body.lastElementChild;
+          const ghost = last?.classList.contains('motion-ghost') ? last : null;
+          const flying: Flying = {
+            cancel: () => {
+              flight.cancel();
+            },
+            ghost,
+          };
+          flights.current.add(flying);
           const settle = () => {
-            flights.current.delete(flight);
+            flights.current.delete(flying);
           };
           flight.then(settle, settle);
-          const ghost = document.body.lastElementChild;
           const tilt = order % 2 ? 1 : -1;
-          if (ghost?.classList.contains('motion-ghost')) {
+          if (ghost) {
             wave(
               ghost,
               [

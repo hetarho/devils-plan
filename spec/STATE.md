@@ -35,12 +35,10 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | doing@261207.gate | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
 | T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 T194 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T168
 - gusta-implement-task T190
 - gusta-implement-task T136
