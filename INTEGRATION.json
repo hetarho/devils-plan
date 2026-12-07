@@ -679,6 +679,22 @@
       "at": "2026-12-07T04:50:40.497Z",
       "agentChecks": [],
       "verificationCommands": []
+    },
+    "c97bf3bf329720491d0d3761": {
+      "id": "c97bf3bf329720491d0d3761",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "readview",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-readview-8b02793a",
+      "head": "8a9876f79fb97622c817c89217b7d9e24ec30e05",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-07T04:50:44.668Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
