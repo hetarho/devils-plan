@@ -1,5 +1,9 @@
 import type { RoomView } from '@archive/contracts';
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
+import { screenFor } from '../games/index.ts';
+import { MatchTable } from '../match/MatchTable.tsx';
+import type { OnPlay } from '../match/match-view.ts';
+import { SharedSlot } from '../match/NodeSlot.tsx';
 import type { Session } from '../net/session.ts';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
@@ -9,8 +13,8 @@ import { PlayWarnings } from './warnings-context.ts';
 import { createWarningStore } from './warnings.ts';
 
 /**
- * A running game or its result inside the play shell. The table is a placeholder until the game screens of
- * T166 onward fill it; the shell, the status strip, the clock and the warning are final.
+ * A running game or its result inside the play shell. A game the server draws with boards and controls plays on
+ * the generic match renderer; a game with a screen of its own shows a placeholder until its screen task.
  */
 export function PlayRoom({
   store,
@@ -42,7 +46,44 @@ export function PlayRoom({
     [warnings],
   );
 
+  // The box the match files its standings and records into, shown in the game information (legacy #table-info).
+  const info = useMemo(() => {
+    const box = document.createElement('div');
+    box.className = 'table-info';
+    return box;
+  }, []);
+  const { gameIndex, matchId } = view;
+  const onPlay = useCallback<OnPlay>(
+    (_trigger, turn, action) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action: action as { type: string },
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   const status = statusModel(view);
+  const match = view.match;
+  const screen = view.gameId ? screenFor(view.gameId, match) : undefined;
+  const table =
+    match && view.gameId && screen?.kind === 'match' ? (
+      <MatchTable
+        key={`${view.code}/${String(matchId)}/${String(gameIndex)}`}
+        gameId={view.gameId}
+        view={match}
+        selfId={view.selfId}
+        serverTime={view.serverTime}
+        onPlay={onPlay}
+        info={info}
+      />
+    ) : status.finished ? undefined : (
+      <p className="empty-list" role="status">
+        이 게임 화면은 이어지는 작업에서 옮겨 와요.
+      </p>
+    );
   return (
     <PlayWarnings.Provider value={warnings}>
       <PlayShell
@@ -56,13 +97,8 @@ export function PlayRoom({
           warnings.getState().clear();
           session.leave();
         }}
-        table={
-          status.finished ? undefined : (
-            <p className="empty-list" role="status">
-              게임 화면은 이어지는 작업에서 옮겨 와요.
-            </p>
-          )
-        }
+        table={table}
+        tableInfo={<SharedSlot node={info} />}
       />
     </PlayWarnings.Provider>
   );

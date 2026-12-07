@@ -5,6 +5,10 @@ import { AnswerClock } from './AnswerClock.tsx';
 import { GameWarning } from './GameWarning.tsx';
 import type { ClockModel, StandingRow, StatusModel } from './play-model.ts';
 import type { WarningStore } from './warnings.ts';
+// The legacy page order: tabletop, match, tables, then play, so the shell's rules win as before.
+import './styles/tabletop.css';
+import '../match/styles/match.css';
+import './styles/tables.css';
 import './styles/play.css';
 import './styles/root.css';
 
@@ -48,6 +52,8 @@ export interface PlayShellProps {
   warnings: WarningStore;
   connectionLost: boolean;
   onLeave: () => void;
+  /** The table's own game information (standings and records a match files there), after the room score. */
+  tableInfo?: ReactNode;
   /** A viewer that is not seated sees "관전 중". */
   onClockExpire?: (() => void) | undefined;
 }
@@ -56,7 +62,8 @@ function Information({
   standings,
   winner,
   roomScore,
-}: Pick<PlayShellProps, 'standings' | 'winner' | 'roomScore'>) {
+  tableInfo,
+}: Pick<PlayShellProps, 'standings' | 'winner' | 'roomScore' | 'tableInfo'>) {
   return (
     <>
       {winner && (
@@ -82,6 +89,7 @@ function Information({
           <span>방 누적 점수</span> <b className="display-text">{roomScore}</b>
         </p>
       )}
+      {tableInfo}
     </>
   );
 }
@@ -186,6 +194,7 @@ export function PlayShell(props: PlayShellProps) {
               standings={props.standings}
               {...(props.winner ? { winner: props.winner } : {})}
               {...(props.roomScore ? { roomScore: props.roomScore } : {})}
+              tableInfo={props.tableInfo}
             />
           </div>
           <div id="round-actions">{actions}</div>
@@ -204,6 +213,7 @@ export function PlayShell(props: PlayShellProps) {
             standings={props.standings}
             {...(props.winner ? { winner: props.winner } : {})}
             {...(props.roomScore ? { roomScore: props.roomScore } : {})}
+            tableInfo={props.tableInfo}
           />
         </div>
       </Sheet>
