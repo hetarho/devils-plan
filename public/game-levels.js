@@ -5,9 +5,11 @@ export const GAME_LEVEL_IDS = Object.freeze(["easy", "normal", "hard"]);
 export const LEVEL_LABELS = Object.freeze({ easy: "쉬움", normal: "보통", hard: "어려움" });
 
 const freezeValue = value => (Array.isArray(value) ? Object.freeze([...value]) : value);
-const entry = (key, label, unit, easy, normal, hard) => Object.freeze({
-  key, label, unit, easy: freezeValue(easy), normal: freezeValue(normal), hard: freezeValue(hard),
+// `show` optionally turns a numeric value into its shown text, such as a board side into a square.
+const entry = (key, label, unit, easy, normal, hard, show) => Object.freeze({
+  key, label, unit, easy: freezeValue(easy), normal: freezeValue(normal), hard: freezeValue(hard), ...(show && { show }),
 });
+const square = side => side + "×" + side;
 const values = (...entries) => Object.freeze({ values: Object.freeze(entries) });
 
 // A value is a number, a [min, max] range, a short Korean string, or a boolean for a rule only some levels turn on.
@@ -29,6 +31,17 @@ export const GAME_LEVELS = Object.freeze({
   // GAMES-16 fixes 20 seconds at normal, longer on easy and shorter on hard.
   "memory-hands": values(
     entry("observe", "카드 보는 시간", "초", 24, 20, 14),
+  ),
+  // GAMES-10 and GAMES-16: Count the Rectangles plays these values in the main match, the exile match and inside Either Or.
+  "rect-sum": values(
+    entry("size", "판 크기", "", 4, 6, 8, square),
+    entry("blank", "빈칸 비율", "%", 50, 40, 30),
+    entry("negative", "음수 숫자", "", false, false, true),
+  ),
+  // The five changes themselves are fixed (SPOT_DIFFERENCE_COUNT); the 120-second tie-break watch is not a level value.
+  "spot-diff": values(
+    entry("watch", "보는 시간", "초", 200, 180, 100),
+    entry("turned", "돌아간 물건", "개", 0, 1, 2),
   ),
   "secret-code": values(
     // Hard withholds "가운데 두 번호의 합".
@@ -58,10 +71,10 @@ const isRange = value => Array.isArray(value);
 const sameValue = (a, b) => (isRange(a) && isRange(b) ? a[0] === b[0] && a[1] === b[1] : a === b);
 const differs = row => GAME_LEVEL_IDS.some(level => !sameValue(row[level], row.easy));
 
-function display(value, unit) {
+function display(value, unit, show = String) {
   if (typeof value === "boolean") return value ? "있음" : "없음";
-  if (isRange(value)) return value[0] + "~" + value[1] + unit;
-  return value + unit;
+  if (isRange(value)) return show(value[0]) + "~" + show(value[1]) + unit;
+  return show(value) + unit;
 }
 
 function span(row) {
@@ -70,7 +83,7 @@ function span(row) {
   if (typeof first === "number" || isRange(first)) {
     const low = Math.min(...levelValues.map(value => (isRange(value) ? value[0] : value)));
     const high = Math.max(...levelValues.map(value => (isRange(value) ? value[1] : value)));
-    return low + "~" + high + row.unit;
+    return (row.show ?? String)(low) + "~" + (row.show ?? String)(high) + row.unit;
   }
   if (typeof first === "boolean") {
     return GAME_LEVEL_IDS.filter(level => row[level]).map(level => LEVEL_LABELS[level]).join("·") + "에서 있음";
@@ -99,7 +112,7 @@ export function levelRows(gameId, level, { variant, previous } = {}) {
   const compare = level !== "random" && GAME_LEVEL_IDS.includes(previous) && previous !== level;
   const rows = (table.values ?? []).filter(differs).map(row => {
     if (level === "random") return { key: row.key, label: row.label, text: span(row) };
-    const shown = { key: row.key, label: row.label, text: display(row[level], row.unit) };
+    const shown = { key: row.key, label: row.label, text: display(row[level], row.unit, row.show) };
     const moved = compare ? change(row[level], row[previous]) : undefined;
     return moved ? { ...shown, change: moved } : shown;
   });

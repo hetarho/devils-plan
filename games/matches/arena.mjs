@@ -1,3 +1,4 @@
+import { levelValues } from "../../public/game-levels.js";
 import { atLeast, botLevel, botDueAt, levelTable, scheduleBots } from "../bot-level.mjs";
 import { randomSource, range } from "../toolkit.mjs";
 import { drawSpotScene, SPOT_CELL_COUNT, SPOT_DIFFERENCE_COUNT } from "./spot-scenes.mjs";
@@ -82,8 +83,8 @@ function rectangleRound(game, now) {
   game.round += 1;
   game.turn += 1;
   const { size, random } = game;
-  const blankChance = { easy: 5, normal: 4, hard: 3 }[game.difficulty];
-  const signed = game.difficulty === "hard";
+  const { blank, negative: signed } = levelValues("rect-sum", game.difficulty);
+  const blankChance = blank / 10;
   game.numbers = range(size ** 2).map(() => {
     if (random.int(1, 10) <= blankChance) return 0;
     const value = random.int(1, 4);
@@ -165,7 +166,7 @@ const rectangles = {
     // rectSolo, rectWins and rectGoal let Either Or seat its solo players and run its one-answer extra duel.
     game.winsToQualify = settings.rectWins ?? (game.exile ? 1 : 2);
     game.goal = settings.rectGoal;
-    game.size = { easy: 4, normal: 6, hard: 8 }[difficulty] ?? 6;
+    game.size = levelValues("rect-sum", difficulty).size;
     game.drafted = Array.isArray(settings.rectSolo);
     const solo = new Set(game.exile ? game.seats.map(seat => seat.id) : settings.rectSolo ?? []);
     for (const seat of game.seats) if (solo.has(seat.id)) seat.team = seat.id;
@@ -314,7 +315,6 @@ function settle(game, order, value, label) {
   for (const seat of order) if (seat.left) game.result.scores[seat.id] = 0;
 }
 
-const spotWatch = { easy: 200000, normal: 180000, hard: 100000 };
 const spotPlaying = (game, seat) => !seat.left && (!game.tieSeats || game.tieSeats.has(seat.id));
 
 function spotCompare(a, b) {
@@ -333,7 +333,7 @@ function spotRound(game, now) {
   game.phase = "observe";
   const { key, theme, before, after, changed } = drawSpotScene(game.spotDeck, game.random, game.difficulty);
   Object.assign(game, { sceneKey: key, theme, before, after, changed });
-  game.dueAt = now + (game.tieSeats ? 120000 : spotWatch[game.difficulty] ?? spotWatch.normal);
+  game.dueAt = now + (game.tieSeats ? 120000 : levelValues("spot-diff", game.difficulty).watch * 1000);
   for (const player of game.seats) {
     player.markers = [];
     player.locked = !spotPlaying(game, player);

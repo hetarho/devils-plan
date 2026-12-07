@@ -57,3 +57,19 @@ test("levelRows gives the shown text, the change against the previous level and 
   assert.deepEqual(levelRows("no-such-game", "normal"), { same: false, rows: [] });
   assert.deepEqual(levelRows("no-such-game", "normal", { variant: "exile", previous: "easy" }), { same: false, rows: [] });
 });
+
+test("Count the Rectangles and Spot the Difference read their level values from the table", () => {
+  assert.deepEqual(levelValues("rect-sum", "easy"), { size: 4, blank: 50, negative: false });
+  assert.deepEqual(levelValues("rect-sum", "hard"), { size: 8, blank: 30, negative: true });
+  assert.deepEqual(levelValues("spot-diff", "normal"), { watch: 180, turned: 1 });
+
+  const hard = levelRows("rect-sum", "hard", { previous: "normal" }).rows;
+  assert.deepEqual(hard.map(row => [row.key, row.text, row.change]),
+    [["size", "8×8", "up"], ["blank", "30%", "down"], ["negative", "있음", "changed"]]);
+  for (const level of GAME_LEVEL_IDS) {
+    assert.deepEqual(levelRows("rect-sum", level, { variant: "exile" }), levelRows("rect-sum", level));
+  }
+  assert.equal(levelRows("rect-sum", "random").rows[0].text, "4×4~8×8");
+  assert.equal(levelRows("spot-diff", "easy").rows.find(row => row.key === "watch").text, "200초");
+  assert.equal(levelRows("spot-diff", "hard", { previous: "normal" }).rows.find(row => row.key === "turned").change, "up");
+});
