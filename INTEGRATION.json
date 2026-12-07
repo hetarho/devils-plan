@@ -692,11 +692,15 @@
       "branch": "gusta-session-start-readview-8b02793a",
       "head": "eaa5cdb972f87acc6196083aca85b765f6362371",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T06:19:39.088Z",
+      "status": "withdrawn",
+      "at": "2026-12-07T07:46:58.416Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "superseded by readview2: owner landed T116-T122 via liveend; report ownership moved"
+      "reason": "readview superseded by readmore; its tasks landed via the owner's liveend run",
+      "withdrawn": {
+        "at": "2026-12-07T07:46:58.416Z",
+        "from": "paused"
+      }
     },
     "bd1f03a9de208b813fc1161e": {
       "id": "bd1f03a9de208b813fc1161e",
