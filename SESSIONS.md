@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| readmore | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T06:20Z | 2026-12-07T06:35Z | T125 | gusta-session-start-readmore-4f2c7c6f | 406d870dbcdb | ccdcc4a0d9979876a7fa1287 |
+| readmore | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T06:20Z | 2026-12-07T06:38Z | - | gusta-session-start-readmore-4f2c7c6f | 406d870dbcdb | ccdcc4a0d9979876a7fa1287 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -83,8 +83,10 @@
 |---|---|---|---|---|
 | T123 | readmore | gusta-session-start-readmore-4f2c7c6f | aa8c4827e4f1 | 2026-12-07T06:26Z |
 | T124 | readmore | gusta-session-start-readmore-4f2c7c6f | d9460cd387f4 | 2026-12-07T06:34Z |
+| T125 | readmore | gusta-session-start-readmore-4f2c7c6f | 406d870dbcdb | 2026-12-07T06:38Z |
 
 ## log
+- 261207 T125 done
 - 261207 sketch arch-rebuild resume stage 4 (owner: start now, tasks from T127; remaining T110 T123-T126 left to running sessions)
 - 261207 T124 done
 - 261207 T123 done
@@ -104,4 +106,3 @@
 - 261207 T108 done
 - 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
 - 261207 gusta-create-task review/live-information-261207 start
-- 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
