@@ -692,11 +692,11 @@
       "branch": "gusta-session-start-readview-8b02793a",
       "head": "eaa5cdb972f87acc6196083aca85b765f6362371",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T06:19:36.420Z",
+      "status": "paused",
+      "at": "2026-12-07T06:19:39.088Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "superseded by readview2: owner landed T116-T122 via liveend; report ownership moved"
     },
     "bd1f03a9de208b813fc1161e": {
       "id": "bd1f03a9de208b813fc1161e",
