@@ -90,6 +90,7 @@
 | T120 | readview | gusta-session-start-readview-8b02793a | 6735efe46ce5 | 2026-12-07T05:18Z |
 
 ## log
+- 261207 sketch arch-rebuild stage 1 saved (ready, resume at stage 4 after T125); match-records stage 1 saved (open, not tasked)
 - 261207 T120 done
 - 261207 T119 done
 - 261207 T107 done
@@ -109,4 +110,3 @@
 - 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
 - 261207 돼지 저금통과 경기·누적 점수의 기획 발행 대기 해소. 최종 순위 우선 T117과 함께 origin/main be44ddc에 반영.
 - 261207 T115 done
-- 261207 T114 done
