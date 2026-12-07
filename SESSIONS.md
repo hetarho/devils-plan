@@ -87,6 +87,7 @@
 - 261207 parked T178: 프리뷰 호스트는 주인이 손으로 연다: deploy/edge/conf.d/devils-plan-next.caddy를 /srv/edge/conf.d/에 복사하고 /srv/edge/.env에 DEVILS_PLAN_NEXT_DOMAIN을 둔 뒤 edge Caddy를 reload, DNS 레코드 추가(Cloudflare 프록시 끔). VPS가 새 GHCR 패키지 devils-plan-api·devils-plan-static을 pull할 수 있어야 한다(공개 전환 또는 VPS docker login). 저장소 변수 NEXT_SITE_ORIGIN을 두면 워크플로가 / 와 /api/health를 확인한다. 그 뒤 T178 post-land 확인(/, /api/health, /ws).
 - 261207 decided T178: api 이미지 태그와 웹 빌드 버전을 무엇으로 둘까 → apps/server·packages를 바꾼 마지막 커밋 SHA로 둔다; 정적 이미지는 커밋 SHA (대안: 둘 다 커밋 SHA | 정적이 VPS의 api 태그를 읽어 빌드) — 웹 빌드가 매 push마다 새 버전이면 api는 재시작하지 않으므로 열린 앱이 버전 불일치로 계속 reload된다; 웹만 바뀐 업데이트는 다음 페이지 로드부터 적용. DB는 edge 망에 올리지 않고 스택 내부망에만 둔다(impl notes는 전부 edge) — 다른 프로젝트가 DB에 닿을 이유가 없다.
 - 261207 decided T192: challenge-view.js (the puzzle grids and answer form of Cube Count and Flags) is not ported in T192: it belongs to T167's games/cube-count and games/flag-memory screens (alt: duplicate it under results/ | park); T192 covers the result sheet, 한 판 더 and the tournament board.
+- 261207 decided T180: T180은 게임 엔진이 모두 notPorted라 게임 시작이 거절되어 AC1(결과까지 진행)·AC3(게임 중 재시작)을 지금 끝낼 수 없음 → 하네스와 가능한 시나리오(PLAY-13 재개, 로비·봇·피커, 재시작 후 방 유지·버전 새로고침)를 먼저 올리고 게임 부분은 test.fixme로 두며 T180 dep에 T154(네모 세기·달라진 그림 찾기, 일반 렌더러)를 추가 (대안: T134 큐브 세기 — 전용 화면 T167까지 기다려야 함 | AC를 로비까지로 낮춤 — 계약상 불가)
 
 ## unlanded
 | id | tag | branch | commit | at |
