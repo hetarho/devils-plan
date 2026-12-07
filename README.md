@@ -98,6 +98,24 @@ docker compose exec -T -e DEVILS_PLAN_API_DOMAIN_PROD=api.devils-plan.haeram.me 
 curl --fail --show-error https://api.devils-plan.haeram.me/api/rooms
 ```
 
+## 도메인 전환 (새 스택)
+
+`devils-plan.haeram.me` 를 VPS의 새 스택(`deploy/next`)이 직접 서비스하게 바꿉니다(ARCH-12, ARCH-13). Cloudflare는 DNS만 맡고 프록시는 끕니다. 새 스택은 `/api/*` 와 `/ws` 를 api 컨테이너로, 나머지를 static 컨테이너로 보내는 한 출처입니다. 전환 전에 안내하지 않으며, 옛 사이트에 열려 있던 방은 전환하는 순간 끝납니다. 옛 스택(`devils-plan-prod`, Worker)은 주인이 전환된 사이트를 확인할 때까지 그대로 둡니다.
+
+전환 전에 새 스택이 VPS에서 돌고 있어야 합니다(`/srv/devils-plan-next` 에서 `deploy.yml` 이 올린 api, static, db).
+
+1. **Caddy 조각**: `/srv/edge/.env` 에 `DEVILS_PLAN_DOMAIN_PROD=devils-plan.haeram.me` 를 추가합니다(`DEVILS_PLAN_API_DOMAIN_PROD` 는 그대로 둡니다). 기존 `/srv/edge/conf.d/devils-plan.caddy` 를 백업한 뒤 저장소의 `deploy/edge/conf.d/devils-plan.caddy` 로 바꾸고, 위 "VPS API와 공용 Caddy" 의 `caddy validate`, `caddy reload` 에 두 변수를 모두 넘겨 반영합니다.
+2. **DNS**: Cloudflare에서 `devils-plan` 의 Worker 커스텀 도메인(Workers & Pages → 해당 Worker → Settings → Domains & Routes)을 지우고, `devils-plan` A 레코드를 `43.203.82.239` 로 **DNS only(프록시 끔)** 로 만듭니다. 인증서는 Caddy가 처음 요청에서 발급하므로 1분쯤 걸릴 수 있습니다.
+3. **확인**: 아래 스크립트가 페이지, `/api/health`, WebSocket(`/ws` 의 `welcome`)과 이 호스트에서 잰 API 응답 시간의 중앙값을 보고합니다. 하나라도 실패하면 종료 코드 1입니다.
+
+   ```sh
+   node scripts/check-site.mjs https://devils-plan.haeram.me
+   ```
+
+4. 확인되면 repo variable `HEALTH_ORIGIN` 을 `https://devils-plan.haeram.me` 로 바꾸고, 옛 `SITE_ORIGIN` 은 지웁니다(옛 사이트에는 `/api/health` 가 없습니다).
+
+**되돌리기**: `devils-plan` A 레코드를 지우고 Worker 커스텀 도메인을 다시 붙입니다(`npx wrangler deploy` 가 `wrangler.jsonc` 의 도메인 설정을 다시 적용합니다). 옛 스택은 그대로 있고 `api.devils-plan` 조각이 남아 있으므로 Worker가 곧바로 다시 서비스합니다. 새 스택에서 진행 중이던 방은 이 시점에 끝납니다. 주인이 전환된 사이트를 확인한 뒤에는 옛 코드, `worker.js`, `wrangler.jsonc`, 옛 이미지를 지웁니다(ARCH-13).
+
 ## FE 배포 (Cloudflare Workers)
 
 Cloudflare Workers Builds에서 GitHub의 `hetarho/devils-plan`을 연결합니다. 운영 브랜치는 `main`이고 저장소 루트에서 빌드합니다.

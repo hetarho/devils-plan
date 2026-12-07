@@ -1,12 +1,28 @@
-# devils-plan production room API. Owned by this repo, copied by
-# hand to /srv/edge/conf.d/ (the shared edge Caddy is not part of the deploy workflow).
+# devils-plan production (ARCH-12, ARCH-13). Owned by this repo, copied by hand to
+# /srv/edge/conf.d/ (the shared edge Caddy is not part of the deploy workflow).
 # Never merge it into another project's fragment.
 #
-# Upstream: the web container's alias on the external `edge` docker network
-# (docker-compose.prod.yml, API_UPSTREAM), plain HTTP/1.1 from node:http, so no h2c.
-# If the container is down only this domain 502s.
+# Two sites:
+#  - the main domain serves the rebuilt stack on one origin: /api/* and the /ws socket go to the
+#    api container, everything else to the static container. Upstreams are their aliases on the
+#    external `edge` docker network (deploy/next/compose.yml), plain HTTP/1.1 on :8080.
+#  - the legacy API domain keeps the old stack (devils-plan-prod) answering until the owner
+#    confirms the switched site; it is also the way back (README, "도메인 전환").
+# If a container is down only this domain 502s.
 #
-# Set DEVILS_PLAN_API_DOMAIN_PROD in /srv/edge/.env before applying this fragment.
+# Set DEVILS_PLAN_DOMAIN_PROD and DEVILS_PLAN_API_DOMAIN_PROD in /srv/edge/.env before applying
+# this fragment.
+{$DEVILS_PLAN_DOMAIN_PROD} {
+	encode zstd gzip
+	@api path /api/* /ws
+	handle @api {
+		reverse_proxy devils-plan-next-api:8080
+	}
+	handle {
+		reverse_proxy devils-plan-next-static:8080
+	}
+}
+
 {$DEVILS_PLAN_API_DOMAIN_PROD} {
 	encode zstd gzip
 	handle /api/* {

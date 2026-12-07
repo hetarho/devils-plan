@@ -34,8 +34,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 T194 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- no runnable task: resolve blocked, parked or deps
+- gusta-implement-task T191
