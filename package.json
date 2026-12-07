@@ -9,6 +9,7 @@
   "scripts": {
     "setup": "pnpm install --frozen-lockfile --offline",
     "dev": "node server.mjs",
+    "golden": "node scripts/golden/run.mjs",
     "test": "node --test test.mjs games/matches/*.test.mjs && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:workspace",
     "typecheck": "tsc -b",
     "lint": "eslint packages apps vitest.config.ts eslint.config.mjs --no-warn-ignored",
