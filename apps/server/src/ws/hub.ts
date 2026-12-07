@@ -37,6 +37,11 @@ export interface HubDeps {
   handlers?: Handlers;
   /** The whole view for one seat; defaults to the lobby view, a running match supplies its own. */
   view?: (seat: Seat) => RoomView;
+  /**
+   * Settles a leaving seat's part in a running match, such as `matches.leave(seat)`, before the lobby
+   * removes the seat.
+   */
+  beforeLeave?: (seat: Seat) => void;
 }
 
 /** One open app, from the transport's point of view. */
@@ -59,7 +64,7 @@ const UNSUPPORTED = '아직 처리할 수 없는 요청이에요.';
 
 const seatKey = (room: Room, playerId: string) => `${room.code}:${playerId}`;
 
-export function createHub({ lobby, version, handlers = {}, view }: HubDeps) {
+export function createHub({ lobby, version, handlers = {}, view, beforeLeave }: HubDeps) {
   const viewOf = view ?? ((seat: Seat) => lobby.view(seat));
   const connections = new Set<State>();
   /** Which connection holds each seat, so one seat is open in one tab at a time (PLAY-13). */
@@ -111,6 +116,7 @@ export function createHub({ lobby, version, handlers = {}, view }: HubDeps) {
     need(seat.room.players.includes(seat.self), 403, NOT_SEATED);
     switch (message.type) {
       case 'room.leave':
+        beforeLeave?.(seat);
         lobby.leave(seat);
         release(state);
         state.peer.send({ type: 'left', room: seat.room.code });

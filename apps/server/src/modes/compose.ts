@@ -1,0 +1,54 @@
+import type { AnyEngine } from '@archive/engine';
+import { createApp } from '../app.ts';
+import { type TimerClock, clearingStore, createMatches, createRoomTimers } from '../match/index.ts';
+import type { Ids, Room, Store } from '../rooms/index.ts';
+import { type Hub, createHub } from '../ws/index.ts';
+import { createModes } from './modes.ts';
+
+// The running server's parts wired together: one room timer set, the store that clears a removed
+// room's timer, the HTTP app, the match runtime with the room modes, and the hub that carries their
+// requests. main.ts supplies the real clock, store, IDs and engines; tests supply fakes.
+
+export interface ServerDeps {
+  clock: TimerClock;
+  store: Store;
+  ids: Ids;
+  version: string;
+  engines: ReadonlyMap<string, AnyEngine>;
+  /** A uniform 32-bit integer for seeds and a random game level. */
+  random(): number;
+  matchId(): string;
+}
+
+export function composeServer(deps: ServerDeps) {
+  const { clock, engines } = deps;
+  const timers = createRoomTimers(clock);
+  const store = clearingStore(deps.store, timers);
+  const { app, lobby } = createApp({ clock, store, ids: deps.ids, version: deps.version });
+  // The match runtime and the hub publish through each other: a timer-driven change reaches every viewer.
+  const joined: { hub?: Hub } = {};
+  const publish = (room: Room) => {
+    joined.hub?.publish(room);
+  };
+  const matches = createMatches({
+    clock,
+    store,
+    timers,
+    engines,
+    random: () => deps.random(),
+    matchId: () => deps.matchId(),
+    publish,
+  });
+  const modes = createModes({ clock, store, lobby, matches, engines, publish });
+  const hub = createHub({
+    lobby,
+    version: deps.version,
+    handlers: { ...matches.handlers(), ...modes.handlers() },
+    view: (seat) => modes.view(seat),
+    beforeLeave: (seat) => {
+      modes.leave(seat);
+    },
+  });
+  joined.hub = hub;
+  return { app, hub, lobby, matches, modes, store, timers };
+}

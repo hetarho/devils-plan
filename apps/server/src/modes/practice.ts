@@ -1,0 +1,101 @@
+import type { ClientMessage } from '@archive/contracts';
+import { GAME_BY_ID, practiceSeatCount } from '@archive/engine';
+import { type Lobby, type Seat, need } from '../rooms/index.ts';
+import type { Matches } from '../match/index.ts';
+import { type ModeRoom, modeRoom } from './model.ts';
+
+// Practice: one person's room, where computers fill the seats of a game that needs opponents
+// (PLAY-7) and a finished game offers 한 판 더 at a chosen difficulty (PLAY-9). Ported from the
+// legacy `seatPracticeBots`, `openLobbyMatch` and the `replay` action (server.mjs).
+
+export type PracticeStart = Omit<Extract<ClientMessage, { type: 'room.start' }>, 'type'>;
+
+export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matches }) {
+  const hostOf = (room: ModeRoom, fallback: Seat): Seat => ({
+    room,
+    self: room.players.find((player) => player.id === room.hostId) ?? fallback.self,
+  });
+
+  /** Empties the seats the room filled for the last game. */
+  function clearBots(room: ModeRoom, host: Seat): void {
+    const ids = room.practiceBots ?? [];
+    for (const player of room.players.filter((entry) => ids.includes(entry.id))) {
+      lobby.setSeat(host, { slot: player.slot, occupied: false });
+    }
+    delete room.practiceBots;
+  }
+
+  /** Fills the room up to `count` seats with computers, in the lowest free slots. */
+  function seatBots(room: ModeRoom, host: Seat, count: number): void {
+    const added: string[] = [];
+    for (let slot = 1; room.players.length < count && slot <= room.settings.capacity; slot += 1) {
+      if (room.players.some((player) => player.slot === slot)) continue;
+      lobby.setSeat(host, { slot, occupied: true });
+      const bot = room.players.find((player) => player.slot === slot);
+      if (bot) added.push(bot.id);
+    }
+    if (added.length) room.practiceBots = added;
+  }
+
+  const practice = {
+    /** Starts the chosen game with the practice seats filled; a refused start leaves the lobby as it was. */
+    start(seat: Seat, body: PracticeStart): void {
+      const room = modeRoom(seat.room);
+      const game = body.game === undefined ? undefined : GAME_BY_ID.get(body.game);
+      // An unknown game or a non-host request gets the match runtime's own refusal, with nothing seated.
+      if (!game || room.hostId !== seat.self.id || room.stage !== 'lobby') {
+        matches.start(seat, body);
+        return;
+      }
+      const host = hostOf(room, seat);
+      const count = practiceSeatCount(game, body.matchVariant);
+      const level = room.settings.botDifficulty;
+      clearBots(room, host);
+      seatBots(room, host, count);
+      const seated = room.practiceBots;
+      if (count > 1 && body.botDifficulty !== undefined) {
+        room.settings.botDifficulty = body.botDifficulty;
+      }
+      try {
+        matches.start(host, body);
+      } catch (error) {
+        clearBots(room, host);
+        if (level === undefined) delete room.settings.botDifficulty;
+        else room.settings.botDifficulty = level;
+        throw error;
+      }
+      if (seated) room.practiceBots = seated;
+    },
+
+    /** 한 판 더: the same game and progression again, at the chosen difficulty and without the picker. */
+    replay(seat: Seat, difficulty: NonNullable<PracticeStart['difficulty']>): void {
+      const room = modeRoom(seat.room);
+      need(room.settings.mode === 'practice', 409, '연습 방에서만 한 판 더를 할 수 있어요.');
+      need(room.hostId === seat.self.id, 403, '방장만 진행할 수 있습니다.');
+      need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
+      const { game, matchVariant } = room.settings;
+      practice.backToLobby(seat);
+      practice.start(seat, {
+        ...(game !== undefined && { game }),
+        difficulty,
+        ...(matchVariant !== undefined && { matchVariant }),
+      });
+    },
+
+    /** 다른 게임 연습하기: back to the picker; the practice computers leave. */
+    backToLobby(seat: Seat): void {
+      const room = modeRoom(seat.room);
+      matches.rematch(seat);
+      clearBots(room, hostOf(room, seat));
+    },
+
+    /** Forgets the seats a finished room filled, after a rematch put it back in the lobby. */
+    clear(seat: Seat): void {
+      const room = modeRoom(seat.room);
+      clearBots(room, hostOf(room, seat));
+    },
+  };
+  return practice;
+}
+
+export type Practice = ReturnType<typeof createPractice>;

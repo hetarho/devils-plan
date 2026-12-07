@@ -1,0 +1,389 @@
+import type { RoomView, ServerMessage } from '@archive/contracts';
+import { type AnyEngine, GAME_IDS, type GameEngine } from '@archive/engine';
+import { describe, expect, it } from 'vitest';
+import { manualTimerClock } from '../match/testing.ts';
+import { memoryStore } from '../rooms/index.ts';
+import { sequenceIds } from '../rooms/testing.ts';
+import { type ModeRoom, composeServer } from './index.ts';
+
+// A fake engine stands in for the game ports: every seat acts once with `done`, computers act a second
+// after the game opens, and seat 0 wins. The room modes are driven through the composed server's hub
+// with a manual clock, as `main.ts` composes them.
+
+interface Sim {
+  options: unknown;
+  bots: boolean[];
+  acted: boolean[];
+  botAt: number;
+  result: { scores: number[]; messages: string[]; pieces: number[] } | null;
+}
+
+const BOT_MS = 1_000;
+
+function settled(state: Sim): Sim {
+  if (!state.acted.every(Boolean)) return state;
+  const n = state.acted.length;
+  const scores = state.acted.map((_, seat) => (n - seat) / n);
+  return {
+    ...state,
+    result: {
+      scores,
+      messages: scores.map((score) => `${String(Math.round(score * 100))}점`),
+      pieces: scores.map((_, seat) => (seat === 0 ? 2 : 0)),
+    },
+  };
+}
+
+const next = (state: Sim) => ({
+  state,
+  deadline:
+    state.result || !state.bots.some((bot, seat) => bot && !state.acted[seat]) ? null : state.botAt,
+});
+
+const leaves: { seat: number; players: number }[] = [];
+let playersNow = () => 0;
+
+const fake: GameEngine<Sim, { type: string }, object, unknown> = {
+  id: 'fake',
+  version: 1,
+  create(options, _seed, seats, now) {
+    const bots = seats.map((seat) => seat.bot);
+    return next({
+      options,
+      bots,
+      acted: bots.map(() => false),
+      botAt: now + BOT_MS,
+      result: null,
+    });
+  },
+  act(state, seat, action) {
+    if (action.type !== 'done' || state.acted[seat]) return { reason: '이미 마쳤어요.' };
+    return next(settled({ ...state, acted: state.acted.map((value, i) => value || i === seat) }));
+  },
+  advance(state, now) {
+    if (state.result || now < state.botAt) return next(state);
+    return next(
+      settled({ ...state, acted: state.acted.map((value, i) => value || state.bots[i] === true) }),
+    );
+  },
+  leave(state, seat) {
+    leaves.push({ seat, players: playersNow() });
+    return next(settled({ ...state, acted: state.acted.map((value, i) => value || i === seat) }));
+  },
+  view: (state) => ({ phase: state.result ? 'finished' : 'play' }),
+};
+
+const START = 1_800_000_000_000;
+const device = (n: number) => `device-${String(n).padStart(10, '0')}`;
+
+function setup() {
+  const clock = manualTimerClock(START);
+  let seeds = 11;
+  let matchIds = 0;
+  const server = composeServer({
+    clock,
+    store: memoryStore(),
+    ids: sequenceIds(),
+    version: 'test',
+    engines: new Map<string, AnyEngine>(GAME_IDS.map((id) => [id, fake as unknown as AnyEngine])),
+    random: () => seeds++,
+    matchId: () => `match-${String(++matchIds)}`,
+  });
+
+  function connect(deviceId: string, resume?: { room: string; token: string }) {
+    const inbox: ServerMessage[] = [];
+    const connection = server.hub.connect({ send: (message) => inbox.push(message) });
+    const send = (message: object) => {
+      connection.receive(JSON.stringify(message));
+    };
+    send({ type: 'hello', deviceId, version: 'test', ...(resume && { resume }) });
+    const last = (): RoomView | undefined =>
+      inbox.flatMap((message) => (message.type === 'view' ? [message.view] : [])).at(-1);
+    const error = () => inbox.filter((message) => message.type === 'error').at(-1);
+    return { inbox, send, last, error };
+  }
+
+  function open(body: object) {
+    const host = server.lobby.create({ title: '모드 방', name: '호스트', ...body }, device(1));
+    const room = host.room as ModeRoom;
+    playersNow = () => room.players.length;
+    const a = connect(device(1), { room: room.code, token: host.token });
+    return { room, a, join: (n: number, name: string) => join(room, n, name) };
+  }
+
+  function join(room: ModeRoom, n: number, name: string) {
+    const peer = connect(device(n));
+    peer.send({ type: 'room.join', room: room.code, name });
+    return peer;
+  }
+
+  const act = { gameIndex: 0, turn: 0, action: { type: 'done' } };
+  return { clock, server, open, act };
+}
+
+describe('practice room', () => {
+  it('seats practice computers, offers 한 판 더 at a chosen difficulty and clears them for the picker', () => {
+    const { clock, open, act } = setup();
+    const { room, a } = open({ mode: 'practice', startingPieces: 1 });
+    a.send({ type: 'room.start', game: 'gem-exchange', difficulty: 'easy', botDifficulty: 'hard' });
+    expect(room.stage).toBe('question');
+    // The legacy practice seats: up to four at a table, computers beside the one person.
+    expect(room.players.map((player) => player.name)).toEqual([
+      '호스트',
+      '컴퓨터 1',
+      '컴퓨터 2',
+      '컴퓨터 3',
+    ]);
+    expect(room.settings.botDifficulty).toBe('hard');
+    expect(room.match?.difficulty).toBe('easy');
+
+    a.send({ type: 'game.act', ...act });
+    clock.advance(1_000);
+    expect(room.stage).toBe('finished');
+    expect(a.last()?.players[0]).toMatchObject({ pieces: 3, piecesEarned: 2 });
+
+    // 한 판 더 starts the same game at once at the chosen level, with fresh scores and starting pieces.
+    a.send({ type: 'room.replay', difficulty: 'hard' });
+    expect(room.stage).toBe('question');
+    expect(room.match).toMatchObject({ id: 'match-2', gameId: 'gem-exchange', difficulty: 'hard' });
+    expect(room.settings.botDifficulty).toBe('hard');
+    expect(room.players).toHaveLength(4);
+    expect(a.last()?.players.map((player) => [player.score, player.pieces])).toEqual([
+      [0, 1],
+      [0, 1],
+      [0, 1],
+      [0, 1],
+    ]);
+
+    // 다른 게임 연습하기: the picker again, without the computers.
+    a.send({ type: 'game.act', ...act });
+    clock.advance(1_000);
+    a.send({ type: 'room.rematch' });
+    expect(room.stage).toBe('lobby');
+    expect(room.players.map((player) => player.name)).toEqual(['호스트']);
+    expect(room.practiceBots).toBeUndefined();
+  });
+
+  it('seats nobody for a game played alone and leaves the lobby as it was when a start is refused', () => {
+    const { open } = setup();
+    const { room, a } = open({ mode: 'practice' });
+    a.send({ type: 'room.start', game: 'cube-count' });
+    expect(room.players).toHaveLength(1);
+    expect(room.stage).toBe('question');
+
+    const second = open({ mode: 'practice' });
+    second.a.send({ type: 'room.start', game: 'no-such-game' });
+    expect(second.a.error()).toMatchObject({ type: 'error', message: '게임을 하나 골라 주세요.' });
+    expect(second.room.players).toHaveLength(1);
+    expect(second.room.practiceBots).toBeUndefined();
+  });
+
+  it('refuses 한 판 더 outside practice and before the result', () => {
+    const { open } = setup();
+    const { a } = open({ mode: 'casual' });
+    a.send({ type: 'room.replay', difficulty: 'hard' });
+    expect(a.error()).toMatchObject({ message: '연습 방에서만 한 판 더를 할 수 있어요.' });
+    const practice = open({ mode: 'practice' });
+    practice.a.send({ type: 'room.replay', difficulty: 'hard' });
+    expect(practice.a.error()).toMatchObject({
+      message: '게임을 끝낸 후 다시 시작할 수 있습니다.',
+    });
+  });
+});
+
+describe('casual room', () => {
+  it('keeps the lobby, the earned pieces and the cumulative score after a result', () => {
+    const { clock, open, act } = setup();
+    const { room, a, join } = open({ mode: 'casual', startingPieces: 1 });
+    const b = join(2, '손님');
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    a.send({ type: 'game.act', ...act });
+    b.send({ type: 'game.act', ...act });
+    clock.advance(0);
+    expect(room.stage).toBe('finished');
+    a.send({ type: 'room.rematch' });
+    expect(room.stage).toBe('lobby');
+    expect(room.players.map((player) => [player.name, player.pieces])).toEqual([
+      ['호스트', 3],
+      ['손님', 1],
+    ]);
+    expect(b.last()?.mode).toBe('casual');
+  });
+
+  it('reserves a piece only for a preset series, on the game it applies to', () => {
+    const { open } = setup();
+    const { room, a } = open({ games: ['cube-count', 'gem-exchange'], startingPieces: 1 });
+    a.send({ type: 'room.pieces', gameIndex: 0, use: true });
+    expect(room.players[0]?.pieceReserved).toBe(true);
+    expect(a.last()?.pieceTarget).toBe(0);
+    a.send({ type: 'room.pieces', gameIndex: 1, use: true });
+    expect(a.error()).toMatchObject({ message: '지금은 피스 사용을 예약할 수 없어요.' });
+
+    const lobby = open({ mode: 'casual', startingPieces: 1 });
+    lobby.a.send({ type: 'room.pieces', gameIndex: 0, use: true });
+    expect(lobby.a.error()).toMatchObject({ message: '지금은 피스 사용을 예약할 수 없어요.' });
+  });
+});
+
+describe('tournament room', () => {
+  it('plays a two-player field to its best-of-three final and returns to the lobby', () => {
+    const { clock, open, act } = setup();
+    const { room, a, join } = open({ mode: 'tournament', startingPieces: 2 });
+    const b = join(2, '손님');
+    b.send({ type: 'room.start' });
+    expect(b.error()).toMatchObject({ message: '방장만 진행할 수 있어요.' });
+
+    a.send({ type: 'room.start' });
+    expect(room.stage).toBe('interlude');
+    expect(a.last()?.tournament).toMatchObject({
+      phase: 'final',
+      stage: { kind: 'final', gameId: 'card-program' },
+      canTryTrial: false,
+    });
+
+    for (let round = 0; round < 2; round += 1) {
+      a.send({ type: 'room.tournament', step: { kind: 'begin' } });
+      expect(room.stage).toBe('question');
+      expect(room.match?.gameId).toBe(round === 0 ? 'card-program' : 'color-path');
+      a.send({ type: 'game.act', ...act });
+      b.send({ type: 'game.act', ...act });
+      expect(room.stage).toBe('finished');
+      b.send({ type: 'room.tournament', step: { kind: 'settle' } });
+      expect(b.error()).toMatchObject({ message: '방장만 진행할 수 있어요.' });
+      a.send({ type: 'room.tournament', step: { kind: 'settle' } });
+    }
+    const [host] = room.players;
+    expect(room.stage).toBe('interlude');
+    expect(a.last()?.tournament).toMatchObject({ champion: host?.id, phase: 'done' });
+    expect(a.last()?.tournament?.lastResult).toMatchObject({ kind: 'final', simulated: false });
+    expect(clock.pending()).toBe(0);
+
+    a.send({ type: 'room.rematch' });
+    expect(room.stage).toBe('lobby');
+    expect(room.tournament).toBeUndefined();
+    expect(room.players.map((player) => player.pieces)).toEqual([2, 2]);
+  });
+
+  it('seats only a stage’s players at its table and plays a table of computers out at once', () => {
+    const { clock, open, act } = setup();
+    const { room, a } = open({ mode: 'tournament' });
+    for (const slot of [2, 3, 4, 5]) a.send({ type: 'room.seat', slot, occupied: true });
+    expect(room.players).toHaveLength(5);
+    a.send({ type: 'room.start' });
+    expect(a.last()?.tournament?.stage).toMatchObject({ kind: 'main', gameId: 'branch-choice' });
+
+    a.send({ type: 'room.tournament', step: { kind: 'begin' } });
+    a.send({ type: 'game.act', ...act });
+    clock.advance(BOT_MS);
+    expect(room.stage).toBe('finished');
+    a.send({ type: 'room.tournament', step: { kind: 'settle' } });
+    expect(room.stage).toBe('interlude');
+    const view = a.last()?.tournament;
+    expect(view?.log.length).toBeGreaterThan(0);
+
+    // Settle whatever the tournament asks next until the host holds the token or a stage opens.
+    let guard = 0;
+    let played = 0;
+    while (room.tournament?.phase !== 'done' && guard++ < 40) {
+      const game = room.tournament;
+      if (!game) break;
+      if (game.token) {
+        const holder = room.players.find((player) => player.id === game.token?.holder);
+        if (holder === room.players[0]) {
+          a.send({
+            type: 'room.tournament',
+            step: {
+              kind: 'token',
+              target: game.token.required ? (game.token.candidates[0] ?? null) : null,
+            },
+          });
+        } else clock.advance(60_000);
+        continue;
+      }
+      if (!game.stage) break;
+      const table = room.players.filter((player) => game.stage?.participants.includes(player.id));
+      const allBots = table.every((player) => player.bot);
+      a.send({ type: 'room.tournament', step: { kind: 'begin' } });
+      if (allBots) {
+        // A table with no person is settled the moment it starts.
+        expect(room.stage).toBe('interlude');
+        expect(a.last()?.tournament?.lastResult).toMatchObject({ simulated: true });
+        expect(clock.pending()).toBeLessThanOrEqual(1);
+        played += 1;
+        continue;
+      }
+      expect(room.stage).toBe('question');
+      expect(room.match?.cast.sort()).toEqual(table.map((player) => player.id).sort());
+      if (table.includes(room.players[0] as never)) a.send({ type: 'game.act', ...act });
+      clock.advance(BOT_MS);
+      expect(room.stage).toBe('finished');
+      a.send({ type: 'room.tournament', step: { kind: 'settle' } });
+    }
+    expect(played).toBeGreaterThan(0);
+    expect(room.tournament?.phase).toBe('done');
+    expect(room.tournament?.champion).not.toBeNull();
+  });
+
+  it('drops a player who leaves between matches and keeps one who leaves a match in play until it settles', () => {
+    const { open, act } = setup();
+    const { room, a, join } = open({ mode: 'tournament' });
+    const b = join(2, '손님');
+    const c = join(3, '셋째');
+    a.send({ type: 'room.start' });
+    const field = () => {
+      const game = room.tournament;
+      return game
+        ? [...game.alive, ...game.living, ...game.prison, ...game.exile, ...game.finalists]
+        : [];
+    };
+    expect(field()).toHaveLength(3);
+    c.send({ type: 'room.leave' });
+    expect(field()).toHaveLength(2);
+    expect(room.stage).toBe('interlude');
+
+    a.send({ type: 'room.tournament', step: { kind: 'begin' } });
+    a.send({ type: 'game.act', ...act });
+    b.send({ type: 'room.leave' });
+    // The leaver's seat settled in the engine, and the tournament drops them once the match is settled.
+    expect(room.stage).toBe('finished');
+    expect(room.tournamentLeft).toHaveLength(1);
+    a.send({ type: 'room.tournament', step: { kind: 'settle' } });
+    expect(room.tournamentLeft).toEqual([]);
+  });
+});
+
+describe('the composed server', () => {
+  it('calls the match runtime for a leaving seat before the lobby removes it and clears a closed room’s timer', () => {
+    const { clock, server, open } = setup();
+    leaves.length = 0;
+    const { room, a, join } = open({ mode: 'casual' });
+    const b = join(2, '손님');
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(server.timers.size()).toBe(0);
+    clock.advance(0);
+    b.send({ type: 'room.leave' });
+    expect(leaves).toEqual([{ seat: 1, players: 2 }]);
+    expect(room.players).toHaveLength(1);
+    expect(room.stage).toBe('question');
+
+    a.send({ type: 'room.leave' });
+    expect(server.store.get(room.code)).toBeUndefined();
+    expect(clock.pending()).toBe(0);
+  });
+
+  it('plays a match end to end through the composed hub with the room timer', () => {
+    const { clock, server, open, act } = setup();
+    const { room, a, join } = open({ mode: 'casual' });
+    const b = join(2, '손님');
+    a.send({ type: 'room.seat', slot: 3, occupied: true });
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(server.timers.dueAt(room.code)).toBe(START + BOT_MS);
+    a.send({ type: 'game.act', ...act });
+    b.send({ type: 'game.act', ...act });
+    expect(room.stage).toBe('question');
+    clock.advance(BOT_MS);
+    expect(room.stage).toBe('finished');
+    expect(b.last()).toMatchObject({ stage: 'finished', matchId: 'match-1' });
+    expect(clock.pending()).toBe(0);
+  });
+});

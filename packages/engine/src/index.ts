@@ -8,3 +8,4 @@ export * from './registry.ts';
 export * from './catalog.ts';
 export * from './pieces.ts';
 export * from './levels.ts';
+export * from './tournament.ts';

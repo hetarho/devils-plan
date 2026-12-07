@@ -108,7 +108,7 @@ export const tournamentViewSchema = z.looseObject({
   prison: z.array(z.string()),
   exile: z.array(z.string()),
   finalists: z.array(z.string()),
-  out: z.array(z.string()),
+  out: z.array(z.object({ id: z.string(), day: z.int(), stage: z.string() })),
   standings: z.array(z.string()),
   exileOpen: z.boolean(),
   trialPassed: z.boolean(),
