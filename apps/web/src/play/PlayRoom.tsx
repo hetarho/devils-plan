@@ -9,6 +9,8 @@ import { gomokuOf, seatOf as gomokuSeatOf } from '../games/link-auction/gomoku-m
 import type { GomokuAction } from '../games/link-auction/gomoku-model.ts';
 import { gemOf, seatOf as gemSeatOf } from '../games/gem-exchange/gem-model.ts';
 import type { GemAction } from '../games/gem-exchange/gem-model.ts';
+import { auctionOf, seatOf as auctionSeatOf } from '../games/auction-mosaic/auction-model.ts';
+import type { AuctionAction } from '../games/auction-mosaic/auction-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
@@ -44,6 +46,13 @@ const GomokuGame = lazy(() =>
 // Gem Black Market's screen too.
 const GemGame = lazy(() =>
   import('../games/gem-exchange/GemGame.tsx').then((module) => ({ default: module.GemGame })),
+);
+
+// Auction Bingo's screen too.
+const AuctionGame = lazy(() =>
+  import('../games/auction-mosaic/AuctionGame.tsx').then((module) => ({
+    default: module.AuctionGame,
+  })),
 );
 
 /** What a game's own screen hands the shell: its table, its records, and for a quiz the status panel's slots. */
@@ -141,6 +150,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Auction Bingo sends its moves as the match does: a `type` the engine reads.
+  const onAuctionPlay = useCallback(
+    (turn: string, action: AuctionAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action,
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
@@ -153,6 +175,8 @@ export function PlayRoom({
   const gomoku =
     screen?.kind === 'custom' && screen.id === 'link-auction' ? gomokuOf(view) : undefined;
   const gem = screen?.kind === 'custom' && screen.id === 'gem-exchange' ? gemOf(view) : undefined;
+  const auction =
+    screen?.kind === 'custom' && screen.id === 'auction-mosaic' ? auctionOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -165,7 +189,7 @@ export function PlayRoom({
         info={info}
         createCube={createCubeBoard}
       />
-    ) : status.finished || observation || wall || gomoku || gem ? undefined : (
+    ) : status.finished || observation || wall || gomoku || gem || auction ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
@@ -231,6 +255,16 @@ export function PlayRoom({
           <GemGame gem={gem} selfId={gemSeatOf(view, gem)} onPlay={onGemPlay}>
             {shell}
           </GemGame>
+        </Suspense>
+      ) : auction ? (
+        <Suspense fallback={shell()}>
+          <AuctionGame
+            auction={auction}
+            selfId={auctionSeatOf(view, auction)}
+            onPlay={onAuctionPlay}
+          >
+            {shell}
+          </AuctionGame>
         </Suspense>
       ) : (
         shell()
