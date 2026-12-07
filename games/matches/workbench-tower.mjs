@@ -1,3 +1,4 @@
+import { levelValues } from "../../public/game-levels.js";
 import { botLevel, botDueAt, levelTable, scheduleBots } from "../bot-level.mjs";
 import { randomSource, range } from "../toolkit.mjs";
 
@@ -77,7 +78,7 @@ function makeGoal(game) {
   const knownGoals = new Set(goals(game.stacks).map(goalKey));
   let frontier = [start];
   let possible = [];
-  const depthLimit = game.difficulty === "hard" ? 3 : game.difficulty === "easy" ? 1 : 2;
+  const depthLimit = levelValues("equation-tower", game.difficulty).depth;
   for (let depth = 1; depth <= depthLimit; depth += 1) {
     const found = [];
     const next = [];

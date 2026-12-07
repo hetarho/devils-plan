@@ -1,6 +1,8 @@
 // The one table of game-difficulty values (GAMES-21): the rules read their numbers here and the views show the same rows.
 // Plain frozen data and pure functions, shared by the server and the browser like the other rule modules in public/.
 
+import { GAME_BY_ID } from "./catalog.js";
+
 export const GAME_LEVEL_IDS = Object.freeze(["easy", "normal", "hard"]);
 export const LEVEL_LABELS = Object.freeze({ easy: "쉬움", normal: "보통", hard: "어려움" });
 
@@ -11,6 +13,9 @@ const entry = (key, label, unit, easy, normal, hard, show) => Object.freeze({
 });
 const square = side => side + "×" + side;
 const values = (...entries) => Object.freeze({ values: Object.freeze(entries) });
+// A game whose rules are the same at every level, and a match whose stages are other games that carry the values.
+const same = Object.freeze({ same: true });
+const stages = (...ids) => Object.freeze({ stages: Object.freeze(ids) });
 
 // A value is a number, a [min, max] range, a short Korean string, or a boolean for a rule only some levels turn on.
 // Times are in seconds as shown; a rule that needs milliseconds converts them.
@@ -49,6 +54,45 @@ export const GAME_LEVELS = Object.freeze({
     entry("lowestNumber", "가장 작은 카드의 번호 공개", "", true, false, false),
     entry("shapeFirst", "자리 단서는 색·모양부터", "", false, false, true),
   ),
+  // The broadcast named no grid size, so the sizes are the site's own difficulty steps.
+  "loop-fence": values(
+    entry("width", "판 가로", "칸", 4, 5, 7),
+    entry("height", "판 세로", "칸", 4, 5, 6),
+    entry("clues", "숫자 칸", "개", 16, 19, 26),
+  ),
+  // Only the Divine Test's given blocks differ by level.
+  magic: values(
+    entry("given", "미리 놓인 블록", "개", 14, 0, 0),
+  ),
+  // The twelve key pieces and the 25-minute limit are the same at every level. The bar piece has no mirror image, so the
+  // flip control appears only with the hook; `keyShape` picks the piece and `flip` is the rule that follows from it.
+  vault: values(
+    entry("keyShape", "열쇠 조각", "", "일자 3칸", "ㄱ자 4칸", "ㄱ자 4칸"),
+    entry("panel", "열쇠판", "", 7, 8, 8, square),
+    entry("flip", "조각 뒤집기 필요", "", false, true, true),
+  ),
+  // A goal needs at least this many moves from the tower as it stands.
+  "equation-tower": values(
+    entry("depth", "목표까지 최소 이동", "번", 1, 2, 3),
+  ),
+  // Either Or plays the cube, rectangle and Memory Poker stages at the room's level; Garden reads no game level.
+  "branch-choice": stages("cube-count", "rect-sum", "memory-hands"),
+  shelf: same,
+  market: same,
+  circuit: same,
+  "piece-fit": same,
+  "gem-exchange": same,
+  "coin-trace": same,
+  "auction-mosaic": same,
+  symmetric: same,
+  boundary: same,
+  "word-compass": same,
+  "link-auction": same,
+  "draw-limit": same,
+  gradation: same,
+  "card-program": same,
+  "color-path": same,
+  "equation-code": same,
 });
 
 function checkLevel(level) {
@@ -98,6 +142,13 @@ function change(now, before) {
   return "changed";
 }
 
+// The rows of each stage game that changes with the level, each named with its stage.
+function stageRows(stageIds, level, previous) {
+  const rows = stageIds.flatMap(id => levelRows(id, level, { previous }).rows
+    .map(row => ({ ...row, stage: id, stageName: GAME_BY_ID.get(id).name })));
+  return { same: false, rows };
+}
+
 /**
  * The rows a view shows for a game at `level`: only values that differ between the levels, with Korean text and,
  * against `previous`, whether each rose, fell or changed. `"random"` shows each value's easy-to-hard span.
@@ -109,6 +160,7 @@ export function levelRows(gameId, level, { variant, previous } = {}) {
   if (!table) return { same: false, rows: [] };
   if (table.same) return { same: true, rows: [] };
   if (level !== "random") checkLevel(level);
+  if (table.stages) return stageRows(table.stages, level, previous);
   const compare = level !== "random" && GAME_LEVEL_IDS.includes(previous) && previous !== level;
   const rows = (table.values ?? []).filter(differs).map(row => {
     if (level === "random") return { key: row.key, label: row.label, text: span(row) };

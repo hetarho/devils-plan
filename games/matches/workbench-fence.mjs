@@ -1,14 +1,9 @@
+import { levelValues } from "../../public/game-levels.js";
 import { botLevel, levelTable } from "../bot-level.mjs";
 import { range, randomSource } from "../toolkit.mjs";
 import { closeRace, finishSeat, leaveRace, raceBoard, seatOf } from "./workbench-pieces.mjs";
 
-// The broadcast named no grid size or clock, so the sizes here are the site's own difficulty steps.
-const levels = {
-  easy: { width: 4, height: 4, clues: 16 },
-  normal: { width: 5, height: 5, clues: 19 },
-  hard: { width: 7, height: 6, clues: 26 },
-};
-// Bot step time per seat level, apart from the board size above. GAMES-20: normal is an average-player estimate.
+// Bot step time per seat level, apart from the board size in the level table. GAMES-20: normal is an average-player estimate.
 export const fenceDelay = levelTable({ beginner: 11150, easy: 8200, normal: 8150, hard: 4600, expert: 3200 });
 const edgeCode = (first, second) => first < second ? `${first}.${second}` : `${second}.${first}`;
 
@@ -74,7 +69,7 @@ function closedLoop(selected) {
 
 function create(options) {
   const { players, seed, difficulty = "normal", botDifficulty = difficulty, now } = options;
-  const { width, height, clues } = levels[difficulty];
+  const { width, height, clues } = levelValues("loop-fence", difficulty);
   const random = randomSource(seed);
   const { outer, clues: hints } = seededFence(width, height, clues, random);
   return {
