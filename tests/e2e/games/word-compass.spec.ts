@@ -49,9 +49,11 @@ test('each seat hides its own word, the other never sees it and the presenter hi
     // These words are in the similarity data. Choose one distinct from the two random secrets.
     const hint = ['나무', '바다', '하늘'].find((word) => !chosen.includes(word));
     if (!hint) throw new Error('no public hint distinct from the private words');
-    await entry(presenter.page).fill(hint);
-    await presenter.page.getByRole('button', { name: '유사도 공개' }).click();
-    for (const page of pages) await expect(page.getByLabel('공개 힌트')).toContainText(hint);
+    const field = entry(presenter.page);
+    await field.fill(hint);
+    await field.press('Enter');
+    await expect(presenter.page.getByLabel('공개 힌트')).toContainText(hint);
+    await expect(viewer.page.getByLabel('공개 힌트')).toContainText(hint);
     await expect(viewer.page.getByText(secret, { exact: true })).toHaveCount(0);
   } finally {
     await closePlayers([host, guest]);

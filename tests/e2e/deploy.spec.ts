@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type WebSocket } from '@playwright/test';
 import {
   addBot,
   closePlayers,
@@ -18,22 +18,30 @@ async function waitForResumedRoom(
   stage: 'lobby' | 'question',
   gameId?: string,
 ) {
-  const socket = await page.waitForEvent('websocket', { timeout: 15_000 });
-  await socket.waitForEvent('framereceived', {
-    timeout: 15_000,
-    predicate: ({ payload }) => {
+  let resumed = false;
+  const observe = (socket: WebSocket) => {
+    socket.on('framereceived', ({ payload }) => {
       const message = JSON.parse(payload.toString()) as {
         type: string;
         view?: { code: string; stage: string; gameId?: string };
       };
-      return (
+      if (
         message.type === 'view' &&
         message.view?.code === code &&
         message.view.stage === stage &&
         (gameId === undefined || message.view.gameId === gameId)
-      );
-    },
-  });
+      ) {
+        resumed = true;
+      }
+    });
+  };
+  // Retry sockets can fail while the HTTP server is still starting. Keep watching for a resumed view.
+  page.on('websocket', observe);
+  try {
+    await expect.poll(() => resumed, { timeout: 30_000 }).toBe(true);
+  } finally {
+    page.off('websocket', observe);
+  }
 }
 
 // PLAY-14 and ARCH-9: a restart on the same database keeps the room, and a server with another build

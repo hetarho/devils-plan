@@ -18,9 +18,11 @@ test('memorise, wait for the cover, mark five places privately and lock them', a
       await expect(page.getByLabel(/원래 배치$/)).toBeVisible();
     }
 
-    // The scene advances once every seat says it has memorised the table (move buttons keep an animation).
+    // Wait for each seat's ready action to reach the server before checking the shared scene.
     for (const page of pages) {
-      await page.getByRole('button', { name: '다 외웠어요' }).click({ force: true });
+      const ready = page.getByRole('button', { name: '다 외웠어요' });
+      await ready.press('Enter');
+      await expect(ready).toHaveCount(0);
     }
     for (const page of pages) {
       await expect(page.getByText('바뀐 곳에 표식 놓기')).toBeVisible({ timeout: 45_000 });
@@ -40,7 +42,7 @@ test('memorise, wait for the cover, mark five places privately and lock them', a
 
     // Locking ends the marking for that seat; the other seat is still marking.
     await cells(host.page).first().click();
-    await host.page.getByRole('button', { name: '표식 고정' }).click({ force: true });
+    await host.page.getByRole('button', { name: '표식 고정' }).press('Enter');
     await expect(host.page.getByText('표식을 남겼어요')).toBeVisible();
     await expect(guest.page.getByRole('button', { name: '표식 고정' })).toBeVisible();
   } finally {
