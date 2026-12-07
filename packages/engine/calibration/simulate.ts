@@ -11,13 +11,30 @@
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { BOT_LEVEL_IDS, isBotLevel, type BotLevel } from '../src/bots.ts';
+import { createRng, shuffle } from '../src/rng.ts';
 import { range } from '../src/toolkit.ts';
 import type { Millis, SeatInfo } from '../src/types.ts';
+import { createGomokuReference } from './reference-gomoku.ts';
+import { createHeavyReference } from './reference-heavy.ts';
+import { createRectReference, createSpotReference } from './reference-arena-races.ts';
+import { createRouletteReference } from './reference-roulette.ts';
+import { createWallReference } from './reference-wall.ts';
 import { runRegistry, runStages, type Adapter, type Reference, type Scores } from './harness.ts';
 
 export { percent, signed, wilson } from './harness.ts';
 
 const BOT = 'bot';
+
+// One on one, the bot leads the even matches and follows in the odd ones. The engine draws the order from the seed
+// by shuffling the two seats, so the seats go in the order that puts the bot where the match needs it.
+const alternateLead: NonNullable<Adapter['players']> = (_seats, level, index, seed) => {
+  const players: SeatInfo[] = [
+    { name: BOT, bot: true, botDifficulty: level },
+    { name: 'r1', bot: false },
+  ];
+  const botFirst = shuffle(createRng(seed), [0, 1])[0] === 0;
+  return botFirst === (index % 2 === 0) ? players : players.reverse();
+};
 
 /** The reference of a game whose port has not landed: every plan names the task that ports it. */
 const pending =
@@ -63,7 +80,7 @@ const rectPlaces = (state: unknown): Scores => {
   });
 };
 
-const rectReference = pending('Rectangle Count', 'T186');
+const rectReference = createRectReference;
 
 // Two complete three-person teams, one all bots and one all reference players. Rotate the seats and table numbers.
 const rectTeams: Adapter = {
@@ -154,7 +171,7 @@ export const adapters: Record<string, Adapter> = {
     },
   },
   // Spot the Difference: three scenes, five changed cells each, the two lowest seats out.
-  'spot-diff': { game: 'spot-diff', seats: 4, reference: pending('Spot the Difference', 'T186') },
+  'spot-diff': { game: 'spot-diff', seats: 4, reference: createSpotReference },
   // Card Janggi, best of three, and Color Link, best of five; the measure is the match winner.
   'card-program': {
     game: 'card-program',
@@ -266,24 +283,31 @@ export const adapters: Record<string, Adapter> = {
   shelf: {
     game: 'shelf',
     seats: 4,
-    reference: pending('Heavy 13', 'T186'),
+    reference: createHeavyReference,
     header: { replay: 'table engine', measure: 'rank by penalties and their order' },
   },
-  wall: { game: 'boundary', seats: 2, reference: pending('Wall Go', 'T186'), measure: 'duel' },
+  wall: {
+    game: 'boundary',
+    seats: 2,
+    reference: createWallReference,
+    measure: 'duel',
+    players: alternateLead,
+  },
   gomoku: {
     game: 'link-auction',
     seats: 2,
-    reference: pending('Point Gomoku', 'T186'),
+    reference: createGomokuReference,
     measure: 'duel',
+    players: alternateLead,
   },
   // Six seats; survival of the bot seat against the table's share of safe tiles.
   roulette: {
     game: 'circuit',
     seats: 6,
-    reference: pending('Russian Roulette', 'T186'),
+    reference: createRouletteReference,
     measure: 'table',
     survived() {
-      throw new Error('Russian Roulette survival is read once its engine is ported (T186)');
+      throw new Error('Russian Roulette survival is read once its engine is ported (T136)');
     },
   },
 };

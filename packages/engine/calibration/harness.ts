@@ -59,7 +59,7 @@ export interface Adapter {
   /** Team tables: bots per team; the table must have `seats` seats. */
   teamSize?: number;
   /** Seat the match from the rotation index; default is the bot at `index % seats` among references. */
-  players?(seats: number, level: BotLevel, index: number): SeatInfo[];
+  players?(seats: number, level: BotLevel, index: number, seed: number): SeatInfo[];
   /** Runs before the first step, e.g. to join teams; returns the state to play on. */
   prepare?(engine: AnyEngine, state: unknown, seats: readonly SeatInfo[], index: number): unknown;
   /** Stages measured besides the match: the outcome order of each stage from the finished state. */
@@ -171,7 +171,7 @@ export interface MatchSpec {
 export async function playMatch(adapter: Adapter, spec: MatchSpec): Promise<MatchRun> {
   const { level, seed, index, seats, variant } = spec;
   const engine = await loadEngine(adapter.game);
-  const players = adapter.players?.(seats, level, index) ?? seatPlayers(seats, level, index);
+  const players = adapter.players?.(seats, level, index, seed) ?? seatPlayers(seats, level, index);
   const options = {
     difficulty: 'normal',
     botDifficulty: level,

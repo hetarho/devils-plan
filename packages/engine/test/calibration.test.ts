@@ -83,7 +83,33 @@ describe('calibration harness', () => {
     expect(await simulate(options)).toBe(recorded('legacy-demo.txt'));
   });
 
+  // Games whose reference player is ported (T186): the whole recorded table, not only its header.
+  const ported = [
+    ['wall', undefined],
+    ['gomoku', undefined],
+    ['spot-diff', undefined],
+    ['rect-sum', undefined],
+    ['rect-sum', 'exile'],
+    ['rect-sum', 'team'],
+  ] as const;
+  it.each(ported)(
+    'prints the same table as the legacy simulator for %s %s',
+    async (game, variant) => {
+      const argv = [
+        game,
+        '--matches',
+        '10',
+        '--seed',
+        '1',
+        ...(variant ? ['--variant', variant] : []),
+      ];
+      const file = `legacy-${game}${variant ? `-${variant}` : ''}.txt`;
+      expect(await simulate(parseOptions(argv))).toBe(recorded(file));
+    },
+    120_000,
+  );
+
   it('names the task that ports a game whose reference player is missing', async () => {
-    await expect(simulate(parseOptions(['wall', '--matches', '1']))).rejects.toThrow('T186');
+    await expect(simulate(parseOptions(['draw-limit', '--matches', '1']))).rejects.toThrow('T187');
   });
 });
