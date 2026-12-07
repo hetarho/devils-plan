@@ -41,7 +41,8 @@
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
-| T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 | todo | - |
+| T195 | Load the Hidden Word data in the workspace server | ARCH GAMES | T147 T161 T178 | todo | - |
+| T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 T195 | todo | - |
 | T184 | Browser acceptance for the arena and workbench games | ARCH GAMES | T180 T153 T155 T175 | todo | - |
 | T185 | Port the calibration harness and simulator | ARCH GAMES | T138 T144 T148 T153 T155 | todo | calibration |
 | T186 | Port the calibration reference players: roulette, wall, heavy, gomoku, arena-races | ARCH GAMES | T185 | todo | calibration |
@@ -52,5 +53,6 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
+- gusta-implement-task T195
 - gusta-implement-task T177
 - gusta-implement-task T135 T136
