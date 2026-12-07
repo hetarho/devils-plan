@@ -2,7 +2,12 @@
   "name": "archive-room",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "setup": "pnpm install --frozen-lockfile --offline",
     "dev": "node server.mjs",
     "test": "node --test test.mjs games/matches/*.test.mjs"
   },

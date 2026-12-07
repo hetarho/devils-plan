@@ -5,12 +5,12 @@
 ## 로컬 실행
 
 ```sh
-npm ci            # three.js 설치 (public/vendor/* 는 node_modules 를 가리키는 심볼릭 링크입니다)
-npm run dev       # http://localhost:4173
-npm test
+pnpm install --frozen-lockfile  # three.js 설치 (public/vendor/* 는 node_modules 를 가리키는 심볼릭 링크입니다)
+pnpm dev         # http://localhost:4173
+pnpm test
 ```
 
-`HOST`, `PORT` 환경 변수로 주소를 바꿀 수 있습니다. 다른 기기에서 접속하려면 `HOST=0.0.0.0 npm run dev` 로 실행합니다.
+`HOST`, `PORT` 환경 변수로 주소를 바꿀 수 있습니다. 다른 기기에서 접속하려면 `HOST=0.0.0.0 pnpm dev` 로 실행합니다.
 
 ## 배포 구조
 
@@ -37,7 +37,7 @@ cosimosi, postpilot 과 같은 AWS Lightsail VPS(`43.203.82.239`)를 함께 사�
 
 `.github/workflows/deploy.yml` 이 다음 순서로 동작합니다.
 
-1. **test**: 배포 대상 push 와 모든 PR 에서 `npm ci && npm test` 를 실행합니다.
+1. **test**: 배포 대상 push 와 모든 PR 에서 `pnpm install --frozen-lockfile && pnpm test` 를 실행합니다.
 2. **build**: main 에 push 하면 이미지를 빌드해서 GHCR 에 `:<sha>` 와 `:prod` 태그로 올립니다.
 3. **rollout**: SSH 로 서버에 접속해 `docker-compose.prod.yml` 을 복사하고, `.env` 의 `IMAGE_TAG` 를 새 SHA 로 바꾼 뒤 `pull` 과 `up -d` 를 실행합니다. 새 컨테이너가 60초 안에 healthy 상태가 되지 않으면 이전 `IMAGE_TAG` 로 되돌립니다. 마지막으로 2주보다 오래되고 어떤 컨테이너도 쓰지 않는 이미지를 정리합니다.
 4. **Verify the public site**: repo variable `SITE_ORIGIN` 이 있을 때만 `${SITE_ORIGIN}/` 과 `/api/rooms` 를 확인합니다.

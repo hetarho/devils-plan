@@ -2,9 +2,11 @@
 FROM node:24-alpine
 LABEL org.opencontainers.image.source="https://github.com/hetarho/devils-plan"
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
-# public/vendor/* are symlinks into node_modules/three; COPY keeps them as symlinks.
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Install only this root package so workspace packages never enter the legacy image.
+RUN pnpm install --prod --frozen-lockfile --filter archive-room && pnpm store prune
+# public/vendor/* are symlinks into node_modules/three (itself a pnpm symlink); COPY keeps them as symlinks.
 COPY server.mjs ./
 COPY games ./games
 COPY public ./public
