@@ -724,11 +724,18 @@
       "branch": "gusta-session-start-wordfit-91cbe5b3",
       "head": "e64608ad1adfc46c75a0af40d48647caf52549c1",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T05:25:45.657Z",
+      "status": "landed",
+      "at": "2026-12-07T08:10:52.317Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "Planning-only work published to main; T126 is assigned to the active livefix session."
+      "reason": "Planning-only work published to main; T126 is assigned to the active livefix session.",
+      "landed": "5633c80542d12a644ba7ca0dc4a65bc990ec3981",
+      "reconciled": {
+        "at": "2026-12-07T08:10:52.317Z",
+        "from": "paused",
+        "reason": "wordfit branch gone; owner closed it 261207",
+        "verified": false
+      }
     },
     "206fd049182a0f9569ea4aa2": {
       "id": "206fd049182a0f9569ea4aa2",
