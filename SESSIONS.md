@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| gate | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T17:42Z | 2026-12-07T18:12Z | - | gusta-session-start-gate-5e3914ec | 8358ca597a86 | f75dba452c7d95d1aa751160 |
+| gate | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T17:42Z | 2026-12-07T18:12Z | - | gusta-session-start-gate-5e3914ec | 1e90a9c0db7c | f75dba452c7d95d1aa751160 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
