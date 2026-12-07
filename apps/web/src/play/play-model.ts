@@ -103,6 +103,12 @@ function roundLabel(view: RoomView, finished: boolean): string {
   if (finished) return `게임 ${String(view.settings.games.length)}개 완료`;
   if (view.flagTiebreak) return '만국기 동점 결정전';
   if (view.gameId === 'cube-count') return '큐브 세기';
+  if (view.gameId === ROULETTE_ID) {
+    const roulette = record(view.roulette);
+    if (typeof roulette?.round === 'number' && typeof roulette.turn === 'number') {
+      return `${String(roulette.round)}라운드 · ${String(Math.floor(roulette.turn))}번째 턴`;
+    }
+  }
   const limit = view.openLobby ? 3 : (view.roundLimit ?? 0);
   return `${String(view.round + 1)}라운드 / ${String(limit)}`;
 }

@@ -28,6 +28,7 @@ test('only the seat on turn spends credits, a public check reaches both, a priva
     for (const page of pages) {
       await expect(page.locator('.roulette-token')).not.toHaveCount(0);
       await expect(credits(page)).toHaveText('16');
+      await expect(page.locator('#round-label')).toHaveText('1라운드 · 1번째 턴');
     }
 
     // Only the seat on turn has the apply button; the other seat's tools are out of reach.
