@@ -84,6 +84,7 @@
 - 261207 decided T158 GAMES-3: room.rematch after the result returns the same members to the lobby and resets scores, pieces outside casual, as legacy returnToLobby (alt: keep gameScores across rematch) - GAMES-3 says rematch resets scores; T160 adds mode-specific behaviour
 - 261207 decided T160: Tournament stages seat their table by narrowing room.players during matches.start (alt: add a cast option to the T158 runtime) — keeps T160 inside its touches; a later task may give createMatches a cast option. Engine results may carry ranking (seat indices) and zones (seat index to zone) for tournament stages.
 - 261207 suggest T167: T167: pass the 3D cube board as createCube to MatchTable (apps/web/src/match) so the cube stage inside Either Or (branch-choice cubes phase) draws; T166 left the injection point and hides the stage until then (DESIGN-4)
+- 261207 parked T178: 프리뷰 호스트는 주인이 손으로 연다: deploy/edge/conf.d/devils-plan-next.caddy를 /srv/edge/conf.d/에 복사하고 /srv/edge/.env에 DEVILS_PLAN_NEXT_DOMAIN을 둔 뒤 edge Caddy를 reload, DNS 레코드 추가(Cloudflare 프록시 끔). VPS가 새 GHCR 패키지 devils-plan-api·devils-plan-static을 pull할 수 있어야 한다(공개 전환 또는 VPS docker login). 저장소 변수 NEXT_SITE_ORIGIN을 두면 워크플로가 / 와 /api/health를 확인한다. 그 뒤 T178 post-land 확인(/, /api/health, /ws).
 
 ## unlanded
 | id | tag | branch | commit | at |
