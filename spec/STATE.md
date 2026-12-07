@@ -38,7 +38,6 @@
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
-| T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
 | T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 T195 | todo | - |
 | T184 | Browser acceptance for the arena and workbench games | ARCH GAMES | T180 T153 T155 T175 | todo | - |
 | T185 | Port the calibration harness and simulator | ARCH GAMES | T138 T144 T148 T153 T155 | todo | calibration |
@@ -50,5 +49,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T182
+- gusta-implement-task T183
 - gusta-implement-task T135 T136
