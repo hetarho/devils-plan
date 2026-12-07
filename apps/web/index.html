@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // iOS zooms the page when a field under 16px takes focus; a maximum scale stops that and pinch zoom still works.
+      if (
+        /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+      ) {
+        const viewport = document.querySelector('meta[name="viewport"]');
+        viewport.content += ', maximum-scale=1';
+      }
+    </script>
+    <meta name="theme-color" content="#12100e" />
+    <meta name="description" content="가족, 친구와 방을 만들고 함께 즐기는 두뇌게임" />
+    <title>두뇌게임</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="두뇌게임" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://devils-plan.haeram.me/" />
+    <meta property="og:title" content="두뇌게임" />
+    <meta property="og:description" content="가족, 친구와 방을 만들고 함께 즐기는 두뇌게임" />
+    <meta property="og:image" content="https://devils-plan.haeram.me/assets/share/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="두뇌게임. 어두운 게임 테이블 위의 네 칸 타일 마크" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/assets/design/hahmlet-display.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

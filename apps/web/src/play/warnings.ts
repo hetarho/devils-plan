@@ -1,0 +1,65 @@
+import { createStore } from 'zustand/vanilla';
+import type { StoreApi } from 'zustand/vanilla';
+
+// The private warning of a game screen (PLAY-8): the reason a gameplay action was refused, shown only to its
+// author, dismissible, and kept in view while the player scrolls. A lost connection is told apart from a
+// refused move; an outdated turn is refreshed by the next view and never replayed.
+
+export const CONNECTION_LOST_TEXT = '방과의 연결이 끊겨 다시 연결하는 중이에요.';
+
+export interface WarningState {
+  /** The refusal to show, or ''. */
+  message: string;
+  /** The lost-connection notice was dismissed and stays away until the connection returns. */
+  connectionDismissed: boolean;
+}
+
+export interface WarningActions {
+  /** A refused action: its reason replaces any earlier warning. */
+  show(message: string): void;
+  /** The player retries, or leaves the match: the warning goes. */
+  clear(): void;
+  /** The player closes the warning; a dismissed lost-connection notice stays closed until it reconnects. */
+  dismiss(connectionLost: boolean): void;
+  /** The connection came back: a later loss warns again. */
+  reconnected(): void;
+}
+
+export type WarningStore = StoreApi<WarningState & WarningActions>;
+
+export function createWarningStore(): WarningStore {
+  return createStore<WarningState & WarningActions>()((set) => ({
+    message: '',
+    connectionDismissed: false,
+    show: (message) => {
+      set({ message });
+    },
+    clear: () => {
+      set({ message: '', connectionDismissed: false });
+    },
+    dismiss: (connectionLost) => {
+      set((state) => ({
+        message: '',
+        connectionDismissed: connectionLost || state.connectionDismissed,
+      }));
+    },
+    reconnected: () => {
+      set({ connectionDismissed: false });
+    },
+  }));
+}
+
+export interface ShownWarning {
+  text: string;
+  /** The notice is about the connection, not a refused move. */
+  connection: boolean;
+}
+
+/** What the warning shows: a refusal first, else the lost connection unless it was dismissed. */
+export function shownWarning(state: WarningState, connectionLost: boolean): ShownWarning | null {
+  if (state.message) return { text: state.message, connection: false };
+  if (connectionLost && !state.connectionDismissed) {
+    return { text: CONNECTION_LOST_TEXT, connection: true };
+  }
+  return null;
+}

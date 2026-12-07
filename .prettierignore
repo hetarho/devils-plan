@@ -1,2 +1,13 @@
 # drizzle-kit writes these; they stay as generated.
 apps/server/drizzle/
+# Copies of the legacy public files; they stay byte for byte until the cutover removes the originals.
+apps/web/public/
+# The ported design-system sheets stay byte for byte as the legacy files until the cutover removes the originals.
+apps/web/src/styles/design-system.css
+apps/web/src/styles/style.css
+apps/web/src/styles/modes.css
+apps/web/src/styles/effects.css
+# The ported play-shell and table sheets stay byte for byte as the legacy files until the cutover removes the originals.
+apps/web/src/play/styles/
+# The ported match sheet stays byte for byte as the legacy match.css until the cutover removes the original.
+apps/web/src/match/styles/

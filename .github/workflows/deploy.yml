@@ -154,3 +154,119 @@ jobs:
           curl --retry 10 --retry-all-errors --retry-delay 3 \
             --fail --silent --show-error --output /dev/null "${SITE_ORIGIN}/"
           curl --fail --silent --show-error "${SITE_ORIGIN}/api/rooms"
+
+  # The rebuilt stack (ARCH-9, ARCH-12) on a preview host beside the legacy site, in
+  # /srv/devils-plan-next: static, api and db containers from deploy/next. The api image is tagged
+  # with the last commit that changed apps/server or packages/ and is built and rolled out only when
+  # that commit has no image yet, so a push that leaves them untouched never restarts api. The web
+  # build carries the same version, so open apps reload only when the server they talk to changed
+  # (PLAY-14).
+  next-build:
+    needs: test
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      API_IMAGE: ghcr.io/hetarho/devils-plan-api
+      STATIC_IMAGE: ghcr.io/hetarho/devils-plan-static
+    outputs:
+      api: ${{ steps.version.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick the api version
+        id: version
+        run: echo "api=$(git log -1 --format=%H -- apps/server packages)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate the next Compose
+        env:
+          API_TAG: validation
+          STATIC_TAG: validation
+          API_UPSTREAM: devils-plan-next-api
+          STATIC_UPSTREAM: devils-plan-next-static
+          POSTGRES_PASSWORD: validation
+        run: docker compose -f deploy/next/compose.yml config --quiet
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Look for the api image
+        id: api
+        env:
+          API_TAG: ${{ steps.version.outputs.api }}
+        run: |
+          if docker buildx imagetools inspect "${API_IMAGE}:${API_TAG}" > /dev/null 2>&1; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push the api image
+        if: ${{ steps.api.outputs.built != 'true' }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/next/api.Dockerfile
+          push: true
+          build-args: BUILD_VERSION=${{ steps.version.outputs.api }}
+          tags: ${{ env.API_IMAGE }}:${{ steps.version.outputs.api }}
+
+      - name: Build and push the static image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/next/static.Dockerfile
+          push: true
+          build-args: BUILD_VERSION=${{ steps.version.outputs.api }}
+          tags: ${{ env.STATIC_IMAGE }}:${{ github.sha }}
+
+  next-rollout:
+    needs: next-build
+    runs-on: ubuntu-latest
+    # Secrets SSH_HOST / SSH_USER / SSH_KEY live in this environment.
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync the next Compose and rollout script to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          source: 'deploy/next/compose.yml,deploy/next/rollout.sh'
+          strip_components: 2
+          target: '/srv/devils-plan-next'
+
+      # deploy/next/rollout.sh: memory check, db, migrate, api and /api/health, then static.
+      - name: Migrate and roll out api, then static
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          API_TAG: ${{ needs.next-build.outputs.api }}
+          STATIC_TAG: ${{ github.sha }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          envs: API_TAG,STATIC_TAG
+          script: |
+            set -eu
+            cd /srv/devils-plan-next
+            sh rollout.sh "$API_TAG" "$STATIC_TAG"
+
+      - name: Verify the preview host
+        if: ${{ vars.NEXT_SITE_ORIGIN != '' }}
+        env:
+          SITE_ORIGIN: ${{ vars.NEXT_SITE_ORIGIN }}
+        run: |
+          curl --retry 10 --retry-all-errors --retry-delay 3 \
+            --fail --silent --show-error --output /dev/null "${SITE_ORIGIN}/"
+          curl --fail --silent --show-error "${SITE_ORIGIN}/api/health"

@@ -1,0 +1,19 @@
+# Inside the static container: plain HTTP on :8080 behind the shared edge Caddy, which owns TLS.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# Vite's content-hashed build output sits directly in /assets as name-<8 char hash>.ext; the files
+	# copied from apps/web/public keep their names and live in subfolders, so they revalidate.
+	@hashed path_regexp ^/assets/[^/]+-[A-Za-z0-9_-]{8}\.[A-Za-z0-9]+$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@revalidate not path_regexp ^/assets/[^/]+-[A-Za-z0-9_-]{8}\.[A-Za-z0-9]+$
+	header @revalidate Cache-Control "no-cache"
+
+	file_server
+}

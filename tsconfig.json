@@ -4,6 +4,7 @@
     { "path": "packages/engine" },
     { "path": "packages/contracts" },
     { "path": "apps/server" },
+    { "path": "apps/web" },
     { "path": "tsconfig.tools.json" }
   ]
 }

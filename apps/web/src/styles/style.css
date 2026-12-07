@@ -1,0 +1,780 @@
+.shell { width: min(1060px, calc(100% - 52px)); margin: 0 auto; }
+
+.topbar {
+  border-bottom: 3px solid transparent;
+  border-image: var(--frame-texture) var(--frame-slice) round;
+  background-color: #131211;
+  background-image: var(--surface-field);
+}
+.topbar-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font-size: 21px; letter-spacing: -.06em; }
+.brand-icon { display: grid; grid-template-columns: repeat(2, 7px); gap: 3px; transform: rotate(-10deg); }
+.brand-icon i { width: 7px; height: 7px; border: 1px solid #b09371; background: var(--charcoal-texture); }
+.brand-icon i:first-child, .brand-icon i:last-child { border-color: var(--ink-amber); }
+#player-menu { max-width: min(50vw, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#player-menu span:last-child { margin-left: var(--space-1); }
+
+.screen { margin: var(--space-7) auto 60px; }
+.screen.compact { max-width: 456px; margin-top: clamp(46px, 12vh, 128px); }
+.settings-screen { max-width: 725px; }
+.form-panel { padding: var(--space-5); }
+.compact .form-panel { --frame-width: var(--frame-large); padding: var(--space-6); }
+h1 { font-size: clamp(31px, 4.7vw, 44px); line-height: 1.23; letter-spacing: -.075em; overflow-wrap: anywhere; }
+h2 { font-size: 21px; line-height: 1.4; letter-spacing: -.055em; }
+.screen-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-5); }
+[data-back], [data-leave] { margin-bottom: var(--space-2); }
+.form { display: grid; gap: var(--space-2); }
+.compact .form { margin-top: var(--space-5); }
+.form > button { margin-top: var(--space-3); }
+.name-field { position: relative; }
+.name-field input { padding-right: 66px; }
+#name-count { position: absolute; top: 50%; right: var(--space-3); transform: translateY(-50%); color: var(--ink-soft); font-size: 12px; pointer-events: none; }
+fieldset { border: 0; padding: 0; min-width: 0; margin: var(--space-4) 0 var(--space-1); }
+legend { margin-bottom: var(--space-2); }
+.catalogue-screen { max-width: 925px; }
+.game-order {
+  --frame-width: var(--frame-small);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  background: var(--surface-field);
+}
+.order-title { color: var(--ink-amber); font-size: 13px; }
+#game-order, .lobby-games { font-size: 14px; padding-left: 24px; margin: var(--space-1) 0; }
+#game-order li { padding-left: var(--space-1); }
+#game-order li span { display: inline-block; min-width: 9em; }
+#game-order li::marker, .lobby-games li::marker { color: var(--ink-amber); }
+.order-button { border: 0; background: transparent; color: var(--ink-amber); min-width: 40px; min-height: 40px; }
+.lobby-games { margin: var(--space-2) 0 var(--space-5); line-height: 1.9; }
+.catalogue-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-3); }
+.catalogue-filters .secondary[aria-pressed="true"] { color: var(--ink); background-image: var(--surface-action-active); }
+.game-catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 3px;
+}
+/* The catalogue is one page with nothing scrolling inside it. The kinds stay at the top while the games pass under
+   them, and the bar that names the chosen game and starts it stays at the bottom of the window. */
+.catalogue-filters { position: sticky; top: 0; z-index: 3; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2); background: #201b19f5; box-shadow: 0 10px 14px -10px #000c; }
+.picker-bar {
+  position: sticky; bottom: 0; z-index: 4;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2) var(--space-3);
+  margin: var(--space-4) calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-5) var(--space-4);
+  background: #1d1917f7; border-top: 1px solid #dabd8545; box-shadow: 0 -14px 24px #000b;
+}
+/* The bar keeps one height while picking (GAMES-21): every line has a fixed block, and a setting the chosen game does
+   not use keeps its room, hidden. */
+.picker-bar > .picker-choice { grid-column: 1 / -1; margin: 0; font: 650 17px/1.3 var(--font-display); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker-bar > .picker-choice.is-chosen { color: var(--ink-amber); }
+.picker-bar > #match-format { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13px; line-height: 1.5; block-size: 1lh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-bar > .settings-grid { grid-column: 1; grid-row: 3; margin: 0; }
+.picker-bar > .level-summary { grid-column: 1; grid-row: 4; }
+.picker-bar #practice-bot-difficulty-setting[hidden] { display: block !important; visibility: hidden; }
+.picker-bar > .primary { grid-column: 2; grid-row: 3 / span 2; align-self: end; min-width: 150px; }
+/* What the chosen level sets for the chosen game: one fixed-height line clipped with "…", the rest in the sheet. */
+.level-summary { display: flex; align-items: flex-start; gap: var(--space-2); --level-lines: 1; font-size: 13px; line-height: 1.5; block-size: calc(var(--level-lines) * 1lh); min-width: 0; color: var(--ink-muted); }
+.level-line { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--level-lines); line-clamp: var(--level-lines); overflow: hidden; max-block-size: 100%; overflow-wrap: anywhere; }
+.level-stage { color: var(--ink-amber); font-weight: 650; }
+.level-value { color: var(--ink); font-weight: 650; }
+.level-row { white-space: nowrap; }
+.level-mark { display: inline-block; margin-inline-start: 2px; font-size: .85em; font-weight: 700; animation: level-mark 1.6s ease-out; }
+.level-mark.is-up { color: var(--ink-success); }
+.level-mark.is-down { color: var(--ink-error); }
+.level-mark.is-changed { color: var(--ink-amber); }
+@keyframes level-mark { from { opacity: .35; text-shadow: 0 0 10px currentColor; } }
+.level-more { flex: none; padding: 0 var(--space-2); border: 1px solid #dabd8566; border-radius: 4px; background-image: var(--surface-quiet); color: var(--ink-amber); font-size: 12px; line-height: calc(1lh - 2px); }
+.level-sheet h3 { margin: var(--space-3) 0 var(--space-1); font: 650 15px/1.4 var(--font-display); color: var(--ink-amber); }
+.level-sheet p { color: var(--ink-muted); }
+.level-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
+.level-list .level-row { white-space: normal; display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-1); border-bottom: 1px solid #dabd8522; }
+.level-list .level-label { flex: 1; color: var(--ink-muted); }
+@media (prefers-reduced-motion: reduce) { .level-mark { animation: none; } }
+/* A short wide window, such as a phone held sideways, folds the bar into three rows so it leaves the list room. */
+@media (max-height: 520px) and (min-width: 681px) {
+  .picker-bar { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: var(--space-2); }
+  .picker-bar > .picker-choice { grid-column: 1; grid-row: 1; }
+  .picker-bar > #match-format { grid-column: 2 / -1; grid-row: 1; align-self: center; }
+  .picker-bar > .settings-grid { grid-column: 1 / 3; grid-row: 2; }
+  .picker-bar > .settings-grid > label { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+  .picker-bar > .settings-grid select { margin-top: 0; min-width: 0; }
+  .picker-bar > .level-summary { grid-column: 1 / 3; grid-row: 3; }
+  .picker-bar > .primary { grid-column: 3; grid-row: 2 / span 2; }
+}
+.game-choice {
+  --frame-width: var(--frame-small);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-image: var(--surface-quiet);
+  cursor: pointer;
+}
+.game-choice:has(:checked) { background-image: var(--surface-action); }
+@media (hover: hover) { .game-choice:hover { background-image: var(--surface-action); } }
+.game-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.game-art {
+  grid-column: 1 / -1;
+  place-self: center;
+  width: min(100%, 145px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 69% center; /* Keep the assembly in frame on the wide Cube Count cover. */
+}
+.game-choice input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--focus); }
+.game-choice strong { font-size: 16px; }
+.game-choice small { display: block; font-size: 12px; font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
+.game-origin, .game-choice small.game-origin {
+  color: var(--ink-amber);
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: var(--space-1);
+  word-break: keep-all;
+}
+.settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+.settings-grid input, .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
+#match-variant-setting:has(select:disabled) { visibility: hidden; }
+#match-format { min-block-size: 1lh; }
+.bot-setting { display: flex; align-items: center; gap: var(--space-2); }
+.bot-setting input { width: 1rem; height: 1rem; margin: 0; }
+#create-room { white-space: nowrap; }
+.room-table { overflow: hidden; }
+.table-heading, .room-row { display: grid; grid-template-columns: minmax(0,1fr) 100px 104px 76px; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); }
+.table-heading { color: var(--ink-muted); font-size: 12px; font-weight: 650; background: var(--surface-field); }
+.room-row + .room-row { border-top: 1px solid #5d4b38; }
+.room-row { min-height: 62px; }
+.room-title { font: 630 16px/1.45 var(--font-display); overflow-wrap: anywhere; min-width: 0; }
+.row-code { display: block; color: var(--ink-muted); font: 500 11px/1.4 var(--font-text); letter-spacing: .055em; margin-top: var(--space-1); }
+.occupancy, .room-status { font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
+.room-status.open { color: var(--ink-success); }
+.empty-list { color: var(--ink-muted); text-align: center; padding: var(--space-7) var(--space-3); font-size: 14px; }
+.invite { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font-size: 13px; }
+.invite strong { overflow-wrap: anywhere; }
+.invite button { flex: none; }
+.notice { color: var(--ink-error); background: var(--surface-quiet); padding: var(--space-2) var(--space-3); margin-top: var(--space-4); font-size: 13px; }
+.game-warning {
+  position: fixed;
+  z-index: 65;
+  inset-block-start: max(var(--space-3), env(safe-area-inset-top));
+  inset-inline-end: max(var(--space-3), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-inline-size: min(34rem, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-3);
+  color: var(--ink-error);
+  background: #301f1d;
+  border: 1px solid #c4897d;
+  border-radius: var(--space-2);
+  box-shadow: 0 6px 20px #0009;
+  font-weight: 650;
+}
+.game-warning[hidden] { display: none; }
+.game-warning[data-connection] { color: var(--ink-amber); background: #292318; border-color: #9d8259; }
+.game-warning p { margin: 0; }
+.game-warning button {
+  flex: none;
+  min-block-size: 40px;
+  padding-inline: var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--space-1);
+  color: inherit;
+  background: transparent;
+}
+.room-code { --frame-width: var(--frame-small); display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); margin-bottom: var(--space-4); }
+.room-code strong { display: block; font-size: 24px; letter-spacing: .105em; color: var(--ink-amber); font-variant-numeric: tabular-nums; }
+#invite-link { margin-bottom: var(--space-4); }
+.players { display: grid; gap: var(--space-1); list-style: none; margin: var(--space-3) 0 var(--space-4); padding: 0; }
+.players li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); font-size: 14px; }
+.players li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.players li span:last-child { color: var(--ink-amber); white-space: nowrap; }
+
+.piece-panel {
+  --frame-width: var(--frame-small);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-quiet);
+}
+.piece-panel p { color: var(--ink-amber); font-size: 13px; }
+.piece-panel button[aria-pressed="true"] { background-image: var(--surface-action-active); }
+.standing-pieces { display: block; color: var(--ink-muted); font-size: 13px; margin-top: var(--space-1); }
+
+.game-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.board-panel { --frame-width: var(--frame-large); padding: 0; }
+.board-stage { position: relative; width: 100%; height: clamp(280px, 41vw, 435px); overflow: hidden; isolation: isolate; background-color: #171313; background-image: var(--surface-stage); background-size: auto, auto, 530px; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.answer-panel { padding: var(--space-4) var(--space-5) var(--space-5); }
+.round-row { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 13px; color: var(--ink-amber); font-weight: 700; }
+.progress { display: flex; gap: var(--space-1); margin: var(--space-3) 0 var(--space-5); }
+.progress i { flex: 1; height: 3px; background-color: #4b3c33; background-image: var(--surface-field); }
+.progress i.active { background-color: #d7ae78; background-image: var(--surface-action); }
+.progress i.past { background-color: #9a7959; background-image: var(--surface-quiet); }
+#question { font-size: clamp(22px, 2.8vw, 29px); margin-bottom: var(--space-1); }
+#answer-form { margin-top: var(--space-5); }
+.reveal-box { --frame-width: var(--frame-small); display: grid; gap: var(--space-1); margin: var(--space-4) 0 var(--space-3); padding: var(--space-2) var(--space-3); color: var(--ink-muted); font-size: 13px; background: var(--surface-quiet); }
+.answer-total { font: 700 22px/1.4 var(--font-display); color: var(--ink); }
+.success { color: var(--ink-success); }
+#round-actions { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+#round-actions:not(:has(> :not([hidden]))) { display: none; }
+/* The level's values take the caption's line over the choice and 한 판 더; the caption stays for screen readers. */
+.replay-choice:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px var(--space-2); }
+.replay-choice > .level-summary { grid-column: 1 / -1; }
+.replay-choice label { min-width: 0; font-size: 13px; }
+.replay-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.replay-choice select { display: block; width: 100%; min-height: 44px; margin-top: 0; font-size: 14px; }
+.replay-choice button { min-height: 44px; padding-inline: var(--space-4); }
+.finished-layout { grid-template-columns: minmax(0, 540px); }
+
+#round-countdown {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #171313a8;
+  color: var(--ink);
+  font: 750 clamp(64px, 14vw, 128px)/1 var(--font-display);
+  pointer-events: none;
+}
+#solve-order li[data-solved] span:last-child { color: var(--ink-success); }
+
+.board-stage.is-puzzle { height: auto; min-height: 170px; overflow: visible; }
+#variant-board { padding: var(--space-5); display: grid; gap: var(--space-4); }
+.roulette-seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roulette-seats li {
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid var(--ink-soft);
+  padding: var(--space-2);
+  background: var(--surface-field);
+  overflow-wrap: anywhere;
+}
+.roulette-seats li:nth-child(4) { grid-row: 2; grid-column: 3; }
+.roulette-seats li:nth-child(5) { grid-row: 2; grid-column: 2; }
+.roulette-seats li:nth-child(6) { grid-row: 2; grid-column: 1; }
+.roulette-seats li[aria-current="true"] { border-color: var(--focus); background-image: var(--surface-action-active); }
+.roulette-seats small, .roulette-credits { color: var(--ink-amber); }
+.roulette-tools label { display: grid; gap: var(--space-1); }
+.roulette-rules p { margin-top: var(--space-2); color: var(--ink-muted); }
+.roulette-history {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 14rem;
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roulette-history li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2);
+  background: var(--surface-quiet);
+}
+.roulette-history span { color: var(--ink-muted); }
+.puzzle-notes { margin: 0; padding-left: var(--space-5); color: var(--ink-muted); }
+.puzzle-notes li + li { margin-top: var(--space-2); }
+.puzzle-grid-block h3 { font: 650 15px/1.45 var(--font-display); margin: 0 0 var(--space-2); color: var(--ink-amber); }
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--space-1);
+  width: min(100%, calc(var(--columns) * 145px));
+}
+.puzzle-tile {
+  position: relative;
+  background: var(--surface-field);
+  border: 2px solid transparent;
+  border-image: var(--frame-texture) var(--frame-slice) round;
+  color: var(--ink);
+  padding: var(--space-1);
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: clamp(12px, 2vw, 16px);
+  overflow-wrap: anywhere;
+}
+.puzzle-tile[data-tone="amber"] { color: #f6d7a7; background-image: linear-gradient(#50371980, #50371980), var(--charcoal-texture); }
+.puzzle-tile[data-tone="mint"] { color: #d4fae5; background-image: linear-gradient(#19534082, #19534082), var(--charcoal-texture); }
+.puzzle-tile[data-tone="blue"] { color: #d5eaff; background-image: linear-gradient(#1d375b90, #1d375b90), var(--charcoal-texture); }
+.puzzle-tile[data-tone="violet"] { color: #f6daff; background-image: linear-gradient(#48265a9c, #48265a9c), var(--charcoal-texture); }
+.puzzle-tile[data-tone="red"] { color: #ffd2cc; background-image: linear-gradient(#632a28a0, #632a28a0), var(--charcoal-texture); }
+.puzzle-tile[data-tone="wall"], .puzzle-tile[data-tone="muted"] { color: var(--ink-soft); }
+.puzzle-tile[data-tone="empty"] { border: 0; background: none; }
+.flag-grid { margin-inline: auto; }
+.flag-grid .puzzle-tile { min-height: 0; aspect-ratio: 4 / 3; background: var(--surface-field); }
+.flag-grid .puzzle-tile img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.flag-grid.is-observation { width: min(100%, 240px); }
+.flag-grid [data-result="matched"] { outline: 2px solid var(--ink-success); outline-offset: -2px; }
+.flag-grid [data-result="missed"] { outline: 2px dashed var(--ink-success); outline-offset: -2px; }
+.flag-grid [data-result="wrong"] { outline: 2px solid #e78f8c; outline-offset: -2px; }
+#answer-clock { margin-top: var(--space-3); }
+.puzzle-grid[data-layout="loop"] { gap: 0; margin-inline: auto; width: min(100%, 440px); }
+.puzzle-grid[data-layout="loop"] .puzzle-tile {
+  aspect-ratio: 1;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  font-size: clamp(11px, 1.7vw, 17px);
+}
+.puzzle-grid[data-layout="loop"] [data-tone="point"] { background: none; color: var(--ink-amber); }
+.puzzle-grid[data-layout="loop"] [data-tone="clue"] { background: none; }
+.puzzle-grid[data-layout="loop"] [data-tone="track"][aria-pressed="false"] { opacity: .45; }
+.puzzle-grid[data-layout="loop"] [data-tone="track"][aria-pressed="true"] { font-weight: 800; }
+.puzzle-tile[data-tone="track"] { color: var(--ink-soft); }
+.puzzle-tile[aria-pressed="true"], .puzzle-options button[aria-pressed="true"] {
+  color: var(--ink);
+  background-image: var(--surface-action-active);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.puzzle-tile[data-order]::after {
+  content: attr(data-order);
+  position: absolute;
+  inset: 0 0 auto auto;
+  background: var(--surface-field);
+  color: var(--ink-amber);
+  padding-inline: 2px;
+  font-size: 10px;
+}
+.puzzle-tile[data-order]:focus-visible { outline-offset: -4px; }
+.puzzle-field { display: grid; gap: var(--space-1); }
+.puzzle-options { display: grid; gap: var(--space-2); }
+.puzzle-options small { display: block; font-weight: 400; }
+.observation-clock { color: var(--ink-amber); font-weight: 680; }
+.winner { margin-top: var(--space-3); color: var(--ink-amber); overflow-wrap: anywhere; }
+#standings li { display: block; }
+.standing-row { display: flex; justify-content: space-between; gap: var(--space-3); }
+#standings details { color: var(--ink-muted); margin-top: var(--space-2); }
+#standings summary { cursor: pointer; }
+#standings dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); font-size: 13px; }
+#standings dd { margin: 0; }
+
+@media (max-width: 680px) {
+  .shell { width: calc(100% - 28px); }
+  .topbar-inner { min-height: 56px; }
+  .screen { margin-top: var(--space-5); }
+  .form-panel, .compact .form-panel, .answer-panel { padding: var(--space-4); }
+  .screen-heading { align-items: center; gap: var(--space-3); }
+  .screen-heading .subtle { font-size: 13px; }
+  .table-heading, .room-row { grid-template-columns: minmax(0,1fr) 46px 51px 49px; gap: var(--space-1); padding-inline: var(--space-2); }
+  .room-row .secondary { padding-inline: 1px; }
+  .occupancy, .room-status { font-size: 11px; }
+  .settings-grid { gap: var(--space-2); }
+  .settings-grid select { padding-inline: var(--space-1); }
+  #match-format { min-block-size: 2lh; }
+  .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .board-panel { --frame-width: var(--frame-medium); }
+  .board-stage { height: clamp(240px, 72vw, 334px); }
+  .game-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picker-bar { margin: var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); grid-template-columns: minmax(0, 1fr) auto; }
+  .picker-bar > .settings-grid { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 13px; line-height: 1.35; }
+  .picker-bar > .settings-grid > label { display: grid; grid-template-rows: 2lh auto; align-items: end; }
+  .picker-bar > .level-summary { grid-column: 1 / -1; grid-row: 3; --level-lines: 2; }
+  .picker-bar > #match-format { grid-column: 1; grid-row: 4; align-self: center; block-size: 2lh; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .picker-bar > .primary { grid-row: 4; min-width: 0; }
+  #variant-board { padding: var(--space-3); }
+  .puzzle-tile { min-height: 34px; padding-inline: 2px; }
+}
+@media (max-width: 360px) {
+  #match-format { min-block-size: 3lh; }
+  .screen-heading .primary { padding-inline: var(--space-1); }
+  .screen-heading { gap: var(--space-2); }
+  .settings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .board-stage { height: 225px; }
+}
+
+#settings { max-width: 520px; }
+.game-choice.unavailable { opacity: .46; cursor: default; }
+.lobby-seats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.lobby-seats li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 49px;
+  align-items: center;
+  min-width: 0;
+  padding: 6px 9px;
+}
+.lobby-seats li.vacant { border: 1px dashed #534a3b; background: #171512; }
+.lobby-seats .seat-number { color: var(--ink-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lobby-seats .seat-name { overflow-wrap: anywhere; }
+.lobby-seats .seat-button { min-height: 32px; padding: 3px 8px; font-size: 12px; white-space: nowrap; }
+#bot-difficulty-field { display: grid; gap: 5px; }
+@media (max-width: 480px) {
+  .lobby-seats li { gap: 5px; padding-inline: 6px; }
+  .lobby-seats .seat-button { padding-inline: 5px; }
+}
+
+.roulette-table {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 40%, #353d34, #1c211d 60%, #131614);
+}
+.roulette-ring {
+  width: min(100%, 340px);
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.roulette-ring::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -30deg, #51554b 0 0.8deg, #33382e 1deg 60deg);
+  box-shadow: inset 0 0 0 5px #82806a, inset 0 0 0 9px #292c27, inset 0 0 38px #000a, 0 8px 0 #141812, 0 14px 24px #080a07b0;
+  z-index: -1;
+}
+/* The hub, the tiles and the badges are cut from the roulette atlas (a 4x4 sheet of square frames: position is
+   column * 100/3 % and row * 100/3 %). A frame fills about 86% of its cell and brings its own brass rim and shadow, so no
+   border or disc is drawn around it. The old gradient stays under each picture as a disc that hides behind the rim. */
+.roulette-hub {
+  position: absolute;
+  inset: 31%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3%;
+  padding-inline: 3.5cqw;
+  color: #f6e8c9;
+  background:
+    url("/assets/matches/roulette-atlas.webp") 100% 0% / 400% 400% no-repeat,
+    radial-gradient(circle closest-side, #444b3d, #272e23 70%, #0000 72%);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.15;
+  font: 650 12px/1.15 var(--font-display);
+  text-shadow: 0 1px 2px #000, 0 0 6px #000a;
+  pointer-events: none;
+}
+/* The penalty count is that many penalty-tile pictures and the number; under it, what ends the game. */
+.roulette-hub-count { display: flex; align-items: center; gap: .12em; font-size: 1.55em; line-height: 1; }
+.roulette-hub-count b { font-weight: 650; margin-left: .12em; }
+.roulette-hub-tile { --sprite-size: 1.05em; margin-inline: -.1em; filter: drop-shadow(0 1px 2px #000c); }
+.roulette-hub-end { font-size: max(12px, .8em); color: #f3dca2; word-break: keep-all; }
+.roulette-hub-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.roulette-token {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(43px, 10vw, 62px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #f8f1df;
+  --atlas: url("/assets/matches/roulette-atlas.webp");
+  --disc: radial-gradient(circle closest-side, #5e6d5d, #333c31 70%, #0000 72%) 50% 50% / 100% 100% no-repeat;
+  --back: var(--atlas) 0% 0% / 400% 400% no-repeat, var(--disc);
+  --face: var(--back);
+  background: var(--face);
+  font-weight: 800;
+  font-size: 19px;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000c;
+}
+.roulette-token.is-safe { --face: var(--atlas) 33.333% 0% / 400% 400% no-repeat, radial-gradient(circle closest-side, #3c8366, #234937 70%, #0000 72%) 50% 50% / 100% 100% no-repeat; }
+.roulette-token.is-penalty { --face: var(--atlas) 66.667% 0% / 400% 400% no-repeat, radial-gradient(circle closest-side, #a3614d, #713b30 70%, #0000 72%) 50% 50% / 100% 100% no-repeat; }
+/* The first seat to open and my own seat carry the atlas flag and pawn at the tile's corners; the seat name stays under the tile. */
+.roulette-token.is-start::after, .roulette-token.is-mine::before {
+  content: "";
+  position: absolute;
+  top: -16%;
+  width: 52%;
+  aspect-ratio: 1;
+  background: var(--atlas) 100% 66.667% / 400% 400% no-repeat;
+  filter: drop-shadow(0 1px 1px #000a);
+  pointer-events: none;
+}
+.roulette-token.is-start::after { right: -16%; }
+.roulette-token.is-mine::before { left: -16%; background-position: 0% 100%; }
+/* My pawn stands above the nameplates, so the plate over my tile never hides it. */
+.roulette-token.is-mine { z-index: 4; }
+.roulette-ring .roulette-token.is-start { box-shadow: none; }
+/* Safe and penalty also differ by a mark, not only by the picture's colour: a tick or a cross beside the tile's lower right, clear of the number even on the smallest ring. */
+.roulette-token-mark {
+  position: absolute;
+  right: -24%;
+  bottom: -3%;
+  width: max(16px, 38%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #e7d7ad;
+  background: #141a15;
+  color: #f8f1df;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  pointer-events: none;
+}
+.roulette-token.is-penalty .roulette-token-mark { background: #4a1a14; }
+/* A tile turning over: a check during play, and the ending that opens them one by one from tile 1. */
+/* The ending is paced so that every seat's tile and stamp are on the ring before the result sheet can open over it. */
+.roulette-opening { --open-step: 160ms; --open-start: 200ms; }
+.roulette-token.roulette-flip { animation: roulette-turn .5s ease-out; }
+.roulette-token.roulette-flip .roulette-token-mark { animation: roulette-mark .5s ease-out; }
+.roulette-opening .roulette-token { animation: roulette-turn .5s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start)); }
+.roulette-opening .roulette-token:not(.was-known) .roulette-token-mark { animation: roulette-mark .5s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start)); }
+.roulette-opening .roulette-token.was-known { --back: var(--face); }
+.roulette-opening .roulette-verdict, .roulette-opening .roulette-opened li { animation: fx-rise .3s ease-out both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start) + 230ms); }
+@keyframes roulette-turn {
+  from { background: var(--back); rotate: y 0deg; }
+  45% { background: var(--back); rotate: y 90deg; filter: brightness(1.8); }
+  46% { background: var(--face); rotate: y 90deg; }
+  to { background: var(--face); rotate: y 0deg; }
+}
+/* The mark waits for the face: hidden while the back is showing, shown the moment the tile has turned. */
+@keyframes roulette-mark {
+  from, 45% { opacity: 0; }
+  46%, to { opacity: 1; }
+}
+.roulette-token.is-preview { outline: 3px solid #f2df9e; outline-offset: 0; }
+@media (hover: hover) { .roulette-token:enabled:hover { filter: brightness(1.25); } }
+/* A seat on the ring is an anchor at its tile's centre holding the seat's nameplate (under the tile, or over it in the
+   upper half), the halo of the acting seat, the chip of the latest action and the stamp of its result. */
+.roulette-seat { position: absolute; width: 0; height: 0; z-index: 2; pointer-events: none; --tile-size: var(--tile, 52px); }
+.roulette-plate {
+  position: absolute;
+  left: 0;
+  top: calc(var(--tile-size) / 2 + 1px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  max-width: max(34cqw, 9.3em);
+  height: max(24px, 2.05em);
+  padding: 0 .75em 0 .5em;
+  background-repeat: no-repeat;
+  color: #f8eedb;
+  font-size: clamp(12px, 4.4cqw, 17px);
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 2px 3px #000a);
+  transition: scale .25s ease-out;
+}
+.roulette-seat.is-above .roulette-plate { top: auto; bottom: calc(var(--tile-size) / 2 + 1px); }
+/* A plate over a tile on the upper slopes leans outward, clear of the tile at the top. On a small ring every plate on
+   a slope hangs outward from its tile, clear of the tiles at the top and the bottom of the ring: from the tile's inner
+   edge on the lower slopes, from a quarter of the tile in from its centre on the upper ones. */
+.roulette-seat.is-above.is-east .roulette-plate { translate: -44% 0; }
+.roulette-seat.is-above.is-west .roulette-plate { translate: -56% 0; }
+@container (max-width: 280px) {
+  .roulette-seat.is-east .roulette-plate { translate: calc(var(--tile-size) / -2) 0; }
+  .roulette-seat.is-west .roulette-plate { translate: calc(-100% + var(--tile-size) / 2) 0; }
+  .roulette-seat.is-above.is-east .roulette-plate { translate: calc(var(--tile-size) / -4) 0; }
+  .roulette-seat.is-above.is-west .roulette-plate { translate: calc(-100% + var(--tile-size) / 4) 0; }
+}
+
+.roulette-plate-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: .15em; }
+/* The seat's place in this round's order, on a brass stud at the plate's left end. */
+.roulette-order {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6dc98, #b98a3e 60%, #6f4f20);
+  color: #22180c;
+  font-size: max(12px, .8em);
+  font-weight: 850;
+  text-shadow: none;
+  box-shadow: 0 1px 2px #000a;
+}
+/* The acting seat: its plate glows inside a bright frame (the same size, so it never reaches a neighbour), and a dashed
+   brass halo turns round its tile. */
+.roulette-seat.is-acting { z-index: 3; }
+.roulette-seat.is-acting .roulette-plate {
+  outline: 2px solid #ffe7a3;
+  outline-offset: -3px;
+  border-radius: .55em;
+  filter: drop-shadow(0 0 5px #ffd77a) drop-shadow(0 0 2px #ffe9a8);
+  color: #fff6dc;
+}
+.roulette-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--tile-size) * 1.34);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: max(2px, .9cqw) dashed #f7d983;
+  box-shadow: 0 0 12px #f7d98388, inset 0 0 8px #f7d98366;
+  animation: roulette-halo 7s linear infinite;
+}
+@keyframes roulette-halo { to { rotate: 1turn; } }
+/* The latest action: a chip with the tool's picture and name over the actor's plate, which settles into a small
+   badge on the plate's outer corner (away from the tile) until the next action, never on the name's line. */
+.roulette-chip { display: flex; align-items: center; gap: 4px; }
+.roulette-chip:not(.is-fresh) {
+  position: absolute;
+  right: -.45em;
+  bottom: -.6em;
+  padding: 2px;
+  border: 1px solid #d8b36a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a2f22, #15100b);
+  box-shadow: 0 1px 3px #000c;
+}
+.roulette-seat.is-above .roulette-chip:not(.is-fresh) { bottom: auto; top: -.6em; }
+/* The plate keeps room at its end for that badge, so the badge never covers the name. */
+.roulette-plate:has(> .roulette-chip:not(.is-fresh)) { padding-right: 1.15em; }
+.roulette-chip-art { --sprite-size: 1.15em; filter: drop-shadow(0 1px 2px #000c); }
+.roulette-chip-label { display: none; }
+.roulette-chip.is-pass .roulette-chip-art { filter: grayscale(1) brightness(.8); }
+.roulette-chip.is-fresh {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 4;
+  padding: 4px 10px 4px 5px;
+  border: 1.5px solid #d8b36a;
+  border-radius: 999px;
+  background: linear-gradient(#2c241b, #17120d);
+  box-shadow: 0 4px 14px #000c, 0 0 10px #f0cd8f66;
+  font-size: 14px;
+  color: #fff2d6;
+  animation: roulette-chip-pop .35s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.roulette-chip.is-fresh .roulette-chip-art { --sprite-size: 28px; }
+.roulette-chip.is-fresh .roulette-chip-label { display: inline; }
+.roulette-chip.was-fresh { animation: roulette-chip-settle .3s ease-out; }
+@keyframes roulette-chip-pop { from { scale: .3; opacity: 0; } }
+@keyframes roulette-chip-settle { from { scale: 1.8; } }
+/* At the end each seat is stamped as its tile opens: a laurel round a passing tile, prison bars over a caught one. */
+.roulette-stamp { position: absolute; left: 0; top: 0; translate: -50% -50%; filter: drop-shadow(0 3px 4px #000c); }
+.roulette-stamp.is-pass { --sprite-size: calc(var(--tile-size) * 1.55); }
+.roulette-stamp.is-caught { --sprite-size: calc(var(--tile-size) * 1.02); opacity: .94; }
+.roulette-opening .roulette-stamp { animation: roulette-stamp .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--order) * var(--open-step) + var(--open-start) + 230ms); }
+@keyframes roulette-stamp { from { scale: 2.2; opacity: 0; } }
+/* While a rotation is chosen: where each tile will land. */
+.roulette-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.roulette-arrows path:not([d^="M0"]) { fill: none; stroke: #f2d48c; stroke-width: 1.15; stroke-linecap: round; stroke-dasharray: 2.2 1.6; opacity: .85; animation: roulette-flow 1s linear infinite; }
+.roulette-arrows path.is-mine { stroke: #fff0b8; stroke-width: 1.7; opacity: 1; }
+.roulette-arrows marker path, .roulette-arrow-start { fill: #f6dc98; }
+@keyframes roulette-flow { to { stroke-dashoffset: -3.8; } }
+/* The hub at the end: my own result in the display face. */
+.roulette-hub-result { font-size: 2em; line-height: 1; font-weight: 650; white-space: nowrap; }
+.roulette-hub.is-result { gap: 6%; }
+.roulette-opening .roulette-hub.is-result > * { animation: fx-rise .35s ease-out both; animation-delay: calc(var(--order, 0) * var(--open-step) + var(--open-start) + 230ms); }
+@media (prefers-reduced-motion: reduce) {
+  .roulette-halo, .roulette-arrows path { animation: none; }
+  /* The ending shows its final state at once: every face, stamp and the hub result, with no stagger. */
+  .roulette-opening :is(.roulette-token, .roulette-token-mark, .roulette-stamp, .roulette-verdict, .roulette-opened li),
+  .roulette-opening .roulette-hub.is-result > * { animation: none; }
+}
+/* The tool area: the tools, then the hint (or the coins of an exchange), then my purse beside the move it pays for.
+   It keeps its room on every turn, so the ring beside or above it stays where it is. */
+.roulette-tools { display: grid; align-content: start; gap: 6px; padding: 0 12px 8px; width: 100%; }
+.roulette-tool-tray, .roulette-amount { display: flex; flex-wrap: wrap; gap: 6px; }
+.roulette-amount { flex-wrap: nowrap; }
+.roulette-tool, .roulette-coin { min-height: 44px; border-radius: 6px; background: #3b4236; color: #fff2d8; border: 1px solid #79725b; }
+.roulette-tool[aria-pressed="true"] { border-color: #f0cd8f; box-shadow: inset 0 0 0 1px #f0cd8f, 0 0 10px #f0cd8f55; background: #4a5240; }
+/* A tool is its atlas icon beside its name and its cost in coins. */
+.roulette-tool {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 4px;
+  align-items: center;
+  align-content: center;
+  text-align: left;
+  padding: 3px 7px 3px 4px;
+}
+.roulette-tool .roulette-tool-icon { --sprite-size: 26px; grid-column: 1; grid-row: 1 / span 2; filter: drop-shadow(0 2px 2px #0009); }
+.roulette-tool-name { font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.roulette-cost { display: flex; align-items: center; gap: 3px; font-size: 13px; line-height: 1.2; color: #f3dca2; white-space: nowrap; }
+.roulette-cost-coins { display: flex; }
+.roulette-cost-coin { --sprite-size: 15px; filter: drop-shadow(0 1px 1px #000b); }
+.roulette-cost-coin + .roulette-cost-coin { margin-left: -9px; }
+.roulette-cost b { font-weight: 800; }
+.roulette-cost em { margin-left: 2px; padding: 0 4px; border-radius: 4px; background: #5b211a; color: #ffd9cc; font-style: normal; font-weight: 800; }
+/* A tool I cannot pay for is greyed, and its cost says 부족 in words. */
+.roulette-tool:disabled { opacity: .72; background: #2b2f29; border-style: dashed; }
+.roulette-tool:disabled .roulette-tool-icon, .roulette-tool:disabled .roulette-cost-coins { filter: grayscale(1) brightness(.75); }
+/* Off my turn the tools rest out of reach. */
+.roulette-tool-tray[inert] { opacity: .38; filter: saturate(.5); }
+/* A credit coin is the atlas coin with its count on top; the brass rim brightens when it is the amount chosen. */
+.roulette-coin {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000c;
+}
+.roulette-coin .roulette-coin-art { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; }
+/* The chosen coin is ringed by a shadow that follows the round button, so the shared keyboard focus outline stays visible on it. */
+.roulette-coin[aria-pressed="true"] { box-shadow: 0 0 0 2px #f6dc9c, 0 0 10px 2px #f0cd8f99; }
+.roulette-coin[aria-pressed="false"] .roulette-coin-art { filter: saturate(.75) brightness(.85); }
+/* My credits in the display face beside the credit stack. */
+.roulette-credits { display: flex; align-items: center; gap: 6px; margin: 0; font: 650 15px/1.2 var(--font-display); }
+.roulette-credits b { font-size: 24px; font-weight: 650; color: #fff1d0; text-shadow: 0 1px 3px #000; }
+.roulette-credits .roulette-credits-art { --sprite-size: 34px; margin-block: -4px; filter: drop-shadow(0 2px 2px #0009); }
+/* The hint, or the coins with a short note; off my turn, whose move the table waits for. Then my purse and the move,
+   whose button says what the purse keeps. */
+.roulette-act { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.roulette-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+.roulette-foot > .primary { display: grid; justify-items: center; min-width: 112px; line-height: 1.2; font-size: 15px; }
+.roulette-left { font-size: 12px; font-weight: 700; color: #f3dca2; }
+.roulette-hint { margin: 0; color: #f0e7d4; font-size: 13px; line-height: 1.35; word-break: keep-all; }
+.roulette-waiting { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font: 650 18px/1.3 var(--font-display); color: #fff1d0; }
+.roulette-waiting span { font-size: 15px; color: #f3dca2; }
+
+.lobby-seats .seat-bot-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.lobby-seats .seat-difficulty {
+  width: auto;
+  min-width: 65px;
+  min-height: 32px;
+  padding: 3px 5px;
+  font-size: 12px;
+}
+@media (max-width: 540px) {
+  .lobby-seats .seat-bot-actions { display: contents; }
+  .lobby-seats .seat-difficulty { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .lobby-seats .seat-bot-actions .seat-button { grid-column: 3; grid-row: 1; }
+}

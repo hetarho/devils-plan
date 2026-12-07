@@ -47,4 +47,5 @@ export default tseslint.config(
     ['@archive/contracts', '@archive/server', '@archive/web'],
   ),
   boundary(['packages/contracts/src/**/*.ts'], ['@archive/server', '@archive/web']),
+  boundary(['apps/web/src/**/*.{ts,tsx}'], ['@archive/server']),
 );

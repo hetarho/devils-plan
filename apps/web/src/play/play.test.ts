@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'vitest';
+import {
+  clockModel,
+  clockText,
+  lockText,
+  publicTurn,
+  secondsLeft,
+  standings,
+  statusModel,
+} from './play-model.ts';
+import { sampleView } from './sample.ts';
+import { CONNECTION_LOST_TEXT, createWarningStore, shownWarning } from './warnings.ts';
+
+// The play shell's decisions over the sample view (T165): the public countdown (PLAY-12), the private
+// warning (PLAY-8) and the status strip's text.
+
+describe('clock', () => {
+  it('reads whole seconds, with minutes once over two', () => {
+    expect(clockText(27)).toBe('27초 남음');
+    expect(clockText(119)).toBe('119초 남음');
+    expect(clockText(125)).toBe('2분 05초 남음');
+    expect(lockText(9)).toBe('9초 뒤에 다시 답할 수 있어요');
+    expect(secondsLeft(10_001, 9_000)).toBe(2);
+    expect(secondsLeft(1_000, 9_000)).toBe(0);
+  });
+
+  it('shows a public turn to every viewer, a spectator included', () => {
+    const view = sampleView();
+    expect(clockModel(view)).toMatchObject({ remaining: 27_000, publicTurn: true, locked: false });
+    const spectator = { ...view, playing: false, selfId: 'p9' };
+    expect(clockModel(spectator).publicTurn).toBe(true);
+  });
+
+  it('shows my retry lock to me as a lock, not as a public turn', () => {
+    const view = { ...sampleView(), lockedUntil: 1_000_000 + 9_000 };
+    expect(clockModel(view)).toMatchObject({ remaining: 9_000, locked: true, publicTurn: false });
+  });
+
+  it('keeps the clock room while no clock shows, and none outside a question', () => {
+    const view = sampleView();
+    const idle = {
+      ...view,
+      match: {
+        title: 'HIT, STAY',
+        phase: 'play',
+        turn: 't-2',
+        round: 2,
+        table: { activeId: 'p2' },
+      },
+    };
+    expect(clockModel(idle)).toMatchObject({
+      remaining: undefined,
+      publicTurn: false,
+      reserve: true,
+    });
+    expect(clockModel({ ...view, stage: 'reveal' }).reserve).toBe(false);
+    expect(publicTurn({ ...view, match: undefined })).toBeNull();
+  });
+});
+
+describe('status', () => {
+  it('names the game, its origin and the round', () => {
+    const status = statusModel(sampleView());
+    expect(status).toMatchObject({
+      heading: 'HIT, STAY',
+      round: '2라운드 / 3',
+      question: '경기 현황',
+      finished: false,
+      spectator: false,
+    });
+    expect(status.origin).toMatch(/화 · /);
+    expect(status.settings).toContain('금요 게임방');
+  });
+
+  it('moves the score to the room score when the table shows the match score (PLAY-10)', () => {
+    expect(statusModel(sampleView(), false).score).toMatch(/점$/);
+    const covered = statusModel(sampleView(), true);
+    expect(covered.score).toBe('');
+    expect(covered.roomScore).toBe('10점');
+  });
+
+  it('turns to the result when the game is over', () => {
+    const status = statusModel({ ...sampleView(), stage: 'finished' });
+    expect(status).toMatchObject({
+      heading: '최종 결과',
+      origin: '',
+      question: '순위',
+      finished: true,
+    });
+  });
+
+  it('ranks the seats with equal scores sharing a rank', () => {
+    const view = sampleView();
+    const tied = {
+      ...view,
+      players: view.players.map((player, index) => ({ ...player, totalScore: index < 2 ? 7 : 3 })),
+    };
+    expect(standings(tied).map((row) => row.rank)).toEqual([1, 1, 3, 3, 3]);
+    expect(standings(view)[0]).toMatchObject({ name: '나', me: true });
+  });
+});
+
+describe('private warning', () => {
+  it('shows a refusal until it is dismissed or cleared', () => {
+    const store = createWarningStore();
+    expect(shownWarning(store.getState(), false)).toBeNull();
+    store.getState().show('낼 수 없는 카드예요.');
+    expect(shownWarning(store.getState(), false)).toEqual({
+      text: '낼 수 없는 카드예요.',
+      connection: false,
+    });
+    store.getState().dismiss(false);
+    expect(shownWarning(store.getState(), false)).toBeNull();
+    store.getState().show('다시');
+    store.getState().clear();
+    expect(shownWarning(store.getState(), false)).toBeNull();
+  });
+
+  it('tells a lost connection from a refused move, and keeps a dismissed one closed until it returns', () => {
+    const store = createWarningStore();
+    expect(shownWarning(store.getState(), true)).toEqual({
+      text: CONNECTION_LOST_TEXT,
+      connection: true,
+    });
+    store.getState().show('낼 수 없는 카드예요.');
+    expect(shownWarning(store.getState(), true)?.connection).toBe(false);
+    store.getState().dismiss(true);
+    expect(shownWarning(store.getState(), true)).toBeNull();
+    store.getState().reconnected();
+    expect(shownWarning(store.getState(), true)?.connection).toBe(true);
+  });
+});

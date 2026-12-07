@@ -1,0 +1,221 @@
+import { GAME_BY_ID, GAMES, levelRows } from '@archive/engine';
+import { describe, expect, it } from 'vitest';
+import { lobbyView } from '../net/fake-server.ts';
+import {
+  defaultRoomTitle,
+  gameAvailable,
+  inviteFromSearch,
+  inviteLink,
+  inviteState,
+  lobbyTexts,
+  nextLevelMemory,
+  pickerModel,
+  pieceSummary,
+  roomRowState,
+  seatModels,
+  startOpensPicker,
+  startPayload,
+} from './screen-logic.ts';
+import type { PickerChoice } from './screen-logic.ts';
+import { groupRows } from './LevelSummary.tsx';
+
+// The entry, room list, lobby and picker decisions (T164), over small plain-data views.
+
+const choice = (patch: Partial<PickerChoice> = {}): PickerChoice => ({
+  game: '',
+  difficulty: 'normal',
+  botDifficulty: 'normal',
+  matchVariant: '',
+  ...patch,
+});
+
+const withBots = (mode: 'casual' | 'practice', humans: number, bots: number) => {
+  const view = lobbyView(
+    '123456',
+    Array.from({ length: humans + bots }, (_, i) => `p${String(i)}`),
+  );
+  view.mode = mode;
+  view.players.forEach((player, index) => {
+    player.bot = index >= humans;
+  });
+  return view;
+};
+
+describe('room list', () => {
+  it('opens only a waiting room with a free seat', () => {
+    expect(roomRowState({ stage: 'lobby', players: 2, capacity: 4 })).toEqual({
+      open: true,
+      state: '대기 중',
+    });
+    expect(roomRowState({ stage: 'lobby', players: 4, capacity: 4 })).toEqual({
+      open: false,
+      state: '정원 마감',
+    });
+    expect(roomRowState({ stage: 'question', players: 2, capacity: 4 })).toEqual({
+      open: false,
+      state: '진행 중',
+    });
+    expect(roomRowState({ stage: 'finished', players: 2, capacity: 4 })).toEqual({
+      open: false,
+      state: '종료',
+    });
+  });
+
+  it('reads the invited room from the link and names it from the list', () => {
+    expect(inviteFromSearch('?room=123456')).toBe('123456');
+    expect(inviteFromSearch('?room=12345')).toBeNull();
+    expect(inviteFromSearch('')).toBeNull();
+    expect(inviteLink('https://site.example/x?y=1', '123456')).toBe(
+      'https://site.example/?room=123456',
+    );
+    const rooms = [
+      { code: '123456', title: '우리 방', stage: 'question' as const, players: 2, capacity: 4 },
+    ];
+    expect(inviteState(rooms, '123456')).toEqual({ title: '우리 방', disabled: true });
+    expect(inviteState(rooms, '654321')).toEqual({ title: '654321', disabled: false });
+    expect(defaultRoomTitle('tournament', '가')).toBe('가님의 토너먼트');
+    expect(defaultRoomTitle('casual', '가')).toBe('가님의 방');
+  });
+});
+
+describe('lobby', () => {
+  it('lists every seat with its occupant and the bot level that applies', () => {
+    const view = withBots('casual', 1, 1);
+    view.settings.capacity = 3;
+    view.settings.botDifficulty = 'hard';
+    const seats = seatModels(view);
+    expect(seats.map((seat) => seat.player?.name ?? null)).toEqual(['p0', 'p1', null]);
+    expect(seats[0]?.host).toBe(true);
+    expect(seats[1]).toMatchObject({ level: null, levelLabel: '어려움' });
+    const own = view.players[1];
+    if (own) own.botDifficulty = 'beginner';
+    expect(seatModels(view)[1]).toMatchObject({ level: 'beginner', levelLabel: '아주 쉬움' });
+  });
+
+  it('words the lobby by mode and role, and starts a tournament without the picker', () => {
+    const host = withBots('casual', 2, 0);
+    expect(lobbyTexts(host).playersHeading).toBe('참가자 2 / 16명');
+    expect(lobbyTexts(host).intro).toBe('참가자가 모이면 할 게임을 골라 시작하세요.');
+    const guest = { ...host, selfId: 'p2' };
+    expect(lobbyTexts(guest).status).toBe('방장이 게임을 고르기를 기다리는 중이에요.');
+    expect(startOpensPicker(host)).toBe(true);
+    const tournament = { ...host, mode: 'tournament' as const };
+    expect(startOpensPicker(tournament)).toBe(false);
+    expect(lobbyTexts(tournament).start).toBe('토너먼트 시작');
+  });
+
+  it('shows the piece panel only outside an open lobby, with the reserve button while a game is next', () => {
+    const view = withBots('casual', 1, 0);
+    const self = view.players[0];
+    expect(pieceSummary(view, self, 5)).toBeNull();
+    view.openLobby = false;
+    view.pieceTarget = 1;
+    expect(pieceSummary(view, self, 5)).toMatchObject({
+      text: '내 피스 1개',
+      showButton: true,
+      button: '피스 1개 쓰기 (+5점)',
+    });
+    if (self) self.pieceReserved = true;
+    expect(pieceSummary(view, self, 5)).toMatchObject({
+      text: '내 피스 1개 · 게임 시작 시 1개 사용',
+      button: '피스 사용 예약 취소',
+    });
+  });
+});
+
+describe('game picker', () => {
+  it('disables games the table cannot seat', () => {
+    const duel = GAME_BY_ID.get('link-auction');
+    const solo = GAME_BY_ID.get('magic');
+    if (!duel || !solo) throw new Error('catalogue');
+    expect(gameAvailable(duel, 1)).toBe(false);
+    expect(gameAvailable(duel, 2)).toBe(true);
+    expect(gameAvailable(duel, 3)).toBe(false);
+    expect(gameAvailable(solo, 1)).toBe(true);
+    expect(gameAvailable(solo, 2)).toBe(false);
+    expect(gameAvailable(duel, null)).toBe(true);
+    // A chosen game that the table no longer fits is dropped from the choice.
+    const view = withBots('casual', 1, 0);
+    expect(pickerModel(view, choice({ game: 'link-auction' })).game).toBe('');
+    expect(pickerModel(view, choice({ game: 'magic' })).game).toBe('magic');
+  });
+
+  it('offers the exile progression of Count the Rectangles only to two or three players', () => {
+    const one = pickerModel(
+      withBots('casual', 1, 0),
+      choice({ game: 'rect-sum', matchVariant: 'exile' }),
+    );
+    expect(one).toMatchObject({ variantEnabled: true, exileEnabled: false, variant: '' });
+    const two = pickerModel(
+      withBots('casual', 2, 0),
+      choice({ game: 'rect-sum', matchVariant: 'exile' }),
+    );
+    expect(two).toMatchObject({ exileEnabled: true, variant: 'exile' });
+    expect(two.format).toBe('한 번 맞히면 생존 · 마지막 한 명이 남으면 종료');
+    const other = pickerModel(
+      withBots('casual', 2, 0),
+      choice({ game: 'magic', matchVariant: 'exile' }),
+    );
+    expect(other).toMatchObject({ variantEnabled: false, variant: '' });
+  });
+
+  it('shows the bot level in practice only when the game adds computer seats, and sends it then', () => {
+    const view = withBots('practice', 1, 1);
+    const solo = pickerModel(view, choice({ game: 'cube-count' }));
+    expect(solo).toMatchObject({ practice: true, count: 1, showBotLevel: false });
+    expect(startPayload(solo, choice({ game: 'cube-count', botDifficulty: 'expert' }))).toEqual({
+      game: 'cube-count',
+      difficulty: 'normal',
+    });
+    const table = pickerModel(view, choice({ game: 'shelf' }));
+    expect(table.showBotLevel).toBe(true);
+    expect(
+      startPayload(table, choice({ game: 'shelf', difficulty: 'hard', botDifficulty: 'expert' })),
+    ).toEqual({
+      game: 'shelf',
+      difficulty: 'hard',
+      botDifficulty: 'expert',
+    });
+    const exile = pickerModel(view, choice({ game: 'rect-sum', matchVariant: 'exile' }));
+    expect(exile.showBotLevel).toBe(true);
+    expect(startPayload(exile, choice({ game: 'rect-sum', matchVariant: 'exile' }))).toMatchObject({
+      matchVariant: 'exile',
+    });
+  });
+
+  it('counts only people in practice, and everyone in a lobby', () => {
+    expect(pickerModel(withBots('practice', 1, 3), choice()).count).toBe(1);
+    expect(pickerModel(withBots('casual', 2, 1), choice()).count).toBe(3);
+    expect(pickerModel(withBots('casual', 2, 1), choice()).intro).toContain('현재 참가자 3명');
+  });
+
+  it('marks level changes against the level shown before, and starts over for another game', () => {
+    const first = nextLevelMemory(undefined, 'cube-count', undefined, 'normal');
+    expect(first.previous).toBeUndefined();
+    const raised = nextLevelMemory(first, 'cube-count', undefined, 'hard');
+    expect(raised.previous).toBe('normal');
+    // Another change that is not the level keeps the marks already shown.
+    expect(nextLevelMemory(raised, 'cube-count', undefined, 'hard').previous).toBe('normal');
+    expect(nextLevelMemory(raised, 'rect-sum', undefined, 'hard').previous).toBeUndefined();
+    expect(nextLevelMemory(raised, 'cube-count', 'exile', 'hard').previous).toBeUndefined();
+  });
+
+  it('draws the values of the same level table the rules read, grouped by stage', () => {
+    const { rows } = levelRows('cube-count', 'hard', { previous: 'normal' });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => row.change === 'up')).toBe(true);
+    const either = levelRows('branch-choice', 'normal');
+    const groups = groupRows(either.rows);
+    expect(groups.map((group) => group.stage)).toEqual(['cube-count', 'rect-sum', 'memory-hands']);
+    expect(levelRows('symmetric', 'normal')).toEqual({ same: true, rows: [] });
+    // Every catalogue game has a level entry, so the summary never reads an unknown game.
+    for (const game of GAMES) expect(() => levelRows(game.id, 'normal')).not.toThrow();
+  });
+
+  it('gives every game a cover under the web public assets', () => {
+    const covers = Object.keys(
+      import.meta.glob('../../public/assets/**/*.webp', { query: '?url' }),
+    ).map((path) => path.replace('../../public', ''));
+    for (const game of GAMES) expect(covers).toContain(game.cover);
+  });
+});

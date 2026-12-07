@@ -1,0 +1,698 @@
+.garden-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, 27%); }
+.garden-layout .answer-panel { --frame-width: var(--frame-small); }
+.garden-layout .board-stage.is-garden {
+  color: #e9e4d5;
+  background: radial-gradient(ellipse at 51% 42%, #363a2a 0, #22261d 47%, #171b16 100%);
+  overflow: hidden;
+}
+#variant-board:has(.garden-table) { padding: 0; }
+.garden-table { --line: #ffffff23; --gold: #e7c693; --muted: #c4c0ad; position: relative; }
+.garden-bar, .garden-tray-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 15px; }
+.garden-bar { align-items: center; padding: 15px clamp(12px, 2.4vw, 25px) 11px; }
+.garden-turn { color: #f4e3be; font-size: 19px; font-weight: 800; min-height: 30px; margin: 0; overflow-wrap: anywhere; }
+
+.garden-order {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  list-style: none;
+  padding: 1px 12px 7px;
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #766952 transparent;
+}
+.garden-order li { display: inline-flex; flex: none; gap: 6px; align-items: center; border: 1px solid var(--line); background: #23251d; border-radius: 6px; font-size: 12px; padding: 6px 8px; }
+.garden-order li.is-current { background: #4a492c; border-color: #d6b67f; box-shadow: 0 0 12px #f3cf7720; }
+.garden-order strong { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.garden-position, .garden-order-result { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.garden-seat-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px #ffffff38; }
+
+.garden-stage { position: relative; isolation: isolate; }
+.garden-stage::before {
+  content: "";
+  position: absolute;
+  inset: 11% 9% 2%;
+  z-index: -1;
+  background: radial-gradient(ellipse at 51% 63%, #10120dea 0, #11140eaf 40%, transparent 69%);
+  transform: skewX(-8deg);
+}
+.garden-canvas { display: block; width: 100%; height: clamp(340px, 44vw, 525px); user-select: none; touch-action: pan-y; }
+.garden-canvas.can-place { cursor: crosshair; touch-action: none; }
+.garden-canvas:focus-visible { outline: 2px solid #d7ba7a; outline-offset: -4px; }
+
+.garden-tray { padding: 12px clamp(12px, 2.4vw, 25px) 0; border-top: 1px solid var(--line); background: #191b14; }
+.garden-tray-heading { margin-bottom: 10px; }
+.garden-tray h3 { color: #f4ebd9; margin: 0; font-size: 15px; font-weight: 800; }
+.garden-tray p { margin: 0; color: var(--muted); font-size: 12px; }
+.garden-tiles, .garden-placement-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.garden-choice { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+.garden-choice small { max-width: 18rem; color: var(--muted); font-size: 11px; }
+.garden-cut-panel { width: 100%; }
+.garden-cut-grid { display: inline-grid; margin-top: 6px; grid-template-columns: repeat(var(--cols), 28px); grid-auto-rows: 28px; gap: 3px; }
+.garden-cut-cell, .garden-cut-fixed { display: grid; place-items: center; padding: 0; border: 1px solid #789250; border-radius: 4px; background: #42663d; color: #f4ebd9; font-size: 12px; }
+.garden-cut-fixed { opacity: .65; }
+.garden-cut-cell[aria-pressed="true"] { background: #502e28; border-color: #c78260; }
+.garden-share-select { color: #f4ebd9; background: #23251d; border: 1px solid var(--line); padding: 8px; }
+.garden-tile-choice {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 72px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: linear-gradient(150deg, #34392a, #21251c);
+  cursor: pointer;
+}
+.garden-tile-choice[aria-pressed="true"] { border-color: #d9bf85; box-shadow: inset 0 0 0 1px #d9bf8570; }
+@media (hover: hover) { .garden-tile-choice:hover:enabled { border-color: #d9bf85; box-shadow: inset 0 0 0 1px #d9bf8570; } }
+.garden-tile-choice:disabled { opacity: .55; cursor: default; }
+.garden-tile-choice:focus-visible, .garden-action:focus-visible { outline: 2px solid #ecd18d; outline-offset: 2px; }
+.garden-mini-tile {
+  --mini-size: 10px;
+  display: inline-grid;
+  grid-template: repeat(var(--rows), var(--mini-size)) / repeat(var(--cols), var(--mini-size));
+  filter: drop-shadow(1px 3px 1px #0b0f078a);
+  transform: rotateX(13deg) rotateZ(-6deg);
+  pointer-events: none;
+}
+.garden-mini-tile span { min-width: 0; display: grid; place-items: center; font: 800 7px/1 sans-serif; color: #f9f3cf; }
+.garden-mini-grass {
+  background: #75954c url("/assets/garden/turf.png") center / 110px;
+  background-blend-mode: screen;
+  border: 1px solid #b0bd6140;
+  box-shadow: 0 2px #435326;
+}
+.garden-mini-hole { background: #151812; box-shadow: inset 0 1px 2px #0009; border-radius: 50%; }
+.garden-lift { touch-action: none; cursor: grab; min-width: 80px; }
+.garden-lift .garden-mini-tile { --mini-size: 12px; }
+.garden-lift.is-held { cursor: grabbing; box-shadow: inset 0 0 0 1px #a3bb71; }
+
+.garden-action { color: #eae3cd; background: #323528; border: 1px solid #696650; border-radius: 6px; min-height: 36px; padding: 6px 11px; font-size: 12px; font-weight: 700; }
+@media (hover: hover) { .garden-action:hover:enabled { background: #494c30; } }
+.garden-action:disabled { opacity: .48; }
+.garden-confirm { color: #241d13; background: #dfc088; border-color: #edcf97; }
+@media (hover: hover) { .garden-confirm:hover:enabled { background: #f1d69b; } }
+.garden-preview-status { min-height: 19px; margin: 0; color: #d7e8b6; background: #191b14; padding: 7px clamp(12px, 2.4vw, 25px) 3px; font-size: 12px; }
+.garden-preview-status.invalid { color: #ffc2ad; }
+.garden-rules { padding: 5px clamp(12px, 2.4vw, 25px) 12px; color: var(--muted); background: #191b14; font-size: 12px; }
+.garden-rules summary { cursor: pointer; }
+.garden-rules p { margin-top: 5px; }
+#garden-scores li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 7px; }
+#garden-scores li span:not(.garden-seat-dot) { overflow-wrap: anywhere; }
+
+@media (max-width: 790px) {
+  .garden-layout { grid-template-columns: 1fr; }
+  .garden-canvas { height: clamp(285px, 73vw, 477px); }
+}
+@media (max-width: 460px) {
+  .garden-tray-heading { gap: 3px 8px; }
+  .garden-tiles { gap: 4px; }
+  .garden-tile-choice { min-width: 45px; height: 54px; padding: 3px; }
+  .garden-lift { min-width: 68px; height: 63px; }
+  .garden-tile-choice .garden-mini-tile { --mini-size: 7px; }
+  .garden-lift .garden-mini-tile { --mini-size: 10px; }
+  .garden-mini-tile span { font-size: 5.5px; }
+}
+
+#variant-board:has(.gomoku-table) { padding: 0; }
+.gomoku-table {
+  /* The board's own padding around the outer lines, shared with the layout that keeps the board's least size. */
+  --gomoku-pad: clamp(4px, 1.2vw, 14px);
+  background: radial-gradient(ellipse at 50% 25%, #57462e, #31271d 64%, #211b16); padding: clamp(12px, 2.5vw, 26px);
+}
+.gomoku-head { min-width: 0; }
+.gomoku-table .gomoku-message { line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The end of the game is named on the table, in the display face. */
+.gomoku-table .gomoku-message.is-result { font-family: var(--font-display); font-weight: 650; color: #ffe08a; text-shadow: 0 1px 8px #b8721f80; }
+/* Who took the last round's points: one line under the message that keeps its room from the first round on. */
+.gomoku-last { display: flex; align-items: center; gap: 0 5px; min-height: 18px; margin: 0; font-size: 14px; line-height: 18px; font-weight: 700; color: #f0dcb6; white-space: nowrap; overflow: hidden; }
+.gomoku-last-part { display: inline-flex; align-items: center; gap: 5px; }
+.gomoku-last-stone { --sprite-size: 16px; filter: drop-shadow(0 1px 1px #000c); }
+.gomoku-message { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #ffe5b9; }
+/* A seat is its stone from the boards atlas and its name; the one who chose the points carries the marker, and a sent bid
+   a badge. The separators are read, not drawn. */
+.gomoku-seats { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 14px; min-height: 22px; font-size: 14px; color: #f9e5c1; white-space: nowrap; }
+.gomoku-seat { display: inline-flex; flex: none; align-items: center; gap: 5px; }
+.gomoku-seat-stone { --sprite-size: 20px; filter: drop-shadow(0 1px 2px #000c); }
+.gomoku-seat-name { flex: none; font-weight: 750; line-height: 20px; }
+.gomoku-seat-role { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #e8cf9c; }
+.gomoku-seat-marker { --sprite-size: 18px; filter: drop-shadow(0 1px 1px #000c); }
+.gomoku-seat-done { display: inline-flex; }
+.gomoku-badge { padding: 0 6px; border-radius: 9px; font-size: 12px; line-height: 18px; font-weight: 800; color: #1f2a14; background: linear-gradient(#d9e8b0, #94b86c); box-shadow: 0 0 0 1px #2d3f1b, 0 1px 2px #000a; }
+.gomoku-gap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gomoku-last .gomoku-dot { color: #c9b089; }
+.gomoku-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gomoku-size, 19), 1fr);
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: var(--gomoku-pad, clamp(7px, 1.6vw, 14px));
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: repeating-linear-gradient(87deg, #ffffff00 0 9px, #7d522731 11px 12px), linear-gradient(145deg, #e7bb7a, #bd8853 93%);
+  box-shadow: inset 0 0 0 2px #f2c98f96, inset 0 0 14px #78523581, 0 6px 0 #7b512f, 0 12px 22px #110c08af;
+}
+.gomoku-cell { border: 0; position: relative; background: transparent; padding: 0; min-width: 0; }
+.gomoku-cell { background: linear-gradient(#916737, #916737) center / 1px 100% no-repeat,
+  linear-gradient(90deg, #916737, #916737) center / 100% 1px no-repeat; }
+.gomoku-cell.star:not(.black):not(.ivory)::after { content: ""; position: absolute; inset: 39%; border-radius: 50%; background: #7a5530; }
+.gomoku-cell::before { content: ""; position: absolute; inset: 10%; display: none; border-radius: 50%; }
+.gomoku-cell.hint:not(.marked)::before { display: block; inset: 30%; background: #37635a9c; }
+/* A marked point is the brass marker pin from the boards atlas (frame 14 `gomoku-target-marker`); the keyboard cursor and
+   a hovered free point show it faded. */
+.gomoku-cell.marked::before, .gomoku-cell.cursor::before {
+  display: block; inset: -8%; border-radius: 0; background: var(--boards-atlas) 66.667% 100% / 400% 400% no-repeat;
+  filter: drop-shadow(0 1px 1px #3a2410c0);
+}
+.gomoku-cell.cursor:not(.marked)::before { opacity: .6; }
+@media (hover: hover) {
+  .gomoku-cell.pickable:hover::before { display: block; inset: -8%; border-radius: 0; background: var(--boards-atlas) 66.667% 100% / 400% 400% no-repeat; }
+  .gomoku-cell.pickable:hover:not(.marked)::before { opacity: .6; }
+}
+/* A stone is a picture from the boards atlas. The picture fills 87% of its frame, so the box is 92% of the cell for a stone
+   of 80%, and the old shading lies under it at the picture's size until the atlas has loaded. */
+.gomoku-cell.black::before, .gomoku-cell.ivory::before { display: block; inset: 4%; border: 0; border-radius: 50%; filter: drop-shadow(0 2px 2px #39251baa); }
+/* The shading under the picture is a disc: a square of gradient would show its corners around the round stone. */
+.gomoku-cell.black::before { background: var(--boards-atlas) 0 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #3b3631, #1b1815 96%, #0000) center / 80% 80% no-repeat; }
+.gomoku-cell.ivory::before { background: var(--boards-atlas) 33.333% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #f4e8cc, #c8b18c 96%, #0000) center / 80% 80% no-repeat; }
+/* The stones of the last round wear the gold halo (frame 15 `gomoku-halo`), still and dim, until the next bids resolve; its
+   open middle is the size of the stone. At the end only the finished five wears it, larger and bright with a light ring
+   and a glow around the stone, already in a still frame (reduced motion keeps that); moving, it pulses. */
+.gomoku-cell.five::after, .gomoku-cell.recent::after {
+  content: ""; position: absolute; inset: -22%; pointer-events: none; background: var(--boards-atlas) 100% 100% / 400% 400% no-repeat;
+}
+.gomoku-cell.recent:not(.five)::after { opacity: .7; }
+.gomoku-table.is-over .gomoku-cell.recent:not(.five)::after { display: none; }
+.gomoku-cell.five { z-index: 1; }
+/* The other stones lie over the five's glow and halo, so the end covers none of them. */
+.gomoku-table.is-over .gomoku-cell:is(.black, .ivory):not(.five) { z-index: 2; }
+/* The five's stone lies over its own halo, so the halo's light does not tint an ivory stone. */
+.gomoku-cell.five::before { z-index: 1; box-shadow: 0 0 0 2px #fff0c8, 0 0 10px 4px #ffc15ae0; }
+.gomoku-cell.five::after { inset: -38%; filter: drop-shadow(0 0 2px #ffd57a) brightness(1.2); animation: gomoku-halo .8s ease-in-out infinite alternate; }
+.gomoku-cell.gomoku-landed:not(.five)::after { animation: gomoku-halo-in .24s ease-out both; animation-delay: calc(var(--order, 0) * 140ms + 200ms); }
+@keyframes gomoku-halo { to { scale: 1.12; filter: drop-shadow(0 0 4px #ffd57a) brightness(1.45); } }
+@keyframes gomoku-halo-in { from { opacity: 0; scale: .7; } }
+.gomoku-cell.marked:not(.black):not(.ivory)::before { animation: fx-pop .28s cubic-bezier(.2, 1.5, .4, 1); }
+/* While the chips are bid, a marked point carries its number in the line, the number its stepper carries, and my chips on it
+   stand on a betting chip as "×N" on a free point beside it (--stake-x and --stake-y, chosen by the view), so the chip
+   covers no stone and no other marked point: a chip a little wider than a point stops short of the stones around it. */
+.gomoku-grid { --gomoku-cell: calc((min(100cqw, 100cqh) - var(--gomoku-edge, 14px) - 2 * var(--gomoku-pad, 7px)) / var(--gomoku-size, 19)); }
+.gomoku-cell[data-order] { z-index: 2; }
+.gomoku-cell.marked[data-order]::before {
+  content: attr(data-order); display: grid; place-items: center;
+  color: #fff3d6; font-weight: 850; font-size: max(10px, calc(var(--gomoku-cell) * .62)); line-height: 1; text-shadow: 0 1px 2px #000, 0 0 3px #000c;
+}
+.gomoku-cell.marked[data-stake]:not(.black):not(.ivory)::after {
+  content: "×" attr(data-stake); position: absolute; z-index: 1; inset: auto;
+  left: calc(50% + var(--stake-x, 0) * 100%); top: calc(50% + var(--stake-y, -1) * 100%); translate: -50% -50%;
+  width: 112%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 90%, #0000);
+  color: #281d11; font-weight: 850; font-size: max(10px, calc(var(--gomoku-cell) * .56)); letter-spacing: -.06em; line-height: 1; text-shadow: 0 1px 0 #ffffff60;
+  filter: drop-shadow(0 1px 1px #000b); pointer-events: none;
+}
+.gomoku-cell.five::before { animation: gomoku-five .8s ease-in-out infinite alternate; }
+.gomoku-cell.gomoku-landed { z-index: 1; }
+.gomoku-cell.gomoku-landed::before { animation: gomoku-land .44s cubic-bezier(.3, .7, .4, 1) both; animation-delay: calc(var(--order, 0) * 140ms); }
+@keyframes gomoku-land { from { translate: 0 -80%; scale: 1.5; opacity: 0; } 62% { translate: 0 0; scale: 1; opacity: 1; } 80% { scale: 1.12; } }
+@keyframes gomoku-five { to { filter: drop-shadow(0 2px 2px #39251baa) brightness(1.14); } }
+.gomoku-tray { margin-top: 20px; color: #f4e5ca; container-type: inline-size; }
+.gomoku-title { margin: 0 0 4px; font-size: 16px; }
+.gomoku-instructions { font-size: 12px; color: #e2d0b3; margin: 0 0 10px; }
+.gomoku-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+/* My bid: one row per marked point (its number, minus, my chips, plus), my purse and what the rest carries over, and the
+   button that sends it. Under the board the rows stand beside the purse; in a narrow column they stack under it. */
+.gomoku-tray.is-betting .gomoku-controls { display: grid; gap: 4px 10px; align-items: start; grid-template: "wallet" auto "votes" auto "confirm" auto / minmax(0, 1fr); }
+@container (min-width: 320px) {
+  .gomoku-tray.is-betting .gomoku-controls { grid-template: "votes wallet" auto "votes confirm" 1fr / auto minmax(0, 1fr); }
+  .gomoku-tray.is-betting .gomoku-where { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The rows share their columns, so the steppers and the chips line up from point to point. */
+.gomoku-votes { grid-area: votes; display: grid; grid-template-columns: 24px auto repeat(3, auto); gap: 2px 3px; }
+.gomoku-vote {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: 44px; padding: 0 2px;
+  border-radius: 22px; background: linear-gradient(90deg, #0000004d, #00000026);
+}
+.gomoku-where { font-size: 13px; color: #e2d0b3; white-space: nowrap; padding-inline: 4px; }
+.gomoku-vote button { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 20px; line-height: 1; }
+/* A row's number sits in the same marker pin as the point it stands for on the board. */
+.gomoku-order {
+  width: 24px; height: 24px; margin-left: -1px; display: grid; place-items: center; font-size: 13px; font-weight: 850; line-height: 1;
+  color: #fff3d6; text-shadow: 0 1px 2px #000, 0 0 3px #000c; background: var(--boards-atlas) 66.667% 100% / 400% 400% no-repeat;
+  filter: drop-shadow(0 1px 2px #000a);
+}
+.gomoku-coin {
+  width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; color: #281d11; font-weight: 850; font-size: 15px; text-shadow: 0 1px 0 #ffffff60;
+  background: var(--boards-atlas) 66.667% 0 / 400% 400% no-repeat, radial-gradient(circle closest-side, #ae8247 98%, #0000) center / 80% 80% no-repeat;
+  filter: drop-shadow(0 2px 2px #0008);
+}
+.gomoku-vote .gomoku-coin { margin-inline: 1px; }
+.gomoku-wallet { grid-area: wallet; display: grid; gap: 2px; min-width: 0; }
+.gomoku-purse { display: grid; grid-template: "stack label" auto "stack left" auto / auto minmax(0, 1fr); gap: 0 8px; align-items: center; }
+.gomoku-stack { --sprite-size: 38px; grid-area: stack; filter: drop-shadow(0 3px 3px #000a); transition: opacity .2s, filter .2s; }
+.gomoku-purse-label { grid-area: label; font-size: 12px; line-height: 14px; color: #e2d0b3; white-space: nowrap; }
+.gomoku-left { grid-area: left; margin: 0; font-size: 18px; line-height: 24px; font-weight: 750; color: #e2d0b3; white-space: nowrap; }
+.gomoku-left strong { font-family: var(--font-display); font-size: 24px; font-weight: 650; color: #ffe5b9; }
+/* With every chip placed the stack is gone from the purse and the label says so: more than a colour changes. */
+.gomoku-purse.is-spent .gomoku-stack { opacity: .3; filter: grayscale(1); }
+.gomoku-purse.is-spent .gomoku-purse-label { color: #ffe5b9; font-weight: 750; }
+.gomoku-purse.is-spent .gomoku-left strong { color: #c7b28c; }
+.gomoku-note { margin: 0; font-size: 12px; line-height: 14px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
+/* The note's least bid and the reason of the tie, and the note above the board, show only where play.css finds room. */
+.gomoku-note-more, .gomoku-brief { display: none; }
+.gomoku-brief { margin: 0; font-size: 14px; line-height: 19px; color: #e2d0b3; word-break: keep-all; overflow-wrap: anywhere; }
+.gomoku-controls > .gomoku-confirm { grid-area: confirm; align-self: end; min-height: 44px; }
+.gomoku-rules { margin-top: 14px; color: #e2d0b3; font-size: 12px; }
+.gomoku-rules summary { cursor: pointer; }
+.gomoku-rules p { margin: 5px 0 0; }
+
+:root {
+  --boards-atlas: url("/assets/matches/boards-atlas.webp");
+  --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
+  --wall-board-light: #c4b694;
+  --wall-board-dark: #b7aa88;
+  --wall-board-line: #897d61;
+  --wall-frame-shadow: 0 0 0 5px #80705b, 0 5px 0 5px #554739, 0 12px 19px #0e100dba;
+  --wall-piece-blue: #577a89;
+  --wall-piece-blue-shadow: #344f58;
+  --wall-piece-red: #ab675c;
+  --wall-piece-red-shadow: #80453e;
+  --wall-drop-cell: #b9cc8f;
+  --wall-drop-dot: #4e734a;
+}
+#variant-board:has(.wall-table) { padding: 0; }
+.wall-table { background: var(--wall-table-surface); padding: clamp(12px, 2.5vw, 26px); }
+.wall-frame {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 450px);
+  aspect-ratio: 1;
+  box-shadow: var(--wall-frame-shadow);
+  border-radius: 3px;
+}
+.wall-grid { display: grid; grid-template-columns: repeat(7, 1fr); height: 100%; }
+.wall-cell {
+  display: grid; place-items: center; position: relative; background: var(--wall-board-dark);
+  border: 1px solid var(--wall-board-line); font-size: 1px; border-radius: 2px; padding: 0;
+}
+.wall-cell:nth-child(2n) { background: var(--wall-board-light); }
+.wall-cell { transition: background-color .18s; }
+.wall-cell:disabled { opacity: 1; }
+.wall-cell.reachable { background: var(--wall-drop-cell); }
+.wall-cell.reachable::before { content: ""; position: absolute; inset: 43%; background: var(--wall-drop-dot); border-radius: 50%; animation: wall-dot .24s cubic-bezier(.2, 1.7, .4, 1) both; }
+.wall-cell.selected { outline: 2px solid #e5d095; outline-offset: -3px; }
+.wall-cell.own-piece { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* A pawn in the air passes over its neighbours and the walls. */
+.wall-cell.wall-lifted { z-index: 4; }
+/* A pawn is a picture from the boards atlas (the colour by `wall-color-N`, the shape by `circle` or `square`). The picture
+   fills 86% of its frame, so the span is 71% of the cell for a pawn of 61%. The old colour lies under it, inside the
+   picture, until the atlas has loaded; no box or ring is drawn around it. */
+.wall-pawn {
+  width: 71%; height: 71%;
+  background: var(--boards-atlas) var(--pawn-art) / 400% 400% no-repeat, linear-gradient(var(--pawn), var(--pawn)) center / 78% 78% no-repeat;
+  filter: drop-shadow(0 3px 2px #362c2180);
+  transition: translate .14s, scale .14s, filter .14s;
+}
+.wall-pawn.circle { background-image: var(--boards-atlas), radial-gradient(circle closest-side, var(--pawn) 98%, #0000); }
+.wall-pawn.wall-color-0 { --pawn-art: 0 33.333%; }
+.wall-pawn.wall-color-0.circle { --pawn-art: 33.333% 33.333%; }
+.wall-pawn.wall-color-1 { --pawn-art: 66.667% 33.333%; }
+.wall-pawn.wall-color-1.circle { --pawn-art: 100% 33.333%; }
+.wall-pawn.wall-color-2 { --pawn-art: 0 66.667%; }
+.wall-pawn.wall-color-2.circle { --pawn-art: 33.333% 66.667%; }
+@media (hover: hover) { .wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); } }
+.wall-pawn.motion-carried { scale: 1.16; cursor: grabbing; transition: scale .12s, filter .12s; filter: drop-shadow(0 12px 7px #2a221980); }
+@keyframes wall-dot { from { scale: 0; } }
+.wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
+.wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
+.wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
+/* The layer measures the board, so a wall's press area can be sized against its squares (1cqw is 1% of the board). */
+.wall-layer { position: absolute; inset: 0; pointer-events: none; container-type: size; }
+/* Walls are pictures from the walls atlas, lying across their cell from left to right: a built wall (`wall-segment`,
+   `wall-segment-new` for the one just built), a place a wall may go (`wall-slot`) and a wall that may be broken
+   (`wall-cracked`); a broken wall crumbles as the boards atlas's `wall-rubble`. The picture is drawn by `::before` over
+   the whole 512px cell, scaled so the piece (444×88 of the cell) covers the wall's 13% × 2.4% of the board, and turned
+   for an upright edge. */
+.wall-edge { position: absolute; translate: -50% -50%; width: 13%; height: 2.4%; --wall-art: 0 0; --wall-thick: 2.4cqw; }
+.wall-edge::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(13cqw * 512 / 444); height: calc(var(--wall-thick) * 512 / 88);
+  translate: -50% -50%; pointer-events: none;
+  background: url("/assets/matches/walls-atlas.webp") var(--wall-art) / 400% 400% no-repeat;
+}
+.wall-edge.vertical::before { rotate: 90deg; }
+.wall-edge.vertical { width: 2.4%; height: 13%; }
+.wall-edge.wall-built { --wall-art: 33.333% 0; animation: wall-rise .48s cubic-bezier(.2, 1.5, .4, 1) both; }
+.wall-edge.vertical.wall-built { animation-name: wall-rise-tall; }
+.wall-edge.wall-broken { animation: wall-crumble .5s ease-in forwards; }
+.wall-edge.wall-broken::before { width: 15cqw; height: 15cqw; translate: -50% -50%; background: var(--boards-atlas) 66.667% 66.667% / 400% 400% no-repeat; }
+.wall-edge.vertical.wall-broken::before { rotate: none; }
+@keyframes wall-rise { from { scale: 0 1.8; filter: brightness(2.8); } 55% { filter: brightness(1.8); } }
+@keyframes wall-rise-tall { from { scale: 1.8 0; filter: brightness(2.8); } 55% { filter: brightness(1.8); } }
+@keyframes wall-crumble {
+  15% { rotate: -8deg; filter: brightness(2.2); }
+  35% { rotate: 7deg; }
+  to { opacity: 0; scale: 1.25 .3; rotate: 16deg; }
+}
+/* A wall to build or to break is pressed across its edge, 10px either side of the strip and less on a small board: its
+   press area reaches at most 85% of the strip's thickness into each square, which leaves the middle of a 28px square
+   free. The area tapers along the square's diagonals, so the four edges of one square never take each other's press. */
+.wall-target, .wall-break {
+  --reach: min(10px, 4.25cqw);
+  --taper: calc(1.857cqw + var(--reach));
+  pointer-events: none; padding: 0; min-height: 0; min-width: 0; width: 13%; height: 5%; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.wall-target.vertical, .wall-break.vertical { width: 5%; height: 13%; }
+.wall-target::after, .wall-break::after {
+  content: ""; position: absolute; inset: calc(-1 * var(--reach)) 0; pointer-events: auto;
+  clip-path: polygon(0 50%, var(--taper) 0, calc(100% - var(--taper)) 0, 100% 50%, calc(100% - var(--taper)) 100%, var(--taper) 100%);
+}
+.wall-target.vertical::after, .wall-break.vertical::after {
+  inset: 0 calc(-1 * var(--reach));
+  clip-path: polygon(50% 0, 100% var(--taper), 100% calc(100% - var(--taper)), 50% 100%, 0 calc(100% - var(--taper)), 0 var(--taper));
+}
+/* The place for a wall is drawn a little thicker than the wall, so its lit outline reads on the pale squares. */
+.wall-target { --wall-art: 66.667% 0; --wall-thick: 3.4cqw; }
+.wall-target::before { filter: drop-shadow(0 0 1px #3b5228) drop-shadow(0 0 1px #3b522899); animation: wall-invite .85s ease-in-out infinite alternate; }
+@media (hover: hover) { .wall-target:hover::before { filter: drop-shadow(0 0 1px #3b5228) brightness(1.3) drop-shadow(0 0 5px #f5e88c); animation: none; } }
+@keyframes wall-invite { to { filter: drop-shadow(0 0 1px #3b5228) brightness(1.2) drop-shadow(0 0 6px #f5e88c); } }
+/* A wall in the way of the square I chose: pressing it breaks it and makes the move. */
+.wall-break { --wall-art: 100% 0; --wall-thick: 3.4cqw; z-index: 2; }
+/* A break mark takes no press over the pawn that would move: on that pawn's side its press area stops 1.8% of the board
+   from the wall, short of the pawn's picture (which starts 2.07% away), and only the far side reaches past the strip. */
+.wall-break { --near: 1.8cqw; }
+.wall-break.wall-away-after::after {
+  inset: calc(2.5cqw - var(--near)) 0 calc(-1 * var(--reach)) 0;
+  clip-path: polygon(var(--near) 0, calc(100% - var(--near)) 0, 100% var(--near), calc(100% - var(--taper)) 100%, var(--taper) 100%, 0 var(--near));
+}
+.wall-break.wall-away-before::after {
+  inset: calc(-1 * var(--reach)) 0 calc(2.5cqw - var(--near)) 0;
+  clip-path: polygon(var(--taper) 0, calc(100% - var(--taper)) 0, 100% calc(100% - var(--near)), calc(100% - var(--near)) 100%, var(--near) 100%, 0 calc(100% - var(--near)));
+}
+.wall-break.vertical.wall-away-after::after {
+  inset: 0 calc(-1 * var(--reach)) 0 calc(2.5cqw - var(--near));
+  clip-path: polygon(0 var(--near), var(--near) 0, 100% var(--taper), 100% calc(100% - var(--taper)), var(--near) 100%, 0 calc(100% - var(--near)));
+}
+.wall-break.vertical.wall-away-before::after {
+  inset: 0 calc(2.5cqw - var(--near)) 0 calc(-1 * var(--reach));
+  clip-path: polygon(0 var(--taper), calc(100% - var(--near)) 0, 100% var(--near), 100% calc(100% - var(--near)), calc(100% - var(--near)) 100%, 0 calc(100% - var(--taper)));
+}
+.wall-break::before { filter: drop-shadow(0 0 2px #e2553a) drop-shadow(0 0 1px #7c2f22); animation: wall-dare .7s ease-in-out infinite alternate; }
+@media (hover: hover) { .wall-break:hover::before { filter: brightness(1.35) drop-shadow(0 0 5px #ff9d85); animation: none; } }
+@keyframes wall-dare { to { filter: brightness(1.3) drop-shadow(0 0 3px #ff7a5c) drop-shadow(0 0 7px #ff9d85); } }
+.wall-cell.wall-goal { outline: 2px dashed #8c3f2f; outline-offset: -3px; }
+/* The land each player walled off, shown when a round is settled. */
+.wall-closed .wall-cell { background: #a59c86; }
+.wall-closed .wall-cell:nth-child(2n) { background: #aea58e; }
+.wall-closed .wall-cell.wall-land { background: color-mix(in srgb, var(--pawn) 64%, #efe3c2); border-color: color-mix(in srgb, var(--pawn-shadow) 70%, #897d61); }
+.wall-closed .wall-cell.wall-land:nth-child(2n) { background: color-mix(in srgb, var(--pawn) 55%, #f3e8c9); }
+.wall-cell.wall-land .wall-pawn { filter: drop-shadow(0 0 1px #fff6df) drop-shadow(0 0 2px #fff6df) drop-shadow(0 3px 2px #362c2180); }
+.wall-cell.wall-claimed { animation: wall-claim .6s ease-out both; animation-delay: calc(var(--wave) * 85ms + .3s); }
+@keyframes wall-claim { from { background: #a9a08a; border-color: #897d61; } 40% { filter: brightness(1.4); } }
+/* The turn line is one line: the stage gives way first, then a long name. The step and whose turn it is stay whole. */
+.wall-turn { display: flex; align-items: baseline; gap: .35em; min-width: 0; white-space: nowrap; }
+.wall-turn > * { flex: none; }
+.wall-turn > .wall-stage { flex: 0 100 auto; min-width: 2.2em; overflow: hidden; text-overflow: ellipsis; }
+.wall-turn > .wall-stage:only-child { min-width: 0; }
+.wall-turn > .wall-who { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
+.wall-whose { font-weight: inherit; color: #ffd98a; }
+/* Seats are tags of one height: the name on one line and one line kept for the note, filled or not. */
+.wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px 3px; margin: 0 0 16px; font-size: 12px; color: #eadcc4; }
+.wall-seat {
+  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 3px;
+  min-width: 0; padding: 3px 3px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
+}
+.wall-seat.active { border-color: #e5d095; background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
+.wall-seat { position: relative; }
+/* The seat's mark is its two pawns from the boards atlas, the round one behind the square one, and carries its place in
+   the order of play over the square pawn; the survivor watching the one-on-one carries none. The pictures overhang the
+   16px box so the pawns are drawn at about 16.5px without making the line taller. The tag's padding and gaps are 3px so
+   the name keeps at least the room it had beside the old 10px colour square. */
+.wall-color-0 { --square-art: 0 33.333%; --circle-art: 33.333% 33.333%; }
+.wall-color-1 { --square-art: 66.667% 33.333%; --circle-art: 100% 33.333%; }
+.wall-color-2 { --square-art: 0 66.667%; --circle-art: 33.333% 66.667%; }
+.wall-seat i, .wall-score i {
+  position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
+  font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
+}
+.wall-seat i { grid-area: mark; }
+:is(.wall-seat, .wall-score) i::before, :is(.wall-seat, .wall-score) i::after {
+  content: ""; position: absolute; z-index: -1; top: -1.5px; width: 19px; height: 19px;
+  background: var(--boards-atlas) var(--circle-art) / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+}
+:is(.wall-seat, .wall-score) i::before { left: 4.5px; }
+:is(.wall-seat, .wall-score) i::after { left: -1.5px; background-position: var(--square-art); }
+/* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
+:is(.wall-pass-on, .wall-pass-back) .wall-then::after {
+  content: ""; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -9px; width: 13px; height: 13px; translate: 0 -50%;
+  background: url("/assets/matches/walls-atlas.webp") 0 33.333% / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
+}
+.wall-pass-back .wall-then::after { scale: -1 1; }
+.wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-seat em { grid-area: who; font-style: normal; font-size: 11px; color: #cfc3a6; }
+.wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-seat small.wall-breaker::after {
+  content: ""; display: inline-block; width: 15px; height: 8.2px; margin-left: 2px; vertical-align: 0;
+  background: var(--boards-atlas) 66.13% 64.42% / 466.5% 849.8% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+}
+/* Where three tags do not fit across, as beside the board, each seat is one row with its note at the end. */
+@container seats (max-width: 261px) {
+  .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
+  .wall-seat small { min-height: 0; text-align: end; }
+  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -6.5px; translate: 0; rotate: 90deg; }
+}
+.wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 21px; font-size: 13px; color: #e4dac8; }
+.wall-tray p { flex-basis: 100%; margin: 0; }
+.wall-tray .wall-skip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A settled round: one row for each seat. */
+.wall-score {
+  container: score / inline-size; flex: 1 1 100%; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 7px;
+  border: 1px solid #ffffff3a; border-radius: 4px; white-space: nowrap; animation: wall-settle .4s ease-out both;
+}
+/* The rows come in from above: a row that started below its place would reach past the table's foot, and the shell
+   would take that for a table too tall for the stage and draw it smaller. */
+@keyframes wall-settle { from { opacity: 0; translate: 0 -8px; } }
+.wall-score:nth-of-type(2) { animation-delay: .1s; }
+.wall-score:nth-of-type(3) { animation-delay: .2s; }
+.wall-score i { flex: none; }
+.wall-score b { flex: none; }
+/* Only a long name gives way. The largest area, which decides between equal areas, shows whole or not at all: a row
+   too narrow for it leaves it to the game information. */
+.wall-score-name { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
+.wall-score-area, .wall-score-top { flex: none; color: #cfc3a6; }
+@container score (max-width: 329px) {
+  .wall-score-top { display: none; }
+}
+.wall-score strong { flex: none; margin-left: auto; color: #ffe5b9; }
+.wall-cell.breaking { background: #d9a48c; }
+/* On a phone held sideways the final result takes the seats' room: each row already carries the colour and the name, and
+   the three rows do not fit under the seats once the shell's row above the table has taken its height. */
+@media (max-height: 520px) {
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    #game .wall-table.wall-over > .wall-roster { display: none; }
+    #game .wall-table.wall-over > .wall-tray { grid-row: seats-start / tray-end; }
+  }
+}
+.wall-cell.breaking::before { background: #8c3f2f; }
+.wall-kind[aria-pressed="true"] { outline: 2px solid #e5d095; outline-offset: 1px; }
+/* The pawn-kind buttons show my own pawn of that kind and are a thumb tall; the prompt over them closes its lines up so
+   the tray keeps its height. */
+#game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 14px 0 8px; }
+#game .wall-table .wall-tray:has(.wall-kind) p { line-height: 18px; }
+.wall-kind-pawn { flex: none; width: 30px; height: 30px; background: var(--boards-atlas) var(--square-art) / 400% 400% no-repeat; filter: drop-shadow(0 2px 2px #0009); }
+.wall-kind-pawn.circle { background-position: var(--circle-art); }
+.wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }
+.wall-rules { margin-top: 14px; color: #cfc6b2; font-size: 12px; }
+.wall-rules summary { cursor: pointer; }
+.wall-rules p { margin: 5px 0 0; }
+
+#variant-board:has(.heavy-table) { padding: 0; }
+.heavy-table { background: radial-gradient(ellipse at 50% 25%, #43413b, #292925 62%, #1d201d); padding: clamp(12px, 2.5vw, 26px); color: #f2e5cd; }
+.heavy-tint-0 { --tint: #a9614b; --base: #6f3c32; }
+.heavy-tint-1 { --tint: #73865c; --base: #4a5b3f; }
+.heavy-tint-2 { --tint: #577c8e; --base: #354e5b; }
+/* The table is a fixed plan of rows: the turn line, the stands, the seats and the tray. The stands take the free height and
+   stand on its floor, and the tray keeps the room of its tallest state, so nothing on the table moves when the phase
+   changes. (The wide, short stage arranges the table in columns instead: play.css.) */
+.heavy-table { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.heavy-table > .gomoku-message { min-width: 0; min-height: min-content; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.heavy-racks { --gap: clamp(5px, 2vw, 21px); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 8px 0 10px; }
+/* In the plan of rows the stands measure the room they were given, and a pile scales itself down to fit it. */
+@media not (max-height: 520px) { .heavy-racks { container-type: size; } }
+@container stage not ((min-width: 460px) and (min-aspect-ratio: 5 / 4)) { .heavy-racks { container-type: size; } }
+.heavy-rack {
+  /* The stand keeps the width of its column. The pile over it gives way to the height that is left: eight light rocks
+     stand about 1.65 times their width, and the caption, the gaps and the padding take about 38px. */
+  --stand: min(calc((100cqw - 2 * var(--gap)) / 3 - 8px), 170px, calc((100cqh - 32px) / 1.4));
+  --pile: min(100%, 150px, calc((100cqh - var(--stand) / 2.5 - 38px) / 1.65));
+  position: relative; display: grid; align-content: end; gap: 3px; min-width: 0; min-height: 0; border: 1px solid #ffffff1c; padding: 5px 3px 4px;
+  background: radial-gradient(ellipse 80% 40% at 50% 88%, #00000052, #0000 70%), #1518143d; color: #e3d2b3; border-radius: 10px;
+}
+/* A stand is never dimmed: it is the board. Only the outline in its colour says a rock can go there. */
+.heavy-rack:disabled { opacity: 1; }
+.heavy-rack:enabled { outline: 2px solid var(--tint); cursor: pointer; }
+@media (hover: hover) { .heavy-rack:enabled:hover { background: #4b4d37; } }
+/* Rocks, stands, chips and the first-player mark are pictures from the heavy atlas. A sprite is a square cell, so the
+   rock box is cut to the slab drawn in its middle (about 2.3 times as wide as high, taller as it grows) and clips the
+   square to it: a pile of boxes is a pile of slabs, and no picture reaches past its piece or takes a tap outside it. The
+   shadow is drawn on the clipping box, where the clip does not cut it. The number is text over the picture. */
+.heavy-block-stack { position: relative; z-index: 1; display: grid; justify-items: center; align-content: end; width: var(--pile); justify-self: center; margin-bottom: calc(var(--pile) * -.11); padding-top: 5px; }
+.heavy-rock {
+  --slab: calc(.2 + .028 * var(--w, 0));
+  position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; width: 100%; aspect-ratio: calc(1 / (1.06 * var(--slab)));
+  padding: 0; border: 0; background: none; color: #fff; font-weight: 850; line-height: 1;
+  text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; filter: drop-shadow(0 3px 3px #000a);
+}
+.heavy-rock > .sprite { --sprite-size: 100%; position: absolute; left: 0; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
+.heavy-block-stack .heavy-rock { font-size: clamp(12px, calc(var(--pile) * .14), 18px); margin-top: calc(var(--slab) * -24%); }
+.heavy-block-stack .heavy-rock:first-child { margin-top: calc(var(--slab) * -9%); }
+.heavy-base { position: relative; justify-self: center; width: min(100%, var(--stand)); }
+.heavy-plinth {
+  width: 100%; position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; aspect-ratio: 2.5; container-type: inline-size;
+  color: #fff4e0; line-height: 1; text-shadow: 0 0 2px #000, 0 0 6px #000c, 0 2px 2px #000; filter: drop-shadow(0 4px 3px #000a);
+}
+.heavy-plinth > .sprite { --sprite-size: 116%; position: absolute; left: -8%; top: 50%; translate: 0 -50%; z-index: -1; pointer-events: none; }
+/* The total against 13 is the largest thing on the stand, in the display face. */
+.heavy-total { display: flex; align-items: baseline; font-size: clamp(26px, 29cqi, 50px); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.heavy-total b { font-weight: inherit; }
+.heavy-total small { font-size: max(22px, .66em); color: #f3e3c4; }
+.heavy-rack.is-near .heavy-total b { color: #ffd27a; }
+/* Within three of the limit the stand carries a warning sign, a shape as well as a colour. */
+.heavy-warn {
+  position: absolute; z-index: 2; top: -15px; right: -3px; display: grid; place-items: end center; width: 26px; height: 23px; padding-bottom: 2px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(#ffd77a, #e0912f); color: #2b1606;
+  font: 900 15px/1 var(--font-text); filter: drop-shadow(0 2px 2px #000a); animation: heavy-warn 1s ease-in-out infinite alternate;
+}
+@keyframes heavy-warn { to { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .heavy-warn { animation: none; } }
+.heavy-weight { min-height: min-content; overflow: hidden; color: #e8d8b9; font-size: 12px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
+/* Rocks past the eighth are only counted: a badge beside the foot of the pile, clear of the numbers on it. */
+.heavy-more { position: absolute; left: calc(100% - 8px); bottom: 6px; z-index: 2; pointer-events: none; padding: 1px 6px; border: 1px solid #ffffff40; border-radius: 9px; background: #000b; color: #f2e5cd; font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+/* Seats are slots at the table, two across on a phone: a brass-framed tray holding the seat's bet as pieces, its name
+   on one line and its penalty total. Every slot has one height in every phase, and a slot keeps its place on the table. */
+.heavy-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; list-style: none; margin: 4px 0 6px; padding: 0; }
+.heavy-slot {
+  --frame-width: var(--frame-small);
+  position: relative; display: grid; grid-template: "bet name name" 1fr "bet pen note" 1fr / 42px minmax(0, 1fr) auto; align-items: center; gap: 0 6px;
+  height: 56px; min-width: 0; padding: 2px 6px 2px 3px; color: #eadcc4;
+  border: var(--frame-width) solid transparent; border-image: var(--frame-texture) var(--frame-slice) round;
+  background: radial-gradient(ellipse 60% 90% at 14% 50%, #00000066, #0000 70%), linear-gradient(#2c2a24, #1d1d1a) padding-box;
+  transition: box-shadow .2s, background-color .2s;
+}
+.heavy-slot.is-me { background: radial-gradient(ellipse 60% 90% at 14% 50%, #00000066, #0000 70%), linear-gradient(#3a3324, #24211b) padding-box; }
+/* The seat whose turn it is glows in brass. */
+.heavy-slot[aria-current] { box-shadow: 0 0 0 2px #f0d18b, 0 0 18px 2px #f0c46a5c; }
+.heavy-slot.is-gone { opacity: .55; }
+.heavy-slot strong { grid-area: name; align-self: end; display: flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; font-size: 13px; line-height: 1.3; }
+.heavy-slot strong small { flex: none; color: #cbb995; font-size: 12px; font-weight: 650; }
+.heavy-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Computer players carry a tag beside the name in every phase (GAMES-11). */
+.heavy-slot strong .heavy-bot { align-self: center; padding: 0 4px; border-radius: 4px; background: #5b5242; color: #f3e3c4; line-height: 1.35; }
+.heavy-penalty { grid-area: pen; align-self: start; display: flex; align-items: baseline; gap: 3px; min-width: 0; color: #cbb995; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.heavy-penalty b { display: inline-block; color: #ffe6b8; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+.heavy-note { grid-area: note; align-self: start; padding: 0 5px; border: 1px solid #e7c78a59; border-radius: 9px; background: #0000005c; color: #f0d6a2; font-size: 12px; line-height: 1.35; white-space: nowrap; }
+/* Words that the pieces replace stay in the seat's text for screen readers. */
+.heavy-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.heavy-bet { grid-area: bet; position: relative; display: grid; place-items: center; width: 42px; height: 44px; perspective: 300px; }
+.heavy-bet.is-empty::before { content: ""; width: 30px; height: 38px; border: 1.5px dashed #ffffff38; border-radius: 6px; }
+.heavy-bet > .heavy-card { --sprite-size: 46px; filter: drop-shadow(0 3px 3px #000a); }
+.heavy-bet > .heavy-rock { width: 42px; height: 44px; aspect-ratio: auto; font-size: 16px; }
+.heavy-bet > .heavy-rock > .sprite { --sprite-size: 100%; left: 50%; translate: -50% -50%; }
+.heavy-bet > .heavy-chip { position: absolute; right: -6px; bottom: -3px; width: 22px; height: 22px; margin: 0; }
+.heavy-bet.is-done > .heavy-rock { opacity: .42; filter: grayscale(.6) drop-shadow(0 3px 3px #000a); }
+.heavy-pass { position: absolute; left: -3px; top: -4px; z-index: 1; padding: 0 3px; border-radius: 4px; background: #7a3a2c; color: #ffe9df; font-size: 12px; font-weight: 750; line-height: 1.3; }
+.heavy-bet > .heavy-mark { padding: 2px 5px; font-size: 17px; }
+.heavy-flip { animation: fx-flip .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+.heavy-first { position: absolute; top: -9px; right: -7px; z-index: 1; width: 24px; height: 24px; }
+.heavy-first > .sprite { --sprite-size: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
+/* "+N" stamped over a stand that reached the limit. */
+.heavy-stamp {
+  position: absolute; z-index: 3; left: 50%; top: 42%; translate: -50% -50%; rotate: -9deg; pointer-events: none;
+  padding: 0 .22em; border: 3px double #ffcfbf; border-radius: 8px; background: #6e1f17d9; color: #fff0e8;
+  font-size: clamp(30px, 10cqi, 52px); line-height: 1.1; text-shadow: 0 2px 0 #3b0d08; box-shadow: 0 0 22px #e2533f99;
+}
+.motion-ghost.heavy-rock { font-size: 13px; }
+/* The tray keeps the height of its tallest state, the choice of a rock and a chip (heading, hand, chips and button). */
+.heavy-tray { display: flex; align-items: start; align-content: start; flex-wrap: wrap; gap: 8px; min-height: 202px; padding: 9px 0; font-size: 13px; }
+.heavy-tray h3, .heavy-tray p { margin: 0; flex-basis: 100%; }
+.heavy-pieces { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px; }
+/* The hand lies in one row of tiles a finger can press. The picture is as wide as its tile, which the heaviest slab
+   (rock-6, about nine tenths of its frame) fills without being cut. */
+.heavy-pieces > .heavy-rock {
+  flex: 1 1 0; min-width: 0; max-width: 72px; height: 48px; aspect-ratio: auto; font-size: 17px; cursor: pointer;
+  border-radius: 9px; background: radial-gradient(ellipse 70% 30% at 50% 70%, #0000006b, #0000 75%), #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff17;
+}
+.heavy-pieces > .heavy-rock > .sprite { --sprite-size: 100%; left: 50%; translate: -50% -50%; transition: translate .14s; }
+@media (hover: hover) { .heavy-pieces > .heavy-rock:hover:enabled > .sprite { translate: -50% calc(-50% - 3px); } }
+.heavy-chip { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -3px; padding: 0; border: 0; background: none; color: #fff; font-size: 12px; font-weight: 850; line-height: 1; text-shadow: 0 0 2px #000, 0 0 4px #000d, 0 1px 1px #000; }
+.heavy-chip > .sprite { --sprite-size: 100%; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: drop-shadow(0 2px 2px #000a); }
+button.heavy-chip { width: 44px; height: 44px; margin: 0; font-size: 15px; }
+.heavy-chip[aria-pressed="true"], .heavy-rock[aria-pressed="true"] { outline: 2px solid #f0d18b; outline-offset: 1px; border-radius: 9px; }
+.heavy-chip[aria-pressed="true"] { border-radius: 50%; }
+.heavy-chip:disabled { opacity: .4; }
+.heavy-lift { flex: none; width: 116px; min-height: 44px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.heavy-lift.motion-carried { cursor: grabbing; scale: 1.12; }
+.heavy-lift.motion-carried { filter: drop-shadow(0 12px 8px #000b); }
+.heavy-log { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; color: #e1cb9f; font-size: 12px; }
+.heavy-mark { border-radius: 4px; padding: 1px 5px; background: #e7c78a; color: #2a2620; font-size: 12px; font-weight: 800; }
+.heavy-rules { margin-top: 10px; color: #d9cbb0; font-size: 12px; }
+.heavy-rules summary { cursor: pointer; font-weight: 750; }
+.heavy-rules p { margin: 6px 0 0; }
+/* A short stage (a phone held sideways, or a phone with its browser bars showing): a seat slot is two short lines, five
+   or more playing seats take three columns, and the tray puts its pieces and buttons before its words so every control
+   stays in view while the words scroll under them. */
+@container stage (max-height: 600px) {
+  .heavy-seats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .heavy-seats:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* In the final ranking a slot that won pieces takes two columns, room for "피스 +N" beside its penalty. */
+  .heavy-seats:has(> :nth-child(5)) > .heavy-slot:has(.heavy-mark):has(> .heavy-note) { grid-column: span 2; }
+  .heavy-slot { --frame-width: 3px; grid-template: "bet name name" 1fr "bet pen note" 1fr / 26px minmax(0, 1fr) auto; gap: 0 4px; height: 36px; padding: 0 3px 0 1px; }
+  .heavy-slot strong { gap: 3px; font-size: 12px; line-height: 1.2; }
+  /* The seat number gives way to the name; it stays in the seat's text. */
+  .heavy-slot strong > small:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heavy-penalty { gap: 2px; line-height: 1.2; }
+  .heavy-penalty b { font-size: 16px; }
+  .heavy-note { padding: 0 3px; border-radius: 6px; line-height: 1.2; }
+  .heavy-bet { width: 26px; height: 30px; }
+  .heavy-bet.is-empty::before { width: 20px; height: 24px; }
+  .heavy-bet > .heavy-card { --sprite-size: 32px; }
+  .heavy-bet > .heavy-rock { width: 30px; height: 28px; font-size: 15px; }
+  .heavy-bet > .heavy-chip { right: -6px; bottom: -4px; width: 16px; height: 16px; }
+  .heavy-bet > .heavy-mark { padding: 1px 3px; font-size: 12px; }
+  .heavy-pass { top: -3px; left: -2px; }
+  .heavy-first { top: -6px; right: -5px; width: 18px; height: 18px; }
+  .heavy-tray { gap: 4px 6px; }
+  .heavy-tray > h3, .heavy-tray > p { order: 1; }
+  /* The four chips share a row with the lock button. */
+  .heavy-pieces + .heavy-pieces { flex-basis: auto; }
+  .heavy-tray > .frame { padding-inline: 8px; }
+}
+/* Outside the sideways layout a short stage gives the tray one smaller height in every phase, enough for the hand and the
+   chips with the lock button (44px rows), and the words scroll under them; the stands keep the rest. */
+@media not (max-height: 520px) {
+  @container stage (max-height: 600px) {
+    .heavy-tray { height: 150px; min-height: 0; padding: 4px 0; overflow: hidden auto; scrollbar-width: thin; }
+  }
+}
+@container stage (max-height: 600px) and (not ((min-width: 460px) and (min-aspect-ratio: 5 / 4))) {
+  .heavy-tray { height: 150px; min-height: 0; padding: 4px 0; overflow: hidden auto; scrollbar-width: thin; }
+}
+/* A phone held sideways (the wide short layout in play.css): the turn line is one smaller line, the seat slots are a
+   little flatter, and the tray holds the hand over the chips and the lock button in 44px rows. The stands measure the
+   stage, less the table's padding, the turn line and the gap under it. */
+@media (max-height: 520px) {
+  @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
+    .heavy-table > .gomoku-message { font-size: 17px; line-height: 1.2; }
+    .heavy-seats { gap: 2px 3px; }
+    .heavy-slot { --frame-width: 2px; height: 33px; }
+    .heavy-slot strong, .heavy-penalty { line-height: 1.1; }
+    .heavy-penalty b { line-height: .95; }
+    .heavy-pieces > .heavy-rock { height: 44px; }
+    .heavy-rack {
+      --room: calc(100cqh - 45px);
+      --stand: min(calc((100cqw - 2 * var(--gap)) / 3 - 8px), 170px, calc((var(--room) - 32px) / 1.4));
+      --pile: min(100%, 150px, calc((var(--room) - var(--stand) / 2.5 - 38px) / 1.65));
+    }
+  }
+}
+.roulette-token.is-start { box-shadow: 0 0 0 3px #1c221d, 0 0 0 5px #d9b56c, 0 6px 6px #0007; }

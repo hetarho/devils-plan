@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import type { Session } from '../net/session.ts';
+import { PlayRoom } from '../play/index.ts';
+import { useApp } from '../store.ts';
+import type { AppStore } from '../store.ts';
+import { Lobby } from './Lobby.tsx';
+import { Picker } from './Picker.tsx';
+import { isHost } from './screen-logic.ts';
+
+/**
+ * The room as its lobby and game picker. Practice goes straight to the picker; in the other modes the host
+ * opens it from the lobby. Any other stage is a game, drawn in the play shell (T165).
+ */
+export function RoomScreen({ store, session }: { store: AppStore; session: Session }) {
+  const view = useApp(store, (state) => state.view);
+  const [picking, setPicking] = useState(false);
+  const stage = view?.stage;
+  useEffect(() => {
+    // After a game the same members come back to the lobby, not to the picker.
+    if (stage !== 'lobby') setPicking(false);
+  }, [stage]);
+  if (!view) return null;
+  const setNotice = (message: string | null) => {
+    store.getState().setNotice(message);
+  };
+
+  if (view.stage === 'lobby') {
+    const practice = view.mode === 'practice';
+    if (practice || (picking && isHost(view))) {
+      return (
+        <Picker
+          view={view}
+          session={session}
+          onNotice={setNotice}
+          onBack={() => {
+            setNotice(null);
+            if (practice) session.leave();
+            else setPicking(false);
+          }}
+        />
+      );
+    }
+    return (
+      <Lobby
+        view={view}
+        session={session}
+        onNotice={setNotice}
+        onPick={() => {
+          setNotice(null);
+          setPicking(true);
+        }}
+      />
+    );
+  }
+  return <PlayRoom store={store} session={session} view={view} />;
+}

@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "diamond-card",
+    "gold-card",
+    "silver-card",
+    "bronze-card",
+    "bomb-card",
+    "card-back",
+    "buyer-tray",
+    "waste-bin",
+    "piece-token",
+    "secret-partner-mask",
+    "first-player-marker",
+    "player-marker",
+    "peek-icon",
+    "exchange-icon",
+    "score-gem",
+    "sealed-bid-pouch"
+  ]
+}

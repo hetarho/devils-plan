@@ -58,11 +58,6 @@
 | T153 | Port the Equation Tower engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T154 | Port the Rectangles and Spot the Difference engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
 | T155 | Port the Card Janggi and Color Link engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
-| T162 | Build the web app shell with the socket client and identity | ARCH PLAY | T130 T132 | todo | web-shell |
-| T163 | Port the design system, motion and sheet primitives | ARCH DESIGN | T162 | todo | web-shell |
-| T164 | Port the entry, room list, lobby and game picker screens | ARCH PLAY GAMES | T163 | todo | web-shell |
-| T165 | Port the play surfaces, status strip and warnings | ARCH DESIGN PLAY | T164 | todo | web-match |
-| T166 | Port the match renderer and match art | ARCH DESIGN GAMES | T165 | todo | web-match |
 | T167 | Port the Cube Count and Flags screen | ARCH DESIGN PLAY GAMES | T166 T134 | todo | web-games-a |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
@@ -74,7 +69,6 @@
 | T175 | Port the Garden stage screen | ARCH DESIGN PLAY GAMES | T166 T143 | todo | web-games-b |
 | T176 | Draw Hidden Word as cards, slips, envelopes and plates in the new stack | DESIGN ARCH | T147 T166 | todo | web-word |
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
-| T178 | Deploy the new stack to a preview host on the VPS | ARCH | T161 T162 | todo | deploy |
 | T179 | Back up the database and watch the site's health | ARCH | T178 | todo | deploy |
 | T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
@@ -91,5 +85,5 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T162
+- gusta-implement-task T179
 - gusta-implement-task T131 T133
