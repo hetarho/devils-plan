@@ -682,11 +682,15 @@
       "branch": "gusta-session-start-livefix-147f460d",
       "head": "109852ae96dc32659c43df9fd48ee5bf97858484",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T05:52:58.077Z",
+      "status": "withdrawn",
+      "at": "2026-12-07T08:10:47.959Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "livefix holds only discarded T110/T126 work; owner closed it 261207",
+      "withdrawn": {
+        "at": "2026-12-07T08:10:47.959Z",
+        "from": "paused"
+      }
     },
     "c97bf3bf329720491d0d3761": {
       "id": "c97bf3bf329720491d0d3761",
