@@ -25,7 +25,12 @@ function pressControls(view, acts) {
   const controls = (view?.groups ?? []).flatMap(group => group.controls ?? []).filter(control => control.action && !control.disabled);
   const entry = view?.entry?.action && view.entry.field
     ? [{ action: { ...view.entry.action, [view.entry.field]: view.entry.max ?? view.entry.min ?? 0 } }] : [];
-  const choices = [...controls, ...entry];
+  // A drag control is dropped on a board cell that accepts it; a board cell with its own action is pressed like a control.
+  const cells = (view?.boards ?? []).flatMap(board => board.cells ?? []);
+  const drop = cells.find(cell => cell?.drop)?.drop;
+  const drags = drop ? (view?.groups ?? []).flatMap(group => group.controls ?? [])
+    .filter(control => control.drag && !control.disabled).map(control => ({ action: { ...control.drag, ...drop } })) : [];
+  const choices = [...controls, ...entry, ...drags, ...cells.filter(cell => cell?.action)];
   return [...probe, ...(choices.length ? [choices[acts % choices.length].action] : [])];
 }
 
