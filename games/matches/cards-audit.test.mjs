@@ -5,6 +5,7 @@ import { infoMatches } from "./private-info.mjs";
 import { towerMatch } from "./workbench-tower.mjs";
 
 const code = cardMatches["secret-code"];
+const poker = cardMatches["memory-hands"];
 const banks = infoMatches["coin-trace"];
 const people = (count, bot = false) => ["a", "b", "c", "d"].slice(0, count).map(id => ({ id, name: `참가자 ${id}`, bot }));
 const start = (engine, count, options = {}) => engine.create({
@@ -61,6 +62,22 @@ test("Secret Code shows 26 lettered cards and one four-letter code at every diff
     assert.equal(board(code.view(game, "a", 0), "단서 카드").cells.length, rules.length);
     assert.equal(board(code.view(game, "a", 0), "공개 카드").cells.length, 26);
   }
+});
+
+test("the dealt clues, the shared cards and the live ranking are kept on the table while a decision rests on them", () => {
+  const game = start(code, 4);
+  assert.equal(board(code.view(game, "a", 0), "단서 카드").keep, true);
+  assert.equal(board(code.view(game, "watcher", 0), "단서 카드").keep, undefined);
+  const duel = start(poker, 4, { ladderMode: "pick" });
+  assert.equal(duel.phase, "pick");
+  assert.equal(board(poker.view(duel, duel.challenger, 0), "순위 사다리").keep, true);
+  poker.act(duel, duel.challenger, { type: "name", target: duel.options[0] }, 1000);
+  assert.equal(duel.phase, "observe");
+  assert.equal(board(poker.view(duel, duel.challenger, 0), "공유 카드"), undefined);
+  duel.dueAt = 0;
+  poker.advance(duel, 2000);
+  assert.equal(duel.phase, "mark");
+  assert.deepEqual(["공유 카드", "순위 사다리"].map(label => board(poker.view(duel, duel.challenger, 0), label).keep), [true, undefined]);
 });
 
 test("Secret Code locks a wrong answer out of that problem only and keeps the round open until somebody is right", () => {
