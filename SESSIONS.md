@@ -71,6 +71,7 @@
 | T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
 
 ## log
+- 261207 gusta-create-task review/live-information-261207 start
 - 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
 - 261207 T118 done
 - 261207 상대 차례에도 공개 타이머를 표시하기로 확정. PLAY-12와 T118을 origin/main 0d3572e에 발행.
@@ -90,4 +91,3 @@
 - 261207 결정함 검토: main 3028a77의 구현·후속 변경·완료 기록과 대조해 85건 확인. DESIGN-7/11 공통 적용, GAMES-20 미달 지표·실측, T105–T110 보류는 유지.
 - 261207 GAMES r27 GAMES-21+ GAMES-2✎, PLAY r10 PLAY-9✎ → T111-T115 (level values shown where a game difficulty is chosen)
 - 261207 gusta-update-ssot GAMES PLAY start (request: show game difficulty values)
-- 261206 T082 T083 T084 integrated
