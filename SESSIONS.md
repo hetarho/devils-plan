@@ -118,8 +118,10 @@
 | T179 | rbld | gusta-session-start-rbld-0936426d | 47e89fa8d562 | 2026-12-07T10:27Z |
 | T192 | rbld | gusta-session-start-rbld-0936426d | 02cf4ba69ed6 | 2026-12-07T10:35Z |
 | T131 | rbld | gusta-session-start-rbld-0936426d | 27b25f9d2f38 | 2026-12-07T10:54Z |
+| T133 | start | gusta-session-start-start-34c41dc5 | 6658c44 | 2026-12-07T12:21Z |
 
 ## log
+- 261207 T133 done
 - 261207 fix deploy: gate next-build/next-rollout on vars.NEXT_DEPLOY and the health watch on vars.HEALTH_ORIGIN
 - 261207 T131 done
 - 261207 T192 done
@@ -139,4 +141,3 @@
 - 261207 T156 done
 - 261207 T132 done
 - 261207 T130 done
-- 261207 T129 done
