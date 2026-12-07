@@ -621,11 +621,11 @@
       "branch": "gusta-session-start-levels-3001b4b9",
       "head": "437ab302207c4617ba6a8d266709c7f1fd36e20b",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T02:55:53.944Z",
+      "status": "withdrawn",
+      "at": "2026-12-07T02:55:56.451Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "scope-done"
     },
     "beff28b75116f2132735d1f8": {
       "id": "beff28b75116f2132735d1f8",
