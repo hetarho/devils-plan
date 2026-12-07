@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:21Z | - | gusta-session-start-livefix-147f460d | 2234d86e1ded | 8ea522b06aec0a3b8af5c5aa |
+| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:22Z | T110 | gusta-session-start-livefix-147f460d | c86067677ac0 | 8ea522b06aec0a3b8af5c5aa |
 | readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:18Z | T121 | gusta-session-start-readview-8b02793a | 3078f2a6fb25 | c97bf3bf329720491d0d3761 |
 
 ## inbox
