@@ -43,12 +43,7 @@ test('two players share a lobby, the host adds a bot and opens the picker', asyn
 
 // PLAY-3: the host starts a picked game for the same members, it plays to its result on both pages, and the
 // host's 대기실로 돌아가기 brings both players back to the same lobby with the bot seat kept.
-// Held until the room wraps the engine view with its turn key and round as the legacy server did
-// (server.mjs runningMatch); apps/server/src/match/runtime.ts sends the bare view, the client's
-// contract check drops it, and the page stays on the picker.
-test.fixme('the picked game plays to its results and both return to the lobby', async ({
-  browser,
-}) => {
+test('the picked game plays to its results and both return to the lobby', async ({ browser }) => {
   test.setTimeout(240_000);
   const [host, guest] = await openPlayers(browser, ['결과방장', '결과손님']);
   if (!host || !guest) throw new Error('two players');

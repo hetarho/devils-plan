@@ -58,10 +58,7 @@ test('a restart keeps the room and a new version reloads at the next screen chan
 
 // ARCH-9: a restart while a game runs restores it with its timer re-armed; both pages stay in the same scene
 // and the game moves on when both players are ready.
-// Held until the room wraps the engine view with its turn key and round as the legacy server did
-// (server.mjs runningMatch); apps/server/src/match/runtime.ts sends the bare view, the client's
-// contract check drops it, and the page stays on the picker.
-test.fixme('a restart in the middle of a game keeps the game running', async ({ browser }) => {
+test('a restart in the middle of a game keeps the game running', async ({ browser }) => {
   const [host, guest] = await openPlayers(browser, ['진행방장', '진행손님']);
   if (!host || !guest) throw new Error('two players');
   const title = roomTitle('진행');
