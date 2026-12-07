@@ -251,15 +251,15 @@
       "branch": "gusta-session-start-wallfit-ac22f595",
       "head": "ef1c23d906fcbba1df6b4ce77fc5c3277d0cb161",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-04T09:19:27.278Z",
+      "status": "landed",
+      "at": "2026-12-07T02:39:53.476Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "landed": "ef1c23d906fcbba1df6b4ce77fc5c3277d0cb161",
+      "landed": "1b114f3a84b7f4a6c863f33c5c24bd778fde907b",
       "reconciled": {
-        "at": "2026-12-04T09:19:17.447Z",
-        "from": "ready",
-        "reason": "landed on main by fast-forward outside the gate at the owner's request; gate waited on solo-overlap with polish",
+        "at": "2026-12-07T02:39:53.476Z",
+        "from": "paused",
+        "reason": "session ended; closed by owner during 0.18.1 cleanup",
         "verified": false
       },
       "reason": "session-ended"
