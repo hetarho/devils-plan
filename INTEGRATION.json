@@ -1964,11 +1964,31 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-cut-07cd3b14",
-      "head": "470ae047e1e80576f351924d2faabbe3d9190962",
+      "head": "0f9aa4abcda085ebd82a48da43770c4126f58670",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T23:46:04.449Z",
-      "agentChecks": [],
+      "at": "2026-12-07T23:47:57.303Z",
+      "agentChecks": [
+        {
+          "id": "T190-site-check",
+          "scenario": "After the owner applies the main-domain Caddy fragment and points DNS at the VPS with the proxy off, check-site.mjs reports a served page, a healthy API, a working WebSocket and the median API time from this host.",
+          "steps": [
+            "Owner applies deploy/edge/conf.d/devils-plan.caddy on the VPS and sets the A record with the proxy off",
+            "Run node scripts/check-site.mjs https://devils-plan.haeram.me"
+          ],
+          "expected": "Four ok lines (page, health, websocket, api time) and exit code 0",
+          "observed": "Not run. This is a post-land step that needs the owner's Caddy and DNS changes. Only the failure path was run, against a closed local port: four FAIL lines and exit 1.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The check needs the owner's Caddy and DNS changes on the live domain, and this unit has no access to them.",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "owner (capable host)",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [],
       "reason": "scope-blocked"
     }
