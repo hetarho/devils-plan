@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T08:12Z | T127 | gusta-session-start-rbld-0936426d | 6554fc24d898 | 3815886abf701e68d409e53e |
+| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T08:14Z | - | gusta-session-start-rbld-0936426d | 6554fc24d898 | 3815886abf701e68d409e53e |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -78,7 +78,13 @@
 - 261207 decided T110: The approved first-answer envelope still needs its label drawn over the picture. Prefer an opt-in entry label span only for that draft state, preserving the same label text and input binding. A narrowly scoped match-view.js edit for that opt-in is in scope when needed; the task’s existing shared-view limit continues to apply to animation. Codex packed both WebPs with Pillow Image.save(quality=90, method=6, exact=True). The supplied original source PNGs and the packed atlases are under /tmp/devils-plan-visibility-261207/livefix-art and /tmp/devils-livefix-word-source.png.
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T127 | rbld | gusta-session-start-rbld-0936426d | 6554fc24d898 | 2026-12-07T08:14Z |
+
 ## log
+- 261207 T127 done
 - 261207 work groups polish resart safari hud closed by owner request; paused participants clockui livefix wordfit withdrawn
 - 261207 ideation arch-rebuild converted
 - 261207 gusta-create-task ARCH PLAY -> T127-T192 (13 lanes); T110 T126 discarded, carried into T176 T177
@@ -98,4 +104,3 @@
 - 261207 T116 done
 - 261207 T106 done
 - 261207 sketch arch-rebuild paused at stage 1: owner finishes remaining tasks before the rebuild
-- 261207 sketch arch-rebuild start
