@@ -675,10 +675,11 @@
       "branch": "gusta-session-start-livefix-147f460d",
       "head": "109852ae96dc32659c43df9fd48ee5bf97858484",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T05:52:55.620Z",
+      "status": "paused",
+      "at": "2026-12-07T05:52:58.077Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     },
     "c97bf3bf329720491d0d3761": {
       "id": "c97bf3bf329720491d0d3761",
