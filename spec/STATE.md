@@ -34,7 +34,6 @@
 | T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
-| T114 | The game picker shows what the chosen difficulty sets for the chosen game | DESIGN GAMES PLAY | T113 | todo | - |
 | T115 | The 한 판 더 choice and a running game's information show the level's values | DESIGN GAMES PLAY | T114 | todo | - |
 
 ## work
@@ -46,6 +45,6 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T114
+- gusta-implement-task T115
 - gusta-implement-task T105 T108
 - inspect work board for remaining tasks

@@ -10,6 +10,7 @@ import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
 import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, installEffects, rain, setSound, sound, soundOn } from "./effects.js";
 import { createTournamentView } from "./tournament-view.js";
 import { closeSheet, openSheet, sheetShows } from "./sheet.js";
+import { renderLevelSummary } from "./level-view.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "picker", "tournament", "game"];
@@ -433,6 +434,7 @@ function openPicker() {
   catalogue ??= createCatalogue($("game-catalogue"), $("catalogue-filters"));
   catalogue.reset();
   pickerForm.reset();
+  pickerLevel = undefined;
   practiceBotDifficulty.value = room.settings.botDifficulty ?? "normal";
   renderPicker();
   showScreen("picker");
@@ -460,6 +462,20 @@ function renderPicker() {
     "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : game?.format ?? "";
   $("picker-choice").textContent = game?.name ?? "게임을 골라 주세요";
   $("picker-choice").classList.toggle("is-chosen", Boolean(selected));
+  renderPickerLevel(selected, progression);
+}
+
+// The level last shown in the picker summary. A change of level marks the values against it; a change of game or
+// progression starts over without marks, and any other change keeps the marks already shown.
+let pickerLevel;
+
+function renderPickerLevel(gameId, variant) {
+  const level = pickerForm.elements.difficulty.value;
+  const key = gameId + "|" + (variant ?? "");
+  const previous = pickerLevel?.key !== key ? undefined :
+    pickerLevel.level !== level ? pickerLevel.level : pickerLevel.previous;
+  pickerLevel = { key, level, previous };
+  renderLevelSummary($("picker-levels"), gameId, level, { variant, previous });
 }
 
 let countdownTimer;
