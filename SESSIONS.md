@@ -111,6 +111,7 @@
 - 261207 suggest T168 T169 T181: T181 leaves tests/e2e/games/shelf.spec.ts and circuit.spec.ts as fixme until the dedicated screens land. Complete each scenario and remove its fixme after T168/T169; verify collection with Playwright --list, then execute both as part of the final Chromium suite.
 - 261207 suggest T182: Either Or Garden browser scenario needs a seeded room or test hook that passes the cube and rectangle stages; T182 holds it as test.fixme in tests/e2e/games/branch-choice.spec.ts
 - 261207 suggest T135: T186 ported the Heavy 13 and Russian Roulette references (packages/engine/calibration/reference-heavy.ts, reference-roulette.ts) against the legacy view shapes, but the shelf and circuit engines are stubs, so their legacy tables (fixtures legacy-shelf.txt, legacy-roulette.txt) are not yet compared. When T135/T136 land, run pnpm calibrate shelf|roulette --matches 10 --seed 1 and compare; roulette also needs adapters.roulette survived/average in simulate.ts (reads state.result by seat and penalty count) and shelf needs an options/first-marker hook for the legacy bot-offset rotation.
+- 261207 parked T190 T191: 소유자 도메인 전환 대기. 프리뷰 정상 동작을 확인한 뒤 본 도메인의 Caddy 설정에서 /api/* 및 /ws를 새 API로, 나머지를 새 static으로 라우팅하고 Cloudflare DNS를 VPS 주소의 DNS-only로 설정한다. 설정 검증과 reload 뒤 node scripts/check-site.mjs https://devils-plan.haeram.me로 페이지·API·WebSocket을 확인한다. 이상이 있으면 기존 Caddy 라우팅과 DNS로 복원한다. T191은 소유자의 전환 확인이 인박스에 들어온 뒤 시작한다.
 
 ## unlanded
 | id | tag | branch | commit | at |
