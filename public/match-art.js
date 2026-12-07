@@ -4,6 +4,15 @@
 export const PROPS_ATLAS = "/assets/matches/props-atlas.webp";
 const GEMS_ATLAS = "/assets/matches/gems-atlas.webp";
 
+// Piggy Bank's own objects. Frame order of bank-atlas.json, the same 4×4 sheet of square cells. The marks on a seat
+// and the crops of the wide frames are drawn by match.css from this sheet, under the words that stay text.
+const BANK_ATLAS = "/assets/matches/bank-atlas.webp";
+const BANK = Object.freeze(Object.fromEntries([
+  "bank-seat-plate", "bank-seat-plate-lit", "lead-marker", "reset-flag", "pass-hand", "bank-cradle", "coin-tray", "call-plaque",
+  "reset-button-pressed",
+].map((name, index) => [name, index])));
+const bankProp = (name, frame = name) => ({ atlas: BANK_ATLAS, frame: BANK[frame], prop: name, overlay: false });
+
 // Frame order of props-atlas.json: a 4×4 sheet of square cells.
 export const PROPS = Object.freeze(Object.fromEntries([
   "sealed-envelope", "open-envelope", "word-slip", "buzzer", "buzzer-lit", "reset-button", "piggy-bank", "piggy-bank-open",
@@ -106,6 +115,10 @@ export function artFor(gameId, surface, model, parent) {
     if (type === "coin" && (model.action.index === 0 || model.action.index === 1)) return prop(model.action.index ? "white-coin" : "black-coin", true);
     // Only here is `vote` a reset request; in branch-choice it is a ballot.
     if (type === "vote") return prop("reset-button", false);
+    // The reset I have asked for: the same button, pressed down. It sends nothing, so only its group names it.
+    if (parent?.style === "bank-reset" && model.disabled && !model.action) return bankProp("reset-button-pressed");
+    // The coins I am putting in, counted on their tray.
+    if (model.appearance === "bank-count") return bankProp("coin-tray");
   }
   if (type === "use-piece" && gameId === "word-compass") return { atlas: GEMS_ATLAS, frame: GEMS_PIECE_TOKEN, prop: "piece-token", overlay: false };
   if (gameId === "market") return marketControl(type, model);
@@ -164,9 +177,22 @@ function cellArt(gameId, model, parent) {
     }
     if (model.role === "deck") return model.text === "0" ? hitProp("deck-empty", false) : prop("card-deck", false);
   }
+  if (gameId === "coin-trace") return bankCell(model, parent);
+  return undefined;
+}
+
+// Piggy Bank's table: each seat on its nameplate, lit for the turn; the lead's seat (the seat's `lead`) is its own
+// prop so match.css sets the brass token beside its 선; an empty place is a cradle; an opened bank is the open pig;
+// the announcement and the answer sit on a plaque. The names, points, counts and verdicts stay text over the pictures.
+function bankCell(model, parent) {
+  if (model.role === "seat") return bankProp(model.lead ? "bank-seat-lead" : "bank-seat", model.tone === "gold" ? "bank-seat-plate-lit" : "bank-seat-plate");
   // A bank on the table: its number on the pig, its place under it. The bank just passed gets a ring as well as red.
-  if (gameId === "coin-trace" && (model.tone === "amber" || model.tone === "red") && /^\d+번$/.test(String(model.text ?? ""))) {
+  if ((model.tone === "amber" || model.tone === "red") && /^\d+번$/.test(String(model.text ?? ""))) {
     return prop(model.tone === "red" ? "piggy-bank-passed" : "piggy-bank", true, undefined, "piggy-bank");
   }
+  if (model.role === "bank" && model.tone === "empty") return bankProp("bank-cradle");
+  // The banks a dare opened before the reset, and the latest opening in the notice row.
+  if (parent?.style === "bank-dare" || model.role === "opened" && model.tone !== "empty") return prop("piggy-bank-open", false);
+  if ((model.role === "said" || model.role === "answer") && model.tone !== "empty") return bankProp("call-plaque");
   return undefined;
 }

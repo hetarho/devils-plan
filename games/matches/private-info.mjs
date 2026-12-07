@@ -224,6 +224,8 @@ const banks = {
       const pass = acting && quantity && seat !== own;
       return {
         text: seat.name, tone: seat.id === turn ? "gold" : "blue", detail: marks, role: "seat",
+        // T107: the lead's seat carries its brass token beside the 선 that stays in its mark line.
+        ...(seat.id === game.lead && { lead: true }),
         ...(pass ? { action: { type: "pass", to: seat.id }, badge: "건네기", ariaLabel: `${seat.name}에게 건네기` } :
           voted && { badge: "리셋 신청", ariaLabel: `${seat.name} · ${marks} · 리셋 신청` }),
       };

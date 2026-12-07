@@ -661,6 +661,56 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   [data-match-layout="bank"] [data-match-style="bank-notice"] .match-cell:not([data-role="goal"]) { height: 44px; }
   [data-match-layout="bank"] [data-match-style="bank-buzzers"] .match-prop-buzzer { --prop-scale: .58; }
 }
+/* T107: the table drawn as objects from bank-atlas (match-art.js names the frames). The wide frames are cropped here
+   to their measured box and stretched under the words, which stay text in dark ink on the blank panels. */
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) { position: relative; isolation: isolate; color: #3a2614; --plate-at: 2.299% 8.839%; }
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold { --plate-at: 34.1% 8.839%; }
+[data-match-style="bank-table"] .match-cell.match-prop:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-picture {
+  position: absolute; inset: 0; z-index: 0; width: auto; height: auto; max-width: none; margin: 0; aspect-ratio: auto;
+  background-size: 467.617% 1131.542% !important; background-position: var(--plate-at) !important; filter: drop-shadow(0 2px 3px #000a); }
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: 0 0 3px #fff3d6; line-height: 1.15; }
+[data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 5px 0 1px; }
+[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):not(:disabled) { box-shadow: none; }
+[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):not(:disabled) > .match-picture { filter: drop-shadow(0 0 2px #9ec3dc) drop-shadow(0 2px 3px #000a); }
+/* The marks, each 16px: the lead's brass token after its 선, a reset request's flag, the hand that passes a bank. */
+[data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before,
+[data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after {
+  content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-block: -1px; background: url("/assets/matches/bank-atlas.webp") no-repeat; }
+[data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { margin: 0 0 0 2px; vertical-align: -3px; background-size: 504.414% 467.617%; background-position: 65.591% 2.299%; }
+[data-match-style="bank-table"] div[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 494.682% 467.617%; background-position: 97.001% 2.299%; }
+[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 616.903% 467.617%; background-position: 5.245% 34.1%; }
+/* An empty place is the felt cradle a bank sits in. */
+[data-match-style="bank-table"] .match-cell.match-prop-bank-cradle > .match-token-detail { color: #e8dcc0; }
+/* The announcement and the answer under doubt on the blank plaque. */
+[data-match-style="bank-notice"] .match-cell.match-prop-call-plaque { position: relative; isolation: isolate; justify-content: center; padding-inline: 9%; }
+[data-match-style="bank-notice"] .match-cell.match-prop.match-prop-call-plaque > .match-picture {
+  position: absolute; inset: 0; z-index: 0; width: auto; height: auto; margin: 0; aspect-ratio: auto;
+  background-size: 467.617% 1061.008% !important; background-position: 97.701% 36.172% !important; filter: drop-shadow(0 2px 3px #000a); }
+[data-match-style="bank-notice"] .match-prop-call-plaque > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: none; }
+[data-match-style="bank-notice"] .match-prop-call-plaque[data-role="answer"] > .match-token-label { color: #7d1f16; }
+/* An opened bank is the open pig beside its contents, on the paper the opening was read from. */
+[data-match-style="bank-notice"] .match-cell.match-prop-piggy-bank-open { position: relative; isolation: isolate; color: #372c23; background: linear-gradient(140deg, #eee1be, #caaf86); }
+[data-match-style="bank-notice"] .match-cell.match-prop.match-prop-piggy-bank-open > .match-picture {
+  position: absolute; left: 2px; top: -3px; z-index: -1; width: 30px; margin: 0; filter: drop-shadow(0 2px 2px #0007); }
+[data-match-style="bank-notice"] .match-prop-piggy-bank-open > .match-token-label { color: #372c23; text-shadow: none; }
+[data-match-style="bank-dare"] .match-cell.match-prop-piggy-bank-open { position: relative; isolation: isolate; justify-content: center; }
+[data-match-style="bank-dare"] .match-cell.match-prop.match-prop-piggy-bank-open > .match-picture {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; width: auto; height: 100%; margin: 0; opacity: .45; }
+/* The coins I put in, counted on their tray. */
+#game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-prop.match-prop-coin-tray { --prop-scale: 1; min-width: 30px; min-height: 0; padding: 0 4px; position: relative; isolation: isolate; overflow: visible; }
+[data-match-style="bank-coins"] .match-prop-coin-tray > .match-picture {
+  position: absolute; left: -2px; right: -2px; bottom: -3px; z-index: -1; width: auto; height: 18px; margin: 0; aspect-ratio: auto;
+  background-size: 467.617% 1157.073% !important; background-position: 65.9% 36.291% !important; }
+/* A reset I have asked for: the reset button pressed down and unlit, not a greyed box. */
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed { --prop-size: 40px; --prop-scale: 1; --prop-trim: 2px; flex-direction: row; gap: 6px; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed:disabled { opacity: 1; filter: none; cursor: default; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed:disabled > .match-token-label { color: #d9c9a9; }
+/* One short cue when a bank is opened: only a cell whose words changed carries match-changed, so a poll, a tap or
+   another seat's move draws it again without playing it again. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-match-style="bank-notice"] .match-cell.match-prop-piggy-bank-open.match-changed > .match-picture { animation: bank-open-cue .6s cubic-bezier(.2, 1.4, .4, 1) 1; }
+}
+@keyframes bank-open-cue { 0% { scale: .55; rotate: -14deg; } 60% { scale: 1.12; rotate: 5deg; } 100% { scale: 1; rotate: 0deg; } }
 .match-prop-black-coin, .match-prop-white-coin { --prop-size: 60px; }
 .match-prop-black-coin > .match-token-label { color: #f4ead8; }
 .match-prop-white-coin > .match-token-label { color: #2b2118; text-shadow: none; }
