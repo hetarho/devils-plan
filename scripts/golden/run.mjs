@@ -72,13 +72,15 @@ function recordMatch(id, rules, seats, botLevel, seed, moves) {
 
 const only = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-for (const [id, { rules, minSeats, maxSeats }] of legacyGames) {
+for (const [id, { rules, room, minSeats, maxSeats }] of legacyGames) {
   if (only.length && !only.includes(id)) continue;
-  const moves = await scriptFor(id);
+  const moves = room ? null : await scriptFor(id);
+  const recordRoom = room ? (await import("./room/record.mjs")).recordRoom : null;
   const records = [];
   for (const seed of GOLDEN_CONFIG.seeds)
     for (const seats of new Set(GOLDEN_CONFIG.seatCounts.map(count => Math.min(maxSeats, Math.max(minSeats, count)))))
-      for (const level of GOLDEN_CONFIG.botLevels) records.push(recordMatch(id, rules, seats, level, seed, moves));
+      for (const level of GOLDEN_CONFIG.botLevels)
+        records.push(room ? await recordRoom(id, seats, level, seed, GOLDEN_CONFIG) : recordMatch(id, rules, seats, level, seed, moves));
   let body = gzipSync(JSON.stringify({ id, records }), { level: 9 });
   while (body.length > GOLDEN_CONFIG.maxFixtureBytes && records.length > 1) {
     records.pop();

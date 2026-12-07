@@ -1,4 +1,5 @@
 // The legacy engines as server.mjs calls them, behind one create/act/advance/view shape for the recorder.
+import { GAME_ID } from "../../public/puzzles.js";
 import { GAME_BY_ID, GOMOKU_ID, HEAVY_ID, ROULETTE_ID, WALL_ID } from "../../public/catalog.js";
 import { matches } from "../../games/matches/registry.mjs";
 import { advanceRoulette, createRoulette, playTurn, rouletteMoveError, rouletteView } from "../../games/roulette.mjs";
@@ -35,9 +36,13 @@ const dedicated = {
   },
 };
 
+// The observation games run inside the server.mjs room flow, so they are recorded through a room (room/record.mjs).
+const observation = new Set([GAME_ID, "flag-memory"]);
+
 /** Every catalogue game the recorder can reach, with its seat range. */
 export const legacyGames = new Map([...GAME_BY_ID.values()]
-  .map(game => [game.id, { rules: matches.get(game.id) ?? dedicated[game.id], minSeats: game.minSeats, maxSeats: game.seats }])
-  .filter(([, entry]) => entry.rules));
+  .map(game => [game.id, { rules: matches.get(game.id) ?? dedicated[game.id], room: observation.has(game.id),
+    minSeats: game.minSeats, maxSeats: game.seats }])
+  .filter(([, entry]) => entry.rules || entry.room));
 
 export { unavailable };

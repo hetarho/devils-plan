@@ -34,7 +34,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T133 | Generate golden records from the legacy engines | ARCH | T129 | todo | - |
+| T133 | Generate golden records from the legacy engines | ARCH | T129 | doing@261207.start | - |
 | T134 | Port the Cube Count and Flags engine | ARCH GAMES PLAY | T131 T132 T133 | todo | engine-obs |
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
