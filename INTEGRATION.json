@@ -658,10 +658,11 @@
       "branch": "work/public-turn-clock",
       "head": "00143dd15de4e94c737b65cd9d6f40334d56ac6a",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T03:24:12.055Z",
+      "status": "paused",
+      "at": "2026-12-07T03:24:14.537Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
