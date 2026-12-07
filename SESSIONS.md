@@ -110,6 +110,7 @@
 - 261207 decided T167: react-three-fiber/drei could not be installed offline → cube scene uses three.js directly, lazy chunk (alt: park | add deps over the network) — swap to r3f/drei and list three in apps/web/package.json once an install is possible (ARCH-10)
 - 261207 suggest ARCH-10 T167: T167 works with the already installed three.js renderer, but ARCH-10 calls for React Three Fiber and Drei. Keep final acceptance evidence for the current renderer and track replacing it with the declared React 19-compatible dependencies; do not treat the offline-install workaround as a change to ARCH-10.
 - 261207 suggest T171: apps/server/src/match/runtime.ts matchTurn reads state.turn, but Point Gomoku's engine state keeps its turn in state.revision (the view's turn, as the legacy server compared board.revision): every game.act on Gomoku is refused as stale_turn (key 'bid/1/0' expected). Fix: read field(state,'turn') ?? field(state,'revision'), with a server test sending the view's key. Found by T171's browser check; outside its touches.
+- 261207 suggest T171 T181 T193: Before final integration, fix Gomoku input through the normal socket: the engine stores revision and the renderer sends it in the turn key, while matchTurn reads only state.turn. Use one supported key on display and validation, then verify a genuine action applies and its older revision is rejected; remove any WebSocket rewrite from the acceptance driver. The same fix slice should cover the recorded legacy gomoku.seats bot omission (T138).
 
 ## unlanded
 | id | tag | branch | commit | at |
