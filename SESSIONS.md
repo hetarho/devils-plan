@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| readmore | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T06:20Z | 2026-12-07T06:26Z | T123 | gusta-session-start-readmore-4f2c7c6f | aa8c4827e4f1 | ccdcc4a0d9979876a7fa1287 |
+| readmore | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T06:20Z | 2026-12-07T06:26Z | - | gusta-session-start-readmore-4f2c7c6f | aa8c4827e4f1 | ccdcc4a0d9979876a7fa1287 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -78,7 +78,13 @@
 - 261207 decided T110: The approved first-answer envelope still needs its label drawn over the picture. Prefer an opt-in entry label span only for that draft state, preserving the same label text and input binding. A narrowly scoped match-view.js edit for that opt-in is in scope when needed; the task’s existing shared-view limit continues to apply to animation. Codex packed both WebPs with Pillow Image.save(quality=90, method=6, exact=True). The supplied original source PNGs and the packed atlases are under /tmp/devils-plan-visibility-261207/livefix-art and /tmp/devils-livefix-word-source.png.
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T123 | readmore | gusta-session-start-readmore-4f2c7c6f | aa8c4827e4f1 | 2026-12-07T06:26Z |
+
 ## log
+- 261207 T123 done
 - 261207 T122 done
 - 261207 T121 done
 - 261207 T109 done
@@ -98,4 +104,3 @@
 - 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
 - 261207 T118 done
 - 261207 상대 차례에도 공개 타이머를 표시하기로 확정. PLAY-12와 T118을 origin/main 0d3572e에 발행.
-- 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
