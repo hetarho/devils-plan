@@ -7,6 +7,8 @@ import { seatOf, wallOf } from '../games/boundary/wall-model.ts';
 import type { WallAction } from '../games/boundary/wall-model.ts';
 import { gomokuOf, seatOf as gomokuSeatOf } from '../games/link-auction/gomoku-model.ts';
 import type { GomokuAction } from '../games/link-auction/gomoku-model.ts';
+import { gemOf, seatOf as gemSeatOf } from '../games/gem-exchange/gem-model.ts';
+import type { GemAction } from '../games/gem-exchange/gem-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
@@ -37,6 +39,11 @@ const GomokuGame = lazy(() =>
   import('../games/link-auction/GomokuGame.tsx').then((module) => ({
     default: module.GomokuGame,
   })),
+);
+
+// Gem Black Market's screen too.
+const GemGame = lazy(() =>
+  import('../games/gem-exchange/GemGame.tsx').then((module) => ({ default: module.GemGame })),
 );
 
 /** What a game's own screen hands the shell: its table, its records, and for a quiz the status panel's slots. */
@@ -121,6 +128,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Gem Black Market sends its moves as the match does: a `type` the engine reads.
+  const onGemPlay = useCallback(
+    (turn: string, action: GemAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action,
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
@@ -132,6 +152,7 @@ export function PlayRoom({
   const wall = screen?.kind === 'custom' && screen.id === 'boundary' ? wallOf(view) : undefined;
   const gomoku =
     screen?.kind === 'custom' && screen.id === 'link-auction' ? gomokuOf(view) : undefined;
+  const gem = screen?.kind === 'custom' && screen.id === 'gem-exchange' ? gemOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -144,7 +165,7 @@ export function PlayRoom({
         info={info}
         createCube={createCubeBoard}
       />
-    ) : status.finished || observation || wall || gomoku ? undefined : (
+    ) : status.finished || observation || wall || gomoku || gem ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
@@ -204,6 +225,12 @@ export function PlayRoom({
           <GomokuGame gomoku={gomoku} selfId={gomokuSeatOf(view, gomoku)} onPlay={onGomokuPlay}>
             {shell}
           </GomokuGame>
+        </Suspense>
+      ) : gem ? (
+        <Suspense fallback={shell()}>
+          <GemGame gem={gem} selfId={gemSeatOf(view, gem)} onPlay={onGemPlay}>
+            {shell}
+          </GemGame>
         </Suspense>
       ) : (
         shell()
