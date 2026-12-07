@@ -1946,7 +1946,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 84067
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
     "cohort": [
@@ -2164,16 +2164,16 @@
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 72577,
+        "ms": 72232,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "0cc44b88218e7ecb91972848b1b9e310428b89eb",
-        "tree": "c858fcf463b7c6b9e568b1a2c14a5aa08a30f05c",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-38e5c75c-6f50-43ad-81da-026207dd726a.log",
+        "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
+        "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-761eeefd-d770-4367-9149-965bad9fb3bd.log",
         "tail": [
           "",
           " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
@@ -2181,8 +2181,8 @@
           "",
           " Test Files  94 passed (94)",
           "      Tests  873 passed | 4 skipped (877)",
-          "   Start at  04:09:28",
-          "   Duration  43.85s (tests 83%, transform 9%, import 8%)"
+          "   Start at  04:14:09",
+          "   Duration  43.88s (tests 84%, import 8%, transform 8%)"
         ],
         "failedTests": [],
         "cleanup": {
@@ -2194,41 +2194,100 @@
       {
         "command": "pnpm run --if-present e2e",
         "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
+        "ok": true,
+        "exitCode": 0,
         "cached": false,
         "timedOut": false,
-        "cancelled": true,
+        "cancelled": false,
         "stale": false,
-        "ms": 58113,
+        "ms": 495593,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "0cc44b88218e7ecb91972848b1b9e310428b89eb",
-        "tree": "c858fcf463b7c6b9e568b1a2c14a5aa08a30f05c",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-ae000dd4-7838-4381-a8db-818e1f476330.log",
+        "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
+        "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
         "tail": [
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "[WebServer] (node:81726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-          "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
-          "[WebServer] 두뇌게임 API · http://127.0.0.1:4821 · e2e",
-          "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running (5.8s)",
-          "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (11.9s)",
-          "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.1s)",
-          "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (6.7s)"
+          "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.6s)",
+          "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.6s)",
+          "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
+          "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (834ms)",
+          "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
+          "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
+          "",
+          "  35 passed (8.2m)"
         ],
         "failedTests": [],
         "cleanup": {
           "scope": "process-group",
-          "signalled": true,
-          "escalated": true
+          "signalled": false,
+          "escalated": false
         }
       }
     ],
-    "agentChecks": [],
+    "agentChecks": [
+      {
+        "id": "T135-integration",
+        "scenario": "Heavy 13 room flow through the server and web",
+        "steps": [
+          "Not run: this unit has no integration tool and the port has no web or server screen yet"
+        ],
+        "expected": "Left to the shared final gate",
+        "observed": "not run",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T168-shelf-e2e-final-suite",
+        "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
+        "steps": [
+          "Collect with pnpm run e2e --list",
+          "Run the spec in the final Chromium suite"
+        ],
+        "expected": "Both sessions reach the ranking with the same standings",
+        "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+        "evidence": [
+          "tests/e2e/games/shelf.spec.ts"
+        ],
+        "status": "not-run",
+        "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T169-circuit-final-gate",
+        "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
+        "steps": [
+          "Run pnpm run --if-present e2e on the final integration candidate",
+          "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
+        ],
+        "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
+        "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
     "rounds": [
       {
         "candidate": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
@@ -2796,6 +2855,84 @@
             "duplicationReason": ""
           }
         ]
+      },
+      {
+        "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 72232,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
+            "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-761eeefd-d770-4367-9149-965bad9fb3bd.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
+              "",
+              "",
+              " Test Files  94 passed (94)",
+              "      Tests  873 passed | 4 skipped (877)",
+              "   Start at  04:14:09",
+              "   Duration  43.88s (tests 84%, import 8%, transform 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm run --if-present e2e",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 495593,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
+            "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
+            "tail": [
+              "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.6s)",
+              "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.6s)",
+              "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
+              "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (834ms)",
+              "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
+              "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
+              "",
+              "  35 passed (8.2m)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-07T19:23:11.656Z"
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
