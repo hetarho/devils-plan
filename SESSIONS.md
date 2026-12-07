@@ -73,22 +73,6 @@
 - 261207 decided T110: The approved first-answer envelope still needs its label drawn over the picture. Prefer an opt-in entry label span only for that draft state, preserving the same label text and input binding. A narrowly scoped match-view.js edit for that opt-in is in scope when needed; the task’s existing shared-view limit continues to apply to animation. Codex packed both WebPs with Pillow Image.save(quality=90, method=6, exact=True). The supplied original source PNGs and the packed atlases are under /tmp/devils-plan-visibility-261207/livefix-art and /tmp/devils-livefix-word-source.png.
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
-| T108 | livefix | gusta-session-start-livefix-147f460d | 3d24403c50ae | 2026-12-07T04:27Z |
-| T105 | livefix | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 2026-12-07T04:31Z |
-| T106 | livefix | gusta-session-start-livefix-147f460d | f6c1f2048fac | 2026-12-07T04:49Z |
-| T116 | readview | gusta-session-start-readview-8b02793a | f4322bbb6e3e | 2026-12-07T04:55Z |
-| T117 | readview | gusta-session-start-readview-8b02793a | ba7ad41b1a8f | 2026-12-07T05:01Z |
-| T107 | livefix | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 2026-12-07T05:03Z |
-| T119 | readview | gusta-session-start-readview-8b02793a | 1902f452d37b | 2026-12-07T05:04Z |
-| T120 | readview | gusta-session-start-readview-8b02793a | 6735efe46ce5 | 2026-12-07T05:18Z |
-| T109 | livefix | gusta-session-start-livefix-147f460d | 2234d86e1ded | 2026-12-07T05:21Z |
-| T121 | readview | gusta-session-start-readview-8b02793a | 3078f2a6fb25 | 2026-12-07T05:30Z |
-| T122 | readview | gusta-session-start-readview-8b02793a | a629c4a85cf9 | 2026-12-07T05:38Z |
-
 ## log
 - 261207 T122 done
 - 261207 T121 done
