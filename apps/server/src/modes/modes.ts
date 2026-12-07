@@ -62,6 +62,12 @@ export function createModes(deps: ModesDeps) {
       };
     },
 
+    /** Re-arms the one timer of a room read back at boot: its match deadline or its token wait (ARCH-9). */
+    resume(room: Room): void {
+      matches.resume(room);
+      tournaments.resume(modeRoom(room));
+    },
+
     /** A seated player leaves: the tournament and the engine settle their seat before the lobby does. */
     leave(seat: Seat): void {
       tournaments.leave(seat);

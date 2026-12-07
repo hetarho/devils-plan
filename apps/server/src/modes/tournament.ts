@@ -351,6 +351,11 @@ export function createTournaments(deps: TournamentDeps) {
       } else (room.tournamentLeft ??= []).push(self.id);
     },
 
+    /** Re-arms a restored room's token wait, for rooms read back at boot (ARCH-9). */
+    resume(room: ModeRoom): void {
+      armToken(room);
+    },
+
     /** Forgets the tournament once the room is back in its lobby. */
     reset(room: ModeRoom): void {
       delete room.tournament;

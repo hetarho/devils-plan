@@ -7,7 +7,8 @@ import { createModes } from './modes.ts';
 
 // The running server's parts wired together: one room timer set, the store that clears a removed
 // room's timer, the HTTP app, the match runtime with the room modes, and the hub that carries their
-// requests. main.ts supplies the real clock, store, IDs and engines; tests supply fakes.
+// requests. Rooms already in the store, read back at boot, get their timers back. main.ts supplies
+// the real clock, store, IDs and engines; tests supply fakes.
 
 export interface ServerDeps {
   clock: TimerClock;
@@ -50,5 +51,7 @@ export function composeServer(deps: ServerDeps) {
     },
   });
   joined.hub = hub;
+  // Rooms the store read back at boot keep running from where they were (ARCH-9, PLAY-14).
+  for (const room of store.rooms()) modes.resume(room);
   return { app, hub, lobby, matches, modes, store, timers };
 }

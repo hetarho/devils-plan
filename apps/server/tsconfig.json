@@ -6,6 +6,6 @@
     "tsBuildInfoFile": "../../.tmp/tsc/server.tsbuildinfo",
     "types": ["node"]
   },
-  "include": ["src"],
+  "include": ["src", "drizzle.config.ts"],
   "references": [{ "path": "../../packages/engine" }, { "path": "../../packages/contracts" }]
 }

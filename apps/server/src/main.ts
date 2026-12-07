@@ -1,23 +1,30 @@
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 import { serve } from '@hono/node-server';
+import { connectDatabase, pgStore } from './db/index.ts';
 import { loadEngines, systemClock } from './match/index.ts';
 import { composeServer } from './modes/index.ts';
 import { cryptoIds, memoryStore } from './rooms/index.ts';
 import { attachWebSocket } from './ws/index.ts';
 
-// The process boundary: the real clock, random IDs and the environment are read here only.
+// The process boundary: the real clock, random IDs, the database and the environment are read here
+// only. With DATABASE_URL the rooms persist in PostgreSQL and come back at boot (ARCH-9); without it
+// they live in memory, as in dev.
 
 const SHUTDOWN_GRACE_MS = 5000;
 const host = process.env.HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 8787);
 const version = process.env.BUILD_VERSION ?? 'dev';
+const databaseUrl = process.env.DATABASE_URL;
 
 const clock = systemClock();
 const engines = await loadEngines();
+const database = databaseUrl ? connectDatabase(databaseUrl) : undefined;
+const persisted = database && (await pgStore(database.db, { clock }));
+const store = persisted ?? memoryStore();
 const { app, hub } = composeServer({
   clock,
-  store: memoryStore(),
+  store,
   ids: cryptoIds,
   version,
   engines,
@@ -38,5 +45,12 @@ process.on('unhandledRejection', (reason) => {
 process.once('SIGTERM', () => {
   setTimeout(() => process.exit(1), SHUTDOWN_GRACE_MS).unref();
   sockets.close();
-  server.close(() => process.exit(0));
+  server.close(() => {
+    // The last changes reach the database before the process ends.
+    void (async () => {
+      await persisted?.flush();
+      await database?.close();
+      process.exit(0);
+    })();
+  });
 });

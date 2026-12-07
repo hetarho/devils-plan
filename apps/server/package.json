@@ -7,18 +7,25 @@
   },
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/main.js \"--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
-    "start": "node dist/main.js"
+    "build": "esbuild main=src/main.ts migrate=src/db/migrate.ts --bundle --platform=node --format=esm --target=node24 --outdir=dist \"--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/main.js",
+    "migrate": "node dist/migrate.js",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@archive/contracts": "workspace:*",
     "@archive/engine": "workspace:*",
     "@hono/node-server": "1.19.14",
+    "drizzle-orm": "0.45.4",
     "hono": "4.12.15",
+    "postgres": "4.2.0",
     "ws": "8.23.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite-socket": "0.3.1",
     "@types/ws": "8.18.2",
+    "drizzle-kit": "0.31.11",
     "esbuild": "0.27.2",
     "tsx": "4.21.0"
   }
