@@ -87,7 +87,7 @@
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
 | T178 | Deploy the new stack to a preview host on the VPS | ARCH | T161 T162 | todo | deploy |
 | T179 | Back up the database and watch the site's health | ARCH | T178 | todo | deploy |
-| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 | todo | - |
+| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 T154 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
 | T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 | todo | - |
