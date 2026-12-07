@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T09:06Z | T161 | gusta-session-start-rbld-0936426d | f3ee35a52bab | 3815886abf701e68d409e53e |
+| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T09:17Z | - | gusta-session-start-rbld-0936426d | f3ee35a52bab | 3815886abf701e68d409e53e |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -97,8 +97,10 @@
 | T158 | rbld | gusta-session-start-rbld-0936426d | 860c6c723517 | 2026-12-07T08:52Z |
 | T159 | rbld | gusta-session-start-rbld-0936426d | e38b5f16604d | 2026-12-07T08:57Z |
 | T160 | rbld | gusta-session-start-rbld-0936426d | ce575eec100a | 2026-12-07T09:05Z |
+| T161 | rbld | gusta-session-start-rbld-0936426d | f3ee35a52bab | 2026-12-07T09:17Z |
 
 ## log
+- 261207 T161 done
 - 261207 T160 done
 - 261207 T159 done
 - 261207 T158 wiring gap moved into T160 (touches main.ts, ws/hub.ts)
@@ -118,4 +120,3 @@
 - 261207 T125 done
 - 261207 sketch arch-rebuild resume stage 4 (owner: start now, tasks from T127; remaining T110 T123-T126 left to running sessions)
 - 261207 T124 done
-- 261207 T123 done
