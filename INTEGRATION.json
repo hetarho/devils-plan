@@ -1966,11 +1966,11 @@
       "branch": "gusta-session-start-cut-07cd3b14",
       "head": "a4b3e0831fdc94daca00cae2d615c69d3e616eb1",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T23:44:30.859Z",
+      "status": "paused",
+      "at": "2026-12-07T23:44:33.519Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "scope-blocked"
+      "reason": "session-ended"
     }
   },
   "gate": null,
