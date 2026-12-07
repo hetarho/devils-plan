@@ -1,5 +1,5 @@
 # REPORT 261207-livefix
-> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T03:32:19.257Z | to:- | push:main
+> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T03:32:19.257Z | to:2026-12-07T05:53:51Z | push:main
 
 ## done
 - task T105: parked · claude/opus@high (e4338a4e60c8)
@@ -8,6 +8,7 @@
 - task T106: completed · claude/opus@high (3cfee957f522)
 - task T107: completed · claude/opus@high (72dc9c1321f8)
 - task T109: completed · claude/opus@high (b87644a2f67b)
+- task T118: completed and included in this batch (e4adc1a, e039465)
 
 ## decided
 - 261206 decided DESIGN-7 DESIGN-11: Record the owner 261206 instruction in DESIGN → DESIGN-7 gains "decision facts stay on the table", DESIGN-11 says game objects are pictures (alt: keep it only in the review notes | park for the owner) — DESIGN-7 put "cards only there to consult" away, which would have kept the gem card values off the table; the owner asked three times (261203, 261205, 261206) for pictures instead of CSS.
@@ -39,6 +40,9 @@
 - 261207 parked T105: T105 parked on AC3 only: at 390 wide with four seats each seat is 83px, so a 13px name such as 하늘을나는고래 or SuperGamer99 cannot be whole on one line, yet AC3 asks for both the 13px floor and whole names where they fitted (at 10px) before. Owner picks: allow "…" for those names at 390 (recommended, DESIGN-7 legible size) or another seat shape. All other ACs are met and committed; closing needs only the AC3 edit or call, then vibe task done T105.
 
 ## checks
+- Scope narrowed by the owner during T110. The release includes only completed tasks T105–T109 and T118. T110 remains on the original work branch; T116, T117 and T119–T126 remain open.
+- Release smoke: played a real Piggy Bank practice room in Chromium at 390×664 and WebKit at 844×390. Passing via a seat shows the counts; they expire at 5000 ms of server time and stay hidden after refresh. A two-seat Wall Go room showed the countdown on both clients, including after a frozen tab resumed across a turn boundary.
+- The previous-answer chip in narrow Hidden Word scenes is recorded in T126. The owner stopped the broader audit and the unfinished visual work.
 - phase gate 1 6a53e828: pass (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
@@ -73,4 +77,4 @@ Agent acceptance — review missing or incorrect criteria.
 <!-- gusta:agent-acceptance:end -->
 
 ## next
-- continue remaining work
+- Remaining tasks are on hold at the owner’s request.
