@@ -1,0 +1,208 @@
+#game .sym-panel {
+  grid-template: 'head' auto 'table' minmax(0, 1fr) 'dock' auto / minmax(0, 1fr);
+  background: #171713;
+  color: #f1e7cf;
+}
+#game .sym-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sym-colors,
+.sym-turns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sym-button {
+  min-height: 40px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  border: 1px solid #9e896f68;
+  background: #282720;
+  color: #e8dfce;
+  font: inherit;
+  cursor: pointer;
+}
+.sym-button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.sym-button:focus-visible {
+  outline: 2px solid #fff3c7;
+  outline-offset: 2px;
+}
+.sym-colors .sym-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.sym-colors .sym-button::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--tile);
+  transform: rotate(45deg);
+}
+.sym-colors [aria-pressed='true'] {
+  border-color: var(--tile);
+  background: #413b2e;
+  color: white;
+}
+.sym-panel [data-tone='blue'] {
+  --tile: #5f9dbc;
+  --light: #78adc6;
+  --shade: #4985a5;
+  --edge: #aecddc;
+}
+.sym-panel [data-tone='red'] {
+  --tile: #c36652;
+  --light: #d47c64;
+  --shade: #ad5746;
+  --edge: #eeb6a5;
+}
+.sym-panel [data-tone='mint'] {
+  --tile: #639875;
+  --light: #82ac88;
+  --shade: #4c7f62;
+  --edge: #c6dcb5;
+}
+#game .sym-table {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  overflow: hidden;
+  background:
+    linear-gradient(#1c1b17e8, #151510eb),
+    var(--charcoal-texture) center / 360px;
+  border-radius: 6px;
+}
+.sym-board {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--bench-ratio, 1.23)));
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background:
+    radial-gradient(ellipse at 45% 38%, #344039db, #202a24ee),
+    var(--charcoal-texture) center / 320px;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px #ac9e7866,
+    inset 0 0 14px #0007;
+}
+.sym-piece {
+  cursor: grab;
+  outline: none;
+}
+.sym-piece polygon {
+  fill: url(#sym-tile-finish);
+  stroke: var(--edge);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.sym-piece[aria-pressed='true'] polygon {
+  stroke: #fff0c6;
+  stroke-width: 2;
+}
+.sym-piece:focus-visible polygon {
+  stroke: #fff0c6;
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+.sym-board.is-dragging .sym-piece[aria-pressed='true'] polygon {
+  filter: drop-shadow(1px 3px 2px #0009);
+}
+.sym-piece text {
+  fill: #20342d;
+  font: 600 12px system-ui;
+}
+.sym-board.is-dragging .sym-piece {
+  cursor: grabbing;
+}
+.sym-handle {
+  cursor: crosshair;
+}
+.sym-handle line {
+  stroke: #ecd8a1;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2;
+}
+.sym-handle circle:not([fill]) {
+  fill: #2b3028;
+  stroke: #f2da9c;
+  stroke-width: 1.5;
+}
+.sym-handle text {
+  fill: #ffe9ac;
+  font: 18px system-ui;
+}
+.sym-snap {
+  fill: #fff3bd;
+  stroke: #fff3bd;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+#game .sym-dock {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#game .sym-dock > .sym-colors,
+#game .sym-dock > .sym-turns,
+#game .sym-dock > .sym-buzzer {
+  flex: 0 0 auto;
+}
+.sym-turns button {
+  font-size: 22px;
+  min-width: 44px;
+}
+.sym-selection {
+  text-align: center;
+  min-width: 48px;
+  font-size: 12px;
+}
+.sym-buzzer {
+  font-weight: 750;
+  color: #221a0f;
+  background: #d9b878;
+  border-color: #eed4a4;
+}
+.sym-feedback {
+  line-height: 1.35;
+  min-height: 1.35em;
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 13px;
+  color: #f2d29d;
+}
+.sym-panel [hidden] {
+  display: none !important;
+}
+@media (max-width: 520px) {
+  .sym-button {
+    padding-inline: 10px;
+    min-height: 44px;
+  }
+  #game .sym-dock {
+    gap: 6px;
+  }
+  #game .sym-dock > .sym-colors {
+    flex: 1 0 100%;
+  }
+  .sym-colors .sym-button {
+    flex: 1;
+    justify-content: center;
+  }
+  .sym-turns {
+    gap: 3px;
+  }
+}

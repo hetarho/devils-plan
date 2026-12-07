@@ -38,7 +38,6 @@
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
-| T174 | Port the Symmetry Puzzle screen | ARCH DESIGN PLAY GAMES | T166 T151 | todo | web-games-b |
 | T175 | Port the Garden stage screen | ARCH DESIGN PLAY GAMES | T166 T143 | todo | web-games-b |
 | T176 | Draw Hidden Word as cards, slips, envelopes and plates in the new stack | DESIGN ARCH | T147 T166 | todo | web-word |
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
@@ -55,5 +54,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T174
+- gusta-implement-task T175
 - gusta-implement-task T135 T136

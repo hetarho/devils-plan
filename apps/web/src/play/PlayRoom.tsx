@@ -11,6 +11,8 @@ import { gemOf, seatOf as gemSeatOf } from '../games/gem-exchange/gem-model.ts';
 import type { GemAction } from '../games/gem-exchange/gem-model.ts';
 import { auctionOf, seatOf as auctionSeatOf } from '../games/auction-mosaic/auction-model.ts';
 import type { AuctionAction } from '../games/auction-mosaic/auction-model.ts';
+import { symmetricOf } from '../games/symmetric/symmetric-model.ts';
+import type { SymmetricAction } from '../games/symmetric/symmetric-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
@@ -52,6 +54,13 @@ const GemGame = lazy(() =>
 const AuctionGame = lazy(() =>
   import('../games/auction-mosaic/AuctionGame.tsx').then((module) => ({
     default: module.AuctionGame,
+  })),
+);
+
+// Symmetry Puzzle's screen too.
+const SymmetricGame = lazy(() =>
+  import('../games/symmetric/SymmetricGame.tsx').then((module) => ({
+    default: module.SymmetricGame,
   })),
 );
 
@@ -163,6 +172,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Symmetry Puzzle sends its moves as the match does: a `type` the engine reads.
+  const onSymmetricPlay = useCallback(
+    (turn: string, action: SymmetricAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action,
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
@@ -177,6 +199,8 @@ export function PlayRoom({
   const gem = screen?.kind === 'custom' && screen.id === 'gem-exchange' ? gemOf(view) : undefined;
   const auction =
     screen?.kind === 'custom' && screen.id === 'auction-mosaic' ? auctionOf(view) : undefined;
+  const symmetric =
+    screen?.kind === 'custom' && screen.id === 'symmetric' ? symmetricOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -189,7 +213,13 @@ export function PlayRoom({
         info={info}
         createCube={createCubeBoard}
       />
-    ) : status.finished || observation || wall || gomoku || gem || auction ? undefined : (
+    ) : status.finished ||
+      observation ||
+      wall ||
+      gomoku ||
+      gem ||
+      auction ||
+      symmetric ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
@@ -265,6 +295,12 @@ export function PlayRoom({
           >
             {shell}
           </AuctionGame>
+        </Suspense>
+      ) : symmetric ? (
+        <Suspense fallback={shell()}>
+          <SymmetricGame symmetric={symmetric} onPlay={onSymmetricPlay}>
+            {shell}
+          </SymmetricGame>
         </Suspense>
       ) : (
         shell()
