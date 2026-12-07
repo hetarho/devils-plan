@@ -171,10 +171,17 @@
       "branch": "catalogue-game-covers",
       "head": "3c8dad0c4beded93f9eb41e1f87885321e55f391",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-04T06:00:41.556Z",
+      "status": "landed",
+      "at": "2026-12-07T02:39:45.682Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "1b114f3a84b7f4a6c863f33c5c24bd778fde907b",
+      "reconciled": {
+        "at": "2026-12-07T02:39:45.682Z",
+        "from": "working",
+        "reason": "session ended; closed by owner during 0.18.1 cleanup",
+        "verified": false
+      }
     },
     "1fdcc419a4cf7256a2fca870": {
       "id": "1fdcc419a4cf7256a2fca870",
