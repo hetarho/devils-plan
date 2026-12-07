@@ -5,6 +5,8 @@ import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
 import { seatOf, wallOf } from '../games/boundary/wall-model.ts';
 import type { WallAction } from '../games/boundary/wall-model.ts';
+import { gomokuOf, seatOf as gomokuSeatOf } from '../games/link-auction/gomoku-model.ts';
+import type { GomokuAction } from '../games/link-auction/gomoku-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
@@ -28,6 +30,13 @@ const ObservationGame = lazy(() =>
 // Wall Go's screen likewise comes down only with its own game.
 const WallGame = lazy(() =>
   import('../games/boundary/WallGame.tsx').then((module) => ({ default: module.WallGame })),
+);
+
+// Point Gomoku's screen too.
+const GomokuGame = lazy(() =>
+  import('../games/link-auction/GomokuGame.tsx').then((module) => ({
+    default: module.GomokuGame,
+  })),
 );
 
 /** What a game's own screen hands the shell: its table, its records, and for a quiz the status panel's slots. */
@@ -99,6 +108,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Point Gomoku's moves name themselves by `action` as well.
+  const onGomokuPlay = useCallback(
+    (turn: string, action: GomokuAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action: { type: action.action, ...action },
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
@@ -108,6 +130,8 @@ export function PlayRoom({
   const observation =
     screen?.kind === 'custom' && (screen.id === 'cube-count' || screen.id === 'flag-memory');
   const wall = screen?.kind === 'custom' && screen.id === 'boundary' ? wallOf(view) : undefined;
+  const gomoku =
+    screen?.kind === 'custom' && screen.id === 'link-auction' ? gomokuOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -120,7 +144,7 @@ export function PlayRoom({
         info={info}
         createCube={createCubeBoard}
       />
-    ) : status.finished || observation || wall ? undefined : (
+    ) : status.finished || observation || wall || gomoku ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
@@ -174,6 +198,12 @@ export function PlayRoom({
           <WallGame wall={wall} selfId={seatOf(view, wall)} onPlay={onWallPlay}>
             {shell}
           </WallGame>
+        </Suspense>
+      ) : gomoku ? (
+        <Suspense fallback={shell()}>
+          <GomokuGame gomoku={gomoku} selfId={gomokuSeatOf(view, gomoku)} onPlay={onGomokuPlay}>
+            {shell}
+          </GomokuGame>
         </Suspense>
       ) : (
         shell()
