@@ -74,6 +74,7 @@
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
 ## log
+- 261207 gusta-update-ssot ARCH r5 (ARCH-1✎ ARCH-3✎ ARCH-6+..ARCH-13+) and PLAY r15 (PLAY-13+ PLAY-14+)
 - 261207 T125 done
 - 261207 sketch arch-rebuild resume stage 4 (owner: start now, tasks from T127; remaining T110 T123-T126 left to running sessions)
 - 261207 T124 done
@@ -93,4 +94,3 @@
 - 261207 T105 done
 - 261207 T108 done
 - 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
-- 261207 gusta-create-task review/live-information-261207 start
