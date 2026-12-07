@@ -11,6 +11,31 @@ import {
   startGame,
 } from './players.ts';
 
+// A cached room can still be visible while its replacement socket is reconnecting.
+async function waitForResumedRoom(
+  page: Page,
+  code: string,
+  stage: 'lobby' | 'question',
+  gameId?: string,
+) {
+  const socket = await page.waitForEvent('websocket', { timeout: 15_000 });
+  await socket.waitForEvent('framereceived', {
+    timeout: 15_000,
+    predicate: ({ payload }) => {
+      const message = JSON.parse(payload.toString()) as {
+        type: string;
+        view?: { code: string; stage: string; gameId?: string };
+      };
+      return (
+        message.type === 'view' &&
+        message.view?.code === code &&
+        message.view.stage === stage &&
+        (gameId === undefined || message.view.gameId === gameId)
+      );
+    },
+  });
+}
+
 // PLAY-14 and ARCH-9: a restart on the same database keeps the room, and a server with another build
 // version makes an open page reload at its next screen change, not before.
 
@@ -23,14 +48,15 @@ test('a restart keeps the room and a new version reloads at the next screen chan
   try {
     await enter(host.page, host.name);
     await enter(guest.page, guest.name);
-    await openCasualRoom(host.page, title);
+    const code = await openCasualRoom(host.page, title);
     await joinRoom(guest.page, title);
 
     let reloads = 0;
     host.page.on('load', () => {
       reloads += 1;
     });
-    await restartServer(host.page, 'e2e-next');
+    const resumed = [host, guest].map(({ page }) => waitForResumedRoom(page, code, 'lobby'));
+    await Promise.all([restartServer(host.page, 'e2e-next'), ...resumed]);
 
     // Both pages reconnect to the restarted server and find the same room with both seats.
     for (const { page } of [host, guest]) {
@@ -72,25 +98,9 @@ test('a restart in the middle of a game keeps the game running', async ({ browse
     const ready = (page: Page) => page.getByRole('button', { name: '다 외웠어요' });
     for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
 
-    // Ready can still be visible in the cached scene while a new socket takes the room seat.
-    const resumed = [host, guest].map(async ({ page }) => {
-      const socket = await page.waitForEvent('websocket', { timeout: 15_000 });
-      return socket.waitForEvent('framereceived', {
-        timeout: 15_000,
-        predicate: ({ payload }) => {
-          const message = JSON.parse(payload.toString()) as {
-            type: string;
-            view?: { code: string; stage: string; gameId: string };
-          };
-          return (
-            message.type === 'view' &&
-            message.view?.code === code &&
-            message.view.gameId === 'spot-diff' &&
-            message.view.stage === 'question'
-          );
-        },
-      });
-    });
+    const resumed = [host, guest].map(({ page }) =>
+      waitForResumedRoom(page, code, 'question', 'spot-diff'),
+    );
     await Promise.all([restartServer(host.page, 'e2e'), ...resumed]);
 
     // Each resumed player can take an action in the same scene and both see it advance.
