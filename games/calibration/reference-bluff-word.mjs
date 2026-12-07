@@ -4,13 +4,13 @@
 // processing times of a person at the table, set before the first baseline run.
 //
 // Piggy Bank rules (`createPiggyReference`), from the seat view of `coin-trace`:
-// - Memory: every pass is announced to the whole table (the `방금 건넨 저금통` board: from, to, bank number and the black
-//   and white coins put in). It counts each announced deposit once into that bank, on top of the public starting
-//   contents of every new bank, one black and one white. An opened bank (`최근 개봉`) leaves the table; a new number
+// - Memory: every pass is announced to the whole table for five seconds (the `said` cell of the `bank-notice` row: the
+//   black and white coins put in, from, to and bank number). It counts each announced deposit once into that bank, on top
+//   of the public starting contents of every new bank, one black and one white. An opened bank (its `opened` cell) leaves the table; a new number
 //   starts again at one and one. A reset deals fresh banks, so after a reset or a dare it starts every count again.
 //   It reads no bank it is not told about and never sees another seat's coins except through announcements.
 // - Deposit, on its own turn: a seeded quantity of 1–5 coins split at random between black and white (the `+` controls),
-//   then a pass to a random other seat (`건네기`). 3–6 s.
+//   then a pass to a random other seat (pressing its seat on the table). 3–6 s.
 // - Declaration, when the bank was passed to it: its own count of the asked colour (the number entry). On about 15% of
 //   declarations it bluffs: its count moved by 1 or 2 either way, never below 0. 2–4 s.
 // - Challenge, while another seat's declaration stands: it presses the doubt buzzer when its own count of that bank's
@@ -76,17 +76,18 @@ export function createPiggyReference(id, seed) {
       lastSaid = lastOpened = null;
       fresh = false;
     }
-    const said = findBoard(view, "방금 건넨 저금통")?.cells[0];
+    const notice = (view.boards ?? []).find(board => board.style === "bank-notice")?.cells ?? [];
+    const said = notice.find(cell => cell.role === "said" && cell.detail?.includes("→"));
     const saidKey = said && `${said.text}|${said.detail}`;
     if (said && saidKey !== lastSaid) {
-      const bank = Number(said.text.match(/(\d+)번$/)[1]);
-      const [black, white] = said.detail.match(/\d+/g).map(Number);
+      const bank = Number(said.detail.match(/(\d+)번$/)[1]);
+      const [black, white] = said.text.match(/\d+/g).map(Number);
       const [b, w] = count(bank);
       counts.set(bank, [b + black, w + white]);
       loads.set(bank, (loads.get(bank) ?? 0) + 1);
     }
     lastSaid = saidKey ?? lastSaid;
-    const opened = findBoard(view, "최근 개봉")?.cells[0]?.text;
+    const opened = notice.find(cell => cell.role === "opened" && /^\d+번/.test(cell.text ?? ""))?.text;
     if (opened && opened !== lastOpened) {
       counts.delete(Number(opened.match(/^(\d+)번/)[1]));
       loads.delete(Number(opened.match(/^(\d+)번/)[1]));
@@ -131,7 +132,7 @@ export function createPiggyReference(id, seed) {
         const at = when(`dare:${view.title}`, now, [2000, 2000]);
         return { at, move: at > now ? null : find(load < resetLoad ? "dare" : "decline").action };
       }
-      const passes = offered.filter(control => control.action.type === "pass");
+      const passes = (view.boards ?? []).flatMap(board => board.cells).filter(cell => cell?.action?.type === "pass");
       const coins = offered.filter(control => control.action.type === "coin" && control.action.delta === 1);
       if (!coins.length) {
         deposit = null;

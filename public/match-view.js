@@ -843,8 +843,6 @@ export function createMatchView(target, onPlay, gameId) {
         if (index >= 0) entry.id = spare.splice(index, 1)[0].id;
       }
     }
-    // Hidden Word sends hint boards in stage order. Keep the latest public clues on the table.
-    const latestHints = surfaceList.findLast(entry => entry.kind === "board" && /^\d+차 공개 힌트$/.test(entry.label));
     const scrolls = new Map([...dock.querySelectorAll("[data-rack]")].map(element => [element.dataset.rack, element.scrollTop]));
     for (const kind of ["board", "group"]) {
       const renamed = surfaceList.filter(entry => entry.kind === kind && !entry.id);
@@ -889,8 +887,7 @@ export function createMatchView(target, onPlay, gameId) {
       grid.append(...board.cells.map((cell, offset) => control(cell ?? {}, "cell", offset, `${surface.id}-${offset}`, board)));
       section.append(grid);
       // A rack is where I lay out my own answer: it belongs with my buttons, not on the shared table.
-      if (surface === latestHints) tableNodes.unshift(section);
-      else (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
+      (informative(board) ? infoNodes : /-rack$/.test(board.style ?? "") ? racks : tableNodes).push(section);
     }
     for (const [index, surface] of surfaceList.filter(entry => entry.kind === "group").entries()) {
       if (retainTableSection(surface)) continue;
@@ -967,11 +964,11 @@ export function createMatchView(target, onPlay, gameId) {
     pieces = [...tableNodes, ...tabled, ...racks, ...dockNodes].filter(node => !node.matches(".match-entry")).map((node, order) => {
       const entry = named.get(node);
       const caption = entry?.model.label ?? "";
-      const label = /^\d+차 공개 (?:힌트|답안)$/.test(caption) ? caption : stem(caption).trim();
+      const label = stem(caption).trim();
       const record = node.matches(".match-results");
       const roster = record || /-seats$/.test(node.dataset.matchStyle ?? "") || recordName.test(label);
-      // A board the match marks `keep` (the HIT, STAY gauge and seats) is never put away, like the latest hints.
-      return { node, order, id: entry?.id ?? "results", keepVisible: node === latestHints?.section || entry?.model.keep === true,
+      // A board the match marks `keep` (the HIT, STAY gauge and seats, Hidden Word's hints) is never put away.
+      return { node, order, id: entry?.id ?? "results", keepVisible: entry?.model.keep === true,
         name: label || (record ? "결과" : roster ? "참가자" : entry?.kind === "board" ? "판" : "더 보기"),
         weight: roster ? 0 : !tableSet.has(node) ? 1 : node === anchor ? 3 : 2 };
     });

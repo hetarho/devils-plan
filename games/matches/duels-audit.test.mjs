@@ -358,16 +358,54 @@ test("hidden word gives a private similarity terminal during the 30-minute prepa
   assert.equal(notes.cells[6].text, "바다");
   assert.deepEqual(notes.cells.slice(7, 12).map(cell => cell.text), game.envelopes[a.envelope].map(word => `${engine.similarity(word, "바다").toFixed(1)}%`));
   assert.equal(notes.cells[12].detail, "유사도 데이터 없음");
-  for (const viewer of [b.id, "ghost"]) assert.equal(JSON.stringify(engine.view(game, viewer, 2)).includes("바다"), false);
+  assert.equal(notes.role, "info");
+  for (const value of ["하늘", "가나다라마바사아자차카타파하거"]) assert.equal(engine.act(game, a.id, { type: "probe", value }, 2), true);
+  const recent = boardOf(engine.view(game, a.id, 2), "최근 확인한 단어");
+  assert.deepEqual([recent.style, recent.role, recent.columns], ["word-recent", "table", 5]);
+  assert.deepEqual(recent.cells.slice(0, 5).map(cell => cell.text), game.envelopes[a.envelope]);
+  // Newest first, three at most: each checked word on its own line, then its five scores (none without data).
+  assert.deepEqual(recent.cells.filter(cell => cell.role === "probe").map(cell => cell.text), ["가나다라마바사아자차카타파하거", "하늘", "힣힣힣휅"]);
+  const sky = recent.cells.findIndex(cell => cell.text === "하늘");
+  assert.deepEqual(recent.cells.slice(sky + 1, sky + 6).map(cell => cell.text), game.envelopes[a.envelope].map(word => `${engine.similarity(word, "하늘").toFixed(1)}%`));
+  assert.equal(boardOf(engine.view(game, a.id, 2), "내 유사도 확인 기록").cells.length, 6 * 5, "the whole record keeps every check");
+  for (const viewer of [b.id, "ghost"]) {
+    const seen = JSON.stringify(engine.view(game, viewer, 2));
+    for (const word of ["바다", "하늘", "가나다라마바사아자차카타파하거"]) assert.equal(seen.includes(word), false);
+    assert.equal(boardOf(engine.view(game, viewer, 2), "최근 확인한 단어"), undefined);
+  }
   assert.equal(engine.act(game, "ghost", { type: "probe", value: "바다" }, 2), false);
   pickWords(engine, game);
   assert.equal(game.phase, "hints", "the preparation ends once every seat has chosen");
   assert.equal(game.dueAt, 2 + 15 * minute);
   assert.equal(engine.act(game, a.id, { type: "probe", value: "하늘" }, 3), false);
   assert.equal(Boolean(boardOf(engine.view(game, a.id, 3), "내 유사도 확인 기록")), game.speaker === a.id, "notes stay with the presenter");
+  assert.equal(boardOf(engine.view(game, a.id, 3), "최근 확인한 단어"), undefined, "the table shows the checks only in the preparation");
   expire(engine, game);
   assert.equal(game.phase, "guesses");
   assert.equal(game.dueAt - (2 + 15 * minute + 1), 5 * minute);
+});
+
+test("hidden word seats show points, my seat, the seat setting and the seats that have set, never the order still to come", () => {
+  const { engine, game } = wordTable(4);
+  const seatsOf = id => boardOf(engine.view(game, id, 2), "자리");
+  const before = seatsOf(game.seats[0].id);
+  assert.deepEqual([before.style, before.role], ["word-players", "table"]);
+  assert.deepEqual(before.cells.map(cell => [cell.text, cell.detail, cell.role, cell.caption]),
+    game.seats.map((seat, index) => [seat.name, "0점", index ? "seat" : "me", index ? undefined : "나"]));
+  pickWords(engine, game);
+  const [first, second] = game.order;
+  while (game.speaker === first) expire(engine, game);
+  assert.equal(game.speaker, second);
+  game.seats.find(seat => seat.id === first).points = 3;
+  for (const viewer of game.seats) {
+    const seats = seatsOf(viewer.id);
+    assert.deepEqual(seats.cells.map(cell => cell.text), game.seats.map(seat => seat.name), "seat order, not the drawn order");
+    const mark = seat => seat.id === second ? "출제 중" : seat.id === first ? "출제 완료" : undefined;
+    assert.deepEqual(seats.cells.map(cell => cell.caption), game.seats.map(seat =>
+      seat === viewer ? ["나", mark(seat)].filter(Boolean).join(" · ") : mark(seat)));
+    assert.equal(seats.cells.find(cell => cell.role === "me").text, viewer.name);
+    assert.equal(seats.cells[game.seats.findIndex(seat => seat.id === first)].detail, "3점");
+  }
 });
 
 test("hidden word ranks by points with seat order on ties, gives first place four pieces and repeats the drawn order", () => {

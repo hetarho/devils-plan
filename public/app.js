@@ -520,15 +520,15 @@ let pendingDraft = Promise.resolve();
 
 const clockText = seconds => seconds >= 120 ? `${Math.floor(seconds / 60)}분 ${String(seconds % 60).padStart(2, "0")}초 남음` : seconds + "초 남음";
 
-// `idle` is the time left on a turn that is not mine: its clock is not shown, but the status line keeps its room.
-function renderAnswerClock(remaining, locked = false, idle) {
+function renderAnswerClock(remaining, { locked, publicTurn, audible, reserve }) {
   clearTimeout(answerClockTimer);
   const clock = $("answer-clock");
   clock.hidden = remaining === undefined;
+  clock.toggleAttribute("data-public-turn", publicTurn);
   clock.removeAttribute("data-urgent");
-  clock.toggleAttribute("data-idle", remaining === undefined && idle !== undefined);
+  clock.toggleAttribute("data-idle", remaining === undefined && reserve);
   if (remaining === undefined) {
-    if (idle !== undefined) clock.textContent = clockText(Math.max(0, Math.ceil(idle / 1000)) || 0);
+    if (reserve) clock.textContent = clockText(0);
     return;
   }
   const deadline = performance.now() + remaining;
@@ -539,7 +539,7 @@ function renderAnswerClock(remaining, locked = false, idle) {
     clock.textContent = locked ? `${seconds}초 뒤에 다시 답할 수 있어요` : clockText(seconds);
     const urgent = !locked && seconds <= 5 && seconds > 0;
     clock.toggleAttribute("data-urgent", urgent);
-    if (urgent && seconds !== shown) sound("tick");
+    if (audible && urgent && seconds !== shown) sound("tick");
     shown = seconds;
     if (left > 0) answerClockTimer = setTimeout(tick, Math.min(left, 200));
     else poll();
@@ -713,9 +713,22 @@ function renderGame(oldRoom, serverTime) {
   const mySeat = (gomoku ?? heavy)?.seats.find(seat => seat.id === selfId);
   const myBid = gomoku?.phase === "bid" && mySeat && !mySeat.locked;
   const myPick = heavy?.phase === "select" && mySeat && !mySeat.locked;
-  const deadline = stage !== "question" ? undefined : locked ? room.lockedUntil : choosingFlags && !waiting ? answerUntil : clockedGame?.activeId === selfId || (match && !garden) || myBid || myPick ? clockedGame.dueAt : undefined;
-  const turnOfAnother = stage === "question" && !locked && clockedGame ? clockedGame.dueAt - serverTime : undefined;
-  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime, locked, turnOfAnother);
+  const myTurn = clockedGame?.activeId === selfId;
+  // During simultaneous Garden choices, activeId identifies the viewer's own pending action.
+  const publicTurn = Boolean(clockedGame?.activeId) &&
+    (!garden || ["choose", "install", "place", "share"].includes(garden.phase));
+  let deadline;
+  if (stage === "question") {
+    if (locked) deadline = room.lockedUntil;
+    else if (choosingFlags && !waiting) deadline = answerUntil;
+    else if (publicTurn || myTurn || (match && !garden) || myBid || myPick) deadline = clockedGame.dueAt;
+  }
+  renderAnswerClock(deadline === undefined ? undefined : deadline - serverTime, {
+    locked,
+    publicTurn: publicTurn && !locked && deadline !== undefined,
+    audible: !publicTurn || myTurn,
+    reserve: stage === "question" && !locked && Boolean(clockedGame),
+  });
 
   const player = players.find(player => player.id === selfId);
   const game = GAME_BY_ID.get(gameId);
