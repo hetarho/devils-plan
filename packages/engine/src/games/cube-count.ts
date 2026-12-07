@@ -92,6 +92,11 @@ function cubeKey(board: Board): string {
   return views.map((view) => view.flat().join('')).sort()[0] ?? '';
 }
 
+/** The first assembly of a seed, as the legacy `createQuiz(seed, { rounds: 1 })[0]`; Either Or's cube stage uses it. */
+export function cubePuzzle(seed: number, level: string): { board: Board; answer: number } {
+  return createPuzzle(createRng(seed), DIFFICULTIES[level as GameLevel]);
+}
+
 function quiz(
   seed: number,
   rounds: number,
