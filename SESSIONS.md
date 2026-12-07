@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T04:28Z | T105 | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 8ea522b06aec0a3b8af5c5aa |
+| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T04:31Z | - | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 8ea522b06aec0a3b8af5c5aa |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -80,8 +80,10 @@
 |---|---|---|---|---|
 | T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
 | T108 | livefix | gusta-session-start-livefix-147f460d | 3d24403c50ae | 2026-12-07T04:27Z |
+| T105 | livefix | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 2026-12-07T04:31Z |
 
 ## log
+- 261207 T105 done
 - 261207 T108 done
 - 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
 - 261207 gusta-create-task review/live-information-261207 start
@@ -101,4 +103,3 @@
 - 261207 gusta-update-ssot GAMES-16: 돼지 저금통 공개를 건네기 직후 5초로 확정, T105와 T106 검증 기준 갱신
 - 261207 T111 done
 - 261207 sketch piggy-bank-announcement start
-- 261207 결정함 검토: main 3028a77의 구현·후속 변경·완료 기록과 대조해 85건 확인. DESIGN-7/11 공통 적용, GAMES-20 미달 지표·실측, T105–T110 보류는 유지.
