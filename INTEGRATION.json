@@ -364,14 +364,20 @@
       "branch": "gusta-session-self-improve-safari-1d238c9c",
       "head": "c18846b06bbf36790af5658f8d244a3080b33cae",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-05T13:49:36.458Z",
+      "status": "landed",
+      "at": "2026-12-07T02:39:57.301Z",
       "agentChecks": [],
       "verificationCommands": [
         "npm test"
       ],
-      "landed": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-      "reason": "session-ended"
+      "landed": "1b114f3a84b7f4a6c863f33c5c24bd778fde907b",
+      "reason": "session-ended",
+      "reconciled": {
+        "at": "2026-12-07T02:39:57.301Z",
+        "from": "paused",
+        "reason": "session ended; closed by owner during 0.18.1 cleanup",
+        "verified": false
+      }
     },
     "6c357d4799db46022e30ff27": {
       "id": "6c357d4799db46022e30ff27",
