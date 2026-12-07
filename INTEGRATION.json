@@ -689,10 +689,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-readview-8b02793a",
-      "head": "a629c4a85cf9fe719ee26bf40022a33b496d7e45",
+      "head": "d33f80e6be0c8aa70122b3c22d1a9dc26fe4c0e6",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T05:38:38.087Z",
+      "at": "2026-12-07T05:38:56.301Z",
       "agentChecks": [],
       "verificationCommands": []
     },
