@@ -588,10 +588,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-levels-3001b4b9",
-      "head": "3028a779c87ae0eaf55a3b615e0e6faeb85a792d",
+      "head": "8e92f2a0926e13d28b61fefd4236a34db25b985f",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T01:15:35.700Z",
+      "at": "2026-12-07T01:15:43.162Z",
       "agentChecks": [],
       "verificationCommands": []
     }
