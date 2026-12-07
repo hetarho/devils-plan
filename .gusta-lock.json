@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "packageName": "@haeram/gusta",
-  "packageVersion": "0.18.0",
-  "installedAt": "2026-12-03T10:39:45.101Z",
+  "packageVersion": "0.18.1",
+  "installedAt": "2026-12-07T02:38:10.603Z",
   "agents": [
     "claude",
     "codex"
