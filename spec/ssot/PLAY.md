@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r13 | A shared game lobby and an original spatial puzzle for family and friends
+> r14 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -39,6 +39,7 @@
   - Use the settled outcome for the match or series that finished, including its ties and marked departures. A single-player result leads with its completion outcome.
 
 - PLAY-12 [o] Show the remaining time on a public turn to everyone viewing the match, including spectators. Count down from the turn deadline available to that viewer. →!DESIGN-7
+  - On a narrow screen, give the public countdown the first position in the status strip immediately above the board. Use high-contrast, steady-width digits and reserve the strip's height across turn changes.
   - A personal retry lock or the deadline for a private step is visible only to the player it applies to. A viewer without access to a private step continues to see the public turn clock.
 
 ## flow
@@ -46,6 +47,7 @@
 - Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r14 261207 PLAY-12✎ Public countdown uses the ordinary status text → give it the first position and high-contrast digits above the board on narrow screens.
 - r13 261207 PLAY-12+ Show the public turn countdown during other players' turns.
 - r12 261207 PLAY-11+ Put the final standings at the top of the narrow-screen result sheet.
 - r11 261207 PLAY-10+ Keep match scores on tables that already display them and show the labeled cumulative room score in game information and results.

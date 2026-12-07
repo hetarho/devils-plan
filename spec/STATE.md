@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 30 | 30 | - | 0 |
-| PLAY | 13 | 13 | - | 1 |
+| PLAY | 14 | 14 | - | 1 |
 
 ## review
 | id | st |
