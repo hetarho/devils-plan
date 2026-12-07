@@ -1963,7 +1963,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 28076
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
     "cohort": [
@@ -2027,14 +2027,167 @@
     "at": "2026-12-07T20:10:01.068Z",
     "deadline": "2026-12-07T21:53:49.735Z",
     "candidate": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 80932,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+        "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-e42476bc-dee1-4573-ad6a-5019f5a4d984.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
+          "",
+          "",
+          " Test Files  94 passed (94)",
+          "      Tests  873 passed | 4 skipped (877)",
+          "   Start at  05:10:49",
+          "   Duration  44.20s (tests 84%, transform 8%, import 8%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      },
+      {
+        "command": "pnpm run --if-present e2e",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 491203,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+        "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-c603c786-4657-4d35-b998-4090971af28f.log",
+        "tail": [
+          "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.7s)",
+          "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.5s)",
+          "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
+          "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (836ms)",
+          "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
+          "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
+          "",
+          "  35 passed (8.2m)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 80932,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+            "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-e42476bc-dee1-4573-ad6a-5019f5a4d984.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
+              "",
+              "",
+              " Test Files  94 passed (94)",
+              "      Tests  873 passed | 4 skipped (877)",
+              "   Start at  05:10:49",
+              "   Duration  44.20s (tests 84%, transform 8%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm run --if-present e2e",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 491203,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+            "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-c603c786-4657-4d35-b998-4090971af28f.log",
+            "tail": [
+              "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.7s)",
+              "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.5s)",
+              "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
+              "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (836ms)",
+              "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
+              "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
+              "",
+              "  35 passed (8.2m)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-07T20:19:47.497Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
     "branch": "integration/eea29020-a63a-46d4-aac3-af4f3deb1210",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
