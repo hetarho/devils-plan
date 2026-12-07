@@ -1,0 +1,5186 @@
+{
+  "ids": {
+    "rouletteId": "circuit",
+    "gomokuId": "link-auction",
+    "wallId": "boundary",
+    "heavyId": "shelf"
+  },
+  "broadcastRounds": {
+    "cube-count": 1,
+    "flag-memory": 3,
+    "shelf": 14,
+    "market": 24,
+    "spot-diff": 3,
+    "secret-code": 3,
+    "gem-exchange": 3,
+    "auction-mosaic": 7,
+    "word-compass": 2,
+    "gradation": 7,
+    "card-program": 3,
+    "color-path": 5,
+    "branch-choice": 10
+  },
+  "categories": ["공간", "관찰·기억", "수리·언어", "선택·전략"],
+  "games": [
+    {
+      "id": "branch-choice",
+      "episode": 1,
+      "match": "메인 매치",
+      "name": "양자택일",
+      "category": "선택·전략",
+      "description": "다른 참가자와 함께 열 번의 선택을 내리고, 미니게임과 피스가 이어지는 매치를 진행합니다.",
+      "seats": 16,
+      "cover": "/assets/covers/branch-choice.webp",
+      "minSeats": 2,
+      "format": "선택 10회 · 큐브 세기, 네모 세기, 잔디 깔기, 기억 포커"
+    },
+    {
+      "id": "cube-count",
+      "episode": 1,
+      "match": "메인 매치 미니게임",
+      "name": "큐브 세기",
+      "category": "공간",
+      "description": "회전하는 블록의 전체 큐브 수를 맞힙니다.",
+      "seats": 16,
+      "cover": "/assets/cube-cover.webp",
+      "minSeats": 1,
+      "format": "공용 큐브 문제 1개"
+    },
+    {
+      "id": "rect-sum",
+      "episode": 1,
+      "match": "메인 매치 미니게임",
+      "name": "네모 세기",
+      "category": "수리·언어",
+      "description": "개인이나 3인 팀으로 참가해 직사각형을 센 뒤 버저를 선점합니다.",
+      "seats": 16,
+      "cover": "/assets/covers/rect-sum.webp",
+      "minSeats": 1,
+      "format": "2문제 정답을 낸 팀이 절반에 이르면 종료"
+    },
+    {
+      "id": "memory-hands",
+      "episode": 2,
+      "match": "메인 매치 미니게임",
+      "name": "기억 포커",
+      "category": "관찰·기억",
+      "description": "카드 위치를 기억한 뒤 공용 카드와 합쳐 높은 포커 족보를 만듭니다.",
+      "seats": 16,
+      "cover": "/assets/covers/memory-hands.webp",
+      "minSeats": 2,
+      "format": "지목 또는 계단 방식 · 탈락 후보 연승전"
+    },
+    {
+      "id": "shelf",
+      "episode": 2,
+      "match": "감옥 매치",
+      "name": "무거운 13",
+      "category": "선택·전략",
+      "description": "바위와 색 칩을 골라 공유 받침대에 실제로 쌓고, 무게 합이 13이 되는 순간을 피합니다.",
+      "seats": 7,
+      "cover": "/assets/covers/shelf.webp",
+      "minSeats": 2,
+      "format": "14라운드 · 7라운드 후 손패를 다시 받음"
+    },
+    {
+      "id": "vault",
+      "episode": 3,
+      "match": "생활동 히든 스테이지",
+      "name": "생활동 비밀금고",
+      "category": "수리·언어",
+      "description": "숨은 콘센트와 벽 속 구멍을 찾아 피스 열두 개로 열쇠를 맞추고, 저주가 지키는 상금의 징표에 도전합니다.",
+      "seats": 7,
+      "cover": "/assets/covers/vault.webp",
+      "minSeats": 1,
+      "format": "제한 시간 25분 · 금고 도전은 한 명만"
+    },
+    {
+      "id": "market",
+      "episode": 4,
+      "match": "메인 매치",
+      "name": "미스터리 거래소",
+      "category": "선택·전략",
+      "description": "시장 정보를 얻고 주식을 사고팔면서 자산을 운용합니다.",
+      "seats": 12,
+      "cover": "/assets/covers/market.webp",
+      "minSeats": 1,
+      "format": "24라운드 · 라운드당 최대 5분 · 5·10·15·20라운드에 규칙 공개"
+    },
+    {
+      "id": "circuit",
+      "episode": 5,
+      "match": "감옥 매치",
+      "name": "러시안 룰렛",
+      "category": "선택·전략",
+      "description": "차례마다 크레딧으로 타일을 확인하거나 돌려서 벌점 칸을 피합니다.",
+      "seats": 6,
+      "cover": "/assets/covers/circuit.webp",
+      "minSeats": 2,
+      "format": "크레딧 소진 조건까지 순서대로 진행"
+    },
+    {
+      "id": "piece-fit",
+      "episode": 6,
+      "match": "유배지 매치",
+      "name": "피스 퍼즐",
+      "category": "공간",
+      "description": "여러 조각을 겹치지 않게 배치해 빈 실루엣을 채웁니다.",
+      "seats": 4,
+      "cover": "/assets/covers/piece-fit.webp",
+      "minSeats": 1,
+      "format": "조각 맞추기 1회"
+    },
+    {
+      "id": "spot-diff",
+      "episode": 6,
+      "match": "유배지 매치",
+      "name": "달라진 그림 찾기",
+      "category": "관찰·기억",
+      "description": "기억한 판과 비교해 바뀐 칸을 모두 찾아냅니다.",
+      "seats": 4,
+      "cover": "/assets/covers/spot-diff.webp",
+      "minSeats": 1,
+      "format": "3라운드 · 탈락선 동점이면 추가 경기"
+    },
+    {
+      "id": "secret-code",
+      "episode": 7,
+      "match": "유배지 매치",
+      "name": "비밀 코드",
+      "category": "수리·언어",
+      "description": "모양, 색, 숫자 단서를 모두 만족하는 카드 네 장을 찾습니다.",
+      "seats": 4,
+      "cover": "/assets/covers/secret-code.webp",
+      "minSeats": 1,
+      "format": "라운드마다 먼저 맞힌 한 명이 통과 · 끝까지 못 맞힌 한 명이 최하위"
+    },
+    {
+      "id": "gem-exchange",
+      "episode": 7,
+      "match": "메인 매치",
+      "name": "보석 암시장",
+      "category": "선택·전략",
+      "description": "비공개 보석 카드를 한 장씩 교환해 구매자 칸과 같은 보석으로 점수를 냅니다.",
+      "seats": 9,
+      "cover": "/assets/covers/gem-exchange.webp",
+      "minSeats": 2,
+      "format": "3라운드 · 라운드마다 정순·역순 교환 · 교환 한 번에 최대 3분"
+    },
+    {
+      "id": "loop-fence",
+      "episode": 8,
+      "match": "유배지 매치",
+      "name": "울타리 치기",
+      "category": "공간",
+      "description": "칸마다 숫자가 가리키는 개수의 선을 그려 닫힌 고리 하나를 만듭니다.",
+      "seats": 4,
+      "cover": "/assets/covers/loop-fence.webp",
+      "minSeats": 1,
+      "format": "울타리 완성 1회"
+    },
+    {
+      "id": "coin-trace",
+      "episode": 8,
+      "match": "감옥 매치",
+      "name": "돼지 저금통",
+      "category": "관찰·기억",
+      "description": "동전을 넣은 저금통을 주고받고, 상대의 주장을 믿거나 의심합니다.",
+      "seats": 4,
+      "cover": "/assets/covers/coin-trace.webp",
+      "minSeats": 2,
+      "format": "누군가 5점에 도달하고 단독 최하위가 정해질 때까지"
+    },
+    {
+      "id": "magic",
+      "episode": 8,
+      "match": "유배지 히든 스테이지",
+      "name": "신의 시험",
+      "category": "수리·언어",
+      "description": "숫자 블록을 놓아 7×7판의 가로·세로·대각선을 같은 합으로 맞춥니다.",
+      "seats": 1,
+      "cover": "/assets/covers/magic.webp",
+      "minSeats": 1,
+      "format": "7×7 숫자판 완성 1회"
+    },
+    {
+      "id": "auction-mosaic",
+      "episode": 9,
+      "match": "메인 매치",
+      "name": "경매 빙고",
+      "category": "선택·전략",
+      "description": "이름표로 도형을 고르고 동전으로 입찰해, 낙찰한 도형으로 빙고 줄을 만듭니다.",
+      "seats": 8,
+      "cover": "/assets/covers/auction-mosaic.webp",
+      "minSeats": 2,
+      "format": "도형 선택과 입찰 7라운드"
+    },
+    {
+      "id": "symmetric",
+      "episode": 10,
+      "match": "유배지 매치",
+      "name": "대칭 퍼즐",
+      "category": "공간",
+      "description": "같은 색 조각 네 개를 자유롭게 돌려 대칭 도형을 만드세요. 세 색을 모두 맞추면 버저를 누릅니다.",
+      "seats": 3,
+      "cover": "/assets/covers/symmetric.webp",
+      "minSeats": 1,
+      "format": "세 가지 색 조각 세트 완성 1회"
+    },
+    {
+      "id": "boundary",
+      "episode": 10,
+      "match": "감옥 매치",
+      "name": "벽바둑 2",
+      "category": "공간",
+      "description": "공유 판에서 말을 옮기고 벽을 세워 가장 넓은 영역을 확보합니다.",
+      "seats": 3,
+      "cover": "/assets/covers/boundary.webp",
+      "minSeats": 2,
+      "format": "3명: 3인전 뒤 남은 두 명의 1대1 · 2명: 1대1 한 판"
+    },
+    {
+      "id": "word-compass",
+      "episode": 11,
+      "match": "메인 매치",
+      "name": "히든 워드",
+      "category": "수리·언어",
+      "description": "내 단어를 숨기고 유사도 단서로 상대의 단어를 추리합니다.",
+      "seats": 6,
+      "cover": "/assets/covers/word-compass.webp",
+      "minSeats": 2,
+      "format": "출제자 전원이 한 번씩 출제하는 2라운드"
+    },
+    {
+      "id": "flag-memory",
+      "episode": 12,
+      "match": "유배지 매치",
+      "name": "만국기",
+      "category": "관찰·기억",
+      "description": "잠깐 나타난 국기를 기억하고 섞인 보기에서 찾아냅니다.",
+      "seats": 3,
+      "cover": "/assets/covers/flag-memory.webp",
+      "minSeats": 1,
+      "format": "3라운드 · 최하위 동점이면 추가 경기"
+    },
+    {
+      "id": "equation-tower",
+      "episode": 12,
+      "match": "감옥 매치",
+      "name": "수식의 탑",
+      "category": "수리·언어",
+      "description": "공유 수식 탑의 블록을 움직여 목표값과 높이를 맞춥니다.",
+      "seats": 3,
+      "cover": "/assets/covers/equation-tower.webp",
+      "minSeats": 1,
+      "format": "누군가 7점에 도달할 때까지 · 최하위 동점이면 연장전"
+    },
+    {
+      "id": "link-auction",
+      "episode": 13,
+      "match": "유배지 최종전",
+      "name": "포인트 오목",
+      "category": "선택·전략",
+      "description": "한 판에 돌을 모아 정확히 다섯 개를 이어요. 빈칸 세 곳에 비공개로 칩을 겁니다.",
+      "seats": 2,
+      "cover": "/assets/covers/link-auction.webp",
+      "minSeats": 2,
+      "format": "정확히 오목을 완성할 때까지"
+    },
+    {
+      "id": "draw-limit",
+      "episode": 13,
+      "match": "메인 매치",
+      "name": "HIT, STAY",
+      "category": "선택·전략",
+      "description": "공개 카드와 비공개 손패로 칩을 걸고 카드를 뽑거나 멈춥니다.",
+      "seats": 5,
+      "cover": "/assets/covers/draw-limit.webp",
+      "minSeats": 2,
+      "format": "마지막 1명이 남을 때까지 · 10라운드마다 기본 베팅 증가"
+    },
+    {
+      "id": "gradation",
+      "episode": 13,
+      "match": "감옥 매치",
+      "name": "그라데이션",
+      "category": "수리·언어",
+      "description": "숫자 큐브 7개를 그라데이션 컵에 숨겨 담고, 한 컵씩 맞대어 큰 수로 승점을 얻습니다.",
+      "seats": 3,
+      "cover": "/assets/covers/gradation.webp",
+      "minSeats": 2,
+      "format": "대결마다 7라운드 · 동점이면 재대결 · 2연승하면 승리"
+    },
+    {
+      "id": "card-program",
+      "episode": 14,
+      "match": "결승 1회전",
+      "name": "카드 장기",
+      "category": "공간",
+      "description": "이동 카드 순서를 숨기고, 공개한 카드대로 말을 옮겨 상대 진영을 공략합니다.",
+      "seats": 2,
+      "cover": "/assets/covers/card-program.webp",
+      "minSeats": 1,
+      "format": "3판 2선승"
+    },
+    {
+      "id": "color-path",
+      "episode": 14,
+      "match": "결승 2회전",
+      "name": "컬러 링크",
+      "category": "공간",
+      "description": "번갈아 색 말을 놓고, 상대가 불가능을 선언하면 겹치지 않는 경로를 증명합니다.",
+      "seats": 2,
+      "cover": "/assets/covers/color-path.webp",
+      "minSeats": 1,
+      "format": "5판 3선승"
+    },
+    {
+      "id": "equation-code",
+      "episode": 14,
+      "match": "결승 3회전",
+      "name": "수식 신호등",
+      "category": "수리·언어",
+      "description": "서로 수식을 숨긴 뒤 자리 일치와 포함 신호로 상대 수식을 추리합니다.",
+      "seats": 2,
+      "cover": "/assets/covers/equation-code.webp",
+      "minSeats": 2,
+      "format": "먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기"
+    }
+  ],
+  "practiceSeatCounts": {
+    "branch-choice": {
+      "plain": 4,
+      "exile": 2
+    },
+    "cube-count": {
+      "plain": 1,
+      "exile": 2
+    },
+    "rect-sum": {
+      "plain": 1,
+      "exile": 2
+    },
+    "memory-hands": {
+      "plain": 4,
+      "exile": 2
+    },
+    "shelf": {
+      "plain": 4,
+      "exile": 2
+    },
+    "vault": {
+      "plain": 1,
+      "exile": 2
+    },
+    "market": {
+      "plain": 4,
+      "exile": 2
+    },
+    "circuit": {
+      "plain": 4,
+      "exile": 2
+    },
+    "piece-fit": {
+      "plain": 1,
+      "exile": 2
+    },
+    "spot-diff": {
+      "plain": 1,
+      "exile": 2
+    },
+    "secret-code": {
+      "plain": 1,
+      "exile": 2
+    },
+    "gem-exchange": {
+      "plain": 4,
+      "exile": 2
+    },
+    "loop-fence": {
+      "plain": 1,
+      "exile": 2
+    },
+    "coin-trace": {
+      "plain": 4,
+      "exile": 2
+    },
+    "magic": {
+      "plain": 1,
+      "exile": 2
+    },
+    "auction-mosaic": {
+      "plain": 4,
+      "exile": 2
+    },
+    "symmetric": {
+      "plain": 1,
+      "exile": 2
+    },
+    "boundary": {
+      "plain": 3,
+      "exile": 2
+    },
+    "word-compass": {
+      "plain": 4,
+      "exile": 2
+    },
+    "flag-memory": {
+      "plain": 1,
+      "exile": 2
+    },
+    "equation-tower": {
+      "plain": 3,
+      "exile": 2
+    },
+    "link-auction": {
+      "plain": 2,
+      "exile": 2
+    },
+    "draw-limit": {
+      "plain": 4,
+      "exile": 2
+    },
+    "gradation": {
+      "plain": 3,
+      "exile": 2
+    },
+    "card-program": {
+      "plain": 2,
+      "exile": 2
+    },
+    "color-path": {
+      "plain": 2,
+      "exile": 2
+    },
+    "equation-code": {
+      "plain": 2,
+      "exile": 2
+    }
+  },
+  "seatLimits": [
+    {
+      "games": [],
+      "limit": 1
+    },
+    {
+      "games": ["cube-count"],
+      "limit": 16
+    },
+    {
+      "games": ["cube-count", "branch-choice"],
+      "limit": 16
+    },
+    {
+      "games": ["magic", "shelf"],
+      "limit": 1
+    },
+    {
+      "games": [
+        "branch-choice",
+        "cube-count",
+        "rect-sum",
+        "memory-hands",
+        "shelf",
+        "vault",
+        "market",
+        "circuit",
+        "piece-fit",
+        "spot-diff",
+        "secret-code",
+        "gem-exchange",
+        "loop-fence",
+        "coin-trace",
+        "magic",
+        "auction-mosaic",
+        "symmetric",
+        "boundary",
+        "word-compass",
+        "flag-memory",
+        "equation-tower",
+        "link-auction",
+        "draw-limit",
+        "gradation",
+        "card-program",
+        "color-path",
+        "equation-code"
+      ],
+      "limit": 1
+    }
+  ],
+  "origins": {
+    "branch-choice": "1화 · 메인 매치",
+    "cube-count": "1화 · 메인 매치 미니게임",
+    "rect-sum": "1화 · 메인 매치 미니게임",
+    "memory-hands": "2화 · 메인 매치 미니게임",
+    "shelf": "2화 · 감옥 매치",
+    "vault": "3화 · 생활동 히든 스테이지",
+    "market": "4화 · 메인 매치",
+    "circuit": "5화 · 감옥 매치",
+    "piece-fit": "6화 · 유배지 매치",
+    "spot-diff": "6화 · 유배지 매치",
+    "secret-code": "7화 · 유배지 매치",
+    "gem-exchange": "7화 · 메인 매치",
+    "loop-fence": "8화 · 유배지 매치",
+    "coin-trace": "8화 · 감옥 매치",
+    "magic": "8화 · 유배지 히든 스테이지",
+    "auction-mosaic": "9화 · 메인 매치",
+    "symmetric": "10화 · 유배지 매치",
+    "boundary": "10화 · 감옥 매치",
+    "word-compass": "11화 · 메인 매치",
+    "flag-memory": "12화 · 유배지 매치",
+    "equation-tower": "12화 · 감옥 매치",
+    "link-auction": "13화 · 유배지 최종전",
+    "draw-limit": "13화 · 메인 매치",
+    "gradation": "13화 · 감옥 매치",
+    "card-program": "14화 · 결승 1회전",
+    "color-path": "14화 · 결승 2회전",
+    "equation-code": "14화 · 결승 3회전"
+  },
+  "pieces": {
+    "STARTING_PIECES": 1,
+    "MAX_STARTING_PIECES": 10,
+    "PIECE_BONUS": 5,
+    "PIECE_REWARDS": [2, 1]
+  },
+  "botLevels": [
+    {
+      "id": "beginner",
+      "label": "아주 쉬움"
+    },
+    {
+      "id": "easy",
+      "label": "쉬움"
+    },
+    {
+      "id": "normal",
+      "label": "보통"
+    },
+    {
+      "id": "hard",
+      "label": "어려움"
+    },
+    {
+      "id": "expert",
+      "label": "아주 어려움"
+    }
+  ],
+  "botLevelIds": ["beginner", "easy", "normal", "hard", "expert"],
+  "gameLevelIds": ["easy", "normal", "hard"],
+  "levelLabels": {
+    "easy": "쉬움",
+    "normal": "보통",
+    "hard": "어려움"
+  },
+  "levelValues": {
+    "branch-choice": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "cube-count": {
+      "easy": {
+        "size": 4,
+        "height": 3,
+        "cubes": [13, 23]
+      },
+      "normal": {
+        "size": 5,
+        "height": 4,
+        "cubes": [24, 38]
+      },
+      "hard": {
+        "size": 6,
+        "height": 5,
+        "cubes": [39, 58]
+      }
+    },
+    "rect-sum": {
+      "easy": {
+        "size": 4,
+        "blank": 50,
+        "negative": false
+      },
+      "normal": {
+        "size": 6,
+        "blank": 40,
+        "negative": false
+      },
+      "hard": {
+        "size": 8,
+        "blank": 30,
+        "negative": true
+      }
+    },
+    "memory-hands": {
+      "easy": {
+        "observe": 24
+      },
+      "normal": {
+        "observe": 20
+      },
+      "hard": {
+        "observe": 14
+      }
+    },
+    "shelf": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "vault": {
+      "easy": {
+        "keyShape": "일자 3칸",
+        "panel": 7,
+        "flip": false
+      },
+      "normal": {
+        "keyShape": "ㄱ자 4칸",
+        "panel": 8,
+        "flip": true
+      },
+      "hard": {
+        "keyShape": "ㄱ자 4칸",
+        "panel": 8,
+        "flip": true
+      }
+    },
+    "market": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "circuit": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "piece-fit": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "spot-diff": {
+      "easy": {
+        "watch": 200,
+        "turned": 0
+      },
+      "normal": {
+        "watch": 180,
+        "turned": 1
+      },
+      "hard": {
+        "watch": 100,
+        "turned": 2
+      }
+    },
+    "secret-code": {
+      "easy": {
+        "basic": 6,
+        "lowestNumber": true,
+        "shapeFirst": false
+      },
+      "normal": {
+        "basic": 6,
+        "lowestNumber": false,
+        "shapeFirst": false
+      },
+      "hard": {
+        "basic": 5,
+        "lowestNumber": false,
+        "shapeFirst": true
+      }
+    },
+    "gem-exchange": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "loop-fence": {
+      "easy": {
+        "width": 4,
+        "height": 4,
+        "clues": 16
+      },
+      "normal": {
+        "width": 5,
+        "height": 5,
+        "clues": 19
+      },
+      "hard": {
+        "width": 7,
+        "height": 6,
+        "clues": 26
+      }
+    },
+    "coin-trace": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "magic": {
+      "easy": {
+        "given": 14
+      },
+      "normal": {
+        "given": 0
+      },
+      "hard": {
+        "given": 0
+      }
+    },
+    "auction-mosaic": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "symmetric": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "boundary": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "word-compass": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "flag-memory": {
+      "easy": {
+        "seen": 6,
+        "duration": 1.7,
+        "repeats": 2,
+        "choices": 12,
+        "picks": 3,
+        "lookalike": false
+      },
+      "normal": {
+        "seen": 10,
+        "duration": 1,
+        "repeats": 3,
+        "choices": 25,
+        "picks": 5,
+        "lookalike": false
+      },
+      "hard": {
+        "seen": 12,
+        "duration": 1,
+        "repeats": 2,
+        "choices": 30,
+        "picks": 6,
+        "lookalike": true
+      }
+    },
+    "equation-tower": {
+      "easy": {
+        "depth": 1
+      },
+      "normal": {
+        "depth": 2
+      },
+      "hard": {
+        "depth": 3
+      }
+    },
+    "link-auction": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "draw-limit": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "gradation": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "card-program": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "color-path": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    },
+    "equation-code": {
+      "easy": {},
+      "normal": {},
+      "hard": {}
+    }
+  },
+  "levelRows": {
+    "branch-choice": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "change": "up",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "change": "up",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "change": "down",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "change": "down",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "change": "up",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "change": "down",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "change": "up",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "change": "up",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "change": "down",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4~6칸",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3~5층",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~58개",
+              "stage": "cube-count",
+              "stageName": "큐브 세기"
+            },
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4~8×8",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30~50%",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "어려움에서 있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14~24초",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            }
+          ]
+        }
+      }
+    },
+    "cube-count": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "change": "down"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "change": "down"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3층",
+              "change": "down"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~23개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "change": "up"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "4층",
+              "change": "down"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "24~38개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "change": "up"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층",
+              "change": "up"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "5층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "39~58개"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4~6칸"
+            },
+            {
+              "key": "height",
+              "label": "최대 높이",
+              "text": "3~5층"
+            },
+            {
+              "key": "cubes",
+              "label": "큐브 수",
+              "text": "13~58개"
+            }
+          ]
+        }
+      }
+    },
+    "rect-sum": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "change": "down"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "change": "up"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4",
+              "change": "down"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "50%",
+              "change": "up"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "up"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "change": "down"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "down"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "40%",
+              "change": "up"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "change": "up"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "change": "down"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8",
+              "change": "up"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%",
+              "change": "down"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "8×8"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "있음"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "4×4~8×8"
+            },
+            {
+              "key": "blank",
+              "label": "빈칸 비율",
+              "text": "30~50%"
+            },
+            {
+              "key": "negative",
+              "label": "음수 숫자",
+              "text": "어려움에서 있음"
+            }
+          ]
+        }
+      }
+    },
+    "memory-hands": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "24초",
+              "change": "up"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "change": "down"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "20초",
+              "change": "up"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "change": "down"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초",
+              "change": "down"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14초"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "observe",
+              "label": "카드 보는 시간",
+              "text": "14~24초"
+            }
+          ]
+        }
+      }
+    },
+    "shelf": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "vault": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "일자 3칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "7×7"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "일자 3칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "7×7"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "일자 3칸",
+              "change": "changed"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "7×7",
+              "change": "down"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "일자 3칸",
+              "change": "changed"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "7×7",
+              "change": "down"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸",
+              "change": "changed"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8",
+              "change": "up"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸",
+              "change": "changed"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8",
+              "change": "up"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "있음"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "keyShape",
+              "label": "열쇠 조각",
+              "text": "일자 3칸 / ㄱ자 4칸"
+            },
+            {
+              "key": "panel",
+              "label": "열쇠판",
+              "text": "7×7~8×8"
+            },
+            {
+              "key": "flip",
+              "label": "조각 뒤집기 필요",
+              "text": "보통·어려움에서 있음"
+            }
+          ]
+        }
+      }
+    },
+    "market": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "circuit": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "piece-fit": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "spot-diff": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "200초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "200초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "200초",
+              "change": "up"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "0개",
+              "change": "down"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "200초",
+              "change": "up"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "0개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "180초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "1개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "180초",
+              "change": "down"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "1개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "180초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "1개"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "180초",
+              "change": "up"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "1개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "100초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "2개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "100초",
+              "change": "down"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "2개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "100초",
+              "change": "down"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "2개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "100초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "2개"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "watch",
+              "label": "보는 시간",
+              "text": "100~200초"
+            },
+            {
+              "key": "turned",
+              "label": "돌아간 물건",
+              "text": "0~2개"
+            }
+          ]
+        }
+      }
+    },
+    "secret-code": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "있음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "있음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "있음",
+              "change": "changed"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "있음",
+              "change": "changed"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음",
+              "change": "changed"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "5개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "5개",
+              "change": "down"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음",
+              "change": "changed"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "5개",
+              "change": "down"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "5개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "없음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "있음"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "basic",
+              "label": "기본 조건",
+              "text": "5~6개"
+            },
+            {
+              "key": "lowestNumber",
+              "label": "가장 작은 카드의 번호 공개",
+              "text": "쉬움에서 있음"
+            },
+            {
+              "key": "shapeFirst",
+              "label": "자리 단서는 색·모양부터",
+              "text": "어려움에서 있음"
+            }
+          ]
+        }
+      }
+    },
+    "gem-exchange": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "loop-fence": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "4칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "4칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "16개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "4칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "4칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "16개"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "16개",
+              "change": "down"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "16개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "5칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "5칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "19개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "19개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "5칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "5칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "19개"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "19개",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "7칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "6칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "26개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "7칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "26개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "7칸",
+              "change": "up"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "26개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "7칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "6칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "26개"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "width",
+              "label": "판 가로",
+              "text": "4~7칸"
+            },
+            {
+              "key": "height",
+              "label": "판 세로",
+              "text": "4~6칸"
+            },
+            {
+              "key": "clues",
+              "label": "숫자 칸",
+              "text": "16~26개"
+            }
+          ]
+        }
+      }
+    },
+    "coin-trace": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "magic": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "14개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "14개"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "14개",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "14개",
+              "change": "up"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개",
+              "change": "down"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개",
+              "change": "down"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0개"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "given",
+              "label": "미리 놓인 블록",
+              "text": "0~14개"
+            }
+          ]
+        }
+      }
+    },
+    "auction-mosaic": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "symmetric": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "boundary": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "word-compass": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "flag-memory": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "6개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1.7초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "12개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "3개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "6개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1.7초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "12개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "3개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "6개",
+              "change": "down"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1.7초",
+              "change": "up"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번",
+              "change": "down"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "12개",
+              "change": "down"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "3개",
+              "change": "down"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "6개",
+              "change": "down"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1.7초",
+              "change": "up"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "12개",
+              "change": "down"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "3개",
+              "change": "down"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "10개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "3번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "25개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "5개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "10개",
+              "change": "up"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초",
+              "change": "down"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "3번",
+              "change": "up"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "25개",
+              "change": "up"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "5개",
+              "change": "up"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "10개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "3번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "25개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "5개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "10개",
+              "change": "down"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "3번",
+              "change": "up"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "25개",
+              "change": "down"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "5개",
+              "change": "down"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "없음",
+              "change": "changed"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "12개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "30개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "6개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "있음"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "12개",
+              "change": "up"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초",
+              "change": "down"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "30개",
+              "change": "up"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "12개",
+              "change": "up"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번",
+              "change": "down"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "30개",
+              "change": "up"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "있음",
+              "change": "changed"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "12개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "30개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "6개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "있음"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "seen",
+              "label": "보는 국기",
+              "text": "6~12개"
+            },
+            {
+              "key": "duration",
+              "label": "한 장 보는 시간",
+              "text": "1~1.7초"
+            },
+            {
+              "key": "repeats",
+              "label": "국기 영상 반복",
+              "text": "2~3번"
+            },
+            {
+              "key": "choices",
+              "label": "보기",
+              "text": "12~30개"
+            },
+            {
+              "key": "picks",
+              "label": "찾을 국기",
+              "text": "3~6개"
+            },
+            {
+              "key": "lookalike",
+              "label": "비슷한 국기끼리 출제",
+              "text": "어려움에서 있음"
+            }
+          ]
+        }
+      }
+    },
+    "equation-tower": {
+      "easy": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "1번"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "1번"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "1번",
+              "change": "down"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "1번",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "2번"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "2번",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "2번"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "2번",
+              "change": "down"
+            }
+          ]
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "3번"
+            }
+          ]
+        },
+        "from_easy": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "3번",
+              "change": "up"
+            }
+          ]
+        },
+        "from_normal": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "3번",
+              "change": "up"
+            }
+          ]
+        },
+        "from_hard": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "3번"
+            }
+          ]
+        }
+      },
+      "random": {
+        "plain": {
+          "same": false,
+          "rows": [
+            {
+              "key": "depth",
+              "label": "목표까지 최소 이동",
+              "text": "1~3번"
+            }
+          ]
+        }
+      }
+    },
+    "link-auction": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "draw-limit": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "gradation": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "card-program": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "color-path": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    },
+    "equation-code": {
+      "easy": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "normal": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "hard": {
+        "plain": {
+          "same": true,
+          "rows": []
+        },
+        "from_easy": {
+          "same": true,
+          "rows": []
+        },
+        "from_normal": {
+          "same": true,
+          "rows": []
+        },
+        "from_hard": {
+          "same": true,
+          "rows": []
+        }
+      },
+      "random": {
+        "plain": {
+          "same": true,
+          "rows": []
+        }
+      }
+    }
+  },
+  "cubeDifficulties": {
+    "easy": {
+      "label": "쉬움",
+      "size": 4,
+      "height": 3,
+      "min": 13,
+      "max": 23
+    },
+    "normal": {
+      "label": "보통",
+      "size": 5,
+      "height": 4,
+      "min": 24,
+      "max": 38
+    },
+    "hard": {
+      "label": "어려움",
+      "size": 6,
+      "height": 5,
+      "min": 39,
+      "max": 58
+    }
+  },
+  "cubeConstants": {
+    "GAME_ID": "cube-count",
+    "ROUND_OPTIONS": [3, 5, 7],
+    "ROTATION_MS": 12000,
+    "MAX_GUESS": 99
+  },
+  "errors": {
+    "levelValuesUnknownGame": {
+      "error": "No level table for game: nope"
+    },
+    "levelValuesUnknownLevel": {
+      "error": "Unknown game level: x"
+    },
+    "levelValuesSame": {
+      "ok": {}
+    },
+    "levelRowsUnknownLevel": {
+      "error": "Unknown game level: x"
+    }
+  },
+  "unknownGameRows": {
+    "same": false,
+    "rows": []
+  }
+}
