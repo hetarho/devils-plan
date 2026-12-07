@@ -92,6 +92,7 @@
 - 261207 decided T180: Restore the runnable order T131 and T133, then T154, then T180; keep the existing T180 dependencies and acceptance unchanged because the engine prerequisite is approved but unfinished (alternative: rerun T180 now, which still cannot start a game).
 - 261207 parked T178 T179: 새 스택 배포와 헬스 감시는 꺼져 있다: 미리보기 호스트(DNS·Caddy·GHCR pull)를 연 뒤 저장소 변수 NEXT_DEPLOY=true로 배포를, HEALTH_ORIGIN=<미리보기 또는 본 도메인 origin>으로 30분 헬스 감시를 켠다
 - 261207 parked T133: T133은 AC4(pnpm test 통과)만 남았다. 이 Mac에는 Node 26.8/25.2만 있고 Node 24(ARCH-6)가 없어, 손대지 않은 T131 테스트 symmetry-sets.test.ts가 외곽선 좌표 마지막 자리 차이로 실패한다(나머지 312/313 통과). Node 24를 설치하거나, AC4를 공동 최종 관문·CI(Node 24) 인계로 바꾸는 것을 승인하면 vibe task done T133으로 닫는다. 구현은 a0a1372에 커밋됨.
+- 261207 decided T131 T133: Node 24 on macOS arm64 reproduces the legacy symmetry calculations exactly, but the Linux fixture differs in final floating-point digits. Keep fixture structure exact and use ten decimal places for computed coordinates and angles; keep the full pnpm test acceptance. Worktree pnpm setup also requires ignoring generated workspace node_modules.
 
 ## unlanded
 | id | tag | branch | commit | at |
