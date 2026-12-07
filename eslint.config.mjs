@@ -58,4 +58,6 @@ export default tseslint.config(
   ),
   boundary(['packages/contracts/src/**/*.ts'], ['@archive/server', '@archive/web']),
   boundary(['apps/web/src/**/*.{ts,tsx}'], ['@archive/server']),
+  // A game's screen folder sits one level deeper (src/games/<id>), so only a path leaving the package is barred there.
+  boundary(['apps/web/src/games/**/*.{ts,tsx}'], ['@archive/server'], deepRelativeOut),
 );

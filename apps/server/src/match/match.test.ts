@@ -320,4 +320,27 @@ describe('match runtime', () => {
     expect(a.inbox.at(-1)).toMatchObject({ type: 'view' });
     expect(room.match?.state).toEqual(before);
   });
+  it('plays a quiz game through its own requests: the round fields sit at the room root, the puzzle alone under `puzzle`', async () => {
+    const cube = await loadEngine('cube-count');
+    const { room, matches, host, a } = setup(new Map([['cube-count', cube]]));
+    a.send({ type: 'room.start', game: 'cube-count' });
+    const first = matches.view({ room, self: host.self });
+    expect(roomViewSchema.safeParse(first).success).toBe(true);
+    expect(first).toMatchObject({ stage: 'question', round: 0, submitted: false });
+    expect(first.puzzle).toMatchObject({ input: { mode: 'number' } });
+    expect(first.puzzle).not.toHaveProperty('stage');
+
+    // A wrong guess is refused to its author as a lock, not as a rejection of the request.
+    const round = { matchId: 'match-1', gameIndex: 0, round: 0 };
+    const sample = (room.match?.state as { quiz: { sample: number }[] }).quiz[0]?.sample ?? 0;
+    a.send({ type: 'game.answer', ...round, value: sample + 1 });
+    expect(a.inbox.some((message) => message.type === 'rejected')).toBe(false);
+    expect(matches.view({ room, self: host.self }).lockedUntil).toBeGreaterThan(0);
+
+    // A request for another round is stale and leaves the game as it was.
+    const before = structuredClone(room.match?.state);
+    a.send({ type: 'game.answer', ...round, round: 5, value: sample });
+    expect(a.inbox.at(-1)).toMatchObject({ type: 'rejected', request: 'game.answer' });
+    expect(room.match?.state).toEqual(before);
+  });
 });

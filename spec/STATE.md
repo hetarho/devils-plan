@@ -36,7 +36,6 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T167 | Port the Cube Count and Flags screen | ARCH DESIGN PLAY GAMES | T166 T134 | todo | web-games-a |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
 | T170 | Port the Wall Go screen | ARCH DESIGN PLAY GAMES | T166 T137 | todo | web-games-a |
@@ -60,5 +59,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T167
+- gusta-implement-task T170
 - gusta-implement-task T135 T136

@@ -1,6 +1,9 @@
 import type { RoomView } from '@archive/contracts';
-import { useCallback, useEffect, useMemo } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo } from 'react';
+import type { ReactNode } from 'react';
+import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
+import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
 import { SharedSlot } from '../match/NodeSlot.tsx';
@@ -12,6 +15,13 @@ import { PlayShell } from './PlayShell.tsx';
 import { clockModel, standings, statusModel } from './play-model.ts';
 import { PlayWarnings } from './warnings-context.ts';
 import { createWarningStore } from './warnings.ts';
+
+// The observation screen (Cube Count and Flags) comes down with those games only: it carries the cube scene (ARCH-10).
+const ObservationGame = lazy(() =>
+  import('../games/observation/ObservationGame.tsx').then((module) => ({
+    default: module.ObservationGame,
+  })),
+);
 
 /**
  * A running game or its result inside the play shell. A game the server draws with boards and controls plays on
@@ -72,6 +82,8 @@ export function PlayRoom({
   const finalResult = status.finished ? resultModel(view) : undefined;
   const match = view.match;
   const screen = view.gameId ? screenFor(view.gameId, match) : undefined;
+  const observation =
+    screen?.kind === 'custom' && (screen.id === 'cube-count' || screen.id === 'flag-memory');
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -82,45 +94,60 @@ export function PlayRoom({
         serverTime={view.serverTime}
         onPlay={onPlay}
         info={info}
+        createCube={createCubeBoard}
       />
-    ) : status.finished ? undefined : (
+    ) : status.finished || observation ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
     );
+  const endActions = status.finished ? (
+    <EndActionsPanel
+      view={view}
+      session={session}
+      onNotice={(message) => {
+        store.getState().setNotice(message);
+      }}
+    />
+  ) : undefined;
+  const shell = (parts?: ObservationParts): ReactNode => (
+    <PlayShell
+      status={status}
+      clock={clockModel(view)}
+      epoch={view}
+      standings={standings(view)}
+      {...(finalResult
+        ? { winner: finalResult.winner, results: <FinalStandings model={finalResult} /> }
+        : {})}
+      {...(status.roomScore ? { roomScore: status.roomScore } : {})}
+      {...(endActions || parts?.actions ? { actions: endActions ?? parts?.actions } : {})}
+      {...(parts ? { puzzle: parts.puzzle } : {})}
+      warnings={warnings}
+      connectionLost={connection !== 'open'}
+      onLeave={() => {
+        warnings.getState().clear();
+        session.leave();
+      }}
+      table={parts?.table ?? table}
+      tableInfo={
+        <>
+          {parts?.info}
+          <SharedSlot node={info} />
+        </>
+      }
+    />
+  );
   return (
     <PlayWarnings.Provider value={warnings}>
-      <PlayShell
-        status={status}
-        clock={clockModel(view)}
-        epoch={view}
-        standings={standings(view)}
-        {...(finalResult
-          ? { winner: finalResult.winner, results: <FinalStandings model={finalResult} /> }
-          : {})}
-        {...(status.roomScore ? { roomScore: status.roomScore } : {})}
-        {...(status.finished
-          ? {
-              actions: (
-                <EndActionsPanel
-                  view={view}
-                  session={session}
-                  onNotice={(message) => {
-                    store.getState().setNotice(message);
-                  }}
-                />
-              ),
-            }
-          : {})}
-        warnings={warnings}
-        connectionLost={connection !== 'open'}
-        onLeave={() => {
-          warnings.getState().clear();
-          session.leave();
-        }}
-        table={table}
-        tableInfo={<SharedSlot node={info} />}
-      />
+      {observation && !status.finished ? (
+        <Suspense fallback={shell()}>
+          <ObservationGame view={view} send={session.send}>
+            {shell}
+          </ObservationGame>
+        </Suspense>
+      ) : (
+        shell()
+      )}
     </PlayWarnings.Provider>
   );
 }
