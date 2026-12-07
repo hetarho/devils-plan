@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:24Z | T111 | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | bd65ef63018c940dddc860f6 |
+| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:27Z | - | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | bd65ef63018c940dddc860f6 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -109,8 +109,10 @@
 | T082 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 | T083 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 | T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
+| T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
 
 ## log
+- 261207 T111 done
 - 261207 sketch piggy-bank-announcement start
 - 261207 결정함 검토: main 3028a77의 구현·후속 변경·완료 기록과 대조해 85건 확인. DESIGN-7/11 공통 적용, GAMES-20 미달 지표·실측, T105–T110 보류는 유지.
 - 261207 GAMES r27 GAMES-21+ GAMES-2✎, PLAY r10 PLAY-9✎ → T111-T115 (level values shown where a game difficulty is chosen)
@@ -130,4 +132,3 @@
 - 261206 gusta-create-task review/play-info-261206 F61–F78: Piggy Bank T105–T107 (bank-table), Hidden Word T108–T110 (word-table) planned at b05fac5; both wait for a worker slot and T101
 - 261206 T092 done
 - 261206 wall-board lane (T102 T103) assigned to wall-worker; scouts started for Piggy Bank and Hidden Word; market-floor in review, auction-table in work
-- 261206 T093 done
