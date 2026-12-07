@@ -73,7 +73,6 @@
 - 261207 suggest T106 T107: Reuse the phase and geometry driver established by T105 in /tmp/t105-bank/drive.mjs and its captured fixtures; adapt into task-local scratch so verification effort goes to the changed cases.
 - 261207 decided T105: T105: Piggy Bank's calibration reference (games/calibration/reference-bluff-word.mjs, outside touches) read the removed "방금 건넨 저금통"/"최근 개봉" boards and the pass buttons row. Chose to adapt only its parsing to the new bank-notice cells and seat buttons (alt: leave it reading nothing so the GAMES-20 Piggy Bank estimate silently loses its memory | park T105). Its decisions, timings and seeds are unchanged; the 5 s announcement is read within its 1 s tick.
 - 261207 decided T105: T105 AC3: at 390 wide with four seats a seat is 83px, so 13px names such as 하늘을나는고래 and SuperGamer99 (whole at 10px before) cannot stay whole on one line. Chose the 13px floor with "…" inside the seat and the full name kept in the text (alt: keep 10px names | two-row seats that break the seat-over-bank columns). Left AC3 unchecked; needs an owner call on which half of the line gives.
-- 261207 parked T105: T105 parked on AC3 only: at 390 wide with four seats each seat is 83px, so a 13px name such as 하늘을나는고래 or SuperGamer99 cannot be whole on one line, yet AC3 asks for both the 13px floor and whole names where they fitted (at 10px) before. Owner picks: allow "…" for those names at 390 (recommended, DESIGN-7 legible size) or another seat shape. All other ACs are met and committed; closing needs only the AC3 edit or call, then vibe task done T105.
 - 261207 decided T105: Resume T105 with paired seat-and-bank places in a two-by-two table on upright 390-wide screens (alternative was truncating previously whole test names). A working scoped CSS patch and 40 Playwright captures are at /tmp/devils-plan-visibility-261207/bank-seats-proof/compact.css and narrow.json. Both short test names read whole at 13px, the 16-Hangul name truncates within its seat, every action fits, panel overflow is empty and the table is stable. Apply the patch in the bank CSS block, confirm the current branch, and replace the failed T105-AC3-sizes evidence. The original rules and masking AC requires a code read.
 
 ## unlanded
@@ -82,6 +81,7 @@
 | T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
 
 ## log
+- 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
 - 261207 gusta-create-task review/live-information-261207 start
 - 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
 - 261207 T118 done
@@ -101,4 +101,3 @@
 - 261207 sketch piggy-bank-announcement start
 - 261207 결정함 검토: main 3028a77의 구현·후속 변경·완료 기록과 대조해 85건 확인. DESIGN-7/11 공통 적용, GAMES-20 미달 지표·실측, T105–T110 보류는 유지.
 - 261207 GAMES r27 GAMES-21+ GAMES-2✎, PLAY r10 PLAY-9✎ → T111-T115 (level values shown where a game difficulty is chosen)
-- 261207 gusta-update-ssot GAMES PLAY start (request: show game difficulty values)
