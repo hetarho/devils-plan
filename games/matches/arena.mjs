@@ -286,7 +286,7 @@ const rectangles = {
       };
     }
     const finished = game.phase === "finished";
-    const boards = [{ label: `합이 ${game.target}인 직사각형`, style: "paper", columns: game.size,
+    const boards = [{ label: `합이 ${game.target}인 직사각형`, style: "paper", keep: true, columns: game.size,
       cells: game.numbers.map(value => value ? { text: value } : {}) }];
     const team = rectTeamOf(game, seat);
     const buzzer = game.seats.find(player => player.id === game.buzzer);

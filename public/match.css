@@ -438,6 +438,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="chess"] .match-grid { padding: 7px; background: #b69365; border-radius: 5px; gap: 2px; }
 [data-match-style="chess"] .match-cell:not([class*="match-tone-"]) { background: #c9ad83; border-color: #7b61434d; }
 [data-match-style="card-board"] .match-cell { min-height: clamp(35px, 6vw, 65px); }
+[data-match-style="paper"] { width: min(100%, 460px); justify-self: center; }
+[data-match-style="paper"] .match-cell { aspect-ratio: 1; min-height: 0; padding: 0; }
 [data-match-style="paper"] .match-grid { padding: 7px; background: #b49566; gap: 2px; }
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }

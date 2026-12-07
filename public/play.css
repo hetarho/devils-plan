@@ -171,8 +171,10 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   max-width: none; width: min(100%, var(--board-width, 100%));
 }
 .match-measuring :is(.match-arrive, .match-changed, .match-flipped) { animation: none !important; }
+/* A size read in mid-flight is a wrong size: with reduced motion every change is a transition of a frame, so none runs while the fit measures. */
+.match-measuring, .match-measuring * { transition: none !important; }
 /* Among other boards it leaves them room: it never stands taller than most of the table. */
-#game .match-panel[data-table="spread"] .match-table :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) {
+#game .match-panel[data-table="spread"] .match-table :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"], [data-match-style="paper"]) {
   max-width: none; width: min(100%, calc((76cqh - var(--board-chrome, 58px)) * var(--match-columns) / var(--match-rows)));
 }
 .match-dock { grid-area: dock; min-width: 0; display: flex; flex-wrap: wrap; align-items: stretch; align-content: start; gap: 8px 10px; }

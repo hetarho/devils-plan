@@ -185,7 +185,7 @@ function relocated(before, after) {
 // A board or rack marked `keep` is required reading for the decision in front of me: no caption sends it to the game
 // information, and it is never put away behind a chip (see `keepVisible`). Only an explicit `role: "info"` still files it as a record.
 const matchScoreText = /(?:^|·\s*)[-−–]?\d+점(?:\s*·|$)/;
-const squareStyles = new Set(["mosaic", "chess", "fence", "scene"]);
+const squareStyles = new Set(["mosaic", "chess", "fence", "scene", "paper"]);
 const recordName = /기록|순위|순서|현황|점수|참가자|참가석|사다리|규칙|생존 확정|^지난 /;
 function informative(board) {
   if (board.cells.some(cell => cell?.action || cell?.drag || cell?.drop)) return false;
@@ -400,7 +400,7 @@ export function createMatchView(target, onPlay, gameId) {
       panel.style.setProperty("--table-others", `${Math.ceil(under.reduce((sum, node) => sum + node.getBoundingClientRect().height + gap, 0))}px`);
     } else panel.style.removeProperty("--table-others");
     const grid = panel.dataset.table === "board" && !table.hidden && surfaces.querySelector(
-      ':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) > .match-grid');
+      ':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"], [data-match-style="paper"]) > .match-grid');
     if (!grid) return panel.style.removeProperty("--dock-column");
     const section = grid.parentNode;
     const columns = Number(section.style.getPropertyValue("--match-columns")) || 1;
@@ -444,10 +444,12 @@ export function createMatchView(target, onPlay, gameId) {
     if (table.hidden) return 0;
     if ([...table.querySelectorAll(".match-janggi-seat")].some(seat => seat.getBoundingClientRect().width < 100)) return 2;
     let level = 0;
-    for (const grid of table.querySelectorAll(':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) > .match-grid')) {
+    for (const grid of table.querySelectorAll(':is([data-match-style="janggi-board"], [data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"], [data-match-style="paper"]) > .match-grid')) {
       const cell = grid.firstElementChild?.getBoundingClientRect();
       if (!cell || grid.parentNode.getBoundingClientRect().width >= table.clientWidth - 12) continue;
-      level = Math.max(level, cell.width < 30 ? 2 : cell.width < 44 ? 1 : 0);
+      // A board that is only read, like the numbers of Rectangle Count, stays legible at a smaller square than one I press.
+      const [least, roomy] = grid.querySelector("button") ? [30, 44] : [20, 32];
+      level = Math.max(level, cell.width < least ? 2 : cell.width < roomy ? 1 : 0);
     }
     return level;
   }
