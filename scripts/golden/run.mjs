@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { legacyGames, unavailable } from "./legacy.mjs";
 import { GOLDEN_CONFIG } from "./config.mjs";
+import { botDueAt } from "../../games/bot-level.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const out = resolve(root, "packages/engine/test/golden");
@@ -59,8 +60,10 @@ function recordMatch(id, rules, seats, botLevel, seed, moves) {
       steps.push({ now, input: { kind: "act", seat: 0, action: plain(action) }, accepted: ok ? true : reason ?? unavailable, ...snapshot() });
       continue;
     }
-    const due = Number.isFinite(game.dueAt) && game.dueAt > now ? game.dueAt : now + stepMs;
-    now = due;
+    // Step to the earliest of the turn deadline and the computer seats' wake times, so bots move before a turn times out.
+    const wakes = [game.dueAt, game.botAt, ...(Array.isArray(game.seats) ? game.seats.map(seat => botDueAt(game, seat)) : [])];
+    const due = Math.min(...wakes.filter(time => Number.isFinite(time) && time > now), Infinity);
+    now = Number.isFinite(due) ? due : now + stepMs;
     rules.advance?.(game, now);
     steps.push({ now, input: { kind: "advance" }, ...snapshot() });
   }
