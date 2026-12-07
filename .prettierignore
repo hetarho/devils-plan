@@ -2,3 +2,8 @@
 apps/server/drizzle/
 # Copies of the legacy public files; they stay byte for byte until the cutover removes the originals.
 apps/web/public/
+# The ported design-system sheets stay byte for byte as the legacy files until the cutover removes the originals.
+apps/web/src/styles/design-system.css
+apps/web/src/styles/style.css
+apps/web/src/styles/modes.css
+apps/web/src/styles/effects.css

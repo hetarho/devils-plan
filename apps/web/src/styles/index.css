@@ -1,0 +1,19 @@
+/* Tailwind v4 is layout glue only: the theme and the utilities, no preflight, so the ported design-system
+   CSS stays the look of the site (ARCH-10). The theme below reads the design-system variables. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './design-system.css';
+@import './style.css';
+@import './modes.css';
+@import './effects.css';
+@import './sheet.css';
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-amber: var(--ink-amber);
+  --color-success: var(--ink-success);
+  --color-error: var(--ink-error);
+  --color-focus: var(--focus);
+}

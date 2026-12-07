@@ -1,0 +1,80 @@
+/* The sheet: from the bottom edge on a narrow screen, over the table on a wide one. Only the sheet scrolls.
+   Copied from the legacy play.css sheet rules; the dimmed table is a backdrop element and the popup is a div. */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #0b0a09b3;
+}
+.sheet {
+  position: fixed;
+  z-index: 71;
+  inset: auto 0 0;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  height: fit-content;
+  max-height: min(82dvh, 720px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid #dabd8566;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: #1c1a17;
+  color: #e8ddc9;
+  box-shadow: 0 -12px 40px #000c;
+  overflow: hidden;
+}
+.sheet:focus-visible {
+  outline: none;
+}
+.sheet-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  max-height: inherit;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid #dabd8530;
+}
+.sheet-head h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #f1dba9;
+}
+.sheet-close {
+  min-height: 32px;
+  padding: 2px 14px;
+  border: 1px solid #dabd8560;
+  border-radius: 999px;
+  background: #0004;
+  color: #ead6ae;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet-body {
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+@media (min-width: 761px) {
+  .sheet {
+    inset: 0;
+    width: min(560px, calc(100% - 48px));
+    max-height: min(80dvh, 760px);
+    margin: auto;
+    border-bottom: 1px solid #dabd8566;
+    border-radius: 14px;
+  }
+}
