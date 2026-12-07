@@ -155,6 +155,7 @@
 - 261206 suggest T084: P3s left from Auction Bingo review round 3: (1) at 844x390 with four seats, after I give up and am dropped my state text widens my plate to 98px and two rival names lose about 5px while the right half of the stage stays empty (public/play.css:493-495; let the seats span both columns once my desk is gone); (2) the 844x390 final screen zooms to .72-.73 and with eight seats the 7th and 8th ranking rows are below the fold; (3) 1280x720 with eight seats zooms .91 with 10.9px text; (4) the record's comma stands apart after a cut name (public/tables.css:161-162)
 - 261207 decided GAMES-21 T111 T112 T113: 보여 줄 난이도 값의 출처 → 규칙이 읽는 공용 난이도 표 public/game-levels.js 하나에서 읽음, 지금 열 개 규칙 파일에 흩어진 숫자를 T111~T113이 옮김 (alt: 화면에 숫자 사본을 따로 씀 | 규칙 파일에서 문구를 자동 추출)
 - 261207 decided GAMES-21 T111: 보여 줄 내용 → 고른 게임·진행 방식에서 난이도마다 다른 값만 이름·숫자·단위로, 바꿀 때 직전 난이도 대비 오름·내림 표시, 규칙이 같은 게임은 한 줄 안내, 양자택일은 단계 게임의 값, 만국기 보기판 열 수처럼 배치만 바꾸는 값은 뺌 (alt: 세 난이도를 표로 나란히 | 고정 값까지 모두 나열)
+- 261207 decided GAMES-21 T115: 랜덤 난이도 → 게임 선택 화면·한 판 더에는 랜덤이 없어 그대로 두고, 예전 시리즈 API의 랜덤만 '시작할 때 셋 중 하나를 뽑음'과 값마다 쉬움~어려움 범위로 보여 줌 (alt: 선택 화면에 랜덤 추가 | 랜덤은 표시하지 않음)
 
 ## unlanded
 | id | tag | branch | commit | at |
