@@ -84,6 +84,7 @@
 | T127 | rbld | gusta-session-start-rbld-0936426d | 6554fc24d898 | 2026-12-07T08:14Z |
 
 ## log
+- 261207 removed livefix and readview workspaces, branches and wip refs (discarded T110/T126 and landed T123 work); kept the drawn word atlas as ref/word-atlas for T176
 - 261207 T127 done
 - 261207 work groups polish resart safari hud closed by owner request; paused participants clockui livefix wordfit withdrawn
 - 261207 ideation arch-rebuild converted
@@ -103,4 +104,3 @@
 - 261207 T117 done
 - 261207 T116 done
 - 261207 T106 done
-- 261207 sketch arch-rebuild paused at stage 1: owner finishes remaining tasks before the rebuild
