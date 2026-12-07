@@ -692,8 +692,8 @@
       "branch": "gusta-session-start-readview-8b02793a",
       "head": "b4ab3ef409d0868928263e22bb230dcee4166a7e",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T05:57:17.023Z",
+      "status": "working",
+      "at": "2026-12-07T05:59:00.572Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
