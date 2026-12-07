@@ -11,6 +11,7 @@ import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shar
 import {
   botDelay,
   engineGame,
+  settle,
   step,
   type PrivateGame,
   type PrivateSeat,
@@ -251,33 +252,6 @@ function similarity(secret: string, hint: string): number {
 }
 
 // ---- the match ----------------------------------------------------------------------------------------------------
-
-/** Finish with a strict best-to-worst order. Seats that left go last, the latest leaver first among them. */
-function settle(
-  game: WordCompassState,
-  order: string[],
-  score: (id: string) => number,
-  messages?: Record<string, string>,
-  pieces?: Record<string, number>,
-): void {
-  const seats = game.seats.filter((seat) => !seat.house);
-  const stay = order.filter((id) => seats.some((seat) => seat.id === id && !seat.left));
-  const gone = seats
-    .filter((seat) => !stay.includes(seat.id))
-    .sort((a, b) => (b.leftAt ?? 0) - (a.leftAt ?? 0));
-  game.phase = 'finished';
-  game.turn += 1;
-  delete game.dueAt;
-  game.result = {
-    scores: Object.fromEntries([
-      ...stay.map((id): [string, number] => [id, score(id)]),
-      ...gone.map((seat): [string, number] => [seat.id, 0]),
-    ]),
-    ranking: [...stay, ...gone.map((seat) => seat.id)],
-    ...(messages && { messages }),
-    ...(pieces && { pieces }),
-  };
-}
 
 const openEnvelopes = (game: WordCompassState): number[] =>
   game.envelopes
