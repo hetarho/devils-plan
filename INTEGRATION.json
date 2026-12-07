@@ -911,7 +911,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 4182224
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88",
     "cohort": [
@@ -1122,14 +1122,154 @@
     "at": "2026-12-07T06:38:41.551Z",
     "deadline": "2026-12-07T14:20:14.466Z",
     "candidate": "89568c288c59fb315f2de0e4b96124e37951de0e",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "npm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 11238,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "89568c288c59fb315f2de0e4b96124e37951de0e",
+        "tree": "fcb2b6bbb886602df8f148d3e8f8be76fa0b61b3",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-a72333ad-8ef6-424e-9964-84b178b42018.log",
+        "tail": [
+          "ℹ tests 315",
+          "ℹ suites 0",
+          "ℹ pass 315",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 10975.510222"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T123-ac2",
+        "scenario": "The same two games in a real room and in WebKit on a phone, for the Safari path declared in ARCH-2.",
+        "steps": [
+          "Open a room with a second seat in Chromium and WebKit on a phone viewport",
+          "Play Card Janggi planning and move, and the Color Link route proof and lead choice"
+        ],
+        "expected": "Same table and move visibility as the Chromium view check, with no chip opened.",
+        "observed": "Not run in this unit.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "No computer-use or WebKit tool in this unit; the final integration gate belongs to the capable host.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "Checks a different browser and a full room path, which the unit check does not cover."
+      },
+      {
+        "id": "T124-integration",
+        "scenario": "The fixed candidate shows the Tower limits and scores and the Either Or standings in a real room on both phone sizes.",
+        "steps": [
+          "Start a room with a second seat on the candidate build.",
+          "Open Equation Tower and Either Or on a phone-sized screen."
+        ],
+        "expected": "Limits, points and priority stay in view with the controls reachable.",
+        "observed": "Not run: this unit has no computer-use tool and integration belongs to the shared final gate.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "This unit has no computer-use tool. The shared final gate tests the fixed candidate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T125-hit-final-bet-integration",
+        "scenario": "The same final-bet phase on the fixed integration candidate, in Chromium and Safari.",
+        "steps": [
+          "The capable host serves its fixed candidate.",
+          "Open a four-seat HIT, STAY room to the final bet at 390x664, 844x390 and 1280x800.",
+          "Check that the range, the controls and the confirm button are all in view."
+        ],
+        "expected": "Matches the worker's scratch observation on the fixed candidate.",
+        "observed": "",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "This unit has no integration tooling and does not test the candidate. The shared final gate and the Safari check belong to the host.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "89568c288c59fb315f2de0e4b96124e37951de0e",
+        "checks": [
+          {
+            "command": "npm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 11238,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "89568c288c59fb315f2de0e4b96124e37951de0e",
+            "tree": "fcb2b6bbb886602df8f148d3e8f8be76fa0b61b3",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-a72333ad-8ef6-424e-9964-84b178b42018.log",
+            "tail": [
+              "ℹ tests 315",
+              "ℹ suites 0",
+              "ℹ pass 315",
+              "ℹ fail 0",
+              "ℹ cancelled 0",
+              "ℹ skipped 0",
+              "ℹ todo 0",
+              "ℹ duration_ms 10975.510222"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-07T06:39:03.743Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-31d252b1-69e4-4e64-bd99-03f643f808a4",
     "branch": "integration/31d252b1-69e4-4e64-bd99-03f643f808a4",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
