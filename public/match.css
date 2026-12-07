@@ -623,12 +623,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   background-size: 400% 400% !important; background-position: var(--prop-frame) !important; }
 [data-match-layout="word"] .match-cell.match-prop-word-envelope > .match-token-label { padding-inline: 6px; }
 /* One short cue each: a new hint card settles onto the table, and the banner of a reveal unfurls. Only a cell that is new
-   carries match-arrive and only a surface that is new carries match-enter, so a tap, the clock or another hint never
-   plays it again; the words never move with it. */
-[data-match-layout="word"] [data-match-style="word-hints"] .match-cell.match-arrive { animation: none; }
+   carries match-arrive, and the banner carries match-changed once when the reveal takes the gauge's place (match-enter
+   when its surface is new), so a tap, the clock or another hint never plays it again; the words never move with it. */
+[data-match-layout="word"] :is([data-match-style="word-hints"] .match-cell.match-arrive, .match-cell.match-prop-result-banner.match-changed) { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-match-layout="word"] [data-match-style="word-hints"] .match-cell.match-arrive > .match-picture { animation: word-card-cue .45s cubic-bezier(.2, 1.4, .4, 1) 1; }
-  [data-match-layout="word"] [data-match-style="word-result"].match-enter .match-prop-result-banner > .match-picture { animation: word-banner-cue .55s ease-out 1; }
+  [data-match-layout="word"] :is([data-match-style="word-result"].match-enter .match-prop-result-banner, [data-match-style="word-result"] .match-prop-result-banner.match-changed) > .match-picture {
+    animation: word-banner-cue .55s ease-out 1; }
 }
 @keyframes word-card-cue { 0% { translate: 0 -6px; rotate: -4deg; scale: 1.08; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
 @keyframes word-banner-cue { 0% { scale: .3 1; opacity: .4; } 100% { scale: 1 1; opacity: 1; } }
