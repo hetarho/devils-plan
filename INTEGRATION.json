@@ -194,11 +194,15 @@
       "branch": "gusta-session-start-symtable-60ad38a8",
       "head": "8bdda36657889455c2d18affe58141c51deb32c7",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-04T07:02:51.723Z",
+      "status": "withdrawn",
+      "at": "2026-12-07T02:39:49.604Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session ended; closed by owner during 0.18.1 cleanup",
+      "withdrawn": {
+        "at": "2026-12-07T02:39:49.604Z",
+        "from": "paused"
+      }
     },
     "019ef7602c37d28cadfb4b46": {
       "id": "019ef7602c37d28cadfb4b46",
