@@ -111,6 +111,7 @@
 | T131 | rbld | gusta-session-start-rbld-0936426d | 27b25f9d2f38 | 2026-12-07T10:54Z |
 
 ## log
+- 261207 fix deploy: gate next-build/next-rollout on vars.NEXT_DEPLOY and the health watch on vars.HEALTH_ORIGIN
 - 261207 T131 done
 - 261207 T192 done
 - 261207 T179 done
@@ -130,4 +131,3 @@
 - 261207 T132 done
 - 261207 T130 done
 - 261207 T129 done
-- 261207 T128 done
