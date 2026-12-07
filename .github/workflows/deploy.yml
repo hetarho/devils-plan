@@ -170,9 +170,11 @@ jobs:
   # that commit has no image yet, so a push that leaves them untouched never restarts api. The web
   # build carries the same version, so open apps reload only when the server they talk to changed
   # (PLAY-14).
+  # Off until the owner has opened the preview host (DNS, Caddy fragment, GHCR pull access) and set
+  # the repository variable NEXT_DEPLOY to true; next-rollout waits on this job, so both stay off.
   next-build:
     needs: test
-    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.NEXT_DEPLOY == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
