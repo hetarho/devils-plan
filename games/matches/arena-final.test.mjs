@@ -425,6 +425,31 @@ test("card janggi keeps programs private, serves spectators and ranks a leaver l
   assert.deepEqual(game.result.scores, { [second.id]: 1, [first.id]: 0 });
 });
 
+test("card janggi keeps the board with the cards I place and with my upcoming cards, for both seats", () => {
+  const rule = matches["card-program"];
+  const game = setup("card-program", 2);
+  const [first, second] = game.order;
+  const kept = (view, style) => [...view.boards, ...view.groups].find(entry => entry.style === style)?.keep;
+  // Planning: the board stays with the hand and the queue; the live cards are only put away while I still order mine.
+  for (const seat of [first, second]) {
+    const view = rule.view(game, seat.id, 0);
+    assert.equal(kept(view, "janggi-board"), true);
+    assert.ok(view.groups.some(group => group.style === "janggi-queue"));
+    assert.equal(view.groups.some(group => group.style === "janggi-remaining"), false);
+  }
+  janggiProgram(rule, game, first.id, [0, 1, 2, 3, 4]);
+  janggiProgram(rule, game, second.id, [0, 1, 2, 3]);
+  // Move: the board, the live cards and my upcoming cards are required reading; the rival's view hides my upcoming cards.
+  for (const seat of [first, second]) {
+    const view = rule.view(game, seat.id, 0);
+    assert.equal(kept(view, "janggi-board"), true);
+    assert.equal(kept(view, "janggi-revealed"), true);
+    assert.equal(kept(view, "janggi-remaining"), true);
+    assert.equal(view.groups.find(group => group.style === "janggi-remaining").controls.length, seat.program.length - 1);
+  }
+  assert.equal(kept(rule.view(game, "spectator", 0), "janggi-remaining"), undefined);
+});
+
 test("card janggi bots finish alone and as a duel at every level", () => {
   botRun("card-program", 1, 5);
   for (const level of ["easy", "normal", "hard"]) {
@@ -476,6 +501,18 @@ test("color link offers fourteen lettered colors in pairs and a different board 
   }
   assert.equal(boards.size, 5);
   assert.ok([...boards].some(board => board === "[[],[]]") && [...boards].some(board => !board.includes("[]")));
+});
+
+test("color link keeps the grid on the table for the colour pieces, the route proof and the lead choice", () => {
+  const { rule, game } = linkDuel();
+  const mover = game.seats[game.active].id;
+  for (const id of [mover, "audience"]) assert.equal(rule.view(game, id, 0).boards[0].keep, true);
+  rule.advance(game, 180000);
+  assert.equal(game.phase, "lead");
+  const view = rule.view(game, game.seats[game.active].id, 180000);
+  assert.equal(view.boards[0].keep, true);
+  assert.equal(view.boards[1].keep, undefined);
+  assert.ok(view.groups.some(group => group.label === "이번 판 순서"));
 });
 
 test("color link opens with one piece, then two of different colors, and a missed clock loses the round", () => {

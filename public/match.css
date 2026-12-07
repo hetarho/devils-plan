@@ -409,7 +409,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 
 /* Card Janggi keeps its board with the cards I place or play (DESIGN-7). At the tightest faces the five cards of my hand
    stand in one row, so the hand, the queue and the board share a phone's height. */
-#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-hand"] .match-control-list { grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-hand"] .match-control-list { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); }
 #game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-hand"] .match-control { padding-inline: 2px; }
 /* The live card of each seat and my upcoming cards lie diagram beside text at the tightest faces, so both stay with the board. */
 #game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] .match-control {
