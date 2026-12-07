@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r5 | Runtime, rebuild and cutover, serving, game source review, and verification
+> r6 | Runtime, rebuild and cutover, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [o] The legacy site (server.mjs, public/, games/) uses native browser modules and a Node.js HTTP server, shares rules between solo play and the room server, and stores active rooms in process memory. It stays in force until the cutover. →!ARCH-13
@@ -7,8 +7,9 @@
 - ARCH-2 [o] Serve the prototype on loopback by default. Support current Chromium and current Safari on macOS, iOS and iPadOS, at desktop and mobile viewport sizes. Design for the phone-sized touch screen first: every screen appears and is playable by touch on a phone. Link-sharing on another device uses the same server address reachable by both devices.
 - ARCH-3 [o] Verify puzzle invariants, independent room participants, and browser completion of the solo and room flows. `pnpm test` runs the legacy node tests and, once the workspace exists, its typecheck, lint, format check and Vitest projects. The e2e scripts run Playwright once it exists (→~ARCH-11).
   - prepare: `pnpm run --if-present setup`
-  - task, before each done commit: `pnpm test`
-  - batch, before code push or final completion: `pnpm test` `pnpm run --if-present e2e`
+  - task, before each done commit: `pnpm run --if-present typecheck`
+  - Run the focused tests that cover the changed behavior and the task's acceptance. For new Playwright specs, check discovery at the task stage and hand browser execution to the final integration gate.
+  - batch, once on the final integration candidate before code push: `pnpm test` `pnpm run --if-present e2e`
   - CI, on every push and pull request that changes code: `pnpm test` `pnpm run --if-present e2e:ci`
 
 - ARCH-4 [o] For every game derived from a reference, record verification evidence before implementing its rules.
@@ -64,6 +65,7 @@
   - after the owner confirms the switched site, remove the legacy code, worker.js, wrangler.jsonc and the legacy image
 
 ## chg
+- r6 261207 ARCH-3✎ full suite on every task → focused checks on each task and full suites at final integration.
 - r5 261207 ARCH-1✎ whole site buildless → legacy site until the cutover. ARCH-3✎ `npm test` → `pnpm test` plus Playwright e2e. ARCH-6+ ARCH-7+ ARCH-8+ ARCH-9+ ARCH-10+ ARCH-11+ ARCH-12+ ARCH-13+ TypeScript rebuild, Seoul VPS serving, cutover.
 - r4 261205 ARCH-2✎ current Chromium for design review → current Chromium and current Safari (macOS, iOS, iPadOS), phone-sized touch screen first.
 - r3 261204 ARCH-3✎ task and batch stages only → task, batch and CI stages.
