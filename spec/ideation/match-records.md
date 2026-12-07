@@ -2,7 +2,7 @@
 > st:open@261207 | stage:1 | Let players keep, replay and share their recent matches
 
 ## vision
-- Players want to look back at their recent matches and show a match to someone else. With the rebuild's deterministic engines (ideation/arch-rebuild), a replay is the seed and the actions run again.
+- Players want to look back at their recent matches and show a match to someone else. With the rebuild's deterministic engines (ideation/done/arch-rebuild), a replay is the seed and the actions run again.
 - Bot calibration (GAMES-20) needs real human play. On 261206 service records were rejected for the human comparison because no privacy policy existed; this document is that policy.
 - Owner, 261207: keep this as ideation only for now and do not task it with the rebuild.
 

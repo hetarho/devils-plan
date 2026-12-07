@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r14 | A shared game lobby and an original spatial puzzle for family and friends
+> r15 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -41,12 +41,18 @@
 - PLAY-12 [o] Show the remaining time on a public turn to everyone viewing the match, including spectators. Count down from the turn deadline available to that viewer. →!DESIGN-7
   - On a narrow screen, give the public countdown the first position in the status strip immediately above the board. Use high-contrast, steady-width digits and reserve the strip's height across turn changes.
   - A personal retry lock or the deadline for a private step is visible only to the player it applies to. A viewer without access to a private step continues to see the public turn clock.
+- PLAY-13 [o] A player who closes or reloads the tab returns to the same room and seat on the same device while the room exists, without entering the ID again.
+  - A new tab resumes the device's seat only while no other open tab holds it; otherwise it enters as a new player ← one device can still seat several players
+  - Leaving the room ends the resume
+  - Applies from the cutover; the legacy site keeps its per-tab membership →~ARCH-1
+- PLAY-14 [o] A site update keeps the rooms in play. An open app keeps its current screen and loads the new version at its next screen change. Applies from the cutover. →~ARCH-13
 
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 - Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r15 261207 PLAY-13+ Resume the same room and seat on the same device after the tab closes. PLAY-14+ Keep rooms through a site update and reload open apps at the next screen change.
 - r14 261207 PLAY-12✎ Public countdown uses the ordinary status text → give it the first position and high-contrast digits above the board on narrow screens.
 - r13 261207 PLAY-12+ Show the public turn countdown during other players' turns.
 - r12 261207 PLAY-11+ Put the final standings at the top of the narrow-screen result sheet.
