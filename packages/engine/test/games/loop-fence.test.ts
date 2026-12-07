@@ -64,7 +64,9 @@ describe('loop-fence play', () => {
     const outside = engine.act(restored, 0, { type: 'edge', from: 0, to: 9999 }, now);
     expect(isRejection(outside) && outside.reason).toBe('판 안에서 두 점을 골라 주세요.');
     const apart = engine.act(restored, 0, { type: 'edge', from: 0, to: 2 }, now);
-    expect(isRejection(apart) && apart.reason).toBe('가로나 세로로 바로 이웃한 두 점을 이어 주세요.');
+    expect(isRejection(apart) && apart.reason).toBe(
+      '가로나 세로로 바로 이웃한 두 점을 이어 주세요.',
+    );
     const unknown = engine.act(restored, 0, { type: 'golden-probe' }, now);
     expect(isRejection(unknown) && unknown.reason).toBe(
       '울타리나 × 표시를 놓거나 정답을 확인해 주세요.',
