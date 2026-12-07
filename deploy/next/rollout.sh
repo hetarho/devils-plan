@@ -4,7 +4,8 @@
 #   sh rollout.sh <api tag> <static tag>
 # The api tag is the last commit that changed apps/server or packages/, so a push that leaves them
 # untouched hands in the running tag and api is never restarted. Order: memory check, db, migrate,
-# api and its health check, then static. A failed api or static step puts the previous tag back.
+# api and its health check, then static; the backup service starts beside db. A failed api or
+# static step puts the previous tag back.
 # ROLLOUT_LOCAL=1 rehearses with images already on this machine: no pull and no image prune.
 # MEMINFO overrides /proc/meminfo for that rehearsal.
 set -eu
@@ -57,7 +58,7 @@ old_static="$(get_env STATIC_TAG)"
 # The memory every service that is not running yet will take must be free now (ARCH-9).
 need=0
 starting=""
-for service in db api static; do
+for service in db backup api static; do
   running "$service" && continue
   need=$((need + $(limit_mb "$service")))
   starting="$starting $service"
@@ -77,6 +78,11 @@ logs() {
 
 pull db
 compose up -d --wait --wait-timeout 90 db || { logs db; exit 1; }
+
+# The daily dump service (deploy/next/backup); recreated only when its script or config changed.
+pull backup
+mkdir -p backups
+compose up -d --no-deps backup || { logs backup; exit 1; }
 
 # api: migrate, roll out and wait for /api/health; untouched when its tag is the running one.
 restore_api() {

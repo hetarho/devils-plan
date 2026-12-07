@@ -43,6 +43,28 @@ services:
     networks:
       - default
 
+  # One compressed pg_dump a day, the newest 7 kept, in ./backups on the VPS (deploy/next/backup).
+  # Restore into an empty database: docker compose run --rm backup sh /backup restore /backups/<file>
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ['sh', '/backup']
+    environment:
+      PGHOST: db
+      PGDATABASE: devils_plan
+      PGUSER: devils_plan
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 32m
+    memswap_limit: 32m
+    volumes:
+      - ./backup:/backup:ro
+      - ./backups:/backups
+    networks:
+      - default
+
   api:
     image: ${API_IMAGE:-ghcr.io/hetarho/devils-plan-api}:${API_TAG:?Set the api image tag}
     restart: unless-stopped

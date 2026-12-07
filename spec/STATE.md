@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T131 | Port the shared helpers of the match families | ARCH | T129 | todo | - |
 | T133 | Generate golden records from the legacy engines | ARCH | T129 | todo | - |
 | T134 | Port the Cube Count and Flags engine | ARCH GAMES PLAY | T131 T132 T133 | todo | engine-obs |
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
@@ -69,8 +68,7 @@
 | T175 | Port the Garden stage screen | ARCH DESIGN PLAY GAMES | T166 T143 | todo | web-games-b |
 | T176 | Draw Hidden Word as cards, slips, envelopes and plates in the new stack | DESIGN ARCH | T147 T166 | todo | web-word |
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
-| T179 | Back up the database and watch the site's health | ARCH | T178 | todo | deploy |
-| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 | todo | - |
+| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 T154 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
 | T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 | todo | - |
@@ -82,8 +80,8 @@
 | T189 | Port the calibration reference players: pieces, arena-duels | ARCH GAMES | T188 | todo | calibration |
 | T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
-| T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T179
-- gusta-implement-task T131 T133
+- gusta-implement-task T133
+- gusta-implement-task T154
+- gusta-implement-task T180

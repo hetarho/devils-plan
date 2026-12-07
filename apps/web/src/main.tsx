@@ -68,6 +68,21 @@ if (root && import.meta.env.DEV && new URLSearchParams(location.search).has('pri
       </StrictMode>,
     );
   });
+} else if (
+  root &&
+  import.meta.env.DEV &&
+  new URLSearchParams(location.search).has('results-sample')
+) {
+  // The result sheet and the tournament board on sample views (T192), a development tool.
+  const kind = new URLSearchParams(location.search).get('results-sample') ?? 'casual';
+  void import('./results/ResultsSample.tsx').then(({ ResultsSample }) => {
+    installEffects();
+    createRoot(root).render(
+      <StrictMode>
+        <ResultsSample kind={kind} />
+      </StrictMode>,
+    );
+  });
 } else if (root) {
   installEffects();
   createRoot(root).render(

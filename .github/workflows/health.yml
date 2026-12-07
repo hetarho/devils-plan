@@ -1,0 +1,36 @@
+# Watches the rebuilt site (ARCH-12): every 30 minutes the health endpoint is called, and a run that
+# does not get an ok fails, so GitHub notifies the owner. The repository variable HEALTH_ORIGIN names
+# the site to watch: the preview host before the cutover, the main domain after it.
+name: Health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions: {}
+
+jobs:
+  # Runs only when HEALTH_ORIGIN names a rebuilt site: the legacy site has no /api/health, so
+  # watching it would fail every 30 minutes.
+  health:
+    if: ${{ vars.HEALTH_ORIGIN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_ORIGIN: ${{ vars.HEALTH_ORIGIN }}
+    steps:
+      - name: Call /api/health
+        run: |
+          if [ -z "${SITE_ORIGIN}" ]; then
+            echo "Set the HEALTH_ORIGIN repository variable (e.g. https://example.com)" >&2
+            exit 1
+          fi
+          # One retry round absorbs a blip; a site that stays down fails the run.
+          body="$(curl --fail --silent --show-error --max-time 10 \
+            --retry 3 --retry-all-errors --retry-delay 5 "${SITE_ORIGIN%/}/api/health")"
+          echo "${body}"
+          printf '%s' "${body}" | grep -Eq '"ok" *: *true' || {
+            echo "health is not ok" >&2
+            exit 1
+          }

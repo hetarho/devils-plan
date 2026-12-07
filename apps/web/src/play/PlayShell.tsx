@@ -43,6 +43,8 @@ export interface PlayShellProps {
   standings: readonly StandingRow[];
   /** The result lines (outcome) that lead the game information once the game is over. */
   winner?: string;
+  /** The settled standings of a finished game; they replace the plain list and come first (PLAY-11). */
+  results?: ReactNode;
   /** The room's cumulative score, labelled by its scope (PLAY-10). */
   roomScore?: string;
   /** The table and my move; absent for a game that has no table yet. */
@@ -61,9 +63,10 @@ export interface PlayShellProps {
 function Information({
   standings,
   winner,
+  results,
   roomScore,
   tableInfo,
-}: Pick<PlayShellProps, 'standings' | 'winner' | 'roomScore' | 'tableInfo'>) {
+}: Pick<PlayShellProps, 'standings' | 'winner' | 'results' | 'roomScore' | 'tableInfo'>) {
   return (
     <>
       {winner && (
@@ -71,7 +74,8 @@ function Information({
           {winner}
         </p>
       )}
-      {standings.length > 0 && (
+      {results}
+      {!results && standings.length > 0 && (
         <ul className="players" aria-label="순위">
           {standings.map((row) => (
             <li key={row.id} data-me={row.me ? '' : undefined}>
@@ -193,6 +197,7 @@ export function PlayShell(props: PlayShellProps) {
             <Information
               standings={props.standings}
               {...(props.winner ? { winner: props.winner } : {})}
+              results={props.results}
               {...(props.roomScore ? { roomScore: props.roomScore } : {})}
               tableInfo={props.tableInfo}
             />
@@ -212,6 +217,7 @@ export function PlayShell(props: PlayShellProps) {
           <Information
             standings={props.standings}
             {...(props.winner ? { winner: props.winner } : {})}
+            results={props.results}
             {...(props.roomScore ? { roomScore: props.roomScore } : {})}
             tableInfo={props.tableInfo}
           />

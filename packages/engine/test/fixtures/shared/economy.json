@@ -1,0 +1,1023 @@
+{
+  "cases": [
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" },
+          { "id": "c", "name": "다", "bot": true },
+          { "id": "d", "name": "라", "bot": true, "botDifficulty": "beginner" }
+        ],
+        "seed": 1,
+        "difficulty": "easy",
+        "now": 500
+      },
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 1
+          },
+          "extra": null
+        },
+        {
+          "name": "stage",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 2,
+            "phase": "bid",
+            "dueAt": 46000,
+            "botStart": 1000,
+            "botAt": 5500
+          },
+          "extra": null
+        },
+        {
+          "name": "stage-duration",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 3,
+            "phase": "reveal",
+            "dueAt": 17000,
+            "botStart": 5000,
+            "botAt": 9500
+          },
+          "extra": null
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 4,
+            "phase": "act",
+            "dueAt": 50000,
+            "botStart": 20000,
+            "botAt": 24500
+          },
+          "extra": { "trigger": null, "now": 24000, "log": [["b", 21446, true]] }
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 6,
+            "phase": "moved",
+            "dueAt": 30446,
+            "botStart": 21446,
+            "botAt": 25946
+          },
+          "extra": { "trigger": "b", "now": 1000000000, "log": [["b", 21446, true]] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 7,
+            "phase": "finished",
+            "dueAt": 30446,
+            "botStart": 30446,
+            "botAt": 34946,
+            "result": {
+              "scores": { "a": 1, "b": 0.5, "c": 0, "d": 0 },
+              "messages": { "a": "ma30", "b": "mb20", "c": "mc10", "d": "md10" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 30 },
+              { "id": "b", "value": 20 },
+              { "id": "c", "value": 10 },
+              { "id": "d", "value": 10 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 8,
+            "phase": "finished",
+            "dueAt": 30446,
+            "botStart": 30446,
+            "botAt": 34946,
+            "result": {
+              "scores": { "a": 1, "b": 1, "c": 1, "d": 1 },
+              "messages": { "a": "ma5", "b": "mb5", "c": "mc5", "d": "md5" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 5 },
+              { "id": "b", "value": 5 },
+              { "id": "c", "value": 5 },
+              { "id": "d", "value": 5 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 9,
+            "phase": "finished",
+            "dueAt": 30446,
+            "botStart": 30446,
+            "botAt": 34946,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "ma7" } }
+          },
+          "extra": { "ranked": [{ "id": "a", "value": 7 }] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 10,
+            "phase": "finished",
+            "dueAt": 30446,
+            "botStart": 30446,
+            "botAt": 34946,
+            "result": {
+              "scores": { "a": 1, "b": 0, "c": 0, "d": 0 },
+              "messages": { "a": "ma9", "b": "mb3", "c": "mc3", "d": "md3" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 9 },
+              { "id": "b", "value": 3 },
+              { "id": "c", "value": 3 },
+              { "id": "d", "value": 3 }
+            ]
+          }
+        },
+        {
+          "name": "finish-now",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "easy",
+            "now": 500,
+            "round": 1,
+            "turn": 11,
+            "phase": "finished",
+            "dueAt": 777,
+            "botStart": 777,
+            "botAt": 5277,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "a", "b": "b" } }
+          },
+          "extra": { "now": 777 }
+        }
+      ],
+      "draws": [236455, 369271, 504242]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" },
+          { "id": "c", "name": "다", "bot": true },
+          { "id": "d", "name": "라", "bot": true, "botDifficulty": "beginner" }
+        ],
+        "seed": 42,
+        "difficulty": "normal",
+        "botDifficulty": "hard",
+        "now": 500
+      },
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 1
+          },
+          "extra": null
+        },
+        {
+          "name": "stage",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 2,
+            "phase": "bid",
+            "dueAt": 46000,
+            "botStart": 1000,
+            "botAt": 2800
+          },
+          "extra": null
+        },
+        {
+          "name": "stage-duration",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 3,
+            "phase": "reveal",
+            "dueAt": 17000,
+            "botStart": 5000,
+            "botAt": 6800
+          },
+          "extra": null
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 4,
+            "phase": "act",
+            "dueAt": 50000,
+            "botStart": 20000,
+            "botAt": 21800
+          },
+          "extra": {
+            "trigger": null,
+            "now": 24000,
+            "log": [
+              ["b", 21246, true],
+              ["c", 21800, true]
+            ]
+          }
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 6,
+            "phase": "moved",
+            "dueAt": 30246,
+            "botStart": 21246,
+            "botAt": 23046
+          },
+          "extra": { "trigger": "b", "now": 1000000000, "log": [["b", 21246, true]] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 7,
+            "phase": "finished",
+            "dueAt": 30246,
+            "botStart": 30246,
+            "botAt": 32046,
+            "result": {
+              "scores": { "a": 1, "b": 0.5, "c": 0, "d": 0 },
+              "messages": { "a": "ma30", "b": "mb20", "c": "mc10", "d": "md10" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 30 },
+              { "id": "b", "value": 20 },
+              { "id": "c", "value": 10 },
+              { "id": "d", "value": 10 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 8,
+            "phase": "finished",
+            "dueAt": 30246,
+            "botStart": 30246,
+            "botAt": 32046,
+            "result": {
+              "scores": { "a": 1, "b": 1, "c": 1, "d": 1 },
+              "messages": { "a": "ma5", "b": "mb5", "c": "mc5", "d": "md5" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 5 },
+              { "id": "b", "value": 5 },
+              { "id": "c", "value": 5 },
+              { "id": "d", "value": 5 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 9,
+            "phase": "finished",
+            "dueAt": 30246,
+            "botStart": 30246,
+            "botAt": 32046,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "ma7" } }
+          },
+          "extra": { "ranked": [{ "id": "a", "value": 7 }] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 10,
+            "phase": "finished",
+            "dueAt": 30246,
+            "botStart": 30246,
+            "botAt": 32046,
+            "result": {
+              "scores": { "a": 1, "b": 0, "c": 0, "d": 0 },
+              "messages": { "a": "ma9", "b": "mb3", "c": "mc3", "d": "md3" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 9 },
+              { "id": "b", "value": 3 },
+              { "id": "c", "value": 3 },
+              { "id": "d", "value": 3 }
+            ]
+          }
+        },
+        {
+          "name": "finish-now",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "hard",
+            "now": 500,
+            "round": 1,
+            "turn": 11,
+            "phase": "finished",
+            "dueAt": 777,
+            "botStart": 777,
+            "botAt": 2577,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "a", "b": "b" } }
+          },
+          "extra": { "now": 777 }
+        }
+      ],
+      "draws": [252345, 88125, 577281]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" }
+        ],
+        "seed": 987654321,
+        "difficulty": "hard",
+        "botDifficulty": "beginner",
+        "now": 500
+      },
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 1
+          },
+          "extra": null
+        },
+        {
+          "name": "stage",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 2,
+            "phase": "bid",
+            "dueAt": 46000,
+            "botStart": 1000,
+            "botAt": 7100
+          },
+          "extra": null
+        },
+        {
+          "name": "stage-duration",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 3,
+            "phase": "reveal",
+            "dueAt": 17000,
+            "botStart": 5000,
+            "botAt": 11100
+          },
+          "extra": null
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 4,
+            "phase": "act",
+            "dueAt": 50000,
+            "botStart": 20000,
+            "botAt": 26100
+          },
+          "extra": { "trigger": null, "now": 24000, "log": [["b", 21445, true]] }
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 6,
+            "phase": "moved",
+            "dueAt": 30445,
+            "botStart": 21445,
+            "botAt": 27545
+          },
+          "extra": { "trigger": "b", "now": 1000000000, "log": [["b", 21445, true]] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 7,
+            "phase": "finished",
+            "dueAt": 30445,
+            "botStart": 30445,
+            "botAt": 36545,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "ma30", "b": "mb20" } }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 30 },
+              { "id": "b", "value": 20 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 8,
+            "phase": "finished",
+            "dueAt": 30445,
+            "botStart": 30445,
+            "botAt": 36545,
+            "result": { "scores": { "a": 1, "b": 1 }, "messages": { "a": "ma5", "b": "mb5" } }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 5 },
+              { "id": "b", "value": 5 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 9,
+            "phase": "finished",
+            "dueAt": 30445,
+            "botStart": 30445,
+            "botAt": 36545,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "ma7" } }
+          },
+          "extra": { "ranked": [{ "id": "a", "value": 7 }] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 10,
+            "phase": "finished",
+            "dueAt": 30445,
+            "botStart": 30445,
+            "botAt": 36545,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "ma9", "b": "mb3" } }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "a", "value": 9 },
+              { "id": "b", "value": 3 }
+            ]
+          }
+        },
+        {
+          "name": "finish-now",
+          "state": {
+            "players": [
+              { "id": "a", "name": "가", "bot": false },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true }
+            ],
+            "difficulty": "hard",
+            "botDifficulty": "beginner",
+            "now": 500,
+            "round": 1,
+            "turn": 11,
+            "phase": "finished",
+            "dueAt": 777,
+            "botStart": 777,
+            "botAt": 6877,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "a", "b": "b" } }
+          },
+          "extra": { "now": 777 }
+        }
+      ],
+      "draws": [65335, 872969, 620359]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" },
+          { "id": "c", "name": "다", "bot": true },
+          { "id": "d", "name": "라", "bot": true, "botDifficulty": "beginner" }
+        ],
+        "seed": 4294967295,
+        "difficulty": "expert",
+        "botDifficulty": "expert",
+        "now": 500
+      },
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 1
+          },
+          "extra": null
+        },
+        {
+          "name": "stage",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 2,
+            "phase": "bid",
+            "dueAt": 46000,
+            "botStart": 1000,
+            "botAt": 2250
+          },
+          "extra": null
+        },
+        {
+          "name": "stage-duration",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 3,
+            "phase": "reveal",
+            "dueAt": 17000,
+            "botStart": 5000,
+            "botAt": 6250
+          },
+          "extra": null
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 4,
+            "phase": "act",
+            "dueAt": 50000,
+            "botStart": 20000,
+            "botAt": 21250
+          },
+          "extra": {
+            "trigger": null,
+            "now": 24000,
+            "log": [
+              ["b", 21250, true],
+              ["c", 21250, true]
+            ]
+          }
+        },
+        {
+          "name": "advance",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 6,
+            "phase": "moved",
+            "dueAt": 30250,
+            "botStart": 21250,
+            "botAt": 22500
+          },
+          "extra": {
+            "trigger": "c",
+            "now": 1000000000,
+            "log": [
+              ["b", 21250, true],
+              ["c", 21250, true]
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 7,
+            "phase": "finished",
+            "dueAt": 30250,
+            "botStart": 30250,
+            "botAt": 31500,
+            "result": {
+              "scores": { "b": 1, "c": 0.5, "d": 0 },
+              "messages": { "b": "mb30", "c": "mc20", "d": "md10" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "b", "value": 30 },
+              { "id": "c", "value": 20 },
+              { "id": "d", "value": 10 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 8,
+            "phase": "finished",
+            "dueAt": 30250,
+            "botStart": 30250,
+            "botAt": 31500,
+            "result": {
+              "scores": { "b": 1, "c": 1, "d": 1 },
+              "messages": { "b": "mb5", "c": "mc5", "d": "md5" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "b", "value": 5 },
+              { "id": "c", "value": 5 },
+              { "id": "d", "value": 5 }
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 9,
+            "phase": "finished",
+            "dueAt": 30250,
+            "botStart": 30250,
+            "botAt": 31500,
+            "result": { "scores": { "b": 1 }, "messages": { "b": "mb7" } }
+          },
+          "extra": { "ranked": [{ "id": "b", "value": 7 }] }
+        },
+        {
+          "name": "finish",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 10,
+            "phase": "finished",
+            "dueAt": 30250,
+            "botStart": 30250,
+            "botAt": 31500,
+            "result": {
+              "scores": { "b": 1, "c": 0, "d": 0 },
+              "messages": { "b": "mb9", "c": "mc3", "d": "md3" }
+            }
+          },
+          "extra": {
+            "ranked": [
+              { "id": "b", "value": 9 },
+              { "id": "c", "value": 3 },
+              { "id": "d", "value": 3 }
+            ]
+          }
+        },
+        {
+          "name": "finish-now",
+          "state": {
+            "players": [
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true },
+              { "id": "c", "name": "다", "bot": true },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true }
+            ],
+            "difficulty": "expert",
+            "botDifficulty": "expert",
+            "now": 500,
+            "round": 1,
+            "turn": 11,
+            "phase": "finished",
+            "dueAt": 777,
+            "botStart": 777,
+            "botAt": 2027,
+            "result": { "scores": { "a": 1, "b": 0 }, "messages": { "a": "a", "b": "b" } }
+          },
+          "extra": { "now": 777 }
+        }
+      ],
+      "draws": [235680, 187863, 134825]
+    }
+  ],
+  "misc": {
+    "botSchedule": { "beginner": 6100, "easy": 4500, "normal": 3000, "hard": 1800, "expert": 1250 },
+    "control": [{ "label": "확인", "action": "go", "detail": "d", "tone": "t" }, { "label": "x" }],
+    "cell": [{ "text": "t", "detail": "d", "tone": "tone", "action": "act" }, { "text": "t" }],
+    "board": { "label": "라벨", "columns": 3, "cells": [{ "text": "t" }] },
+    "int": [
+      { "args": [3, 1, 5], "isNull": false, "isUndefined": false, "result": true },
+      { "args": [1, 1, 5], "isNull": false, "isUndefined": false, "result": true },
+      { "args": [5, 1, 5], "isNull": false, "isUndefined": false, "result": true },
+      { "args": [0, 1, 5], "isNull": false, "isUndefined": false, "result": false },
+      { "args": [6, 1, 5], "isNull": false, "isUndefined": false, "result": false },
+      { "args": [2.5, 1, 5], "isNull": false, "isUndefined": false, "result": false },
+      { "args": ["3", 1, 5], "isNull": false, "isUndefined": false, "result": false },
+      { "args": [null, 1, 5], "isNull": true, "isUndefined": false, "result": false },
+      { "args": [null, 0, 1], "isNull": false, "isUndefined": true, "result": false },
+      { "args": [null, 0, 9], "isNull": false, "isUndefined": false, "result": false }
+    ]
+  }
+}
