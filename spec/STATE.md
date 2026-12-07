@@ -7,6 +7,12 @@
 - brief: domain
 - always: ARCH DESIGN
 
+## ideation
+| id | st |
+|---|---|
+| arch-rebuild | ready@261207 |
+| match-records | open@261207 |
+
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
