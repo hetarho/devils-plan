@@ -24,6 +24,7 @@
 | picture-props-261205 | converted@261205 |
 | safari-screens-261205 | converted@261205 |
 | play-info-261206 | converted@261206 |
+| live-information-261207 | open@261207 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
