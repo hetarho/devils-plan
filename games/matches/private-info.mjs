@@ -8,6 +8,8 @@ const coin = ["검정", "흰색"];
 const target = 5, claimTime = 20000, doubtTime = 10000, prize = 3;
 // The rule card gives no limit for these steps; the site caps them so an idle seat cannot stall the table.
 const depositTime = 45000, dareTime = 15000, reciteTime = 90000;
+// GAMES-16: a pass's added counts and each recited count are announced to the table for five seconds of server time.
+const noticeTime = 5000;
 // Bot memory: odds that hearing a deposit blurs one remembered bank, that the bot notices the blur, and that it bluffs anyway.
 // Expert slips at half the hard rate, so an all-bot table still scores: points only come from mistakes. Beginner sits half
 // a step below easy; a full step left all-beginner tables failing challenges until no seat could reach the target.
@@ -47,7 +49,7 @@ function bankDeal(game, now) {
   }
   order[first].upper = bankNew(game);
   game.lead = game.active = order[first].id;
-  game.passed = game.messenger = game.claim = game.said = game.darer = null;
+  game.passed = game.messenger = game.claim = game.said = game.spoken = game.darer = null;
   game.votes.clear();
   game.deposits = [0, 0];
   step(game, "deposit", now, depositTime, botDelay(game));
@@ -63,6 +65,7 @@ function bankEnd(game, scored) {
   game.phase = "finished";
   game.turn += 1;
   game.dueAt = undefined;
+  game.said = game.spoken = null;
   game.result = {
     scores: Object.fromEntries(seats.map(seat => [seat.id, seat.left ? 0 : top === bottom ? 1 : (seat.points - bottom) / (top - bottom)])),
     messages: Object.fromEntries(seats.map(seat => [seat.id, seat.left ? "자리를 비워 최하위예요." : `최종 ${seat.points}점`])),
@@ -93,7 +96,7 @@ function bankPass(game, sender, recipient, now) {
   recipient.upper = bank.id;
   game.passed = bank.id;
   game.messenger = recipient.id;
-  game.said = { from: sender.id, to: recipient.id, bank: bank.id, added: [...added] };
+  game.said = { from: sender.id, to: recipient.id, bank: bank.id, added: [...added], at: now };
   game.deposits = [0, 0];
   game.claim = null;
   game.round += 1;
@@ -132,6 +135,7 @@ function bankJudge(game, now, doubter) {
 
 // Rule 12: the third request fixes the reset, but whoever did not press may first dare to name every coin.
 function bankHold(game, now) {
+  game.said = null;
   game.daring = present(game).filter(seat => !game.votes.has(seat.id)).map(seat => seat.id);
   game.declined = new Set();
   if (game.daring.length) step(game, "reset", now, dareTime, botDelay(game));
@@ -141,6 +145,7 @@ function bankHold(game, now) {
 function bankDare(game, seat, now) {
   game.darer = seat.id;
   game.recital = [];
+  game.spoken = null;
   step(game, "recite", now, reciteTime, botDelay(game));
 }
 
@@ -149,6 +154,7 @@ function bankDared(game, now) {
   const truth = inPlay(game).flatMap(bank => bank.coins);
   const success = game.recital.length === truth.length && truth.every((value, index) => value === game.recital[index]);
   darer.points += success ? 3 : -2;
+  game.spoken = null;
   game.opened = { darer: darer.id, success, banks: inPlay(game).map(({ id, coins }) => ({ id, coins: [...coins] })) };
   if (!bankSettled(game)) bankDeal(game, now);
 }
@@ -188,9 +194,9 @@ const banks = {
     bankDeal(game, options.now);
     return game;
   },
-  view(game, id) {
+  view(game, id, now) {
     const own = seatFor(game, id);
-    const { phase, opened, said } = game;
+    const { phase, opened } = game;
     const seats = game.order.map(seat => seatFor(game, seat)).filter(Boolean);
     const acting = own && phase === "deposit" && game.active === id;
     const answering = own && phase === "claim" && game.messenger === id;
@@ -198,59 +204,75 @@ const banks = {
     const quantity = game.deposits[0] + game.deposits[1];
     const turn = phase === "deposit" ? game.active : phase === "claim" ? game.messenger : phase === "recite" ? game.darer : null;
     const spoken = game.claim === null ? "대답 없음" : `${coin[game.color]} ${game.claim}개`;
+    // Announcements live for noticeTime of server time; a view asked without a time shows none.
+    const fresh = notice => notice && now < notice.at + noticeTime ? notice : null;
+    const said = fresh(game.said);
+    const recited = phase === "recite" ? fresh(game.spoken) : null;
+    const spot = phase === "recite" ? game.recital.length : 0;
+    const asked = phase === "recite" ? inPlay(game)[spot >> 1] : null;
     const slot = (bank, place) => bank ? {
-      text: `${bank}번`, detail: place, tone: bank === game.passed ? "red" : "amber",
-    } : { detail: place, tone: "empty" };
+      text: `${bank}번`, detail: bank === asked?.id ? `${place} · 질문 중` : place, tone: bank === game.passed ? "red" : "amber",
+      role: bank === asked?.id ? "asked" : "bank",
+    } : { detail: place, tone: "empty", role: "bank" };
+    const points = value => `${value < 0 ? "−" : ""}${Math.abs(value)}점`;
+    const seatCell = seat => {
+      const marks = [points(seat.points), seat.id === game.lead ? "선" : null].filter(Boolean).join(" · ");
+      const voted = game.votes.has(seat.id);
+      // F63: once a coin is in, a rival's seat is where I pass the bank. Otherwise its mark line shows a reset request.
+      const pass = acting && quantity && seat !== own;
+      return {
+        text: seat.name, tone: seat.id === turn ? "gold" : "blue", detail: marks, role: "seat",
+        ...(pass ? { action: { type: "pass", to: seat.id }, badge: "건네기", ariaLabel: `${seat.name}에게 건네기` } :
+          voted && { badge: "리셋 신청", ariaLabel: `${seat.name} · ${marks} · 리셋 신청` }),
+      };
+    };
+    const blank = role => ({ tone: "empty", role });
+    // One kept row under the table: what was announced or is being asked, the answer on the table and the latest opening.
+    const heard = said ? {
+      text: `검정 ${said.added[0]} · 흰색 ${said.added[1]}`, role: "said", tone: "paper",
+      detail: `${seatName(game, said.from)} → ${seatName(game, said.to)} · ${said.bank}번`,
+    } : asked ? { text: `${asked.id}번 ${coin[spot & 1]}`, detail: `질문 ${spot + 1}/${game.banks.length * 2}`, role: "said", tone: "paper" } : blank("said");
+    const answer = phase === "challenge" ? { text: spoken, detail: `${seatName(game, game.messenger)} · ${game.passed}번`, role: "answer", tone: "red" } :
+      recited ? { text: `${recited.value}개`, detail: `${seatName(game, game.darer)} · ${recited.bank}번 ${coin[recited.color]}`, role: "answer", tone: "red" } :
+        blank("answer");
+    const latest = opened?.bank ? {
+      text: `${opened.bank}번 · 검정 ${opened.coins[0]} · 흰색 ${opened.coins[1]}`, role: "opened", tone: "ivory",
+      detail: `${seatName(game, opened.target)} ${opened.claim === null ? "대답 없음" : `${coin[opened.color]} ${opened.claim}개`} · ${seatName(game, opened.doubter)} 의심 ${opened.success ? "성공" : "실패"}`,
+    } : opened?.darer ? {
+      text: `${seatName(game, opened.darer)} 도전 ${opened.success ? "성공 +3" : "실패 −2"}`, role: "opened", tone: "ivory", detail: "리셋 전 저금통 공개",
+    } : blank("opened");
     const groups = [];
     if (acting) {
-      groups.push(group(`아래 칸 ${own.lower}번에 넣을 동전 · ${quantity}/5개`, coin.flatMap((color, index) => [
+      groups.push({ ...group(`아래 칸 ${own.lower}번에 넣을 동전 · ${quantity}/5개`, coin.flatMap((color, index) => [
         control(`${color} +`, { type: "coin", index, delta: 1 }, index ? "gold" : "ink", `${game.deposits[index]}개`),
         control(`${color} −`, { type: "coin", index, delta: -1 }, index ? "gold" : "ink"),
-      ])));
-      if (quantity) groups.push(group("넣은 개수를 알리고 건네기", seats.filter(seat => seat !== own)
-        .map(seat => control(`${seat.name}에게 건네기`, { type: "pass", to: seat.id }, "blue"))));
+      ])), style: "bank-coins" });
     }
-    if (own && phase === "challenge" && game.messenger !== id && !game.heard.has(id)) groups.push(group("의심 선언", [
+    if (own && phase === "challenge" && game.messenger !== id && !game.heard.has(id)) groups.push({ ...group("의심 선언", [
       control("의심 버저", { type: "challenge" }, "red", "성공 +1 · 실패 −1"), control("의심하지 않기", { type: "trust" }),
-    ]));
-    if (own && phase === "reset" && game.daring.includes(id) && !game.declined.has(id)) groups.push(group("리셋 전 도전", [
+    ]), style: "bank-buzzers" });
+    if (own && phase === "reset" && game.daring.includes(id) && !game.declined.has(id)) groups.push({ ...group("리셋 전 도전", [
       control("도전 버저", { type: "dare" }, "red", "성공 +3 · 실패 −2"), control("도전하지 않기", { type: "decline" }),
-    ]));
-    if (own && running(game)) groups.push(group(`리셋 신청 ${game.votes.size}/${resetNeed(game)}명`, [game.votes.has(id) ?
-      { label: "리셋 신청함", disabled: true } : control("리셋 버튼", { type: "vote" })]));
-    const spot = reciting ? game.recital.length : 0;
-    const asked = reciting ? inPlay(game)[spot >> 1] : null;
+    ]), style: "bank-buzzers" });
+    if (own && running(game)) groups.push({ ...group(`리셋 신청 ${game.votes.size}/${resetNeed(game)}명`, [game.votes.has(id) ?
+      { label: "리셋 신청함", disabled: true } : control("리셋 버튼", { type: "vote" })]), style: "bank-reset" });
     return {
-      title: phase === "deposit" ? `${seatName(game, game.active)} · 아래 칸 저금통에 동전 넣기 · 다음 질문은 ${coin[game.color]}` :
-        phase === "claim" ? `${seatName(game, game.messenger)} · ${game.passed}번의 ${coin[game.color]} 동전 수 대답` :
+      // One line on a phone: the fact the table decides on comes first and a long name is cut at the end.
+      title: phase === "deposit" ? `다음 질문 ${coin[game.color]} · ${seatName(game, game.active)} 동전 넣기` :
+        phase === "claim" ? `${game.passed}번 ${coin[game.color]} 대답 · ${seatName(game, game.messenger)}` :
           phase === "challenge" ? `의심할 시간 · ${game.passed}번 ${spoken}` :
             phase === "reset" ? "리셋 확정 · 누르지 않은 사람의 도전 기회" :
-              phase === "recite" ? `${seatName(game, game.darer)}의 도전 · 모든 저금통 맞히기` : "저금통 정산",
-      phase, dueAt: game.dueAt,
-      help: phase === "finished" ? "마지막 점수와 순위예요." :
+              phase === "recite" ? `모든 저금통 맞히기 · ${seatName(game, game.darer)}의 도전` : "저금통 정산",
+      phase, dueAt: game.dueAt, layout: "bank",
+      help: phase === "finished" ? "마지막 점수와 순위예요." : acting && quantity ? "건넬 사람의 자리를 누르세요. 넣은 개수는 5초 동안만 모두에게 보여요." :
         "넣은 동전은 건넬 때 한 번만 알려 줘요. 기록이 남지 않으니 저금통마다 흑백 개수를 외워 두세요. 메모와 동전으로 세기는 금지예요.",
       boards: [
-        board("테이블 · 위 칸과 아래 칸", seats.length, [
-          ...seats.map(seat => ({
-            text: seat.name, tone: seat.id === turn ? "gold" : "blue",
-            detail: [`${seat.points}점`, seat.id === game.lead ? "선" : null, seat.id === turn ? "차례" : null,
-              game.votes.has(seat.id) ? "리셋 신청" : null].filter(Boolean).join(" · "),
-          })),
+        { ...board("테이블 · 위 칸과 아래 칸", seats.length, [
+          ...seats.map(seatCell),
           ...seats.map(seat => slot(seat.upper, "위 칸")),
           ...seats.map(seat => slot(seat.lower, "아래 칸")),
-        ]),
-        ...(said ? [board("방금 건넨 저금통", 1, [{
-          text: `${seatName(game, said.from)} → ${seatName(game, said.to)} · ${said.bank}번`,
-          detail: `검정 ${said.added[0]}개 · 흰색 ${said.added[1]}개 넣음`,
-        }])] : []),
-        ...(phase === "challenge" ? [board("대답", 1, [{ text: `${seatName(game, game.messenger)} · ${game.passed}번`, detail: spoken, tone: "red" }])] : []),
-        ...(phase === "recite" ? [board("도전 대답", Math.min(5, game.banks.length), inPlay(game).map((bank, index) => ({
-          text: `${bank.id}번`, detail: coin.map((color, tint) => `${color} ${game.recital[index * 2 + tint] ?? "?"}`).join(" · "),
-        })))] : []),
-        ...(opened?.bank ? [board("최근 개봉", 1, [{
-          text: `${opened.bank}번 · 검정 ${opened.coins[0]}개 · 흰색 ${opened.coins[1]}개`,
-          detail: `${seatName(game, opened.target)} 대답 ${opened.claim === null ? "없음" : `${coin[opened.color]} ${opened.claim}개`} · ${seatName(game, opened.doubter)} 의심 ${opened.success ? "성공" : "실패"}`,
-        }])] : []),
+        ], "bank-table"), keep: true, role: "table" },
+        { ...board("알림 · 대답 · 최근 개봉", 3, [heard, answer, latest], "bank-notice"), keep: true, role: "table" },
         ...(opened?.darer ? [board(`${seatName(game, opened.darer)} 도전 ${opened.success ? "성공 +3" : "실패 −2"} · 리셋 전 저금통`, Math.min(5, opened.banks.length),
           opened.banks.map(bank => ({ text: `${bank.id}번`, detail: `검정 ${bank.coins[0]} · 흰색 ${bank.coins[1]}` })))] : []),
       ],
@@ -302,6 +324,8 @@ const banks = {
       } else return false;
       return true;
     } else if (phase === "recite" && game.darer === id && move.type === "count" && amount) {
+      const bank = inPlay(game)[game.recital.length >> 1];
+      game.spoken = { bank: bank.id, color: game.recital.length & 1, value: move.value, at: now };
       game.recital.push(move.value);
       game.turn += 1;
       if (game.recital.length === game.banks.length * 2) bankDared(game, now);

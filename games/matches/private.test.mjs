@@ -56,14 +56,15 @@ test("piggy banks pass hidden totals and award only a successful live challenge"
   assert.equal(act(engine, game, recipient, "coin", { index: 0, delta: 1 }), false);
   assert.equal(act(engine, game, sender, "coin", { index: 0, delta: 1 }), true);
   assert.equal(act(engine, game, sender, "pass", { to: recipient }), true);
-  assert.equal(titles(engine.view(game, sender, 100), "방금 건넨 저금통").cells[0].detail, "검정 1개 · 흰색 0개 넣음");
+  const said = view => view.boards.find(board => board.style === "bank-notice").cells.find(cell => cell.role === "said");
+  assert.equal(said(engine.view(game, sender, 100)).text, "검정 1 · 흰색 0");
   assert.equal(JSON.stringify(engine.view(game, recipient, 100)).includes("검정 2"), false);
   assert.equal(act(engine, game, recipient, "claim", { value: 3 }), true);
   assert.equal(act(engine, game, recipient, "challenge"), false);
   assert.equal(act(engine, game, sender, "challenge"), true);
   assert.equal(game.seats.find(seat => seat.id === sender).points, 1);
   assert.equal(game.seats.find(seat => seat.id === recipient).points, -1);
-  assert.ok(titles(engine.view(game, sender, 100), "최근 개봉").cells[0].text.includes("검정 2개"));
+  assert.ok(engine.view(game, sender, 100).boards.find(board => board.style === "bank-notice").cells.find(cell => cell.role === "opened").text.includes("검정 2"));
   for (let step = 0; step < 150; step += 1) expire(engine, game);
   assert.ok(game.round > 36);
   assert.equal(game.result, undefined);

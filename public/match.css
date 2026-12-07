@@ -484,6 +484,68 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-prop:is(.match-prop-piggy-bank, .match-prop-piggy-bank-passed) > .match-token-label { color: #4a2420; text-shadow: 0 0 4px #ffe6dd; translate: 0 6%; }
 /* The bank just passed: a double ring as well as its red. */
 .match-cell.match-prop-piggy-bank-passed { outline: 3px double #f0b9a6; outline-offset: -3px; border-radius: 9px; }
+/* Piggy Bank's table (T105): the seats, both rows of banks and one kept notice row keep one place and one size through
+   every phase; the help stays behind 규칙 and the dock under or beside the table takes what changes. */
+#game .match-panel[data-match-layout="bank"][data-match-layout] { gap: 6px; padding: 8px 6px; }
+#game .match-panel[data-match-layout="bank"] .match-action-heading { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 17px; }
+#game .match-panel[data-match-layout="bank"] .match-head { grid-template-columns: minmax(0, 1fr) auto auto; }
+#game .match-panel[data-match-layout="bank"] .match-help { display: none; }
+#game .match-panel[data-match-layout="bank"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; grid-row: 1; grid-column: 3; }
+/* The table is sized by its own rows of seats and banks, so it never waits on the share a flexible row leaves it. */
+#game .match-panel[data-match-layout="bank"] .match-table { align-content: start; container-type: inline-size; }
+#game .match-panel[data-match-layout="bank"] .match-table .match-surfaces { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+#game .match-panel[data-match-layout="bank"] :is([data-match-style="bank-table"], [data-match-style="bank-notice"])[data-match-style] { padding: 4px 3px; overflow: visible; }
+[data-match-style="bank-table"] .match-caption, [data-match-style="bank-notice"] .match-caption { display: none; }
+[data-match-style="bank-table"] .match-cell { font-size: 14px; }
+[data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 60px; min-height: 44px; padding: 3px 2px; gap: 1px; justify-content: center; overflow: hidden; }
+[data-match-style="bank-table"] [data-role="seat"] > :is(.match-token-label, .match-token-detail) {
+  display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+[data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: 13px; line-height: 1.25; letter-spacing: -.02em; }
+[data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: 13px; line-height: 1.25; color: #f0e3c8; }
+[data-match-style="bank-table"] [data-role="seat"] > .match-badge {
+  position: static; order: 3; min-height: 15px; padding: 0 5px; font-size: 11.5px; background: #1d3b52; border-color: #9ec3dc; }
+[data-match-style="bank-table"] button[data-role="seat"]:not(:disabled) { cursor: pointer; box-shadow: inset 0 0 0 2px #9ec3dc99, 0 2px #12151166; }
+[data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) { height: var(--bank-height, 68px); min-height: 0; padding: 2px; gap: 0; }
+[data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) > .match-token-detail { font-size: 12px; line-height: 15px; white-space: nowrap; }
+[data-match-style="bank-table"] .match-cell.match-prop > .match-picture { flex: none; width: auto; max-width: 100%; height: calc(var(--bank-height, 68px) - 21px); aspect-ratio: 1; }
+[data-match-style="bank-table"] .match-cell[data-role="asked"] { outline: 3px solid #ffd482; outline-offset: -3px; border-radius: 9px; background: #ffd48226; }
+[data-match-style="bank-notice"] .match-grid { gap: 5px; }
+[data-match-style="bank-notice"] .match-cell { height: 52px; min-height: 0; padding: 2px 5px; gap: 1px; overflow: hidden; }
+[data-match-style="bank-notice"] .match-cell > .match-token-label { font-size: 14px; line-height: 1.15; word-break: keep-all; }
+[data-match-style="bank-notice"] .match-cell > .match-token-detail { font-size: 11.5px; line-height: 1.2; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-match-style="bank-notice"] .match-cell[data-role="answer"] > .match-token-label { font-size: 17px; }
+[data-match-style="bank-notice"] .match-cell.match-tone-empty { background: #10161140; border-style: dashed; box-shadow: none; }
+#game .match-panel[data-match-layout="bank"] .match-dock { gap: 6px; }
+#game .match-panel[data-match-layout="bank"] .match-dock > .match-controls[data-match-style] { padding: 4px 8px; }
+#game .match-panel[data-match-layout="bank"] .match-dock .match-caption { margin: 0 0 2px; font-size: 12.5px; }
+[data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { flex-wrap: nowrap; justify-content: space-around; gap: 4px; }
+[data-match-layout="bank"] :is([data-match-style="bank-coins"], [data-match-style="bank-buzzers"]) .match-prop { --prop-scale: .72; min-height: 0; padding: 0 2px; }
+[data-match-layout="bank"] [data-match-style="bank-buzzers"] .match-control-list { flex-wrap: nowrap; align-items: center; justify-content: space-around; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] { display: flex; align-items: center; gap: 8px; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-caption { flex: 1 1 auto; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-control { min-height: 40px; }
+[data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button { --prop-size: 40px; --prop-scale: 1; flex-direction: row; gap: 6px; }
+#game .match-panel[data-match-layout="bank"] .match-dock > .match-entry { gap: 6px; }
+@media (min-height: 760px) { #game .match-panel[data-match-layout="bank"] { --bank-height: 84px; } }
+@media (min-width: 900px) and (min-height: 700px) {
+  #game .match-panel[data-match-layout="bank"] { --bank-height: 100px; }
+  [data-match-style="bank-table"] .match-cell { font-size: 15px; }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: 15px; }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: 13.5px; }
+}
+/* A phone held sideways keeps my move beside the table; the table scrolls inside its column as one piece. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] { overflow: hidden; --bank-height: 64px;
+    grid-template: "head head" auto "table dock" minmax(0, 1fr) / minmax(0, 1fr) clamp(240px, 38cqw, 340px) !important; }
+  #game .match-panel[data-match-layout="bank"][data-match-layout] .match-table { overflow: hidden auto; min-height: 0; container-type: inline-size; overscroll-behavior: contain; scrollbar-width: thin; }
+  #game .match-panel[data-match-layout="bank"][data-match-layout] .match-dock { flex-direction: column; flex-wrap: nowrap; overflow: visible; min-height: 0; }
+  #game .match-panel[data-match-layout="bank"][data-match-layout] .match-dock > * { flex: 0 0 auto; }
+  /* The notice row stands as a column beside the seats and banks, so all of it stays in view with the table. */
+  #game .match-panel[data-match-layout="bank"] .match-table .match-surfaces { grid-template-columns: minmax(0, 1fr) minmax(112px, 30%); align-items: start; }
+  #game .match-panel[data-match-layout="bank"] .match-surfaces > :not([data-match-style="bank-table"], [data-match-style="bank-notice"]) { grid-column: 1 / -1; }
+  [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-match-layout="bank"] [data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 54px; }
+}
 .match-prop-black-coin, .match-prop-white-coin { --prop-size: 60px; }
 .match-prop-black-coin > .match-token-label { color: #f4ead8; }
 .match-prop-white-coin > .match-token-label { color: #2b2118; text-shadow: none; }

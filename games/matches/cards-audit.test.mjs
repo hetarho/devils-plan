@@ -149,13 +149,15 @@ const put = (game, id, black, white) => {
 };
 const hand = (game, from, to, black, white) => {
   put(game, from, black, white);
-  const button = banks.view(game, from, 100).groups.flatMap(entry => entry.controls).find(control => control.action?.to === to);
+  const button = seatCells(banks.view(game, from, 100)).find(cell => cell.action?.to === to);
   assert.equal(banks.act(game, from, button.action, 100), true);
 };
 const answer = (game, id, value) => {
   const { entry } = banks.view(game, id, 200);
   return banks.act(game, id, { ...entry.action, [entry.field]: value }, 200);
 };
+const seatCells = view => board(view, "테이블").cells.filter(cell => cell.role === "seat");
+const notice = (view, role) => view.boards.find(entry => entry.style === "bank-notice").cells.filter(cell => cell.role === role && cell.text);
 const truth = game => game.banks.find(bank => bank.id === game.passed).coins[game.color];
 const points = game => seated(game).map(seat => seat.points);
 
@@ -182,8 +184,11 @@ test("Piggy Bank feeds the lower bank, announces the coins once, and lets the pa
   assert.equal(banks.act(game, first, { type: "pass", to: third }, 100), false, "at least one coin");
   put(game, first, 3, 2);
   assert.equal(banks.act(game, first, { type: "coin", index: 1, delta: 1 }, 100), false, "five coins at most");
-  const targets = banks.view(game, first, 100).groups.flatMap(entry => entry.controls).filter(control => control.action?.type === "pass");
-  assert.deepEqual(targets.map(control => control.action.to).sort(), game.order.slice(1).sort());
+  const offer = banks.view(game, first, 100);
+  const targets = seatCells(offer).filter(cell => cell.action?.type === "pass");
+  assert.deepEqual(targets.map(cell => cell.action.to).sort(), game.order.slice(1).sort());
+  assert.ok(targets.every(cell => cell.badge === "건네기" && cell.ariaLabel === `${cell.text}에게 건네기`));
+  assert.equal(offer.groups.flatMap(entry => entry.controls).some(control => control.action?.type === "pass"), false, "no separate row of pass buttons");
   assert.equal(banks.act(game, first, { type: "pass", to: third }, 100), true);
   assert.deepEqual(game.banks.find(bank => bank.id === 1).coins, [4, 3]);
   assert.deepEqual(game.banks.find(bank => bank.id === 5).coins, [1, 1]);
@@ -194,7 +199,7 @@ test("Piggy Bank feeds the lower bank, announces the coins once, and lets the pa
   assert.equal(game.dueAt, 20100);
   for (const viewer of [...game.order, "watcher"]) {
     const view = banks.view(game, viewer, 150);
-    assert.equal(board(view, "방금 건넨 저금통").cells[0].detail, "검정 3개 · 흰색 2개 넣음");
+    assert.deepEqual(notice(view, "said").map(cell => cell.text), ["검정 3 · 흰색 2"]);
     assert.equal(/검정 4|흰색 3개/.test(JSON.stringify(view)), false, "totals stay inside the bank");
   }
   assert.equal(answer(game, third, 4), true);
@@ -209,9 +214,68 @@ test("Piggy Bank feeds the lower bank, announces the coins once, and lets the pa
   hand(game, third, second, 0, 1);
   assert.deepEqual(game.banks.find(bank => bank.id === 3).coins, [1, 2], "the receiver feeds the bank already on the lower slot");
   assert.deepEqual([receiver.upper, receiver.lower], [null, 1]);
-  assert.equal(board(banks.view(game, first, 400), "방금 건넨 저금통").cells.length, 1, "no running history");
+  assert.equal(notice(banks.view(game, first, 400), "said").length, 1, "no running history");
   assert.equal(game.color, 1, "black, then white");
   assert.match(banks.view(game, second, 400).entry.label, /흰색/);
+});
+
+test("Piggy Bank shows a pass to the whole table for five seconds of server time and only the latest one", () => {
+  const game = start(banks, 4);
+  const [first, second, third, fourth] = game.order;
+  assert.equal(seatCells(banks.view(game, first, 50)).some(cell => cell.action), false, "no seat is a button before a coin is in");
+  put(game, first, 1, 0);
+  assert.equal(seatCells(banks.view(game, second, 50)).some(cell => cell.action), false, "nor outside my turn");
+  assert.equal(seatCells(banks.view(game, first, 50)).find(cell => cell.action?.to === first), undefined, "my own seat is no target");
+  assert.equal(banks.act(game, first, { type: "pass", to: third }, 1000), true);
+  for (const viewer of [first, third, fourth, "watcher"]) {
+    assert.deepEqual(notice(banks.view(game, viewer, 5999), "said").map(cell => cell.text), ["검정 1 · 흰색 0"]);
+    assert.deepEqual(notice(banks.view(game, viewer, 6000), "said"), [], "gone at the deadline");
+    assert.equal(/검정 1 · 흰색 0/.test(JSON.stringify(banks.view(game, viewer, 6000))), false, "nowhere else either");
+  }
+  assert.equal(banks.view(game, first, 3000).boards.filter(entry => entry.keep).length, 2, "the table and the notice row are kept");
+  assert.equal(game.dueAt, 21000, "the answer timer is independent of the notice");
+  assert.equal(banks.act(game, third, { type: "claim", value: 2 }, 2000), true);
+  assert.equal(game.dueAt, 12000, "the doubt window is independent of the notice");
+  const doubt = banks.view(game, fourth, 3000);
+  assert.deepEqual(notice(doubt, "answer").map(cell => [cell.text, cell.detail]), [["검정 2개", `${seated(game)[2].name} · 1번`]]);
+  for (const id of [first, second, fourth]) banks.act(game, id, { type: "trust" }, 3000);
+  hand(game, third, second, 0, 2);
+  assert.deepEqual(notice(banks.view(game, fourth, 100), "said").map(cell => cell.text), ["검정 0 · 흰색 2"], "a newer pass replaces it");
+  assert.equal(banks.act(game, first, { type: "vote" }, 150), true);
+  assert.equal(banks.act(game, third, { type: "vote" }, 150), true);
+  assert.equal(banks.act(game, fourth, { type: "vote" }, 150), true);
+  assert.equal(game.phase, "reset");
+  assert.deepEqual(notice(banks.view(game, fourth, 160), "said"), [], "starting a reset clears it");
+});
+
+test("Piggy Bank shows the reset challenge's question and only the latest answer, for five seconds", () => {
+  const game = start(banks, 4);
+  const [first, second, third, fourth] = game.order;
+  for (const id of [first, third, fourth]) assert.equal(banks.act(game, id, { type: "vote" }, 100), true);
+  assert.equal(banks.act(game, second, { type: "dare" }, 200), true);
+  const asked = view => board(view, "테이블").cells.filter(cell => cell.role === "asked").map(cell => cell.text);
+  for (const viewer of [first, second, "watcher"]) {
+    const view = banks.view(game, viewer, 300);
+    assert.deepEqual(asked(view), ["1번"]);
+    assert.deepEqual(notice(view, "said").map(cell => [cell.text, cell.detail]), [["1번 검정", "질문 1/10"]]);
+    assert.deepEqual(notice(view, "answer"), []);
+  }
+  assert.equal(banks.act(game, second, { type: "count", value: 7 }, 1000), true);
+  assert.equal(banks.act(game, second, { type: "count", value: 4 }, 2000), true);
+  for (const viewer of [first, second, "watcher"]) {
+    const view = banks.view(game, viewer, 6999);
+    assert.deepEqual(notice(view, "answer").map(cell => cell.text), ["4개"], "only the latest answer");
+    assert.equal(/7개|"7"/.test(JSON.stringify(view)), false, "no answer history");
+    assert.equal(/정답|틀림|맞음/.test(JSON.stringify(view)), false, "no correctness during the challenge");
+    assert.deepEqual(asked(view), ["2번"]);
+    assert.equal(notice(view, "said")[0].detail, "질문 3/10");
+    assert.deepEqual(notice(banks.view(game, viewer, 7000), "answer"), [], "expired after five seconds");
+  }
+  for (let spot = 2; spot < 10; spot += 1) banks.act(game, second, { type: "count", value: 1 }, 3000);
+  assert.equal(game.phase, "deposit");
+  const after = banks.view(game, first, 3001);
+  assert.deepEqual(notice(after, "answer"), [], "the result replaces the answer");
+  assert.match(notice(after, "opened")[0].text, /도전 실패 −2/);
 });
 
 test("Piggy Bank opens a doubted bank, moves one point each way and restarts from the penalised player with a new number", () => {
@@ -226,7 +290,8 @@ test("Piggy Bank opens a doubted bank, moves one point each way and restarts fro
   assert.deepEqual([seated(game)[1].upper, seated(game)[1].lower], [6, 2]);
   assert.equal(seated(game)[2].upper, null);
   assert.equal(game.active, second);
-  assert.match(board(banks.view(game, "watcher", 300), "최근 개봉").cells[0].text, /1번 · 검정 3개 · 흰색 2개/);
+  assert.match(notice(banks.view(game, "watcher", 300), "opened")[0].text, /1번 · 검정 3 · 흰색 2/);
+  assert.equal(notice(banks.view(game, "watcher", 300), "said").length, 0, "opening the bank clears the announcement");
   hand(game, second, fourth, 1, 0);
   assert.equal(game.color, 1);
   assert.equal(answer(game, fourth, truth(game) + 1), true);
