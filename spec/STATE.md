@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T130 | Port the catalogue, pieces and level tables | ARCH GAMES | T129 | todo | - |
 | T131 | Port the shared helpers of the match families | ARCH | T129 | todo | - |
 | T132 | Define the client and server message contracts and the room and match views | ARCH PLAY GAMES | T129 T130 | todo | - |
 | T133 | Generate golden records from the legacy engines | ARCH | T129 | todo | - |
@@ -99,4 +98,5 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T130 T131 T133
+- gusta-implement-task T132
+- gusta-implement-task T131 T133
