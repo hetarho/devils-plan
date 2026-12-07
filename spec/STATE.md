@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 30 | 30 | - | 0 |
-| PLAY | 11 | 11 | - | 1 |
+| PLAY | 12 | 12 | - | 1 |
 
 ## review
 | id | st |
@@ -40,6 +40,7 @@
 | T114 | The game picker shows what the chosen difficulty sets for the chosen game | DESIGN GAMES PLAY | T113 | todo | - |
 | T115 | The 한 판 더 choice and a running game's information show the level's values | DESIGN GAMES PLAY | T114 | todo | - |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
+| T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
