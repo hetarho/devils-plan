@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| start | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T12:21Z | 2026-12-07T12:52Z | T180 | gusta-session-start-start-34c41dc5 | 7e9e2ac061ee | 7814afffb68b03a316e6dc22 |
+| start | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T12:21Z | 2026-12-07T12:53Z | - | gusta-session-start-start-34c41dc5 | 7e9e2ac061ee | 7814afffb68b03a316e6dc22 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -124,8 +124,10 @@
 | T131 | rbld | gusta-session-start-rbld-0936426d | 27b25f9d2f38 | 2026-12-07T10:54Z |
 | T133 | start | gusta-session-start-start-34c41dc5 | 6658c44 | 2026-12-07T12:21Z |
 | T154 | start | gusta-session-start-start-34c41dc5 | 9a725c7f9512 | 2026-12-07T12:32Z |
+| T180 | start | gusta-session-start-start-34c41dc5 | 7e9e2ac061ee | 2026-12-07T12:53Z |
 
 ## log
+- 261207 T180 done
 - 261207 gusta-create-task T194 split from T180 (game scenarios after T193); T180 dep drops T193; T190 dep adds T194
 - 261207 gusta-create-task T193 (match turn key for T180 AC1/AC3); T180 dep += T193
 - 261207 T154 done
@@ -145,4 +147,3 @@
 - 261207 T159 done
 - 261207 T158 wiring gap moved into T160 (touches main.ts, ws/hub.ts)
 - 261207 T158 done
-- 261207 T157 done
