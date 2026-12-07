@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T133 | Generate golden records from the legacy engines | ARCH | T129 | doing@261207.start | - |
 | T134 | Port the Cube Count and Flags engine | ARCH GAMES PLAY | T131 T132 T133 | todo | engine-obs |
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
@@ -82,6 +81,6 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T133
 - gusta-implement-task T154
 - gusta-implement-task T180
+- gusta-implement-task T134 T135 T136
