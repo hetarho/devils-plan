@@ -65,21 +65,44 @@ test('a restart in the middle of a game keeps the game running', async ({ browse
   try {
     await enter(host.page, host.name);
     await enter(guest.page, guest.name);
-    await openCasualRoom(host.page, title);
+    const code = await openCasualRoom(host.page, title);
     await joinRoom(guest.page, title);
     await addBot(host.page);
     await startGame(host.page, '달라진 그림 찾기');
     const ready = (page: Page) => page.getByRole('button', { name: '다 외웠어요' });
     for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
 
-    await restartServer(host.page, 'e2e');
+    // Ready can still be visible in the cached scene while a new socket takes the room seat.
+    const resumed = [host, guest].map(async ({ page }) => {
+      const socket = await page.waitForEvent('websocket', { timeout: 15_000 });
+      return socket.waitForEvent('framereceived', {
+        timeout: 15_000,
+        predicate: ({ payload }) => {
+          const message = JSON.parse(payload.toString()) as {
+            type: string;
+            view?: { code: string; stage: string; gameId: string };
+          };
+          return (
+            message.type === 'view' &&
+            message.view?.code === code &&
+            message.view.gameId === 'spot-diff' &&
+            message.view.stage === 'question'
+          );
+        },
+      });
+    });
+    await Promise.all([restartServer(host.page, 'e2e'), ...resumed]);
 
-    // The same build version reconnects without a reload, back into the scene that was running.
+    // Each resumed player can take an action in the same scene and both see it advance.
     for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
-    for (const { page } of [host, guest]) await ready(page).click();
-    for (const { page } of [host, guest]) {
-      await expect(page.getByText('가림막 뒤에서 소품을 바꾸는 중').first()).toBeVisible();
-    }
+    await ready(host.page).click();
+    await expect(host.page.getByText('다른 참가자를 기다리는 중', { exact: true })).toBeVisible();
+    await ready(guest.page).click();
+    await Promise.all(
+      [host, guest].map(({ page }) =>
+        expect(page.getByRole('heading', { name: '가림막 뒤에서 소품을 바꾸는 중' })).toBeVisible(),
+      ),
+    );
   } finally {
     await closePlayers([host, guest]);
   }
