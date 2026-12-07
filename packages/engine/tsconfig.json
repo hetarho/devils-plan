@@ -1,9 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "../../.tmp/tsc/engine",
-    "tsBuildInfoFile": "../../.tmp/tsc/engine.tsbuildinfo"
+    "tsBuildInfoFile": "../../.tmp/tsc/engine.tsbuildinfo",
+    "resolveJsonModule": true
   },
-  "include": ["src"]
+  "include": ["src", "test/fixtures/*.json"]
 }

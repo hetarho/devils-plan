@@ -1,0 +1,1738 @@
+{
+  "players": [
+    {
+      "id": "p0",
+      "bot": true,
+      "botDifficulty": "beginner"
+    },
+    {
+      "id": "p1",
+      "bot": true,
+      "botDifficulty": "easy"
+    },
+    {
+      "id": "p2",
+      "bot": true,
+      "botDifficulty": "normal"
+    },
+    {
+      "id": "p3",
+      "bot": true,
+      "botDifficulty": "hard"
+    },
+    {
+      "id": "p4",
+      "bot": true,
+      "botDifficulty": "expert"
+    },
+    {
+      "id": "human",
+      "bot": false
+    },
+    {
+      "id": "fallback",
+      "bot": true
+    }
+  ],
+  "puzzles": {
+    "cube": {
+      "view": {
+        "board": [
+          [1, 2],
+          [3, 0]
+        ],
+        "input": {
+          "mode": "number",
+          "min": 1,
+          "max": 60
+        }
+      },
+      "sample": 17
+    },
+    "flag": {
+      "view": {
+        "input": {
+          "mode": "pick",
+          "options": [
+            {
+              "value": "f0",
+              "label": "f0",
+              "detail": ""
+            },
+            {
+              "value": "f1",
+              "label": "f1",
+              "detail": ""
+            },
+            {
+              "value": "f2",
+              "label": "f2",
+              "detail": ""
+            },
+            {
+              "value": "f3",
+              "label": "f3",
+              "detail": ""
+            },
+            {
+              "value": "f4",
+              "label": "f4",
+              "detail": ""
+            },
+            {
+              "value": "f5",
+              "label": "f5",
+              "detail": ""
+            },
+            {
+              "value": "f6",
+              "label": "f6",
+              "detail": ""
+            },
+            {
+              "value": "f7",
+              "label": "f7",
+              "detail": ""
+            },
+            {
+              "value": "f8",
+              "label": "f8",
+              "detail": ""
+            },
+            {
+              "value": "f9",
+              "label": "f9",
+              "detail": ""
+            },
+            {
+              "value": "f10",
+              "label": "f10",
+              "detail": ""
+            },
+            {
+              "value": "f11",
+              "label": "f11",
+              "detail": ""
+            }
+          ],
+          "min": 3,
+          "max": 3,
+          "ordered": false,
+          "embedded": false
+        }
+      },
+      "sample": ["f2", "f5", "f9"]
+    }
+  },
+  "cases": [
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11226,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 14040,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15484,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17047,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 17704,
+          "value": 20
+        },
+        {
+          "id": "p1",
+          "at": 19304,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21406,
+          "value": 24
+        },
+        {
+          "id": "p0",
+          "at": 23006,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11226,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 11533,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15484,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17047,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 17704,
+          "value": 20
+        },
+        {
+          "id": "p1",
+          "at": 19304,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21406,
+          "value": 24
+        },
+        {
+          "id": "p0",
+          "at": 23006,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11226,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 14040,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15484,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17047,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 17704,
+          "value": 20
+        },
+        {
+          "id": "p1",
+          "at": 19304,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21406,
+          "value": 24
+        },
+        {
+          "id": "p0",
+          "at": 23006,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 9222,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15188,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 25117,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25860,
+          "value": 11
+        },
+        {
+          "id": "p2",
+          "at": 27078,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28718,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 49283,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 9222,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 13058,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15188,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25860,
+          "value": 11
+        },
+        {
+          "id": "p2",
+          "at": 27078,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28718,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 49283,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 0,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 9222,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15188,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 25117,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25860,
+          "value": 11
+        },
+        {
+          "id": "p2",
+          "at": 27078,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28718,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 49283,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 0,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6373,
+          "value": ["f5", "f2", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 7431,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p1",
+          "at": 7520,
+          "value": ["f5", "f3", "f4"]
+        },
+        {
+          "id": "p2",
+          "at": 7887,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "fallback",
+          "at": 8674,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p0",
+          "at": 9368,
+          "value": ["f8", "f4", "f6"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 0,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6373,
+          "value": ["f5", "f2", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 7431,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p1",
+          "at": 7520,
+          "value": ["f5", "f3", "f4"]
+        },
+        {
+          "id": "fallback",
+          "at": 7783,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p2",
+          "at": 7887,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "p0",
+          "at": 9368,
+          "value": ["f8", "f4", "f6"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 0,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6373,
+          "value": ["f5", "f2", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 7431,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p1",
+          "at": 7520,
+          "value": ["f5", "f3", "f4"]
+        },
+        {
+          "id": "p2",
+          "at": 7887,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "fallback",
+          "at": 8674,
+          "value": ["f9", "f2", "f5"]
+        },
+        {
+          "id": "p0",
+          "at": 9368,
+          "value": ["f8", "f4", "f6"]
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10026,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 11582,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 15944,
+          "value": 18
+        },
+        {
+          "id": "p1",
+          "at": 17303,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 17544,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 18649,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21410,
+          "value": 22
+        },
+        {
+          "id": "p0",
+          "at": 23010,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10026,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 11582,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 14454,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 17303,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 18649,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21410,
+          "value": 22
+        },
+        {
+          "id": "p0",
+          "at": 23010,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10026,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 11582,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 15944,
+          "value": 18
+        },
+        {
+          "id": "p1",
+          "at": 17303,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 17544,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 18649,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 21410,
+          "value": 22
+        },
+        {
+          "id": "p0",
+          "at": 23010,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 12041,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15685,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 24504,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25864,
+          "value": 11
+        },
+        {
+          "id": "p1",
+          "at": 26195,
+          "value": 18
+        },
+        {
+          "id": "fallback",
+          "at": 27315,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 48278,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 48775,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 12041,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 14157,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15685,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 24504,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25864,
+          "value": 11
+        },
+        {
+          "id": "p1",
+          "at": 26195,
+          "value": 18
+        },
+        {
+          "id": "p0",
+          "at": 48278,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 48775,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 1,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 12041,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 15685,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 24504,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25864,
+          "value": 11
+        },
+        {
+          "id": "p1",
+          "at": 26195,
+          "value": 18
+        },
+        {
+          "id": "fallback",
+          "at": 27315,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 48278,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 48775,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 1,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6330,
+          "value": ["f2", "f1", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 6594,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 7431,
+          "value": ["f9", "f1", "f3"]
+        },
+        {
+          "id": "fallback",
+          "at": 7893,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p1",
+          "at": 8205,
+          "value": ["f3", "f7", "f9"]
+        },
+        {
+          "id": "p0",
+          "at": 9369,
+          "value": ["f8", "f0", "f3"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 1,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6330,
+          "value": ["f2", "f1", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 6594,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "fallback",
+          "at": 7165,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 7431,
+          "value": ["f9", "f1", "f3"]
+        },
+        {
+          "id": "p1",
+          "at": 8205,
+          "value": ["f3", "f7", "f9"]
+        },
+        {
+          "id": "p0",
+          "at": 9369,
+          "value": ["f8", "f0", "f3"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 1,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 6330,
+          "value": ["f2", "f1", "f9"]
+        },
+        {
+          "id": "p3",
+          "at": 6594,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 7431,
+          "value": ["f9", "f1", "f3"]
+        },
+        {
+          "id": "fallback",
+          "at": 7893,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p1",
+          "at": 8205,
+          "value": ["f3", "f7", "f9"]
+        },
+        {
+          "id": "p0",
+          "at": 9369,
+          "value": ["f8", "f0", "f3"]
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10484,
+          "value": 16
+        },
+        {
+          "id": "p4",
+          "at": 12084,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 13736,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 16252,
+          "value": 14
+        },
+        {
+          "id": "p2",
+          "at": 16254,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 17852,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 20464,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23145,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10484,
+          "value": 16
+        },
+        {
+          "id": "p4",
+          "at": 12084,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 13110,
+          "value": 15
+        },
+        {
+          "id": "p3",
+          "at": 13736,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 14710,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 16254,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 20464,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23145,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 10484,
+          "value": 16
+        },
+        {
+          "id": "p4",
+          "at": 12084,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 13736,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 16252,
+          "value": 14
+        },
+        {
+          "id": "p2",
+          "at": 16254,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 17852,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 20464,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23145,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11168,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 16474,
+          "value": 19
+        },
+        {
+          "id": "p1",
+          "at": 24725,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 26023,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 26473,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 31501,
+          "value": 14
+        },
+        {
+          "id": "p3",
+          "at": 38873,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 55148,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11168,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 16251,
+          "value": 15
+        },
+        {
+          "id": "p3",
+          "at": 16474,
+          "value": 19
+        },
+        {
+          "id": "p1",
+          "at": 24725,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 26023,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 26473,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 38873,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 39898,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 42,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11168,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 16474,
+          "value": 19
+        },
+        {
+          "id": "p1",
+          "at": 24725,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 26023,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 26473,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 31501,
+          "value": 14
+        },
+        {
+          "id": "p3",
+          "at": 38873,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 55148,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 42,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6486,
+          "value": ["f2", "f9", "f1"]
+        },
+        {
+          "id": "p4",
+          "at": 7045,
+          "value": ["f2", "f5", "f9"]
+        },
+        {
+          "id": "fallback",
+          "at": 7084,
+          "value": ["f3", "f5", "f6"]
+        },
+        {
+          "id": "p2",
+          "at": 7921,
+          "value": ["f2", "f6", "f9"]
+        },
+        {
+          "id": "p1",
+          "at": 9290,
+          "value": ["f11", "f2", "f10"]
+        },
+        {
+          "id": "p0",
+          "at": 9434,
+          "value": ["f3", "f4", "f0"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 42,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6486,
+          "value": ["f2", "f9", "f1"]
+        },
+        {
+          "id": "fallback",
+          "at": 6525,
+          "value": ["f5", "f2", "f9"]
+        },
+        {
+          "id": "p4",
+          "at": 7045,
+          "value": ["f2", "f5", "f9"]
+        },
+        {
+          "id": "p2",
+          "at": 7921,
+          "value": ["f2", "f6", "f9"]
+        },
+        {
+          "id": "p1",
+          "at": 9290,
+          "value": ["f11", "f2", "f10"]
+        },
+        {
+          "id": "p0",
+          "at": 9434,
+          "value": ["f3", "f4", "f0"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 42,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6486,
+          "value": ["f2", "f9", "f1"]
+        },
+        {
+          "id": "p4",
+          "at": 7045,
+          "value": ["f2", "f5", "f9"]
+        },
+        {
+          "id": "fallback",
+          "at": 7084,
+          "value": ["f3", "f5", "f6"]
+        },
+        {
+          "id": "p2",
+          "at": 7921,
+          "value": ["f2", "f6", "f9"]
+        },
+        {
+          "id": "p1",
+          "at": 9290,
+          "value": ["f11", "f2", "f10"]
+        },
+        {
+          "id": "p0",
+          "at": 9434,
+          "value": ["f3", "f4", "f0"]
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11302,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 13215,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 16209,
+          "value": 22
+        },
+        {
+          "id": "p1",
+          "at": 17809,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17877,
+          "value": 21
+        },
+        {
+          "id": "fallback",
+          "at": 18671,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 19477,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23003,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11302,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 13215,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 15392,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 16209,
+          "value": 22
+        },
+        {
+          "id": "p1",
+          "at": 17809,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17877,
+          "value": 21
+        },
+        {
+          "id": "p2",
+          "at": 19477,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23003,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p4",
+          "at": 11302,
+          "value": 17
+        },
+        {
+          "id": "p3",
+          "at": 13215,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 16209,
+          "value": 22
+        },
+        {
+          "id": "p1",
+          "at": 17809,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 17877,
+          "value": 21
+        },
+        {
+          "id": "fallback",
+          "at": 18671,
+          "value": 17
+        },
+        {
+          "id": "p2",
+          "at": 19477,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 23003,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 11763,
+          "value": 17
+        },
+        {
+          "id": "p4",
+          "at": 11769,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 24965,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25857,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28809,
+          "value": 23
+        },
+        {
+          "id": "p2",
+          "at": 31991,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 52406,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 11763,
+          "value": 17
+        },
+        {
+          "id": "p4",
+          "at": 11769,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 12982,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25857,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28809,
+          "value": 23
+        },
+        {
+          "id": "p2",
+          "at": 31991,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 52406,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "cube",
+      "seed": 4294967295,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 20000,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 11763,
+          "value": 17
+        },
+        {
+          "id": "p4",
+          "at": 11769,
+          "value": 17
+        },
+        {
+          "id": "fallback",
+          "at": 24965,
+          "value": 17
+        },
+        {
+          "id": "p0",
+          "at": 25857,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 28809,
+          "value": 23
+        },
+        {
+          "id": "p2",
+          "at": 31991,
+          "value": 17
+        },
+        {
+          "id": "p1",
+          "at": 52406,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 4294967295,
+      "difficulty": "normal",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6368,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "p4",
+          "at": 6417,
+          "value": ["f9", "f5", "f2"]
+        },
+        {
+          "id": "fallback",
+          "at": 7054,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 8344,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p0",
+          "at": 9366,
+          "value": ["f2", "f7", "f11"]
+        },
+        {
+          "id": "p1",
+          "at": 9836,
+          "value": ["f3", "f2", "f0"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 4294967295,
+      "difficulty": "hard",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6368,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "p4",
+          "at": 6417,
+          "value": ["f9", "f5", "f2"]
+        },
+        {
+          "id": "fallback",
+          "at": 6501,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 8344,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p0",
+          "at": 9366,
+          "value": ["f2", "f7", "f11"]
+        },
+        {
+          "id": "p1",
+          "at": 9836,
+          "value": ["f3", "f2", "f0"]
+        }
+      ]
+    },
+    {
+      "puzzle": "flag",
+      "seed": 4294967295,
+      "difficulty": "bogus",
+      "readyAt": 5000,
+      "cubeLock": 0,
+      "answers": [
+        {
+          "id": "p3",
+          "at": 6368,
+          "value": ["f2", "f9", "f5"]
+        },
+        {
+          "id": "p4",
+          "at": 6417,
+          "value": ["f9", "f5", "f2"]
+        },
+        {
+          "id": "fallback",
+          "at": 7054,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p2",
+          "at": 8344,
+          "value": ["f5", "f9", "f2"]
+        },
+        {
+          "id": "p0",
+          "at": 9366,
+          "value": ["f2", "f7", "f11"]
+        },
+        {
+          "id": "p1",
+          "at": 9836,
+          "value": ["f3", "f2", "f0"]
+        }
+      ]
+    }
+  ]
+}
