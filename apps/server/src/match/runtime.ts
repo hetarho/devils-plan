@@ -79,7 +79,7 @@ const text = (value: unknown, fallback: string | number): string =>
  * engine state (the legacy `matchTurn`). The view carries the same key, so the two cannot drift (PLAY-8).
  */
 export const matchTurn = (state: unknown): string =>
-  `${text(field(state, 'phase'), '')}/${text(field(state, 'round'), 0)}/${text(field(state, 'turn'), 0)}`;
+  `${text(field(state, 'phase'), '')}/${text(field(state, 'round'), 0)}/${text(field(state, 'turn') ?? field(state, 'revision'), 0)}`;
 
 /** The engine's view plus the turn key and round, as the legacy `runningMatch` sent it. */
 const runningMatch = (engine: AnyEngine, state: unknown, viewer: number | 'spectator') => {

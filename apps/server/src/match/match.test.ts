@@ -320,6 +320,39 @@ describe('match runtime', () => {
     expect(a.inbox.at(-1)).toMatchObject({ type: 'view' });
     expect(room.match?.state).toEqual(before);
   });
+  it('accepts the Gomoku revision shown to the player and rejects that revision after it changes', async () => {
+    const gomoku = await loadEngine('link-auction');
+    const { room, a, b } = setup(new Map([['link-auction', gomoku]]));
+    a.send({ type: 'room.seat', slot: 3, occupied: false });
+    a.send({ type: 'room.start', game: 'link-auction' });
+    expect(a.inbox.at(-1)).toMatchObject({ type: 'view', view: { gameId: 'link-auction' } });
+    const view = roomViewSchema.parse(a.last()).gomoku as {
+      phase: string;
+      round: number;
+      turn: number;
+      activeId: string | null;
+      seats: { id: string; name: string }[];
+    };
+    expect(view).toMatchObject({ phase: 'target', round: 1, turn: 1 });
+    const selector = view.seats.find((seat) => seat.id === view.activeId);
+    const player = selector?.name === '호스트' ? a : b;
+
+    const message = {
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: `${view.phase}/${String(view.round)}/${String(view.turn)}`,
+      action: { type: 'target', action: 'target', start: 0, end: 2 },
+    };
+    player.send(message);
+    expect(player.last()?.gomoku).toMatchObject({ phase: 'bid', turn: 2, marks: [0, 1, 2] });
+
+    const before = structuredClone(room.match?.state);
+    player.send(message);
+    expect(player.inbox.at(-2)).toMatchObject({ type: 'rejected', code: 'stale_turn' });
+    expect(room.match?.state).toEqual(before);
+  });
+
   it('plays a quiz game through its own requests: the round fields sit at the room root, the puzzle alone under `puzzle`', async () => {
     const cube = await loadEngine('cube-count');
     const { room, matches, host, a } = setup(new Map([['cube-count', cube]]));

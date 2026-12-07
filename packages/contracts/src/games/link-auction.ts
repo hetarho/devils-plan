@@ -31,7 +31,7 @@ export const view = z.object({
     z.object({
       id: z.string(),
       name: z.string(),
-      bot: z.boolean(),
+      bot: z.boolean().default(false),
       color: z.int().nonnegative(),
       locked: z.boolean(),
     }),
