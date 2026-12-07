@@ -15,8 +15,18 @@ const pieces = () => ({ available: () => 0, spend() {} });
 async function scriptFor(id) {
   const file = resolve(root, "scripts/golden/scripts", `${id}.mjs`);
   if (existsSync(file)) return (await import(pathToFileURL(file).href)).moves;
-  // Without a script the act seat sends one unknown move, so every record still exercises a rejection.
-  return (_view, acts) => acts === 0 ? [{ type: "golden-probe" }] : [];
+  return pressControls;
+}
+
+// Without a script the act seat first sends one unknown move, so every record exercises a rejection, then presses
+// the enabled controls its view offers in turn, as a player would.
+function pressControls(view, acts) {
+  if (acts === 0) return [{ type: "golden-probe" }];
+  const controls = (view?.groups ?? []).flatMap(group => group.controls ?? []).filter(control => control.action && !control.disabled);
+  const entry = view?.entry?.action && view.entry.field
+    ? [{ action: { ...view.entry.action, [view.entry.field]: view.entry.max ?? view.entry.min ?? 0 } }] : [];
+  const choices = [...controls, ...entry];
+  return choices.length ? [choices[acts % choices.length].action] : [];
 }
 
 function recordMatch(id, rules, seats, botLevel, seed, moves) {
@@ -34,7 +44,9 @@ function recordMatch(id, rules, seats, botLevel, seed, moves) {
   const steps = [{ now, input: { kind: "create" }, ...snapshot() }];
   const pending = [];
   for (let index = 0; index < maxSteps && !game.result; index += 1) {
-    if (!pending.length) pending.push(...moves(plain(rules.view(game, "p0", now)), steps.filter(step => step.input.kind === "act").length));
+    // A move script is asked once after each create or advance; the moves it returns are played before the next advance.
+    if (!pending.length && steps.at(-1).input.kind !== "act")
+      pending.push(...moves(plain(rules.view(game, "p0", now)), steps.filter(step => step.input.kind === "act").length));
     const action = pending.shift();
     if (action !== undefined) {
       let reason;
