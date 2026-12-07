@@ -89,6 +89,7 @@
 - 261207 decided T192: challenge-view.js (the puzzle grids and answer form of Cube Count and Flags) is not ported in T192: it belongs to T167's games/cube-count and games/flag-memory screens (alt: duplicate it under results/ | park); T192 covers the result sheet, 한 판 더 and the tournament board.
 - 261207 decided T180: T180은 게임 엔진이 모두 notPorted라 게임 시작이 거절되어 AC1(결과까지 진행)·AC3(게임 중 재시작)을 지금 끝낼 수 없음 → 하네스와 가능한 시나리오(PLAY-13 재개, 로비·봇·피커, 재시작 후 방 유지·버전 새로고침)를 먼저 올리고 게임 부분은 test.fixme로 두며 T180 dep에 T154(네모 세기·달라진 그림 찾기, 일반 렌더러)를 추가 (대안: T134 큐브 세기 — 전용 화면 T167까지 기다려야 함 | AC를 로비까지로 낮춤 — 계약상 불가)
 - 261207 decided T180: T180 runs on codex/gpt-6.1-terra@ultra instead of claude/opus@high: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
+- 261207 decided T180: Restore the runnable order T131 and T133, then T154, then T180; keep the existing T180 dependencies and acceptance unchanged because the engine prerequisite is approved but unfinished (alternative: rerun T180 now, which still cannot start a game).
 
 ## unlanded
 | id | tag | branch | commit | at |
