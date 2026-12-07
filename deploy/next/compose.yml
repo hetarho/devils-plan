@@ -1,0 +1,99 @@
+# The rebuilt stack on the shared VPS (ARCH-9, ARCH-12): /srv/devils-plan-next with an untracked .env
+# beside this file. deploy/next/rollout.sh fills the .env (image tags, upstream aliases, database
+# password) and rolls the services out in order: db, migrate, api, static.
+# TLS and routing are not here: the shared Caddy at /srv/edge owns 80/443 and reaches api and static
+# over the external `edge` network by their aliases (deploy/edge/conf.d/devils-plan-next.caddy).
+# The database stays on this stack's own network; only api and static join `edge`.
+name: devils-plan-next
+
+x-db-url: &db-url postgres://devils_plan:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/devils_plan
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: devils_plan
+      POSTGRES_USER: devils_plan
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    # Sized for the 128 MB cap (ARCH-9); rollout.sh checks the VPS can hold it before the first start.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - effective_cache_size=64MB
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=16MB
+      - -c
+      - max_connections=20
+    mem_limit: 128m
+    memswap_limit: 128m
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U devils_plan -d devils_plan']
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 2s
+      retries: 3
+    networks:
+      - default
+
+  api:
+    image: ${API_IMAGE:-ghcr.io/hetarho/devils-plan-api}:${API_TAG:?Set the api image tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: *db-url
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - '8080'
+    mem_limit: 192m
+    memswap_limit: 256m
+    # SIGTERM closes the sockets and flushes the rooms to the database (apps/server/src/main.ts).
+    stop_grace_period: 10s
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/api/health']
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      start_interval: 2s
+      retries: 3
+    networks:
+      default:
+      edge:
+        aliases:
+          - ${API_UPSTREAM:?Set API_UPSTREAM}
+
+  static:
+    image: ${STATIC_IMAGE:-ghcr.io/hetarho/devils-plan-static}:${STATIC_TAG:?Set the static image tag}
+    restart: unless-stopped
+    expose:
+      - '8080'
+    mem_limit: 64m
+    memswap_limit: 96m
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 2s
+      retries: 3
+    networks:
+      edge:
+        aliases:
+          - ${STATIC_UPSTREAM:?Set STATIC_UPSTREAM}
+
+volumes:
+  db-data:
+
+networks:
+  default:
+  edge:
+    external: true # one-time on the VPS: docker network create edge
+    name: ${EDGE_NETWORK:-edge}

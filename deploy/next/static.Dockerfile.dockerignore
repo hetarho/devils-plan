@@ -1,0 +1,13 @@
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!packages/
+!apps/web/
+!apps/server/package.json
+!deploy/next/static.Caddyfile
+**/node_modules
+**/dist
+**/*.test.ts
+**/*.test.tsx
