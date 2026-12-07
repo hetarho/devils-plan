@@ -26,6 +26,8 @@ export interface Reference {
 export interface ReferenceContext {
   seats: number;
   variant: string | undefined;
+  /** The seat's own name, which some views use to label what belongs to it. */
+  name: string;
 }
 
 /** The score of every seat by seat index for a finished game. */
@@ -189,9 +191,13 @@ export async function playMatch(adapter: Adapter, spec: MatchSpec): Promise<Matc
   const references = players
     .map((player, seat) => ({ player, seat }))
     .filter(({ player }) => !player.bot)
-    .map(({ seat }, order) => ({
+    .map(({ player, seat }, order) => ({
       seat,
-      reference: adapter.reference(seat, seed * 7 + order + 1, { seats, variant }),
+      reference: adapter.reference(seat, seed * 7 + order + 1, {
+        seats,
+        variant,
+        name: player.name,
+      }),
     }));
   const tick = adapter.tick ?? DEFAULT_TICK;
   let now = 0;

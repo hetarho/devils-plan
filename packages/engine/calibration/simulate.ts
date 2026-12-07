@@ -18,7 +18,15 @@ import { createGomokuReference } from './reference-gomoku.ts';
 import { createPiggyReference, createWordReference, loadWordData } from './reference-bluff-word.ts';
 import { createCodeReference, createCardMemoryReference } from './reference-cards-memory.ts';
 import { createGemReference, createHitReference } from './reference-cards-trade.ts';
-import { createEitherReference, type CubeReference } from './reference-either.ts';
+import { createEitherReference } from './reference-either.ts';
+import { createEquationReference, createGradationReference } from './reference-duels.ts';
+import { createFenceReference, createTowerReference } from './reference-logic.ts';
+import { createAuctionReference, createMarketReference } from './reference-market-auction.ts';
+import {
+  createCubeReference,
+  createCubeSeatReference,
+  createFlagSeatReference,
+} from './reference-quiz.ts';
 import { createHeavyReference } from './reference-heavy.ts';
 import { createRectReference, createSpotReference } from './reference-arena-races.ts';
 import { createRouletteReference } from './reference-roulette.ts';
@@ -46,11 +54,6 @@ const pending =
   () => {
     throw new Error(`the ${game} reference player is not ported yet (${task})`);
   };
-
-/** Either Or's cube stage counts with the cube reference of reference-quiz, which T188 ports. */
-const pendingCube = (): CubeReference => {
-  throw new Error('the Either Or cube-stage reference is not ported yet (T188)');
-};
 
 /** Demo reference for the harness: it plays the first control its own view offers and waits otherwise. It shows
  *  the loop works; it is not an average player and its rates are not calibration results. */
@@ -147,13 +150,13 @@ export const adapters: Record<string, Adapter> = {
   market: {
     game: 'market',
     seats: 4,
-    reference: pending('Mystery Exchange', 'T188'),
+    reference: createMarketReference,
     options: withPieces,
   },
   'auction-mosaic': {
     game: 'auction-mosaic',
     seats: 4,
-    reference: pending('Auction Bingo', 'T188'),
+    reference: createAuctionReference,
     options: withPieces,
   },
   // Rectangle Count, individual: every seat plays alone, ranked by the match's own order. `--variant exile` swaps in
@@ -212,8 +215,8 @@ export const adapters: Record<string, Adapter> = {
     },
     tick: 1000,
   },
-  gradation: { game: 'gradation', seats: 3, reference: pending('Gradation', 'T188') },
-  'equation-code': { game: 'equation-code', seats: 2, reference: pending('Equation Code', 'T188') },
+  gradation: { game: 'gradation', seats: 3, reference: createGradationReference },
+  'equation-code': { game: 'equation-code', seats: 2, reference: createEquationReference },
   // Exile races: every match deals its own board, so N matches are N legal boards.
   'piece-fit': {
     game: 'piece-fit',
@@ -230,13 +233,13 @@ export const adapters: Record<string, Adapter> = {
   'loop-fence': {
     game: 'loop-fence',
     seats: 4,
-    reference: pending('Loop Fence', 'T188'),
+    reference: createFenceReference,
     tick: Infinity,
   },
   'equation-tower': {
     game: 'equation-tower',
     seats: 3,
-    reference: pending('Equation Tower', 'T188'),
+    reference: createTowerReference,
     tick: 1000,
   },
   'memory-hands': {
@@ -256,7 +259,7 @@ export const adapters: Record<string, Adapter> = {
   'branch-choice': {
     game: 'branch-choice',
     seats: 4,
-    reference: createEitherReference(pendingCube),
+    reference: createEitherReference(createCubeReference),
     options: withPieces,
     tick: 250,
     stages: {
@@ -283,13 +286,13 @@ export const adapters: Record<string, Adapter> = {
   'cube-count': {
     game: 'cube-count',
     seats: 4,
-    reference: pending('Cube Count', 'T188'),
+    reference: createCubeSeatReference,
     header: { replay: 'room flow replay', measure: 'rank by solve order' },
   },
   'flag-memory': {
     game: 'flag-memory',
     seats: 3,
-    reference: pending('Flags Around the World', 'T188'),
+    reference: createFlagSeatReference,
     header: { replay: 'room flow replay', measure: 'rank by match score' },
   },
   // Heavy 13, four seats: two sets of seven rounds on three shared stands, ranked by fewest penalties.
