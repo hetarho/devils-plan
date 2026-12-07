@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| night | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T13:17Z | 2026-12-07T13:39Z | T142 | gusta-session-start-night-7c249206 | e1a97ada8fe0 | 1fbc4a04a7d592cc38dc5547 |
+| night | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T13:17Z | 2026-12-07T13:43Z | - | gusta-session-start-night-7c249206 | e1a97ada8fe0 | 1fbc4a04a7d592cc38dc5547 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -135,8 +135,10 @@
 | T139 | night | gusta-session-start-night-7c249206 | 159821ec6b02 | 2026-12-07T13:29Z |
 | T140 | night | gusta-session-start-night-7c249206 | 9bd414f14ecf | 2026-12-07T13:34Z |
 | T141 | night | gusta-session-start-night-7c249206 | 162f8da691e7 | 2026-12-07T13:39Z |
+| T142 | night | gusta-session-start-night-7c249206 | e1a97ada8fe0 | 2026-12-07T13:43Z |
 
 ## log
+- 261207 T142 done
 - 261207 T141 done
 - 261207 T140 done
 - 261207 T139 done
@@ -156,4 +158,3 @@
 - 261207 T192 done
 - 261207 T179 done
 - 261207 T178 done
-- 261207 T166 done
