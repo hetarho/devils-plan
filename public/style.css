@@ -222,10 +222,13 @@ legend { margin-bottom: var(--space-2); }
 .success { color: var(--ink-success); }
 #round-actions { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
 #round-actions:not(:has(> :not([hidden]))) { display: none; }
-.replay-choice:not([hidden]) { display: flex; align-items: flex-end; gap: var(--space-2); }
-.replay-choice label { flex: 1 1 0; min-width: 0; font-size: 13px; }
-.replay-choice select { display: block; width: 100%; min-height: 44px; margin-top: 2px; font-size: 14px; }
-.replay-choice button { flex: 0 0 auto; min-height: 44px; padding-inline: var(--space-4); }
+/* The level's values take the caption's line over the choice and 한 판 더; the caption stays for screen readers. */
+.replay-choice:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px var(--space-2); }
+.replay-choice > .level-summary { grid-column: 1 / -1; }
+.replay-choice label { min-width: 0; font-size: 13px; }
+.replay-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.replay-choice select { display: block; width: 100%; min-height: 44px; margin-top: 0; font-size: 14px; }
+.replay-choice button { min-height: 44px; padding-inline: var(--space-4); }
 .finished-layout { grid-template-columns: minmax(0, 540px); }
 
 #round-countdown {

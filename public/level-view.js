@@ -5,6 +5,9 @@ import { LEVEL_LABELS, levelRows } from "./game-levels.js";
 import { openSheet } from "./sheet.js";
 
 const SAME_TEXT = "모든 난이도에서 규칙이 같아요";
+// Only the older series API draws a level at the start; its rows give each value's easy-to-hard span.
+const RANDOM_LABEL = "랜덤";
+const RANDOM_TEXT = "시작할 때 쉬움·보통·어려움 중 하나를 뽑아요. 값마다 쉬움~어려움 범위예요.";
 // A change is told by its symbol and its name as well as by its colour.
 const MARKS = Object.freeze({
   up: { symbol: "▲", name: "이전보다 높음" },
@@ -121,11 +124,16 @@ export function renderLevelSummary(node, gameId, level, { variant, previous } = 
   }
 }
 
-/** Opens every row of `gameId` at `level` with its change mark in the sheet, titled "<game> · <level label>". */
-export function openLevelSheet(gameId, level, { variant, previous } = {}) {
-  const { same, rows } = levelRows(gameId, level, { variant, previous });
+// Every row of `gameId` at `level`, grouped by stage, with the change marks against `previous`.
+function levelList(gameId, level, options) {
+  const { same, rows } = levelRows(gameId, level, options);
   const body = document.createElement("div");
   body.className = "level-sheet";
+  if (level === "random") {
+    const line = document.createElement("p");
+    line.textContent = RANDOM_TEXT;
+    body.append(line);
+  }
   if (same) {
     const line = document.createElement("p");
     line.textContent = SAME_TEXT;
@@ -142,6 +150,21 @@ export function openLevelSheet(gameId, level, { variant, previous } = {}) {
     list.append(...group.rows.map(row => rowNode(row, "li")));
     body.append(list);
   }
+  return body;
+}
+
+/** "쉬움", "보통" or "어려움", and for a level drawn at the start of the game, that it is drawn. */
+export function levelLabel(level) {
+  return level === "random" ? RANDOM_LABEL : LEVEL_LABELS[level] ?? level;
+}
+
+/** Opens every row of `gameId` at `level` with its change mark in the sheet, titled "<game> · <level label>". */
+export function openLevelSheet(gameId, level, { variant, previous } = {}) {
   const name = GAME_BY_ID.get(gameId)?.name ?? "";
-  openSheet(name + " · " + (LEVEL_LABELS[level] ?? level), body);
+  openSheet(name + " · " + levelLabel(level), levelList(gameId, level, { variant, previous }));
+}
+
+/** Fills `node` with every row of `gameId` at `level`, read-only and without marks, as the game information shows it. */
+export function renderLevelList(node, gameId, level, { variant } = {}) {
+  node.replaceChildren(...(gameId ? [levelList(gameId, level, { variant })] : []));
 }
