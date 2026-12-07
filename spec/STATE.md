@@ -32,7 +32,6 @@
 | T105 | Piggy Bank keeps the table, the announcement and the answer in view on a phone | DESIGN GAMES | T101 | doing@261207.livefix | bank-table |
 | T106 | Piggy Bank shows the five-coin limit, what a doubt or a dare did and the score that ends the game | DESIGN GAMES | T105 | todo | bank-table |
 | T107 | Piggy Bank seats, marks, the empty place, the opened bank and the coin tray drawn as objects | DESIGN | T106 | todo | bank-table |
-| T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
@@ -54,6 +53,7 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T105 T108
+- gusta-implement-task T109
+- gusta-implement-task T105
 - gusta-implement-task T116
 - gusta-implement-task T119

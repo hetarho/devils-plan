@@ -124,7 +124,9 @@ test("hidden word keeps envelopes private and opens guessing only when a hint re
   assert.equal(hintView.phase, "hints");
   assert.equal(hintView.groups, undefined);
   assert.equal(hintView.entry.action.type, "hint");
-  assert.equal(titles(engine.view(game, guesser, 100), "1차 공개 힌트").cells[0].detail, "94.5%");
+  const hints = titles(engine.view(game, guesser, 100), "공개 힌트");
+  assert.equal(hints.keep, true);
+  assert.deepEqual([hints.cells[0].text, hints.cells[1].text, hints.cells[1].detail], ["1차", low, "94.5%"]);
   assert.equal(act(engine, game, first, "hint", { value: high }), true);
   assert.equal(game.phase, "guesses");
   assert.equal(act(engine, game, first, "guess", { value: secret }), false);
@@ -132,6 +134,9 @@ test("hidden word keeps envelopes private and opens guessing only when a hint re
   assert.equal(game.phase, "scored");
   assert.equal(game.seats.find(seat => seat.id === guesser).points, 1);
   assert.ok(engine.view(game, guesser, 0).title.includes(secret));
+  const reveal = titles(engine.view(game, guesser, 0), "이번 공개");
+  assert.equal(reveal.keep, true);
+  assert.deepEqual(reveal.cells.map(cell => [cell.text, cell.detail]), [[`정답 ${secret}`, undefined], [game.seats.find(seat => seat.id === guesser).name, "+1점"]]);
   for (let step = 0; step < 95 && !game.result; step += 1) expire(engine, game);
   assert.ok(game.result);
 });
@@ -249,7 +254,10 @@ test("hidden word seals both guesses, spends one piece per word, and keeps the s
   assert.equal(balances.get(first.id), 2);
   assert.equal(at(second.id, "guess", "병아리"), true);
   assert.equal(balances.get(first.id), 1);
-  assert.match(titles(engine.view(game, second.id, 0), "1차 공개 답안").cells[0].detail, /갑각류 \/ 건물/);
+  const answers = titles(engine.view(game, second.id, 0), "공개 답안");
+  assert.equal(answers.cells[0].text, "1차");
+  assert.match(answers.cells[1].text, /갑각류 \/ 건물/);
+  assert.equal(answers.cells[1].detail, first.name);
   expire(engine, game);
   expire(engine, game);
   assert.equal(at(first.id, "use-piece"), false);
