@@ -36,7 +36,6 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T151 | Port the Symmetry Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T152 | Port the Loop Fence engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T153 | Port the Equation Tower engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T155 | Port the Card Janggi and Color Link engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
@@ -64,5 +63,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T151
+- gusta-implement-task T152
 - gusta-implement-task T135 T136
