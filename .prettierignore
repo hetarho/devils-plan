@@ -1,2 +1,4 @@
 # drizzle-kit writes these; they stay as generated.
 apps/server/drizzle/
+# Copies of the legacy public files; they stay byte for byte until the cutover removes the originals.
+apps/web/public/

@@ -1,0 +1,19 @@
+// Tunable numbers of the socket client and the version reload, read by name.
+
+export interface NetConfig {
+  wsPath: string;
+  reconnectBaseMs: number;
+  reconnectMaxMs: number;
+  reloadGuardMs: number;
+}
+
+export const NET_CONFIG: Readonly<NetConfig> = Object.freeze({
+  /** The WebSocket path the server and the Vite dev proxy share (ARCH-8). */
+  wsPath: '/ws',
+  /** The first reconnect delay after a drop; each further attempt doubles it. */
+  reconnectBaseMs: 500,
+  /** The longest reconnect delay. */
+  reconnectMaxMs: 10_000,
+  /** A tab reloads for a new version at most once in this window, so a lagging static rollout cannot loop it. */
+  reloadGuardMs: 5 * 60 * 1000,
+});

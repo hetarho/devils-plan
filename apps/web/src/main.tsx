@@ -1,0 +1,55 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App.tsx';
+import { NET_CONFIG } from './net/config.ts';
+import { createIdentity } from './net/identity.ts';
+import type { KeyValueStore } from './net/identity.ts';
+import { createSession } from './net/session.ts';
+import { BUILD_VERSION, createReloader } from './net/version.ts';
+import { createAppStore } from './store.ts';
+
+// Composes the browser's storage, socket and clock into the app. No service worker is registered:
+// a cached shell would fight the version reload (ARCH-10).
+
+const storage = (name: 'localStorage' | 'sessionStorage'): KeyValueStore | null => {
+  try {
+    return window[name];
+  } catch {
+    return null;
+  }
+};
+const local = storage('localStorage');
+const session = storage('sessionStorage');
+
+const identity = createIdentity({ local, session });
+const store = createAppStore({
+  deviceId: identity.deviceId(),
+  name: identity.name(),
+  reload: createReloader({
+    session,
+    now: () => Date.now(),
+    reload: () => {
+      location.reload();
+    },
+  }),
+});
+const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+const client = createSession({
+  store,
+  identity,
+  version: BUILD_VERSION,
+  socket: {
+    url: `${scheme}://${location.host}${NET_CONFIG.wsPath}`,
+    createSocket: (url) => new WebSocket(url),
+  },
+});
+client.start();
+
+const root = document.getElementById('root');
+if (root) {
+  createRoot(root).render(
+    <StrictMode>
+      <App store={store} session={client} />
+    </StrictMode>,
+  );
+}

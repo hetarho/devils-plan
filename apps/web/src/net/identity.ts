@@ -1,0 +1,110 @@
+import {
+  deviceIdSchema,
+  playerNameSchema,
+  roomCodeSchema,
+  seatTokenSchema,
+} from '@archive/contracts';
+
+// The device's identity and seats (ARCH-8, PLAY-13): a random device ID and the typed player ID in
+// localStorage, one seat token per room in localStorage, and the room this tab sits in in
+// sessionStorage, so a reload resumes the tab's own seat and a new tab the device's latest one.
+
+/** The subset of the Web Storage API the identity uses; storage that throws behaves as empty. */
+export interface KeyValueStore {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+export const DEVICE_KEY = 'brain-games-device';
+/** The legacy site's saved player ID; the app reads and keeps it on the same origin (ARCH-13). */
+export const LEGACY_ID_KEY = 'brain-games-id';
+/** The room this device joined last, resumed by a new tab. */
+export const LAST_ROOM_KEY = 'brain-games-last-room';
+/** The room this tab sits in, resumed by a reload of the same tab (sessionStorage). */
+export const TAB_SEAT_KEY = 'brain-games-tab-seat';
+export const seatKey = (room: string) => `brain-games-seat:${room}`;
+
+export interface SeatRef {
+  room: string;
+  token: string;
+}
+
+export interface IdentityDeps {
+  local: KeyValueStore | null;
+  session: KeyValueStore | null;
+  /** A new device ID; injected so tests stay deterministic. */
+  newDeviceId?: () => string;
+}
+
+export type Identity = ReturnType<typeof createIdentity>;
+
+export function createIdentity({ local, session, newDeviceId = randomDeviceId }: IdentityDeps) {
+  const read = (store: KeyValueStore | null, key: string) => {
+    try {
+      return store?.getItem(key) ?? null;
+    } catch {
+      return null;
+    }
+  };
+  const write = (store: KeyValueStore | null, key: string, value: string | null) => {
+    try {
+      if (value === null) store?.removeItem(key);
+      else store?.setItem(key, value);
+    } catch {
+      // Storage refused (private mode, quota): the open tab still plays.
+    }
+  };
+  const seatIn = (room: string | null): SeatRef | null => {
+    if (!roomCodeSchema.safeParse(room).success || room === null) return null;
+    const token = read(local, seatKey(room));
+    return seatTokenSchema.safeParse(token).success && token !== null ? { room, token } : null;
+  };
+
+  let deviceId = read(local, DEVICE_KEY);
+  if (!deviceIdSchema.safeParse(deviceId).success || deviceId === null) {
+    deviceId = newDeviceId();
+    write(local, DEVICE_KEY, deviceId);
+  }
+  const device: string = deviceId;
+
+  return {
+    deviceId: () => device,
+    /** The saved player ID that prefills the entry, from the legacy key. */
+    name: () => {
+      const saved = read(local, LEGACY_ID_KEY);
+      return saved !== null && playerNameSchema.safeParse(saved).success ? saved.trim() : '';
+    },
+    saveName: (name: string) => {
+      write(local, LEGACY_ID_KEY, name.trim());
+    },
+    /** The seat to resume: this tab's own seat after a reload, else the device's last seat. */
+    resume: (): SeatRef | null =>
+      seatIn(read(session, TAB_SEAT_KEY)) ?? seatIn(read(local, LAST_ROOM_KEY)),
+    /** A join was seated: keep its token for the room and mark it as this tab's and the device's latest. */
+    seated: ({ room, token }: SeatRef) => {
+      write(local, seatKey(room), token);
+      write(local, LAST_ROOM_KEY, room);
+      write(session, TAB_SEAT_KEY, room);
+    },
+    /** Another tab holds the seat: this tab stops resuming it and enters as a new player (PLAY-13). */
+    release: () => {
+      write(session, TAB_SEAT_KEY, null);
+    },
+    /** Leaving or a refused resume ends the room's resume on this device (PLAY-13). */
+    forget: (room: string) => {
+      write(local, seatKey(room), null);
+      if (read(local, LAST_ROOM_KEY) === room) write(local, LAST_ROOM_KEY, null);
+      if (read(session, TAB_SEAT_KEY) === room) write(session, TAB_SEAT_KEY, null);
+    },
+  };
+}
+
+/** 128 random bits as 22 base64url characters, within `deviceIdSchema`. */
+export function randomDeviceId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return btoa(String.fromCharCode(...bytes))
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replace(/=+$/, '');
+}
