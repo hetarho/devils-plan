@@ -366,11 +366,11 @@
       "branch": "gusta-session-self-improve-hud-d71cd637",
       "head": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-06T07:45:01.433Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "landed": "82899c441a3dac2df19874f179b36dc98e98c6d2"
+      "landed": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46"
     },
     "817c579e2c0355b484d835e1": {
       "id": "817c579e2c0355b484d835e1",
@@ -612,171 +612,173 @@
       "verificationCommands": []
     }
   },
-  "gate": {
-    "token": "67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-    "owner": "hud",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 65957
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "febc22181360f27b75a61169cb27898cab53b5a4",
-    "cohort": [
-      {
-        "id": "6c357d4799db46022e30ff27",
-        "tag": "hud",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-hud-d71cd637",
-        "head": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "e84b8ba1c261712d0b220a7d",
-        "tag": "garden",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-garden-8c192c5e",
-        "status": "working",
-        "at": "2026-12-03T12:13:55.719Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "592bb274702d5ca1796814c7",
-        "tag": "art",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "catalogue-game-covers",
-        "status": "working",
-        "at": "2026-12-04T06:00:41.556Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "1fdcc419a4cf7256a2fca870",
-        "tag": "symtable",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-symtable-60ad38a8",
-        "status": "paused",
-        "at": "2026-12-04T07:02:51.723Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "13a3c7473e5a9f3e5d2ac7e0",
-        "tag": "wallfit",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-wallfit-ac22f595",
-        "status": "paused",
-        "at": "2026-12-04T09:19:27.278Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "7ef0845de9abe58ca458da40",
-        "tag": "safari",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-safari-1d238c9c",
-        "status": "paused",
-        "at": "2026-12-05T13:49:36.458Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-06T07:45:05.859Z",
-    "deadline": "2026-12-06T08:44:56.836Z",
-    "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-    "checks": [
-      {
-        "command": "npm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 6247,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-        "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
-        "tail": [
-          "ℹ tests 280",
-          "ℹ suites 0",
-          "ℹ pass 280",
-          "ℹ fail 0",
-          "ℹ cancelled 0",
-          "ℹ skipped 0",
-          "ℹ todo 0",
-          "ℹ duration_ms 6015.414959"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-        "checks": [
-          {
-            "command": "npm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 6247,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-            "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
-            "tail": [
-              "ℹ tests 280",
-              "ℹ suites 0",
-              "ℹ pass 280",
-              "ℹ fail 0",
-              "ℹ cancelled 0",
-              "ℹ skipped 0",
-              "ℹ todo 0",
-              "ℹ duration_ms 6015.414959"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-06T07:45:20.980Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-    "branch": "integration/67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
+      "owner": "hud",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 65957
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "febc22181360f27b75a61169cb27898cab53b5a4",
+      "cohort": [
+        {
+          "id": "6c357d4799db46022e30ff27",
+          "tag": "hud",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-hud-d71cd637",
+          "head": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "e84b8ba1c261712d0b220a7d",
+          "tag": "garden",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-garden-8c192c5e",
+          "status": "working",
+          "at": "2026-12-03T12:13:55.719Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "592bb274702d5ca1796814c7",
+          "tag": "art",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "catalogue-game-covers",
+          "status": "working",
+          "at": "2026-12-04T06:00:41.556Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "1fdcc419a4cf7256a2fca870",
+          "tag": "symtable",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-symtable-60ad38a8",
+          "status": "paused",
+          "at": "2026-12-04T07:02:51.723Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "13a3c7473e5a9f3e5d2ac7e0",
+          "tag": "wallfit",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-wallfit-ac22f595",
+          "status": "paused",
+          "at": "2026-12-04T09:19:27.278Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "7ef0845de9abe58ca458da40",
+          "tag": "safari",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-safari-1d238c9c",
+          "status": "paused",
+          "at": "2026-12-05T13:49:36.458Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-07T02:38:42.688Z",
+      "deadline": "2026-12-06T08:44:56.836Z",
+      "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+      "checks": [
+        {
+          "command": "npm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 6247,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
+          "tail": [
+            "ℹ tests 280",
+            "ℹ suites 0",
+            "ℹ pass 280",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 6015.414959"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+          "checks": [
+            {
+              "command": "npm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 6247,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
+              "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
+              "tail": [
+                "ℹ tests 280",
+                "ℹ suites 0",
+                "ℹ pass 280",
+                "ℹ fail 0",
+                "ℹ cancelled 0",
+                "ℹ skipped 0",
+                "ℹ todo 0",
+                "ℹ duration_ms 6015.414959"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-06T07:45:20.980Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
+      "branch": "integration/67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": [],
+      "contained": "3028a779c87ae0eaf55a3b615e0e6faeb85a792d"
+    },
     {
       "token": "e68b4564-d7fb-460e-980e-c14426c49171",
       "owner": "botplay",
