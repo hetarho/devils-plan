@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T134 | Port the Cube Count and Flags engine | ARCH GAMES PLAY | T131 T132 T133 | todo | engine-obs |
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T137 | Port the Wall Go engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
@@ -79,4 +78,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T134 T135 T136
+- gusta-implement-task T137
+- gusta-implement-task T135 T136
