@@ -7,16 +7,18 @@
   },
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/main.js",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/main.js \"--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
     "start": "node dist/main.js"
   },
   "dependencies": {
     "@archive/contracts": "workspace:*",
     "@archive/engine": "workspace:*",
     "@hono/node-server": "1.19.14",
-    "hono": "4.12.15"
+    "hono": "4.12.15",
+    "ws": "8.23.0"
   },
   "devDependencies": {
+    "@types/ws": "8.18.2",
     "esbuild": "0.27.2",
     "tsx": "4.21.0"
   }

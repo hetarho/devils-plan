@@ -1,0 +1,253 @@
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { type ServerMessage, serverMessageSchema } from '@archive/contracts';
+import { serve } from '@hono/node-server';
+import { afterEach, describe, expect, it } from 'vitest';
+import WebSocket from 'ws';
+import { createApp } from '../app.ts';
+import { memoryStore } from '../rooms/index.ts';
+import { sequenceIds } from '../rooms/testing.ts';
+import { WS_CONFIG, type WsConfig } from './config.ts';
+import { attachWebSocket, createHub, rawText } from './index.ts';
+
+const VERSION = 'abc1234';
+const PHONE = 'device-phone-0001';
+const LAPTOP = 'device-laptop-0001';
+const TABLET = 'device-tablet-0001';
+
+const cleanups: (() => Promise<void> | void)[] = [];
+afterEach(async () => {
+  for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
+});
+
+async function setup(config: WsConfig = WS_CONFIG) {
+  const clock = { now: () => Date.now() };
+  const store = memoryStore();
+  const { app, lobby } = createApp({ clock, store, ids: sequenceIds(), version: VERSION });
+  const hub = createHub({ lobby, version: VERSION });
+  const server = await new Promise<Server>((resolve) => {
+    const started = serve({ fetch: app.fetch, hostname: '127.0.0.1', port: 0 }, () => {
+      resolve(started as Server);
+    });
+  });
+  const sockets = attachWebSocket(server, hub, { clock, config });
+  cleanups.push(
+    () =>
+      new Promise<void>((resolve) => {
+        sockets.close();
+        server.close(() => {
+          resolve();
+        });
+      }),
+  );
+  const { port } = server.address() as AddressInfo;
+  const host = lobby.create({ title: '첫 방', name: '호스트' }, PHONE);
+  return { url: `ws://127.0.0.1:${String(port)}${config.path}`, lobby, store, hub, host };
+}
+
+/** A test app: every message it receives, in order, checked against the contract. */
+async function open(url: string, options: WebSocket.ClientOptions = {}) {
+  const ws = new WebSocket(url, options);
+  const inbox: ServerMessage[] = [];
+  const waiting: (() => void)[] = [];
+  ws.on('message', (data) => {
+    inbox.push(serverMessageSchema.parse(JSON.parse(rawText(data))));
+    waiting.splice(0).forEach((wake) => {
+      wake();
+    });
+  });
+  const closed = new Promise<void>((resolve) =>
+    ws.on('close', () => {
+      resolve();
+    }),
+  );
+  await new Promise((resolve, reject) => ws.once('open', resolve).once('error', reject));
+  cleanups.push(() => {
+    ws.terminate();
+  });
+  let read = 0;
+  const client = {
+    ws,
+    closed,
+    send: (message: unknown) => {
+      ws.send(JSON.stringify(message));
+    },
+    /** The next message not yet taken. */
+    async next(): Promise<ServerMessage> {
+      while (inbox.length <= read) await new Promise<void>((wake) => waiting.push(wake));
+      const message = inbox[read];
+      if (!message) throw new Error('no message');
+      read += 1;
+      return message;
+    },
+    /** Every message that arrived before a round trip, so nothing more is on its way. */
+    async drain(): Promise<ServerMessage[]> {
+      ws.send('ping?');
+      const taken: ServerMessage[] = [];
+      for (;;) {
+        const message = await client.next();
+        if (message.type === 'error' && message.request === undefined) return taken;
+        taken.push(message);
+      }
+    },
+    hello: (deviceId: string, resume?: { room: string; token: string }) => {
+      client.send({ type: 'hello', deviceId, version: VERSION, ...(resume && { resume }) });
+    },
+  };
+  return client;
+}
+
+const views = (messages: ServerMessage[]) =>
+  messages.flatMap((message) => (message.type === 'view' ? [message.view] : []));
+
+describe('WebSocket views', () => {
+  it('sends each seated viewer its own whole view once after a change', async () => {
+    const { url, host } = await setup();
+    const resume = { room: host.room.code, token: host.token };
+
+    const phone = await open(url);
+    phone.hello(PHONE, resume);
+    expect(await phone.next()).toEqual({ type: 'welcome', version: VERSION, deviceId: PHONE });
+    expect(await phone.next()).toMatchObject({ type: 'view', view: { selfId: host.self.id } });
+
+    const laptop = await open(url);
+    laptop.hello(LAPTOP);
+    laptop.send({ type: 'room.join', room: host.room.code, name: '손님' });
+    const watcher = await open(url);
+    watcher.hello(TABLET);
+
+    const joined = await laptop.drain();
+    expect(joined.map((message) => message.type)).toEqual(['welcome', 'seated', 'view']);
+    const guestToken = (joined[1] as Extract<ServerMessage, { type: 'seated' }>).token;
+    const guestId = views(joined)[0]?.selfId;
+    expect(views(await phone.drain()).map((view) => view.players.length)).toEqual([2]);
+
+    // A private answer stays with its seat.
+    host.self.answer = 'host-secret';
+    phone.send({ type: 'room.seat', slot: 3, occupied: true });
+
+    const [hostView, ...hostRest] = views(await phone.drain());
+    const guestMessages = await laptop.drain();
+    const [guestView, ...guestRest] = views(guestMessages);
+    expect(hostRest).toEqual([]);
+    expect(guestRest).toEqual([]);
+    expect(hostView).toMatchObject({ selfId: host.self.id, choice: 'host-secret' });
+    expect(hostView?.players.map((player) => player.name)).toEqual(['호스트', '손님', '컴퓨터 1']);
+    expect(guestView).toMatchObject({ selfId: guestId, choice: null });
+    expect(guestView?.players).toEqual(hostView?.players);
+    expect(JSON.stringify(guestMessages)).not.toContain('host-secret');
+    expect(JSON.stringify(guestMessages)).not.toContain(host.token);
+
+    // A connection that holds no seat in the room receives none of its views.
+    const watched = await watcher.drain();
+    expect(watched.map((message) => message.type)).toEqual(['welcome']);
+    expect(JSON.stringify(watched)).not.toContain(guestToken);
+  });
+
+  it('resumes a seat by device and token, once per seat at a time (PLAY-13)', async () => {
+    const { url, host } = await setup();
+    const resume = { room: host.room.code, token: host.token };
+
+    const first = await open(url);
+    first.hello(PHONE, resume);
+    expect(views(await first.drain())).toHaveLength(1);
+
+    const second = await open(url);
+    second.hello(PHONE, resume);
+    expect(await second.drain()).toEqual([
+      { type: 'welcome', version: VERSION, deviceId: PHONE },
+      { type: 'seatHeld', room: host.room.code },
+    ]);
+    // The second tab enters as a new player on the same device.
+    second.send({ type: 'room.join', room: host.room.code, name: '둘째 탭' });
+    const [seated, view] = await second.drain();
+    expect(seated).toMatchObject({ type: 'seated', room: host.room.code });
+    expect(view?.type === 'view' && view.view.players.map((player) => player.name)).toEqual([
+      '호스트',
+      '둘째 탭',
+    ]);
+
+    const elsewhere = await open(url);
+    elsewhere.hello(LAPTOP, resume);
+    expect((await elsewhere.drain())[1]).toEqual({
+      type: 'error',
+      message: '방에 다시 입장해 주세요.',
+      request: 'hello',
+    });
+
+    // Closing the tab frees the seat, and a reload receives the current view.
+    first.ws.close();
+    await first.closed;
+    await second.drain();
+    const reload = await open(url);
+    reload.hello(PHONE, resume);
+    const [, current] = await reload.drain();
+    expect(current).toMatchObject({ type: 'view', view: { selfId: host.self.id } });
+    expect(current?.type === 'view' && current.view.players).toHaveLength(2);
+    expect(host.room.players).toHaveLength(2);
+
+    // Leaving ends the resume.
+    reload.send({ type: 'room.leave' });
+    expect(await reload.drain()).toEqual([{ type: 'left', room: host.room.code }]);
+    const after = await open(url);
+    after.hello(PHONE, resume);
+    expect((await after.drain())[1]).toMatchObject({ type: 'error', request: 'hello' });
+  });
+
+  it('drops a socket that stops answering pings and frees its seat', async () => {
+    const { url, host, hub } = await setup({ ...WS_CONFIG, pingMs: 20, deadMs: 60 });
+    const resume = { room: host.room.code, token: host.token };
+    const silent = await open(url, { autoPong: false });
+    silent.hello(PHONE, resume);
+    await silent.next();
+    await silent.next();
+    await silent.closed;
+
+    const reload = await open(url);
+    reload.hello(PHONE, resume);
+    expect((await reload.drain()).map((message) => message.type)).toEqual(['welcome', 'view']);
+    expect(hub.size()).toBe(1);
+  });
+});
+
+describe('WebSocket handshake and contract', () => {
+  it('welcomes with the build version and refuses messages outside the contract', async () => {
+    const { url, host, store } = await setup();
+    const app = await open(url);
+    app.send({ type: 'room.seat', slot: 2, occupied: true });
+    expect(await app.next()).toMatchObject({ type: 'error', request: 'room.seat' });
+
+    app.hello(PHONE, { room: host.room.code, token: host.token });
+    expect(await app.next()).toEqual({ type: 'welcome', version: VERSION, deviceId: PHONE });
+    await app.next();
+    const before = JSON.stringify(store.get(host.room.code));
+
+    for (const bad of [
+      'not json',
+      { type: 'room.fly' },
+      { type: 'room.seat', slot: 99, occupied: true },
+      { type: 'room.seat', slot: 2, occupied: 'yes' },
+      { type: 'room.join', room: 'abc', name: '' },
+    ]) {
+      if (typeof bad === 'string') app.ws.send(bad);
+      else app.send(bad);
+      expect(await app.next()).toEqual({ type: 'error', message: '요청 값을 읽을 수 없습니다.' });
+    }
+    expect(JSON.stringify(store.get(host.room.code))).toBe(before);
+
+    // A valid request the room refuses answers with its reason and changes nothing either.
+    app.send({ type: 'room.seat', slot: 1, occupied: true });
+    expect(await app.next()).toEqual({
+      type: 'error',
+      message: '이미 참가자가 있는 자리예요.',
+      request: 'room.seat',
+    });
+    expect(JSON.stringify(store.get(host.room.code))).toBe(before);
+    expect(await app.drain()).toEqual([]);
+  });
+
+  it('closes upgrades on other paths', async () => {
+    const { url } = await setup();
+    await expect(open(url.replace('/ws', '/other'))).rejects.toThrow();
+  });
+});

@@ -1,6 +1,8 @@
+import type { Server } from 'node:http';
 import { serve } from '@hono/node-server';
 import { createApp } from './app.ts';
 import { cryptoIds, memoryStore } from './rooms/index.ts';
+import { attachWebSocket, createHub } from './ws/index.ts';
 
 // The process boundary: the real clock, random IDs and the environment are read here only.
 
@@ -9,8 +11,9 @@ const host = process.env.HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 8787);
 const version = process.env.BUILD_VERSION ?? 'dev';
 
-const { app } = createApp({
-  clock: { now: () => Date.now() },
+const clock = { now: () => Date.now() };
+const { app, lobby } = createApp({
+  clock,
   store: memoryStore(),
   ids: cryptoIds,
   version,
@@ -19,6 +22,7 @@ const { app } = createApp({
 const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {
   console.log(`두뇌게임 API · http://${host}:${String(info.port)} · ${version}`);
 });
+const sockets = attachWebSocket(server as Server, createHub({ lobby, version }), { clock });
 
 // Rooms live in this process, so stray failures are logged instead of ending it, and a stop signal
 // closes the listener first.
@@ -27,5 +31,6 @@ process.on('unhandledRejection', (reason) => {
 });
 process.once('SIGTERM', () => {
   setTimeout(() => process.exit(1), SHUTDOWN_GRACE_MS).unref();
+  sockets.close();
   server.close(() => process.exit(0));
 });
