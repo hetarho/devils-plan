@@ -72,6 +72,7 @@
 - 261207 suggest T107 T110: Implementation handoff: Codex ImageGen has provided bank-atlas.webp/json and word-atlas.webp/json, packed and validated in /tmp/devils-plan-visibility-261207/livefix-art. Copy the matching pair into public/assets/matches during the task. normalized-frame-bounds.json lists each sprite crop. Scope is the approved artwork; no generation retry is needed.
 - 261207 suggest T106 T107: Reuse the phase and geometry driver established by T105 in /tmp/t105-bank/drive.mjs and its captured fixtures; adapt into task-local scratch so verification effort goes to the changed cases.
 - 261207 decided T105: T105: Piggy Bank's calibration reference (games/calibration/reference-bluff-word.mjs, outside touches) read the removed "방금 건넨 저금통"/"최근 개봉" boards and the pass buttons row. Chose to adapt only its parsing to the new bank-notice cells and seat buttons (alt: leave it reading nothing so the GAMES-20 Piggy Bank estimate silently loses its memory | park T105). Its decisions, timings and seeds are unchanged; the 5 s announcement is read within its 1 s tick.
+- 261207 decided T105: T105 AC3: at 390 wide with four seats a seat is 83px, so 13px names such as 하늘을나는고래 and SuperGamer99 (whole at 10px before) cannot stay whole on one line. Chose the 13px floor with "…" inside the seat and the full name kept in the text (alt: keep 10px names | two-row seats that break the seat-over-bank columns). Left AC3 unchecked; needs an owner call on which half of the line gives.
 
 ## unlanded
 | id | tag | branch | commit | at |
