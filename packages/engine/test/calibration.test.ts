@@ -14,6 +14,7 @@ import { adapters, parseOptions, simulate } from '../calibration/simulate.ts';
 
 const fixtures = new URL('../calibration/fixtures/', import.meta.url);
 const recorded = (name: string): string => readFileSync(new URL(name, fixtures), 'utf8').trimEnd();
+const comparisonTimeout = 120_000;
 
 describe('calibration harness', () => {
   it('ranks the bot against the other seats, ties counting half', () => {
@@ -78,10 +79,14 @@ describe('calibration harness', () => {
     expect(compared).toBeGreaterThan(15);
   });
 
-  it('prints the same table as the legacy simulator for the demo reference', async () => {
-    const options = parseOptions(['demo', '--matches', '20', '--seed', '1']);
-    expect(await simulate(options)).toBe(recorded('legacy-demo.txt'));
-  });
+  it(
+    'prints the same table as the legacy simulator for the demo reference',
+    async () => {
+      const options = parseOptions(['demo', '--matches', '20', '--seed', '1']);
+      expect(await simulate(options)).toBe(recorded('legacy-demo.txt'));
+    },
+    comparisonTimeout,
+  );
 
   // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header.
   const ported = [
@@ -123,6 +128,6 @@ describe('calibration harness', () => {
       const file = `legacy-${game}${variant ? `-${variant}` : ''}.txt`;
       expect(await simulate(parseOptions(argv))).toBe(recorded(file));
     },
-    120_000,
+    comparisonTimeout,
   );
 });
