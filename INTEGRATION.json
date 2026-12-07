@@ -731,6 +731,22 @@
       "agentChecks": [],
       "verificationCommands": [],
       "landed": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88"
+    },
+    "ccdcc4a0d9979876a7fa1287": {
+      "id": "ccdcc4a0d9979876a7fa1287",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "readmore",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-readmore-4f2c7c6f",
+      "head": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-07T06:19:52.067Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
