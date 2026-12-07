@@ -36,7 +36,7 @@
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
-| T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
+| T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | doing@261207.clockui | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

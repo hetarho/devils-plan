@@ -76,7 +76,23 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .answer-panel > .round-row { flex: 1 1 auto; order: 1; font-size: 12px; }
   #game .table-layout > .answer-panel > #question { flex: 0 1 auto; order: 2; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #game .table-layout > .answer-panel > #answer-clock { flex: 0 0 auto; order: 3; font-size: 12px; min-width: 4.8em; text-align: end; }
-  /* The status line keeps one height: a turn clock that is not running for me keeps its room, unseen. */
+  #game .table-layout > .answer-panel:has(> #answer-clock[data-public-turn]) > .round-row {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #game .table-layout > .answer-panel > #answer-clock[data-public-turn] {
+    order: -1;
+    inline-size: 7.8em;
+    padding-inline: 6px;
+    border-inline-start: 2px solid var(--ink-amber);
+    background: #fff0c218;
+    color: #ffe9ab;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    white-space: nowrap;
+  }
+  /* The status line keeps one height when a table phase has no visible clock. */
   #game .table-layout > .answer-panel > #answer-clock[hidden][data-idle] { display: block !important; visibility: hidden; }
   #game .table-layout > .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
   /* The auction's lots keep their place when "게임 정보" appears after the first round: the line has its height already. */
