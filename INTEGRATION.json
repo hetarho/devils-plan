@@ -707,10 +707,11 @@
       "branch": "gusta-session-start-wordfit-91cbe5b3",
       "head": "e64608ad1adfc46c75a0af40d48647caf52549c1",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T05:25:43.087Z",
+      "status": "paused",
+      "at": "2026-12-07T05:25:45.657Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "Planning-only work published to main; T126 is assigned to the active livefix session."
     }
   },
   "gate": null,
