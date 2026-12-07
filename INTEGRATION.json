@@ -619,10 +619,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-levels-3001b4b9",
-      "head": "0d7e712cc372f836c497f396968a61f11129fd97",
+      "head": "437ab302207c4617ba6a8d266709c7f1fd36e20b",
       "land": "main",
-      "status": "withdrawn",
-      "at": "2026-12-07T02:55:45.792Z",
+      "status": "working",
+      "at": "2026-12-07T02:55:51.425Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "scope-done"
