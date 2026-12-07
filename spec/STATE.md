@@ -36,7 +36,6 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T147 | Port the Hidden Word engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
 | T148 | Port the Gradation and Equation Code engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
 | T149 | Port the Piece Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T150 | Port the God's Test and the Vault engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
@@ -68,5 +67,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T147
+- gusta-implement-task T148
 - gusta-implement-task T135 T136
