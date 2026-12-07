@@ -389,7 +389,7 @@ export function PlayRoom({
         </Suspense>
       ) : garden ? (
         <Suspense fallback={shell()}>
-          <GardenGame garden={garden.park} selfId={view.selfId} onPlay={onGardenPlay}>
+          <GardenGame garden={garden.park} selfId={garden.selfId} onPlay={onGardenPlay}>
             {shell}
           </GardenGame>
         </Suspense>

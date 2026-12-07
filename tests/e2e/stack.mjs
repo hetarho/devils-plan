@@ -27,12 +27,14 @@ const fromServer = createRequire(path.join(root, 'apps/server/package.json'));
 const load = (name) => import(pathToFileURL(fromServer.resolve(name)).href);
 const { PGlite } = await load('@electric-sql/pglite');
 const { PGLiteSocketServer } = await load('@electric-sql/pglite-socket');
+const { default: postgres } = await load('postgres');
 
 const dataDir = await mkdtemp(path.join(tmpdir(), 'devils-plan-e2e-'));
 const db = await PGlite.create(dataDir);
 const pg = new PGLiteSocketServer({ db, port: pgPort, host: '127.0.0.1', maxConnections: 16 });
 await pg.start();
 const databaseUrl = `postgres://postgres:postgres@127.0.0.1:${String(pgPort)}/postgres`;
+const fixtureSql = postgres(databaseUrl, { max: 1, prepare: false });
 
 const run = (args, env) =>
   new Promise((resolve, reject) => {
@@ -136,26 +138,36 @@ function proxy(request, response) {
 
 const front = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://x');
-  if (url.pathname === '/__e2e/either-or-cube-answer' && request.method === 'GET') {
+  if (url.pathname === '/__e2e/either-or-answer' && request.method === 'GET') {
     const code = url.searchParams.get('code');
-    if (!code || !/^\d{6}$/.test(code)) {
+    const stage = url.searchParams.get('stage');
+    const round = Number(url.searchParams.get('round'));
+    if (!code || !/^\d{6}$/.test(code) || (stage !== 'cubes' && stage !== 'rectangles')) {
       response.writeHead(400).end();
       return;
     }
-    // This loopback-only test stack can read the fixture answer without exposing it to browser seats.
+    // The test runner reads the current puzzle from the temporary PGlite database.
     void (async () => {
-      const result = await db.query('select state from rooms where code = $1', [code]);
-      const match = result.rows[0]?.state?.match;
-      if (
-        match?.gameId !== 'branch-choice' ||
-        match.state.phase !== 'cubes' ||
-        typeof match.state.cubes?.answer !== 'number'
-      ) {
+      const [room] = await fixtureSql`select state from rooms where code = ${code}`;
+      const match = room?.state?.match;
+      const state = match?.gameId === 'branch-choice' ? match.state : undefined;
+      const answer =
+        stage === 'cubes' && state?.phase === 'cubes'
+          ? state.cubes?.answer
+          : stage === 'rectangles' &&
+              state?.phase === 'rectangles' &&
+              state.child?.state?.round === round
+            ? state.child.state.answer
+            : undefined;
+      if (!Number.isInteger(answer)) {
         response.writeHead(404).end();
         return;
       }
-      response.writeHead(200, { 'content-type': 'application/json' });
-      response.end(JSON.stringify({ answer: match.state.cubes.answer }));
+      response.writeHead(200, {
+        'content-type': 'application/json',
+        'cache-control': 'no-store',
+      });
+      response.end(JSON.stringify({ answer }));
     })().catch((error) => {
       response.writeHead(500).end(String(error));
     });
@@ -208,6 +220,7 @@ front.listen(port, '127.0.0.1', () => {
 const shutdown = () => {
   front.close();
   void stopApi()
+    .then(() => fixtureSql.end())
     .then(() => pg.stop())
     .then(() => db.close())
     .finally(() => process.exit(0));

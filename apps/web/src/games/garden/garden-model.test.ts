@@ -148,9 +148,16 @@ describe('the keyboard', () => {
 });
 
 describe('the stage in the room view', () => {
-  it('finds the park and the room turn, and nothing in another game', () => {
-    const view = { match: { turn: 'T3', garden: park() } } as never;
-    expect(gardenOf(view)?.turn).toBe('T3');
+  it('finds the park, room turn and local seat without giving spectators a seat', () => {
+    const view = {
+      selfId: 'room-seat-id',
+      players: [{ id: 'room-seat-id', name: 'a', playing: true }],
+      match: { turn: 'T3', garden: park() },
+    };
+    expect(gardenOf(view as never)).toMatchObject({ turn: 'T3', selfId: 'a' });
+    expect(
+      gardenOf({ ...view, players: [{ ...view.players[0], playing: false }] } as never)?.selfId,
+    ).toBe('');
     expect(gardenOf({ match: { turn: 'T3' } } as never)).toBeUndefined();
     expect(gardenOf({} as never)).toBeUndefined();
   });
