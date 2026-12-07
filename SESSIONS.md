@@ -127,6 +127,7 @@
 | T137 | start | gusta-session-start-start-34c41dc5 | 771f490c027a | 2026-12-07T13:14Z |
 
 ## log
+- 261207 gusta-update-ssot ARCH start: owner requested focused task checks and full suites at final integration
 - 261207 T137 done
 - 261207 T134 done
 - 261207 T194 done
@@ -146,4 +147,3 @@
 - 261207 T164 done
 - 261207 T163 done
 - 261207 T162 done
-- 261207 T161 done
