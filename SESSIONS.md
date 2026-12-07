@@ -83,6 +83,7 @@
 - 261207 decided T158 ARCH-7: Match result read by the server: engine.result(state) when present, else state.result = { scores per seat index as 0-1 fractions, messages?, pieces? } (legacy game.result keyed by seat) (alt: add result() to the GameEngine contract now, outside touches | derive from view) - ARCH-7 lists no result call and engine ports keep the legacy result field
 - 261207 decided T158 GAMES-3: room.rematch after the result returns the same members to the lobby and resets scores, pieces outside casual, as legacy returnToLobby (alt: keep gameScores across rematch) - GAMES-3 says rematch resets scores; T160 adds mode-specific behaviour
 - 261207 decided T160: Tournament stages seat their table by narrowing room.players during matches.start (alt: add a cast option to the T158 runtime) — keeps T160 inside its touches; a later task may give createMatches a cast option. Engine results may carry ranking (seat indices) and zones (seat index to zone) for tournament stages.
+- 261207 suggest T167: T167: pass the 3D cube board as createCube to MatchTable (apps/web/src/match) so the cube stage inside Either Or (branch-choice cubes phase) draws; T166 left the injection point and hides the stage until then (DESIGN-4)
 
 ## unlanded
 | id | tag | branch | commit | at |
