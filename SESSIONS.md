@@ -107,6 +107,7 @@
 - 261207 decided T148 ARCH-7: Equation Code refused-lock note: the legacy engine wrote the refusal into game.notes on a rejected seal/guess and repeated it under the help text until the next tile; the port returns it only as the rejection reason with the state unchanged (ARCH-7 rejection leaves state as is), so notes is not kept in state (alt: accept the lock as a no-op step that stores the note, breaking the illegal-action contract | keep a dead notes field). No golden record covers a refused lock.
 - 261207 suggest T138: packages/contracts/src/views.test.ts "link-auction parses in play and on the result screen" fails at c2be4be: the legacy room view gomoku.seats[].bot is undefined but the T138 link-auction schema requires a boolean. Make bot optional in the link-auction gomoku seat schema or send bot from the room view; found while running T155 contract tests.
 - 261207 decided T167: Server gap: the workspace server had no handlers for game.answer/game.draft/room.reveal and sent the quiz view whole under puzzle (client contract drops it) → fixed in apps/server/src/match/runtime.ts (alt: park T167 until a server task | change the contract to the whole view) — recommended: handlers + root round fields, contract and legacy shape kept
+- 261207 decided T167: react-three-fiber/drei could not be installed offline → cube scene uses three.js directly, lazy chunk (alt: park | add deps over the network) — swap to r3f/drei and list three in apps/web/package.json once an install is possible (ARCH-10)
 
 ## unlanded
 | id | tag | branch | commit | at |
