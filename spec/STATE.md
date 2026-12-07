@@ -37,7 +37,6 @@
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
-| T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
 | T119 | Keep required reading on the table during play | ARCH | - | todo | - |
 | T120 | Keep timed puzzle boards and answer fields in view | ARCH | T119 | todo | - |
 | T121 | Show shared cards and usable clues during card choices | ARCH | T119 | todo | - |
@@ -57,4 +56,4 @@
 ## next
 - gusta-implement-task T105 T108
 - gusta-implement-task T116
-- gusta-implement-task T118 T119
+- gusta-implement-task T119
