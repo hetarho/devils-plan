@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | rbld | hq-dev1-pve2-vm2 | pair | 2026-12-07T11:09Z | 2026-12-07T11:09Z | - | gusta-session-start-rbld-0936426d | 6a3f1e784e27 | - |
-| start | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T12:21Z | 2026-12-07T12:23Z | T154 | gusta-session-start-start-34c41dc5 | 9a725c7f9512 | 7814afffb68b03a316e6dc22 |
+| start | ihaelam-ui-MacBookPro | autopilot | 2026-12-07T12:21Z | 2026-12-07T12:32Z | - | gusta-session-start-start-34c41dc5 | 9a725c7f9512 | 7814afffb68b03a316e6dc22 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -120,8 +120,10 @@
 | T192 | rbld | gusta-session-start-rbld-0936426d | 02cf4ba69ed6 | 2026-12-07T10:35Z |
 | T131 | rbld | gusta-session-start-rbld-0936426d | 27b25f9d2f38 | 2026-12-07T10:54Z |
 | T133 | start | gusta-session-start-start-34c41dc5 | 6658c44 | 2026-12-07T12:21Z |
+| T154 | start | gusta-session-start-start-34c41dc5 | 9a725c7f9512 | 2026-12-07T12:32Z |
 
 ## log
+- 261207 T154 done
 - 261207 T133 done
 - 261207 fix deploy: gate next-build/next-rollout on vars.NEXT_DEPLOY and the health watch on vars.HEALTH_ORIGIN
 - 261207 T131 done
@@ -141,4 +143,3 @@
 - 261207 T157 done
 - 261207 T156 done
 - 261207 T132 done
-- 261207 T130 done
