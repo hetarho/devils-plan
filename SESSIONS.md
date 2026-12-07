@@ -83,6 +83,7 @@
 | T105 | livefix | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 2026-12-07T04:31Z |
 
 ## log
+- 261207 sketch arch-rebuild start
 - 261207 T105 done
 - 261207 T108 done
 - 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
@@ -102,4 +103,3 @@
 - 261207 T112 done
 - 261207 gusta-update-ssot GAMES-16: 돼지 저금통 공개를 건네기 직후 5초로 확정, T105와 T106 검증 기준 갱신
 - 261207 T111 done
-- 261207 sketch piggy-bank-announcement start
