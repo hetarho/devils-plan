@@ -34,10 +34,8 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
 | T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 T194 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T169
 - gusta-implement-task T190

@@ -13,6 +13,8 @@ import { auctionOf, seatOf as auctionSeatOf } from '../games/auction-mosaic/auct
 import type { AuctionAction } from '../games/auction-mosaic/auction-model.ts';
 import { heavyOf, seatOf as heavySeatOf } from '../games/shelf/shelf-model.ts';
 import type { HeavyAction } from '../games/shelf/shelf-model.ts';
+import { circuitOf, seatOf as circuitSeatOf } from '../games/circuit/circuit-model.ts';
+import type { CircuitAction } from '../games/circuit/circuit-model.ts';
 import { symmetricOf } from '../games/symmetric/symmetric-model.ts';
 import type { SymmetricAction } from '../games/symmetric/symmetric-model.ts';
 import { gardenOf } from '../games/garden/garden-model.ts';
@@ -71,6 +73,11 @@ const SymmetricGame = lazy(() =>
 // Heavy 13's screen too.
 const ShelfGame = lazy(() =>
   import('../games/shelf/ShelfGame.tsx').then((module) => ({ default: module.ShelfGame })),
+);
+
+// Russian Roulette's screen too.
+const CircuitGame = lazy(() =>
+  import('../games/circuit/CircuitGame.tsx').then((module) => ({ default: module.CircuitGame })),
 );
 
 // Garden's screen: the stage Either Or hands over after selection five.
@@ -201,6 +208,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Russian Roulette's moves name a tool; the message wants a `type` too, which the engine ignores.
+  const onCircuitPlay = useCallback(
+    (turn: string, action: CircuitAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action: { type: 'turn', ...action },
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // Symmetry Puzzle sends its moves as the match does: a `type` the engine reads.
   const onSymmetricPlay = useCallback(
     (turn: string, action: SymmetricAction) =>
@@ -243,6 +263,8 @@ export function PlayRoom({
   const auction =
     screen?.kind === 'custom' && screen.id === 'auction-mosaic' ? auctionOf(view) : undefined;
   const shelf = screen?.kind === 'custom' && screen.id === 'shelf' ? heavyOf(view) : undefined;
+  const circuit =
+    screen?.kind === 'custom' && screen.id === 'circuit' ? circuitOf(view) : undefined;
   const symmetric =
     screen?.kind === 'custom' && screen.id === 'symmetric' ? symmetricOf(view) : undefined;
   const table =
@@ -264,6 +286,7 @@ export function PlayRoom({
       gem ||
       auction ||
       shelf ||
+      circuit ||
       symmetric ||
       garden ? undefined : (
       <p className="empty-list" role="status">
@@ -347,6 +370,16 @@ export function PlayRoom({
           <ShelfGame heavy={shelf} selfId={heavySeatOf(view, shelf)} onPlay={onShelfPlay}>
             {shell}
           </ShelfGame>
+        </Suspense>
+      ) : circuit ? (
+        <Suspense fallback={shell()}>
+          <CircuitGame
+            circuit={circuit}
+            selfId={circuitSeatOf(view, circuit)}
+            onPlay={onCircuitPlay}
+          >
+            {shell}
+          </CircuitGame>
         </Suspense>
       ) : symmetric ? (
         <Suspense fallback={shell()}>
