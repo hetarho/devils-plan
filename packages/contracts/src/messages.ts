@@ -1,0 +1,98 @@
+import { z } from 'zod';
+import { gameActionSchema } from './match-view.ts';
+import {
+  botLevelSchema,
+  gameLevelSchema,
+  playerNameSchema,
+  roomCodeSchema,
+  roomViewSchema,
+  seatTokenSchema,
+} from './room.ts';
+
+// Messages on the one WebSocket at /ws (ARCH-8). Every message is a JSON object with a `type`.
+// Room creation and the room list stay HTTP (room.ts).
+
+/** The build's commit SHA: `BUILD_VERSION` on the server, `import.meta.env.VITE_BUILD_VERSION` on the web. */
+export const buildVersionSchema = z.string().min(1).max(64);
+/** The random device ID kept in localStorage (ARCH-8, PLAY-13). */
+export const deviceIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/);
+
+/** Where a round-scoped request was made; a request for another match, game or round is stale. */
+const roundRef = {
+  matchId: z.string().optional(),
+  gameIndex: z.int().nonnegative(),
+  round: z.int().nonnegative(),
+};
+
+const message = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) =>
+  z.object({ type: z.literal(type), ...shape });
+
+export const clientMessageSchema = z.discriminatedUnion('type', [
+  message('hello', {
+    deviceId: deviceIdSchema,
+    version: buildVersionSchema,
+    resume: z.object({ room: roomCodeSchema, token: seatTokenSchema }).optional(),
+  }),
+  message('room.join', { room: roomCodeSchema, name: playerNameSchema }),
+  message('room.leave', {}),
+  message('room.start', {
+    game: z.string().optional(),
+    difficulty: gameLevelSchema.optional(),
+    matchVariant: z.string().optional(),
+    botDifficulty: botLevelSchema.optional(),
+  }),
+  message('room.seat', { slot: z.int().min(1).max(16), occupied: z.boolean() }),
+  /** Without `slot` sets the room default; null returns a bot seat to the default (GAMES-11). */
+  message('room.botLevel', {
+    slot: z.int().min(1).max(16).optional(),
+    difficulty: botLevelSchema.nullable(),
+  }),
+  message('room.pieces', { gameIndex: z.int().nonnegative(), use: z.boolean() }),
+  message('room.reveal', roundRef),
+  message('room.next', roundRef),
+  message('room.rematch', {}),
+  message('room.replay', { difficulty: gameLevelSchema }),
+  message('room.tournament', {
+    step: z.discriminatedUnion('kind', [
+      z.object({ kind: z.literal('token'), target: z.string().nullable() }),
+      z.object({ kind: z.literal('trial') }),
+      z.object({ kind: z.literal('begin') }),
+      z.object({ kind: z.literal('settle') }),
+    ]),
+  }),
+  message('game.answer', { ...roundRef, value: z.unknown() }),
+  message('game.draft', { ...roundRef, value: z.unknown() }),
+  /** `turn` echoes the view's turn key so an outdated turn is refused without replaying (PLAY-8). */
+  message('game.act', {
+    matchId: z.string().optional(),
+    gameIndex: z.int().nonnegative(),
+    turn: z.union([z.string(), z.number()]),
+    action: gameActionSchema,
+  }),
+]);
+export type ClientMessage = z.infer<typeof clientMessageSchema>;
+
+/** Why an action was refused; `stale_turn` refreshes the view without replaying the action (PLAY-8). */
+export const rejectionCodeSchema = z.enum(['invalid_move', 'unavailable_move', 'stale_turn']);
+
+export const serverMessageSchema = z.discriminatedUnion('type', [
+  /** The first reply; a web build with another version reloads at its next screen change (PLAY-14). */
+  message('welcome', { version: buildVersionSchema, deviceId: deviceIdSchema }),
+  /** The whole room as this viewer sees it, after every change and on (re)connect (ARCH-8). */
+  message('view', { view: roomViewSchema }),
+  /** Seat token for a join, kept with the device ID to resume the seat (PLAY-13). */
+  message('seated', { room: roomCodeSchema, token: seatTokenSchema }),
+  /** Sent after `room.leave`: the resume ends and the app returns to the room list. */
+  message('left', { room: roomCodeSchema }),
+  /** A refused gameplay action, sent only to its author (PLAY-8). */
+  message('rejected', {
+    request: z.string(),
+    reason: z.string(),
+    code: rejectionCodeSchema.optional(),
+  }),
+  /** Another open tab on this device holds the seat, so this one enters as a new player (PLAY-13). */
+  message('seatHeld', { room: roomCodeSchema }),
+  /** A refused room request or an unreadable message. */
+  message('error', { message: z.string(), request: z.string().optional() }),
+]);
+export type ServerMessage = z.infer<typeof serverMessageSchema>;

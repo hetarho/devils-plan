@@ -6,6 +6,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@archive/engine": "workspace:*"
+    "@archive/engine": "workspace:*",
+    "zod": "4.6.7"
   }
 }
