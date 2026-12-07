@@ -120,11 +120,6 @@
 - 261207 parked T190 T191: 소유자 도메인 전환 대기. 프리뷰 정상 동작을 확인한 뒤 본 도메인의 Caddy 설정에서 /api/* 및 /ws를 새 API로, 나머지를 새 static으로 라우팅하고 Cloudflare DNS를 VPS 주소의 DNS-only로 설정한다. 설정 검증과 reload 뒤 node scripts/check-site.mjs https://devils-plan.haeram.me로 페이지·API·WebSocket을 확인한다. 이상이 있으면 기존 Caddy 라우팅과 DNS로 복원한다. T191은 소유자의 전환 확인이 인박스에 들어온 뒤 시작한다.
 - 261207 suggest T186 T135 T136: 654e602에서 보정 비교를 재확인했다. pnpm calibrate shelf --matches 10 --seed 1은 레거시 보정표와 5개 레벨 수치가 다르고, pnpm calibrate roulette --matches 1 --seed 1은 simulate.ts의 생존 결과 연결 자리에서 종료된다. 게임 엔진과 브라우저는 검수를 통과했다. 보정 실행기의 좌석·진행 규칙을 대조해 표 일치 여부를 별도로 검증한다.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T196 | cifix | gusta-session-start-cifix-7549beca | 60260cb2f75e | 2026-12-07T20:08Z |
-
 ## log
 - 261207 T196 done
 - 261207 T169 done
