@@ -99,6 +99,7 @@
 - 261207 decided T180 T193: T180 AC1/AC3 blocked by the bare match view in apps/server runtime.ts: filed T193 (wrap match payload with turn/round, stale-turn on same key) and put T180 after it (alt: widen T180 touches to the server file - mixes a server contract fix into the e2e task; park T180 - leaves the verified scenarios held)
 - 261207 decided T180 T194: Split T180 (units kept ending before close): T180 keeps the harness, resume, lobby/bot/picker and lobby restart + version reload, drops dep T193; game play to results and mid-game restart move to T194 (dep T180 T193), T190 now waits on T194 (alt: keep T180 whole behind T193 - it already failed to close twice; lower AC1/AC3 - not allowed)
 - 261207 decided T134: Observation engines (cube-count, flag-memory) reproduce the room-level golden views: create() reads its seed as the legacy room random source and burns the room-setup draws (1 + 33 per seat + 9) before drawing the game seed, state.result keeps the legacy per-seat array and result() gives scores/messages by seat index; the view carries the room fields the legacy roomState sent (pieces 0, gameScores, slot) (alt: treat seed as the game seed, golden fails | strip room fields, golden fails)
+- 261207 suggest T138: views.test.ts "link-auction parses in play and on the result screen" fails: the fixture room view has seats without bot but the T138 link-auction view schema requires seats[].bot (boolean). Make the fixture or the schema agree.
 
 ## unlanded
 | id | tag | branch | commit | at |
