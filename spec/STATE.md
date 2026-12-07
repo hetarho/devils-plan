@@ -87,7 +87,8 @@
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
 | T178 | Deploy the new stack to a preview host on the VPS | ARCH | T161 T162 | todo | deploy |
 | T179 | Back up the database and watch the site's health | ARCH | T178 | todo | deploy |
-| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 T154 T193 | todo | - |
+| T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 T154 | todo | - |
+| T194 | Play a room game to results and through a restart in Playwright | ARCH PLAY | T180 T193 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
 | T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 | todo | - |
@@ -97,11 +98,11 @@
 | T187 | Port the calibration reference players: cards-memory, cards-trade, either, bluff-word | ARCH GAMES | T186 | todo | calibration |
 | T188 | Port the calibration reference players: market-auction, logic, duels, quiz | ARCH GAMES | T187 | todo | calibration |
 | T189 | Port the calibration reference players: pieces, arena-duels | ARCH GAMES | T188 | todo | calibration |
-| T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 | todo | - |
+| T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 T194 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 | T193 | Carry the turn key and round in the room match view | ARCH PLAY | T154 | todo | - |
 
 ## next
 - gusta-implement-task T127
-- gusta-implement-task T193 T180
+- gusta-implement-task T180 T193 T194
