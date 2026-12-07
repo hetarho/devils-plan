@@ -34,6 +34,23 @@ function useNarrow(): boolean {
   );
 }
 
+/**
+ * A game without a table of its own (the observation quizzes) keeps its question and answer in the status panel,
+ * beside the board or under it (DESIGN-7): the panel's lines, in the order they are read.
+ */
+export interface PuzzleSlots {
+  /** The round bars under the round row. */
+  progress?: ReactNode;
+  /** The hint under the question. */
+  help?: ReactNode;
+  /** My move: the answer form. */
+  move: ReactNode;
+  /** The line under the clock: waiting, feedback or the next step. */
+  status?: ReactNode;
+  /** The board is a canvas that fills the stage, not a padded table. */
+  canvas?: boolean;
+}
+
 export interface PlayShellProps {
   status: StatusModel;
   clock: ClockModel;
@@ -56,6 +73,8 @@ export interface PlayShellProps {
   onLeave: () => void;
   /** The table's own game information (standings and records a match files there), after the room score. */
   tableInfo?: ReactNode;
+  /** Present for a game that answers in the status panel instead of on a table (see `PuzzleSlots`). */
+  puzzle?: PuzzleSlots;
   /** A viewer that is not seated sees "관전 중". */
   onClockExpire?: (() => void) | undefined;
 }
@@ -99,7 +118,7 @@ function Information({
 }
 
 export function PlayShell(props: PlayShellProps) {
-  const { status, clock, epoch, table, actions, warnings, connectionLost, onLeave } = props;
+  const { status, clock, epoch, table, actions, warnings, connectionLost, onLeave, puzzle } = props;
   const narrow = useNarrow();
   const [open, setOpen] = useState(false);
   const info = useRef<HTMLDivElement>(null);
@@ -161,11 +180,17 @@ export function PlayShell(props: PlayShellProps) {
           </p>
         </div>
       </header>
-      <div className={`game-layout ${table ? 'table-layout' : 'finished-layout'}`} id="game-layout">
+      <div
+        className={`game-layout ${table ? (puzzle ? '' : 'table-layout') : 'finished-layout'}`}
+        id="game-layout"
+      >
         {table && (
           <div className="frame panel board-panel" id="board-panel">
-            <div className="board-stage" id="board-stage">
-              <div id="variant-board">{table}</div>
+            <div
+              className={`board-stage${puzzle && !puzzle.canvas ? ' is-puzzle' : ''}`}
+              id="board-stage"
+            >
+              {puzzle?.canvas ? table : <div id="variant-board">{table}</div>}
             </div>
           </div>
         )}
@@ -178,8 +203,12 @@ export function PlayShell(props: PlayShellProps) {
               </span>
             </span>
           </div>
+          {puzzle?.progress}
           <h2 id="question">{status.question}</h2>
+          {puzzle?.help}
+          {puzzle?.move}
           <AnswerClock clock={clock} epoch={epoch} onExpire={props.onClockExpire} />
+          {puzzle?.status}
           <button
             type="button"
             id="info-toggle"

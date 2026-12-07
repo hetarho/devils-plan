@@ -36,16 +36,8 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T149 | Port the Piece Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
-| T150 | Port the God's Test and the Vault engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
-| T151 | Port the Symmetry Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
-| T152 | Port the Loop Fence engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
-| T153 | Port the Equation Tower engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
-| T155 | Port the Card Janggi and Color Link engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
-| T167 | Port the Cube Count and Flags screen | ARCH DESIGN PLAY GAMES | T166 T134 | todo | web-games-a |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
-| T170 | Port the Wall Go screen | ARCH DESIGN PLAY GAMES | T166 T137 | todo | web-games-a |
 | T171 | Port the Point Gomoku screen | ARCH DESIGN PLAY GAMES | T166 T138 | todo | web-games-a |
 | T172 | Port the Gem Black Market screen | ARCH DESIGN PLAY | T166 T141 | todo | web-games-b |
 | T173 | Port the Auction Bingo screen | ARCH DESIGN PLAY | T166 T142 | todo | web-games-b |
@@ -66,5 +58,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T149
+- gusta-implement-task T171
 - gusta-implement-task T135 T136

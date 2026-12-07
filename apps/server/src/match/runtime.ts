@@ -12,6 +12,7 @@ import {
 } from '@archive/engine';
 import {
   type ClientMessage,
+  type PlayerView,
   type RoomView,
   type ServerMessage,
   payloadKey,
@@ -90,6 +91,61 @@ const runningMatch = (engine: AnyEngine, state: unknown, viewer: number | 'spect
     ...(Boolean(field(state, 'result')) && { phase: 'finished' }),
   };
 };
+
+type Json = Record<string, unknown>;
+interface QuizContext {
+  seat: Seat;
+  message: Extract<
+    ClientMessage,
+    { type: 'game.answer' | 'game.draft' | 'room.reveal' | 'room.next' }
+  >;
+  reply(message: ServerMessage): void;
+  publish(room: Room): void;
+}
+
+/**
+ * The quiz games (Cube Count, Flags) keep their own round fields: the legacy room view carried them at its root
+ * beside the puzzle, and the contract's `puzzle` is the puzzle alone. The room's stage stays `question` while the
+ * quiz moves through its countdown and reveal, so the quiz's stage is what the screen reads.
+ */
+function quizView(whole: Json, players: readonly PlayerView[], cast: readonly string[]) {
+  const seats = Array.isArray(whole.players) ? (whole.players as Json[]) : [];
+  const { stage, feedback, ...rest } = whole;
+  const { round, roundLimit, nextAt, answerUntil, lockedUntil, submitted, choice } = rest;
+  const fields = {
+    stage: stage === 'finished' ? undefined : stage,
+    round,
+    roundLimit,
+    nextAt,
+    answerUntil,
+    lockedUntil,
+    submitted,
+    choice,
+    flagTiebreak: rest.flagTiebreak,
+    puzzle: rest.puzzle,
+    feedback: feedback ?? undefined,
+  };
+  // A field the quiz does not set keeps the room's own.
+  const own = Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => value !== undefined),
+  ) as Partial<RoomView>;
+  return {
+    ...own,
+    players: players.map((player) => {
+      const seat = seats.find((entry) => entry.slot === cast.indexOf(player.id) + 1);
+      if (!seat) return player;
+      const { submitted, solveRank, flagHits, flagRoundHits, flagTieHits } = seat;
+      return {
+        ...player,
+        submitted: submitted as boolean,
+        ...(solveRank !== undefined && { solveRank: solveRank as number | null }),
+        ...(flagHits !== undefined && { flagHits: flagHits as number }),
+        ...(flagRoundHits !== undefined && { flagRoundHits: flagRoundHits as number }),
+        ...(flagTieHits !== undefined && { flagTieHits: flagTieHits as number }),
+      };
+    }),
+  };
+}
 
 export function createMatches(deps: MatchDeps) {
   const { clock, store, engines } = deps;
@@ -430,7 +486,7 @@ export function createMatches(deps: MatchDeps) {
       const key = payloadKey(match.gameId);
       const viewer = playing ? seat : 'spectator';
       const engine = engineOf(match);
-      return {
+      const shown: RoomView = {
         ...base,
         gameId: match.gameId,
         gameDifficulty: match.difficulty,
@@ -440,6 +496,16 @@ export function createMatches(deps: MatchDeps) {
         playing,
         players,
         feedback: (self.feedback ?? null) as RoomView['feedback'],
+      };
+      // A quiz game's round fields replace the room's; every other game adds its own payload.
+      if (key === 'puzzle') {
+        return {
+          ...shown,
+          ...quizView(engine.view(match.state, viewer) as Json, players, match.cast),
+        };
+      }
+      return {
+        ...shown,
         [key]:
           key === 'match'
             ? runningMatch(engine, match.state, viewer)
@@ -449,6 +515,35 @@ export function createMatches(deps: MatchDeps) {
 
     /** The hub's handlers for the match requests; each publishes the room it changed. */
     handlers(): Handlers {
+      /** A quiz move goes to the engine as the action it reads; a refusal goes back to its author only (PLAY-8). */
+      const quiz = (
+        context: QuizContext,
+        request: 'answer' | 'draft' | 'reveal' | 'next',
+        value?: unknown,
+      ): void => {
+        const { seat, message } = context;
+        const { match } = seat.room as MatchRoom;
+        const ref = message as { matchId?: string; gameIndex: number; round: number };
+        const rejected = matches.act(seat, {
+          type: 'game.act',
+          gameIndex: ref.gameIndex,
+          ...(ref.matchId !== undefined && { matchId: ref.matchId }),
+          turn: match ? matchTurn(match.state) : '',
+          action: {
+            type: request,
+            request,
+            round: ref.round,
+            ...(value !== undefined && { value }),
+          },
+        });
+        if (!rejected) {
+          context.publish(seat.room);
+          return;
+        }
+        context.reply({ ...rejected, request: message.type });
+        if (rejected.code === 'stale_turn')
+          context.reply({ type: 'view', view: matches.view(seat) });
+      };
       return {
         'room.start': (context) => {
           matches.start(context.seat, context.message);
@@ -466,7 +561,22 @@ export function createMatches(deps: MatchDeps) {
             context.reply({ type: 'view', view: matches.view(seat) });
           }
         },
+        // The quiz games' own moves: the seat's answer, the flag draft, the host's early grading and next round.
+        'game.answer': (context) => {
+          quiz(context, 'answer', context.message.value);
+        },
+        'game.draft': (context) => {
+          quiz(context, 'draft', context.message.value);
+        },
+        'room.reveal': (context) => {
+          quiz(context, 'reveal');
+        },
         'room.next': (context) => {
+          const { match } = context.seat.room as MatchRoom;
+          if (match && payloadKey(match.gameId) === 'puzzle') {
+            quiz(context, 'next');
+            return;
+          }
           matches.next(context.seat, context.message);
           context.publish(context.seat.room);
         },

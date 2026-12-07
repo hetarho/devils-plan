@@ -1,6 +1,11 @@
 import type { RoomView } from '@archive/contracts';
-import { useCallback, useEffect, useMemo } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo } from 'react';
+import type { ReactNode } from 'react';
+import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
+import { seatOf, wallOf } from '../games/boundary/wall-model.ts';
+import type { WallAction } from '../games/boundary/wall-model.ts';
+import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
 import { SharedSlot } from '../match/NodeSlot.tsx';
@@ -12,6 +17,21 @@ import { PlayShell } from './PlayShell.tsx';
 import { clockModel, standings, statusModel } from './play-model.ts';
 import { PlayWarnings } from './warnings-context.ts';
 import { createWarningStore } from './warnings.ts';
+
+// The observation screen (Cube Count and Flags) comes down with those games only: it carries the cube scene (ARCH-10).
+const ObservationGame = lazy(() =>
+  import('../games/observation/ObservationGame.tsx').then((module) => ({
+    default: module.ObservationGame,
+  })),
+);
+
+// Wall Go's screen likewise comes down only with its own game.
+const WallGame = lazy(() =>
+  import('../games/boundary/WallGame.tsx').then((module) => ({ default: module.WallGame })),
+);
+
+/** What a game's own screen hands the shell: its table, its records, and for a quiz the status panel's slots. */
+type ScreenParts = Partial<ObservationParts> & { table?: ReactNode; info?: ReactNode };
 
 /**
  * A running game or its result inside the play shell. A game the server draws with boards and controls plays on
@@ -66,12 +86,28 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Wall Go's moves name themselves by `action`; the message wants a `type` too, which the engine ignores.
+  const onWallPlay = useCallback(
+    (turn: string, action: WallAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action: { type: action.action, ...action },
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
   const finalResult = status.finished ? resultModel(view) : undefined;
   const match = view.match;
   const screen = view.gameId ? screenFor(view.gameId, match) : undefined;
+  const observation =
+    screen?.kind === 'custom' && (screen.id === 'cube-count' || screen.id === 'flag-memory');
+  const wall = screen?.kind === 'custom' && screen.id === 'boundary' ? wallOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -82,45 +118,66 @@ export function PlayRoom({
         serverTime={view.serverTime}
         onPlay={onPlay}
         info={info}
+        createCube={createCubeBoard}
       />
-    ) : status.finished ? undefined : (
+    ) : status.finished || observation || wall ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
     );
+  const endActions = status.finished ? (
+    <EndActionsPanel
+      view={view}
+      session={session}
+      onNotice={(message) => {
+        store.getState().setNotice(message);
+      }}
+    />
+  ) : undefined;
+  const shell = (parts?: ScreenParts): ReactNode => (
+    <PlayShell
+      status={status}
+      clock={clockModel(view)}
+      epoch={view}
+      standings={standings(view)}
+      {...(finalResult
+        ? { winner: finalResult.winner, results: <FinalStandings model={finalResult} /> }
+        : {})}
+      {...(status.roomScore ? { roomScore: status.roomScore } : {})}
+      {...(endActions || parts?.actions ? { actions: endActions ?? parts?.actions } : {})}
+      {...(parts?.puzzle ? { puzzle: parts.puzzle } : {})}
+      warnings={warnings}
+      connectionLost={connection !== 'open'}
+      onLeave={() => {
+        warnings.getState().clear();
+        session.leave();
+      }}
+      table={parts?.table ?? table}
+      tableInfo={
+        <>
+          {parts?.info}
+          <SharedSlot node={info} />
+        </>
+      }
+    />
+  );
   return (
     <PlayWarnings.Provider value={warnings}>
-      <PlayShell
-        status={status}
-        clock={clockModel(view)}
-        epoch={view}
-        standings={standings(view)}
-        {...(finalResult
-          ? { winner: finalResult.winner, results: <FinalStandings model={finalResult} /> }
-          : {})}
-        {...(status.roomScore ? { roomScore: status.roomScore } : {})}
-        {...(status.finished
-          ? {
-              actions: (
-                <EndActionsPanel
-                  view={view}
-                  session={session}
-                  onNotice={(message) => {
-                    store.getState().setNotice(message);
-                  }}
-                />
-              ),
-            }
-          : {})}
-        warnings={warnings}
-        connectionLost={connection !== 'open'}
-        onLeave={() => {
-          warnings.getState().clear();
-          session.leave();
-        }}
-        table={table}
-        tableInfo={<SharedSlot node={info} />}
-      />
+      {observation && !status.finished ? (
+        <Suspense fallback={shell()}>
+          <ObservationGame view={view} send={session.send}>
+            {shell}
+          </ObservationGame>
+        </Suspense>
+      ) : wall ? (
+        <Suspense fallback={shell()}>
+          <WallGame wall={wall} selfId={seatOf(view, wall)} onPlay={onWallPlay}>
+            {shell}
+          </WallGame>
+        </Suspense>
+      ) : (
+        shell()
+      )}
     </PlayWarnings.Provider>
   );
 }

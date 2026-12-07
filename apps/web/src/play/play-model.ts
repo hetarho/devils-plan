@@ -69,7 +69,10 @@ export function clockModel(view: RoomView, turn: PublicTurn | null = publicTurn(
     if (locked) deadline = view.lockedUntil;
     else if (turnOn && turn?.dueAt !== undefined) deadline = turn.dueAt;
     else if (matchDue !== undefined) deadline = matchDue;
-    else if (view.answerUntil !== undefined) deadline = view.answerUntil;
+    // Flags keep the answer limit out of the flash sequence: the clock starts when the board opens.
+    else if (view.answerUntil !== undefined && view.puzzle?.phase !== 'observe') {
+      deadline = view.answerUntil;
+    }
   }
   return {
     remaining: deadline === undefined ? undefined : Math.max(0, deadline - view.serverTime),

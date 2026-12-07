@@ -36,6 +36,17 @@ describe('clock', () => {
     expect(clockModel(view)).toMatchObject({ remaining: 9_000, locked: true, publicTurn: false });
   });
 
+  it('keeps the flash sequence of Flags out of the answer clock', () => {
+    const view = { ...sampleView(), match: undefined, answerUntil: 1_000_000 + 60_000 };
+    const observing = {
+      ...view,
+      puzzle: { prompt: '', input: { mode: 'pick' }, phase: 'observe' },
+    };
+    expect(clockModel(observing).remaining).toBeUndefined();
+    const choosing = { ...view, puzzle: { prompt: '', input: { mode: 'pick' }, phase: 'choose' } };
+    expect(clockModel(choosing).remaining).toBe(60_000);
+  });
+
   it('keeps the clock room while no clock shows, and none outside a question', () => {
     const view = sampleView();
     const idle = {
