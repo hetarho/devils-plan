@@ -1946,7 +1946,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 64446
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
     "cohort": [
@@ -2164,16 +2164,16 @@
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 81316,
+        "ms": 74025,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-        "tree": "fa4d98e19deec6940657ee47561e55916598ba02",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-b736392d-5bfd-4e31-8ccd-4261949e8728.log",
+        "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
+        "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-fe939d24-595c-463e-914a-21ca3512dcbb.log",
         "tail": [
           "",
           " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
@@ -2181,8 +2181,8 @@
           "",
           " Test Files  94 passed (94)",
           "      Tests  873 passed | 4 skipped (877)",
-          "   Start at  03:13:51",
-          "   Duration  44.55s (tests 83%, transform 9%, import 8%)"
+          "   Start at  03:54:55",
+          "   Duration  43.73s (tests 83%, transform 9%, import 8%)"
         ],
         "failedTests": [],
         "cleanup": {
@@ -2198,49 +2198,96 @@
         "exitCode": 1,
         "cached": false,
         "timedOut": false,
-        "cancelled": false,
+        "cancelled": true,
         "stale": false,
-        "ms": 1208608,
+        "ms": 6692,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-        "tree": "fa4d98e19deec6940657ee47561e55916598ba02",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-f736eec0-3b7a-49e8-ba88-8e2fdff73f3e.log",
+        "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
+        "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-24a7c673-d9b0-405d-8e9f-46e603382d79.log",
         "tail": [
-          "    [chromium] › tests/e2e/games/gradation.spec.ts:17:1 › seats hide their cubes, the other sees only a colour on the stand and both finish a round ",
-          "    [chromium] › tests/e2e/games/link-auction.spec.ts:9:1 › the selector marks three points, both seats bid and the stone shows on both boards ",
-          "    [chromium] › tests/e2e/games/magic.spec.ts:11:1 › the challenger places and takes back a tile; the other seat sees only the status ",
-          "    [chromium] › tests/e2e/games/market.spec.ts:7:1 › each seat buys a stock, finishes trading and the round moves on for both ",
-          "    [chromium] › tests/e2e/games/piece-fit.spec.ts:8:1 › a piece is placed in the frame, an early buzz passes nobody and the other seat sees only the order ",
-          "  1 skipped",
-          "  23 passed (20.1m)",
-          " ELIFECYCLE  Command failed with exit code 1."
+          "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
+          "[WebServer] 두뇌게임 API · http://127.0.0.1:4811 · e2e",
+          "[WebServer] e2e stack · http://127.0.0.1:4810 · data /var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/devils-plan-e2e-TPwZdG",
+          "",
+          "Running 35 tests using 1 worker",
+          "",
+          "(node:67601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)"
         ],
-        "failedTests": [
-          "1) [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both",
-          "2) [chromium] › tests/e2e/games/boundary.spec.ts:9:1 › two players place pawns in turn and each pawn shows on both boards",
-          "3) [chromium] › tests/e2e/games/branch-choice.spec.ts:8:1 › both seats cast the first two private votes and the table moves on together",
-          "4) [chromium] › tests/e2e/games/color-path.spec.ts:8:1 › a placed colour end shows on both screens and turns the move over to the other seat",
-          "5) [chromium] › tests/e2e/games/draw-limit.spec.ts:22:1 › two seats play one hand and the public log and next hand show on both screens",
-          "6) [chromium] › tests/e2e/games/gem-exchange.spec.ts:7:1 › both seats seal the first-player auction and the exchange table opens for both",
-          "7) [chromium] › tests/e2e/games/gradation.spec.ts:17:1 › seats hide their cubes, the other sees only a colour on the stand and both finish a round",
-          "8) [chromium] › tests/e2e/games/link-auction.spec.ts:9:1 › the selector marks three points, both seats bid and the stone shows on both boards",
-          "9) [chromium] › tests/e2e/games/magic.spec.ts:11:1 › the challenger places and takes back a tile; the other seat sees only the status",
-          "10) [chromium] › tests/e2e/games/market.spec.ts:7:1 › each seat buys a stock, finishes trading and the round moves on for both",
-          "11) [chromium] › tests/e2e/games/piece-fit.spec.ts:8:1 › a piece is placed in the frame, an early buzz passes nobody and the other seat sees only the order"
-        ],
+        "failedTests": [],
         "cleanup": {
           "scope": "process-group",
-          "signalled": false,
-          "escalated": false
+          "signalled": true,
+          "escalated": true
         }
       }
     ],
-    "agentChecks": [],
+    "agentChecks": [
+      {
+        "id": "T135-integration",
+        "scenario": "Heavy 13 room flow through the server and web",
+        "steps": [
+          "Not run: this unit has no integration tool and the port has no web or server screen yet"
+        ],
+        "expected": "Left to the shared final gate",
+        "observed": "not run",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T168-shelf-e2e-final-suite",
+        "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
+        "steps": [
+          "Collect with pnpm run e2e --list",
+          "Run the spec in the final Chromium suite"
+        ],
+        "expected": "Both sessions reach the ranking with the same standings",
+        "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+        "evidence": [
+          "tests/e2e/games/shelf.spec.ts"
+        ],
+        "status": "not-run",
+        "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T169-circuit-final-gate",
+        "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
+        "steps": [
+          "Run pnpm run --if-present e2e on the final integration candidate",
+          "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
+        ],
+        "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
+        "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
     "rounds": [
       {
         "candidate": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
@@ -2391,6 +2438,84 @@
             "duplicationReason": ""
           }
         ]
+      },
+      {
+        "candidate": "03fe7ae9b51d5357d6d4344559720d132d268716",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 74025,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
+            "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-fe939d24-595c-463e-914a-21ca3512dcbb.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
+              "",
+              "",
+              " Test Files  94 passed (94)",
+              "      Tests  873 passed | 4 skipped (877)",
+              "   Start at  03:54:55",
+              "   Duration  43.73s (tests 83%, transform 9%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm run --if-present e2e",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": true,
+            "stale": false,
+            "ms": 6692,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
+            "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-24a7c673-d9b0-405d-8e9f-46e603382d79.log",
+            "tail": [
+              "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
+              "[WebServer] 두뇌게임 API · http://127.0.0.1:4811 · e2e",
+              "[WebServer] e2e stack · http://127.0.0.1:4810 · data /var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/devils-plan-e2e-TPwZdG",
+              "",
+              "Running 35 tests using 1 worker",
+              "",
+              "(node:67601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": true
+            }
+          }
+        ],
+        "at": "2026-12-07T18:55:48.779Z"
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
