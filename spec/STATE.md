@@ -36,7 +36,6 @@
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 | T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
-| T119 | Keep required reading on the table during play | ARCH | - | todo | - |
 | T120 | Keep timed puzzle boards and answer fields in view | ARCH | T119 | todo | - |
 | T121 | Show shared cards and usable clues during card choices | ARCH | T119 | todo | - |
 | T122 | Show the cup colours and prior equation signals while choosing | ARCH | T119 | todo | - |
@@ -54,4 +53,4 @@
 
 ## next
 - gusta-implement-task T105 T108
-- gusta-implement-task T118 T119
+- gusta-implement-task T118

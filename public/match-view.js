@@ -182,12 +182,15 @@ function relocated(before, after) {
 
 // A board that only reports standings, order or a record of what happened is information to consult, not a place to play.
 // A match can say so itself with `role`; otherwise the board's style and name decide. Anything that can be acted on stays on the table.
+// A board or rack marked `keep` is required reading for the decision in front of me: no caption sends it to the game
+// information, and it is never put away behind a chip (see `keepVisible`). Only an explicit `role: "info"` still files it as a record.
 const matchScoreText = /(?:^|·\s*)[-−–]?\d+점(?:\s*·|$)/;
 const squareStyles = new Set(["mosaic", "chess", "fence", "scene"]);
 const recordName = /기록|순위|순서|현황|점수|참가자|참가석|사다리|규칙|생존 확정|^지난 /;
 function informative(board) {
   if (board.cells.some(cell => cell?.action || cell?.drag || cell?.drop)) return false;
   if (board.role) return board.role === "info";
+  if (board.keep === true) return false;
   return board.style === "score-board" || recordName.test(board.label ?? "");
 }
 
