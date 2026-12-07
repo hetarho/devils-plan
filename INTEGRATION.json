@@ -1944,9 +1944,9 @@
     "via": "merge",
     "executor": {
       "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 64446
+      "pid": 68911
     },
-    "phase": "failed",
+    "phase": "checking",
     "land": "main",
     "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
     "cohort": [
@@ -2153,7 +2153,7 @@
     ],
     "at": "2026-12-07T18:13:02.388Z",
     "deadline": "2026-12-08T07:00:00+09:00",
-    "candidate": "03fe7ae9b51d5357d6d4344559720d132d268716",
+    "candidate": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
     "checks": [
       {
         "command": "pnpm test",
@@ -2228,66 +2228,7 @@
         }
       }
     ],
-    "agentChecks": [
-      {
-        "id": "T135-integration",
-        "scenario": "Heavy 13 room flow through the server and web",
-        "steps": [
-          "Not run: this unit has no integration tool and the port has no web or server screen yet"
-        ],
-        "expected": "Left to the shared final gate",
-        "observed": "not run",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T168-shelf-e2e-final-suite",
-        "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-        "steps": [
-          "Collect with pnpm run e2e --list",
-          "Run the spec in the final Chromium suite"
-        ],
-        "expected": "Both sessions reach the ranking with the same standings",
-        "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-        "evidence": [
-          "tests/e2e/games/shelf.spec.ts"
-        ],
-        "status": "not-run",
-        "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T169-circuit-final-gate",
-        "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-        "steps": [
-          "Run pnpm run --if-present e2e on the final integration candidate",
-          "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-        ],
-        "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-        "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      }
-    ],
+    "agentChecks": [],
     "rounds": [
       {
         "candidate": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
@@ -2515,7 +2456,67 @@
             }
           }
         ],
-        "at": "2026-12-07T18:55:48.779Z"
+        "at": "2026-12-07T18:55:48.779Z",
+        "agentChecks": [
+          {
+            "id": "T135-integration",
+            "scenario": "Heavy 13 room flow through the server and web",
+            "steps": [
+              "Not run: this unit has no integration tool and the port has no web or server screen yet"
+            ],
+            "expected": "Left to the shared final gate",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T168-shelf-e2e-final-suite",
+            "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
+            "steps": [
+              "Collect with pnpm run e2e --list",
+              "Run the spec in the final Chromium suite"
+            ],
+            "expected": "Both sessions reach the ranking with the same standings",
+            "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+            "evidence": [
+              "tests/e2e/games/shelf.spec.ts"
+            ],
+            "status": "not-run",
+            "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T169-circuit-final-gate",
+            "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
+            "steps": [
+              "Run pnpm run --if-present e2e on the final integration candidate",
+              "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
+            ],
+            "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
+            "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
