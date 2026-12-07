@@ -1993,7 +1993,95 @@
       "reason": "scope-blocked"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "dd148834-4537-413c-8c3a-8265721191b4",
+    "owner": "cut",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 2355740
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+    "cohort": [
+      {
+        "id": "5bee39c799be37fdc27e8a05",
+        "tag": "cut",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-cut-07cd3b14",
+        "head": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+        "agentChecks": [
+          {
+            "id": "T190-site-check",
+            "scenario": "After the owner applies the main-domain Caddy fragment and points DNS at the VPS with the proxy off, check-site.mjs reports a served page, a healthy API, a working WebSocket and the median API time from this host.",
+            "steps": [
+              "Owner applies deploy/edge/conf.d/devils-plan.caddy on the VPS and sets the A record with the proxy off",
+              "Run node scripts/check-site.mjs https://devils-plan.haeram.me"
+            ],
+            "expected": "Four ok lines (page, health, websocket, api time) and exit code 0",
+            "observed": "Not run. This is a post-land step that needs the owner's Caddy and DNS changes. Only the failure path was run, against a closed local port: four FAIL lines and exit 1.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The check needs the owner's Caddy and DNS changes on the live domain, and this unit has no access to them.",
+            "replaces": [],
+            "stage": "post-land",
+            "required": true,
+            "owner": "owner (capable host)",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "3815886abf701e68d409e53e",
+        "tag": "rbld",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rbld-0936426d",
+        "status": "paused",
+        "at": "2026-12-07T11:06:28.113Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "7814afffb68b03a316e6dc22",
+        "tag": "start",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-start-34c41dc5",
+        "status": "paused",
+        "at": "2026-12-07T13:15:19.876Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "1fbc4a04a7d592cc38dc5547",
+        "tag": "night",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-night-7c249206",
+        "status": "paused",
+        "at": "2026-12-07T16:39:48.297Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "c09e87292053e9fd693c9deb",
+        "tag": "dawn",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-dawn-9c14c8bc",
+        "status": "paused",
+        "at": "2026-12-07T17:40:58.180Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-07T23:48:05.883Z",
+    "deadline": "2026-12-08T07:45:35.390Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "eea29020-a63a-46d4-aac3-af4f3deb1210",
