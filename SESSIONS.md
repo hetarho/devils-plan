@@ -73,13 +73,6 @@
 - 261207 decided T110: The approved first-answer envelope still needs its label drawn over the picture. Prefer an opt-in entry label span only for that draft state, preserving the same label text and input binding. A narrowly scoped match-view.js edit for that opt-in is in scope when needed; the task’s existing shared-view limit continues to apply to animation. Codex packed both WebPs with Pillow Image.save(quality=90, method=6, exact=True). The supplied original source PNGs and the packed atlases are under /tmp/devils-plan-visibility-261207/livefix-art and /tmp/devils-livefix-word-source.png.
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T123 | readmore | gusta-session-start-readmore-4f2c7c6f | aa8c4827e4f1 | 2026-12-07T06:26Z |
-| T124 | readmore | gusta-session-start-readmore-4f2c7c6f | d9460cd387f4 | 2026-12-07T06:34Z |
-| T125 | readmore | gusta-session-start-readmore-4f2c7c6f | 406d870dbcdb | 2026-12-07T06:38Z |
-
 ## log
 - 261207 T125 done
 - 261207 sketch arch-rebuild resume stage 4 (owner: start now, tasks from T127; remaining T110 T123-T126 left to running sessions)
