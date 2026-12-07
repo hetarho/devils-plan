@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| clockui | hq-dev1-pve2-vm2 | pair | 2026-12-07T03:13Z | 2026-12-07T03:13Z | T118 | work/public-turn-clock | e2fdefb77b96 | cdda4062ea71e688f64ef712 |
+| clockui | hq-dev1-pve2-vm2 | pair | 2026-12-07T03:13Z | 2026-12-07T03:23Z | - | work/public-turn-clock | e4adc1a7e341 | cdda4062ea71e688f64ef712 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -70,7 +70,13 @@
 - 261206 suggest T084: P3s left from Auction Bingo review round 3: (1) at 844x390 with four seats, after I give up and am dropped my state text widens my plate to 98px and two rival names lose about 5px while the right half of the stage stays empty (public/play.css:493-495; let the seats span both columns once my desk is gone); (2) the 844x390 final screen zooms to .72-.73 and with eight seats the 7th and 8th ranking rows are below the fold; (3) 1280x720 with eight seats zooms .91 with 10.9px text; (4) the record's comma stands apart after a cut name (public/tables.css:161-162)
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
+
 ## log
+- 261207 T118 done
 - 261207 상대 차례에도 공개 타이머를 표시하기로 확정. PLAY-12와 T118을 origin/main 0d3572e에 발행.
 - 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
 - 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
@@ -90,4 +96,3 @@
 - 261207 gusta-update-ssot GAMES PLAY start (request: show game difficulty values)
 - 261206 T082 T083 T084 integrated
 - 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
-- 261206 T099 T100 T101 integrated
