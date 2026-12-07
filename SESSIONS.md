@@ -109,6 +109,7 @@
 - 261207 decided T167: Server gap: the workspace server had no handlers for game.answer/game.draft/room.reveal and sent the quiz view whole under puzzle (client contract drops it) → fixed in apps/server/src/match/runtime.ts (alt: park T167 until a server task | change the contract to the whole view) — recommended: handlers + root round fields, contract and legacy shape kept
 - 261207 decided T167: react-three-fiber/drei could not be installed offline → cube scene uses three.js directly, lazy chunk (alt: park | add deps over the network) — swap to r3f/drei and list three in apps/web/package.json once an install is possible (ARCH-10)
 - 261207 suggest ARCH-10 T167: T167 works with the already installed three.js renderer, but ARCH-10 calls for React Three Fiber and Drei. Keep final acceptance evidence for the current renderer and track replacing it with the declared React 19-compatible dependencies; do not treat the offline-install workaround as a change to ARCH-10.
+- 261207 suggest T171: apps/server/src/match/runtime.ts matchTurn reads state.turn, but Point Gomoku's engine state keeps its turn in state.revision (the view's turn, as the legacy server compared board.revision): every game.act on Gomoku is refused as stale_turn (key 'bid/1/0' expected). Fix: read field(state,'turn') ?? field(state,'revision'), with a server test sending the view's key. Found by T171's browser check; outside its touches.
 
 ## unlanded
 | id | tag | branch | commit | at |
