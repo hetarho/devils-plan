@@ -1,0 +1,7 @@
+game wall | matches 10 per level | seed 1 | bot seat alternates first and second
+level     wins draws losses  rate   95% interval
+beginner     2     0      8  20.0%   5.7– 51.0%
+easy         2     0      8  20.0%   5.7– 51.0%
+normal       4     0      6  40.0%  16.8– 68.7%
+hard         9     0      1  90.0%  59.6– 98.2%
+expert       9     0      1  90.0%  59.6– 98.2%

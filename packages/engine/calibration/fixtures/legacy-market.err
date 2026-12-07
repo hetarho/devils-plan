@@ -1,0 +1,17 @@
+file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/reference-market-auction.mjs:66
+      held: amount(account.cells[index].detail), signal: open ? ruleSign || priceSign : 0 };
+                                        ^
+
+TypeError: Cannot read properties of undefined (reading 'detail')
+    at file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/reference-market-auction.mjs:66:41
+    at Array.map (<anonymous>)
+    at readMarket (file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/reference-market-auction.mjs:56:31)
+    at Object.plan (file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/reference-market-auction.mjs:95:20)
+    at playMatch (file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/harness.mjs:74:30)
+    at file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/harness.mjs:113:46
+    at Array.map (<anonymous>)
+    at runRegistry (file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/harness.mjs:113:24)
+    at simulate (file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/simulate.mjs:409:32)
+    at file:///Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/start-dawn-9c14c8bc/games/calibration/simulate.mjs:471:107
+
+Node.js v24.23.0

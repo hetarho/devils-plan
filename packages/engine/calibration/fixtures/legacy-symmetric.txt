@@ -1,0 +1,7 @@
+game symmetric (symmetric) | matches 10 per level | seed 1 | 3 seats, bot seat index rotates 0–2 among 2 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner   30.0%  50.0%   0.1– 59.9%  30.0%  33.3%
+easy       40.0%  50.0%   8.0– 72.0%  40.0%  33.3%
+normal     40.0%  50.0%   8.0– 72.0%  40.0%  33.3%
+hard       75.0%  50.0%  53.1– 96.9%  60.0%  33.3%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  33.3%

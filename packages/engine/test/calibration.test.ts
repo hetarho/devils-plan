@@ -1,0 +1,89 @@
+/// <reference types="node" />
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  matchSeeds,
+  relativeRank,
+  resultScores,
+  seatPlayers,
+  tableHeader,
+  wilson,
+  winShare,
+} from '../calibration/harness.ts';
+import { adapters, parseOptions, simulate } from '../calibration/simulate.ts';
+
+const fixtures = new URL('../calibration/fixtures/', import.meta.url);
+const recorded = (name: string): string => readFileSync(new URL(name, fixtures), 'utf8').trimEnd();
+
+describe('calibration harness', () => {
+  it('ranks the bot against the other seats, ties counting half', () => {
+    expect(relativeRank([3, 1, 2, 3], 3)).toBeCloseTo((1 + 1 + 0.5) / 3);
+    expect(relativeRank([1, 0], 0)).toBe(1);
+    expect(winShare([3, 3, 1], 0)).toBe(0.5);
+    expect(winShare([3, 3, 1], 2)).toBe(0);
+    expect(() => relativeRank([1], 0)).toThrow('two seats');
+  });
+
+  it('keeps the Wilson interval inside 0 and 1 and around the rate', () => {
+    const [low, high] = wilson(0.5, 400);
+    expect(low).toBeCloseTo(0.4512, 3);
+    expect(high).toBeCloseTo(0.5488, 3);
+    expect(wilson(1, 10)[1]).toBe(1);
+  });
+
+  it('draws the same match seeds for every run of a seed', () => {
+    expect(matchSeeds(1, 3)).toEqual(matchSeeds(1, 5).slice(0, 3));
+    expect(matchSeeds(1, 3)).not.toEqual(matchSeeds(2, 3));
+  });
+
+  it('rotates the bot among the reference seats', () => {
+    const seats = [0, 1, 2, 3, 4].map((match) =>
+      seatPlayers(4, 'normal', match).findIndex((seat) => seat.bot),
+    );
+    expect(seats).toEqual([0, 1, 2, 3, 0]);
+  });
+
+  it('reads the settled scores from the result of a state or an engine', () => {
+    const state = { seats: [{}, {}], result: { scores: { p0: 1, p1: 0.5 } } };
+    expect(resultScores({} as never, state)).toEqual([1, 0.5]);
+    expect(resultScores({} as never, { seats: [{}], result: null })).toBeNull();
+  });
+
+  it('prints the legacy table header for every recorded legacy game', () => {
+    const files = readdirSync(fixtures).filter(
+      (file) => file.startsWith('legacy-') && file.endsWith('.txt'),
+    );
+    let compared = 0;
+    for (const file of files) {
+      const text = recorded(file);
+      if (!text) continue; // a legacy run that crashed leaves an empty file (see fixtures/README.md)
+      const [first = '', second = ''] = text.split('\n');
+      const [, name = '', variant] = /^legacy-(.+?)(?:-(team|exile))?\.txt$/.exec(file) ?? [];
+      const base = adapters[name.startsWith('rect-sum') ? 'rect-sum' : name];
+      const adapter = (variant ? base?.variants?.[variant] : undefined) ?? base;
+      expect(adapter, file).toBeDefined();
+      if (!adapter || first.includes('stages ')) continue;
+      const matches = Number(/matches (\d+) per level/.exec(first)?.[1]);
+      const header = tableHeader(adapter, {
+        name: name.startsWith('rect-sum') ? 'rect-sum' : name,
+        matches,
+        seed: 1,
+        levels: [],
+        seats: adapter.seats,
+        variant,
+      });
+      expect(header.join('\n'), file).toBe(`${first}\n${second}`);
+      compared += 1;
+    }
+    expect(compared).toBeGreaterThan(15);
+  });
+
+  it('prints the same table as the legacy simulator for the demo reference', async () => {
+    const options = parseOptions(['demo', '--matches', '20', '--seed', '1']);
+    expect(await simulate(options)).toBe(recorded('legacy-demo.txt'));
+  });
+
+  it('names the task that ports a game whose reference player is missing', async () => {
+    await expect(simulate(parseOptions(['wall', '--matches', '1']))).rejects.toThrow('T186');
+  });
+});

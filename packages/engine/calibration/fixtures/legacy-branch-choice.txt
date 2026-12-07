@@ -1,0 +1,17 @@
+game branch-choice | matches 10 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank, stages cube, garden
+level     measure    rate target   95% interval   1/N wins share
+beginner  match      0.0%  50.0%   0.0–  0.0%   0.0%  25.0%
+beginner  cube      10.0%  50.0%   0.0– 23.9%   0.0%  25.0%
+beginner  garden     5.0%  50.0%   0.0– 14.8%   0.0%  25.0%
+easy      match     20.0%  50.0%   0.0– 40.0%  10.0%  25.0%
+easy      cube      20.0%  50.0%   5.6– 34.4%   0.0%  25.0%
+easy      garden     6.7%  50.0%   0.0– 19.7%   0.0%  25.0%
+normal    match     50.0%  50.0%  22.0– 78.0%  40.0%  25.0%
+normal    cube      53.3%  50.0%  29.1– 77.6%  30.0%  25.0%
+normal    garden    46.7%  50.0%  30.7– 62.7%   5.0%  25.0%
+hard      match     80.0%  50.0%  69.3– 90.7%  40.0%  25.0%
+hard      cube      80.0%  50.0%  57.8–100.0%  70.0%  25.0%
+hard      garden    70.0%  50.0%  56.4– 83.6%  30.0%  25.0%
+expert    match     83.3%  50.0%  72.4– 94.2%  50.0%  25.0%
+expert    cube     100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+expert    garden    80.0%  50.0%  67.3– 92.7%  50.0%  25.0%

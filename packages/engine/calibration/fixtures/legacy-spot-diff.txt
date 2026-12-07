@@ -1,0 +1,7 @@
+game spot-diff (spot-diff) | matches 10 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner   25.0%  50.0%   2.0– 48.0%  15.0%  25.0%
+easy       40.0%  50.0%  11.1– 68.9%  30.0%  25.0%
+normal     48.3%  50.0%  19.8– 76.9%  35.0%  25.0%
+hard      100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+expert     98.3%  50.0%  95.1–100.0%  95.0%  25.0%

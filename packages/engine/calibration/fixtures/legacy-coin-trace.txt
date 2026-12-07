@@ -1,0 +1,7 @@
+game coin-trace (coin-trace) | matches 10 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner    0.0%  50.0%   0.0–  0.0%   0.0%  25.0%
+easy       13.3%  50.0%   0.0– 27.8%   0.0%  25.0%
+normal     55.0%  50.0%  27.4– 82.6%  40.0%  25.0%
+hard      100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  25.0%

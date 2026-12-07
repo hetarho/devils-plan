@@ -1,0 +1,7 @@
+game piece-fit (piece-fit) | matches 10 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner   13.3%  50.0%   0.0– 33.3%  10.0%  25.0%
+easy       20.0%  50.0%   0.0– 46.1%  20.0%  25.0%
+normal     40.0%  50.0%   8.0– 72.0%  40.0%  25.0%
+hard       70.0%  50.0%  47.3– 92.7%  50.0%  25.0%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  25.0%

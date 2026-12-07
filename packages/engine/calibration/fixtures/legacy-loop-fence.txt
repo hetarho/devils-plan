@@ -1,0 +1,7 @@
+game loop-fence (loop-fence) | matches 10 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner    6.7%  50.0%   0.0– 19.7%   0.0%  25.0%
+easy       43.3%  50.0%  14.0– 72.6%  30.0%  25.0%
+normal     46.7%  50.0%  15.6– 77.8%  40.0%  25.0%
+hard      100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  25.0%

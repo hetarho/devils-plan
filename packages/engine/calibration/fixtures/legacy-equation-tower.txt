@@ -1,0 +1,7 @@
+game equation-tower (equation-tower) | matches 10 per level | seed 1 | 3 seats, bot seat index rotates 0–2 among 2 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner    0.0%  50.0%   0.0–  0.0%   0.0%  33.3%
+easy       10.0%  50.0%   0.0– 23.1%   0.0%  33.3%
+normal     40.0%  50.0%  15.6– 64.4%  20.0%  33.3%
+hard      100.0%  50.0% 100.0–100.0% 100.0%  33.3%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  33.3%

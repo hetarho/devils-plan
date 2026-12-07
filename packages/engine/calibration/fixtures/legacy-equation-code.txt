@@ -1,0 +1,7 @@
+game equation-code (equation-code) | matches 10 per level | seed 1 | 2 seats, bot seat index rotates 0–1 among 1 reference seats | measure rank
+level      rate target   95% interval
+beginner    0.0%  50.0%   0.0–  0.0%
+easy        0.0%  50.0%   0.0–  0.0%
+normal     60.0%  50.0%  28.0– 92.0%
+hard       80.0%  50.0%  53.9–100.0%
+expert     80.0%  50.0%  53.9–100.0%

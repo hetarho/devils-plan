@@ -1,0 +1,7 @@
+game demo (draw-limit) | matches 20 per level | seed 1 | 4 seats, bot seat index rotates 0–3 among 3 reference seats | measure rank
+level      rate target   95% interval   1/N wins share
+beginner  100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+easy      100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+normal    100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+hard      100.0%  50.0% 100.0–100.0% 100.0%  25.0%
+expert    100.0%  50.0% 100.0–100.0% 100.0%  25.0%

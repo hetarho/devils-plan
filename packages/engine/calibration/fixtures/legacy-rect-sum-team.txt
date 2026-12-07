@@ -1,0 +1,7 @@
+game rect-sum (rect-sum team) | matches 10 per level | seed 1 | 6 seats, 3 bots vs 3 reference players, rotating seats and tables | measure rank
+level      rate target   95% interval
+beginner   20.0%  50.0%   0.0– 46.1%
+easy       20.0%  50.0%   0.0– 46.1%
+normal     70.0%  50.0%  40.1– 99.9%
+hard      100.0%  50.0% 100.0–100.0%
+expert    100.0%  50.0% 100.0–100.0%

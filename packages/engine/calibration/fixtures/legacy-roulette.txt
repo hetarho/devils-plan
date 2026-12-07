@@ -1,0 +1,7 @@
+game roulette | matches 10 per level | seed 1 | bot seat index rotates 0–5 among 5 reference seats
+level     survived  rate  table   diff   95% interval
+beginner         6  60.0%  66.7% - 6.7  31.3– 83.2%
+easy             7  70.0%  66.7% + 3.3  39.7– 89.2%
+normal           6  60.0%  66.7% - 6.7  31.3– 83.2%
+hard             7  70.0%  66.7% + 3.3  39.7– 89.2%
+expert           5  50.0%  66.7% -16.7  23.7– 76.3%
