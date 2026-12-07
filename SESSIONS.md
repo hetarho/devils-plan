@@ -82,6 +82,7 @@
 - 261207 decided T156: POST /api/rooms binds the host seat token to the device ID read from an X-Device-Id header (deviceIdSchema), required, 400 otherwise (alt: deviceId field in createRoomRequestSchema - contracts outside T156 touches | unbound host token until first hello) - createRoomRequestSchema has no device field and PLAY-13 needs the creator seat bound too; T157/web send the header
 - 261207 decided T158 ARCH-7: Match result read by the server: engine.result(state) when present, else state.result = { scores per seat index as 0-1 fractions, messages?, pieces? } (legacy game.result keyed by seat) (alt: add result() to the GameEngine contract now, outside touches | derive from view) - ARCH-7 lists no result call and engine ports keep the legacy result field
 - 261207 decided T158 GAMES-3: room.rematch after the result returns the same members to the lobby and resets scores, pieces outside casual, as legacy returnToLobby (alt: keep gameScores across rematch) - GAMES-3 says rematch resets scores; T160 adds mode-specific behaviour
+- 261207 decided T160: Tournament stages seat their table by narrowing room.players during matches.start (alt: add a cast option to the T158 runtime) — keeps T160 inside its touches; a later task may give createMatches a cast option. Engine results may carry ranking (seat indices) and zones (seat index to zone) for tournament stages.
 
 ## unlanded
 | id | tag | branch | commit | at |
