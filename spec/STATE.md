@@ -91,7 +91,7 @@
 | T194 | Play a room game to results and through a restart in Playwright | ARCH PLAY | T180 T193 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
-| T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 | todo | - |
+| T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 T195 | todo | - |
 | T184 | Browser acceptance for the arena and workbench games | ARCH GAMES | T180 T153 T155 T175 | todo | - |
 | T185 | Port the calibration harness and simulator | ARCH GAMES | T138 T144 T148 T153 T155 | todo | calibration |
 | T186 | Port the calibration reference players: roulette, wall, heavy, gomoku, arena-races | ARCH GAMES | T185 | todo | calibration |
@@ -102,7 +102,9 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 | T193 | Carry the turn key and round in the room match view | ARCH PLAY | T154 | todo | - |
+| T195 | Load the Hidden Word data in the workspace server | ARCH GAMES | T147 T161 T178 | todo | - |
 
 ## next
 - gusta-implement-task T127
 - gusta-implement-task T180 T193 T194
+- gusta-implement-task T195
