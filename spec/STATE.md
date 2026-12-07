@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T128 | Add the TypeScript workspace configuration and package skeletons | ARCH | T127 | todo | - |
 | T129 | Port the engine core: serializable RNG, toolkit, bots and the engine contract | ARCH GAMES | T128 | todo | - |
 | T130 | Port the catalogue, pieces and level tables | ARCH GAMES | T129 | todo | - |
 | T131 | Port the shared helpers of the match families | ARCH | T129 | todo | - |
@@ -101,4 +100,4 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T128
+- gusta-implement-task T129

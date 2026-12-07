@@ -1,3 +1,6 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+overrides:
+  '@eslint/config-array': 0.23.5

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "../../.tmp/tsc/engine",
+    "tsBuildInfoFile": "../../.tmp/tsc/engine.tsbuildinfo"
+  },
+  "include": ["src"]
+}
