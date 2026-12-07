@@ -165,6 +165,7 @@
 | T176 | night | gusta-session-start-night-7c249206 | 0e857b5f3c91 | 2026-12-07T16:36Z |
 
 ## log
+- 261207 fix Gomoku: current actions and legacy result views verified in 45 focused tests (1e56530)
 - 261207 T176 done
 - 261207 T175 done
 - 261207 T174 done
@@ -184,4 +185,3 @@
 - 261207 T146 done
 - 261207 T145 done
 - 261207 T144 done
-- 261207 T143 done
