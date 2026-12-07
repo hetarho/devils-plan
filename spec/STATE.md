@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 30 | 30 | - | 0 |
-| PLAY | 12 | 12 | - | 1 |
+| PLAY | 13 | 13 | - | 1 |
 
 ## review
 | id | st |
@@ -36,6 +36,7 @@
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
+| T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -47,5 +48,5 @@
 
 ## next
 - gusta-implement-task T105 T108
-- gusta-implement-task T105
 - gusta-implement-task T116
+- gusta-implement-task T118

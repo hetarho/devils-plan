@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r12 | A shared game lobby and an original spatial puzzle for family and friends
+> r13 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -38,11 +38,15 @@
 - PLAY-11 [o] In the final result sheet on a narrow screen, show the final standings first. Put round records, card and board summaries, and other details below the standings. →!DESIGN-7
   - Use the settled outcome for the match or series that finished, including its ties and marked departures. A single-player result leads with its completion outcome.
 
+- PLAY-12 [o] Show the remaining time on a public turn to everyone viewing the match, including spectators. Count down from the turn deadline available to that viewer. →!DESIGN-7
+  - A personal retry lock or the deadline for a private step is visible only to the player it applies to. A viewer without access to a private step continues to see the public turn clock.
+
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 - Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r13 261207 PLAY-12+ Show the public turn countdown during other players' turns.
 - r12 261207 PLAY-11+ Put the final standings at the top of the narrow-screen result sheet.
 - r11 261207 PLAY-10+ Keep match scores on tables that already display them and show the labeled cumulative room score in game information and results.
 - r10 261207 PLAY-9✎ The 한 판 더 choice lists the difficulties only → it also shows the values of the chosen level.
