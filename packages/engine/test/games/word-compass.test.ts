@@ -1,0 +1,116 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { beforeAll, describe, expect, it } from 'vitest';
+import engine, { setWordData, wordDataFrom, type WordTable } from '../../src/games/word-compass.ts';
+import { UNAVAILABLE } from '../../src/games/shared/match.ts';
+import { isRejection } from '../../src/types.ts';
+import { expectGolden } from '../golden.ts';
+import {
+  asRecorded,
+  defined,
+  goldenRecords,
+  recordName,
+  roundTripping,
+  stateAt,
+} from './replay.ts';
+
+// The association data stays beside the legacy match until the cutover moves it.
+const dataDir = new URL('../../../../games/matches/word-data/', import.meta.url);
+
+beforeAll(() => {
+  const table = JSON.parse(
+    gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
+  ) as WordTable;
+  setWordData(wordDataFrom(table, readFileSync(new URL('scores.bin', dataDir))));
+});
+
+const records = goldenRecords('word-compass');
+type State = Parameters<typeof engine.act>[0];
+
+describe('word-compass golden records', () => {
+  it.each(records.map((record) => [recordName(record), record] as const))(
+    'reproduces %s',
+    (_name, record) => {
+      expectGolden(asRecorded(engine), record);
+    },
+  );
+
+  it.each(records.map((record) => [recordName(record), record] as const))(
+    'reproduces %s with the state round-tripped through JSON',
+    (_name, record) => {
+      expectGolden(roundTripping(asRecorded(engine)), record);
+    },
+  );
+
+  it('does not reproduce a record from another seed', () => {
+    const record = defined(records[0]);
+    expect(() => {
+      expectGolden(asRecorded(engine), { ...record, seed: record.seed + 1 });
+    }).toThrow();
+  });
+
+  it('continues from a state restored midway and refuses a wrong move with the state unchanged', () => {
+    const record = defined(records[0]);
+    // A step where the presenter is giving hints.
+    const middle = record.steps.findIndex(
+      (_, index) =>
+        index > 0 && (stateAt(asRecorded(engine), record, index) as State).phase === 'hints',
+    );
+    expect(middle).toBeGreaterThan(0);
+    const live = stateAt(asRecorded(engine), record, middle) as State;
+    const restored = JSON.parse(JSON.stringify(live)) as State;
+    const now = defined(record.steps[middle]).now;
+    const next = defined(record.steps[middle + 1]);
+    expect(JSON.stringify(engine.advance(restored, next.now).state)).toBe(
+      JSON.stringify(engine.advance(live, next.now).state),
+    );
+    const before = JSON.stringify(restored);
+    const speaker = Number(restored.speaker?.slice(1));
+    const refused = engine.act(restored, speaker, { type: 'hint', value: 0 }, now);
+    expect(isRejection(refused) && refused.reason).toBe('한글 단어 하나를 입력해 주세요.');
+    const outsider = engine.act(restored, 9, { type: 'hint', value: '나무' }, now);
+    expect(isRejection(outsider) && outsider.reason).toBe(UNAVAILABLE);
+    expect(JSON.stringify(restored)).toBe(before);
+  });
+
+  it('lets a seat with a piece write two answers and takes the piece', () => {
+    const record = defined(records[0]);
+    const guessing = record.steps.findIndex(
+      (_, index) =>
+        index > 0 &&
+        (stateAt(asRecorded(engine), record, index) as State).phase === 'guesses' &&
+        (stateAt(asRecorded(engine), record, index) as State).speaker !== 'p0',
+    );
+    expect(guessing).toBeGreaterThan(0);
+    const live = stateAt(asRecorded(engine), record, guessing) as State;
+    const now = defined(record.steps[guessing]).now;
+    const poor = engine.act(live, 0, { type: 'use-piece' }, now);
+    expect(isRejection(poor) && poor.reason).toBe('이 단어에 쓸 수 있는 피스가 없어요.');
+    const funded = { ...live, pieces: { ...live.pieces, p0: 1 } };
+    const wanted = engine.act(funded, 0, { type: 'use-piece' }, now);
+    if (isRejection(wanted)) throw new Error(wanted.reason);
+    const drafted = engine.act(wanted.state, 0, { type: 'draft-guess', value: '냄비' }, now);
+    if (isRejection(drafted)) throw new Error(drafted.reason);
+    const same = engine.act(drafted.state, 0, { type: 'extra-guess', value: '냄비' }, now);
+    expect(isRejection(same) && same.reason).toBe(
+      '두 번째 답은 첫 번째 답과 다른 단어로 써 주세요.',
+    );
+    const both = engine.act(drafted.state, 0, { type: 'extra-guess', value: '주전자' }, now);
+    if (isRejection(both)) throw new Error(both.reason);
+    expect(both.state.guesses.p0).toEqual(['냄비', '주전자']);
+    // The only guesser answered, so the stage is scored at once and the piece is paid.
+    expect(both.state.phase).toBe('scored');
+    expect(both.state.pieces.p0).toBe(0);
+  });
+
+  it('gives the room its result by seat index', () => {
+    const record = defined(records[0]);
+    const state = stateAt(asRecorded(engine), record, record.steps.length - 1) as State;
+    const legacy = defined(record.steps.at(-1)).result as { scores: Record<string, number> };
+    const room = engine.result(state);
+    if (!room) throw new Error('the finished match has no result');
+    expect(room.scores).toEqual(state.seats.map((_, index) => legacy.scores[`p${String(index)}`]));
+    expect(room.pieces.reduce((sum, won) => sum + won, 0)).toBe(4);
+  });
+});

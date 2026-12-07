@@ -36,17 +36,6 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T138 | Port the Point Gomoku engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T139 | Port the Garden stage engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
-| T140 | Port the Mystery Market engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
-| T141 | Port the Gem Black Market engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
-| T142 | Port the Auction Bingo engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
-| T143 | Port the Either Or engine | ARCH GAMES | T139 | todo | engine-econ |
-| T144 | Port the HIT engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
-| T145 | Port the Memory Poker and Secret Code engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
-| T146 | Port the Piggy Bank engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
-| T147 | Port the Hidden Word engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
-| T148 | Port the Gradation and Equation Code engine | ARCH GAMES | T131 T132 T133 | todo | engine-private |
 | T149 | Port the Piece Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T150 | Port the God's Test and the Vault engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T151 | Port the Symmetry Puzzle engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
@@ -77,5 +66,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T138
+- gusta-implement-task T149
 - gusta-implement-task T135 T136
