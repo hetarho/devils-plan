@@ -92,3 +92,32 @@ export async function playSpotToResults(page: Page) {
     else await page.waitForTimeout(250);
   }
 }
+
+/**
+ * Two players in one casual room: the host opens it, the guest joins, the host optionally adds computer seats
+ * and starts the game with its catalogue name. Both pages are then on the game screen.
+ */
+export async function startRoomGame(
+  browser: Browser,
+  game: string,
+  options: { label: string; bots?: number },
+): Promise<{ host: Player; guest: Player; title: string }> {
+  const [host, guest] = await openPlayers(browser, [
+    `${options.label}방장`,
+    `${options.label}손님`,
+  ]);
+  if (!host || !guest) throw new Error('two players');
+  const title = roomTitle(options.label);
+  try {
+    await enter(host.page, host.name);
+    await enter(guest.page, guest.name);
+    await openCasualRoom(host.page, title);
+    await joinRoom(guest.page, title);
+    for (let bot = 0; bot < (options.bots ?? 0); bot += 1) await addBot(host.page);
+    await startGame(host.page, game);
+  } catch (error) {
+    await closePlayers([host, guest]);
+    throw error;
+  }
+  return { host, guest, title };
+}
