@@ -347,6 +347,22 @@ function renderLobbySeats(host) {
   lobbySeatsKey = key;
 }
 
+// Heavy 13 draws its ranking on the table; the sheet repeats the settled result (rank, penalty, departure) ahead of the records.
+function renderHeavyStandings({ seats, result }) {
+  const names = result.winners.map(id => seats.find(seat => seat.id === id)).map(playerName);
+  $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
+  $("standings").replaceChildren(...result.ranking.map((id, index) => {
+    const seat = seats.find(entry => entry.id === id);
+    const item = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "standing-row";
+    row.append(cell(`${result.winners.includes(id) ? 1 : index + 1}위 · ${playerName(seat)}${seat.departed ? " · 나감" : ""}`), cell(`벌점 ${seat.penalty}점`));
+    item.append(row);
+    if (result.pieces[id]) item.append(cell(`피스 +${result.pieces[id]}`, "standing-pieces"));
+    return item;
+  }));
+}
+
 function renderStandings(players, games) {
   const compare = (a, b) => (b.flagHits ?? b.totalScore) - (a.flagHits ?? a.totalScore) ||
     (b.flagTieHits ?? 0) - (a.flagTieHits ?? 0);
@@ -799,11 +815,9 @@ function renderGame(oldRoom, serverTime) {
   $("settle-stage").hidden = !host || !finished || !tour;
   $("winner").hidden = !finished;
   announceResult(finished && (tabletopState || roulette) ? `${room.code}/${room.matchId}/${gameIndex}/${room.startedAt}` : undefined);
-  $("standings").hidden = !finished || Boolean(heavy);
-  if (finished && heavy) {
-    const names = heavy.result.winners.map(id => heavy.seats.find(seat => seat.id === id)).map(playerName);
-    $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
-  } else if (finished) renderStandings(seated, settings.games);
+  $("standings").hidden = !finished;
+  if (finished && heavy) renderHeavyStandings(heavy);
+  else if (finished) renderStandings(seated, settings.games);
   renderPieces($("game-pieces"), player);
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");

@@ -39,8 +39,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 .play-info, .table-info { display: grid; gap: 10px; min-width: 0; }
 #game .play-info { margin-top: 12px; }
 .play-info > :is(.players, .reveal-box, .winner, .room-score) { margin: 0; }
-/* The outcome comes before the lists of players, so it is what stays in view when the lists run long. */
-.play-info > :is(.reveal-box, .winner) { order: -1; }
+/* The outcome, then the final standings, come before the records in the markup itself, so the reading and focus order
+   is the order on screen and the first rank stays in view when the records run long. */
 .table-info:not(:has(.match-info > *)) { display: none; }
 #game .play-info:not(:has(.match-info > *, :is(.players, .reveal-box, .winner, .game-level, .room-score):not([hidden]))) { display: none; }
 /* The applied level's values: folded until asked for, so opening the panel never moves the table. */
