@@ -21,12 +21,12 @@ async function scriptFor(id) {
 // Without a script the act seat first sends one unknown move, so every record exercises a rejection, then presses
 // the enabled controls its view offers in turn, as a player would.
 function pressControls(view, acts) {
-  if (acts === 0) return [{ type: "golden-probe" }];
+  const probe = acts === 0 ? [{ type: "golden-probe" }] : [];
   const controls = (view?.groups ?? []).flatMap(group => group.controls ?? []).filter(control => control.action && !control.disabled);
   const entry = view?.entry?.action && view.entry.field
     ? [{ action: { ...view.entry.action, [view.entry.field]: view.entry.max ?? view.entry.min ?? 0 } }] : [];
   const choices = [...controls, ...entry];
-  return choices.length ? [choices[acts % choices.length].action] : [];
+  return [...probe, ...(choices.length ? [choices[acts % choices.length].action] : [])];
 }
 
 function recordMatch(id, rules, seats, botLevel, seed, moves) {
