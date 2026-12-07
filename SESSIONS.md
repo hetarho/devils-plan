@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T04:31Z | T106 | gusta-session-start-livefix-147f460d | f6c1f2048fac | 8ea522b06aec0a3b8af5c5aa |
+| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T04:49Z | - | gusta-session-start-livefix-147f460d | f6c1f2048fac | 8ea522b06aec0a3b8af5c5aa |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -81,8 +81,10 @@
 | T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
 | T108 | livefix | gusta-session-start-livefix-147f460d | 3d24403c50ae | 2026-12-07T04:27Z |
 | T105 | livefix | gusta-session-start-livefix-147f460d | 282f1563c8e1 | 2026-12-07T04:31Z |
+| T106 | livefix | gusta-session-start-livefix-147f460d | f6c1f2048fac | 2026-12-07T04:49Z |
 
 ## log
+- 261207 T106 done
 - 261207 sketch arch-rebuild paused at stage 1: owner finishes remaining tasks before the rebuild
 - 261207 sketch arch-rebuild start
 - 261207 T105 done
@@ -102,4 +104,3 @@
 - 261207 GAMES-16/T105의 방송 대조와 발행 대기를 43c8fac7로 통합
 - 261207 T113 done
 - 261207 T112 done
-- 261207 gusta-update-ssot GAMES-16: 돼지 저금통 공개를 건네기 직후 5초로 확정, T105와 T106 검증 기준 갱신
