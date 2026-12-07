@@ -619,10 +619,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-levels-3001b4b9",
-      "head": "efee50133c473ea797ea1b6d7a74ea4da8352b29",
+      "head": "31273dfa8fa7686dbd334b9f3d5733fd01e8ebe6",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-07T02:58:06.277Z",
+      "status": "working",
+      "at": "2026-12-07T02:59:20.460Z",
       "agentChecks": [],
       "verificationCommands": [
         "npm test"
