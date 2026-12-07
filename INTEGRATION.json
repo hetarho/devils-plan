@@ -1769,6 +1769,22 @@
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
+    },
+    "f75dba452c7d95d1aa751160": {
+      "id": "f75dba452c7d95d1aa751160",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "gate",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-gate-5e3914ec",
+      "head": "e963f4c8e96eb656b44d18777ec6e5cf0bf6a3a3",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-07T17:41:10.562Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
