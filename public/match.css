@@ -391,6 +391,22 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 /* The buzzer is the move: it stays whole, only smaller. */
 .match-panel[data-match-layout="code"][data-density="2"] .match-prop-buzzer { --prop-size: 50px; --prop-trim: 5px; }
 
+/* Equation Signal: the prior signals, my sealed equation and my assembly stay with the tiles I press (DESIGN-7), so
+   their rows tighten with the table's density instead of being put away. */
+.match-panel[data-density="1"] [data-match-style="eq-line"] { padding: 6px 8px; }
+.match-panel[data-density="1"] [data-match-style="eq-line"] .match-cell { min-height: 28px; padding: 1px 2px; }
+.match-panel[data-density="1"] [data-match-style="eq-line"] > .match-caption { margin-bottom: 3px; font-size: 12px; line-height: 1.2; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] { padding: 4px 6px; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] .match-grid { gap: 2px; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] .match-cell { min-height: 22px; padding: 0 1px; font-size: 13px; line-height: 1.1; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] > .match-caption { margin-bottom: 2px; font-size: 11px; line-height: 1.15; }
+.match-panel[data-density="2"] .match-surfaces:has([data-match-style="eq-line"]) { gap: 5px; }
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="eq-tiles"] .match-control-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.match-panel[data-density="1"] [data-match-style="eq-tiles"] .match-control { min-height: 44px; padding: 2px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] .match-control { min-height: 40px; padding: 1px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] { padding: 4px 6px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] > .match-caption { display: none; }
+
 [data-match-style="code-deck"] .match-grid, [data-match-style="code-rack"] .match-grid {
   gap: clamp(4px, .8vw, 8px);
   padding-bottom: 4px;

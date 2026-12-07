@@ -168,6 +168,9 @@ function pickCup(game, seat) {
   return open.find(index => wins(index) >= (atLeast(skill, "hard") ? .6 : .5)) ?? open[0];
 }
 
+// A board the decision in front of the player rests on: the table never puts it away (public/match-view.js `keep`).
+const required = (surface, on = true) => on ? { ...surface, keep: true } : surface;
+
 const gradation = {
   minimumPlayers: 2,
   create(options) {
@@ -194,20 +197,22 @@ const gradation = {
       text: `${seatName(game, playerId)}${game.leading === playerId ? " · 선" : ""}`,
       detail: game.phase === "set-cups" ? (game.entries[playerId].locked ? "배열 완료" : "배열 중") : `승점 ${game.entries[playerId].captures}점`,
     })));
-    const left = game.phase === "set-cups" ? undefined : board("남은 컵 색", 4, game.duel.flatMap(playerId => range(4).map(tone => ({
+    // The cup is chosen by the colours still left, so they stay on the table during the choice.
+    const left = game.phase === "set-cups" ? undefined : required(board("남은 컵 색", 4, game.duel.flatMap(playerId => range(4).map(tone => ({
       text: `${shades[tone]} ${range(7).filter(index => shadeOf(index) === tone && !game.entries[playerId].used.has(index)).length}개`,
       detail: seatName(game, playerId), tone: cupTone[tone],
-    }))));
+    })))), play);
     const tray = mine && board(`내 가림막 · 7칸, 합 ${sum(mine.tray)}/${cupTotal}`, 7, shades.map((shade, index) => ({
       text: mine.used.has(index) ? "비움" : (mine.tray[index] ?? "빈 컵"), detail: shade, tone: cupTone[index],
       ...(arrange && index < mine.tray.length && { action: { type: "remove", index } }),
       ...(arrange && mine.tray.length < 7 && { drop: { place: index } }),
       ...(play && !mine.used.has(index) && { action: { type: "cup", index }, drag: { type: "cup", index } }),
     })), "card-board");
-    const current = board("공개 대결 받침", 2, game.shown.map(cup => ({
+    // The cups on the stand are the showdown of the round and what the next cup is chosen against.
+    const current = required(board("공개 대결 받침", 2, game.shown.map(cup => ({
       text: reveal || id === cup.id ? String(cup.value) : shades[cup.index],
       detail: seatName(game, cup.id), tone: cupTone[cup.index],
-    })).concat(game.shown.length < 2 && play ? [{ text: "컵 놓는 곳", tone: "empty", drop: { slot: "table" } }] : []));
+    })).concat(game.shown.length < 2 && play ? [{ text: "컵 놓는 곳", tone: "empty", drop: { slot: "table" } }] : [])), play || game.phase === "reveal-cups");
     const history = board("공개 컵 기록", 2, game.samples.flatMap((sample, round) => sample.play.map(cup => ({
       text: `${seatName(game, cup.id)} · ${cup.value}`, tone: cupTone[cup.index],
       detail: `${round + 1}라운드 · ${shades[cup.index]}${sample.winner === cup.id ? " · 승" : sample.winner ? "" : " · 비김"}`,
@@ -565,15 +570,16 @@ const equation = {
         text: seat.name, detail: seat.left ? "자리 비움" : sealed ? game.hidden[seat.id] ? "봉인 완료" : "배치 중" :
           game.phase === "signals" ? Object.hasOwn(game.pending, seat.id) ? "뒤집어서 배치 완료" : "추리 중" : "",
       }))),
-      ...(seated && game.hidden[id] && !over ? [board("내 봉인 수식", game.length, [...print(game.hidden[id])].map(text => ({ text, tone: "blue" })))] : []),
-      ...(canDraft ? [board("내 조립 슬롯", game.length, range(game.length).map(index => ({
+      // The guess is made from the signals already given and my own sealed equation, so both stay on the table.
+      ...(seated && game.hidden[id] && !over ? [required(board("내 봉인 수식", game.length, [...print(game.hidden[id])].map(text => ({ text, tone: "blue" })), "eq-line"), canDraft && !sealed)] : []),
+      ...(canDraft ? [required(board("내 조립 슬롯", game.length, range(game.length).map(index => ({
         text: draft[index] ? print(draft[index]) : "", tone: "paper", ...(draft[index] && { action: { type: "erase", index } }),
-      })))] : []),
+      })), "eq-line"))] : []),
       ...order.filter(seat => game.history.some(line => line.id === seat.id)).map(seat =>
-        board(`${seat.name}의 제시 수식과 색 신호`, game.length, rows(seat.id))),
+        required(board(`${seat.name}의 제시 수식과 색 신호`, game.length, rows(seat.id), "eq-line"), canDraft && !sealed)),
       ...(over ? game.seats.filter(seat => game.hidden[seat.id]).map(seat => board(`${seat.name}의 정답 수식`, game.length,
         [...print(game.hidden[seat.id])].map(text => ({ text, tone: "blue" })))) : [])],
-      groups: canDraft ? [group("숫자와 연산 타일", symbols.map(token => control(print(token), { type: "tile", token }, "blue"))),
+      groups: canDraft ? [{ ...group("숫자와 연산 타일", symbols.map(token => control(print(token), { type: "tile", token }, "blue"))), style: "eq-tiles" },
         ...(draft.length === game.length ? [group("조립한 수식", [control(sealed ? "수식 봉인" : "추측 뒤집어 놓기", { type: "lock" }, "gold")])] : [])] : [],
       entry: canDraft ? textEntry(sealed ? "봉인할 수식" : "상대 수식 추측", { type: "lock" },
         sealed ? "입력한 수식 봉인" : "입력한 추측 뒤집어 놓기", game.length + 4) : undefined,
