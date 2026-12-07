@@ -573,11 +573,18 @@
       "branch": "gusta-session-start-allcal-94d8067f",
       "head": "f9d66e978995ebd18af0dec18b747a0df7fd4154",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-06T12:46:58.473Z",
+      "status": "landed",
+      "at": "2026-12-07T02:38:54.660Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "3028a779c87ae0eaf55a3b615e0e6faeb85a792d",
+      "reconciled": {
+        "at": "2026-12-07T02:38:54.660Z",
+        "from": "ready",
+        "reason": "head-in-land",
+        "verified": false
+      }
     },
     "bd65ef63018c940dddc860f6": {
       "id": "bd65ef63018c940dddc860f6",
