@@ -1,5 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import {
+  addBot,
   closePlayers,
   enter,
   joinRoom,
@@ -7,6 +8,7 @@ import {
   openPlayers,
   restartServer,
   roomTitle,
+  startGame,
 } from './players.ts';
 
 // PLAY-14 and ARCH-9: a restart on the same database keeps the room, and a server with another build
@@ -54,5 +56,34 @@ test('a restart keeps the room and a new version reloads at the next screen chan
   }
 });
 
-// Needs a ported game (T154): restart while the game runs and both pages stay in it.
-test.fixme('a restart in the middle of a game keeps the game running', () => {});
+// ARCH-9: a restart while a game runs restores it with its timer re-armed; both pages stay in the same scene
+// and the game moves on when both players are ready.
+// Held until the room wraps the engine view with its turn key and round as the legacy server did
+// (server.mjs runningMatch); apps/server/src/match/runtime.ts sends the bare view, the client's
+// contract check drops it, and the page stays on the picker.
+test.fixme('a restart in the middle of a game keeps the game running', async ({ browser }) => {
+  const [host, guest] = await openPlayers(browser, ['진행방장', '진행손님']);
+  if (!host || !guest) throw new Error('two players');
+  const title = roomTitle('진행');
+  try {
+    await enter(host.page, host.name);
+    await enter(guest.page, guest.name);
+    await openCasualRoom(host.page, title);
+    await joinRoom(guest.page, title);
+    await addBot(host.page);
+    await startGame(host.page, '달라진 그림 찾기');
+    const ready = (page: Page) => page.getByRole('button', { name: '다 외웠어요' });
+    for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
+
+    await restartServer(host.page, 'e2e');
+
+    // The same build version reconnects without a reload, back into the scene that was running.
+    for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
+    for (const { page } of [host, guest]) await ready(page).click();
+    for (const { page } of [host, guest]) {
+      await expect(page.getByText('가림막 뒤에서 소품을 바꾸는 중').first()).toBeVisible();
+    }
+  } finally {
+    await closePlayers([host, guest]);
+  }
+});

@@ -56,3 +56,39 @@ export async function restartServer(page: Page, version: string) {
   const response = await page.request.post(`/__e2e/restart?version=${encodeURIComponent(version)}`);
   expect(response.status()).toBe(204);
 }
+
+/** The host adds one computer seat in the lobby. */
+export async function addBot(page: Page) {
+  await page
+    .getByRole('button', { name: /번 자리 봇 추가$/ })
+    .first()
+    .click();
+  await expect(page.getByRole('button', { name: /번 자리 봇 빼기$/ })).toHaveCount(1);
+}
+
+/** The host picks a game by its catalogue name and starts it. */
+export async function startGame(page: Page, game: string) {
+  await page.locator('#start-game').click();
+  await expect(page.locator('#picker-heading')).toBeVisible();
+  await page.getByRole('radio', { name: game }).check();
+  await page.getByRole('button', { name: '선택한 게임 시작' }).click();
+}
+
+/**
+ * Plays Spot the Difference (spot-diff) to its result without finding anything: in each scene the player says
+ * it has memorised the table and locks an empty set of markers. A computer seat in the room finds some places,
+ * so the three scenes never end in a tie on the elimination line.
+ */
+export async function playSpotToResults(page: Page) {
+  const ready = page.getByRole('button', { name: '다 외웠어요' });
+  const lock = page.getByRole('button', { name: '표식 고정' });
+  const standings = page.locator('#standings');
+  const deadline = Date.now() + 150_000;
+  while (!(await standings.isVisible())) {
+    if (Date.now() > deadline) throw new Error('spot-diff did not reach its result');
+    // The move buttons keep a call-to-action animation, so they never count as stable for a click.
+    const button = (await ready.isVisible()) ? ready : (await lock.isVisible()) ? lock : null;
+    if (button) await button.click({ force: true, timeout: 5_000 }).catch(() => undefined);
+    else await page.waitForTimeout(250);
+  }
+}
