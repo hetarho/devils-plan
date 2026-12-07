@@ -114,6 +114,7 @@
 - 261207 suggest T176: apps/server never calls setWordData, so a started Hidden Word room would fail on its word table; no open task loads games/matches/word-data into the server before the live room acceptance of T176 can run.
 - 261207 decided ARCH-3 T177 T181: Run the final full suites and E2E only once at the integration gate. For a task-specific rendering check use a finite driver, such as a programmatically created Vite server that is closed in finally. A standalone Vite process kept the T176 worker open after it had completed and committed.
 - 261207 suggest T168 T169 T181: T181 leaves tests/e2e/games/shelf.spec.ts and circuit.spec.ts as fixme until the dedicated screens land. Complete each scenario and remove its fixme after T168/T169; verify collection with Playwright --list, then execute both as part of the final Chromium suite.
+- 261207 suggest T182: Either Or Garden browser scenario needs a seeded room or test hook that passes the cube and rectangle stages; T182 holds it as test.fixme in tests/e2e/games/branch-choice.spec.ts
 
 ## unlanded
 | id | tag | branch | commit | at |
