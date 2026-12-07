@@ -1955,7 +1955,82 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "eea29020-a63a-46d4-aac3-af4f3deb1210",
+    "owner": "cifix",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 28076
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
+    "cohort": [
+      {
+        "id": "a1601a4e584f5a3addfd5dcb",
+        "tag": "cifix",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-cifix-7549beca",
+        "head": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "3815886abf701e68d409e53e",
+        "tag": "rbld",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rbld-0936426d",
+        "status": "paused",
+        "at": "2026-12-07T11:06:28.113Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "7814afffb68b03a316e6dc22",
+        "tag": "start",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-start-34c41dc5",
+        "status": "paused",
+        "at": "2026-12-07T13:15:19.876Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "1fbc4a04a7d592cc38dc5547",
+        "tag": "night",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-night-7c249206",
+        "status": "paused",
+        "at": "2026-12-07T16:39:48.297Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "c09e87292053e9fd693c9deb",
+        "tag": "dawn",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-dawn-9c14c8bc",
+        "status": "paused",
+        "at": "2026-12-07T17:40:58.180Z",
+        "reason": "session-ended"
+      },
+      {
+        "tag": "gate",
+        "branch": "gusta-session-start-gate-5e3914ec",
+        "host": "ihaelam-ui-MacBookPro",
+        "status": "no matching participant",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-07T20:10:01.068Z",
+    "deadline": "2026-12-07T21:53:49.735Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "0c84ba38-281b-45c0-a04c-bb572384cb0b",
