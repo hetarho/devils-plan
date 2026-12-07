@@ -384,14 +384,20 @@ function view(game, id) {
     } : {}),
   })));
   const boards = [{ label: "공유 수식 작업대", columns: game.stacks.length, style: "tower-board", cells }];
+  // A bid is made and undercut against the limits already announced and the points at stake, and a build is watched against
+  // its limit, so this board stays on the table (public/match-view.js `keep`) until the match is over.
+  const live = phase !== "finished";
   boards.push({
-    label: "참가자 점수", columns: players.length, style: "score-board",
+    label: "참가자 점수", columns: Math.min(players.length, players.length > 8 ? 4 : 2), style: "score-board", keep: live,
     cells: players.map(player => {
       const bid = bids.find(entry => entry.id === player.id);
       const place = game.result ? game.result.ranking.indexOf(player.id) : game.placed.indexOf(player.id);
-      const state = player.left ? "자리 비움" : place >= 0 ? `${place + 1}위 확정` : bid ? `${bid.limit}회 선언` :
-        phase === "bid" && (game.attempted.has(player.id) || (!last && game.skipped.has(player.id))) ? "넘김" : "";
-      return { text: player.name, detail: `${player.score}점${state && ` · ${state}`}` };
+      const building = phase === "build" && game.builder.id === player.id;
+      const state = player.left ? "자리 비움" : place >= 0 ? `${place + 1}위 확정` :
+        building ? `${game.movesUsed}/${game.builder.limit}회 이동` : bid ? `${bid.limit}회 선언` :
+          phase === "bid" && (game.attempted.has(player.id) || (!last && game.skipped.has(player.id))) ? "넘김" : "";
+      return { text: player.name, detail: `${player.score}점${state && ` · ${state}`}`,
+        ...(live && (building || (phase !== "build" && bid && bid === last)) && !player.left && { tone: "gold" }) };
     }),
   });
   const groups = [];
@@ -404,14 +410,14 @@ function view(game, id) {
     ],
   });
   if (mine) groups.push({
-    label: "뒤집을 묶음 고르기",
+    label: "뒤집을 묶음 고르기", style: "tower-moves",
     controls: game.stacks.flatMap((stack, from) => stack.slice(1).map((_, index) => ({
       label: `받침 ${from + 1} · 위 ${index + 2}개`,
       tone: game.cut?.from === from && game.cut.count === index + 2 ? "mint" : undefined,
       action: { type: "select", from, count: index + 2 },
     }))),
   }, {
-    label: `${game.movesUsed} / ${game.builder.limit}회 이동`,
+    label: `${game.movesUsed} / ${game.builder.limit}회 이동`, style: "tower-moves",
     controls: [
       ...game.stacks.map((_, to) => ({
         label: `받침 ${to + 1}에 올리기`, detail: to === game.cut?.from && game.reverse ? "제자리 뒤집기" : undefined,

@@ -279,6 +279,36 @@ test("Tower executes exactly the lowest declared bid and persistently transfers 
   assert.equal(game.round, 2);
 });
 
+test("Tower keeps the points and announced limits on the table through the bids and the build, and files them away at the end", () => {
+  const [match, game] = setup("equation-tower");
+  const scores = viewer => match.view(game, viewer).boards.find(board => board.style === "score-board");
+  const seat = (viewer, id) => scores(viewer).cells[game.players.findIndex(player => player.id === id)];
+  assert.deepEqual(["a", "b", "ghost"].map(viewer => scores(viewer).keep), [true, true, true]);
+  assert.equal(seat("b", "a").detail, "0점");
+  perform(match, game, { type: "buzz" }, "a", 1);
+  assert.equal(scores("b").keep, true, "the declaring seat's rival waits with the points in view");
+  perform(match, game, { type: "limit", limit: 4 }, "a", 2);
+  assert.equal(seat("b", "a").detail, "0점 · 4회 선언");
+  assert.equal(seat("b", "a").tone, "gold", "the standing limit is the one to undercut");
+  assert.equal(seat("b", "b").tone, undefined);
+  perform(match, game, { type: "buzz" }, "b", 3);
+  perform(match, game, { type: "limit", limit: 3 }, "b", 4);
+  assert.equal(game.phase, "build");
+  game.players[0].score = -1;
+  for (const viewer of ["a", "b"]) {
+    assert.equal(scores(viewer).keep, true);
+    assert.equal(seat(viewer, "b").detail, "0점 · 0/3회 이동");
+    assert.equal(seat(viewer, "b").tone, "gold");
+    assert.equal(seat(viewer, "a").detail, "-1점 · 4회 선언", "points and limits read the same for the builder and the watcher");
+  }
+  assert.deepEqual(match.view(game, "b").groups.map(group => group.style), ["tower-moves", "tower-moves"]);
+  assert.deepEqual(match.view(game, "a").groups, [], "the seat waiting for the build has nothing to press");
+  perform(match, game, { type: "pass" }, "b", 5);
+  game.phase = "finished";
+  game.result = { ranking: ["a", "b"] };
+  assert.equal(scores("a").keep, false);
+});
+
 test("Every workbench game completes with bots and produces a final score under each difficulty", () => {
   for (const id of Object.keys(matches)) {
     for (const difficulty of ["easy", "normal", "hard"]) {

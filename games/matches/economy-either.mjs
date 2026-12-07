@@ -513,6 +513,8 @@ function view(game, id, now) {
   const final = game.phase === "finished" || game.phase === "token";
   const order = game.ladder ?? (game.phase === "poker" ? game.child.state.ladder : standings(game).map(row => row.id));
   const zone = final ? game.zone ?? zones(game) : {};
+  // Every vote is cast against the points and the priority order already earned, so the standings stay on the table while
+  // a vote is open (public/match-view.js `keep`) and are put away with the other records at every other stage.
   const leaderboard = board(game.ladder || game.phase === "poker" ? "순위" : "승점 현황", 4, [...order, ...game.gone].map((rowId, index) => {
     const row = playerFor(game, rowId);
     const squad = squadOf(game, rowId);
@@ -522,6 +524,7 @@ function view(game, id, now) {
       game.phase === "vote" && !row.left && row.choices[game.ballot] !== undefined && "선택 완료"].filter(Boolean).join(" · "),
     rowId === id ? "mint" : "gold");
   }));
+  if (game.phase === "vote") Object.assign(leaderboard, { keep: true, style: "standings" });
   const history = board("진행 기록", 2, game.events.slice(-8).map(text => cell(text, null, "paper")));
   const result = { title: "양자택일", phase: game.phase, dueAt: game.dueAt, boards: [leaderboard, history], groups: [] };
   if (game.phase === "vote") {

@@ -1586,3 +1586,26 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @media (not ((max-height: 720px) and (max-width: 519px))) and (not ((max-height: 520px) and (max-width: 999px))) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: none; }
 }
+
+/* Equation Tower's points and announced limits and Either Or's standings stay on the table while a bid, a build or a vote
+   rests on them (DESIGN-7). Names keep one line; the points and the announced limit under them wrap rather than being cut off. */
+:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.25; }
+:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { font-size: 12px; line-height: 1.25; word-break: keep-all; overflow-wrap: normal; }
+.match-panel[data-density="1"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-cell { min-height: 30px; padding: 1px 3px; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) { padding: 4px 6px; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) > .match-caption { display: none; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-grid { gap: 2px 3px; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-cell { min-height: 26px; padding: 0 2px; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { font-size: 12px; line-height: 1.15; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { font-size: 11px; line-height: 1.15; }
+/* The builder's move buttons share rows once the table is tight, so the points above them stay in view. */
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control { min-height: 38px; padding: 1px 3px; font-size: 12px; line-height: 1.2; word-break: keep-all; }
+.match-panel[data-density="2"] [data-match-style="tower-moves"] .match-control { min-height: 34px; }
+.match-panel[data-density="2"] [data-match-style="tower-moves"] > .match-caption { display: none; }
+/* The shared tower tightens with the table too, so the points beside it and the move under it both stay. */
+.match-panel[data-density="1"] [data-match-style="tower-board"] .match-cell { min-height: clamp(24px, 3.4vw, 30px); }
+.match-panel[data-density="2"] [data-match-style="tower-board"] .match-cell { min-height: 26px; padding-block: 0; }
+.match-panel[data-density="2"] [data-match-style="tower-board"] .match-grid { gap: 2px 8px; }
+.match-panel[data-density="2"] [data-match-style="tower-board"] { padding: 4px 6px; }
+.match-panel[data-density="2"] [data-match-style="tower-board"] > .match-caption { display: none; }

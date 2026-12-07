@@ -803,3 +803,18 @@ test("bot tables finish Either Or at every supported size with a strict ranking"
     assert.ok(game.players.every(row => row.choices.length === 10));
   }
 });
+
+test("the standings stay on the table only while a vote is open", () => {
+  const game = either.create({ ...base, players: seats(16) });
+  const standings = (viewer, now = 0) => either.view(game, viewer, now).boards.find(board => board.label === "승점 현황");
+  for (const viewer of ["p0", "p15", "watcher"]) {
+    assert.equal(standings(viewer).keep, true, viewer);
+    assert.equal(standings(viewer).style, "standings");
+  }
+  assert.equal(standings("p0").cells.length, 16, "every seat's points stay in view at the largest table");
+  assert.match(standings("p0").cells[0].detail, /^0점/);
+  vote(game);
+  assert.equal(game.phase, "cubes");
+  assert.equal(standings("p0", 100).keep, undefined, "the records go back to the game information outside a vote");
+  assert.notEqual(standings("p0", 100).style, "standings");
+});
