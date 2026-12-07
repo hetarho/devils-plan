@@ -15,6 +15,10 @@ import { createRng, shuffle } from '../src/rng.ts';
 import { range } from '../src/toolkit.ts';
 import type { Millis, SeatInfo } from '../src/types.ts';
 import { createGomokuReference } from './reference-gomoku.ts';
+import { createPiggyReference, createWordReference, loadWordData } from './reference-bluff-word.ts';
+import { createCodeReference, createCardMemoryReference } from './reference-cards-memory.ts';
+import { createGemReference, createHitReference } from './reference-cards-trade.ts';
+import { createEitherReference, type CubeReference } from './reference-either.ts';
 import { createHeavyReference } from './reference-heavy.ts';
 import { createRectReference, createSpotReference } from './reference-arena-races.ts';
 import { createRouletteReference } from './reference-roulette.ts';
@@ -42,6 +46,11 @@ const pending =
   () => {
     throw new Error(`the ${game} reference player is not ported yet (${task})`);
   };
+
+/** Either Or's cube stage counts with the cube reference of reference-quiz, which T188 ports. */
+const pendingCube = (): CubeReference => {
+  throw new Error('the Either Or cube-stage reference is not ported yet (T188)');
+};
 
 /** Demo reference for the harness: it plays the first control its own view offers and waits otherwise. It shows
  *  the loop works; it is not an average player and its rates are not calibration results. */
@@ -125,13 +134,13 @@ export const adapters: Record<string, Adapter> = {
   'draw-limit': {
     game: 'draw-limit',
     seats: 4,
-    reference: pending('HIT, STAY', 'T187'),
+    reference: createHitReference,
     options: withPieces,
   },
   'gem-exchange': {
     game: 'gem-exchange',
     seats: 4,
-    reference: pending('Gem Black Market', 'T187'),
+    reference: createGemReference,
     options: withPieces,
   },
   // Mystery Exchange: 24 rounds. Auction Bingo: seven named-box auctions over the public card.
@@ -189,14 +198,18 @@ export const adapters: Record<string, Adapter> = {
   'coin-trace': {
     game: 'coin-trace',
     seats: 4,
-    reference: pending('Piggy Bank', 'T187'),
+    reference: createPiggyReference,
     tick: 1000,
   },
   'word-compass': {
     game: 'word-compass',
     seats: 4,
-    reference: pending('Hidden Word', 'T187'),
-    options: withPieces,
+    reference: createWordReference,
+    // The engine reads the association data handed in once, before its first match.
+    options: (seats) => {
+      loadWordData();
+      return withPieces(seats);
+    },
     tick: 1000,
   },
   gradation: { game: 'gradation', seats: 3, reference: pending('Gradation', 'T188') },
@@ -229,13 +242,13 @@ export const adapters: Record<string, Adapter> = {
   'memory-hands': {
     game: 'memory-hands',
     seats: 4,
-    reference: pending('Memory Poker', 'T187'),
+    reference: createCardMemoryReference,
     tick: 250,
   },
   'secret-code': {
     game: 'secret-code',
     seats: 4,
-    reference: pending('Secret Code', 'T187'),
+    reference: createCodeReference,
     tick: 250,
   },
   // Either Or, four seats: the match measure is the relative rank of the final ranking; `stages` adds the bot's rank
@@ -243,7 +256,7 @@ export const adapters: Record<string, Adapter> = {
   'branch-choice': {
     game: 'branch-choice',
     seats: 4,
-    reference: pending('Either Or', 'T187'),
+    reference: createEitherReference(pendingCube),
     options: withPieces,
     tick: 250,
     stages: {
