@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r10 | A shared game lobby and an original spatial puzzle for family and friends
+> r12 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -32,11 +32,19 @@
   - The new game starts as a practice rematch does: fresh scores, the room starting pieces, and no reservations or bonuses. →=GAMES-6
   - Casual and tournament results keep their current actions.
 
+- PLAY-10 [o] When a live table already shows the match score, keep that score on the table. Put the room's cumulative score in game information and on the results screen, explicitly labeled by scope. →!DESIGN-7
+  - Match scores use the game's own units. Cumulative scores use the room's scoring units. Preserve the existing score placement for games that rely on the status line as their primary score display.
+
+- PLAY-11 [o] In the final result sheet on a narrow screen, show the final standings first. Put round records, card and board summaries, and other details below the standings. →!DESIGN-7
+  - Use the settled outcome for the match or series that finished, including its ties and marked departures. A single-player result leads with its completion outcome.
+
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 - Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r12 261207 PLAY-11+ Put the final standings at the top of the narrow-screen result sheet.
+- r11 261207 PLAY-10+ Keep match scores on tables that already display them and show the labeled cumulative room score in game information and results.
 - r10 261207 PLAY-9✎ The 한 판 더 choice lists the difficulties only → it also shows the values of the chosen level.
 - r9 261206 PLAY-9+ Practice results offer 한 판 더 for the same game at a game difficulty chosen there.
 - r8 261205 PLAY-8+ Private gameplay warnings and turn refresh.

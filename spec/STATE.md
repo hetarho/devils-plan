@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
-| GAMES | 27 | 27 | - | 0 |
-| PLAY | 10 | 10 | - | 1 |
+| GAMES | 30 | 30 | - | 0 |
+| PLAY | 12 | 12 | - | 1 |
 
 ## review
 | id | st |
@@ -34,6 +34,8 @@
 | T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
+| T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
+| T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -45,4 +47,5 @@
 
 ## next
 - gusta-implement-task T105 T108
-- inspect work board for remaining tasks
+- gusta-implement-task T105
+- gusta-implement-task T116

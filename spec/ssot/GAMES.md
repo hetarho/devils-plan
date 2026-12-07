@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r27 | Original family games inspired by the previously researched Season 3 catalogue
+> r30 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -86,6 +86,9 @@
   - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](../reports/261204-bcast.md) lists the evidence.
     - Mystery Exchange awards the prize token when any player ends with ten million won or more. A player who holds, buys or sells a secret stock cannot see their cash while it is sealed.
     - HIT, STAY splits a tied pot evenly. Leftover chips go one each to the tied players in order from the first player.
+    - In Piggy Bank, the whole table sees how many black and white coins were added when a bank is passed. The notice expires five seconds after the pass. A new pass replaces it, and opening the bank, starting a reset or ending the match clears it. The notice is the only display of these added counts.
+    - During a Piggy Bank reset challenge, show the bank and colour currently being asked and the progress through the questions. Each submitted count is announced to the table once. Show only the latest submission, for up to five seconds, until a new answer replaces it or the result appears. Settle correctness after submission of the full set or expiry of the challenge timer.
+    - On the Piggy Bank final rankings, keep sealed banks closed. The coin counts visible there come from an opening already settled as part of a doubt or reset challenge.
     - Spot the Difference always changes exactly five places and tells the players so.
     - Piece Puzzle and Symmetry Puzzle pass a player only at the buzzer. A buzz on unfinished work passes nobody and costs nothing. Symmetry pieces rotate but never flip, and nothing confirms a colour before the buzzer.
   - Keep these site rules where the broadcast states none or its ruling cannot run without a dealer.
@@ -200,6 +203,9 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r30 261207 GAMES-16✎ Piggy Bank final disclosure unspecified → record the existing sealed-bank policy and the display of settled openings.
+- r29 261207 GAMES-16✎ Piggy Bank keeps an on-screen list of every challenge answer → advance through the questions with a brief notice for the latest answer only.
+- r28 261207 GAMES-16✎ Piggy Bank deposit announcement stays until the next pass or an opening → a single five-second notice when passed, with no history.
 - r27 261207 GAMES-21+ GAMES-2✎ The host chooses a game difficulty without seeing what it sets → the picker, the 한 판 더 choice and a running game's game information show the values of the chosen level from the level table the rules read.
 - r26 261206 GAMES-20✎ Three representative games calibrated and puzzle races left unsimulated → every game where computer seats play people is calibrated against its own reference player or solver, with per-game targets, scope, tuning limits, 400-match verification and the all-game report.
 - r25 261206 GAMES-11✎ Lobby bot level selection → five levels also available when starting a practice game with computer seats.
