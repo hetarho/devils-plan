@@ -74,7 +74,6 @@
 - 261207 decided GAMES-21 GAMES-2 T115: 다른 참가자에게 보이는 곳 → 선택 화면에서 고르면 바로 게임이 시작되므로, 진행 중인 게임의 게임 정보(넓은 화면은 옆 패널, 좁은 화면은 게임 정보 시트)에 적용된 난이도 값을 읽기 전용으로 접어 둠, 방장이 아직 제출하지 않은 선택은 보내지 않음 (alt: 방장의 선택 중 값을 대기실에 실시간 전송하는 새 방 상태 | 다른 참가자에게는 보여 주지 않음)
 - 261207 decided GAMES-21 DESIGN-7 T114 T115: 화면 배치 → 난이도 선택 옆에 높이가 고정된 한 줄 요약, 넘치면 '자세히'로 기존 시트에 전체 목록과 변화 표시, 선택 화면 아래 시작 버튼과 판 크기는 그대로 (alt: 선택 바를 늘려 전체 목록 표시 | 값마다 툴팁)
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
-- 261207 parked T105 GAMES-16: 돼지 저금통은 건네기 직후 추가한 동전 수를 5초 공개하고, 리셋 전 도전은 제출 직후 최신 답 하나만 최대 5초 공개하기로 확정. 기획 커밋 296870c, 0bc520b (plan/piggy-bank-announcement). main의 hud 통합 관문이 verified 상태여서 발행 대기. 관문 해제 후 두 커밋을 순서대로 발행.
 - 261207 parked T105 GAMES-16: 돼지 저금통 결정 세 건: 건네기 직후 추가한 동전 수 5초 공개, 리셋 전 도전의 최신 답 하나만 최대 5초 공개, 최종 순위에서 남은 저금통은 닫아 두는 현행 동작 유지. 기획 커밋 296870c, 0bc520b, 9cdbf9e (plan/piggy-bank-announcement). main의 hud 통합 관문이 verified 상태여서 관문 해제 후 발행.
 
 ## unlanded
@@ -116,6 +115,7 @@
 | T113 | levels | gusta-session-start-levels-3001b4b9 | bcd9a6abb7b1 | 2026-12-07T01:30Z |
 
 ## log
+- 261207 돼지 저금통의 방송 대조와 마지막 공개 결정까지 포함한 발행 기록을 ad9cef88로 갱신
 - 261207 GAMES-16 r30 no-op: 돼지 저금통 최종 순위에서 미개봉 저금통을 닫아 두는 현행 동작을 네 자리와 관전 시야에서 확인
 - 261207 GAMES-16/T105의 방송 대조와 발행 대기를 43c8fac7로 통합
 - 261207 T113 done
@@ -135,4 +135,3 @@
 - 261206 review results: market-floor round 2, auction-table round 1 and wall-board round 1 all changes_requested; contracts reworded (5767b14, 3fbfbc0); three fix rounds in work (auction resubmit waits for a slot)
 - 261206 Final local verification at f9d66e9 passes npm test (288/288), representative seed replay and spec consistency. The three stale-base warnings belong to pending Market and Wall Go UI tasks. The final head is ready; shared integration is owned by the existing verified HUD gate and plan-push remains frozen.
 - 261206 T098 done
-- 261206 T104 done
