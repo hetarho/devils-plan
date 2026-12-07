@@ -1,3 +1,4 @@
+import { levelValues } from "../public/game-levels.js";
 import { challenge, grid, memory, option, pick, range, tile } from "./toolkit.mjs";
 
 const flagGroups = [
@@ -9,22 +10,22 @@ const flagGroups = [
 ].map(group => group.split(" "));
 // The broadcast waits five seconds between the last flag and the answer board.
 const blankTime = 5000;
-const flagLevels = {
-  easy: { seen: 6, choices: 12, picks: 3, duration: 1700, repeats: 2, columns: 4 },
-  normal: { seen: 10, choices: 25, picks: 5, duration: 1000, repeats: 3, columns: 5 },
-  hard: { seen: 12, choices: 30, picks: 6, duration: 1000, repeats: 2, columns: 5 },
-};
+// The answer board only lays out its choices: the twelve-choice board in four columns, larger boards in five.
+const answerColumns = choices => (choices <= 12 ? 4 : 5);
 
 function flagCell(code, action) {
   return { ...tile("", "flag", action), image: "/assets/flags/" + code + ".png" };
 }
 
 export function flagMemory(random, difficulty, history = []) {
-  const { seen, choices, picks, duration, repeats, columns } = flagLevels[difficulty];
+  // Every game-difficulty value comes from the shared level table (GAMES-21); the flash time is shown in seconds.
+  const { seen, choices, picks, duration: seconds, repeats, lookalike } = levelValues("flag-memory", difficulty);
+  const duration = Math.round(seconds * 1000);
+  const columns = answerColumns(choices);
   const groups = random.shuffle(flagGroups);
   const candidates = groups.slice(0, 5).flat();
   const focused = candidates.length >= seen + choices - picks ? candidates : groups.slice(0, 7).flat();
-  const pool = random.shuffle(difficulty === "hard" ? focused : groups.flat());
+  const pool = random.shuffle(lookalike ? focused : groups.flat());
   const recent = new Set(history.flat());
   const sequence = [...pool.filter(code => !recent.has(code)), ...pool.filter(code => recent.has(code))].slice(0, seen);
   history.push(sequence);

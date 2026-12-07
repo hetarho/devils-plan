@@ -34,7 +34,6 @@
 | T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
-| T111 | One level table holds the Cube Count, Flags, Memory Poker and Secret Code values the rules play with | ARCH GAMES | - | todo | - |
 | T112 | Count the Rectangles and Spot the Difference read their level values from the level table | GAMES | T111 | todo | - |
 | T113 | Loop Fence, the Divine Test, the Secret Vault and Equation Tower join the level table, and every game has an entry | GAMES | T112 | todo | - |
 | T114 | The game picker shows what the chosen difficulty sets for the chosen game | DESIGN GAMES PLAY | T113 | todo | - |
@@ -49,5 +48,5 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T111
+- gusta-implement-task T105 T108 T112
 - inspect work board for remaining tasks

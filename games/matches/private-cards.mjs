@@ -1,5 +1,6 @@
 import { botLevel, botDueAt, levelTable, scheduleBots } from "../bot-level.mjs";
 import { range, sum } from "../toolkit.mjs";
+import { levelValues } from "../../public/game-levels.js";
 import { engineGame, step, botDelay, seatFor, seatName, control, group, board, finish, validIndex } from "./private-common.mjs";
 
 const suits = ["♠", "♥", "♣", "♦"];
@@ -51,7 +52,7 @@ function pokerDeal(game, opponent, now) {
   game.marks = Object.fromEntries(game.duel.map(id => [id, []]));
   game.locked = new Set();
   game.round += 1;
-  step(game, "observe", now, game.difficulty === "easy" ? 24000 : game.difficulty === "hard" ? 14000 : 20000);
+  step(game, "observe", now, levelValues("memory-hands", game.difficulty).observe * 1000);
 }
 
 // Seats the next challenger: the two lowest ranks first, then anyone pushed into them for the first time.
@@ -314,8 +315,10 @@ function makeCode(game) {
     ["서로 다른 도형 수", cards => new Set(cards.map(card => card.form)).size],
     ["가운데 두 번호의 합", cards => cards[1].number + cards[2].number],
   ];
-  // Difficulty changes only which conditions appear: hard withholds one sum, easy adds the lowest number as a starting point.
-  const rules = clues.slice(0, game.difficulty === "hard" ? 5 : 6).map(([label, evaluate]) => ({ label, evaluate, value: evaluate(chosen) }));
+  // Difficulty changes only which conditions appear (shared level table, GAMES-21): hard withholds one sum and gives the
+  // colour and shape clues first, easy adds the lowest number as a starting point.
+  const { basic, lowestNumber, shapeFirst } = levelValues("secret-code", game.difficulty);
+  const rules = clues.slice(0, basic).map(([label, evaluate]) => ({ label, evaluate, value: evaluate(chosen) }));
   let solutions = [];
   for (let a = 0; a < size - 3; a += 1) for (let b = a + 1; b < size - 2; b += 1) {
     for (let c = b + 1; c < size - 1; c += 1) for (let d = c + 1; d < size; d += 1) {
@@ -329,14 +332,14 @@ function makeCode(game) {
     { label: `번호가 작은 순서 ${index + 1}번째 번호`, evaluate: cards => cards[index].number, value: number },
   ]);
   const exact = rule => Number(rule.label.endsWith("번호"));
-  if (game.difficulty === "hard") positional.sort((a, b) => exact(a) - exact(b));
+  if (shapeFirst) positional.sort((a, b) => exact(a) - exact(b));
   for (const rule of positional) {
     if (solutions.length === 1) break;
     const narrowed = solutions.filter(cards => rule.evaluate(cards) === rule.value);
     if (narrowed.length < solutions.length) rules.push(rule);
     solutions = narrowed;
   }
-  if (game.difficulty === "easy" && !rules.includes(positional[2])) rules.push(positional[2]);
+  if (lowestNumber && !rules.includes(positional[2])) rules.push(positional[2]);
   return { deck, solution: solutions[0].map(card => card.id).sort().join(""), rules };
 }
 
