@@ -9,3 +9,5 @@ export * from './catalog.ts';
 export * from './pieces.ts';
 export * from './levels.ts';
 export * from './tournament.ts';
+// Hidden Word reads its association data from the caller (ARCH-7): the server registers it at boot.
+export { setWordData, wordDataFrom, type WordData, type WordTable } from './games/word-compass.ts';

@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { setWordData } from '@archive/engine';
 import { serve } from '@hono/node-server';
 import { connectDatabase, pgStore } from './db/index.ts';
-import { loadEngines, systemClock } from './match/index.ts';
+import { loadEngines, openWordData, systemClock } from './match/index.ts';
 import { composeServer } from './modes/index.ts';
 import { cryptoIds, memoryStore } from './rooms/index.ts';
 import { attachWebSocket } from './ws/index.ts';
@@ -16,6 +18,13 @@ const host = process.env.HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 8787);
 const version = process.env.BUILD_VERSION ?? 'dev';
 const databaseUrl = process.env.DATABASE_URL;
+// The build stages the Hidden Word data beside dist/main.js; dev runs from src/ and points WORD_DATA_DIR at it.
+const wordDataDir =
+  process.env.WORD_DATA_DIR ?? fileURLToPath(new URL('./word-data/', import.meta.url));
+
+// Hidden Word's data is registered before any room is served or restored (ARCH-9).
+const wordData = openWordData(wordDataDir);
+setWordData(wordData.data);
 
 const clock = systemClock();
 const engines = await loadEngines();
@@ -50,6 +59,7 @@ process.once('SIGTERM', () => {
     void (async () => {
       await persisted?.flush();
       await database?.close();
+      wordData.close();
       process.exit(0);
     })();
   });

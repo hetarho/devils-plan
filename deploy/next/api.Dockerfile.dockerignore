@@ -6,6 +6,9 @@
 !packages/
 !apps/server/
 !apps/web/package.json
+!games/matches/word-data/association.json.gz
+!games/matches/word-data/scores.bin
+!games/matches/word-data/LICENSE-MeCab-Ko-Dic
 **/node_modules
 **/dist
 **/*.test.ts
