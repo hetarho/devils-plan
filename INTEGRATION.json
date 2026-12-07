@@ -1764,10 +1764,11 @@
       "branch": "gusta-session-start-dawn-9c14c8bc",
       "head": "e963f4c8e96eb656b44d18777ec6e5cf0bf6a3a3",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T17:40:55.472Z",
+      "status": "paused",
+      "at": "2026-12-07T17:40:58.180Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
