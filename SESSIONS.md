@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:03Z | T109 | gusta-session-start-livefix-147f460d | 2234d86e1ded | 8ea522b06aec0a3b8af5c5aa |
+| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:21Z | - | gusta-session-start-livefix-147f460d | 2234d86e1ded | 8ea522b06aec0a3b8af5c5aa |
 | readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:18Z | T121 | gusta-session-start-readview-8b02793a | 3078f2a6fb25 | c97bf3bf329720491d0d3761 |
 
 ## inbox
@@ -89,8 +89,10 @@
 | T107 | livefix | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 2026-12-07T05:03Z |
 | T119 | readview | gusta-session-start-readview-8b02793a | 1902f452d37b | 2026-12-07T05:04Z |
 | T120 | readview | gusta-session-start-readview-8b02793a | 6735efe46ce5 | 2026-12-07T05:18Z |
+| T109 | livefix | gusta-session-start-livefix-147f460d | 2234d86e1ded | 2026-12-07T05:21Z |
 
 ## log
+- 261207 T109 done
 - 261207 sketch arch-rebuild stage 1 saved (ready, resume at stage 4 after T125); match-records stage 1 saved (open, not tasked)
 - 261207 T120 done
 - 261207 T119 done
@@ -110,4 +112,3 @@
 - 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
 - 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
 - 261207 돼지 저금통과 경기·누적 점수의 기획 발행 대기 해소. 최종 순위 우선 T117과 함께 origin/main be44ddc에 반영.
-- 261207 T115 done
