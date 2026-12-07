@@ -347,6 +347,22 @@ function renderLobbySeats(host) {
   lobbySeatsKey = key;
 }
 
+// Heavy 13 draws its ranking on the table; the sheet repeats the settled result (rank, penalty, departure) ahead of the records.
+function renderHeavyStandings({ seats, result }) {
+  const names = result.winners.map(id => seats.find(seat => seat.id === id)).map(playerName);
+  $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
+  $("standings").replaceChildren(...result.ranking.map((id, index) => {
+    const seat = seats.find(entry => entry.id === id);
+    const item = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "standing-row";
+    row.append(cell(`${result.winners.includes(id) ? 1 : index + 1}위 · ${playerName(seat)}${seat.departed ? " · 나감" : ""}`), cell(`벌점 ${seat.penalty}점`));
+    item.append(row);
+    if (result.pieces[id]) item.append(cell(`피스 +${result.pieces[id]}`, "standing-pieces"));
+    return item;
+  }));
+}
+
 function renderStandings(players, games) {
   const compare = (a, b) => (b.flagHits ?? b.totalScore) - (a.flagHits ?? a.totalScore) ||
     (b.flagTieHits ?? 0) - (a.flagTieHits ?? 0);
@@ -746,11 +762,7 @@ function renderGame(oldRoom, serverTime) {
       room.flagTiebreak ? "만국기 동점 결정전" : isCube ? "큐브 세기" :
         roulette ? `${roulette.round ?? 1}라운드 · ${Math.floor(roulette.turn)}번째 턴` : `${round + 1}라운드 / ${room.openLobby ? 3 : roundLimit}`;
   const gardenScore = seat => seat.points + seat.seriesScore;
-  const gardenSeat = garden?.seats.find(seat => seat.id === selfId);
-  const heavySeat = heavy?.seats.find(seat => seat.id === selfId);
-  $("score-label").textContent = !room.playing ? "" : garden ? gardenSeat ? `내 점수 ${gardenScore(gardenSeat)}점` : "" :
-    gomoku ? gomoku.coins === undefined ? "" : `내 칩 ${gomoku.coins}개` : heavy ? heavySeat ? `내 벌점 ${heavySeat.penalty}점` : "" : !finished && settings.games.length > 1 ?
-      `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.flagHits ?? player.totalScore}점`;
+  renderScoreLine();
   $("spectator-badge").hidden = room.playing;
   const pieceChip = $("piece-chip");
   pieceChip.hidden = !room.openLobby;
@@ -816,17 +828,42 @@ function renderGame(oldRoom, serverTime) {
   $("settle-stage").hidden = !host || !finished || !tour;
   $("winner").hidden = !finished;
   announceResult(finished && (tabletopState || roulette) ? `${room.code}/${room.matchId}/${gameIndex}/${room.startedAt}` : undefined);
-  $("standings").hidden = !finished || Boolean(heavy);
-  if (finished && heavy) {
-    const names = heavy.result.winners.map(id => heavy.seats.find(seat => seat.id === id)).map(playerName);
-    $("winner").textContent = `${names.length === 1 ? "우승" : "공동 우승"} · ${names.join(", ")}`;
-  } else if (finished) renderStandings(seated, settings.games);
+  $("standings").hidden = !finished;
+  if (finished && heavy) renderHeavyStandings(heavy);
+  else if (finished) renderStandings(seated, settings.games);
   renderPieces($("game-pieces"), player);
   if (oldRoom?.stage === "question" && !oldRoom.submitted && waiting && document.activeElement === document.body) {
     $("answer-status").setAttribute("tabindex", "-1");
     $("answer-status").focus({ preventScroll: true });
   }
 }
+
+
+// A table that already shows the match score keeps it there (PLAY-10): the status line then drops its unlabeled score and
+// the room's cumulative score has its own labeled place in the game information. Whether the table shows one is read from
+// the drawn table, so it holds for a view that loads late and for a match that puts its boards away on a narrow window.
+const TABLE_SCORE = "#variant-board :is([data-match-score], .gem-stat, .heavy-penalty)";
+
+function renderScoreLine() {
+  if (!room || room.stage === "lobby" || room.stage === "interlude") return;
+  const { players, selfId, stage, gomoku, heavy, match, gameIndex, settings } = room;
+  const player = players.find(entry => entry.id === selfId);
+  const garden = match?.garden;
+  const finished = stage === "finished";
+  const covered = Boolean(room.playing && player && !garden && document.querySelector(TABLE_SCORE));
+  const gardenSeat = garden?.seats.find(seat => seat.id === selfId);
+  const heavySeat = heavy?.seats.find(seat => seat.id === selfId);
+  const label = !room.playing || covered ? "" : garden ? gardenSeat ? `내 점수 ${gardenSeat.points + gardenSeat.seriesScore}점` : "" :
+    gomoku ? gomoku.coins === undefined ? "" : `내 칩 ${gomoku.coins}개` : heavy ? heavySeat ? `내 벌점 ${heavySeat.penalty}점` : "" : !finished && settings.games.length > 1 ?
+      `현재 ${player.gameScores[gameIndex]}점 · 합계 ${player.totalScore}점` : `${player.flagHits ?? player.totalScore}점`;
+  const status = $("score-label");
+  if (status.textContent !== label) status.textContent = label;
+  status.hidden = !label;
+  const total = covered ? `${player.totalScore}점` : "";
+  if ($("room-score-value").textContent !== total) $("room-score-value").textContent = total;
+  $("room-score").hidden = !covered;
+}
+new MutationObserver(() => { if (screen === "game") renderScoreLine(); }).observe($("variant-board"), { childList: true, subtree: true });
 
 // The game information holds the applied level's values, folded and read-only, for every participant (GAMES-21).
 // A finished game of a random series that kept no applied level shows the drawn level's ranges.

@@ -73,6 +73,18 @@ test("rectangle buzzer grants exclusive speech, locks a wrong team and awards on
   assert.deepEqual(game.result.scores, { a: 0, b: 1 });
 });
 
+test("the rectangle numbers stay required reading before the buzz, while guessing and for the seat that may not answer", () => {
+  const rule = matches["rect-sum"];
+  const game = rule.create(config);
+  const numbers = id => rule.view(game, id).boards.find(board => board.style === "paper");
+  assert.equal(numbers("a").keep, true);
+  assert.deepEqual(numbers("a").cells.map(cell => cell.text), game.numbers.map(value => value || undefined));
+  assert.ok(rule.act(game, "a", { type: "buzz" }, 1));
+  for (const id of ["a", "b"]) assert.equal(numbers(id).keep, true);
+  assert.deepEqual(rule.view(game, "b").entry, undefined);
+  assert.ok(rule.view(game, "a").entry);
+});
+
 test("spot the difference uses actual props, enforces the blackout and only shows private marks before scoring", () => {
   const rule = matches["spot-diff"];
   const game = rule.create(config);

@@ -365,6 +365,48 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 }
 .match-poker-marker { gap: 6px; min-height: 44px; }
 
+/* The shared cards and the dealt clues stay with the move that rests on them (DESIGN-7), so they are drawn small and
+   tighten with the table's density instead of being put away. */
+#game .match-panel .match-table [data-match-style="poker-shared"] .match-grid { max-width: 210px; }
+#game .match-panel[data-density="1"] .match-table [data-match-style="poker-shared"] .match-grid { max-width: 170px; }
+#game .match-panel[data-density="2"] .match-table [data-match-style="poker-shared"] .match-grid { max-width: 140px; }
+#game .match-panel[data-density="2"] .match-table [data-match-style="poker-shared"] .match-cell { padding: 3px; }
+.match-panel[data-density="2"] [data-match-style="code-deck"] .match-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding-bottom: 0; }
+.match-panel[data-density="1"] .match-code-card, .match-panel[data-density="2"] .match-code-card { min-height: 44px; padding: 2px 4px; }
+.match-panel[data-density="1"] .match-code-clue, .match-panel[data-density="2"] .match-code-clue { min-height: 40px; padding: 2px 4px; gap: 1px; font-size: 11px; line-height: 1.15; }
+.match-panel[data-density="2"] .match-code-clue { min-height: 34px; font-size: 10.5px; }
+.match-panel[data-density="1"] .match-code-clue .match-token-detail, .match-panel[data-density="2"] .match-code-clue .match-token-detail { font-size: 12px; }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-grid, .match-panel[data-density="2"] [data-match-style="code-rack"] .match-grid { gap: 3px; }
+.match-panel[data-density="2"] .match-code-empty { min-height: 40px; }
+#game .match-panel[data-density="2"] .match-table [data-match-style="poker-board"] .match-grid { max-width: 212px; }
+#game .match-panel[data-density="2"] .match-table [data-match-style="poker-board"] .match-cell { padding: 2px; }
+/* A deck, a rack and a printed set of clues are named by their grid's label; the visible caption gives way first. */
+.match-panel[data-density="2"] :is([data-match-style="code-clues"], [data-match-style="code-deck"], [data-match-style="code-rack"]) > .match-caption { display: none; }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-code-clue { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-code-clue .match-token-label { flex: 1 1 auto; }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-code-clue { min-height: 30px; padding-block: 1px; }
+.match-panel[data-density="2"] [data-match-style="code-clues"] .match-code-clue .match-token-detail { flex: none; white-space: nowrap; }
+.match-panel[data-density="2"] .match-code-card { min-height: 40px; }
+/* The buzzer is the move: it stays whole, only smaller. */
+.match-panel[data-match-layout="code"][data-density="2"] .match-prop-buzzer { --prop-size: 50px; --prop-trim: 5px; }
+
+/* Equation Signal: the prior signals, my sealed equation and my assembly stay with the tiles I press (DESIGN-7), so
+   their rows tighten with the table's density instead of being put away. */
+.match-panel[data-density="1"] [data-match-style="eq-line"] { padding: 6px 8px; }
+.match-panel[data-density="1"] [data-match-style="eq-line"] .match-cell { min-height: 28px; padding: 1px 2px; }
+.match-panel[data-density="1"] [data-match-style="eq-line"] > .match-caption { margin-bottom: 3px; font-size: 12px; line-height: 1.2; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] { padding: 4px 6px; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] .match-grid { gap: 2px; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] .match-cell { min-height: 22px; padding: 0 1px; font-size: 13px; line-height: 1.1; }
+.match-panel[data-density="2"] [data-match-style="eq-line"] > .match-caption { margin-bottom: 2px; font-size: 11px; line-height: 1.15; }
+.match-panel[data-density="2"] .match-surfaces:has([data-match-style="eq-line"]) { gap: 5px; }
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="eq-tiles"] .match-control-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.match-panel[data-density="1"] [data-match-style="eq-tiles"] .match-control { min-height: 44px; padding: 2px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] .match-control { min-height: 40px; padding: 1px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] { padding: 4px 6px; }
+.match-panel[data-density="2"] [data-match-style="eq-tiles"] > .match-caption { display: none; }
+
 [data-match-style="code-deck"] .match-grid, [data-match-style="code-rack"] .match-grid {
   gap: clamp(4px, .8vw, 8px);
   padding-bottom: 4px;
@@ -438,6 +480,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="chess"] .match-grid { padding: 7px; background: #b69365; border-radius: 5px; gap: 2px; }
 [data-match-style="chess"] .match-cell:not([class*="match-tone-"]) { background: #c9ad83; border-color: #7b61434d; }
 [data-match-style="card-board"] .match-cell { min-height: clamp(35px, 6vw, 65px); }
+[data-match-style="paper"] { width: min(100%, 460px); justify-self: center; }
+[data-match-style="paper"] .match-cell { aspect-ratio: 1; min-height: 0; padding: 0; }
 [data-match-style="paper"] .match-grid { padding: 7px; background: #b49566; gap: 2px; }
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }

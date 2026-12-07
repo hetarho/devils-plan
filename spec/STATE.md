@@ -36,12 +36,6 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
-| T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
-| T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
-| T119 | Keep required reading on the table during play | ARCH | - | todo | - |
-| T120 | Keep timed puzzle boards and answer fields in view | ARCH | T119 | todo | - |
-| T121 | Show shared cards and usable clues during card choices | ARCH | T119 | todo | - |
-| T122 | Show the cup colours and prior equation signals while choosing | ARCH | T119 | todo | - |
 | T123 | Show the planning order and route grid during strategy choices | ARCH | T119 | todo | - |
 | T124 | Keep live move limits and vote scores in view | ARCH | T119 T120 | todo | - |
 | T125 | Keep HIT, STAY bet amount and confirmation within reach | ARCH | T119 | todo | - |
@@ -57,5 +51,5 @@
 
 ## next
 - gusta-implement-task T110
-- gusta-implement-task T116
 - gusta-implement-task T119
+- gusta-implement-task T118

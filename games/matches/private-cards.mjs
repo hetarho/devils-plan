@@ -12,6 +12,8 @@ const pokerCard = ({ suit, rank, tone }, detail) => ({
   text: printedRank(rank), symbol: suit, tone, detail, appearance: "poker-face",
   ariaLabel: [suitNames[suit] + " " + printedRank(rank), detail].filter(Boolean).join(" · "),
 });
+// A board the decision in front of the player rests on: the table never puts it away (public/match-view.js `keep`).
+const required = surface => ({ ...surface, keep: true });
 const pokerNames = ["하이 카드", "원 페어", "투 페어", "트리플", "스트레이트", "플러시", "풀 하우스", "포 카드", "스트레이트 플러시"];
 
 function handRank(cards) {
@@ -162,17 +164,19 @@ const poker = {
       detail: [playerId === game.challenger ? "도전 중" : dueling && game.duel[1] === playerId ? "상대" : bottom.includes(playerId) ? "탈락 후보" : "",
         game.pieces[playerId] ? `피스 +${game.pieces[playerId]}` : ""].filter(Boolean).join(" · "),
     })));
+    // The opponent is chosen by rank, so the live ranking stays on the table while the vote and the naming are made.
+    const standing = required(ladder);
     const rule = game.mode === "pick" ? "지목 방식" : "계단 방식";
     const results = [...(game.tally ? [`지목 ${game.tally[0]}명 · 계단 ${game.tally[1]}명 → ${rule}`] : []), ...game.log.slice(-5)];
     if (game.phase === "mode") return {
-      title: "기억 포커 · 대결 방식 고르기", phase: game.phase, dueAt: game.dueAt, boards: [ladder],
+      title: "기억 포커 · 대결 방식 고르기", phase: game.phase, dueAt: game.dueAt, boards: [standing],
       help: "맨 아래 두 순위가 탈락 후보예요. 절반 이상이 지목 방식을 고르면 지목, 과반이 계단 방식을 고르면 계단으로 진행해요.",
       groups: seat && !game.votes[id] ? [group("대결 방식", pokerModes.map(([value, label, detail], index) =>
         control(label, { type: "mode", value }, index ? "mint" : "gold", detail)))] : [],
       results: game.seats.filter(player => game.votes[player.id]).map(player => `${player.name} · 선택 완료`),
     };
     if (game.phase === "pick") return {
-      title: `기억 포커 · ${name(game.challenger)}의 지목`, phase: game.phase, dueAt: game.dueAt, boards: [ladder],
+      title: `기억 포커 · ${name(game.challenger)}의 지목`, phase: game.phase, dueAt: game.dueAt, boards: [standing],
       help: "탈락 후보가 자기보다 순위가 높은 사람 중 아직 지목하지 않은 한 명을 골라요.",
       groups: seat && id === game.challenger ? [group("대결할 상대", game.options.map(playerId =>
         control(`${game.ladder.indexOf(playerId) + 1}위 ${name(playerId)}`, { type: "name", target: playerId }, "gold")))] : [],
@@ -200,7 +204,7 @@ const poker = {
       title: showCards ? "기억 포커 · 카드 위치를 기억하세요" : game.phase === "mark" ? "기억 포커 · 고를 카드 두 장에 말 놓기" : "기억 포커 · 대결 결과",
       phase: game.phase, dueAt: game.dueAt,
       help: `${rule} · ${game.duel.map(name).join(" ↔ ")} · ${game.set + (revealed ? 0 : 1)}세트. 공유 카드 3장과 합쳐 가장 높은 족보가 되는 두 장을 고르세요. 상대의 말은 공개 전까지 보이지 않아요.`,
-      boards: [ladder, faces, ...(!showCards ? [board("공유 카드", 3, game.shared.map(card => pokerCard(card)), "poker-shared")] : []),
+      boards: [ladder, faces, ...(!showCards ? [required(board("공유 카드", 3, game.shared.map(card => pokerCard(card)), "poker-shared"))] : []),
         ...(revealed ? [board(revealed.winner ? `${name(revealed.winner)} 승` : "무승부 · 새 카드로 다시 대결해요", 2,
           revealed.finalHands.map(entry => ({ text: `${name(entry.id)} · ${entry.rank.name}`, detail: entry.hand.map(face).join("  ") })))] : [])],
       groups: eligible ? [group(`내 말 · ${2 - marks.length}개 남음`, marks.length === 2 ?
@@ -429,13 +433,14 @@ const code = {
     const activity = game.activity;
     const discarded = game.phase === "pause" && !game.cleared;
     const boards = [
-      board("단서 카드", 3, game.layout.rules.map(rule => {
+      // The dealt clues stay with the deck while a player can still deduce or lock a set.
+      (canMark ? required : surface => surface)(board("단서 카드", 3, game.layout.rules.map(rule => {
         const form = forms.indexOf(rule.value);
         return {
           text: rule.label, detail: form === -1 ? String(rule.value) : formNames[form],
           appearance: "code-clue", symbol: formShapes[form],
         };
-      }), "code-clues"),
+      }), "code-clues")),
       board("공개 카드", 7, game.layout.deck.map(card => ({
         ...codeCard(card),
         ...(canMark && { drag: { type: "place", card: card.id }, action: { type: "pick", card: card.id } }),

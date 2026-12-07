@@ -38,12 +38,16 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .info-toggle { display: none; }
 .play-info, .table-info { display: grid; gap: 10px; min-width: 0; }
 #game .play-info { margin-top: 12px; }
-.play-info > :is(.players, .reveal-box, .winner) { margin: 0; }
-/* The outcome comes before the lists of players, so it is what stays in view when the lists run long. */
-.play-info > :is(.reveal-box, .winner) { order: -1; }
+.play-info > :is(.players, .reveal-box, .winner, .room-score) { margin: 0; }
+/* The outcome, then the final standings, come before the records in the markup itself, so the reading and focus order
+   is the order on screen and the first rank stays in view when the records run long. */
 .table-info:not(:has(.match-info > *)) { display: none; }
-#game .play-info:not(:has(.match-info > *, :is(.players, .reveal-box, .winner, .game-level):not([hidden]))) { display: none; }
+#game .play-info:not(:has(.match-info > *, :is(.players, .reveal-box, .winner, .game-level, .room-score):not([hidden]))) { display: none; }
 /* The applied level's values: folded until asked for, so opening the panel never moves the table. */
+/* The room's cumulative score, named by its scope so it is never read as the match score on the table. */
+.room-score { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; font-weight: 750; color: #ead6ae; }
+.room-score[hidden] { display: none; }
+.room-score > b { font-size: 17px; color: #fff1d0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .game-level { margin: 0; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; }
 .game-level > summary { cursor: pointer; font-size: 13px; font-weight: 750; color: #ead6ae; }
 .game-level .level-sheet { margin-top: 6px; }
@@ -99,7 +103,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout:has(.auc > .auc-floor) > .answer-panel > .round-row { min-height: 28px; }
   #game .table-layout > .answer-panel > :is(#question-help, .progress, .play-info),
   #game .garden-layout:not(.finished-layout) > .answer-panel > #question { display: none; }
-  #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner, .game-level):not([hidden])) > .info-toggle,
+  #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner, .game-level, .room-score):not([hidden])) > .info-toggle,
   #game .table-layout > .answer-panel > .info-toggle[aria-expanded="true"] { display: inline-flex; }
   #game .table-layout #round-actions:has(> :not([hidden])) { display: flex; gap: 8px; margin-top: 2px; }
   #game .table-layout #round-actions > * { flex: 1 1 0; min-height: 36px; padding-block: 3px; }
@@ -183,8 +187,10 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   max-width: none; width: min(100%, var(--board-width, 100%));
 }
 .match-measuring :is(.match-arrive, .match-changed, .match-flipped) { animation: none !important; }
+/* A size read in mid-flight is a wrong size: with reduced motion every change is a transition of a frame, so none runs while the fit measures. */
+.match-measuring, .match-measuring * { transition: none !important; }
 /* Among other boards it leaves them room: it never stands taller than most of the table. */
-#game .match-panel[data-table="spread"] .match-table :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) {
+#game .match-panel[data-table="spread"] .match-table :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"], [data-match-style="paper"]) {
   max-width: none; width: min(100%, calc((76cqh - var(--board-chrome, 58px)) * var(--match-columns) / var(--match-rows)));
 }
 .match-dock { grid-area: dock; min-width: 0; display: flex; flex-wrap: wrap; align-items: stretch; align-content: start; gap: 8px 10px; }

@@ -297,6 +297,39 @@ test("equation traffic lights skip the colours of a late row and replay a simult
   assert.deepEqual(game.result.ranking, ["b", "a"]);
 });
 
+test("the colours left, the showdown, the prior signals and my own equation stay on the table only while a decision rests on them", () => {
+  const cups = start("gradation", 3);
+  const [lead, rival] = cups.game.duel;
+  arrange(cups.engine, cups.game, lead, strong);
+  arrange(cups.engine, cups.game, rival, weak);
+  const kept = (engine, game, viewer, label) => boardOf(engine.view(game, viewer, 2), label)?.keep === true;
+  assert.equal(kept(cups.engine, cups.game, lead, "남은 컵 색"), true);
+  assert.equal(kept(cups.engine, cups.game, lead, "공개 대결 받침"), true);
+  assert.equal(kept(cups.engine, cups.game, rival, "남은 컵 색"), false, "the seat waiting for the lead has no choice to make");
+  assert.equal(kept(cups.engine, cups.game, "ghost", "남은 컵 색"), false);
+  cups.engine.act(cups.game, lead, { type: "cup", index: 0 }, 2);
+  assert.equal(kept(cups.engine, cups.game, rival, "공개 대결 받침"), true);
+  cups.engine.act(cups.game, rival, { type: "cup", index: 0 }, 2);
+  assert.equal(cups.game.phase, "reveal-cups");
+  for (const viewer of [lead, rival, "ghost"]) assert.equal(kept(cups.engine, cups.game, viewer, "공개 대결 받침"), true, "the showdown is the outcome of the round");
+  assert.equal(kept(cups.engine, cups.game, lead, "남은 컵 색"), false);
+
+  const { engine, game } = start("equation-code", 2);
+  assert.equal(kept(engine, game, "a", "내 조립 슬롯"), true);
+  seal(engine, game, "a", "12+3×4=24");
+  seal(engine, game, "b", "10+9×2=28");
+  assert.equal(game.phase, "signals");
+  assert.equal(seal(engine, game, "a", "20+4×2=28"), true);
+  expire(engine, game);
+  assert.equal(game.phase, "signals");
+  const view = viewer => engine.view(game, viewer, 3);
+  assert.deepEqual(["a", "b"].map(viewer => [kept(engine, game, viewer, "내 봉인 수식"), kept(engine, game, viewer, "내 조립 슬롯"),
+    kept(engine, game, viewer, "다람쥐의 제시 수식"), kept(engine, game, viewer, "문어의 제시 수식")]).flat(), [true, true, true, true, true, true, true, true]);
+  assert.equal(boardOf(view("ghost"), "내 봉인 수식"), undefined, "a watcher never sees a sealed equation");
+  assert.equal(boardOf(view("ghost"), "다람쥐의 제시 수식").keep, undefined);
+  assert.equal(JSON.stringify(view("ghost")).includes("12+3×4=24"), false);
+});
+
 test("equation bots seal legal answers and crack powers and double equals signs", () => {
   for (const [level, secret, seed] of [["hard", "2^2=4=2+2", 3], ["normal", "47=2^5+15", 4], ["easy", "12+3×4=24", 5]]) {
     const { engine, game } = start("equation-code", 2, { players: [people[0], { ...people[1], bot: true }], seed, botDifficulty: level });
