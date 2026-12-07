@@ -111,10 +111,10 @@
 - 261207 suggest T168 T169 T181: T181 leaves tests/e2e/games/shelf.spec.ts and circuit.spec.ts as fixme until the dedicated screens land. Complete each scenario and remove its fixme after T168/T169; verify collection with Playwright --list, then execute both as part of the final Chromium suite.
 - 261207 suggest T182: Either Or Garden browser scenario needs a seeded room or test hook that passes the cube and rectangle stages; T182 holds it as test.fixme in tests/e2e/games/branch-choice.spec.ts
 - 261207 suggest T135: T186 ported the Heavy 13 and Russian Roulette references (packages/engine/calibration/reference-heavy.ts, reference-roulette.ts) against the legacy view shapes, but the shelf and circuit engines are stubs, so their legacy tables (fixtures legacy-shelf.txt, legacy-roulette.txt) are not yet compared. When T135/T136 land, run pnpm calibrate shelf|roulette --matches 10 --seed 1 and compare; roulette also needs adapters.roulette survived/average in simulate.ts (reads state.result by seat and penalty count) and shelf needs an options/first-marker hook for the legacy bot-offset rotation.
-- 261207 parked T190 T191: 소유자 도메인 전환 대기. 프리뷰 정상 동작을 확인한 뒤 본 도메인의 Caddy 설정에서 /api/* 및 /ws를 새 API로, 나머지를 새 static으로 라우팅하고 Cloudflare DNS를 VPS 주소의 DNS-only로 설정한다. 설정 검증과 reload 뒤 node scripts/check-site.mjs https://devils-plan.haeram.me로 페이지·API·WebSocket을 확인한다. 이상이 있으면 기존 Caddy 라우팅과 DNS로 복원한다. T191은 소유자의 전환 확인이 인박스에 들어온 뒤 시작한다.
 - 261207 suggest T186 T135 T136: 654e602에서 보정 비교를 재확인했다. pnpm calibrate shelf --matches 10 --seed 1은 레거시 보정표와 5개 레벨 수치가 다르고, pnpm calibrate roulette --matches 1 --seed 1은 simulate.ts의 생존 결과 연결 자리에서 종료된다. 게임 엔진과 브라우저는 검수를 통과했다. 보정 실행기의 좌석·진행 규칙을 대조해 표 일치 여부를 별도로 검증한다.
 
 ## log
+- 261207 owner 261208: preview host opened (next.devils-plan.haeram.me); run T190 code part now, the worker re-parks the exact owner switch steps
 - 261207 T196 done
 - 261207 T169 done
 - 261207 T136 done
@@ -134,4 +134,3 @@
 - 261207 fix Gomoku: current actions and legacy result views verified in 45 focused tests (1e56530)
 - 261207 T176 done
 - 261207 T175 done
-- 261207 T174 done
