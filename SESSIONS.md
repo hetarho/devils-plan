@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:31Z | T114 | gusta-session-start-levels-3001b4b9 | 4fe75791a440 | bd65ef63018c940dddc860f6 |
+| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:37Z | - | gusta-session-start-levels-3001b4b9 | 4fe75791a440 | bd65ef63018c940dddc860f6 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -114,8 +114,10 @@
 | T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
 | T112 | levels | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | 2026-12-07T01:29Z |
 | T113 | levels | gusta-session-start-levels-3001b4b9 | bcd9a6abb7b1 | 2026-12-07T01:30Z |
+| T114 | levels | gusta-session-start-levels-3001b4b9 | 4fe75791a440 | 2026-12-07T01:37Z |
 
 ## log
+- 261207 T114 done
 - 261207 돼지 저금통의 방송 대조와 마지막 공개 결정까지 포함한 발행 기록을 ad9cef88로 갱신
 - 261207 GAMES-16 r30 no-op: 돼지 저금통 최종 순위에서 미개봉 저금통을 닫아 두는 현행 동작을 네 자리와 관전 시야에서 확인
 - 261207 GAMES-16/T105의 방송 대조와 발행 대기를 43c8fac7로 통합
@@ -135,4 +137,3 @@
 - 261206 T102 T103 integrated
 - 261206 review results: market-floor round 2, auction-table round 1 and wall-board round 1 all changes_requested; contracts reworded (5767b14, 3fbfbc0); three fix rounds in work (auction resubmit waits for a slot)
 - 261206 Final local verification at f9d66e9 passes npm test (288/288), representative seed replay and spec consistency. The three stale-base warnings belong to pending Market and Wall Go UI tasks. The final head is ready; shared integration is owned by the existing verified HUD gate and plan-push remains frozen.
-- 261206 T098 done
