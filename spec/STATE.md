@@ -7,6 +7,12 @@
 - brief: domain
 - always: ARCH DESIGN
 
+## ideation
+| id | st |
+|---|---|
+| arch-rebuild | ready@261207 |
+| match-records | open@261207 |
+
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
@@ -40,6 +46,7 @@
 | T123 | Show the planning order and route grid during strategy choices | ARCH | T119 | todo | - |
 | T124 | Keep live move limits and vote scores in view | ARCH | T119 T120 | todo | - |
 | T125 | Keep HIT, STAY bet amount and confirmation within reach | ARCH | T119 | todo | - |
+| T126 | Keep Hidden Word answers and the setter’s word in the compact table | ARCH | T110 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
