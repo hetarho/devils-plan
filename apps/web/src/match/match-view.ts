@@ -1324,12 +1324,21 @@ export function createMatchView(
     if (view.entry) {
       const descriptor = view.entry;
       const form = element('form', undefined, 'match-entry');
-      // An entry with a role (Hidden Word's first answer) keeps its words in a span the game's sheet can draw on.
+      // An entry with a role (Hidden Word's first answer) keeps its words in a span the game's sheet can draw on. Its
+      // own word, when it carries one, is cut off the end of the label into a span of its own: the label, which names
+      // the field, reads the same whole.
       const role = token(descriptor.role);
       const label = element('label', role ? undefined : descriptor.label);
       if (role) {
         form.dataset.role = role;
-        label.append(element('span', descriptor.label, 'match-entry-caption'));
+        const text = descriptor.label;
+        const word = typeof descriptor.word === 'string' ? descriptor.word : '';
+        if (word && text.endsWith(word)) {
+          label.append(
+            element('span', text.slice(0, text.length - word.length), 'match-entry-caption'),
+            element('span', word, 'match-entry-word'),
+          );
+        } else label.append(element('span', text, 'match-entry-caption'));
       }
       const input = element('input');
       input.type = descriptor.type === 'number' ? 'number' : 'text';

@@ -38,7 +38,6 @@
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
-| T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
 | T183 | Browser acceptance for Memory Poker, Secret Code, Piggy Bank, Hidden Word, Gradation and Equation Code | ARCH | T180 T148 T177 T195 | todo | - |
@@ -52,5 +51,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T177
+- gusta-implement-task T181
 - gusta-implement-task T135 T136

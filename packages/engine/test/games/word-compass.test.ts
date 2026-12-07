@@ -92,6 +92,13 @@ describe('word-compass golden records', () => {
     if (isRejection(wanted)) throw new Error(wanted.reason);
     const drafted = engine.act(wanted.state, 0, { type: 'draft-guess', value: '냄비' }, now);
     if (isRejection(drafted)) throw new Error(drafted.reason);
+    // The first answer is the entry's own word; the label that names the field still holds it whole.
+    expect(engine.view(drafted.state, 0).entry).toMatchObject({
+      label: '두 번째 답 · 첫 번째 답 냄비',
+      role: 'first-answer',
+      word: '냄비',
+      action: { type: 'extra-guess' },
+    });
     const same = engine.act(drafted.state, 0, { type: 'extra-guess', value: '냄비' }, now);
     expect(isRejection(same) && same.reason).toBe(
       '두 번째 답은 첫 번째 답과 다른 단어로 써 주세요.',
@@ -102,6 +109,24 @@ describe('word-compass golden records', () => {
     // The only guesser answered, so the stage is scored at once and the piece is paid.
     expect(both.state.phase).toBe('scored');
     expect(both.state.pieces.p0).toBe(0);
+  });
+
+  it('shows the setter their own word and no other viewer', () => {
+    const record = defined(records[0]);
+    const guessing = record.steps.findIndex(
+      (_, index) =>
+        index > 0 && (stateAt(asRecorded(engine), record, index) as State).phase === 'guesses',
+    );
+    const live = stateAt(asRecorded(engine), record, guessing) as State;
+    const secret = live.secret ?? '';
+    expect(secret).not.toBe('');
+    const setter = Number(live.speaker?.slice(1));
+    expect(JSON.stringify(engine.view(live, setter))).toContain(secret);
+    const others = [...live.seats.keys(), 'spectator' as const].filter(
+      (viewer) => viewer !== setter,
+    );
+    for (const viewer of others)
+      expect(JSON.stringify(engine.view(live, viewer))).not.toContain(secret);
   });
 
   it('gives the room its result by seat index', () => {

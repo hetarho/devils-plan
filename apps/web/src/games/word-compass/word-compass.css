@@ -281,24 +281,27 @@
     opacity: 1;
   }
 }
-/* My first answer while I write the second: the entry's words on a word slip in the opened envelope at its left end. */
-[data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-caption {
+/* My first answer while I write the second: the label stays plain beside the field, and the word itself (the entry's own
+   `word`) is text on a word slip in the opened envelope, at the end of the label's line. */
+[data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word {
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   min-height: 30px;
+  margin-left: 6px;
   padding: 2px 8px 2px 34px;
   color: #3a2614;
+  max-width: 100%;
   text-shadow: none;
-  word-break: keep-all;
+  overflow-wrap: anywhere;
   background: url('/assets/matches/props-atlas.webp') no-repeat;
   background-size: 458.19% 1072.386%;
   background-position: 66.02% 8.778%;
   background-origin: content-box;
   background-clip: content-box;
 }
-[data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-caption::before {
+[data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::before {
   content: '';
   position: absolute;
   top: 50%;

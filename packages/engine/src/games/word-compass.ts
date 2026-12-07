@@ -21,7 +21,9 @@ import type { ViewBoard, ViewCell } from './memory-hands.ts';
 
 // 2: the view names the objects the screen draws (role on my word, the last answer and the entry holding my first
 // answer; state on the seat setting now and the seats that have set).
-export const ENGINE_VERSION = 2;
+// 3: the entry holding my first answer carries that answer as its own `word`, which the screen lays on a word slip
+// beside the label; the label text, the field's accessible name, stays whole.
+export const ENGINE_VERSION = 3;
 
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const THRESHOLD = 95;
@@ -599,7 +601,7 @@ function guessControls(
         },
       ],
       // The first answer stands in the entry's own label, where the second is written, instead of on a board of its own.
-      // Its role lets the screen lay that label on a word slip in the opened envelope.
+      // Its role and `word` let the screen lay the answer on a word slip in the opened envelope beside the label.
       entry: draft
         ? {
             ...textEntry(
@@ -608,6 +610,7 @@ function guessControls(
               '피스 1개로 답 2개 제출',
             ),
             role: 'first-answer',
+            word: draft,
           }
         : textEntry('첫 번째 답', 'draft-guess', '두 번째 답 쓰기'),
     };
