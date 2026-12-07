@@ -85,6 +85,7 @@
 | T124 | readmore | gusta-session-start-readmore-4f2c7c6f | d9460cd387f4 | 2026-12-07T06:34Z |
 
 ## log
+- 261207 sketch arch-rebuild resume stage 4 (owner: start now, tasks from T127; remaining T110 T123-T126 left to running sessions)
 - 261207 T124 done
 - 261207 T123 done
 - 261207 T122 done
@@ -104,4 +105,3 @@
 - 261207 T105 can resume after confirming the paired layout keeps the full test names at 13px and the phone controls on screen.
 - 261207 gusta-create-task review/live-information-261207 start
 - 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
-- 261207 T118 done
