@@ -1,10 +1,10 @@
 # GAMES Game catalogue and series
-> r26 | Original family games inspired by the previously researched Season 3 catalogue
+> r27 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The [broadcast audit](../reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
-- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty. The picker displays the selected game's progression, and the game applies its own round count and end condition.
+- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty and sees the values it sets. →!GAMES-21 The picker displays the selected game's progression, and the game applies its own round count and end condition.
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -150,6 +150,20 @@
     - Russian Roulette: `beginner` survives at least 10 points below the table's average survival and `expert` at least 10 points above it.
   - Report: for each game, the measure and target, the comparison group, the seeds and sample, the rates before and after with 95% intervals, the reference method, and what the simulation covers and leaves out. The representative games are in the [bot level calibration report](../reports/261206-botcal.md), every other game is in the [all-game calibration report](../reports/261206-gamecal.md). Both state that a human check is still needed.
   - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
+- GAMES-21 [o] Wherever a game difficulty is chosen, show the values that level sets for the selected game. They change as soon as the level, the game or its progression changes. →~GAMES-2 →!DESIGN-7 →~GAMES-10
+  - One source: the shown values are read from the same level table the game's rules read. No screen keeps its own copy of a number or of a level description. ← the shown values cannot drift from play
+  - The level table records the values the rules already play with. Showing them changes no level.
+  - Content: each value that differs between easy, normal and hard in the selected game and progression, with its name, the selected level's number and its unit. A rule that only some levels turn on is one named line, such as negative numbers on hard.
+    - A game whose rules are the same at every level says so in one line, never as an empty list.
+    - A match whose stages are other games, such as Either Or, shows the values of its stages that change.
+  - Switching the level briefly marks which values rose or fell against the level shown before.
+  - Places, each showing the level currently chosen there:
+    - the game picker of a lobby and of practice, for the host who chooses
+    - the 한 판 더 choice on practice results →~PLAY-9
+    - the game information of a running game, where every participant opens the applied level's values read-only. The host's unsubmitted picker choice is never sent to the others. ← submitting the picker starts the game at once
+  - A level drawn at random at the start, which only the older series API requests, shows that one of the three levels is drawn and each value's range from easy to hard. No picker offers it.
+  - Layout: a short summary of one fixed height sits next to the difficulty control, and the full list opens in the existing sheet when the values do not fit there. The summary adds no second scrolling area and never pushes the start or 한 판 더 button out of view.
+  - Bot difficulty is not explained in this list. It stays its own setting. →~GAMES-11
 
 | Reference and verified mechanic | Site gameplay | First episode and match |
 |---|---|---|
@@ -186,6 +200,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r27 261207 GAMES-21+ GAMES-2✎ The host chooses a game difficulty without seeing what it sets → the picker, the 한 판 더 choice and a running game's game information show the values of the chosen level from the level table the rules read.
 - r26 261206 GAMES-20✎ Three representative games calibrated and puzzle races left unsimulated → every game where computer seats play people is calibrated against its own reference player or solver, with per-game targets, scope, tuning limits, 400-match verification and the all-game report.
 - r25 261206 GAMES-11✎ Lobby bot level selection → five levels also available when starting a practice game with computer seats.
 - r24 261206 GAMES-11✎ GAMES-20+ Three bot levels → five ordered levels (`beginner`…`expert`) valid in every game. Add the `normal` strength target against an average rules-learned player, reference-player calibration of representative games and the human check.
