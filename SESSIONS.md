@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T09:40Z | T164 | gusta-session-start-rbld-0936426d | 926faf9ef783 | 3815886abf701e68d409e53e |
+| rbld | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T08:12Z | 2026-12-07T09:52Z | - | gusta-session-start-rbld-0936426d | 926faf9ef783 | 3815886abf701e68d409e53e |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -100,8 +100,10 @@
 | T161 | rbld | gusta-session-start-rbld-0936426d | f3ee35a52bab | 2026-12-07T09:17Z |
 | T162 | rbld | gusta-session-start-rbld-0936426d | 31f62f8f8cf6 | 2026-12-07T09:31Z |
 | T163 | rbld | gusta-session-start-rbld-0936426d | 4b2fc4c8f84b | 2026-12-07T09:39Z |
+| T164 | rbld | gusta-session-start-rbld-0936426d | 926faf9ef783 | 2026-12-07T09:52Z |
 
 ## log
+- 261207 T164 done
 - 261207 T163 done
 - 261207 T162 done
 - 261207 T161 done
@@ -121,4 +123,3 @@
 - 261207 ideation arch-rebuild converted
 - 261207 gusta-create-task ARCH PLAY -> T127-T192 (13 lanes); T110 T126 discarded, carried into T176 T177
 - 261207 gusta-update-ssot ARCH r5 (ARCH-1✎ ARCH-3✎ ARCH-6+..ARCH-13+) and PLAY r15 (PLAY-13+ PLAY-14+)
-- 261207 T125 done
