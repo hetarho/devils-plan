@@ -904,7 +904,229 @@
       "landed": "89568c288c59fb315f2de0e4b96124e37951de0e"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "91b6b71e-0468-4cb1-8a52-592bc59870d2",
+    "owner": "readmore",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 181123
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "89568c288c59fb315f2de0e4b96124e37951de0e",
+    "cohort": [
+      {
+        "id": "ccdcc4a0d9979876a7fa1287",
+        "tag": "readmore",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-readmore-4f2c7c6f",
+        "head": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
+        "agentChecks": [
+          {
+            "id": "T123-ac1",
+            "scenario": "Card Janggi planning and move phases and Color Link route proof and lead choice show the board or grid with the action, for the current and the opposite player, on a phone in both orientations, without opening a chip.",
+            "steps": [
+              "Build real engine views for both seats of card-program and color-path in a scratch copy of the product at /tmp/t123-scratch",
+              "Inject each view into the page in Chromium at 390x664, 360x640, 844x390, 667x375 and 1280x800",
+              "Measure each group's visibility, whether the panel scrolls, and which pieces sit behind a chip"
+            ],
+            "expected": "Board or grid and my move are in view with no chip opened in portrait. In landscape the table scrolls as one piece only when my move does not fit, as DESIGN-7 allows.",
+            "observed": "Portrait 390x664 and 360x640: board and my move in view, no chip needed. The rival's live cards go behind a chip only while I order my own cards. 844x390 and 667x375: the move phase and the rival's view fit, and card planning and colour placement scroll as one piece. At 360x640 the planning board shrinks to about 21px squares to keep my move unscrolled.",
+            "evidence": [
+              "/tmp/t123-scratch/run.mjs",
+              "/tmp/t123-scratch/out.json",
+              "/tmp/t123-scratch/shot-844-0.png"
+            ],
+            "status": "pass",
+            "reason": "Real engine views injected into Chromium; no computer-use tool and no full two-browser room.",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T123-ac2",
+            "scenario": "The same two games in a real room and in WebKit on a phone, for the Safari path declared in ARCH-2.",
+            "steps": [
+              "Open a room with a second seat in Chromium and WebKit on a phone viewport",
+              "Play Card Janggi planning and move, and the Color Link route proof and lead choice"
+            ],
+            "expected": "Same table and move visibility as the Chromium view check, with no chip opened.",
+            "observed": "Not run in this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No computer-use or WebKit tool in this unit; the final integration gate belongs to the capable host.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "Checks a different browser and a full room path, which the unit check does not cover."
+          },
+          {
+            "id": "T124-tower-live-limits",
+            "scenario": "Equation Tower shows the announced move limits and current points to the active and waiting seats during bids and builds on both phone sizes.",
+            "steps": [
+              "Open a Tower view with 4, 12 and 16 seats at 390x664 and 844x390.",
+              "Check the open bid, declaring, waiting, undercut (as the bidder and as a rival) and build (as the builder and as a watcher) states.",
+              "Read the score board and press the related controls with the information dialog closed."
+            ],
+            "expected": "Every seat's points and the standing limit, or the builder's moves used out of the limit, are readable on the table. Names keep one line. The buzzer, entry field and move buttons are visible without scrolling.",
+            "observed": "The score board stays on the table in every state. The standing limit and the builder's moves-used/limit are marked on their seats. All controls are within the viewport in every case except the 16-seat Tower build at 844x390, where the table scrolls as one piece (it already scrolled there before this change). Standalone Tower rooms seat three at most, so the 12 and 16 seat views were driven from the engine.",
+            "evidence": [
+              "Playwright Chromium over real engine views via a scratch server (/tmp/t124-scratch/run.mjs, screenshots in /tmp/t124-scratch/out)",
+              "games/matches/workbench.test.mjs"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T124-either-live-standings",
+            "scenario": "Either Or keeps the current points and priority with the vote on both phone sizes at 4 and 16 seats.",
+            "steps": [
+              "Open an Either Or vote at 4 and 16 seats at 390x664 and 844x390, as a voter and as another seat.",
+              "Read the standings and press the vote buttons with the information dialog closed."
+            ],
+            "expected": "Points and priority for every seat sit beside the vote. The vote buttons stay visible. The history stays in the game information.",
+            "observed": "The standings board stays on the table in every vote view and the vote buttons are within the viewport. The standings go back to the game information in other phases. This is covered by the unit test.",
+            "evidence": [
+              "Playwright Chromium scratch run (/tmp/t124-scratch/out)",
+              "games/matches/either.test.mjs"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T124-integration",
+            "scenario": "The fixed candidate shows the Tower limits and scores and the Either Or standings in a real room on both phone sizes.",
+            "steps": [
+              "Start a room with a second seat on the candidate build.",
+              "Open Equation Tower and Either Or on a phone-sized screen."
+            ],
+            "expected": "Limits, points and priority stay in view with the controls reachable.",
+            "observed": "Not run: this unit has no computer-use tool and integration belongs to the shared final gate.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "This unit has no computer-use tool. The shared final gate tests the fixed candidate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T125-hit-final-bet-reach",
+            "scenario": "Four seats in HIT, STAY's final-bet phase: read the amount and limit, choose a legal amount and submit with every control in view.",
+            "steps": [
+              "Drive a real 4-seat draw-limit room (bots in three seats) to bid-after with the human seat to act, through a scratch server outside the product.",
+              "Open the panel at 390x664, 844x390 and 1280x800 with touch on the phone sizes.",
+              "Check that each dock control and the amount field are inside the viewport and hit-testable, then type 20 and check validity and the confirm button's place.",
+              "Repeat for bid-before at 4 seats and bid-after at 5 seats."
+            ],
+            "expected": "Chips, limit, amount and confirm all stay inside the viewport with no page scroll, and the legal range reads in the amount field.",
+            "observed": "All dock controls and the entry sat inside the viewport and were hit-testable at the three sizes. The page never scrolled, the typed amount stayed valid and the confirm button kept its place. At 844x390 with four or more seats the seats scroll as one piece inside the table, which is the existing T119 fallback. The on-screen keyboard was not exercised.",
+            "evidence": [
+              "spec/tasks/done/T125.hit-compact-betting.md",
+              "/tmp/t125-scratch/run.mjs",
+              "/tmp/t125-scratch/after-390x664.png",
+              "/tmp/t125-scratch/after-1280x800.png"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T125-hit-final-bet-integration",
+            "scenario": "The same final-bet phase on the fixed integration candidate, in Chromium and Safari.",
+            "steps": [
+              "The capable host serves its fixed candidate.",
+              "Open a four-seat HIT, STAY room to the final bet at 390x664, 844x390 and 1280x800.",
+              "Check that the range, the controls and the confirm button are all in view."
+            ],
+            "expected": "Matches the worker's scratch observation on the fixed candidate.",
+            "observed": "",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "This unit has no integration tooling and does not test the candidate. The shared final gate and the Safari check belong to the host.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "cdda4062ea71e688f64ef712",
+        "tag": "clockui",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/public-turn-clock",
+        "status": "paused",
+        "at": "2026-12-07T03:24:14.537Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "8ea522b06aec0a3b8af5c5aa",
+        "tag": "livefix",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-livefix-147f460d",
+        "status": "paused",
+        "at": "2026-12-07T05:52:58.077Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "c97bf3bf329720491d0d3761",
+        "tag": "readview",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-readview-8b02793a",
+        "status": "paused",
+        "at": "2026-12-07T06:19:39.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bd1f03a9de208b813fc1161e",
+        "tag": "wordfit",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-wordfit-91cbe5b3",
+        "status": "paused",
+        "at": "2026-12-07T05:25:45.657Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-07T07:43:47.596Z",
+    "deadline": "2026-12-07T08:43:36.130Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "31d252b1-69e4-4e64-bd99-03f643f808a4",
