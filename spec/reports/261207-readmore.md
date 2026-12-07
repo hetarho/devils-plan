@@ -1,5 +1,5 @@
 # REPORT 261207-readmore
-> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T06:20:14.465Z | to:- | push:main
+> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T06:20:14.465Z | to:2026-12-07T06:38:29.800Z | push:main
 
 ## done
 - task T123: completed · claude/sonnet@high (392efff82cd3)
@@ -37,6 +37,7 @@
 - 261206 parked review/play-info-261206: Wall Go, owner decisions not adopted: marking a region already closed or a running territory count while a round is on; any preview of a wall that would close a region. Across games (F53 F55): the 12px shell clock that is hidden on rivals' turns, and the 7.4px detail text of the shared match view — each needs a task with a sweep of every game.
 
 ## checks
+- phase gate 1 0d749d2a: cancelled (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
 
@@ -50,6 +51,9 @@ Agent acceptance — review missing or incorrect criteria.
 | T125-hit-final-bet-reach / unit / worker (required) | Four seats in HIT, STAY's final-bet phase: read the amount and limit, choose a legal amount and submit with every control in view. | Drive a real 4-seat draw-limit room (bots in three seats) to bid-after with the human seat to act, through a scratch server outside the product.<br>Open the panel at 390x664, 844x390 and 1280x800 with touch on the phone sizes.<br>Check that each dock control and the amount field are inside the viewport and hit-testable, then type 20 and check validity and the confirm button's place.<br>Repeat for bid-before at 4 seats and bid-after at 5 seats. | Chips, limit, amount and confirm all stay inside the viewport with no page scroll, and the legal range reads in the amount field. | All dock controls and the entry sat inside the viewport and were hit-testable at the three sizes. The page never scrolled, the typed amount stayed valid and the confirm button kept its place. At 844x390 with four or more seats the seats scroll as one piece inside the table, which is the existing T119 fallback. The on-screen keyboard was not exercised. | spec/tasks/done/T125.hit-compact-betting.md<br>/tmp/t125-scratch/run.mjs<br>/tmp/t125-scratch/after-390x664.png<br>/tmp/t125-scratch/after-1280x800.png | pass |
 | T125-hit-final-bet-integration / integration / host (required) | The same final-bet phase on the fixed integration candidate, in Chromium and Safari. | The capable host serves its fixed candidate.<br>Open a four-seat HIT, STAY room to the final bet at 390x664, 844x390 and 1280x800.<br>Check that the range, the controls and the confirm button are all in view. | Matches the worker's scratch observation on the fixed candidate. | This unit has no integration tooling and does not test the candidate. The shared final gate and the Safari check belong to the host. |  | not-run |
 <!-- gusta:agent-acceptance:end -->
+- time: 18m — implementation 18m/3 (model 17m, task checks 1m), gate 0m, CI 0m, host 1m, phase gates 0m/1 (beside units); slowest T124 8m; input 9.8M tokens, cache read 97%
+- task checks: 3 runs, 1m
 
 ## next
-- continue remaining work
+- loop stopped: scope-done
+- verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
