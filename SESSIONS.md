@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:31Z | T110 | gusta-session-start-livefix-147f460d | b8d526ac5fea | 8ea522b06aec0a3b8af5c5aa |
-| readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:31Z | T122 | gusta-session-start-readview-8b02793a | a629c4a85cf9 | c97bf3bf329720491d0d3761 |
+| readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:38Z | - | gusta-session-start-readview-8b02793a | a629c4a85cf9 | c97bf3bf329720491d0d3761 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -92,8 +92,10 @@
 | T120 | readview | gusta-session-start-readview-8b02793a | 6735efe46ce5 | 2026-12-07T05:18Z |
 | T109 | livefix | gusta-session-start-livefix-147f460d | 2234d86e1ded | 2026-12-07T05:21Z |
 | T121 | readview | gusta-session-start-readview-8b02793a | 3078f2a6fb25 | 2026-12-07T05:30Z |
+| T122 | readview | gusta-session-start-readview-8b02793a | a629c4a85cf9 | 2026-12-07T05:38Z |
 
 ## log
+- 261207 T122 done
 - 261207 T121 done
 - 261207 T109 done
 - 261207 sketch arch-rebuild stage 1 saved (ready, resume at stage 4 after T125); match-records stage 1 saved (open, not tasked)
@@ -113,4 +115,3 @@
 - 261207 T118 done
 - 261207 상대 차례에도 공개 타이머를 표시하기로 확정. PLAY-12와 T118을 origin/main 0d3572e에 발행.
 - 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
-- 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
