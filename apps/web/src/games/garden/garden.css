@@ -1,0 +1,416 @@
+/* Garden's screen (T175). The class names are the legacy ones (public/tabletop.css); the layout rules are the play
+   shell's: the park takes the room that is left between the turn line and my move, and my move sits under it on a
+   tall screen and beside it on a wide one (DESIGN-7). */
+#game .garden-panel {
+  height: 100cqh;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  background: #171713;
+  color: #f1e7cf;
+}
+#game .garden-table {
+  --line: #ffffff23;
+  --gold: #e7c693;
+  --muted: #c4c0ad;
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template:
+    'bar' auto
+    'order' auto
+    'stage' minmax(140px, 1fr)
+    'tray' minmax(0, auto)
+    'status' auto / minmax(0, 1fr);
+}
+.garden-bar,
+.garden-tray-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 15px;
+}
+.garden-bar {
+  grid-area: bar;
+  align-items: center;
+  padding: 10px clamp(12px, 2.4vw, 25px) 6px;
+}
+.garden-turn {
+  color: #f4e3be;
+  font-size: 19px;
+  font-weight: 800;
+  min-height: 30px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.garden-order {
+  grid-area: order;
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  list-style: none;
+  padding: 1px 12px 7px;
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #766952 transparent;
+}
+.garden-order li {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: #23251d;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 6px 8px;
+}
+.garden-order li.is-current {
+  background: #4a492c;
+  border-color: #d6b67f;
+  box-shadow: 0 0 12px #f3cf7720;
+}
+.garden-order strong {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garden-position,
+.garden-order-result {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.garden-seat-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+
+.garden-stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+}
+.garden-stage::before {
+  content: '';
+  position: absolute;
+  inset: 11% 9% 2%;
+  z-index: -1;
+  background: radial-gradient(ellipse at 51% 63%, #10120dea 0, #11140eaf 40%, transparent 69%);
+  transform: skewX(-8deg);
+}
+.garden-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: pan-y;
+}
+.garden-canvas.can-place {
+  cursor: crosshair;
+  touch-action: none;
+}
+.garden-canvas:focus-visible {
+  outline: 2px solid #d7ba7a;
+  outline-offset: -4px;
+}
+
+.garden-tray {
+  grid-area: tray;
+  display: block;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  padding: 10px clamp(12px, 2.4vw, 25px) 8px;
+  border-top: 1px solid var(--line);
+  background: #191b14;
+}
+.garden-tray-heading {
+  margin-bottom: 8px;
+}
+.garden-tray h3 {
+  color: #f4ebd9;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.garden-tray p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.garden-tiles,
+.garden-placement-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.garden-choice {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+.garden-choice small {
+  max-width: 18rem;
+  color: var(--muted);
+  font-size: 11px;
+}
+.garden-cut-panel {
+  flex: 1 1 auto;
+}
+.garden-cut-grid {
+  display: inline-grid;
+  margin-top: 6px;
+  grid-template-columns: repeat(var(--cols), 28px);
+  grid-auto-rows: 28px;
+  gap: 3px;
+}
+.garden-cut-cell,
+.garden-cut-fixed {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #789250;
+  border-radius: 4px;
+  background: #42663d;
+  color: #f4ebd9;
+  font-size: 12px;
+}
+.garden-cut-fixed {
+  opacity: 0.65;
+}
+.garden-cut-cell[aria-pressed='true'] {
+  background: #502e28;
+  border-color: #c78260;
+}
+.garden-share-select {
+  color: #f4ebd9;
+  background: #23251d;
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+.garden-tile-choice {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 72px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: linear-gradient(150deg, #34392a, #21251c);
+  color: #f4ebd9;
+  font: inherit;
+  cursor: pointer;
+}
+.garden-tile-choice[aria-pressed='true'] {
+  border-color: #d9bf85;
+  box-shadow: inset 0 0 0 1px #d9bf8570;
+}
+@media (hover: hover) {
+  .garden-tile-choice:hover:enabled {
+    border-color: #d9bf85;
+    box-shadow: inset 0 0 0 1px #d9bf8570;
+  }
+}
+.garden-tile-choice:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.garden-tile-choice:focus-visible,
+.garden-action:focus-visible {
+  outline: 2px solid #ecd18d;
+  outline-offset: 2px;
+}
+.garden-mini-tile {
+  --mini-size: 10px;
+  display: inline-grid;
+  grid-template: repeat(var(--rows), var(--mini-size)) / repeat(var(--cols), var(--mini-size));
+  filter: drop-shadow(1px 3px 1px #0b0f078a);
+  transform: rotateX(13deg) rotateZ(-6deg);
+  pointer-events: none;
+}
+.garden-mini-tile span {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  font: 800 7px/1 sans-serif;
+  color: #f9f3cf;
+}
+.garden-mini-grass {
+  background: #75954c url('/assets/garden/turf.png') center / 110px;
+  background-blend-mode: screen;
+  border: 1px solid #b0bd6140;
+  box-shadow: 0 2px #435326;
+}
+.garden-mini-hole {
+  background: #151812;
+  box-shadow: inset 0 1px 2px #0009;
+  border-radius: 50%;
+}
+.garden-lift {
+  touch-action: none;
+  cursor: grab;
+  min-width: 80px;
+}
+.garden-lift .garden-mini-tile {
+  --mini-size: 12px;
+}
+.garden-lift.is-held {
+  cursor: grabbing;
+  box-shadow: inset 0 0 0 1px #a3bb71;
+}
+
+.garden-action {
+  color: #eae3cd;
+  background: #323528;
+  border: 1px solid #696650;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .garden-action:hover:enabled {
+    background: #494c30;
+  }
+}
+.garden-action:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.garden-action[aria-pressed='true'].garden-choice {
+  border-color: #d9bf85;
+}
+.garden-confirm {
+  color: #241d13;
+  background: #dfc088;
+  border-color: #edcf97;
+}
+@media (hover: hover) {
+  .garden-confirm:hover:enabled {
+    background: #f1d69b;
+  }
+}
+.garden-preview-status {
+  grid-area: status;
+  min-height: 19px;
+  margin: 0;
+  color: #d7e8b6;
+  background: #191b14;
+  padding: 7px clamp(12px, 2.4vw, 25px) 3px;
+  font-size: 12px;
+}
+.garden-preview-status.invalid {
+  color: #ffc2ad;
+}
+.garden-rules {
+  padding: 5px 0 12px;
+  color: #c4c0ad;
+  font-size: 12px;
+}
+.garden-rules summary {
+  cursor: pointer;
+}
+.garden-rules p {
+  margin-top: 5px;
+}
+#garden-scores li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 7px;
+}
+#garden-scores li span:not(.garden-seat-dot) {
+  overflow-wrap: anywhere;
+}
+
+/* A wide stage: the park on the left, the turn line, the order and my move docked on the right. */
+@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+  #game .garden-table {
+    grid-template:
+      'stage bar' auto
+      'stage order' auto
+      'stage tray' minmax(0, 1fr)
+      'stage status' auto / minmax(0, 1fr) clamp(220px, 34%, 300px);
+  }
+  .garden-order {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+@media (max-width: 460px) {
+  .garden-tray-heading {
+    gap: 3px 8px;
+  }
+  .garden-tiles {
+    gap: 4px;
+  }
+  .garden-tile-choice {
+    min-width: 45px;
+    height: 54px;
+    padding: 3px;
+  }
+  .garden-lift {
+    min-width: 68px;
+    height: 63px;
+  }
+  .garden-tile-choice .garden-mini-tile {
+    --mini-size: 7px;
+  }
+  .garden-lift .garden-mini-tile {
+    --mini-size: 10px;
+  }
+  .garden-mini-tile span {
+    font-size: 5.5px;
+  }
+}
+
+/* A short screen: my move keeps its controls and the park keeps its room, so the tray's explanation shrinks to one
+   line (the status line under it carries the hint of the move) and the cut grid and the tools share a row. */
+@media (max-height: 760px) {
+  .garden-bar {
+    padding-block: 6px 4px;
+  }
+  .garden-tray {
+    padding-block: 6px 4px;
+  }
+  .garden-tray-heading {
+    margin-bottom: 4px;
+    flex-wrap: nowrap;
+  }
+  .garden-tray-heading h3 {
+    white-space: nowrap;
+  }
+  .garden-tray-heading p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+  .garden-cut-grid {
+    grid-template-columns: repeat(var(--cols), 24px);
+    grid-auto-rows: 24px;
+    margin-top: 3px;
+  }
+  .garden-tile-choice {
+    height: 56px;
+  }
+}

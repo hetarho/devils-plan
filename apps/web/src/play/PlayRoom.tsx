@@ -13,6 +13,8 @@ import { auctionOf, seatOf as auctionSeatOf } from '../games/auction-mosaic/auct
 import type { AuctionAction } from '../games/auction-mosaic/auction-model.ts';
 import { symmetricOf } from '../games/symmetric/symmetric-model.ts';
 import type { SymmetricAction } from '../games/symmetric/symmetric-model.ts';
+import { gardenOf } from '../games/garden/garden-model.ts';
+import type { GardenMove } from '../games/garden/garden-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
 import type { OnPlay } from '../match/match-view.ts';
@@ -61,6 +63,13 @@ const AuctionGame = lazy(() =>
 const SymmetricGame = lazy(() =>
   import('../games/symmetric/SymmetricGame.tsx').then((module) => ({
     default: module.SymmetricGame,
+  })),
+);
+
+// Garden's screen: the stage Either Or hands over after selection five.
+const GardenGame = lazy(() =>
+  import('../games/garden/GardenGame.tsx').then((module) => ({
+    default: module.GardenGame,
   })),
 );
 
@@ -185,6 +194,20 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Garden's moves ride inside Either Or's: the room turn keys the match, the park turn keys the move.
+  const garden = gardenOf(view);
+  const onGardenPlay = useCallback(
+    (gardenTurn: number, move: GardenMove) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn: garden?.turn ?? '',
+        action: { type: 'garden', gardenTurn, move },
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId, garden?.turn],
+  );
+
   // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
   const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
   const status = statusModel(view, tableScore);
@@ -219,7 +242,8 @@ export function PlayRoom({
       gomoku ||
       gem ||
       auction ||
-      symmetric ? undefined : (
+      symmetric ||
+      garden ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
       </p>
@@ -301,6 +325,12 @@ export function PlayRoom({
           <SymmetricGame symmetric={symmetric} onPlay={onSymmetricPlay}>
             {shell}
           </SymmetricGame>
+        </Suspense>
+      ) : garden ? (
+        <Suspense fallback={shell()}>
+          <GardenGame garden={garden.park} selfId={view.selfId} onPlay={onGardenPlay}>
+            {shell}
+          </GardenGame>
         </Suspense>
       ) : (
         shell()
