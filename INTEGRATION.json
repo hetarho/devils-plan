@@ -1966,8 +1966,8 @@
       "branch": "gusta-session-start-cut-07cd3b14",
       "head": "0f9aa4abcda085ebd82a48da43770c4126f58670",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T23:47:57.303Z",
+      "status": "ready",
+      "at": "2026-12-07T23:48:01.299Z",
       "agentChecks": [
         {
           "id": "T190-site-check",
