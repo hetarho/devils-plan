@@ -126,6 +126,7 @@
 | T154 | start | gusta-session-start-start-34c41dc5 | 9a725c7f9512 | 2026-12-07T12:32Z |
 
 ## log
+- 261207 gusta-create-task T194 split from T180 (game scenarios after T193); T180 dep drops T193; T190 dep adds T194
 - 261207 gusta-create-task T193 (match turn key for T180 AC1/AC3); T180 dep += T193
 - 261207 T154 done
 - 261207 T133 done
@@ -145,4 +146,3 @@
 - 261207 T158 wiring gap moved into T160 (touches main.ts, ws/hub.ts)
 - 261207 T158 done
 - 261207 T157 done
-- 261207 T156 done
