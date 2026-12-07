@@ -58,7 +58,6 @@
 | T153 | Port the Equation Tower engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T154 | Port the Rectangles and Spot the Difference engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
 | T155 | Port the Card Janggi and Color Link engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
-| T158 | Run matches with server timers and bots | ARCH PLAY GAMES | T157 | todo | server |
 | T159 | Port the tournament rules | ARCH PLAY GAMES | T158 | todo | server |
 | T160 | Run casual, practice and tournament rooms on the server | PLAY GAMES | T159 | todo | server |
 | T161 | Persist rooms in PostgreSQL and restore them at boot | ARCH PLAY | T160 | todo | server |
@@ -95,5 +94,5 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T158
+- gusta-implement-task T159
 - gusta-implement-task T131 T133

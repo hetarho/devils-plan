@@ -1,0 +1,459 @@
+import {
+  type AnyEngine,
+  BROADCAST_ROUNDS,
+  GAME_BY_ID,
+  GAME_LEVEL_IDS,
+  type GameLevel,
+  PIECE_BONUS,
+  PIECE_REWARDS,
+  type SeatInfo,
+  type Step,
+  isRejection,
+} from '@archive/engine';
+import {
+  type ClientMessage,
+  type RoomView,
+  type ServerMessage,
+  payloadKey,
+} from '@archive/contracts';
+import {
+  type Player,
+  type Room,
+  type RoomSettings,
+  type Seat,
+  type Store,
+  lobbyView,
+  matchSettings,
+  need,
+} from '../rooms/index.ts';
+import type { Handlers } from '../ws/index.ts';
+import type { TimerClock } from './clock.ts';
+import { isPorted } from './engines.ts';
+import { type MatchResult, type MatchRoom, type RoomMatch, resultOf } from './model.ts';
+import { type RoomTimers, createRoomTimers } from './timers.ts';
+
+// Starting a game from the lobby, applying seat actions and advancing the engine from the room's one
+// timer, ported from the legacy `startGame`, `finishMatch`, `nextRound` and `returnToLobby`
+// (server.mjs). Bots and countdowns live in the engines and move when `advance` runs (ARCH-7, ARCH-8).
+
+export interface MatchDeps {
+  clock: TimerClock;
+  store: Store;
+  engines: ReadonlyMap<string, AnyEngine>;
+  /** A uniform 32-bit integer for seeds and a random game level. */
+  random(): number;
+  /** A fresh match ID. */
+  matchId(): string;
+  /** Sends every viewer of the room its new view; called after timer-driven changes. */
+  publish(room: Room): void;
+  timers?: RoomTimers;
+}
+
+type Start = Pick<
+  Extract<ClientMessage, { type: 'room.start' }>,
+  'game' | 'difficulty' | 'matchVariant'
+>;
+type Act = Extract<ClientMessage, { type: 'game.act' }>;
+type RoundRef = Extract<ClientMessage, { type: 'room.next' }>;
+type Rejected = Extract<ServerMessage, { type: 'rejected' }>;
+
+const HOST_ONLY = '방장만 진행할 수 있습니다.';
+const NOT_PORTED = '아직 준비 중인 게임이에요.';
+const NO_MATCH = '진행 중인 경기가 없어요.';
+const NOT_CAST = '경기에 참가한 사람만 둘 수 있어요.';
+const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
+
+/** A game's score out of 100 with the reserved piece's bonus, capped at 100 (GAMES-3, GAMES-6). */
+export const gradeValue = (player: Player): number =>
+  Math.min(100, Math.round(player.score * 100) + player.pieceBonus);
+
+const turnOf = (view: unknown): string | null => {
+  const turn = (view as { turn?: unknown } | null | undefined)?.turn;
+  return typeof turn === 'string' || typeof turn === 'number' ? String(turn) : null;
+};
+
+export function createMatches(deps: MatchDeps) {
+  const { clock, store, engines } = deps;
+  const timers = deps.timers ?? createRoomTimers(clock);
+
+  const engineOf = (match: RoomMatch): AnyEngine => {
+    const engine = engines.get(match.gameId);
+    if (!engine) throw new Error(`no engine: ${match.gameId}`);
+    return engine;
+  };
+
+  const castOf = (room: MatchRoom): Player[] =>
+    room.match
+      ? room.match.cast.flatMap((id) => room.players.find((player) => player.id === id) ?? [])
+      : room.players;
+
+  function touch(room: Room, now = clock.now()): void {
+    room.updated = now;
+    store.set(room);
+  }
+
+  /** The legacy `openLobbyMatch` minus practice seats (T160): the settings for the host's choice. */
+  function chosenSettings(room: Room, body: Start): RoomSettings {
+    const game = body.game === undefined ? undefined : GAME_BY_ID.get(body.game);
+    need(
+      game,
+      400,
+      body.game === 'garden'
+        ? '잔디 깔기는 양자택일에서 진행해 주세요.'
+        : '게임을 하나 골라 주세요.',
+    );
+    const seats = room.players.length;
+    need(seats <= game.seats, 409, `이 게임에는 최대 ${String(game.seats)}명이 참가할 수 있어요.`);
+    need(seats >= game.minSeats, 409, `이 게임에는 ${String(game.minSeats)}명 이상이 필요해요.`);
+    const { matchVariant } = body;
+    if (matchVariant !== undefined) {
+      need(
+        game.id === 'rect-sum' && matchVariant === 'exile',
+        400,
+        '게임 진행 방식을 확인해 주세요.',
+      );
+      need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
+    }
+    const settings = matchSettings({ difficulty: body.difficulty });
+    const next: RoomSettings = {
+      ...room.settings,
+      ...settings,
+      rounds: BROADCAST_ROUNDS[game.id] ?? settings.rounds,
+      games: [game.id],
+      game: game.id,
+    };
+    if (matchVariant === undefined) delete next.matchVariant;
+    else next.matchVariant = matchVariant;
+    return next;
+  }
+
+  /** Builds the engine state first, so a refused start leaves the room as it was. */
+  function startGame(room: MatchRoom, settings: RoomSettings, now: number): void {
+    const gameId = settings.games[room.gameIndex];
+    const engine = gameId === undefined ? undefined : engines.get(gameId);
+    need(gameId !== undefined && isPorted(engine), 409, NOT_PORTED);
+    const level: GameLevel =
+      settings.difficulty === 'random'
+        ? (GAME_LEVEL_IDS[deps.random() % GAME_LEVEL_IDS.length] ?? 'normal')
+        : settings.difficulty;
+    const seed = deps.random() >>> 0;
+    const cast = room.players;
+    // A reserved piece is paid before the game is built, because a game may spend a player's pieces.
+    const pieces = cast.map((player) => player.pieces - Number(player.pieceReserved));
+    const seats: SeatInfo[] = cast.map(({ name, bot, botDifficulty }) => ({
+      name,
+      bot: Boolean(bot),
+      ...(botDifficulty && { botDifficulty }),
+    }));
+    const options = {
+      difficulty: level,
+      rounds: settings.rounds,
+      botDifficulty: settings.botDifficulty ?? level,
+      pieces,
+      ...(settings.matchVariant !== undefined && { matchVariant: settings.matchVariant }),
+    };
+    const step = engine.create(options, seed, seats, now);
+
+    room.settings = settings;
+    cast.forEach((player, index) => {
+      player.pieceBonus = player.pieceReserved ? PIECE_BONUS : 0;
+      player.pieces = pieces[index] ?? player.pieces;
+      player.pieceReserved = false;
+      player.piecesEarned = 0;
+      player.score = 0;
+      player.answer = null;
+      player.feedback = null;
+    });
+    room.match = {
+      id: deps.matchId(),
+      gameId,
+      version: engine.version,
+      difficulty: level,
+      seed,
+      cast: cast.map((player) => player.id),
+      state: step.state,
+      deadline: step.deadline,
+      startedAt: now,
+      result: null,
+    };
+    room.round = 0;
+    room.stage = 'question';
+    settle(room, engine);
+  }
+
+  /** Lobby rooms pay what the game awards; a preset series pays its placement reward (GAMES-6). */
+  function awardPieces(room: MatchRoom, earned: readonly number[] | undefined): void {
+    const cast = castOf(room);
+    const seatOf = (player: Player) => room.match?.cast.indexOf(player.id) ?? -1;
+    if (room.openLobby) {
+      for (const player of cast) {
+        const count = earned?.[seatOf(player)];
+        player.piecesEarned =
+          count !== undefined && Number.isInteger(count) && count > 0 ? Math.min(count, 99) : 0;
+        player.pieces += player.piecesEarned;
+      }
+      return;
+    }
+    const scores = cast.map(gradeValue);
+    cast.forEach((player, index) => {
+      const rank = scores.filter((score) => score > (scores[index] ?? 0)).length;
+      player.piecesEarned = player.score > 0 ? (PIECE_REWARDS[rank] ?? 0) : 0;
+      player.pieces += player.piecesEarned;
+    });
+  }
+
+  function finish(room: MatchRoom, result: MatchResult): void {
+    const { match } = room;
+    if (!match) return;
+    timers.clear(room.code);
+    match.result = result;
+    match.deadline = null;
+    for (const player of castOf(room)) {
+      const seat = match.cast.indexOf(player.id);
+      const score = Math.min(1, Math.max(0, result.scores[seat] ?? 0));
+      player.score = score;
+      player.feedback = { points: score, message: result.messages?.[seat] ?? '경기 종료' };
+    }
+    awardPieces(room, result.pieces);
+    room.stage = room.gameIndex + 1 < room.settings.games.length ? 'reveal' : 'finished';
+  }
+
+  /** Finishes a settled match, or keeps the room's one timer at the engine's next deadline. */
+  function settle(room: MatchRoom, engine: AnyEngine): void {
+    const { match } = room;
+    if (!match) return;
+    const result = resultOf(engine, match.state);
+    if (result) {
+      finish(room, result);
+      return;
+    }
+    timers.arm(room.code, match.deadline, () => {
+      fire(room.code);
+    });
+  }
+
+  function apply(room: MatchRoom, engine: AnyEngine, step: Step<unknown>): void {
+    if (!room.match) return;
+    room.match.state = step.state;
+    room.match.deadline = step.deadline;
+    settle(room, engine);
+  }
+
+  /** The room's timer: the engine advances to now, bots and countdowns included. */
+  function fire(code: string): void {
+    const room = store.get(code) as MatchRoom | undefined;
+    const match = room?.match;
+    if (!room || !match || room.stage !== 'question') return;
+    const engine = engineOf(match);
+    const now = clock.now();
+    apply(room, engine, engine.advance(match.state, now));
+    touch(room, now);
+    deps.publish(room);
+  }
+
+  function sameRound(room: MatchRoom, body: RoundRef): boolean {
+    const matchId = room.match?.id;
+    return (
+      (body.matchId === matchId || (!room.openLobby && body.matchId === undefined)) &&
+      body.round === room.round &&
+      body.gameIndex === room.gameIndex
+    );
+  }
+
+  function returnToLobby(room: MatchRoom): void {
+    timers.clear(room.code);
+    room.stage = 'lobby';
+    room.round = 0;
+    room.gameIndex = 0;
+    delete room.match;
+    if (room.openLobby) {
+      room.settings.games = [];
+      delete room.settings.game;
+      delete room.settings.matchVariant;
+    }
+    // Casual rooms keep the pieces earned so far; other rooms start again from the room setting.
+    for (const player of room.players) {
+      if (room.settings.mode !== 'casual') player.pieces = room.settings.startingPieces;
+      player.score = 0;
+      player.gameScores = [];
+      player.pieceReserved = false;
+      player.pieceBonus = 0;
+      player.piecesEarned = 0;
+      player.feedback = null;
+      player.answer = null;
+    }
+  }
+
+  const matches = {
+    timers,
+
+    /** The host starts the lobby's chosen game, or the preset series' current one (PLAY-3). */
+    start({ room, self }: Seat, body: Start): void {
+      need(room.hostId === self.id, 403, HOST_ONLY);
+      need(room.stage === 'lobby', 409, '이미 게임이 시작됐습니다.');
+      const settings = room.openLobby ? chosenSettings(room, body) : room.settings;
+      for (const id of settings.games) {
+        const game = GAME_BY_ID.get(id);
+        if (!game) continue;
+        need(
+          room.players.length >= game.minSeats,
+          409,
+          `${game.name}에는 ${String(game.minSeats)}명 이상이 필요해요.`,
+        );
+      }
+      const now = clock.now();
+      startGame(room, settings, now);
+      touch(room, now);
+    },
+
+    /**
+     * Applies a seat's action. A refusal goes back to its author only (PLAY-8): the engine's reason,
+     * or `stale_turn` for an action made on an earlier turn, which is never replayed.
+     */
+    act({ room, self }: Seat, message: Act): Rejected | null {
+      const reject = (reason: string, code: Rejected['code']): Rejected => ({
+        type: 'rejected',
+        request: 'game.act',
+        reason,
+        ...(code && { code }),
+      });
+      const { match } = room as MatchRoom;
+      if (!match || room.stage !== 'question') return reject(NO_MATCH, 'unavailable_move');
+      const seat = match.cast.indexOf(self.id);
+      if (seat < 0) return reject(NOT_CAST, 'unavailable_move');
+      const engine = engineOf(match);
+      const turn = turnOf(engine.view(match.state, seat));
+      if (
+        (message.matchId !== undefined && message.matchId !== match.id) ||
+        message.gameIndex !== room.gameIndex ||
+        (turn !== null && String(message.turn) !== turn)
+      )
+        return reject(STALE, 'stale_turn');
+      const now = clock.now();
+      const step = engine.act(match.state, seat, message.action, now);
+      if (isRejection(step)) return reject(step.reason, 'invalid_move');
+      apply(room, engine, step);
+      touch(room, now);
+      return null;
+    },
+
+    /** The host moves a preset series on to its next game after a game's result. */
+    next({ room, self }: Seat, body: RoundRef): void {
+      need(room.hostId === self.id, 403, HOST_ONLY);
+      need(
+        room.stage === 'reveal' && sameRound(room, body),
+        409,
+        '현재 라운드가 채점된 후 진행할 수 있습니다.',
+      );
+      const players = room.players.map((player) => ({ ...player }));
+      for (const player of room.players) {
+        player.gameScores = [...player.gameScores, gradeValue(player)];
+        player.score = 0;
+      }
+      room.gameIndex += 1;
+      const now = clock.now();
+      try {
+        startGame(room, room.settings, now);
+      } catch (error) {
+        room.gameIndex -= 1;
+        room.players.forEach((player, index) => Object.assign(player, players[index]));
+        throw error;
+      }
+      touch(room, now);
+    },
+
+    /** After the result the host returns the same members to the same lobby (PLAY-3, GAMES-3). */
+    rematch({ room, self }: Seat): void {
+      need(room.hostId === self.id, 403, HOST_ONLY);
+      need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
+      returnToLobby(room);
+      touch(room);
+    },
+
+    /** A seated player leaves mid-match: the engine settles their seat. Call before `lobby.leave`. */
+    leave({ room, self }: Seat): void {
+      const { match } = room as MatchRoom;
+      if (!match || room.stage !== 'question') return;
+      const seat = match.cast.indexOf(self.id);
+      if (seat < 0) return;
+      const engine = engineOf(match);
+      apply(room, engine, engine.leave(match.state, seat, clock.now()));
+    },
+
+    /** Re-arms a restored room's timer, for rooms read back at boot (ARCH-9). */
+    resume(room: Room): void {
+      const { match } = room as MatchRoom;
+      if (match && room.stage === 'question') settle(room, engineOf(match));
+    },
+
+    /** Clears a removed room's timer. */
+    remove(code: string): void {
+      timers.clear(code);
+    },
+
+    /** The whole view for one seat: the lobby view plus the running game's (ARCH-8). */
+    view({ room, self }: Seat): RoomView {
+      const now = clock.now();
+      const base = lobbyView(room, self, now);
+      const { match } = room as MatchRoom;
+      if (!match) return base;
+      const seat = match.cast.indexOf(self.id);
+      const playing = seat >= 0;
+      const players = base.players.map((view) => {
+        const player = room.players.find((entry) => entry.id === view.id);
+        const gameScores = player ? [...player.gameScores, gradeValue(player)] : view.gameScores;
+        return {
+          ...view,
+          playing: match.cast.includes(view.id),
+          gameScores,
+          totalScore: gameScores.reduce((sum, score) => sum + score, 0),
+        };
+      });
+      return {
+        ...base,
+        gameId: match.gameId,
+        gameDifficulty: match.difficulty,
+        matchId: match.id,
+        startedAt: match.startedAt,
+        roundLimit: 1,
+        playing,
+        players,
+        feedback: (self.feedback ?? null) as RoomView['feedback'],
+        [payloadKey(match.gameId)]: engineOf(match).view(match.state, playing ? seat : 'spectator'),
+      };
+    },
+
+    /** The hub's handlers for the match requests; each publishes the room it changed. */
+    handlers(): Handlers {
+      return {
+        'room.start': (context) => {
+          matches.start(context.seat, context.message);
+          context.publish(context.seat.room);
+        },
+        'game.act': (context) => {
+          const { seat } = context;
+          const rejected = matches.act(seat, context.message);
+          if (!rejected) {
+            context.publish(seat.room);
+            return;
+          }
+          context.reply(rejected);
+          if (rejected.code === 'stale_turn') {
+            context.reply({ type: 'view', view: matches.view(seat) });
+          }
+        },
+        'room.next': (context) => {
+          matches.next(context.seat, context.message);
+          context.publish(context.seat.room);
+        },
+        'room.rematch': (context) => {
+          matches.rematch(context.seat);
+          context.publish(context.seat.room);
+        },
+      };
+    },
+  };
+  return matches;
+}
+
+export type Matches = ReturnType<typeof createMatches>;
