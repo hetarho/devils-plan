@@ -1,11 +1,6 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
-## active
-| tag | host | mode | since | at | doing | branch | commit | session |
-|---|---|---|---|---|---|---|---|---|
-| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:56Z | - | gusta-session-start-levels-3001b4b9 | b2713d269497 | bd65ef63018c940dddc860f6 |
-
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
 - 261204 parked T032 T033 T034 T035: 대칭 퍼즐 기획 커밋 4745f15(GAMES r21, DESIGN r6, T032~T035)를 기획 브랜치 main에 올리지 못함. indirect 세션의 통합 관문 9ec6500c가 verified 단계에서 main을 잠근 채 마감(04:18Z)을 넘겨 멈춰 있어 plan-push가 integration-frozen으로 거절됨. 그 관문을 끝내거나 정리한 뒤 symtable worktree에서 vibe plan-push를 다시 실행하면 T032부터 구현할 수 있음. 태스크 번호는 예약돼 있어 다시 채번하지 않음
