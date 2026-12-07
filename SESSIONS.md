@@ -112,6 +112,7 @@
 | T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
 
 ## log
+- 261207 gusta-update-ssot GAMES-16: 돼지 저금통 공개를 건네기 직후 5초로 확정, T105와 T106 검증 기준 갱신
 - 261207 T111 done
 - 261207 sketch piggy-bank-announcement start
 - 261207 결정함 검토: main 3028a77의 구현·후속 변경·완료 기록과 대조해 85건 확인. DESIGN-7/11 공통 적용, GAMES-20 미달 지표·실측, T105–T110 보류는 유지.
@@ -131,4 +132,3 @@
 - 261206 market-floor review round 1 changes_requested; contracts reworded f66fe46; fixes assigned to market-worker (resubmit waits for a worker slot)
 - 261206 gusta-create-task review/play-info-261206 F61–F78: Piggy Bank T105–T107 (bank-table), Hidden Word T108–T110 (word-table) planned at b05fac5; both wait for a worker slot and T101
 - 261206 T092 done
-- 261206 wall-board lane (T102 T103) assigned to wall-worker; scouts started for Piggy Bank and Hidden Word; market-floor in review, auction-table in work
