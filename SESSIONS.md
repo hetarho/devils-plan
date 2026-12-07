@@ -111,6 +111,7 @@
 - 261207 suggest ARCH-10 T167: T167 works with the already installed three.js renderer, but ARCH-10 calls for React Three Fiber and Drei. Keep final acceptance evidence for the current renderer and track replacing it with the declared React 19-compatible dependencies; do not treat the offline-install workaround as a change to ARCH-10.
 - 261207 suggest T171: apps/server/src/match/runtime.ts matchTurn reads state.turn, but Point Gomoku's engine state keeps its turn in state.revision (the view's turn, as the legacy server compared board.revision): every game.act on Gomoku is refused as stale_turn (key 'bid/1/0' expected). Fix: read field(state,'turn') ?? field(state,'revision'), with a server test sending the view's key. Found by T171's browser check; outside its touches.
 - 261207 suggest T171 T181 T193: Before final integration, fix Gomoku input through the normal socket: the engine stores revision and the renderer sends it in the turn key, while matchTurn reads only state.turn. Use one supported key on display and validation, then verify a genuine action applies and its older revision is rejected; remove any WebSocket rewrite from the acceptance driver. The same fix slice should cover the recorded legacy gomoku.seats bot omission (T138).
+- 261207 suggest T176: apps/server never calls setWordData, so a started Hidden Word room would fail on its word table; no open task loads games/matches/word-data into the server before the live room acceptance of T176 can run.
 
 ## unlanded
 | id | tag | branch | commit | at |
