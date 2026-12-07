@@ -35,7 +35,7 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
+| T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | doing@261207.livefix | word-table |
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
 | T119 | Keep required reading on the table during play | ARCH | - | todo | - |

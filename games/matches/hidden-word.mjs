@@ -325,9 +325,11 @@ function seatBoard(game, own) {
   const setting = ["hints", "guesses", "scored"].includes(game.phase) ? game.speaker : undefined;
   const done = new Set(setting ? game.order.slice(0, game.order.indexOf(setting)) : []);
   return { ...board("자리", game.seats.length, game.seats.map(seat => {
-    const mark = seat.id === setting ? "출제 중" : done.has(seat.id) ? "출제 완료" : undefined;
+    const state = seat.id === setting ? "setting" : done.has(seat.id) ? "done" : undefined;
+    const mark = { setting: "출제 중", done: "출제 완료" }[state];
+    // `state` names the same mark for the picture beside it (match-art.js); the caption stays the words.
     return { text: seat.name, detail: seat.left ? "자리 비움" : `${seat.points}점`, tone: seat.left ? "empty" : undefined,
-      role: seat === own ? "me" : "seat", caption: seat === own ? ["나", mark].filter(Boolean).join(" · ") : mark };
+      role: seat === own ? "me" : "seat", caption: seat === own ? ["나", mark].filter(Boolean).join(" · ") : mark, ...(state && { state }) };
   }), "word-players"), role: "table" };
 }
 
@@ -402,10 +404,10 @@ export const hiddenWord = {
     // the answers and my word away before them.
     boards.push(phase === "finished" ? publicScores(game) : seatBoard(game, own));
     // My own word comes first so that it can stand in the header line of the hints (match.css).
-    if (own?.word) boards.push(board("내 비밀 단어", 1, [{ text: own.word, tone: "gold" }], "word-secret"));
+    if (own?.word) boards.push(board("내 비밀 단어", 1, [{ text: own.word, tone: "gold", role: "secret" }], "word-secret"));
     if (game.hints.length) boards.push(hintBoard(game));
     if (game.history.length) boards.push(answerBoard(game));
-    if (phase === "finished" && game.showSecret) boards.push(board("마지막 정답", 1, [{ text: game.secret, tone: "gold" }]));
+    if (phase === "finished" && game.showSecret) boards.push(board("마지막 정답", 1, [{ text: game.secret, tone: "gold", role: "last-answer" }]));
     if (!own) return view;
     if (phase === "envelopes" && own.envelope === undefined) view.groups = [group("봉투", openEnvelopes(game)
       .map(index => control(`${index + 1}번 봉투`, { type: "envelope", index }, "gold")))];

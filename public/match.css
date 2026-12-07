@@ -568,6 +568,70 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* When even this does not fit and the table scrolls with the panel, my move stays in view at its edge. */
 #game .match-panel[data-match-layout="word"][data-overflow="scroll"] .match-dock { position: sticky; z-index: 2; bottom: 0; background: #1b211bf2; }
 #game .match-panel[data-match-layout="word"][data-overflow="scroll"][data-arrange="side"] .match-dock { top: 0; align-self: start; }
+/* T110: the table drawn as objects from word-atlas (match-art.js names the frames). Each picture is cut to its measured
+   box and laid under its words out of flow, so no card, slip, plate or row grows; the words stay text in dark ink. */
+[data-match-layout="word"] .match-cell.match-prop:is(.match-prop-hint-card, .match-prop-hint-card-hot, .match-prop-stage-tab, .match-prop-answer-slip,
+  .match-prop-answer-slip-correct, .match-prop-word-seat, .match-prop-word-seat-setting, .match-prop-word-seat-done, .match-prop-hint-counter,
+  .match-prop-result-banner, .match-prop-word-envelope) { position: relative; isolation: isolate; overflow: visible; justify-content: center; gap: 0; color: #3a2614; }
+[data-match-layout="word"] .match-cell.match-prop:is(.match-prop-hint-card, .match-prop-hint-card-hot, .match-prop-stage-tab, .match-prop-answer-slip,
+  .match-prop-answer-slip-correct, .match-prop-word-seat, .match-prop-word-seat-setting, .match-prop-word-seat-done, .match-prop-hint-counter,
+  .match-prop-result-banner, .match-prop-word-envelope) > .match-picture {
+  position: absolute; inset: 0; z-index: -1; width: auto; height: auto; max-width: none; margin: 0; aspect-ratio: auto; filter: drop-shadow(0 1px 2px #000a); }
+[data-match-layout="word"] .match-cell.match-prop:is(.match-prop-hint-card, .match-prop-hint-card-hot, .match-prop-stage-tab, .match-prop-answer-slip,
+  .match-prop-answer-slip-correct, .match-prop-word-seat, .match-prop-word-seat-setting, .match-prop-word-seat-done, .match-prop-hint-counter,
+  .match-prop-result-banner, .match-prop-word-envelope) > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: none; }
+[data-match-layout="word"] .match-cell.match-prop:is(.match-prop-hint-card, .match-prop-hint-card-hot, .match-prop-answer-slip, .match-prop-answer-slip-correct,
+  .match-prop-word-seat, .match-prop-word-seat-setting, .match-prop-word-seat-done) > .match-token-detail { color: #5b4527; }
+.match-cell.match-prop-hint-card > .match-picture { background-size: 467.617% 970.638% !important; background-position: 2.299% 8.166% !important; }
+.match-cell.match-prop-hint-card-hot > .match-picture { background-size: 467.617% 890.472% !important; background-position: 34.1% 7.756% !important; }
+.match-cell.match-prop-stage-tab > .match-picture { background-size: 467.617% 935.235% !important; background-position: 65.9% 7.984% !important; }
+.match-cell.match-prop-answer-slip > .match-picture { background-size: 467.617% 1107.113% !important; background-position: 97.701% 8.75% !important; }
+.match-cell.match-prop-answer-slip-correct > .match-picture { background-size: 467.617% 1131.542% !important; background-position: 2.299% 36.262% !important; }
+/* A seat's plate is cut inside its outer rim, so that its blank panel holds the name and the points of a low seat. */
+.match-cell:is(.match-prop-word-seat, .match-prop-word-seat-done) > .match-picture { background-size: 500% 1379.31% !important; background-position: 34.375% 36.253% !important; }
+.match-cell.match-prop-word-seat-setting > .match-picture { background-size: 500% 1379.31% !important; background-position: 65.625% 36.253% !important; }
+.match-cell.match-prop-hint-counter > .match-picture { inset: -2px -1px; background-size: 467.617% 708.717% !important; background-position: 34.1% 64.524% !important; }
+.match-cell.match-prop-result-banner > .match-picture { background-size: 467.617% 1338.688% !important; background-position: 2.299% 90.5% !important; }
+/* The hot card's ribbon and the right slip's wax lie at their right end; the stage tab is brass with the stage on it. */
+[data-match-layout="word"] .match-cell.match-prop-stage-tab { border-color: transparent; }
+[data-match-layout="word"] [data-match-style="word-answers"] .match-cell.match-prop-answer-slip-correct > .match-card-caption { position: relative; z-index: 1; }
+/* A seat's words sit on the plate's blank panel, inside its rim. The mark of the seat setting now (a quill) and of the
+   seats that have set (a stamp), 16px, stands at the end of the name's line, over 출제 중 or 출제 완료, so the points
+   and the caption keep their room. */
+#game [data-match-layout="word"] [data-match-style="word-players"] .match-cell.match-prop { padding-inline: 6px 4px; }
+[data-match-layout="word"] [data-match-style="word-players"] .match-cell.match-prop[data-role="seat"] > .match-card-caption { color: #3a2614; }
+[data-match-layout="word"] [data-match-style="word-players"] :is(.match-prop-word-seat-setting, .match-prop-word-seat-done) > .match-token-label { padding-right: 17px; }
+[data-match-layout="word"] [data-match-style="word-players"] :is(.match-prop-word-seat-setting, .match-prop-word-seat-done)::after {
+  content: ""; position: absolute; top: 1px; right: 4px; width: 16px; height: 16px; background: url("/assets/matches/word-atlas.webp") no-repeat; }
+[data-match-layout="word"] .match-prop-word-seat-setting::after { background-size: 523.766% 467.617%; background-position: 96.32% 34.1%; }
+[data-match-layout="word"] .match-prop-word-seat-done::after { background-size: 471.921% 467.617%; background-position: 2.417% 65.9%; }
+/* The gauge: the count in the window of its counter, the ring before the threshold and a token before each stake. */
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell.match-prop-hint-counter { padding: 0 6px; color: #3a2614; }
+[data-match-layout="word"] [data-match-style="word-gauge"]:has(.match-prop) > .match-grid { column-gap: 10px; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell.match-prop-hint-counter > .match-token-detail { color: #5b4527; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell.match-prop:is(.match-prop-threshold-ring, .match-prop-stake-token) { gap: 3px; overflow: visible; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell.match-prop:is(.match-prop-threshold-ring, .match-prop-stake-token) > .match-picture {
+  align-self: center; width: 16px; height: 16px; margin-block: -2px; aspect-ratio: auto; filter: drop-shadow(0 1px 1px #000a); }
+.match-cell.match-prop-threshold-ring > .match-picture { background-size: 481.87% 467.617% !important; background-position: 65.743% 65.9% !important; }
+.match-cell.match-prop-stake-token > .match-picture { background-size: 481.87% 467.617% !important; background-position: 97.29% 65.9% !important; }
+/* The reveal: its outcome across the banner's blank ribbon, the gains under it as before. */
+[data-match-layout="word"] [data-match-style="word-result"] .match-cell.match-prop-result-banner { padding-inline: 13%; }
+/* My word and the last answer: a word slip, the word on it, in the opened envelope at its left end. */
+[data-match-layout="word"] .match-cell.match-prop-word-envelope { padding-left: 34px; background: url("/assets/matches/props-atlas.webp") no-repeat padding-box;
+  background-size: 458.19% 1072.386%; background-position: 66.02% 8.778%; background-origin: content-box; background-clip: content-box; }
+[data-match-layout="word"] .match-cell.match-prop-word-envelope > .match-picture { inset: 50% auto auto 0; width: 32px; height: 32px; translate: 0 -50%;
+  background-size: 400% 400% !important; background-position: var(--prop-frame) !important; }
+[data-match-layout="word"] .match-cell.match-prop-word-envelope > .match-token-label { padding-inline: 6px; }
+/* One short cue each: a new hint card settles onto the table, and the banner of a reveal unfurls. Only a cell that is new
+   carries match-arrive and only a surface that is new carries match-enter, so a tap, the clock or another hint never
+   plays it again; the words never move with it. */
+[data-match-layout="word"] [data-match-style="word-hints"] .match-cell.match-arrive { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-match-layout="word"] [data-match-style="word-hints"] .match-cell.match-arrive > .match-picture { animation: word-card-cue .45s cubic-bezier(.2, 1.4, .4, 1) 1; }
+  [data-match-layout="word"] [data-match-style="word-result"].match-enter .match-prop-result-banner > .match-picture { animation: word-banner-cue .55s ease-out 1; }
+}
+@keyframes word-card-cue { 0% { translate: 0 -6px; rotate: -4deg; scale: 1.08; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes word-banner-cue { 0% { scale: .3 1; opacity: .4; } 100% { scale: 1 1; opacity: 1; } }
 .match-prop-buzzer { --prop-size: 76px; --prop-trim: 8px; }
 .match-prop-piece-token { --prop-size: 44px; }
 /* On a board a prop fills its cell up to its own size, so the grid keeps its columns and nothing leaves the cell. */

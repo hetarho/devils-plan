@@ -32,6 +32,15 @@ const MARKET = Object.freeze(Object.fromEntries([
 // The picture lies under the words as a background (match.css), so it never takes a line of its own.
 const marketProp = name => ({ atlas: MARKET_ATLAS, frame: MARKET[name], prop: name, overlay: false });
 
+// Hidden Word's own objects. Frame order of word-atlas.json, the same 4×4 sheet of square cells. Each picture is cut to
+// its measured box and laid under the words by match.css; the seat marks are drawn there beside 출제 중 and 출제 완료.
+const WORD_ATLAS = "/assets/matches/word-atlas.webp";
+const WORD = Object.freeze(Object.fromEntries([
+  "hint-card", "hint-card-hot", "stage-tab", "answer-slip", "answer-slip-correct", "word-seat-plate", "word-seat-plate-lit", "setter-quill",
+  "done-stamp", "hint-counter", "threshold-ring", "stake-token", "result-banner",
+].map((name, index) => [name, index])));
+const wordProp = (name, frame = name) => ({ atlas: WORD_ATLAS, frame: WORD[frame], prop: name, overlay: false });
+
 // Where one frame of a 4×4 sheet sits, as a CSS background position for a sheet drawn at 400% of its element.
 export const frameAt = frame => `${frame % 4 * 100 / 3}% ${Math.floor(frame / 4) * 100 / 3}%`;
 
@@ -178,6 +187,32 @@ function cellArt(gameId, model, parent) {
     if (model.role === "deck") return model.text === "0" ? hitProp("deck-empty", false) : prop("card-deck", false);
   }
   if (gameId === "coin-trace") return bankCell(model, parent);
+  if (gameId === "word-compass") return wordCell(model, parent);
+  return undefined;
+}
+
+// Hidden Word's table, from the roles and tones the view already sends: each hint on a card (the hot card at the
+// threshold) and each stage opened by its tab, each answer on a slip (the marked slip when right), my word and the last
+// answer on a slip in the opened envelope, the count on its counter, the threshold by its ring, a stake by its token,
+// each seat on its plate (lit for the seat setting now, `state` naming the mark beside its caption) and the outcome of a
+// reveal on its banner. Every word and number stays text over the pictures.
+function wordCell(model, parent) {
+  const style = parent?.style;
+  if (style === "word-hints" || style === "word-answers") {
+    if (model.role === "stage") return wordProp("stage-tab");
+    if (model.role === "hint") return wordProp(model.tone === "mint" ? "hint-card-hot" : "hint-card");
+    if (model.role === "answer") return wordProp(model.tone === "mint" ? "answer-slip-correct" : "answer-slip");
+  }
+  if (model.role === "secret" || model.role === "last-answer") return prop("word-envelope", false, undefined, "open-envelope");
+  if (style === "word-gauge") {
+    if (model.role === "count") return wordProp("hint-counter");
+    if (model.role === "threshold") return wordProp("threshold-ring");
+    if (model.role === "stake") return wordProp("stake-token");
+  }
+  if (style === "word-players" && (model.role === "seat" || model.role === "me")) {
+    return wordProp(model.state ? `word-seat-${model.state}` : "word-seat", model.state === "setting" ? "word-seat-plate-lit" : "word-seat-plate");
+  }
+  if (style === "word-result" && model.role === "result") return wordProp("result-banner");
   return undefined;
 }
 

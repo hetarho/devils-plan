@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "hint-card",
+    "hint-card-hot",
+    "stage-tab",
+    "answer-slip",
+    "answer-slip-correct",
+    "word-seat-plate",
+    "word-seat-plate-lit",
+    "setter-quill",
+    "done-stamp",
+    "hint-counter",
+    "threshold-ring",
+    "stake-token",
+    "result-banner",
+    "spare",
+    "spare",
+    "spare"
+  ]
+}
