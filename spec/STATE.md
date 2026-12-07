@@ -29,7 +29,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T106 | Piggy Bank shows the five-coin limit, what a doubt or a dare did and the score that ends the game | DESIGN GAMES | T105 | todo | bank-table |
 | T107 | Piggy Bank seats, marks, the empty place, the opened bank and the coin tray drawn as objects | DESIGN | T106 | todo | bank-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
@@ -52,7 +51,7 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T106
+- gusta-implement-task T107
 - gusta-implement-task T109
 - gusta-implement-task T116
 - gusta-implement-task T119

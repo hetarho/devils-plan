@@ -310,6 +310,66 @@ test("Piggy Bank opens a doubted bank, moves one point each way and restarts fro
   assert.deepEqual(points(game), [1, -1, 0, -1]);
 });
 
+test("Piggy Bank puts each colour's count and the total against five between the coins and marks a full bank", () => {
+  const game = start(banks, 4);
+  const [first] = game.order;
+  const coins = () => banks.view(game, first, 100).groups.find(entry => entry.style === "bank-coins");
+  const read = entry => entry.controls.map(item => [item.label, item.action ? `${item.action.index}${item.action.delta > 0 ? "+" : "-"}` : null, !!item.disabled]);
+  put(game, first, 2, 1);
+  assert.deepEqual(read(coins()), [["−", "0-", false], ["2", null, false], ["+", "0+", false], ["3/5", null, false],
+    ["−", "1-", false], ["1", null, false], ["+", "1+", false]]);
+  assert.equal(coins().label, `아래 칸 ${seated(game)[0].lower}번에 넣을 동전`, "the total is among the coins, not in the caption");
+  assert.deepEqual(coins().controls.filter(item => !item.action).map(item => item.appearance), ["bank-count", "bank-count", "bank-count"]);
+  put(game, first, 1, 1);
+  const full = coins().controls;
+  assert.deepEqual(read(coins()).map(([label, , disabled]) => [label, disabled]), [["−", false], ["3", false], ["가득", true], ["5/5", false],
+    ["−", false], ["2", false], ["가득", true]]);
+  assert.match(full[2].ariaLabel, /더 넣을 수 없어요/);
+  assert.equal(banks.act(game, first, full[2].action, 100), false, "the server still rejects a sixth coin");
+  assert.equal(banks.act(game, first, full[4].action, 100), true, "a coin can still come out");
+});
+
+test("Piggy Bank's opening names the outcome and the points a doubt moved", () => {
+  let game;
+  for (let seed = 1; !game || game.order.join("") !== "abcd"; seed += 1) {
+    game = banks.create({ players: [["a", "가나다라마바사아자차카타파하거너더"], ["b", "SuperGamer99"], ["c", "다"], ["d", "라"]].map(([id, name]) => ({ id, name })),
+      seed, now: 0, difficulty: "normal", botDifficulty: "normal" });
+  }
+  hand(game, "a", "b", 1, 0);
+  assert.equal(answer(game, "b", truth(game)), true);
+  assert.equal(banks.act(game, "c", { type: "challenge" }, 300), true);
+  const failed = notice(banks.view(game, "watcher", 300), "opened")[0];
+  assert.match(failed.text, /^1번 · 검정 2 · 흰색 1$/);
+  assert.equal(failed.detail, "의심 실패 · 다 −1");
+  hand(game, "c", "b", 0, 1);
+  assert.equal(answer(game, "b", truth(game) + 1), true);
+  assert.equal(banks.act(game, "a", { type: "challenge" }, 300), true);
+  const success = notice(banks.view(game, "watcher", 300), "opened")[0];
+  assert.equal(success.detail, "의심 성공 · SuperG… −1 · 가나다라마바… +1", "long names are cut so the points stay on the line");
+  assert.match(success.ariaLabel, /SuperGamer99 −1 · 가나다라마바사아자차카타파하거너더 \+1/);
+  assert.deepEqual(["a", "b", "c", "d"].map(id => game.seats.find(seat => seat.id === id).points), [1, -1, -1, 0]);
+});
+
+test("Piggy Bank keeps the score that ends the game on the table in every phase and computes nothing against it", () => {
+  const game = start(banks, 4);
+  const [first, second, third, fourth] = game.order;
+  const goal = viewer => board(banks.view(game, viewer, 100), "테이블").cells.filter(cell => cell.role === "goal");
+  const line = [{ text: "누군가 5점에 도달하고 단독 최하위가 정해지면 끝", role: "goal" }];
+  const seen = new Set();
+  const look = () => { seen.add(game.phase); for (const viewer of [...game.order, "watcher"]) assert.deepEqual(goal(viewer), line); };
+  look();
+  hand(game, first, third, 1, 0);
+  look();
+  assert.equal(answer(game, third, 2), true);
+  look();
+  seated(game)[1].points = 4;
+  for (const id of [first, second, fourth]) banks.act(game, id, { type: "vote" }, 300);
+  look();
+  banks.act(game, third, { type: "dare" }, 400);
+  look();
+  assert.deepEqual([...seen], ["deposit", "claim", "challenge", "reset", "recite"]);
+});
+
 test("Piggy Bank follows the broadcast table through nine passes and the first doubt", () => {
   let game;
   for (let seed = 1; !game || game.order.join("") !== "abcd"; seed += 1) game = start(banks, 4, { seed });
