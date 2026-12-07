@@ -38,7 +38,6 @@
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T168 | Port the Heavy 13 screen | ARCH DESIGN PLAY GAMES | T166 T135 | todo | web-games-a |
 | T169 | Port the Russian Roulette screen | ARCH DESIGN PLAY GAMES | T166 T136 | todo | web-games-a |
-| T186 | Port the calibration reference players: roulette, wall, heavy, gomoku, arena-races | ARCH GAMES | T185 | todo | calibration |
 | T187 | Port the calibration reference players: cards-memory, cards-trade, either, bluff-word | ARCH GAMES | T186 | todo | calibration |
 | T188 | Port the calibration reference players: market-auction, logic, duels, quiz | ARCH GAMES | T187 | todo | calibration |
 | T189 | Port the calibration reference players: pieces, arena-duels | ARCH GAMES | T188 | todo | calibration |
@@ -46,5 +45,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T186
+- gusta-implement-task T187
 - gusta-implement-task T135 T136
