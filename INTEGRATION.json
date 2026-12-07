@@ -1964,10 +1964,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-cut-07cd3b14",
-      "head": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
+      "head": "a4b3e0831fdc94daca00cae2d615c69d3e616eb1",
       "land": "main",
-      "status": "withdrawn",
-      "at": "2026-12-07T23:44:25.151Z",
+      "status": "working",
+      "at": "2026-12-07T23:44:30.859Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "scope-blocked"
