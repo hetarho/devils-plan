@@ -1684,8 +1684,8 @@
       "branch": "gusta-session-start-start-34c41dc5",
       "head": "4d5836e660380305daad7b4f69cfba64abdeea61",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T13:15:17.117Z",
+      "status": "paused",
+      "at": "2026-12-07T13:15:19.876Z",
       "agentChecks": [
         {
           "id": "T133-golden-27",
