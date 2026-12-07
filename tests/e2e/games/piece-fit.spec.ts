@@ -31,14 +31,14 @@ test('a piece is placed in the frame, an early buzz passes nobody and the other 
 
     // The buzzer on unfinished work only says the frame is not complete.
     await host.page.getByRole('button', { name: '버저 누르기' }).click();
-    await expect(host.page.getByText('아직 완성이 아니에요.')).toBeVisible();
+    await expect(host.page.locator('.match-help')).toContainText('아직 완성이 아니에요.');
     await expect(host.page.getByRole('button', { name: '버저 누르기' })).toBeVisible();
 
     // The other seat sees nobody finished and none of the host's placements.
     await expect(guest.page.getByLabel('완성 순서')).toContainText('조립 중');
     await expect(guest.page.getByLabel('완성 순서')).not.toContainText('번째 완성');
     await expect(guest.page.getByRole('button', { name: '조각 1 · 판에 놓임' })).toHaveCount(0);
-    await expect(guest.page.getByText('아직 완성이 아니에요.')).toHaveCount(0);
+    await expect(guest.page.locator('.match-help')).not.toContainText('아직 완성이 아니에요.');
   } finally {
     await closePlayers([host, guest]);
   }

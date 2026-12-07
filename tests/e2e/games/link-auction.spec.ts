@@ -35,9 +35,9 @@ test('the selector marks three points, both seats bid and the stone shows on bot
       await page.getByRole('button', { name: '이대로 칩 걸기' }).click();
     }
 
-    // The bids settle together: one stone is placed and numbered on both boards, with no bid amounts shown.
+    // The three bids settle together: each marked point gains a stone on both boards.
     for (const page of pages) {
-      await expect(page.locator('[aria-label^="오목판"] button[data-order]')).toHaveCount(1, {
+      await expect(page.getByRole('button', { name: /· (흑돌|백돌)$/ })).toHaveCount(3, {
         timeout: 30_000,
       });
       await expect(page.locator('[data-stake]')).toHaveCount(0);

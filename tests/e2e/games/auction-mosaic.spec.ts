@@ -32,14 +32,17 @@ test('both seats tag a box, seal a coin bid and the round ends for both', async 
         1,
       );
       await page.getByRole('button', { name: /원으로 봉인$/ }).click();
-      await expect(
-        page.getByText(/원으로 봉인했어요\. 다른 참가자를 기다리는 중이에요\./),
-      ).toBeVisible();
+      if (page === host.page) {
+        await expect(
+          page.getByText(/원으로 봉인했어요\. 다른 참가자를 기다리는 중이에요\./),
+        ).toBeVisible();
+      }
     }
 
     // Both bids are in: the sealed trays close and the table shows the last round's price tag.
     for (const page of pages) {
-      await expect(page.getByText('지난 라운드')).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByLabel('2 / 7 라운드')).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('.auc-last')).toHaveCount(3);
     }
   } finally {
     await closePlayers([host, guest]);

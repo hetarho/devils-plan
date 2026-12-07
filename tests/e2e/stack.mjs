@@ -136,6 +136,31 @@ function proxy(request, response) {
 
 const front = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://x');
+  if (url.pathname === '/__e2e/either-or-cube-answer' && request.method === 'GET') {
+    const code = url.searchParams.get('code');
+    if (!code || !/^\d{6}$/.test(code)) {
+      response.writeHead(400).end();
+      return;
+    }
+    // This loopback-only test stack can read the fixture answer without exposing it to browser seats.
+    void (async () => {
+      const result = await db.query('select state from rooms where code = $1', [code]);
+      const match = result.rows[0]?.state?.match;
+      if (
+        match?.gameId !== 'branch-choice' ||
+        match.state.phase !== 'cubes' ||
+        typeof match.state.cubes?.answer !== 'number'
+      ) {
+        response.writeHead(404).end();
+        return;
+      }
+      response.writeHead(200, { 'content-type': 'application/json' });
+      response.end(JSON.stringify({ answer: match.state.cubes.answer }));
+    })().catch((error) => {
+      response.writeHead(500).end(String(error));
+    });
+    return;
+  }
   if (url.pathname === '/__e2e/restart' && request.method === 'POST') {
     void (async () => {
       await stopApi();

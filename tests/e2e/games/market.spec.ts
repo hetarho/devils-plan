@@ -21,12 +21,14 @@ test('each seat buys a stock, finishes trading and the round moves on for both',
       await page.getByRole('button', { name: /^매수 주문/ }).click();
       await page.getByRole('spinbutton').fill('1');
       await page.getByRole('button', { name: '매수 주문 실행' }).click();
-      await expect(page.getByText('내 주문 기록')).toBeVisible();
+      await expect(page.getByLabel('내 주문 기록')).toContainText(/매수 .+ 1주 · /);
     }
 
     // Trading ends when both seats finish; the next round opens on both screens.
     await host.page.getByRole('button', { name: /^이번 라운드 거래 마치기/ }).click();
-    await expect(host.page.getByText(/이번 라운드의 거래를 이미 마쳤어요/)).toBeVisible();
+    await expect(host.page.getByRole('button', { name: /^이번 라운드 거래 마치기/ })).toHaveCount(
+      0,
+    );
     await expect(guest.page.getByText('미스터리 거래소 · 1/24라운드')).toBeVisible();
     await guest.page.getByRole('button', { name: /^이번 라운드 거래 마치기/ }).click();
     for (const page of pages) {

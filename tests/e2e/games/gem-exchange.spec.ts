@@ -24,7 +24,7 @@ test('both seats seal the first-player auction and the exchange table opens for 
 
     // The deadlock is settled by lot and the exchange order appears for both, with the three buyer trays and the bin.
     for (const page of pages) {
-      await expect(page.getByRole('img', { name: /이번 라운드 교환 순서/ })).toBeVisible({
+      await expect(page.getByRole('list', { name: /이번 라운드 교환 순서/ })).toBeVisible({
         timeout: 30_000,
       });
       await expect(page.locator('.gem-slot[data-place]')).toHaveCount(4);

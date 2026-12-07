@@ -10,6 +10,10 @@ const CUBES = [0, 0, 1, 1, 2, 2, 3];
 async function arrange(page: Page) {
   for (const value of CUBES) {
     await page.getByRole('button', { name: new RegExp(`^${String(value)} · 남은`) }).click();
+    await page
+      .getByRole('button', { name: /^빈 컵 · / })
+      .first()
+      .click();
   }
   await page.getByRole('button', { name: '가림막 닫기' }).click();
 }
@@ -33,17 +37,21 @@ test('seats hide their cubes, the other sees only a colour on the stand and both
     // The leader plays a cup first: the other seat sees the cup's colour on the stand, never a number.
     for (const page of pages)
       await expect(page.getByText(/의 컵$/)).toBeVisible({ timeout: 30_000 });
-    const leader = (await host.page.getByText(`${host.name}의 컵`).isVisible()) ? host : guest;
-    const follower = leader === host ? guest : host;
     const cups = (page: Page) => page.getByRole('button', { name: /^\d · / });
-    await cups(leader.page).first().click();
-    const stand = follower.page.locator('[aria-label="공개 대결 받침"]');
-    await expect(stand).toContainText(leader.name, { timeout: 15_000 });
+    const leader = (await cups(host.page).count()) > 0 ? host : guest;
+    const follower = leader === host ? guest : host;
+    const playCup = async (page: Page) => {
+      await cups(page).first().click();
+      await page.getByRole('button', { name: '컵 놓는 곳' }).click();
+    };
+    await playCup(leader.page);
+    const stand = follower.page.getByLabel('공개 대결 받침', { exact: true });
+    await expect(stand).toContainText(leader.name);
+    await expect(stand).toContainText('먹빛');
     await expect(stand).not.toContainText(/\d/);
 
     // The follower answers with its own cup and the first of seven rounds is closed on both screens.
-    await expect(cups(follower.page).first()).toBeVisible();
-    await cups(follower.page).first().click();
+    await playCup(follower.page);
     for (const page of pages) {
       await expect(page.getByText(/2\/7 라운드/).first()).toBeVisible({ timeout: 45_000 });
     }

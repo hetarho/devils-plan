@@ -13,7 +13,7 @@ export interface Player {
 export async function openPlayers(browser: Browser, names: string[]): Promise<Player[]> {
   return Promise.all(
     names.map(async (name) => {
-      const context = await browser.newContext();
+      const context = await browser.newContext({ reducedMotion: 'reduce' });
       const page = await context.newPage();
       await page.goto('/');
       return { name, context, page };
@@ -101,17 +101,18 @@ export async function startRoomGame(
   browser: Browser,
   game: string,
   options: { label: string; bots?: number },
-): Promise<{ host: Player; guest: Player; title: string }> {
+): Promise<{ host: Player; guest: Player; title: string; code: string }> {
   const [host, guest] = await openPlayers(browser, [
     `${options.label}방장`,
     `${options.label}손님`,
   ]);
   if (!host || !guest) throw new Error('two players');
   const title = roomTitle(options.label);
+  let code: string;
   try {
     await enter(host.page, host.name);
     await enter(guest.page, guest.name);
-    await openCasualRoom(host.page, title);
+    code = await openCasualRoom(host.page, title);
     await joinRoom(guest.page, title);
     for (let bot = 0; bot < (options.bots ?? 0); bot += 1) await addBot(host.page);
     await startGame(host.page, game);
@@ -119,5 +120,5 @@ export async function startRoomGame(
     await closePlayers([host, guest]);
     throw error;
   }
-  return { host, guest, title };
+  return { host, guest, title, code };
 }

@@ -46,9 +46,10 @@ test('a placed colour end shows on both screens and turns the move over to the o
     }
 
     // The turn passes to the other seat, which may place or declare the grid impossible.
-    await expect(second.page.getByText(placing)).toBeVisible({ timeout: 15_000 });
+    const nextPlacement = /^색 말 놓기 · 0\/2$/;
+    await expect(second.page.getByText(nextPlacement)).toBeVisible();
     await expect(second.page.getByRole('button', { name: '불가능 선언' })).toBeVisible();
-    await expect(first.page.getByText(placing)).toHaveCount(0);
+    await expect(first.page.getByText(nextPlacement)).toHaveCount(0);
   } finally {
     await closePlayers([host, guest]);
   }
