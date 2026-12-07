@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:27Z | T112 | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | bd65ef63018c940dddc860f6 |
+| levels | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T01:15Z | 2026-12-07T01:29Z | - | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | bd65ef63018c940dddc860f6 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -110,8 +110,10 @@
 | T083 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 | T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 | T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
+| T112 | levels | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | 2026-12-07T01:29Z |
 
 ## log
+- 261207 T112 done
 - 261207 gusta-update-ssot GAMES-16: 돼지 저금통 공개를 건네기 직후 5초로 확정, T105와 T106 검증 기준 갱신
 - 261207 T111 done
 - 261207 sketch piggy-bank-announcement start
@@ -131,4 +133,3 @@
 - 261206 wall-board submitted 51666cf (review by wall-reviewer running); auction-table submitted fa16ace (review by auction-reviewer queued behind it); market-floor round 2 fixes in work
 - 261206 market-floor review round 1 changes_requested; contracts reworded f66fe46; fixes assigned to market-worker (resubmit waits for a worker slot)
 - 261206 gusta-create-task review/play-info-261206 F61–F78: Piggy Bank T105–T107 (bank-table), Hidden Word T108–T110 (word-table) planned at b05fac5; both wait for a worker slot and T101
-- 261206 T092 done
