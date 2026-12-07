@@ -407,6 +407,22 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-panel[data-density="2"] [data-match-style="eq-tiles"] { padding: 4px 6px; }
 .match-panel[data-density="2"] [data-match-style="eq-tiles"] > .match-caption { display: none; }
 
+/* Card Janggi keeps its board with the cards I place or play (DESIGN-7). At the tightest faces the five cards of my hand
+   stand in one row, so the hand, the queue and the board share a phone's height. */
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-hand"] .match-control-list { grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-hand"] .match-control { padding-inline: 2px; }
+/* The live card of each seat and my upcoming cards lie diagram beside text at the tightest faces, so both stay with the board. */
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] .match-control {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; justify-items: start; column-gap: 6px; row-gap: 0;
+  min-height: 0; padding: 3px 5px; text-align: left;
+}
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] .match-diagram { grid-column: 1; grid-row: 1 / span 3; width: 38px; }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] :is(.match-card-caption, .match-token-label, .match-token-detail) { grid-column: 2; max-width: 100%; line-height: 1.15; }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] .match-token-label { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-revealed"] .match-token-detail { font-size: 10px; }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-remaining"] .match-control { min-height: 0; padding: 2px 4px; gap: 1px; }
+#game .match-panel[data-match-layout="janggi"][data-density="2"] [data-match-style="janggi-remaining"] .match-diagram { width: min(100%, 26px); }
+
 [data-match-style="code-deck"] .match-grid, [data-match-style="code-rack"] .match-grid {
   gap: clamp(4px, .8vw, 8px);
   padding-bottom: 4px;

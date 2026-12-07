@@ -783,7 +783,8 @@ const janggi = {
     const planning = Boolean(seat) && (game.phase === "program" || (game.phase === "reorder" && mover === seat)) && !seat.locked;
     const moving = Boolean(seat) && ["move", "force"].includes(game.phase) && chooser === seat;
     const moves = moving ? janggiMoves(game, mover) : [];
-    const board = { label: "장기판", style: "janggi-board", columns: janggiWidth, cells: range(janggiWidth * janggiHeight).map(cell => {
+    // The cards are placed and the next one is played against the pieces, so the board stays on the table in every phase (public/match-view.js `keep`).
+    const board = { label: "장기판", style: "janggi-board", keep: true, columns: janggiWidth, cells: range(janggiWidth * janggiHeight).map(cell => {
       const pawn = game.pawns.find(piece => piece.cell === cell);
       const from = moves.filter(move => move.to === cell).map(move => move.from);
       const origin = moves.some(move => move.from === cell);
@@ -812,7 +813,9 @@ const janggi = {
     })) });
     if (moving && !moves.length) groups.push({ label: "이동할 수 있는 말이 없어요", controls: [action("차례 넘기기", "pass")] });
     if (["move", "force", "reorder"].includes(game.phase)) {
-      groups.push({ label: "공개 이동 카드", style: "janggi-revealed", controls: game.seats.map(player => {
+      // The live card of each seat is what the move is made with, so it stays on the table beside the upcoming cards.
+      // While I am still ordering my own cards, they and the board come first (the reorder is planned, not played).
+      groups.push({ label: "공개 이동 카드", style: "janggi-revealed", keep: !planning, controls: game.seats.map(player => {
         const card = game.phase === "reorder" && player === mover ? undefined : liveCard(player);
         return card ? {
           ...movementCard(card), caption: player === mover ? "현재 차례" : undefined,
@@ -820,7 +823,8 @@ const janggi = {
           label: format(player), tone: player === mover ? "active" : undefined,
         } : { label: format(player), detail: "카드 순서를 다시 정하는 중", appearance: "janggi-back" };
       }) });
-      if (seat?.program.length > 1 && !planning) groups.push({ label: "내 남은 카드 순서", style: "janggi-remaining",
+      // My upcoming cards are what the next move is planned from, so they are never put away.
+      if (seat?.program.length > 1 && !planning) groups.push({ label: "내 남은 카드 순서", style: "janggi-remaining", keep: true,
         controls: seat.program.slice(1).map((card, index) => ({ ...movementCard(moveCards[card]), badge: index + 2 })) });
     }
     const movingNow = moving && moves.length > 0;
@@ -1212,7 +1216,8 @@ const links = {
         drop: live && myPlace && color === -1 ? { cell } : undefined,
         action: live && myProof && game.route && validTrace(game, game.route.color, path, cell) ? { type: "trace", cell } : undefined };
     });
-    const boards = [{ label: `연결판 · ${game.round}라운드`, style: "mosaic", columns: linkSize, cells: cells(game.pairs, game.paths, true) }];
+    // The route, the colour and the lead are all chosen on this grid, so it stays on the table (public/match-view.js `keep`).
+    const boards = [{ label: `연결판 · ${game.round}라운드`, style: "mosaic", keep: true, columns: linkSize, cells: cells(game.pairs, game.paths, true) }];
     if (game.phase === "lead") boards.push({ label: "지난 판", style: "mosaic", columns: linkSize, compact: true, cells: cells(game.last.pairs, game.last.paths) });
     const groups = [];
     if (myPlace) groups.push({ label: `색 말 놓기 · ${game.used.length}/${game.needed}`,
