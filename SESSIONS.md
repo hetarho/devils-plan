@@ -196,6 +196,7 @@
 | T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 
 ## log
+- 261207 GAMES r27 GAMES-21+ GAMES-2✎, PLAY r10 PLAY-9✎ → T111-T115 (level values shown where a game difficulty is chosen)
 - 261207 gusta-update-ssot GAMES PLAY start (request: show game difficulty values)
 - 261206 T082 T083 T084 integrated
 - 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
@@ -215,4 +216,3 @@
 - 261206 T093 done
 - 261206 T097 done
 - 261206 T096 done
-- 261206 T095 done
