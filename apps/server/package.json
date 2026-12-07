@@ -1,0 +1,23 @@
+{
+  "name": "@archive/server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/main.js",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@archive/contracts": "workspace:*",
+    "@archive/engine": "workspace:*",
+    "@hono/node-server": "1.19.14",
+    "hono": "4.12.15"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "tsx": "4.21.0"
+  }
+}

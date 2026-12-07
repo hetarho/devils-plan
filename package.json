@@ -11,9 +11,9 @@
     "dev": "node server.mjs",
     "test": "node --test test.mjs games/matches/*.test.mjs && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:workspace",
     "typecheck": "tsc -b",
-    "lint": "eslint packages vitest.config.ts eslint.config.mjs --no-warn-ignored",
-    "format": "prettier --write package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages",
-    "format:check": "prettier --check package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages",
+    "lint": "eslint packages apps vitest.config.ts eslint.config.mjs --no-warn-ignored",
+    "format": "prettier --write package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages apps",
+    "format:check": "prettier --check package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages apps",
     "test:workspace": "vitest run"
   },
   "dependencies": {

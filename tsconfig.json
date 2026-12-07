@@ -3,6 +3,7 @@
   "references": [
     { "path": "packages/engine" },
     { "path": "packages/contracts" },
+    { "path": "apps/server" },
     { "path": "tsconfig.tools.json" }
   ]
 }

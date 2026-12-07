@@ -1,0 +1,31 @@
+import { serve } from '@hono/node-server';
+import { createApp } from './app.ts';
+import { cryptoIds, memoryStore } from './rooms/index.ts';
+
+// The process boundary: the real clock, random IDs and the environment are read here only.
+
+const SHUTDOWN_GRACE_MS = 5000;
+const host = process.env.HOST ?? '127.0.0.1';
+const port = Number(process.env.PORT ?? 8787);
+const version = process.env.BUILD_VERSION ?? 'dev';
+
+const { app } = createApp({
+  clock: { now: () => Date.now() },
+  store: memoryStore(),
+  ids: cryptoIds,
+  version,
+});
+
+const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {
+  console.log(`두뇌게임 API · http://${host}:${String(info.port)} · ${version}`);
+});
+
+// Rooms live in this process, so stray failures are logged instead of ending it, and a stop signal
+// closes the listener first.
+process.on('unhandledRejection', (reason) => {
+  console.error('unhandledRejection', reason);
+});
+process.once('SIGTERM', () => {
+  setTimeout(() => process.exit(1), SHUTDOWN_GRACE_MS).unref();
+  server.close(() => process.exit(0));
+});
