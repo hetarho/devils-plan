@@ -1682,11 +1682,57 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-start-34c41dc5",
-      "head": "b9ca644ac7787e574f5b4bbbbe073755967fec38",
+      "head": "b2c45634b710c8aaeed9f168daef1eab25f6e27c",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T12:03:04.279Z",
-      "agentChecks": [],
+      "at": "2026-12-07T12:18:37.911Z",
+      "agentChecks": [
+        {
+          "id": "T133-golden-27",
+          "scenario": "pnpm golden writes fixtures for all 27 legacy games, and two runs give the same files",
+          "steps": [
+            "Run pnpm golden",
+            "Save the sha256 of every packages/engine/test/golden/*.gz",
+            "Run pnpm golden again and diff the hashes",
+            "Run node scripts/golden/check.mjs"
+          ],
+          "expected": "27 fixtures, the same hashes on both runs, and the shape check passes",
+          "observed": "27 files with the same sha256 on both runs; check.mjs printed '27 games checked'. The 25 committed fixtures have the same JSON content as a local regeneration but different gzip bytes (the zlib build differs between hosts), so the committed bytes were kept.",
+          "evidence": [
+            "shasum diff printed IDENTICAL",
+            "check.mjs: 27 games checked",
+            "cube-count: 4 records, 26 steps; flag-memory: 4 records, 88 steps"
+          ],
+          "status": "pass",
+          "reason": "script run by the worker",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T133-pnpm-test",
+          "scenario": "pnpm test passes for the T133 change",
+          "steps": [
+            "vibe check --tier task --diff-base b9ca644 --task T133 -- pnpm test"
+          ],
+          "expected": "every stage passes",
+          "observed": "legacy node tests, tsc, eslint and prettier pass. Vitest passes 312 of 313; the golden toy-engine test passes. The untouched T131 symmetry-sets.test.ts fails on last-digit float differences under Node 26.8.1. Node 24 is not available on this host.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-437357de-14a6-4327-89ef-4c48cffd63c6.log"
+          ],
+          "status": "fail",
+          "reason": "environment: Node 26/25 instead of Node 24 changes the float output of a T131 fixture test; T133 code is not involved",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
