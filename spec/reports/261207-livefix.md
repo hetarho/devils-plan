@@ -40,8 +40,9 @@
 - 261207 parked T105: T105 parked on AC3 only: at 390 wide with four seats each seat is 83px, so a 13px name such as 하늘을나는고래 or SuperGamer99 cannot be whole on one line, yet AC3 asks for both the 13px floor and whole names where they fitted (at 10px) before. Owner picks: allow "…" for those names at 390 (recommended, DESIGN-7 legible size) or another seat shape. All other ACs are met and committed; closing needs only the AC3 edit or call, then vibe task done T105.
 
 ## checks
-- Scope narrowed by the owner during T110. The release includes only completed tasks T105–T109 and T118. T110 remains on the original work branch; T116, T117 and T119–T126 remain open.
+- Scope narrowed by the owner during T110. The release includes completed tasks T105–T109 and T118 from this session and T116, T117 and T119–T122 from the parallel readview session. T110 and T123–T126 remain open.
 - Release smoke: played a real Piggy Bank practice room in Chromium at 390×664 and WebKit at 844×390. Passing via a seat shows the counts; they expire at 5000 ms of server time and stay hidden after refresh. A two-seat Wall Go room showed the countdown on both clients, including after a frozen tab resumed across a turn boundary.
+- Combined release smoke: Chromium showed the separate room cumulative score in the Piggy Bank information sheet and opened final standings before the cumulative score and remaining details in Gem Black Market at 390×664 and Heavy 13 at 844×390. Piggy Bank’s seat interaction and announcement expiry also passed on the combined tree.
 - The previous-answer chip in narrow Hidden Word scenes is recorded in T126. The owner stopped the broader audit and the unfinished visual work.
 - phase gate 1 6a53e828: pass (-)
 <!-- gusta:agent-acceptance -->

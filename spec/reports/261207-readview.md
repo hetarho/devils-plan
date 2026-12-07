@@ -1,5 +1,5 @@
 # REPORT 261207-readview
-> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T04:51:31.238Z | to:- | push:main
+> mode:autopilot | host:hq-dev1-pve2-vm2 | from:2026-12-07T04:51:31.238Z | to:2026-12-07T05:58:12Z | push:main
 
 ## done
 - task T116: completed · claude/sonnet@high (fdea2a624ff8)
@@ -39,6 +39,7 @@
 - 261206 parked review/play-info-261206: Wall Go, owner decisions not adopted: marking a region already closed or a running territory count while a round is on; any preview of a wall that would close a region. Across games (F53 F55): the 12px shell clock that is hidden on rivals' turns, and the 7.4px detail text of the shared match view — each needs a task with a sweep of every game.
 
 ## checks
+- The owner stopped the broader audit. Completed T116, T117 and T119–T122 were selected for joint integration. Unfinished T123 was preserved separately.
 - phase gate 1 6735efe4: pass (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
