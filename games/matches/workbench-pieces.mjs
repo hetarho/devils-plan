@@ -1,3 +1,4 @@
+import { levelValues } from "../../public/game-levels.js";
 import { botLevel, levelTable } from "../bot-level.mjs";
 import { randomSource, range, sum } from "../toolkit.mjs";
 
@@ -416,7 +417,7 @@ function createMagic(options) {
   const { players, seed, difficulty, now, botDifficulty } = options;
   const random = randomSource(seed);
   const solution = magicPattern(random);
-  const given = difficulty === "easy" ? 14 : 0;
+  const { given } = levelValues("magic", difficulty ?? "normal");
   const clues = new Set(random.shuffle(range(magicCells).filter(cell => cell !== magicStart)).slice(0, given));
   const level = botDifficulty ?? difficulty;
   return {
@@ -537,7 +538,7 @@ function magicLeave(game, id) {
 
 // Every piece is the same shape. Six stand upright and six lie flat in the lock, twelve in all.
 const keyCount = 12;
-const keyShapes = { bar: [[0, 0], [1, 0], [2, 0]], hook: [[0, 0], [0, 1], [0, 2], [1, 2]] };
+const keyShapes = { "일자 3칸": [[0, 0], [1, 0], [2, 0]], "ㄱ자 4칸": [[0, 0], [0, 1], [0, 2], [1, 2]] };
 const vaultLimit = 25 * 60 * 1000;
 const prizeTokens = 2;
 
@@ -590,7 +591,8 @@ const roomNotes = {
 function createVault(options) {
   const { players, seed, difficulty, now, botDifficulty } = options;
   const random = randomSource(seed);
-  const panel = difficulty === "easy" ? keyPanel(random, keyShapes.bar, 7) : keyPanel(random, keyShapes.hook, 8);
+  const { keyShape, panel: size } = levelValues("vault", difficulty ?? "normal");
+  const panel = keyPanel(random, keyShapes[keyShape], size);
   const level = botDifficulty ?? difficulty;
   return {
     kind: "vault", phase: "room", round: 1, random, botDifficulty: level, dueAt: now + vaultLimit,

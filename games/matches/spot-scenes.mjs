@@ -1,3 +1,4 @@
+import { levelValues } from "../../public/game-levels.js";
 import { range } from "../toolkit.mjs";
 
 const themes = [
@@ -74,7 +75,7 @@ export function drawSpotScene(deck, random, difficulty) {
   const count = SPOT_DIFFERENCE_COUNT;
   const occupied = random.shuffle(range(SPOT_CELL_COUNT).filter(cell => before[cell]));
   const rotated = occupied.filter(cell => theme.directional.has(before[cell].prop))
-    .slice(0, Math.min(count - 2, difficulty === "hard" ? 2 : difficulty === "normal" ? 1 : 0));
+    .slice(0, Math.min(count - 2, levelValues("spot-diff", difficulty).turned));
  const replaced = occupied.filter(cell => !rotated.includes(cell));
   const disappeared = replaced.shift();
   const appeared = random.pick(empty);

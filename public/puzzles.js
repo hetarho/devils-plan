@@ -1,13 +1,15 @@
+import { GAME_LEVEL_IDS, LEVEL_LABELS, levelValues } from "./game-levels.js";
+
 export const GAME_ID = "cube-count";
 export const ROUND_OPTIONS = [3, 5, 7];
 export const ROTATION_MS = 12000;
 export const MAX_GUESS = 99;
 
-export const DIFFICULTIES = Object.freeze({
-  easy: { label: "쉬움", size: 4, height: 3, min: 13, max: 23 },
-  normal: { label: "보통", size: 5, height: 4, min: 24, max: 38 },
-  hard: { label: "어려움", size: 6, height: 5, min: 39, max: 58 },
-});
+// Board size, height and cube count come from the shared level table (GAMES-21).
+export const DIFFICULTIES = Object.freeze(Object.fromEntries(GAME_LEVEL_IDS.map(level => {
+  const { size, height, cubes: [min, max] } = levelValues(GAME_ID, level);
+  return [level, Object.freeze({ label: LEVEL_LABELS[level], size, height, min, max })];
+})));
 
 function randomFromSeed(seed) {
   let value = seed >>> 0;

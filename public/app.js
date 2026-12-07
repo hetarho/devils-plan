@@ -10,6 +10,8 @@ import { PIECE_BONUS, STARTING_PIECES } from "./pieces.js";
 import { FX, animate, atlasSprite, banner, burst, flash, fxSprite, installEffects, rain, setSound, sound, soundOn } from "./effects.js";
 import { createTournamentView } from "./tournament-view.js";
 import { closeSheet, openSheet, sheetShows } from "./sheet.js";
+import { levelLabel, renderLevelList, renderLevelSummary } from "./level-view.js";
+import { GAME_LEVEL_IDS } from "./game-levels.js";
 
 const $ = id => document.getElementById(id);
 const screens = ["identity", "rooms", "settings", "lobby", "picker", "tournament", "game"];
@@ -433,6 +435,7 @@ function openPicker() {
   catalogue ??= createCatalogue($("game-catalogue"), $("catalogue-filters"));
   catalogue.reset();
   pickerForm.reset();
+  pickerLevel = undefined;
   practiceBotDifficulty.value = room.settings.botDifficulty ?? "normal";
   renderPicker();
   showScreen("picker");
@@ -460,6 +463,20 @@ function renderPicker() {
     "한 번 맞히면 생존 · 마지막 한 명이 남으면 종료" : game?.format ?? "";
   $("picker-choice").textContent = game?.name ?? "게임을 골라 주세요";
   $("picker-choice").classList.toggle("is-chosen", Boolean(selected));
+  renderPickerLevel(selected, progression);
+}
+
+// The level last shown in the picker summary. A change of level marks the values against it; a change of game or
+// progression starts over without marks, and any other change keeps the marks already shown.
+let pickerLevel;
+
+function renderPickerLevel(gameId, variant) {
+  const level = pickerForm.elements.difficulty.value;
+  const key = gameId + "|" + (variant ?? "");
+  const previous = pickerLevel?.key !== key ? undefined :
+    pickerLevel.level !== level ? pickerLevel.level : pickerLevel.previous;
+  pickerLevel = { key, level, previous };
+  renderLevelSummary($("picker-levels"), gameId, level, { variant, previous });
 }
 
 let countdownTimer;
@@ -706,6 +723,7 @@ function renderGame(oldRoom, serverTime) {
   $("game-origin").hidden = finished;
   $("game-origin").textContent = finished ? "" : gameOrigin(game);
   $("game-settings").textContent = [settings.title, settingsText(settings, finished ? undefined : gameDifficulty)].filter(Boolean).join(" · ");
+  renderGameLevel(`${room.code}/${room.matchId}/${gameIndex}/${room.startedAt}`, gameId, settings.matchVariant, gameDifficulty ?? settings.difficulty);
   $("game-layout").classList.toggle("finished-layout", !showBoard);
   $("game-layout").classList.toggle("garden-layout", Boolean(tabletopState));
   $("game-layout").classList.toggle("table-layout", Boolean(tabletopState || roulette));
@@ -797,7 +815,31 @@ function renderGame(oldRoom, serverTime) {
   }
 }
 
-// 한 판 더: the picker's difficulty options, preselected to the level just played.
+// The game information holds the applied level's values, folded and read-only, for every participant (GAMES-21).
+// A finished game of a random series that kept no applied level shows the drawn level's ranges.
+const shownLevels = new Set([...GAME_LEVEL_IDS, "random"]);
+let gameLevelKey;
+
+function renderGameLevel(gameKey, gameId, variant, level) {
+  const fold = $("game-level");
+  const key = GAME_BY_ID.has(gameId) && shownLevels.has(level) ? [gameKey, gameId, variant ?? "", level].join("|") : "";
+  if (key === gameLevelKey) return;
+  gameLevelKey = key;
+  fold.hidden = !key;
+  if (!sheetShows($("play-info"))) fold.open = false;
+  if (!key) return $("game-level-rows").replaceChildren();
+  $("game-level-title").textContent = "난이도 · " + levelLabel(level);
+  renderLevelList($("game-level-rows"), gameId, level, { variant });
+}
+
+// 한 판 더: the picker's difficulty options, preselected to the level just played, with the values of the chosen level.
+let replayLevel;
+
+function renderReplayLevel(previous) {
+  replayLevel = $("replay-difficulty").value;
+  renderLevelSummary($("replay-levels"), room.gameId, replayLevel, { variant: room.settings.matchVariant, previous });
+}
+
 function renderReplay(visible, played) {
   $("replay-choice").hidden = !visible;
   if (!visible) return;
@@ -809,6 +851,7 @@ function renderReplay(visible, played) {
   if (select.dataset.matchId !== String(room.matchId)) {
     select.dataset.matchId = String(room.matchId);
     select.value = Array.from(select.options).some(option => option.value === played) ? played : "normal";
+    renderReplayLevel();
   }
 }
 
@@ -1152,9 +1195,14 @@ function showInfoSheet(open, title = "게임 정보") {
   if (!open) return closeSheet(info);
   if (sheetShows(info)) return;
   $("info-toggle").setAttribute("aria-expanded", "true");
-  // In the sheet nothing stays folded: what was asked for is all there.
+  // In the sheet nothing stays folded: what was asked for is all there. The level's values fold again in the panel.
+  const level = $("game-level");
+  const refold = !level.open;
   for (const fold of info.querySelectorAll("details")) fold.open = true;
-  openSheet(title, info, () => $("info-toggle").setAttribute("aria-expanded", "false"));
+  openSheet(title, info, () => {
+    $("info-toggle").setAttribute("aria-expanded", "false");
+    if (refold) level.open = false;
+  });
 }
 // A table game ends on its table. Where the status is a single line, the winner and the standings would wait unseen
 // behind "게임 정보", so the result is brought out once, after the table has had its moment.
@@ -1257,6 +1305,7 @@ $("answer-form").addEventListener("submit", event => {
 $("reveal-now").addEventListener("click", event => roomAction("reveal", event.currentTarget, roundPosition()));
 $("next-round").addEventListener("click", event => roomAction("next", event.currentTarget, roundPosition()));
 $("rematch").addEventListener("click", event => roomAction("rematch", event.currentTarget));
+$("replay-difficulty").addEventListener("change", () => renderReplayLevel(replayLevel));
 $("replay").addEventListener("click", event => roomAction("replay", event.currentTarget, { difficulty: $("replay-difficulty").value }));
 
 async function poll() {

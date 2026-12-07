@@ -156,6 +156,7 @@
               </select>
             </label>
           </div>
+          <div id="picker-levels" class="level-summary" role="group" aria-label="난이도 값" aria-live="polite"></div>
           <p id="match-format" class="subtle"></p>
           <button class="frame primary" type="submit">선택한 게임 시작</button>
         </div>
@@ -240,6 +241,10 @@
             <div id="result" class="frame reveal-box" role="status" hidden></div>
             <p id="winner" class="winner display-text" hidden></p>
             <ul id="standings" class="players" hidden></ul>
+            <details id="game-level" class="game-level" hidden>
+              <summary id="game-level-title">난이도</summary>
+              <div id="game-level-rows"></div>
+            </details>
           </div>
           <div id="game-pieces" class="frame piece-panel" hidden>
             <p data-piece-summary role="status"></p>
@@ -249,7 +254,8 @@
             <button type="button" class="frame secondary full" id="reveal-now" hidden>지금 채점하기</button>
             <button type="button" class="frame primary full" id="next-round" hidden>다음 문제</button>
             <div id="replay-choice" class="replay-choice" hidden>
-              <label>게임 난이도 <select id="replay-difficulty"></select></label>
+              <div id="replay-levels" class="level-summary" role="group" aria-label="난이도 값" aria-live="polite"></div>
+              <label><span class="replay-caption">게임 난이도</span> <select id="replay-difficulty"></select></label>
               <button type="button" class="frame primary" id="replay">한 판 더</button>
             </div>
             <button type="button" class="frame primary full" id="rematch" hidden>다시 대결</button>
