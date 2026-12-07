@@ -117,7 +117,8 @@ function setup() {
     return peer;
   }
 
-  const act = { gameIndex: 0, turn: 0, action: { type: 'done' } };
+  // The fake state has no phase, round or turn, so the match turn key is the empty one (PLAY-8).
+  const act = { gameIndex: 0, turn: '/0/0', action: { type: 'done' } };
   return { clock, server, open, act };
 }
 

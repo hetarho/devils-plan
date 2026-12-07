@@ -67,9 +67,28 @@ const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
 export const gradeValue = (player: Player): number =>
   Math.min(100, Math.round(player.score * 100) + player.pieceBonus);
 
-const turnOf = (view: unknown): string | null => {
-  const turn = (view as { turn?: unknown } | null | undefined)?.turn;
-  return typeof turn === 'string' || typeof turn === 'number' ? String(turn) : null;
+/** One field of an engine state, read defensively: state types differ per game. */
+const field = (state: unknown, key: string): unknown =>
+  typeof state === 'object' && state !== null ? (state as Record<string, unknown>)[key] : undefined;
+const text = (value: unknown, fallback: string | number): string =>
+  typeof value === 'string' || typeof value === 'number' ? String(value) : String(fallback);
+
+/**
+ * The key a client echoes in `game.act` and the server checks against: `<phase>/<round>/<turn>` of the
+ * engine state (the legacy `matchTurn`). The view carries the same key, so the two cannot drift (PLAY-8).
+ */
+export const matchTurn = (state: unknown): string =>
+  `${text(field(state, 'phase'), '')}/${text(field(state, 'round'), 0)}/${text(field(state, 'turn'), 0)}`;
+
+/** The engine's view plus the turn key and round, as the legacy `runningMatch` sent it. */
+const runningMatch = (engine: AnyEngine, state: unknown, viewer: number | 'spectator') => {
+  const round = field(state, 'round');
+  return {
+    ...(engine.view(state, viewer) as object),
+    turn: matchTurn(state),
+    round: typeof round === 'number' ? round : 1,
+    ...(Boolean(field(state, 'result')) && { phase: 'finished' }),
+  };
 };
 
 export function createMatches(deps: MatchDeps) {
@@ -322,11 +341,10 @@ export function createMatches(deps: MatchDeps) {
       const seat = match.cast.indexOf(self.id);
       if (seat < 0) return reject(NOT_CAST, 'unavailable_move');
       const engine = engineOf(match);
-      const turn = turnOf(engine.view(match.state, seat));
       if (
         (message.matchId !== undefined && message.matchId !== match.id) ||
         message.gameIndex !== room.gameIndex ||
-        (turn !== null && String(message.turn) !== turn)
+        String(message.turn) !== matchTurn(match.state)
       )
         return reject(STALE, 'stale_turn');
       const now = clock.now();
@@ -409,6 +427,9 @@ export function createMatches(deps: MatchDeps) {
           totalScore: gameScores.reduce((sum, score) => sum + score, 0),
         };
       });
+      const key = payloadKey(match.gameId);
+      const viewer = playing ? seat : 'spectator';
+      const engine = engineOf(match);
       return {
         ...base,
         gameId: match.gameId,
@@ -419,7 +440,10 @@ export function createMatches(deps: MatchDeps) {
         playing,
         players,
         feedback: (self.feedback ?? null) as RoomView['feedback'],
-        [payloadKey(match.gameId)]: engineOf(match).view(match.state, playing ? seat : 'spectator'),
+        [key]:
+          key === 'match'
+            ? runningMatch(engine, match.state, viewer)
+            : engine.view(match.state, viewer),
       };
     },
 

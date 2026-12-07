@@ -1,5 +1,5 @@
-import type { ServerMessage } from '@archive/contracts';
-import type { AnyEngine, GameEngine } from '@archive/engine';
+import { type ServerMessage, roomViewSchema } from '@archive/contracts';
+import { type AnyEngine, type GameEngine, loadEngine } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { createLobby, memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
@@ -12,8 +12,10 @@ import { manualTimerClock } from './testing.ts';
 interface Pile {
   bots: boolean[];
   taken: number[];
+  seat: number;
+  phase: string;
+  round: number;
   turn: number;
-  moves: number;
   dueAt: number;
   result: { scores: number[]; messages: string[]; pieces: number[] } | null;
 }
@@ -29,17 +31,19 @@ const PILE = 6;
 function take(state: Pile, seat: number, count: number, now: number) {
   const next = structuredClone(state);
   next.taken[seat] = (next.taken[seat] ?? 0) + count;
-  next.moves += 1;
+  next.turn += 1;
+  next.phase = 'play';
   if (next.taken.reduce((a, b) => a + b, 0) >= PILE) {
     next.result = {
       scores: next.taken.map((value) => value / PILE),
       messages: next.taken.map((value) => `${String(value)}개`),
       pieces: next.taken.map((_, index) => Number(index === 0)),
     };
+    next.phase = 'finished';
     return { state: next, deadline: null };
   }
-  next.turn = (seat + 1) % next.taken.length;
-  next.dueAt = now + (next.bots[next.turn] ? BOT_MS : TURN_MS);
+  next.seat = (seat + 1) % next.taken.length;
+  next.dueAt = now + (next.bots[next.seat] ? BOT_MS : TURN_MS);
   return { state: next, deadline: next.dueAt };
 }
 
@@ -49,17 +53,26 @@ const pileEngine: GameEngine<Pile, Take, object, unknown> = {
   create(_options, _seed, seats, now) {
     const bots = seats.map((seat) => seat.bot);
     const dueAt = now + (bots[0] ? BOT_MS : TURN_MS);
-    const state = { bots, taken: seats.map(() => 0), turn: 0, moves: 0, dueAt, result: null };
+    const state = {
+      bots,
+      taken: seats.map(() => 0),
+      seat: 0,
+      phase: 'play',
+      round: 1,
+      turn: 0,
+      dueAt,
+      result: null,
+    };
     return { state, deadline: dueAt };
   },
   act(state, seat, action, now) {
-    if (seat !== state.turn) return { reason: '내 차례가 아니에요.' };
+    if (seat !== state.seat) return { reason: '내 차례가 아니에요.' };
     if (action.count !== 1 && action.count !== 2) return { reason: '1개나 2개를 가져가세요.' };
     return take(state, seat, action.count, now);
   },
   advance(state, now) {
     if (state.result || now < state.dueAt) return { state, deadline: state.dueAt };
-    return take(state, state.turn, 1, now);
+    return take(state, state.seat, 1, now);
   },
   leave(state) {
     return { state, deadline: state.dueAt };
@@ -67,9 +80,7 @@ const pileEngine: GameEngine<Pile, Take, object, unknown> = {
   view(state, viewer) {
     return {
       title: '더미',
-      phase: state.result ? 'finished' : 'play',
-      turn: `t${String(state.moves)}`,
-      round: 1,
+      phase: state.phase,
       dueAt: state.dueAt,
       mine: viewer === 'spectator' ? null : state.taken[viewer],
     };
@@ -80,7 +91,7 @@ const START = 1_800_000_000_000;
 const HOST = 'device-host-000001';
 const GUEST = 'device-guest-00001';
 
-function setup() {
+function setup(engines?: ReadonlyMap<string, AnyEngine>) {
   const clock = manualTimerClock(START);
   const timers = createRoomTimers(clock);
   const store = clearingStore(memoryStore(), timers);
@@ -92,7 +103,7 @@ function setup() {
     clock,
     store,
     timers,
-    engines: new Map<string, AnyEngine>([['gem-exchange', pileEngine]]),
+    engines: engines ?? new Map<string, AnyEngine>([['gem-exchange', pileEngine]]),
     random: () => seeds++,
     matchId: () => `match-${String(++matchIds)}`,
     publish: (room) => {
@@ -140,7 +151,7 @@ describe('match runtime', () => {
     expect(timers.dueAt(room.code)).toBe(START + TURN_MS);
     const opened = b.last();
     expect(opened).toMatchObject({ stage: 'question', gameId: 'gem-exchange', matchId: 'match-1' });
-    expect(opened?.match).toMatchObject({ turn: 't0', mine: 0 });
+    expect(opened?.match).toMatchObject({ turn: 'play/1/0', mine: 0 });
 
     // Out of turn: only the author hears the engine's reason, and nothing changes (PLAY-8).
     const before = structuredClone(room.match?.state);
@@ -149,7 +160,7 @@ describe('match runtime', () => {
       type: 'game.act',
       matchId: 'match-1',
       gameIndex: 0,
-      turn: 't0',
+      turn: 'play/1/0',
       action: { type: 'take', count: 1 },
     });
     expect(b.inbox.at(-1)).toEqual({
@@ -166,7 +177,7 @@ describe('match runtime', () => {
       type: 'game.act',
       matchId: 'match-1',
       gameIndex: 0,
-      turn: 't9',
+      turn: 'play/1/9',
       action: { type: 'take', count: 1 },
     });
     expect(a.inbox.at(-2)).toMatchObject({ type: 'rejected', code: 'stale_turn' });
@@ -178,16 +189,16 @@ describe('match runtime', () => {
       type: 'game.act',
       matchId: 'match-1',
       gameIndex: 0,
-      turn: 't0',
+      turn: 'play/1/0',
       action: { type: 'take', count: 2 },
     });
     expect(timers.dueAt(room.code)).toBe(START + 2_000 + TURN_MS);
-    expect(b.last()?.match).toMatchObject({ turn: 't1', mine: 0 });
+    expect(b.last()?.match).toMatchObject({ turn: 'play/1/1', mine: 0 });
     b.send({
       type: 'game.act',
       matchId: 'match-1',
       gameIndex: 0,
-      turn: 't1',
+      turn: 'play/1/1',
       action: { type: 'take', count: 2 },
     });
     expect(timers.dueAt(room.code)).toBe(START + 2_000 + BOT_MS);
@@ -197,7 +208,7 @@ describe('match runtime', () => {
     const pushed = published.length;
     clock.advance(BOT_MS);
     expect(published.length).toBe(pushed + 1);
-    expect(a.last()?.match).toMatchObject({ turn: 't3' });
+    expect(a.last()?.match).toMatchObject({ turn: 'play/1/3' });
     expect(timers.dueAt(room.code)).toBe(START + 3_000 + TURN_MS);
 
     // The host's turn runs out: the countdown default ends the pile and the match settles.
@@ -229,7 +240,12 @@ describe('match runtime', () => {
     expect(timers.size()).toBe(1);
     expect(clock.pending()).toBe(1);
 
-    a.send({ type: 'game.act', gameIndex: 0, turn: 't0', action: { type: 'take', count: 1 } });
+    a.send({
+      type: 'game.act',
+      gameIndex: 0,
+      turn: 'play/1/0',
+      action: { type: 'take', count: 1 },
+    });
     expect(timers.size()).toBe(1);
     expect(clock.pending()).toBe(1);
 
@@ -247,5 +263,61 @@ describe('match runtime', () => {
     expect(a.inbox.at(-1)).toMatchObject({ type: 'error', message: '아직 준비 중인 게임이에요.' });
     expect(room.stage).toBe('lobby');
     expect(room.settings.games).toEqual([]);
+  });
+
+  it('carries the turn key and round in the match view of a ported game and checks the same key (PLAY-8)', async () => {
+    const spot = await loadEngine('spot-diff');
+    const { clock, room, matches, host, a, b } = setup(new Map([['spot-diff', spot]]));
+    a.send({ type: 'room.start', game: 'spot-diff' });
+    expect(room.stage).toBe('question');
+    const state = () => room.match?.state as { phase: string; round: number; turn: number };
+    const key = () => `${state().phase}/${String(state().round)}/${String(state().turn)}`;
+
+    // A seat and a spectator both get a view that passes the room view schema.
+    const ghost = { ...host.self, id: 'watcher-device-01' };
+    for (const view of [
+      matches.view({ room, self: host.self }),
+      matches.view({ room, self: ghost }),
+    ]) {
+      expect(roomViewSchema.safeParse(view).success).toBe(true);
+      expect(view.match).toMatchObject({ turn: key(), round: state().round || 1 });
+    }
+    expect(matches.view({ room, self: ghost }).playing).toBe(false);
+    const first = key();
+    expect(a.last()?.match).toMatchObject({ turn: first });
+
+    // An action that echoes the view's turn is applied.
+    a.send({
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: first,
+      action: { type: 'ready' },
+    });
+    expect(a.inbox.some((message) => message.type === 'rejected')).toBe(false);
+    const seats = () => (room.match?.state as { seats: { ready: boolean }[] }).seats;
+    expect(seats()[0]?.ready).toBe(true);
+
+    // Once the seats are ready and the timer fires the match moves on; an action echoing the earlier turn is refused untouched.
+    b.send({
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: first,
+      action: { type: 'ready' },
+    });
+    clock.advance(30_000);
+    expect(key()).not.toBe(first);
+    const before = structuredClone(room.match?.state);
+    a.send({
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: first,
+      action: { type: 'ready' },
+    });
+    expect(a.inbox.at(-2)).toMatchObject({ type: 'rejected', code: 'stale_turn' });
+    expect(a.inbox.at(-1)).toMatchObject({ type: 'view' });
+    expect(room.match?.state).toEqual(before);
   });
 });
