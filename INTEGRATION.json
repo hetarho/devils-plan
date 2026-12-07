@@ -934,10 +934,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-rbld-0936426d",
-      "head": "c8bd987a3030742435a26414d08c179b27e0e5a5",
+      "head": "026e920f4826ab559fb3e07b8c257e7b5f2bd0cb",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T10:42:38.735Z",
+      "at": "2026-12-07T10:44:43.829Z",
       "agentChecks": [],
       "verificationCommands": []
     }
