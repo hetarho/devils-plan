@@ -743,8 +743,8 @@
       "branch": "gusta-session-start-readmore-4f2c7c6f",
       "head": "89568c288c59fb315f2de0e4b96124e37951de0e",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T06:38:32.962Z",
+      "status": "ready",
+      "at": "2026-12-07T06:38:37.065Z",
       "agentChecks": [
         {
           "id": "T123-ac1",
