@@ -36,7 +36,6 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
-| T125 | Keep HIT, STAY bet amount and confirmation within reach | ARCH | T119 | todo | - |
 | T126 | Keep Hidden Word answers and the setter’s word in the compact table | ARCH | T110 | todo | - |
 
 ## work
@@ -48,7 +47,6 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
-- gusta-implement-task T125
 - gusta-implement-task T110
 - gusta-implement-task T119
 - gusta-implement-task T118

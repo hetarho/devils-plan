@@ -417,8 +417,10 @@ function view(game, id) {
       controls.push(control("폴드 · 이번 패 포기", { type: "fold" }, null, "red"));
       groups.push({ label: "베팅 데스크", controls });
       if (limit > game.wager) {
-        entry = { label: game.wager ? "레이즈할 총액" : "이번에 걸 칩", type: "number", min: game.wager + 1, max: limit, action: { type: "raise" },
-          field: "amount", submitLabel: game.wager ? "레이즈" : "베팅" };
+        // The legal range stands in the empty field, so the amount and its limit read together where the bet is typed.
+        const low = game.wager + 1;
+        entry = { label: game.wager ? "레이즈할 총액" : "이번에 걸 칩", type: "number", min: low, max: limit, action: { type: "raise" },
+          field: "amount", placeholder: low === limit ? String(limit) : low + "–" + limit, submitLabel: game.wager ? "레이즈" : "베팅" };
       }
     }
   }

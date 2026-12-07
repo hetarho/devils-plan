@@ -108,6 +108,22 @@ test("HIT, STAY enforces betting turn order and pays the shared pot for the best
   assert.equal(game.result.scores[b.id], 1);
 });
 
+test("HIT, STAY shows the legal bet range in the entry field for the seat to act and for nobody else", () => {
+  const game = hit.create(setup);
+  const [a, b] = game.order;
+  doMove(hit, game, a.id, "reveal", { index: 0 });
+  doMove(hit, game, b.id, "reveal", { index: 0 });
+  const first = hit.view(game, game.active).entry;
+  assert.equal(first.placeholder, "1–" + first.max);
+  assert.equal(first.min, 1);
+  const other = game.order.find(row => row.id !== game.active).id;
+  assert.equal(hit.view(game, other).entry, undefined);
+  doMove(hit, game, game.active, "raise", { amount: 2 });
+  const second = hit.view(game, game.active).entry;
+  assert.equal(second.placeholder, second.min === second.max ? String(second.max) : second.min + "–" + second.max);
+  assert.equal(second.min, 3);
+});
+
 test("Either Or carries real actions from reserve ballots through the final card match", async () => {
   const { either } = await import("./economy-either.mjs");
   const game = either.create({ ...setup, players: players.map(row => ({ ...row, bot: true })) });
