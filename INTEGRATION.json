@@ -934,11 +934,742 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-rbld-0936426d",
-      "head": "e88ad2fa4b01458dd7c45afbab835f78867f2ab3",
+      "head": "c5d3b4a73efd355224d74df28b2eec009aa24cb9",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T11:03:24.182Z",
-      "agentChecks": [],
+      "at": "2026-12-07T11:06:19.745Z",
+      "agentChecks": [
+        {
+          "id": "T127-ci-pnpm",
+          "scenario": "The CI run for the push installs with pnpm, passes pnpm test, and the rollout job still deploys the legacy image",
+          "steps": [
+            "Push to main",
+            "Open the GitHub Actions run",
+            "Check that the test job runs pnpm install --frozen-lockfile and pnpm test, and that the rollout job deploys the legacy image"
+          ],
+          "expected": "The CI test job passes with pnpm and the rollout deploys the legacy image",
+          "observed": "Not run in this unit; it can only be observed after landing.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Post-land GitHub Actions check; this unit has no access to CI.",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T132-AC1",
+          "scenario": "Every legacy room request maps to one client message or an HTTP call",
+          "steps": [
+            "Read the route regex in server.mjs (join, start, answer, turn, draft, reveal, next, leave, rematch, replay, pieces, seats, bot-level, tournament)",
+            "Compare each one with clientMessageSchema in packages/contracts/src/messages.ts and the HTTP schemas in room.ts",
+            "Write the mapping table into the T132 result"
+          ],
+          "expected": "All 14 legacy requests plus GET/POST /api/rooms have exactly one contract",
+          "observed": "The table in spec/tasks/done/T132 maps all 14 to room.*/game.* messages; the room list and room creation stay HTTP",
+          "evidence": [
+            "spec/tasks/done/T132.contracts-messages.md result table",
+            "packages/contracts/src/messages.ts"
+          ],
+          "status": "pass",
+          "reason": "code review by the worker before commit",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T132-AC2",
+          "scenario": "Legacy room views recorded from a running legacy server parse with the room and match view schemas",
+          "steps": [
+            "Start the legacy createGameServer on loopback with an injected clock and drive it over HTTP with a one-off recorder",
+            "Record a lobby (host and guest), a tournament interlude, the room list, an HTTP error, and for all 27 catalogue games the opening views and the result screen",
+            "Run vitest project contracts (views.test.ts) on test/fixtures/legacy-views.json"
+          ],
+          "expected": "Every recorded view parses and every finished view has stage finished",
+          "observed": "37 contracts tests pass: all 27 games across the quiz, heavy, wall, gomoku, roulette and arena/economy/private/workbench match families",
+          "evidence": [
+            "packages/contracts/src/views.test.ts",
+            "packages/contracts/test/fixtures/legacy-views.json"
+          ],
+          "status": "pass",
+          "reason": "Vitest against recorded fixtures",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T132-AC3",
+          "scenario": "pnpm test passes",
+          "steps": [
+            "vibe check --tier task --diff-base 22a22dc --task T132 -- pnpm test"
+          ],
+          "expected": "exit 0",
+          "observed": "ok in 23.5 s: legacy node tests, tsc -b, eslint, prettier check, vitest 8 files with 129 tests",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-2c9b87e8-05b6-479a-a6b3-9d3e5949ca54.log"
+          ],
+          "status": "pass",
+          "reason": "task-tier check before commit",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T156-server-http-lobby",
+          "scenario": "Server core: health, room create/list with the 200-room limit, lobby join validation, bot seats and levels, leave rules, 12 h expiry and device-bound seat tokens behave like the legacy server",
+          "steps": [
+            "vibe check --tier task --diff-base 69818d2c1f48611a62b087ed88613e463aa63de3 --task T156 -- pnpm test",
+            "pnpm -C apps/server build, then a loopback run of dist/main.js with node fetch calls to /api/health, POST /api/rooms and GET /api/rooms"
+          ],
+          "expected": "pnpm test passes, including Vitest server tests that match the recorded legacy lobby views and room list; the bundled server answers health with its version and creates and lists a room",
+          "observed": "pnpm test passed in 22.2 s (legacy node tests, tsc -b, eslint, prettier, vitest 10 files and 144 tests). The rebuilt lobby equals legacy-views.json lobby-host, lobby-guest and room-list. The smoke run returned {\"ok\":true,\"version\":\"smoke\"}, a 201 with a token, and the room in the list",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-b4705b6c-f4c4-4bf6-b9ac-e7d422f84bb8.log",
+            "apps/server/src/rooms/lobby.test.ts",
+            "apps/server/src/app.test.ts"
+          ],
+          "status": "pass",
+          "reason": "deterministic unit and in-process HTTP tests; no screen in this task",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T158-ui",
+          "scenario": "T158 is a server runtime with no screen of its own; the browser match flow is checked once the web ports land",
+          "steps": [
+            "No computer-use check applies: the running server does not wire the match runtime yet and no game engine is ported"
+          ],
+          "expected": "A browser acceptance of a live match runs after the web match renderer and an engine port land",
+          "observed": "not run",
+          "evidence": [
+            "apps/server/src/match/match.test.ts covers the behaviour with a test engine and a manual clock",
+            "pnpm test passed through vibe check --tier task (152 tests)"
+          ],
+          "status": "not-run",
+          "reason": "There is no user-visible surface in this task, and main.ts and ws/hub.ts wiring is outside its touches",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T159-golden-tournament",
+          "scenario": "Pure tournament rules reproduce the legacy day order, cuts, exile, return and best-of-three final",
+          "steps": [
+            "Replay 30 recorded scenarios (444 steps) from games/tournament.mjs against tournament.ts in Vitest",
+            "Compare each step's return value and view, and the whole state at each scenario's end"
+          ],
+          "expected": "Every step matches the golden records, including seeded 2, 6 and 16 player runs",
+          "observed": "13 Vitest files and 187 tests pass inside pnpm test, which also ran typecheck, lint and the format check",
+          "evidence": [
+            "vibe check --tier task --task T159 -- pnpm test exit 0",
+            "packages/engine/src/tournament.test.ts",
+            "packages/engine/test/fixtures/tournament.json"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T159-integration",
+          "scenario": "The server drives the tournament through a real room",
+          "steps": [
+            "Run the integration and e2e gate after the participating sessions are ready"
+          ],
+          "expected": "Tournament rooms run to a champion",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration is left to the shared final gate. T159 is a pure module with no screen.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Not duplicated: the unit golden records cover only the pure rules."
+        },
+        {
+          "id": "T160-ac1",
+          "scenario": "Casual, practice (한 판 더) and tournament rooms run through the composed server with a fake engine and manual clock",
+          "steps": [
+            "Start practice, play to the result, replay at hard, return to the picker",
+            "Run a casual match and rematch, checking pieces carry over",
+            "Run 2-player and 5-seat tournaments to a champion, including an all-computer table and the token default"
+          ],
+          "expected": "Practice seats computers, replays at the chosen level with fresh scores and the room bot level, and clears seats at the picker. Casual keeps pieces. The tournament follows the engine rules.",
+          "observed": "All 10 Vitest cases in apps/server/src/modes/modes.test.ts pass; the full pnpm test passed (14 files, 197 tests).",
+          "evidence": [
+            "vibe check --tier task --diff-base ce575ee --task T160 -- pnpm test"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T160-int1",
+          "scenario": "The built server plays a match end to end over a real socket, with a browser",
+          "steps": [
+            "Build and start the server",
+            "Connect two clients",
+            "Play a casual, practice and tournament match"
+          ],
+          "expected": "The running server completes each mode over WebSocket.",
+          "observed": "Not run: this unit has no browser or integration tools. main.ts is covered only through composeServer.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No integration tooling in this unit; left to the shared final gate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T161-restore-pglite",
+          "scenario": "A room changes, and a second server started on the same PostgreSQL (PGlite) database restores it with its timer and seat",
+          "steps": [
+            "Migrate an in-process PGlite with the committed drizzle migrations",
+            "Create a room, start a match, set the room three times in one turn, then flush",
+            "Boot a second pgStore and composeServer on the same database at idleMs - 500 ms",
+            "Resume the host by seat token, advance the clock, then flush"
+          ],
+          "expected": "The row holds each new state, three sets cost one transaction, the rooms younger than idleMs are restored in order, an idle room is deleted, the match and token timers are re-armed, the token resumes the seat and the restored timer settles the match",
+          "observed": "All assertions passed in apps/server/src/db/db.test.ts (3 tests)",
+          "evidence": [
+            "vibe check --tier task --task T161 -- pnpm test ok, Vitest 15 files / 200 tests, tree 65a17c919bb8"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T161-migrate-script",
+          "scenario": "node apps/server/dist/migrate.js applies the committed migrations to an empty database and to an up-to-date database",
+          "steps": [
+            "pnpm --filter @archive/server build",
+            "Start a PGlite socket server on a fresh data directory and run dist/migrate.js with DATABASE_URL",
+            "Run it again on the same data directory"
+          ],
+          "expected": "Both runs exit 0, with one applied migration and the tables rooms and seats",
+          "observed": "Both runs printed 'migrations applied', with 1 journal row and the tables rooms and seats; dist/main.js with DATABASE_URL also kept a room across a SIGTERM restart (stored as a jsonb object). An earlier attempt through the pglite-server CLI --run hung and was stopped; it was replaced by the in-process socket server script",
+          "evidence": [
+            "/tmp/t161-run/migrate-check.mjs output twice: applied: 1 tables: rooms,seats",
+            "/tmp/t161-run/boot-check.mjs output: list after restart showed room 411818"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T161-real-postgres-deploy",
+          "scenario": "Migrate and restore against the production PostgreSQL 17 container during a deploy",
+          "steps": [
+            "Run the deploy workflow's migrate step before rolling out api",
+            "Restart api and confirm the open rooms persist"
+          ],
+          "expected": "Rooms stay in play across the rollout",
+          "observed": "Not run: no PostgreSQL 17 container or deploy pipeline in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration and deploy stage: the deploy task owns the real database container",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T162-web-shell-browser",
+          "scenario": "Open the built web app against a real apps/server, enter an ID, join a room, reload the tab and see the same seat resumed; open a second tab and see it enter as a new player; deploy another version and see the app reload at the next screen change",
+          "steps": [
+            "Build apps/web with VITE_BUILD_VERSION set and serve it with apps/server behind one origin",
+            "Enter an ID, join a room by code, reload the tab",
+            "Open a second tab on the same device",
+            "Restart the server with another BUILD_VERSION and move to another screen"
+          ],
+          "expected": "The reload resumes the seat without re-entering the ID; the second tab shows the entry for the same room as a new player; the app keeps its screen until the next screen change, then reloads once",
+          "observed": "Not run in this unit: no browser or live server; behaviour covered only by the Vitest fake-server tests (apps/web/src/net/session.test.ts) and a vite build check",
+          "evidence": [
+            "apps/web/src/net/session.test.ts",
+            "apps/web/src/shell.test.ts",
+            "vibe check --tier task pnpm test ok, 216 tests"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage browser check; the unit has no computer-use tool and the entry/room screens are placeholders until T164",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T163-primitives-look",
+          "scenario": "The dev primitives page shows headings, buttons, frames, textures and effects with the legacy look at 390x844 and 1280x800",
+          "steps": [
+            "Open /?primitives on the Vite dev server in Chromium at 390x844 and again at 1280x800",
+            "Compare the computed styles of h1, .frame.panel, .primary, .secondary, input, .wordmark and .topbar with the legacy identity screen served on another port",
+            "Check that no asset request returns 4xx and that the Hahmlet font loads"
+          ],
+          "expected": "Same typography, nine-slice brass frame, charcoal texture and button surfaces as the legacy site at both sizes",
+          "observed": "No 4xx at either size and Hahmlet loaded. Frame uses brass-frame.webp. Computed styles equal the legacy ones apart from the host in url() and container-dependent widths (the identity screen's compact panel gives a 12px frame and a 14px .subtle). This was a computed-style and screenshot comparison, not a pixel diff.",
+          "evidence": [
+            "Playwright run in /tmp/t163-check (drive.mjs, compare.mjs); screenshots phone-page.png and desktop-sheet.png",
+            "Worker run before commit"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T163-sheet-behaviour",
+          "scenario": "The Base UI sheet opens, closes and traps focus with the legacy motion, and reduced motion removes it",
+          "steps": [
+            "Open the sheet from the primitives page at 390 wide and at 1280 wide",
+            "Press Tab repeatedly and note where focus lands",
+            "Close with Escape, then reopen and close with a press on the backdrop",
+            "Sample the sheet opacity and transform just after opening, with and without prefers-reduced-motion"
+          ],
+          "expected": "A bottom sheet on a narrow screen and a centered dialog on a wide one. Only the sheet body scrolls. Focus stays inside, Escape and backdrop close it, and focus returns to the opener. The rise is 28px over 0.2s, and reduced motion removes it.",
+          "observed": "Narrow screen: bottom sheet, 692px tall. Wide screen: centered 560px dialog. Only .sheet-body scrolls and the page does not. Tab cycles between the sheet's two controls (a first run without a settle delay misread this and was redone with one). Escape and a backdrop press close it and focus returns to the opener. The rise samples as 0.001 opacity and 28px, then 0.80 and 5.6px, then 1 and none. With reducedMotion set, the sheet opens at opacity 1 with no transform.",
+          "evidence": [
+            "Playwright run in /tmp/t163-check (drive.mjs, trap.mjs)",
+            "Worker run before commit"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T164-entry-lobby-picker-vs-legacy",
+          "scenario": "Entry, mode, room list, lobby and game picker with level values and covers match the legacy screens at 390x664, 844x390 and 1280x800. The host's bot seats, bot levels and game choice send the same changes as the legacy controls.",
+          "steps": [
+            "Open the web app against the local server and enter an ID",
+            "Pick casual and create a room",
+            "Add two bot seats, give them beginner and expert, set the room default to hard, then remove one seat",
+            "Open the picker, filter by the 공간 category, pick Cube Count at hard and press start",
+            "Run the same steps on the legacy site and compare screenshots and DOM metrics",
+            "Open practice, join from a second browser context, and use an invite link"
+          ],
+          "expected": "Same screens, level summary text and unavailable-game count as legacy. No horizontal overflow and no inner scroll area. The same room.seat, room.botLevel and room.start values are sent. Bot levels persist after the server round trip.",
+          "observed": "Level summary and unavailable-game count were identical to legacy at all three sizes. No overflow or inner scroll area at any size. Pixel difference to legacy was 0.6% or less on every screen except the entry (1-5%, a fade-in caught at a different frame). Bot levels stayed beginner and expert with default hard after the round trip. room.start with game cube-count and difficulty hard was sent, and the server replied that the game is not ready yet (match handlers not ported), so the start-to-game step was verified only as the message sent plus the notice shown. Practice went straight to the picker, the bot level showed only for games that add computer seats, and 연습 끝내기 sent room.leave. A second browser joined from the room list, and the invite link showed the invite and joined.",
+          "evidence": [
+            "/tmp/t164-drive/drive.mjs and flows.mjs Playwright driver scripts, run by the worker before commit",
+            "/tmp/t164-drive/shots side-by-side screenshots of the new and legacy sites"
+          ],
+          "status": "pass",
+          "reason": "Observed by the worker with a Playwright driver before commit; no Playwright spec was added.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T166-golden-views",
+          "scenario": "Each generic registry game's golden phase views render like the legacy match-view.js and each control sends the legacy action",
+          "steps": [
+            "Generate 50 phase views for 18 generic games from games/matches/registry.mjs (seed 37, 3 seats, normal)",
+            "Mount each view with the ported createMatchView on the vite dev play screen and the legacy createMatchView on the legacy page, both stages pinned to the same box, at 390x664, 844x390 and 1280x800",
+            "Compare the normalized panel DOM and the fit result (arrange, density, overflow, chips)",
+            "Click every enabled control in both renderers (draggables: hold, then first ready drop) and compare the sent actions"
+          ],
+          "expected": "Same DOM and fit as legacy, no page scroll, same actions sent",
+          "observed": "49/50 views same DOM and fit at all three sizes with no page scroll; the only difference is Either Or's cubes phase, where the 3D cube canvas waits for T167's createCube; 309 actions identical across 50 views",
+          "evidence": [
+            "/tmp/t166/report.json",
+            "/tmp/t166/report2.json",
+            "/tmp/t166/drive2.out"
+          ],
+          "status": "pass",
+          "reason": "Worker-run Playwright driver script before commit against recorded views; the cube-stage difference is recorded in result limits",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T166-janggi-drag-atlas",
+          "scenario": "Card Janggi program drag by touch and mouse (GAMES-18), and atlas sheets load only when their game is shown",
+          "steps": [
+            "Mount the card-program program view at 1280x800 and mouse-drag the first hand card to slot 1",
+            "Mount it at 390x664 with touch and CDP touch-drag the same card",
+            "Tap-select the second card and then slot 1",
+            "Log /assets/matches/ requests before any match draws and after a HIT, STAY view draws"
+          ],
+          "expected": "Drop target lights up and place-card with the slot index is sent by both drags and by tap-select; no atlas loads before a match, only that game's atlases afterward",
+          "observed": "Both drags lit one drop target and sent {type:place-card,card:0,index:0}; tap-select sent place-card for card 1; no atlas requests before drawing, HIT, STAY loaded only props-atlas and hit-atlas, Card Janggi loaded none",
+          "evidence": [
+            "/tmp/t166/drag.mjs output",
+            "/tmp/t166/shots/janggi-touch.png",
+            "/tmp/t166/shots/janggi-mouse.png"
+          ],
+          "status": "pass",
+          "reason": "Worker-run Playwright driver with network log before commit",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T178-AC1",
+          "scenario": "Validate the compose file and the images locally: the static image serves index.html with no-cache and hashed assets as immutable",
+          "steps": [
+            "docker compose -f deploy/next/compose.yml config --quiet with placeholder env",
+            "docker build -f deploy/next/api.Dockerfile and -f deploy/next/static.Dockerfile from the repository root",
+            "run the stack locally behind a caddy:2-alpine container that uses deploy/edge/conf.d/devils-plan-next.caddy, then curl /, /index.html, /assets/index-*.js, /assets/index-*.css and /assets/cube-cover.webp"
+          ],
+          "expected": "config passes; both images build; index.html returns Cache-Control: no-cache; hashed assets return public, max-age=31536000, immutable",
+          "observed": "config ok; api image 174 MB and static image 78.7 MB built; / and /index.html returned no-cache; index-*.js and index-*.css returned immutable with zstd; the unhashed public asset cube-cover.webp returned no-cache",
+          "evidence": [
+            "docker build logs in .tmp/t178/api-build.log and .tmp/t178/static-build.log",
+            "curl -D output recorded in the T178 result verified line"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T178-AC2",
+          "scenario": "Workflow review and dry run: memory check, migrate, api rollout with health wait, then static; api is not restarted when apps/server and packages are unchanged",
+          "steps": [
+            "actionlint on .github/workflows/deploy.yml and shellcheck -s sh on deploy/next/rollout.sh",
+            "run rollout.sh with ROLLOUT_LOCAL=1 and a fake MemAvailable of 200 MB",
+            "run rollout.sh for a first rollout with real memory",
+            "rerun with the same api tag and a new static tag, comparing the api container ID and StartedAt",
+            "rerun with a missing api tag to exercise the rollback"
+          ],
+          "expected": "lint is clean; low memory fails with a clear PostgreSQL mem_limit message; the first rollout migrates, waits for /api/health, then rolls out static; the same api tag leaves api untouched; a failed api step restores the previous tag",
+          "observed": "both linters were clean; low memory failed with exit 1 and the message 'Not enough memory on the VPS: starting db api static needs 384 MB (PostgreSQL's mem_limit is 128 MB in compose.yml) but 200 MB is available'; the first rollout applied migrations, printed {\"ok\":true,\"version\":\"t178api\"} and rolled out api then static; the rerun printed 'api unchanged at local; not restarted' and the container ID and StartedAt stayed the same while static moved to local2; the missing tag failed and restored API_TAG=local with api still running",
+          "evidence": [
+            "rehearsal output recorded in the T178 result verified line",
+            "vibe check --tier task pnpm test ok (tree 0b6751f9eab71dec9b739ae5885ad9a5d95aa486)"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T178-AC3",
+          "scenario": "The preview host answers /, /api/health and a WebSocket at /ws",
+          "steps": [
+            "after land, the owner applies the Caddy fragment and the DNS record",
+            "curl https://<preview domain>/ and /api/health",
+            "connect a ws client to wss://<preview domain>/ws and send hello"
+          ],
+          "expected": "/ returns 200, /api/health returns ok with the version, and /ws answers with welcome",
+          "observed": "Not run against the live host. In the local rehearsal the edge fragment served /, /api/health and a ws welcome at /ws.",
+          "evidence": [
+            "local rehearsal: ws client received {\"type\":\"welcome\",\"version\":\"t178api\",...}"
+          ],
+          "status": "not-run",
+          "reason": "post-land: needs the live workflow run, the owner's DNS record and Caddy fragment, and GHCR pull access on the VPS",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T179-backup-restore",
+          "scenario": "A daily compressed pg_dump keeps the last 7, and the newest dump restores the rooms into an empty database",
+          "steps": [
+            "Start the compose db locally and insert two rooms",
+            "Run `sh /backup once` in the backup service with 8 older dumps present",
+            "Create an empty database and run `sh /backup restore` with the newest dump",
+            "Select the rooms from the restored database",
+            "Run a dump with a wrong password"
+          ],
+          "expected": "7 dumps remain, both rooms are restored, and a failed dump leaves the existing dumps in place",
+          "observed": "7 dumps remained and both rooms (r1, r2) were restored. The failed dump left the existing dumps unchanged.",
+          "evidence": [
+            "docker compose -p t179 run backup once, restore and select output (session log)"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T179-health-workflow",
+          "scenario": "The scheduled Health workflow calls ${SITE_ORIGIN}/api/health every 30 minutes and fails when the response is not ok",
+          "steps": [
+            "Review .github/workflows/health.yml",
+            "Wait for the first scheduled run on GitHub after landing"
+          ],
+          "expected": "The run succeeds against a healthy site and fails when the site is down or its body lacks ok:true, so GitHub notifies the owner",
+          "observed": "Reviewed only; the workflow has not run on GitHub yet.",
+          "evidence": [
+            ".github/workflows/health.yml"
+          ],
+          "status": "not-run",
+          "reason": "A scheduled run only starts on GitHub after the workflow lands on main, and it needs the SITE_ORIGIN repository variable.",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T192-results-sheet-sizes",
+          "scenario": "Result sheet, 한 판 더 choice and tournament board on sample views at 390×664 and 1280×800",
+          "steps": [
+            "Open ?results-sample=casual|practice|tournament|interlude|token in Chromium at 390×664 and at 1280×800",
+            "Check the order of the winner and standings in the narrow sheet and the wide panel",
+            "Click 한 판 더, the rematch and settle buttons, the tournament begin and trial buttons, and the token choices",
+            "Read window.sent"
+          ],
+          "expected": "The narrow sheet opens once with the winner and standings first. The wide window keeps the information beside the table with the actions in view. Each button sends the legacy message. There are no page errors.",
+          "observed": "The narrow sheet opened with the winner, then the standings, then the table info. The wide practice screen showed 한 판 더, the level select and the way back in view. Sent: room.replay {difficulty:hard}, room.rematch, room.tournament settle/begin/trial/token(p2, null). The interlude and token screens drew with the legacy classes and scroll as one page. No page errors were logged.",
+          "evidence": [
+            "/tmp/t192/casual-390.png",
+            "/tmp/t192/practice-1280.png",
+            "/tmp/t192/interlude-1280.png",
+            "/tmp/t192/token-390.png"
+          ],
+          "status": "pass",
+          "reason": "Sample views drive the real components; the legacy server was not run side by side.",
+          "replaces": [],
+          "stage": "unit",
+          "required": false,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": "No automated e2e exists for these screens yet; this one-off driver pass stands in until the Playwright suite lands."
+        },
+        {
+          "id": "T192-legacy-side-by-side",
+          "scenario": "Result sheet, 한 판 더 and tournament board next to the legacy site for the same seed and seat, at 390×664 and 1280×800",
+          "steps": [
+            "Run the legacy server and the workspace server",
+            "Play a practice game and a bot tournament to its results and interlude screens",
+            "Compare the two sites at 390×664 and 1280×800"
+          ],
+          "expected": "The screens match the legacy ones in layout, text and controls.",
+          "observed": "Not run in this unit.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No live bot tournament was played and the legacy server was not started. Only the sample-view pass above was done.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Needs a capable host with both servers running; the sample-view check does not replace it."
+        },
+        {
+          "id": "T180-AC2-resume",
+          "scenario": "PLAY-13: on one device, a closed and reopened page goes back to its seat, and a second page opened while the first is open enters as a new player",
+          "steps": [
+            "pnpm run e2e (Chromium) tests/e2e/resume.spec.ts against the built web and server on PGlite"
+          ],
+          "expected": "The reopened page shows the same lobby with the player listed. The second page shows the ID entry and the first page keeps the lobby.",
+          "observed": "Passed in Chromium (2.6s)",
+          "evidence": [
+            "/tmp/t180-e2e3.log",
+            "/tmp/t180-e2e5.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC1-room-flow",
+          "scenario": "PLAY-3: two players enter, open and join a room, the host adds a bot, picks a game, plays to results, and both return to the lobby",
+          "steps": [
+            "pnpm run e2e tests/e2e/room-flow.spec.ts"
+          ],
+          "expected": "Both reach the results and return to the same lobby",
+          "observed": "The lobby, bot and picker part passes in Chromium. Any game start is rejected with '아직 준비 중인 게임이에요.' because every engine is still notPorted, so the play-to-results part is test.fixme.",
+          "evidence": [
+            "/tmp/t180-e2e2.log",
+            "/tmp/t180-e2e3.log"
+          ],
+          "status": "not-run",
+          "reason": "No game engine is ported yet. T180 now depends on T154.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC3-deploy",
+          "scenario": "PLAY-14: a server restart on the same database keeps the room mid-game, and a new build version reloads an open page at its next screen change",
+          "steps": [
+            "pnpm exec playwright test --project=chromium deploy"
+          ],
+          "expected": "The room survives the restart, and the page reloads only at its next screen change",
+          "observed": "Restarting with a new version kept the lobby room with both seats. The page did not reload while it stayed in the room, the picker included, and reloaded once when it left the room. The mid-game variant is test.fixme.",
+          "evidence": [
+            "/tmp/t180-e2e4.log"
+          ],
+          "status": "not-run",
+          "reason": "The mid-game part needs a ported game (T154)",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC4-ci",
+          "scenario": "CI installs Chromium and WebKit and pnpm run e2e:ci passes",
+          "steps": [
+            "GitHub Actions test job: playwright install --with-deps chromium webkit, then pnpm run e2e:ci"
+          ],
+          "expected": "Both projects pass",
+          "observed": "Not run. Locally the WebKit project fails to launch because webkit-2388 is not in the browser cache.",
+          "evidence": [
+            "/tmp/t180-e2e5.log"
+          ],
+          "status": "not-run",
+          "reason": "Post-land CI check. Installing browsers locally would be a global download.",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC1",
+          "scenario": "두 플레이어가 방에서 게임을 끝내고 같은 로비로 돌아간다.",
+          "steps": [
+            "T154 완료 후 게임 시나리오를 활성화하고 고정된 통합 후보에서 검증한다."
+          ],
+          "expected": "두 플레이어가 결과를 확인한 뒤 같은 로비로 돌아간다.",
+          "observed": "이번 기획 단위에서는 실행하지 않았다. 게임 엔진이 아직 준비되지 않았다.",
+          "evidence": [
+            "spec/tasks/T180.e2e-harness.md",
+            "spec/tasks/T154.engine-rect-spot.md"
+          ],
+          "status": "not-run",
+          "reason": "T154 선행 작업이 필요하며 통합 후보는 호스트가 검증한다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC3",
+          "scenario": "게임 중 서버를 재시작하고 버전 변경 후 다음 화면 전환에서 페이지를 새로고침한다.",
+          "steps": [
+            "T154 완료 후 게임 중 재시작 시나리오를 활성화하고 고정된 통합 후보에서 검증한다."
+          ],
+          "expected": "게임과 방이 유지되고 다음 화면 전환에서 새 버전이 로드된다.",
+          "observed": "이번 기획 단위에서는 실행하지 않았다. 기존 로비 단계 증거만 있다.",
+          "evidence": [
+            "spec/tasks/T180.e2e-harness.md"
+          ],
+          "status": "not-run",
+          "reason": "T154 선행 작업이 필요하며 통합 후보는 호스트가 검증한다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T180-AC4",
+          "scenario": "CI installs Chromium and WebKit, and pnpm run e2e:ci passes on both.",
+          "steps": [
+            "GitHub Actions deploy workflow e2e:ci step"
+          ],
+          "expected": "Chromium and WebKit both pass.",
+          "observed": "Not run. This check is post-land.",
+          "evidence": [
+            ".github/workflows/deploy.yml (12e66fd)"
+          ],
+          "status": "not-run",
+          "reason": "Post-land CI check, owned by the host.",
+          "replaces": [],
+          "stage": "post-land",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
