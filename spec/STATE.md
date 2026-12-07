@@ -69,7 +69,6 @@
 | T175 | Port the Garden stage screen | ARCH DESIGN PLAY GAMES | T166 T143 | todo | web-games-b |
 | T176 | Draw Hidden Word as cards, slips, envelopes and plates in the new stack | DESIGN ARCH | T147 T166 | todo | web-word |
 | T177 | Keep Hidden Word answers and the setter's word in the compact table in the new stack | DESIGN ARCH | T176 | todo | web-word |
-| T179 | Back up the database and watch the site's health | ARCH | T178 | todo | deploy |
 | T180 | Add the Playwright harness and the room flow scenarios | ARCH PLAY | T161 T192 T178 | todo | - |
 | T181 | Browser acceptance for Cube Count, Flags, Heavy 13, Roulette, Wall Go and Point Gomoku | ARCH PLAY GAMES | T180 T171 | todo | - |
 | T182 | Browser acceptance for Either Or, Mystery Market, Gem Black Market, Auction Bingo and HIT | ARCH GAMES | T180 T144 T175 | todo | - |
@@ -85,5 +84,5 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T179
+- gusta-implement-task T192
 - gusta-implement-task T131 T133

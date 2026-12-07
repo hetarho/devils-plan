@@ -1,0 +1,58 @@
+#!/bin/sh
+# Database backups for the rebuilt stack (ARCH-9), run by the `backup` service in compose.yml and
+# kept on the VPS under /srv/devils-plan-next/backups; no player data leaves the VPS.
+#   sh backup              dump now, then once a day, keeping the newest KEEP dumps
+#   sh backup once         dump and prune one time, then exit
+#   sh backup restore FILE load a dump into the (empty) database
+# One compressed plain-SQL pg_dump per UTC day, written aside and moved into place so a dump that
+# fails never replaces a good one. Connection settings come from the standard PG* variables.
+set -eu
+
+dir="${BACKUP_DIR:-/backups}"
+keep="${BACKUP_KEEP:-7}"
+interval="${BACKUP_INTERVAL:-86400}"
+
+dump() {
+  name="devils_plan-$(date -u +%Y-%m-%d).sql.gz"
+  raw="${dir}/.${name}.sql"
+  tmp="${dir}/.${name}.partial"
+  trap 'rm -f "$raw" "$tmp"' EXIT
+  # Not a pipe: POSIX sh has no pipefail, so a failed pg_dump would still leave a valid gzip.
+  pg_dump --no-owner --no-privileges --file "$raw" || return 1
+  gzip -c "$raw" > "$tmp" || return 1
+  gzip -t "$tmp" || return 1
+  mv "$tmp" "${dir}/${name}"
+  rm -f "$raw"
+  trap - EXIT
+  echo "backup: wrote ${name}"
+}
+
+prune() {
+  # Names carry the date, so the name order is the age order.
+  ls -1 "$dir" | grep '^devils_plan-.*\.sql\.gz$' | sort -r | tail -n +"$((keep + 1))" |
+    while read -r old; do
+      rm -f "${dir}/${old}"
+      echo "backup: removed ${old}"
+    done
+}
+
+case "${1:-}" in
+  restore)
+    file="${2:?usage: sh backup restore <file>}"
+    gunzip -c "$file" | psql --set ON_ERROR_STOP=1 --single-transaction --quiet
+    echo "backup: restored ${file}"
+    ;;
+  once)
+    mkdir -p "$dir"
+    dump
+    prune
+    ;;
+  *)
+    mkdir -p "$dir"
+    while true; do
+      # A failed dump is logged and retried the next round; the container stays up.
+      if dump; then prune; fi || true
+      sleep "$interval"
+    done
+    ;;
+esac
