@@ -673,10 +673,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-livefix-147f460d",
-      "head": "c86067677ac0502afff4f57f0a60d1ef76887bfd",
+      "head": "b8d526ac5fead2f2c96c13a94347f43406bb1c1b",
       "land": "main",
       "status": "working",
-      "at": "2026-12-07T05:22:24.895Z",
+      "at": "2026-12-07T05:31:17.363Z",
       "agentChecks": [],
       "verificationCommands": []
     },
