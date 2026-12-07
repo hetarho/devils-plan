@@ -74,6 +74,7 @@
 - 261207 decided T110 T126: T110 my first answer in an envelope: moved the clause to T126 (todo, dep T110) and added public/match-view.js to its touches (alt: put the first answer as a second slip beside my secret word on the table, duplicating the entry label | park T110 for the owner) - the first answer is part of the entry label drawn as one text by match-view.js, which T110 may not edit; T126 already reworks that guesser entry state.
 
 ## log
+- 261207 work groups polish resart safari hud closed by owner request; paused participants clockui livefix wordfit withdrawn
 - 261207 ideation arch-rebuild converted
 - 261207 gusta-create-task ARCH PLAY -> T127-T192 (13 lanes); T110 T126 discarded, carried into T176 T177
 - 261207 gusta-update-ssot ARCH r5 (ARCH-1✎ ARCH-3✎ ARCH-6+..ARCH-13+) and PLAY r15 (PLAY-13+ PLAY-14+)
@@ -93,4 +94,3 @@
 - 261207 T106 done
 - 261207 sketch arch-rebuild paused at stage 1: owner finishes remaining tasks before the rebuild
 - 261207 sketch arch-rebuild start
-- 261207 T105 done
