@@ -1747,10 +1747,11 @@
       "branch": "gusta-session-start-night-7c249206",
       "head": "e3e189c6a3213793703a62749d63f71312febc08",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T16:39:45.581Z",
+      "status": "paused",
+      "at": "2026-12-07T16:39:48.297Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
