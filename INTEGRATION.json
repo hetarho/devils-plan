@@ -1946,7 +1946,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 68911
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
     "cohort": [
@@ -2164,16 +2164,16 @@
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 74025,
+        "ms": 72685,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
-        "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-fe939d24-595c-463e-914a-21ca3512dcbb.log",
+        "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
+        "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7f4885f3-ff8e-4338-a602-0b3647b03afe.log",
         "tail": [
           "",
           " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
@@ -2181,8 +2181,8 @@
           "",
           " Test Files  94 passed (94)",
           "      Tests  873 passed | 4 skipped (877)",
-          "   Start at  03:54:55",
-          "   Duration  43.73s (tests 83%, transform 9%, import 8%)"
+          "   Start at  03:57:33",
+          "   Duration  43.86s (tests 83%, transform 8%, import 8%)"
         ],
         "failedTests": [],
         "cleanup": {
@@ -2198,37 +2198,99 @@
         "exitCode": 1,
         "cached": false,
         "timedOut": false,
-        "cancelled": true,
+        "cancelled": false,
         "stale": false,
-        "ms": 6692,
+        "ms": 537311,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
-        "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-24a7c673-d9b0-405d-8e9f-46e603382d79.log",
+        "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
+        "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-42b1634c-ec1a-496e-9a73-04ab15a173f2.log",
         "tail": [
-          "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
-          "[WebServer] 두뇌게임 API · http://127.0.0.1:4811 · e2e",
-          "[WebServer] e2e stack · http://127.0.0.1:4810 · data /var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/devils-plan-e2e-TPwZdG",
           "",
-          "Running 35 tests using 1 worker",
+          "    ────────────────────────────────────────────────────────────────────────────────────────────────",
           "",
-          "(node:67601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-          "(Use `node --trace-warnings ...` to show where the warning was created)"
+          "  2 failed",
+          "    [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running ",
+          "    [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both ",
+          "  33 passed (8.9m)",
+          " ELIFECYCLE  Command failed with exit code 1."
         ],
-        "failedTests": [],
+        "failedTests": [
+          "1) [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running",
+          "2) [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both"
+        ],
         "cleanup": {
           "scope": "process-group",
-          "signalled": true,
-          "escalated": true
+          "signalled": false,
+          "escalated": false
         }
       }
     ],
-    "agentChecks": [],
+    "agentChecks": [
+      {
+        "id": "T135-integration",
+        "scenario": "Heavy 13 room flow through the server and web",
+        "steps": [
+          "Not run: this unit has no integration tool and the port has no web or server screen yet"
+        ],
+        "expected": "Left to the shared final gate",
+        "observed": "not run",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T168-shelf-e2e-final-suite",
+        "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
+        "steps": [
+          "Collect with pnpm run e2e --list",
+          "Run the spec in the final Chromium suite"
+        ],
+        "expected": "Both sessions reach the ranking with the same standings",
+        "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+        "evidence": [
+          "tests/e2e/games/shelf.spec.ts"
+        ],
+        "status": "not-run",
+        "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T169-circuit-final-gate",
+        "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
+        "steps": [
+          "Run pnpm run --if-present e2e on the final integration candidate",
+          "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
+        ],
+        "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
+        "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
     "rounds": [
       {
         "candidate": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
@@ -2517,6 +2579,87 @@
             "duplicationReason": ""
           }
         ]
+      },
+      {
+        "candidate": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 72685,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
+            "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7f4885f3-ff8e-4338-a602-0b3647b03afe.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
+              "",
+              "",
+              " Test Files  94 passed (94)",
+              "      Tests  873 passed | 4 skipped (877)",
+              "   Start at  03:57:33",
+              "   Duration  43.86s (tests 83%, transform 8%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm run --if-present e2e",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 537311,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
+            "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-42b1634c-ec1a-496e-9a73-04ab15a173f2.log",
+            "tail": [
+              "",
+              "    ────────────────────────────────────────────────────────────────────────────────────────────────",
+              "",
+              "  2 failed",
+              "    [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running ",
+              "    [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both ",
+              "  33 passed (8.9m)",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "failedTests": [
+              "1) [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running",
+              "2) [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-07T19:07:16.927Z"
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
