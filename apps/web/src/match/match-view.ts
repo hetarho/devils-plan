@@ -1324,7 +1324,13 @@ export function createMatchView(
     if (view.entry) {
       const descriptor = view.entry;
       const form = element('form', undefined, 'match-entry');
-      const label = element('label', descriptor.label);
+      // An entry with a role (Hidden Word's first answer) keeps its words in a span the game's sheet can draw on.
+      const role = token(descriptor.role);
+      const label = element('label', role ? undefined : descriptor.label);
+      if (role) {
+        form.dataset.role = role;
+        label.append(element('span', descriptor.label, 'match-entry-caption'));
+      }
       const input = element('input');
       input.type = descriptor.type === 'number' ? 'number' : 'text';
       if (input.type === 'number') input.inputMode = 'numeric';

@@ -3,6 +3,7 @@
 // is sent. Ported from the legacy match-art.js; the atlases are the copies under /assets/matches/.
 
 import type { Model, Surface } from './match-model.ts';
+import { wordCell } from '../games/word-compass/word-art.ts';
 
 export const PROPS_ATLAS = '/assets/matches/props-atlas.webp';
 const GEMS_ATLAS = '/assets/matches/gems-atlas.webp';
@@ -357,6 +358,7 @@ function cellArt(gameId: string, model: Model, parent: Surface | undefined): Art
       return model.text === '0' ? hitProp('deck-empty', false) : prop('card-deck', false);
   }
   if (gameId === 'coin-trace') return bankCell(model, parent);
+  if (gameId === 'word-compass') return wordCell(model, parent);
   return undefined;
 }
 

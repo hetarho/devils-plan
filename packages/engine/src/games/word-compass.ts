@@ -19,7 +19,9 @@ import {
 import { required } from './shared/required.ts';
 import type { ViewBoard, ViewCell } from './memory-hands.ts';
 
-export const ENGINE_VERSION = 1;
+// 2: the view names the objects the screen draws (role on my word, the last answer and the entry holding my first
+// answer; state on the seat setting now and the seats that have set).
+export const ENGINE_VERSION = 2;
 
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const THRESHOLD = 95;
@@ -597,8 +599,16 @@ function guessControls(
         },
       ],
       // The first answer stands in the entry's own label, where the second is written, instead of on a board of its own.
+      // Its role lets the screen lay that label on a word slip in the opened envelope.
       entry: draft
-        ? textEntry(`두 번째 답 · 첫 번째 답 ${draft}`, 'extra-guess', '피스 1개로 답 2개 제출')
+        ? {
+            ...textEntry(
+              `두 번째 답 · 첫 번째 답 ${draft}`,
+              'extra-guess',
+              '피스 1개로 답 2개 제출',
+            ),
+            role: 'first-answer',
+          }
         : textEntry('첫 번째 답', 'draft-guess', '두 번째 답 쓰기'),
     };
   }
@@ -743,13 +753,16 @@ function seatBoard(
       '자리',
       game.seats.length,
       game.seats.map((seat): ViewCell => {
-        const mark = seat.id === setting ? '출제 중' : done.has(seat.id) ? '출제 완료' : undefined;
+        const state = seat.id === setting ? 'setting' : done.has(seat.id) ? 'done' : undefined;
+        const mark = state === 'setting' ? '출제 중' : state === 'done' ? '출제 완료' : undefined;
         return {
           text: seat.name,
           detail: seat.left ? '자리 비움' : `${String(seat.points)}점`,
           tone: seat.left ? 'empty' : undefined,
           role: seat === own ? 'me' : 'seat',
           caption: seat === own ? ['나', mark].filter(Boolean).join(' · ') : mark,
+          // Names the mark drawn beside the caption: a quill for the seat setting now, a stamp once it has set.
+          ...(state && { state }),
         };
       }),
       'word-players',
@@ -844,11 +857,15 @@ function view(game: WordCompassState, id: string | undefined): WordCompassView {
   boards.push(phase === 'finished' ? publicScores(game) : seatBoard(game, own));
   // My own word comes first so that it can stand in the header line of the hints (match.css).
   if (own?.word)
-    boards.push(board('내 비밀 단어', 1, [{ text: own.word, tone: 'gold' }], 'word-secret'));
+    boards.push(
+      board('내 비밀 단어', 1, [{ text: own.word, tone: 'gold', role: 'secret' }], 'word-secret'),
+    );
   if (game.hints.length) boards.push(hintBoard(game));
   if (game.history.length) boards.push(answerBoard(game));
   if (phase === 'finished' && game.showSecret) {
-    boards.push(board('마지막 정답', 1, [{ text: game.secret, tone: 'gold' }]));
+    boards.push(
+      board('마지막 정답', 1, [{ text: game.secret, tone: 'gold', role: 'last-answer' }]),
+    );
   }
   if (!own) return result;
   if (phase === 'envelopes' && own.envelope === undefined) {
