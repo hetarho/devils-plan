@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T04:50Z | T107 | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 8ea522b06aec0a3b8af5c5aa |
+| livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:03Z | - | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 8ea522b06aec0a3b8af5c5aa |
 | readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:02Z | T119 | gusta-session-start-readview-8b02793a | 1902f452d37b | c97bf3bf329720491d0d3761 |
 
 ## inbox
@@ -85,8 +85,10 @@
 | T106 | livefix | gusta-session-start-livefix-147f460d | f6c1f2048fac | 2026-12-07T04:49Z |
 | T116 | readview | gusta-session-start-readview-8b02793a | f4322bbb6e3e | 2026-12-07T04:55Z |
 | T117 | readview | gusta-session-start-readview-8b02793a | ba7ad41b1a8f | 2026-12-07T05:01Z |
+| T107 | livefix | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 2026-12-07T05:03Z |
 
 ## log
+- 261207 T107 done
 - 261207 T117 done
 - 261207 T116 done
 - 261207 T106 done
@@ -106,4 +108,3 @@
 - 261207 T114 done
 - 261207 돼지 저금통의 방송 대조와 마지막 공개 결정까지 포함한 발행 기록을 ad9cef88로 갱신
 - 261207 GAMES-16 r30 no-op: 돼지 저금통 최종 순위에서 미개봉 저금통을 닫아 두는 현행 동작을 네 자리와 관전 시야에서 확인
-- 261207 GAMES-16/T105의 방송 대조와 발행 대기를 43c8fac7로 통합
