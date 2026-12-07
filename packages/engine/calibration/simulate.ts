@@ -4,9 +4,8 @@
 // Usage: pnpm calibrate <game> [--matches 400] [--seed 1] [--levels beginner,normal] [--seats N] [--variant V]
 // Not part of `pnpm test`; a full run takes minutes. The output depends only on the arguments.
 //
-// One adapter per game names its engine, table size, create options and the reference player. A game's
-// reference player is ported by its own task (T186–T189) and replaces its `pending` entry below; until then the
-// game's adapter reports that its reference is not ported and `demo` runs the harness with a first-control player.
+// One adapter per game names its engine, table size, create options and the reference player (ported by T186–T189).
+// `demo` runs the harness with a first-control player.
 
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -27,6 +26,8 @@ import {
   createCubeSeatReference,
   createFlagSeatReference,
 } from './reference-quiz.ts';
+import { createJanggiReference, createLinkReference } from './reference-arena-duels.ts';
+import { createPieceReference, createSymmetryReference } from './reference-pieces.ts';
 import { createHeavyReference } from './reference-heavy.ts';
 import { createRectReference, createSpotReference } from './reference-arena-races.ts';
 import { createRouletteReference } from './reference-roulette.ts';
@@ -47,13 +48,6 @@ const alternateLead: NonNullable<Adapter['players']> = (_seats, level, index, se
   const botFirst = shuffle(createRng(seed), [0, 1])[0] === 0;
   return botFirst === (index % 2 === 0) ? players : players.reverse();
 };
-
-/** The reference of a game whose port has not landed: every plan names the task that ports it. */
-const pending =
-  (game: string, task: string): Adapter['reference'] =>
-  () => {
-    throw new Error(`the ${game} reference player is not ported yet (${task})`);
-  };
 
 /** Demo reference for the harness: it plays the first control its own view offers and waits otherwise. It shows
  *  the loop works; it is not an average player and its rates are not calibration results. */
@@ -188,13 +182,13 @@ export const adapters: Record<string, Adapter> = {
   'card-program': {
     game: 'card-program',
     seats: 2,
-    reference: pending('Card Janggi', 'T189'),
+    reference: createJanggiReference,
     options: () => ({ leadSeated: true }),
   },
   'color-path': {
     game: 'color-path',
     seats: 2,
-    reference: pending('Color Link', 'T189'),
+    reference: createLinkReference,
     options: () => ({ leadSeated: true }),
   },
   // Piggy Bank: the clock steps by at most 1 s, since a beginner match can run past 50 000 s of table time.
@@ -221,13 +215,13 @@ export const adapters: Record<string, Adapter> = {
   'piece-fit': {
     game: 'piece-fit',
     seats: 4,
-    reference: pending('Piece Puzzle', 'T189'),
+    reference: createPieceReference,
     tick: 250,
   },
   symmetric: {
     game: 'symmetric',
     seats: 3,
-    reference: pending('Symmetry Puzzle', 'T189'),
+    reference: createSymmetryReference,
     tick: 250,
   },
   'loop-fence': {

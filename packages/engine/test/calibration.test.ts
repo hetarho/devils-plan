@@ -83,7 +83,7 @@ describe('calibration harness', () => {
     expect(await simulate(options)).toBe(recorded('legacy-demo.txt'));
   });
 
-  // Games whose reference player is ported (T186–T188): the whole recorded table, not only its header.
+  // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
@@ -103,6 +103,11 @@ describe('calibration harness', () => {
     ['loop-fence', undefined],
     ['equation-tower', undefined],
     ['auction-mosaic', undefined],
+    // T189
+    ['piece-fit', undefined],
+    ['symmetric', undefined],
+    ['card-program', undefined],
+    ['color-path', undefined],
   ] as const;
   it.each(ported)(
     'prints the same table as the legacy simulator for %s %s',
@@ -120,8 +125,4 @@ describe('calibration harness', () => {
     },
     120_000,
   );
-
-  it('names the task that ports a game whose reference player is missing', async () => {
-    await expect(simulate(parseOptions(['piece-fit', '--matches', '1']))).rejects.toThrow('T189');
-  });
 });
