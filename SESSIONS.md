@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | livefix | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T03:32Z | 2026-12-07T05:03Z | T109 | gusta-session-start-livefix-147f460d | 2234d86e1ded | 8ea522b06aec0a3b8af5c5aa |
-| readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:02Z | T119 | gusta-session-start-readview-8b02793a | 1902f452d37b | c97bf3bf329720491d0d3761 |
+| readview | hq-dev1-pve2-vm2 | autopilot | 2026-12-07T04:51Z | 2026-12-07T05:04Z | - | gusta-session-start-readview-8b02793a | 1902f452d37b | c97bf3bf329720491d0d3761 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -86,8 +86,10 @@
 | T116 | readview | gusta-session-start-readview-8b02793a | f4322bbb6e3e | 2026-12-07T04:55Z |
 | T117 | readview | gusta-session-start-readview-8b02793a | ba7ad41b1a8f | 2026-12-07T05:01Z |
 | T107 | livefix | gusta-session-start-livefix-147f460d | 6a53e828ee21 | 2026-12-07T05:03Z |
+| T119 | readview | gusta-session-start-readview-8b02793a | 1902f452d37b | 2026-12-07T05:04Z |
 
 ## log
+- 261207 T119 done
 - 261207 T107 done
 - 261207 T117 done
 - 261207 T116 done
@@ -107,4 +109,3 @@
 - 261207 T115 done
 - 261207 T114 done
 - 261207 돼지 저금통의 방송 대조와 마지막 공개 결정까지 포함한 발행 기록을 ad9cef88로 갱신
-- 261207 GAMES-16 r30 no-op: 돼지 저금통 최종 순위에서 미개봉 저금통을 닫아 두는 현행 동작을 네 자리와 관전 시야에서 확인
