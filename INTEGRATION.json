@@ -658,11 +658,18 @@
       "branch": "work/public-turn-clock",
       "head": "00143dd15de4e94c737b65cd9d6f40334d56ac6a",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T03:24:14.537Z",
+      "status": "landed",
+      "at": "2026-12-07T08:10:43.405Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "5633c80542d12a644ba7ca0dc4a65bc990ec3981",
+      "reconciled": {
+        "at": "2026-12-07T08:10:43.405Z",
+        "from": "paused",
+        "reason": "clockui head already on main",
+        "verified": false
+      }
     },
     "8ea522b06aec0a3b8af5c5aa": {
       "id": "8ea522b06aec0a3b8af5c5aa",
