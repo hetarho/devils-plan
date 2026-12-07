@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T131 | Port the shared helpers of the match families | ARCH | T129 | todo | - |
 | T133 | Generate golden records from the legacy engines | ARCH | T129 | todo | - |
 | T134 | Port the Cube Count and Flags engine | ARCH GAMES PLAY | T131 T132 T133 | todo | engine-obs |
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
@@ -83,6 +82,6 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T131 T133
+- gusta-implement-task T133
 - gusta-implement-task T154
 - gusta-implement-task T180

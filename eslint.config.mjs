@@ -17,13 +17,18 @@ const relativeOut = {
   group: ['../../*', '../../../*'],
   message: 'ARCH-6: reach other workspace packages by package name only.',
 };
-const boundary = (files, names) => ({
+// Engine files under src/games sit three levels inside their package, so only a path leaving the package is barred there.
+const deepRelativeOut = {
+  group: ['../../../../*'],
+  message: 'ARCH-6: reach other workspace packages by package name only.',
+};
+const boundary = (files, names, relative = relativeOut) => ({
   files,
   rules: {
     'no-restricted-imports': [
       'error',
       {
-        patterns: [...forbid(...names)['no-restricted-imports'][1].patterns, relativeOut],
+        patterns: [...forbid(...names)['no-restricted-imports'][1].patterns, relative],
       },
     ],
   },
@@ -45,6 +50,11 @@ export default tseslint.config(
   boundary(
     ['packages/engine/src/**/*.ts'],
     ['@archive/contracts', '@archive/server', '@archive/web'],
+  ),
+  boundary(
+    ['packages/engine/src/games/**/*.ts'],
+    ['@archive/contracts', '@archive/server', '@archive/web'],
+    deepRelativeOut,
   ),
   boundary(['packages/contracts/src/**/*.ts'], ['@archive/server', '@archive/web']),
   boundary(['apps/web/src/**/*.{ts,tsx}'], ['@archive/server']),

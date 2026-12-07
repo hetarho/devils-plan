@@ -1,0 +1,1409 @@
+{
+  "cases": [
+    {
+      "options": {
+        "players": [{ "id": "a", "name": "가", "bot": false }],
+        "seed": 7,
+        "difficulty": "easy",
+        "botDifficulty": "hard",
+        "rounds": 5
+      },
+      "withHouse": true,
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 0 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "setup",
+            "round": 0,
+            "turn": 0
+          },
+          "extra": null
+        },
+        {
+          "name": "step",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 0 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "play",
+            "round": 0,
+            "turn": 1,
+            "dueAt": 21000,
+            "botStart": 1000,
+            "botAt": 4000
+          },
+          "extra": null
+        },
+        {
+          "name": "step-delay",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 0 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": null
+        },
+        {
+          "name": "lookup",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 8 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "found": {
+              "for": { "id": "a", "name": "가", "bot": false, "points": 3 },
+              "forMissing": null,
+              "name": "가",
+              "nameMissing": ""
+            },
+            "botDelay": 1900
+          }
+        },
+        {
+          "name": "public-scores",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 8 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "publicBoard": {
+              "label": "참가자",
+              "columns": 2,
+              "cells": [
+                { "text": "가", "detail": "3점", "tone": "blue" },
+                { "text": "연습 상대", "detail": "8점", "tone": "blue" }
+              ]
+            },
+            "withSuffix": {
+              "label": "참가자",
+              "columns": 2,
+              "cells": [
+                { "text": "가", "detail": "3원", "tone": "blue" },
+                { "text": "연습 상대", "detail": "8원", "tone": "blue" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "finish-by-points",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 8 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0 }, "messages": { "a": "최종 3점", "house": "최종 8점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-opponent",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              {
+                "id": "house",
+                "name": "연습 상대",
+                "bot": true,
+                "house": true,
+                "points": 8,
+                "left": true
+              }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1 } }
+          },
+          "extra": {
+            "again": {
+              "seats": [
+                { "id": "a", "name": "가", "bot": false, "points": 3 },
+                {
+                  "id": "house",
+                  "name": "연습 상대",
+                  "bot": true,
+                  "house": true,
+                  "points": 8,
+                  "left": true
+                }
+              ],
+              "difficulty": "easy",
+              "botDifficulty": "hard",
+              "limit": 5,
+              "phase": "finished",
+              "round": 0,
+              "turn": 3,
+              "dueAt": 14000,
+              "botStart": 9000,
+              "botAt": 10500,
+              "result": { "scores": { "a": 1 } }
+            }
+          }
+        },
+        {
+          "name": "finish-by-points-left",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3, "left": true },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 8 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": {}, "messages": { "house": "최종 8점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-0",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 0 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0 }, "messages": { "a": "최종 0점", "house": "최종 0점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-4",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 4 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 4 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 4,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "최종 4점", "house": "최종 4점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-manual",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "house", "name": "연습 상대", "bot": true, "house": true, "points": 8 }
+            ],
+            "difficulty": "easy",
+            "botDifficulty": "hard",
+            "limit": 5,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0.5 }, "messages": { "x": "y" } }
+          },
+          "extra": null
+        }
+      ],
+      "draws": [238781, 913494, 612492]
+    },
+    {
+      "options": {
+        "players": [{ "id": "a", "name": "가", "bot": false }],
+        "seed": 7,
+        "difficulty": "easy"
+      },
+      "withHouse": false,
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 0 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "setup",
+            "round": 0,
+            "turn": 0
+          },
+          "extra": null
+        },
+        {
+          "name": "step",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 0 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "play",
+            "round": 0,
+            "turn": 1,
+            "dueAt": 21000,
+            "botStart": 1000,
+            "botAt": 4000
+          },
+          "extra": null
+        },
+        {
+          "name": "step-delay",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 0 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": null
+        },
+        {
+          "name": "lookup",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 8 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "found": {
+              "for": { "id": "a", "name": "가", "bot": false, "points": 8 },
+              "forMissing": null,
+              "name": "가",
+              "nameMissing": ""
+            },
+            "botDelay": 3300
+          }
+        },
+        {
+          "name": "public-scores",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 8 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "publicBoard": {
+              "label": "참가자",
+              "columns": 1,
+              "cells": [{ "text": "가", "detail": "8점", "tone": "blue" }]
+            },
+            "withSuffix": {
+              "label": "참가자",
+              "columns": 1,
+              "cells": [{ "text": "가", "detail": "8원", "tone": "blue" }]
+            }
+          }
+        },
+        {
+          "name": "finish-by-points",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 8 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "최종 8점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-0",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 0 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0 }, "messages": { "a": "최종 0점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-4",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 4 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 4,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1 }, "messages": { "a": "최종 4점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-manual",
+          "state": {
+            "seats": [{ "id": "a", "name": "가", "bot": false, "points": 8 }],
+            "difficulty": "easy",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0.5 }, "messages": { "x": "y" } }
+          },
+          "extra": null
+        }
+      ],
+      "draws": [238781, 913494, 612492]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" },
+          { "id": "c", "name": "다", "bot": true },
+          { "id": "d", "name": "라", "bot": true, "botDifficulty": "beginner" }
+        ],
+        "seed": 99,
+        "difficulty": "normal",
+        "botDifficulty": "expert",
+        "rounds": 0
+      },
+      "withHouse": true,
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 0 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "setup",
+            "round": 0,
+            "turn": 0
+          },
+          "extra": null
+        },
+        {
+          "name": "step",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 0 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "play",
+            "round": 0,
+            "turn": 1,
+            "dueAt": 21000,
+            "botStart": 1000,
+            "botAt": 4000
+          },
+          "extra": null
+        },
+        {
+          "name": "step-delay",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 0 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": null
+        },
+        {
+          "name": "lookup",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "found": {
+              "for": { "id": "a", "name": "가", "bot": false, "points": 3 },
+              "forMissing": null,
+              "name": "가",
+              "nameMissing": ""
+            },
+            "botDelay": 1300
+          }
+        },
+        {
+          "name": "public-scores",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "publicBoard": {
+              "label": "참가자",
+              "columns": 4,
+              "cells": [
+                { "text": "가", "detail": "3점", "tone": "blue" },
+                { "text": "나", "detail": "0점", "tone": "blue" },
+                { "text": "다", "detail": "0점", "tone": "blue" },
+                { "text": "라", "detail": "8점", "tone": "blue" }
+              ]
+            },
+            "withSuffix": {
+              "label": "참가자",
+              "columns": 4,
+              "cells": [
+                { "text": "가", "detail": "3원", "tone": "blue" },
+                { "text": "나", "detail": "0원", "tone": "blue" },
+                { "text": "다", "detail": "0원", "tone": "blue" },
+                { "text": "라", "detail": "8원", "tone": "blue" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "finish-by-points",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0.375, "b": 0, "c": 0, "d": 1 },
+              "messages": { "a": "최종 3점", "b": "최종 0점", "c": "최종 0점", "d": "최종 8점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-opponent",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              {
+                "id": "b",
+                "name": "나",
+                "botDifficulty": "expert",
+                "bot": true,
+                "points": 0,
+                "left": true
+              },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1, "c": 1, "d": 1 } }
+          },
+          "extra": {
+            "again": {
+              "seats": [
+                { "id": "a", "name": "가", "bot": false, "points": 3 },
+                {
+                  "id": "b",
+                  "name": "나",
+                  "botDifficulty": "expert",
+                  "bot": true,
+                  "points": 0,
+                  "left": true
+                },
+                { "id": "c", "name": "다", "bot": true, "points": 0 },
+                { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+              ],
+              "difficulty": "normal",
+              "botDifficulty": "expert",
+              "limit": 3,
+              "phase": "finished",
+              "round": 0,
+              "turn": 3,
+              "dueAt": 14000,
+              "botStart": 9000,
+              "botAt": 10500,
+              "result": { "scores": { "a": 1, "c": 1, "d": 1 } }
+            }
+          }
+        },
+        {
+          "name": "finish-by-points-left",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3, "left": true },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "b": 0, "c": 0, "d": 1 },
+              "messages": { "b": "최종 0점", "c": "최종 0점", "d": "최종 8점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-0",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 0 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0, "b": 0, "c": 0, "d": 0 },
+              "messages": { "a": "최종 0점", "b": "최종 0점", "c": "최종 0점", "d": "최종 0점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-4",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 4 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 4 },
+              { "id": "c", "name": "다", "bot": true, "points": 4 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 4 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 4,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 1, "b": 1, "c": 1, "d": 1 },
+              "messages": { "a": "최종 4점", "b": "최종 4점", "c": "최종 4점", "d": "최종 4점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-manual",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 },
+              { "id": "d", "name": "라", "botDifficulty": "beginner", "bot": true, "points": 8 }
+            ],
+            "difficulty": "normal",
+            "botDifficulty": "expert",
+            "limit": 3,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0.5, "b": 0, "c": 0, "d": 0 }, "messages": { "x": "y" } }
+          },
+          "extra": null
+        }
+      ],
+      "draws": [274435, 258239, 605653]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" },
+          { "id": "c", "name": "다", "bot": true }
+        ],
+        "seed": 123456,
+        "botDifficulty": "beginner",
+        "rounds": 99
+      },
+      "withHouse": false,
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "setup",
+            "round": 0,
+            "turn": 0
+          },
+          "extra": null
+        },
+        {
+          "name": "step",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "play",
+            "round": 0,
+            "turn": 1,
+            "dueAt": 21000,
+            "botStart": 1000,
+            "botAt": 4000
+          },
+          "extra": null
+        },
+        {
+          "name": "step-delay",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": null
+        },
+        {
+          "name": "lookup",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "found": {
+              "for": { "id": "a", "name": "가", "bot": false, "points": 3 },
+              "forMissing": null,
+              "name": "가",
+              "nameMissing": ""
+            },
+            "botDelay": 7050
+          }
+        },
+        {
+          "name": "public-scores",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "publicBoard": {
+              "label": "참가자",
+              "columns": 3,
+              "cells": [
+                { "text": "가", "detail": "3점", "tone": "blue" },
+                { "text": "나", "detail": "0점", "tone": "blue" },
+                { "text": "다", "detail": "8점", "tone": "blue" }
+              ]
+            },
+            "withSuffix": {
+              "label": "참가자",
+              "columns": 3,
+              "cells": [
+                { "text": "가", "detail": "3원", "tone": "blue" },
+                { "text": "나", "detail": "0원", "tone": "blue" },
+                { "text": "다", "detail": "8원", "tone": "blue" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "finish-by-points",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0.375, "b": 0, "c": 1 },
+              "messages": { "a": "최종 3점", "b": "최종 0점", "c": "최종 8점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-opponent",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              {
+                "id": "b",
+                "name": "나",
+                "botDifficulty": "expert",
+                "bot": true,
+                "points": 0,
+                "left": true
+              },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1, "c": 1 } }
+          },
+          "extra": {
+            "again": {
+              "seats": [
+                { "id": "a", "name": "가", "bot": false, "points": 3 },
+                {
+                  "id": "b",
+                  "name": "나",
+                  "botDifficulty": "expert",
+                  "bot": true,
+                  "points": 0,
+                  "left": true
+                },
+                { "id": "c", "name": "다", "bot": true, "points": 8 }
+              ],
+              "botDifficulty": "beginner",
+              "limit": 7,
+              "phase": "finished",
+              "round": 0,
+              "turn": 3,
+              "dueAt": 14000,
+              "botStart": 9000,
+              "botAt": 10500,
+              "result": { "scores": { "a": 1, "c": 1 } }
+            }
+          }
+        },
+        {
+          "name": "finish-by-points-left",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3, "left": true },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "b": 0, "c": 1 },
+              "messages": { "b": "최종 0점", "c": "최종 8점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-0",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 0 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0, "b": 0, "c": 0 },
+              "messages": { "a": "최종 0점", "b": "최종 0점", "c": "최종 0점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-4",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 4 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 4 },
+              { "id": "c", "name": "다", "bot": true, "points": 4 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 4,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 1, "b": 1, "c": 1 },
+              "messages": { "a": "최종 4점", "b": "최종 4점", "c": "최종 4점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-manual",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 },
+              { "id": "c", "name": "다", "bot": true, "points": 8 }
+            ],
+            "botDifficulty": "beginner",
+            "limit": 7,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0.5, "b": 0, "c": 0 }, "messages": { "x": "y" } }
+          },
+          "extra": null
+        }
+      ],
+      "draws": [81740, 202599, 164003]
+    },
+    {
+      "options": {
+        "players": [
+          { "id": "a", "name": "가", "bot": false },
+          { "id": "b", "name": "나", "bot": true, "botDifficulty": "expert" }
+        ],
+        "seed": 4294967295,
+        "difficulty": "hard",
+        "rounds": 1
+      },
+      "withHouse": true,
+      "steps": [
+        {
+          "name": "make",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "setup",
+            "round": 0,
+            "turn": 0
+          },
+          "extra": null
+        },
+        {
+          "name": "step",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "play",
+            "round": 0,
+            "turn": 1,
+            "dueAt": 21000,
+            "botStart": 1000,
+            "botAt": 4000
+          },
+          "extra": null
+        },
+        {
+          "name": "step-delay",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": null
+        },
+        {
+          "name": "lookup",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 8 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "found": {
+              "for": { "id": "a", "name": "가", "bot": false, "points": 3 },
+              "forMissing": null,
+              "name": "가",
+              "nameMissing": ""
+            },
+            "botDelay": 3300
+          }
+        },
+        {
+          "name": "public-scores",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 8 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "vote",
+            "round": 0,
+            "turn": 2,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500
+          },
+          "extra": {
+            "publicBoard": {
+              "label": "참가자",
+              "columns": 2,
+              "cells": [
+                { "text": "가", "detail": "3점", "tone": "blue" },
+                { "text": "나", "detail": "8점", "tone": "blue" }
+              ]
+            },
+            "withSuffix": {
+              "label": "참가자",
+              "columns": 2,
+              "cells": [
+                { "text": "가", "detail": "3원", "tone": "blue" },
+                { "text": "나", "detail": "8원", "tone": "blue" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "finish-by-points",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 8 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0, "b": 1 },
+              "messages": { "a": "최종 3점", "b": "최종 8점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-opponent",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              {
+                "id": "b",
+                "name": "나",
+                "botDifficulty": "expert",
+                "bot": true,
+                "points": 8,
+                "left": true
+              }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 1 } }
+          },
+          "extra": {
+            "again": {
+              "seats": [
+                { "id": "a", "name": "가", "bot": false, "points": 3 },
+                {
+                  "id": "b",
+                  "name": "나",
+                  "botDifficulty": "expert",
+                  "bot": true,
+                  "points": 8,
+                  "left": true
+                }
+              ],
+              "difficulty": "hard",
+              "limit": 1,
+              "phase": "finished",
+              "round": 0,
+              "turn": 3,
+              "dueAt": 14000,
+              "botStart": 9000,
+              "botAt": 10500,
+              "result": { "scores": { "a": 1 } }
+            }
+          }
+        },
+        {
+          "name": "finish-by-points-left",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3, "left": true },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 8 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "b": 1 }, "messages": { "b": "최종 8점" } }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-0",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 0 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 0 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 0, "b": 0 },
+              "messages": { "a": "최종 0점", "b": "최종 0점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-tied-4",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 4 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 4 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 4,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": {
+              "scores": { "a": 1, "b": 1 },
+              "messages": { "a": "최종 4점", "b": "최종 4점" }
+            }
+          },
+          "extra": null
+        },
+        {
+          "name": "finish-manual",
+          "state": {
+            "seats": [
+              { "id": "a", "name": "가", "bot": false, "points": 3 },
+              { "id": "b", "name": "나", "botDifficulty": "expert", "bot": true, "points": 8 }
+            ],
+            "difficulty": "hard",
+            "limit": 1,
+            "phase": "finished",
+            "round": 0,
+            "turn": 3,
+            "dueAt": 14000,
+            "botStart": 9000,
+            "botAt": 10500,
+            "result": { "scores": { "a": 0.5, "b": 0 }, "messages": { "x": "y" } }
+          },
+          "extra": null
+        }
+      ],
+      "draws": [235680, 187863, 134825]
+    }
+  ],
+  "misc": {
+    "privateDelay": {
+      "beginner": 7050,
+      "easy": 5200,
+      "normal": 3300,
+      "hard": 1900,
+      "expert": 1300
+    },
+    "control": [
+      { "label": "확인", "action": "go", "tone": "tone", "detail": "detail" },
+      { "label": "x" }
+    ],
+    "group": { "label": "g", "controls": [{ "label": "x" }] },
+    "board": [
+      { "label": "b", "columns": 2, "cells": [{ "text": "t" }], "style": { "w": 1 } },
+      { "label": "b", "columns": 2, "cells": [{ "text": "t" }] }
+    ],
+    "textEntry": [
+      {
+        "label": "l",
+        "type": "text",
+        "action": "a",
+        "field": "value",
+        "submitLabel": "s",
+        "maxLength": 20
+      },
+      {
+        "label": "l",
+        "type": "text",
+        "action": "a",
+        "field": "value",
+        "submitLabel": "s",
+        "maxLength": 5
+      }
+    ],
+    "numberEntry": {
+      "label": "l",
+      "type": "number",
+      "action": "a",
+      "field": "value",
+      "submitLabel": "s",
+      "min": 1,
+      "max": 9
+    },
+    "validIndex": [
+      { "args": [0, 3], "result": true },
+      { "args": [2, 3], "result": true },
+      { "args": [3, 3], "result": false },
+      { "args": [-1, 3], "result": false },
+      { "args": [1.5, 3], "result": false },
+      { "args": ["1", 3], "result": false },
+      { "args": [0, 0], "result": false }
+    ]
+  }
+}
