@@ -81,8 +81,7 @@
 | T189 | Port the calibration reference players: pieces, arena-duels | ARCH GAMES | T188 | todo | calibration |
 | T190 | Switch the domain to the new stack | ARCH | T179 T181 T182 T183 T184 | todo | - |
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
-| T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T192
+- gusta-implement-task T180
 - gusta-implement-task T131 T133

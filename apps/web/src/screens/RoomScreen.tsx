@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { PlayRoom } from '../play/index.ts';
+import { Tournament } from '../results/index.ts';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
 import { Lobby } from './Lobby.tsx';
@@ -49,6 +50,16 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
           setNotice(null);
           setPicking(true);
         }}
+      />
+    );
+  }
+  if (view.stage === 'interlude') {
+    return (
+      <Tournament
+        view={view}
+        session={session}
+        onNotice={setNotice}
+        onLeave={() => session.leave()}
       />
     );
   }
