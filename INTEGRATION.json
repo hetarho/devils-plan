@@ -726,8 +726,8 @@
       "branch": "gusta-session-start-liveend-384d5f4e",
       "head": "1422695a41fa353f9ad6b3fbd115fb9575a9ef88",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T05:58:19.345Z",
+      "status": "ready",
+      "at": "2026-12-07T05:58:23.424Z",
       "agentChecks": [],
       "verificationCommands": []
     }
