@@ -77,37 +77,6 @@
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
-| T065 | work | gusta-session-self-improve-hud-d71cd637 | 80dc9d30ac9d | 2026-12-06T07:44Z |
-| T066 | work | gusta-session-self-improve-hud-d71cd637 | 80dc9d30ac9d | 2026-12-06T07:44Z |
-| T062 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
-| T063 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
-| T064 | work | gusta-session-self-improve-hud-d71cd637 | e6b55dcd2b25 | 2026-12-06T07:52Z |
-| T067 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
-| T068 | work | gusta-session-self-improve-hud-d71cd637 | d02b2f99ff5f | 2026-12-06T08:44Z |
-| T086 | allcal | gusta-session-start-allcal-94d8067f | 848f6e6c3580 | 2026-12-06T09:22Z |
-| T087 | allcal | gusta-session-start-allcal-94d8067f | bff465ee70ac | 2026-12-06T09:30Z |
-| T090 | allcal | gusta-session-start-allcal-94d8067f | e3e0310fba02 | 2026-12-06T09:39Z |
-| T080 | work | gusta-session-self-improve-hud-d71cd637 | adbac23ebfb5 | 2026-12-06T09:44Z |
-| T081 | work | gusta-session-self-improve-hud-d71cd637 | adbac23ebfb5 | 2026-12-06T09:44Z |
-| T091 | allcal | gusta-session-start-allcal-94d8067f | 02c0bca90d72 | 2026-12-06T09:58Z |
-| T088 | allcal | gusta-session-start-allcal-94d8067f | c6e82e89c41c | 2026-12-06T10:11Z |
-| T089 | allcal | gusta-session-start-allcal-94d8067f | f3d1baa7ee3d | 2026-12-06T10:32Z |
-| T094 | allcal | gusta-session-start-allcal-94d8067f | d34bf39ca56c | 2026-12-06T10:45Z |
-| T095 | allcal | gusta-session-start-allcal-94d8067f | 40142587036a | 2026-12-06T10:58Z |
-| T096 | allcal | gusta-session-start-allcal-94d8067f | 57ec2e066938 | 2026-12-06T11:05Z |
-| T097 | allcal | gusta-session-start-allcal-94d8067f | 87d14c2916ad | 2026-12-06T11:12Z |
-| T093 | allcal | gusta-session-start-allcal-94d8067f | 32f152ad82f8 | 2026-12-06T11:20Z |
-| T092 | allcal | gusta-session-start-allcal-94d8067f | f19f587b2326 | 2026-12-06T11:40Z |
-| T104 | allcal | gusta-session-start-allcal-94d8067f | 06d42cd3e859 | 2026-12-06T12:21Z |
-| T098 | allcal | gusta-session-start-allcal-94d8067f | 0dbdaaa1e3c9 | 2026-12-06T12:35Z |
-| T102 | work | gusta-session-self-improve-hud-d71cd637 | 6492214dc2a0 | 2026-12-06T13:38Z |
-| T103 | work | gusta-session-self-improve-hud-d71cd637 | 6492214dc2a0 | 2026-12-06T13:38Z |
-| T099 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
-| T100 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
-| T101 | work | gusta-session-self-improve-hud-d71cd637 | cdb7086d7c6f | 2026-12-06T14:21Z |
-| T082 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
-| T083 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
-| T084 | work | gusta-session-self-improve-hud-d71cd637 | becea4ef97c7 | 2026-12-06T17:04Z |
 | T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
 | T112 | levels | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | 2026-12-07T01:29Z |
 | T113 | levels | gusta-session-start-levels-3001b4b9 | bcd9a6abb7b1 | 2026-12-07T01:30Z |
