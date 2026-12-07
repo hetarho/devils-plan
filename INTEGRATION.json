@@ -621,14 +621,14 @@
       "branch": "gusta-session-start-levels-3001b4b9",
       "head": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-07T03:08:39.223Z",
       "agentChecks": [],
       "verificationCommands": [
         "npm test"
       ],
       "reason": "scope-done",
-      "landed": "5060b93c625cd6780ef1677b705be7878773661d"
+      "landed": "10aead1db0ce89eb203ba4a7aa4c7148488b0045"
     },
     "beff28b75116f2132735d1f8": {
       "id": "beff28b75116f2132735d1f8",
@@ -648,126 +648,128 @@
       "landed": "1b114f3a84b7f4a6c863f33c5c24bd778fde907b"
     }
   },
-  "gate": {
-    "token": "b16e9bac-0beb-4a04-a4d8-3014235fae73",
-    "owner": "levels",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 3665402
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "0d3572eda9494f34ff443d68ed021738568123af",
-    "cohort": [
-      {
-        "id": "bd65ef63018c940dddc860f6",
-        "tag": "levels",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-levels-3001b4b9",
-        "head": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
-        "agentChecks": [],
-        "verificationCommands": [
-          "npm test"
-        ],
-        "publication": "merge"
-      }
-    ],
-    "at": "2026-12-07T03:08:44.033Z",
-    "deadline": "2026-12-07T04:08:34.146Z",
-    "candidate": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
-    "checks": [
-      {
-        "command": "npm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 10963,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "0d3572eda9494f34ff443d68ed021738568123af",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
-        "tree": "49e3bca069b957bcfa1b6ef0997d3120c4541d7c",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-53263506-006a-4c7d-8a06-b8de855bbffe.log",
-        "tail": [
-          "ℹ tests 300",
-          "ℹ suites 0",
-          "ℹ pass 300",
-          "ℹ fail 0",
-          "ℹ cancelled 0",
-          "ℹ skipped 0",
-          "ℹ todo 0",
-          "ℹ duration_ms 10717.723387"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
-        "checks": [
-          {
-            "command": "npm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 10963,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "0d3572eda9494f34ff443d68ed021738568123af",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
-            "tree": "49e3bca069b957bcfa1b6ef0997d3120c4541d7c",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-53263506-006a-4c7d-8a06-b8de855bbffe.log",
-            "tail": [
-              "ℹ tests 300",
-              "ℹ suites 0",
-              "ℹ pass 300",
-              "ℹ fail 0",
-              "ℹ cancelled 0",
-              "ℹ skipped 0",
-              "ℹ todo 0",
-              "ℹ duration_ms 10717.723387"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-07T03:09:05.371Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-b16e9bac-0beb-4a04-a4d8-3014235fae73",
-    "branch": "integration/b16e9bac-0beb-4a04-a4d8-3014235fae73",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "b16e9bac-0beb-4a04-a4d8-3014235fae73",
+      "owner": "levels",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 3665402
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "0d3572eda9494f34ff443d68ed021738568123af",
+      "cohort": [
+        {
+          "id": "bd65ef63018c940dddc860f6",
+          "tag": "levels",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-levels-3001b4b9",
+          "head": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
+          "agentChecks": [],
+          "verificationCommands": [
+            "npm test"
+          ],
+          "publication": "merge"
+        }
+      ],
+      "at": "2026-12-07T03:09:09.380Z",
+      "deadline": "2026-12-07T04:08:34.146Z",
+      "candidate": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
+      "checks": [
+        {
+          "command": "npm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 10963,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "0d3572eda9494f34ff443d68ed021738568123af",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
+          "tree": "49e3bca069b957bcfa1b6ef0997d3120c4541d7c",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-53263506-006a-4c7d-8a06-b8de855bbffe.log",
+          "tail": [
+            "ℹ tests 300",
+            "ℹ suites 0",
+            "ℹ pass 300",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 10717.723387"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
+          "checks": [
+            {
+              "command": "npm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 10963,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "0d3572eda9494f34ff443d68ed021738568123af",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "10aead1db0ce89eb203ba4a7aa4c7148488b0045",
+              "tree": "49e3bca069b957bcfa1b6ef0997d3120c4541d7c",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-53263506-006a-4c7d-8a06-b8de855bbffe.log",
+              "tail": [
+                "ℹ tests 300",
+                "ℹ suites 0",
+                "ℹ pass 300",
+                "ℹ fail 0",
+                "ℹ cancelled 0",
+                "ℹ skipped 0",
+                "ℹ todo 0",
+                "ℹ duration_ms 10717.723387"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-07T03:09:05.371Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-b16e9bac-0beb-4a04-a4d8-3014235fae73",
+      "branch": "integration/b16e9bac-0beb-4a04-a4d8-3014235fae73",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": [],
+      "held": true
+    },
     {
       "token": "e1fd1747-8125-4ee1-9582-c78173ac33ea",
       "owner": "levels",
@@ -3833,125 +3835,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-8c79248b-af51-4791-ba72-450b801a785f",
       "branch": "integration/8c79248b-af51-4791-ba72-450b801a785f",
-      "version": {
-        "skipped": "unset"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "47a260fd-16f6-4655-b1d9-07414718a2b8",
-      "owner": "rules28",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 72304
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "0e68982300dfe8f0de2879e02f9fb68c4321b2db",
-      "cohort": [
-        {
-          "id": "6cacfa17fb287ab7cc630664",
-          "tag": "rules28",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-rules28-2deca217",
-          "head": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
-          "agentChecks": [],
-          "verificationCommands": [
-            "npm test"
-          ],
-          "publication": "merge"
-        }
-      ],
-      "at": "2026-12-03T11:03:48.304Z",
-      "deadline": "2026-12-03T12:03:20.045Z",
-      "candidate": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 3925,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "0e68982300dfe8f0de2879e02f9fb68c4321b2db",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
-          "tree": "ca4b038300da20061cd0e3a7b8ee326c50bff5fc",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-3955f61c-8e07-4a3a-add6-6cbc79295d10.log",
-          "tail": [
-            "ℹ tests 13",
-            "ℹ suites 0",
-            "ℹ pass 13",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 3676.7165"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 3925,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "0e68982300dfe8f0de2879e02f9fb68c4321b2db",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "c8a3dd7c89b7cb333709f270486f2a6a16d2cc91",
-              "tree": "ca4b038300da20061cd0e3a7b8ee326c50bff5fc",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-3955f61c-8e07-4a3a-add6-6cbc79295d10.log",
-              "tail": [
-                "ℹ tests 13",
-                "ℹ suites 0",
-                "ℹ pass 13",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 3676.7165"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-03T11:03:43.658Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-47a260fd-16f6-4655-b1d9-07414718a2b8",
-      "branch": "integration/47a260fd-16f6-4655-b1d9-07414718a2b8",
       "version": {
         "skipped": "unset"
       },
