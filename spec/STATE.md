@@ -58,7 +58,6 @@
 | T153 | Port the Equation Tower engine | ARCH GAMES | T131 T132 T133 | todo | engine-bench |
 | T154 | Port the Rectangles and Spot the Difference engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
 | T155 | Port the Card Janggi and Color Link engine | ARCH GAMES | T131 T132 T133 | todo | engine-arena |
-| T164 | Port the entry, room list, lobby and game picker screens | ARCH PLAY GAMES | T163 | todo | web-shell |
 | T165 | Port the play surfaces, status strip and warnings | ARCH DESIGN PLAY | T164 | todo | web-match |
 | T166 | Port the match renderer and match art | ARCH DESIGN GAMES | T165 | todo | web-match |
 | T167 | Port the Cube Count and Flags screen | ARCH DESIGN PLAY GAMES | T166 T134 | todo | web-games-a |
@@ -89,5 +88,5 @@
 | T192 | Port the results, tournament and challenge screens | ARCH PLAY | T166 | todo | web-match |
 
 ## next
-- gusta-implement-task T164
+- gusta-implement-task T165
 - gusta-implement-task T131 T133

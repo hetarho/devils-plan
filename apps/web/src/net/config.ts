@@ -5,6 +5,8 @@ export interface NetConfig {
   reconnectBaseMs: number;
   reconnectMaxMs: number;
   reloadGuardMs: number;
+  roomListPollMs: number;
+  requestTimeoutMs: number;
 }
 
 export const NET_CONFIG: Readonly<NetConfig> = Object.freeze({
@@ -16,4 +18,8 @@ export const NET_CONFIG: Readonly<NetConfig> = Object.freeze({
   reconnectMaxMs: 10_000,
   /** A tab reloads for a new version at most once in this window, so a lagging static rollout cannot loop it. */
   reloadGuardMs: 5 * 60 * 1000,
+  /** The room list refreshes over HTTP this often while it is shown (legacy ROOM_LIST_POLL_MS). */
+  roomListPollMs: 1200,
+  /** An HTTP room request gives up after this long. */
+  requestTimeoutMs: 6500,
 });

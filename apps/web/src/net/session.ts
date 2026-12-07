@@ -1,6 +1,8 @@
-import type { ClientMessage, ServerMessage } from '@archive/contracts';
+import type { ClientMessage, CreateRoomRequest, ServerMessage } from '@archive/contracts';
 import type { AppStore } from '../store.ts';
 import type { Identity } from './identity.ts';
+import { fetchRooms, postRoom } from './rooms-api.ts';
+import type { FetchLike } from './rooms-api.ts';
 import { createConnection } from './socket.ts';
 import type { ConnectionDeps } from './socket.ts';
 
@@ -12,11 +14,14 @@ export interface SessionDeps {
   identity: Identity;
   version: string;
   socket: Pick<ConnectionDeps, 'url' | 'createSocket' | 'timers' | 'random'>;
+  /** The HTTP client of the room list and room creation. */
+  fetch?: FetchLike;
 }
 
 export type Session = ReturnType<typeof createSession>;
 
-export function createSession({ store, identity, version, socket }: SessionDeps) {
+export function createSession({ store, identity, version, socket, fetch }: SessionDeps) {
+  const http: FetchLike = fetch ?? ((input, init) => globalThis.fetch(input, init));
   /** The seat this connection's `hello` asked to resume, so a refusal forgets that one. */
   let resuming: string | null = null;
 
@@ -85,6 +90,26 @@ export function createSession({ store, identity, version, socket }: SessionDeps)
       connection.stop();
     },
     send: (message: ClientMessage) => connection.send(message),
+    /** Keeps the typed player ID for the next entry. */
+    rename: (name: string) => {
+      identity.saveName(name);
+      store.getState().setName(name.trim());
+    },
+    /** The open rooms over HTTP. */
+    rooms: () => fetchRooms(http),
+    /**
+     * Opens a room over HTTP, keeps the creator's seat token and reconnects, so the new connection's
+     * `hello` resumes that seat and the server sends its view (PLAY-13).
+     */
+    create: async (request: CreateRoomRequest) => {
+      const { token, state } = await postRoom(http, identity.deviceId(), request);
+      identity.saveName(request.name);
+      store.getState().setName(request.name.trim());
+      identity.seated({ room: state.code, token });
+      connection.stop();
+      connection.start();
+      store.getState().receiveView(state);
+    },
     /** Joins a room with the typed player ID, which is kept for the next entry. */
     join: (room: string, name: string) => {
       identity.saveName(name);

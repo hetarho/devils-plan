@@ -18,6 +18,7 @@ import {
   createIdentity,
   seatKey,
 } from './identity.ts';
+import type { FetchLike } from './rooms-api.ts';
 import { createSession } from './session.ts';
 import { reconnectDelay } from './socket.ts';
 import { RELOAD_STAMP_KEY, createReloader } from './version.ts';
@@ -28,7 +29,13 @@ function setup({
   local = new MemoryStorage(),
   session = new MemoryStorage(),
   now = 1_000_000,
-}: { local?: MemoryStorage; session?: MemoryStorage; now?: number } = {}) {
+  fetch,
+}: {
+  local?: MemoryStorage;
+  session?: MemoryStorage;
+  now?: number;
+  fetch?: FetchLike;
+} = {}) {
   const server = new FakeServer();
   const timers = new ManualTimers();
   const reloads: number[] = [];
@@ -43,6 +50,7 @@ function setup({
     identity,
     version: VERSION,
     socket: { url: 'ws://test/ws', createSocket: server.createSocket, timers, random: () => 1 },
+    ...(fetch && { fetch }),
   });
   client.start();
   return { server, timers, reloads, identity, store, client, local, session };
@@ -256,5 +264,36 @@ describe('a new version (PLAY-14)', () => {
     server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
     expect(reloads).toEqual([]);
     expect(store.getState().screen).toBe('room');
+  });
+});
+
+describe('room creation over HTTP', () => {
+  it('keeps the creator seat, reconnects so hello resumes it, and shows the room', async () => {
+    const state = lobbyView(ROOM, ['호스트']);
+    const fetch: FetchLike = () =>
+      Promise.resolve(new Response(JSON.stringify({ token: TOKEN, state }), { status: 201 }));
+    const { server, store, client, local } = setup({ fetch });
+    server.last.accept();
+    server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE });
+
+    await client.create({ name: ' 호스트 ', title: '방', mode: 'casual' });
+    expect(local.getItem(seatKey(ROOM))).toBe(TOKEN);
+    expect(local.getItem(LEGACY_ID_KEY)).toBe('호스트');
+    expect(store.getState()).toMatchObject({ screen: 'room', name: '호스트' });
+    expect(store.getState().view?.code).toBe(ROOM);
+    // A new socket opens and its hello resumes the created seat.
+    expect(server.sockets).toHaveLength(2);
+    server.last.accept();
+    expect(server.last.sent).toEqual([
+      { type: 'hello', deviceId: DEVICE, version: VERSION, resume: { room: ROOM, token: TOKEN } },
+    ]);
+  });
+
+  it('sends room.join only on an open socket', () => {
+    const { server, client } = setup();
+    expect(client.join(ROOM, '손님')).toBe(false);
+    server.last.accept();
+    expect(client.join(ROOM, '손님')).toBe(true);
+    expect(server.last.sent.at(-1)).toEqual({ type: 'room.join', room: ROOM, name: '손님' });
   });
 });

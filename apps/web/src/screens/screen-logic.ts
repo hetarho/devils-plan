@@ -1,0 +1,290 @@
+import type { PlayerView, RoomMode, RoomSummary, RoomView } from '@archive/contracts';
+import {
+  BOT_LEVELS,
+  GAMES,
+  GAME_BY_ID,
+  LEVEL_LABELS,
+  practiceSeatCount,
+  type BotLevel,
+  type Game,
+} from '@archive/engine';
+import { FX } from '../ui/effects.ts';
+
+// The decisions of the entry, room list, lobby and game picker screens as pure functions of plain data
+// (ported from public/app.js and catalogue-view.js), so the components only draw their results.
+
+export interface ModeCard {
+  id: RoomMode;
+  name: string;
+  /** The frame of the FX atlas drawn on the card. */
+  icon: number;
+  seats: string;
+  text: string;
+}
+
+export const MODES: readonly ModeCard[] = Object.freeze([
+  {
+    id: 'tournament',
+    name: '토너먼트',
+    icon: FX.trophy,
+    seats: '2~16명',
+    text: '1일차부터 탈락자가 나와요. 메인 매치와 감옥 매치, 유배지를 거쳐 마지막 한 명이 우승해요.',
+  },
+  {
+    id: 'casual',
+    name: '캐주얼',
+    icon: FX.living,
+    seats: '1~16명',
+    text: '방을 만들고 하고 싶은 게임을 골라 가볍게 즐겨요. 탈락 없이 몇 판이든 할 수 있어요.',
+  },
+  {
+    id: 'practice',
+    name: '게임 연습',
+    icon: FX.key,
+    seats: '혼자',
+    text: '아무 게임이나 혼자 해 봐요. 상대가 필요한 게임은 컴퓨터가 함께해요.',
+  },
+]);
+
+export const MODE_BY_ID: ReadonlyMap<string, ModeCard> = new Map(
+  MODES.map((mode) => [mode.id, mode]),
+);
+
+export const PRACTICE_TITLE = '게임 연습';
+
+/** The default name of a room made from a mode card. */
+export const defaultRoomTitle = (mode: RoomMode, playerName: string) =>
+  mode === 'tournament' ? `${playerName}님의 토너먼트` : `${playerName}님의 방`;
+
+/** The room code an invitation link carries (`?room=123456`), or null. */
+export function inviteFromSearch(search: string): string | null {
+  const code = new URLSearchParams(search).get('room');
+  return code !== null && /^\d{6}$/.test(code) ? code : null;
+}
+
+/** The link that opens the entry with `code` as the invited room. */
+export function inviteLink(origin: string, code: string): string {
+  const url = new URL('/', origin);
+  url.searchParams.set('room', code);
+  return url.toString();
+}
+
+export interface RoomRowState {
+  open: boolean;
+  state: string;
+}
+
+/** Whether a listed room admits a player, and its state text (PLAY-3). */
+export function roomRowState(item: Pick<RoomSummary, 'stage' | 'players' | 'capacity'>) {
+  const open = item.stage === 'lobby' && item.players < item.capacity;
+  const state =
+    item.stage === 'lobby'
+      ? open
+        ? '대기 중'
+        : '정원 마감'
+      : item.stage === 'finished'
+        ? '종료'
+        : '진행 중';
+  return { open, state } satisfies RoomRowState;
+}
+
+/** The invited room's row and whether the invite can be taken. */
+export function inviteState(items: readonly RoomSummary[], code: string) {
+  const room = items.find((item) => item.code === code);
+  return { title: room?.title ?? code, disabled: room !== undefined && room.stage !== 'lobby' };
+}
+
+export const botLevelLabel = (level: string | null | undefined): string =>
+  BOT_LEVELS.find(({ id }) => id === level)?.label ?? '';
+
+export const gameLevelLabel = (level: string): string =>
+  level === 'random' ? '게임마다 랜덤' : ((LEVEL_LABELS as Record<string, string>)[level] ?? level);
+
+export const isHost = (view: Pick<RoomView, 'hostId' | 'selfId'>) => view.hostId === view.selfId;
+
+export interface SeatModel {
+  slot: number;
+  player: PlayerView | null;
+  host: boolean;
+  /** The bot's own level when set, else the room default. */
+  level: BotLevel | null;
+  /** The label of the effective level, shown to a non-host. */
+  levelLabel: string;
+}
+
+/** One entry per seat of the room, the vacant ones included, in seat order (PLAY-3, GAMES-11). */
+export function seatModels(view: RoomView): SeatModel[] {
+  const baseline = view.settings.botDifficulty ?? 'normal';
+  const occupied = new Map(view.players.map((player) => [player.slot, player]));
+  return Array.from({ length: view.settings.capacity }, (_, index) => {
+    const slot = index + 1;
+    const player = occupied.get(slot) ?? null;
+    return {
+      slot,
+      player,
+      host: player?.id === view.hostId,
+      level: player?.botDifficulty ?? null,
+      levelLabel: botLevelLabel(player?.botDifficulty ?? baseline),
+    };
+  });
+}
+
+export const seatName = (player: PlayerView, selfId: string) =>
+  player.name + (player.id === selfId ? ' (나)' : player.bot ? ' (봇)' : '');
+
+export interface LobbyTexts {
+  intro: string;
+  status: string;
+  start: string;
+  playersHeading: string;
+}
+
+/** The lobby's words for the viewer, by mode and role. */
+export function lobbyTexts(view: RoomView): LobbyTexts {
+  const host = isHost(view);
+  const tournament = view.mode === 'tournament';
+  return {
+    intro: tournament
+      ? host
+        ? '2~16명이 모이면 시작해요. 빈자리는 봇으로 채울 수 있어요.'
+        : '방장이 토너먼트를 시작하기를 기다려요.'
+      : host
+        ? '참가자가 모이면 할 게임을 골라 시작하세요.'
+        : '방장이 고른 게임을 함께 시작해요.',
+    status: tournament
+      ? '매일 메인 매치와 감옥 매치에서 탈락자가 나오고, 마지막 한 명이 우승해요.'
+      : host
+        ? ''
+        : '방장이 게임을 고르기를 기다리는 중이에요.',
+    start: tournament ? '토너먼트 시작' : '게임 시작',
+    playersHeading: `참가자 ${String(view.players.length)} / ${String(view.settings.capacity)}명`,
+  };
+}
+
+/** The host's start button starts a tournament at once and opens the game picker in the other modes. */
+export const startOpensPicker = (view: Pick<RoomView, 'openLobby' | 'mode'>) =>
+  view.openLobby && view.mode !== 'tournament';
+
+/** The piece panel's words and button, or null where the lobby shows none (GAMES-6). */
+export function pieceSummary(view: RoomView, self: PlayerView | undefined, bonusCap: number) {
+  if (view.openLobby || self === undefined) return null;
+  const parts = [`내 피스 ${String(self.pieces)}개`];
+  if (self.piecesEarned) parts.push(`이번 게임 +${String(self.piecesEarned)}개 획득`);
+  if (self.pieceBonus && view.stage !== 'lobby') {
+    parts.push(`이번 게임 보너스 +${String(self.pieceBonus)}점 (100점 한도)`);
+  }
+  if (self.pieceReserved) parts.push('게임 시작 시 1개 사용');
+  return {
+    text: parts.join(' · '),
+    showButton: view.pieceTarget !== null && self.pieces !== 0,
+    reserved: self.pieceReserved,
+    button: self.pieceReserved ? '피스 사용 예약 취소' : `피스 1개 쓰기 (+${String(bonusCap)}점)`,
+  };
+}
+
+// ---- the game picker -------------------------------------------------------------------------
+
+export interface PickerChoice {
+  game: string;
+  difficulty: string;
+  botDifficulty: string;
+  matchVariant: string;
+}
+
+export const EXILE_VARIANT = 'exile';
+export const RECT_SUM_ID = 'rect-sum';
+
+/** Whether the picker lists the game as chosen: a full or too small table disables it (GAMES-2). */
+export function gameAvailable(game: Game, participants: number | null): boolean {
+  return participants === null || (game.seats >= participants && game.minSeats <= participants);
+}
+
+/** The seats the picker counts: everyone in a lobby, the one person in practice. */
+export const pickerCount = (view: RoomView, practice: boolean) =>
+  view.players.filter((player) => !player.bot || !practice).length;
+
+export interface PickerModel {
+  practice: boolean;
+  count: number;
+  participants: number | null;
+  /** The chosen game id, '' once a table change makes it unavailable. */
+  game: string;
+  variantEnabled: boolean;
+  exileEnabled: boolean;
+  variant: string;
+  showBotLevel: boolean;
+  format: string;
+  choiceName: string;
+  heading: string;
+  back: string;
+  intro: string;
+}
+
+export function pickerModel(
+  view: RoomView,
+  choice: Pick<PickerChoice, 'game' | 'matchVariant'>,
+): PickerModel {
+  const practice = view.mode === 'practice';
+  const count = pickerCount(view, practice);
+  const participants = practice ? null : count;
+  const chosen = GAME_BY_ID.get(choice.game);
+  const game = chosen && gameAvailable(chosen, participants) ? chosen : undefined;
+  const variantEnabled = game?.id === RECT_SUM_ID;
+  const exileEnabled = practice || (count >= 2 && count <= 3);
+  const variant = variantEnabled && exileEnabled ? choice.matchVariant : '';
+  const progression = variantEnabled ? variant : undefined;
+  return {
+    practice,
+    count,
+    participants,
+    game: game?.id ?? '',
+    variantEnabled,
+    exileEnabled,
+    variant,
+    showBotLevel: practice && game !== undefined && practiceSeatCount(game, progression) > count,
+    format:
+      progression === EXILE_VARIANT
+        ? '한 번 맞히면 생존 · 마지막 한 명이 남으면 종료'
+        : (game?.format ?? ''),
+    choiceName: game?.name ?? '게임을 골라 주세요',
+    heading: practice ? '연습할 게임' : '이번에 할 게임',
+    back: practice ? '← 연습 끝내기' : '← 대기실',
+    intro: practice
+      ? '아무 게임이나 골라 혼자 해 보세요. 상대가 필요한 게임은 컴퓨터가 함께해요.'
+      : `현재 참가자 ${String(count)}명 · 수용 인원에 맞는 게임을 고르세요.`,
+  };
+}
+
+/** What the picker's start button sends: the game, its level and the options its table enables. */
+export function startPayload(model: PickerModel, choice: PickerChoice) {
+  return {
+    game: model.game,
+    difficulty: choice.difficulty as 'easy' | 'normal' | 'hard',
+    ...(model.showBotLevel && { botDifficulty: choice.botDifficulty as BotLevel }),
+    ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
+  };
+}
+
+export interface LevelMemory {
+  key: string;
+  level: string;
+  previous: string | undefined;
+}
+
+/**
+ * The level last shown in the picker summary. A change of level marks the values against it; a change of
+ * game or progression starts over without marks, and any other change keeps the marks already shown.
+ */
+export function nextLevelMemory(
+  memory: LevelMemory | undefined,
+  gameId: string,
+  variant: string | undefined,
+  level: string,
+): LevelMemory {
+  const key = `${gameId}|${variant ?? ''}`;
+  const previous =
+    memory?.key !== key ? undefined : memory.level !== level ? memory.level : memory.previous;
+  return { key, level, previous };
+}
+
+export const CATALOGUE_ALL = `전체 ${String(GAMES.length)}`;
