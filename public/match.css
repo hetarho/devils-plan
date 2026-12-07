@@ -594,6 +594,35 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { grid-template-columns: minmax(0, 1fr); }
   [data-match-layout="bank"] [data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 54px; }
 }
+/* An upright phone cannot give four names a quarter of the width each: four seats become two by two, each seat a
+   name line over its points, its upper and lower bank side by side under it. The table keeps this one shape in every phase. */
+@media (orientation: portrait) and (max-width: 450px) {
+  [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) {
+    --bank-height: 50px;
+    grid-template-areas: "seat-a seat-a seat-b seat-b" "upper-a lower-a upper-b lower-b" "seat-c seat-c seat-d seat-d" "upper-c lower-c upper-d lower-d";
+  }
+  [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > * {
+    grid-area: var(--bank-area);
+  }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(1) { --bank-area: seat-a; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(2) { --bank-area: seat-b; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(3) { --bank-area: seat-c; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(4) { --bank-area: seat-d; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(5) { --bank-area: upper-a; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(6) { --bank-area: upper-b; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(7) { --bank-area: upper-c; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(8) { --bank-area: upper-d; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(9) { --bank-area: lower-a; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(10) { --bank-area: lower-b; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(11) { --bank-area: lower-c; }
+  [data-match-style="bank-table"] > .match-grid > :nth-child(12) { --bank-area: lower-d; }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] {
+    height: 50px; display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; padding-inline: 6px;
+  }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-label { grid-column: 1 / -1; }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-detail { grid-column: 1; grid-row: 2; }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-badge { grid-column: 2; grid-row: 2; }
+}
 .match-prop-black-coin, .match-prop-white-coin { --prop-size: 60px; }
 .match-prop-black-coin > .match-token-label { color: #f4ead8; }
 .match-prop-white-coin > .match-token-label { color: #2b2118; text-shadow: none; }
