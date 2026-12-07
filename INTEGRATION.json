@@ -1781,8 +1781,8 @@
       "branch": "gusta-session-start-gate-5e3914ec",
       "head": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-07T18:12:53.202Z",
+      "status": "ready",
+      "at": "2026-12-07T18:12:57.690Z",
       "agentChecks": [
         {
           "id": "T135-golden-shelf",
