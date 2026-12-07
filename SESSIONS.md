@@ -115,6 +115,7 @@
 | T113 | levels | gusta-session-start-levels-3001b4b9 | bcd9a6abb7b1 | 2026-12-07T01:30Z |
 
 ## log
+- 261207 GAMES-16 r30 no-op: 돼지 저금통 최종 순위에서 미개봉 저금통을 닫아 두는 현행 동작을 네 자리와 관전 시야에서 확인
 - 261207 GAMES-16/T105의 방송 대조와 발행 대기를 43c8fac7로 통합
 - 261207 T113 done
 - 261207 T112 done
@@ -134,4 +135,3 @@
 - 261206 Final local verification at f9d66e9 passes npm test (288/288), representative seed replay and spec consistency. The three stale-base warnings belong to pending Market and Wall Go UI tasks. The final head is ready; shared integration is owned by the existing verified HUD gate and plan-push remains frozen.
 - 261206 T098 done
 - 261206 T104 done
-- 261206 wall-board submitted 51666cf (review by wall-reviewer running); auction-table submitted fa16ace (review by auction-reviewer queued behind it); market-floor round 2 fixes in work
