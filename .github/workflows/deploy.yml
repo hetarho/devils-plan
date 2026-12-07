@@ -1,4 +1,4 @@
-# CI/CD. Every push and pull request runs `pnpm test` (ARCH-3). A push to main also builds the
+# CI/CD. Every push and pull request runs `pnpm test` and `pnpm run e2e:ci` (ARCH-3). A push to main also builds the
 # image, pushes it to GHCR and rolls it out over SSH to /srv/devils-plan-prod on the shared VPS.
 # Skip pushes that only change documentation or Cloudflare deployment files. Rooms live in
 # process memory, so a VPS rollout drops every game in progress.
@@ -31,6 +31,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      # ARCH-11: Playwright on Chromium and WebKit, which stands in for Safari (ARCH-2).
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm run e2e:ci
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: .tmp/playwright/
+          retention-days: 7
 
   build:
     needs: test
