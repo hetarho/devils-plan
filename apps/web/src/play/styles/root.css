@@ -1,0 +1,4 @@
+/* The React app mounts under #root, where the legacy page had the topbar and main as direct children of the body.
+   While a game is shown the root takes the body's place as the flex column play.css expects. */
+body:has(#game:not([hidden])) > #root { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body:has(#game:not([hidden])) > #root > main.shell { flex: 1 1 auto; min-height: 0; }

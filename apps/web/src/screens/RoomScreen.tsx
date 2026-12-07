@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '../net/session.ts';
+import { PlayRoom } from '../play/index.ts';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
 import { Lobby } from './Lobby.tsx';
@@ -8,7 +9,7 @@ import { isHost } from './screen-logic.ts';
 
 /**
  * The room as its lobby and game picker. Practice goes straight to the picker; in the other modes the host
- * opens it from the lobby. Any other stage is a game, which later tasks port (T165 onward).
+ * opens it from the lobby. Any other stage is a game, drawn in the play shell (T165).
  */
 export function RoomScreen({ store, session }: { store: AppStore; session: Session }) {
   const view = useApp(store, (state) => state.view);
@@ -51,13 +52,5 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
       />
     );
   }
-  return (
-    <section className="screen settings-screen" aria-labelledby="game-heading">
-      <h1 id="game-heading">{view.settings.title}</h1>
-      <p className="subtle intro">게임 화면은 이어지는 작업에서 옮겨 와요.</p>
-      <button type="button" className="muted-button" data-leave onClick={() => session.leave()}>
-        ← 방 나가기
-      </button>
-    </section>
-  );
+  return <PlayRoom store={store} session={session} view={view} />;
 }

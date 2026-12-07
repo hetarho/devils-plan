@@ -58,6 +58,16 @@ if (root && import.meta.env.DEV && new URLSearchParams(location.search).has('pri
       </StrictMode>,
     );
   });
+} else if (root && import.meta.env.DEV && new URLSearchParams(location.search).has('play-sample')) {
+  // The play shell on a sample view (T165), a development tool that is not part of the build.
+  void import('./play/PlaySample.tsx').then(({ PlaySample }) => {
+    installEffects();
+    createRoot(root).render(
+      <StrictMode>
+        <PlaySample />
+      </StrictMode>,
+    );
+  });
 } else if (root) {
   installEffects();
   createRoot(root).render(
