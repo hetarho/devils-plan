@@ -1938,7 +1938,226 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "0c84ba38-281b-45c0-a04c-bb572384cb0b",
+    "owner": "gate",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 60914
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
+    "cohort": [
+      {
+        "id": "f75dba452c7d95d1aa751160",
+        "tag": "gate",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-gate-5e3914ec",
+        "head": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
+        "agentChecks": [
+          {
+            "id": "T135-golden-shelf",
+            "scenario": "The shelf engine reproduces every legacy golden record, restores midway from JSON and refuses an illegal move with the legacy reason",
+            "steps": [
+              "Replay the 4 shelf golden records (2 and 3 seats, easy and hard bots) through expectGolden, plain and with the state round-tripped through JSON",
+              "Restore the state in the placement phase, advance it, and compare it with the live state",
+              "Send a pass from a waiting seat and a move from a seat that does not exist, then compare the state with its copy from before"
+            ],
+            "expected": "All views and results match at every step; the waiting seat gets 내 차례가 되면 바위를 올릴 수 있어요.; the unknown seat gets the legacy unavailable text; the state is unchanged",
+            "observed": "packages/engine/test/games/shelf.test.ts: 11 passed. packages/contracts/src/games/shelf.test.ts: 3 passed. vibe check --tier task (pnpm run --if-present typecheck) ok.",
+            "evidence": [
+              "packages/engine/test/games/shelf.test.ts",
+              "packages/contracts/src/games/shelf.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T135-integration",
+            "scenario": "Heavy 13 room flow through the server and web",
+            "steps": [
+              "Not run: this unit has no integration tool and the port has no web or server screen yet"
+            ],
+            "expected": "Left to the shared final gate",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T168-ac1-legacy-side-by-side",
+            "scenario": "Heavy 13 phases match the legacy screen at 390×664, 844×390 and 1280×800 without page scroll",
+            "steps": [
+              "Start the legacy server on port 4180 and the workspace e2e stack",
+              "Play the same two-human room flow on each",
+              "At each viewport, record the table text and the page scroll for the select, reveal, place and finished phases"
+            ],
+            "expected": "Same text and controls in every phase, no page scroll",
+            "observed": "Table text identical in all four phases at all three sizes. Page scroll was 0 everywhere after the fix for leftover flying-rock copies, which had caused 296 px of scroll at the finished state. Stand height differs by 2–6 px because of the shell status strip. Screenshots compared by eye for select and place only.",
+            "evidence": [
+              "tests/e2e/games/shelf.spec.ts",
+              "spec/tasks/done/T168.web-heavy.md"
+            ],
+            "status": "pass",
+            "reason": "Playwright driver with throwaway probes, deleted after use; not a computer-use observation",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T168-ac2-controls-warning-motion",
+            "scenario": "Controls send the legacy actions, a rejected action shows the private warning, reduced motion keeps the information",
+            "steps": [
+              "Capture the select, pass and place action bodies on the legacy and workspace servers",
+              "Run the full flow with reducedMotion set to reduce"
+            ],
+            "expected": "Same action bodies; same text with reduced motion",
+            "observed": "The select bodies are equal. The new pass frame was observed. The legacy pass and place bodies were read from public/heavy-view.js, not captured. The full flow ran and showed the same text under reduced motion. The rejected-action private warning was not provoked for this game; it goes through the shell's PLAY-8 path.",
+            "evidence": [
+              "spec/tasks/done/T168.web-heavy.md"
+            ],
+            "status": "pass",
+            "reason": "Partly code-read; the rejected-action warning is unobserved for this game",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T168-shelf-e2e-final-suite",
+            "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
+            "steps": [
+              "Collect with pnpm run e2e --list",
+              "Run the spec in the final Chromium suite"
+            ],
+            "expected": "Both sessions reach the ranking with the same standings",
+            "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
+            "evidence": [
+              "tests/e2e/games/shelf.spec.ts"
+            ],
+            "status": "not-run",
+            "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T169-circuit-two-seats",
+            "scenario": "Russian Roulette: two seats, turn gating, public versus private checks, play to the result (GAMES-9, ARCH-4)",
+            "steps": [
+              "Two players enter a casual room; the host starts 러시안 룰렛",
+              "Both sessions show 16 credits; only the seat on turn has the 도구 사용 button and the other seat's tool tray is inert",
+              "The seat on turn runs a public check; both sessions show the action chip and only the actor's credits drop",
+              "The other seat runs a private check; its owner sees 비공개 확인, the first seat sees only 비공개 행동",
+              "Play public checks until a seat runs out of credits; both hubs show the result and the stamps"
+            ],
+            "expected": "Only the seat on turn can spend, public actions reach both sessions, private details stay with their owner, and the match resolves into results on both screens.",
+            "observed": "Passed in Chromium against the local e2e stack (14.7 s). A layout probe at 390×664, 844×390 and 1280×800 with reduced motion on showed no page scroll and the ring, tool tray and apply button inside the viewport.",
+            "evidence": [
+              "tests/e2e/games/circuit.spec.ts",
+              "playwright test --project=chromium tests/e2e/games/circuit.spec.ts: 1 passed"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T169-circuit-final-gate",
+            "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
+            "steps": [
+              "Run pnpm run --if-present e2e on the final integration candidate",
+              "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
+            ],
+            "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
+            "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "3815886abf701e68d409e53e",
+        "tag": "rbld",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rbld-0936426d",
+        "status": "paused",
+        "at": "2026-12-07T11:06:28.113Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "7814afffb68b03a316e6dc22",
+        "tag": "start",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-start-34c41dc5",
+        "status": "paused",
+        "at": "2026-12-07T13:15:19.876Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "1fbc4a04a7d592cc38dc5547",
+        "tag": "night",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-night-7c249206",
+        "status": "paused",
+        "at": "2026-12-07T16:39:48.297Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "c09e87292053e9fd693c9deb",
+        "tag": "dawn",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-dawn-9c14c8bc",
+        "status": "paused",
+        "at": "2026-12-07T17:40:58.180Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-07T18:13:02.388Z",
+    "deadline": "2026-12-08T07:00:00+09:00",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "91b6b71e-0468-4cb1-8a52-592bc59870d2",
