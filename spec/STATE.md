@@ -36,7 +36,6 @@
 |---|---|---|---|---|---|
 | T135 | Port the Heavy 13 engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
 | T136 | Port the Russian Roulette engine | ARCH GAMES | T131 T132 T133 | todo | engine-obs |
-| T139 | Port the Garden stage engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
 | T140 | Port the Mystery Market engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
 | T141 | Port the Gem Black Market engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
 | T142 | Port the Auction Bingo engine | ARCH GAMES | T131 T132 T133 | todo | engine-econ |
@@ -76,5 +75,5 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T139
+- gusta-implement-task T140
 - gusta-implement-task T135 T136

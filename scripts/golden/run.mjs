@@ -38,20 +38,22 @@ function pressControls(view, acts) {
 function recordMatch(id, rules, seats, botLevel, seed, moves) {
   const { start, stepMs, maxSteps, difficulty } = GOLDEN_CONFIG;
   const players = Array.from({ length: seats }, (_, seat) => ({
-    id: `p${seat}`, name: `seat${seat}`, bot: seat !== 0, botDifficulty: seat === 0 ? undefined : botLevel }));
+    id: `p${seat}`, name: `seat${seat}`, bot: seat !== 0, botDifficulty: seat === 0 ? undefined : botLevel,
+    ...rules.player?.(seat, seats) }));
   const options = { players, seed, rounds: 1, difficulty, botDifficulty: botLevel };
   let now = start;
   const game = rules.create({ ...options, now, pieces: pieces(), spotDeck: { seen: new Set() } });
   const snapshot = () => ({
     views: Object.fromEntries([...players.map((player, seat) => [String(seat), plain(rules.view(game, player.id, now))]),
       ["spectator", plain(rules.view(game, null, now))]]),
-    result: plain(game.result ?? null),
+    result: plain(rules.result ? rules.result(game) : game.result ?? null),
   });
   const steps = [{ now, input: { kind: "create" }, ...snapshot() }];
   const pending = [];
-  for (let index = 0; index < maxSteps && !game.result; index += 1) {
+  for (let index = 0; index < maxSteps && !(rules.result ? rules.result(game) : game.result); index += 1) {
     // A move script is asked once after each create or advance; the moves it returns are played before the next advance.
-    if (!pending.length && steps.at(-1).input.kind !== "act")
+    // A staged game, whose next turn can fall to the act seat right after its own move, is asked after every step.
+    if (!pending.length && (rules.askAfterAct || steps.at(-1).input.kind !== "act"))
       pending.push(...moves(plain(rules.view(game, "p0", now)), steps.filter(step => step.input.kind === "act").length));
     const action = pending.shift();
     if (action !== undefined) {
@@ -72,14 +74,14 @@ function recordMatch(id, rules, seats, botLevel, seed, moves) {
 
 const only = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-for (const [id, { rules, room, minSeats, maxSeats }] of legacyGames) {
+for (const [id, { rules, room, minSeats, maxSeats, seatCounts = GOLDEN_CONFIG.seatCounts, botLevels = GOLDEN_CONFIG.botLevels }] of legacyGames) {
   if (only.length && !only.includes(id)) continue;
   const moves = room ? null : await scriptFor(id);
   const recordRoom = room ? (await import("./room/record.mjs")).recordRoom : null;
   const records = [];
   for (const seed of GOLDEN_CONFIG.seeds)
-    for (const seats of new Set(GOLDEN_CONFIG.seatCounts.map(count => Math.min(maxSeats, Math.max(minSeats, count)))))
-      for (const level of GOLDEN_CONFIG.botLevels)
+    for (const seats of new Set(seatCounts.map(count => Math.min(maxSeats, Math.max(minSeats, count)))))
+      for (const level of botLevels)
         records.push(room ? await recordRoom(id, seats, level, seed, GOLDEN_CONFIG) : recordMatch(id, rules, seats, level, seed, moves));
   let body = gzipSync(JSON.stringify({ id, records }), { level: 9 });
   while (body.length > GOLDEN_CONFIG.maxFixtureBytes && records.length > 1) {
