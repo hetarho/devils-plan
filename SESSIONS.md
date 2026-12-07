@@ -76,6 +76,7 @@
 | T118 | clockui | work/public-turn-clock | e4adc1a7e341 | 2026-12-07T03:23Z |
 
 ## log
+- 261207 review live-information-261207: catalogue 27, 283 rule-engine views at three sizes; reviewed alongside T118 clock implementation
 - 261207 T118 done
 - 261207 상대 차례에도 공개 타이머를 표시하기로 확정. PLAY-12와 T118을 origin/main 0d3572e에 발행.
 - 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
@@ -95,4 +96,3 @@
 - 261207 GAMES r27 GAMES-21+ GAMES-2✎, PLAY r10 PLAY-9✎ → T111-T115 (level values shown where a game difficulty is chosen)
 - 261207 gusta-update-ssot GAMES PLAY start (request: show game difficulty values)
 - 261206 T082 T083 T084 integrated
-- 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
