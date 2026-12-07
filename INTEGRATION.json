@@ -31,10 +31,17 @@
       "branch": "gusta-session-start-garden-8c192c5e",
       "head": "ba7d8fa4398602ba1a12d44cfe618c093e9e7e23",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-03T12:13:55.719Z",
+      "status": "landed",
+      "at": "2026-12-07T02:39:41.684Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "1b114f3a84b7f4a6c863f33c5c24bd778fde907b",
+      "reconciled": {
+        "at": "2026-12-07T02:39:41.684Z",
+        "from": "working",
+        "reason": "session ended; closed by owner during 0.18.1 cleanup",
+        "verified": false
+      }
     },
     "8708f6ba368b0ec24b29b665": {
       "id": "8708f6ba368b0ec24b29b665",
