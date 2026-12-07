@@ -69,12 +69,11 @@
 - 261207 decided GAMES-21 GAMES-2 T115: 다른 참가자에게 보이는 곳 → 선택 화면에서 고르면 바로 게임이 시작되므로, 진행 중인 게임의 게임 정보(넓은 화면은 옆 패널, 좁은 화면은 게임 정보 시트)에 적용된 난이도 값을 읽기 전용으로 접어 둠, 방장이 아직 제출하지 않은 선택은 보내지 않음 (alt: 방장의 선택 중 값을 대기실에 실시간 전송하는 새 방 상태 | 다른 참가자에게는 보여 주지 않음)
 - 261207 decided GAMES-21 DESIGN-7 T114 T115: 화면 배치 → 난이도 선택 옆에 높이가 고정된 한 줄 요약, 넘치면 '자세히'로 기존 시트에 전체 목록과 변화 표시, 선택 화면 아래 시작 버튼과 판 크기는 그대로 (alt: 선택 바를 늘려 전체 목록 표시 | 값마다 툴팁)
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
-- 261207 parked T105 GAMES-16: 돼지 저금통 결정 세 건: 건네기 직후 추가한 동전 수 5초 공개, 리셋 전 도전의 최신 답 하나만 최대 5초 공개, 최종 순위에서 남은 저금통은 닫아 두는 현행 동작 유지. 기획 커밋 296870c, 0bc520b, 9cdbf9e (plan/piggy-bank-announcement). main의 hud 통합 관문이 verified 상태여서 관문 해제 후 발행.
 - 261207 decided T114 GAMES-21: 난이도 변화 표시를 얼마나 둘지 → 기호(▲▼◆)와 이름은 다음 난이도·게임 변경까지 남기고, 바꾼 순간에만 짧게 빛남(1.6초), 높이가 낮은 가로 화면(높이 520px 이하)에서는 선택 바를 세 줄로 접음 (alt: 몇 초 뒤 표시를 지움 | 시트에서만 표시)
-- 261207 parked T116 PLAY-10: 경기 점수는 테이블, 방 누적 점수는 게임 정보·결과에 구분해 표시하기로 확정. 기획 커밋 79ef7e1 (plan/piggy-bank-announcement), T116은 T115 이후. 이미 대기 중인 같은 브랜치의 돼지 저금통 커밋과 순서대로 발행할 것. main의 hud 통합 관문이 verified 상태여서 발행 대기.
 - 261207 decided T115: 한 판 더 난이도 값 요약 자리 → 선택 위 '게임 난이도' 캡션 줄을 요약이 대신 쓰고 캡션은 화면 낭독기에만 남김, 표 화면에서 줄 높이 17px로 맞춰 판 크기 그대로 (alt: 캡션 아래 한 줄 추가로 판 2px 축소 | 선택 옆에 요약을 끼워 넣어 잘림)
 
 ## log
+- 261207 돼지 저금통과 경기·누적 점수의 기획 발행 대기 해소. 최종 순위 우선 T117과 함께 origin/main be44ddc에 반영.
 - 261207 T115 done
 - 261207 T114 done
 - 261207 돼지 저금통의 방송 대조와 마지막 공개 결정까지 포함한 발행 기록을 ad9cef88로 갱신
@@ -94,4 +93,3 @@
 - 261206 All-game calibration landed by verified fast-forward and deployed at a2be2ec. The stale HUD gate candidate was already on main before landing. Local npm test passed 288/288. GitHub Actions 47657440791 and Cloudflare Workers Builds succeeded for a2be2ec. Production web and both room API paths returned valid HTTP 200 responses.
 - 261206 deploy 4: Wall Go lane (T102 T103) landed by fast-forward to 6492214 and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 1280x800 shows order numbers, arrows and the walls atlas
 - 261206 T102 T103 integrated
-- 261206 review results: market-floor round 2, auction-table round 1 and wall-board round 1 all changes_requested; contracts reworded (5767b14, 3fbfbc0); three fix rounds in work (auction resubmit waits for a slot)
