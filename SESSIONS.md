@@ -66,6 +66,7 @@
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
 
 ## log
+- 261207 levels: game difficulty shows the values it sets (GAMES-21, T111-T115) landed on local main 5060b93, npm test 300 pass, not pushed
 - 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
 - 261207 돼지 저금통과 경기·누적 점수의 기획 발행 대기 해소. 최종 순위 우선 T117과 함께 origin/main be44ddc에 반영.
 - 261207 T115 done
@@ -85,4 +86,3 @@
 - 261206 deploy 5: Mystery Exchange lane (T099 T100 T101) landed with main's bot calibration merged (ab38aba, npm test 293/293) and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 844x390 shows the price board, cash, rule ledger and market atlas
 - 261206 T099 T100 T101 integrated
 - 261206 All-game calibration landed by verified fast-forward and deployed at a2be2ec. The stale HUD gate candidate was already on main before landing. Local npm test passed 288/288. GitHub Actions 47657440791 and Cloudflare Workers Builds succeeded for a2be2ec. Production web and both room API paths returned valid HTTP 200 responses.
-- 261206 deploy 4: Wall Go lane (T102 T103) landed by fast-forward to 6492214 and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 1280x800 shows order numbers, arrows and the walls atlas
