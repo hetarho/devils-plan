@@ -24,7 +24,7 @@
 | picture-props-261205 | converted@261205 |
 | safari-screens-261205 | converted@261205 |
 | play-info-261206 | converted@261206 |
-| live-information-261207 | open@261207 |
+| live-information-261207 | converted@261207 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -38,6 +38,13 @@
 | T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
 | T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
+| T119 | Keep required reading on the table during play | ARCH | - | todo | - |
+| T120 | Keep timed puzzle boards and answer fields in view | ARCH | T119 | todo | - |
+| T121 | Show shared cards and usable clues during card choices | ARCH | T119 | todo | - |
+| T122 | Show the cup colours and prior equation signals while choosing | ARCH | T119 | todo | - |
+| T123 | Show the planning order and route grid during strategy choices | ARCH | T119 | todo | - |
+| T124 | Keep live move limits and vote scores in view | ARCH | T119 T120 | todo | - |
+| T125 | Keep HIT, STAY bet amount and confirmation within reach | ARCH | T119 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -50,4 +57,4 @@
 ## next
 - gusta-implement-task T105 T108
 - gusta-implement-task T116
-- gusta-implement-task T118
+- gusta-implement-task T118 T119
