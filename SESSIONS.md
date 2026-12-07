@@ -74,15 +74,6 @@
 - 261207 parked T116 PLAY-10: 경기 점수는 테이블, 방 누적 점수는 게임 정보·결과에 구분해 표시하기로 확정. 기획 커밋 79ef7e1 (plan/piggy-bank-announcement), T116은 T115 이후. 이미 대기 중인 같은 브랜치의 돼지 저금통 커밋과 순서대로 발행할 것. main의 hud 통합 관문이 verified 상태여서 발행 대기.
 - 261207 decided T115: 한 판 더 난이도 값 요약 자리 → 선택 위 '게임 난이도' 캡션 줄을 요약이 대신 쓰고 캡션은 화면 낭독기에만 남김, 표 화면에서 줄 높이 17px로 맞춰 판 크기 그대로 (alt: 캡션 아래 한 줄 추가로 판 2px 축소 | 선택 옆에 요약을 끼워 넣어 잘림)
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T111 | levels | gusta-session-start-levels-3001b4b9 | 1f1228c039b3 | 2026-12-07T01:27Z |
-| T112 | levels | gusta-session-start-levels-3001b4b9 | 0fd9d0becbba | 2026-12-07T01:29Z |
-| T113 | levels | gusta-session-start-levels-3001b4b9 | bcd9a6abb7b1 | 2026-12-07T01:30Z |
-| T114 | levels | gusta-session-start-levels-3001b4b9 | 4fe75791a440 | 2026-12-07T01:37Z |
-| T115 | levels | gusta-session-start-levels-3001b4b9 | b2713d269497 | 2026-12-07T01:56Z |
-
 ## log
 - 261207 T115 done
 - 261207 T114 done
