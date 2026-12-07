@@ -13,7 +13,7 @@
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
 | GAMES | 30 | 30 | - | 0 |
-| PLAY | 10 | 10 | - | 1 |
+| PLAY | 11 | 11 | - | 1 |
 
 ## review
 | id | st |
@@ -39,6 +39,7 @@
 | T113 | Loop Fence, the Divine Test, the Secret Vault and Equation Tower join the level table, and every game has an entry | GAMES | T112 | todo | - |
 | T114 | The game picker shows what the chosen difficulty sets for the chosen game | DESIGN GAMES PLAY | T113 | todo | - |
 | T115 | The 한 판 더 choice and a running game's information show the level's values | DESIGN GAMES PLAY | T114 | todo | - |
+| T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -51,4 +52,4 @@
 ## next
 - gusta-implement-task T111
 - gusta-implement-task T105
-- inspect work board for remaining tasks
+- gusta-implement-task T116
