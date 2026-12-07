@@ -35,7 +35,6 @@
 | T108 | Hidden Word keeps every hint and answer on the table at a size that reads | DESIGN GAMES | T101 | todo | word-table |
 | T109 | Hidden Word shows the hint count, the threshold, the stake, the seats and my checked words where I decide | DESIGN GAMES | T108 | todo | word-table |
 | T110 | Hidden Word hints, answers, my word, the count and the seats drawn as objects | DESIGN | T109 | todo | word-table |
-| T116 | Show match scores on the table and cumulative room scores in game information | GAMES PLAY DESIGN | T115 | todo | - |
 | T117 | Put the final standings first in the phone result sheet | PLAY DESIGN | T116 | todo | - |
 | T118 | Show the public turn clock to everyone viewing the match | PLAY DESIGN GAMES | - | todo | - |
 | T119 | Keep required reading on the table during play | ARCH | - | todo | - |
@@ -55,6 +54,6 @@
 | hud | 2 | 25 | 19 | 6 | 0 | 0 | 0 | 2026-12-06T17:04:18.280Z | [history](work/hud.json) |
 
 ## next
+- gusta-implement-task T117
 - gusta-implement-task T105 T108
-- gusta-implement-task T116
 - gusta-implement-task T118 T119

@@ -182,6 +182,7 @@ function relocated(before, after) {
 
 // A board that only reports standings, order or a record of what happened is information to consult, not a place to play.
 // A match can say so itself with `role`; otherwise the board's style and name decide. Anything that can be acted on stays on the table.
+const matchScoreText = /(?:^|·\s*)[-−–]?\d+점(?:\s*·|$)/;
 const squareStyles = new Set(["mosaic", "chess", "fence", "scene"]);
 const recordName = /기록|순위|순서|현황|점수|참가자|참가석|사다리|규칙|생존 확정|^지난 /;
 function informative(board) {
@@ -880,6 +881,8 @@ export function createMatchView(target, onPlay, gameId) {
       section.style.setProperty("--match-columns", Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1);
       section.style.setProperty("--match-rows", Math.max(1, Math.ceil(board.cells.length / (Number.isInteger(board.columns) ? Math.max(1, Math.min(30, board.columns)) : 1))));
       if (board.scene) section.dataset.matchScene = token(board.scene);
+      // A board of seats or players that states each one's points is the match score on the table (app.js reads the mark).
+      if (board.cells.some(cell => matchScoreText.test(cell?.detail ?? ""))) section.dataset.matchScore = "";
       if (board.label) section.append(element("h3", board.label, "match-caption"));
       const grid = element("div", undefined, "match-grid");
       if (board.label) grid.setAttribute("aria-label", board.label);
