@@ -85,6 +85,7 @@
 - 261207 decided T160: Tournament stages seat their table by narrowing room.players during matches.start (alt: add a cast option to the T158 runtime) — keeps T160 inside its touches; a later task may give createMatches a cast option. Engine results may carry ranking (seat indices) and zones (seat index to zone) for tournament stages.
 - 261207 suggest T167: T167: pass the 3D cube board as createCube to MatchTable (apps/web/src/match) so the cube stage inside Either Or (branch-choice cubes phase) draws; T166 left the injection point and hides the stage until then (DESIGN-4)
 - 261207 parked T178: 프리뷰 호스트는 주인이 손으로 연다: deploy/edge/conf.d/devils-plan-next.caddy를 /srv/edge/conf.d/에 복사하고 /srv/edge/.env에 DEVILS_PLAN_NEXT_DOMAIN을 둔 뒤 edge Caddy를 reload, DNS 레코드 추가(Cloudflare 프록시 끔). VPS가 새 GHCR 패키지 devils-plan-api·devils-plan-static을 pull할 수 있어야 한다(공개 전환 또는 VPS docker login). 저장소 변수 NEXT_SITE_ORIGIN을 두면 워크플로가 / 와 /api/health를 확인한다. 그 뒤 T178 post-land 확인(/, /api/health, /ws).
+- 261207 decided T178: api 이미지 태그와 웹 빌드 버전을 무엇으로 둘까 → apps/server·packages를 바꾼 마지막 커밋 SHA로 둔다; 정적 이미지는 커밋 SHA (대안: 둘 다 커밋 SHA | 정적이 VPS의 api 태그를 읽어 빌드) — 웹 빌드가 매 push마다 새 버전이면 api는 재시작하지 않으므로 열린 앱이 버전 불일치로 계속 reload된다; 웹만 바뀐 업데이트는 다음 페이지 로드부터 적용. DB는 edge 망에 올리지 않고 스택 내부망에만 둔다(impl notes는 전부 edge) — 다른 프로젝트가 DB에 닿을 이유가 없다.
 
 ## unlanded
 | id | tag | branch | commit | at |
