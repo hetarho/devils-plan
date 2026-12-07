@@ -70,6 +70,7 @@
 - 261206 suggest T084: P3s left from Auction Bingo review round 3: (1) at 844x390 with four seats, after I give up and am dropped my state text widens my plate to 98px and two rival names lose about 5px while the right half of the stage stays empty (public/play.css:493-495; let the seats span both columns once my desk is gone); (2) the 844x390 final screen zooms to .72-.73 and with eight seats the 7th and 8th ranking rows are below the fold; (3) 1280x720 with eight seats zooms .91 with 10.9px text; (4) the record's comma stands apart after a cut name (public/tables.css:161-162)
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
 - 261207 suggest T107 T110: Implementation handoff: Codex ImageGen has provided bank-atlas.webp/json and word-atlas.webp/json, packed and validated in /tmp/devils-plan-visibility-261207/livefix-art. Copy the matching pair into public/assets/matches during the task. normalized-frame-bounds.json lists each sprite crop. Scope is the approved artwork; no generation retry is needed.
+- 261207 suggest T106 T107: Reuse the phase and geometry driver established by T105 in /tmp/t105-bank/drive.mjs and its captured fixtures; adapt into task-local scratch so verification effort goes to the changed cases.
 
 ## unlanded
 | id | tag | branch | commit | at |
