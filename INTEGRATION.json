@@ -912,7 +912,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 181123
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "89568c288c59fb315f2de0e4b96124e37951de0e",
     "cohort": [
@@ -1209,15 +1209,23 @@
           "Check that the range, the controls and the confirm button are all in view."
         ],
         "expected": "Matches the worker's scratch observation on the fixed candidate.",
-        "observed": "",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "This unit has no integration tooling and does not test the candidate. The shared final gate and the Safari check belong to the host.",
+        "observed": "On candidate 6b77d13 the real draw-limit engine drove a 4-seat room (bots in three seats) to the final bet (bid-after) with the human seat to act, this deal facing a raise (레이즈할 총액, legal range 17-25); the candidate's own client rendered it in Playwright Chromium and Playwright WebKit (build 2359, Linux) at 390x664, 844x390 and 1280x800 (touch on the phone sizes). In all six runs the amount field reads the range 17-25, the three dock controls (16칩 콜, 최대 25칩, 폴드) and the 레이즈 confirm button are inside the viewport and hit-testable, typing 20 stays valid with the confirm button in place, the page never scrolls and no page error occurred. Screenshots inspected by eye. The previous candidate 89568c2 (same code) gave the same result for a 1-28 opening bet. Real Safari on macOS or iOS was not driven: this Linux host has no Safari, so WebKit stands in; the on-screen keyboard was not exercised.",
+        "evidence": [
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/run.mjs",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-390x664-s4-bid-after.png",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-844x390-s4-bid-after.png",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-1280x800-s4-bid-after.png",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-390x664-s4-bid-after.png",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-844x390-s4-bid-after.png",
+          "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-1280x800-s4-bid-after.png"
+        ],
+        "status": "pass",
+        "reason": "Safari approximated by Playwright WebKit on Linux; a real iPhone/Safari check remains for after landing.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
         "duplicationReason": ""
       }
     ],
