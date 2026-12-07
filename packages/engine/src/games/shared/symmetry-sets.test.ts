@@ -8,8 +8,26 @@ describe('symmetry sets', () => {
     expect(SET_RULES).toEqual(fixture.rules);
   });
 
-  it('reproduces every legacy set, outline and home placement exactly', () => {
-    expect(JSON.parse(JSON.stringify(SYMMETRY_SETS))).toEqual(fixture.sets);
+  it('reproduces every legacy set, outline and home placement', () => {
+    // Trigonometric functions can differ in the last few floating-point digits across platforms.
+    const closeTo = (coordinate: number): unknown => expect.closeTo(coordinate, 10);
+    const expected = Object.fromEntries(
+      Object.entries(fixture.sets).map(([color, sets]) => [
+        color,
+        sets.map(({ id, pieces }) => ({
+          id,
+          pieces: pieces.map(({ outline, home }) => ({
+            outline: outline.map((point) => point.map(closeTo)),
+            home: {
+              x: closeTo(home.x),
+              y: closeTo(home.y),
+              angle: closeTo(home.angle),
+            },
+          })),
+        })),
+      ]),
+    );
+    expect(SYMMETRY_SETS).toEqual(expected);
   });
 
   it('holds three variants of the set size per colour', () => {

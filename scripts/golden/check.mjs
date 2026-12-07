@@ -19,6 +19,7 @@ for (const id of legacyGames.keys()) {
     for (const key of ["options", "seed", "seats", "actSeat", "steps"]) if (!(key in record)) problems.push(`${where}: no ${key}`);
     if (record.steps[0]?.input.kind !== "create") problems.push(`${where}: does not start with create`);
     if (!record.steps.some(step => step.input.kind === "act" && step.input.seat === record.actSeat)) problems.push(`${where}: no act step`);
+    if (record.steps.at(-1)?.result == null) problems.push(`${where}: does not reach a result`);
     for (const step of record.steps) {
       const viewers = Object.keys(step.views ?? {});
       if (viewers.length !== record.seats.length + 1 || !viewers.includes("spectator")) problems.push(`${where}: step at ${step.now} lacks a viewer`);
