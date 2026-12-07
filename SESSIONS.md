@@ -63,16 +63,10 @@
 - 261206 decided T105 T106 T107 T108 T109 T110: Owner, 2026-12-06 mid-run: finish only the work already started (Wall Go deploy, Mystery Exchange lane, Auction Bingo lane). Piggy Bank (T105-T107) and Hidden Word (T108-T110) stay todo for a later run; no new scouts. Worker briefs are drafted in the session scratchpad only.
 - 261206 suggest T100: P3s left from Mystery Exchange review round 3: (1) at 390x664 the rule's last line is drawn over the ledger's curled corner for about 9% of sentences (two-line wave rules end at 350px, curl starts near 343px; text stays readable); (2) after a preview in rounds 1-14 the selected stock's legend names its own opening round and nothing on screen names the next public opening until another stock is tapped (games/matches/economy-market.mjs:485-486)
 - 261206 suggest T084: P3s left from Auction Bingo review round 3: (1) at 844x390 with four seats, after I give up and am dropped my state text widens my plate to 98px and two rival names lose about 5px while the right half of the stage stays empty (public/play.css:493-495; let the seats span both columns once my desk is gone); (2) the 844x390 final screen zooms to .72-.73 and with eight seats the 7th and 8th ranking rows are below the fold; (3) 1280x720 with eight seats zooms .91 with 10.9px text; (4) the record's comma stands apart after a cut name (public/tables.css:161-162)
-- 261207 decided GAMES-21 T111 T112 T113: 보여 줄 난이도 값의 출처 → 규칙이 읽는 공용 난이도 표 public/game-levels.js 하나에서 읽음, 지금 열 개 규칙 파일에 흩어진 숫자를 T111~T113이 옮김 (alt: 화면에 숫자 사본을 따로 씀 | 규칙 파일에서 문구를 자동 추출)
-- 261207 decided GAMES-21 T111: 보여 줄 내용 → 고른 게임·진행 방식에서 난이도마다 다른 값만 이름·숫자·단위로, 바꿀 때 직전 난이도 대비 오름·내림 표시, 규칙이 같은 게임은 한 줄 안내, 양자택일은 단계 게임의 값, 만국기 보기판 열 수처럼 배치만 바꾸는 값은 뺌 (alt: 세 난이도를 표로 나란히 | 고정 값까지 모두 나열)
-- 261207 decided GAMES-21 T115: 랜덤 난이도 → 게임 선택 화면·한 판 더에는 랜덤이 없어 그대로 두고, 예전 시리즈 API의 랜덤만 '시작할 때 셋 중 하나를 뽑음'과 값마다 쉬움~어려움 범위로 보여 줌 (alt: 선택 화면에 랜덤 추가 | 랜덤은 표시하지 않음)
-- 261207 decided GAMES-21 GAMES-2 T115: 다른 참가자에게 보이는 곳 → 선택 화면에서 고르면 바로 게임이 시작되므로, 진행 중인 게임의 게임 정보(넓은 화면은 옆 패널, 좁은 화면은 게임 정보 시트)에 적용된 난이도 값을 읽기 전용으로 접어 둠, 방장이 아직 제출하지 않은 선택은 보내지 않음 (alt: 방장의 선택 중 값을 대기실에 실시간 전송하는 새 방 상태 | 다른 참가자에게는 보여 주지 않음)
-- 261207 decided GAMES-21 DESIGN-7 T114 T115: 화면 배치 → 난이도 선택 옆에 높이가 고정된 한 줄 요약, 넘치면 '자세히'로 기존 시트에 전체 목록과 변화 표시, 선택 화면 아래 시작 버튼과 판 크기는 그대로 (alt: 선택 바를 늘려 전체 목록 표시 | 값마다 툴팁)
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
-- 261207 decided T114 GAMES-21: 난이도 변화 표시를 얼마나 둘지 → 기호(▲▼◆)와 이름은 다음 난이도·게임 변경까지 남기고, 바꾼 순간에만 짧게 빛남(1.6초), 높이가 낮은 가로 화면(높이 520px 이하)에서는 선택 바를 세 줄로 접음 (alt: 몇 초 뒤 표시를 지움 | 시트에서만 표시)
-- 261207 decided T115: 한 판 더 난이도 값 요약 자리 → 선택 위 '게임 난이도' 캡션 줄을 요약이 대신 쓰고 캡션은 화면 낭독기에만 남김, 표 화면에서 줄 높이 17px로 맞춰 판 크기 그대로 (alt: 캡션 아래 한 줄 추가로 판 2px 축소 | 선택 옆에 요약을 끼워 넣어 잘림)
 
 ## log
+- 261207 난이도 표시 결정 7건 확인. 로컬 main의 T111–T115 완료 기록과 구현을 대조했고 npm test 300/300 통과. 코드 발행 상태와 별개로 구현 확인.
 - 261207 돼지 저금통과 경기·누적 점수의 기획 발행 대기 해소. 최종 순위 우선 T117과 함께 origin/main be44ddc에 반영.
 - 261207 T115 done
 - 261207 T114 done
@@ -92,4 +86,3 @@
 - 261206 T099 T100 T101 integrated
 - 261206 All-game calibration landed by verified fast-forward and deployed at a2be2ec. The stale HUD gate candidate was already on main before landing. Local npm test passed 288/288. GitHub Actions 47657440791 and Cloudflare Workers Builds succeeded for a2be2ec. Production web and both room API paths returned valid HTTP 200 responses.
 - 261206 deploy 4: Wall Go lane (T102 T103) landed by fast-forward to 6492214 and pushed; CI test/build/rollout and Workers Builds success; live check at 390x664 and 1280x800 shows order numbers, arrows and the walls atlas
-- 261206 T102 T103 integrated
