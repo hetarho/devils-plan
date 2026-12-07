@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
-| GAMES | 27 | 27 | - | 0 |
+| GAMES | 28 | 28 | - | 0 |
 | PLAY | 10 | 10 | - | 1 |
 
 ## review
@@ -50,4 +50,5 @@
 
 ## next
 - gusta-implement-task T111
+- gusta-implement-task T105
 - inspect work board for remaining tasks
