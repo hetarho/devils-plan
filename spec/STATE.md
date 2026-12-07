@@ -83,5 +83,6 @@
 | T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T180
 - gusta-implement-task T131 T133
+- gusta-implement-task T154
+- gusta-implement-task T180
