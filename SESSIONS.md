@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:53Z | T201 | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 82076ffde6d00468dc02d447 |
-| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T06:57Z | T239 | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 463f3ad40a7001d29b1c80f8 |
+| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T06:59Z | - | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -46,8 +46,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T200 | go1208 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 2026-12-08T06:53Z |
+| T239 | admai | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 2026-12-08T06:59Z |
 
 ## log
+- 261208 T239 done
 - 261208 gusta-create-task ADMIN@2 GAMES@36 PLAY@18 → T239 T240 T241
 - 261208 gusta-update-ssot ADMIN r2 (ADMIN-2✎) GAMES r36 (GAMES-11✎) PLAY r18 (PLAY-9✎): per-seat practice computer choices with AI models
 - 261208 T200 done
@@ -67,4 +69,3 @@
 - 261208 T229 done
 - 261208 sketch spot-redesign start
 - 261208 sketch hidden-word-natural-similarity start
-- 261208 T227 done
