@@ -2983,8 +2983,8 @@
       "branch": "gusta-session-start-cont1208-0c2b0eb0",
       "head": "37673ec890ecb792ba4590eb73c649bb82ba8e97",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T14:41:56.503Z",
+      "status": "ready",
+      "at": "2026-12-08T14:42:01.463Z",
       "agentChecks": [
         {
           "id": "T236-calibrate",
