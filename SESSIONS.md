@@ -57,6 +57,7 @@
 | T243 | csstheme | work/css-only-themes | 9e99a02 | 2026-12-08T07:05Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN start (request: admin closes rooms from the room list)
 - 261208 T243 done
 - 261208 T203 done
 - 261208 T242 done
@@ -76,4 +77,3 @@
 - 261208 gusta-update-ssot GAMES r35 GAMES-10✎ GAMES-1✎ spot-redesign; doing-affected: T211 T212 T213 todo (replaced next)
 - 261208 gusta-create-task GAMES start
 - 261208 T233 done
-- 261208 gusta-update-ssot GAMES r34 GAMES-16 Hidden Word one natural similarity
