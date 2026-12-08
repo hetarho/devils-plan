@@ -46,6 +46,9 @@ export const AI_BOTS = Object.freeze([
 export const aiBotSchema = z.enum(['ai-jev', 'ai-pplx', 'ai-liquid']);
 export type AiBot = z.infer<typeof aiBotSchema>;
 export const isAiBot = (value: unknown): value is AiBot => aiBotSchema.safeParse(value).success;
+/** One computer seat's choice: a bot level or an AI player (GAMES-11, ADMIN-2). */
+export const botChoiceSchema = z.union([botLevelSchema, aiBotSchema]);
+export type BotChoice = z.infer<typeof botChoiceSchema>;
 /** The games that accept an AI seat (ADMIN-2). */
 export const AI_GAMES = ['boundary'] as const;
 export const roomStageSchema = z.enum([
@@ -69,6 +72,8 @@ export const roomSettingsSchema = z.looseObject({
   botDifficulty: botLevelSchema.optional(),
   /** Practice fill only (ADMIN-2). */
   botAi: aiBotSchema.optional(),
+  /** Practice computer seats' own choices, in seat order (GAMES-11, ADMIN-2). */
+  botSeats: z.array(botChoiceSchema).max(15).optional(),
   mode: roomModeSchema.optional(),
   matchVariant: z.string().optional(),
   stakes: z.unknown().optional(),

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { gameActionSchema } from './match-view.ts';
 import {
   aiBotSchema,
+  botChoiceSchema,
   botLevelSchema,
   gameLevelSchema,
   playerNameSchema,
@@ -53,6 +54,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     matchVariant: z.string().optional(),
     botDifficulty: botLevelSchema.optional(),
     botAi: aiBotSchema.optional(),
+    /** Practice: one choice per computer seat, in the order of their names (GAMES-11, ADMIN-2). */
+    bots: z.array(botChoiceSchema).max(15).optional(),
   }),
   message('room.seat', { slot: z.int().min(1).max(16), occupied: z.boolean() }),
   /** Without `slot` sets the room default; null returns a bot seat to the default (GAMES-11). */
