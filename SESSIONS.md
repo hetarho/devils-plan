@@ -62,6 +62,7 @@
 - 261208 decided ADMIN-9 T256: 이동 뒤 예약된 벽 없이 벽 단계가 열리면(스냅샷 복구 등)? → 500ms 뒤 expert 봇의 벽을 두고 모델에 묻지 않으며 알림도 없다 (alt: 모델에 벽만 다시 묻기 | 90초 턴 제한까지 기다려 엔진 bestWall)
 - 261208 decided GAMES-20 T254: calibration 테스트의 legacy-wall.txt가 expert 줄을 고정하는데 어떻게? → expert 줄만 같은 명령으로 다시 기록하고 테스트 주석에 T254 재측정을 적는다 (alt: 벽바둑을 ported에서 빼고 헤더만 비교 | expert 줄만 비교에서 제외)
 - 261208 decided ARCH-7 T254: 봇 선택만 바뀌는 expert 변경에 벽바둑 ENGINE_VERSION을 올릴까? → T235 선례대로 한 단계 올리고 golden은 expert 좌석이 없어 재기록하지 않는다 (alt: 규칙·화면 불변이라 그대로 둠)
+- 261208 decided ARCH-14 T257: 채팅 모델 클라이언트를 어떻게 붙일까? → 하나의 결정 클라이언트가 AI_BOTS의 api 값으로 분기하고 채팅 답은 고른 보기 하나를 확률 1로 돌려준다 (alt: 별도 ChatClient를 main.ts에서 주입 | 결정 API로 채팅 모델 호출 시도)
 
 ## unlanded
 | id | tag | branch | commit | at |
