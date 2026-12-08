@@ -34,6 +34,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 gusta-create-ssot ADMIN start (request admin mode + Wall Go AI seats)
 - 261208 gusta-create-task GAMES PLAY start
 - 261208 gusta-update-ssot GAMES r32 PLAY r17 done
 - 261208 gusta-update-ssot GAMES PLAY start
@@ -53,4 +54,3 @@
 - 261208 fix ci: browser e2e moved from deploy.yml to its own e2e.yml until launch; deploy waits on pnpm test only
 - 261207 T190 done
 - 261207 owner 261208: preview host opened (next.devils-plan.haeram.me); run T190 code part now, the worker re-parks the exact owner switch steps
-- 261207 T196 done
