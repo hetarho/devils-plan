@@ -112,7 +112,8 @@ export function botDueAt(
 // Quiz answers for Cube Count and Flags Around the World.
 // `cube` (ms) and `cubeAccuracy` (%) set Cube Count answers; `quiz` (ms) and `flagAccuracy` (%) set flag picks.
 // Rooms with a retry lock use `roomCube` when set; preset rounds use `cube`.
-// `normal` is calibrated against the reference players of games/calibration/reference-quiz.mjs (GAMES-20, T087).
+// `normal` is calibrated against the reference players of games/calibration/reference-quiz.mjs (GAMES-20, T087); its
+// flag accuracy was re-measured at step 3 by T223, and hard's rose with it to stay above normal.
 interface QuizProfile {
   cube: [number, number];
   roomCube?: [number, number];
@@ -144,10 +145,10 @@ const quizProfiles = levelTable<QuizProfile>({
     roomCube: [17000, 27000],
     quiz: [1800, 4200],
     cubeAccuracy: 66,
-    flagAccuracy: 81,
+    flagAccuracy: 88,
     error: 4,
   },
-  hard: { cube: [6500, 11500], quiz: [1300, 3200], cubeAccuracy: 84, flagAccuracy: 84, error: 2 },
+  hard: { cube: [6500, 11500], quiz: [1300, 3200], cubeAccuracy: 84, flagAccuracy: 92, error: 2 },
   expert: { cube: [4200, 7500], quiz: [850, 2100], cubeAccuracy: 95, flagAccuracy: 95, error: 1 },
 });
 

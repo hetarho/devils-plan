@@ -80,7 +80,7 @@ describe('memory poker steps', () => {
   });
 
   it('recalls the same share of the board at every step, as a share of 16', () => {
-    const share = { beginner: 2, easy: 4, normal: 6, hard: 14, expert: 15 } as const;
+    const share = { beginner: 2, easy: 4, normal: 7, hard: 14, expert: 15 } as const;
     for (const level of BOT_LEVEL_IDS) {
       expect(recalledCards(level, 16)).toBe(share[level]);
       for (const cards of [9, 12, 16]) {

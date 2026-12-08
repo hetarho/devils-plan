@@ -29,7 +29,7 @@
 // - Signals: its own rows (`<name>의 제시 수식과 색 신호`, rows without signals skipped). Green fixes a symbol to its cell,
 //   yellow or red bans it there; green and yellow count a symbol at least that often, and a red caps it at the green
 //   and yellow count of that row.
-// - Drawing a candidate: it places "=" in a cell 2–8 where it is not banned, fills the cells before it with an expression
+// - Drawing a candidate: it places "=" after the first two cells with at least one cell left for the result, fills the cells before it with an expression
 //   (digit first and last, no two operators next to each other, no number with a leading 0) from the symbols each cell
 //   still allows, operators with chance 30%, then writes the expression's value, a whole number of exactly the length
 //   left, after the "=". A draw that breaks a cell's allowed symbols or gives no such value is a spent unit.
@@ -64,7 +64,7 @@ interface Cell {
 }
 interface DuelView {
   phase?: string;
-  boards?: { label?: string; cells: Cell[] }[];
+  boards?: { label?: string; columns?: number; cells: Cell[] }[];
   groups?: { controls?: Control[] }[];
   entry?: unknown;
 }
@@ -213,7 +213,6 @@ export function createGradationReference(
 
 const SYMBOLS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '*', '/', '^', '='];
 const OPERATORS = ['+', '-', '*', '/', '^'];
-const CELLS = 9;
 const UNIT_BUDGET = 4000;
 const OPERATOR_SHARE = 0.3;
 const isDigit = (char: string): boolean => char >= '0' && char <= '9';
@@ -291,24 +290,24 @@ interface Row {
   marks: string[];
 }
 
-function constraintsOf(rows: readonly Row[]): string[][] {
-  const fixed: (string | null)[] = Array<string | null>(CELLS).fill(null);
-  const banned = Array.from({ length: CELLS }, () => new Set<string>());
+function constraintsOf(rows: readonly Row[], length: number): string[][] {
+  const fixed: (string | null)[] = Array<string | null>(length).fill(null);
+  const banned = Array.from({ length }, () => new Set<string>());
   const cap = new Map<string, number>();
   for (const { guess, marks } of rows) {
     const live = new Map<string, number>();
-    for (let index = 0; index < CELLS; index += 1) {
+    for (let index = 0; index < length; index += 1) {
       const symbol = required(guess[index], 'symbol');
       if (marks[index] === 'mint') fixed[index] = symbol;
       else required(banned[index], 'ban').add(symbol);
       if (marks[index] !== 'red') live.set(symbol, (live.get(symbol) ?? 0) + 1);
     }
-    for (let index = 0; index < CELLS; index += 1) {
+    for (let index = 0; index < length; index += 1) {
       const symbol = required(guess[index], 'symbol');
       if (marks[index] === 'red') cap.set(symbol, live.get(symbol) ?? 0);
     }
   }
-  return Array.from({ length: CELLS }, (_, index) => {
+  return Array.from({ length }, (_, index) => {
     const own = fixed[index];
     return own
       ? [own]
@@ -319,7 +318,7 @@ function constraintsOf(rows: readonly Row[]): string[][] {
 // One drawn candidate, or null when the draw breaks the allowed symbols.
 function draw(random: Random, allowed: readonly (readonly string[])[]): string | null {
   const spots: number[] = [];
-  for (let at = 2; at <= CELLS - 2; at += 1) {
+  for (let at = 2; at <= allowed.length - 2; at += 1) {
     if (required(allowed[at], 'cell').includes('=')) spots.push(at);
   }
   if (!spots.length) return null;
@@ -345,7 +344,7 @@ function draw(random: Random, allowed: readonly (readonly string[])[]): string |
   const whole = value[0] / value[1];
   if (whole < 0 || !Number.isSafeInteger(whole)) return null;
   const right = String(whole);
-  if (right.length !== CELLS - at - 1) return null;
+  if (right.length !== allowed.length - at - 1) return null;
   const candidate = `${text}=${right}`;
   return Array.from(candidate).every((char, index) =>
     required(allowed[index], 'cell').includes(char),
@@ -354,11 +353,11 @@ function draw(random: Random, allowed: readonly (readonly string[])[]): string |
     : null;
 }
 
-function ownRows(view: DuelView, name: string): Row[] {
+function ownRows(view: DuelView, name: string, length: number): Row[] {
   const cells = boardOf(view, `${name}의 제시 수식과 색 신호`)?.cells ?? [];
   const rows: Row[] = [];
-  for (let start = 0; start + CELLS <= cells.length; start += CELLS) {
-    const row = cells.slice(start, start + CELLS);
+  for (let start = 0; start + length <= cells.length; start += length) {
+    const row = cells.slice(start, start + length);
     if (row.some((cell) => !['mint', 'amber', 'red'].includes(cell.tone ?? ''))) continue;
     rows.push({
       guess: row.map((cell) => plain(cell.text)).join(''),
@@ -375,20 +374,21 @@ export function createEquationReference(
 ): Reference {
   const id = context.name;
   const random = randomSource(seed);
-  const fullyAllowed = Array.from({ length: CELLS }, () => SYMBOLS);
   return {
     plan(raw: unknown, now: Millis): Plan | null {
       const view = raw as DuelView;
       if (!view.entry || !['seal', 'signals'].includes(view.phase ?? '')) return null;
+      const length = required(boardOf(view, '내 조립 슬롯')?.columns, 'equation slots');
       if (view.phase === 'seal') {
+        const fullyAllowed = Array.from({ length }, () => SYMBOLS);
         for (;;) {
           const value = draw(random, fullyAllowed);
           if (value) return { at: now, move: { type: 'lock', value } };
         }
       }
-      const rows = ownRows(view, id);
+      const rows = ownRows(view, id, length);
       const tried = new Set(rows.map((row) => row.guess));
-      const allowed = constraintsOf(rows);
+      const allowed = constraintsOf(rows, length);
       const fits: string[] = [];
       let best: string | null = null;
       let bestScore = -1;

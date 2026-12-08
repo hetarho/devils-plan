@@ -24,7 +24,7 @@ import {
 import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 const SUITS = ['♠', '♥', '♣', '♦'] as const;
 const SUIT_NAMES: Record<string, string> = {
@@ -343,13 +343,14 @@ function reveal(game: MemoryHandsState, now: Millis): void {
   step(game, 'reveal', now, 6500);
 }
 
-// The share of the face-up board a bot still recalls from the observation, as a share of 16 cards at every step.
+// The share of the face-up board a bot still recalls from the observation, as a share of 16 cards at every step;
+// normal re-measured at step 3 by T223 (GAMES-20).
 // Expert stops one short of the whole grid: two bots that recall every card always mark the same best pair, and every
 // tied duel is dealt again.
 const RECALL = levelTable({
   beginner: 2 / 16,
   easy: 4 / 16,
-  normal: 6 / 16,
+  normal: 7 / 16,
   hard: 14 / 16,
   expert: 15 / 16,
 });

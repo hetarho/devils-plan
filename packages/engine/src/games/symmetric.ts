@@ -40,9 +40,9 @@ import {
 
 export const ENGINE_VERSION = 2;
 
-// Symmetry Puzzle, per piece posed (twelve per match). GAMES-20 (T097): normal measured against the independent
-// solver in games/calibration/reference-symmetry.mjs; the other levels keep the shared values.
-const symmetryCourses = levelTable({ ...playerCourses, normal: 15800 });
+// Symmetry Puzzle, per piece posed (nine at step 3). GAMES-20 (T097, re-measured at step 3 by T223): normal measured
+// against the independent solver in calibration/reference-pieces.ts; the other levels keep the shared values.
+const symmetryCourses = levelTable({ ...playerCourses, normal: 8850 });
 
 const COLORS = [
   { label: '파랑', tone: 'blue' },

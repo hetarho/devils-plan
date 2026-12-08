@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   matchSeeds,
+  playMatch,
   relativeRank,
   resultScores,
   seatPlayers,
@@ -48,6 +49,18 @@ describe('calibration harness', () => {
     const state = { seats: [{}, {}], result: { scores: { p0: 1, p1: 0.5 } } };
     expect(resultScores({} as never, state)).toEqual([1, 0.5]);
     expect(resultScores({} as never, { seats: [{}], result: null })).toBeNull();
+  });
+
+  it('deals each match at the given game step, step 3 by default', async () => {
+    const fence = adapters['loop-fence'];
+    if (!fence) throw new Error('missing the Loop Fence adapter');
+    const spec = { level: 'expert', seed: 5, index: 0, seats: 4, variant: undefined } as const;
+    const width = async (step?: '1' | '5') =>
+      ((await playMatch(fence, { ...spec, step })).state as { width: number }).width;
+    expect([await width('1'), await width(), await width('5')]).toEqual([4, 6, 10]);
+    expect(parseOptions(['loop-fence', '--step', '1']).step).toBe('1');
+    expect(parseOptions(['loop-fence']).step).toBeUndefined();
+    expect(() => parseOptions(['loop-fence', '--step', 'normal'])).toThrow('steps are');
   });
 
   it('prints the legacy table header for every recorded legacy game', () => {
@@ -104,6 +117,8 @@ describe('calibration harness', () => {
   // 7%, 43%, 47%); its header alone still matches until GAMES-20 re-measures it with the reference reading the size.
   // Symmetry Puzzle left it at T220: step 3 now deals three-piece sets in all three colours, so the bots' own play
   // differs from the legacy four-piece table until GAMES-20 re-measures it; its header alone still matches.
+  // T223 re-measured `normal` of every game above at step 3 and retuned the misses; their tables are in the all-game
+  // calibration report, not here, because the legacy tables played the older deals.
   // Wall Go's `expert` row was re-measured at T254 for the three-turn search; its other rows are the legacy table's.
   const ported = [
     ['wall', undefined],

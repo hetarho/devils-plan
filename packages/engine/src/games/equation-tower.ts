@@ -17,7 +17,7 @@ import {
 } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 // Broadcast values: 5 min to open the bidding, 2 min to undercut, 2 min to build, first to 7 points, 3 pieces for first place.
 const BID_TIME = 5 * 60 * 1000;
@@ -31,9 +31,19 @@ const DECLARE_TIME = 10000;
 const botBidDelay = levelTable({
   beginner: 188000,
   easy: 163000,
-  normal: 139000,
+  normal: 135000,
   hard: 20000,
   expert: 13850,
+});
+// How much later than its bid delay a bot may first buzz in a round, drawn per round. `normal` spreads its first buzz
+// over the bidding window and past it, as the reference tower player finds a route early, late or not in time
+// (GAMES-20, T223); the two levels below keep the same spread after their longer delay, so they stay weaker.
+const bidSpread = levelTable({
+  beginner: 425000,
+  easy: 425000,
+  normal: 425000,
+  hard: 6000,
+  expert: 6000,
 });
 // One misread target in this many declarations, 0 for never: the declared limit then runs one move long.
 const misreadOdds = levelTable({ beginner: 2, easy: 4, normal: 0, hard: 0, expert: 0 });
@@ -366,7 +376,12 @@ function openRound(game: TowerState, now: Millis): void {
   game.reverse = false;
   game.movesUsed = 0;
   game.dueAt = now + BID_TIME;
-  game.pace = Object.fromEntries(game.players.map((player) => [player.id, int(game.rng, 0, 6000)]));
+  game.pace = Object.fromEntries(
+    game.players.map((player) => [
+      player.id,
+      int(game.rng, 0, bidSpread[botLevel(player, game.botDifficulty)]),
+    ]),
+  );
   scheduleBots(game, now, bidDelay(game) + int(game.rng, 0, 3000));
 }
 

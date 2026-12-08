@@ -7,6 +7,7 @@
 // own seat, never the state.
 
 import { BOT_LEVEL_IDS, type BotLevel } from '../src/bots.ts';
+import { DEFAULT_GAME_LEVEL, type GameLevel } from '../src/levels.ts';
 import { createRng, int } from '../src/rng.ts';
 import { loadEngine, type GameId } from '../src/registry.ts';
 import { isRejection, type AnyEngine, type Millis, type SeatInfo } from '../src/types.ts';
@@ -28,6 +29,8 @@ export interface ReferenceContext {
   variant: string | undefined;
   /** The seat's own name, which some views use to label what belongs to it. */
   name: string;
+  /** The game step the match is dealt at (GAMES-10), so a reference reads the step's public rules. */
+  step: GameLevel;
 }
 
 /** The score of every seat by seat index for a finished game. */
@@ -163,6 +166,8 @@ export interface MatchSpec {
   index: number;
   seats: number;
   variant: string | undefined;
+  /** The game step; step 3 when absent (GAMES-20 measures at step 3). */
+  step?: GameLevel | undefined;
 }
 
 /**
@@ -172,15 +177,16 @@ export interface MatchSpec {
  */
 export async function playMatch(adapter: Adapter, spec: MatchSpec): Promise<MatchRun> {
   const { level, seed, index, seats, variant } = spec;
+  const step = spec.step ?? DEFAULT_GAME_LEVEL;
   const engine = await loadEngine(adapter.game);
   const players = adapter.players?.(seats, level, index, seed) ?? seatPlayers(seats, level, index);
   const options = {
-    difficulty: 'normal',
+    difficulty: step,
     botDifficulty: level,
     ...adapter.options?.(seats),
     ...(variant && { matchVariant: variant }),
   };
-  const context = `${adapter.game} match ${String(seed)} at ${level}`;
+  const context = `${adapter.game} match ${String(seed)} at ${level}, step ${step}`;
   let { state, deadline } = engine.create(options, seed, players, 0);
   if (adapter.prepare) {
     state = adapter.prepare(engine, state, players, index);
@@ -197,12 +203,13 @@ export async function playMatch(adapter: Adapter, spec: MatchSpec): Promise<Matc
         seats,
         variant,
         name: player.name,
+        step,
       }),
     }));
   const tick = adapter.tick ?? DEFAULT_TICK;
   let now = 0;
   const finished = (): boolean => resultScores(engine, state) !== null;
-  for (let step = 0; step < STEP_CAP; step += 1) {
+  for (let turn = 0; turn < STEP_CAP; turn += 1) {
     ({ state, deadline } = engine.advance(state, now));
     run.state = state;
     if (finished()) return run;
@@ -241,6 +248,8 @@ export interface RunOptions {
   levels: readonly BotLevel[];
   seats?: number | undefined;
   variant?: string | undefined;
+  /** The game step every match is dealt at; step 3 when absent. */
+  step?: GameLevel | undefined;
 }
 
 /** The header lines of a registry table, as the legacy simulator printed them. */
@@ -315,7 +324,9 @@ export async function runRegistry(adapter: Adapter, options: RunOptions): Promis
   for (const level of levels) {
     const runs: MatchRun[] = [];
     for (const [index, match] of seeds.entries()) {
-      runs.push(await playMatch(adapter, { level, seed: match, index, seats, variant }));
+      runs.push(
+        await playMatch(adapter, { level, seed: match, index, seats, variant, step: options.step }),
+      );
     }
     if (adapter.measure === 'duel') {
       let wins = 0;
@@ -373,7 +384,16 @@ export async function runStages(adapter: Adapter, options: RunOptions): Promise<
   for (const level of levels) {
     const runs: MatchRun[] = [];
     for (const [index, match] of seeds.entries()) {
-      runs.push(await playMatch(adapter, { level, seed: match, index, seats, variant: undefined }));
+      runs.push(
+        await playMatch(adapter, {
+          level,
+          seed: match,
+          index,
+          seats,
+          variant: undefined,
+          step: options.step,
+        }),
+      );
     }
     const measures: [string, (run: MatchRun) => Scores][] = [
       ['match', (run) => settled(run)],
