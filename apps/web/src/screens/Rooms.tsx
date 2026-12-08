@@ -230,7 +230,13 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
               >
                 강제 종료
               </button>
-              <button type="button" className="frame secondary" onClick={() => { setClosing(null); }}>
+              <button
+                type="button"
+                className="frame secondary"
+                onClick={() => {
+                  setClosing(null);
+                }}
+              >
                 취소
               </button>
             </div>
