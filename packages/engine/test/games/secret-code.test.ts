@@ -60,6 +60,75 @@ describe('secret-code golden records', () => {
     expect(JSON.stringify(restored)).toBe(before);
   });
 
+  // The first step after the opening deal, with seat 0 free to mark the rack, and the time of that step.
+  const opening = (): { state: State; now: number } => {
+    const record = defined(records[0]);
+    const index = record.steps.findIndex(
+      (_, step) =>
+        step > 0 && (stateAt(asRecorded(engine), record, step) as State).phase === 'deduce',
+    );
+    return {
+      state: stateAt(asRecorded(engine), record, index) as State,
+      now: defined(record.steps[index]).now,
+    };
+  };
+  const play = (state: State, action: Parameters<typeof engine.act>[2], now: number): State => {
+    const outcome = engine.act(state, 0, action, now);
+    if (isRejection(outcome)) throw new Error(outcome.reason);
+    return outcome.state;
+  };
+  const rack = (state: State): unknown[] =>
+    defined(
+      engine.view(state, 0).boards.find((board) => board.label === '내 등록대 · 알파벳순'),
+    ).cells.map((cell) => cell.text);
+
+  it('keeps the rack in alphabetical order however the cards are placed (GAMES-10)', () => {
+    const { state: start, now } = opening();
+    let state = play(start, { type: 'pick', card: 'D' }, now);
+    state = play(state, { type: 'pick', card: 'B' }, now);
+    expect(rack(state)).toEqual(['B', 'D', '빈 슬롯', '빈 슬롯']);
+    // A card dropped on an empty slot fills the rack in order; one dropped on a card takes that card's place.
+    state = play(state, { type: 'place', card: 'A', index: 3 }, now);
+    expect(rack(state)).toEqual(['A', 'B', 'D', '빈 슬롯']);
+    state = play(state, { type: 'place', card: 'C', index: 0 }, now);
+    expect(rack(state)).toEqual(['B', 'C', 'D', '빈 슬롯']);
+    // A card already on the rack stays put when dropped again, and comes off when picked.
+    expect(rack(play(state, { type: 'place', card: 'B', index: 2 }, now))).toEqual(rack(state));
+    state = play(state, { type: 'pick', card: 'C' }, now);
+    state = play(state, { type: 'remove', index: 0 }, now);
+    expect(rack(state)).toEqual(['D', '빈 슬롯', '빈 슬롯', '빈 슬롯']);
+    for (const card of ['F', 'E', 'A']) state = play(state, { type: 'pick', card }, now);
+    expect(rack(state)).toEqual(['A', 'D', 'E', 'F']);
+    const full = engine.act(state, 0, { type: 'pick', card: 'G' }, now);
+    expect(isRejection(full) && full.reason).toBe(
+      '등록대가 가득 찼어요. 카드를 빼거나 바꿀 카드 위에 놓아 주세요.',
+    );
+  });
+
+  it('accepts the right four cards registered in any order (GAMES-10)', () => {
+    const { state: start, now } = opening();
+    const { solution } = start.layout;
+    let state = play(start, { type: 'buzz' }, now);
+    for (const card of Array.from(solution).reverse())
+      state = play(state, { type: 'pick', card }, now);
+    state = play(state, { type: 'lock' }, now);
+    expect(state.seats[0]?.solved).toBe(true);
+    expect(state.activity).toMatchObject({ code: Array.from(solution).join(' · '), correct: true });
+  });
+
+  it('reads a typed code in any letter order and either case (GAMES-10)', () => {
+    const { state: start, now } = opening();
+    const typed = Array.from(start.layout.solution).reverse().join('').toLowerCase();
+    let state = play(start, { type: 'buzz' }, now);
+    state = play(state, { type: 'say', value: ` ${typed} ` }, now);
+    expect(state.seats[0]?.solved).toBe(true);
+    // Four of one card is never four cards, in any order.
+    const repeated = play(start, { type: 'buzz' }, now);
+    const missed = play(repeated, { type: 'say', value: 'aaaa' }, now);
+    expect(missed.seats[0]?.solved).toBeFalsy();
+    expect(missed.waiting).toContain('p0');
+  });
+
   it('gives the room its result by seat index', () => {
     const record = defined(records[0]);
     const state = stateAt(asRecorded(engine), record, record.steps.length - 1) as State;
