@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T203 | Web 한 판 더: five steps or "-" | GAMES PLAY | T202 | todo | - |
 | T204 | Engine test helper: re-record a golden replay from the current engine | GAMES | T200 | todo | - |
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
@@ -58,7 +57,7 @@
 | T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
 
 ## next
-- gusta-implement-task T203
+- gusta-implement-task T207
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T239 T241

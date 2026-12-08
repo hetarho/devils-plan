@@ -1,5 +1,12 @@
 import type { PlayerView, RoomView } from '@archive/contracts';
-import { GAME_BY_ID } from '@archive/engine';
+import {
+  DEFAULT_GAME_LEVEL,
+  GAME_BY_ID,
+  GAME_LEVEL_IDS,
+  LEVEL_LABELS,
+  toGameLevel,
+} from '@archive/engine';
+import type { GameLevel } from '@archive/engine';
 import { seatName } from '../screens/screen-logic.ts';
 
 // What the final result sheet and its actions show of a finished game, as plain data (PLAY-9, PLAY-10,
@@ -143,17 +150,16 @@ export function resultModel(view: RoomView): ResultModel {
   };
 }
 
-/** The levels the 한 판 더 choice lists, the same as the game picker (PLAY-9). */
-export const REPLAY_LEVELS = Object.freeze([
-  { id: 'easy', label: '쉬움' },
-  { id: 'normal', label: '보통' },
-  { id: 'hard', label: '어려움' },
-] as const);
+/** The five steps the 한 판 더 choice lists, the same as the game picker (PLAY-9, GAMES-21). */
+export const REPLAY_LEVELS = Object.freeze(
+  GAME_LEVEL_IDS.map((id) => ({ id, label: LEVEL_LABELS[id] })),
+);
 
-/** The level preselected on 한 판 더: the one just played, else normal. */
-export function replayDefault(view: Pick<RoomView, 'gameDifficulty' | 'settings'>): string {
-  const played = view.gameDifficulty ?? view.settings.difficulty;
-  return REPLAY_LEVELS.some((level) => level.id === played) ? played : 'normal';
+/** The step preselected on 한 판 더: the one just played (an older name maps to its step), else step 3. */
+export function replayDefault(view: Pick<RoomView, 'gameDifficulty' | 'settings'>): GameLevel {
+  return (
+    toGameLevel(view.gameDifficulty) ?? toGameLevel(view.settings.difficulty) ?? DEFAULT_GAME_LEVEL
+  );
 }
 
 export interface EndActions {

@@ -1,7 +1,14 @@
 import type { RoomView } from '@archive/contracts';
 import { describe, expect, it } from 'vitest';
 import { lobbyView } from '../net/fake-server.ts';
-import { endActions, heavyResult, replayDefault, resultModel } from './results-model.ts';
+import { hasSteps } from '@archive/engine';
+import {
+  endActions,
+  heavyResult,
+  REPLAY_LEVELS,
+  replayDefault,
+  resultModel,
+} from './results-model.ts';
 import {
   announcements,
   logLine,
@@ -92,13 +99,32 @@ describe('finished actions', () => {
     expect(guest.wait).toContain('결과를 확정');
   });
 
-  it('preselects the level just played, else normal', () => {
+  it('lists the five steps and preselects the step just played, else step 3', () => {
     const view = finished();
-    // The picker still names the older levels until the web steps task lands; the server now sends steps.
-    expect(replayDefault({ ...view, gameDifficulty: 'hard' as never })).toBe('hard');
+    expect(REPLAY_LEVELS.map((level) => level.label)).toEqual([
+      '1 입문',
+      '2 쉬움',
+      '3 보통',
+      '4 어려움',
+      '5 방송',
+    ]);
+    expect(replayDefault({ ...view, gameDifficulty: '4' })).toBe('4');
     expect(replayDefault({ ...view, settings: { ...view.settings, difficulty: 'random' } })).toBe(
-      'normal',
+      '3',
     );
+  });
+
+  it('reads an older name as its step', () => {
+    const view = finished();
+    expect(replayDefault({ ...view, gameDifficulty: 'hard' as never })).toBe('5');
+    expect(replayDefault({ ...view, settings: { ...view.settings, difficulty: 'easy' } })).toBe(
+      '1',
+    );
+  });
+
+  it('shows no step choice for a game without steps', () => {
+    expect(hasSteps('loop-fence')).toBe(true);
+    expect(hasSteps('boundary')).toBe(false);
   });
 });
 
