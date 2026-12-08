@@ -1994,8 +1994,8 @@
       "branch": "gusta-session-start-cut-07cd3b14",
       "head": "09b22623db74c8b8a14fbc041b37e02333e611cd",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-08T01:15:26.232Z",
+      "status": "withdrawn",
+      "at": "2026-12-08T01:45:00.487Z",
       "agentChecks": [
         {
           "id": "T190-site-check",
@@ -2018,8 +2018,12 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended",
-      "landed": "0f9aa4abcda085ebd82a48da43770c4126f58670"
+      "reason": "owner 261208 cleanup: paused session, its work is already in main (cut holds only a stop report)",
+      "landed": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+      "withdrawn": {
+        "at": "2026-12-08T01:45:00.487Z",
+        "from": "paused"
+      }
     },
     "32f7aa0bf9840a30c55c5f7c": {
       "id": "32f7aa0bf9840a30c55c5f7c",
