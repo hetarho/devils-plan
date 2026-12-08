@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r34 | Original family games inspired by the previously researched Season 3 catalogue
+> r35 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -48,7 +48,7 @@
     | Cube Count | 3×3 base, 2 layers, 5–9 cubes | 4×4, 3, 13–23 | 5×5, 4, 24–38 | 7×7, 6, 70–120 | 10×10, 10, 300–400 | ep 1: one assembly on a 10×10 base, answer 360 [dub transcript](https://scrapsfromtheloft.com/tv-series/the-devils-plan-s03e01-episode-1-transcript/) |
     | Count the Rectangles | 3×3, numbers 1–4, no blanks | 4×4, 1–4, half blank | 6×6, 1–4, 40% blank | 6×6, 1–9, 40% blank | an irregular board with holes, 1–9 and negatives, many blanks, trap targets with no answer or a very large count | ep 1: irregular boards with blanks, negatives at level II, answers from 0 to 114; ep 12 again |
     | Memory Poker | 9 cards, 30 s | 12, 30 s | 16, 30 s | 16, 25 s | 16, 20 s | ep 2: 16 cards for 20 seconds [captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html) |
-    | Spot the Difference | 12 props, 45 s | 16, 60 s, turns | 24, 90 s, turns | 32, 120 s, colour changes | a crowded scene of 40 or more props, 180 s, colour changes | ep 6: 3 minutes of viewing, large crowded scenes, colour changes missed most [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E06.en.html) |
+    | Spot the Difference | 3×2 regions of the scene, 3 changes, 5 marks, 60 s, things appear or disappear | 3×3, 4, 6 marks, 90 s | 4×3, 5, 6 marks, 120 s, a different thing | the whole 4×4, 5, 6 marks, 150 s, colour | the whole 4×4, 5, 5 marks, 180 s, colour and small details | ep 6: 3 minutes to look, 2 minutes for five X, a bigger scene in round 3, colour changes missed most [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E06.en.html) |
     | Secret Code | 12 cards, one card shown | 18 cards, position clues | 26 cards, equalities and position clues | inequalities added, fewer position clues | 26 cards, five or six conditions with inequalities and relations, no position clues | ep 7: conditions such as the product of the first and fourth ≤ 50 and the lowest card having the least common colour [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) |
     | Divine Test | 3×3, 10 min | 5×5 with 8 tiles placed, 30 min | 5×5, 30 min | 7×7 with 12 tiles placed, 60 min | 7×7, 60 min | ep 8 to 11: 7×7 from 1 to 49, only the 1 fixed, one hour |
     | Equation Tower | goals 1 move away | 1–2 moves | 2–3 | 3–4 | 3–6 | ep 12: goals took 2 to 7 moves, mostly 3 to 5 [captions](https://www.subtitlecat.com/subs/1813/The.Devil%27s.Plan.S03E12.en.html) |
@@ -58,13 +58,15 @@
     | Symmetry Puzzle | blue, 3 pieces | blue and red, 3 each | three colours, 3 each | three colours, 4 each, an easier green | three colours, 4 each, the jagged green | ep 10 →~GAMES-19 |
     | Equation Code | 5 cells | 6 | 7 | 8 | 9 | ep 14 final |
     | Color Link | 5×5 board, routes of 4 or more cells | 5×5, 5 or more | 6×6, 5 or more | 6×6, 6 or more | 7×7, 6 or more | ep 14 final |
-  - Every step of Loop Fence deals a winding loop, and its clues thin out as the step rises. Flags keep three passes and the five-second wait at every step. The Divine Test fixes only the 1 apart from the placed tiles. Spot the Difference changes props by removing, adding or replacing them at every step, turns them from step 2 and recolours them from step 4.
+  - Every step of Loop Fence deals a winding loop, and its clues thin out as the step rises. Flags keep three passes and the five-second wait at every step. The Divine Test fixes only the 1 apart from the placed tiles. Spot the Difference's look time grows with the part of the scene shown; its 2 minutes to mark are the same at every step.
   - Either Or plays its Cube Count, Count the Rectangles and Memory Poker stages at the room's step. Garden has no steps.
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
   - Loop Fence gives clue counts around cells and checks one connected closed loop.
   - Secret Code uses number order within clues, and its code is the four chosen card labels in alphabetical order. A card's number is its letter's place in the alphabet, A=1 to Z=26, and a smaller deck at a lower step keeps the first letters. ← all three broadcast answers (AOQV 55, ANPW 54, CLMS 47) and their conditions fit this; it was not seen on screen
   - The player never orders the code. The rack keeps its cards in alphabetical order as they are placed, so a full rack is the code as written, and a typed code is read in any letter order and either case. ← the test is finding the four cards; the order is only how the code is written down
-  - Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
+  - Spot the Difference shows one illustrated scene for the step's look time, blanks it for 10 seconds, then shows the altered scene for 2 minutes. Each player privately places up to the step's number of X marks on it. An X scores one point when its centre falls on a changed place, with a finger-sized margin around the place, and a place scores once. Three rounds use three different scenes, and a tie on the elimination line replays with another scene and two thirds of the look time. [Episode 6 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E06.en.html)
+  - A scene is one picture cut into a 4×4 grid of regions, each drawn in three states. One state leaves the region's thing out, and the other two differ by a different thing, a colour or a small detail, so any two states of a region differ in exactly one place. The original draws a state for every region, and the altered scene moves as many regions as the step's changes to another state whose change is a kind the step allows. Below step 4 the scene shows a part of whole regions that holds every change. ← a few pictures deal a practically endless number of problems
+  - The scenes are original colour cartoons of everyday places busy with people and animals, none of them the broadcast's fishing spot, market, beach or café. →~GAMES-1
 
 - GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
   - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games.
@@ -122,7 +124,7 @@
     - In Piggy Bank, the whole table sees how many black and white coins were added when a bank is passed. The notice expires five seconds after the pass. A new pass replaces it, and opening the bank, starting a reset or ending the match clears it. The notice is the only display of these added counts.
     - During a Piggy Bank reset challenge, show the bank and colour currently being asked and the progress through the questions. Each submitted count is announced to the table once. Show only the latest submission, for up to five seconds, until a new answer replaces it or the result appears. Settle correctness after submission of the full set or expiry of the challenge timer.
     - On the Piggy Bank final rankings, keep sealed banks closed. The coin counts visible there come from an opening already settled as part of a doubt or reset challenge.
-    - Spot the Difference always changes exactly five places and tells the players so.
+    - Spot the Difference tells the players how many places changed: five, as broadcast, from step 3.
     - Piece Puzzle and Symmetry Puzzle pass a player only at the buzzer. A buzz on unfinished work passes nobody and costs nothing. Symmetry pieces rotate but never flip, and nothing confirms a colour before the buzzer.
   - Keep these site rules where the broadcast states none or its ruling cannot run without a dealer.
     - Race puzzles close after 15 minutes at steps 1 to 3, 30 minutes at step 4 and 60 minutes at step 5, and rank unfinished seats by progress. ← the broadcast set no limit and the cast took long at its size
@@ -215,7 +217,7 @@
 | 미스터리 거래소, infer changes in stock prices | buy and sell, research price signals and settle portfolios after the live market | 4 · 메인 매치 |
 | 러시안 룰렛, sequential hidden-state deduction | spend credits and use tools on a shared ring of signal tiles | 5 · 감옥 매치 |
 | 피스 퍼즐, fit pieces to a silhouette | turn and place eight original pieces on the target block silhouette, then press the buzzer | 6 · 유배지 매치 |
-| 달라진 그림 찾기, spot changes after memorizing | observe a prop installation, wait for the cover, and mark the five changed spots privately | 6 · 유배지 매치 |
+| 달라진 그림 찾기, spot changes after memorizing | look at an illustrated scene, wait through the blank, and mark the changed places on the altered scene privately | 6 · 유배지 매치 |
 | 비밀 코드, satisfy filters over a labeled set | claim the buzzer and privately lock four cards in the labeled rack | 7 · 유배지 매치 |
 | 보석 암시장, exchange collectibles | trade hidden holdings, bid and score actual collections | 7 · 메인 매치 |
 | 울타리 치기, close a single loop | draw a connected loop on the board and mark excluded edges | 8 · 유배지 매치 |
@@ -238,6 +240,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r35 261208 GAMES-10✎ GAMES-1✎ Spot the Difference as a grid of prop photos removed, replaced, turned and recoloured → one illustrated scene of 4×4 regions in three states each, marked with X after a look, its shown part, changes, marks and look time set by step.
 - r34 261208 GAMES-16✎ Hidden Word scores fitted to each broadcast clue with gates, caps and penalties → one similarity value per hint with non-negative signal weights, the closest sense of a homonym and one monotone curve, checked by an intuitive ordering set, a human benchmark and the broadcast.
 - r33 261208 GAMES-10✎ Secret Code checks that the four labels are submitted in alphabetical order → the rack sorts its cards alphabetically and a typed code is read in any letter order and either case.
 - r32 261208 GAMES-10✎ GAMES-21✎ GAMES-2✎ GAMES-8✎ GAMES-11✎ GAMES-15✎ GAMES-16✎ GAMES-19✎ GAMES-20✎ three levels below the broadcast and a level control on every game → five steps up to the broadcast, "-" without steps.
