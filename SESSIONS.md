@@ -61,6 +61,7 @@
 | T214 | go1208 | gusta-session-start-go1208-6a5163c0 | 7f1983486e46 | 2026-12-08T10:02Z |
 
 ## log
+- 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
 - 261208 T214 done
 - 261208 T209 done
 - 261208 T237 done
@@ -80,4 +81,3 @@
 - 261208 fix rooms: admin room rows keep their height at 320-680 px (T245 host check)
 - 261208 T207 done
 - 261208 T245 done
-- 261208 T244 done
