@@ -37,7 +37,7 @@ cosimosi, postpilot 과 같은 AWS Lightsail VPS(`43.203.82.239`)를 함께 사�
 
 `.github/workflows/deploy.yml` 이 다음 순서로 동작합니다.
 
-1. **test**: 배포 대상 push 와 모든 PR 에서 `pnpm install --frozen-lockfile && pnpm test` 를 실행합니다.
+1. **test**: 배포 대상 push 와 모든 PR 에서 `pnpm install --frozen-lockfile && pnpm test` 를 실행합니다. 출시 전까지 Playwright e2e 는 배포 조건에서 빠져 `.github/workflows/e2e.yml`(E2E)이 Chromium 과 WebKit 을 따로, 동시에 돌립니다. e2e 가 실패해도 배포는 진행됩니다.
 2. **build**: main 에 push 하면 이미지를 빌드해서 GHCR 에 `:<sha>` 와 `:prod` 태그로 올립니다.
 3. **rollout**: SSH 로 서버에 접속해 `docker-compose.prod.yml` 을 복사하고, `.env` 의 `IMAGE_TAG` 를 새 SHA 로 바꾼 뒤 `pull` 과 `up -d` 를 실행합니다. 새 컨테이너가 60초 안에 healthy 상태가 되지 않으면 이전 `IMAGE_TAG` 로 되돌립니다. 마지막으로 2주보다 오래되고 어떤 컨테이너도 쓰지 않는 이미지를 정리합니다.
 4. **Verify the public site**: repo variable `SITE_ORIGIN` 이 있을 때만 `${SITE_ORIGIN}/` 과 `/api/rooms` 를 확인합니다.
