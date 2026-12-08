@@ -63,6 +63,7 @@
 - 261208 decided GAMES-20 T254: calibration 테스트의 legacy-wall.txt가 expert 줄을 고정하는데 어떻게? → expert 줄만 같은 명령으로 다시 기록하고 테스트 주석에 T254 재측정을 적는다 (alt: 벽바둑을 ported에서 빼고 헤더만 비교 | expert 줄만 비교에서 제외)
 - 261208 decided ARCH-7 T254: 봇 선택만 바뀌는 expert 변경에 벽바둑 ENGINE_VERSION을 올릴까? → T235 선례대로 한 단계 올리고 golden은 expert 좌석이 없어 재기록하지 않는다 (alt: 규칙·화면 불변이라 그대로 둠)
 - 261208 decided ARCH-14 T257: 채팅 모델 클라이언트를 어떻게 붙일까? → 하나의 결정 클라이언트가 AI_BOTS의 api 값으로 분기하고 채팅 답은 고른 보기 하나를 확률 1로 돌려준다 (alt: 별도 ChatClient를 main.ts에서 주입 | 결정 API로 채팅 모델 호출 시도)
+- 261208 suggest GAMES-14: 후속 제안: 벽바둑 expert를 더 강하게 하려면 4수(8,5,4,3: 3수 상대 29-11, 한 수 274ms)·배치 탐색·시간 예산 반복 심화를 서버 비동기 계산(워커)과 함께 검토한다. 지금은 서버 동기 계산 시간 때문에 3수로 멈춘다
 
 ## unlanded
 | id | tag | branch | commit | at |
