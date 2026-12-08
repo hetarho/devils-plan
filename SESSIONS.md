@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | rejoin | hq-dev1-pve2-vm2 | pair | 2026-12-08T03:08Z | 2026-12-08T04:56Z | - | gusta-session-start-rejoin-c99609b4 | 0b2ddc9f554f | a332ddb66f3760ded3421ce2 |
-| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T05:03Z | 2026-12-08T06:06Z | T228 | gusta-session-start-admai-c65723dd | 54ee3f700f4c | 463f3ad40a7001d29b1c80f8 |
+| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T05:03Z | 2026-12-08T06:09Z | - | gusta-session-start-admai-c65723dd | 54ee3f700f4c | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -41,8 +41,10 @@
 | T224 | admai | gusta-session-start-admai-c65723dd | e9d16ec5fb4e | 2026-12-08T06:00Z |
 | T225 | admai | gusta-session-start-admai-c65723dd | 7d32de6dc70b | 2026-12-08T06:04Z |
 | T226 | admai | gusta-session-start-admai-c65723dd | 8331bf88fbc8 | 2026-12-08T06:06Z |
+| T228 | admai | gusta-session-start-admai-c65723dd | 54ee3f700f4c | 2026-12-08T06:09Z |
 
 ## log
+- 261208 T228 done
 - 261208 T226 done
 - 261208 T225 done
 - 261208 T224 done
@@ -62,4 +64,3 @@
 - 261208 T197 done
 - 261208 rejoin request planned: PLAY r16 (PLAY-13✎ PLAY-15+) ARCH r9 (ARCH-8✎) → T197 T198 T199
 - 261208 sketch difficulty-redesign start
-- 261208 owner 261208: inbox brought up to date; decided history, finished-task handoffs, legacy-code leftovers and preview-host steps resolved (git keeps them); 15 open owner items kept
