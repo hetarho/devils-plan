@@ -41,6 +41,7 @@
 - 261208 decided ADMIN-2 T241: where an AI seat shows its model in game → the AI label replaces the bot mark on the Wall Go seat chips (shortened with an ellipsis inside the chip, the board never resizes) and in the result ranking as 컴퓨터 1 (AI · Jev 1.14); the lobby name keeps (봇) because its seat menu already shows the label (alt: the label in the lobby name too | a short AI mark without the model)
 - 261208 decided DESIGN-7 T240: practice picker layout for two or three menus → the menus sit in the existing bot level spot as a compact wrapping grid with no new scroll area and the start button in view, checked from 360 px to 1280 px by the host agent check (alt: a fold-out sheet per seat | a second setup step)
 - 261208 decided ADMIN-6: ADMIN-6 화면: 관리자에게만 방 줄마다 '강제 종료' 버튼, 누르면 방 이름을 보여 주는 확인 시트(기존 Sheet)에서 한 번 더 확인. 대안: 줄 안에서 바뀌는 인라인 확인, 브라우저 기본 confirm 창. 이유: 줄 높이·스크롤을 늘리지 않고(DESIGN-7) 실수 방지, 기존 시트 재사용. 좁은 폭에서는 보이는 글자를 '종료'로 줄이고 aria-label은 전체 이름.
+- 261208 decided ADMIN-6: ADMIN-6 서버: 종료 요청은 HTTP가 아니라 WebSocket 'admin.closeRoom'으로 보내고, 방 안의 모두와 요청한 관리자에게 'closed'를 보낸다. 연습 방 코드는 없는 방과 같은 안내로 거절. 대안: HTTP DELETE /api/rooms/:code, 연습 방도 코드로 닫기 허용. 이유: 관리자 여부는 연결마다만 알고(ARCH-14), 연습 방은 범위 밖이며 코드 탐색을 막음.
 
 ## unlanded
 | id | tag | branch | commit | at |
