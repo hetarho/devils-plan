@@ -282,6 +282,31 @@ describe('boundary AI seats', () => {
     expect(JSON.stringify(play())).toBe(JSON.stringify(after));
   });
 
+  it('reads three playing seats for their own lead and plays the first of its ranking (T260)', () => {
+    const table = Array.from({ length: 3 }, (_, index) => ({
+      name: `e${String(index)}`,
+      bot: true,
+      botDifficulty: 'expert' as const,
+    }));
+    let state = engine.create({}, 5, table, 0).state;
+    while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
+    for (let moves = 0; moves < 6; moves += 1) {
+      const mover = Number(defined(state.seats[state.index]).id.slice(1));
+      const [move, wall] = builtInActions(state);
+      state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
+    }
+    expect(state.phase).toBe('move');
+    expect(state.seats.filter((seat) => !seat.left)).toHaveLength(3);
+    const ranked = expertRanking(state, defined(state.seats[state.index]));
+    expect(ranked).toHaveLength(8);
+    const values = ranked.map((entry) => entry.value);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+    const best = defined(ranked[0]);
+    const [move, wall] = builtInActions(state);
+    expect(move).toEqual({ action: 'move', ...best.prospect.move });
+    expect(wall).toEqual({ action: 'wall', edge: best.prospect.edge });
+  });
+
   const asked = (state: State): NonNullable<ReturnType<typeof aiQuestion>> => {
     const question = aiQuestion(state);
     if (!question) throw new Error('no question');

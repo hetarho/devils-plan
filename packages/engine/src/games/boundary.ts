@@ -10,7 +10,8 @@ import { required } from './shared/required.ts';
 
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
 // 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
-export const ENGINE_VERSION = 4;
+// 5: on three playing seats the expert bot reads every seat as playing for its own lead (max^n), so its choices change (T260).
+export const ENGINE_VERSION = 5;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -681,9 +682,58 @@ export interface Ranked {
   value: number;
 }
 
+// The three-turn reading on three or more playing seats (max^n, GAMES-14): every seat in turn keeps the option with the
+// best outlook from its own side, less only its own toll; equal values keep the first in prospect order. No pruning, so
+// every root value is exact. Roots stay in prospect order.
+function ownLead(
+  game: WallState,
+  seat: WallSeat,
+  plies: readonly number[],
+  order: readonly WallSeat[],
+): Ranked[] {
+  const start = order.indexOf(seat);
+  const ids = order.map((other) => other.id);
+  const mine = ids.indexOf(seat.id);
+  // last is the seat that just moved; every other seat reads the board as a rival's reply.
+  const leaf = (walls: WallSet, pieces: readonly Pawn[], last: string): number[] =>
+    ids.map((id) => outlook(game, id, walls, pieces, null, id !== last).value);
+  const read = (
+    depth: number,
+    turn: number,
+    walls: WallSet,
+    pieces: readonly Pawn[],
+    last: string,
+  ): number[] => {
+    if (depth === plies.length) return leaf(walls, pieces, last);
+    const mover = required(order[(start + turn) % order.length], 'seat in reading');
+    const own = ids.indexOf(mover.id);
+    const list = prospects(game, mover, walls, pieces).slice(0, plies[depth]);
+    if (!list.length) return read(depth + 1, turn + 1, walls, pieces, last);
+    let best: number[] | null = null;
+    for (const option of list) {
+      const values = (
+        option.live
+          ? read(depth + 1, turn + 1, option.walls, option.pieces, mover.id)
+          : leaf(option.walls, option.pieces, mover.id)
+      ).slice();
+      values[own] = (values[own] ?? 0) - option.toll;
+      if (!best || (values[own] ?? 0) > (best[own] ?? 0)) best = values;
+    }
+    return required(best, 'own-lead reading');
+  };
+  const roots = prospects(game, seat, new Set(game.walls), game.pieces).slice(0, plies[0]);
+  return roots.map((prospect) => {
+    const values = prospect.live
+      ? read(1, 1, prospect.walls, prospect.pieces, seat.id)
+      : leaf(prospect.walls, prospect.pieces, seat.id);
+    return { prospect, value: (values[mine] ?? 0) - prospect.toll };
+  });
+}
+
 // The three-turn reading: alpha-beta over the best prospects of each seat in turn, every rival read as playing against
 // the seat, valued by outlook at the end. exact gives every root its exact value; otherwise a root that cannot reach
 // the best so far is cut short and keeps only a bound below it. Roots stay in prospect order.
+// Three or more playing seats read for their own lead instead (ownLead), where every value is exact.
 function search(
   game: WallState,
   seat: WallSeat,
@@ -691,6 +741,7 @@ function search(
   exact: boolean,
 ): Ranked[] {
   const order = game.seats.filter((other) => playing(game, other));
+  if (order.length >= 3) return ownLead(game, seat, plies, order);
   const start = order.indexOf(seat);
   const ended = (walls: WallSet, pieces: readonly Pawn[], mine: boolean): number =>
     outlook(game, seat.id, walls, pieces, null, !mine).value;
