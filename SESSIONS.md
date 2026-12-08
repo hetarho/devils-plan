@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:33Z | - | gusta-session-start-wallai-d5c9d98e | bf876023d1a3 | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:33Z | T255 | gusta-session-start-wallai-d5c9d98e | 896ece71d127 | cb5ed68b638a6b8739245f5d |
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 | e2efix | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T12:30Z | 2026-12-08T12:30Z | - | gusta-session-start-e2efix-e965b318 | 0431a148c1ac | ce35c4567b88468ecd7b9cd1 |
 
