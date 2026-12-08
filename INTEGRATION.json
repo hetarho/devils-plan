@@ -2092,6 +2092,22 @@
         "reason": "owner prefers direct push; T191 322e1e1 pushed to main, CI pnpm test gates the deploy",
         "verified": false
       }
+    },
+    "a332ddb66f3760ded3421ce2": {
+      "id": "a332ddb66f3760ded3421ce2",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "rejoin",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-rejoin-c99609b4",
+      "head": "fefab07060493bd6d07b692a56f74dd1324318d9",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-08T03:07:22.782Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
