@@ -2978,9 +2978,9 @@
     "via": "merge",
     "executor": {
       "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 44563
+      "pid": 48528
     },
-    "phase": "failed",
+    "phase": "checking",
     "land": "main",
     "base": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
     "cohort": [
@@ -3135,7 +3135,7 @@
     ],
     "at": "2026-12-08T12:46:28.733Z",
     "deadline": "2026-12-08T13:46:17.340Z",
-    "candidate": "a6ad87e4a53a73d4d44341aae8b2b31f1b5bcde1",
+    "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
     "checks": [
       {
         "command": "pnpm test",
@@ -3177,66 +3177,7 @@
         }
       }
     ],
-    "agentChecks": [
-      {
-        "id": "T254-gate",
-        "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-        "steps": [
-          "Run pnpm test on the final integration candidate",
-          "Read the CI E2E workflow result for the pushed commit"
-        ],
-        "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-        "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
-        "evidence": [
-          "vibe check --tier task typecheck ok (tree 97d95164)",
-          "vibe check --tier task vitest boundary+golden+calibration 43 passed"
-        ],
-        "status": "not-run",
-        "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T256-integration-final-gate",
-        "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-        "steps": [
-          "pnpm test on the shared integration candidate"
-        ],
-        "expected": "typecheck, lint, format check and every Vitest project pass",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T257-live-api",
-        "scenario": "A real OpenRouter chat or decision call from an AI seat",
-        "steps": [
-          "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-        ],
-        "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-        "observed": "not run",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      }
-    ],
+    "agentChecks": [],
     "rounds": [
       {
         "candidate": "f3d64049edfae88ba114ebaae285b20e0d470627",
@@ -3388,7 +3329,67 @@
             }
           }
         ],
-        "at": "2026-12-08T12:51:49.097Z"
+        "at": "2026-12-08T12:51:49.097Z",
+        "agentChecks": [
+          {
+            "id": "T254-gate",
+            "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Read the CI E2E workflow result for the pushed commit"
+            ],
+            "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+            "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+            "evidence": [
+              "vibe check --tier task typecheck ok (tree 97d95164)",
+              "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+            ],
+            "status": "not-run",
+            "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T256-integration-final-gate",
+            "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+            "steps": [
+              "pnpm test on the shared integration candidate"
+            ],
+            "expected": "typecheck, lint, format check and every Vitest project pass",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T257-live-api",
+            "scenario": "A real OpenRouter chat or decision call from an AI seat",
+            "steps": [
+              "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+            ],
+            "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-abe3f00b-a03a-4be7-83ee-dea51c8ecb5d",
