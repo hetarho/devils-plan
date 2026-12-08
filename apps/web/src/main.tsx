@@ -8,6 +8,7 @@ import type { KeyValueStore } from './net/identity.ts';
 import { createSession } from './net/session.ts';
 import { BUILD_VERSION, createReloader } from './net/version.ts';
 import { createAppStore } from './store.ts';
+import { applyTheme, readTheme } from './themes/preference.ts';
 import { installEffects } from './ui/effects.ts';
 
 // Composes the browser's storage, socket and clock into the app. No service worker is registered:
@@ -20,6 +21,7 @@ const storage = (name: 'localStorage' | 'sessionStorage'): KeyValueStore | null 
     return null;
   }
 };
+applyTheme(readTheme());
 const local = storage('localStorage');
 const session = storage('sessionStorage');
 

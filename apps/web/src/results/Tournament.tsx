@@ -1,3 +1,4 @@
+import { ThemeImage } from '../themes/ThemeImage.tsx';
 import type { RoomView } from '@archive/contracts';
 import { GAME_BY_ID } from '@archive/engine';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -242,7 +243,7 @@ function StageCard({
   const begin = stage.kind === 'trial' ? '신의 시험 시작' : bots ? '결과 보기' : '매치 시작';
   return (
     <div className="frame panel tour-stage">
-      {info && <img className="game-art" alt="" loading="lazy" src={info.cover} />}
+      {info && <ThemeImage className="game-art" alt="" loading="lazy" src={info.cover} />}
       <div className="tour-stage-body">
         <p className="tour-kind">
           <Sprite frame={KIND_ICON[stage.kind]} className="tour-kind-icon" />

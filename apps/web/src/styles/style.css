@@ -442,7 +442,7 @@ legend { margin-bottom: var(--space-2); }
   padding-inline: 3.5cqw;
   color: #f6e8c9;
   background:
-    url("/assets/matches/roulette-atlas.webp") 100% 0% / 400% 400% no-repeat,
+    var(--theme-asset-image, url("/assets/matches/roulette-atlas.webp")) 100% 0% / 400% 400% no-repeat,
     radial-gradient(circle closest-side, #444b3d, #272e23 70%, #0000 72%);
   text-align: center;
   text-wrap: balance;
@@ -473,7 +473,7 @@ legend { margin-bottom: var(--space-2); }
   border: 0;
   border-radius: 50%;
   color: #f8f1df;
-  --atlas: url("/assets/matches/roulette-atlas.webp");
+  --atlas: var(--theme-asset-image, url("/assets/matches/roulette-atlas.webp"));
   --disc: radial-gradient(circle closest-side, #5e6d5d, #333c31 70%, #0000 72%) 50% 50% / 100% 100% no-repeat;
   --back: var(--atlas) 0% 0% / 400% 400% no-repeat, var(--disc);
   --face: var(--back);

@@ -1,3 +1,4 @@
+import { assetImage } from '../themes/assets.ts';
 // Screen effects shared by every game: sprite particles, banners, flashes and short synthesized sounds.
 // Ported from the legacy effects.js; the class names are those of the copied effects.css.
 
@@ -29,6 +30,7 @@ const SOUND_KEY = 'brain-games-sound';
 const SOUND_VOLUME = 0.55;
 
 let quietPresentation = false;
+let imageEffects = true;
 const calm = () =>
   quietPresentation || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -45,7 +47,7 @@ export function atlasPosition(frame: number): string {
 export function atlasSprite(url: string, frame: number, className = ''): HTMLElement {
   const node = document.createElement('i');
   node.className = `sprite ${className}`.trim();
-  node.style.backgroundImage = `url("${url}")`;
+  node.style.backgroundImage = assetImage(url);
   node.style.backgroundPosition = atlasPosition(frame);
   node.setAttribute('aria-hidden', 'true');
   return node;
@@ -367,13 +369,13 @@ const kinds = {
 export type BurstKind = keyof typeof kinds;
 
 export function burst(target: Target, kind: BurstKind = 'sparkle') {
-  if (calm()) return;
+  if (!imageEffects || calm()) return;
   kinds[kind](point(target));
 }
 
 /** Ribbons falling over the whole screen for a celebration. */
 export function rain(seconds = 2.4, extras: readonly number[] = []) {
-  if (calm()) return;
+  if (!imageEffects || calm()) return;
   const frames = [...ribbons, ...ribbons, ...extras];
   const count = Math.round(seconds * 46);
   for (let index = 0; index < count; index += 1) {
@@ -551,8 +553,9 @@ export function sound(name: SoundName) {
 export const soundOn = () => !muted;
 
 /** Quiet presentation also silences cues already playing, without altering the saved sound preference. */
-export function setQuietPresentation(quiet: boolean) {
+export function setQuietPresentation(quiet: boolean, images: boolean) {
   quietPresentation = quiet;
+  imageEffects = images;
   if (master) master.gain.value = quiet ? 0 : SOUND_VOLUME;
 }
 

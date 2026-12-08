@@ -107,7 +107,7 @@ function CardFace({
   return (
     <span
       className={`gem-card ${className}`.trim()}
-      {...(card ? { 'data-kind': card.kind } : {})}
+      {...(card ? { 'data-kind': card.kind, 'data-gem-label': KINDS[card.kind] } : {})}
       {...(plain ? {} : { role: 'img', 'aria-label': label })}
     >
       {sprite(card ? card.kind : BACK)}

@@ -7,6 +7,7 @@ export interface Theme {
   id: string;
   label: string;
   title: string;
+  imageAssets: boolean;
   quiet?: boolean;
   workspace?: {
     mark: string;
@@ -15,7 +16,12 @@ export interface Theme {
 }
 
 // New workspace themes only need another entry. The selector and shared stylesheet consume this catalog.
-export const defaultTheme: Theme = { id: 'default', label: '기본', title: '두뇌게임' };
+export const defaultTheme: Theme = {
+  id: 'default',
+  label: '기본',
+  title: '두뇌게임',
+  imageAssets: true,
+};
 
 export const themes: readonly Theme[] = [
   defaultTheme,
@@ -23,6 +29,7 @@ export const themes: readonly Theme[] = [
     id: 'terminal',
     label: '터미널',
     title: 'terminal',
+    imageAssets: false,
     quiet: true,
     workspace: {
       mark: '›_',
@@ -46,6 +53,7 @@ export const themes: readonly Theme[] = [
     id: 'editor',
     label: '코드 편집기',
     title: 'workspace.ts',
+    imageAssets: false,
     quiet: true,
     workspace: {
       mark: '◇',
