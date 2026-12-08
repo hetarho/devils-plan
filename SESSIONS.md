@@ -33,6 +33,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 fix contracts: control group label optional; Hidden Word guesser with a piece lost every view from the guesses on
 - 261208 fix web resume: two tabs of one browser in one room each resume their own seat (tab token in sessionStorage)
 - 261208 T199 done
 - 261208 T198 done
@@ -52,4 +53,3 @@
 - 261207 T169 done
 - 261207 T136 done
 - 261207 T168 done
-- 261207 T135 done
