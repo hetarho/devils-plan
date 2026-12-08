@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:06Z | T207 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 82076ffde6d00468dc02d447 |
-| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T07:05Z | 2026-12-08T07:10Z | T244 | gusta-session-start-admai-c65723dd | 4a461a107b6e | 463f3ad40a7001d29b1c80f8 |
+| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T07:05Z | 2026-12-08T07:14Z | - | gusta-session-start-admai-c65723dd | 4a461a107b6e | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -55,8 +55,10 @@
 | T202 | go1208 | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 2026-12-08T07:03Z |
 | T240 | admai | gusta-session-start-admai-c65723dd | eb609f5b17f9 | 2026-12-08T07:03Z |
 | T203 | go1208 | gusta-session-start-go1208-6a5163c0 | 915a3d1e1397 | 2026-12-08T07:05Z |
+| T244 | admai | gusta-session-start-admai-c65723dd | 4a461a107b6e | 2026-12-08T07:14Z |
 
 ## log
+- 261208 T244 done
 - 261208 ADMIN r3 (ADMIN-5✎ ADMIN-6+) tasked: T244 server+contracts, T245 web (dep T244)
 - 261208 gusta-update-ssot ADMIN start (request: admin closes rooms from the room list)
 - 261208 T243 done
@@ -76,4 +78,3 @@
 - 261208 sketch hidden-word-natural-similarity done: GAMES r34, T234-T236; plan-push blocked by STATE conflict with unpushed 9644d91 c0086b4 from another session
 - 261208 gusta-create-task GAMES r34 → T234 T235 T236; ideation hidden-word-natural-similarity converted
 - 261208 gusta-update-ssot GAMES r35 GAMES-10✎ GAMES-1✎ spot-redesign; doing-affected: T211 T212 T213 todo (replaced next)
-- 261208 gusta-create-task GAMES start
