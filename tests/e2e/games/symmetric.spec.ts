@@ -28,13 +28,8 @@ test('pieces move by drag and keys, turn by the dock, benches stay private and a
     const start = await pose(page, '파랑', 1);
     const guestStart = await pose(guest.page, '파랑', 1);
 
-    // A mouse drag moves the piece anywhere on the bench.
-    const box = await piece(page, '파랑', 1).boundingBox();
-    if (!box) throw new Error('piece is not on screen');
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + 30, box.y + box.height / 2 + 20, { steps: 8 });
-    await page.mouse.up();
+    // The painted tile must be stable and reachable before dragging it into the middle of the bench.
+    await piece(page, '파랑', 1).locator('polygon').dragTo(page.getByLabel('내 조각 작업대'));
     await expect.poll(() => pose(page, '파랑', 1)).not.toBe(start);
 
     // The arrow keys move the focused piece, and a dock button turns it by a step.
