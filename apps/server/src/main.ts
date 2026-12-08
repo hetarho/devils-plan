@@ -5,7 +5,9 @@ import { setWordData } from '@archive/engine';
 import { serve } from '@hono/node-server';
 import { DEFAULT_ADMIN_PASSWORD_HASH } from './admin.ts';
 import { connectDatabase, pgStore } from './db/index.ts';
+import { missingKeyClient } from './match/decisions.ts';
 import { loadEngines, openWordData, systemClock } from './match/index.ts';
+import { openRouterDecisions } from './match/openrouter.ts';
 import { composeServer } from './modes/index.ts';
 import { cryptoIds, memoryStore } from './rooms/index.ts';
 import { attachWebSocket } from './ws/index.ts';
@@ -26,6 +28,9 @@ const envValue = (name: string) => {
 };
 const adminPasswordHash = envValue('ADMIN_PASSWORD_HASH') ?? DEFAULT_ADMIN_PASSWORD_HASH;
 const adminTokenSecret = envValue('ADMIN_TOKEN_SECRET');
+// AI seats call OpenRouter only when the key is set; without it the server runs and each AI turn plays the built-in move (ADMIN-4).
+const openRouterKey = envValue('OPENROUTER_API_KEY');
+const decisions = openRouterKey ? openRouterDecisions({ apiKey: openRouterKey }) : missingKeyClient;
 // The build stages the Hidden Word data beside dist/main.js; dev runs from src/ and points WORD_DATA_DIR at it.
 const wordDataDir =
   process.env.WORD_DATA_DIR ?? fileURLToPath(new URL('./word-data/', import.meta.url));
@@ -48,6 +53,7 @@ const { app, hub } = composeServer({
   random: () => crypto.getRandomValues(new Uint32Array(1))[0] ?? 0,
   matchId: randomUUID,
   admin: { passwordHash: adminPasswordHash, tokenSecret: adminTokenSecret },
+  decisions,
 });
 
 const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {

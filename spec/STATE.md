@@ -24,7 +24,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T230 | Call the OpenRouter decision API when the key is set | ADMIN ARCH | T229 | todo | - |
 | T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
 | T200 | Engine: five game steps in the level table | GAMES | - | todo | - |
 | T201 | Contracts and server: five game steps, older names still accepted | GAMES PLAY | T200 | todo | - |
@@ -52,5 +51,6 @@
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 
 ## next
-- gusta-implement-task T230 T231
+- gusta-implement-task T205 T219
+- gusta-implement-task T231
 - gusta-implement-task T200
