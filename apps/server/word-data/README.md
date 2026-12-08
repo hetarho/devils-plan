@@ -6,7 +6,7 @@ The answer pool in `answers.txt` contains 500 original envelope words. The build
 
 ## How clues are scored
 
-The broadcast describes meaning overlap, co-occurrence and relationships. Its exact model and coefficients are unverified. This implementation estimates them from published clues. [Broadcast scoring evidence](../../../spec/reports/261203-hidword.md)
+The broadcast describes meaning overlap, co-occurrence and relationships. Its exact model and coefficients are unverified. This implementation estimates them from published clues. [Broadcast scoring evidence](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md)
 
 The direct score combines Korean fastText, dictionary senses, lexical relations, compound heads and sentence co-occurrence. The contextual model also measures shared Wikipedia articles. Each article gives a smaller vote as its number of distinct nouns grows. For each answer, the builder follows up to eight informative nouns in its dictionary definitions into the article index and averages the two strongest links to the clue. This recovers connections such as 나무 → 식물 → 삼투압. An unglossed hint can use that path when the answer and hint also share article evidence.
 

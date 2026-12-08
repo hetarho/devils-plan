@@ -18,7 +18,7 @@ const SWAP_THRESHOLD = 6;
 const BOT_DELAY = levelTable({ beginner: 1450, easy: 1050, normal: 650, hard: 450, expert: 300 });
 const HUMAN_DELAY = 60000;
 const CHOICE_DELAY = 30000;
-// Bot level calibration (GAMES-20, T079, spec/reports/261206-botcal.md) against five reference seats.
+// Bot level calibration (GAMES-20, T079; report in git at 322e1e1:spec/reports/261206-botcal.md) against five reference seats.
 // Chance of a random affordable action instead of the level's rule.
 const SLIP = levelTable({ beginner: 1, easy: 1, normal: 1 / 3, hard: 0, expert: 0 });
 // Chance that a seat on a tile its checks showed as a penalty checks that tile again instead of leaving.
