@@ -1,4 +1,4 @@
-import { GAME_BY_ID, GAMES, levelRows } from '@archive/engine';
+import { GAME_BY_ID, GAMES, GAME_LEVEL_IDS, LEVEL_LABELS, levelRows } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { lobbyView } from '../net/fake-server.ts';
 import {
@@ -8,6 +8,7 @@ import {
   inviteLink,
   aiLabel,
   aiOffered,
+  gameLevelLabel,
   inviteState,
   lobbyTexts,
   nextLevelMemory,
@@ -25,7 +26,7 @@ import { groupRows } from './LevelSummary.tsx';
 
 const choice = (patch: Partial<PickerChoice> = {}): PickerChoice => ({
   game: '',
-  difficulty: 'normal',
+  difficulty: '3',
   botDifficulty: 'normal',
   matchVariant: '',
   ...patch,
@@ -167,15 +168,14 @@ describe('game picker', () => {
     expect(solo).toMatchObject({ practice: true, count: 1, showBotLevel: false });
     expect(startPayload(solo, choice({ game: 'cube-count', botDifficulty: 'expert' }))).toEqual({
       game: 'cube-count',
-      difficulty: 'normal',
+      difficulty: '3',
     });
     const table = pickerModel(view, choice({ game: 'shelf' }));
     expect(table.showBotLevel).toBe(true);
     expect(
-      startPayload(table, choice({ game: 'shelf', difficulty: 'hard', botDifficulty: 'expert' })),
+      startPayload(table, choice({ game: 'shelf', difficulty: '5', botDifficulty: 'expert' })),
     ).toEqual({
       game: 'shelf',
-      difficulty: 'hard',
       botDifficulty: 'expert',
     });
     const exile = pickerModel(view, choice({ game: 'rect-sum', matchVariant: 'exile' }));
@@ -192,26 +192,57 @@ describe('game picker', () => {
   });
 
   it('marks level changes against the level shown before, and starts over for another game', () => {
-    const first = nextLevelMemory(undefined, 'cube-count', undefined, 'normal');
+    const first = nextLevelMemory(undefined, 'cube-count', undefined, '3');
     expect(first.previous).toBeUndefined();
-    const raised = nextLevelMemory(first, 'cube-count', undefined, 'hard');
-    expect(raised.previous).toBe('normal');
+    const raised = nextLevelMemory(first, 'cube-count', undefined, '5');
+    expect(raised.previous).toBe('3');
     // Another change that is not the level keeps the marks already shown.
-    expect(nextLevelMemory(raised, 'cube-count', undefined, 'hard').previous).toBe('normal');
-    expect(nextLevelMemory(raised, 'rect-sum', undefined, 'hard').previous).toBeUndefined();
-    expect(nextLevelMemory(raised, 'cube-count', 'exile', 'hard').previous).toBeUndefined();
+    expect(nextLevelMemory(raised, 'cube-count', undefined, '5').previous).toBe('3');
+    expect(nextLevelMemory(raised, 'rect-sum', undefined, '5').previous).toBeUndefined();
+    expect(nextLevelMemory(raised, 'cube-count', 'exile', '5').previous).toBeUndefined();
   });
 
   it('draws the values of the same level table the rules read, grouped by stage', () => {
-    const { rows } = levelRows('cube-count', 'hard', { previous: 'normal' });
+    const { rows } = levelRows('cube-count', '5', { previous: '3' });
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.every((row) => row.change === 'up')).toBe(true);
-    const either = levelRows('branch-choice', 'normal');
+    const either = levelRows('branch-choice', '3');
     const groups = groupRows(either.rows);
     expect(groups.map((group) => group.stage)).toEqual(['cube-count', 'rect-sum', 'memory-hands']);
-    expect(levelRows('symmetric', 'normal')).toEqual({ none: true, rows: [] });
+    expect(levelRows('symmetric', '3')).toEqual({ none: true, rows: [] });
     // Every catalogue game has a level entry, so the summary never reads an unknown game.
-    for (const game of GAMES) expect(() => levelRows(game.id, 'normal')).not.toThrow();
+    for (const game of GAMES) expect(() => levelRows(game.id, '3')).not.toThrow();
+  });
+
+  it('lists the five steps from `1 입문` to `5 방송` and presets the third (GAMES-21)', () => {
+    expect(GAME_LEVEL_IDS.map((id) => LEVEL_LABELS[id])).toEqual([
+      '1 입문',
+      '2 쉬움',
+      '3 보통',
+      '4 어려움',
+      '5 방송',
+    ]);
+    const view = withBots('practice', 1, 1);
+    const model = pickerModel(view, choice({ game: 'loop-fence' }));
+    expect(startPayload(model, choice({ game: 'loop-fence', difficulty: '5' }))).toEqual({
+      game: 'loop-fence',
+      difficulty: '5',
+    });
+    // An older name that is still stored is sent as its step.
+    expect(startPayload(model, choice({ game: 'loop-fence', difficulty: 'hard' }))).toMatchObject({
+      difficulty: '5',
+    });
+  });
+
+  it('shows how the step changes the values and says so once for a game without steps', () => {
+    const { rows } = levelRows('loop-fence', '5', { previous: '3' });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.some((row) => row.change === 'up')).toBe(true);
+    expect(rows.every((row) => row.change !== 'down')).toBe(true);
+    expect(levelRows('boundary', '3')).toEqual({ none: true, rows: [] });
+    expect(gameLevelLabel('hard')).toBe('5 방송');
+    expect(gameLevelLabel('3')).toBe('3 보통');
+    expect(gameLevelLabel('random')).toBe('게임마다 랜덤');
   });
 
   it('gives every game a cover under the web public assets', () => {
