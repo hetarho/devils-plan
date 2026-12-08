@@ -81,6 +81,16 @@ export interface RoomRowState {
   state: string;
 }
 
+/** Only an admin is offered the close control, for a waiting room and a room in a game alike (ADMIN-6). */
+export function roomRowClose(admin: boolean): boolean {
+  return admin;
+}
+
+/** The confirm text of closing a room, naming it (ADMIN-6). */
+export function closeRoomPrompt(item: Pick<RoomSummary, 'title'>): string {
+  return `「${item.title}」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.`;
+}
+
 /** Whether a listed room admits a player, and its state text (PLAY-3). */
 export function roomRowState(item: Pick<RoomSummary, 'stage' | 'players' | 'capacity'>) {
   const open = item.stage === 'lobby' && item.players < item.capacity;

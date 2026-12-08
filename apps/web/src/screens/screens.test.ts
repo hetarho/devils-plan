@@ -15,6 +15,8 @@ import {
   pickerBots,
   pickerModel,
   pieceSummary,
+  roomRowClose,
+  closeRoomPrompt,
   roomRowState,
   seatModels,
   startOpensPicker,
@@ -63,6 +65,14 @@ describe('room list', () => {
       open: false,
       state: '종료',
     });
+  });
+
+  it('offers the close control to an admin only and names the room (ADMIN-6)', () => {
+    expect(roomRowClose(true)).toBe(true);
+    expect(roomRowClose(false)).toBe(false);
+    expect(closeRoomPrompt({ title: '한 판' })).toBe(
+      '「한 판」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.',
+    );
   });
 
   it('reads the invited room from the link and names it from the list', () => {

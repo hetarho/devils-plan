@@ -137,6 +137,10 @@ legend { margin-bottom: var(--space-2); }
 .room-table { overflow: hidden; }
 .table-heading, .room-row { display: grid; grid-template-columns: minmax(0,1fr) 100px 104px 76px; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); }
 .table-heading { color: var(--ink-muted); font-size: 12px; font-weight: 650; background: var(--surface-field); }
+.room-table.admin .table-heading, .room-row.admin { grid-template-columns: minmax(0,1fr) 100px 104px 76px 92px; }
+.close-room-button { white-space: nowrap; }
+.close-short { display: none; }
+.close-actions { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
 .room-row + .room-row { border-top: 1px solid #5d4b38; }
 .room-row { min-height: 62px; }
 .room-title { font: 630 16px/1.45 var(--font-display); overflow-wrap: anywhere; min-width: 0; }
@@ -370,6 +374,9 @@ legend { margin-bottom: var(--space-2); }
   .screen-heading { align-items: center; gap: var(--space-3); }
   .screen-heading .subtle { font-size: 13px; }
   .table-heading, .room-row { grid-template-columns: minmax(0,1fr) 46px 51px 49px; gap: var(--space-1); padding-inline: var(--space-2); }
+  .room-table.admin .table-heading, .room-row.admin { grid-template-columns: minmax(0,1fr) 46px 51px 49px 46px; }
+  .close-full { display: none; }
+  .close-short { display: inline; }
   .room-row .secondary { padding-inline: 1px; }
   .occupancy, .room-status { font-size: 11px; }
   .settings-grid { gap: var(--space-2); }
