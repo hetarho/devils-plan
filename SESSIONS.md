@@ -58,6 +58,7 @@
 - 261208 decided ADMIN-8 T255: 3인 판 AI 질문지의 rival 수치는? → 가장 큰 상대의 값(실측은 2인 LLM만) (alt: 상대별로 모두 표시 | 상대 합계)
 - 261208 suggest ARCH-3: move task check `sh -c 'pnpm run --if-present typecheck && pnpm eslint packages/engine/src packages/engine/test && pnpm vitest run packages/engine'` to the final gate (ARCH batch): it averaged 71s over 2 runs
 - 261208 decided GAMES-14 T254: expert가 3수 읽기로 강해지면 hard와의 차이가 커지는데 hard도 바꿀까? → 이번에는 hard·배치·평가 함수를 바꾸지 않는다 (alt: hard를 2수 읽기 상위 8·응수 4로 올림 | hard를 3수 좁게(6,4,3)로)
+- 261208 decided ADMIN-2 T257: 새 AI 선택지 두 개의 메뉴 배치는? → 기존 AI 선택지와 같은 메뉴 묶음, 표 순서대로 Qwen4 35B 첫째 (alt: 채팅 모델을 결정 모델 뒤에 | 별도 묶음으로 분리)
 
 ## unlanded
 | id | tag | branch | commit | at |
