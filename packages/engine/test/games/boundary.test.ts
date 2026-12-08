@@ -404,7 +404,8 @@ describe('boundary AI seats', () => {
       const { context, options } = asked(state);
       expect(JSON.stringify(state)).toBe(before);
       const legal = aiOptions(state);
-      expect(options).toHaveLength(Math.min(3, legal.length));
+      expect(options.length).toBeGreaterThanOrEqual(1);
+      expect(options.length).toBeLessThanOrEqual(Math.min(3, legal.length));
       for (const option of options) {
         const same = defined(legal.find((entry) => entry.id === option.id));
         expect(option.actions).toEqual(same.actions);
@@ -419,17 +420,59 @@ describe('boundary AI seats', () => {
     }
   });
 
-  it('offers the top three of the expert ranking on a turn, in its order', () => {
-    for (const seed of [6, 7, 10]) {
-      const state = toTurn(seed);
-      const ranked = expertRanking(state, defined(state.seats[state.index])).slice(0, 3);
-      expect(asked(state).options.map((option) => option.actions)).toEqual(
-        ranked.map(({ prospect }) => [
-          { action: 'move', ...prospect.move },
-          { action: 'wall', edge: prospect.edge },
-        ]),
-      );
+  it('offers the expert ranking entries within 0.5 of its best, at most three, in its order (ADMIN-8)', () => {
+    const asMoves = (ranked: ReturnType<typeof expertRanking>) =>
+      ranked.map(({ prospect }) => [
+        { action: 'move', ...prospect.move },
+        { action: 'wall', edge: prospect.edge },
+      ]);
+    const lengths: number[] = [];
+    // Seeds 6 and 7 deal the two seat draws of a two-seat table; three seats move on from start(1, 3).
+    const turns = [toTurn(6), toTurn(7), toTurn(10)];
+    let three = start(1, 3);
+    while (three.phase === 'setup') {
+      const seat = Number(defined(three.setup[three.index]).slice(1));
+      three = accepted(three, seat, defined(builtInActions(three)[0]));
     }
+    turns.push(three);
+    for (const state of turns) {
+      const ranking = expertRanking(state, defined(state.seats[state.index]));
+      const best = defined(ranking[0]).value;
+      const near = ranking.filter((entry) => entry.value >= best - 0.5).slice(0, 3);
+      const offered = asked(state).options.map((option) => option.actions);
+      expect(offered).toEqual(asMoves(near));
+      // o1 is always the search's choice.
+      expect(offered[0]).toEqual(asMoves(ranking.slice(0, 1))[0]);
+      lengths.push(offered.length);
+    }
+    // Some seeded turn leaves a single option, which the server plays without asking a model (ADMIN-3).
+    expect(lengths).toContain(1);
+  });
+
+  it('carries the two-seat guide on two playing seats and the three-seat guide on three (ADMIN-8)', () => {
+    const two = asked(toTurn(6)).context;
+    const three = asked(start(1, 3)).context;
+    const keep =
+      'Keep o1 unless another option clearly wins more: it ends the board with you winning, or seals clearly more cells for you.';
+    expect(two).toContain(
+      "reads three turns ahead (your move, the rival's best reply, your next move), listed best first: o1 is the search's choice.",
+    );
+    expect(two).toContain(
+      'because the rival answers next; the search has already read that answer.',
+    );
+    expect(three).toContain(
+      "reads three turns ahead (your move, then each rival's best reply in turn), listed best first: o1 is the search's choice.",
+    );
+    expect(three).toContain(
+      'because the rivals answer next; the search has already read those answers.',
+    );
+    for (const context of [two, three]) {
+      expect(context).toContain(keep);
+      expect(context).toContain('"sealed" counts cells in closed areas only your pawns occupy.');
+      expect(context).not.toContain('Prefer options that grow');
+    }
+    expect(two).not.toContain('each rival');
+    expect(three).not.toContain("the rival's best reply");
   });
 
   it('asks nothing on a wall step, a finished board or a turn without an AI seat', () => {

@@ -103,7 +103,7 @@ export interface AiTurnDeps {
    * nothing: returns false and leaves the room as it was when any action is refused.
    */
   act: (room: MatchRoom, seat: number, actions: readonly unknown[]) => boolean;
-  /** The options an AI seat may pick from; the question's best 3 unless a test swaps them (ADMIN-8). */
+  /** The options an AI seat may pick from; the question's shortlist unless a test swaps them (ADMIN-8). */
   options?: (state: Parameters<typeof wallGoAiQuestion>[0]) => WallGoAiOption[];
   log?: (...args: unknown[]) => void;
 }
@@ -248,13 +248,18 @@ export function createAiTurns({
       options: options.map(({ id, text }) => ({ id, text })),
       signal: flight.controller.signal,
     };
+    // A question with one option plays it without asking the model: no request, no notice (ADMIN-3). It still lands
+    // asynchronously, so its move and wall show in two steps like any answer (ADMIN-9).
+    const only = question && options.length === 1 ? options[0] : undefined;
     new Promise<DecisionResult>((resolve) => {
       resolve(
         keyless
           ? { ok: false, reason: 'no-key' }
-          : bot && question
-            ? decisions.decide({ ...request, model: bot.model, api: bot.api })
-            : { ok: false, reason: 'failed' },
+          : only
+            ? { ok: true, ranking: [{ id: only.id, probability: 1 }] }
+            : bot && question
+              ? decisions.decide({ ...request, model: bot.model, api: bot.api })
+              : { ok: false, reason: 'failed' },
       );
     }).then(
       (result) => {

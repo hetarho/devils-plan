@@ -1114,8 +1114,16 @@ const BOARD_RULES = [
   'Winning plan: keep your pawns in the largest area, build walls that close that area off with only your pawns inside, and build walls that squeeze rivals into small areas. A wall that leaves a gap a rival can walk through gains nothing.',
   'In the board below: Y = your pawn, R = rival pawn, o = round, # = square, | and --- are walls, the frame is the edge.',
 ].join('\n');
-const COUNTS_GUIDE =
-  'Each option lists what the board looks like right after it: "cells you reach first" counts the open cells your pawns can walk to in fewer steps than any rival pawn (your likely territory); "sealed" counts cells in closed areas only your pawns occupy. Prefer options that grow your reach-first and sealed cells and shrink the rival\'s; an option that ends the board says who wins.';
+const SHORTLIST_GAP = 0.5; // how far below the best value an AI option may be (ADMIN-8)
+const COUNTS_TEXT =
+  'Each option lists what the board looks like right after it: "cells you reach first" counts the open cells your pawns can walk to in fewer steps than any rival pawn (your likely territory); "sealed" counts cells in closed areas only your pawns occupy.';
+const KEEP_TEXT =
+  'Keep o1 unless another option clearly wins more: it ends the board with you winning, or seals clearly more cells for you.';
+// The guide for two playing seats and for three: o1 is the search's choice, and the counts cannot see the replies (ADMIN-8).
+const RANKED_GUIDE = {
+  two: `The options are the strongest found by a search that reads three turns ahead (your move, the rival's best reply, your next move), listed best first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rival answers next; the search has already read that answer. ${KEEP_TEXT}`,
+  three: `The options are the strongest found by a search that reads three turns ahead (your move, then each rival's best reply in turn), listed best first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rivals answer next; the search has already read those answers. ${KEEP_TEXT}`,
+};
 
 /** The seat's own value and its largest rival's, from values listed by `ids`. */
 function versus(ids: readonly string[], id: string, values: readonly number[]): [number, number] {
@@ -1198,7 +1206,8 @@ function withResult(game: WallState, id: string, option: AiOption): AiOption {
   };
 }
 
-// The `expert` bot's best options among aiOptions: its three-turn ranking on a turn, its placement value in setup.
+// The `expert` bot's best options among aiOptions, within SHORTLIST_GAP of its best value and at most SHORTLIST, best
+// first: its three-turn ranking on a turn, its placement value in setup (ADMIN-8).
 function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]): AiOption[] {
   if (game.phase === 'setup') {
     return options
@@ -1208,6 +1217,7 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
         value: placementValue(game, seat, (option.actions[0] as { cell: number }).cell),
       }))
       .sort((a, b) => b.value - a.value || a.index - b.index)
+      .filter((entry, _, sorted) => entry.value >= (sorted[0]?.value ?? 0) - SHORTLIST_GAP)
       .slice(0, SHORTLIST)
       .map((entry) => entry.option);
   }
@@ -1220,7 +1230,10 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
       built.edge === wall
     );
   };
-  return expertRanking(game, seat)
+  const ranking = expertRanking(game, seat);
+  const best = required(ranking[0], 'best ranked option').value;
+  return ranking
+    .filter((entry) => entry.value >= best - SHORTLIST_GAP)
     .slice(0, SHORTLIST)
     .map(({ prospect }) =>
       required(
@@ -1232,7 +1245,8 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
 
 /**
  * The question for the AI seat in turn (ADMIN-8): a rules summary, the text board, the sealed and reached-first
- * counts and the phase, with the `expert` bot's best 3 options of `aiOptions`, each ending with what it leads to.
+ * counts and the phase, with the `expert` bot's options of `aiOptions` within 0.5 of its best, at most 3, best first,
+ * each ending with what it leads to; the guide names o1 the search's choice.
  * Null outside a placement or move of an AI seat. Pure: the state and its RNG stay as they were.
  */
 export function aiQuestion(game: WallState): AiQuestion | null {
@@ -1240,7 +1254,7 @@ export function aiQuestion(game: WallState): AiQuestion | null {
   const seat = actor(game);
   const { near, sealed, contested } = boardCounts(game, seat.id);
   const context = [
-    `${BOARD_RULES}\n${COUNTS_GUIDE}`,
+    `${BOARD_RULES}\n${playingIds(game).length > 2 ? RANKED_GUIDE.three : RANKED_GUIDE.two}`,
     boardText(game, seat.id),
     `Sealed territory now: you ${String(sealed[0])} cells, best rival ${String(sealed[1])} cells. ${contested ? 'Some area is still shared and open.' : 'No area is shared.'} Cells you reach first now: you ${String(near[0])}, rival ${String(near[1])}.\nPhase: ${game.phase === 'setup' ? 'placing pawns' : 'move and wall'}.`,
   ].join('\n\n');

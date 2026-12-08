@@ -797,6 +797,54 @@ describe('AI seats', () => {
     expect(notices).toEqual([]);
   });
 
+  it('plays a one-option question without asking the model or noticing, move then wall (ADMIN-3, ADMIN-9)', async () => {
+    let first: Wall | undefined;
+    // Every move turn holds one option, the question's first; placements keep the question's own.
+    const one: AiTurnDeps['options'] = (state) => {
+      const { options } = questionOf(state);
+      if (state.phase !== 'move') return options;
+      first ??= structuredClone(state);
+      return options.slice(0, 1);
+    };
+    const client = fakeDecisionClient((request) => rank({ [request.options[0]?.id ?? '']: 1 }));
+    const { clock, room, a, published, notices } = table(client, 2, one);
+    a.send({ type: 'room.start', game: 'boundary' });
+    await flush();
+    if (!first) throw new Error('no AI move turn');
+    const seat = wallGoAiActor(first);
+    if (seat === null) throw new Error('no AI move turn');
+    const [move, built] = questionOf(first).options[0]?.actions ?? [];
+    const moved = after(first, seat, [move]) as Wall;
+    // The move shows at once without a request; the wall a step later.
+    expect(room.match?.state).toEqual(moved);
+    // Only placements were asked: the client saw no move turn.
+    expect(client.requests.length).toBeGreaterThan(0);
+    expect(client.requests.every((request) => request.options[0]?.text.startsWith('place '))).toBe(
+      true,
+    );
+    const before = published.length;
+    clock.advance(AI_CONFIG.wallDelayMs - 1);
+    expect(room.match?.state).toEqual(moved);
+    clock.advance(1);
+    expect(room.match?.state).toEqual(after(moved, seat, [built], START + AI_CONFIG.wallDelayMs));
+    expect(published).toHaveLength(before + 1);
+    expect(client.requests.some((request) => request.options[0]?.text.startsWith('move '))).toBe(
+      false,
+    );
+    expect(notices).toEqual([]);
+  });
+
+  it('falls back with the keyless notice whatever the option count (ADMIN-3, ADMIN-4)', async () => {
+    const one: AiTurnDeps['options'] = (state) => questionOf(state).options.slice(0, 1);
+    const { room, a, notices } = table(missingKeyClient, 2, one);
+    a.send({ type: 'room.start', game: 'boundary' });
+    await flush();
+    expect(notices.length).toBeGreaterThan(0);
+    expect(
+      notices.every((notice) => notice.room === room.code && notice.text === NOTICE_NO_KEY),
+    ).toBe(true);
+  });
+
   /** The `expert` move plays now, its wall a step later, with one admin notice. */
   function expectFallbackInTwoSteps(
     ready: Awaited<ReturnType<typeof moveTable>>,
