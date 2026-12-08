@@ -2572,7 +2572,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3562924
     },
-    "phase": "waiting-agent",
+    "phase": "failed",
     "land": "main",
     "base": "c3439b858b278c58ad8c388c11c26a9483e9f4ff",
     "cohort": [
@@ -3235,18 +3235,19 @@
           "16개 영역의 상태와 변경을 확인하고, 전체 그림이 370px 너비일 때도 변경이 보이는지 살펴봅니다."
         ],
         "expected": "캠핑 장면이 이음새 없이 표시되고 각 변경이 알아볼 수 있으며 게임에서 정상적으로 표시됩니다.",
-        "observed": "이 단위에서는 게임 화면 관찰을 실행하지 않았습니다.",
+        "observed": "Checked on the exact candidate ab5fc5c3c1: the precondition of this check is not met, so the expected result cannot be seen. T213 (engine deals scenes) and T237 (the picture screen) are still todo in spec/STATE.md. packages/engine/src/games/spot-diff.ts does not import the scene data (spot-scene-data.ts is read only by spot-art.ts and its test), and no file under apps/web/src or packages/contracts/src refers to the scene, so the Spot the Difference game cannot show the camping scene on this candidate. This records the unmet criterion on this candidate, not a defect in T212's scene art; the check is to be observed again on a candidate with T213 and T237.",
         "evidence": [
-          "apps/web/public/assets/spot/camping.webp",
-          "packages/engine/src/games/shared/spot-scene-data.ts"
+          "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-bb6281ce-901f-4f93-bd5c-0803ea2780dc/spec/STATE.md",
+          "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-bb6281ce-901f-4f93-bd5c-0803ea2780dc/packages/engine/src/games/spot-diff.ts",
+          "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-bb6281ce-901f-4f93-bd5c-0803ea2780dc/packages/engine/src/games/shared/spot-art.ts"
         ],
-        "status": "not-run",
-        "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
+        "status": "fail",
+        "reason": "The candidate lacks T213 and T237, which the check itself names as required.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "ab5fc5c3c1af8b630b54315f6bd2fc5b3f65501d",
         "duplicationReason": ""
       }
     ],
