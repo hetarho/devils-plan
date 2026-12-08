@@ -2162,10 +2162,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-admai-c65723dd",
-      "head": "4c72db0c3df857cea2ce64a6b48b14a162c62bb0",
+      "head": "1cc4197670f800dd49e4d2784a46ff72f8587661",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-08T07:17:51.926Z",
+      "status": "working",
+      "at": "2026-12-08T07:26:19.790Z",
       "agentChecks": [
         {
           "id": "T226-admin-entry-layout",
