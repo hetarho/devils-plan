@@ -67,6 +67,7 @@
 - 261208 suggest GAMES-14: 후속 제안: 벽바둑 expert를 더 강하게 하려면 4수(8,5,4,3: 3수 상대 29-11, 한 수 274ms)·배치 탐색·시간 예산 반복 심화를 서버 비동기 계산(워커)과 함께 검토한다. 지금은 서버 동기 계산 시간 때문에 3수로 멈춘다
 - 261208 decided GAMES-14: T258: expert 동점 처리 변경에서 RNG를 쓰지 않는지 어떻게 확인하나? → 엔진의 봇 차례 경로(advance 또는 AI 자리 시간 초과)로 한 차례를 두고 그 전후 rng가 같은지, 같은 상태를 두 번 두면 같은 수인지 본다. 이유: builtInActions는 cloneState 복사본에서 읽어 RNG 사용을 드러내지 못한다 (alt: builtInActions 두 번 호출만 비교). legacy-wall.txt expert 줄은 값이 바뀔 때만 다시 기록한다 (alt: 항상 다시 기록).
 - 261208 parked T238: 추가 장면 제작 전 시범 캠핑장(T212/T237)을 실제 게임에서 확인하고 승인해 주세요.
+- 261208 decided T259: T259 gaps: the no-RNG check goes through the engine bot path (advance at the bot deadline or the AI-seat time-out) because builtInActions reads a cloned state; alternative: assert only on builtInActions twice, which cannot show RNG use. The legacy-wall.txt expert row is re-recorded only if simulate changes it, as at T254. Run: claude/sonnet@high, a one-function change with tests.
 
 ## unlanded
 | id | tag | branch | commit | at |
