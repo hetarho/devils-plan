@@ -2062,7 +2062,129 @@
       }
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "8a16cbbb-b7ec-415b-b142-3898faadbf4a",
+    "owner": "e2e",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 2563038
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "024f9cd331deecd8280db73e9b9623090446c65f",
+    "cohort": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "head": "bb1882c6943a4240f76deae800385fe9c4625415",
+        "agentChecks": [
+          {
+            "id": "T191-legacy-removed",
+            "scenario": "The legacy site code, Worker and image files are gone and the workspace no longer refers to them.",
+            "steps": [
+              "Check the inbox for the owner's confirmation of the switched site",
+              "Delete the legacy files and workflow jobs",
+              "Run typecheck, the tests that read the moved Hidden Word data, format check and lint",
+              "Search code, config and workflows for the removed paths"
+            ],
+            "expected": "The owner confirmation is in the inbox, the removed paths no longer exist, no code or config refers to them, and the task-tier checks pass.",
+            "observed": "The inbox holds the 261208 owner confirmation. The legacy files are removed and Hidden Word data now lives in apps/server/word-data. Typecheck, the word-compass, server word-data and web shell tests, format check and lint passed. The search finds only 'ported from' comments. The workflow YAML parses.",
+            "evidence": [
+              "vibe check --tier task logs: typecheck, vitest and lint ok",
+              "spec lint ok"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "agent",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T191-full-gate",
+            "scenario": "The full pnpm test, the builds, the api and static image builds and the e2e run pass after the removal.",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Run pnpm run e2e",
+              "Build deploy/next/api.Dockerfile and static.Dockerfile"
+            ],
+            "expected": "All pass on the candidate.",
+            "observed": "Not run in this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Builds, integration and full suites belong to the shared final gate; the Docker image builds need a capable host.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "3815886abf701e68d409e53e",
+        "tag": "rbld",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rbld-0936426d",
+        "status": "paused",
+        "at": "2026-12-07T11:06:28.113Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "7814afffb68b03a316e6dc22",
+        "tag": "start",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-start-34c41dc5",
+        "status": "paused",
+        "at": "2026-12-07T13:15:19.876Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "1fbc4a04a7d592cc38dc5547",
+        "tag": "night",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-night-7c249206",
+        "status": "paused",
+        "at": "2026-12-07T16:39:48.297Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "c09e87292053e9fd693c9deb",
+        "tag": "dawn",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-dawn-9c14c8bc",
+        "status": "paused",
+        "at": "2026-12-07T17:40:58.180Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "5bee39c799be37fdc27e8a05",
+        "tag": "cut",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-cut-07cd3b14",
+        "status": "paused",
+        "at": "2026-12-08T01:15:26.232Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-08T01:21:31.511Z",
+    "deadline": "2026-12-08T09:15:57.398Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "070060b7-8881-4a99-9a00-73dc74efdada",
