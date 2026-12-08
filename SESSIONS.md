@@ -73,6 +73,7 @@
 | T235 | go1208 | gusta-session-start-go1208-6a5163c0 | 9a8b8b21ab28 | 2026-12-08T12:05Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN ARCH GAMES start (request wallai)
 - 261208 T235 done
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
@@ -92,4 +93,3 @@
 - 261208 T217 done
 - 261208 T248 done
 - 261208 T247 done
-- 261208 gusta-update-ssot ADMIN r4 (ADMIN-5✎ ADMIN-7+ practice observe mode); gusta-create-task ADMIN → T247 T248
