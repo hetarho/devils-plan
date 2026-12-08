@@ -125,6 +125,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 T191 owner cleanup 261208: legacy devils-plan-prod stack down, edge Caddy keeps only the main domain, Worker and api/next DNS records removed; check-site ok on 04ee12b, median API 7 ms
 - 261208 T191 done
 - 261208 owner 261208 confirmed the switch; T191 unparked
 - 261208 T190 post-land 261208: owner switched devils-plan.haeram.me to the new stack (Caddy reload, Worker custom domain removed, A record DNS only); check-site from this host: page served, health ok dc29c7f, websocket welcome, median API 7 ms
@@ -144,4 +145,3 @@
 - 261207 T185 done
 - 261207 T184 done
 - 261207 T183 done
-- 261207 T182 done
