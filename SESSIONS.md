@@ -47,6 +47,7 @@
 - 261208 suggest ARCH-3: move task check `bash -c 'pnpm run --if-present typecheck && pnpm exec vitest run --project engine --project contracts packages/engine/test/games/rect-steps.test.ts packages/engine/test/games/rect-sum.test.ts packages/engine/test/games/branch-choice.test.ts packages/engine/src/catalog.test.ts packages/engine/test/calibration.test.ts packages/contracts/src/games/arena.test.ts'` to the final gate (ARCH batch): it averaged 66s over 2 runs
 - 261208 decided ADMIN-7: 관전 켜는 곳: 연습 설정 화면의 컴퓨터 메뉴 옆, 관리자에게만 보이는 관전 켜기/끄기 하나로 정함(켜면 메뉴가 컴퓨터 1…N, 벽바둑 3개). 대안 별도 관전 연습 모드 카드는 진입 단계가 늘어 택하지 않음.
 - 261208 decided ADMIN-7: 관전 대상 게임: 연습에서 컴퓨터 자리가 생기는 모든 게임(AI 모델은 지금처럼 벽바둑만, 혼자 푸는 게임은 스위치 없음)으로 정함. 대안 벽바둑만은 규칙이 게임마다 갈려 택하지 않음.
+- 261208 decided ADMIN-7: 관전 진행·결과: 관리자는 기존 관전자 시야(배지·공개 시계)로 보고 컴퓨터는 지금 봇 속도 그대로, 속도 조절·일시 정지 없음. 한 판 더·다른 게임 연습하기는 관전 스위치와 좌석 선택을 유지하고, 관전 판은 누구의 기록·조각·점수·GAMES-20 보정에도 들어가지 않음(관리자를 cast 밖에 두어 보장).
 
 ## unlanded
 | id | tag | branch | commit | at |
