@@ -95,6 +95,7 @@
 - 261208 decided GAMES-14 T261: break price for a person seat inside an expert reading → the open-board price, the reading treats a person as the strongest player (alt: the room level's price via levelOf | always 2.5)
 - 261208 decided GAMES-14 T261: break price in lower-level readings → every mover's break costs 2.5 there, so a hard bot reading an expert rival stays byte-identical (alt: price by the mover's level in every reading)
 - 261208 decided GAMES-14 T260: which reading on a board where a seat left → by the count of playing seats on that turn: three use own-lead, two use alpha-beta (alt: by the table size at the start)
+- 261208 decided ADMIN-8 T262: three-seat AI guide wording → '(your move, then each rival's best reply in turn)' and 'the rivals answer next; the search has already read those answers', two seats keep the bench text (alt: one two-seat text for every table)
 
 ## unlanded
 | id | tag | branch | commit | at |
