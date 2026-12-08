@@ -2164,7 +2164,7 @@
       "branch": "gusta-session-start-admai-c65723dd",
       "head": "92e52bcdea76f085e0385375cc7e44418e437ed7",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T07:57:25.412Z",
       "agentChecks": [
         {
@@ -2334,7 +2334,7 @@
         }
       ],
       "verificationCommands": [],
-      "landed": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+      "landed": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
       "reason": "session-ended"
     },
     "ef5c4b06a19846e1980a2a6a": {
@@ -2517,520 +2517,521 @@
       "reason": "session-ended"
     }
   },
-  "gate": {
-    "token": "8e03a7f8-61eb-4db2-96a8-67e150e87b62",
-    "owner": "admai",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 3583625
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
-    "cohort": [
-      {
-        "id": "463f3ad40a7001d29b1c80f8",
-        "tag": "admai",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-admai-c65723dd",
-        "head": "92e52bcdea76f085e0385375cc7e44418e437ed7",
-        "agentChecks": [
-          {
-            "id": "T226-admin-entry-layout",
-            "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
-            "steps": [
-              "Open the ID screen at phone width and at desktop width",
-              "Open the folded 관리자 모드 and log in with the password",
-              "Reload, then log out"
-            ],
-            "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-            "observed": "Not run: this unit has no browser tool.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "The check is an integration-stage browser check and its owner is the capable host.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T231-ai-fallback",
-            "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
-            "steps": [
-              "Start the server without OPENROUTER_API_KEY",
-              "Log in as admin and open practice",
-              "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
-              "Play a few turns",
-              "Repeat at phone width"
-            ],
-            "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-            "observed": "Not run: this unit has no computer-use tool.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T241-chip-look",
-            "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
-            "steps": [
-              "Start a Wall Go practice as admin with an AI seat",
-              "Look at the seat chips and board at 360 px and 1280 px wide"
-            ],
-            "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
-            "observed": "not run: this unit had no browser tool",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "No browser tool in this unit; the capable host observes it.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T240-ac4",
-            "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
-            "steps": [
-              "Start the server without OPENROUTER_API_KEY",
-              "As admin open practice and pick Wall Go",
-              "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
-              "Check the notice, the seat chips and the result ranking",
-              "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
-              "Repeat as a non-admin",
-              "Check the picker at 360 px and 1280 px wide"
-            ],
-            "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
-            "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
-            "evidence": [
-              "apps/web/src/screens/screens.test.ts"
-            ],
-            "status": "not-run",
-            "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "Adds no e2e spec and replaces none."
-          },
-          {
-            "id": "T244-unit",
-            "scenario": "An admin closes a listed room over the WebSocket; everyone in it is released and told, and a non-admin is refused.",
-            "steps": [
-              "Run vibe check --tier task: typecheck, eslint, prettier --check, and vitest for contracts, ws, rooms and modes"
-            ],
-            "expected": "All server and contracts unit acceptances pass.",
-            "observed": "31 files and 158 tests passed, including 4 new ws tests, 1 lobby test, 1 composed-server test and 1 contracts test.",
-            "evidence": [
-              "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-6de14bca-1f1e-4d67-9d34-78ad3e710404.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "agent",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T244-integration",
-            "scenario": "Full suite and e2e on the integration candidate.",
-            "steps": [
-              "Run pnpm test and the E2E workflow on the final integration candidate"
-            ],
-            "expected": "The full suite passes.",
-            "observed": "not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Builds, integration and the full suites belong to the shared final gate; no e2e is added.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T245-close-flow",
-            "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
-            "steps": [
-              "Sign in as admin in tab A, seat tab B in a room",
-              "Press 강제 종료 on that room's row in tab A, then cancel",
-              "Press it again and confirm",
-              "Open the room list as a non-admin"
-            ],
-            "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
-            "observed": "Not run: no browser tool in this unit.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T245-row-width",
-            "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
-            "steps": [
-              "Open the room list as admin at 360 px, 768 px and 1280 px wide",
-              "Check each row's height and the number of scroll areas"
-            ],
-            "expected": "Rows stay one line at their height, one scroll only",
-            "observed": "Not run: no browser tool in this unit.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "82076ffde6d00468dc02d447",
-        "tag": "go1208",
-        "branch": "gusta-session-start-go1208-6a5163c0",
-        "host": "hq-dev1-pve2-vm2",
-        "status": "ready",
-        "doing": "T212",
-        "reason": "solo"
-      }
-    ],
-    "at": "2026-12-08T07:57:29.984Z",
-    "deadline": "2026-12-08T08:57:19.246Z",
-    "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 193180,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "tree": "4f4acb9771b0aae7fb95131ba9fde767deb30b62",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
-          "",
-          "",
-          " Test Files  100 passed (100)",
-          "      Tests  1023 passed | 4 skipped (1027)",
-          "   Start at  16:59:04",
-          "   Duration  110.20s (tests 81%, transform 11%, import 8%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T226-admin-entry-layout",
-        "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
-        "steps": [
-          "Open the ID screen at phone width and at desktop width",
-          "Open the folded 관리자 모드 and log in with the password",
-          "Reload, then log out"
-        ],
-        "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Phone 390x844 and desktop 1280x800: 방 목록으로 stays in view folded, open and while admin; a wrong password shows 비밀번호가 맞지 않아요.; the password logs in (관리자 모드 켜짐) and survives a reload; 관리자 모드 끄기 brings the field back and survives a reload.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-folded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-open.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-wrong.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-reloaded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-off.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-folded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-open.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-wrong.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-reloaded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-off.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T231-ai-fallback",
-        "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
-        "steps": [
-          "Start the server without OPENROUTER_API_KEY",
-          "Log in as admin and open practice",
-          "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
-          "Play a few turns",
-          "Repeat at phone width"
-        ],
-        "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Wall Go practice has one menu per computer (T240): AI · Jev 1.14 for 컴퓨터 1 and AI · Perplexity Decider for 컴퓨터 2 at 1280x800 and 360x780. Both AI seats placed, moved and built walls, the admin saw AI 키 없음 — 기본 봇으로 둠, and every game reached 최종 결과 (two games per width, 63–80 s each).",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-end.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g2-chips.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-end.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g2-chips.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T241-chip-look",
-        "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
-        "steps": [
-          "Start a Wall Go practice as admin with an AI seat",
-          "Look at the seat chips and board at 360 px and 1280 px wide"
-        ],
-        "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Chips read 컴퓨터 1 / AI · Jev 1.14 and 컴퓨터 2 / AI · Perplexity Decider, shortened with an ellipsis inside the chip; the board stays 564x564 at 1280 and 286x286 at 360 from the first chip to the end.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T240-ac4",
-        "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
-        "steps": [
-          "Start the server without OPENROUTER_API_KEY",
-          "As admin open practice and pick Wall Go",
-          "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
-          "Check the notice, the seat chips and the result ranking",
-          "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
-          "Repeat as a non-admin",
-          "Check the picker at 360 px and 1280 px wide"
-        ],
-        "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Admin, Wall Go practice at 1280x800 and 360x780: menus 컴퓨터 1 and 컴퓨터 2, each the five levels then the three AI models; set to Jev and Perplexity; both computers move, the no-key notice shows, chips and the result ranking name both models; 한 판 더 keeps both; after 다른 게임 연습하기 → Wall Go the menus read ai-jev and ai-pplx. A non-admin at 360 and 1280 sees two menus with the five levels only. Document height equals the viewport, no inner scroll area, start button in view at both widths.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-returned.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-returned.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-360-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-1280-picker.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": "Adds no e2e spec and replaces none."
-      },
-      {
-        "id": "T244-integration",
-        "scenario": "Full suite and e2e on the integration candidate.",
-        "steps": [
-          "Run pnpm test and the E2E workflow on the final integration candidate"
-        ],
-        "expected": "The full suite passes.",
-        "observed": "The gate's pnpm test on this candidate passed (100 files, 1023 tests). The E2E workflow runs on the push; its result is read after landing (post-land) and reported then.",
-        "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T245-close-flow",
-        "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
-        "steps": [
-          "Sign in as admin in tab A, seat tab B in a room",
-          "Press 강제 종료 on that room's row in tab A, then cancel",
-          "Press it again and confirm",
-          "Open the room list as a non-admin"
-        ],
-        "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Tab A admin, tab B host of a casual room, tab C non-admin: the sheet 방 강제 종료 reads 「<room>」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.; 취소 leaves the row and tab B in its lobby; confirming removes the row at once and tab B lands on the room list with 관리자가 방을 닫았어요.; tab C shows no 강제 종료.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-confirm.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-guest-closed.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-after.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T245-row-width",
-        "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
-        "steps": [
-          "Open the room list as admin at 360 px, 768 px and 1280 px wide",
-          "Check each row's height and the number of scroll areas"
-        ],
-        "expected": "Rows stay one line at their height, one scroll only",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Same rooms for admin and non-admin: row heights match at 320 (113/91/91/91/91), 360 (90/91/69/69/91), 768 and 1280 (68/69/...); the close control sits inside each row; one page scroll, no inner scroll area.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-plain.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-plain.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-plain.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-360.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-768.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-1280.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "duplicationReason": ""
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 193180,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-            "tree": "4f4acb9771b0aae7fb95131ba9fde767deb30b62",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
-              "",
-              "",
-              " Test Files  100 passed (100)",
-              "      Tests  1023 passed | 4 skipped (1027)",
-              "   Start at  16:59:04",
-              "   Duration  110.20s (tests 81%, transform 11%, import 8%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-08T08:00:56.029Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
-    "branch": "integration/8e03a7f8-61eb-4db2-96a8-67e150e87b62",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "8e03a7f8-61eb-4db2-96a8-67e150e87b62",
+      "owner": "admai",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 3583625
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
+      "cohort": [
+        {
+          "id": "463f3ad40a7001d29b1c80f8",
+          "tag": "admai",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-admai-c65723dd",
+          "head": "92e52bcdea76f085e0385375cc7e44418e437ed7",
+          "agentChecks": [
+            {
+              "id": "T226-admin-entry-layout",
+              "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+              "steps": [
+                "Open the ID screen at phone width and at desktop width",
+                "Open the folded 관리자 모드 and log in with the password",
+                "Reload, then log out"
+              ],
+              "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+              "observed": "Not run: this unit has no browser tool.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T231-ai-fallback",
+              "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+              "steps": [
+                "Start the server without OPENROUTER_API_KEY",
+                "Log in as admin and open practice",
+                "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+                "Play a few turns",
+                "Repeat at phone width"
+              ],
+              "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+              "observed": "Not run: this unit has no computer-use tool.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T241-chip-look",
+              "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
+              "steps": [
+                "Start a Wall Go practice as admin with an AI seat",
+                "Look at the seat chips and board at 360 px and 1280 px wide"
+              ],
+              "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
+              "observed": "not run: this unit had no browser tool",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No browser tool in this unit; the capable host observes it.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T240-ac4",
+              "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
+              "steps": [
+                "Start the server without OPENROUTER_API_KEY",
+                "As admin open practice and pick Wall Go",
+                "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
+                "Check the notice, the seat chips and the result ranking",
+                "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
+                "Repeat as a non-admin",
+                "Check the picker at 360 px and 1280 px wide"
+              ],
+              "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
+              "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
+              "evidence": [
+                "apps/web/src/screens/screens.test.ts"
+              ],
+              "status": "not-run",
+              "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "Adds no e2e spec and replaces none."
+            },
+            {
+              "id": "T244-unit",
+              "scenario": "An admin closes a listed room over the WebSocket; everyone in it is released and told, and a non-admin is refused.",
+              "steps": [
+                "Run vibe check --tier task: typecheck, eslint, prettier --check, and vitest for contracts, ws, rooms and modes"
+              ],
+              "expected": "All server and contracts unit acceptances pass.",
+              "observed": "31 files and 158 tests passed, including 4 new ws tests, 1 lobby test, 1 composed-server test and 1 contracts test.",
+              "evidence": [
+                "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-6de14bca-1f1e-4d67-9d34-78ad3e710404.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "agent",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T244-integration",
+              "scenario": "Full suite and e2e on the integration candidate.",
+              "steps": [
+                "Run pnpm test and the E2E workflow on the final integration candidate"
+              ],
+              "expected": "The full suite passes.",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Builds, integration and the full suites belong to the shared final gate; no e2e is added.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T245-close-flow",
+              "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
+              "steps": [
+                "Sign in as admin in tab A, seat tab B in a room",
+                "Press 강제 종료 on that room's row in tab A, then cancel",
+                "Press it again and confirm",
+                "Open the room list as a non-admin"
+              ],
+              "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
+              "observed": "Not run: no browser tool in this unit.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T245-row-width",
+              "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
+              "steps": [
+                "Open the room list as admin at 360 px, 768 px and 1280 px wide",
+                "Check each row's height and the number of scroll areas"
+              ],
+              "expected": "Rows stay one line at their height, one scroll only",
+              "observed": "Not run: no browser tool in this unit.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "82076ffde6d00468dc02d447",
+          "tag": "go1208",
+          "branch": "gusta-session-start-go1208-6a5163c0",
+          "host": "hq-dev1-pve2-vm2",
+          "status": "ready",
+          "doing": "T212",
+          "reason": "solo"
+        }
+      ],
+      "at": "2026-12-08T08:05:15.258Z",
+      "deadline": "2026-12-08T08:57:19.246Z",
+      "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 193180,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "tree": "4f4acb9771b0aae7fb95131ba9fde767deb30b62",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
+            "",
+            "",
+            " Test Files  100 passed (100)",
+            "      Tests  1023 passed | 4 skipped (1027)",
+            "   Start at  16:59:04",
+            "   Duration  110.20s (tests 81%, transform 11%, import 8%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T226-admin-entry-layout",
+          "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+          "steps": [
+            "Open the ID screen at phone width and at desktop width",
+            "Open the folded 관리자 모드 and log in with the password",
+            "Reload, then log out"
+          ],
+          "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Phone 390x844 and desktop 1280x800: 방 목록으로 stays in view folded, open and while admin; a wrong password shows 비밀번호가 맞지 않아요.; the password logs in (관리자 모드 켜짐) and survives a reload; 관리자 모드 끄기 brings the field back and survives a reload.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-folded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-open.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-wrong.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-reloaded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-off.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-folded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-open.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-wrong.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-reloaded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-off.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T231-ai-fallback",
+          "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "Log in as admin and open practice",
+            "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+            "Play a few turns",
+            "Repeat at phone width"
+          ],
+          "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Wall Go practice has one menu per computer (T240): AI · Jev 1.14 for 컴퓨터 1 and AI · Perplexity Decider for 컴퓨터 2 at 1280x800 and 360x780. Both AI seats placed, moved and built walls, the admin saw AI 키 없음 — 기본 봇으로 둠, and every game reached 최종 결과 (two games per width, 63–80 s each).",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-end.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g2-chips.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-end.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g2-chips.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T241-chip-look",
+          "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
+          "steps": [
+            "Start a Wall Go practice as admin with an AI seat",
+            "Look at the seat chips and board at 360 px and 1280 px wide"
+          ],
+          "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Chips read 컴퓨터 1 / AI · Jev 1.14 and 컴퓨터 2 / AI · Perplexity Decider, shortened with an ellipsis inside the chip; the board stays 564x564 at 1280 and 286x286 at 360 from the first chip to the end.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T240-ac4",
+          "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "As admin open practice and pick Wall Go",
+            "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
+            "Check the notice, the seat chips and the result ranking",
+            "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
+            "Repeat as a non-admin",
+            "Check the picker at 360 px and 1280 px wide"
+          ],
+          "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Admin, Wall Go practice at 1280x800 and 360x780: menus 컴퓨터 1 and 컴퓨터 2, each the five levels then the three AI models; set to Jev and Perplexity; both computers move, the no-key notice shows, chips and the result ranking name both models; 한 판 더 keeps both; after 다른 게임 연습하기 → Wall Go the menus read ai-jev and ai-pplx. A non-admin at 360 and 1280 sees two menus with the five levels only. Document height equals the viewport, no inner scroll area, start button in view at both widths.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-returned.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-returned.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-360-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-1280-picker.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": "Adds no e2e spec and replaces none."
+        },
+        {
+          "id": "T244-integration",
+          "scenario": "Full suite and e2e on the integration candidate.",
+          "steps": [
+            "Run pnpm test and the E2E workflow on the final integration candidate"
+          ],
+          "expected": "The full suite passes.",
+          "observed": "The gate's pnpm test on this candidate passed (100 files, 1023 tests). The E2E workflow runs on the push; its result is read after landing (post-land) and reported then.",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T245-close-flow",
+          "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
+          "steps": [
+            "Sign in as admin in tab A, seat tab B in a room",
+            "Press 강제 종료 on that room's row in tab A, then cancel",
+            "Press it again and confirm",
+            "Open the room list as a non-admin"
+          ],
+          "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Tab A admin, tab B host of a casual room, tab C non-admin: the sheet 방 강제 종료 reads 「<room>」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.; 취소 leaves the row and tab B in its lobby; confirming removes the row at once and tab B lands on the room list with 관리자가 방을 닫았어요.; tab C shows no 강제 종료.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-confirm.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-guest-closed.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-after.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T245-row-width",
+          "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
+          "steps": [
+            "Open the room list as admin at 360 px, 768 px and 1280 px wide",
+            "Check each row's height and the number of scroll areas"
+          ],
+          "expected": "Rows stay one line at their height, one scroll only",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Same rooms for admin and non-admin: row heights match at 320 (113/91/91/91/91), 360 (90/91/69/69/91), 768 and 1280 (68/69/...); the close control sits inside each row; one page scroll, no inner scroll area.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-plain.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-plain.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-plain.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-360.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-768.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-1280.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "duplicationReason": ""
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 193180,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
+              "tree": "4f4acb9771b0aae7fb95131ba9fde767deb30b62",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
+                "",
+                "",
+                " Test Files  100 passed (100)",
+                "      Tests  1023 passed | 4 skipped (1027)",
+                "   Start at  16:59:04",
+                "   Duration  110.20s (tests 81%, transform 11%, import 8%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-08T08:00:56.029Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8e03a7f8-61eb-4db2-96a8-67e150e87b62",
+      "branch": "integration/8e03a7f8-61eb-4db2-96a8-67e150e87b62",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "c466ce5d-5951-4632-9fe1-28ca77895ac0",
       "owner": "admai",
@@ -8849,171 +8850,6 @@
         "skipped": "off"
       },
       "ciCommands": []
-    },
-    {
-      "token": "67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-      "owner": "hud",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 65957
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "febc22181360f27b75a61169cb27898cab53b5a4",
-      "cohort": [
-        {
-          "id": "6c357d4799db46022e30ff27",
-          "tag": "hud",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-self-improve-hud-d71cd637",
-          "head": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-          "agentChecks": [],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "e84b8ba1c261712d0b220a7d",
-          "tag": "garden",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-garden-8c192c5e",
-          "status": "working",
-          "at": "2026-12-03T12:13:55.719Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "592bb274702d5ca1796814c7",
-          "tag": "art",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "catalogue-game-covers",
-          "status": "working",
-          "at": "2026-12-04T06:00:41.556Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "1fdcc419a4cf7256a2fca870",
-          "tag": "symtable",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-symtable-60ad38a8",
-          "status": "paused",
-          "at": "2026-12-04T07:02:51.723Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "13a3c7473e5a9f3e5d2ac7e0",
-          "tag": "wallfit",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-wallfit-ac22f595",
-          "status": "paused",
-          "at": "2026-12-04T09:19:27.278Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "7ef0845de9abe58ca458da40",
-          "tag": "safari",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-self-improve-safari-1d238c9c",
-          "status": "paused",
-          "at": "2026-12-05T13:49:36.458Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-07T02:38:42.688Z",
-      "deadline": "2026-12-06T08:44:56.836Z",
-      "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 6247,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-          "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
-          "tail": [
-            "ℹ tests 280",
-            "ℹ suites 0",
-            "ℹ pass 280",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 6015.414959"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 6247,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "febc22181360f27b75a61169cb27898cab53b5a4",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "80dc9d30ac9d3440ce6da76019fa3cd61610ac46",
-              "tree": "6289271c53c6787bc67c0c6bad843955e8c8e11c",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-8ff80e67-df02-4933-a7e6-ebd0bc082413.log",
-              "tail": [
-                "ℹ tests 280",
-                "ℹ suites 0",
-                "ℹ pass 280",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 6015.414959"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-06T07:45:20.980Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-      "branch": "integration/67f25e98-dfaf-4e80-aa10-6694d2dcdd60",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": [],
-      "contained": "3028a779c87ae0eaf55a3b615e0e6faeb85a792d"
     }
   ],
   "lastPlanning": {
