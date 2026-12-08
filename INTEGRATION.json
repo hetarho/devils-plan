@@ -2847,8 +2847,8 @@
       "branch": "gusta-session-start-wallai-d5c9d98e",
       "head": "5610184f1c79d39cddc4cda5ae5b574839f768c0",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T12:41:53.290Z",
+      "status": "ready",
+      "at": "2026-12-08T12:41:57.651Z",
       "agentChecks": [
         {
           "id": "T254-gate",
