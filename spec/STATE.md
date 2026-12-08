@@ -35,8 +35,10 @@
 | T235 | Hidden Word data: regenerate the scores and re-record the golden replay | GAMES | T234 T204 | todo | - |
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
+| T249 | Fix phase 2 gate failure | ARCH | - | todo |
 
 ## next
+- gusta-implement-task T249
 - gusta-implement-task T222
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
