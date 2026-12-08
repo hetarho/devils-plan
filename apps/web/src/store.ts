@@ -46,11 +46,13 @@ export type AppStore = StoreApi<AppState & AppActions>;
 export interface AppStoreDeps {
   deviceId: string;
   name: string;
+  /** A seat is saved to resume: start in the room screen until its first view (PLAY-13). */
+  resuming: boolean;
   /** Reloads for the new version; false when the reload guard holds it back. */
   reload: () => boolean;
 }
 
-export function createAppStore({ deviceId, name, reload }: AppStoreDeps): AppStore {
+export function createAppStore({ deviceId, name, resuming, reload }: AppStoreDeps): AppStore {
   return createStore<AppState & AppActions>()((set, get) => {
     const go = (screen: Screen) => {
       if (get().screen === screen) return;
@@ -62,7 +64,7 @@ export function createAppStore({ deviceId, name, reload }: AppStoreDeps): AppSto
       name,
       connection: { status: 'connecting', attempt: 0 },
       view: null,
-      screen: name ? 'rooms' : 'entry',
+      screen: resuming ? 'room' : name ? 'rooms' : 'entry',
       entryRoom: null,
       notice: null,
       update: null,

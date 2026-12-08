@@ -29,8 +29,15 @@ export class FakeSocket implements SocketLike {
   onclose: SocketLike['onclose'] = null;
   onerror: SocketLike['onerror'] = null;
 
+  /** Answers `ping` with `pong`; false models a half-open connection that stays silent. */
+  answersPing = true;
+
   send(data: string) {
-    this.sent.push(JSON.parse(data) as ClientMessage);
+    const message = JSON.parse(data) as ClientMessage;
+    this.sent.push(message);
+    if (message.type === 'ping' && this.answersPing && this.readyState === 1) {
+      this.push({ type: 'pong' });
+    }
   }
   close() {
     this.drop();
@@ -69,11 +76,12 @@ export class FakeServer {
 }
 
 export class ManualTimers implements Timers {
-  private queue: { id: number; run: () => void; ms: number }[] = [];
+  private queue: { id: number; run: () => void; ms: number; at: number }[] = [];
   private nextId = 1;
+  private now = 0;
   setTimeout(run: () => void, ms: number) {
     const id = this.nextId++;
-    this.queue.push({ id, run, ms });
+    this.queue.push({ id, run, ms, at: this.now + ms });
     return id;
   }
   clearTimeout(id: unknown) {
@@ -82,6 +90,21 @@ export class ManualTimers implements Timers {
   /** The delays waiting to run, in order. */
   pending(): number[] {
     return this.queue.map((timer) => timer.ms);
+  }
+  /** Moves the clock forward, running each timer that falls due in order, including ones they set. */
+  advance(ms: number) {
+    const target = this.now + ms;
+    for (;;) {
+      const next = this.queue.reduce<(typeof this.queue)[number] | null>(
+        (best, timer) => (timer.at <= target && (!best || timer.at < best.at) ? timer : best),
+        null,
+      );
+      if (!next) break;
+      this.queue = this.queue.filter((timer) => timer !== next);
+      this.now = Math.max(this.now, next.at);
+      next.run();
+    }
+    this.now = target;
   }
   /** Runs the waiting timers. */
   flush() {
@@ -94,6 +117,7 @@ export class ManualTimers implements Timers {
 export const ROOM = '123456';
 export const TOKEN = 'a'.repeat(48);
 export const DEVICE = 'device-0123456789abcdef';
+export const TAB = 'tab-0123456789abcdef';
 
 /** A lobby view of `room` with `players` named in order, valid under `roomViewSchema`. */
 export function lobbyView(room: string, players: string[], selfIndex = 0): RoomView {

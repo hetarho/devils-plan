@@ -23,10 +23,14 @@ const storage = (name: 'localStorage' | 'sessionStorage'): KeyValueStore | null 
 const local = storage('localStorage');
 const session = storage('sessionStorage');
 
-const identity = createIdentity({ local, session });
+// Only a reload of this tab keeps its tab ID; a new, duplicated or restored tab makes a new one (ARCH-8).
+const navigation = performance.getEntriesByType('navigation')[0] as
+  PerformanceNavigationTiming | undefined;
+const identity = createIdentity({ local, session, reloaded: navigation?.type === 'reload' });
 const store = createAppStore({
   deviceId: identity.deviceId(),
   name: identity.name(),
+  resuming: identity.resume() !== null,
   reload: createReloader({
     session,
     now: () => Date.now(),
@@ -46,6 +50,16 @@ const client = createSession({
   },
 });
 client.start();
+// A phone that locked or switched networks may hold a dead socket: check it as soon as the app is back (PLAY-15).
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') client.check();
+});
+window.addEventListener('online', () => {
+  client.check();
+});
+window.addEventListener('pageshow', () => {
+  client.check();
+});
 
 const root = document.getElementById('root');
 if (root && import.meta.env.DEV && new URLSearchParams(location.search).has('primitives')) {

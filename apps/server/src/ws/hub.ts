@@ -42,6 +42,8 @@ export interface HubDeps {
    * removes the seat.
    */
   beforeLeave?: (seat: Seat) => void;
+  /** Where an unexpected request failure is logged; defaults to `console.error`. */
+  log?: (...args: unknown[]) => void;
 }
 
 /** One open app, from the transport's point of view. */
@@ -53,6 +55,7 @@ export interface Connection {
 interface State {
   peer: Peer;
   deviceId: string | null;
+  tab: string | null;
   seat: Seat | null;
 }
 
@@ -61,10 +64,18 @@ const HELLO_FIRST = '연결을 확인하지 못했어요. 페이지를 새로 �
 const NOT_SEATED = '방에 다시 입장해 주세요.';
 const ALREADY_SEATED = '이미 방에 입장해 있어요.';
 const UNSUPPORTED = '아직 처리할 수 없는 요청이에요.';
+const FAILED = '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
 
 const seatKey = (room: Room, playerId: string) => `${room.code}:${playerId}`;
 
-export function createHub({ lobby, version, handlers = {}, view, beforeLeave }: HubDeps) {
+export function createHub({
+  lobby,
+  version,
+  handlers = {},
+  view,
+  beforeLeave,
+  log = console.error,
+}: HubDeps) {
   const viewOf = view ?? ((seat: Seat) => lobby.view(seat));
   const connections = new Set<State>();
   /** Which connection holds each seat, so one seat is open in one tab at a time (PLAY-13). */
@@ -99,12 +110,23 @@ export function createHub({ lobby, version, handlers = {}, view, beforeLeave }: 
   function hello(state: State, message: Extract<ClientMessage, { type: 'hello' }>): void {
     need(state.deviceId === null, 409, HELLO_FIRST);
     state.deviceId = message.deviceId;
+    state.tab = message.tab ?? null;
     state.peer.send({ type: 'welcome', version, deviceId: message.deviceId });
     if (!message.resume) return;
     const seat = lobby.resume(message.resume.room, message.resume.token, message.deviceId);
-    if (holders.has(seatKey(seat.room, seat.self.id))) {
-      state.peer.send({ type: 'seatHeld', room: seat.room.code });
-      return;
+    const holder = holders.get(seatKey(seat.room, seat.self.id));
+    if (holder && holder !== state) {
+      // The same device and tab reconnecting takes its seat from its own earlier connection (PLAY-13).
+      const sameTab =
+        message.tab !== undefined &&
+        holder.deviceId === message.deviceId &&
+        holder.tab === message.tab;
+      if (!sameTab) {
+        state.peer.send({ type: 'seatHeld', room: seat.room.code });
+        return;
+      }
+      release(holder);
+      holder.peer.send({ type: 'seatHeld', room: seat.room.code });
     }
     hold(state, seat);
     state.peer.send({ type: 'view', view: viewOf(seat) });
@@ -168,7 +190,7 @@ export function createHub({ lobby, version, handlers = {}, view, beforeLeave }: 
 
     /** Opens a connection for a socket; nothing reaches it before its `hello`. */
     connect(peer: Peer): Connection {
-      const state: State = { peer, deviceId: null, seat: null };
+      const state: State = { peer, deviceId: null, tab: null, seat: null };
       connections.add(state);
       return {
         receive(text) {
@@ -183,11 +205,21 @@ export function createHub({ lobby, version, handlers = {}, view, beforeLeave }: 
             peer.send({ type: 'error', message: UNREADABLE });
             return;
           }
+          const request = parsed.data.type;
+          if (request === 'ping') {
+            peer.send({ type: 'pong' });
+            return;
+          }
           try {
             dispatch(state, parsed.data);
           } catch (error) {
-            if (!(error instanceof RoomError)) throw error;
-            peer.send({ type: 'error', message: error.message, request: parsed.data.type });
+            if (error instanceof RoomError) {
+              peer.send({ type: 'error', message: error.message, request });
+              return;
+            }
+            // A failure outside the room rules is refused to its sender; the hub keeps serving (ARCH-8).
+            log('request failed', { request, room: state.seat?.room.code ?? null }, error);
+            peer.send({ type: 'error', message: FAILED, request });
           }
         },
         close() {

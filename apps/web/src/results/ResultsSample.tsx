@@ -109,7 +109,12 @@ export function resultsSampleView(kind: string): RoomView {
 
 export function ResultsSample({ kind }: { kind: string }) {
   const { store, session } = useMemo(() => {
-    const created = createAppStore({ deviceId: 'sample', name: '나', reload: () => false });
+    const created = createAppStore({
+      deviceId: 'sample',
+      name: '나',
+      resuming: false,
+      reload: () => false,
+    });
     created.getState().receiveView(resultsSampleView(kind));
     const log = window as unknown as { sent?: unknown[] };
     log.sent = [];

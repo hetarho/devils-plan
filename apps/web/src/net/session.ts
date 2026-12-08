@@ -31,6 +31,7 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
     return {
       type: 'hello',
       deviceId: identity.deviceId(),
+      tab: identity.tabId(),
       version,
       ...(resume && { resume }),
     };
@@ -56,6 +57,7 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       case 'seatHeld':
         resuming = null;
         identity.release();
+        identity.renewTab();
         app.enterAsNew(message.room);
         return;
       case 'rejected':
@@ -90,6 +92,10 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       connection.stop();
     },
     send: (message: ClientMessage) => connection.send(message),
+    /** The tab was shown or the network is back: probe the socket or reconnect now (PLAY-15). */
+    check: () => {
+      connection.check();
+    },
     /** Keeps the typed player ID for the next entry. */
     rename: (name: string) => {
       identity.saveName(name);
