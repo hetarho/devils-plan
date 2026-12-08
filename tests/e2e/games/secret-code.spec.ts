@@ -23,11 +23,11 @@ test('a buzz and a wrong code are public, lock the seat out and never show the s
     for (const page of pages) {
       await expect(page.getByText(`${host.name}의 대답 시간 · 10초`)).toBeVisible();
     }
-    await expect(host.page.getByLabel('코드 네 글자 · 알파벳 순서')).toBeVisible();
-    await expect(guest.page.getByLabel('코드 네 글자 · 알파벳 순서')).toHaveCount(0);
+    await expect(host.page.getByLabel('코드 네 글자 · 순서 상관없음')).toBeVisible();
+    await expect(guest.page.getByLabel('코드 네 글자 · 순서 상관없음')).toHaveCount(0);
 
     // A code on four identical cards cannot be the solution: it is announced as a miss and the seat is locked out.
-    await host.page.getByLabel('코드 네 글자 · 알파벳 순서').fill('AAAA');
+    await host.page.getByLabel('코드 네 글자 · 순서 상관없음').fill('AAAA');
     await host.page.getByRole('button', { name: '코드 말하기' }).click();
     for (const page of pages) {
       await expect(page.getByText(`${host.name} 실패`)).toBeVisible({ timeout: 15_000 });

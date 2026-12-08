@@ -25,7 +25,7 @@ import {
 import { required } from './shared/required.ts';
 import type { ViewBoard, ViewCell } from './memory-hands.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 const FORMS = ['◆', '●', '▲', '■', '⬟'];
 const FORM_SHAPES = ['diamond', 'circle', 'triangle', 'square', 'pentagon'];
@@ -79,7 +79,7 @@ export interface SecretCodeState extends PrivateGame {
   waiting: string[];
   /** The seats that asked to skip the open problem. */
   skips: string[];
-  /** Each seat's rack of four slots: a card letter or null. */
+  /** Each seat's rack of four slots: its card letters in alphabetical order, then the empty slots (null). */
   marks: Record<string, (string | null)[]>;
   roundDue?: number;
   activity?: { player: string; code: string; correct: boolean };
@@ -288,8 +288,15 @@ function round(game: SecretCodeState, now: Millis): void {
   );
 }
 
+// The rack's cards in alphabetical order, then its empty slots: the player finds the cards, the code orders them (GAMES-10).
+const arrange = (marks: readonly (string | null)[]): (string | null)[] => {
+  const cards = marks.filter((mark): mark is string => mark !== null).sort();
+  return [...cards, ...Array.from({ length: marks.length - cards.length }, () => null)];
+};
+
 function check(game: SecretCodeState, id: string, now: Millis): void {
-  const marks = required(game.marks[id], 'marks');
+  const marks = arrange(required(game.marks[id], 'marks'));
+  game.marks[id] = marks;
   const correct = marks.every(Boolean) && marks.join('') === game.layout.solution;
   const seat = required(seatFor(game, id), 'seat');
   game.activity = {
@@ -475,7 +482,7 @@ function view(game: SecretCodeState, id: string | undefined): SecretCodeView {
             : `${String(game.round)}라운드 · 조건에 맞는 카드 네 장을 찾으면 버저`,
     phase: game.phase,
     dueAt: game.dueAt,
-    help: '조건을 모두 만족하는 카드 네 장의 알파벳을 순서대로 늘어놓으면 코드예요. 버저를 누르고 10초 안에 코드를 말해요. 틀리면 이 문제에는 다시 답할 수 없고, 맞히면 바로 생존이 확정돼요.',
+    help: '조건을 모두 만족하는 카드 네 장의 알파벳을 순서대로 늘어놓으면 코드예요. 등록대는 알파벳순으로 저절로 정렬되고, 코드를 입력할 때는 순서와 대소문자를 가리지 않아요. 버저를 누르고 10초 안에 등록하거나 코드를 말해요. 틀리면 이 문제에는 다시 답할 수 없고, 맞히면 바로 생존이 확정돼요.',
     boards,
     groups:
       canMark && game.phase === 'deduce'
@@ -501,7 +508,7 @@ function view(game: SecretCodeState, id: string | undefined): SecretCodeView {
           : [],
     entry: answering
       ? {
-          label: '코드 네 글자 · 알파벳 순서',
+          label: '코드 네 글자 · 순서 상관없음',
           type: 'text',
           action: { type: 'say' },
           field: 'value',
@@ -546,6 +553,7 @@ function act(
     typeof move.value === 'string' &&
     /^[a-z]{4}$/i.test(move.value.trim())
   ) {
+    // A typed code is read in any letter order and either case; check puts it in alphabetical order.
     game.marks[id] = Array.from(move.value.trim().toUpperCase());
     check(game, id, now);
     return true;
@@ -567,6 +575,7 @@ function act(
   }
   if (move.type === 'remove' && validIndex(move.index, marks.length) && marks[move.index]) {
     marks[move.index] = null;
+    game.marks[id] = arrange(marks);
     return true;
   }
   if (move.type === 'lock' && game.buzz === id)
@@ -580,16 +589,24 @@ function act(
   }
   const card = move.card as string;
   const existing = marks.indexOf(card);
-  if (move.type === 'pick' && existing >= 0) {
-    marks[existing] = null;
+  if (existing >= 0) {
+    // Picking a card on the rack takes it off; dropping it there again changes nothing, as the rack keeps its own order.
+    if (move.type === 'pick') {
+      marks[existing] = null;
+      game.marks[id] = arrange(marks);
+    }
     return true;
   }
-  const index = move.type === 'place' ? move.index : marks.indexOf(null);
+  // A card dropped on a card takes its place; anywhere else it fills an empty slot. The rack then sorts itself.
+  const index =
+    move.type === 'place' && validIndex(move.index, marks.length) && marks[move.index]
+      ? move.index
+      : marks.indexOf(null);
   if (!validIndex(index, marks.length)) {
-    return '글자를 놓을 자리가 없어요. 빈 칸을 만들거나 놓을 자리를 골라 주세요.';
+    return '등록대가 가득 찼어요. 카드를 빼거나 바꿀 카드 위에 놓아 주세요.';
   }
-  if (existing >= 0) marks[existing] = null;
   marks[index] = card;
+  game.marks[id] = arrange(marks);
   return true;
 }
 
