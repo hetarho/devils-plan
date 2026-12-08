@@ -2852,6 +2852,22 @@
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "stop-file"
+    },
+    "ce35c4567b88468ecd7b9cd1": {
+      "id": "ce35c4567b88468ecd7b9cd1",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "e2efix",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-e2efix-e965b318",
+      "head": "3c6b362a6001e8b1a24699ab3980260e47aadfcb",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-08T12:28:41.516Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
