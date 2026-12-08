@@ -6,5 +6,11 @@
     "tsBuildInfoFile": "../../.tmp/tsc/engine.tsbuildinfo",
     "resolveJsonModule": true
   },
-  "include": ["src", "calibration/**/*.ts", "test/**/*.ts", "test/fixtures/**/*.json"]
+  "include": [
+    "src",
+    "calibration/**/*.ts",
+    "art/**/*.ts",
+    "test/**/*.ts",
+    "test/fixtures/**/*.json"
+  ]
 }
