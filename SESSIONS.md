@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:46Z | T200 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:53Z | - | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T06:51Z | - | gusta-session-start-admai-c65723dd | 215b4642c74f | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
@@ -40,8 +40,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T200 | go1208 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 2026-12-08T06:53Z |
 
 ## log
+- 261208 T200 done
 - 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
 - 261208 ideation spot-redesign converted
 - 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
@@ -61,4 +63,3 @@
 - 261208 T227 done
 - 261208 T228 done
 - 261208 T226 done
-- 261208 T225 done
