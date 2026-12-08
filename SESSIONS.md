@@ -60,6 +60,7 @@
 - 261208 decided GAMES-14 T254: expert가 3수 읽기로 강해지면 hard와의 차이가 커지는데 hard도 바꿀까? → 이번에는 hard·배치·평가 함수를 바꾸지 않는다 (alt: hard를 2수 읽기 상위 8·응수 4로 올림 | hard를 3수 좁게(6,4,3)로)
 - 261208 decided ADMIN-2 T257: 새 AI 선택지 두 개의 메뉴 배치는? → 기존 AI 선택지와 같은 메뉴 묶음, 표 순서대로 Qwen4 35B 첫째 (alt: 채팅 모델을 결정 모델 뒤에 | 별도 묶음으로 분리)
 - 261208 decided ADMIN-9 T256: 이동 뒤 예약된 벽 없이 벽 단계가 열리면(스냅샷 복구 등)? → 500ms 뒤 expert 봇의 벽을 두고 모델에 묻지 않으며 알림도 없다 (alt: 모델에 벽만 다시 묻기 | 90초 턴 제한까지 기다려 엔진 bestWall)
+- 261208 decided GAMES-20 T254: calibration 테스트의 legacy-wall.txt가 expert 줄을 고정하는데 어떻게? → expert 줄만 같은 명령으로 다시 기록하고 테스트 주석에 T254 재측정을 적는다 (alt: 벽바둑을 ported에서 빼고 헤더만 비교 | expert 줄만 비교에서 제외)
 
 ## unlanded
 | id | tag | branch | commit | at |
