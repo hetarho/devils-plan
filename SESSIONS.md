@@ -42,6 +42,7 @@
 - 261208 decided DESIGN-7 T240: practice picker layout for two or three menus → the menus sit in the existing bot level spot as a compact wrapping grid with no new scroll area and the start button in view, checked from 360 px to 1280 px by the host agent check (alt: a fold-out sheet per seat | a second setup step)
 - 261208 decided ADMIN-6: ADMIN-6 화면: 관리자에게만 방 줄마다 '강제 종료' 버튼, 누르면 방 이름을 보여 주는 확인 시트(기존 Sheet)에서 한 번 더 확인. 대안: 줄 안에서 바뀌는 인라인 확인, 브라우저 기본 confirm 창. 이유: 줄 높이·스크롤을 늘리지 않고(DESIGN-7) 실수 방지, 기존 시트 재사용. 좁은 폭에서는 보이는 글자를 '종료'로 줄이고 aria-label은 전체 이름.
 - 261208 decided ADMIN-6: ADMIN-6 서버: 종료 요청은 HTTP가 아니라 WebSocket 'admin.closeRoom'으로 보내고, 방 안의 모두와 요청한 관리자에게 'closed'를 보낸다. 연습 방 코드는 없는 방과 같은 안내로 거절. 대안: HTTP DELETE /api/rooms/:code, 연습 방도 코드로 닫기 허용. 이유: 관리자 여부는 연결마다만 알고(ARCH-14), 연습 방은 범위 밖이며 코드 탐색을 막음.
+- 261208 decided ADMIN-6: ADMIN-6 결과: 닫힌 방의 진행 중 게임은 정산 없이 타이머·AI 차례만 멈추고 방을 지운다(점수·순위 기록 없음). 방 밖에 저장된 기록은 그대로(지금은 방 밖 기록이 없음). 다시 들어오기는 기존 '방을 찾을 수 없습니다' 안내, 서버 로그는 방 코드만. 대안: 남은 사람 기준으로 결과 정산 후 닫기. 이유: 요청이 '결과 없이 끝남'을 원하고 강제 종료는 비정상 종료라서.
 
 ## unlanded
 | id | tag | branch | commit | at |
