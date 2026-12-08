@@ -408,7 +408,9 @@ describe('practice observe mode (ADMIN-7)', () => {
     expect(room.settings).not.toHaveProperty('observe');
     expect(room.players).toHaveLength(3);
     expect(room.match?.cast).toContain(room.players[0]?.id);
-  });
+    // Three whole Wall Go matches of computer turns: about 3 s alone, past the 5 s default
+    // when the full workspace suite runs beside it.
+  }, 30_000);
 
   it('closes the room when the admin leaves and runs no more computer or AI turns', async () => {
     const decisions = fakeDecisionClient(() => ({ ok: false, reason: 'failed' }));
