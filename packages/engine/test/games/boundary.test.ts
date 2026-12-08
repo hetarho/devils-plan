@@ -225,7 +225,9 @@ describe('boundary AI seats', () => {
       expect(state.phase).toBe('finished');
       expect(engine.result(state)?.scores).toHaveLength(count);
     }
-  });
+    // Two whole matches of three-turn `expert` readings: about 4.4 s alone, past the 5 s default
+    // when the full workspace suite runs beside it.
+  }, 30_000);
 
   it('ranks the eight options the expert reading starts from, best first', () => {
     const state = toTurn(6);
