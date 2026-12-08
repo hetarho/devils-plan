@@ -2390,10 +2390,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-go1208-6a5163c0",
-      "head": "32ca8cddfba1b815340a766530c5cb459407e972",
+      "head": "711b454673641a22fd33b1f0f1edcd037cf67fc0",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T08:25:15.879Z",
+      "at": "2026-12-08T08:27:51.890Z",
       "agentChecks": [
         {
           "id": "T202-wallgo-picker-no-steps",
@@ -2501,6 +2501,28 @@
           "stage": "integration",
           "required": true,
           "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T212-spot-owner",
+          "scenario": "캠핑 장면을 실제 게임에서 검토합니다.",
+          "steps": [
+            "T213과 T237이 반영된 통합 후보에서 Spot the Difference 게임을 엽니다.",
+            "16개 영역의 상태와 변경을 확인하고, 전체 그림이 370px 너비일 때도 변경이 보이는지 살펴봅니다."
+          ],
+          "expected": "캠핑 장면이 이음새 없이 표시되고 각 변경이 알아볼 수 있으며 게임에서 정상적으로 표시됩니다.",
+          "observed": "이 단위에서는 게임 화면 관찰을 실행하지 않았습니다.",
+          "evidence": [
+            "apps/web/public/assets/spot/camping.webp",
+            "packages/engine/src/games/shared/spot-scene-data.ts"
+          ],
+          "status": "not-run",
+          "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
           "candidate": null,
           "duplicationReason": ""
         }
