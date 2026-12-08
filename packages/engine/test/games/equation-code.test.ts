@@ -52,8 +52,9 @@ describe('equation-code golden records', () => {
       JSON.stringify(engine.advance(live, next.now).state),
     );
     const before = JSON.stringify(restored);
+    // Step 3 plays seven cells.
     const short = engine.act(restored, 0, { type: 'lock', value: '1+1=2' }, now);
-    expect(isRejection(short) && short.reason).toBe('숫자와 기호로 9칸을 정확히 채워 주세요.');
+    expect(isRejection(short) && short.reason).toBe('숫자와 기호로 7칸을 정확히 채워 주세요.');
     const outsider = engine.act(restored, 7, { type: 'tile', token: '1' }, now);
     expect(isRejection(outsider) && outsider.reason).toBe(
       '이미 제출했거나 수식을 입력할 수 있는 단계가 끝났어요.',
@@ -61,28 +62,30 @@ describe('equation-code golden records', () => {
     expect(JSON.stringify(restored)).toBe(before);
   });
 
-  it('seals only a true nine-cell equation, with the legacy reason for each fault', () => {
+  it('seals only a true equation of the step length (seven cells at step 3), with the legacy reason for each fault', () => {
     const record = defined(records[0]);
     const state = engine.create(record.options as never, record.seed, record.seats, 0).state;
     const refuse = (value: string) => {
       const outcome = engine.act(state, 0, { type: 'lock', value }, 0);
       return isRejection(outcome) ? outcome.reason : 'accepted';
     };
-    expect(refuse('12+34=47')).toBe('숫자와 기호로 9칸을 정확히 채워 주세요.');
-    expect(refuse('12+34+460')).toBe('등호가 하나 이상 있어야 해요.');
-    expect(refuse('12+34=-46')).toBe(
+    expect(refuse('12+3=15')).toBe('accepted');
+    expect(refuse('12+34=47')).toBe('숫자와 기호로 7칸을 정확히 채워 주세요.');
+    expect(refuse('12+3+45')).toBe('등호가 하나 이상 있어야 해요.');
+    expect(refuse('12+3=-5')).toBe(
       '기호는 맨 앞이나 맨 뒤에 올 수 없고, 기호끼리 이웃할 수 없어요.',
     );
-    expect(refuse('12+34=047')).toBe('0으로 시작하는 두 자리 이상의 수가 들어 있어요.');
-    expect(refuse('12/0+3=45')).toBe(
+    expect(refuse('12+3=05')).toBe('0으로 시작하는 두 자리 이상의 수가 들어 있어요.');
+    expect(refuse('1/0+3=5')).toBe(
       '계산할 수 없는 식이에요. 0으로 나누기, 0의 0제곱, 너무 큰 거듭제곱은 쓸 수 없어요.',
     );
-    expect(refuse('12+34=450')).toBe(
+    expect(refuse('12+3=45')).toBe(
       '등식이 성립하지 않아요. 등호로 나눈 식을 계산했을 때 모두 같은 값이어야 해요.',
     );
-    expect(refuse('12 × 30=360')).toBe('accepted');
-    expect(refuse('2^3*4=032')).toBe('0으로 시작하는 두 자리 이상의 수가 들어 있어요.');
-    expect(refuse('2^3×4=32')).toBe('숫자와 기호로 9칸을 정확히 채워 주세요.');
+    expect(refuse('12 × 3=36')).toBe('accepted');
+    expect(refuse('2^3=008')).toBe('0으로 시작하는 두 자리 이상의 수가 들어 있어요.');
+    expect(refuse('2^3×1=8')).toBe('accepted');
+    expect(refuse('2^3×4=32')).toBe('숫자와 기호로 7칸을 정확히 채워 주세요.');
   });
 
   it('ends the match for the seats that stay when one leaves', () => {

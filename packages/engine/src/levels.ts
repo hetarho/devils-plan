@@ -128,13 +128,13 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     ),
   ),
   'flag-memory': values(
-    entry('seen', '보는 국기', '개', [6, 6, 10, 12, 12], 'up'),
-    entry('duration', '한 장 보는 시간', '초', [1.7, 1.7, 1, 1, 1], 'down'),
+    entry('seen', '보는 국기', '개', [5, 6, 8, 10, 10], 'up'),
+    entry('duration', '한 장 보는 시간', '초', [2, 1.5, 1.2, 1, 1], 'down'),
     // GAMES-10: three passes at every step.
     entry('repeats', '국기 영상 반복', '번', [3, 3, 3, 3, 3], 'down'),
-    entry('choices', '보기', '개', [12, 12, 25, 30, 30], 'up'),
-    entry('picks', '찾을 국기', '개', [3, 3, 5, 6, 6], 'up'),
-    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, true, true], 'on'),
+    entry('choices', '보기', '개', [9, 12, 16, 25, 25], 'up'),
+    entry('picks', '찾을 국기', '개', [3, 3, 4, 5, 5], 'up'),
+    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, false, true], 'on'),
   ),
   // GAMES-10: 9, 12 and 16 face-up cards, shown for 30 seconds and then 25 and 20 at the broadcast's 16 cards.
   'memory-hands': values(
@@ -249,8 +249,17 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   ),
   // Either Or plays the cube, rectangle and Memory Poker stages at the room's step; Garden reads no game level.
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
-  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle, Equation Code
-  // and Color Link join the table with their own tasks.
+  // GAMES-10: the equation's length in cells; sealing, guessing and the signals follow it.
+  'equation-code': values(entry('cells', '수식 칸 수', '칸', [5, 6, 7, 8, 9], 'up')),
+  // GAMES-10: the board's side and the fewest cells of a route. The colours offered follow the side, twice it up to
+  // the fourteen lettered ones, so the table shows them with the step.
+  'color-path': values(
+    entry('size', '판 크기', '', [5, 5, 6, 6, 7], 'up', square),
+    entry('reach', '경로 최소 길이', '칸', [4, 5, 5, 6, 6], 'up'),
+    entry('colours', '쓰는 색', '가지', [10, 10, 12, 12, 14], 'up'),
+  ),
+  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle joins the table with its
+  // own task.
   shelf: none,
   market: none,
   circuit: none,
@@ -264,8 +273,6 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'draw-limit': none,
   gradation: none,
   'card-program': none,
-  'color-path': none,
-  'equation-code': none,
 });
 
 function levelOf(level: string): GameLevel {

@@ -22,7 +22,7 @@ describe('equation-code views', () => {
         }
       }
     }
-    expect([...phases].sort()).toEqual(['finished', 'seal', 'signals']);
+    expect([...phases].sort()).toEqual(['finished', 'rematch', 'seal', 'signals']);
   });
 
   it('accepts the moves and refuses an unknown one', () => {

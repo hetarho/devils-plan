@@ -1,43 +1,85 @@
-"""Calibrate similarity and guessing transitions against broadcast examples."""
+"""Score each hint by one similarity: non-negative signal weights, the closest sense, one monotone curve.
+
+The similarity of an answer and a hint is S = sum(w_k * t_k(x_k)) over the signals. Each t_k is one global,
+non-decreasing transform to 0..1 that is fitted over the hints of many answers and shared by every answer. A
+signal that is bound to one dictionary sense is read for each sense of the answer, and the closest sense
+scores the hint. Every weight is at least 0, so more evidence on any signal never lowers S. One
+non-decreasing curve turns S into a percentage. The broadcast clues fit only the weights and the curve.
+"""
 
 from collections import defaultdict
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import lsq_linear
 
-from calibration import GAME_EXAMPLES, half_point_scores, mix
-from signals import GENERIC_HEADS, WORD, noun_lookup
+from calibration import mix
+from signals import COOCCURRENCE_WEIGHT, GENERIC_HEADS, HEAD_STRENGTH, WORD, noun_lookup
 
 
-DIRECT_CURVE = (53, 90, 77, 8)
-CONTROL_RANKS = (100, 250, 1000, 2500, 10000, 30000, 65000)
-TRANSITION_FEATURES = slice(7)
-ORDINARY_FEATURES = (0, 1, 2, 4, 6, 7, 8, 9, 10)
-POSITIVE_COST = 1.5
-TRANSITION_MARGIN = 0.
-ORDINARY_REGULARIZATION = .25
+WORD_SIGNALS = ("fastText", "co-occurrence", "shared articles", "indirect concept", "compound head")
+SENSE_SIGNALS = ("gloss", "definition", "relation", "anchor")
+SIGNALS = WORD_SIGNALS + SENSE_SIGNALS
+# A signal counts by how rare its value is among all answers' hints: 1 in 10 hints is 0.2, 1 in 100 is 0.4,
+# and 1 in 100,000 or rarer is 1. Dense and sparse signals then speak on the same scale.
+TAIL_DECADES = 5
+LEVELS = 1 - 10 ** -np.linspace(0, TAIL_DECADES, 10 * TAIL_DECADES + 1)
+DEPTHS = np.linspace(0, 1, len(LEVELS))
+RIDGE = 15.
+# The curve's knots sit at these global quantiles of S, so that it bends where the hints are.
+KNOT_QUANTILES = (0, .5, .8, .9, .95, .97, .98, .99, .995, .997, .998, .999, .9995, .9997, .9999, 1)
+TOP_PERCENT = 99.5
+HIGH_SCORE = 95
 LOW_SCORE = 60
+# The previous published model on the same broadcast data (README, r33): clues reaching 95% of 21,
+# premature transitions of 33, mean error below 95% and below 60%.
+R33_FIGURES = {
+    "r33 previous model, held-out": (20, 11, 8.74, 2.60),
+    "r33 balanced model, held-out": (16, 3, 7.26, 1.90),
+    "r33 balanced model, fitted": (17, 3, 6.64, 1.40),
+}
 
 
-def descending_ranks(values, identity):
-    order = np.argsort(-values, kind="stable")
-    order = order[order != identity]
-    ranks = np.ones(len(values), dtype=np.int32)
-    ranks[order] = np.arange(1, len(order) + 1)
-    return ranks, order
+def members(values):
+    return np.fromiter(values, dtype=np.intp)
+
+
+def definition_mentions(definitions, indices):
+    """The nouns each dictionary sense names, and for each word the words whose senses name it."""
+    lookup = noun_lookup(indices)
+    named = {}
+    naming = defaultdict(set)
+    for word, senses in definitions.items():
+        index = indices[word]
+        named[index] = []
+        for definition in senses:
+            terms = {lookup(token) for token in WORD.findall(definition)}
+            sense = {indices[term] for term in terms if term and term not in GENERIC_HEADS and term != word}
+            named[index].append(sense)
+            for other in sense:
+                naming[other].add(index)
+    return named, naming
 
 
 @dataclass
 class Evidence:
     features: np.ndarray
-    direct: np.ndarray
     affinity: np.ndarray
-    gloss: np.ndarray
-    indirect: np.ndarray
+    word: np.ndarray
+    sense: np.ndarray
 
     def take(self, indices):
-        return Evidence(*(getattr(self, key)[indices] for key in self.__dataclass_fields__))
+        return Evidence(self.features[indices], self.affinity[indices], self.word[indices], self.sense[:, indices])
+
+
+def stack(evidence):
+    """Join evidence of several answers. A missing sense is all zeros, which never wins the closest sense."""
+    senses = max(len(item.sense) for item in evidence)
+    padded = [np.pad(item.sense, ((0, senses - len(item.sense)), (0, 0), (0, 0))) for item in evidence]
+    return Evidence(np.concatenate([item.features for item in evidence]),
+                    np.concatenate([item.affinity for item in evidence]),
+                    np.concatenate([item.word for item in evidence]),
+                    np.concatenate(padded, axis=1))
 
 
 class BroadcastEvidence:
@@ -45,86 +87,126 @@ class BroadcastEvidence:
         self.signals = signals
         self.articles = articles
         self.glosses = glosses
-        lookup = noun_lookup(signals.indices)
-        mentions = defaultdict(set)
-        for word, senses in definitions.items():
-            index = signals.indices[word]
-            for token in (token for definition in senses for token in WORD.findall(definition)):
-                term = lookup(token)
-                if term and term not in GENERIC_HEADS and term != word:
-                    other = signals.indices[term]
-                    mentions[index].add(other)
-                    mentions[other].add(index)
-        self.mentions = {index: list(neighbors) for index, neighbors in mentions.items()}
+        self.named, self.naming = definition_mentions(definitions, signals.indices)
 
     def for_answer(self, answer):
         signals = self.signals
         index = signals.indices[answer]
-        factors = signals.for_answer(answer)
-        affinity = mix(factors, (.05, .60, .35), .45)
-        ranks, order = descending_ranks(affinity, index)
-        direct = half_point_scores(ranks, len(order), DIRECT_CURVE) * .5
-        page, count, bridge = self.articles.for_answer(answer)
-        sentence = np.zeros(len(ranks), dtype=np.float32)
-        for hint, occurrences in signals.pairs[answer].items():
-            sentence[signals.indices[hint]] = np.log1p(occurrences)
+        base = signals.for_answer(answer)
+        page, _, bridge = self.articles.for_answer(answer)
+        senses, size = base.meaning.shape
+        gloss = np.zeros((senses, size), dtype=np.float32)
+        if self.glosses.covered[index]:
+            for sense in range(senses):
+                gloss[sense] = self.glosses.similarities(index, sense)
+        anchor = np.zeros((senses, size), dtype=np.float32)
+        for sense, named in enumerate(self.named.get(index, ())):
+            anchor[sense, members(named)] = 1
+        anchor[:, members(self.naming.get(index, ()))] = 1
 
-        gloss = self.glosses.similarities(index)
-        close = np.zeros(len(ranks), dtype=bool)
-        top = np.argsort(-gloss, kind="stable")[:64]
-        close[top] = gloss[top] > 0
-        anchors = np.zeros(len(ranks), dtype=bool)
-        anchors[self.mentions.get(index, [])] = True
-        distribution = signals.vectors @ signals.vectors[index]
-        features = np.column_stack((factors[2], sentence, page, count, bridge,
-                                    np.log1p(signals.frequencies), np.log1p(ranks),
-                                    factors[0], distribution, np.where(gloss > 0, gloss, .79),
-                                    anchors, close))
-
-        # The indirect connection needs a shared article as well as a dictionary concept.
-        bridge_ranks, _ = descending_ranks(bridge, index)
-        path_score = half_point_scores(bridge_ranks, len(order), DIRECT_CURVE) * .5
-        indirect = np.where(~self.glosses.covered & (bridge > 0),
-                            .9 * path_score * np.minimum(1, page / .05), 0)
-        return Evidence(features, direct, affinity, gloss, indirect), order
+        word = np.column_stack((base.cosine, base.cooccurrence, page, bridge, base.head)).astype(np.float32)
+        sense = np.stack((gloss, base.meaning, base.relation, anchor), axis=-1)
+        # The computer presenters rank candidates by these two.
+        lexical = np.maximum(base.relation.max(axis=0), HEAD_STRENGTH * base.head)
+        meaning = np.where(signals.covered & base.has_meaning, base.meaning.max(axis=0), .75 * base.cosine)
+        affinity = mix((meaning, base.cosine + COOCCURRENCE_WEIGHT * base.cooccurrence, lexical), (.05, .60, .35))
+        return Evidence(lexical[:, None], affinity, word, sense)
 
 
-def weak_context_signal(evidence):
-    # Sentence evidence can separate weak links close to the bottom of the rank scale.
-    headroom = np.clip(evidence.direct / 15, 0, 1) * np.clip((65 - evidence.direct) / 15, 0, 1)
-    corroboration = np.where(evidence.features[:, 1] > 0, 1, -1)
-    return np.where(evidence.indirect > evidence.direct, 0, headroom * corroboration)
+def scaled(evidence, tables):
+    count = len(WORD_SIGNALS)
+    word = np.stack([np.interp(evidence.word[:, k], tables[k], DEPTHS) for k in range(count)], axis=-1)
+    sense = np.stack([np.interp(evidence.sense[..., k], tables[count + k], DEPTHS)
+                      for k in range(len(SENSE_SIGNALS))], axis=-1)
+    return word.astype(np.float32), sense.astype(np.float32)
+
+
+def combine(word, sense, weights):
+    count = len(WORD_SIGNALS)
+    return word @ weights[:count] + (sense @ weights[count:]).max(axis=0)
+
+
+def global_scale(sample):
+    """One transform per signal from the hints of many answers, never from a single answer."""
+    columns = [np.concatenate([item.word[:, k] for item in sample]) for k in range(len(WORD_SIGNALS))]
+    columns += [np.concatenate([item.sense[..., k].ravel() for item in sample]) for k in range(len(SENSE_SIGNALS))]
+    tables = [np.maximum.accumulate(np.quantile(values, LEVELS)) + 1e-7 * np.arange(len(LEVELS))
+              for values in columns]
+    return np.asarray(tables)
+
+
+def curve_knots(similarity):
+    knots = np.quantile(similarity, KNOT_QUANTILES)
+    return np.maximum.accumulate(knots) + 1e-6 * np.arange(len(knots))
+
+
+def isotonic(x, y):
+    """Pool adjacent violators. The closest non-decreasing curve to y, as the points (x, value) of its blocks."""
+    blocks = []
+    for position, value in sorted(zip(x, y), key=lambda pair: pair[0]):
+        blocks.append([position, value, 1])
+        while len(blocks) > 1 and blocks[-2][1] * blocks[-1][2] >= blocks[-1][1] * blocks[-2][2]:
+            top = blocks.pop()
+            blocks[-1] = [blocks[-1][0] + top[0], blocks[-1][1] + top[1], blocks[-1][2] + top[2]]
+    return (np.asarray([block[0] / block[2] for block in blocks]),
+            np.asarray([block[1] / block[2] for block in blocks]))
+
+
+def curve_steps(similarity, expected, knots):
+    """The non-decreasing curve closest to the clues, read at the knots. The lowest similarity is 0%."""
+    positions, values = isotonic(similarity, expected)
+    positions = np.maximum.accumulate(positions) + 1e-9 * np.arange(1, len(positions) + 1)
+    read = np.interp(knots, np.r_[0, positions], np.r_[0, values])
+    return np.diff(np.minimum(np.maximum.accumulate(np.r_[0, read[1:]]), TOP_PERCENT))
 
 
 @dataclass
-class Fit:
-    coefficients: np.ndarray
-    intercept: float
-    ordinary_slope: np.ndarray
-    ordinary_intercept: float
-    weak_slope: float
+class Model:
+    tables: np.ndarray
+    weights: np.ndarray
+    knots: np.ndarray
+    steps: np.ndarray
+
+    def similarity(self, evidence):
+        return combine(*scaled(evidence, self.tables), self.weights)
+
+    def curve(self, similarity):
+        return np.interp(similarity, self.knots, np.r_[0, np.cumsum(self.steps)])
 
     def score(self, evidence):
-        margin = evidence.features[:, TRANSITION_FEATURES] @ self.coefficients + self.intercept
-        lexical, page, bridge, meaning, anchor, close = evidence.features[:, (0, 2, 4, 7, 10, 11)].T
-        contextual_support = (page >= .08) & (bridge >= .20)
-        corroborated = ((lexical > 0) | (anchor > 0) | (evidence.gloss >= .85)
-                        | (meaning >= .65) | contextual_support)
-        close_definition = ((close > 0) & (evidence.gloss >= .885)) | (evidence.gloss >= .97)
-        supported_direct = (lexical >= .7) | (meaning >= .67) | (evidence.gloss >= .87)
-        strong = (((evidence.direct >= 77) & (margin >= TRANSITION_MARGIN) & corroborated)
-                  | ((evidence.direct >= 75) & close_definition)
-                  | ((evidence.direct >= 95) & supported_direct))
+        """Each hint's half-point byte. The caller gives the answer itself 200."""
+        return np.floor(2 * self.curve(self.similarity(evidence)) + .5).astype(np.uint8)
 
-        support = evidence.features[:, ORDINARY_FEATURES]
-        correction = np.clip(support @ self.ordinary_slope + self.ordinary_intercept, -24, 24)
-        adjustment = (np.clip((evidence.direct - 50) / 25, 0, 1) * correction
-                      + self.weak_slope * weak_context_signal(evidence))
-        # A high rank from word usage can reflect an unrelated sense or a thin co-mention.
-        weak_context = np.where(corroborated, 0, np.clip((evidence.direct - 70) / 2, 0, 12))
-        ordinary = np.clip(np.maximum(evidence.direct + adjustment - weak_context, evidence.indirect), 0, 94.5)
-        percentages = np.where(strong, np.maximum(95, evidence.direct), ordinary)
-        return np.floor(2 * percentages + .5) * .5
+
+def fit_weights(word, sense, expected):
+    """Non-negative weights by least squares on the clues' log-odds, pulled toward equal weights.
+
+    The closest sense is chosen per clue under the current weights, and the fit repeats on that choice."""
+    count, hints = len(SIGNALS), len(expected)
+    share = np.clip(expected, 1, TOP_PERCENT) / 100
+    target = np.log(share / (1 - share))
+    target -= target.mean()
+    weights = np.full(count, 1 / count)
+    for _ in range(4):
+        closest = (sense @ weights[len(WORD_SIGNALS):]).argmax(axis=0)
+        design = np.column_stack((word, sense[closest, np.arange(hints)]))
+        design -= design.mean(axis=0)
+        together = design.sum(axis=1)
+        prior = np.full(count, (together @ target) / (together @ together))
+        solution = lsq_linear(np.vstack((design, np.sqrt(RIDGE) * np.eye(count))),
+                              np.r_[target, np.sqrt(RIDGE) * prior], bounds=(0, np.inf)).x
+        if not solution.sum():
+            break
+        weights = solution / solution.sum()
+    return weights
+
+
+def fit_model(tables, sample, evidence, expected):
+    """Weights and curve from the broadcast clues. `sample` holds scaled evidence of many answers for the knots."""
+    word, sense = scaled(evidence, tables)
+    weights = fit_weights(word, sense, expected)
+    knots = curve_knots(np.concatenate([combine(*item, weights) for item in sample]))
+    return Model(tables, weights, knots, curve_steps(combine(word, sense, weights), expected, knots))
 
 
 @dataclass
@@ -132,97 +214,36 @@ class Samples:
     evidence: Evidence
     answers: np.ndarray
     expected: np.ndarray
-    kind: np.ndarray
-    bounds: np.ndarray
 
 
 def collect_samples(broadcast, examples):
-    signals = broadcast.signals
-    rows, answers, expected, kinds, bounds = [], [], [], [], []
-    guard_bounds = {(a, h): (lo, hi) for a, h, lo, hi in GAME_EXAMPLES}
-    labeled = [(a, h, s, "show") for a, h, s in examples]
-    labeled.extend((a, h, low if low >= 95 else high, "guard") for a, h, low, high in GAME_EXAMPLES)
-    for answer in dict.fromkeys(a for a, _, _, _ in labeled):
-        evidence, order = broadcast.for_answer(answer)
-        known = [(signals.indices[h], s, k) for a, h, s, k in labeled if a == answer]
-        observed = {index for index, _, _ in known}
-        # Sample ordinary unlabeled nouns consistently across answer groups.
-        controls = [(order[r], 0, "control") for r in CONTROL_RANKS if r < len(order) and order[r] not in observed]
-        indices, scores, labels = zip(*(known + controls))
-        rows.append(evidence.take(list(indices)))
-        answers.extend([answer] * len(scores))
-        expected.extend(scores)
-        kinds.extend(labels)
-        bounds.extend(guard_bounds.get((answer, signals.words[i]), (0, 100)) for i in indices)
-    evidence = Evidence(*(np.concatenate([getattr(row, key) for row in rows])
-                          for key in Evidence.__dataclass_fields__))
-    return Samples(evidence, np.asarray(answers), np.asarray(expected), np.asarray(kinds), np.asarray(bounds))
+    indices = broadcast.signals.indices
+    rows, answers, expected = [], [], []
+    for answer in dict.fromkeys(a for a, _, _ in examples):
+        known = [(indices[hint], percent) for a, hint, percent in examples if a == answer]
+        rows.append(broadcast.for_answer(answer).take([index for index, _ in known]))
+        answers.extend([answer] * len(known))
+        expected.extend(percent for _, percent in known)
+    return Samples(stack(rows), np.asarray(answers), np.asarray(expected))
 
 
-def fit_transition(samples, training):
-    ev, y, kind = samples.evidence, samples.expected, samples.kind
-    guard = kind == "guard"
-    selected = training & ((ev.direct >= 60) | guard)
-    x = ev.features[selected][:, TRANSITION_FEATURES].astype(np.float64)
-    targets = np.where(y[selected] >= 95, 1, -1)
-    mean, scale = x.mean(axis=0), np.maximum(x.std(axis=0), .04)
-    design = np.column_stack(((x - mean) / scale, np.ones(len(x))))
-    signed = -design * targets[:, None]
-    n, d = design.shape
-    costs = np.where(kind[selected] == "control", .20, np.where(targets > 0, POSITIVE_COST, 1.))
-    regularization = np.full(d, .12)
-    regularization[-1] = 0
-    bounds = [(0, None)] * (2 * d) + [(0, 0) if fixed else (0, None) for fixed in guard[selected]]
-    result = linprog(np.r_[regularization, regularization, costs],
-                     A_ub=np.column_stack((signed, -signed, -np.eye(n))), b_ub=-np.ones(n),
-                     bounds=bounds, method="highs")
-    if not result.success:
-        raise ValueError(f"Cannot fit the broadcast transition model: {result.message}")
-    coefficients = result.x[:d] - result.x[d:2*d]
-    slope = coefficients[:-1] / scale
-    return slope, coefficients[-1] - mean @ slope
-
-
-def fit_ordinary(samples, training):
-    ev, y, kind = samples.evidence, samples.expected, samples.kind
-    ordinary = training & (kind == "show") & (y < 95)
-    if not np.any(ordinary):
-        raise ValueError("Missing ordinary broadcast clues to calibrate the score scale")
-    features = ev.features[ordinary][:, ORDINARY_FEATURES]
-    residual = y[ordinary] - ev.direct[ordinary]
-    weights = np.where(y[ordinary] < LOW_SCORE, 2., 1.)
-    center = np.average(features, weights=weights, axis=0)
-    spread = np.maximum(np.sqrt(np.average((features - center) ** 2, weights=weights, axis=0)), .045)
-    design = (features - center) / spread
-    weighted = design.T * (weights / weights.sum())
-    covariance = weighted @ design
-    residual_mean = np.average(residual, weights=weights)
-    ridge = np.linalg.solve(covariance + ORDINARY_REGULARIZATION * np.eye(len(center)),
-                            weighted @ (residual - residual_mean))
-    slope = ridge / spread
-    return slope, residual_mean - center @ slope
-
-
-def fit(samples, training):
-    low = training & (samples.kind == "show") & (samples.expected < LOW_SCORE)
-    evidence = samples.evidence.take(low)
-    context = weak_context_signal(evidence)
-    residual = samples.expected[low] - np.maximum(evidence.direct, evidence.indirect)
-    weak_slope = np.clip((context @ residual) / (context @ context + .5), 0, 6)
-    return Fit(*fit_transition(samples, training), *fit_ordinary(samples, training), weak_slope)
-
-
-def evaluate(samples):
-    show = samples.kind == "show"
+def evaluate(tables, sample, samples):
+    """The model fitted to every clue, plus each clue predicted by a model that never saw its answer."""
+    scaled_sample = [scaled(item, tables) for item in sample]
     held = np.empty(len(samples.expected))
-    for answer in dict.fromkeys(samples.answers[show]):
-        test = (samples.answers == answer) & show
-        training = (samples.answers != answer) | (samples.kind == "guard")
-        held[test] = fit(samples, training).score(samples.evidence.take(test))
-    selected = fit(samples, np.ones(len(show), dtype=bool))
-    guard = samples.kind == "guard"
-    lower, upper = samples.bounds[guard].T
-    guarded = selected.score(samples.evidence.take(guard))
-    if np.any((guarded < lower) | (guarded > upper)):
-        raise ValueError("Calibration violates a game score bound")
-    return selected, held[show], selected.score(samples.evidence.take(show))
+    for answer in dict.fromkeys(samples.answers):
+        test = samples.answers == answer
+        model = fit_model(tables, scaled_sample, samples.evidence.take(~test), samples.expected[~test])
+        held[test] = model.curve(model.similarity(samples.evidence.take(test)))
+    model = fit_model(tables, scaled_sample, samples.evidence, samples.expected)
+    return model, held, model.curve(model.similarity(samples.evidence))
+
+
+def transitions(predicted, observed):
+    """Missed and premature 95% transitions and the mean error on ordinary and low clues."""
+    high = observed >= HIGH_SCORE
+    low = observed < LOW_SCORE
+    error = np.abs(predicted - observed)
+    return {"reached": int(np.sum(predicted[high] >= HIGH_SCORE)), "high": int(high.sum()),
+            "premature": int(np.sum(predicted[~high] >= HIGH_SCORE)), "early": int((~high).sum()),
+            "ordinary": float(error[~high].mean()), "low": float(error[low].mean()), "lows": int(low.sum())}

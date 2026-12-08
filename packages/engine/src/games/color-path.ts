@@ -1,10 +1,12 @@
 // Color Link (컬러 링크), ported from the links match of games/matches/arena.mjs (ARCH-7, ARCH-13).
-// Two seats take turns setting coloured pieces on a 7×7 board. Instead of placing, a seat may declare the
-// board impossible; the last placer must then trace a noncrossing route of six or more cells for every colour.
-// A proof or a failed one wins the round; three round points or five rounds end the match.
+// Two seats take turns setting coloured pieces on a square board. Instead of placing, a seat may declare the
+// board impossible; the last placer must then trace a noncrossing route of the step's length or more for every
+// colour. A proof or a failed one wins the round; three round points or five rounds end the match. The board's side,
+// the shortest route and the colours on offer come from the level table (GAMES-10), 7×7, six cells and fourteen
+// colours at step 5.
 
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
-import type { GameLevel } from '../levels.ts';
+import { levelValues, type GameLevel } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -17,7 +19,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 export type LinkPhase = 'place' | 'lead' | 'proof' | 'finished';
 
@@ -54,6 +56,10 @@ export interface LinkPlan {
 
 export interface LinkState {
   rng: RngState;
+  /** The board's side, the fewest cells of a route and the colours offered, from the level table. */
+  size: number;
+  reach: number;
+  colours: number;
   difficulty?: GameLevel | undefined;
   botDifficulty?: BotLevel | undefined;
   botWait: number;
@@ -102,27 +108,49 @@ export interface LinkOptions {
 
 export type LinkView = Record<string, unknown>;
 
-// Fourteen colors lettered A to N, two pieces each. The black X and white Y pairs are only ever set out with the board.
-const tones = Array.from('abcdefghijklmn', (letter) => 'link-' + letter);
-const size = 7;
-const cellCount = size ** 2;
-const near = range(cellCount).map((cell) =>
-  [
-    cell - size,
-    cell + size,
-    ...(cell % size ? [cell - 1] : []),
-    ...(cell % size < size - 1 ? [cell + 1] : []),
-  ].filter((next) => next >= 0 && next < cellCount),
-);
-const nearOf = (cell: number): number[] => near[cell] ?? [];
-const gap = (a: number, b: number) =>
-  Math.abs((a % size) - (b % size)) + Math.abs(Math.floor(a / size) - Math.floor(b / size));
-const rimCells = [
-  ...range(size),
-  ...range(size - 1).map((row) => (row + 2) * size - 1),
-  ...range(size - 1).map((step) => cellCount - 2 - step),
-  ...range(size - 2).map((step) => (size - 2 - step) * size),
-];
+// Up to fourteen colors lettered A to N, two pieces each. The black X and white Y pairs are only ever set out with the board.
+const LETTERS = 'ABCDEFGHIJKLMN';
+const tones = Array.from(LETTERS.toLowerCase(), (letter) => 'link-' + letter);
+
+/** The cells of one board side, counted once per side. */
+interface Grid {
+  size: number;
+  cellCount: number;
+  near: number[][];
+  rimCells: number[];
+}
+
+const grids = new Map<number, Grid>();
+function gridOf(size: number): Grid {
+  const cached = grids.get(size);
+  if (cached) return cached;
+  const cellCount = size ** 2;
+  const grid: Grid = {
+    size,
+    cellCount,
+    near: range(cellCount).map((cell) =>
+      [
+        cell - size,
+        cell + size,
+        ...(cell % size ? [cell - 1] : []),
+        ...(cell % size < size - 1 ? [cell + 1] : []),
+      ].filter((next) => next >= 0 && next < cellCount),
+    ),
+    rimCells: [
+      ...range(size),
+      ...range(size - 1).map((row) => (row + 2) * size - 1),
+      ...range(size - 1).map((step) => cellCount - 2 - step),
+      ...range(size - 2).map((step) => (size - 2 - step) * size),
+    ],
+  };
+  grids.set(size, grid);
+  return grid;
+}
+const nearOf = (grid: Grid, cell: number): number[] => grid.near[cell] ?? [];
+const gapOf = (grid: Grid, a: number, b: number) =>
+  Math.abs((a % grid.size) - (b % grid.size)) +
+  Math.abs(Math.floor(a / grid.size) - Math.floor(b / grid.size));
+const gridAt = (game: Pick<LinkState, 'size'>): Grid => gridOf(game.size);
 const placeTime = 180000;
 const proofTime = 300000;
 
@@ -165,16 +193,21 @@ interface Job {
   goal: number | undefined;
 }
 
-// Looks for one way to join every color: a pair needs six or more cells end to end, a lone piece six cells ending
-// where its partner would go. Only the tightest routes are tried, so "no routes" is exact unless the node budget
-// ran out (unsure).
+// Looks for one way to join every color: a pair needs `reach` or more cells end to end, a lone piece `reach` cells
+// ending where its partner would go. Only the tightest routes are tried, so "no routes" is exact unless the node
+// budget ran out (unsure).
 function solve(
+  { size, reach }: Pick<LinkState, 'size' | 'reach'>,
   pairs: readonly (readonly number[])[],
   budget: number,
 ): {
   routes?: LinkRoutes;
   unsure?: boolean;
 } {
+  const grid = gridOf(size);
+  const { cellCount } = grid;
+  const gap = (a: number, b: number) => gapOf(grid, a, b);
+  const around = (cell: number) => nearOf(grid, cell);
   const blocked = new Uint8Array(cellCount);
   for (const ends of pairs) for (const cell of ends) blocked[cell] = 1;
   const span = (job: Job) => (job.goal === undefined ? 0 : gap(job.start, job.goal));
@@ -185,7 +218,7 @@ function solve(
   const zone = new Int8Array(cellCount);
   let nodes = 0;
   // Two pairs whose ends alternate around the rim can never be joined without crossing.
-  const rim = rimCells.flatMap((cell) => {
+  const rim = grid.rimCells.flatMap((cell) => {
     const color = pairs.findIndex((ends) => ends.length === 2 && ends.includes(cell));
     return color < 0 ? [] : [color];
   });
@@ -208,7 +241,7 @@ function solve(
       let count = 0;
       while (stack.length) {
         count += 1;
-        for (const next of nearOf(at(stack.splice(-1), 0))) {
+        for (const next of around(at(stack.splice(-1), 0))) {
           if (!blocked[next] && zoneOf(next) < 0) {
             zone[next] = sizes.length;
             stack.push(next);
@@ -222,13 +255,14 @@ function solve(
       const { start, goal } = at(jobs, job);
       const head = job === index && path ? last(path) : start;
       const length = job === index && path ? path.length : 1;
-      const need = goal === undefined ? 6 - length : Math.max(5 - length, gap(head, goal) - 1);
+      const need =
+        goal === undefined ? reach - length : Math.max(reach - 1 - length, gap(head, goal) - 1);
       if (need <= 0) continue;
-      const zones = [...new Set(nearOf(head).map(zoneOf))].filter(
+      const zones = [...new Set(around(head).map(zoneOf))].filter(
         (id) =>
           id >= 0 &&
           (sizes[id] ?? 0) >= need &&
-          (goal === undefined || nearOf(goal).some((cell) => zoneOf(cell) === id)),
+          (goal === undefined || around(goal).some((cell) => zoneOf(cell) === id)),
       );
       if (!zones.length) return false;
       if (zones.length === 1) {
@@ -245,7 +279,9 @@ function solve(
     const { color, goal } = at(jobs, index);
     const head = last(path);
     const length = path.length;
-    if (goal === undefined ? length === 6 : length >= 5 && nearOf(head).includes(goal)) {
+    if (
+      goal === undefined ? length === reach : length >= reach - 1 && around(head).includes(goal)
+    ) {
       routes[color] = goal === undefined ? [...path] : [...path, goal];
       const following = jobs[index + 1];
       if (!following || (fits(index + 1) && extend(index + 1, [following.start], Infinity))) {
@@ -254,18 +290,18 @@ function solve(
       Reflect.deleteProperty(routes, color);
       return false;
     }
-    const room = (cell: number) => nearOf(cell).filter((next) => !blocked[next]).length;
-    const options = nearOf(head)
+    const room = (cell: number) => around(cell).filter((next) => !blocked[next]).length;
+    const options = around(head)
       .filter((cell) => !blocked[cell])
       .sort((a, b) => (goal === undefined ? 0 : gap(a, goal) - gap(b, goal)) || room(a) - room(b));
     for (const cell of options) {
       let cap = limit;
       if (goal !== undefined) {
         // A route brushing its own earlier cells could be shortened, unless the shortcut would leave fewer than
-        // six cells.
+        // `reach` cells.
         for (let step = 0; step < length - 2; step += 1) {
-          if (nearOf(cell).includes(at(path, step))) {
-            cap = Math.min(cap, step > 3 ? 0 : 4 + length - step);
+          if (around(cell).includes(at(path, step))) {
+            cap = Math.min(cap, step > reach - 3 ? 0 : reach - 2 + length - step);
           }
         }
         if (length + 1 + gap(cell, goal) > cap) continue;
@@ -285,13 +321,20 @@ function solve(
   return { unsure: nodes > budget };
 }
 
-// One more six-cell route that fits into the cells nobody needs yet.
-function spareRoute(busy: Set<number>, rng: RngState): number[] | undefined {
+// One more route of the shortest length that fits into the cells nobody needs yet.
+function spareRoute(
+  { size, reach }: Pick<LinkState, 'size' | 'reach'>,
+  busy: Set<number>,
+  rng: RngState,
+): number[] | undefined {
+  const grid = gridOf(size);
   const walk = (path: number[]): number[] | undefined => {
-    if (path.length === 6) return path;
-    const steps = nearOf(last(path)).filter((cell) => !busy.has(cell) && !path.includes(cell));
+    if (path.length === reach) return path;
+    const steps = nearOf(grid, last(path)).filter(
+      (cell) => !busy.has(cell) && !path.includes(cell),
+    );
     const room = (cell: number) =>
-      nearOf(cell).filter((next) => !busy.has(next) && !path.includes(next)).length;
+      nearOf(grid, cell).filter((next) => !busy.has(next) && !path.includes(next)).length;
     for (const cell of steps.sort((a, b) => room(a) - room(b))) {
       const found = walk([...path, cell]);
       if (found) return found;
@@ -300,7 +343,7 @@ function spareRoute(busy: Set<number>, rng: RngState): number[] | undefined {
   };
   for (const cell of shuffle(
     rng,
-    range(cellCount).filter((start) => !busy.has(start)),
+    range(grid.cellCount).filter((start) => !busy.has(start)),
   )) {
     const found = walk([cell]);
     if (found) return found;
@@ -312,32 +355,55 @@ function spareRoute(busy: Set<number>, rng: RngState): number[] | undefined {
 // one lone piece and no room is out of safe turns. Working that back gives this parity for the player about to move.
 const stuck = (singles: number, rooms: number) => ((singles - 1) / 2 + rooms) % 2 === 0;
 
+/** The most colours the table can offer: twice the board's side, up to the fourteen lettered ones. */
+export const coloursOf = (size: number): number => Math.min(tones.length, 2 * size);
+
+const TRIES = 60;
+
+/**
+ * Sets `count` fixed pairs on the board: pairs at a gap of 2 to the board's side, a layout `used` does not hold yet
+ * and a board that can still be joined. Gives the pairs, or undefined when none of the tries found one.
+ */
+export function dealFixed(
+  rules: Pick<LinkState, 'size' | 'reach'>,
+  rng: RngState,
+  count: number,
+  used: readonly string[],
+): number[][] | undefined {
+  const grid = gridOf(rules.size);
+  for (let attempt = 0; attempt < TRIES; attempt += 1) {
+    const cells = shuffle(rng, range(grid.cellCount));
+    const ends = range(count).map((index) => cells.slice(index * 2, index * 2 + 2));
+    if (
+      ends.every((pair) => {
+        const apart = gapOf(grid, at(pair, 0), at(pair, 1));
+        return apart >= 2 && apart <= rules.size;
+      }) &&
+      !used.includes(JSON.stringify(ends)) &&
+      solve(rules, ends, 20000).routes
+    ) {
+      return ends;
+    }
+  }
+  return undefined;
+}
+
 function newBoard(game: LinkState): void {
   game.round += 1;
   game.pairs = [
-    ...tones.map((tone, index) => ({ label: 'ABCDEFGHIJKLMN'[index] ?? '', tone, ends: [] })),
+    ...tones
+      .slice(0, game.colours)
+      .map((tone, index) => ({ label: LETTERS[index] ?? '', tone, ends: [] })),
     { label: 'X', tone: 'dark', ends: [], fixed: true },
     { label: 'Y', tone: 'paper', ends: [], fixed: true },
   ];
   // Each round gets its own board: none, one or both of the fixed pairs are already standing on it.
-  for (let attempt = 0; attempt < 60; attempt += 1) {
-    const cells = shuffle(game.rng, range(cellCount));
-    const ends = range(game.presets[game.round - 1] ?? 0).map((index) =>
-      cells.slice(index * 2, index * 2 + 2),
-    );
-    const key = JSON.stringify(ends);
-    if (
-      ends.some((pair) => gap(at(pair, 0), at(pair, 1)) < 2 || gap(at(pair, 0), at(pair, 1)) > 7) ||
-      game.boards.includes(key) ||
-      !solve(ends, 20000).routes
-    ) {
-      continue;
-    }
+  const ends = dealFixed(game, game.rng, game.presets[game.round - 1] ?? 0, game.boards);
+  if (ends) {
     ends.forEach((pair, index) => {
-      pairOf(game, tones.length + index).ends = pair;
+      pairOf(game, game.colours + index).ends = pair;
     });
-    game.boards.push(key);
-    break;
+    game.boards.push(JSON.stringify(ends));
   }
   game.lastPlayer = undefined;
   game.prover = undefined;
@@ -361,7 +427,8 @@ const tileAt = (game: LinkState, position: number) =>
   game.pairs.findIndex((pair) => pair.ends.includes(position));
 const traceAt = (game: LinkState, position: number) =>
   Object.entries(game.paths).find(([, path]) => path.includes(position))?.[0];
-const validCell = (cell: unknown): cell is number => isIndex(cell, cellCount);
+const validCell = (game: LinkState, cell: unknown): cell is number =>
+  isIndex(cell, gridAt(game).cellCount);
 const eligible = (game: LinkState) =>
   game.pairs.flatMap((pair, color) => (pair.ends.length && !game.paths[color] ? [color] : []));
 const boardKey = (game: LinkState) => JSON.stringify(game.pairs.map((pair) => pair.ends));
@@ -431,8 +498,8 @@ function validTrace(
   cell: unknown,
 ): boolean {
   if (
-    !validCell(cell) ||
-    !nearOf(last(path)).includes(cell) ||
+    !validCell(game, cell) ||
+    !nearOf(gridAt(game), last(path)).includes(cell) ||
     path.includes(cell) ||
     traceAt(game, cell) !== undefined
   ) {
@@ -441,7 +508,7 @@ function validTrace(
   const pair = pairOf(game, color);
   const onBoard = tileAt(game, cell);
   if (onBoard === -1) return true;
-  return onBoard === color && cell === pair.ends[1] && path.length >= 5;
+  return onBoard === color && cell === pair.ends[1] && path.length >= game.reach - 1;
 }
 
 function keepRoute(game: LinkState, color: number, cells: number[]): void {
@@ -467,9 +534,10 @@ function botPlan(game: LinkState, seat: LinkSeat): Omit<LinkPlan, 'turn'> {
   const lapse = (odds: Record<BotLevel, number>) => int(game.rng, 1, 100) <= odds[level];
   // Hard has no lapse left, so expert keeps its rule and differs by timing (`botWait`).
   const ends = game.pairs.map((pair) => pair.ends);
+  const { cellCount } = gridAt(game);
   const open = range(cellCount).filter((cell) => tileAt(game, cell) === -1);
-  const palette = range(tones.length).filter((color) => (ends[color]?.length ?? 0) < 2);
-  const { routes } = solve(ends, 60000);
+  const palette = range(game.colours).filter((color) => (ends[color]?.length ?? 0) < 2);
+  const { routes } = solve(game, ends, 60000);
   if (
     game.lastPlayer !== undefined &&
     (!open.length || !palette.length || (!routes && !lapse(lapses.challenge)))
@@ -502,7 +570,7 @@ function botPlan(game: LinkState, seat: LinkSeat): Omit<LinkPlan, 'turn'> {
     );
     const planned: LinkRoutes = { ...routes };
     while (moves.length < game.needed) {
-      const path = spareRoute(busy, game.rng);
+      const path = spareRoute(game, busy, game.rng);
       if (!path) break;
       const color = at(fresh, moves.length - closing);
       moves.push({ color, cell: at(path, 0) });
@@ -512,9 +580,9 @@ function botPlan(game: LinkState, seat: LinkSeat): Omit<LinkPlan, 'turn'> {
     if (moves.length < game.needed) continue;
     let rooms = 0;
     for (
-      let path = spareRoute(busy, game.rng);
+      let path = spareRoute(game, busy, game.rng);
       path && rooms < 8;
-      path = spareRoute(busy, game.rng)
+      path = spareRoute(game, busy, game.rng)
     ) {
       rooms += 1;
       for (const cell of path) busy.add(cell);
@@ -533,7 +601,7 @@ function botPlan(game: LinkState, seat: LinkSeat): Omit<LinkPlan, 'turn'> {
     const moves = loose();
     const trial = ends.map((cells) => [...cells]);
     for (const { color, cell } of moves) trial[color]?.push(cell);
-    const found = solve(trial, 6000);
+    const found = solve(game, trial, 6000);
     if (found.routes) return { moves, routes: found.routes };
   }
   // No safe turn is left: a lone practice bot proves what it has, a duel bot has to hand over a broken board.
@@ -567,9 +635,9 @@ function play(game: LinkState, id: string, move: unknown, now: Millis): true | s
     const { color, cell } = move;
     if (
       move.type !== 'place' ||
-      !isIndex(color, tones.length) ||
+      !isIndex(color, game.colours) ||
       pairOf(game, color).ends.length >= 2 ||
-      !validCell(cell) ||
+      !validCell(game, cell) ||
       tileAt(game, cell) !== -1 ||
       game.used.includes(color)
     ) {
@@ -582,7 +650,7 @@ function play(game: LinkState, id: string, move: unknown, now: Millis): true | s
       !game.pairs.some(
         (pair, index) => !pair.fixed && pair.ends.length < 2 && !game.used.includes(index),
       ) ||
-      range(cellCount).every((spot) => tileAt(game, spot) !== -1)
+      range(gridAt(game).cellCount).every((spot) => tileAt(game, spot) !== -1)
     ) {
       if (game.plan?.turn === game.turn && game.plan.routes) {
         game.proof = { key: boardKey(game), routes: game.plan.routes };
@@ -613,7 +681,7 @@ function play(game: LinkState, id: string, move: unknown, now: Millis): true | s
   if (
     move.type === 'end-trace' &&
     route &&
-    route.cells.length >= 6 &&
+    route.cells.length >= game.reach &&
     pairOf(game, route.color).ends.length === 1
   ) {
     preserveTrace(game, now);
@@ -643,7 +711,8 @@ function play(game: LinkState, id: string, move: unknown, now: Millis): true | s
   }
   if (move.type === 'trace')
     return '현재 경로와 맞닿은 빈 칸이나 연결할 같은 색 끝점을 골라 주세요.';
-  if (move.type === 'end-trace') return '끝점이 하나인 색은 여섯 칸 이상 이어야 해요.';
+  if (move.type === 'end-trace')
+    return `끝점이 하나인 색은 ${String(game.reach)}칸 이상 이어야 해요.`;
   return false;
 }
 
@@ -675,6 +744,7 @@ function step(game: LinkState, now: Millis): void {
         game.proof?.key === boardKey(game)
           ? game.proof.routes
           : solve(
+              game,
               game.pairs.map((pair) => pair.ends),
               200000,
             ).routes;
@@ -728,8 +798,15 @@ function create(
 ): LinkState {
   const { botDifficulty } = options;
   const rng = createRng(seed);
+  const { size, reach } = levelValues('color-path', options.difficulty ?? 'normal') as {
+    size: number;
+    reach: number;
+  };
   const game: LinkState = {
     rng,
+    size,
+    reach,
+    colours: coloursOf(size),
     difficulty: options.difficulty,
     botDifficulty,
     botWait: botWait[botLevel(undefined, botDifficulty)],
@@ -763,6 +840,7 @@ function create(
 
 function view(game: LinkState, viewer: Viewer): LinkView {
   const id = viewer === 'spectator' ? null : seatId(viewer);
+  const { size, cellCount } = gridAt(game);
   const myPlace = game.phase === 'place' && seatAt(game, game.active).id === id;
   const myProof = game.phase === 'proof' && seatAt(game, game.prover).id === id;
   const { route } = game;
@@ -849,7 +927,12 @@ function view(game: LinkState, viewer: Viewer): LinkView {
           ? [
               action('한 칸 되돌리기', 'undo'),
               ...(pairOf(game, route.color).ends.length === 1
-                ? [{ ...action('여기에 짝 놓고 연결', 'end-trace'), disabled: path.length < 6 }]
+                ? [
+                    {
+                      ...action('여기에 짝 놓고 연결', 'end-trace'),
+                      disabled: path.length < game.reach,
+                    },
+                  ]
                 : []),
             ]
           : []),
@@ -882,8 +965,8 @@ function view(game: LinkState, viewer: Viewer): LinkView {
     help:
       game.phase === 'proof'
         ? [
-            '색을 골라 이어진 칸을 차례로 누르세요. 경로는 말이 놓인 칸을 포함해 6칸 이상이고 서로 겹칠 수 없어요.',
-            '하나뿐인 색은 6칸 이상 이은 끝 칸에 짝을 놓아요.',
+            `색을 골라 이어진 칸을 차례로 누르세요. 경로는 말이 놓인 칸을 포함해 ${String(game.reach)}칸 이상이고 서로 겹칠 수 없어요.`,
+            `하나뿐인 색은 ${String(game.reach)}칸 이상 이은 끝 칸에 짝을 놓아요.`,
           ]
         : game.phase === 'lead'
           ? '새 판을 보고 먼저 놓을 사람을 정해요.'

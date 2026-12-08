@@ -891,22 +891,30 @@
     },
     "flag-memory": {
       "1": {
-        "seen": 6,
-        "duration": 1.7,
+        "seen": 5,
+        "duration": 2,
         "repeats": 3,
-        "choices": 12,
+        "choices": 9,
         "picks": 3,
         "lookalike": false
       },
       "2": {
         "seen": 6,
-        "duration": 1.7,
+        "duration": 1.5,
         "repeats": 3,
         "choices": 12,
         "picks": 3,
         "lookalike": false
       },
       "3": {
+        "seen": 8,
+        "duration": 1.2,
+        "repeats": 3,
+        "choices": 16,
+        "picks": 4,
+        "lookalike": false
+      },
+      "4": {
         "seen": 10,
         "duration": 1,
         "repeats": 3,
@@ -914,20 +922,12 @@
         "picks": 5,
         "lookalike": false
       },
-      "4": {
-        "seen": 12,
-        "duration": 1,
-        "repeats": 3,
-        "choices": 30,
-        "picks": 6,
-        "lookalike": true
-      },
       "5": {
-        "seen": 12,
+        "seen": 10,
         "duration": 1,
         "repeats": 3,
-        "choices": 30,
-        "picks": 6,
+        "choices": 25,
+        "picks": 5,
         "lookalike": true
       }
     },
@@ -977,18 +977,48 @@
       "5": {}
     },
     "color-path": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "size": 5,
+        "reach": 4,
+        "colours": 10
+      },
+      "2": {
+        "size": 5,
+        "reach": 5,
+        "colours": 10
+      },
+      "3": {
+        "size": 6,
+        "reach": 5,
+        "colours": 12
+      },
+      "4": {
+        "size": 6,
+        "reach": 6,
+        "colours": 12
+      },
+      "5": {
+        "size": 7,
+        "reach": 6,
+        "colours": 14
+      }
     },
     "equation-code": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "cells": 5
+      },
+      "2": {
+        "cells": 6
+      },
+      "3": {
+        "cells": 7
+      },
+      "4": {
+        "cells": 8
+      },
+      "5": {
+        "cells": 9
+      }
     }
   },
   "levelRows": {
@@ -5575,17 +5605,17 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초"
+              "text": "2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개"
+              "text": "9개"
             },
             {
               "key": "picks",
@@ -5605,17 +5635,17 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초"
+              "text": "2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개"
+              "text": "9개"
             },
             {
               "key": "picks",
@@ -5635,19 +5665,19 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초",
+              "text": "2초",
               "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개",
+              "text": "9개",
               "change": "down"
             },
             {
@@ -5669,19 +5699,19 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초",
+              "text": "2초",
               "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개",
+              "text": "9개",
               "change": "down"
             },
             {
@@ -5706,22 +5736,22 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개"
+              "text": "8개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개"
+              "text": "16개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개"
+              "text": "4개"
             },
             {
               "key": "lookalike",
@@ -5736,25 +5766,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개",
+              "text": "8개",
               "change": "up"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초",
+              "text": "1.2초",
               "change": "down"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개",
+              "text": "16개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개",
+              "text": "4개",
               "change": "up"
             },
             {
@@ -5770,22 +5800,22 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개"
+              "text": "8개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개"
+              "text": "16개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개"
+              "text": "4개"
             },
             {
               "key": "lookalike",
@@ -5800,24 +5830,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개",
+              "text": "8개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초",
+              "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개",
+              "text": "16개",
               "change": "down"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개",
+              "text": "4개",
               "change": "down"
             },
             {
@@ -5836,7 +5867,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개"
+              "text": "10개"
             },
             {
               "key": "duration",
@@ -5846,12 +5877,12 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개"
+              "text": "25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "lookalike",
@@ -5866,7 +5897,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개",
+              "text": "10개",
               "change": "up"
             },
             {
@@ -5878,13 +5909,13 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개",
+              "text": "25개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "up"
             },
             {
@@ -5901,24 +5932,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개",
+              "text": "10개",
               "change": "up"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1초",
+              "change": "down"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개",
+              "text": "25개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "up"
             },
             {
@@ -5935,7 +5967,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개"
+              "text": "10개"
             },
             {
               "key": "duration",
@@ -5945,12 +5977,12 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개"
+              "text": "25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "lookalike",
@@ -5967,27 +5999,27 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6~12개"
+              "text": "5~10개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1~1.7초"
+              "text": "1~2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12~30개"
+              "text": "9~25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "3~6개"
+              "text": "3~5개"
             },
             {
               "key": "lookalike",
               "label": "비슷한 국기끼리 출제",
-              "text": "4 어려움·5 방송에서 있음"
+              "text": "5 방송에서 있음"
             }
           ]
         }
@@ -6390,124 +6422,412 @@
     "color-path": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
-        }
-      },
-      "random": {
-        "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         }
       }
     },
     "equation-code": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸",
+              "change": "down"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸"
+            }
+          ]
         }
       },
       "random": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5~9칸"
+            }
+          ]
         }
       }
     }

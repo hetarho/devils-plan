@@ -4,6 +4,7 @@
 // bot or an absent seat seals is the same for every match, so it is computed once and not kept in the state.
 
 import { atLeast, atMost, botDueAt, botLevel, levelTable } from '../bots.ts';
+import { levelValues } from '../levels.ts';
 import { int as drawInt, pick, shuffle } from '../rng.ts';
 import { range, sum } from '../toolkit.ts';
 import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
@@ -24,11 +25,11 @@ import {
 } from './shared/private.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
-// Broadcast values: nine cells, 5 minutes to seal and 5 minutes for every guess.
+// Broadcast values: nine cells at step 5 (five to nine by step, read from the level table), 5 minutes to seal and 5
+// minutes for every guess.
 const SYMBOLS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '*', '/', '^', '='];
-const CELLS = 9;
 const SEAL_TIME = 5 * 60000;
 const GUESS_TIME = 5 * 60000;
 const REMATCH_PAUSE = 6000;
@@ -239,7 +240,7 @@ function codeFeedback(secret: string, guess: string): string[] {
 
 // Original answers a bot or an absent seat can seal: sums, products, quotients and powers that fill the cells.
 const equationPool = new Map<number, string[]>();
-function equations(length: number): string[] {
+export function equations(length: number): string[] {
   const cached = equationPool.get(length);
   if (cached) return cached;
   const pool = new Set<string>();
@@ -420,12 +421,14 @@ function eqBotGuess(game: EquationState, seat: EquationSeat): string {
     const first = opening.guess ?? '';
     const marks = opening.marks ?? [];
     const found = Array.from(first).filter((_, index) => marks[index] !== 'red');
+    // The second row tests the symbols the first left out; when the cells outnumber them, it repeats a found symbol or two.
+    const fresh = SYMBOLS.filter((char) => !first.includes(char));
     const extra = shuffle(game.rng, found.length > 1 ? found : Array.from(first)).slice(
       0,
-      game.length - SYMBOLS.length + first.length,
+      Math.max(0, game.length - fresh.length),
     );
     for (let tries = 0; tries < 40; tries += 1) {
-      const row = shuffle(game.rng, [...SYMBOLS.filter((char) => !first.includes(char)), ...extra]);
+      const row = shuffle(game.rng, [...fresh, ...extra]).slice(0, game.length);
       if (tries === 39 || row.every((char, index) => char !== first[index])) return row.join('');
     }
   }
@@ -453,6 +456,9 @@ function create(
   infos: readonly SeatInfo[],
   now: Millis,
 ): EquationState {
+  const { cells } = levelValues('equation-code', options.difficulty ?? 'normal') as {
+    cells: number;
+  };
   const base = engineGame(
     {
       players: infos.map((info, index) => ({
@@ -477,7 +483,7 @@ function create(
     phase: base.phase,
     round: base.round,
     turn: base.turn,
-    length: CELLS,
+    length: cells,
     drafts: {},
     hidden: {},
     pending: {},
@@ -511,7 +517,7 @@ function view(game: EquationState, id: string | undefined): EquationView {
   const order = [...game.seats].sort((a, b) => Number(b.id === id) - Number(a.id === id));
   return {
     title: sealed
-      ? '9칸짜리 참인 수식을 만들어 봉인하세요'
+      ? `${size}칸짜리 참인 수식을 만들어 봉인하세요`
       : game.phase === 'signals'
         ? `${String(game.round)}번째 제시 · 색 신호를 읽고 상대 수식에 도전하세요`
         : game.phase === 'rematch'
@@ -523,7 +529,7 @@ function view(game: EquationState, id: string | undefined): EquationView {
       ? `숫자와 + − × ÷ ^ = 로 ${size}칸을 채워요. 등호가 하나 이상 있고 식이 성립해야 해요. 기호끼리 이웃하거나 0으로 시작하는 수는 쓸 수 없어요. ` +
         '계산은 ^, × ÷, + − 순서예요.'
       : `제시하는 ${size}칸은 성립하지 않는 식이어도 괜찮아요. 초록은 자리까지 일치, 노랑은 다른 자리에 있음, ` +
-        '빨강은 없거나 정답에 든 개수보다 많이 쓴 뒤쪽 칸이에요. 시간 안에 내지 못하면 그 차례는 신호가 없어요. 9칸이 모두 초록이면 이겨요.',
+        `빨강은 없거나 정답에 든 개수보다 많이 쓴 뒤쪽 칸이에요. 시간 안에 내지 못하면 그 차례는 신호가 없어요. ${size}칸이 모두 초록이면 이겨요.`,
     boards: [
       board(
         '참가자 보드',

@@ -7,7 +7,7 @@ import { createRng, shuffle } from '../rng.ts';
 import { challenge, grid, memory, option, pickInput, range, tile, type Tile } from '../toolkit.ts';
 import { observationEngine, type ObservationPuzzle } from './shared/observation.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 const flagGroups = [
   'at pl mc id lv',
@@ -28,8 +28,8 @@ const flagGroups = [
 const BLANK_MS = 5000;
 /** How long the answer board stays open. */
 const ANSWER_WINDOW_MS = 60000;
-/** The answer board only lays out its choices: twelve in four columns, larger boards in five. */
-const answerColumns = (choices: number): number => (choices <= 12 ? 4 : 5);
+/** The answer board only lays out its choices: nine in three columns, twelve and sixteen in four, 25 in five. */
+const answerColumns = (choices: number): number => (choices <= 9 ? 3 : choices <= 16 ? 4 : 5);
 
 function flagCell(code: string, action?: string): Tile & { image: string } {
   return { ...tile('', 'flag', action), image: `/assets/flags/${code}.png` };
@@ -52,11 +52,7 @@ function flagMemory(
   const lookalike = Boolean(values.lookalike);
   const duration = Math.round(seconds * 1000);
   const columns = answerColumns(choices);
-  const groups = shuffle(rng, flagGroups);
-  const candidates = groups.slice(0, 5).flat();
-  const focused =
-    candidates.length >= seen + choices - picks ? candidates : groups.slice(0, 7).flat();
-  const pool = shuffle(rng, lookalike ? focused : groups.flat());
+  const pool = shuffle(rng, flagGroups.flat());
   const recent = new Set(history.flat());
   const sequence = [
     ...pool.filter((code) => !recent.has(code)),
@@ -67,10 +63,14 @@ function flagMemory(
   // As in the broadcast, only `picks` of the flags that were shown are on the answer board. The rest of the board was never shown.
   const solution = shuffle(rng, sequence).slice(0, picks);
   const observed = new Set(sequence);
-  const options = shuffle(rng, [
-    ...solution,
-    ...pool.filter((code) => !observed.has(code)).slice(0, choices - picks),
-  ]);
+  const unseen = pool.filter((code) => !observed.has(code));
+  // Look-alikes (GAMES-8): the wrong options come first from the groups of the targets, then from the other flags.
+  const targetGroups = flagGroups.filter((group) => group.some((code) => solution.includes(code)));
+  const near = new Set(targetGroups.flat());
+  const wrong = lookalike
+    ? [...unseen.filter((code) => near.has(code)), ...unseen.filter((code) => !near.has(code))]
+    : unseen;
+  const options = shuffle(rng, [...solution, ...wrong.slice(0, choices - picks)]);
   const slides = sequence.map((code) => memory(duration, [], [grid(1, [flagCell(code)])]));
   const built = challenge(
     `앞에서 본 국기 ${String(picks)}개를 찾으세요.`,

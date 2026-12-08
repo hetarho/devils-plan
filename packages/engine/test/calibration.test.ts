@@ -95,6 +95,10 @@ describe('calibration harness', () => {
   // lie in the step's range of moves and are drawn level by level, so the towers the bots and the reference play change;
   // its header still matches the legacy table until GAMES-20 re-measures it. Piece Puzzle left it at T218: the step's
   // four to eight pieces change what the bots and the reference play, so its header alone still matches until then.
+  // Color Link left it at T222: step 3 now plays a 6×6 board with routes of five cells, so the bots' own play differs
+  // from the legacy 7×7 table until GAMES-20 re-measures it.
+  // Equation Code left it at T221: its reference still plays nine cells, and the step's five to nine cells need the
+  // reference to read the length, so its header alone still matches until GAMES-20 re-measures it.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
@@ -108,13 +112,11 @@ describe('calibration harness', () => {
     ['coin-trace', undefined],
     // T188 (cube-count and flag-memory run the engine's own room flow, so their tables are not the legacy replay's)
     ['gradation', undefined],
-    ['equation-code', undefined],
     ['loop-fence', undefined],
     ['auction-mosaic', undefined],
     // T189
     ['symmetric', undefined],
     ['card-program', undefined],
-    ['color-path', undefined],
   ] as const;
   it.each(ported)(
     'prints the same table as the legacy simulator for %s %s',
