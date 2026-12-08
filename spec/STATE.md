@@ -25,9 +25,8 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T229 | Play AI seats' Wall Go turns from an injected decision client | ADMIN GAMES ARCH | T227 T228 | doing@261208.admai | - |
 | T230 | Call the OpenRouter decision API when the key is set | ADMIN ARCH | T229 | todo | - |
 | T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
 
 ## next
-- gusta-implement-task T229
+- gusta-implement-task T230 T231
