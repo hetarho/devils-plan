@@ -7,7 +7,7 @@
 #    api container, everything else to the static container. Upstreams are their aliases on the
 #    external `edge` docker network (deploy/next/compose.yml), plain HTTP/1.1 on :8080.
 #  - the legacy API domain keeps the old stack (devils-plan-prod) answering until the owner
-#    confirms the switched site; it is also the way back (README, "도메인 전환").
+#    confirms the switched site; with the Worker's custom domain restored it is also the way back.
 # If a container is down only this domain 502s.
 #
 # Set DEVILS_PLAN_DOMAIN_PROD and DEVILS_PLAN_API_DOMAIN_PROD in /srv/edge/.env before applying
