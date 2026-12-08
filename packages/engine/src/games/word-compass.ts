@@ -23,7 +23,9 @@ import type { ViewBoard, ViewCell } from './memory-hands.ts';
 // answer; state on the seat setting now and the seats that have set).
 // 3: the entry holding my first answer carries that answer as its own `word`, which the screen lays on a word slip
 // beside the label; the label text, the field's accessible name, stays whole.
-export const ENGINE_VERSION = 3;
+// 4: the association data scores each hint by one similarity and one monotone curve (GAMES-16), so the same seed and
+// inputs give other hints, scores and bot choices.
+export const ENGINE_VERSION = 4;
 
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const THRESHOLD = 95;
