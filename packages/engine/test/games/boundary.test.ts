@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import engine, { aiActor, aiOptions, builtInActions } from '../../src/games/boundary.ts';
+import engine, {
+  aiActor,
+  aiOptions,
+  builtInActions,
+  expertRanking,
+} from '../../src/games/boundary.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
@@ -196,6 +201,46 @@ describe('boundary AI seats', () => {
       expect(next.turn).toBeGreaterThan(state.turn);
       expect(JSON.stringify(builtInActions(state))).toBe(JSON.stringify(actions));
     }
+  });
+
+  it('plays only legal expert turns through whole two- and three-seat games', () => {
+    for (const [seed, count] of [
+      [11, 2],
+      [12, 3],
+    ] as const) {
+      const table = Array.from({ length: count }, (_, index) => ({
+        name: `e${String(index)}`,
+        bot: true,
+        botDifficulty: 'expert' as const,
+      }));
+      let state = engine.create({}, seed, table, 0).state;
+      for (let guard = 0; guard < 600 && state.phase !== 'finished'; guard += 1) {
+        if (state.phase === 'move') {
+          const mover = Number(defined(state.seats[state.index]).id.slice(1));
+          const [move, wall] = builtInActions(state);
+          state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
+        } else state = engine.advance(state, state.dueAt ?? 0).state;
+      }
+      expect(state.phase).toBe('finished');
+      expect(engine.result(state)?.scores).toHaveLength(count);
+    }
+  });
+
+  it('ranks the eight options the expert reading starts from, best first', () => {
+    const state = toTurn(6);
+    const ranked = expertRanking(state, defined(state.seats[state.index]));
+    expect(ranked).toHaveLength(8);
+    const values = ranked.map((entry) => entry.value);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+    const [move, wall] = builtInActions(state) as [{ from: number; to: number }, { edge: string }];
+    const best = defined(values[0]);
+    const chosen = ranked.find(
+      (entry) =>
+        entry.prospect.edge === wall.edge &&
+        entry.prospect.move.from === move.from &&
+        entry.prospect.move.to === move.to,
+    );
+    expect(chosen?.value).toBe(best);
   });
 
   it('leaves seats without ai as they were', () => {

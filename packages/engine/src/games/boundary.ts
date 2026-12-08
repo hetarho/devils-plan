@@ -8,7 +8,8 @@ import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.
 import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 2;
+// 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
+export const ENGINE_VERSION = 3;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -37,7 +38,7 @@ const REPLIES = 3; // rival answers it braces for after each of them
 // How far below its best move each level strays, calibrated against the reference player (GAMES-20, T077 report).
 // easy also keeps to the better half of its moves; beginner takes any legal move and wall.
 const SLACK = levelTable({ beginner: Infinity, easy: 7, normal: 4.5, hard: 3, expert: 0 });
-// The levels that read ahead, and how far: expert reads two more moves and braces for one more answer.
+// hard reads its best moves and braces for the next seat's best answers to each.
 interface Depth {
   candidates: number;
   replies: number;
@@ -47,8 +48,20 @@ const LOOKAHEAD = levelTable<Depth | null>({
   easy: null,
   normal: null,
   hard: { candidates: CANDIDATES, replies: REPLIES },
-  expert: { candidates: CANDIDATES + 2, replies: REPLIES + 1 },
+  expert: null,
 });
+// expert reads three turns (GAMES-14): its own best moves, the next seat's best replies, then the following seat's.
+const SEARCH_ROOTS = CANDIDATES + 2;
+const SEARCH_REPLIES = REPLIES + 2;
+const SEARCH_FOLLOW = 4;
+const SEARCH = levelTable<readonly number[] | null>({
+  beginner: null,
+  easy: null,
+  normal: null,
+  hard: null,
+  expert: [SEARCH_ROOTS, SEARCH_REPLIES, SEARCH_FOLLOW],
+});
+const TIE = 1e-9; // how far below the best root a later root's window opens, so an equal root keeps its exact value
 const BOT_TIMES = levelTable({ beginner: 1650, easy: 1200, normal: 950, hard: 700, expert: 500 });
 
 export type Kind = (typeof KINDS)[number];
@@ -595,7 +608,7 @@ function outlook(
   };
 }
 
-interface Prospect {
+export interface Prospect {
   move: Move;
   edge: string;
   walls: Set<string>;
@@ -662,8 +675,85 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
   return option.value;
 }
 
+export interface Ranked {
+  prospect: Prospect;
+  value: number;
+}
+
+// The three-turn reading: alpha-beta over the best prospects of each seat in turn, every rival read as playing against
+// the seat, valued by outlook at the end. exact gives every root its exact value; otherwise a root that cannot reach
+// the best so far is cut short and keeps only a bound below it. Roots stay in prospect order.
+function search(
+  game: WallState,
+  seat: WallSeat,
+  plies: readonly number[],
+  exact: boolean,
+): Ranked[] {
+  const order = game.seats.filter((other) => playing(game, other));
+  const start = order.indexOf(seat);
+  const ended = (walls: WallSet, pieces: readonly Pawn[], mine: boolean): number =>
+    outlook(game, seat.id, walls, pieces, null, !mine).value;
+  const read = (
+    depth: number,
+    turn: number,
+    walls: WallSet,
+    pieces: readonly Pawn[],
+    low: number,
+    high: number,
+    lastMine: boolean,
+  ): number => {
+    if (depth === plies.length) return ended(walls, pieces, lastMine);
+    const mover = required(order[(start + turn) % order.length], 'seat in reading');
+    const mine = mover === seat;
+    const list = prospects(game, mover, walls, pieces).slice(0, plies[depth]);
+    if (!list.length) return read(depth + 1, turn + 1, walls, pieces, low, high, lastMine);
+    let alpha = low;
+    let beta = high;
+    let best = mine ? -Infinity : Infinity;
+    for (const option of list) {
+      const value = option.live
+        ? read(depth + 1, turn + 1, option.walls, option.pieces, alpha, beta, mine)
+        : ended(option.walls, option.pieces, mine);
+      if (mine) {
+        best = Math.max(best, value - option.toll);
+        alpha = Math.max(alpha, best);
+      } else {
+        best = Math.min(best, value);
+        beta = Math.min(beta, best);
+      }
+      if (alpha >= beta) break;
+    }
+    return best;
+  };
+  const roots = prospects(game, seat, new Set(game.walls), game.pieces).slice(0, plies[0]);
+  let best = -Infinity;
+  return roots.map((prospect) => {
+    const low = exact || best === -Infinity ? -Infinity : best + prospect.toll - TIE;
+    const value =
+      (prospect.live
+        ? read(1, 1, prospect.walls, prospect.pieces, low, Infinity, true)
+        : ended(prospect.walls, prospect.pieces, true)) - prospect.toll;
+    best = Math.max(best, value);
+    return { prospect, value };
+  });
+}
+
+/** The `expert` bot's move-and-wall options with their exact three-turn values, best first (GAMES-14, ADMIN-8). */
+export function expertRanking(game: WallState, seat: WallSeat): Ranked[] {
+  return search(game, seat, required(SEARCH.expert, 'expert reading'), true).sort(
+    (a, b) => b.value - a.value,
+  );
+}
+
 function scheme(game: WallState, seat: WallSeat): Prospect {
   const level = levelOf(game, seat);
+  const plies = SEARCH[level];
+  if (plies) {
+    const ranked = search(game, seat, plies, false);
+    const best = Math.max(...ranked.map((entry) => entry.value));
+    const ties = ranked.filter((entry) => entry.value >= best - SLACK[level]);
+    return pick(game.rng, ties).prospect;
+  }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
   const depth = LOOKAHEAD[level];
   if (depth) {
