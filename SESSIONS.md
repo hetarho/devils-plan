@@ -31,9 +31,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T197 | rejoin | gusta-session-start-rejoin-c99609b4 | a1f3484b6418 | 2026-12-08T03:16Z |
-| T198 | rejoin | gusta-session-start-rejoin-c99609b4 | b747269ba4e3 | 2026-12-08T03:19Z |
-| T199 | rejoin | gusta-session-start-rejoin-c99609b4 | e648777501c5 | 2026-12-08T03:21Z |
 
 ## log
 - 261208 fix web resume: two tabs of one browser in one room each resume their own seat (tab token in sessionStorage)
