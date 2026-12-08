@@ -7,6 +7,9 @@ export interface NetConfig {
   reloadGuardMs: number;
   roomListPollMs: number;
   requestTimeoutMs: number;
+  livenessPingMs: number;
+  livenessReplyMs: number;
+  connectTimeoutMs: number;
 }
 
 export const NET_CONFIG: Readonly<NetConfig> = Object.freeze({
@@ -22,4 +25,10 @@ export const NET_CONFIG: Readonly<NetConfig> = Object.freeze({
   roomListPollMs: 1200,
   /** An HTTP room request gives up after this long. */
   requestTimeoutMs: 6500,
+  /** An open socket sends `ping` this long after the last server message (PLAY-15). */
+  livenessPingMs: 5_000,
+  /** A socket that answers nothing this long after a `ping` or a `check()` is dropped (PLAY-15). */
+  livenessReplyMs: 5_000,
+  /** A socket that has not delivered `welcome` this long after its creation is dropped and retried. */
+  connectTimeoutMs: 10_000,
 });

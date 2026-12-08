@@ -90,6 +90,10 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       connection.stop();
     },
     send: (message: ClientMessage) => connection.send(message),
+    /** The tab was shown or the network is back: probe the socket or reconnect now (PLAY-15). */
+    check: () => {
+      connection.check();
+    },
     /** Keeps the typed player ID for the next entry. */
     rename: (name: string) => {
       identity.saveName(name);
