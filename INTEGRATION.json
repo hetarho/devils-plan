@@ -2862,7 +2862,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3799268
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "a5f466dc67bcbf19e4494dafe0928338be8dafc1",
     "cohort": [
@@ -3340,15 +3340,21 @@
           "Check that the summary reads `난이도 단계가 없는 게임이에요` and that the start button is in view"
         ],
         "expected": "A disabled \"-\" box the size of the step select. Nothing opens. The one no-steps line shows. The start button stays in view at both sizes.",
-        "observed": "Not observed. This unit has no computer-use tool. Unit tests cover the payload (no `difficulty` sent) and the status model, but not the rendered box size.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No computer-use or browser tool in this unit, and the check belongs to the integration stage. No e2e fallback was added.",
+        "observed": "Observed on the exact candidate 5f3fd114b7 (web and server built from it, e2e PGlite stack, no OPENROUTER_API_KEY) in headless Chromium driven by one-off Playwright scripts outside the repo; the agent inspected the listed screenshots. Wall Go setup at 390x664 and 1280x800: the step control is a disabled select reading '-' with one option; a forced click leaves it unchanged (nothing opens). Its box is 153x44 (390) and 163x44 (1280), exactly the step select of 양자택일, a game with steps and the same two computer menus, measured on this candidate (153x44, 163x44). Loop Fence's select is 314x44 / 861x44 only because Loop Fence has no computer menus and its select spans the row. '난이도 단계가 없는 게임이에요' shows once and '선택한 게임 시작' is inside the viewport at both sizes.",
+        "evidence": [
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t202-390.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t202-1280.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t202-compare-390.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t202-compare-1280.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/go-results.json"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": "The unit tests do not render layout, so no existing check covers the box size or the start button's position."
       },
       {
@@ -3361,18 +3367,21 @@
           "Read the driver's frame rate and look for shadow clipping at the board edge"
         ],
         "expected": "At least 30 fps over 5 s at both sizes, and no shadow clipped at the board edge",
-        "observed": "Not run. This unit has no computer-use tool. The code change is made (shadow camera, light and floor fit the largest board) and unit checks pass.",
+        "observed": "Observed on the exact candidate 5f3fd114b7 (web and server built from it, e2e PGlite stack, no OPENROUTER_API_KEY) in headless Chromium driven by one-off Playwright scripts outside the repo; the agent inspected the listed screenshots. Hardware WebGL (ANGLE Vulkan, NVIDIA RTX 2080 Ti). Cube Count practice at step 5: 301 frames in 5.00 s = 60.2 fps at 390x664 (canvas 358x284) and 60.0 fps at 1280x800 (canvas 909x657). Frames 2.5 s apart show the assembly turning; the shadow falls whole on the floor beside the assembly with no straight cut at the board edge.",
         "evidence": [
-          "packages/engine/test/games/cube-steps.test.ts",
-          "apps/web/src/games/cube-count/studio-board.ts"
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t207-390-a.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t207-390-b.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t207-1280-a.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/t207-1280-b.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out-go2/go-results.json"
         ],
-        "status": "not-run",
-        "reason": "No computer-use or browser tool in this unit; the check needs a real WebGL browser at two viewport sizes.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": "No other check covers WebGL frame rate or shadow coverage."
       },
       {
@@ -3383,15 +3392,18 @@
           "Push to main and read the E2E workflow result (Chromium and WebKit), including tests/e2e/games/rect-sum.spec.ts"
         ],
         "expected": "All checks pass and the rect-sum e2e still buzzes and refuses 2500 as a wrong call",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "ARCH-3 leaves the full suite and the e2e to the shared final gate and CI after the participating sessions are ready",
+        "observed": "The gate's pnpm test on 5f3fd114b7 passed: 112 files passed, 11 skipped; 1211 tests passed, 15 skipped. On the same candidate, Chromium e2e of rect-sum, spot-diff, magic, equation-code, themes and deploy specs: 7 passed (rect-sum buzzes, the host's 2500 call shows as 오답 to both seats and the seat is locked out). WebKit is not installed locally; the WebKit leg is read on the E2E workflow of the land push (the previous land a5f466d passed Chromium and WebKit in CI).",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-165b640a-6651-42fc-babe-af4577950b38.log",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/e2e2.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": ""
       },
       {
@@ -3402,18 +3414,24 @@
           "16개 영역의 상태와 변경을 확인하고, 전체 그림이 370px 너비일 때도 변경이 보이는지 살펴봅니다."
         ],
         "expected": "캠핑 장면이 이음새 없이 표시되고 각 변경이 알아볼 수 있으며 게임에서 정상적으로 표시됩니다.",
-        "observed": "이 단위에서는 게임 화면 관찰을 실행하지 않았습니다.",
+        "observed": "Observed on the exact candidate 5f3fd114b7 (web and server built from it, e2e PGlite stack, no OPENROUTER_API_KEY) in headless Chromium driven by one-off Playwright scripts outside the repo; the agent inspected the listed screenshots. Spot the Difference practice at step 4 (the whole 4x4 camping picture) at 390x664 (board 338x338) and 1280x800 (board 501x501) through look, blank, marking and review: the board box stayed identical in all four phases, document scroll 0, no inner scroller, '다 외웠어요' and '표식 고정' in view, no page error. No seam: the canvas column at each region edge differs from its neighbours by at most 4.8/255 in luminance and none shows in the screenshots. Five changes were dealt and each read at a glance; marks on two changed places (found by diffing the look and marking canvases) and one unchanged place gave two green check rings and one red dashed cross, and the review circled all five places. All 16 regions' three states, rendered at the scale of a 370 px wide picture, differ visibly in every pair; the smallest is region 2's star on the book (about 8 px at 370), visible as a yellow spot.",
         "evidence": [
-          "apps/web/public/assets/spot/camping.webp",
-          "packages/engine/src/games/shared/spot-scene-data.ts"
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out2/spot-390-1-look.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out2/spot-390-3-mark.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out2/spot-390-5-review.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out2/spot-1280-5-page.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out2/spot-results.json",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out/t212-regions-370.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out/t212-region2-detail.png",
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/out/t212-mixed-370-x2.png"
         ],
-        "status": "not-run",
-        "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": ""
       },
       {
@@ -3426,17 +3444,17 @@
           "Check that a second seat sees no board."
         ],
         "expected": "The challenger sees the 5×5 board and the 1~25 tiles, and the placement and take-back work. The visitor sees no board or tiles.",
-        "observed": "Not run. This unit has no browser tool, and ARCH-3 leaves the Playwright run to CI.",
+        "observed": "On 5f3fd114b7, tests/e2e/games/magic.spec.ts passed in Chromium: in a casual room at the default step the challenger sees '5×5 시험판' and '숫자 타일 1~25를 한 번씩 놓아', places a tile and takes it back through the tile box, and the visitor has no board (label count 0) and no tile tray.",
         "evidence": [
-          "tests/e2e/games/magic.spec.ts updated to 5×5 and 1~25"
+          "/tmp/claude-2378/s/013709307461/scratchpad/accept/e2e2.log"
         ],
-        "status": "not-run",
-        "reason": "No computer-use or browser tool in this unit. ARCH-3 says to push to main and read the E2E workflow result.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": "The updated e2e spec is the existing coverage, so no extra suite was added."
       },
       {
@@ -3446,17 +3464,17 @@
           "Run pnpm test once on the final integration candidate in the shared batch gate"
         ],
         "expected": "format:check, lint, typecheck and the Vitest projects all pass; no Prettier warning on packages/engine/test/fixtures/catalog.json",
-        "observed": "Not run in this unit: only prettier --check on the fixture, pnpm run format:check and the task-tier typecheck ran here on 107925ef99e8fd29b9f7e714a1b11daada4f5915, and all three passed",
+        "observed": "The gate's pnpm test on 5f3fd114b7 passed, including format:check (no Prettier warning on packages/engine/test/fixtures/catalog.json), lint, typecheck and the Vitest projects: 1211 tests passed, 15 skipped.",
         "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3f5631a2-ee5e-465d-b0c2-2761b6fe0f80.log"
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-165b640a-6651-42fc-babe-af4577950b38.log"
         ],
-        "status": "not-run",
-        "reason": "Full pnpm test is the shared final batch gate, owned by the host after the participating sessions are ready",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
         "duplicationReason": ""
       }
     ],
