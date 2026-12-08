@@ -2010,234 +2010,237 @@
       "verificationCommands": []
     }
   },
-  "gate": {
-    "token": "070060b7-8881-4a99-9a00-73dc74efdada",
-    "owner": "e2e",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 2438472
-    },
-    "phase": "failed",
-    "land": "main",
-    "base": "0f9aa4abcda085ebd82a48da43770c4126f58670",
-    "cohort": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "head": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "3815886abf701e68d409e53e",
-        "tag": "rbld",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-rbld-0936426d",
-        "status": "paused",
-        "at": "2026-12-07T11:06:28.113Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "7814afffb68b03a316e6dc22",
-        "tag": "start",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-start-34c41dc5",
-        "status": "paused",
-        "at": "2026-12-07T13:15:19.876Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "1fbc4a04a7d592cc38dc5547",
-        "tag": "night",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-night-7c249206",
-        "status": "paused",
-        "at": "2026-12-07T16:39:48.297Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "c09e87292053e9fd693c9deb",
-        "tag": "dawn",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-dawn-9c14c8bc",
-        "status": "paused",
-        "at": "2026-12-07T17:40:58.180Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-08T00:20:58.664Z",
-    "deadline": "2026-12-08T01:20:48.039Z",
-    "candidate": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 201559,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-        "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-dd478d57-c3b2-4a7f-a577-3034904e3598.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
-          "",
-          "",
-          " Test Files  94 passed (94)",
-          "      Tests  873 passed | 4 skipped (877)",
-          "   Start at  09:22:39",
-          "   Duration  112.02s (tests 84%, import 8%, transform 8%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      },
-      {
-        "command": "pnpm run --if-present e2e",
-        "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": true,
-        "stale": false,
-        "ms": 74191,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-        "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-03ba5329-7c27-4738-b0b9-41b01970765e.log",
-        "tail": [
-          "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
-          "  ✓   1 [chromium] › tests/e2e/deploy.spec.ts:50:1 › a restart keeps the room and a new version reloads at the next screen change (5.8s)",
-          "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
-          "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:95:1 › a restart in the middle of a game keeps the game running (6.7s)",
-          "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (13.2s)",
-          "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.9s)",
-          "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (9.7s)",
-          " ELIFECYCLE  Command failed."
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": true,
-          "escalated": true
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 201559,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-            "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-dd478d57-c3b2-4a7f-a577-3034904e3598.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
-              "",
-              "",
-              " Test Files  94 passed (94)",
-              "      Tests  873 passed | 4 skipped (877)",
-              "   Start at  09:22:39",
-              "   Duration  112.02s (tests 84%, import 8%, transform 8%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          },
-          {
-            "command": "pnpm run --if-present e2e",
-            "schemaVersion": 1,
-            "ok": false,
-            "exitCode": 1,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": true,
-            "stale": false,
-            "ms": 74191,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
-            "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-03ba5329-7c27-4738-b0b9-41b01970765e.log",
-            "tail": [
-              "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
-              "  ✓   1 [chromium] › tests/e2e/deploy.spec.ts:50:1 › a restart keeps the room and a new version reloads at the next screen change (5.8s)",
-              "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
-              "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:95:1 › a restart in the middle of a game keeps the game running (6.7s)",
-              "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (13.2s)",
-              "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.9s)",
-              "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (9.7s)",
-              " ELIFECYCLE  Command failed."
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": true,
-              "escalated": true
-            }
-          }
-        ],
-        "at": "2026-12-08T00:25:47.937Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
-    "branch": "integration/070060b7-8881-4a99-9a00-73dc74efdada",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "070060b7-8881-4a99-9a00-73dc74efdada",
+      "owner": "e2e",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 2438472
+      },
+      "phase": "abandoned",
+      "land": "main",
+      "base": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+      "cohort": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "head": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "3815886abf701e68d409e53e",
+          "tag": "rbld",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-rbld-0936426d",
+          "status": "paused",
+          "at": "2026-12-07T11:06:28.113Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "7814afffb68b03a316e6dc22",
+          "tag": "start",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-start-34c41dc5",
+          "status": "paused",
+          "at": "2026-12-07T13:15:19.876Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "1fbc4a04a7d592cc38dc5547",
+          "tag": "night",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-night-7c249206",
+          "status": "paused",
+          "at": "2026-12-07T16:39:48.297Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "c09e87292053e9fd693c9deb",
+          "tag": "dawn",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-dawn-9c14c8bc",
+          "status": "paused",
+          "at": "2026-12-07T17:40:58.180Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-08T00:27:15.046Z",
+      "deadline": "2026-12-08T01:20:48.039Z",
+      "candidate": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 201559,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+          "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-dd478d57-c3b2-4a7f-a577-3034904e3598.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
+            "",
+            "",
+            " Test Files  94 passed (94)",
+            "      Tests  873 passed | 4 skipped (877)",
+            "   Start at  09:22:39",
+            "   Duration  112.02s (tests 84%, import 8%, transform 8%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        },
+        {
+          "command": "pnpm run --if-present e2e",
+          "schemaVersion": 1,
+          "ok": false,
+          "exitCode": 1,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": true,
+          "stale": false,
+          "ms": 74191,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+          "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-03ba5329-7c27-4738-b0b9-41b01970765e.log",
+          "tail": [
+            "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
+            "  ✓   1 [chromium] › tests/e2e/deploy.spec.ts:50:1 › a restart keeps the room and a new version reloads at the next screen change (5.8s)",
+            "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
+            "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:95:1 › a restart in the middle of a game keeps the game running (6.7s)",
+            "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (13.2s)",
+            "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.9s)",
+            "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (9.7s)",
+            " ELIFECYCLE  Command failed."
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": true,
+            "escalated": true
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 201559,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+              "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-dd478d57-c3b2-4a7f-a577-3034904e3598.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
+                "",
+                "",
+                " Test Files  94 passed (94)",
+                "      Tests  873 passed | 4 skipped (877)",
+                "   Start at  09:22:39",
+                "   Duration  112.02s (tests 84%, import 8%, transform 8%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            },
+            {
+              "command": "pnpm run --if-present e2e",
+              "schemaVersion": 1,
+              "ok": false,
+              "exitCode": 1,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": true,
+              "stale": false,
+              "ms": 74191,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "605cc7798755c751721cd9b2b486d9ba0173a38f",
+              "tree": "ac36fec66d39a96f78386a871b83860250f1dbda",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-03ba5329-7c27-4738-b0b9-41b01970765e.log",
+              "tail": [
+                "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
+                "  ✓   1 [chromium] › tests/e2e/deploy.spec.ts:50:1 › a restart keeps the room and a new version reloads at the next screen change (5.8s)",
+                "[WebServer] 두뇌게임 API · http://127.0.0.1:4311 · e2e",
+                "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:95:1 › a restart in the middle of a game keeps the game running (6.7s)",
+                "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (13.2s)",
+                "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.9s)",
+                "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (9.7s)",
+                " ELIFECYCLE  Command failed."
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": true,
+                "escalated": true
+              }
+            }
+          ],
+          "at": "2026-12-08T00:25:47.937Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-070060b7-8881-4a99-9a00-73dc74efdada",
+      "branch": "integration/070060b7-8881-4a99-9a00-73dc74efdada",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": [],
+      "from": "failed",
+      "reason": "verification cancelled; owner asked to push 605cc77 straight to main"
+    },
     {
       "token": "dd148834-4537-413c-8c3a-8265721191b4",
       "owner": "cut",
@@ -6854,163 +6857,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-a312d8d5-24bd-4d38-8492-eda34a63f6dc",
       "branch": "integration/a312d8d5-24bd-4d38-8492-eda34a63f6dc",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "8d4f98ca-d2ff-4277-be46-b2ddad7e05d3",
-      "owner": "polish",
-      "via": "merge",
-      "executor": {
-        "host": "hq-dev1-pve2-vm2",
-        "pid": 3488931
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "ef1c23d906fcbba1df6b4ce77fc5c3277d0cb161",
-      "cohort": [
-        {
-          "id": "8f937873b2fc28f811d021d6",
-          "tag": "polish",
-          "host": "hq-dev1-pve2-vm2",
-          "device": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-self-improve-polish-f526a778",
-          "head": "fe4f9959fc295df10dc2a27b5eec7d05cd42b69a",
-          "agentChecks": [],
-          "verificationCommands": [
-            "npm test"
-          ],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "e84b8ba1c261712d0b220a7d",
-          "tag": "garden",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-garden-8c192c5e",
-          "status": "working",
-          "at": "2026-12-03T12:13:55.719Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "592bb274702d5ca1796814c7",
-          "tag": "art",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "catalogue-game-covers",
-          "status": "working",
-          "at": "2026-12-04T06:00:41.556Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "1fdcc419a4cf7256a2fca870",
-          "tag": "symtable",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-symtable-60ad38a8",
-          "status": "paused",
-          "at": "2026-12-04T07:02:51.723Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "13a3c7473e5a9f3e5d2ac7e0",
-          "tag": "wallfit",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-wallfit-ac22f595",
-          "status": "paused",
-          "at": "2026-12-04T09:19:27.278Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-04T12:00:49.858Z",
-      "deadline": "2026-12-04T13:00:07.625Z",
-      "candidate": "fe4f9959fc295df10dc2a27b5eec7d05cd42b69a",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 6558,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "ef1c23d906fcbba1df6b4ce77fc5c3277d0cb161",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "fe4f9959fc295df10dc2a27b5eec7d05cd42b69a",
-          "tree": "123adc71bae33b0b08f34e4f1a53b5e68823dcef",
-          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-e8a695ad-18ca-46b4-87fd-12df623b1429.log",
-          "tail": [
-            "ℹ tests 258",
-            "ℹ suites 0",
-            "ℹ pass 258",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 6299.404638"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "fe4f9959fc295df10dc2a27b5eec7d05cd42b69a",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 6558,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "ef1c23d906fcbba1df6b4ce77fc5c3277d0cb161",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "fe4f9959fc295df10dc2a27b5eec7d05cd42b69a",
-              "tree": "123adc71bae33b0b08f34e4f1a53b5e68823dcef",
-              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-e8a695ad-18ca-46b4-87fd-12df623b1429.log",
-              "tail": [
-                "ℹ tests 258",
-                "ℹ suites 0",
-                "ℹ pass 258",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 6299.404638"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-04T12:00:34.083Z"
-        }
-      ],
-      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8d4f98ca-d2ff-4277-be46-b2ddad7e05d3",
-      "branch": "integration/8d4f98ca-d2ff-4277-be46-b2ddad7e05d3",
       "version": {
         "skipped": "off"
       },
