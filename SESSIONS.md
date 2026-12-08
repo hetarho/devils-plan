@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:53Z | T201 | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:59Z | - | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T06:59Z | T241 | gusta-session-start-admai-c65723dd | fa1749724410 | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
@@ -47,8 +47,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T200 | go1208 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 2026-12-08T06:53Z |
 | T239 | admai | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 2026-12-08T06:59Z |
+| T201 | go1208 | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 2026-12-08T06:59Z |
 
 ## log
+- 261208 T201 done
 - 261208 T239 done
 - 261208 gusta-create-task ADMIN@2 GAMES@36 PLAY@18 → T239 T240 T241
 - 261208 gusta-update-ssot ADMIN r2 (ADMIN-2✎) GAMES r36 (GAMES-11✎) PLAY r18 (PLAY-9✎): per-seat practice computer choices with AI models
@@ -68,4 +70,3 @@
 - 261208 T230 done
 - 261208 T229 done
 - 261208 sketch spot-redesign start
-- 261208 sketch hidden-word-natural-similarity start
