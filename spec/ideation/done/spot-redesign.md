@@ -1,5 +1,5 @@
 # IDEATION spot-redesign
-> st:open@261208 | stage:1 | Spot the Difference as the broadcast played it: one illustrated scene to memorise, then the altered scene to mark, dealt from region variants
+> st:converted@261208 | stage:1 | Spot the Difference as the broadcast played it: one illustrated scene to memorise, then the altered scene to mark, dealt from region variants
 
 ## vision
 - Owner, 261208: "달라진그림찾기는 근데 지금처럼 하지말고 아예 수정하자 원래 다른그림찾기 일반적인건데 지금은 돌아가고 그래서 좀 그래 다른그림찾기로 해줘 문제 갯수가 한정적인거는 하나의 그림을 여러 영역으로 나눠서 문제 조합이 다양해지게 해줘 예를들어 16개로 나눠서 4x4로하고 1,1를 조합을 3개로 하던가 이렇게 조합을 많게 해서 일단 문제를 10분제정도로 하는거야" — "10분제" meant about ten pictures in total, fewer is fine, as a first example set.
@@ -20,7 +20,8 @@
 - [x] The whole picture at every step ← owner chose the draft
 - [x] Keep the photo-real prop style ← owner chose cartoon scenes
 - [o] Keep the name 달라진 그림 찾기 ← the broadcast's name; recommended, not asked
-- [?] A regular player can learn the one changing place of each region; more changing places per region when more pictures are drawn
+- [o] One changing place per region in v1 ← enough for a first set of about ten pictures
+- [x] Deferred to ideation/spot-more-places ← a regular player can learn the 16 changing places of a picture; more places per region waits until more pictures are drawn
 
 ## shape
 - flow: original scene (look time) → 10 s blank → altered scene, place up to N X marks in 2 minutes, lock → the changed places shown → round score; three rounds, two lowest out, tie-break for the tie on the line
