@@ -11,6 +11,7 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
+| hidden-word-natural-similarity | open@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
