@@ -11,7 +11,8 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| hidden-word-natural-similarity | open@261208 |
+| hidden-word-natural-similarity | ready@261208 |
+| spot-redesign | open@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -19,7 +20,7 @@
 | ADMIN | 1 | 1 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 11 | 11 | - | 0 |
-| GAMES | 33 | 33 | - | 0 |
+| GAMES | 34 | 33 | GAMES-16✎ | 0 |
 | PLAY | 17 | 17 | - | 1 |
 
 ## tasks
@@ -53,3 +54,4 @@
 ## next
 - gusta-implement-task T205 T219
 - gusta-implement-task T200
+- gusta-create-task GAMES
