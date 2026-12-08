@@ -9,7 +9,8 @@ import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
-export const ENGINE_VERSION = 3;
+// 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
+export const ENGINE_VERSION = 4;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -751,8 +752,11 @@ function scheme(game: WallState, seat: WallSeat): Prospect {
   if (plies) {
     const ranked = search(game, seat, plies, false);
     const best = Math.max(...ranked.map((entry) => entry.value));
-    const ties = ranked.filter((entry) => entry.value >= best - SLACK[level]);
-    return pick(game.rng, ties).prospect;
+    // Equal best values go to the first root in the one-turn reading's order, drawing nothing from the game RNG (T259).
+    return required(
+      ranked.find((entry) => entry.value >= best - SLACK[level]),
+      'best root',
+    ).prospect;
   }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
   const depth = LOOKAHEAD[level];

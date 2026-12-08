@@ -246,6 +246,42 @@ describe('boundary AI seats', () => {
     expect(chosen?.value).toBe(best);
   });
 
+  // Seed 12 of an all-expert table reaches its first move with three equal best roots (scanned seeds 1–40).
+  const experts = (seed: number): State => {
+    const table = Array.from({ length: 2 }, (_, index) => ({
+      name: `e${String(index)}`,
+      bot: true,
+      botDifficulty: 'expert' as const,
+    }));
+    let state = engine.create({}, seed, table, 0).state;
+    while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
+    return state;
+  };
+
+  it('plays the first of the equal best roots in the one-turn order (T259)', () => {
+    const state = experts(12);
+    const ranked = expertRanking(state, defined(state.seats[state.index]));
+    const best = defined(ranked[0]);
+    expect(ranked.filter((entry) => entry.value === best.value).length).toBeGreaterThanOrEqual(2);
+    const [move, wall] = builtInActions(state);
+    expect(move).toEqual({ action: 'move', ...best.prospect.move });
+    expect(wall).toEqual({ action: 'wall', edge: best.prospect.edge });
+  });
+
+  it('draws nothing from the game RNG on an expert move-and-wall turn (T259)', () => {
+    const play = (): State => {
+      let state = experts(12);
+      const turn = state.turn;
+      while (state.turn === turn) state = engine.advance(state, state.dueAt ?? 0).state;
+      return state;
+    };
+    const before = experts(12);
+    const after = play();
+    expect(after.turn).toBeGreaterThan(before.turn);
+    expect(after.rng).toEqual(before.rng);
+    expect(JSON.stringify(play())).toBe(JSON.stringify(after));
+  });
+
   const asked = (state: State): NonNullable<ReturnType<typeof aiQuestion>> => {
     const question = aiQuestion(state);
     if (!question) throw new Error('no question');

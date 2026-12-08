@@ -32,10 +32,8 @@
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T259 | Wall Go expert bot: equal best values go to the first root | GAMES ARCH | - | todo | - |
 
 ## next
-- gusta-implement-task T259
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T236
