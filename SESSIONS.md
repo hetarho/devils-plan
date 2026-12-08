@@ -27,6 +27,7 @@
 - 261208 decided PLAY-15 ARCH-8 T198: How fast must the app notice a silently dropped connection? → app ping 5 s after each reply, 5 s reply window, check at once on visibilitychange visible, online and pageshow; PLAY-15 bounds 10 s while shown and 5 s after the tab is shown again or the network returns; 10 s connect timeout (alt: 15-20 s interval with a 5-10 s window, fewer messages but up to 30 s to notice | server-sent app-level heartbeat that the app times out)
 - 261208 decided PLAY-13 T199: What does a reload that resumes a seat show first? → the room screen with a 방에 다시 연결하는 중… status until the first view; a refused resume goes to the room list with the reason and seatHeld to the entry as before (alt: a reconnecting overlay on top of the room list | a full-screen splash before any screen)
 - 261208 decided ARCH-8 T197: Is the hub rethrowing non-RoomError failures (which ends the api process and drops every room's connections) in this request's scope? → yes, inside T197: the hub logs the failure, refuses the request to its sender and keeps serving; room timer callbacks stay out of scope (alt: leave it and rely on the container restart | a process-wide uncaughtException handler that logs and continues)
+- 261208 decided ADMIN-1 ARCH-14 T225: 관리자 비밀번호 보관 → 솔트 scrypt 해시를 기본값으로 코드에 두고 env ADMIN_PASSWORD_HASH가 있으면 그것을 쓴다. 평문은 spec·코드·번들·로그 어디에도 없다. 해시는 기획 단계에서 만들어 검증했다 (alt: 해시를 env에만 두고 기본값 없음 — 관리자가 owner 설정 전까지 안 됨 | 평문 env)
 
 ## unlanded
 | id | tag | branch | commit | at |
