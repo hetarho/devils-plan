@@ -6,6 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:33Z | - | gusta-session-start-wallai-d5c9d98e | bf876023d1a3 | cb5ed68b638a6b8739245f5d |
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
+| e2efix | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T12:30Z | 2026-12-08T12:30Z | - | gusta-session-start-e2efix-e965b318 | 0431a148c1ac | ce35c4567b88468ecd7b9cd1 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -76,7 +77,6 @@
 - 261208 T256 done
 - 261208 T254 done
 - 261208 gusta-update-ssot ADMIN r5 ARCH r11 GAMES r37; gusta-create-task T254 T255 T256 T257 (request wallai)
-- 261208 gusta-update-ssot ADMIN ARCH GAMES start (request wallai)
 - 261208 T235 done
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
@@ -93,3 +93,4 @@
 - 261208 T237 done
 - 261208 T213 done
 - 261208 T204 done
+- 261208 fix e2e: flag-memory spec expects the default step 3 grid of 16 choices (T210)
