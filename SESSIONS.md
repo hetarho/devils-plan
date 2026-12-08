@@ -70,10 +70,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T254 | wallai | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | 2026-12-08T12:28Z |
-| T256 | wallai | gusta-session-start-wallai-d5c9d98e | bf876023d1a3 | 2026-12-08T12:33Z |
-| T255 | wallai | gusta-session-start-wallai-d5c9d98e | 896ece71d127 | 2026-12-08T12:37Z |
-| T257 | wallai | gusta-session-start-wallai-d5c9d98e | 0fc590ca3bfe | 2026-12-08T12:41Z |
 
 ## log
 - 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
