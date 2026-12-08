@@ -1008,6 +1008,7 @@ export interface CoinTraceRoomResult {
 
 const engine: GameEngine<CoinTraceState, CoinTraceAction, CoinTraceView, CoinTraceOptions> & {
   result(state: CoinTraceState): CoinTraceRoomResult | null;
+  points(state: CoinTraceState): number[];
 } = {
   id: 'coin-trace',
   version: ENGINE_VERSION,
@@ -1032,6 +1033,8 @@ const engine: GameEngine<CoinTraceState, CoinTraceAction, CoinTraceView, CoinTra
     return stepOf(game, now);
   },
   view: (state, viewer: Viewer) => view(state, viewer === 'spectator' ? undefined : seatId(viewer)),
+  /** Each seat's match points so far, by seat index: what the seats on the table show (PLAY-10). */
+  points: (state) => state.seats.map((seat) => seat.points),
   /** The room's result by seat index: the final standing's scores and messages. */
   result: (state) => resultBySeat(state.result, state.seats.length),
 };

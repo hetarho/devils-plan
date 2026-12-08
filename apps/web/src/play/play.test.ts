@@ -109,6 +109,28 @@ describe('status', () => {
     expect(standings(tied).map((row) => row.rank)).toEqual([1, 1, 3, 3, 3]);
     expect(standings(view)[0]).toMatchObject({ name: '나', me: true });
   });
+
+  it('ranks a running match by its own points, not the room score settled at its end (PLAY-10)', () => {
+    const view = sampleView();
+    const points = [0, 3, 1, 3, 2];
+    const live = {
+      ...view,
+      players: view.players.map((player, index) => ({
+        ...player,
+        totalScore: 0,
+        matchPoints: points[index] ?? 0,
+      })),
+    };
+    const rows = standings(live);
+    expect(rows.map((row) => [row.rank, row.score])).toEqual([
+      [1, 3],
+      [1, 3],
+      [3, 2],
+      [4, 1],
+      [5, 0],
+    ]);
+    expect(rows.at(-1)).toMatchObject({ name: '나', me: true });
+  });
 });
 
 describe('private warning', () => {

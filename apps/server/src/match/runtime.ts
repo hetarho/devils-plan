@@ -30,7 +30,7 @@ import {
 import type { Handlers } from '../ws/index.ts';
 import type { TimerClock } from './clock.ts';
 import { isPorted } from './engines.ts';
-import { type MatchResult, type MatchRoom, type RoomMatch, resultOf } from './model.ts';
+import { type MatchResult, type MatchRoom, type RoomMatch, pointsOf, resultOf } from './model.ts';
 import { type RoomTimers, createRoomTimers } from './timers.ts';
 
 // Starting a game from the lobby, applying seat actions and advancing the engine from the room's one
@@ -473,19 +473,24 @@ export function createMatches(deps: MatchDeps) {
       if (!match) return base;
       const seat = match.cast.indexOf(self.id);
       const playing = seat >= 0;
+      const engine = engineOf(match);
+      // While the match runs, the standings beside the table read its own points; the room's grade comes at the end.
+      const live =
+        room.stage === 'question' ? pointsOf(engine, match.state, match.cast.length) : null;
       const players = base.players.map((view) => {
         const player = room.players.find((entry) => entry.id === view.id);
         const gameScores = player ? [...player.gameScores, gradeValue(player)] : view.gameScores;
+        const points = live?.[match.cast.indexOf(view.id)];
         return {
           ...view,
           playing: match.cast.includes(view.id),
           gameScores,
           totalScore: gameScores.reduce((sum, score) => sum + score, 0),
+          ...(points !== undefined && { matchPoints: points }),
         };
       });
       const key = payloadKey(match.gameId);
       const viewer = playing ? seat : 'spectator';
-      const engine = engineOf(match);
       const shown: RoomView = {
         ...base,
         gameId: match.gameId,

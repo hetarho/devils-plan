@@ -81,6 +81,8 @@ export const playerViewSchema = z.looseObject({
   flagHits: z.number().optional(),
   flagRoundHits: z.number().optional(),
   flagTieHits: z.number().optional(),
+  /** The running match's own points, in the game's units, while a game that keeps them is played (PLAY-10). */
+  matchPoints: z.number().optional(),
 });
 export type PlayerView = z.infer<typeof playerViewSchema>;
 
