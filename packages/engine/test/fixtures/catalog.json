@@ -648,8 +648,8 @@
         "flip": false
       },
       "2": {
-        "keyShape": "일자 3칸",
-        "panel": 7,
+        "keyShape": "ㄱ자 4칸",
+        "panel": 8,
         "flip": false
       },
       "3": {
@@ -658,13 +658,13 @@
         "flip": true
       },
       "4": {
-        "keyShape": "ㄱ자 4칸",
+        "keyShape": "S자 4칸",
         "panel": 8,
         "flip": true
       },
       "5": {
-        "keyShape": "ㄱ자 4칸",
-        "panel": 8,
+        "keyShape": "비대칭 5칸",
+        "panel": 10,
         "flip": true
       }
     },
@@ -2953,12 +2953,14 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "ㄱ자 4칸"
+              "text": "ㄱ자 4칸",
+              "change": "changed"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "8×8"
+              "text": "8×8",
+              "change": "down"
             },
             {
               "key": "flip",
@@ -2975,12 +2977,12 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "ㄱ자 4칸"
+              "text": "비대칭 5칸"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "8×8"
+              "text": "10×10"
             },
             {
               "key": "flip",
@@ -2995,13 +2997,13 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "ㄱ자 4칸",
+              "text": "비대칭 5칸",
               "change": "changed"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "8×8",
+              "text": "10×10",
               "change": "up"
             },
             {
@@ -3018,12 +3020,14 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "ㄱ자 4칸"
+              "text": "비대칭 5칸",
+              "change": "changed"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "8×8"
+              "text": "10×10",
+              "change": "up"
             },
             {
               "key": "flip",
@@ -3038,12 +3042,12 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "ㄱ자 4칸"
+              "text": "비대칭 5칸"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "8×8"
+              "text": "10×10"
             },
             {
               "key": "flip",
@@ -3060,12 +3064,12 @@
             {
               "key": "keyShape",
               "label": "열쇠 조각",
-              "text": "일자 3칸 / ㄱ자 4칸"
+              "text": "일자 3칸 / ㄱ자 4칸 / S자 4칸 / 비대칭 5칸"
             },
             {
               "key": "panel",
               "label": "열쇠판",
-              "text": "7×7~8×8"
+              "text": "7×7~10×10"
             },
             {
               "key": "flip",
