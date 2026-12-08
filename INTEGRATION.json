@@ -2104,7 +2104,7 @@
       "branch": "gusta-session-start-rejoin-c99609b4",
       "head": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T04:44:14.771Z",
       "agentChecks": [
         {
@@ -2150,224 +2150,226 @@
           "duplicationReason": "-"
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "e8b9262a68228c438cf684c0dfd6971026a4a76d"
     }
   },
-  "gate": {
-    "token": "e1668b6e-9baa-4919-bddd-ca76a2210d92",
-    "owner": "rejoin",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 3048356
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "ef89b11917f2f262a2ff418b36b0759fbc096505",
-    "cohort": [
-      {
-        "id": "a332ddb66f3760ded3421ce2",
-        "tag": "rejoin",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-rejoin-c99609b4",
-        "head": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
-        "agentChecks": [
-          {
-            "id": "T198-browser-liveness",
-            "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
-            "steps": [
-              "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
-              "Show the tab again or restore the network",
-              "Wait for the reconnect and the next view"
-            ],
-            "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
-            "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
-            "evidence": [
-              "apps/web/src/net/socket.test.ts"
-            ],
-            "status": "not-run",
-            "reason": "Integration-stage check that needs a real browser with a half-open socket",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
-          },
-          {
-            "id": "T199-resume-e2e",
-            "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
-            "steps": [
-              "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
-            ],
-            "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
-            "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
-            "evidence": [
-              "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
-            ],
-            "status": "not-run",
-            "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "-"
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      }
-    ],
-    "at": "2026-12-08T04:44:19.293Z",
-    "deadline": "2026-12-08T05:44:08.698Z",
-    "candidate": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 189338,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "ef89b11917f2f262a2ff418b36b0759fbc096505",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
-        "tree": "3a4d9f81395ff7aa20e16724737270ea2f2788b2",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ae9283c2-3228-4ce6-bb39-c2fc908a4652.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
-          "",
-          "",
-          " Test Files  95 passed (95)",
-          "      Tests  895 passed | 4 skipped (899)",
-          "   Start at  13:45:49",
-          "   Duration  110.34s (tests 80%, transform 11%, import 8%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T198-browser-liveness",
-        "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
-        "steps": [
-          "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
-          "Show the tab again or restore the network",
-          "Wait for the reconnect and the next view"
-        ],
-        "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
-        "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
-        "evidence": [
-          "apps/web/src/net/socket.test.ts"
-        ],
-        "status": "not-run",
-        "reason": "Integration-stage check that needs a real browser with a half-open socket",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
-      },
-      {
-        "id": "T199-resume-e2e",
-        "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
-        "steps": [
-          "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
-        ],
-        "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
-        "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
-        "evidence": [
-          "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
-        ],
-        "status": "not-run",
-        "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": "-"
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 189338,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "ef89b11917f2f262a2ff418b36b0759fbc096505",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
-            "tree": "3a4d9f81395ff7aa20e16724737270ea2f2788b2",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ae9283c2-3228-4ce6-bb39-c2fc908a4652.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
-              "",
-              "",
-              " Test Files  95 passed (95)",
-              "      Tests  895 passed | 4 skipped (899)",
-              "   Start at  13:45:49",
-              "   Duration  110.34s (tests 80%, transform 11%, import 8%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-08T04:47:41.674Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
-    "branch": "integration/e1668b6e-9baa-4919-bddd-ca76a2210d92",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "e1668b6e-9baa-4919-bddd-ca76a2210d92",
+      "owner": "rejoin",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 3048356
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "ef89b11917f2f262a2ff418b36b0759fbc096505",
+      "cohort": [
+        {
+          "id": "a332ddb66f3760ded3421ce2",
+          "tag": "rejoin",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-rejoin-c99609b4",
+          "head": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+          "agentChecks": [
+            {
+              "id": "T198-browser-liveness",
+              "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
+              "steps": [
+                "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
+                "Show the tab again or restore the network",
+                "Wait for the reconnect and the next view"
+              ],
+              "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
+              "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
+              "evidence": [
+                "apps/web/src/net/socket.test.ts"
+              ],
+              "status": "not-run",
+              "reason": "Integration-stage check that needs a real browser with a half-open socket",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
+            },
+            {
+              "id": "T199-resume-e2e",
+              "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
+              "steps": [
+                "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
+              ],
+              "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
+              "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
+              "evidence": [
+                "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
+              ],
+              "status": "not-run",
+              "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "-"
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        }
+      ],
+      "at": "2026-12-08T04:47:46.209Z",
+      "deadline": "2026-12-08T05:44:08.698Z",
+      "candidate": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 189338,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "ef89b11917f2f262a2ff418b36b0759fbc096505",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+          "tree": "3a4d9f81395ff7aa20e16724737270ea2f2788b2",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ae9283c2-3228-4ce6-bb39-c2fc908a4652.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
+            "",
+            "",
+            " Test Files  95 passed (95)",
+            "      Tests  895 passed | 4 skipped (899)",
+            "   Start at  13:45:49",
+            "   Duration  110.34s (tests 80%, transform 11%, import 8%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T198-browser-liveness",
+          "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
+          "steps": [
+            "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
+            "Show the tab again or restore the network",
+            "Wait for the reconnect and the next view"
+          ],
+          "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
+          "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
+          "evidence": [
+            "apps/web/src/net/socket.test.ts"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage check that needs a real browser with a half-open socket",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
+        },
+        {
+          "id": "T199-resume-e2e",
+          "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
+          "steps": [
+            "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
+          ],
+          "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
+          "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
+          "evidence": [
+            "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
+          ],
+          "status": "not-run",
+          "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "-"
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 189338,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "ef89b11917f2f262a2ff418b36b0759fbc096505",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+              "tree": "3a4d9f81395ff7aa20e16724737270ea2f2788b2",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ae9283c2-3228-4ce6-bb39-c2fc908a4652.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
+                "",
+                "",
+                " Test Files  95 passed (95)",
+                "      Tests  895 passed | 4 skipped (899)",
+                "   Start at  13:45:49",
+                "   Duration  110.34s (tests 80%, transform 11%, import 8%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-08T04:47:41.674Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e1668b6e-9baa-4919-bddd-ca76a2210d92",
+      "branch": "integration/e1668b6e-9baa-4919-bddd-ca76a2210d92",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "a153c123-e2fe-476d-84d5-f25fc804604f",
       "owner": "rejoin",
@@ -7199,176 +7201,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-f4301784-7d2e-4d2f-948b-f04d83d44873",
       "branch": "integration/f4301784-7d2e-4d2f-948b-f04d83d44873",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "a1f339c6-49f2-499b-8be8-b38df88cc6f3",
-      "owner": "errs",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 47500
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "c8cec404c2b6cf6e16625a29ccfcc62064aaf126",
-      "cohort": [
-        {
-          "id": "2179067a0cd352b39ae0c9d7",
-          "tag": "resart",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-self-improve-resart-833c60dc",
-          "head": "5b63f677dab773d64d3520b9b7d37ed9494a9a2c",
-          "agentChecks": [],
-          "verificationCommands": [
-            "npm test"
-          ],
-          "publication": "merge"
-        },
-        {
-          "id": "af733cfca0707626424b1589",
-          "tag": "errs",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-errs-ee9c541a",
-          "head": "019bb8075c1a6df715096610ea8ba530abaa77cd",
-          "agentChecks": [],
-          "verificationCommands": [
-            "npm test"
-          ],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "e84b8ba1c261712d0b220a7d",
-          "tag": "garden",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-garden-8c192c5e",
-          "status": "working",
-          "at": "2026-12-03T12:13:55.719Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "592bb274702d5ca1796814c7",
-          "tag": "art",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "catalogue-game-covers",
-          "status": "working",
-          "at": "2026-12-04T06:00:41.556Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "1fdcc419a4cf7256a2fca870",
-          "tag": "symtable",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-symtable-60ad38a8",
-          "status": "paused",
-          "at": "2026-12-04T07:02:51.723Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "13a3c7473e5a9f3e5d2ac7e0",
-          "tag": "wallfit",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-wallfit-ac22f595",
-          "status": "paused",
-          "at": "2026-12-04T09:19:27.278Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-05T09:36:17.238Z",
-      "deadline": "2026-12-05T10:35:00.947Z",
-      "candidate": "325fb315babe71ac1885318d7d345d2a0bb0423c",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 4235,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "c8cec404c2b6cf6e16625a29ccfcc62064aaf126",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "325fb315babe71ac1885318d7d345d2a0bb0423c",
-          "tree": "5bb8394fbfba8405f55fe06dc7710dd00119978f",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-f48148f7-ad23-46a8-8735-797b83c8e139.log",
-          "tail": [
-            "ℹ tests 262",
-            "ℹ suites 0",
-            "ℹ pass 262",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 3999.560333"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "325fb315babe71ac1885318d7d345d2a0bb0423c",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 4235,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "c8cec404c2b6cf6e16625a29ccfcc62064aaf126",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "325fb315babe71ac1885318d7d345d2a0bb0423c",
-              "tree": "5bb8394fbfba8405f55fe06dc7710dd00119978f",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-f48148f7-ad23-46a8-8735-797b83c8e139.log",
-              "tail": [
-                "ℹ tests 262",
-                "ℹ suites 0",
-                "ℹ pass 262",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 3999.560333"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-05T09:35:24.708Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-a1f339c6-49f2-499b-8be8-b38df88cc6f3",
-      "branch": "integration/a1f339c6-49f2-499b-8be8-b38df88cc6f3",
       "version": {
         "skipped": "off"
       },
