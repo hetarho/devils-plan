@@ -1,5 +1,5 @@
 # ADMIN Admin mode
-> r1 | An owner-only admin mode that can seat AI decision models as Wall Go computer players
+> r2 | An owner-only admin mode that can seat AI decision models as Wall Go computer players
 
 ## decisions
 - ADMIN-1 [o] The ID screen has an admin mode switch. Entering the owner's admin password there makes that browser an admin. →~PLAY-3 →!ARCH-14
@@ -17,9 +17,9 @@
   - The table order is the menu order; Jev 1.14 comes first as the recommended choice.
   - Each bot seat holds its own choice, so AI players can face each other. Choosing a bot level or the room default replaces the seat's AI choice.
   - Lobby: the AI choices appear in a bot seat's level menu for an admin host only. The room default stays one of the five levels.
-  - Practice: the AI choices appear beside the computer level only while Wall Go is selected; the choice fills the computer seats of that game.
+  - Practice: the AI choices appear in every computer seat's menu only while Wall Go is selected, and each choice fills its own seat, so one Wall Go practice can hold two models, or a model and a level. Choosing another game returns a menu holding an AI choice to the practice bot level. →!GAMES-11
   - The server refuses an AI choice from a connection that is not admin, and refuses to start any game other than Wall Go while a seat holds an AI choice, naming the reason.
-  - Every viewer sees an AI seat by its name and its AI label. The choice is kept when the group returns to the lobby.
+  - Every viewer sees an AI seat by its name and its AI label: in the lobby through the seat's menu, and on the game's seat chips and in the result ranking in place of the bot mark. A computer at a bot level keeps the bot mark. The choice is kept when the group returns to the lobby.
   - An AI player is a separate kind of computer player: it sits outside the order of the five levels and outside the GAMES-20 calibration. →~GAMES-20
 - ADMIN-3 [o] On its turn an AI seat asks its model through the OpenRouter decision API and plays the legal move given the highest probability, through the same action path as a person. →!GAMES-14 →!ARCH-14
   - It sends only what its own seat may see: a rules summary, the board, and the legal moves of that moment.
@@ -33,10 +33,12 @@
 ## flow
 - Admin mode: ID screen → admin mode → password → admin(→ turn off → player) | wrong password → notice
 - AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → decision API → move(| fallback `expert` move + admin notice)
+- Practice AI seat: admin → practice picker → Wall Go → each 컴퓨터 n menu(level | AI choice) → start → each computer plays its own choice
 
 ## constraints
 - The admin password, the admin token secret and the OpenRouter key never reach a web client, a log line or the repository in plaintext. →!ARCH-14
 - Tests and CI never call the real decision API. →!ARCH-14
 
 ## chg
+- r2 261208 ADMIN-2✎ practice: one AI choice filled every computer seat → each computer seat's menu holds its own AI choice; an AI seat shows its AI label in place of the bot mark on the game's seat chips and in the result ranking.
 - r1 261208 initial
