@@ -913,6 +913,19 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   left: calc(50% - var(--fence-rail) / 2); width: var(--fence-rail);
 }
 [data-match-style="fence"] .match-tone-fence-cross .match-token-label { color: #934936; }
+/* Press area (T206): an edge is pressed along at least 24 px even where the drawn cell is smaller, as on a 10×10 board
+   on a phone. The area reaches over the post cells on both sides, but only along the middle of the rail, so each post
+   keeps its corners to start a drag from. While a drag or a hold is on, the posts are the drop targets and take it back. */
+[data-match-style="fence"] :is([class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"])::after {
+  content: ""; position: absolute; z-index: 3;
+}
+[data-match-style="fence"] [class*="match-tone-fence-h-"]::after {
+  left: min(0px, calc((100% - 24px) / 2)); right: min(0px, calc((100% - 24px) / 2)); top: 20%; bottom: 20%;
+}
+[data-match-style="fence"] [class*="match-tone-fence-v-"]::after {
+  top: min(0px, calc((100% - 24px) / 2)); bottom: min(0px, calc((100% - 24px) / 2)); left: 20%; right: 20%;
+}
+.match-holding [data-match-style="fence"] :is([class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"])::after { display: none; }
 [data-match-style="fence"] .match-tone-mint { background: #a3b18a; }
 [data-match-style="fence"] .match-tone-red { background: #dba385; }
 

@@ -1,10 +1,11 @@
 // Loop Fence (울타리 치기), ported from the `fenceMatch` of games/matches/workbench-fence.mjs (ARCH-7, ARCH-13).
 // Every seat privately draws one closed loop on the same board of clue cells and presses the buzzer; a buzz on
-// a wrong answer passes nobody. The race ends when a single seat is left working or at its step's limit (15, 15, 15, 30 or 60 minutes).
+// a wrong answer passes nobody. The board is dealt by fence-puzzle.ts at the step's size and clue floor. The race ends when a
+// single seat is left working or at its step's limit (15, 15, 15, 30 or 60 minutes).
 
 import { botLevel, levelTable } from '../bots.ts';
 import { levelValues } from '../levels.ts';
-import { createRng, int, shuffle, type RngState } from '../rng.ts';
+import { createRng, int } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
 import { cloneState, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
@@ -19,8 +20,11 @@ import {
   type RaceOptions,
   type RaceSeat,
 } from './shared/race.ts';
+import { dealFence, type Clue } from './shared/fence-puzzle.ts';
 
-export const ENGINE_VERSION = 1;
+export type { Clue };
+
+export const ENGINE_VERSION = 2;
 
 // Bot step time per seat level, apart from the board size in the level table. GAMES-20: normal is an
 // average-player estimate.
@@ -39,12 +43,6 @@ const WRONG =
 const OFF_BOARD = '판 안에서 두 점을 골라 주세요.';
 const NOT_NEIGHBORS = '가로나 세로로 바로 이웃한 두 점을 이어 주세요.';
 const REFUSED = '울타리나 × 표시를 놓거나 정답을 확인해 주세요.';
-
-/** A numbered cell: the four edge codes around it and how many of them the loop uses. */
-export interface Clue {
-  sides: string[];
-  hint: number;
-}
 
 export interface FenceSeat extends RaceSeat {
   /** Edge codes (`a.b`, smaller point first) of the fence lines drawn. */
@@ -70,49 +68,6 @@ export type FenceView = Record<string, unknown>;
 
 const edgeCode = (first: number, second: number): string =>
   first < second ? `${String(first)}.${String(second)}` : `${String(second)}.${String(first)}`;
-
-function pointsFor(width: number, column: number, row: number): string[] {
-  const topLeft = row * (width + 1) + column;
-  const bottomLeft = topLeft + width + 1;
-  return [
-    edgeCode(topLeft, topLeft + 1),
-    edgeCode(topLeft, bottomLeft),
-    edgeCode(topLeft + 1, bottomLeft + 1),
-    edgeCode(bottomLeft, bottomLeft + 1),
-  ];
-}
-
-function seededFence(
-  width: number,
-  height: number,
-  clueCount: number,
-  rng: RngState,
-): { outer: string[]; hints: Record<number, Clue> } {
-  // Edges that bound an odd number of the rows' spans, in the order the legacy set held them.
-  const outer = new Set<string>();
-  const rowStart = int(rng, 0, 1);
-  const rowEnd = int(rng, height - 2, height - 1);
-  let low = int(rng, 0, width - 3);
-  let high = int(rng, low + 2, width - 1);
-  for (let y = rowStart; y <= rowEnd; y += 1) {
-    const shared = int(rng, low, high);
-    low = int(rng, Math.max(0, low - 1), shared);
-    high = int(rng, shared, Math.min(width - 1, high + 1));
-    for (let x = low; x <= high; x += 1) {
-      for (const edge of pointsFor(width, x, y)) {
-        if (outer.has(edge)) outer.delete(edge);
-        else outer.add(edge);
-      }
-    }
-  }
-  const hints: Record<number, Clue> = {};
-  for (const index of shuffle(rng, range(width * height)).slice(0, clueCount)) {
-    const sides = pointsFor(width, index % width, Math.floor(index / width));
-    const hint = sides.filter((edge) => outer.has(edge)).length;
-    if (hint <= 3) hints[index] = { sides, hint };
-  }
-  return { outer: [...outer], hints };
-}
 
 /** One connected loop: every drawn point has exactly two lines, and the lines form a single cycle. */
 function closedLoop(selected: readonly string[]): boolean {
@@ -164,6 +119,7 @@ function create(
   const difficulty = options.difficulty ?? 'normal';
   const botDifficulty = options.botDifficulty ?? difficulty;
   const values = levelValues('loop-fence', difficulty);
+  // `clues` is the clue floor in percent of the cells (GAMES-10).
   const [width, height, clues, limit] = [
     values.width,
     values.height,
@@ -171,7 +127,7 @@ function create(
     values.limit,
   ] as [number, number, number, number];
   const rng = createRng(seed);
-  const { outer, hints } = seededFence(width, height, clues, rng);
+  const { outer, hints } = dealFence(width, height, clues, rng);
   return {
     width,
     height,

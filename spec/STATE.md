@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
 | T219 | Symmetry Puzzle library: three-piece sets and an easier green | GAMES | - | todo | - |
 | T220 | Symmetry Puzzle steps: colours and pieces by step | GAMES DESIGN | T204 T219 | todo | - |
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
@@ -33,6 +32,5 @@
 | T259 | Wall Go expert bot: equal best values go to the first root | GAMES ARCH | - | todo | - |
 
 ## next
-- gusta-implement-task T206
 - gusta-implement-task T219
 - gusta-implement-task T259

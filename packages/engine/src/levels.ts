@@ -210,11 +210,12 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
       'down',
     ),
   ),
-  // The broadcast named no grid size, so the sizes are the site's own difficulty steps.
+  // GAMES-10: the board grows from 4×4 to the broadcast's 10×10, and the share of cells that keep a number falls to
+  // `clues` percent, the floor the dealer thins to (it stops higher where no number can go and the loop stays unique).
   'loop-fence': values(
-    entry('width', '판 가로', '칸', [4, 4, 5, 7, 7], 'up'),
-    entry('height', '판 세로', '칸', [4, 4, 5, 6, 6], 'up'),
-    entry('clues', '숫자 칸', '개', [16, 16, 19, 26, 26], 'up'),
+    entry('width', '판 가로', '칸', [4, 5, 6, 8, 10], 'up'),
+    entry('height', '판 세로', '칸', [4, 5, 6, 8, 10], 'up'),
+    entry('clues', '숫자 칸', '%', [60, 55, 50, 40, 30], 'down'),
     entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
   ),
   // GAMES-10: the square's side, the tiles placed beforehand and the limit. Step 4 places 12 tiles on its 7×7 and step 2

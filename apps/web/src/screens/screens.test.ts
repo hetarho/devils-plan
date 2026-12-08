@@ -257,7 +257,8 @@ describe('game picker', () => {
     const { rows } = levelRows('loop-fence', '5', { previous: '3' });
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.some((row) => row.change === 'up')).toBe(true);
-    expect(rows.every((row) => row.change !== 'down')).toBe(true);
+    // The clue share falls as the board grows (GAMES-10); every other row rises.
+    expect(rows.filter((row) => row.change === 'down').map((row) => row.key)).toEqual(['clues']);
     expect(levelRows('boundary', '3')).toEqual({ none: true, rows: [] });
     expect(gameLevelLabel('hard')).toBe('5 방송');
     expect(gameLevelLabel('3')).toBe('3 보통');
