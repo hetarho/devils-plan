@@ -2506,9 +2506,9 @@
     "via": "merge",
     "executor": {
       "host": "hq-dev1-pve2-vm2",
-      "pid": 3530119
+      "pid": 3536367
     },
-    "phase": "failed",
+    "phase": "checking",
     "land": "main",
     "base": "c4b34d65e2e565695d90519483f3bfc889cb43dc",
     "cohort": [
@@ -2833,7 +2833,7 @@
     ],
     "at": "2026-12-08T07:38:35.488Z",
     "deadline": "2026-12-08T08:38:24.252Z",
-    "candidate": "979c35c7574da1aa92f1155b8cf961e7cf242f17",
+    "candidate": "6a69e8d9983976b9d27ac83d101b7f334b8a74fc",
     "checks": [
       {
         "command": "pnpm test",
@@ -2872,217 +2872,7 @@
         }
       }
     ],
-    "agentChecks": [
-      {
-        "id": "T226-admin-entry-layout",
-        "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
-        "steps": [
-          "Open the ID screen at phone width and at desktop width",
-          "Open the folded 관리자 모드 and log in with the password",
-          "Reload, then log out"
-        ],
-        "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-        "observed": "Not run: this unit has no browser tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The check is an integration-stage browser check and its owner is the capable host.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T231-ai-fallback",
-        "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
-        "steps": [
-          "Start the server without OPENROUTER_API_KEY",
-          "Log in as admin and open practice",
-          "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
-          "Play a few turns",
-          "Repeat at phone width"
-        ],
-        "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-        "observed": "Not run: this unit has no computer-use tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T241-chip-look",
-        "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
-        "steps": [
-          "Start a Wall Go practice as admin with an AI seat",
-          "Look at the seat chips and board at 360 px and 1280 px wide"
-        ],
-        "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
-        "observed": "not run: this unit had no browser tool",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in this unit; the capable host observes it.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T240-ac4",
-        "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
-        "steps": [
-          "Start the server without OPENROUTER_API_KEY",
-          "As admin open practice and pick Wall Go",
-          "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
-          "Check the notice, the seat chips and the result ranking",
-          "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
-          "Repeat as a non-admin",
-          "Check the picker at 360 px and 1280 px wide"
-        ],
-        "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
-        "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
-        "evidence": [
-          "apps/web/src/screens/screens.test.ts"
-        ],
-        "status": "not-run",
-        "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": "Adds no e2e spec and replaces none."
-      },
-      {
-        "id": "T244-integration",
-        "scenario": "Full suite and e2e on the integration candidate.",
-        "steps": [
-          "Run pnpm test and the E2E workflow on the final integration candidate"
-        ],
-        "expected": "The full suite passes.",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Builds, integration and the full suites belong to the shared final gate; no e2e is added.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T245-close-flow",
-        "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
-        "steps": [
-          "Sign in as admin in tab A, seat tab B in a room",
-          "Press 강제 종료 on that room's row in tab A, then cancel",
-          "Press it again and confirm",
-          "Open the room list as a non-admin"
-        ],
-        "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
-        "observed": "Not run: no browser tool in this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T245-row-width",
-        "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
-        "steps": [
-          "Open the room list as admin at 360 px, 768 px and 1280 px wide",
-          "Check each row's height and the number of scroll areas"
-        ],
-        "expected": "Rows stay one line at their height, one scroll only",
-        "observed": "Not run: no browser tool in this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T202-wallgo-picker-no-steps",
-        "scenario": "Wall Go picker shows \"-\" in the step control's place, same box size, nothing choosable, no-steps line shown, start button in view",
-        "steps": [
-          "Open the practice picker and choose Wall Go",
-          "Measure the step control's box at 390×664 and at 1280×800, and compare it with the box shown for Loop Fence",
-          "Try to open or change the \"-\" control",
-          "Check that the summary reads `난이도 단계가 없는 게임이에요` and that the start button is in view"
-        ],
-        "expected": "A disabled \"-\" box the size of the step select. Nothing opens. The one no-steps line shows. The start button stays in view at both sizes.",
-        "observed": "Not observed. This unit has no computer-use tool. Unit tests cover the payload (no `difficulty` sent) and the status model, but not the rendered box size.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No computer-use or browser tool in this unit, and the check belongs to the integration stage. No e2e fallback was added.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": "The unit tests do not render layout, so no existing check covers the box size or the start button's position."
-      },
-      {
-        "id": "T207-studio-step5",
-        "scenario": "A step 5 assembly (10×10 base, 10 layers, 300–400 cubes) turns smoothly in the three.js studio, and its shadows cover the whole board",
-        "steps": [
-          "Start a Cube Count practice game at step 5",
-          "Open the studio board at 390×664 and watch the assembly turn for 5 s",
-          "Repeat at 1280×800",
-          "Read the driver's frame rate and look for shadow clipping at the board edge"
-        ],
-        "expected": "At least 30 fps over 5 s at both sizes, and no shadow clipped at the board edge",
-        "observed": "Not run. This unit has no computer-use tool. The code change is made (shadow camera, light and floor fit the largest board) and unit checks pass.",
-        "evidence": [
-          "packages/engine/test/games/cube-steps.test.ts",
-          "apps/web/src/games/cube-count/studio-board.ts"
-        ],
-        "status": "not-run",
-        "reason": "No computer-use or browser tool in this unit; the check needs a real WebGL browser at two viewport sizes.",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": "No other check covers WebGL frame rate or shadow coverage."
-      },
-      {
-        "id": "T208-batch-gate",
-        "scenario": "The full workspace suite and the browser e2e run on the integration candidate",
-        "steps": [
-          "Run pnpm test on the final integration candidate",
-          "Push to main and read the E2E workflow result (Chromium and WebKit), including tests/e2e/games/rect-sum.spec.ts"
-        ],
-        "expected": "All checks pass and the rect-sum e2e still buzzes and refuses 2500 as a wrong call",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "ARCH-3 leaves the full suite and the e2e to the shared final gate and CI after the participating sessions are ready",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": ""
-      }
-    ],
+    "agentChecks": [],
     "rounds": [
       {
         "candidate": "979c35c7574da1aa92f1155b8cf961e7cf242f17",
@@ -3124,7 +2914,218 @@
             }
           }
         ],
-        "at": "2026-12-08T07:40:23.076Z"
+        "at": "2026-12-08T07:40:23.076Z",
+        "agentChecks": [
+          {
+            "id": "T226-admin-entry-layout",
+            "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+            "steps": [
+              "Open the ID screen at phone width and at desktop width",
+              "Open the folded 관리자 모드 and log in with the password",
+              "Reload, then log out"
+            ],
+            "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+            "observed": "Not run: this unit has no browser tool.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T231-ai-fallback",
+            "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+            "steps": [
+              "Start the server without OPENROUTER_API_KEY",
+              "Log in as admin and open practice",
+              "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+              "Play a few turns",
+              "Repeat at phone width"
+            ],
+            "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+            "observed": "Not run: this unit has no computer-use tool.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T241-chip-look",
+            "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
+            "steps": [
+              "Start a Wall Go practice as admin with an AI seat",
+              "Look at the seat chips and board at 360 px and 1280 px wide"
+            ],
+            "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
+            "observed": "not run: this unit had no browser tool",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No browser tool in this unit; the capable host observes it.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T240-ac4",
+            "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
+            "steps": [
+              "Start the server without OPENROUTER_API_KEY",
+              "As admin open practice and pick Wall Go",
+              "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
+              "Check the notice, the seat chips and the result ranking",
+              "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
+              "Repeat as a non-admin",
+              "Check the picker at 360 px and 1280 px wide"
+            ],
+            "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
+            "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
+            "evidence": [
+              "apps/web/src/screens/screens.test.ts"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "Adds no e2e spec and replaces none."
+          },
+          {
+            "id": "T244-integration",
+            "scenario": "Full suite and e2e on the integration candidate.",
+            "steps": [
+              "Run pnpm test and the E2E workflow on the final integration candidate"
+            ],
+            "expected": "The full suite passes.",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Builds, integration and the full suites belong to the shared final gate; no e2e is added.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T245-close-flow",
+            "scenario": "Admin closes a room from the room list; a seated tab returns to the list with the notice; a non-admin sees no control",
+            "steps": [
+              "Sign in as admin in tab A, seat tab B in a room",
+              "Press 강제 종료 on that room's row in tab A, then cancel",
+              "Press it again and confirm",
+              "Open the room list as a non-admin"
+            ],
+            "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
+            "observed": "Not run: no browser tool in this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T245-row-width",
+            "scenario": "Room row keeps one line and height with the extra control, and the list keeps one scroll",
+            "steps": [
+              "Open the room list as admin at 360 px, 768 px and 1280 px wide",
+              "Check each row's height and the number of scroll areas"
+            ],
+            "expected": "Rows stay one line at their height, one scroll only",
+            "observed": "Not run: no browser tool in this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T202-wallgo-picker-no-steps",
+            "scenario": "Wall Go picker shows \"-\" in the step control's place, same box size, nothing choosable, no-steps line shown, start button in view",
+            "steps": [
+              "Open the practice picker and choose Wall Go",
+              "Measure the step control's box at 390×664 and at 1280×800, and compare it with the box shown for Loop Fence",
+              "Try to open or change the \"-\" control",
+              "Check that the summary reads `난이도 단계가 없는 게임이에요` and that the start button is in view"
+            ],
+            "expected": "A disabled \"-\" box the size of the step select. Nothing opens. The one no-steps line shows. The start button stays in view at both sizes.",
+            "observed": "Not observed. This unit has no computer-use tool. Unit tests cover the payload (no `difficulty` sent) and the status model, but not the rendered box size.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No computer-use or browser tool in this unit, and the check belongs to the integration stage. No e2e fallback was added.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "The unit tests do not render layout, so no existing check covers the box size or the start button's position."
+          },
+          {
+            "id": "T207-studio-step5",
+            "scenario": "A step 5 assembly (10×10 base, 10 layers, 300–400 cubes) turns smoothly in the three.js studio, and its shadows cover the whole board",
+            "steps": [
+              "Start a Cube Count practice game at step 5",
+              "Open the studio board at 390×664 and watch the assembly turn for 5 s",
+              "Repeat at 1280×800",
+              "Read the driver's frame rate and look for shadow clipping at the board edge"
+            ],
+            "expected": "At least 30 fps over 5 s at both sizes, and no shadow clipped at the board edge",
+            "observed": "Not run. This unit has no computer-use tool. The code change is made (shadow camera, light and floor fit the largest board) and unit checks pass.",
+            "evidence": [
+              "packages/engine/test/games/cube-steps.test.ts",
+              "apps/web/src/games/cube-count/studio-board.ts"
+            ],
+            "status": "not-run",
+            "reason": "No computer-use or browser tool in this unit; the check needs a real WebGL browser at two viewport sizes.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "No other check covers WebGL frame rate or shadow coverage."
+          },
+          {
+            "id": "T208-batch-gate",
+            "scenario": "The full workspace suite and the browser e2e run on the integration candidate",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Push to main and read the E2E workflow result (Chromium and WebKit), including tests/e2e/games/rect-sum.spec.ts"
+            ],
+            "expected": "All checks pass and the rect-sum e2e still buzzes and refuses 2500 as a wrong call",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "ARCH-3 leaves the full suite and the e2e to the shared final gate and CI after the participating sessions are ready",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
       }
     ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c466ce5d-5951-4632-9fe1-28ca77895ac0",
