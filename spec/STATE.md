@@ -11,7 +11,7 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| spot-redesign | open@261208 |
+| spot-more-places | open@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -19,7 +19,7 @@
 | ADMIN | 1 | 1 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 11 | 11 | - | 0 |
-| GAMES | 35 | 34 | GAMES-10✎ GAMES-1✎ | 0 |
+| GAMES | 35 | 35 | - | 0 |
 | PLAY | 17 | 17 | - | 1 |
 
 ## tasks
@@ -36,9 +36,9 @@
 | T208 | Count the Rectangles: irregular boards, 1–9 and trap targets | GAMES | T200 | todo | - |
 | T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
 | T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
-| T211 | Spot the Difference: props from several atlases and recoloured props | GAMES DESIGN | T200 | todo | - |
-| T212 | Spot the Difference art: 48 props for every theme | GAMES DESIGN | T211 | todo | - |
-| T213 | Spot the Difference steps: 12 to 40 props and colour changes | GAMES DESIGN | T204 T212 | todo | - |
+| T211 | Spot the Difference: scene format, art checker and manifest | GAMES DESIGN | - | todo | - |
+| T212 | Spot the Difference: the pilot scene drawn by Codex | GAMES DESIGN | T211 | todo | - |
+| T213 | Spot the Difference engine: dealt scenes, X marks and steps | GAMES | T204 T211 T212 | todo | spot-scene |
 | T214 | Secret Code: letter numbering and broadcast-style conditions | GAMES | T204 | todo | - |
 | T215 | Divine Test steps: 3×3, 5×5 and 7×7 | GAMES | T204 | todo | - |
 | T216 | Equation Tower: goals 1 to 6 moves away | GAMES | T204 | todo | - |
@@ -52,6 +52,8 @@
 | T234 | Word data builder: one non-negative similarity, closest sense, three checks | GAMES | - | todo | - |
 | T235 | Hidden Word data: regenerate the scores and re-record the golden replay | GAMES | T234 T204 | todo | - |
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
+| T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
+| T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
 - gusta-implement-task T205 T219
