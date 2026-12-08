@@ -30,6 +30,7 @@
 - 261208 decided ADMIN-1 ARCH-14 T225: 관리자 비밀번호 보관 → 솔트 scrypt 해시를 기본값으로 코드에 두고 env ADMIN_PASSWORD_HASH가 있으면 그것을 쓴다. 평문은 spec·코드·번들·로그 어디에도 없다. 해시는 기획 단계에서 만들어 검증했다 (alt: 해시를 env에만 두고 기본값 없음 — 관리자가 owner 설정 전까지 안 됨 | 평문 env)
 - 261208 decided ADMIN-1 ARCH-14 T225 T226: 관리자 로그인·상태 → hello 뒤 WebSocket admin.login으로 확인하고, 기기 ID에 묶인 HMAC 토큰을 localStorage brain-games-admin에 두어 hello로 보낸다. 키는 ADMIN_TOKEN_SECRET 또는 해시에서 유도해 배포 뒤에도 유지되고 비밀번호를 바꾸면 모두 풀린다. 실패는 기기·연결당 10분 5회, 서버 전체 30회로 제한 (alt: HTTP POST /api/admin | DB 세션 저장 | IP별 제한)
 - 261208 decided ADMIN-2 T228 T229 T231: AI 고르는 곳 → 대기실은 봇 자리마다(방 기본값은 다섯 단계 유지), 연습은 벽바둑을 골랐을 때 컴퓨터 단계 옆에서. 벽바둑이 아닌 게임을 AI 자리와 함께 시작하면 이유와 함께 거절 (alt: 방 기본값에도 AI | 다른 게임에서는 AI 자리를 expert로 대신 둠 | 게임 선택에서 다른 게임을 숨김)
+- 261208 decided ADMIN-3 ADMIN-4 T227 T229: AI 좌석 진행 → 엔진은 AI 자리를 사람처럼 90초 제한으로 기다리고, 서버가 이동+벽 조합 선택지를 결정 API에 보내 최고 확률 수를 같은 act 경로로 둔다(동률은 목록 순서). 키 없음·실패·10초 초과는 그 턴 expert 수, 차례 시간이 다 되면 엔진도 expert 수. 관리자에게만 notice 메시지로 짧게 알림 (alt: 엔진 안 봇 지연 안에서 기다림 | 모든 사람에게 알림)
 
 ## unlanded
 | id | tag | branch | commit | at |
