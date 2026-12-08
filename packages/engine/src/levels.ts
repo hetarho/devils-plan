@@ -251,8 +251,15 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
   // GAMES-10: the equation's length in cells; sealing, guessing and the signals follow it.
   'equation-code': values(entry('cells', '수식 칸 수', '칸', [5, 6, 7, 8, 9], 'up')),
-  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle and Color Link join the table
-  // with their own tasks.
+  // GAMES-10: the board's side and the fewest cells of a route. The colours offered follow the side, twice it up to
+  // the fourteen lettered ones, so the table shows them with the step.
+  'color-path': values(
+    entry('size', '판 크기', '', [5, 5, 6, 6, 7], 'up', square),
+    entry('reach', '경로 최소 길이', '칸', [4, 5, 5, 6, 6], 'up'),
+    entry('colours', '쓰는 색', '가지', [10, 10, 12, 12, 14], 'up'),
+  ),
+  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle joins the table with its
+  // own task.
   shelf: none,
   market: none,
   circuit: none,
@@ -266,7 +273,6 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'draw-limit': none,
   gradation: none,
   'card-program': none,
-  'color-path': none,
 });
 
 function levelOf(level: string): GameLevel {

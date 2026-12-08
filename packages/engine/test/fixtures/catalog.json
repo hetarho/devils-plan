@@ -977,11 +977,31 @@
       "5": {}
     },
     "color-path": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "size": 5,
+        "reach": 4,
+        "colours": 10
+      },
+      "2": {
+        "size": 5,
+        "reach": 5,
+        "colours": 10
+      },
+      "3": {
+        "size": 6,
+        "reach": 5,
+        "colours": 12
+      },
+      "4": {
+        "size": 6,
+        "reach": 6,
+        "colours": 12
+      },
+      "5": {
+        "size": 7,
+        "reach": 6,
+        "colours": 14
+      }
     },
     "equation-code": {
       "1": {
@@ -6402,62 +6422,266 @@
     "color-path": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
-        }
-      },
-      "random": {
-        "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         }
       }
     },

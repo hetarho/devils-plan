@@ -63,7 +63,7 @@ describe('color-path golden records', () => {
       'ending a short route',
       myProof,
       () => ({ type: 'end-trace' }),
-      '끝점이 하나인 색은 여섯 칸 이상 이어야 해요.',
+      '끝점이 하나인 색은 5칸 이상 이어야 해요.',
     ],
     [
       'an unknown move in the proof',

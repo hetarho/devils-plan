@@ -100,9 +100,8 @@ describe('game levels', () => {
     'draw-limit',
     'gradation',
     'card-program',
-    // Until their own tasks give them steps.
+    // Until its own task gives it steps.
     'symmetric',
-    'color-path',
   ];
   const EARLIER = { easy: '1', normal: '3', hard: '5' } as const;
 
