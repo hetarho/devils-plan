@@ -1,7 +1,7 @@
 /* Hidden Word's table drawn as objects (T176, from the legacy T110 block of match.css): word-art.ts names the frames of
-   word-atlas and the props atlas; each picture is cut here to its measured box and laid under its words out of flow,
-   so no card, slip, plate or row grows, and the words stay text in dark ink. Loaded with word-art.ts; the sheets are
-   requested only by the elements of this game. */
+   word-atlas and the props atlas; each picture is cut here to its measured box, or drawn nine-slice from its own cut
+   when it grows with its words, and laid under its words out of flow, so the words stay text in dark ink. Loaded with
+   word-art.ts; the sheets are requested only by the elements of this game. */
 [data-match-layout='word']
   .match-cell.match-prop:is(
     .match-prop-hint-card,
@@ -79,51 +79,91 @@
   > .match-token-detail {
   color: #5b4527;
 }
-.match-cell.match-prop-hint-card > .match-picture {
-  background-size: 467.617% 970.638% !important;
-  background-position: 2.299% 8.166% !important;
+/* A frame that grows with its words is drawn nine-slice (DESIGN-3) from its own cut of word-atlas in word/, at half
+   the atlas's size: its corners, rims, rivets, ribbon and tails keep their shape and only the plain middle stretches,
+   so a seat, a slip or a banner as wide as the row never runs a rim through its words. A slice is in the cut's pixels,
+   its width in CSS pixels; the cell's padding keeps the words inside the rims. */
+[data-match-layout='word']
+  .match-cell.match-prop:is(
+    .match-prop-hint-card,
+    .match-prop-hint-card-hot,
+    .match-prop-answer-slip,
+    .match-prop-answer-slip-correct,
+    .match-prop-word-seat,
+    .match-prop-word-seat-setting,
+    .match-prop-word-seat-done,
+    .match-prop-hint-counter,
+    .match-prop-result-banner
+  )
+  > .match-picture {
+  background: none !important;
+  border-style: solid;
+  border-width: 0;
+  border-image-repeat: stretch;
 }
+.match-cell.match-prop-hint-card > .match-picture {
+  border-image-source: url('/assets/matches/word/hint-card.webp');
+  border-image-slice: 15 fill;
+  border-image-width: 5px;
+}
+/* The hot card's bow and tails stand whole in its right column. */
 .match-cell.match-prop-hint-card-hot > .match-picture {
-  background-size: 467.617% 890.472% !important;
-  background-position: 34.1% 7.756% !important;
+  border-image-source: url('/assets/matches/word/hint-card-hot.webp');
+  border-image-slice: 42 71 14 15 fill;
+  border-image-width: 12px 21px 4px 5px;
 }
 .match-cell.match-prop-stage-tab > .match-picture {
   background-size: 467.617% 935.235% !important;
   background-position: 65.9% 7.984% !important;
 }
 .match-cell.match-prop-answer-slip > .match-picture {
-  background-size: 467.617% 1107.113% !important;
-  background-position: 97.701% 8.75% !important;
+  border-image-source: url('/assets/matches/word/answer-slip.webp');
+  border-image-slice: 17 fill;
+  border-image-width: 5px;
 }
+/* The right slip's wax seal stands whole at its right end. */
 .match-cell.match-prop-answer-slip-correct > .match-picture {
-  background-size: 467.617% 1131.542% !important;
-  background-position: 2.299% 36.262% !important;
+  border-image-source: url('/assets/matches/word/answer-slip-correct.webp');
+  border-image-slice: 17 56 17 17 fill;
+  border-image-width: 5px 17px 5px 5px;
 }
-/* A seat's plate is cut inside its outer rim, so that its blank panel holds the name and the points of a low seat. */
 .match-cell:is(.match-prop-word-seat, .match-prop-word-seat-done) > .match-picture {
-  background-size: 600% 1379.31% !important;
-  background-position: 35% 36.253% !important;
+  border-image-source: url('/assets/matches/word/seat-plate.webp');
+  border-image-slice: 21 42 20 fill;
+  border-image-width: 8px 17px;
 }
 .match-cell.match-prop-word-seat-setting > .match-picture {
-  background-size: 600% 1379.31% !important;
-  background-position: 65% 36.253% !important;
+  border-image-source: url('/assets/matches/word/seat-plate-lit.webp');
+  border-image-slice: 21 42 20 fill;
+  border-image-width: 8px 17px;
 }
+/* The counter's crest stands whole in its top row. */
 .match-cell.match-prop-hint-counter > .match-picture {
-  inset: -5px -8px;
-  background-size: 467.617% 708.717% !important;
-  background-position: 34.1% 64.524% !important;
+  border-image-source: url('/assets/matches/word/hint-counter.webp');
+  border-image-slice: 52 27 23 fill;
+  border-image-width: 16px 8px 7px;
 }
+/* The banner's folded tails stand whole at both ends. */
 .match-cell.match-prop-result-banner > .match-picture {
-  background-size: 467.617% 1338.688% !important;
-  background-position: 2.299% 90.5% !important;
+  border-image-source: url('/assets/matches/word/result-banner.webp');
+  border-image-slice: 10 68 27 fill;
+  border-image-width: 5px 34px 13px;
+}
+/* A slip keeps its words inside its torn edges, and the right slip's words clear its seal. */
+#game
+  [data-match-layout='word']
+  .match-cell.match-prop:is(.match-prop-answer-slip, .match-prop-answer-slip-correct) {
+  padding: 4px 9px;
+}
+#game [data-match-layout='word'] .match-cell.match-prop.match-prop-answer-slip-correct {
+  padding-right: 20px;
 }
 /* The hot card's ribbon and the right slip's wax lie at their right end; the stage tab is brass with the stage on it. */
 [data-match-layout='word'] .match-cell.match-prop-stage-tab {
   border-color: transparent;
 }
-[data-match-layout='word']
-  .match-cell.match-prop:is(.match-prop-hint-card-hot, .match-prop-answer-slip-correct) {
-  padding-right: 20px;
+[data-match-layout='word'] .match-cell.match-prop.match-prop-hint-card-hot {
+  padding-right: 23px;
 }
 [data-match-layout='word']
   [data-match-style='word-answers']
@@ -132,11 +172,23 @@
   position: relative;
   z-index: 1;
 }
-/* A seat's words sit on the plate's blank panel, inside its rim. The mark of the seat setting now (a quill) and of the
-   seats that have set (a stamp), 16px, stands at the end of the name's line, over 출제 중 or 출제 완료, so the points
-   and the caption keep their room. */
+/* A seat's words sit on the plate's blank panel, inside its rim, and my seat glows along its own outline. The mark of
+   the seat setting now (a quill) and of the seats that have set (a stamp), 16px, stands at the end of the name's line,
+   over 출제 중 or 출제 완료, so the points and the caption keep their room. */
 #game [data-match-layout='word'] [data-match-style='word-players'] .match-cell.match-prop {
-  padding-inline: 7px 4px;
+  padding: 8px 16px 7px;
+}
+#game
+  [data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-prop[data-role='me'] {
+  outline: none;
+}
+[data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-prop[data-role='me']
+  > .match-picture {
+  filter: drop-shadow(0 0 1.5px #ffe2a0) drop-shadow(0 0 4px #e8c985);
 }
 [data-match-layout='word']
   [data-match-style='word-players']
@@ -156,8 +208,8 @@
   :is(.match-prop-word-seat-setting, .match-prop-word-seat-done)::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 7px;
+  top: 7px;
+  right: 15px;
   width: 16px;
   height: 16px;
   background: url('/assets/matches/word-atlas.webp') no-repeat;
@@ -170,9 +222,35 @@
   background-size: 471.921% 467.617%;
   background-position: 2.417% 65.9%;
 }
-/* The gauge: the count in the window of its counter, the ring before the threshold and a token before each stake. */
-[data-match-layout='word'] [data-match-style='word-gauge'] .match-cell.match-prop-hint-counter {
-  padding: 0 9px;
+/* The gauge: 힌트 beside its counter and the count in the counter's window, the ring before the threshold and a token
+   before each stake. The counter is only as wide as its count, so its crest and rivets keep their shape. */
+#game
+  [data-match-layout='word']
+  [data-match-style='word-gauge']
+  .match-cell.match-prop.match-prop-hint-counter {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  align-self: center;
+  gap: 0 6px;
+  padding: 0;
+}
+[data-match-layout='word']
+  [data-match-style='word-gauge']
+  .match-cell.match-prop-hint-counter
+  > .match-picture {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 2;
+  align-self: stretch;
+  justify-self: stretch;
+}
+[data-match-layout='word']
+  [data-match-style='word-gauge']
+  .match-cell.match-prop-hint-counter
+  > .match-token-label {
+  grid-area: 1 / 2;
+  padding: 15px 10px 7px;
   color: #3a2614;
 }
 [data-match-layout='word'] [data-match-style='word-gauge']:has(.match-prop) > .match-grid {
@@ -182,7 +260,8 @@
   [data-match-style='word-gauge']
   .match-cell.match-prop-hint-counter
   > .match-token-detail {
-  color: #5b4527;
+  grid-area: 1 / 1;
+  color: #d8c8a6;
 }
 [data-match-layout='word']
   [data-match-style='word-gauge']
@@ -210,17 +289,26 @@
   background-position: 97.29% 65.9% !important;
 }
 /* The reveal: its outcome across the banner's blank ribbon, the gains under it as before. */
-[data-match-layout='word'] [data-match-style='word-result'] .match-cell.match-prop-result-banner {
-  padding-inline: 13%;
+#game
+  [data-match-layout='word']
+  [data-match-style='word-result']
+  .match-cell.match-prop-result-banner {
+  padding: 3px 36px 13px;
 }
-/* My word and the last answer: a word slip, the word on it, in the opened envelope at its left end. */
-[data-match-layout='word'] .match-cell.match-prop-word-envelope {
-  padding-left: 34px;
-  background: url('/assets/matches/props-atlas.webp') no-repeat padding-box;
-  background-size: 458.19% 1072.386%;
-  background-position: 66.02% 8.778%;
-  background-origin: content-box;
-  background-clip: content-box;
+/* My word and the last answer: the word on a slip tucked into the opened envelope at its left end. The envelope stands
+   apart from the word at its own size, and the slip is drawn nine-slice under both, so neither covers the word. */
+#game [data-match-layout='word'] .match-cell.match-prop.match-prop-word-envelope {
+  padding: 3px 10px 3px 36px;
+  background: none;
+}
+[data-match-layout='word'] .match-cell.match-prop-word-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 18px;
+  z-index: -2;
+  border: 0 solid transparent;
+  border-image: url('/assets/matches/word/answer-slip.webp') 17 fill / 5px stretch;
+  filter: drop-shadow(0 1px 2px #000a);
 }
 [data-match-layout='word'] .match-cell.match-prop.match-prop-word-envelope > .match-picture {
   inset: 50% auto auto 0;
@@ -231,7 +319,7 @@
   background-position: var(--prop-frame) !important;
 }
 [data-match-layout='word'] .match-cell.match-prop-word-envelope > .match-token-label {
-  padding-inline: 6px;
+  padding-inline: 0;
 }
 /* One short cue each: a new hint card settles onto the table, and the banner of a reveal unfurls. Only a cell that is new
    carries match-arrive, and the banner carries match-changed once when the reveal takes the gauge's place (match-enter
@@ -290,16 +378,20 @@
   align-items: center;
   min-height: 30px;
   margin-left: 6px;
-  padding: 2px 8px 2px 34px;
+  padding: 3px 10px 3px 36px;
   color: #3a2614;
   max-width: 100%;
   text-shadow: none;
   overflow-wrap: anywhere;
-  background: url('/assets/matches/props-atlas.webp') no-repeat;
-  background-size: 458.19% 1072.386%;
-  background-position: 66.02% 8.778%;
-  background-origin: content-box;
-  background-clip: content-box;
+}
+[data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 18px;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url('/assets/matches/word/answer-slip.webp') 17 fill / 5px stretch;
+  filter: drop-shadow(0 1px 2px #000a);
 }
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::before {
   content: '';
@@ -313,4 +405,30 @@
   background-size: 400% 400%;
   background-position: 33.3333% 0%;
   filter: drop-shadow(0 1px 2px #000a);
+}
+/* The piece beside the entry: its words in two short lines beside the piece at every width, never squeezed to a
+   letter a line, and the entry takes the rest of the row. This sheet loads before match.css, so the rule outranks the
+   30% cap there by one more class. */
+#game
+  .match-panel[data-match-layout='word']:not([data-arrange='side'])
+  .match-dock.match-dock
+  > .match-controls[data-match-style='word-guess']:has(.match-prop-piece-token) {
+  flex: 0 0 auto;
+  max-width: 45%;
+}
+#game [data-match-layout='word'] .match-dock .match-control.match-prop-piece-token {
+  padding: 3px 6px;
+  text-align: start;
+}
+#game [data-match-layout='word'] .match-dock .match-prop-piece-token > .match-token-label {
+  flex: 0 0 auto;
+  width: 6.2em;
+  font-size: 13px;
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+/* A long entry label, such as the first answer's, wraps between words, never inside one. */
+#game [data-match-layout='word'] .match-dock .match-entry > label {
+  word-break: keep-all;
 }
