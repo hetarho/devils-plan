@@ -2425,15 +2425,20 @@
           "Reload, then log out"
         ],
         "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-        "observed": "Not run: this unit has no browser tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+        "observed": "On the isolated candidate in Chromium at 1280 × 800 and 380 × 780, the collapsed admin fold and entire primary button were within the viewport. A test password logged in, reload restored admin mode, and logout restored the password form at both widths.",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.tmp/workspace-themes-joint-qa/.tmp/admin-desktop-login.png",
+          "/home/deep/haeram/devils-plan/.tmp/workspace-themes-joint-qa/.tmp/admin-phone-login.png",
+          "/home/deep/haeram/devils-plan/.tmp/workspace-themes-joint-qa/.tmp/admin-desktop-logout.png",
+          "/home/deep/haeram/devils-plan/.tmp/workspace-themes-joint-qa/.tmp/admin-phone-logout.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
         "duplicationReason": ""
       },
       {
