@@ -72,6 +72,7 @@
 | T234 | go1208 | gusta-session-start-go1208-6a5163c0 | a2682b417b80 | 2026-12-08T11:34Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
 - 261208 T222 done
 - 261208 T249 done
@@ -91,4 +92,3 @@
 - 261208 T247 done
 - 261208 gusta-update-ssot ADMIN r4 (ADMIN-5✎ ADMIN-7+ practice observe mode); gusta-create-task ADMIN → T247 T248
 - 261208 gusta-update-ssot ADMIN start (practice observe mode request)
-- 261208 T212 done
