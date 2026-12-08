@@ -8,25 +8,33 @@ The answer pool in `answers.txt` contains 500 original envelope words. The build
 
 The broadcast describes meaning overlap, co-occurrence and relationships. Its exact model and coefficients are unverified. This implementation estimates them from published clues. [Broadcast scoring evidence](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md)
 
-The direct score combines Korean fastText, dictionary senses, lexical relations, compound heads and sentence co-occurrence. The contextual model also measures shared Wikipedia articles. Each article gives a smaller vote as its number of distinct nouns grows. For each answer, the builder follows up to eight informative nouns in its dictionary definitions into the article index and averages the two strongest links to the clue. This recovers connections such as 나무 → 식물 → 삼투압. An unglossed hint can use that path when the answer and hint also share article evidence.
+Each hint gets one similarity S, the sum of non-negative weights times nine signals: Korean fastText cosine, sentence co-occurrence, shared Wikipedia articles (each article gives a smaller vote as its number of distinct nouns grows), the indirect path through the nouns in the answer's definitions (나무 → 식물 → 삼투압), compound heads, and, per dictionary sense of the answer, the gloss similarity, the definition vector, the lexical relation and the definition anchors. Every signal passes one global rarity transform that is the same for all answers, so more evidence on any signal never lowers S.
 
-A hint can start guessing through close definitions, direct evidence backed by meaning, or a fitted transition score with corroboration from the dictionary or related articles. If fastText ranks a hint highly while the other signals are weak, the ordinary score is discounted. Ordinary scores are fitted per clue with additional weight on examples below 60%. Near the bottom of the scale, sentence co-occurrence can adjust the score by a few points. Ordinary clues stay at or below 94.5%, and an exact answer scores 100%.
+A homonym answer scores a hint by its closest sense: the sense-bound signals are computed per dictionary sense and the largest S counts. Word-level signals cover senses the dictionary lacks.
 
-Computer presenters draw from familiar dictionary nouns, envelope words, and transparent compounds in the answer's definition. The shortlist favors concrete characteristics and words associated with the intended dictionary sense. Related envelope words help distinguish meanings such as 북 the instrument and 북 as a direction. Later hints also favor words whose scores narrow the plausible answers given the clues already shown. For answer words with too few familiar decisive clues, [reviewed clues](reviewed-clues.tsv) add familiar openers and direct links that can start guessing. The reviewed rows belong to the game's answer pool and are separate from the broadcast calibration.
+One non-decreasing curve turns S into the percentage, and the exact answer scores 100%. There is no transition gate, cap, penalty, per-clue correction or reviewed-clue floor, so the number of hints at 95% or more differs per answer (least 0, median 2, most 56; 59 of the 500 answers have none).
 
-## Broadcast calibration
+The weights and the curve are fitted together on the 54 scoreable broadcast clues, with weights bounded at 0 and a ridge toward equal weights chosen by whole-answer held-out error. The fit sees no single clue's correction. The 54 clues cannot tell the nine weights apart, so they stay near equal (0.085 to 0.128).
 
-The 55 transcribed clues contain 21 scores of at least 95%. All 21 are scoreable. Among the other 34 clues, 딱딱함 falls outside the noun vocabulary. Three reference answers are in the envelope pool. Other reference answers, including 나무, are evaluated by the same builder. [Episode 11 captions](https://www.subtitlecat.com/subs/1813/The.Devil%27s.Plan.S03E11.en.html) · [Korean practice examples](https://namu.moe/w/데블스%20플랜:%20데드%20어게인/5일차)
+Computer presenters draw from familiar dictionary nouns, envelope words, and transparent compounds in the answer's definition. The shortlist favors concrete characteristics and words associated with the intended dictionary sense. Related envelope words help distinguish meanings such as 북 the instrument and 북 as a direction. Later hints also favor words whose scores narrow the plausible answers given the clues already shown. [Reviewed clues](reviewed-clues.tsv) raise a word's relevance as a presenter hint only and never a score.
+
+## Checks
+
+The build prints three checks.
+
+1. Orderings. `orderings.tsv` holds 80 pairs a typical person ranks without hesitation, written before the first fit and never used to fit. 72 are scoreable and 6 flip: 콩 검은콩 < 소금, 상어 백상아리 < 바다, 도마 칼 < 접시, 침대 이불 < 소파, 수박 여름 < 겨울, 생선 고등어 < 닭. No word rule corrects them.
+2. Korean WS-353. Spearman correlation of S with the human scores is 0.687 on 325 of 353 pairs (fastText alone 0.631, BGE-M3 0.582, e5-small 0.416). The Korean translation of WS-353 is not committed: its source and license were not confirmed, so the build takes it as `--benchmark ws353.csv` (columns `word 1`, `word 2`, `kor_score`) like its other external inputs.
+3. Broadcast transitions. The 55 transcribed clues contain 21 scores of at least 95%, and 딱딱함 falls outside the noun vocabulary. Whole answer groups are held out. [Episode 11 captions](https://www.subtitlecat.com/subs/1813/The.Devil%27s.Plan.S03E11.en.html) · [Korean practice examples](https://namu.moe/w/데블스%20플랜:%20데드%20어게인/5일차)
 
 | Validation on 16 answer groups | High clues reaching 95% | Premature transitions | Error below 95% | Error below 60% |
 | --- | ---: | ---: | ---: | ---: |
-| Previous model, held-out answers | 20/21 | 11/33 | 8.74 pp | 2.60 pp |
-| Balanced model, held-out answers | 16/21 | 3/33 | 7.26 pp | 1.90 pp |
-| Balanced model, fitted to all observations | 17/21 | 3/33 | 6.64 pp | 1.40 pp |
+| r33 previous model, held-out answers | 20/21 | 11/33 | 8.74 pp | 2.60 pp |
+| r33 balanced model, held-out answers | 16/21 | 3/33 | 7.26 pp | 1.90 pp |
+| r33 balanced model, fitted to all observations | 17/21 | 3/33 | 6.64 pp | 1.40 pp |
+| This build, held-out answers | 3/21 | 2/33 | 17.19 pp | 36.32 pp |
+| This build, fitted to all observations | 3/21 | 0/33 | 14.78 pp | 33.80 pp |
 
-The table compares runs on the same source data. The previous published run reached 21/21 high clues. Both error columns measure mean absolute error, and the below-60% column has five observations. Coefficients were fitted with whole answer groups held out, and candidate settings were compared on this small set. The figures measure this sample and still show a trade-off in high-clue recall.
-
-The final fit gives 나무–삼투압 47.5% (broadcast 48.5%), 나무–물 81.5% (78.5%), and 우비–소설 3.5% (5%). Scripted game checks cover rare player hints, the 95% transition, familiar bot hints, and the closest-word reveal.
+Both error columns are mean absolute error, and the below-60% column has five observations. The curve is the closest non-decreasing fit, so it stays low at the top where S ranks the broadcast clues loosely. Dropping the gates, caps and per-clue corrections costs the earlier fit's agreement with the broadcast; the orderings follow closeness instead (GAMES-16). 파리 scores 프랑스 94.0%, 런던 89.0%, 영국 83.5% and 이탈리아 83.0%.
 
 - Korean vectors are from fastText's CC and Wikipedia model. The derived association data is provided under CC BY-SA 3.0. [Model and authors](https://fasttext.cc/docs/en/crawl-vectors.html) · [License](https://creativecommons.org/licenses/by-sa/3.0/)
 - Noun entries are from the MeCab-Ko-Dic seed dictionaries listed below at `df15a487444d88565ea18f8250330276497cc9b9`. [Dictionary](https://github.com/erip/mecab-ko-dic/tree/df15a487444d88565ea18f8250330276497cc9b9/seed) · [License](LICENSE-MeCab-Ko-Dic)
@@ -35,11 +43,12 @@ The final fit gives 나무–삼투압 47.5% (broadcast 48.5%), 나무–물 81.
 
 The glossary encoder uses the quantized ONNX model and tokenizer from the same multilingual E5 release. [Model and files](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx)
 
-To rebuild, install NumPy, SciPy, PyArrow, ONNX Runtime and tokenizers. Provide the Korean `cc.ko.300.vec.gz` text model and MeCab-Ko-Dic seed files in this order, plus the dictionary ZIP and Wikipedia shards.
+To rebuild, install NumPy, SciPy, PyArrow, ONNX Runtime and tokenizers. Provide the Korean `cc.ko.300.vec.gz` text model and MeCab-Ko-Dic seed files in this order, plus the dictionary ZIP, the Wikipedia shards and, for the WS-353 check, the benchmark CSV.
 
 ```sh
 python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
   NNG.csv Foreign.csv NNP.csv Group.csv Place.csv Wikipedia.csv Person.csv \
   --dictionary krdict.zip --corpus wiki/*.parquet \
-  --gloss-model model_qint8_avx512_vnni.onnx --gloss-tokenizer tokenizer.json
+  --gloss-model model_qint8_avx512_vnni.onnx --gloss-tokenizer tokenizer.json \
+  --benchmark ws353.csv
 ```
