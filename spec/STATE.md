@@ -15,21 +15,10 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 6 | 6 | - | 0 |
-| DESIGN | 10 | 9 | DESIGN-7✎ DESIGN-11+ | 0 |
+| ARCH | 7 | 7 | - | 0 |
+| DESIGN | 10 | 10 | - | 0 |
 | GAMES | 30 | 30 | - | 0 |
 | PLAY | 15 | 15 | - | 1 |
-
-## review
-| id | st |
-|---|---|
-| ui-motion-261204 | converted@261204 |
-| play-sheet-261204 | converted@261204 |
-| stage-fit-261204 | converted@261204 |
-| picture-props-261205 | converted@261205 |
-| safari-screens-261205 | converted@261205 |
-| play-info-261206 | converted@261206 |
-| live-information-261207 | converted@261207 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |

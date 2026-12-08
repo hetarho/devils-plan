@@ -18,7 +18,7 @@
 
 - PLAY-7 [o] Open a room in one of three modes: casual, tournament or practice.
   - Casual is the open lobby. The host picks one game at a time and earned pieces carry over to the next game. →~GAMES-6
-  - Tournament takes 2 to 16 players through days of one main match and one prison match in the reference order. Eliminated players wait in exile and one of them can return for the last day. Two finalists play a best-of-three final. `games/tournament.mjs` owns the day order, the cut sizes and the exile, hidden trial and alliance token rules.
+  - Tournament takes 2 to 16 players through days of one main match and one prison match in the reference order. Eliminated players wait in exile and one of them can return for the last day. Two finalists play a best-of-three final. `apps/server/src/modes` owns the day order, the cut sizes and the exile, hidden trial and alliance token rules.
     - The hidden trial takes one challenger a day. A tournament keeps no prize pool, so a passer earns the ten pieces whichever reward is chosen.
   - Practice is one person's room. It stays off the room list and admits nobody else. Any game can start in it, and computers fill the seats of a game that needs opponents.
 
@@ -44,8 +44,7 @@
 - PLAY-13 [o] A player who closes or reloads the tab returns to the same room and seat on the same device while the room exists, without entering the ID again.
   - A new tab resumes the device's seat only while no other open tab holds it; otherwise it enters as a new player ← one device can still seat several players
   - Leaving the room ends the resume
-  - Applies from the cutover; the legacy site keeps its per-tab membership →~ARCH-1
-- PLAY-14 [o] A site update keeps the rooms in play. An open app keeps its current screen and loads the new version at its next screen change. Applies from the cutover. →~ARCH-13
+- PLAY-14 [o] A site update keeps the rooms in play. An open app keeps its current screen and loads the new version at its next screen change. →=ARCH-8
 
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
@@ -53,17 +52,3 @@
 
 ## chg
 - r15 261207 PLAY-13+ Resume the same room and seat on the same device after the tab closes. PLAY-14+ Keep rooms through a site update and reload open apps at the next screen change.
-- r14 261207 PLAY-12✎ Public countdown uses the ordinary status text → give it the first position and high-contrast digits above the board on narrow screens.
-- r13 261207 PLAY-12+ Show the public turn countdown during other players' turns.
-- r12 261207 PLAY-11+ Put the final standings at the top of the narrow-screen result sheet.
-- r11 261207 PLAY-10+ Keep match scores on tables that already display them and show the labeled cumulative room score in game information and results.
-- r10 261207 PLAY-9✎ The 한 판 더 choice lists the difficulties only → it also shows the values of the chosen level.
-- r9 261206 PLAY-9+ Practice results offer 한 판 더 for the same game at a game difficulty chosen there.
-- r8 261205 PLAY-8+ Private gameplay warnings and turn refresh.
-- r7 261204 PLAY-7✎ Any number of trial attempts in a day → one challenger a day.
-- r6 261204 PLAY-2✎ PLAY-3✎ PLAY-6✎ PLAY-7+ Host-chosen 3, 5 or 7 cube rounds → one board. Immediate retry until all solve → 20-second lock and closing at all but one. One-player starts for every game → two seats for games that need opponents. Add casual, tournament and practice modes.
-- r5 261203 PLAY-3✎ Preselected series and automatic bot fills → persistent lobby and one game at a time with chosen bot seats.
-- r4 261203 PLAY-2✎ PLAY-3✎ PLAY-6✎ One submission and host advance → retry until all solve, shared solve order and automatic countdown.
-- r3 261203 Record the evidence, local decisions and acceptance for cube counting.
-- r2 261203 Replace the immediate solo screen with room entry and change the puzzle to continuously rotating total-count assemblies.
-- r1 261203 initial

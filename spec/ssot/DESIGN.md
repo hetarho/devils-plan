@@ -54,12 +54,3 @@
 
 ## chg
 - r10 261206 DESIGN-7✎ DESIGN-11+ Facts a decision rests on put away or left in captions with what is only consulted → shown on the table where the move is made and never put away. Game objects drawn as pictures from the atlases, read values as text over them.
-- r9 261206 DESIGN-10+ Tab icon, home-screen icons and a link preview card with the four-tile mark.
-- r8 261204 DESIGN-7✎ DESIGN-9+ A status line that grows by a row when the turn clock shows → one height with the clock's room kept. Wall Go board that resizes with the seats, the prompt and the buttons → one size and place for the whole game.
-- r7 261204 DESIGN-8+ Symmetry Puzzle bench: one free tabletop with colour tabs, a turn handle, snap marks and no symmetry hints.
-- r6 261204 DESIGN-7✎ Zones that scroll inside themselves and a status panel beside the table at every size → one screen with no scrolling: the table and my move stay, what is only consulted opens in a sheet, fit is measured and kept above legible sizes. The catalogue list inside a scrolling page → one page with its start button in view.
-- r5 261204 DESIGN-4✎ DESIGN-7+ Layer tables for the Either Or cube stage → the turning assembly. Page-length game screens → one play shell that fits the viewport: a scaling table, docked actions, and standings, records and rules in the status panel.
-- r4 261204 DESIGN-5✎ Walnut, lacquer and engraved cards → Wall Go palette, matte pieces and diagram-led cards. Highlight all valid slots and keep the board stationary during card edits.
-- r3 261204 DESIGN-6✎ Auction Bingo tokens and Secret Code stamps → Secret Code stamps and Memory Poker card faces, backs and markers.
-- r2 261204 DESIGN-5+ Card Janggi table and movement cards. DESIGN-6+ auction tokens and code card stamps.
-- r1 261203 initial

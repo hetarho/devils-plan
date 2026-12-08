@@ -2,12 +2,12 @@
 > st:open@261207 | stage:1 | Let players keep, replay and share their recent matches
 
 ## vision
-- Players want to look back at their recent matches and show a match to someone else. With the rebuild's deterministic engines (ideation/done/arch-rebuild), a replay is the seed and the actions run again.
+- Players want to look back at their recent matches and show a match to someone else. With the deterministic engines (ARCH-7), a replay is the seed and the actions run again.
 - Bot calibration (GAMES-20) needs real human play. On 261206 service records were rejected for the human comparison because no privacy policy existed; this document is that policy.
-- Owner, 261207: keep this as ideation only for now and do not task it with the rebuild.
+- Owner, 261207: keep this as ideation only until the owner schedules it.
 
 ## explored
-- [o] Identity: the anonymous device ID from the rebuild; no sign-up
+- [o] Identity: the anonymous device ID (ARCH-8); no sign-up
 - [o] Each person keeps their latest 50 matches. A replay links to a list of owners; deleting a match removes it from my list only; a replay with no owners left is deleted ← owner, 261207: saves database space
 - [x] Deleting a match deletes it for every participant ← one person would erase other people's records
 - [o] Screens: 내 기록 list (date, game, rank), delete, replay viewer and sharing
