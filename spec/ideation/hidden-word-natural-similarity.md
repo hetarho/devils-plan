@@ -1,5 +1,5 @@
 # IDEATION hidden-word-natural-similarity
-> st:open@261208 | stage:1 | Hidden Word scores that feel right and reach 95% naturally
+> st:ready@261208 | stage:1 | Hidden Word scores that feel right and reach 95% naturally
 
 ## vision
 - With the insect 파리 as the answer, 프랑스 scored 71.5% and 영국 75.5%. A rebuild of that column showed why. 프랑스 starts at 97.5%. It loses 14.0 to the fitted correction, whose fastText slope is −47, and 12.0 to the penalty for hints without dictionary support. Hints closer to Paris score lower: 런던 67.5 < 프랑스 71.5 < 영국 75.5 < 독일 79 < 이탈리아 80.

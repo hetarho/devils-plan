@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r33 | Original family games inspired by the previously researched Season 3 catalogue
+> r34 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -107,7 +107,13 @@
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
-  - Hidden Word scores direct and indirect associations through shared concepts. Calibrate against the full range of broadcast scores. Evaluate on entire withheld answer groups and report missed transitions, premature transitions, and per-clue error on ordinary and low scores.
+  - Hidden Word scores each hint by one similarity value, so a closer hint never scores lower and only closeness reaches 95%. ← the broadcast fit gives way to orderings that follow closeness
+    - The similarity combines direct and indirect associations through shared concepts. Every signal enters with a non-negative weight, so more evidence on any signal never lowers a score.
+    - A homonym answer scores a hint by its closest sense.
+    - One monotone curve turns the similarity into the percentage, and the exact answer scores 100%. No transition gate, cap, penalty or per-clue correction applies.
+    - The number of hints at 95% or more follows the similarity and differs per answer. No fixed count or minimum applies.
+    - The broadcast scores fit only the signal weights and the curve, never single clues. Evaluate on entire withheld answer groups.
+    - Report three checks: an intuitive ordering set with no flipped pair; Spearman correlation with a Korean human similarity benchmark (WS-353); the broadcast's missed transitions, premature transitions and per-clue error on ordinary and low scores.
   - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun.
   - See the [Hidden Word episode evidence and room acceptance](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md).
   - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261204-bcast.md) lists the evidence.
@@ -232,6 +238,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r34 261208 GAMES-16✎ Hidden Word scores fitted to each broadcast clue with gates, caps and penalties → one similarity value per hint with non-negative signal weights, the closest sense of a homonym and one monotone curve, checked by an intuitive ordering set, a human benchmark and the broadcast.
 - r33 261208 GAMES-10✎ Secret Code checks that the four labels are submitted in alphabetical order → the rack sorts its cards alphabetically and a typed code is read in any letter order and either case.
 - r32 261208 GAMES-10✎ GAMES-21✎ GAMES-2✎ GAMES-8✎ GAMES-11✎ GAMES-15✎ GAMES-16✎ GAMES-19✎ GAMES-20✎ three levels below the broadcast and a level control on every game → five steps up to the broadcast, "-" without steps.
 - r31 261208 GAMES-2✎ One picker page with kind filters and a start bar under the list → the list of every game, then a second step for the chosen game's settings and start.
