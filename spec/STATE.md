@@ -28,7 +28,6 @@
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
 | T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
-| T214 | Secret Code: letter numbering and broadcast-style conditions | GAMES | T204 | doing@261208.go1208 | - |
 | T215 | Divine Test steps: 3×3, 5×5 and 7×7 | GAMES | T204 | todo | - |
 | T216 | Equation Tower: goals 1 to 6 moves away | GAMES | T204 | todo | - |
 | T218 | Piece Puzzle steps: 4 to 8 pieces | GAMES | T204 | todo | - |
@@ -43,7 +42,7 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
-- gusta-implement-task T214
+- gusta-implement-task T215
 - gusta-implement-task T210
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
