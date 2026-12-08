@@ -2635,7 +2635,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3915348
     },
-    "phase": "preparing",
+    "phase": "checking",
     "land": "main",
     "base": "e54f76f5c044967b04b37efedfb2f190d7d26409",
     "cohort": [
@@ -2691,10 +2691,15 @@
     ],
     "at": "2026-12-08T10:07:46.050Z",
     "deadline": "2026-12-08T11:07:35.116Z",
-    "candidate": null,
+    "candidate": "a5f466dc67bcbf19e4494dafe0928338be8dafc1",
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-0abe0b34-c8b7-4ea0-9426-905aacdde6e8",
+    "branch": "integration/0abe0b34-c8b7-4ea0-9426-905aacdde6e8",
+    "version": {
+      "skipped": "off"
+    }
   },
   "history": [
     {
