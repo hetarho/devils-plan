@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r17 | A shared game lobby and an original spatial puzzle for family and friends
+> r18 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -28,7 +28,7 @@
 
 - PLAY-9 [o] A finished practice game offers 한 판 더 beside 다른 게임 연습하기. It starts the same game again at a game step chosen on the results screen, without going through the game picker. →!PLAY-7
   - The choice lists the five game steps and preselects the step just played. It shows the values of the chosen step as the game picker does. A game without steps shows "-" there and offers no choice. Choosing 한 판 더 starts the new game at once. →!GAMES-21
-  - The new game keeps the progression variant just played, such as the Count the Rectangles exile match. Computers fill the seats as at any practice start and keep the room bot level. The choice changes only the game step. →~GAMES-11
+  - The new game keeps the progression variant just played, such as the Count the Rectangles exile match. Computers fill the seats as at any practice start, each keeping its own bot level or AI choice. The choice changes only the game step. →~GAMES-11 →~ADMIN-2
   - The new game starts as a practice rematch does: fresh scores, the room starting pieces, and no reservations or bonuses. →=GAMES-6
   - Casual and tournament results keep their current actions.
 
@@ -56,6 +56,7 @@
 - Practice → pick a game → play → results → (한 판 더 at a chosen step → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r18 261208 PLAY-9✎ 한 판 더 computers kept the room bot level → each computer seat keeps its own bot level or AI choice.
 - r17 261208 PLAY-9✎ 한 판 더 offered the game difficulties of the picker → the five game steps, or "-" for a game without steps.
 - r16 261208 PLAY-13✎ a held seat refused every resume → a reload or reconnect of the same tab takes its seat back from its earlier held connection; a resuming reload shows reconnecting, not the room list. PLAY-15+ notice a silently dropped connection within 10 s (5 s after the tab is shown or goes online) and reconnect.
 - r15 261207 PLAY-13+ Resume the same room and seat on the same device after the tab closes. PLAY-14+ Keep rooms through a site update and reload open apps at the next screen change.

@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r35 | Original family games inspired by the previously researched Season 3 catalogue
+> r36 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -79,11 +79,14 @@
     | `hard` | 어려움 |
     | `expert` | 아주 어려움 |
   - Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat any of the five levels. The seat can return to the room default. Keep the seats and their selections when the group returns to the lobby.
-  - In practice mode, show the five bot levels when the selected game and progression add computer seats. Start practice with the chosen room bot level and keep it when the player returns to the picker or plays the same game again. Keep the game difficulty independent. →~PLAY-7 →~PLAY-9
+  - In practice mode, show one bot level menu for each computer seat the selected game and progression add, named `컴퓨터 1`, `컴퓨터 2` … as the seats will be named, in that order. One computer seat shows one menu. Each menu starts at the practice bot level, normal by default, and the start seats each computer at its own menu's choice. ← the lobby's per-seat rule, in every game →~PLAY-7
+  - Keep each seat's choice when the player returns to the picker or plays the same game again. Keep the game difficulty independent. →~PLAY-9
+  - Practice compatibility: a start that names one bot level or AI choice for every computer, from an older app, is still accepted. A computer seat without its own choice uses the room bot level.
   - Compatibility: stored and requested `easy`, `normal` and `hard` keep their names and their place in the order. Older preselected series without a default use the resolved game level. A seat without a valid level uses the room default, then normal. A request that names the game level `easy`, `normal` or `hard` plays game step 1, 3 or 5. →~GAMES-21
   - Every supported game accepts all five levels, both extremes included. Apply each computer's effective level to its solving or answer time and to its decisions. On average a higher level answers no slower and decides no worse than a lower one.
   - Bots of every level keep the original rules, results and public information. They act only through moves a human seat could make and decide only from what their seat may see.
   - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby. All-bot tables at `beginner` and at `expert` finish with valid results in every supported game.
+  - Practice acceptance: in a Wall Go practice the player gives the two computers different levels, starts and sees each act at its own level. Both choices persist after 한 판 더 and after returning to the picker.
 
 - GAMES-12 [o] Start Garden only as the stage after selection five in Either Or, using its current scores, priority and original 114-cell park.
   - Draw on the [episode two transcript](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html). Draft one tile per seat, in ascending incoming score and then priority. Repeat selections are allowed. Collect private attack or defense, mutual benefit (상생) or rivalry (견제), and tree or manhole selections in that order after the draft.
@@ -240,6 +243,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r36 261208 GAMES-11✎ practice: one bot level for every computer seat → one menu per computer seat, named 컴퓨터 1, 컴퓨터 2 … in seat order, each kept on return to the picker and on 한 판 더; a start with one level for all is still accepted.
 - r35 261208 GAMES-10✎ GAMES-1✎ Spot the Difference as a grid of prop photos removed, replaced, turned and recoloured → one illustrated scene of 4×4 regions in three states each, marked with X after a look, its shown part, changes, marks and look time set by step.
 - r34 261208 GAMES-16✎ Hidden Word scores fitted to each broadcast clue with gates, caps and penalties → one similarity value per hint with non-negative signal weights, the closest sense of a homonym and one monotone curve, checked by an intuitive ordering set, a human benchmark and the broadcast.
 - r33 261208 GAMES-10✎ Secret Code checks that the four labels are submitted in alphabetical order → the rack sorts its cards alphabetically and a typed code is read in any letter order and either case.

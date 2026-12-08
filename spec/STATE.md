@@ -17,10 +17,10 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 10 | 10 | - | 0 |
-| DESIGN | 11 | 11 | - | 0 |
-| GAMES | 35 | 35 | - | 0 |
-| PLAY | 17 | 17 | - | 1 |
-| ADMIN | 1 | 1 | - | 0 |
+| DESIGN | 12 | 12 | - | 0 |
+| GAMES | 36 | 36 | - | 0 |
+| PLAY | 18 | 18 | - | 1 |
+| ADMIN | 2 | 2 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -52,8 +52,14 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
+| T239 | Contracts and server: a practice start names each computer seat's choice | GAMES ADMIN PLAY ARCH | - | todo | - |
+| T240 | Practice picker: one menu per computer seat, AI models for admins in Wall Go | GAMES ADMIN PLAY DESIGN | T239 T241 | todo | - |
+| T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
+| T242 | Theme asset setting and CSS asset gating | DESIGN | - | todo | - |
+| T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
 
 ## next
 - gusta-implement-task T202
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
+- gusta-implement-task T239 T241

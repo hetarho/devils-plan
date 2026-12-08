@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r11 | Shared tokens, decorative assets, and game presentation
+> r12 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -46,7 +46,7 @@
   - The row the play shell adds above the table once the game is over, with the button that moves on, is not covered: on a narrow screen the table makes room for it.
 
 - DESIGN-10 [o] Outside the page the site shows its four-tile mark: the browser tab icon, the home-screen icon and the card a shared link unfolds into. →~PLAY-4 →~DESIGN-2
-- DESIGN-11 [o] Draw the objects of a game as pictures from the generated atlases: cards, chips, pieces, seats and their markers, and a control that stands for an object. A value a player reads stays text over the picture. Plain boxes and glyph text do not stand in for an object. An object whose look another decision fixes keeps that look. →~DESIGN-5 →~DESIGN-6 →~DESIGN-8
+- DESIGN-11 [o] In illustrated themes, draw the objects of a game as pictures from the generated atlases: cards, chips, pieces, seats and their markers, and a control that stands for an object. A value a player reads stays text over the picture. Plain boxes and glyph text do not stand in for an object. An object whose look another decision fixes keeps that look. →~DESIGN-5 →~DESIGN-6 →~DESIGN-8
   - The mark is the header's 2×2 tiles with the same tilt, the two diagonal tiles lit amber, drawn as a lit object on the charcoal surface. It stays recognisable at 16 px.
   - The tab icon is a rounded charcoal badge, so it reads on light and dark tab bars. Home-screen icons are opaque and keep the mark inside the central safe circle, so platform masks never cut it.
   - A shared link shows a 1200×630 card: the wordmark 두뇌게임 in the display face (→!DESIGN-1), the site description, and the mark on the charcoal table. The card's words are set in the font, not drawn into the art.
@@ -56,9 +56,14 @@
   - Remember the selection on this browser. Use the default when the preference is missing or unavailable.
   - Define the names, chrome, palette, and presentation preferences in a shared theme catalog. Screens consume shared style tokens and use the same controls and game state in every theme.
 
-- DESIGN-13 [o] Give the terminal a prompt and the editor a file tab, with flat surfaces, monospace type, and a matching browser tab title. Reduce decorative game art, sound, and effects in both themes.
+- DESIGN-13 [o] Give the terminal a prompt and the editor a file tab, with flat surfaces, monospace type, and a matching browser tab title. Use the image-free setting in both themes, with quiet sound and effects. →!DESIGN-14
   - Keep controls, instructions, alerts, and playable pieces readable and distinguishable. Returning to the default restores the player's sound choice.
 
+- DESIGN-14 [o] A theme declares whether it uses image assets. Illustrated themes show their complete artwork. Image-free themes use CSS and text on shared surfaces, seats, scoreboards, cards, and controls, including assets local to a game.
+  - Keep visual game information and interactions available in an image-free theme. Plain marks distinguish represented objects and observation variants. Generated geometry may remain where the shape is the question.
+  - Apply the choice during play. The selected artwork and its fallback share the same layout, values, and round state.
+
 ## chg
+- r12 261208 DESIGN-11✎ DESIGN-13✎ DESIGN-14+ Reduced decorative artwork → a catalog setting for all image assets, with CSS and text in the terminal and editor.
 - r11 261208 DESIGN-7✎ DESIGN-12+ DESIGN-13+ Sound switch alone → compact theme and sound controls during narrow play. Add persistent terminal and code editor presentations.
 - r10 261206 DESIGN-7✎ DESIGN-11+ Facts a decision rests on put away or left in captions with what is only consulted → shown on the table where the move is made and never put away. Game objects drawn as pictures from the atlases, read values as text over them.
