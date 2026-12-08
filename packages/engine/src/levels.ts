@@ -136,8 +136,11 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('picks', '찾을 국기', '개', [3, 3, 5, 6, 6], 'up'),
     entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, true, true], 'on'),
   ),
-  // GAMES-16 fixes 20 seconds at normal, longer on easy and shorter on hard.
-  'memory-hands': values(entry('observe', '카드 보는 시간', '초', [24, 24, 20, 14, 14], 'down')),
+  // GAMES-10: 9, 12 and 16 face-up cards, shown for 30 seconds and then 25 and 20 at the broadcast's 16 cards.
+  'memory-hands': values(
+    entry('cards', '카드 수', '장', [9, 12, 16, 16, 16], 'up'),
+    entry('observe', '카드 보는 시간', '초', [30, 30, 30, 25, 20], 'down'),
+  ),
   // GAMES-10 and GAMES-16: Count the Rectangles plays these values in the main match, the exile match and inside Either Or.
   'rect-sum': values(
     // Step 5 is an irregular board cut from a 7×7 box (RECT_IRREGULAR_BOX), as in the broadcast's episode 1 boards.

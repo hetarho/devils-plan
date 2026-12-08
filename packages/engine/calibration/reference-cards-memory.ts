@@ -63,8 +63,10 @@ export interface CardView {
   boards?: { label?: string; cells: CardCell[] }[];
 }
 
-export const boardNamed = (view: CardView, label: string) =>
-  view.boards?.find((entry) => entry.label === label);
+export const boardNamed = (view: CardView, label: string | RegExp) =>
+  view.boards?.find((entry) =>
+    typeof label === 'string' ? entry.label === label : label.test(entry.label ?? ''),
+  );
 
 /** Legal moves of the seat's own view: its controls and the board cells it may press (Memory Poker's marker positions). */
 export const legalMoves = (view: CardView): Move[] =>
@@ -133,6 +135,7 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
   let held: Card[] | undefined;
   let marks: number[] | undefined;
   let startAt = 0;
+  let boardSize = 16;
   return {
     plan(rawView: unknown, now: Millis): Plan | null {
       const view = rawView as CardView;
@@ -140,10 +143,11 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
         view.phase === 'observe' ||
         (view.phase === 'poker' && view.title?.includes('위치를 기억') === true);
       if (observing) {
-        const faces = shownCards(boardNamed(view, '16장 게임판'));
+        const faces = shownCards(boardNamed(view, /^\d+장 게임판$/));
         const key = faces?.map((card) => `${String(card.rank)}${card.suit ?? ''}`).join('|');
         if (faces && key !== seen) {
           seen = key;
+          boardSize = faces.length;
           held = random.shuffle(faces).slice(0, POKER_CAPACITY);
           marks = undefined;
         }
@@ -168,7 +172,7 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
         );
         marks = best?.pair ?? [];
         if (random.int(1, 100) <= POKER_MISREMEMBER) {
-          const unknown = Array.from({ length: 16 }, (_, index) => index).filter(
+          const unknown = Array.from({ length: boardSize }, (_, index) => index).filter(
             (index) => !(held ?? []).some((card) => card.index === index),
           );
           marks[random.int(0, 1)] = random.pick(unknown);
