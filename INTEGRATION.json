@@ -2845,10 +2845,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-wallai-d5c9d98e",
-      "head": "f3d64049edfae88ba114ebaae285b20e0d470627",
+      "head": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-08T12:46:23.886Z",
+      "status": "working",
+      "at": "2026-12-08T13:06:18.156Z",
       "agentChecks": [
         {
           "id": "T254-gate",
