@@ -78,6 +78,7 @@
 | T236 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 2026-12-08T13:10Z |
 
 ## log
+- 261208 3331478 landed on main after pnpm test (1238 passed, 15 skipped); CI/CD 48067690146 and Chromium/WebKit E2E 48067690418 passed
 - 261208 T236 done
 - 261208 fix browser tests: wait for the drawn Spot scene and drag a stable Symmetry tile
 - 261208 T259 done
@@ -97,4 +98,3 @@
 - 261208 T210 done
 - 261208 T218 done
 - 261208 T216 done
-- 261208 T215 done
