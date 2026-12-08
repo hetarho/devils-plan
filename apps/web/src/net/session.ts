@@ -28,12 +28,14 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
   const hello = (): ClientMessage => {
     const resume = identity.resume();
     resuming = resume?.room ?? null;
+    const admin = identity.adminToken();
     return {
       type: 'hello',
       deviceId: identity.deviceId(),
       tab: identity.tabId(),
       version,
       ...(resume && { resume }),
+      ...(admin && { admin }),
     };
   };
 
@@ -42,6 +44,15 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
     switch (message.type) {
       case 'welcome':
         if (message.version !== version) app.updateAvailable(message.version);
+        app.setAdmin(message.admin === true);
+        // A refused token is dropped so it is not sent again (ARCH-14).
+        if (message.admin !== true) identity.clearAdminToken();
+        return;
+      case 'admin':
+        app.setAdmin(message.admin);
+        if (message.admin && message.token) identity.saveAdminToken(message.token);
+        else if (!message.admin) identity.clearAdminToken();
+        app.setNotice(null);
         return;
       case 'view':
         resuming = null;
@@ -121,6 +132,13 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       identity.saveName(name);
       store.getState().setName(name.trim());
       return connection.send({ type: 'room.join', room, name: name.trim() });
+    },
+    /** Asks the server to make this connection admin; the password is sent once and never kept. */
+    adminLogin: (password: string) => connection.send({ type: 'admin.login', password }),
+    adminLogout: () => {
+      // The token goes at once; the server's reply sets the store.
+      identity.clearAdminToken();
+      return connection.send({ type: 'admin.logout' });
     },
     leave: () => connection.send({ type: 'room.leave' }),
   };

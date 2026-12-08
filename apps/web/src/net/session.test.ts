@@ -12,6 +12,7 @@ import {
   TOKEN,
 } from './fake-server.ts';
 import {
+  ADMIN_KEY,
   DEVICE_KEY,
   LAST_ROOM_KEY,
   LEGACY_ID_KEY,
@@ -435,5 +436,61 @@ describe('room creation over HTTP', () => {
     server.last.accept();
     expect(client.join(ROOM, '손님')).toBe(true);
     expect(server.last.sent.at(-1)).toEqual({ type: 'room.join', room: ROOM, name: '손님' });
+  });
+
+  describe('admin mode', () => {
+    const ADMIN = 'A'.repeat(43);
+
+    it('logs in with the password, keeps only the token and logs out', () => {
+      const { server, store, client, local } = setup();
+      server.last.accept();
+      server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE });
+      expect(store.getState().admin).toBe(false);
+      client.adminLogin('secret-pw');
+      expect(server.last.sent.at(-1)).toEqual({ type: 'admin.login', password: 'secret-pw' });
+      server.last.push({ type: 'admin', admin: true, token: ADMIN });
+      expect(store.getState().admin).toBe(true);
+      expect(local.getItem(ADMIN_KEY)).toBe(ADMIN);
+      // The password reaches neither the store nor any storage.
+      expect(JSON.stringify(store.getState())).not.toContain('secret-pw');
+      expect([...local.items.values()].join()).not.toContain('secret-pw');
+
+      client.adminLogout();
+      expect(server.last.sent.at(-1)).toEqual({ type: 'admin.logout' });
+      expect(local.getItem(ADMIN_KEY)).toBeNull();
+      server.last.push({ type: 'admin', admin: false });
+      expect(store.getState().admin).toBe(false);
+    });
+
+    it('shows a wrong password notice and stays a player', () => {
+      const { server, store, client, local } = setup();
+      server.last.accept();
+      client.adminLogin('wrong');
+      server.last.push({
+        type: 'error',
+        message: '비밀번호가 맞지 않아요.',
+        request: 'admin.login',
+      });
+      expect(store.getState().notice).toBe('비밀번호가 맞지 않아요.');
+      expect(store.getState().admin).toBe(false);
+      expect(local.getItem(ADMIN_KEY)).toBeNull();
+    });
+
+    it('sends the stored token in hello and drops a refused one', () => {
+      const local = new MemoryStorage({ [DEVICE_KEY]: DEVICE, [ADMIN_KEY]: ADMIN });
+      const { server, store } = setup({ local });
+      server.last.accept();
+      expect(server.last.sent[0]).toMatchObject({ type: 'hello', admin: ADMIN });
+      server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE, admin: true });
+      expect(store.getState().admin).toBe(true);
+      expect(local.getItem(ADMIN_KEY)).toBe(ADMIN);
+
+      const second = new MemoryStorage({ [DEVICE_KEY]: DEVICE, [ADMIN_KEY]: ADMIN });
+      const other = setup({ local: second });
+      other.server.last.accept();
+      other.server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE, admin: false });
+      expect(other.store.getState().admin).toBe(false);
+      expect(second.getItem(ADMIN_KEY)).toBeNull();
+    });
   });
 });

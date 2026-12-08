@@ -1,4 +1,5 @@
 import {
+  adminTokenSchema,
   deviceIdSchema,
   playerNameSchema,
   roomCodeSchema,
@@ -18,6 +19,8 @@ export interface KeyValueStore {
 }
 
 export const DEVICE_KEY = 'brain-games-device';
+/** The admin status token, beside the device ID (ARCH-14). */
+export const ADMIN_KEY = 'brain-games-admin';
 /** The legacy site's saved player ID; the app reads and keeps it on the same origin (ARCH-13). */
 export const LEGACY_ID_KEY = 'brain-games-id';
 /** The room this device joined last, resumed by a new tab. */
@@ -108,6 +111,17 @@ export function createIdentity({
     renewTab: () => {
       tab = newTabId();
       write(session, TAB_ID_KEY, tab);
+    },
+    /** The stored admin token, or null when none or malformed. */
+    adminToken: (): string | null => {
+      const token = read(local, ADMIN_KEY);
+      return token !== null && adminTokenSchema.safeParse(token).success ? token : null;
+    },
+    saveAdminToken: (token: string) => {
+      write(local, ADMIN_KEY, token);
+    },
+    clearAdminToken: () => {
+      write(local, ADMIN_KEY, null);
     },
     /** The saved player ID that prefills the entry, from the legacy key. */
     name: () => {
