@@ -1,5 +1,5 @@
 # ADMIN Admin mode
-> r2 | An owner-only admin mode that can seat AI decision models as Wall Go computer players
+> r3 | An owner-only admin mode that can seat AI decision models as Wall Go computer players and close rooms
 
 ## decisions
 - ADMIN-1 [o] The ID screen has an admin mode switch. Entering the owner's admin password there makes that browser an admin. →~PLAY-3 →!ARCH-14
@@ -28,17 +28,27 @@
 - ADMIN-4 [o] An AI turn never stalls the game. Without the key, on a failed or illegal answer, or after 10 s, that turn plays the built-in `expert` bot's move.
   - Admins in the room see a short notice for each such turn: `AI 키 없음 — 기본 봇으로 둠` without the key, `AI 응답 실패 — 기본 봇으로 둠` otherwise. Other players see no notice.
   - The server keeps serving every room without the key; only AI turns fall back.
-- ADMIN-5 [o] No AI player in any game other than Wall Go, no AI benchmark or calibration report, and no admin tool beyond the AI seat choice.
+- ADMIN-5 [o] No AI player in any game other than Wall Go, no AI benchmark or calibration report, and no admin tool beyond the AI seat choice and closing a room from the room list.
+  - No closing a practice room, no removing or banning a player, and no deleting records.
+- ADMIN-6 [o] An admin can close any room the room list shows, waiting or in a game, at once. →~PLAY-3 →~PLAY-7 →!ARCH-8
+  - Only an admin sees a `강제 종료` control on each room row. It asks once more, naming the room, before it closes the room. The row keeps its one-line height and the list keeps its one scroll, from a phone to a wide window. →!DESIGN-7
+  - The server refuses a close request from a connection that is not admin. A room that no longer exists, or that the list does not show, gets a short notice.
+  - Closing removes the room from the list at once. Everyone in it, playing or watching, returns to the room list with the notice `관리자가 방을 닫았어요`.
+  - A game in progress ends without a result: its scores and ranking are never recorded. Records kept outside the room stay. →~ARCH-9
+  - The closed room's seat tokens and invite links never enter it again; they get the existing missing-room notice. →=PLAY-13
+  - The server log names only the closed room's code, never a password or a token. →!ARCH-14
 
 ## flow
 - Admin mode: ID screen → admin mode → password → admin(→ turn off → player) | wrong password → notice
 - AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → decision API → move(| fallback `expert` move + admin notice)
 - Practice AI seat: admin → practice picker → Wall Go → each 컴퓨터 n menu(level | AI choice) → start → each computer plays its own choice
+- Close a room: admin → room list → room row `강제 종료` → confirm naming the room → room removed → everyone in it → room list + `관리자가 방을 닫았어요`(| missing room → notice)
 
 ## constraints
 - The admin password, the admin token secret and the OpenRouter key never reach a web client, a log line or the repository in plaintext. →!ARCH-14
 - Tests and CI never call the real decision API. →!ARCH-14
 
 ## chg
+- r3 261208 ADMIN-5✎ no admin tool beyond the AI seat choice → beyond the AI seat choice and closing a room from the room list; ADMIN-6+ an admin closes a listed room at once, everyone in it returns to the room list.
 - r2 261208 ADMIN-2✎ practice: one AI choice filled every computer seat → each computer seat's menu holds its own AI choice; an AI seat shows its AI label in place of the bot mark on the game's seat chips and in the result ranking.
 - r1 261208 initial

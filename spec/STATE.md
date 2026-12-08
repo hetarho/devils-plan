@@ -16,7 +16,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ADMIN | 2 | 2 | - | 0 |
+| ADMIN | 3 | 3 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 12 | 12 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
@@ -56,8 +56,11 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 | T242 | Theme asset setting and CSS asset gating | DESIGN | - | todo | - |
 | T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
+| T244 | Contracts and server: an admin closes a listed room | ADMIN ARCH PLAY | - | todo | - |
+| T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
+- gusta-implement-task T244
 - gusta-implement-task T211
 - gusta-implement-task T205 T219
 - gusta-implement-task T200
