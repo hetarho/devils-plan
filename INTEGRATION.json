@@ -2229,6 +2229,22 @@
       "verificationCommands": [
         "pnpm --filter @archive/web build"
       ]
+    },
+    "82076ffde6d00468dc02d447": {
+      "id": "82076ffde6d00468dc02d447",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "go1208",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-go1208-6a5163c0",
+      "head": "146cf0b451a2cd9df9acfd86f1182cfa3706b51e",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-08T06:45:59.817Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": {
