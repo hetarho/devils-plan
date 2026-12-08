@@ -1,0 +1,291 @@
+/* Both workspace palettes use the same presentation rules. Values come from the theme catalog. */
+:root[data-workspace-theme] {
+  --font-text: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-display: var(--font-text);
+  --ink: var(--workspace-ink);
+  --ink-muted: var(--workspace-muted);
+  --ink-soft: var(--workspace-muted);
+  --ink-amber: var(--workspace-accent);
+  --ink-success: var(--workspace-success);
+  --ink-error: var(--workspace-error);
+  --focus: var(--workspace-accent);
+  --charcoal-texture: none;
+  --frame-texture: none;
+  --frame-small: 1px;
+  --frame-medium: 1px;
+  --frame-large: 1px;
+  --surface-page: linear-gradient(var(--workspace-canvas), var(--workspace-canvas));
+  --surface-panel: linear-gradient(var(--workspace-panel), var(--workspace-panel));
+  --surface-field: linear-gradient(var(--workspace-field), var(--workspace-field));
+  --surface-action: linear-gradient(var(--workspace-raised), var(--workspace-raised));
+  --workspace-hover: color-mix(in srgb, var(--workspace-raised) 85%, var(--ink-amber));
+  --surface-action-active: linear-gradient(var(--workspace-hover), var(--workspace-hover));
+  --surface-quiet: var(--surface-panel);
+  --surface-stage: var(--surface-field);
+}
+
+.theme-picker {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.topbar .theme-picker select {
+  min-block-size: var(--target-size);
+  padding: 4px 6px;
+  border-width: 1px;
+  border-image: none;
+  border-color: currentColor;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.theme-picker-icon,
+.sound-toggle-icon {
+  display: none;
+}
+
+:root[data-workspace-theme] body {
+  background: var(--workspace-canvas);
+}
+
+:root[data-workspace-theme] :is(h1, h2, .display-text) {
+  letter-spacing: normal;
+}
+
+:root[data-workspace-theme]
+  :is(.frame, input:not([type='checkbox'], [type='radio']), select, .topbar) {
+  border-color: var(--workspace-border);
+  border-image: none;
+}
+
+:root[data-workspace-theme] :is(input:not([type='checkbox'], [type='radio']), select) {
+  --frame-width: var(--frame-small);
+}
+
+:root[data-workspace-theme] :is(.topbar, .topbar .theme-picker select) {
+  border-color: var(--workspace-border);
+  background: var(--workspace-field);
+}
+
+:root[data-workspace-theme] .wordmark {
+  align-self: stretch;
+  gap: var(--space-2);
+  padding-inline: var(--workspace-tab-padding);
+  border-inline: var(--workspace-tab-border) solid var(--workspace-border);
+  border-block-start: var(--workspace-tab-border) solid var(--ink-amber);
+  background: var(--workspace-panel);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+:root[data-workspace-theme] .screen.compact {
+  margin-inline: 0 auto;
+  margin-block-start: clamp(var(--space-5), 7vh, var(--space-7));
+}
+
+:root[data-workspace-theme] .screen.compact .form-panel {
+  padding: var(--space-5);
+  border-inline-start: 2px solid var(--ink-amber);
+}
+
+:root[data-workspace-theme] .screen.compact h1 {
+  font-size: clamp(20px, 3vw, 26px);
+}
+
+:root[data-workspace-theme] .workspace-mark {
+  color: var(--ink-amber);
+}
+
+:root[data-workspace-theme] :is(.panel, .mode-card, .primary, .secondary) {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+:root[data-workspace-theme]
+  :is(
+    .game-art,
+    .mode-card .sprite,
+    .mode-note .sprite,
+    .tour-emblem,
+    .tour-trophy,
+    .tour-kind-icon
+  ) {
+  display: none;
+}
+
+:root[data-workspace-theme] :is(.picker-game, .mode-card, .tour-stage:has(> .game-art)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-workspace-theme] .mode-card {
+  justify-items: start;
+  text-align: start;
+  transition: background-color 0.15s;
+}
+
+:root[data-workspace-theme] .mode-card::before {
+  content: none;
+}
+
+:root[data-workspace-theme] .mode-card:hover:not(:disabled) {
+  background-image: var(--surface-action-active);
+  translate: none;
+  filter: none;
+  box-shadow: none;
+}
+
+:root[data-workspace-theme] :is(.mode-card strong, .tour-stage h2, .tour-zone-title) {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-workspace-theme]
+  :is(.mode-card em, .room-mode, .room-row + .room-row, .sheet-head, .sheet-close) {
+  border-color: var(--workspace-border);
+}
+
+:root[data-workspace-theme] :is(.sheet, .tour-day, .tour-zone, .tour-champion) {
+  background: var(--workspace-panel);
+  border-color: var(--workspace-border);
+  border-image: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-workspace-theme] :is(.tour-champion-name, .winner) {
+  background: none;
+  color: var(--ink-amber);
+}
+
+:root[data-workspace-theme] .tour-champion-name {
+  /* The original tournament heading explicitly forces the gradient text color. */
+  color: var(--ink-amber) !important;
+}
+
+:root[data-workspace-theme]
+  :is(.sheet-close, .sheet-head h2, .match-caption, .match-action-heading) {
+  color: var(--ink-amber);
+}
+
+:root[data-workspace-theme] .game-warning {
+  background: var(--workspace-panel);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+:root[data-workspace-theme] #game :is(.match-panel, .match-surface, .match-controls, .info-toggle) {
+  background: var(--workspace-field);
+  border-color: var(--workspace-border);
+  color: var(--ink);
+}
+
+:root[data-workspace-theme] #game .info-toggle {
+  color: var(--ink-amber);
+}
+
+:root[data-quiet-theme] :is(.fx-canvas, .fx-flash, .fx-banner-icon),
+:root[data-quiet-theme] :is(.fx-banner-plate, .primary, .secondary)::after {
+  display: none;
+}
+
+:root[data-quiet-theme]
+  :is(
+    .screen:not([hidden]),
+    .primary:not(:disabled):not([hidden]),
+    .room-row,
+    .lobby-seats li:not(.vacant),
+    .winner:not([hidden]),
+    .observation-clock[data-urgent],
+    .fx-banner,
+    .fx-banner-plate,
+    .tour-stage,
+    .tour-champion-name,
+    .tour-standings li,
+    .tour-ranking li,
+    #standings li
+  ) {
+  animation: none;
+}
+
+:root[data-workspace-theme] .fx-banner {
+  background: transparent;
+}
+
+:root[data-workspace-theme] .fx-banner-plate {
+  padding: var(--space-3) var(--space-5);
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-border);
+}
+
+:root[data-workspace-theme] .fx-banner strong {
+  color: var(--ink);
+  font-size: clamp(16px, 3vw, 24px);
+  text-shadow: none;
+}
+
+:root[data-quiet-theme] .fx-banner.leaving {
+  opacity: 0;
+}
+
+@media (max-width: 540px) {
+  .topbar .topbar-inner {
+    gap: var(--space-2);
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+    justify-content: end;
+    padding-block: var(--space-1);
+  }
+}
+
+@media (max-width: 760px), (max-height: 520px) {
+  /* Reuse the play shell's existing slot at the right of the title. */
+  body:has(#game:not([hidden])) .topbar-actions {
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  body:has(#game:not([hidden])) .topbar :is(.theme-picker, .sound-toggle) {
+    inline-size: 32px;
+    min-inline-size: 32px;
+    min-block-size: 30px;
+    padding: 0;
+  }
+
+  body:has(#game:not([hidden])) .topbar .theme-picker {
+    position: relative;
+    border: 1px solid var(--workspace-border, var(--ink-muted));
+    color: var(--ink-amber);
+    background: var(--surface-field);
+  }
+
+  body:has(#game:not([hidden])) .theme-picker select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  body:has(#game:not([hidden])) .theme-picker:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  body:has(#game:not([hidden])) .topbar :is(.theme-picker-icon, .sound-toggle-icon) {
+    display: inline;
+  }
+
+  body:has(#game:not([hidden])) .topbar .sound-toggle-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
