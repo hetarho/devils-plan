@@ -29,8 +29,7 @@ export const view = z.object({
   dueAt: z.number().optional(),
   help: z.string().optional(),
   boards: z.array(boardSchema),
-  // The second-answer controls are a group without a label.
-  groups: z.array(controlGroupSchema.extend({ label: z.string().optional() })).optional(),
+  groups: z.array(controlGroupSchema).optional(),
   entry: entrySchema.optional(),
 });
 export type View = z.infer<typeof view>;
