@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { findTheme, themes } from '../themes/catalog.ts';
+import { applyTheme, readTheme, saveTheme } from '../themes/preference.ts';
 import { setSound, soundOn } from '../ui/effects.ts';
 
-/** The site bar: wordmark, the sound switch and, on the room screens, the player ID that reopens the entry. */
+/** Site navigation and local presentation controls. */
 export function TopBar({
   name,
   onPlayerMenu,
@@ -9,30 +11,65 @@ export function TopBar({
   name: string;
   onPlayerMenu: (() => void) | null;
 }) {
-  const [on, setOn] = useState(soundOn);
+  const [soundEnabled, setSoundEnabled] = useState(soundOn);
+  const [theme, setTheme] = useState(readTheme);
+  const on = soundEnabled && !theme.quiet;
+  useLayoutEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
   return (
     <header className="topbar">
       <div className="shell topbar-inner">
-        <a href="/" className="wordmark display-text" aria-label="두뇌게임 홈">
-          <span className="brand-icon" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          두뇌게임
+        <a href="/" className="wordmark display-text" aria-label={`${theme.title} 홈`}>
+          {theme.workspace ? (
+            <span className="workspace-mark" aria-hidden="true">
+              {theme.workspace.mark}
+            </span>
+          ) : (
+            <span className="brand-icon" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+          {theme.title}
         </a>
         <div className="topbar-actions">
+          <label className="theme-picker">
+            <span className="theme-picker-icon" aria-hidden="true">
+              ◐
+            </span>
+            <select
+              aria-label="화면 테마"
+              value={theme.id}
+              onChange={(event) => {
+                const selected = findTheme(event.currentTarget.value);
+                saveTheme(selected);
+                setTheme(selected);
+              }}
+            >
+              {themes.map((option) => (
+                <option value={option.id} key={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             className="frame secondary sound-toggle"
             aria-pressed={on}
+            disabled={theme.quiet}
             onClick={() => {
               setSound(!on);
-              setOn(!on);
+              setSoundEnabled(!on);
             }}
           >
-            {on ? '소리 켜짐' : '소리 꺼짐'}
+            <span className="sound-toggle-label">{on ? '소리 켜짐' : '소리 꺼짐'}</span>
+            <span className="sound-toggle-icon" aria-hidden="true">
+              {on ? '♪' : '♪̸'}
+            </span>
           </button>
           {onPlayerMenu && name && (
             <button
