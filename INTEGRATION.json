@@ -2305,10 +2305,11 @@
       "branch": "work/css-only-themes",
       "head": "fd007cb467afd86c5f6a94a25de8f0489a14d648",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T07:10:23.914Z",
+      "status": "paused",
+      "at": "2026-12-08T07:10:26.517Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
