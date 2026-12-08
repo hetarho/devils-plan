@@ -109,10 +109,10 @@ describe('admin and AI message contracts', () => {
     expect(playerViewSchema.safeParse({ botAi: 'nope' }).success).toBe(false);
     expect(roomSettingsSchema.safeParse({ botAi: 'nope' }).success).toBe(false);
     expect(AI_BOTS.map((b) => [b.id, b.api])).toEqual([
-      ['ai-qwen', 'chat'],
-      ['ai-deepseek', 'chat'],
-      ['ai-jev', 'decision'],
       ['ai-pplx', 'decision'],
+      ['ai-jev', 'decision'],
+      ['ai-deepseek', 'chat'],
+      ['ai-qwen', 'chat'],
       ['ai-liquid', 'decision'],
     ]);
     for (const bot of AI_BOTS) expect(aiBotSchema.safeParse(bot.id).success).toBe(true);
