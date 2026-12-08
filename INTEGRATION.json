@@ -2239,7 +2239,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3099565
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "96606d8254341e533874eb03f4896143f258bb75",
     "cohort": [
@@ -2325,14 +2325,210 @@
     "at": "2026-12-08T06:40:22.417Z",
     "deadline": "2026-12-08T13:03:36.638Z",
     "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 215329,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+        "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+          "",
+          "",
+          " Test Files  97 passed (97)",
+          "      Tests  954 passed | 4 skipped (958)",
+          "   Start at  15:42:16",
+          "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      },
+      {
+        "command": "pnpm --filter @archive/web build",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 2975,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+        "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
+        "tail": [
+          "- Using dynamic import() to code-split the application",
+          "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+          "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+          "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+          "",
+          "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+          "",
+          "✓ built in 1.99s"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T226-admin-entry-layout",
+        "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+        "steps": [
+          "Open the ID screen at phone width and at desktop width",
+          "Open the folded 관리자 모드 and log in with the password",
+          "Reload, then log out"
+        ],
+        "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+        "observed": "Not run: this unit has no browser tool.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T231-ai-fallback",
+        "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+        "steps": [
+          "Start the server without OPENROUTER_API_KEY",
+          "Log in as admin and open practice",
+          "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+          "Play a few turns",
+          "Repeat at phone width"
+        ],
+        "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+        "observed": "Not run: this unit has no computer-use tool.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 215329,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+            "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+              "",
+              "",
+              " Test Files  97 passed (97)",
+              "      Tests  954 passed | 4 skipped (958)",
+              "   Start at  15:42:16",
+              "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm --filter @archive/web build",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 2975,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+            "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
+            "tail": [
+              "- Using dynamic import() to code-split the application",
+              "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+              "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+              "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+              "",
+              "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+              "",
+              "✓ built in 1.99s"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-08T06:44:15.027Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
     "branch": "integration/95e80976-82bd-48c2-b722-fbe86e1bc4f6",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
