@@ -2,29 +2,31 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { type ServerMessage, serverMessageSchema } from '@archive/contracts';
 import { serve } from '@hono/node-server';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import WebSocket from 'ws';
 import { createApp } from '../app.ts';
 import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { WS_CONFIG, type WsConfig } from './config.ts';
-import { attachWebSocket, createHub, rawText } from './index.ts';
+import { type HubDeps, attachWebSocket, createHub, rawText } from './index.ts';
 
 const VERSION = 'abc1234';
 const PHONE = 'device-phone-0001';
 const LAPTOP = 'device-laptop-0001';
 const TABLET = 'device-tablet-0001';
+const TAB_X = 'tab-x-0000000001';
+const TAB_Y = 'tab-y-0000000001';
 
 const cleanups: (() => Promise<void> | void)[] = [];
 afterEach(async () => {
   for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
 });
 
-async function setup(config: WsConfig = WS_CONFIG) {
+async function setup(config: WsConfig = WS_CONFIG, hubDeps: Partial<HubDeps> = {}) {
   const clock = { now: () => Date.now() };
   const store = memoryStore();
   const { app, lobby } = createApp({ clock, store, ids: sequenceIds(), version: VERSION });
-  const hub = createHub({ lobby, version: VERSION });
+  const hub = createHub({ lobby, version: VERSION, ...hubDeps });
   const server = await new Promise<Server>((resolve) => {
     const started = serve({ fetch: app.fetch, hostname: '127.0.0.1', port: 0 }, () => {
       resolve(started as Server);
@@ -90,8 +92,14 @@ async function open(url: string, options: WebSocket.ClientOptions = {}) {
         taken.push(message);
       }
     },
-    hello: (deviceId: string, resume?: { room: string; token: string }) => {
-      client.send({ type: 'hello', deviceId, version: VERSION, ...(resume && { resume }) });
+    hello: (deviceId: string, resume?: { room: string; token: string }, tab?: string) => {
+      client.send({
+        type: 'hello',
+        deviceId,
+        version: VERSION,
+        ...(tab && { tab }),
+        ...(resume && { resume }),
+      });
     },
   };
   return client;
@@ -192,6 +200,88 @@ describe('WebSocket views', () => {
     const after = await open(url);
     after.hello(PHONE, resume);
     expect((await after.drain())[1]).toMatchObject({ type: 'error', request: 'hello' });
+  });
+
+  it('hands a held seat to the same device and tab, and refuses another tab (PLAY-13)', async () => {
+    const { url, host } = await setup();
+    const resume = { room: host.room.code, token: host.token };
+
+    const old = await open(url);
+    old.hello(PHONE, resume, TAB_X);
+    expect(views(await old.drain())).toHaveLength(1);
+
+    const reload = await open(url);
+    reload.hello(PHONE, resume, TAB_X);
+    expect((await reload.drain()).map((message) => message.type)).toEqual(['welcome', 'view']);
+    expect(await old.drain()).toEqual([{ type: 'seatHeld', room: host.room.code }]);
+    old.send({ type: 'room.seat', slot: 3, occupied: true });
+    expect(await old.drain()).toEqual([
+      { type: 'error', message: '방에 다시 입장해 주세요.', request: 'room.seat' },
+    ]);
+    reload.send({ type: 'room.seat', slot: 3, occupied: true });
+    expect(views(await reload.drain())).toHaveLength(1);
+
+    // Another tab ID, or none, still gets seatHeld while the holder stays connected.
+    for (const tab of [TAB_Y, undefined]) {
+      const other = await open(url);
+      other.hello(PHONE, resume, tab);
+      expect(await other.drain()).toEqual([
+        { type: 'welcome', version: VERSION, deviceId: PHONE },
+        { type: 'seatHeld', room: host.room.code },
+      ]);
+    }
+    expect(await reload.drain()).toEqual([]);
+  });
+
+  it('answers ping before and after hello with pong only', async () => {
+    const { url, host } = await setup();
+    const app = await open(url);
+    app.send({ type: 'ping' });
+    expect(await app.drain()).toEqual([{ type: 'pong' }]);
+    app.hello(PHONE, { room: host.room.code, token: host.token }, TAB_X);
+    await app.drain();
+    app.send({ type: 'ping' });
+    expect(await app.drain()).toEqual([{ type: 'pong' }]);
+  });
+
+  it('refuses a request that throws unexpectedly and keeps serving others', async () => {
+    const log = vi.fn();
+    const { url, host } = await setup(WS_CONFIG, {
+      log,
+      handlers: {
+        'game.draft': () => {
+          throw new Error('boom');
+        },
+      },
+    });
+    const resume = { room: host.room.code, token: host.token };
+    const phone = await open(url);
+    phone.hello(PHONE, resume);
+    await phone.drain();
+    const laptop = await open(url);
+    laptop.hello(LAPTOP);
+    laptop.send({ type: 'room.join', room: host.room.code, name: '손님' });
+    await laptop.drain();
+    await phone.drain();
+
+    phone.send({ type: 'game.draft', gameIndex: 0, round: 0, value: 1 });
+    expect(await phone.drain()).toEqual([
+      {
+        type: 'error',
+        message: '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+        request: 'game.draft',
+      },
+    ]);
+    expect(log).toHaveBeenCalledOnce();
+    expect(log).toHaveBeenCalledWith(
+      'request failed',
+      { request: 'game.draft', room: host.room.code },
+      expect.any(Error),
+    );
+
+    phone.send({ type: 'room.seat', slot: 3, occupied: true });
+    expect(views(await laptop.drain())).toHaveLength(1);
+    expect(views(await phone.drain())).toHaveLength(1);
   });
 
   it('drops a socket that stops answering pings and frees its seat', async () => {

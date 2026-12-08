@@ -16,6 +16,8 @@ import {
 export const buildVersionSchema = z.string().min(1).max(64);
 /** The random device ID kept in localStorage (ARCH-8, PLAY-13). */
 export const deviceIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/);
+/** The random tab ID kept in sessionStorage across a reload of one tab (ARCH-8, PLAY-13). */
+export const tabIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/);
 
 /** Where a round-scoped request was made; a request for another match, game or round is stale. */
 const roundRef = {
@@ -30,11 +32,15 @@ const message = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) =
 export const clientMessageSchema = z.discriminatedUnion('type', [
   message('hello', {
     deviceId: deviceIdSchema,
+    /** Optional so an app build from before tab IDs keeps working during a rollout (PLAY-14). */
+    tab: tabIdSchema.optional(),
     version: buildVersionSchema,
     resume: z.object({ room: roomCodeSchema, token: seatTokenSchema }).optional(),
   }),
   message('room.join', { room: roomCodeSchema, name: playerNameSchema }),
   message('room.leave', {}),
+  /** App-level liveness check, answered with `pong`, also before `hello` (PLAY-15). */
+  message('ping', {}),
   message('room.start', {
     game: z.string().optional(),
     difficulty: gameLevelSchema.optional(),
@@ -90,8 +96,13 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     reason: z.string(),
     code: rejectionCodeSchema.optional(),
   }),
-  /** Another open tab on this device holds the seat, so this one enters as a new player (PLAY-13). */
+  /**
+   * Another open tab on this device holds the seat, so this one enters as a new player; also sent to a
+   * connection whose seat moved to the same tab's newer connection (PLAY-13).
+   */
   message('seatHeld', { room: roomCodeSchema }),
+  /** The answer to `ping` (PLAY-15). */
+  message('pong', {}),
   /** A refused room request or an unreadable message. */
   message('error', { message: z.string(), request: z.string().optional() }),
 ]);
