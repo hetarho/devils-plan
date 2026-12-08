@@ -921,16 +921,16 @@
         "depth": 1
       },
       "2": {
-        "depth": 1
+        "depth": [1, 2]
       },
       "3": {
-        "depth": 2
+        "depth": [2, 3]
       },
       "4": {
-        "depth": 3
+        "depth": [3, 4]
       },
       "5": {
-        "depth": 3
+        "depth": [3, 6]
       }
     },
     "link-auction": {
@@ -5854,7 +5854,7 @@
               "key": "depth",
               "label": "목표까지 최소 이동",
               "text": "1번",
-              "change": "down"
+              "change": "changed"
             }
           ]
         },
@@ -5865,7 +5865,7 @@
               "key": "depth",
               "label": "목표까지 최소 이동",
               "text": "1번",
-              "change": "down"
+              "change": "changed"
             }
           ]
         }
@@ -5877,7 +5877,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번"
+              "text": "2~3번"
             }
           ]
         },
@@ -5887,8 +5887,8 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번",
-              "change": "up"
+              "text": "2~3번",
+              "change": "changed"
             }
           ]
         },
@@ -5898,7 +5898,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번"
+              "text": "2~3번"
             }
           ]
         },
@@ -5908,7 +5908,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번",
+              "text": "2~3번",
               "change": "down"
             }
           ]
@@ -5921,7 +5921,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번"
+              "text": "3~6번"
             }
           ]
         },
@@ -5931,8 +5931,8 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번",
-              "change": "up"
+              "text": "3~6번",
+              "change": "changed"
             }
           ]
         },
@@ -5942,7 +5942,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번",
+              "text": "3~6번",
               "change": "up"
             }
           ]
@@ -5953,7 +5953,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번"
+              "text": "3~6번"
             }
           ]
         }
@@ -5965,7 +5965,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "1~3번"
+              "text": "1~6번"
             }
           ]
         }

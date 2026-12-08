@@ -238,8 +238,10 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('panel', '열쇠판', '', [7, 8, 8, 8, 10], 'up', square),
     entry('flip', '조각 뒤집기 필요', '', [false, false, true, true, true], 'on'),
   ),
-  // A goal needs at least this many moves from the tower as it stands.
-  'equation-tower': values(entry('depth', '목표까지 최소 이동', '번', [1, 1, 2, 3, 3], 'up')),
+  // A goal's shortest route from the tower as it stands lies in this range of moves (GAMES-10).
+  'equation-tower': values(
+    entry('depth', '목표까지 최소 이동', '번', [1, [1, 2], [2, 3], [3, 4], [3, 6]], 'up'),
+  ),
   // Either Or plays the cube, rectangle and Memory Poker stages at the room's step; Garden reads no game level.
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
   // Games without steps: their difficulty is the bot level (GAMES-10). Piece Puzzle, Symmetry Puzzle, Equation Code

@@ -91,7 +91,9 @@ describe('calibration harness', () => {
   // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header. Spot the
   // Difference left this list at T213: its steps and X marks changed what the bots and the reference play, so only its
   // header still matches the legacy table until T223 re-measures it. Secret Code left it at T214: letter numbering and
-  // the step's clue mix change the deal the bots and the reference play.
+  // the step's clue mix change the deal the bots and the reference play. Equation Tower left it at T216: the goals now
+  // lie in the step's range of moves and are drawn level by level, so the towers the bots and the reference play change;
+  // its header still matches the legacy table until GAMES-20 re-measures it.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
@@ -107,7 +109,6 @@ describe('calibration harness', () => {
     ['gradation', undefined],
     ['equation-code', undefined],
     ['loop-fence', undefined],
-    ['equation-tower', undefined],
     ['auction-mosaic', undefined],
     // T189
     ['piece-fit', undefined],
