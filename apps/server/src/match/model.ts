@@ -46,3 +46,19 @@ export function resultOf(engine: AnyEngine, state: unknown): MatchResult | null 
   if (!Array.isArray(scores) || !scores.every(isScore)) return null;
   return value as MatchResult;
 }
+
+/**
+ * The running match's own points by seat index, for the standings beside the table (PLAY-10): the engine's
+ * `points(state)` when it keeps running points. A game without them, or a reading that is not one finite number
+ * per seat, gives null and the standings keep the room's score.
+ */
+export function pointsOf(
+  engine: AnyEngine,
+  state: unknown,
+  seats: number,
+): readonly number[] | null {
+  const reader = (engine as { points?: (state: unknown) => unknown }).points;
+  const value: unknown = reader?.(state);
+  if (!Array.isArray(value) || value.length !== seats || !value.every(isScore)) return null;
+  return value as number[];
+}

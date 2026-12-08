@@ -62,7 +62,7 @@ function take(state: Pile, seat: number, count: number, now: number) {
   return { state: next, deadline: next.dueAt };
 }
 
-const pileEngine: GameEngine<Pile, Take, object, unknown> = {
+const pileEngine: GameEngine<Pile, Take, object, unknown> & { points(state: Pile): number[] } = {
   id: 'gem-exchange',
   version: 1,
   create(_options, _seed, seats, now) {
@@ -92,6 +92,7 @@ const pileEngine: GameEngine<Pile, Take, object, unknown> = {
   leave(state) {
     return { state, deadline: state.dueAt };
   },
+  points: (state) => state.taken,
   view(state, viewer) {
     return {
       title: '더미',
@@ -230,6 +231,14 @@ describe('match runtime', () => {
     clock.advance(BOT_MS);
     expect(published.length).toBe(pushed + 1);
     expect(a.last()?.match).toMatchObject({ turn: 'play/1/3' });
+    // While the match runs every seat carries its own points; the room's score waits for the end (PLAY-10).
+    expect(
+      a.last()?.players.map((player) => [player.name, player.matchPoints, player.totalScore]),
+    ).toEqual([
+      ['호스트', 2, 0],
+      ['손님', 2, 0],
+      ['컴퓨터 1', 1, 0],
+    ]);
     expect(timers.dueAt(room.code)).toBe(START + 3_000 + TURN_MS);
 
     // The host's turn runs out: the countdown default ends the pile and the match settles.
@@ -247,6 +256,7 @@ describe('match runtime', () => {
     );
     expect(result?.feedback).toEqual({ points: 2 / 6, message: '2개' });
     expect(result?.players[0]).toMatchObject({ pieces: 1, piecesEarned: 1, totalScore: 50 });
+    expect(result?.players.some((player) => player.matchPoints !== undefined)).toBe(false);
 
     // After the result the host returns the same members to the same lobby (PLAY-3).
     a.send({ type: 'room.rematch' });

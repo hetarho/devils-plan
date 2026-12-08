@@ -138,4 +138,18 @@ describe('word-compass golden records', () => {
     expect(room.scores).toEqual(state.seats.map((_, index) => legacy.scores[`p${String(index)}`]));
     expect(room.pieces.reduce((sum, won) => sum + won, 0)).toBe(4);
   });
+
+  it('gives each seat its running points by seat index, as the seats on the table show them (PLAY-10)', () => {
+    const record = defined(records[0]);
+    const scored = record.steps.findIndex((_, index) =>
+      (stateAt(asRecorded(engine), record, index) as State).seats.some((seat) => seat.points > 0),
+    );
+    expect(scored).toBeGreaterThan(0);
+    const state = stateAt(asRecorded(engine), record, scored) as State;
+    expect(engine.points(state)).toEqual(state.seats.map((seat) => seat.points));
+    const shown = engine.view(state, 0).boards.find((board) => board.label === '자리');
+    expect(shown?.cells.map((cell) => cell.detail)).toEqual(
+      engine.points(state).map((points) => `${String(points)}점`),
+    );
+  });
 });

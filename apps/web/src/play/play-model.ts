@@ -165,17 +165,23 @@ export interface StandingRow {
   me: boolean;
 }
 
-/** The seats by total score, equal scores sharing a rank (competition ranking). */
+/**
+ * The seats by score, equal scores sharing a rank (competition ranking). While a match that keeps running points
+ * is played, the score is its own points; the room's total is settled only when the match ends (PLAY-10).
+ */
 export function standings(view: RoomView): StandingRow[] {
   const seated = view.players.filter((player) => player.playing);
-  const sorted = [...seated].sort((a, b) => b.totalScore - a.totalScore || a.slot - b.slot);
+  const live = seated.length > 0 && seated.every((player) => player.matchPoints !== undefined);
+  const score = (player: PlayerView): number =>
+    live ? (player.matchPoints ?? 0) : player.totalScore;
+  const sorted = [...seated].sort((a, b) => score(b) - score(a) || a.slot - b.slot);
   return sorted.map((player) => {
-    const first = sorted.findIndex((other) => other.totalScore === player.totalScore);
+    const first = sorted.findIndex((other) => score(other) === score(player));
     return {
       id: player.id,
       rank: first + 1,
       name: player.name,
-      score: player.totalScore,
+      score: score(player),
       me: player.id === view.selfId,
     };
   });

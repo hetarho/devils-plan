@@ -1087,6 +1087,7 @@ const engine: GameEngine<
   WordCompassOptions
 > & {
   result(state: WordCompassState): WordCompassRoomResult | null;
+  points(state: WordCompassState): number[];
 } = {
   id: 'word-compass',
   version: ENGINE_VERSION,
@@ -1108,6 +1109,8 @@ const engine: GameEngine<
     return stepOf(game, now);
   },
   view: (state, viewer: Viewer) => view(state, viewer === 'spectator' ? undefined : seatId(viewer)),
+  /** Each seat's match points so far, by seat index: what the seats on the table show (PLAY-10). */
+  points: (state) => state.seats.map((seat) => seat.points),
   /** The room's result by seat index: the final standing's scores and messages, and the pieces first place won. */
   result(state) {
     const room = resultBySeat(state.result, state.seats.length);

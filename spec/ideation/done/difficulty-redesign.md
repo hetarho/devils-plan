@@ -1,5 +1,5 @@
 # IDEATION difficulty-redesign
-> st:ready@261208 | stage:1 | Five game-difficulty steps per game, from casual (1) to the broadcast (5), and "-" where the rules never change
+> st:converted@261208 | stage:1 | Five game-difficulty steps per game, from casual (1) to the broadcast (5), and "-" where the rules never change
 
 ## vision
 - Owner, 261208: "모든 난이도에서 규칙이 같은 게임들은 난이도 - 이렇게 설정하도록 하자. 그리고 전반적으로 난이도를 한번 검토해줘 예를들어 울타리치기는 어려움으로 해도 방송보다 쉬운 것같아. 문제를 더 고민해야할 것같아 전반적으로 게임들 하나하나 전수검사하면서 난이도 시스템을 재설계하자 1단계는 일반인들도 가볍게 즐길 수 있는버전이고 5단계는 방송 수준으로 어렵게 해줘. 2~4단계는 그 사이를 잘 매꿔주고"
@@ -51,8 +51,8 @@
 - -
 
 ## domains
-- [o] GAMES: GAMES-10 five steps with step 5 at the broadcast, per-game step values and puzzle quality; GAMES-21 labels, "-" and older-level mapping; GAMES-2 picker step control and step 3 preset; GAMES-8 flags by step; GAMES-16 race caps and Memory Poker by step, Secret Code numbering; GAMES-19 symmetry sets by step; GAMES-11 and GAMES-20 compatibility and calibration at step 3; GAMES-15 Heavy 13 without steps
-- [o] PLAY: PLAY-9 한 판 더 offers the five steps or "-"
+- [o] GAMES: GAMES-10 five steps with step 5 at the broadcast, per-game step values and puzzle quality; GAMES-21 labels, "-" and older-level mapping; GAMES-2 picker step control and step 3 preset; GAMES-8 flags by step; GAMES-16 race caps and Memory Poker by step, Secret Code numbering; GAMES-19 symmetry sets by step; GAMES-11 and GAMES-20 compatibility and calibration at step 3; GAMES-15 Heavy 13 without steps →GAMES
+- [o] PLAY: PLAY-9 한 판 더 offers the five steps or "-" →PLAY
 
 ## open
 - -

@@ -11,7 +11,6 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| difficulty-redesign | ready@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -19,14 +18,39 @@
 | ADMIN | 1 | 1 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 10 | 10 | - | 0 |
-| GAMES | 32 | 31 | GAMES-10✎ GAMES-21✎ GAMES-2✎ GAMES-8✎ GAMES-11✎ GAMES-15✎ GAMES-16✎ GAMES-19✎ GAMES-20✎ | 0 |
-| PLAY | 17 | 16 | PLAY-9✎ | 1 |
+| GAMES | 32 | 32 | - | 0 |
+| PLAY | 17 | 17 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T230 | Call the OpenRouter decision API when the key is set | ADMIN ARCH | T229 | todo | - |
 | T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
+| T200 | Engine: five game steps in the level table | GAMES | - | todo | - |
+| T201 | Contracts and server: five game steps, older names still accepted | GAMES PLAY | T200 | todo | - |
+| T202 | Web picker and status: five steps or "-" | GAMES DESIGN | T201 | todo | - |
+| T203 | Web 한 판 더: five steps or "-" | GAMES PLAY | T202 | todo | - |
+| T204 | Engine test helper: re-record a golden replay from the current engine | GAMES | T200 | todo | - |
+| T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
+| T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
+| T207 | Cube Count steps up to a 10×10 base | GAMES PLAY | T200 | todo | - |
+| T208 | Count the Rectangles: irregular boards, 1–9 and trap targets | GAMES | T200 | todo | - |
+| T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
+| T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
+| T211 | Spot the Difference: props from several atlases and recoloured props | GAMES DESIGN | T200 | todo | - |
+| T212 | Spot the Difference art: 48 props for every theme | GAMES DESIGN | T211 | todo | - |
+| T213 | Spot the Difference steps: 12 to 40 props and colour changes | GAMES DESIGN | T204 T212 | todo | - |
+| T214 | Secret Code: letter numbering and broadcast-style conditions | GAMES | T204 | todo | - |
+| T215 | Divine Test steps: 3×3, 5×5 and 7×7 | GAMES | T204 | todo | - |
+| T216 | Equation Tower: goals 1 to 6 moves away | GAMES | T204 | todo | - |
+| T217 | Vault key shapes by step | GAMES | T200 | todo | - |
+| T218 | Piece Puzzle steps: 4 to 8 pieces | GAMES | T204 | todo | - |
+| T219 | Symmetry Puzzle library: three-piece sets and an easier green | GAMES | - | todo | - |
+| T220 | Symmetry Puzzle steps: colours and pieces by step | GAMES DESIGN | T204 T219 | todo | - |
+| T221 | Equation Code steps: 5 to 9 cells | GAMES | T204 | todo | - |
+| T222 | Color Link steps: 5×5 to 7×7 boards | GAMES | T204 | todo | - |
+| T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 
 ## next
 - gusta-implement-task T230 T231
+- gusta-implement-task T200
