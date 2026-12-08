@@ -550,6 +550,27 @@ describe('the composed server', () => {
     expect(clock.pending()).toBe(0);
   });
 
+  it('stops a closed room’s timer and settles nothing (ADMIN-6)', () => {
+    const { clock, server, open } = setup();
+    const { room, a, join } = open({ mode: 'casual' }, true);
+    const b = join(2, '손님');
+    a.send({ type: 'room.seat', slot: 3, occupied: true });
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(server.timers.dueAt(room.code)).toBe(START + BOT_MS);
+    const heard = b.inbox.length;
+
+    a.send({ type: 'admin.closeRoom', room: room.code });
+    expect(b.inbox.slice(heard)).toEqual([{ type: 'closed', room: room.code }]);
+    expect(server.store.get(room.code)).toBeUndefined();
+    expect(server.timers.dueAt(room.code)).toBeNull();
+    expect(clock.pending()).toBe(0);
+
+    clock.advance(BOT_MS * 10);
+    expect(b.inbox.slice(heard)).toEqual([{ type: 'closed', room: room.code }]);
+    expect(server.store.get(room.code)).toBeUndefined();
+    expect(room.stage).toBe('question');
+  });
+
   it('plays a match end to end through the composed hub with the room timer', () => {
     const { clock, server, open, act } = setup();
     const { room, a, join } = open({ mode: 'casual' });

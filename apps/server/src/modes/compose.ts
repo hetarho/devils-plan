@@ -60,6 +60,10 @@ export function composeServer(deps: ServerDeps) {
     beforeLeave: (seat) => {
       modes.leave(seat);
     },
+    // A closed room ends without a result: the timer and any AI turn stop, nothing is settled (ADMIN-6).
+    onClose: (room) => {
+      matches.remove(room.code);
+    },
   });
   joined.hub = hub;
   // Rooms the store read back at boot keep running from where they were (ARCH-9, PLAY-14).

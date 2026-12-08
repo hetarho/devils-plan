@@ -43,6 +43,13 @@ describe('admin and AI message contracts', () => {
     expect(client({ type: 'room.start', bots: ['gpt'] })).toBe(false);
   });
 
+  it('accepts admin.closeRoom and closed with a room code only (ADMIN-6)', () => {
+    expect(client({ type: 'admin.closeRoom', room: '123456' })).toBe(true);
+    expect(client({ type: 'admin.closeRoom' })).toBe(false);
+    expect(server({ type: 'closed', room: '123456' })).toBe(true);
+    expect(server({ type: 'closed' })).toBe(false);
+  });
+
   it('accepts botSeats on room settings and refuses an unknown value', () => {
     const base = {
       title: 't',

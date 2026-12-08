@@ -44,6 +44,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   }),
   message('admin.login', { password: z.string().min(1).max(128) }),
   message('admin.logout', {}),
+  /** An admin closes a listed room, waiting or in a game (ADMIN-6). */
+  message('admin.closeRoom', { room: roomCodeSchema }),
   message('room.join', { room: roomCodeSchema, name: playerNameSchema }),
   message('room.leave', {}),
   /** App-level liveness check, answered with `pong`, also before `hello` (PLAY-15). */
@@ -108,6 +110,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   message('seated', { room: roomCodeSchema, token: seatTokenSchema }),
   /** Sent after `room.leave`: the resume ends and the app returns to the room list. */
   message('left', { room: roomCodeSchema }),
+  /** A room an admin closed (ADMIN-6): the seat ends and the app returns to the room list. */
+  message('closed', { room: roomCodeSchema }),
   /** A refused gameplay action, sent only to its author (PLAY-8). */
   message('rejected', {
     request: z.string(),

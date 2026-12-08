@@ -54,11 +54,9 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T244 | Contracts and server: an admin closes a listed room | ADMIN ARCH PLAY | - | todo | - |
 | T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
-- gusta-implement-task T244
 - gusta-implement-task T211
 - gusta-implement-task T205 T219
 - gusta-implement-task T200
