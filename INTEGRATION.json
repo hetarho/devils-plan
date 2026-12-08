@@ -2241,10 +2241,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-go1208-6a5163c0",
-      "head": "f702d27c9217d08ffef77e4af02b0675c6deabc5",
+      "head": "cb788c0254f0ec55b0cd1d6d36ac8263f28cc744",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T06:59:48.212Z",
+      "at": "2026-12-08T07:00:03.712Z",
       "agentChecks": [],
       "verificationCommands": []
     }
