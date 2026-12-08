@@ -1,0 +1,187 @@
+/* Spot the Difference (T237, DESIGN-7): head / table / dock, the board sized once from the shown part's aspect. */
+#game .spot-panel {
+  grid-template: 'head' auto 'table' minmax(0, 1fr) 'dock' auto / minmax(0, 1fr);
+  background: #171713;
+  color: #f1e7cf;
+}
+#game .spot-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 2px;
+  /* Two fixed lines, so the board never gives or takes room as the words change. */
+  height: 52px;
+  box-sizing: border-box;
+  overflow: hidden;
+  align-content: start;
+}
+.spot-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  line-height: 1.2;
+}
+.spot-counter-x {
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #ffe0a0;
+}
+.spot-changes {
+  font-size: 13px;
+  color: #d8cdb4;
+}
+#game .spot-status {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 1.35em;
+  color: #f2d29d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#game .spot-table {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  overflow: hidden;
+  min-height: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(#1c1b17e8, #151510eb),
+    var(--charcoal-texture) center / 360px;
+}
+.spot-board {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--spot-ratio, 1)));
+  aspect-ratio: var(--spot-ratio, 1);
+  overflow: hidden;
+  border-radius: 5px;
+  background: #24231d;
+  box-shadow: inset 0 0 0 1px #ac9e7866;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.spot-board.is-marking {
+  cursor: crosshair;
+}
+.spot-board:focus-visible {
+  outline: 2px solid #fff3c7;
+  outline-offset: 2px;
+}
+.spot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.spot-curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #14130f;
+  color: #e8dfce;
+  font-size: 15px;
+}
+.spot-x {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font: 800 26px/1 system-ui;
+  color: #ffd45e;
+  text-shadow:
+    0 0 2px #000,
+    0 0 4px #000,
+    1px 1px 0 #000,
+    -1px -1px 0 #000;
+}
+.spot-x[data-state='hit'] {
+  color: #7be08f;
+  border: 3px solid #7be08f;
+  border-radius: 50%;
+  background: #0f2b1666;
+  font-size: 20px;
+}
+.spot-x[data-state='miss'] {
+  color: #ff7d6e;
+  border: 3px dashed #ff7d6e;
+  border-radius: 4px;
+  background: #3a120d66;
+  font-size: 20px;
+}
+.spot-place {
+  position: absolute;
+  min-width: 36px;
+  min-height: 36px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #000,
+    inset 0 0 0 2px #000;
+  pointer-events: none;
+}
+.spot-cursor {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 2px solid #fff3c7;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000;
+}
+.spot-cursor::before,
+.spot-cursor::after {
+  content: '';
+  position: absolute;
+  background: #fff3c7;
+  box-shadow: 0 0 0 1px #000;
+}
+.spot-cursor::before {
+  left: 50%;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+}
+.spot-cursor::after {
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 2px;
+  margin-top: -1px;
+}
+#game .spot-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The action button's row stays whether or not a button is offered. */
+  min-height: 48px;
+}
+.spot-button {
+  min-height: 44px;
+  padding: 4px 22px;
+  border-radius: 6px;
+  border: 1px solid #eed4a4;
+  background: #d9b878;
+  color: #221a0f;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.spot-button:focus-visible {
+  outline: 2px solid #fff3c7;
+  outline-offset: 2px;
+}
