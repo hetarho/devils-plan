@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T00:20Z | 2026-12-08T01:16Z | T191 | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 32f7aa0bf9840a30c55c5f7c |
+| e2e | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T00:20Z | 2026-12-08T01:20Z | - | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 32f7aa0bf9840a30c55c5f7c |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -124,7 +124,13 @@
 - 261208 decided T191 T190: Owner 261208: confirmed the switched site. devils-plan.haeram.me serves the new stack (check-site: page, health, websocket ok, median API 7-13 ms); go ahead with T191 and remove the legacy site, Worker files and legacy deploy.
 - 261208 suggest T191: Run a gusta-sketch to retire ARCH-1, close ARCH-13 and drop the legacy parts of ARCH-3 (pnpm test no longer runs node tests). Owner by hand after T191: remove /srv/edge/conf.d/devils-plan-next.caddy, DEVILS_PLAN_NEXT_DOMAIN and DEVILS_PLAN_API_DOMAIN_PROD from /srv/edge/.env, recreate the edge Caddy, stop the old devils-plan-prod stack, delete the Worker and the SITE_ORIGIN and NEXT_DEPLOY repo variables.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+
 ## log
+- 261208 T191 done
 - 261208 owner 261208 confirmed the switch; T191 unparked
 - 261208 T190 post-land 261208: owner switched devils-plan.haeram.me to the new stack (Caddy reload, Worker custom domain removed, A record DNS only); check-site from this host: page served, health ok dc29c7f, websocket welcome, median API 7 ms
 - 261208 owner 261208: README switch section removed; steps re-parked without the README pointer and with the Workers Builds disconnect
@@ -144,4 +150,3 @@
 - 261207 T184 done
 - 261207 T183 done
 - 261207 T182 done
-- 261207 T181 done
