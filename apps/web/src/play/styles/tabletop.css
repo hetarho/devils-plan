@@ -449,7 +449,7 @@
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wall-seat em { grid-area: who; font-style: normal; font-size: 11px; color: #cfc3a6; }
+.wall-seat em { grid-area: who; min-width: 0; max-width: 9ch; font-style: normal; font-size: 11px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat small.wall-breaker::after {
   content: ""; display: inline-block; width: 15px; height: 8.2px; margin-left: 2px; vertical-align: 0;

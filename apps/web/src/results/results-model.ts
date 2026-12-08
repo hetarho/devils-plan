@@ -1,6 +1,6 @@
 import type { PlayerView, RoomView } from '@archive/contracts';
 import { GAME_BY_ID } from '@archive/engine';
-import { seatName } from '../screens/screen-logic.ts';
+import { aiLabel, seatName } from '../screens/screen-logic.ts';
 
 // What the final result sheet and its actions show of a finished game, as plain data (PLAY-9, PLAY-10,
 // PLAY-11): the winner line, the standings first, and the buttons that move the room on.
@@ -74,9 +74,19 @@ const rankScore = (player: PlayerView): number => player.flagHits ?? player.tota
 const compare = (a: PlayerView, b: PlayerView): number =>
   rankScore(b) - rankScore(a) || (b.flagTieHits ?? 0) - (a.flagTieHits ?? 0);
 
+/** A ranked seat's name: the viewer 나, an AI seat its AI label, any other bot 봇 (ADMIN-2). */
+const rankName = (player: PlayerView, selfId: string): string => {
+  const ai = aiLabel(player.botAi);
+  return player.id === selfId
+    ? `${player.name} (나)`
+    : ai
+      ? `${player.name} (${ai})`
+      : seatName(player, selfId);
+};
+
 const nameOf = (view: RoomView, id: string, fallback = ''): string => {
   const player = view.players.find((entry) => entry.id === id);
-  return player ? seatName(player, view.selfId) : fallback;
+  return player ? rankName(player, view.selfId) : fallback;
 };
 
 function heavyModel(view: RoomView, heavy: HeavyResult): ResultModel {
@@ -121,7 +131,7 @@ export function resultModel(view: RoomView): ResultModel {
     return {
       id: player.id,
       rank,
-      label: `${String(rank)}위 · ${seatName(player, view.selfId)}`,
+      label: `${String(rank)}위 · ${rankName(player, view.selfId)}`,
       score: `${String(rankScore(player))}점`,
       me: player.id === view.selfId,
       tie: player.flagTieHits === undefined ? '' : `동점 결정전 ${String(player.flagTieHits)}점`,
@@ -137,7 +147,7 @@ export function resultModel(view: RoomView): ResultModel {
   });
   return {
     winner: winners.length
-      ? `${winners.length > 1 ? '공동 우승' : '우승'} · ${winners.map((player) => seatName(player, view.selfId)).join(', ')}`
+      ? `${winners.length > 1 ? '공동 우승' : '우승'} · ${winners.map((player) => rankName(player, view.selfId)).join(', ')}`
       : '',
     rows,
   };

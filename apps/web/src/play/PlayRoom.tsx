@@ -3,7 +3,8 @@ import { Suspense, lazy, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
-import { seatOf, wallOf } from '../games/boundary/wall-model.ts';
+import { aiLabelsOf, seatOf, wallOf } from '../games/boundary/wall-model.ts';
+import { aiLabel } from '../screens/screen-logic.ts';
 import type { WallAction } from '../games/boundary/wall-model.ts';
 import { gomokuOf, seatOf as gomokuSeatOf } from '../games/link-auction/gomoku-model.ts';
 import type { GomokuAction } from '../games/link-auction/gomoku-model.ts';
@@ -339,7 +340,12 @@ export function PlayRoom({
         </Suspense>
       ) : wall ? (
         <Suspense fallback={shell()}>
-          <WallGame wall={wall} selfId={seatOf(view, wall)} onPlay={onWallPlay}>
+          <WallGame
+            wall={wall}
+            selfId={seatOf(view, wall)}
+            aiLabels={aiLabelsOf(view, wall, aiLabel)}
+            onPlay={onWallPlay}
+          >
             {shell}
           </WallGame>
         </Suspense>

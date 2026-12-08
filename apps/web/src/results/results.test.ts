@@ -54,6 +54,24 @@ describe('result sheet', () => {
     expect(resultModel(single).rows[0]?.perGame).toEqual([]);
   });
 
+  it('names an AI seat by its AI label, a level computer 봇 and the viewer 나', () => {
+    const view = finished();
+    const players = view.players.map((player, index) => ({
+      ...player,
+      name: ['컴퓨터 1', '컴퓨터 2', '나'][index] ?? '',
+      bot: index < 2,
+      ...(index === 0 ? { botAi: 'ai-jev' as const } : {}),
+      totalScore: [9, 5, 3][index] ?? 0,
+    }));
+    const model = resultModel({ ...view, players, selfId: players[2]?.id ?? '' });
+    expect(model.rows.map((row) => row.label)).toEqual([
+      '1위 · 컴퓨터 1 (AI · Jev 1.14)',
+      '2위 · 컴퓨터 2 (봇)',
+      '3위 · 나 (나)',
+    ]);
+    expect(model.winner).toBe('우승 · 컴퓨터 1 (AI · Jev 1.14)');
+  });
+
   it('reads Heavy 13 from its settled ranking, with penalties, departures and pieces', () => {
     const heavy = {
       seats: [
