@@ -228,6 +228,8 @@ export interface PickerChoice {
   matchVariant: string;
   /** The values the player picked in the computer menus, by menu; a menu not picked yet is absent. */
   bots: readonly string[];
+  /** The admin's observe switch (ADMIN-7); absent until touched, so the room's kept choice shows first. */
+  observe?: boolean;
 }
 
 export const EXILE_VARIANT = 'exile';
@@ -254,6 +256,10 @@ export interface PickerModel {
   showBotLevel: boolean;
   /** The number of computer menus: one per computer seat the game adds (GAMES-11). */
   botSeats: number;
+  /** Whether the admin's `관전` switch is offered: practice, an admin, a game with a computer seat (ADMIN-7). */
+  observeOffered: boolean;
+  /** Observe mode is on: computers take every seat of the game and the admin watches. */
+  observe: boolean;
   format: string;
   heading: string;
   back: string;
@@ -262,7 +268,8 @@ export interface PickerModel {
 
 export function pickerModel(
   view: RoomView,
-  choice: Pick<PickerChoice, 'game' | 'matchVariant'>,
+  choice: Pick<PickerChoice, 'game' | 'matchVariant' | 'observe'>,
+  admin = false,
 ): PickerModel {
   const practice = view.mode === 'practice';
   const count = pickerCount(view, practice);
@@ -273,8 +280,10 @@ export function pickerModel(
   const exileEnabled = practice || (count >= 2 && count <= 3);
   const variant = variantEnabled && exileEnabled ? choice.matchVariant : '';
   const progression = variantEnabled ? variant : undefined;
-  const botSeats =
-    practice && game !== undefined ? Math.max(0, practiceSeatCount(game, progression) - count) : 0;
+  const seats = practice && game !== undefined ? practiceSeatCount(game, progression) : 0;
+  const observeOffered = practice && admin && seats > 1;
+  const observe = observeOffered && (choice.observe ?? view.settings.observe === true);
+  const botSeats = observe ? seats : Math.max(0, seats - count);
   return {
     practice,
     count,
@@ -285,6 +294,8 @@ export function pickerModel(
     variant,
     showBotLevel: botSeats > 0,
     botSeats,
+    observeOffered,
+    observe,
     format:
       progression === EXILE_VARIANT
         ? '한 번 맞히면 생존 · 마지막 한 명이 남으면 종료'
@@ -337,6 +348,7 @@ export function startPayload(
       difficulty: toGameLevel(choice.difficulty) ?? DEFAULT_GAME_LEVEL,
     }),
     ...(model.botSeats > 0 && { bots }),
+    ...(model.observe && { observe: true }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
   };
 }

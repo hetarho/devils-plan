@@ -48,7 +48,6 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T248 | Practice picker: the admin's 관전 switch and one computer menu per seat | ADMIN GAMES PLAY DESIGN | T247 | todo | - |
 
 ## next
 - gusta-implement-task T211

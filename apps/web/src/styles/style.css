@@ -131,6 +131,8 @@ legend { margin-bottom: var(--space-2); }
 .bot-menus.many { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: var(--space-2) var(--space-3); }
 .bot-menus > legend { grid-column: 1 / -1; padding: 0; font-size: 13px; }
 .bot-menus.many > label { font-size: 13px; }
+/* The admin's observe switch takes one compact row above the menus (ADMIN-7). */
+.bot-menus > .observe-switch { grid-column: 1 / -1; font-size: 13px; }
 .bot-setting { display: flex; align-items: center; gap: var(--space-2); }
 .bot-setting input { width: 1rem; height: 1rem; margin: 0; }
 #create-room { white-space: nowrap; }

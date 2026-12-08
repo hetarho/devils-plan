@@ -57,7 +57,7 @@ export function Picker({
   const [step, setStep] = useState<'games' | 'setup'>('games');
   useScreenEntry('picker-heading');
   const memory = useRef<LevelMemory | undefined>(undefined);
-  const model = pickerModel(view, choice);
+  const model = pickerModel(view, choice, admin);
   const bots = pickerBots(view, choice, admin, model);
   // A change of level marks the values against the one shown before; a change of game starts without marks.
   const levels = nextLevelMemory(
@@ -193,9 +193,25 @@ export function Picker({
           {model.showBotLevel && (
             <fieldset
               id="practice-bot-difficulty-setting"
-              className={model.botSeats > 1 ? 'bot-menus many' : 'bot-menus'}
+              className={
+                model.botSeats > 1 || model.observeOffered ? 'bot-menus many' : 'bot-menus'
+              }
             >
               {model.botSeats > 1 && <legend>봇 난이도</legend>}
+              {model.observeOffered && (
+                <label className="bot-setting observe-switch" htmlFor="practice-observe">
+                  <input
+                    type="checkbox"
+                    id="practice-observe"
+                    name="observe"
+                    checked={model.observe}
+                    onChange={(event) => {
+                      setChoice({ ...choice, observe: event.target.checked });
+                    }}
+                  />
+                  관전
+                </label>
+              )}
               {bots.map((value, index) => {
                 const id =
                   model.botSeats === 1
