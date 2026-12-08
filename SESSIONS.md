@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
-| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:04Z | T236 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 3b4f8f4b1e893cc71ce9cbb3 |
+| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:10Z | - | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 3b4f8f4b1e893cc71ce9cbb3 |
 | wk1208 | ihaelam-ui-MacBookPro | pair | 2026-12-08T13:09Z | 2026-12-08T13:09Z | - | gusta-session-start-wk1208-4855f2ef | 6870d83eb26a | 49eb4bbc2634c055c8566608 |
 
 ## inbox
@@ -74,8 +74,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T259 | wallai | gusta-session-start-wallai-d5c9d98e | 165a041065ef | 2026-12-08T13:09Z |
+| T236 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 2026-12-08T13:10Z |
 
 ## log
+- 261208 T236 done
 - 261208 fix browser tests: wait for the drawn Spot scene and drag a stable Symmetry tile
 - 261208 T259 done
 - 261208 gusta-update-ssot GAMES r38 (GAMES-14 expert ties: first root, no RNG) + gusta-create-task T259
@@ -95,4 +97,3 @@
 - 261208 T218 done
 - 261208 T216 done
 - 261208 T215 done
-- 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
