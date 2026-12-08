@@ -1,4 +1,11 @@
-import type { AiBot, PlayerView, RoomMode, RoomSummary, RoomView } from '@archive/contracts';
+import type {
+  AiBot,
+  BotChoice,
+  PlayerView,
+  RoomMode,
+  RoomSummary,
+  RoomView,
+} from '@archive/contracts';
 import {
   BOT_LEVELS,
   GAME_BY_ID,
@@ -201,10 +208,9 @@ export function pieceSummary(view: RoomView, self: PlayerView | undefined, bonus
 export interface PickerChoice {
   game: string;
   difficulty: string;
-  botDifficulty: string;
   matchVariant: string;
-  /** An AI choice beside the computer level; empty for none. */
-  botAi?: string;
+  /** The values the player picked in the computer menus, by menu; a menu not picked yet is absent. */
+  bots: readonly string[];
 }
 
 export const EXILE_VARIANT = 'exile';
@@ -229,6 +235,8 @@ export interface PickerModel {
   exileEnabled: boolean;
   variant: string;
   showBotLevel: boolean;
+  /** The number of computer menus: one per computer seat the game adds (GAMES-11). */
+  botSeats: number;
   format: string;
   heading: string;
   back: string;
@@ -248,6 +256,8 @@ export function pickerModel(
   const exileEnabled = practice || (count >= 2 && count <= 3);
   const variant = variantEnabled && exileEnabled ? choice.matchVariant : '';
   const progression = variantEnabled ? variant : undefined;
+  const botSeats =
+    practice && game !== undefined ? Math.max(0, practiceSeatCount(game, progression) - count) : 0;
   return {
     practice,
     count,
@@ -256,7 +266,8 @@ export function pickerModel(
     variantEnabled,
     exileEnabled,
     variant,
-    showBotLevel: practice && game !== undefined && practiceSeatCount(game, progression) > count,
+    showBotLevel: botSeats > 0,
+    botSeats,
     format:
       progression === EXILE_VARIANT
         ? '한 번 맞히면 생존 · 마지막 한 명이 남으면 종료'
@@ -269,15 +280,43 @@ export function pickerModel(
   };
 }
 
+/** The name of the computer menu at `index`, as the server names the seat (GAMES-11). */
+export const botSeatName = (index: number): string => `컴퓨터 ${String(index + 1)}`;
+
+const isBotChoice = (value: string): value is BotChoice =>
+  isAiBot(value) || BOT_LEVELS.some(({ id }) => id === value);
+
+/**
+ * The value each computer menu holds, in order: the player's pick, else the seat the room kept, else the
+ * practice bot level. An AI value the viewer or the game does not offer falls back to the practice level.
+ */
+export function pickerBots(
+  view: Pick<RoomView, 'settings'>,
+  choice: Pick<PickerChoice, 'bots'>,
+  admin: boolean,
+  model: Pick<PickerModel, 'game' | 'botSeats'>,
+): BotChoice[] {
+  const level: BotLevel = view.settings.botDifficulty ?? 'normal';
+  const offered = aiOffered(admin, model.game);
+  return Array.from({ length: model.botSeats }, (_, index) => {
+    const value = choice.bots[index] ?? view.settings.botSeats?.[index] ?? level;
+    if (!isBotChoice(value)) return level;
+    return isAiBot(value) && !offered ? level : value;
+  });
+}
+
 /** What the picker's start button sends: the game, its level and the options its table enables. */
-export function startPayload(model: PickerModel, choice: PickerChoice, admin = false) {
+export function startPayload(
+  model: PickerModel,
+  choice: PickerChoice,
+  admin: boolean,
+  view: Pick<RoomView, 'settings'>,
+) {
+  const bots = pickerBots(view, choice, admin, model);
   return {
     game: model.game,
     difficulty: choice.difficulty as 'easy' | 'normal' | 'hard',
-    ...(model.showBotLevel && { botDifficulty: choice.botDifficulty as BotLevel }),
-    ...(model.showBotLevel &&
-      aiOffered(admin, model.game) &&
-      isAiBot(choice.botAi) && { botAi: choice.botAi }),
+    ...(model.botSeats > 0 && { bots }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
   };
 }
