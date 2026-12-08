@@ -37,6 +37,7 @@
 - 261208 decided T200: Flags repeats row [easy 2, normal 3, hard 2] is not monotone, so the order test would fail → set 3 at all five steps as GAMES-10 says (three passes at every step); normal unchanged (alt: exempt the row from the order test | keep 2 at steps 1,2,4,5)
 - 261208 decided GAMES-11 T240: practice per-seat computer menus: which games? → every practice game with two or more computers shows one menu per computer, one computer keeps the single menu (alt: Wall Go only | one shared menu plus per-seat overrides) — the lobby's per-seat rule, no game-specific split
 - 261208 decided GAMES-11 PLAY-9 T240: practice menu names and defaults → 컴퓨터 1, 컴퓨터 2 … in the seats' naming order; each starts at the practice bot level (normal by default), is kept on return to the picker and on 한 판 더, and an AI choice falls back to the practice level when the game changes away from Wall Go (alt: plain 봇 1/봇 2 labels | reset menus on every return)
+- 261208 decided GAMES-11 T239: practice start contract → room.start carries bots, one level or AI value per computer seat in name order, stored as settings.botSeats; a missing or short list leaves the rest at the room bot level; the older single botDifficulty and botAi stay accepted (alt: replace the single fields | per-seat room.botLevel messages before start)
 
 ## unlanded
 | id | tag | branch | commit | at |
