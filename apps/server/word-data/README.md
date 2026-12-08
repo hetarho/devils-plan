@@ -38,7 +38,7 @@ The glossary encoder uses the quantized ONNX model and tokenizer from the same m
 To rebuild, install NumPy, SciPy, PyArrow, ONNX Runtime and tokenizers. Provide the Korean `cc.ko.300.vec.gz` text model and MeCab-Ko-Dic seed files in this order, plus the dictionary ZIP and Wikipedia shards.
 
 ```sh
-python3 games/matches/word-data/build.py cc.ko.300.vec.gz \
+python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
   NNG.csv Foreign.csv NNP.csv Group.csv Place.csv Wikipedia.csv Person.csv \
   --dictionary krdict.zip --corpus wiki/*.parquet \
   --gloss-model model_qint8_avx512_vnni.onnx --gloss-tokenizer tokenizer.json

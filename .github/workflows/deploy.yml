@@ -1,8 +1,9 @@
-# CI/CD. Every push and pull request runs `pnpm test` (ARCH-3). A push to main also builds the
-# image, pushes it to GHCR and rolls it out over SSH to /srv/devils-plan-prod on the shared VPS.
-# Until launch the browser e2e runs on its own in e2e.yml, so it never holds a deploy back.
-# Skip pushes that only change documentation or Cloudflare deployment files. Rooms live in
-# process memory, so a VPS rollout drops every game in progress.
+# CI/CD (ARCH-12). Every push and pull request runs `pnpm test` (ARCH-3). A push to main builds the
+# api and static images, pushes them to GHCR and rolls them out over SSH to /srv/devils-plan-next on
+# the shared VPS: migrate and api first, static after the api health check. Until launch the browser
+# e2e runs on its own in e2e.yml, so it never holds a deploy back.
+# Skip pushes that only change documentation. The api is rolled only when apps/server or packages/
+# changed, so a push that leaves them untouched never restarts it.
 name: CI/CD
 
 on:
@@ -12,8 +13,6 @@ on:
     paths-ignore:
       - 'spec/**'
       - '**/*.md'
-      - 'worker.js'
-      - 'wrangler.jsonc'
 
 # Never roll two images at once; a newer push waits for the running rollout.
 concurrency:
@@ -33,140 +32,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
+  # The stack (ARCH-9, ARCH-12): static, api and db containers from deploy/next. The api image is
+  # tagged with the last commit that changed apps/server or packages/ and is built and rolled out only
+  # when that commit has no image yet. The web build carries the same version, so open apps reload only
+  # when the server they talk to changed (PLAY-14).
   build:
     needs: test
-    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    env:
-      IMAGE: ghcr.io/hetarho/devils-plan
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Validate production Compose
-        env:
-          IMAGE_TAG: validation
-          API_UPSTREAM: devils-plan-validation
-        run: |
-          touch .env
-          trap 'rm -f .env' EXIT
-          docker compose -f docker-compose.prod.yml config --quiet
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ env.IMAGE }}:prod
-
-  rollout:
-    needs: build
-    runs-on: ubuntu-latest
-    # Secrets SSH_HOST / SSH_USER / SSH_KEY live in this environment.
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Sync production Compose to VPS
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          source: 'docker-compose.prod.yml'
-          target: '/srv/devils-plan-prod'
-
-      - name: Pull and roll out
-        uses: appleboy/ssh-action@v1.2.0
-        env:
-          IMAGE_TAG: ${{ github.sha }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          envs: IMAGE_TAG
-          script: |
-            set -eu
-            cd /srv/devils-plan-prod
-
-            compose() {
-              docker compose -f docker-compose.prod.yml "$@"
-            }
-            set_env() {
-              if grep -q "^$1=" .env; then
-                sed -i "s|^$1=.*|$1=$2|" .env
-              else
-                printf '%s=%s\n' "$1" "$2" >> .env
-              fi
-            }
-
-            touch .env
-            chmod 600 .env
-            set_env API_UPSTREAM devils-plan-prod
-            # Keep the previous tag so a failed rollout puts the old image back.
-            cp -p .env .env.deploy-backup
-            trap 'rm -f .env.deploy-backup' EXIT
-            rollback() {
-              cp -p .env.deploy-backup .env
-              compose up -d --remove-orphans web || true
-              exit 1
-            }
-
-            set_env IMAGE_TAG "$IMAGE_TAG"
-            compose pull web || rollback
-            compose up -d --remove-orphans web || rollback
-
-            # The healthcheck fetches / inside the container; wait for it before declaring
-            # the rollout done, and roll back if it never turns healthy.
-            container="$(compose ps -q web)"
-            for _ in $(seq 1 30); do
-              status="$(docker inspect -f '{{.State.Health.Status}}' "$container")"
-              [ "$status" = healthy ] && break
-              sleep 2
-            done
-            if [ "$status" != healthy ]; then
-              echo "web container is ${status} after rollout" >&2
-              docker logs --tail 50 "$container" >&2 || true
-              rollback
-            fi
-            echo "rolled out ${IMAGE_TAG}"
-
-            # Every image carries its commit SHA, so none is ever dangling. `-a` with an age
-            # filter reclaims tags older than two weeks; an image any container still
-            # references is never touched, so sibling projects on this box are safe.
-            docker image prune -a -f --filter "until=336h"
-
-      - name: Verify the public site
-        if: ${{ vars.SITE_ORIGIN != '' }}
-        env:
-          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
-        run: |
-          curl --retry 10 --retry-all-errors --retry-delay 3 \
-            --fail --silent --show-error --output /dev/null "${SITE_ORIGIN}/"
-          curl --fail --silent --show-error "${SITE_ORIGIN}/api/rooms"
-
-  # The rebuilt stack (ARCH-9, ARCH-12) on a preview host beside the legacy site, in
-  # /srv/devils-plan-next: static, api and db containers from deploy/next. The api image is tagged
-  # with the last commit that changed apps/server or packages/ and is built and rolled out only when
-  # that commit has no image yet, so a push that leaves them untouched never restarts api. The web
-  # build carries the same version, so open apps reload only when the server they talk to changed
-  # (PLAY-14).
-  # Off until the owner has opened the preview host (DNS, Caddy fragment, GHCR pull access) and set
-  # the repository variable NEXT_DEPLOY to true; next-rollout waits on this job, so both stay off.
-  next-build:
-    needs: test
-    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.NEXT_DEPLOY == 'true' }}
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main'  }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -231,8 +103,8 @@ jobs:
           build-args: BUILD_VERSION=${{ steps.version.outputs.api }}
           tags: ${{ env.STATIC_IMAGE }}:${{ github.sha }}
 
-  next-rollout:
-    needs: next-build
+  rollout:
+    needs: build
     runs-on: ubuntu-latest
     # Secrets SSH_HOST / SSH_USER / SSH_KEY live in this environment.
     environment: production
@@ -253,7 +125,7 @@ jobs:
       - name: Migrate and roll out api, then static
         uses: appleboy/ssh-action@v1.2.0
         env:
-          API_TAG: ${{ needs.next-build.outputs.api }}
+          API_TAG: ${{ needs.build.outputs.api }}
           STATIC_TAG: ${{ github.sha }}
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -265,7 +137,7 @@ jobs:
             cd /srv/devils-plan-next
             sh rollout.sh "$API_TAG" "$STATIC_TAG"
 
-      - name: Verify the preview host
+      - name: Verify the site
         if: ${{ vars.NEXT_SITE_ORIGIN != '' }}
         env:
           SITE_ORIGIN: ${{ vars.NEXT_SITE_ORIGIN }}

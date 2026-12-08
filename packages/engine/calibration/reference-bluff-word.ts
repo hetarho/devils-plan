@@ -216,8 +216,8 @@ export function createPiggyReference(_seat: number, seed: number): Reference {
 
 // ---- Hidden Word ----------------------------------------------------------------------------------------------------
 
-// The association data stays beside the legacy match until the cutover moves it.
-const dataDir = new URL('../../../games/matches/word-data/', import.meta.url);
+// The association data is the server's: apps/server/word-data.
+const dataDir = new URL('../../../apps/server/word-data/', import.meta.url);
 let words: { table: WordTable; data: WordData } | undefined;
 
 /**

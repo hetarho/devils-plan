@@ -6,9 +6,9 @@
     ".": "./src/app.ts"
   },
   "scripts": {
-    "dev": "WORD_DATA_DIR=../../games/matches/word-data tsx watch src/main.ts",
+    "dev": "WORD_DATA_DIR=word-data tsx watch src/main.ts",
     "build": "esbuild main=src/main.ts migrate=src/db/migrate.ts --bundle --platform=node --format=esm --target=node24 --outdir=dist \"--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" && pnpm run stage:data",
-    "stage:data": "mkdir -p dist/word-data && cp ../../games/matches/word-data/association.json.gz ../../games/matches/word-data/scores.bin ../../games/matches/word-data/LICENSE-MeCab-Ko-Dic dist/word-data/",
+    "stage:data": "mkdir -p dist/word-data && cp word-data/association.json.gz word-data/scores.bin word-data/LICENSE-MeCab-Ko-Dic dist/word-data/",
     "start": "node dist/main.js",
     "migrate": "node dist/migrate.js",
     "db:generate": "drizzle-kit generate"

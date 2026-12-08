@@ -34,7 +34,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T191 | Remove the legacy site after the owner confirms the switch | ARCH | T190 T189 | todo | - |
 
 ## next
-- gusta-implement-task T191
+- no runnable task: plan next with gusta-sketch

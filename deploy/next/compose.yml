@@ -2,7 +2,7 @@
 # beside this file. deploy/next/rollout.sh fills the .env (image tags, upstream aliases, database
 # password) and rolls the services out in order: db, migrate, api, static.
 # TLS and routing are not here: the shared Caddy at /srv/edge owns 80/443 and reaches api and static
-# over the external `edge` network by their aliases (deploy/edge/conf.d/devils-plan-next.caddy).
+# over the external `edge` network by their aliases (deploy/edge/conf.d/devils-plan.caddy).
 # The database stays on this stack's own network; only api and static join `edge`.
 name: devils-plan-next
 

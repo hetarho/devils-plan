@@ -2,16 +2,12 @@
 # /srv/edge/conf.d/ (the shared edge Caddy is not part of the deploy workflow).
 # Never merge it into another project's fragment.
 #
-# Two sites:
-#  - the main domain serves the rebuilt stack on one origin: /api/* and the /ws socket go to the
-#    api container, everything else to the static container. Upstreams are their aliases on the
-#    external `edge` docker network (deploy/next/compose.yml), plain HTTP/1.1 on :8080.
-#  - the legacy API domain keeps the old stack (devils-plan-prod) answering until the owner
-#    confirms the switched site; with the Worker's custom domain restored it is also the way back.
+# The main domain serves the stack on one origin: /api/* and the /ws socket go to the api
+# container, everything else to the static container. Upstreams are their aliases on the external
+# `edge` docker network (deploy/next/compose.yml), plain HTTP/1.1 on :8080.
 # If a container is down only this domain 502s.
 #
-# Set DEVILS_PLAN_DOMAIN_PROD and DEVILS_PLAN_API_DOMAIN_PROD in /srv/edge/.env before applying
-# this fragment.
+# Set DEVILS_PLAN_DOMAIN_PROD in /srv/edge/.env before applying this fragment.
 {$DEVILS_PLAN_DOMAIN_PROD} {
 	encode zstd gzip
 	@api path /api/* /ws
@@ -20,15 +16,5 @@
 	}
 	handle {
 		reverse_proxy devils-plan-next-static:8080
-	}
-}
-
-{$DEVILS_PLAN_API_DOMAIN_PROD} {
-	encode zstd gzip
-	handle /api/* {
-		reverse_proxy devils-plan-prod:8080
-	}
-	handle {
-		respond 404
 	}
 }

@@ -1,5 +1,5 @@
 # The api container (ARCH-12): apps/server bundled by esbuild into dist/main.js and dist/migrate.js,
-# run as the `node` user beside the committed drizzle/ migrations (ARCH-9) and dist/word-data (Hidden Word). Build from the repository
+# run as the `node` user beside the committed drizzle/ migrations (ARCH-9) and dist/word-data (Hidden Word, staged from apps/server/word-data). Build from the repository
 # root: docker build -f deploy/next/api.Dockerfile --build-arg BUILD_VERSION=<sha> .
 # api.Dockerfile.dockerignore beside this file limits the context to the server and its packages.
 FROM node:24-alpine AS build
@@ -12,8 +12,6 @@ COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
 RUN pnpm install --frozen-lockfile --filter @archive/server...
 COPY packages packages
-# The Hidden Word association data stays beside the legacy game until T191; the server build stages it into dist.
-COPY games/matches/word-data games/matches/word-data
 COPY apps/server apps/server
 RUN pnpm --filter @archive/server build
 

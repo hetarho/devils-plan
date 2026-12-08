@@ -15,8 +15,8 @@ import {
   stateAt,
 } from './replay.ts';
 
-// The association data stays beside the legacy match until the cutover moves it.
-const dataDir = new URL('../../../../games/matches/word-data/', import.meta.url);
+// The association data is the server's: apps/server/word-data.
+const dataDir = new URL('../../../../apps/server/word-data/', import.meta.url);
 
 beforeAll(() => {
   const table = JSON.parse(

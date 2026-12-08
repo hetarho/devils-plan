@@ -121,5 +121,5 @@ pull static || restore_static
 compose up -d --no-deps --wait --wait-timeout 60 static || restore_static
 echo "static rolled out ${new_static}"
 
-# As the legacy rollout: drop images no container uses that are older than two weeks.
+# Drop images no container uses that are older than two weeks.
 [ "$local_run" = 1 ] || docker image prune -a -f --filter "until=336h"

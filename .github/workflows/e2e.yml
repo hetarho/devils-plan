@@ -10,8 +10,6 @@ on:
     paths-ignore:
       - 'spec/**'
       - '**/*.md'
-      - 'worker.js'
-      - 'wrangler.jsonc'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

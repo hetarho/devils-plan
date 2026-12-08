@@ -1,7 +1,0 @@
-*
-!package.json
-!pnpm-lock.yaml
-!pnpm-workspace.yaml
-!server.mjs
-!games/
-!public/
