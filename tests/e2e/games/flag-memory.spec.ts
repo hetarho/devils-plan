@@ -21,10 +21,11 @@ test('flags flash in both sessions, a blank follows, picks score and the clock c
       await expect(page.locator('.puzzle-tile img')).toHaveCount(0, { timeout: 90_000 });
     }
 
-    // The answer grid holds only images: pressable tiles with no country name in their text.
+    // The answer grid holds only images: pressable tiles with no country name in their text. The room's
+    // default step 3 offers 16 choices (the `choices` level row).
     const choices = host.page.locator('button[data-pick]');
     await expect(choices.first()).toBeVisible({ timeout: 60_000 });
-    expect(await choices.count()).toBeGreaterThanOrEqual(25);
+    expect(await choices.count()).toBe(16);
     await expect(choices.first()).toHaveText('');
 
     // The host picks a mixture of images and confirms; the guest stays silent until the clock closes.
