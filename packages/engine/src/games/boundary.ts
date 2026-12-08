@@ -766,24 +766,29 @@ function scheme(game: WallState, seat: WallSeat): Prospect {
   return pick(game.rng, level === 'easy' ? near.slice(0, Math.ceil(options.length / 2)) : near);
 }
 
+const playingIds = (game: WallState): string[] =>
+  game.seats.filter((other) => playing(game, other)).map((other) => other.id);
+
+// The `expert` placement value of a pawn on an open cell: the cells its seat reaches first minus the largest rival's,
+// less a tenth of its distance from the centre (GAMES-14, ADMIN-8).
+function placementValue(game: WallState, seat: WallSeat, cell: number): number {
+  const ids = playingIds(game);
+  const mine = ids.indexOf(seat.id);
+  const { counts } = influence(ids, passages(new Set(game.walls)), [
+    ...game.pieces,
+    { id: seat.id, cell },
+  ]);
+  const offset = Math.abs((cell % SIZE) - 3) + Math.abs(Math.floor(cell / SIZE) - 3);
+  return (
+    (counts[mine] ?? 0) - Math.max(0, ...counts.filter((_, index) => index !== mine)) - offset / 10
+  );
+}
+
 function placement(game: WallState, seat: WallSeat): WallAction {
   const level = levelOf(game, seat);
-  const ids = game.seats.filter((other) => playing(game, other)).map((other) => other.id);
-  const mine = ids.indexOf(seat.id);
-  const open = passages(new Set(game.walls));
   const options = Array.from({ length: TOTAL }, (_, cell) => cell)
     .filter((cell) => !game.pieces.some((piece) => piece.cell === cell))
-    .map((cell) => {
-      const { counts } = influence(ids, open, [...game.pieces, { id: seat.id, cell }]);
-      const offset = Math.abs((cell % SIZE) - 3) + Math.abs(Math.floor(cell / SIZE) - 3);
-      return {
-        cell,
-        value:
-          (counts[mine] ?? 0) -
-          Math.max(0, ...counts.filter((_, index) => index !== mine)) -
-          offset / 10,
-      };
-    })
+    .map((cell) => ({ cell, value: placementValue(game, seat, cell) }))
     .sort((a, b) => b.value - a.value);
   const pool = options.slice(
     0,
@@ -1021,6 +1026,157 @@ export function builtInActions(game: WallState): WallAction[] {
   seat.ai = true;
   const first = automated(copy, seat);
   return first.action === 'move' ? [first, { action: 'wall', edge: copy.plan }] : [first];
+}
+
+/** What an AI seat is asked on its turn: the board as text with its counts, and the `expert` bot's best options. */
+export interface AiQuestion {
+  context: string;
+  options: AiOption[];
+}
+
+const SHORTLIST = 3;
+const BOARD_RULES = [
+  'Wall Go, 7x7 board. Columns a-g left to right, rows 1-7 top to bottom; north is up (row 1 side).',
+  'Each turn you move ONE of your pawns, then build ONE wall on an open side of the cell it moved to. The move and the wall are one option.',
+  'Square pawns (#) go 1 or 2 cells straight. Round pawns (o) go 1 cell, then may turn left or right for 1 more. Pawns cannot pass through walls or other pawns.',
+  "The board ends when walls separate every player's pawns from every rival's. You score every cell of each closed area your pawns stand in; an area shared with a rival scores for no one if nobody can move there.",
+  'Winning plan: keep your pawns in the largest area, build walls that close that area off with only your pawns inside, and build walls that squeeze rivals into small areas. A wall that leaves a gap a rival can walk through gains nothing.',
+  'In the board below: Y = your pawn, R = rival pawn, o = round, # = square, | and --- are walls, the frame is the edge.',
+].join('\n');
+const COUNTS_GUIDE =
+  'Each option lists what the board looks like right after it: "cells you reach first" counts the open cells your pawns can walk to in fewer steps than any rival pawn (your likely territory); "sealed" counts cells in closed areas only your pawns occupy. Prefer options that grow your reach-first and sealed cells and shrink the rival\'s; an option that ends the board says who wins.';
+
+/** The seat's own value and its largest rival's, from values listed by `ids`. */
+function versus(ids: readonly string[], id: string, values: readonly number[]): [number, number] {
+  const mine = ids.indexOf(id);
+  return [values[mine] ?? 0, Math.max(0, ...values.filter((_, index) => index !== mine))];
+}
+
+// Cells reached first and sealed cells for the seat and its largest rival, as the `expert` bot reads them.
+function boardCounts(
+  game: WallState,
+  id: string,
+): { near: [number, number]; sealed: [number, number]; contested: boolean } {
+  const ids = playingIds(game);
+  const map = territoryNow(game);
+  const { counts } = influence(ids, map.open, game.pieces);
+  return {
+    near: versus(ids, id, counts),
+    sealed: versus(
+      map.entries.map((entry) => entry.id),
+      id,
+      map.entries.map((entry) => entry.points),
+    ),
+    contested: map.contested,
+  };
+}
+
+// The board as text, in the cell names the options use: Y the seat's own pawns, R (R1, R2) the rivals', o round, # square.
+function boardText(game: WallState, id: string): string {
+  const rivals = playingIds(game).filter((other) => other !== id);
+  const who = (owner: string): string =>
+    owner === id ? 'Y' : rivals.length > 1 ? `R${String(rivals.indexOf(owner) + 1)}` : 'R';
+  const walls = new Set(game.walls);
+  const lines = ['     a   b   c   d   e   f   g', `   +${'---+'.repeat(SIZE)}`];
+  for (let y = 0; y < SIZE; y += 1) {
+    let row = `${String(y + 1).padStart(2)} |`;
+    let under = '   +';
+    for (let x = 0; x < SIZE; x += 1) {
+      const cell = y * SIZE + x;
+      const piece = game.pieces.find((pawn) => pawn.cell === cell);
+      row += piece ? `${who(piece.id)}${piece.kind === 'circle' ? 'o' : '#'}`.padEnd(3) : ' . ';
+      row += x === SIZE - 1 || walls.has(edge(cell, cell + 1)) ? '|' : ' ';
+      under += `${y === SIZE - 1 || walls.has(edge(cell, cell + SIZE)) ? '---' : '   '}+`;
+    }
+    lines.push(row, under);
+  }
+  return lines.join('\n');
+}
+
+// The option's text with the board right after it, played on a copy through the engine's own rules (ADMIN-8).
+function withResult(game: WallState, id: string, option: AiOption): AiOption {
+  const copy = cloneState(game);
+  for (const action of option.actions) play(copy, id, action, 0);
+  const ranked =
+    copy.phase === 'finished'
+      ? required(copy.result, 'result').scores
+      : copy.round !== game.round
+        ? copy.standings
+        : null;
+  if (ranked) {
+    const ids = playingIds(game);
+    const board = ranked.filter((entry) => ids.includes(entry.id));
+    const [mine, rival] = versus(
+      board.map((entry) => entry.id),
+      id,
+      board.map((entry) => entry.points),
+    );
+    const won =
+      copy.phase === 'finished'
+        ? required(copy.result, 'result').winners.includes(id)
+        : ranked[0]?.id === id;
+    return {
+      ...option,
+      text: `${option.text} → board ends now, you ${String(mine)} vs rival ${String(rival)}: you ${won ? 'WIN' : 'LOSE'}`,
+    };
+  }
+  const { near, sealed } = boardCounts(copy, id);
+  return {
+    ...option,
+    text: `${option.text} → after it: cells you reach first ${String(near[0])} vs rival ${String(near[1])}; sealed you ${String(sealed[0])} vs rival ${String(sealed[1])}`,
+  };
+}
+
+// The `expert` bot's best options among aiOptions: its three-turn ranking on a turn, its placement value in setup.
+function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]): AiOption[] {
+  if (game.phase === 'setup') {
+    return options
+      .map((option, index) => ({
+        option,
+        index,
+        value: placementValue(game, seat, (option.actions[0] as { cell: number }).cell),
+      }))
+      .sort((a, b) => b.value - a.value || a.index - b.index)
+      .slice(0, SHORTLIST)
+      .map((entry) => entry.option);
+  }
+  const same = (option: AiOption, { move, edge: wall }: Prospect): boolean => {
+    const [step, built] = option.actions as [Move, { edge: string }];
+    return (
+      step.from === move.from &&
+      step.to === move.to &&
+      (step.break ?? null) === (move.break ?? null) &&
+      built.edge === wall
+    );
+  };
+  return expertRanking(game, seat)
+    .slice(0, SHORTLIST)
+    .map(({ prospect }) =>
+      required(
+        options.find((option) => same(option, prospect)),
+        'ranked option',
+      ),
+    );
+}
+
+/**
+ * The question for the AI seat in turn (ADMIN-8): a rules summary, the text board, the sealed and reached-first
+ * counts and the phase, with the `expert` bot's best 3 options of `aiOptions`, each ending with what it leads to.
+ * Null outside a placement or move of an AI seat. Pure: the state and its RNG stay as they were.
+ */
+export function aiQuestion(game: WallState): AiQuestion | null {
+  if (aiActor(game) === null || (game.phase !== 'setup' && game.phase !== 'move')) return null;
+  const seat = actor(game);
+  const { near, sealed, contested } = boardCounts(game, seat.id);
+  const context = [
+    `${BOARD_RULES}\n${COUNTS_GUIDE}`,
+    boardText(game, seat.id),
+    `Sealed territory now: you ${String(sealed[0])} cells, best rival ${String(sealed[1])} cells. ${contested ? 'Some area is still shared and open.' : 'No area is shared.'} Cells you reach first now: you ${String(near[0])}, rival ${String(near[1])}.\nPhase: ${game.phase === 'setup' ? 'placing pawns' : 'move and wall'}.`,
+  ].join('\n\n');
+  const options = shortlist(game, seat, aiOptions(game)).map((option) =>
+    withResult(game, seat.id, option),
+  );
+  return { context, options };
 }
 
 const stepOf = (game: WallState): Step<WallState> => ({ state: game, deadline: game.dueAt });
