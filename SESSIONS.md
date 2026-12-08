@@ -40,6 +40,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 ideation difficulty-redesign converted
 - 261208 gusta-create-task GAMES r32 PLAY r17 -> T200-T223
 - 261208 ADMIN r1 + ARCH r10 (ARCH-14+) planned; gusta-create-task → T224-T231 (admin login, Wall Go AI seats, OpenRouter client)
 - 261208 gusta-create-ssot ADMIN start (request admin mode + Wall Go AI seats)
@@ -59,4 +60,3 @@
 - 261208 owner 261208 confirmed the switch; T191 unparked
 - 261208 T190 post-land 261208: owner switched devils-plan.haeram.me to the new stack (Caddy reload, Worker custom domain removed, A record DNS only); check-site from this host: page served, health ok dc29c7f, websocket welcome, median API 7 ms
 - 261208 owner 261208: README switch section removed; steps re-parked without the README pointer and with the Workers Builds disconnect
-- 261208 fix ci: browser e2e moved from deploy.yml to its own e2e.yml until launch; deploy waits on pnpm test only
