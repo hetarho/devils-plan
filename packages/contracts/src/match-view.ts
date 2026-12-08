@@ -57,7 +57,8 @@ export const controlSchema = z.looseObject({
 export type Control = z.infer<typeof controlSchema>;
 
 export const controlGroupSchema = z.looseObject({
-  label: z.string(),
+  /** A group may go without a heading, as Hidden Word's second-answer controls do; the screen draws none then. */
+  label: z.string().optional(),
   controls: z.array(controlSchema),
   style: z.string().optional(),
   columns: z.int().positive().optional(),
