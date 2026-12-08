@@ -1,6 +1,10 @@
-/* Only image-backed layers read this override. CSS gradients, outlines and shapes still paint. */
+/* Gate image layers while the saved theme is read, and keep them gated in an image-free theme. */
+:root:not([data-theme]),
 :root[data-image-free] {
   --theme-asset-image: none;
+}
+
+:root[data-image-free] {
   --plain-panel: var(--workspace-panel, color-mix(in srgb, var(--ink) 12%, #10100f));
   --plain-line: var(--workspace-border, var(--ink-soft));
 }
