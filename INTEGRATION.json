@@ -2996,7 +2996,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 48528
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
     "cohort": [
@@ -3199,18 +3199,17 @@
           "Read the CI E2E workflow result for the pushed commit"
         ],
         "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-        "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+        "observed": "The integration gate ran pnpm test on candidate c650741347a59f7ee5b930f6ba1bdff652b82f69: typecheck, lint, format check and Vitest passed (112 files, 1238 tests passed, 15 skipped) in 71.6 s. The CI e2e result exists only after the push and is read post-land.",
         "evidence": [
-          "vibe check --tier task typecheck ok (tree 97d95164)",
-          "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log"
         ],
-        "status": "not-run",
-        "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
         "duplicationReason": ""
       },
       {
@@ -3220,15 +3219,17 @@
           "pnpm test on the shared integration candidate"
         ],
         "expected": "typecheck, lint, format check and every Vitest project pass",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+        "observed": "The integration gate ran pnpm test on candidate c650741347a59f7ee5b930f6ba1bdff652b82f69: all passed (1238 tests, 15 skipped) in 71.6 s.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
         "duplicationReason": ""
       },
       {
