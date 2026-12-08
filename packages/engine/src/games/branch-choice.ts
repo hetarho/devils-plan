@@ -3,6 +3,7 @@
 // stage is the ported engine of that game, nested as its own state (rect-sum, garden, memory-hands).
 
 import { botDueAt, botLevel, cubePaceScale, levelTable, type BotLevel } from '../bots.ts';
+import { levelValues } from '../levels.ts';
 import { int as roll, pick, shuffle } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { AnyEngine, GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
@@ -26,7 +27,7 @@ import {
 import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 // The show had sixteen seats: 9 was a majority, 8 was half, 6 went upstairs and 2 went home.
 const majority = (count: number): number => Math.floor(count / 2) + 1;
@@ -1130,8 +1131,13 @@ const CARD_HELP: Readonly<Record<number, string>> = {
   1: '네모 세기: 문제 판에서 숫자 합이 타깃 넘버가 되는 네모의 개수를 세고, 버저를 누른 뒤 10초 안에 답해요. 틀리면 그 문제에서 우리 팀은 다시 답할 수 없어요. 두 번 맞히면 승리 팀이 되어 빠지고, 승리 팀이 전체의 절반이 되면 끝나요. 문제마다 5분.',
   4: '잔디 깔기: 114칸 공원에 3·4·6·7·9·11·13번 잔디 타일 중 하나를 놓아요. 승점이 낮은 사람부터 타일을 공개로 고르고, 번호가 작은 타일부터 놓아요. 놓으면 타일 번호만큼 승점을 얻고, 못 놓으면 0점이에요. 동점과 같은 번호는 우선권 순위가 앞서요.',
   8: '기억 포커부터는 승점이 아니라 순위만으로 탈락이 정해져요.',
-  9: '기억 포커: 16장을 20초 동안 본 뒤 공유 카드 3장과 합쳐 가장 높은 족보가 되는 두 장의 자리를 골라요. 맨 아래 두 순위가 탈락 후보로 연승 게임을 하고, 이기면 한 단계씩 올라가요. 새로 맨 아래 두 순위가 된 사람이 다음 도전자가 돼요.',
 };
+
+/** The Memory Poker rule, with the card count and seconds of the room's step (GAMES-10). */
+export function pokerHelp(difficulty: string | undefined): string {
+  const { cards, observe } = levelValues('memory-hands', difficulty ?? 'normal');
+  return `기억 포커: ${String(cards)}장을 ${String(observe)}초 동안 본 뒤 공유 카드 3장과 합쳐 가장 높은 족보가 되는 두 장의 자리를 골라요. 맨 아래 두 순위가 탈락 후보로 연승 게임을 하고, 이기면 한 단계씩 올라가요. 새로 맨 아래 두 순위가 된 사람이 다음 도전자가 돼요.`;
+}
 
 const PHASE_LABELS: Readonly<Partial<Record<EitherPhase, string>>> = {
   rectangles: '미니게임 2 · ',
@@ -1218,7 +1224,7 @@ function voteView(
     });
   }
   result.help = [
-    CARD_HELP[game.ballot],
+    game.ballot === 9 ? pokerHelp(game.difficulty) : CARD_HELP[game.ballot],
     ballot?.extra,
     !player
       ? '관전 중이에요.'

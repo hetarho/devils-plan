@@ -619,19 +619,24 @@
     },
     "memory-hands": {
       "1": {
-        "observe": 24
+        "cards": 9,
+        "observe": 30
       },
       "2": {
-        "observe": 24
+        "cards": 12,
+        "observe": 30
       },
       "3": {
-        "observe": 20
+        "cards": 16,
+        "observe": 30
       },
       "4": {
-        "observe": 14
+        "cards": 16,
+        "observe": 25
       },
       "5": {
-        "observe": 14
+        "cards": 16,
+        "observe": 20
       }
     },
     "shelf": {
@@ -683,11 +688,26 @@
       "5": {}
     },
     "piece-fit": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "pieces": 4,
+        "limit": 15
+      },
+      "2": {
+        "pieces": 5,
+        "limit": 15
+      },
+      "3": {
+        "pieces": 6,
+        "limit": 15
+      },
+      "4": {
+        "pieces": 7,
+        "limit": 30
+      },
+      "5": {
+        "pieces": 8,
+        "limit": 60
+      }
     },
     "spot-diff": {
       "1": {
@@ -728,29 +748,44 @@
     },
     "secret-code": {
       "1": {
-        "basic": 6,
+        "deck": 12,
         "lowestNumber": true,
-        "shapeFirst": false
+        "conditions": [4, 5],
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "없음"
       },
       "2": {
-        "basic": 6,
-        "lowestNumber": true,
-        "shapeFirst": false
+        "deck": 18,
+        "lowestNumber": false,
+        "conditions": 4,
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "색·모양"
       },
       "3": {
-        "basic": 6,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": false
+        "conditions": 6,
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "색·모양·번호"
       },
       "4": {
-        "basic": 5,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": true
+        "conditions": [5, 6],
+        "inequalities": [1, 2],
+        "relations": 0,
+        "positions": "색·모양 필요할 때만"
       },
       "5": {
-        "basic": 5,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": true
+        "conditions": [5, 6],
+        "inequalities": [1, 3],
+        "relations": [1, 2],
+        "positions": "없음"
       }
     },
     "gem-exchange": {
@@ -801,19 +836,29 @@
     },
     "magic": {
       "1": {
-        "given": 14
+        "size": 3,
+        "given": 0,
+        "limit": 10
       },
       "2": {
-        "given": 14
+        "size": 5,
+        "given": 8,
+        "limit": 30
       },
       "3": {
-        "given": 0
+        "size": 5,
+        "given": 0,
+        "limit": 30
       },
       "4": {
-        "given": 0
+        "size": 7,
+        "given": 12,
+        "limit": 60
       },
       "5": {
-        "given": 0
+        "size": 7,
+        "given": 0,
+        "limit": 60
       }
     },
     "auction-mosaic": {
@@ -846,22 +891,30 @@
     },
     "flag-memory": {
       "1": {
-        "seen": 6,
-        "duration": 1.7,
+        "seen": 5,
+        "duration": 2,
         "repeats": 3,
-        "choices": 12,
+        "choices": 9,
         "picks": 3,
         "lookalike": false
       },
       "2": {
         "seen": 6,
-        "duration": 1.7,
+        "duration": 1.5,
         "repeats": 3,
         "choices": 12,
         "picks": 3,
         "lookalike": false
       },
       "3": {
+        "seen": 8,
+        "duration": 1.2,
+        "repeats": 3,
+        "choices": 16,
+        "picks": 4,
+        "lookalike": false
+      },
+      "4": {
         "seen": 10,
         "duration": 1,
         "repeats": 3,
@@ -869,20 +922,12 @@
         "picks": 5,
         "lookalike": false
       },
-      "4": {
-        "seen": 12,
-        "duration": 1,
-        "repeats": 3,
-        "choices": 30,
-        "picks": 6,
-        "lookalike": true
-      },
       "5": {
-        "seen": 12,
+        "seen": 10,
         "duration": 1,
         "repeats": 3,
-        "choices": 30,
-        "picks": 6,
+        "choices": 25,
+        "picks": 5,
         "lookalike": true
       }
     },
@@ -891,16 +936,16 @@
         "depth": 1
       },
       "2": {
-        "depth": 1
+        "depth": [1, 2]
       },
       "3": {
-        "depth": 2
+        "depth": [2, 3]
       },
       "4": {
-        "depth": 3
+        "depth": [3, 4]
       },
       "5": {
-        "depth": 3
+        "depth": [3, 6]
       }
     },
     "link-auction": {
@@ -932,18 +977,48 @@
       "5": {}
     },
     "color-path": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "size": 5,
+        "reach": 4,
+        "colours": 10
+      },
+      "2": {
+        "size": 5,
+        "reach": 5,
+        "colours": 10
+      },
+      "3": {
+        "size": 6,
+        "reach": 5,
+        "colours": 12
+      },
+      "4": {
+        "size": 6,
+        "reach": 6,
+        "colours": 12
+      },
+      "5": {
+        "size": 7,
+        "reach": 6,
+        "colours": 14
+      }
     },
     "equation-code": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "cells": 5
+      },
+      "2": {
+        "cells": 6
+      },
+      "3": {
+        "cells": 7
+      },
+      "4": {
+        "cells": 8
+      },
+      "5": {
+        "cells": 9
+      }
     }
   },
   "levelRows": {
@@ -1009,9 +1084,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1077,9 +1159,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1150,10 +1239,17 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "change": "down",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
-              "change": "up",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1227,9 +1323,17 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "change": "down",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
+              "text": "30초",
               "change": "up",
               "stage": "memory-hands",
               "stageName": "기억 포커"
@@ -1298,9 +1402,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1371,10 +1482,17 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "change": "up",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
-              "change": "down",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1440,9 +1558,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
+              "text": "30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1516,9 +1641,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
+              "text": "30초",
               "change": "up",
               "stage": "memory-hands",
               "stageName": "기억 포커"
@@ -1587,9 +1719,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1663,9 +1802,17 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "change": "up",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "change": "down",
               "stage": "memory-hands",
               "stageName": "기억 포커"
@@ -1740,9 +1887,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "change": "down",
               "stage": "memory-hands",
               "stageName": "기억 포커"
@@ -1809,9 +1963,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -1879,9 +2040,16 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9~16장",
+              "stage": "memory-hands",
+              "stageName": "기억 포커"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14~24초",
+              "text": "20~30초",
               "stage": "memory-hands",
               "stageName": "기억 포커"
             }
@@ -2607,9 +2775,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초"
+              "text": "30초"
             }
           ]
         },
@@ -2617,9 +2790,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초"
+              "text": "30초"
             }
           ]
         },
@@ -2627,10 +2805,15 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "change": "down"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
-              "change": "up"
+              "text": "30초"
             }
           ]
         },
@@ -2638,9 +2821,15 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9장",
+              "change": "down"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "24초",
+              "text": "30초",
               "change": "up"
             }
           ]
@@ -2651,9 +2840,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초"
+              "text": "30초"
             }
           ]
         },
@@ -2661,10 +2855,15 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "change": "up"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
-              "change": "down"
+              "text": "30초"
             }
           ]
         },
@@ -2672,9 +2871,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초"
+              "text": "30초"
             }
           ]
         },
@@ -2682,9 +2886,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "20초",
+              "text": "30초",
               "change": "up"
             }
           ]
@@ -2695,9 +2904,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초"
+              "text": "20초"
             }
           ]
         },
@@ -2705,9 +2919,15 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장",
+              "change": "up"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "change": "down"
             }
           ]
@@ -2716,9 +2936,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초",
+              "text": "20초",
               "change": "down"
             }
           ]
@@ -2727,9 +2952,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14초"
+              "text": "20초"
             }
           ]
         }
@@ -2739,9 +2969,14 @@
           "none": false,
           "rows": [
             {
+              "key": "cards",
+              "label": "카드 수",
+              "text": "9~16장"
+            },
+            {
               "key": "observe",
               "label": "카드 보는 시간",
-              "text": "14~24초"
+              "text": "20~30초"
             }
           ]
         }
@@ -3222,62 +3457,215 @@
     "piece-fit": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
+            }
+          ]
         }
       },
       "random": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4~8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15~60분"
+            }
+          ]
         }
       }
     },
@@ -3713,9 +4101,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장"
             },
             {
               "key": "lowestNumber",
@@ -3723,8 +4111,23 @@
               "text": "있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
               "text": "없음"
             }
           ]
@@ -3733,9 +4136,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장"
             },
             {
               "key": "lowestNumber",
@@ -3743,8 +4146,23 @@
               "text": "있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
               "text": "없음"
             }
           ]
@@ -3753,9 +4171,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장",
+              "change": "down"
             },
             {
               "key": "lowestNumber",
@@ -3764,9 +4183,26 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음",
+              "change": "changed"
             }
           ]
         },
@@ -3774,10 +4210,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개",
-              "change": "up"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장",
+              "change": "down"
             },
             {
               "key": "lowestNumber",
@@ -3786,10 +4222,27 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장",
+              "change": "down"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개",
               "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         }
@@ -3799,9 +4252,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3809,9 +4262,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호"
             }
           ]
         },
@@ -3819,9 +4287,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장",
+              "change": "up"
             },
             {
               "key": "lowestNumber",
@@ -3830,9 +4299,26 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호",
+              "change": "changed"
             }
           ]
         },
@@ -3840,9 +4326,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3850,9 +4336,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호"
             }
           ]
         },
@@ -3860,10 +4361,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개",
-              "change": "up"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3871,9 +4371,27 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호",
               "change": "changed"
             }
           ]
@@ -3884,9 +4402,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3894,9 +4412,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         },
@@ -3904,10 +4437,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개",
-              "change": "down"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장",
+              "change": "up"
             },
             {
               "key": "lowestNumber",
@@ -3916,10 +4449,27 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장",
+              "change": "up"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개",
               "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         },
@@ -3927,10 +4477,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개",
-              "change": "down"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3938,9 +4487,27 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개",
+              "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음",
               "change": "changed"
             }
           ]
@@ -3949,9 +4516,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3959,9 +4526,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         }
@@ -3971,19 +4553,34 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5~6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12~26장"
             },
             {
               "key": "lowestNumber",
               "label": "가장 작은 카드의 번호 공개",
-              "text": "1 입문·2 쉬움에서 있음"
+              "text": "1 입문에서 있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "4 어려움·5 방송에서 있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음 / 색·모양 / 색·모양·번호 / 색·모양 필요할 때만"
             }
           ]
         }
@@ -4476,9 +5073,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분"
             }
           ]
         },
@@ -4486,9 +5093,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분"
             }
           ]
         },
@@ -4496,10 +5113,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개",
-              "change": "up"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분",
+              "change": "down"
             }
           ]
         },
@@ -4507,10 +5135,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개",
-              "change": "up"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분",
+              "change": "down"
             }
           ]
         }
@@ -4520,9 +5159,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분"
             }
           ]
         },
@@ -4530,10 +5179,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0개",
-              "change": "down"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분",
+              "change": "up"
             }
           ]
         },
@@ -4541,9 +5201,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분"
             }
           ]
         },
@@ -4551,9 +5221,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분",
+              "change": "down"
             }
           ]
         }
@@ -4563,9 +5245,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         },
@@ -4573,10 +5265,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0개",
-              "change": "down"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
             }
           ]
         },
@@ -4584,9 +5287,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
             }
           ]
         },
@@ -4594,9 +5309,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         }
@@ -4606,9 +5331,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3~7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0~14개"
+              "label": "미리 놓인 타일",
+              "text": "0~12개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10~60분"
             }
           ]
         }
@@ -4870,17 +5605,17 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초"
+              "text": "2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개"
+              "text": "9개"
             },
             {
               "key": "picks",
@@ -4900,17 +5635,17 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초"
+              "text": "2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개"
+              "text": "9개"
             },
             {
               "key": "picks",
@@ -4930,19 +5665,19 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초",
+              "text": "2초",
               "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개",
+              "text": "9개",
               "change": "down"
             },
             {
@@ -4964,19 +5699,19 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1.7초",
+              "text": "2초",
               "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12개",
+              "text": "9개",
               "change": "down"
             },
             {
@@ -5001,22 +5736,22 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개"
+              "text": "8개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개"
+              "text": "16개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개"
+              "text": "4개"
             },
             {
               "key": "lookalike",
@@ -5031,25 +5766,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개",
+              "text": "8개",
               "change": "up"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초",
+              "text": "1.2초",
               "change": "down"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개",
+              "text": "16개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개",
+              "text": "4개",
               "change": "up"
             },
             {
@@ -5065,22 +5800,22 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개"
+              "text": "8개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개"
+              "text": "16개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개"
+              "text": "4개"
             },
             {
               "key": "lookalike",
@@ -5095,24 +5830,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "10개",
+              "text": "8개",
               "change": "down"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1.2초",
+              "change": "up"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "25개",
+              "text": "16개",
               "change": "down"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "5개",
+              "text": "4개",
               "change": "down"
             },
             {
@@ -5131,7 +5867,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개"
+              "text": "10개"
             },
             {
               "key": "duration",
@@ -5141,12 +5877,12 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개"
+              "text": "25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "lookalike",
@@ -5161,7 +5897,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개",
+              "text": "10개",
               "change": "up"
             },
             {
@@ -5173,13 +5909,13 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개",
+              "text": "25개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "up"
             },
             {
@@ -5196,24 +5932,25 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개",
+              "text": "10개",
               "change": "up"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1초"
+              "text": "1초",
+              "change": "down"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개",
+              "text": "25개",
               "change": "up"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개",
+              "text": "5개",
               "change": "up"
             },
             {
@@ -5230,7 +5967,7 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "12개"
+              "text": "10개"
             },
             {
               "key": "duration",
@@ -5240,12 +5977,12 @@
             {
               "key": "choices",
               "label": "보기",
-              "text": "30개"
+              "text": "25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "6개"
+              "text": "5개"
             },
             {
               "key": "lookalike",
@@ -5262,27 +5999,27 @@
             {
               "key": "seen",
               "label": "보는 국기",
-              "text": "6~12개"
+              "text": "5~10개"
             },
             {
               "key": "duration",
               "label": "한 장 보는 시간",
-              "text": "1~1.7초"
+              "text": "1~2초"
             },
             {
               "key": "choices",
               "label": "보기",
-              "text": "12~30개"
+              "text": "9~25개"
             },
             {
               "key": "picks",
               "label": "찾을 국기",
-              "text": "3~6개"
+              "text": "3~5개"
             },
             {
               "key": "lookalike",
               "label": "비슷한 국기끼리 출제",
-              "text": "4 어려움·5 방송에서 있음"
+              "text": "5 방송에서 있음"
             }
           ]
         }
@@ -5317,7 +6054,7 @@
               "key": "depth",
               "label": "목표까지 최소 이동",
               "text": "1번",
-              "change": "down"
+              "change": "changed"
             }
           ]
         },
@@ -5328,7 +6065,7 @@
               "key": "depth",
               "label": "목표까지 최소 이동",
               "text": "1번",
-              "change": "down"
+              "change": "changed"
             }
           ]
         }
@@ -5340,7 +6077,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번"
+              "text": "2~3번"
             }
           ]
         },
@@ -5350,8 +6087,8 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번",
-              "change": "up"
+              "text": "2~3번",
+              "change": "changed"
             }
           ]
         },
@@ -5361,7 +6098,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번"
+              "text": "2~3번"
             }
           ]
         },
@@ -5371,7 +6108,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "2번",
+              "text": "2~3번",
               "change": "down"
             }
           ]
@@ -5384,7 +6121,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번"
+              "text": "3~6번"
             }
           ]
         },
@@ -5394,8 +6131,8 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번",
-              "change": "up"
+              "text": "3~6번",
+              "change": "changed"
             }
           ]
         },
@@ -5405,7 +6142,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번",
+              "text": "3~6번",
               "change": "up"
             }
           ]
@@ -5416,7 +6153,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "3번"
+              "text": "3~6번"
             }
           ]
         }
@@ -5428,7 +6165,7 @@
             {
               "key": "depth",
               "label": "목표까지 최소 이동",
-              "text": "1~3번"
+              "text": "1~6번"
             }
           ]
         }
@@ -5685,124 +6422,412 @@
     "color-path": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "4칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "10가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "6×6",
+              "change": "down"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "5칸",
+              "change": "down"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "12가지",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸",
+              "change": "up"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
-        }
-      },
-      "random": {
-        "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "size",
+              "label": "판 크기",
+              "text": "7×7"
+            },
+            {
+              "key": "reach",
+              "label": "경로 최소 길이",
+              "text": "6칸"
+            },
+            {
+              "key": "colours",
+              "label": "쓰는 색",
+              "text": "14가지"
+            }
+          ]
         }
       }
     },
     "equation-code": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸",
+              "change": "down"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5칸",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "7칸",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "9칸"
+            }
+          ]
         }
       },
       "random": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "cells",
+              "label": "수식 칸 수",
+              "text": "5~9칸"
+            }
+          ]
         }
       }
     }

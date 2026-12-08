@@ -46,6 +46,7 @@ const CODE_PACE: readonly [number, number] = [80, 120]; // percent
 type Move = Record<string, unknown> & { type?: string };
 
 export interface CardCell {
+  rule?: ClueRule;
   text?: string;
   detail?: string;
   tone?: string;
@@ -63,8 +64,10 @@ export interface CardView {
   boards?: { label?: string; cells: CardCell[] }[];
 }
 
-export const boardNamed = (view: CardView, label: string) =>
-  view.boards?.find((entry) => entry.label === label);
+export const boardNamed = (view: CardView, label: string | RegExp) =>
+  view.boards?.find((entry) =>
+    typeof label === 'string' ? entry.label === label : label.test(entry.label ?? ''),
+  );
 
 /** Legal moves of the seat's own view: its controls and the board cells it may press (Memory Poker's marker positions). */
 export const legalMoves = (view: CardView): Move[] =>
@@ -133,6 +136,7 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
   let held: Card[] | undefined;
   let marks: number[] | undefined;
   let startAt = 0;
+  let boardSize = 16;
   return {
     plan(rawView: unknown, now: Millis): Plan | null {
       const view = rawView as CardView;
@@ -140,10 +144,11 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
         view.phase === 'observe' ||
         (view.phase === 'poker' && view.title?.includes('위치를 기억') === true);
       if (observing) {
-        const faces = shownCards(boardNamed(view, '16장 게임판'));
+        const faces = shownCards(boardNamed(view, /^\d+장 게임판$/));
         const key = faces?.map((card) => `${String(card.rank)}${card.suit ?? ''}`).join('|');
         if (faces && key !== seen) {
           seen = key;
+          boardSize = faces.length;
           held = random.shuffle(faces).slice(0, POKER_CAPACITY);
           marks = undefined;
         }
@@ -168,7 +173,7 @@ export function createCardMemoryReference(_seat: number, seed: number): Referenc
         );
         marks = best?.pair ?? [];
         if (random.int(1, 100) <= POKER_MISREMEMBER) {
-          const unknown = Array.from({ length: 16 }, (_, index) => index).filter(
+          const unknown = Array.from({ length: boardSize }, (_, index) => index).filter(
             (index) => !(held ?? []).some((card) => card.index === index),
           );
           marks[random.int(0, 1)] = random.pick(unknown);
@@ -196,52 +201,86 @@ interface RackCard {
   shape: string | undefined;
 }
 
+/** A clue's kind and parameters as the view carries them (T214); the reference checks it without the label. */
+interface ClueRule {
+  kind: string;
+  op?: string;
+  bound?: number;
+  at?: number;
+  trait?: string;
+  order?: string;
+  value?: string | number;
+}
+
+// The reference's own reading of a clue over four cards in number order: a number test is one a player works out from
+// the numbers alone; the others need each card's colour or shape.
+const NUMBER_CLUES = new Set(['sum', 'gap', 'odd', 'middle', 'product', 'ends', 'number']);
+function clueHolds(rule: ClueRule, symbol: string | undefined, detail: string | undefined) {
+  return (cards: RackCard[]): boolean => {
+    const numbers = cards.map((card) => card.number);
+    const [low = 0, second = 0, third = 0, high = 0] = numbers;
+    const card = cards[rule.at ?? 0];
+    if (rule.kind === 'colour') return card?.colour === detail;
+    if (rule.kind === 'form') return card?.shape === symbol;
+    if (rule.kind === 'number') return card?.number === rule.value;
+    if (rule.kind === 'share') {
+      const trait = (one: RackCard | undefined) =>
+        rule.trait === 'colour' ? one?.colour : one?.shape;
+      const count = (one: RackCard) => cards.filter((other) => trait(other) === trait(one)).length;
+      const counts = cards.map(count);
+      const own = card ? count(card) : 0;
+      return rule.order === 'most'
+        ? own === Math.max(...counts) && Math.min(...counts) < own
+        : own === Math.min(...counts) && Math.max(...counts) > own;
+    }
+    const measured =
+      rule.kind === 'sum'
+        ? low + second + third + high
+        : rule.kind === 'gap'
+          ? high - low
+          : rule.kind === 'odd'
+            ? numbers.filter((number) => number % 2).length
+            : rule.kind === 'colours'
+              ? new Set(cards.map((one) => one.colour)).size
+              : rule.kind === 'forms'
+                ? new Set(cards.map((one) => one.shape)).size
+                : rule.kind === 'middle'
+                  ? second + third
+                  : rule.kind === 'product'
+                    ? low * high
+                    : low + high;
+    if (rule.op === 'le') return measured <= (rule.bound ?? 0);
+    if (rule.op === 'ge') return measured >= (rule.bound ?? 0);
+    return measured === rule.value;
+  };
+}
+
 function solveCode(view: CardView, random: ReturnType<typeof randomSource>) {
   const clues = boardNamed(view, '단서 카드')?.cells ?? [];
-  const rack: RackCard[] = (boardNamed(view, '공개 카드')?.cells ?? []).map(
-    ({ text, detail, tone, symbol }) => ({
+  const rack: RackCard[] = (boardNamed(view, '공개 카드')?.cells ?? [])
+    .map(({ text, detail, tone, symbol }) => ({
       id: text ?? '',
       number: Number(detail),
       colour: colourNames[tone ?? ''],
       shape: symbol,
-    }),
-  );
-  const byNumber = new Map(rack.map((card) => [card.number, card]));
-  const clue = (label: string): number => Number(clues.find((cell) => cell.text === label)?.detail);
-  const total = clue('번호 합');
-  const gap = clue('가장 큰 번호와 가장 작은 번호의 차');
-  const inside = clue('가운데 두 번호의 합');
-  const checks: ((cards: RackCard[]) => boolean)[] = [
-    (cards) => cards.filter((card) => card.number % 2).length === clue('홀수 카드 수'),
-    (cards) => new Set(cards.map((card) => card.colour)).size === clue('서로 다른 색 수'),
-    (cards) => new Set(cards.map((card) => card.shape)).size === clue('서로 다른 도형 수'),
-  ];
-  for (const { text, detail, symbol } of clues) {
-    const positional = /^번호가 작은 순서 (\d)번째 (색|모양|번호)$/.exec(text ?? '');
-    if (!positional) continue;
-    const at = Number(positional[1]) - 1;
-    checks.push((cards) =>
-      positional[2] === '색'
-        ? cards[at]?.colour === detail
-        : positional[2] === '모양'
-          ? cards[at]?.shape === symbol
-          : cards[at]?.number === Number(detail),
-    );
+    }))
+    .sort((a, b) => a.number - b.number);
+  // A player first lists the sets the number clues allow, then checks colours and shapes on each.
+  const numberTests: ((cards: RackCard[]) => boolean)[] = [];
+  const checks: ((cards: RackCard[]) => boolean)[] = [];
+  for (const { rule, symbol, detail } of clues) {
+    if (!rule) continue;
+    (NUMBER_CLUES.has(rule.kind) ? numberTests : checks).push(clueHolds(rule, symbol, detail));
   }
-  const lowest = Number.isFinite(inside) ? [(total - inside - gap) / 2] : [...byNumber.keys()];
   const candidates: RackCard[][] = [];
-  for (const low of lowest) {
-    const high = low + gap;
-    if (!byNumber.has(low) || !byNumber.has(high)) continue;
-    for (let second = low + 1; second < high; second += 1) {
-      const third = total - low - second - high;
-      if (third > second && third < high && byNumber.has(second) && byNumber.has(third)) {
-        candidates.push(
-          [low, second, third, high].map((number) => required(byNumber.get(number), 'rack card')),
-        );
-      }
-    }
-  }
+  const n = rack.length;
+  for (let a = 0; a < n; a += 1)
+    for (let b = a + 1; b < n; b += 1)
+      for (let c = b + 1; c < n; c += 1)
+        for (let d = c + 1; d < n; d += 1) {
+          const cards = [a, b, c, d].map((index) => required(rack[index], 'rack card'));
+          if (numberTests.every((test) => test(cards))) candidates.push(cards);
+        }
   let checked = 0;
   const tried = random.shuffle(candidates).map((cards) => {
     let fits = true;

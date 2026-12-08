@@ -10,14 +10,18 @@ from pathlib import Path
 
 import numpy as np
 
-from calibration import BASELINE_CURVE, GAME_EXAMPLES, calibrate, half_point_scores, mix, read_examples
-from signals import AssociationSignals, count_sentences, read_dictionary
+from calibration import BASELINE_CURVE, BENCHMARK, half_point_scores, read_benchmark, read_examples, read_orderings
+from signals import AssociationSignals, count_sentences, noun_lookup, read_dictionary
 
 
 DATA_DIR = Path(__file__).parent
 ANSWER_GROUPS = [line.split() for line in (DATA_DIR / "answers.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
 ANSWERS = [word for group in ANSWER_GROUPS for word in group]
 KOREAN_WORD = re.compile(r"[가-힣]{1,15}\Z")
+# One pool answer in ten, with the broadcast answers, fixes the global signal transforms and curve knots.
+SAMPLE_STEP = 10
+# Column checks of the acceptance: each row lists words of one answer that must score in this order, closest first.
+COLUMN_ORDERS = (("파리", ("프랑스", "영국", "이탈리아")), ("파리", ("런던", "영국")))
 
 
 def read_nouns(paths):
@@ -77,13 +81,14 @@ def rank_lookup(last_rank):
     ranks = np.arange(1, last_rank + 1)
     # Use the original rank buckets further down the list.
     rank_buckets = np.minimum(99, np.rint(100 * (1 - np.sqrt(ranks / last_rank)))).astype(np.uint8)
-    # Retain strong auto hints and clues on both sides of the 95% threshold for bots.
+    # Retain the closest auto hints and clues on both sides of the 95% threshold for bots.
     nearby_count = max(80, int(np.count_nonzero(rank_buckets >= 94)))
     bucket_ranks = np.clip(last_rank * (1 - np.arange(100) / 100) ** 2, 1, last_rank)
     return bucket_ranks[rank_buckets], ranks[:nearby_count]
 
 
-def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
+def build_lookup(vectors):
+    """The fastText-only lookup, for a build without the dictionary and corpus."""
     if len(ANSWERS) != len(set(ANSWERS)):
         raise SystemExit("Answer words must be unique")
     missing = set(ANSWERS).difference(vectors)
@@ -91,18 +96,16 @@ def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
         raise SystemExit(f"Missing answer vectors: {', '.join(sorted(missing))}")
     words = list(vectors)
     indices = {word: index for index, word in enumerate(words)}
-    if association_for_answer is None:
-        matrix = np.stack(list(vectors.values()))
-        association_for_answer = lambda answer: matrix @ matrix[indices[answer]]
+    matrix = np.stack(list(vectors.values()))
     last_rank = len(words) - 1
     bucket_ranks, nearest_ranks = rank_lookup(last_rank)
-    bucket_scores = half_point_scores(bucket_ranks, last_rank, curve)
-    nearest_scores = half_point_scores(nearest_ranks, last_rank, curve)
+    bucket_scores = half_point_scores(bucket_ranks, last_rank, BASELINE_CURVE)
+    nearest_scores = half_point_scores(nearest_ranks, last_rank, BASELINE_CURVE)
     answers = {}
     scores = np.empty((len(words), len(ANSWERS)), dtype=np.uint8)
     for column, answer in enumerate(ANSWERS):
         index = indices[answer]
-        distances = -association_for_answer(answer)
+        distances = -(matrix @ matrix[index])
         neighbors = np.argsort(distances, kind="stable")
         neighbors = neighbors[neighbors != index]
         distances_in_order = distances[neighbors]
@@ -116,64 +119,170 @@ def build_lookup(vectors, association_for_answer=None, curve=BASELINE_CURVE):
 
 
 def read_reviewed_clues(indices):
+    """Familiar clues that raise a computer presenter's relevance. They never raise a score."""
     reviewed = {}
     with (DATA_DIR / "reviewed-clues.tsv").open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source, delimiter="\t"):
             answer = row["answer"]
-            opening = row["opening"].split()
-            decisive = row["decisive"].split()
-            clues = opening + decisive
+            clues = row["opening"].split() + row["decisive"].split()
             if (answer not in ANSWERS or answer in reviewed or answer in clues or len(set(clues)) != len(clues)):
                 raise ValueError(f"Invalid reviewed clues for {answer}")
-            reviewed[answer] = ([indices[word] for word in opening], [indices[word] for word in decisive])
+            reviewed[answer] = [indices[word] for word in clues]
     return reviewed
 
 
-def build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples):
-    from bot_clues import BotClues
-    from broadcast import BroadcastEvidence, LOW_SCORE, collect_samples, evaluate
+def self_check():
+    """The gloss of 프랑스 names 파리 with the copula, and the link has to reach both words."""
+    from broadcast import definition_mentions
 
-    broadcast = BroadcastEvidence(signals, articles, glosses, definitions)
-    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
+    indices = {"프랑스": 0, "파리": 1, "수도": 2, "나라": 3}
+    lookup = noun_lookup(indices)
+    for token, noun in (("파리이다", "파리"), ("파리이었다", "파리"), ("파리이자", "파리"), ("파리이라는", "파리"),
+                        ("파리인", "파리"), ("수도는", "수도"), ("파리", "파리"), ("이다", None), ("서울이다", None)):
+        assert lookup(token) == noun, f"noun_lookup({token}) is {lookup(token)}, not {noun}"
+    named, naming = definition_mentions({"프랑스": ["유럽 서부에 있는 나라. 수도는 파리이다."]}, indices)
+    assert indices["파리"] in named[indices["프랑스"]][0] and indices["프랑스"] in naming[indices["파리"]]
+
+
+def fit_similarity(broadcast, examples):
+    """Fit the weights and the curve on the broadcast clues, and print how they hold on withheld answers."""
+    from broadcast import R33_FIGURES, SIGNALS, collect_samples, evaluate, global_scale, transitions
+
+    chosen = list(dict.fromkeys([answer for answer, _, _ in examples] + ANSWERS[::SAMPLE_STEP]))
+    sample = [broadcast.for_answer(answer) for answer in chosen]
+    scale = global_scale(sample)
     samples = collect_samples(broadcast, examples)
-    model, held_out, fitted = evaluate(samples)
-    observed = samples.expected[samples.kind == "show"]
-    high = observed >= 95
-    low = observed < LOW_SCORE
-    for label, predicted in (("Held-out answers", held_out), ("Fitted", fitted)):
-        error = np.abs(predicted - observed)
-        print(f"{label}: high clues {np.sum(predicted[high] >= 95)}/{high.sum()}, "
-              f"early transitions {np.sum(predicted[~high] >= 95)}/{(~high).sum()}, "
-              f"ordinary MAE {error[~high].mean():.2f}, low MAE {error[low].mean():.2f}, "
-              f"ordinary mean {predicted[~high].mean():.2f} (broadcast {observed[~high].mean():.2f})", flush=True)
-    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
-        raise ValueError("Envelope answers must be unique supported nouns")
+    model, held_out, fitted = evaluate(scale, sample, samples)
+    del sample
+
+    print(f"Fit on {len(samples.expected)} broadcast clues of {len(set(samples.answers))} answers; "
+          f"transforms and knots from {len(chosen)} answers.")
+    print("Signal weights (each at least 0), value at 1 in 100 hints and at 1 in 10,000 hints:")
+    for name, weight, table in zip(SIGNALS, model.weights, model.tables):
+        print(f"  {name:17s} {weight:6.3f}   {table[20]:.3f}  {table[40]:.3f}")
+    print(f"All weights at least 0: {bool(np.all(model.weights >= 0))}")
+    values = np.r_[0, np.cumsum(model.steps)]
+    print("Curve, similarity -> percent: "
+          + ", ".join(f"{knot:.3f}->{value:.1f}" for knot, value in zip(model.knots, values)))
+    print(f"Curve never decreases: {bool(np.all(model.steps >= 0) and np.all(np.diff(model.curve(model.knots)) >= 0))} "
+          f"(steps {', '.join(f'{step:.1f}' for step in model.steps)})")
+
+    observed = samples.expected
+    print("Broadcast clues (reached 95% of the clues at 95% or more, premature of the others, "
+          "mean error below 95% and below 60%):")
+    for label, predicted in (("held-out answers", held_out), ("fitted to all clues", fitted)):
+        row = transitions(predicted, observed)
+        print(f"  {label:20s} reached {row['reached']}/{row['high']} (missed {row['high'] - row['reached']}), "
+              f"premature {row['premature']}/{row['early']}, error below 95% {row['ordinary']:.2f}, "
+              f"below 60% {row['low']:.2f} ({row['lows']} clues)")
+    for label, (reached, premature, ordinary, low) in R33_FIGURES.items():
+        print(f"  {label:28s} reached {reached}/21 (missed {21 - reached}), premature {premature}/33, "
+              f"error below 95% {ordinary:.2f}, below 60% {low:.2f}")
+    return model
+
+
+def check_orderings(model, broadcast, orderings, total):
+    indices = broadcast.signals.indices
+    by_answer = defaultdict(list)
+    for answer, closer, farther in orderings:
+        by_answer[answer].append((closer, farther))
+    flipped = []
+    for answer, pairs in by_answer.items():
+        scores = model.score(broadcast.for_answer(answer))
+        flipped.extend((answer, closer, farther, scores[indices[closer]] / 2, scores[indices[farther]] / 2)
+                       for closer, farther in pairs if scores[indices[closer]] < scores[indices[farther]])
+    print(f"Orderings: {len(orderings)} of {total} pairs scoreable over {len(by_answer)} answers, "
+          f"flipped pairs {len(flipped)} (goal 0)")
+    for answer, closer, farther, high, low in flipped:
+        print(f"  FLIPPED {answer}: {closer} {high:.1f}% < {farther} {low:.1f}%")
+    return flipped
+
+
+def check_columns(model, broadcast):
+    indices = broadcast.signals.indices
+    for answer, words in COLUMN_ORDERS:
+        if answer not in indices or any(word not in indices for word in words):
+            print(f"Column {answer}: {' >= '.join(words)} is not scoreable")
+            continue
+        scores = model.score(broadcast.for_answer(answer)) / 2
+        values = [scores[indices[word]] for word in words]
+        verdict = "ok" if all(a >= b for a, b in zip(values, values[1:])) else "FAILED"
+        print(f"Column {answer}: " + " >= ".join(f"{word} {value:.1f}%" for word, value in zip(words, values))
+              + f" {verdict}")
+
+
+def check_benchmark(model, broadcast, rows, total):
+    from scipy.stats import spearmanr
+
+    indices = broadcast.signals.indices
+    by_first = defaultdict(list)
+    for first, second, human in rows:
+        by_first[first].append((second, human))
+    similarity, human = [], []
+    for first, pairs in by_first.items():
+        values = model.similarity(broadcast.for_answer(first))
+        similarity.extend(values[indices[second]] for second, _ in pairs)
+        human.extend(score for _, score in pairs)
+    correlation = spearmanr(similarity, human)[0]
+    print(f"WS-353 Korean: Spearman {correlation:.3f} on {len(human)} of {total} pairs "
+          f"(fastText 0.631, BGE-M3 0.582, e5-small 0.416 measured 261204)")
+    return correlation
+
+
+def score_answers(model, broadcast, bot_clues, reviewed):
+    signals = broadcast.signals
     scores = np.empty((len(signals.words), len(ANSWERS)), dtype=np.uint8)
     answers = {}
-    reviewed = read_reviewed_clues(signals.indices)
     _, nearest = rank_lookup(len(signals.words) - 1)
     for column, answer in enumerate(ANSWERS):
-        evidence, direct_order = broadcast.for_answer(answer)
-        encoded = (2 * model.score(evidence)).astype(np.uint8)
-        opening, decisive = reviewed.get(answer, ([], []))
-        encoded[decisive] = np.maximum(encoded[decisive], 190)
-        ranked = direct_order[np.argsort(-encoded[direct_order].astype(np.int16), kind="stable")]
-        answers[answer] = {"nearest": ranked[:len(nearest)].tolist(),
-                           "botHints": bot_clues.for_answer(answer, encoded, evidence, opening + decisive)}
-        encoded[signals.indices[answer]] = 200
+        evidence = broadcast.for_answer(answer)
+        similarity = model.similarity(evidence)
+        encoded = np.floor(2 * model.curve(similarity) + .5).astype(np.uint8)
+        index = signals.indices[answer]
+        similarity[index] = -np.inf
+        ranked = np.argsort(-similarity, kind="stable")[:len(nearest)]
+        answers[answer] = {"nearest": ranked.tolist(),
+                           "botHints": bot_clues.for_answer(answer, encoded, evidence, reviewed.get(answer, []))}
+        encoded[index] = 200
         scores[:, column] = encoded
+        if column % 50 == 49:
+            print(f"Scored {column + 1} of {len(ANSWERS)} answers", flush=True)
+    close = np.count_nonzero(scores >= 190, axis=0) - 1
+    print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
+          f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
     return signals.words, answers, scores
 
 
-def write_lookup(words, answers, scores):
+def build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples, checks):
+    from bot_clues import BotClues
+    from broadcast import BroadcastEvidence
+
+    broadcast = BroadcastEvidence(signals, articles, glosses, definitions)
+    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
+    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
+        raise ValueError("Envelope answers must be unique supported nouns")
+    model = fit_similarity(broadcast, examples)
+    orderings, ordering_total, benchmark, benchmark_total = checks
+    check_orderings(model, broadcast, orderings, ordering_total)
+    check_columns(model, broadcast)
+    if benchmark:
+        check_benchmark(model, broadcast, benchmark, benchmark_total)
+    else:
+        print("WS-353 Korean: no benchmark file given (--benchmark)")
+    return score_answers(model, broadcast, bot_clues, read_reviewed_clues(signals.indices))
+
+
+def write_lookup(words, answers, scores, out=DATA_DIR):
     # Store each hint's scores together so checking it against every answer reads one row.
-    scores.tofile(DATA_DIR / "scores.bin")
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    scores.tofile(out / "scores.bin")
     lookup = {"words": words, "answers": answers}
     data = json.dumps(lookup, ensure_ascii=False, separators=(",", ":")).encode()
-    (DATA_DIR / "association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
+    (out / "association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vectors", help="Korean fastText .vec or .vec.gz file")
     parser.add_argument("nouns", nargs="+", help="MeCab-Ko-Dic seed CSV files")
@@ -181,34 +290,39 @@ if __name__ == "__main__":
     parser.add_argument("--corpus", nargs="+", help="Korean Wikipedia parquet shards")
     parser.add_argument("--gloss-model", help="Quantized multilingual-e5-small ONNX model")
     parser.add_argument("--gloss-tokenizer", help="Matching multilingual-e5-small tokenizer JSON")
-    args = parser.parse_args()
-    if bool(args.gloss_model) != bool(args.gloss_tokenizer) or (args.gloss_model and not args.dictionary):
-        parser.error("--gloss-model and --gloss-tokenizer require each other, --dictionary and --corpus")
-    if bool(args.dictionary) != bool(args.corpus):
-        parser.error("--dictionary and --corpus must be provided together")
+    parser.add_argument("--benchmark", help="Korean WS-353 CSV with word 1, word 2 and kor_score columns")
+    parser.add_argument("--out", default=str(DATA_DIR), help="folder for scores.bin and association.json.gz")
+    args = parser.parse_args(argv)
+    full = (args.dictionary, args.corpus, args.gloss_model, args.gloss_tokenizer)
+    if any(full) and not all(full):
+        parser.error("--dictionary, --corpus, --gloss-model and --gloss-tokenizer go together")
+    self_check()
     nouns, compounds = read_nouns(args.nouns)
     vectors = read_vectors(args.vectors, nouns)
     add_compound_vectors(vectors, nouns, compounds)
-    association = None
-    curve = BASELINE_CURVE
-    if args.dictionary:
-        examples = read_examples(vectors)
-        reference_words = {answer for answer, _, _ in examples}
-        reference_words.update(answer for answer, _, _, _ in GAME_EXAMPLES)
-        corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
-        definitions, relations, categories = read_dictionary(args.dictionary, vectors)
-        signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
-        if args.gloss_model:
-            from articles import ArticleAssociations, article_terms
-            from glosses import GlossNeighbors, encode_glosses
+    if not args.dictionary:
+        write_lookup(*build_lookup(vectors), args.out)
+        return
 
-            documents = article_terms(args.corpus, signals.words)
-            articles = ArticleAssociations(documents, signals, definitions)
-            encoded = encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer)
-            glosses = GlossNeighbors(definitions, signals.indices, encoded)
-            write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples))
-            raise SystemExit(0)
-        buckets, near = rank_lookup(len(vectors) - 1)
-        weights, curve, penalty = calibrate(signals, examples, buckets, len(near))
-        association = lambda answer: mix(signals.for_answer(answer), weights, penalty)
-    write_lookup(*build_lookup(vectors, association, curve))
+    from articles import ArticleAssociations, article_terms
+    from glosses import GlossNeighbors, encode_glosses
+
+    benchmark_path = args.benchmark or (BENCHMARK if BENCHMARK.exists() else None)
+    examples = read_examples(vectors)
+    orderings, ordering_total = read_orderings(vectors)
+    benchmark, benchmark_total = read_benchmark(vectors, benchmark_path) if benchmark_path else ([], 0)
+    reference_words = {answer for answer, _, _ in examples} | {answer for answer, _, _ in orderings}
+    reference_words |= {word for first, second, _ in benchmark for word in (first, second)}
+    corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
+    definitions, relations, categories = read_dictionary(args.dictionary, vectors)
+    signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
+    articles = ArticleAssociations(article_terms(args.corpus, signals.words), signals, definitions)
+    glosses = GlossNeighbors(definitions, signals.indices,
+                             encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer))
+    checks = (orderings, ordering_total, benchmark, benchmark_total)
+    write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds,
+                                         examples, checks), args.out)
+
+
+if __name__ == "__main__":
+    main()

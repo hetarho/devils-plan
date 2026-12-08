@@ -121,12 +121,14 @@ describe('word-compass golden records', () => {
     const secret = live.secret ?? '';
     expect(secret).not.toBe('');
     const setter = Number(live.speaker?.slice(1));
-    expect(JSON.stringify(engine.view(live, setter))).toContain(secret);
+    // A whole cell text, since a shown hint may contain the word, as 다리미질 contains 다리미.
+    const cell = `"${secret}"`;
+    expect(JSON.stringify(engine.view(live, setter))).toContain(cell);
     const others = [...live.seats.keys(), 'spectator' as const].filter(
       (viewer) => viewer !== setter,
     );
     for (const viewer of others)
-      expect(JSON.stringify(engine.view(live, viewer))).not.toContain(secret);
+      expect(JSON.stringify(engine.view(live, viewer))).not.toContain(cell);
   });
 
   it('gives the room its result by seat index', () => {

@@ -128,16 +128,19 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     ),
   ),
   'flag-memory': values(
-    entry('seen', '보는 국기', '개', [6, 6, 10, 12, 12], 'up'),
-    entry('duration', '한 장 보는 시간', '초', [1.7, 1.7, 1, 1, 1], 'down'),
+    entry('seen', '보는 국기', '개', [5, 6, 8, 10, 10], 'up'),
+    entry('duration', '한 장 보는 시간', '초', [2, 1.5, 1.2, 1, 1], 'down'),
     // GAMES-10: three passes at every step.
     entry('repeats', '국기 영상 반복', '번', [3, 3, 3, 3, 3], 'down'),
-    entry('choices', '보기', '개', [12, 12, 25, 30, 30], 'up'),
-    entry('picks', '찾을 국기', '개', [3, 3, 5, 6, 6], 'up'),
-    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, true, true], 'on'),
+    entry('choices', '보기', '개', [9, 12, 16, 25, 25], 'up'),
+    entry('picks', '찾을 국기', '개', [3, 3, 4, 5, 5], 'up'),
+    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, false, true], 'on'),
   ),
-  // GAMES-16 fixes 20 seconds at normal, longer on easy and shorter on hard.
-  'memory-hands': values(entry('observe', '카드 보는 시간', '초', [24, 24, 20, 14, 14], 'down')),
+  // GAMES-10: 9, 12 and 16 face-up cards, shown for 30 seconds and then 25 and 20 at the broadcast's 16 cards.
+  'memory-hands': values(
+    entry('cards', '카드 수', '장', [9, 12, 16, 16, 16], 'up'),
+    entry('observe', '카드 보는 시간', '초', [30, 30, 30, 25, 20], 'down'),
+  ),
   // GAMES-10 and GAMES-16: Count the Rectangles plays these values in the main match, the exile match and inside Either Or.
   'rect-sum': values(
     // Step 5 is an irregular board cut from a 7×7 box (RECT_IRREGULAR_BOX), as in the broadcast's episode 1 boards.
@@ -184,18 +187,28 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
       'on',
     ),
   ),
+  // GAMES-10: cards are numbered by their letter, A=1, and a smaller deck keeps the first letters. `conditions` counts the
+  // clue cards before any position clue, the lowest card's number included; it is not ordered by step, as step 1's few
+  // equalities ride on a small deck and the shown number. Step 5 plays the broadcast's five or six mixed conditions.
   'secret-code': values(
-    // Hard withholds "가운데 두 번호의 합".
-    entry('basic', '기본 조건', '개', [6, 6, 6, 5, 5], 'down'),
-    // The lowest card's number is a help, so a step that shows it is the easier one.
+    entry('deck', '카드 수', '장', [12, 18, 26, 26, 26], 'up'),
     entry(
       'lowestNumber',
       '가장 작은 카드의 번호 공개',
       '',
-      [true, true, false, false, false],
+      [true, false, false, false, false],
       'down',
     ),
-    entry('shapeFirst', '자리 단서는 색·모양부터', '', [false, false, false, true, true], 'on'),
+    entry('conditions', '조건 카드', '장', [[4, 5], 4, 6, [5, 6], [5, 6]], 'down'),
+    entry('inequalities', '부등식 조건', '개', [0, 0, 0, [1, 2], [1, 3]], 'up'),
+    entry('relations', '네 장의 관계 조건', '개', [0, 0, 0, 0, [1, 2]], 'up'),
+    entry(
+      'positions',
+      '자리 단서',
+      '',
+      ['없음', '색·모양', '색·모양·번호', '색·모양 필요할 때만', '없음'],
+      'down',
+    ),
   ),
   // The broadcast named no grid size, so the sizes are the site's own difficulty steps.
   'loop-fence': values(
@@ -204,8 +217,13 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('clues', '숫자 칸', '개', [16, 16, 19, 26, 26], 'up'),
     entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
   ),
-  // Only the Divine Test's given blocks differ by level.
-  magic: values(entry('given', '미리 놓인 블록', '개', [14, 14, 0, 0, 0], 'down')),
+  // GAMES-10: the square's side, the tiles placed beforehand and the limit. Step 4 places 12 tiles on its 7×7 and step 2
+  // places 8 on its 5×5, so `given` is not ordered by step; the 1 is fixed at the top centre at every step.
+  magic: values(
+    entry('size', '시험판', '', [3, 5, 5, 7, 7], 'up', square),
+    entry('given', '미리 놓인 타일', '개', [0, 8, 0, 12, 0], 'down'),
+    entry('limit', '제한 시간', '분', [10, 30, 30, 60, 60], 'up'),
+  ),
   // The twelve key pieces and the 25-minute limit are the same at every level. `keyShape` picks the piece and `panel`
   // its hole: a hook never fits 6×6 and deals slowly on 7×7, and the 5-cell piece deals in a few ms only from 10×10.
   // The bar has no mirror image; step 2 deals the hook with one handedness, so `flip` is on only from step 3.
@@ -220,16 +238,31 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('panel', '열쇠판', '', [7, 8, 8, 8, 10], 'up', square),
     entry('flip', '조각 뒤집기 필요', '', [false, false, true, true, true], 'on'),
   ),
-  // A goal needs at least this many moves from the tower as it stands.
-  'equation-tower': values(entry('depth', '목표까지 최소 이동', '번', [1, 1, 2, 3, 3], 'up')),
+  // GAMES-10: the pieces dealt into one silhouette, and the race cap (GAMES-16) as in the other exile races.
+  'piece-fit': values(
+    entry('pieces', '조각 수', '개', [4, 5, 6, 7, 8], 'up'),
+    entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
+  ),
+  // A goal's shortest route from the tower as it stands lies in this range of moves (GAMES-10).
+  'equation-tower': values(
+    entry('depth', '목표까지 최소 이동', '번', [1, [1, 2], [2, 3], [3, 4], [3, 6]], 'up'),
+  ),
   // Either Or plays the cube, rectangle and Memory Poker stages at the room's step; Garden reads no game level.
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
-  // Games without steps: their difficulty is the bot level (GAMES-10). Piece Puzzle, Symmetry Puzzle, Equation Code
-  // and Color Link join the table with their own tasks.
+  // GAMES-10: the equation's length in cells; sealing, guessing and the signals follow it.
+  'equation-code': values(entry('cells', '수식 칸 수', '칸', [5, 6, 7, 8, 9], 'up')),
+  // GAMES-10: the board's side and the fewest cells of a route. The colours offered follow the side, twice it up to
+  // the fourteen lettered ones, so the table shows them with the step.
+  'color-path': values(
+    entry('size', '판 크기', '', [5, 5, 6, 6, 7], 'up', square),
+    entry('reach', '경로 최소 길이', '칸', [4, 5, 5, 6, 6], 'up'),
+    entry('colours', '쓰는 색', '가지', [10, 10, 12, 12, 14], 'up'),
+  ),
+  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle joins the table with its
+  // own task.
   shelf: none,
   market: none,
   circuit: none,
-  'piece-fit': none,
   'gem-exchange': none,
   'coin-trace': none,
   'auction-mosaic': none,
@@ -240,8 +273,6 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'draw-limit': none,
   gradation: none,
   'card-program': none,
-  'color-path': none,
-  'equation-code': none,
 });
 
 function levelOf(level: string): GameLevel {

@@ -17,7 +17,7 @@ import {
 } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 // Broadcast values: 5 min to open the bidding, 2 min to undercut, 2 min to build, first to 7 points, 3 pieces for first place.
 const BID_TIME = 5 * 60 * 1000;
@@ -202,13 +202,21 @@ function pickOrNone<T>(rng: RngState, values: readonly T[]): T | undefined {
   return values[int(rng, 0, values.length - 1)];
 }
 
-function makeGoal(game: TowerState): Aim | null {
+/** How many times a goal is drawn again when no level of the step's range finds a new one. */
+const GOAL_DRAWS = 8;
+
+/**
+ * One breadth-first search, capped at 125 states a level, that lists the goals first reached at each depth of the
+ * step's range. The first two levels are never cut (at most 67 moves from the eight blocks), so a goal first seen at
+ * depth 3 or more is no nearer than three moves: the range's minimum is exact. The route that found it bounds its
+ * shortest from above, and the range's maximum bounds that route.
+ */
+function searchGoals(game: TowerState, low: number, high: number): Aim[][] {
   const visited = new Set([stackKey(game.stacks)]);
   const knownGoals = new Set(goals(game.stacks).map(goalKey));
   let frontier: { stacks: Stacks; route: Move[] }[] = [{ stacks: game.stacks, route: [] }];
-  let possible: Aim[] = [];
-  const depthLimit = levelValues('equation-tower', game.difficulty).depth as number;
-  for (let depth = 1; depth <= depthLimit; depth += 1) {
+  const levels: Aim[][] = [];
+  for (let depth = 1; depth <= high; depth += 1) {
     const found: Aim[] = [];
     const next: { stacks: Stacks; route: Move[] }[] = [];
     for (const state of frontier) {
@@ -225,21 +233,30 @@ function makeGoal(game: TowerState): Aim | null {
           knownGoals.add(code);
           found.push({ ...goal, route });
         }
-        if (next.length < 125 && depth < depthLimit) next.push({ stacks, route });
+        if (next.length < 125 && depth < high) next.push({ stacks, route });
       }
     }
-    if (found.length) possible = found;
+    if (depth >= low) levels.push(found);
     if (!next.length) break;
     frontier = next;
   }
-  return (
-    pickOrNone(
-      game.rng,
-      possible.filter((goal) => goalKey(goal) !== game.lastAim),
-    ) ??
-    (possible.length ? pickOrNone(game.rng, possible) : undefined) ??
-    null
-  );
+  return levels;
+}
+
+/** A goal whose shortest route lies in the step's range (GAMES-10): a level of the range, then a goal of that level. */
+function makeGoal(game: TowerState): Aim | null {
+  const depth = levelValues('equation-tower', game.difficulty).depth as
+    number | readonly [number, number];
+  const [low, high] = typeof depth === 'number' ? [depth, depth] : depth;
+  for (let draw = 0; draw < GOAL_DRAWS; draw += 1) {
+    const levels = searchGoals(game, low, high)
+      .map((found) => found.filter((goal) => goalKey(goal) !== game.lastAim))
+      .filter((found) => found.length > 0);
+    const level = pickOrNone(game.rng, levels);
+    const goal = level && pickOrNone(game.rng, level);
+    if (goal) return goal;
+  }
+  return null;
 }
 
 function initialStacks(rng: RngState): Stacks {

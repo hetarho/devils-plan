@@ -1,9 +1,9 @@
-// Memory Poker (기억 포커, GAMES-10, GAMES-16): a rank ladder, duels on a face-up grid of sixteen cards memorised for a
-// while, two hidden positions marked per seat, and three shared cards. Ported from the poker half of
+// Memory Poker (기억 포커, GAMES-10, GAMES-16): a rank ladder, duels on a face-up grid of 9, 12 or 16 cards (by step)
+// memorised for a while, two hidden positions marked per seat, and three shared cards. Ported from the poker half of
 // games/matches/private-cards.mjs (ARCH-13). State is plain data, the RNG state included: the seats already seen at the
 // bottom and the seats that locked a choice are lists of seat ids, not Sets.
 
-import { botDueAt, botLevel, levelTable } from '../bots.ts';
+import { botDueAt, botLevel, levelTable, type BotLevel } from '../bots.ts';
 import { levelValues } from '../levels.ts';
 import { int as drawInt, pick, shuffle } from '../rng.ts';
 import { range } from '../toolkit.ts';
@@ -24,7 +24,7 @@ import {
 import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 const SUITS = ['♠', '♥', '♣', '♦'] as const;
 const SUIT_NAMES: Record<string, string> = {
@@ -231,21 +231,23 @@ function pokerFinish(game: MemoryHandsState): void {
   result.pieces = { ...game.pieces };
 }
 
+/** The shared cards come from outside the dealt grid. */
+const SHARED_CARDS = 3;
+
 function deal(game: MemoryHandsState, opponent: string, now: Millis): void {
   game.duel = [required(game.challenger, 'challenger'), opponent];
-  const cards = shuffle(game.rng, DECK);
-  game.open = cards.slice(0, 16);
-  game.shared = cards.slice(16, 19);
+  const { cards, observe } = levelValues('memory-hands', game.difficulty ?? 'normal');
+  const dealt = shuffle(game.rng, DECK);
+  game.open = dealt.slice(0, Number(cards));
+  game.shared = dealt.slice(Number(cards), Number(cards) + SHARED_CARDS);
   game.marks = Object.fromEntries(game.duel.map((id) => [id, []]));
   game.locked = [];
   game.round += 1;
-  step(
-    game,
-    'observe',
-    now,
-    Number(levelValues('memory-hands', game.difficulty ?? 'normal').observe) * 1000,
-  );
+  step(game, 'observe', now, Number(observe) * 1000);
 }
+
+/** The board's columns: a 3×3 grid at 9 cards, 4 columns at 12 and 16. */
+const columnsFor = (cards: number): number => (cards <= 9 ? 3 : 4);
 
 // Seats the next challenger: the two lowest ranks first, then anyone pushed into them for the first time.
 function next(game: MemoryHandsState, now: Millis): void {
@@ -341,15 +343,29 @@ function reveal(game: MemoryHandsState, now: Millis): void {
   step(game, 'reveal', now, 6500);
 }
 
-// Face-up positions a bot still recalls from the observation. Expert stops one short of the whole grid: two bots that
-// recall all sixteen always mark the same best pair, and every tied duel is dealt again.
-const RECALL = levelTable({ beginner: 2, easy: 4, normal: 6, hard: 14, expert: 15 });
+// The share of the face-up board a bot still recalls from the observation, as a share of 16 cards at every step.
+// Expert stops one short of the whole grid: two bots that recall every card always mark the same best pair, and every
+// tied duel is dealt again.
+const RECALL = levelTable({
+  beginner: 2 / 16,
+  easy: 4 / 16,
+  normal: 6 / 16,
+  hard: 14 / 16,
+  expert: 15 / 16,
+});
+
+/** How many of `cards` face-up cards a bot of `level` recalls. A pair needs two, so a small board never goes below 2. */
+export const recalledCards = (level: BotLevel, cards: number): number =>
+  Math.max(2, Math.round(RECALL[level] * cards));
 
 function botMarks(game: MemoryHandsState, id: string): void {
   const open = required(game.open, 'cards');
   const shared = required(game.shared, 'shared cards');
   const candidate = shuffle(game.rng, range(open.length));
-  const likely = candidate.slice(0, RECALL[botLevel(seatFor(game, id), game.botDifficulty)]);
+  const likely = candidate.slice(
+    0,
+    recalledCards(botLevel(seatFor(game, id), game.botDifficulty), open.length),
+  );
   const pairs = likely.flatMap((a, index) =>
     likely.slice(index + 1).map((b): [number, number] => [a, b]),
   );
@@ -529,8 +545,8 @@ function view(game: MemoryHandsState, id: string | undefined): MemoryHandsView {
   const revealed = ['reveal', 'finished'].includes(game.phase) && game.last ? game.last : undefined;
   const place = (index: number): string => String.fromCharCode(65 + index);
   const faces = board(
-    '16장 게임판',
-    4,
+    `${String(open.length)}장 게임판`,
+    columnsFor(open.length),
     open.map((card, index): ViewCell => {
       const pickers = revealed
         ? revealed.finalHands
