@@ -166,6 +166,8 @@ describe('game levels', () => {
         if (typeof row.steps[0] === 'string') continue;
         // GAMES-10's table gives Count the Rectangles a blank share that moves with the board: 0, 50, 40, 40, 60%.
         if (id === 'rect-sum' && row.key === 'blank') continue;
+        // Spot the Difference shows its absolute marks (5, 6, 6, 6, 5); its spare marks fall and spot-diff.test.ts checks them.
+        if (id === 'spot-diff' && row.key === 'marks') continue;
         for (let step = 1; step < 5; step += 1) {
           // A step named in words, such as an irregular board, is not on the numeric scale.
           if (typeof row.steps[step] === 'string') continue;

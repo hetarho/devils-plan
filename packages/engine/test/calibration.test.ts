@@ -88,11 +88,12 @@ describe('calibration harness', () => {
     comparisonTimeout,
   );
 
-  // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header.
+  // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header. Spot the
+  // Difference left this list at T213: its steps and X marks changed what the bots and the reference play, so only its
+  // header still matches the legacy table until T223 re-measures it.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
-    ['spot-diff', undefined],
     ['rect-sum', undefined],
     ['rect-sum', 'exile'],
     ['rect-sum', 'team'],

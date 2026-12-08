@@ -41,7 +41,10 @@ describe('arena match views', () => {
     expect(rectSum.action.safeParse({ type: 'join', team: 'solo' }).success).toBe(true);
     expect(rectSum.action.safeParse({ type: 'say', value: null }).success).toBe(true);
     expect(rectSum.action.safeParse({ type: 'say', value: 2501 }).success).toBe(false);
-    expect(spotDiff.action.safeParse({ type: 'mark', cell: 15 }).success).toBe(true);
-    expect(spotDiff.action.safeParse({ type: 'mark', cell: 16 }).success).toBe(false);
+    expect(spotDiff.action.safeParse({ type: 'mark', x: 999, y: 0 }).success).toBe(true);
+    expect(spotDiff.action.safeParse({ type: 'mark', x: 1000, y: 0 }).success).toBe(false);
+    expect(spotDiff.action.safeParse({ type: 'mark', x: 1.5, y: 0 }).success).toBe(false);
+    expect(spotDiff.action.safeParse({ type: 'unmark', index: 0 }).success).toBe(true);
+    expect(spotDiff.action.safeParse({ type: 'unmark', index: -1 }).success).toBe(false);
   });
 });

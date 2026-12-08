@@ -691,24 +691,39 @@
     },
     "spot-diff": {
       "1": {
-        "watch": 200,
-        "turned": 0
+        "window": "3×2",
+        "changes": 3,
+        "marks": 5,
+        "look": 60,
+        "kinds": "사라짐"
       },
       "2": {
-        "watch": 200,
-        "turned": 0
+        "window": "3×3",
+        "changes": 4,
+        "marks": 6,
+        "look": 90,
+        "kinds": "사라짐"
       },
       "3": {
-        "watch": 180,
-        "turned": 1
+        "window": "4×3",
+        "changes": 5,
+        "marks": 6,
+        "look": 120,
+        "kinds": "사라짐·다른 물건"
       },
       "4": {
-        "watch": 100,
-        "turned": 2
+        "window": "4×4",
+        "changes": 5,
+        "marks": 6,
+        "look": 150,
+        "kinds": "사라짐·다른 물건·색"
       },
       "5": {
-        "watch": 100,
-        "turned": 2
+        "window": "4×4",
+        "changes": 5,
+        "marks": 5,
+        "look": 180,
+        "kinds": "사라짐·다른 물건·색·작은 부분"
       }
     },
     "secret-code": {
@@ -3272,14 +3287,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "200초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "3×2"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "0개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "3곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "60초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐"
             }
           ]
         },
@@ -3287,14 +3317,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "200초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "3×2"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "0개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "3곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "60초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐"
             }
           ]
         },
@@ -3302,16 +3347,34 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "200초",
-              "change": "up"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "3×2",
+              "change": "changed"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "0개",
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "3곳",
               "change": "down"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개",
+              "change": "down"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "60초",
+              "change": "down"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐",
+              "change": "changed"
             }
           ]
         },
@@ -3319,16 +3382,33 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "200초",
-              "change": "up"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "3×2",
+              "change": "changed"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "0개",
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "3곳",
               "change": "down"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "60초",
+              "change": "down"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐",
+              "change": "changed"
             }
           ]
         }
@@ -3338,14 +3418,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "180초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×3"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "1개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "6개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "120초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건"
             }
           ]
         },
@@ -3353,16 +3448,34 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "180초",
-              "change": "down"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×3",
+              "change": "changed"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "1개",
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳",
               "change": "up"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "120초",
+              "change": "up"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건",
+              "change": "changed"
             }
           ]
         },
@@ -3370,14 +3483,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "180초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×3"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "1개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "6개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "120초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건"
             }
           ]
         },
@@ -3385,16 +3513,33 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "180초",
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×3",
+              "change": "changed"
+            },
+            {
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "6개",
               "change": "up"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "1개",
+              "key": "look",
+              "label": "보는 시간",
+              "text": "120초",
               "change": "down"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건",
+              "change": "changed"
             }
           ]
         }
@@ -3404,14 +3549,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "100초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×4"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "2개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "180초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건·색·작은 부분"
             }
           ]
         },
@@ -3419,16 +3579,33 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "100초",
-              "change": "down"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×4",
+              "change": "changed"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "2개",
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳",
               "change": "up"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "180초",
+              "change": "up"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건·색·작은 부분",
+              "change": "changed"
             }
           ]
         },
@@ -3436,16 +3613,33 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "100초",
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×4",
+              "change": "changed"
+            },
+            {
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개",
               "change": "down"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "2개",
+              "key": "look",
+              "label": "보는 시간",
+              "text": "180초",
               "change": "up"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건·색·작은 부분",
+              "change": "changed"
             }
           ]
         },
@@ -3453,14 +3647,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "100초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "4×4"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "2개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "180초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐·다른 물건·색·작은 부분"
             }
           ]
         }
@@ -3470,14 +3679,29 @@
           "none": false,
           "rows": [
             {
-              "key": "watch",
-              "label": "보는 시간",
-              "text": "100~200초"
+              "key": "window",
+              "label": "보이는 그림",
+              "text": "3×2 / 3×3 / 4×3 / 4×4"
             },
             {
-              "key": "turned",
-              "label": "돌아간 물건",
-              "text": "0~2개"
+              "key": "changes",
+              "label": "바뀐 곳",
+              "text": "3~5곳"
+            },
+            {
+              "key": "marks",
+              "label": "표식",
+              "text": "5~6개"
+            },
+            {
+              "key": "look",
+              "label": "보는 시간",
+              "text": "60~180초"
+            },
+            {
+              "key": "kinds",
+              "label": "바뀌는 종류",
+              "text": "사라짐 / 사라짐·다른 물건 / 사라짐·다른 물건·색 / 사라짐·다른 물건·색·작은 부분"
             }
           ]
         }
