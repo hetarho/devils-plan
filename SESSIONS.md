@@ -50,6 +50,7 @@
 - 261208 decided ADMIN-7: 관전 진행·결과: 관리자는 기존 관전자 시야(배지·공개 시계)로 보고 컴퓨터는 지금 봇 속도 그대로, 속도 조절·일시 정지 없음. 한 판 더·다른 게임 연습하기는 관전 스위치와 좌석 선택을 유지하고, 관전 판은 누구의 기록·조각·점수·GAMES-20 보정에도 들어가지 않음(관리자를 cast 밖에 두어 보장).
 - 261208 decided ADMIN-7: 관전 중 나가기: 사람 없는 연습 방처럼 방이 닫히고 판·컴퓨터·AI 차례가 멈춤. 탭만 닫으면(나가기 아님) 지금 연습 방·AI 좌석과 같이 방이 남아(PLAY-13) 판이 끝까지 진행되며 AI 호출은 게임 턴 한도 안에서 끝남 — 따로 막지 않음(바꾸려면 /gusta-sketch).
 - 261208 decided ADMIN-7: 서버 계약: room.start에 observe(불리언)를 더하고 settings.observe로 유지. 관리자 아님은 403 관리자만 관전할 수 있어요., 컴퓨터 자리 없는 게임은 409 컴퓨터와 하는 게임만 관전할 수 있어요.로 거절. 관리자를 cast에서 빼는 방식은 토너먼트 beginStage의 players 교체를 따름. 테스트는 서버·웹 Vitest만, 실제 결정 API·로컬 e2e 없음.
+- 261208 parked T248: T248 observe mode was pushed to main (57c717d) without the integration gate, by owner request ("MAIN에 빠르게 푸시해 검증은 다른 세션에 맡기고"). Not run: pnpm test on 57c717d (CI runs it before deploy) and the T248 agent acceptance (admin practice → Wall Go → 관전 on → 컴퓨터 1~3 = Jev / Perplexity / Liquid; spectator badge and clock, all three move, no-key notice, ranking names the three models and not the admin; 한 판 더 and 다른 게임 연습하기 keep 관전 and the choices; leaving mid-game returns to the room list and the room is gone; non-admin sees no 관전; 360 and 1280 px fit). A one-off driver for it is at /tmp/claude-2378/s/663678968770/scratchpad/accept/observe.mjs (node observe.mjs <repo> <baseURL> <outDir> <adminPassword>), if that machine-local file still exists.
 
 ## unlanded
 | id | tag | branch | commit | at |
