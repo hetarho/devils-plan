@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:00Z | T202 | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:03Z | - | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T07:01Z | T240 | gusta-session-start-admai-c65723dd | eb609f5b17f9 | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
@@ -49,8 +49,10 @@
 | T239 | admai | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 2026-12-08T06:59Z |
 | T201 | go1208 | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 2026-12-08T06:59Z |
 | T241 | admai | gusta-session-start-admai-c65723dd | 5d776dbc0878 | 2026-12-08T07:01Z |
+| T202 | go1208 | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 2026-12-08T07:03Z |
 
 ## log
+- 261208 T202 done
 - 261208 T241 done
 - 261208 T201 done
 - 261208 T239 done
@@ -70,4 +72,3 @@
 - 261208 gusta-update-ssot GAMES start
 - 261208 T231 done
 - 261208 T230 done
-- 261208 T229 done
