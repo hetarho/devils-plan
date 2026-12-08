@@ -27,11 +27,12 @@ export type { Clue };
 export const ENGINE_VERSION = 2;
 
 // Bot step time per seat level, apart from the board size in the level table. GAMES-20: normal is an
-// average-player estimate.
+// average-player estimate, re-measured at step 3 by T223; beginner and easy rose with it only to stay slower than
+// normal, and still close a 6×6 loop inside the 15-minute cap.
 const fenceDelay = levelTable({
-  beginner: 11150,
-  easy: 8200,
-  normal: 8150,
+  beginner: 23000,
+  easy: 20000,
+  normal: 17500,
   hard: 4600,
   expert: 3200,
 });

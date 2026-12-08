@@ -25,7 +25,7 @@ import {
 } from './shared/private.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 // Broadcast values: nine cells at step 5 (five to nine by step, read from the level table), 5 minutes to seal and 5
 // minutes for every guess.
@@ -389,9 +389,11 @@ function hunt(
 // Consistent equations a bot searches for before it settles for a loose one; easy and beginner never reach this search.
 const HUNT_TRIES = levelTable({ beginner: 3, easy: 3, normal: 3, hard: 6, expert: 9 });
 
-// Share of normal bots' first guesses that are a free-form row of nine different symbols instead of an equation from
-// the pool (normal calibrated, GAMES-20).
-const NORMAL_OPEN_ROW = 0.5;
+// Share of normal bots' first guesses that are a free-form row of different symbols instead of an equation from the
+// pool, and share of their second guesses that test the symbols the first left out, as hard does (normal calibrated,
+// GAMES-20, T223).
+const NORMAL_OPEN_ROW = 1;
+const NORMAL_SECOND_ROW = 0.45;
 
 // Hard and expert bots open with two free-form rows that test all sixteen symbols, normal sometimes with one; after
 // that bots offer only consistent equations. Easy ignores its latest signals and beginner its latest two.
@@ -417,7 +419,11 @@ function eqBotGuess(game: EquationState, seat: EquationSeat): string {
     return pick(game.rng, pool);
   if (!lines.length) return shuffle(game.rng, SYMBOLS).slice(0, game.length).join('');
   const [opening] = lines;
-  if (atLeast(skill, 'hard') && lines.length === 1 && opening) {
+  if (
+    lines.length === 1 &&
+    opening &&
+    (atLeast(skill, 'hard') || (skill === 'normal' && chance(game, NORMAL_SECOND_ROW)))
+  ) {
     const first = opening.guess ?? '';
     const marks = opening.marks ?? [];
     const found = Array.from(first).filter((_, index) => marks[index] !== 'red');

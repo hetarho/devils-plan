@@ -25,7 +25,7 @@
 //
 // Color Link. Pieces are the board's upper-case letters; a colour's index comes from its placement or trace control.
 // - Its search: a depth-first search for non-crossing paths for every colour on the shown board. A pair needs a path of
-//   six or more cells from end to end; a lone piece a path of exactly six cells ending on an empty cell. Paths never
+//   the selected step's minimum number of cells from end to end. A lone piece needs exactly that length ending on an empty cell. Paths never
 //   step on another piece or path. Colours go longest gap first. For each colour, path lengths are tried from the
 //   shortest legal one up to four cells longer; a step toward the goal is tried first. After each colour's path a
 //   breadth-first check makes sure every remaining colour's ends can still meet through free cells. The search stops
@@ -33,8 +33,8 @@
 // - Declaring: at the start of a turn where it may declare, it runs the search on the shown board and declares the
 //   arrangement impossible only when the search finds no solution. With no colour or empty cell left it declares.
 // - Placing (one piece on the first turn, then two of different colours): from the solution it found it either closes a
-//   lone colour, putting the partner on the end of that colour's six-cell path, or starts a new colour at the start of a
-//   free six-cell path (breadth-first walk) through cells the solution does not use. It picks among these options in a
+//   lone colour, putting the partner on the end of that colour's path, or starts a new colour at the start of a
+//   free path of the minimum length (breadth-first walk) through cells the solution does not use. It picks among these options in a
 //   seeded order, so its own paths stay shortest and still free. With chance 15% a turn's placements are random legal
 //   ones instead. When no option is left it tries up to 12 seeded random placements and keeps the first its search
 //   (same budget) still solves, else it places randomly.
@@ -42,6 +42,7 @@
 //   200000 nodes; a lone colour's path ends with the partner placed there. With no solution it concedes.
 // - Choosing who places first after losing a round: a seeded coin flip.
 
+import { DEFAULT_GAME_LEVEL, levelValues } from '../src/levels.ts';
 import type { Millis } from '../src/types.ts';
 import type { Plan, Reference, ReferenceContext } from './harness.ts';
 import { randomSource, type Random } from './random.ts';
@@ -349,24 +350,31 @@ export function createJanggiReference(
 
 // ---------------------------------------------------------------- Color Link
 
-const SIZE = 7;
-const CELLS = SIZE * SIZE;
-const NEAR: number[][] = Array.from({ length: CELLS }, (_, cell) =>
-  [
-    cell - SIZE,
-    cell + SIZE,
-    ...(cell % SIZE ? [cell - 1] : []),
-    ...(cell % SIZE < SIZE - 1 ? [cell + 1] : []),
-  ].filter((next) => next >= 0 && next < CELLS),
-);
-const near = (cell: number): number[] => required(NEAR[cell], 'cell neighbours');
-const gap = (a: number, b: number): number =>
-  Math.abs((a % SIZE) - (b % SIZE)) + Math.abs(Math.floor(a / SIZE) - Math.floor(b / SIZE));
 const PLACE_BUDGET = 30000;
 const PROOF_BUDGET = 200000;
 const SLACK = 4;
-const MIN_CELLS = 6;
 const FALLBACK_TRIES = 12;
+
+function linkGrid(size: number, reach: number) {
+  const count = size * size;
+  const neighbours = Array.from({ length: count }, (_, cell) =>
+    [
+      cell - size,
+      cell + size,
+      ...(cell % size ? [cell - 1] : []),
+      ...(cell % size < size - 1 ? [cell + 1] : []),
+    ].filter((next) => next >= 0 && next < count),
+  );
+  return {
+    count,
+    reach,
+    near: (cell: number) => required(neighbours[cell], 'cell neighbours'),
+    gap: (a: number, b: number) =>
+      Math.abs((a % size) - (b % size)) + Math.abs(Math.floor(a / size) - Math.floor(b / size)),
+  };
+}
+
+type LinkGrid = ReturnType<typeof linkGrid>;
 
 type Ends = Record<string, number[]>;
 type Routes = Record<string, number[]>;
@@ -387,8 +395,13 @@ interface Job {
   goal: number | undefined;
 }
 
-// Can every remaining job's ends still meet through free cells (a lone piece: reach five more free cells)?
-function stillOpen(jobs: readonly Job[], from: number, blocked: Uint8Array): boolean {
+// Can every remaining job's ends meet or reach the step's minimum through free cells?
+function stillOpen(
+  jobs: readonly Job[],
+  from: number,
+  blocked: Uint8Array,
+  grid: LinkGrid,
+): boolean {
   for (let index = from; index < jobs.length; index += 1) {
     const { start, goal } = required(jobs[index], 'job');
     const seen = new Set([start]);
@@ -396,7 +409,7 @@ function stillOpen(jobs: readonly Job[], from: number, blocked: Uint8Array): boo
     let found = false;
     while (queue.length && !found) {
       const cell = required(queue.shift(), 'cell');
-      for (const next of near(cell)) {
+      for (const next of grid.near(cell)) {
         if (next === goal) {
           found = true;
           break;
@@ -405,7 +418,7 @@ function stillOpen(jobs: readonly Job[], from: number, blocked: Uint8Array): boo
         seen.add(next);
         queue.push(next);
       }
-      if (goal === undefined && seen.size >= MIN_CELLS) found = true;
+      if (goal === undefined && seen.size >= grid.reach) found = true;
     }
     if (!found) return false;
   }
@@ -413,8 +426,9 @@ function stillOpen(jobs: readonly Job[], from: number, blocked: Uint8Array): boo
 }
 
 // The reference's own search for non-crossing paths. Returns { routes } or null.
-function searchLinks(ends: Ends, budget: number): { routes: Routes } | null {
-  const blocked = new Uint8Array(CELLS);
+function searchLinks(ends: Ends, budget: number, grid: LinkGrid): { routes: Routes } | null {
+  const { near, gap, reach } = grid;
+  const blocked = new Uint8Array(grid.count);
   for (const list of Object.values(ends)) for (const cell of list) blocked[cell] = 1;
   const jobs = Object.entries(ends)
     .map(([label, list]): Job => ({ label, start: required(list[0], 'end'), goal: list[1] }))
@@ -430,7 +444,7 @@ function searchLinks(ends: Ends, budget: number): { routes: Routes } | null {
     if (++nodes > budget) return false;
     const { label, goal } = required(jobs[index], 'job');
     const head = required(path.at(-1), 'head');
-    if (goal === undefined && path.length === MIN_CELLS) {
+    if (goal === undefined && path.length === reach) {
       routes[label] = [...path];
       if (next(index + 1)) return true;
       Reflect.deleteProperty(routes, label);
@@ -438,7 +452,7 @@ function searchLinks(ends: Ends, budget: number): { routes: Routes } | null {
     }
     if (
       goal !== undefined &&
-      path.length >= MIN_CELLS - 1 &&
+      path.length >= reach - 1 &&
       near(head).includes(goal) &&
       path.length + 1 === limit
     ) {
@@ -466,10 +480,10 @@ function searchLinks(ends: Ends, budget: number): { routes: Routes } | null {
 
   function next(index: number): boolean {
     if (index === jobs.length) return true;
-    if (!stillOpen(jobs, index, blocked)) return false;
+    if (!stillOpen(jobs, index, blocked, grid)) return false;
     const { start, goal } = required(jobs[index], 'job');
-    const shortest = goal === undefined ? MIN_CELLS : Math.max(MIN_CELLS, gap(start, goal) + 1);
-    const longest = goal === undefined ? MIN_CELLS : shortest + SLACK;
+    const shortest = goal === undefined ? reach : Math.max(reach, gap(start, goal) + 1);
+    const longest = goal === undefined ? reach : shortest + SLACK;
     for (let limit = shortest; limit <= longest; limit += 1) {
       if (walk(index, [start], limit)) return true;
       if (nodes > budget) return false;
@@ -480,15 +494,17 @@ function searchLinks(ends: Ends, budget: number): { routes: Routes } | null {
   return next(0) ? { routes } : null;
 }
 
-// A free six-cell path (breadth-first from a seeded start) through cells nobody uses.
-function freePath(busy: ReadonlySet<number>, random: Random): number[] | null {
-  const starts = Array.from({ length: CELLS }, (_, cell) => cell).filter((cell) => !busy.has(cell));
+// A free path of the step's minimum length, searched breadth-first from a seeded start.
+function freePath(busy: ReadonlySet<number>, random: Random, grid: LinkGrid): number[] | null {
+  const starts = Array.from({ length: grid.count }, (_, cell) => cell).filter(
+    (cell) => !busy.has(cell),
+  );
   for (const start of random.shuffle(starts)) {
     const queue: number[][] = [[start]];
     while (queue.length) {
       const path = required(queue.shift(), 'path');
-      if (path.length === MIN_CELLS) return path;
-      for (const cell of near(required(path.at(-1), 'head'))) {
+      if (path.length === grid.reach) return path;
+      for (const cell of grid.near(required(path.at(-1), 'head'))) {
         if (!busy.has(cell) && !path.includes(cell)) queue.push([...path, cell]);
       }
       if (queue.length > 400) break;
@@ -508,7 +524,7 @@ interface LinkTurn {
   routes?: Routes;
 }
 
-function linkTurn(view: DuelView, ends: Ends, random: Random): LinkTurn {
+function linkTurn(view: DuelView, ends: Ends, random: Random, grid: LinkGrid): LinkTurn {
   const place = required(
     (view.groups ?? []).find((entry) => entry.label?.startsWith('색 말 놓기')),
     'placement group',
@@ -520,7 +536,7 @@ function linkTurn(view: DuelView, ends: Ends, random: Random): LinkTurn {
     cell.text ? [] : [index],
   );
   const declare = placeControls.find((control) => control.action?.type === 'challenge');
-  const solution = searchLinks(ends, PLACE_BUDGET);
+  const solution = searchLinks(ends, PLACE_BUDGET, grid);
   if (declare && (!solution || !colours.length || !empty.length)) {
     return { declare: required(declare.action, 'challenge'), moves: [] };
   }
@@ -550,7 +566,7 @@ function linkTurn(view: DuelView, ends: Ends, random: Random): LinkTurn {
       continue;
     }
     if (!own.length) {
-      const path = freePath(busy, random);
+      const path = freePath(busy, random, grid);
       if (!path) continue;
       for (const cell of path) busy.add(cell);
       routes[label] = path;
@@ -565,17 +581,17 @@ function linkTurn(view: DuelView, ends: Ends, random: Random): LinkTurn {
         Object.entries(ends).map(([key, list]) => [key, [...list]]),
       );
       for (const move of trial) (next[move.label] ??= []).push(move.cell);
-      const found = searchLinks(next, PLACE_BUDGET);
+      const found = searchLinks(next, PLACE_BUDGET, grid);
       if (found) return { moves: trial, routes: found.routes };
     }
     return { moves: randomTurn() };
   }
-  // Routes of the whole board after this turn; a new colour keeps its six-cell path, its partner placed at the proof.
+  // The new colour keeps its path until its partner is placed during the proof.
   return { moves, routes };
 }
 
 // The kept placement routes when they cover every colour on the shown board with its ends, else a fresh search.
-function proofRoutes(ends: Ends, kept: { routes: Routes } | null): Routes | null {
+function proofRoutes(ends: Ends, kept: { routes: Routes } | null, grid: LinkGrid): Routes | null {
   const covered =
     kept &&
     Object.entries(ends).every(([label, list]) => {
@@ -583,13 +599,19 @@ function proofRoutes(ends: Ends, kept: { routes: Routes } | null): Routes | null
       return route && list.every((cell) => route.includes(cell));
     });
   if (kept && covered) return kept.routes;
-  return searchLinks(ends, PROOF_BUDGET)?.routes ?? null;
+  return searchLinks(ends, PROOF_BUDGET, grid)?.routes ?? null;
 }
 
 const PROOF_ACTIONS = ['trace-color', 'trace', 'end-trace', 'concede'];
 
-export function createLinkReference(_seat: number, seed: number): Reference {
+export function createLinkReference(
+  _seat: number,
+  seed: number,
+  context?: ReferenceContext,
+): Reference {
   const random = randomSource(seed);
+  const rules = levelValues('color-path', context?.step ?? DEFAULT_GAME_LEVEL);
+  const grid = linkGrid(Number(rules.size), Number(rules.reach));
   let turn: LinkTurn | null = null;
   // Routes of the board as it stood after this seat's last placement, and the routes of a proof under way.
   let kept: { routes: Routes } | null = null;
@@ -608,7 +630,7 @@ export function createLinkReference(_seat: number, seed: number): Reference {
         proving = null;
         const used = Number(/· (\d+)\//.exec(place.label ?? '')?.[1]);
         if (!used || !turn) {
-          turn = linkTurn(view, ends, random);
+          turn = linkTurn(view, ends, random, grid);
           if (turn.declare) {
             const { declare } = turn;
             turn = null;
@@ -627,7 +649,7 @@ export function createLinkReference(_seat: number, seed: number): Reference {
         return null;
       }
       turn = null;
-      proving ??= proofRoutes(ends, kept);
+      proving ??= proofRoutes(ends, kept, grid);
       if (!proving) return { at: now, move: { type: 'concede' } };
       const route = (view.groups ?? []).find((entry) => entry.label?.startsWith('경로 · '));
       if (route) {

@@ -12,7 +12,7 @@ import {
 } from './bots.ts';
 import type { Challenge } from './toolkit.ts';
 
-// bots.json holds the legacy planBotAnswers (games/bots.mjs) output for each case.
+// bots.json records seeded quiz answers, including the Flag Memory calibration from T223.
 describe('bot levels', () => {
   it('resolves a seat level, then the fallback, then normal', () => {
     expect(botLevel({ botDifficulty: 'expert' }, 'easy')).toBe('expert');
@@ -35,7 +35,7 @@ describe('bot levels', () => {
   });
 
   it.each(fixture.cases.map((item, index) => [index, item] as const))(
-    'plans the legacy quiz answers, case %i',
+    'plans the seeded quiz answers, case %i',
     (_, item) => {
       const puzzle = fixture.puzzles[item.puzzle as 'cube' | 'flag'] as Challenge;
       const answers = planBotAnswers(

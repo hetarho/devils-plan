@@ -17,7 +17,7 @@ import {
 } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 // Broadcast values: 5 min to open the bidding, 2 min to undercut, 2 min to build, first to 7 points, 3 pieces for first place.
 const BID_TIME = 5 * 60 * 1000;
@@ -35,8 +35,8 @@ const botBidDelay = levelTable({
   hard: 20000,
   expert: 13850,
 });
-// One misread target in this many declarations, 0 for never: the declared limit then runs one move long.
-const misreadOdds = levelTable({ beginner: 2, easy: 4, normal: 0, hard: 0, expert: 0 });
+// Percent chance of miscounting the route by one move when announcing a bid.
+const bidMisreadPercent = levelTable({ beginner: 50, easy: 42, normal: 38, hard: 0, expert: 0 });
 
 type Stacks = string[][];
 
@@ -579,8 +579,8 @@ function advance(game: TowerState, now: Millis): void {
       if (player?.bot && at !== undefined && at <= now) {
         const maximum = (lastBid(game)?.limit ?? 15) - 1;
         const baseline = aim.route.length;
-        const odds = misreadOdds[botLevel(player, game.botDifficulty)];
-        const misread = odds > 0 && int(game.rng, 0, odds - 1) === 0;
+        const rate = bidMisreadPercent[botLevel(player, game.botDifficulty)];
+        const misread = rate > 0 && int(game.rng, 1, 100) <= rate;
         const limit = Math.min(maximum, baseline + Number(misread));
         play(game, player.id, { type: 'limit', limit }, at);
       } else if (game.dueAt <= now) returnFromBuzzer(game, game.dueAt, false);

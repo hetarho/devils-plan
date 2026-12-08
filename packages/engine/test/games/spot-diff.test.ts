@@ -295,7 +295,7 @@ describe('spot-diff computer seats', () => {
     return { game, marks, found: found.length };
   };
 
-  it('finds about as many places as the earlier normal at step 3, and keeps its marks in the shown part', () => {
+  it('finds about as many places as normal was tuned to at step 3, and keeps its marks in the shown part', () => {
     let total = 0;
     const seeds = 400;
     for (let seed = 1; seed <= seeds; seed += 1) {
@@ -304,9 +304,9 @@ describe('spot-diff computer seats', () => {
       expect(marks).toHaveLength(levelValues('spot-diff', '3').marks as number);
       for (const mark of marks) expect(spotInWindow(game.window, mark)).toBe(true);
     }
-    // 5 changes × 53% earlier.
-    expect(total / seeds).toBeGreaterThan(2.4);
-    expect(total / seeds).toBeLessThan(2.9);
+    // 5 changes at 67% before the kind scales it, as T223 tuned normal against the reference player.
+    expect(total / seeds).toBeGreaterThan(3);
+    expect(total / seeds).toBeLessThan(3.6);
   });
 
   it('finds fewer places of the harder kinds and finds more with a higher level', () => {
