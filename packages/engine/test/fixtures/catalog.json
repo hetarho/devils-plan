@@ -555,9 +555,9 @@
     },
     "cube-count": {
       "1": {
-        "size": 4,
-        "height": 3,
-        "cubes": [13, 23]
+        "size": 3,
+        "height": 2,
+        "cubes": [5, 9]
       },
       "2": {
         "size": 4,
@@ -570,14 +570,14 @@
         "cubes": [24, 38]
       },
       "4": {
-        "size": 6,
-        "height": 5,
-        "cubes": [39, 58]
+        "size": 7,
+        "height": 6,
+        "cubes": [70, 120]
       },
       "5": {
-        "size": 6,
-        "height": 5,
-        "cubes": [39, 58]
+        "size": 10,
+        "height": 10,
+        "cubes": [300, 400]
       }
     },
     "rect-sum": {
@@ -930,21 +930,21 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
@@ -984,21 +984,21 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
@@ -1038,7 +1038,7 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1046,7 +1046,7 @@
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1054,7 +1054,7 @@
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1098,7 +1098,7 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1106,7 +1106,7 @@
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1114,7 +1114,7 @@
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "change": "down",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1392,21 +1392,21 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
@@ -1446,7 +1446,7 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1454,7 +1454,7 @@
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1462,7 +1462,7 @@
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1507,7 +1507,7 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1515,7 +1515,7 @@
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1523,7 +1523,7 @@
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "change": "up",
               "stage": "cube-count",
               "stageName": "큐브 세기"
@@ -1568,21 +1568,21 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
@@ -1624,21 +1624,21 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4~6칸",
+              "text": "3~10칸",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3~5층",
+              "text": "2~10층",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~58개",
+              "text": "5~400개",
               "stage": "cube-count",
               "stageName": "큐브 세기"
             },
@@ -1682,17 +1682,17 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸"
+              "text": "3칸"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층"
+              "text": "2층"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개"
+              "text": "5~9개"
             }
           ]
         },
@@ -1702,17 +1702,17 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸"
+              "text": "3칸"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층"
+              "text": "2층"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개"
+              "text": "5~9개"
             }
           ]
         },
@@ -1722,19 +1722,19 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "change": "down"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "change": "down"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "change": "down"
             }
           ]
@@ -1745,19 +1745,19 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4칸",
+              "text": "3칸",
               "change": "down"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3층",
+              "text": "2층",
               "change": "down"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~23개",
+              "text": "5~9개",
               "change": "down"
             }
           ]
@@ -1858,17 +1858,17 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸"
+              "text": "10칸"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층"
+              "text": "10층"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개"
+              "text": "300~400개"
             }
           ]
         },
@@ -1878,19 +1878,19 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "change": "up"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "change": "up"
             }
           ]
@@ -1901,19 +1901,19 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층",
+              "text": "10층",
               "change": "up"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개",
+              "text": "300~400개",
               "change": "up"
             }
           ]
@@ -1924,17 +1924,17 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "6칸"
+              "text": "10칸"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "5층"
+              "text": "10층"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "39~58개"
+              "text": "300~400개"
             }
           ]
         }
@@ -1946,17 +1946,17 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4~6칸"
+              "text": "3~10칸"
             },
             {
               "key": "height",
               "label": "최대 높이",
-              "text": "3~5층"
+              "text": "2~10층"
             },
             {
               "key": "cubes",
               "label": "큐브 수",
-              "text": "13~58개"
+              "text": "5~400개"
             }
           ]
         }
@@ -5244,10 +5244,10 @@
   "cubeDifficulties": {
     "1": {
       "label": "1 입문",
-      "size": 4,
-      "height": 3,
-      "min": 13,
-      "max": 23
+      "size": 3,
+      "height": 2,
+      "min": 5,
+      "max": 9
     },
     "2": {
       "label": "2 쉬움",
@@ -5265,17 +5265,17 @@
     },
     "4": {
       "label": "4 어려움",
-      "size": 6,
-      "height": 5,
-      "min": 39,
-      "max": 58
+      "size": 7,
+      "height": 6,
+      "min": 70,
+      "max": 120
     },
     "5": {
       "label": "5 방송",
-      "size": 6,
-      "height": 5,
-      "min": 39,
-      "max": 58
+      "size": 10,
+      "height": 10,
+      "min": 300,
+      "max": 400
     }
   },
   "cubeConstants": {

@@ -8,7 +8,7 @@ import { challenge, numberInput } from '../toolkit.ts';
 import { observationEngine, type ObservationPuzzle } from './shared/observation.ts';
 
 export const ENGINE_VERSION = 1;
-/** The largest total a seat can enter. */
+/** The largest total a seat can enter up to step 3; a step whose assembly is bigger raises it to its own maximum. */
 export const MAX_GUESS = 99;
 
 type Board = number[][];
@@ -105,6 +105,7 @@ function quiz(
 ): ObservationPuzzle[] {
   const rng = createRng(seed);
   const difficulty = DIFFICULTIES[toGameLevel(level) ?? DEFAULT_GAME_LEVEL];
+  const limit = Math.max(MAX_GUESS, difficulty.max);
   return Array.from({ length: rounds }, () => {
     let puzzle = createPuzzle(rng, difficulty);
     let key = cubeKey(puzzle.board);
@@ -115,7 +116,7 @@ function quiz(
     history.push(key);
     if (history.length > 24) history.shift();
     const { board, answer } = puzzle;
-    const built = challenge('큐브는 모두 몇 개일까요?', numberInput(1, MAX_GUESS), answer, {
+    const built = challenge('큐브는 모두 몇 개일까요?', numberInput(1, limit), answer, {
       explanation: `전체 큐브 ${String(answer)}개`,
     });
     return { ...built, view: { ...built.view, board } };

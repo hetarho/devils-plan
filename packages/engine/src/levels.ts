@@ -97,18 +97,19 @@ const stages = (...ids: string[]): LevelTableEntry => Object.freeze({ stages: Ob
 // carry its older easy values and steps 4 and 5 its older hard ones, so a row reads [easy, easy, normal, hard, hard].
 export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.freeze({
   'cube-count': values(
-    entry('size', '판 크기', '칸', [4, 4, 5, 6, 6], 'up'),
-    entry('height', '최대 높이', '층', [3, 3, 4, 5, 5], 'up'),
+    // GAMES-10: step 5 is the broadcast's 10×10 base with ten layers.
+    entry('size', '판 크기', '칸', [3, 4, 5, 7, 10], 'up'),
+    entry('height', '최대 높이', '층', [2, 3, 4, 6, 10], 'up'),
     entry(
       'cubes',
       '큐브 수',
       '개',
       [
-        [13, 23],
+        [5, 9],
         [13, 23],
         [24, 38],
-        [39, 58],
-        [39, 58],
+        [70, 120],
+        [300, 400],
       ],
       'up',
     ),

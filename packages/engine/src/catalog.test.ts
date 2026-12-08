@@ -211,7 +211,7 @@ describe('game levels', () => {
 
   it('shows each value from step 1 to step 5 for a random level', () => {
     const rows = levelRows('cube-count', 'random').rows;
-    expect(rows.map((row) => row.text)).toEqual(['4~6칸', '3~5층', '13~58개']);
+    expect(rows.map((row) => row.text)).toEqual(['3~10칸', '2~10층', '5~400개']);
     expect(levelRows('loop-fence', 'random').rows.at(-1)?.text).toBe('15~60분');
     expect(levelRows('loop-fence', '5').rows.at(-1)?.text).toBe('60분');
   });
