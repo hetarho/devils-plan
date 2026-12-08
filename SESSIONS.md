@@ -52,9 +52,7 @@
 | T241 | admai | gusta-session-start-admai-c65723dd | 5d776dbc0878 | 2026-12-08T07:01Z |
 | T202 | go1208 | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 2026-12-08T07:03Z |
 | T240 | admai | gusta-session-start-admai-c65723dd | eb609f5b17f9 | 2026-12-08T07:03Z |
-| T242 | csstheme | work/css-only-themes | 9e99a02 | 2026-12-08T07:05Z |
 | T203 | go1208 | gusta-session-start-go1208-6a5163c0 | 915a3d1e1397 | 2026-12-08T07:05Z |
-| T243 | csstheme | work/css-only-themes | 9e99a02 | 2026-12-08T07:05Z |
 
 ## log
 - 261208 gusta-update-ssot ADMIN start (request: admin closes rooms from the room list)
