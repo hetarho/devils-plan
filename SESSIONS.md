@@ -59,6 +59,7 @@
 | T212 | go1208 | gusta-session-start-go1208-6a5163c0 | 02697a09e8cf | 2026-12-08T08:15Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN r4 (ADMIN-5✎ ADMIN-7+ practice observe mode); gusta-create-task ADMIN → T247 T248
 - 261208 gusta-update-ssot ADMIN start (practice observe mode request)
 - 261208 T212 done
 - 261208 T211 done
@@ -78,4 +79,3 @@
 - 261208 T240 done
 - 261208 T202 done
 - 261208 T241 done
-- 261208 T201 done
