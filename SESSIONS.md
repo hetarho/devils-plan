@@ -29,6 +29,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 sketch difficulty-redesign start
 - 261208 owner 261208: inbox brought up to date; decided history, finished-task handoffs, legacy-code leftovers and preview-host steps resolved (git keeps them); 15 open owner items kept
 - 261208 T191 owner cleanup 261208: legacy devils-plan-prod stack down, edge Caddy keeps only the main domain, Worker and api/next DNS records removed; check-site ok on 04ee12b, median API 7 ms
 - 261208 T191 done
@@ -48,4 +49,3 @@
 - 261207 T187 done
 - 261207 T186 done
 - 261207 T185 done
-- 261207 T184 done
