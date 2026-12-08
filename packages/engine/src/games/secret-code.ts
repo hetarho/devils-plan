@@ -1,7 +1,8 @@
-// Secret Code (비밀 코드, GAMES-10, GAMES-16): clue cards over a labelled deck of 26; the first seat to buzz and name the
-// four cards in alphabetical order survives. Ported from the code half of games/matches/private-cards.mjs (ARCH-13).
-// State is plain data, the RNG state included: the clue rules keep their label and value, not the function that
-// derived them, and the locked-out and skipping seats are lists of seat ids, not Sets.
+// Secret Code (비밀 코드, GAMES-10, GAMES-16): clue cards over a deck lettered from A, 12 to 26 cards by step, each numbered
+// by its letter; the first seat to buzz and name the four cards in alphabetical order survives. Ported from the code
+// half of games/matches/private-cards.mjs (ARCH-13).
+// State is plain data, the RNG state included: the clue rules keep their label, value, kind and parameters, not a
+// function, and the locked-out and skipping seats are lists of seat ids, not Sets.
 
 import { botDueAt, botLevel, levelTable, scheduleBots } from '../bots.ts';
 import { levelValues } from '../levels.ts';
@@ -25,14 +26,13 @@ import {
 import { required } from './shared/required.ts';
 import type { ViewBoard, ViewCell } from './memory-hands.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 const FORMS = ['◆', '●', '▲', '■', '⬟'];
 const FORM_SHAPES = ['diamond', 'circle', 'triangle', 'square', 'pentagon'];
 const FORM_NAMES = ['마름모', '원', '삼각형', '정사각형', '오각형'];
 const COLORS = ['amber', 'purple', 'mint', 'blue', 'red'];
 const COLOR_NAMES = ['황동색', '보라색', '청록색', '파란색', '붉은색'];
-const DECK_SIZE = 26;
 
 export interface CodeCard {
   id: string;
@@ -41,10 +41,24 @@ export interface CodeCard {
   form: number;
 }
 
-/** A clue as the table shows it: what it measures and the value the dealt four have. */
+/** A measure over the four cards in number order. */
+export type CodeMeasure =
+  'sum' | 'gap' | 'odd' | 'colours' | 'forms' | 'middle' | 'product' | 'ends';
+
+/**
+ * A clue as the table shows it, what it measures and the value the dealt four have, with its `kind` and parameters so
+ * that a reader checks it without parsing the label: a measure compared by `op` with `value` or `bound`, a position
+ * clue on the card `at` (0 = lowest number), or a `share` relation of that card's trait among the four.
+ */
 export interface CodeRule {
   label: string;
   value: string | number;
+  kind: CodeMeasure | 'colour' | 'form' | 'number' | 'share';
+  op?: 'eq' | 'le' | 'ge';
+  bound?: number;
+  at?: number;
+  trait?: 'colour' | 'form';
+  order?: 'most' | 'least';
 }
 
 export interface CodeLayout {
@@ -131,96 +145,285 @@ const codeCard = (card: CodeCard): ViewCell => ({
   ariaLabel: `${card.id} · ${String(card.number)}번 · ${COLOR_NAMES[card.color] ?? ''} ${FORM_NAMES[card.form] ?? ''}`,
 });
 
-interface Condition {
-  label: string;
-  evaluate: (cards: readonly CodeCard[]) => string | number;
-  value: string | number;
-}
+// A rule's measure over the four cards in number order: equalities and inequalities over numbers and traits, a
+// position clue, or a relation between one card's trait and the other three's.
+type Sorted = readonly CodeCard[];
+const at = (cards: Sorted, index: number): CodeCard => required(cards[index], 'card');
+const MEASURES: Record<CodeMeasure, (cards: Sorted) => number> = {
+  sum: (cards) => sum(cards.map((card) => card.number)),
+  gap: (cards) => at(cards, 3).number - at(cards, 0).number,
+  odd: (cards) => cards.filter((card) => card.number % 2).length,
+  colours: (cards) => new Set(cards.map((card) => card.color)).size,
+  forms: (cards) => new Set(cards.map((card) => card.form)).size,
+  middle: (cards) => at(cards, 1).number + at(cards, 2).number,
+  product: (cards) => at(cards, 0).number * at(cards, 3).number,
+  ends: (cards) => at(cards, 0).number + at(cards, 3).number,
+};
+const MEASURE_LABELS: Record<CodeMeasure, string> = {
+  sum: '번호 합',
+  gap: '가장 큰 번호와 가장 작은 번호의 차',
+  odd: '홀수 카드 수',
+  colours: '서로 다른 색 수',
+  forms: '서로 다른 도형 수',
+  middle: '가운데 두 번호의 합',
+  product: '가장 작은 번호와 가장 큰 번호의 곱',
+  ends: '가장 작은 번호와 가장 큰 번호의 합',
+};
+/** The equalities in the order a fallback adds them, the cheapest first. */
+const EQUALITIES: readonly CodeMeasure[] = ['sum', 'gap', 'middle', 'odd', 'colours', 'forms'];
+const ORDINALS = [
+  '번호가 가장 작은',
+  '번호가 두 번째로 작은',
+  '번호가 세 번째로 작은',
+  '번호가 가장 큰',
+];
+const traitOf = (card: CodeCard, trait: 'colour' | 'form'): number =>
+  trait === 'colour' ? card.color : card.form;
 
-function makeCode(game: SecretCodeState): CodeLayout {
-  const size = DECK_SIZE;
-  const deck = shuffle(
-    game.rng,
-    range(size).map((index) => index + 1),
-  ).map((number, index): CodeCard => ({
-    id: String.fromCharCode(65 + index),
-    number,
-    color: drawInt(game.rng, 0, 4),
-    form: drawInt(game.rng, 0, 4),
-  }));
-  const ordered = [...deck].sort((a, b) => a.number - b.number);
-  const chosen = shuffle(game.rng, ordered)
-    .slice(0, 4)
-    .sort((a, b) => a.number - b.number) as [CodeCard, CodeCard, CodeCard, CodeCard];
-  const clues: [string, (cards: readonly CodeCard[]) => number][] = [
-    ['번호 합', (cards) => sum(cards.map((card) => card.number))],
-    [
-      '가장 큰 번호와 가장 작은 번호의 차',
-      (cards) => required(cards[3], 'card').number - required(cards[0], 'card').number,
-    ],
-    ['홀수 카드 수', (cards) => cards.filter((card) => card.number % 2).length],
-    ['서로 다른 색 수', (cards) => new Set(cards.map((card) => card.color)).size],
-    ['서로 다른 도형 수', (cards) => new Set(cards.map((card) => card.form)).size],
-    [
-      '가운데 두 번호의 합',
-      (cards) => required(cards[1], 'card').number + required(cards[2], 'card').number,
-    ],
-  ];
-  // Difficulty changes only which conditions appear (shared level table, GAMES-21): hard withholds one sum and gives the
-  // colour and shape clues first, easy adds the lowest number as a starting point.
-  const { basic, lowestNumber, shapeFirst } = levelValues(
-    'secret-code',
-    game.difficulty ?? 'normal',
-  );
-  const rules: Condition[] = clues
-    .slice(0, Number(basic))
-    .map(([label, evaluate]) => ({ label, evaluate, value: evaluate(chosen) }));
-  let solutions: CodeCard[][] = [];
-  for (let a = 0; a < size - 3; a += 1) {
-    for (let b = a + 1; b < size - 2; b += 1) {
-      for (let c = b + 1; c < size - 1; c += 1) {
-        for (let d = c + 1; d < size; d += 1) {
-          const cards = [ordered[a], ordered[b], ordered[c], ordered[d]] as CodeCard[];
-          if (rules.every((rule) => rule.evaluate(cards) === rule.value)) solutions.push(cards);
-        }
+/** Whether the four cards, in number order, keep the rule. */
+function holds(rule: CodeRule, cards: Sorted): boolean {
+  switch (rule.kind) {
+    case 'colour':
+      return COLOR_NAMES[at(cards, rule.at ?? 0).color] === rule.value;
+    case 'form':
+      return FORMS[at(cards, rule.at ?? 0).form] === rule.value;
+    case 'number':
+      return at(cards, rule.at ?? 0).number === rule.value;
+    case 'share': {
+      const trait = rule.trait ?? 'colour';
+      const counts = new Map<number, number>();
+      for (const card of cards) {
+        counts.set(traitOf(card, trait), (counts.get(traitOf(card, trait)) ?? 0) + 1);
       }
+      const own = counts.get(traitOf(at(cards, rule.at ?? 0), trait)) ?? 0;
+      const others = [...counts.values()];
+      // Most: no colour is more common and some colour is less; least the other way round (ties share the place).
+      return rule.order === 'most'
+        ? Math.max(...others) === own && Math.min(...others) < own
+        : Math.min(...others) === own && Math.max(...others) > own;
+    }
+    default: {
+      const measured = MEASURES[rule.kind](cards);
+      if (rule.op === 'le') return measured <= (rule.bound ?? 0);
+      if (rule.op === 'ge') return measured >= (rule.bound ?? 0);
+      return measured === rule.value;
     }
   }
-  const positional: Condition[] = chosen.flatMap(({ color, form, number }, index) => [
+}
+
+const equality = (kind: CodeMeasure, cards: Sorted): CodeRule => ({
+  label: MEASURE_LABELS[kind],
+  value: MEASURES[kind](cards),
+  kind,
+  op: 'eq',
+});
+// An inequality's bound is the dealt value rounded outwards to a round number, as the broadcast's "50 이하".
+const inequality = (kind: CodeMeasure, op: 'le' | 'ge', cards: Sorted): CodeRule => {
+  const unit = kind === 'product' ? 10 : 5;
+  const measured = MEASURES[kind](cards);
+  const bound = (op === 'le' ? Math.ceil : Math.floor)(measured / unit) * unit;
+  return {
+    label: MEASURE_LABELS[kind],
+    value: `${String(bound)} ${op === 'le' ? '이하' : '이상'}`,
+    kind,
+    op,
+    bound,
+  };
+};
+const INEQUALITIES: readonly [CodeMeasure, 'le' | 'ge'][] = [
+  ['sum', 'le'],
+  ['sum', 'ge'],
+  ['product', 'le'],
+  ['ends', 'ge'],
+  ['middle', 'ge'],
+  ['gap', 'le'],
+];
+const positionRules = (cards: Sorted, numbers: boolean): CodeRule[] =>
+  cards.flatMap(({ color, form, number }, index) => [
     {
       label: `번호가 작은 순서 ${String(index + 1)}번째 색`,
-      evaluate: (cards: readonly CodeCard[]) =>
-        COLOR_NAMES[required(cards[index], 'card').color] ?? '',
       value: COLOR_NAMES[color] ?? '',
+      kind: 'colour' as const,
+      at: index,
     },
     {
       label: `번호가 작은 순서 ${String(index + 1)}번째 모양`,
-      evaluate: (cards: readonly CodeCard[]) => FORMS[required(cards[index], 'card').form] ?? '',
       value: FORMS[form] ?? '',
+      kind: 'form' as const,
+      at: index,
     },
-    {
-      label: `번호가 작은 순서 ${String(index + 1)}번째 번호`,
-      evaluate: (cards: readonly CodeCard[]) => required(cards[index], 'card').number,
-      value: number,
-    },
+    ...(numbers
+      ? [
+          {
+            label: `번호가 작은 순서 ${String(index + 1)}번째 번호`,
+            value: number,
+            kind: 'number' as const,
+            at: index,
+          },
+        ]
+      : []),
   ]);
-  const exact = (rule: Condition): number => Number(rule.label.endsWith('번호'));
-  if (shapeFirst) positional.sort((a, b) => exact(a) - exact(b));
-  for (const rule of positional) {
-    if (solutions.length === 1) break;
-    const narrowed = solutions.filter((cards) => rule.evaluate(cards) === rule.value);
-    if (narrowed.length < solutions.length) rules.push(rule);
-    solutions = narrowed;
+const relationRules = (cards: Sorted): CodeRule[] =>
+  cards.flatMap((_, index) =>
+    (['colour', 'form'] as const).flatMap((trait) =>
+      (['most', 'least'] as const).flatMap((order): CodeRule[] => {
+        const noun = trait === 'colour' ? '색' : '모양';
+        const rule: CodeRule = {
+          label: `${required(ORDINALS[index], 'ordinal')} 카드의 ${noun}`,
+          value: `네 장 중 가장 ${order === 'most' ? '많은' : '적은'} ${noun}`,
+          kind: 'share',
+          at: index,
+          trait,
+          order,
+        };
+        return holds(rule, cards) ? [rule] : [];
+      }),
+    ),
+  );
+
+/** Every four-card set of the deck, each in number order: at most C(26, 4) = 14 950. */
+function fourSets(deck: readonly CodeCard[]): CodeCard[][] {
+  const sets: CodeCard[][] = [];
+  const n = deck.length;
+  for (let a = 0; a < n - 3; a += 1)
+    for (let b = a + 1; b < n - 2; b += 1)
+      for (let c = b + 1; c < n - 1; c += 1)
+        for (let d = c + 1; d < n; d += 1) sets.push([a, b, c, d].map((i) => at(deck, i)));
+  return sets;
+}
+
+const narrow = (sets: CodeCard[][], rule: CodeRule): CodeCard[][] =>
+  sets.filter((cards) => holds(rule, cards));
+const drawCount = (rng: SecretCodeState['rng'], value: unknown): number =>
+  Array.isArray(value) ? drawInt(rng, Number(value[0]), Number(value[1])) : Number(value);
+
+/** A step's mix of clues (GAMES-10), read from the level table. */
+interface Mix {
+  deck: number;
+  lowestNumber: boolean;
+  conditions: unknown;
+  inequalities: unknown;
+  relations: unknown;
+  positions: string;
+}
+
+// Tries for a four whose step mix leaves it the only fitting set before the fallback adds clues.
+const ATTEMPTS = 60;
+// Tries a step that gives position clues only where needed makes before it settles for the fewest found.
+const SPARE_TRIES = 8;
+
+/** One try: the clues the mix gives for this four, picked most narrowing first, and the sets they leave. */
+function attempt(
+  game: SecretCodeState,
+  mix: Mix,
+  sets: CodeCard[][],
+  chosen: Sorted,
+): { rules: CodeRule[]; left: CodeCard[][] } | null {
+  const total = drawCount(game.rng, mix.conditions);
+  const lowest = mix.lowestNumber ? positionRules(chosen, true).slice(2, 3) : [];
+  const quota = {
+    inequality: drawCount(game.rng, mix.inequalities),
+    relation: drawCount(game.rng, mix.relations),
+    equality: 0,
+  };
+  quota.equality = total - lowest.length - quota.inequality - quota.relation;
+  if (quota.equality < 0) return null;
+  const pool = {
+    equality: shuffle(game.rng, EQUALITIES).map((kind) => equality(kind, chosen)),
+    inequality: shuffle(game.rng, INEQUALITIES).map(([kind, op]) => inequality(kind, op, chosen)),
+    relation: shuffle(game.rng, relationRules(chosen)),
+  };
+  let left = sets;
+  const rules: CodeRule[] = [];
+  for (const rule of lowest) {
+    rules.push(rule);
+    left = narrow(left, rule);
   }
-  const lowest = positional[2];
-  if (lowestNumber && lowest && !rules.includes(lowest)) rules.push(lowest);
+  // Each pick is the clue of a category with room left that leaves the fewest sets; the shuffle breaks ties.
+  while (quota.equality + quota.inequality + quota.relation > 0) {
+    let best: { kind: keyof typeof quota; index: number; left: CodeCard[][] } | undefined;
+    for (const kind of ['relation', 'inequality', 'equality'] as const) {
+      if (!quota[kind]) continue;
+      for (const [index, rule] of pool[kind].entries()) {
+        const after = narrow(left, rule);
+        if (!best || after.length < best.left.length) best = { kind, index, left: after };
+      }
+    }
+    if (!best) return null;
+    const { kind, index, left: after } = best;
+    const picked = required(pool[kind].splice(index, 1)[0], 'clue');
+    rules.push(picked);
+    quota[kind] -= 1;
+    left = after;
+    // One clue per measure: an equality makes its inequalities redundant, and one bound is enough.
+    if (picked.kind in MEASURES) {
+      pool.equality = pool.equality.filter((rule) => rule.kind !== picked.kind);
+      pool.inequality = pool.inequality.filter((rule) => rule.kind !== picked.kind);
+    }
+  }
+  if (mix.positions !== '없음') {
+    for (const rule of positionRules(chosen, mix.positions.includes('번호'))) {
+      if (left.length === 1) break;
+      const after = narrow(left, rule);
+      if (after.length < left.length) rules.push(rule);
+      left = after;
+    }
+  }
+  return { rules, left };
+}
+
+function makeCode(game: SecretCodeState): CodeLayout {
+  const mix = levelValues('secret-code', game.difficulty ?? 'normal') as unknown as Mix;
+  // GAMES-10: a card's number is its letter's place in the alphabet; colours and shapes are dealt at random.
+  const deck = range(mix.deck).map((index): CodeCard => ({
+    id: String.fromCharCode(65 + index),
+    number: index + 1,
+    color: drawInt(game.rng, 0, 4),
+    form: drawInt(game.rng, 0, 4),
+  }));
+  const sets = fourSets(deck);
+  // Position clues "only where needed" (step 4): of the first unique tries, keep the one with the fewest of them.
+  const spare = mix.positions.includes('필요할 때만');
+  const positions = (rules: readonly CodeRule[]): number =>
+    rules.filter((rule) => ['colour', 'form', 'number'].includes(rule.kind)).length;
+  let last: { rules: CodeRule[]; left: CodeCard[][]; chosen: Sorted } | null = null;
+  for (let tries = 0; tries < ATTEMPTS; tries += 1) {
+    const chosen = shuffle(game.rng, deck)
+      .slice(0, 4)
+      .sort((a, b) => a.number - b.number);
+    const tried = attempt(game, mix, sets, chosen);
+    const unique = tried?.left.length === 1;
+    if (
+      tried &&
+      (last?.left.length !== 1 || (unique && positions(tried.rules) < positions(last.rules)))
+    ) {
+      last = { ...tried, chosen };
+    }
+    if (last?.left.length === 1 && (!spare || !positions(last.rules) || tries >= SPARE_TRIES)) {
+      break;
+    }
+  }
+  const { rules, chosen } = required(last, 'clues');
+  let { left } = required(last, 'clues');
+  // The fallback when no try was unique: the cheapest equalities, then the numbers by position, until one set fits.
+  for (const rule of [
+    ...EQUALITIES.filter((kind) => !rules.some((rule) => rule.kind === kind)).map((kind) =>
+      equality(kind, chosen),
+    ),
+    ...positionRules(chosen, true),
+  ]) {
+    if (left.length === 1) break;
+    const after = narrow(left, rule);
+    if (after.length < left.length) rules.push(rule);
+    left = after;
+  }
   return {
     deck,
-    solution: required(solutions[0], 'solution')
+    solution: required(left[0], 'solution')
       .map((card) => card.id)
       .sort()
       .join(''),
-    rules: rules.map(({ label, value }) => ({ label, value })),
+    rules,
   };
 }
 
@@ -389,13 +592,15 @@ function view(game: SecretCodeState, id: string | undefined): SecretCodeView {
   const cluesBoard = board(
     '단서 카드',
     3,
-    game.layout.rules.map((rule) => {
-      const form = FORMS.indexOf(String(rule.value));
+    game.layout.rules.map(({ label, value, ...rule }) => {
+      const form = FORMS.indexOf(String(value));
       return {
-        text: rule.label,
-        detail: form === -1 ? String(rule.value) : FORM_NAMES[form],
+        text: label,
+        detail: form === -1 ? String(value) : FORM_NAMES[form],
         appearance: 'code-clue',
         symbol: FORM_SHAPES[form],
+        // What the clue checks, so a reader evaluates it by kind (the screen shows only the text and detail).
+        rule: { ...rule, value },
       };
     }),
     'code-clues',

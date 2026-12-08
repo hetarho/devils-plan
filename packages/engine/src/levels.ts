@@ -187,18 +187,28 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
       'on',
     ),
   ),
+  // GAMES-10: cards are numbered by their letter, A=1, and a smaller deck keeps the first letters. `conditions` counts the
+  // clue cards before any position clue, the lowest card's number included; it is not ordered by step, as step 1's few
+  // equalities ride on a small deck and the shown number. Step 5 plays the broadcast's five or six mixed conditions.
   'secret-code': values(
-    // Hard withholds "가운데 두 번호의 합".
-    entry('basic', '기본 조건', '개', [6, 6, 6, 5, 5], 'down'),
-    // The lowest card's number is a help, so a step that shows it is the easier one.
+    entry('deck', '카드 수', '장', [12, 18, 26, 26, 26], 'up'),
     entry(
       'lowestNumber',
       '가장 작은 카드의 번호 공개',
       '',
-      [true, true, false, false, false],
+      [true, false, false, false, false],
       'down',
     ),
-    entry('shapeFirst', '자리 단서는 색·모양부터', '', [false, false, false, true, true], 'on'),
+    entry('conditions', '조건 카드', '장', [[4, 5], 4, 6, [5, 6], [5, 6]], 'down'),
+    entry('inequalities', '부등식 조건', '개', [0, 0, 0, [1, 2], [1, 3]], 'up'),
+    entry('relations', '네 장의 관계 조건', '개', [0, 0, 0, 0, [1, 2]], 'up'),
+    entry(
+      'positions',
+      '자리 단서',
+      '',
+      ['없음', '색·모양', '색·모양·번호', '색·모양 필요할 때만', '없음'],
+      'down',
+    ),
   ),
   // The broadcast named no grid size, so the sizes are the site's own difficulty steps.
   'loop-fence': values(

@@ -90,7 +90,8 @@ describe('calibration harness', () => {
 
   // Games whose reference player is ported (T186–T189): the whole recorded table, not only its header. Spot the
   // Difference left this list at T213: its steps and X marks changed what the bots and the reference play, so only its
-  // header still matches the legacy table until T223 re-measures it.
+  // header still matches the legacy table until T223 re-measures it. Secret Code left it at T214: letter numbering and
+  // the step's clue mix change the deal the bots and the reference play.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
@@ -99,7 +100,6 @@ describe('calibration harness', () => {
     ['rect-sum', 'team'],
     // T187
     ['memory-hands', undefined],
-    ['secret-code', undefined],
     ['draw-limit', undefined],
     ['gem-exchange', undefined],
     ['coin-trace', undefined],

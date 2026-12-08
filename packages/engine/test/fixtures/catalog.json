@@ -733,29 +733,44 @@
     },
     "secret-code": {
       "1": {
-        "basic": 6,
+        "deck": 12,
         "lowestNumber": true,
-        "shapeFirst": false
+        "conditions": [4, 5],
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "없음"
       },
       "2": {
-        "basic": 6,
-        "lowestNumber": true,
-        "shapeFirst": false
+        "deck": 18,
+        "lowestNumber": false,
+        "conditions": 4,
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "색·모양"
       },
       "3": {
-        "basic": 6,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": false
+        "conditions": 6,
+        "inequalities": 0,
+        "relations": 0,
+        "positions": "색·모양·번호"
       },
       "4": {
-        "basic": 5,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": true
+        "conditions": [5, 6],
+        "inequalities": [1, 2],
+        "relations": 0,
+        "positions": "색·모양 필요할 때만"
       },
       "5": {
-        "basic": 5,
+        "deck": 26,
         "lowestNumber": false,
-        "shapeFirst": true
+        "conditions": [5, 6],
+        "inequalities": [1, 3],
+        "relations": [1, 2],
+        "positions": "없음"
       }
     },
     "gem-exchange": {
@@ -3878,9 +3893,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장"
             },
             {
               "key": "lowestNumber",
@@ -3888,8 +3903,23 @@
               "text": "있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
               "text": "없음"
             }
           ]
@@ -3898,9 +3928,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장"
             },
             {
               "key": "lowestNumber",
@@ -3908,8 +3938,23 @@
               "text": "있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
               "text": "없음"
             }
           ]
@@ -3918,9 +3963,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장",
+              "change": "down"
             },
             {
               "key": "lowestNumber",
@@ -3929,9 +3975,26 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음",
+              "change": "changed"
             }
           ]
         },
@@ -3939,10 +4002,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개",
-              "change": "up"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12장",
+              "change": "down"
             },
             {
               "key": "lowestNumber",
@@ -3951,10 +4014,27 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~5장",
+              "change": "down"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개",
               "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         }
@@ -3964,9 +4044,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -3974,9 +4054,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호"
             }
           ]
         },
@@ -3984,9 +4079,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장",
+              "change": "up"
             },
             {
               "key": "lowestNumber",
@@ -3995,9 +4091,26 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호",
+              "change": "changed"
             }
           ]
         },
@@ -4005,9 +4118,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -4015,9 +4128,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호"
             }
           ]
         },
@@ -4025,10 +4153,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "6개",
-              "change": "up"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -4036,9 +4163,27 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "없음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "색·모양·번호",
               "change": "changed"
             }
           ]
@@ -4049,9 +4194,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -4059,9 +4204,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         },
@@ -4069,10 +4229,10 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개",
-              "change": "down"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장",
+              "change": "up"
             },
             {
               "key": "lowestNumber",
@@ -4081,10 +4241,27 @@
               "change": "changed"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장",
+              "change": "up"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개",
               "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         },
@@ -4092,10 +4269,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개",
-              "change": "down"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -4103,9 +4279,27 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음",
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장",
+              "change": "changed"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개",
+              "change": "changed"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개",
+              "change": "changed"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음",
               "change": "changed"
             }
           ]
@@ -4114,9 +4308,9 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "26장"
             },
             {
               "key": "lowestNumber",
@@ -4124,9 +4318,24 @@
               "text": "없음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "5~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "1~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "1~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음"
             }
           ]
         }
@@ -4136,19 +4345,34 @@
           "none": false,
           "rows": [
             {
-              "key": "basic",
-              "label": "기본 조건",
-              "text": "5~6개"
+              "key": "deck",
+              "label": "카드 수",
+              "text": "12~26장"
             },
             {
               "key": "lowestNumber",
               "label": "가장 작은 카드의 번호 공개",
-              "text": "1 입문·2 쉬움에서 있음"
+              "text": "1 입문에서 있음"
             },
             {
-              "key": "shapeFirst",
-              "label": "자리 단서는 색·모양부터",
-              "text": "4 어려움·5 방송에서 있음"
+              "key": "conditions",
+              "label": "조건 카드",
+              "text": "4~6장"
+            },
+            {
+              "key": "inequalities",
+              "label": "부등식 조건",
+              "text": "0~3개"
+            },
+            {
+              "key": "relations",
+              "label": "네 장의 관계 조건",
+              "text": "0~2개"
+            },
+            {
+              "key": "positions",
+              "label": "자리 단서",
+              "text": "없음 / 색·모양 / 색·모양·번호 / 색·모양 필요할 때만"
             }
           ]
         }

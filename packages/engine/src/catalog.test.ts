@@ -168,6 +168,9 @@ describe('game levels', () => {
         if (id === 'rect-sum' && row.key === 'blank') continue;
         // Spot the Difference shows its absolute marks (5, 6, 6, 6, 5); its spare marks fall and spot-diff.test.ts checks them.
         if (id === 'spot-diff' && row.key === 'marks') continue;
+        // GAMES-10 gives Secret Code's step 1 three or four equalities with one card's number on a 12-card deck, and
+        // step 3 six on 26 cards; its other rows rise, and code-steps.test.ts checks each step's mix.
+        if (id === 'secret-code' && row.key === 'conditions') continue;
         for (let step = 1; step < 5; step += 1) {
           // A step named in words, such as an irregular board, is not on the numeric scale.
           if (typeof row.steps[step] === 'string') continue;
