@@ -2508,7 +2508,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3375064
     },
-    "phase": "preparing",
+    "phase": "conflict",
     "land": "main",
     "base": "7f024faaf53339671d422cc97a9571f6b1767887",
     "cohort": [
@@ -2836,7 +2836,8 @@
     "candidate": null,
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "error": "Command failed: git -C /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-1ac470c3-061f-4aa4-8350-ec28eee6344b -c core.attributesFile=/home/deep/haeram/devils-plan/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.npm/_npx/c183f26c8545da3b/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet 1ae5487f75377e16cab830e65786c741e2459832\n"
   },
   "history": [
     {
