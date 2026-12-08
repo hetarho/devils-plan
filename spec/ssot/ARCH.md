@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r10 | Runtime, serving, game source review, and verification
+> r11 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -63,11 +63,12 @@
   - api reads `ADMIN_PASSWORD_HASH`, `ADMIN_TOKEN_SECRET` and `OPENROUTER_API_KEY` from its environment; deploy/next/compose.yml passes each from the VPS `.env` when set. None is committed, logged or sent to a client
   - the admin password exists only as a salted scrypt hash: a committed default that `ADMIN_PASSWORD_HASH` replaces. Admin login runs over the WebSocket after `hello`, with failed attempts limited
   - admin status is an HMAC token bound to the device ID, kept in localStorage `brain-games-admin` beside the device ID and sent with `hello`; a connection whose token checks out is admin until it logs out →!ARCH-8
-  - the OpenRouter decision API is called only from apps/server, through an injected decision client with a timeout; engines stay pure and synchronous and expose the legal options and the built-in move →=ARCH-6 →=ARCH-7
+  - OpenRouter, its decision API and its chat completions API alike, is called only from apps/server, through one injected decision client with a timeout; engines stay pure and synchronous and expose the legal options, the AI question with its option texts and shortlist, and the built-in move →=ARCH-6 →=ARCH-7 →~ADMIN-8
   - without `OPENROUTER_API_KEY` the server starts and serves every room; each decision reports a missing key
-  - tests and CI use a fake decision client and never call the real API
+  - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r11 261208 ARCH-14✎ the decision API only, engines expose legal options and the built-in move → the decision API and chat completions behind one injected client, engines also expose the AI question, option texts and shortlist; tests may inject `fetch`, still never a real API.
 - r10 261208 ARCH-14+ server-only secrets (admin password hash, admin token secret, OpenRouter key), admin token in `hello`, decision API only behind an injected server client; tests use a fake.
 - r9 261208 ARCH-8✎ device ID key `brain-games-id`→`brain-games-device`; any held seat → `seatHeld` became same device and tab ID takes the seat over; added a tab ID in `hello`, app-level `ping`/`pong` liveness, and a failing request no longer ends the process.
 - r8 261208 ARCH-3✎ batch `pnpm test` and local e2e before push → `pnpm test` only; until launch e2e runs only in CI and its result is read after the push to main.

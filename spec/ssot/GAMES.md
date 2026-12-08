@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r36 | Original family games inspired by the previously researched Season 3 catalogue
+> r37 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -104,6 +104,10 @@
   - Also end the board when no pawn can move in any area that rivals still share, because no wall can be built there again. Such an area scores for no one. This ending is a site rule: the broadcast rules do not cover pawns stuck together.
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
+  - The `expert` bot reads three turns ahead on a move-and-wall turn: its own 8 best moves by a one-turn reading, the next seat's 5 best replies to each, then the following seat's 4 best, valued at the end by the same board reading and pruned where a branch cannot change its choice ← measured 261208: against the two-turn `expert` it won 39 of 40 two-player games, beside two of them it survived 30 of 30 three-player games, at about 0.1 s a move at most →~GAMES-11
+    - The following seat is the bot itself on two seats and the second rival on three. Every rival is read as playing against the bot. A move that ends the board takes its final value there. Equal best values are drawn by the game's random draw.
+    - Its placement, the lower levels and the board reading stay. GAMES-20 tunes `normal` and is unaffected; `expert` only rises above its floor. →~GAMES-20
+    - No reading deeper than three turns ← four or five cost 0.3–0.6 s a move, which the server computes in line with every room
 
 - GAMES-15 [o] Heavy 13 uses three shared stands and private rock and color inventories.
   - Each player commits a rock with a color chip. Place wild colors first, then higher weights, then seat priority. Allow one pass if another player is still waiting. The wild chip can use any stand.
@@ -243,6 +247,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r37 261208 GAMES-14✎ the `expert` bot read its 8 best moves against 4 rival replies (two turns) → three turns: 8 of its own, 5 replies of the next seat, 4 of the following seat, pruned; placement, lower levels and the board reading unchanged.
 - r36 261208 GAMES-11✎ practice: one bot level for every computer seat → one menu per computer seat, named 컴퓨터 1, 컴퓨터 2 … in seat order, each kept on return to the picker and on 한 판 더; a start with one level for all is still accepted.
 - r35 261208 GAMES-10✎ GAMES-1✎ Spot the Difference as a grid of prop photos removed, replaced, turned and recoloured → one illustrated scene of 4×4 regions in three states each, marked with X after a look, its shown part, changes, marks and look time set by step.
 - r34 261208 GAMES-16✎ Hidden Word scores fitted to each broadcast clue with gates, caps and penalties → one similarity value per hint with non-negative signal weights, the closest sense of a homonym and one monotone curve, checked by an intuitive ordering set, a human benchmark and the broadcast.
