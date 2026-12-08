@@ -3005,7 +3005,91 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "7dfc6945-3c79-4849-b611-4cdd9dcaa7ee",
+    "owner": "wk1208",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 90620
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "6870d83eb26adf99e3fd5b925380be2b0eb41476",
+    "cohort": [
+      {
+        "id": "49eb4bbc2634c055c8566608",
+        "tag": "wk1208",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-wk1208-4855f2ef",
+        "head": "3331478530fb713ac0e9ee2057f45cd02ff20ed0",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "cb5ed68b638a6b8739245f5d",
+        "tag": "wallai",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-wallai-d5c9d98e",
+        "status": "paused",
+        "at": "2026-12-08T13:10:38.016Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "3b4f8f4b1e893cc71ce9cbb3",
+        "tag": "cont1208",
+        "branch": "gusta-session-start-cont1208-0c2b0eb0",
+        "host": "ihaelam-ui-MacBookPro",
+        "status": "working",
+        "doing": "T236",
+        "reason": "solo"
+      },
+      {
+        "tag": "go1208",
+        "branch": "gusta-session-start-go1208-6a5163c0",
+        "host": "hq-dev1-pve2-vm2",
+        "status": "no matching participant",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-08T13:11:08.239Z",
+    "deadline": "2026-12-08T14:10:33.253Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "abe3f00b-a03a-4be7-83ee-dea51c8ecb5d",
