@@ -77,6 +77,7 @@
 | T259 | wallai | gusta-session-start-wallai-d5c9d98e | 165a041065ef | 2026-12-08T13:09Z |
 
 ## log
+- 261208 fix browser tests: wait for the drawn Spot scene and drag a stable Symmetry tile
 - 261208 T259 done
 - 261208 gusta-update-ssot GAMES r38 (GAMES-14 expert ties: first root, no RNG) + gusta-create-task T259
 - 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
@@ -96,4 +97,3 @@
 - 261208 T216 done
 - 261208 T215 done
 - 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
-- 261208 T214 done
