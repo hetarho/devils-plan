@@ -4,7 +4,6 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| themes | hq-dev1-pve2-vm2 | pair | 2026-12-08T06:34Z | 2026-12-08T06:39Z | - | work/workspace-themes | c432663af326 | ef5c4b06a19846e1980a2a6a |
 | go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T06:46Z | T200 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:51Z | 2026-12-08T06:51Z | - | gusta-session-start-admai-c65723dd | 215b4642c74f | 463f3ad40a7001d29b1c80f8 |
 
