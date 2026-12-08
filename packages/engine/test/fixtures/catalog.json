@@ -582,29 +582,39 @@
     },
     "rect-sum": {
       "1": {
-        "size": 4,
-        "blank": 50,
-        "negative": false
+        "size": 3,
+        "numbers": [1, 4],
+        "blank": 0,
+        "negative": false,
+        "holes": false
       },
       "2": {
         "size": 4,
+        "numbers": [1, 4],
         "blank": 50,
-        "negative": false
+        "negative": false,
+        "holes": false
       },
       "3": {
         "size": 6,
+        "numbers": [1, 4],
         "blank": 40,
-        "negative": false
+        "negative": false,
+        "holes": false
       },
       "4": {
-        "size": 8,
-        "blank": 30,
-        "negative": true
+        "size": 6,
+        "numbers": [1, 9],
+        "blank": 40,
+        "negative": false,
+        "holes": false
       },
       "5": {
-        "size": 8,
-        "blank": 30,
-        "negative": true
+        "size": "불규칙",
+        "numbers": [1, 9],
+        "blank": 60,
+        "negative": true,
+        "holes": true
       }
     },
     "memory-hands": {
@@ -951,20 +961,34 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
+              "text": "0%",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1005,20 +1029,34 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
+              "text": "0%",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1062,22 +1100,36 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
               "change": "down",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
-              "change": "up",
+              "text": "0%",
+              "change": "down",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1122,7 +1174,15 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "change": "down",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1130,14 +1190,22 @@
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
-              "change": "up",
+              "text": "0%",
+              "change": "down",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "change": "changed",
               "stage": "rect-sum",
@@ -1187,6 +1255,13 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
@@ -1196,6 +1271,13 @@
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1245,16 +1327,30 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
-              "change": "down",
+              "change": "up",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1301,6 +1397,13 @@
               "stageName": "네모 세기"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
@@ -1310,6 +1413,13 @@
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1354,6 +1464,14 @@
               "key": "size",
               "label": "판 크기",
               "text": "6×6",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "change": "down",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1362,13 +1480,21 @@
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
-              "change": "up",
+              "change": "down",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "change": "changed",
               "stage": "rect-sum",
@@ -1413,20 +1539,34 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
+              "text": "60%",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1470,7 +1610,15 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "change": "up",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1478,14 +1626,22 @@
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
-              "change": "down",
+              "text": "60%",
+              "change": "up",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "change": "changed",
               "stage": "rect-sum",
@@ -1531,7 +1687,15 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "change": "up",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1539,14 +1703,22 @@
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
-              "change": "down",
+              "text": "60%",
+              "change": "up",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "change": "changed",
               "stage": "rect-sum",
@@ -1589,20 +1761,34 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
+              "text": "60%",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
@@ -1645,21 +1831,35 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4~8×8",
+              "text": "3×3~6×6 / 불규칙",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30~50%",
+              "text": "0~60%",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
-              "text": "4 어려움·5 방송에서 있음",
+              "text": "5 방송에서 있음",
+              "stage": "rect-sum",
+              "stageName": "네모 세기"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
+              "text": "5 방송에서 있음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
@@ -1970,16 +2170,26 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4"
+              "text": "3×3"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%"
+              "text": "0%"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -1990,16 +2200,26 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4"
+              "text": "3×3"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%"
+              "text": "0%"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -2010,18 +2230,28 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
               "change": "down"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
-              "change": "up"
+              "text": "0%",
+              "change": "down"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -2032,18 +2262,30 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4",
+              "text": "3×3",
+              "change": "changed"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "change": "down"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "50%",
-              "change": "up"
+              "text": "0%",
+              "change": "down"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "change": "changed"
             }
@@ -2060,6 +2302,11 @@
               "text": "6×6"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%"
@@ -2067,6 +2314,11 @@
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -2081,14 +2333,24 @@
               "change": "up"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
-              "change": "down"
+              "change": "up"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -2102,6 +2364,11 @@
               "text": "6×6"
             },
             {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4"
+            },
+            {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%"
@@ -2109,6 +2376,11 @@
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음"
             }
           ]
@@ -2120,17 +2392,29 @@
               "key": "size",
               "label": "판 크기",
               "text": "6×6",
+              "change": "changed"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~4",
               "change": "down"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
               "text": "40%",
-              "change": "up"
+              "change": "down"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "없음",
+              "change": "changed"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "없음",
               "change": "changed"
             }
@@ -2144,16 +2428,26 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8"
+              "text": "불규칙"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%"
+              "text": "60%"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음"
             }
           ]
@@ -2164,18 +2458,30 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "change": "changed"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "change": "up"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
-              "change": "down"
+              "text": "60%",
+              "change": "up"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "change": "changed"
             }
@@ -2187,18 +2493,30 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8",
+              "text": "불규칙",
+              "change": "changed"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9",
               "change": "up"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%",
-              "change": "down"
+              "text": "60%",
+              "change": "up"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음",
+              "change": "changed"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음",
               "change": "changed"
             }
@@ -2210,16 +2528,26 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "8×8"
+              "text": "불규칙"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30%"
+              "text": "60%"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
+              "text": "있음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
               "text": "있음"
             }
           ]
@@ -2232,17 +2560,27 @@
             {
               "key": "size",
               "label": "판 크기",
-              "text": "4×4~8×8"
+              "text": "3×3~6×6 / 불규칙"
+            },
+            {
+              "key": "numbers",
+              "label": "숫자",
+              "text": "1~9"
             },
             {
               "key": "blank",
               "label": "빈칸 비율",
-              "text": "30~50%"
+              "text": "0~60%"
             },
             {
               "key": "negative",
               "label": "음수 숫자",
-              "text": "4 어려움·5 방송에서 있음"
+              "text": "5 방송에서 있음"
+            },
+            {
+              "key": "holes",
+              "label": "구멍 난 칸",
+              "text": "5 방송에서 있음"
             }
           ]
         }

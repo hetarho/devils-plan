@@ -28,7 +28,6 @@
 | T204 | Engine test helper: re-record a golden replay from the current engine | GAMES | T200 | todo | - |
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
-| T208 | Count the Rectangles: irregular boards, 1–9 and trap targets | GAMES | T200 | todo | - |
 | T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
 | T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
 | T211 | Spot the Difference: scene format, art checker and manifest | GAMES DESIGN | - | todo | - |
@@ -56,7 +55,7 @@
 | T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
-- gusta-implement-task T208
+- gusta-implement-task T211
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T239 T241

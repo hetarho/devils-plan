@@ -93,6 +93,11 @@ const values = (...entries: LevelEntry[]): LevelTableEntry =>
 const none: LevelTableEntry = Object.freeze({ none: true as const });
 const stages = (...ids: string[]): LevelTableEntry => Object.freeze({ stages: Object.freeze(ids) });
 
+/** Count the Rectangles: the side of the square box a step-5 irregular board is cut from (GAMES-10). */
+export const RECT_IRREGULAR_BOX = 7;
+/** Count the Rectangles: the largest count a seat can call, above every rectangle of the biggest board at any step. */
+export const RECT_ANSWER_LIMIT = 2500;
+
 // Times are in seconds as shown; a rule that needs milliseconds converts them. Until a game's own task, steps 1 and 2
 // carry its older easy values and steps 4 and 5 its older hard ones, so a row reads [easy, easy, normal, hard, hard].
 export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.freeze({
@@ -127,9 +132,25 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'memory-hands': values(entry('observe', '카드 보는 시간', '초', [24, 24, 20, 14, 14], 'down')),
   // GAMES-10 and GAMES-16: Count the Rectangles plays these values in the main match, the exile match and inside Either Or.
   'rect-sum': values(
-    entry('size', '판 크기', '', [4, 4, 6, 8, 8], 'up', square),
-    entry('blank', '빈칸 비율', '%', [50, 50, 40, 30, 30], 'down'),
-    entry('negative', '음수 숫자', '', [false, false, false, true, true], 'on'),
+    // Step 5 is an irregular board cut from a 7×7 box (RECT_IRREGULAR_BOX), as in the broadcast's episode 1 boards.
+    entry('size', '판 크기', '', [3, 4, 6, 6, '불규칙'], 'up', square),
+    entry(
+      'numbers',
+      '숫자',
+      '',
+      [
+        [1, 4],
+        [1, 4],
+        [1, 4],
+        [1, 9],
+        [1, 9],
+      ],
+      'up',
+    ),
+    // The blank share follows the GAMES-10 table, not one direction: a bigger board takes fewer blanks to stay countable.
+    entry('blank', '빈칸 비율', '%', [0, 50, 40, 40, 60], 'up'),
+    entry('negative', '음수 숫자', '', [false, false, false, false, true], 'on'),
+    entry('holes', '구멍 난 칸', '', [false, false, false, false, true], 'on'),
   ),
   // The five changes themselves are fixed (SPOT_DIFFERENCE_COUNT); the 120-second tie-break watch is not a level value.
   'spot-diff': values(
@@ -247,9 +268,14 @@ function span(row: LevelEntry): string {
   const first = all[0];
   if (typeof first === 'number' || isRange(first)) {
     const show = row.show ?? String;
-    const low = Math.min(...all.map((value) => (isRange(value) ? value[0] : Number(value))));
-    const high = Math.max(...all.map((value) => (isRange(value) ? value[1] : Number(value))));
-    return `${show(low)}~${show(high)}${row.unit}`;
+    // A step named in words, such as an irregular board, follows the numeric range.
+    const bounds = all.flatMap((value): number[] =>
+      isRange(value) ? [value[0], value[1]] : typeof value === 'number' ? [value] : [],
+    );
+    const words = [...new Set(all.filter((value) => typeof value === 'string'))];
+    const low = Math.min(...bounds);
+    const high = Math.max(...bounds);
+    return [`${show(low)}~${show(high)}${row.unit}`, ...words].join(' / ');
   }
   if (typeof first === 'boolean') {
     return `${GAME_LEVEL_IDS.filter((level) => valueAt(row, level))

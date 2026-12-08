@@ -1,3 +1,4 @@
+import { RECT_ANSWER_LIMIT } from '@archive/engine';
 import { z } from 'zod';
 import { matchViewSchema } from '../match-view.ts';
 
@@ -7,7 +8,7 @@ import { matchViewSchema } from '../match-view.ts';
 export const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('join'), team: z.union([z.int().nonnegative(), z.literal('solo')]) }),
   z.object({ type: z.literal('buzz') }),
-  z.object({ type: z.literal('say'), value: z.int().min(0).max(2500).nullable() }),
+  z.object({ type: z.literal('say'), value: z.int().min(0).max(RECT_ANSWER_LIMIT).nullable() }),
 ]);
 export type Action = z.infer<typeof action>;
 

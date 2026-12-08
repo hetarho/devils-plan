@@ -3,7 +3,13 @@
 // for that board. Teams of three form first when the table seats enough people.
 
 import { botLevel, levelTable, type BotLevel } from '../bots.ts';
-import { DEFAULT_GAME_LEVEL, levelValues, type GameLevel } from '../levels.ts';
+import {
+  DEFAULT_GAME_LEVEL,
+  levelValues,
+  RECT_ANSWER_LIMIT,
+  RECT_IRREGULAR_BOX,
+  type GameLevel,
+} from '../levels.ts';
 import { createRng, int, pick, type RngState } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -16,7 +22,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 /** A table number while teams form, else the id of the seat that plays alone. */
 type TeamId = string | number;
@@ -66,7 +72,10 @@ export interface RectState {
   tables: number;
   teams: RectTeam[];
   needed: number;
+  /** Row-major cell values of the `size`×`size` box; a hole and a blank hold 0. */
   numbers: number[];
+  /** Cells cut out of the board: no rectangle may hold one. Absent in states from before the irregular boards. */
+  holes?: number[];
   target: number;
   answer: number;
   buzzer: string | null;
@@ -129,22 +138,162 @@ const isLoose = (game: RectState, seat: RectSeat) =>
 const phaseOf = (game: RectState): RectPhase => game.phase;
 const seatById = (game: RectState, id: string | null) => game.seats.find((seat) => seat.id === id);
 
-function squareCount(numbers: readonly number[], size: number, target: number): number {
-  let hits = 0;
+/** The sum of every rectangle that holds no hole, through 2D prefix sums of the values and of the holes. */
+export function rectangleSums(
+  numbers: readonly number[],
+  holes: readonly number[],
+  size: number,
+): number[] {
+  const side = size + 1;
+  const total = new Array<number>(side * side).fill(0);
+  const cut = new Array<number>(side * side).fill(0);
+  const hole = new Set(holes);
+  const at = (grid: readonly number[], row: number, col: number) => grid[row * side + col] ?? 0;
+  for (let row = 1; row <= size; row += 1) {
+    for (let col = 1; col <= size; col += 1) {
+      const cell = (row - 1) * size + col - 1;
+      const corner = (grid: readonly number[]) =>
+        at(grid, row - 1, col) + at(grid, row, col - 1) - at(grid, row - 1, col - 1);
+      total[row * side + col] = (numbers[cell] ?? 0) + corner(total);
+      cut[row * side + col] = Number(hole.has(cell)) + corner(cut);
+    }
+  }
+  const box = (grid: readonly number[], top: number, left: number, bottom: number, right: number) =>
+    at(grid, bottom + 1, right + 1) -
+    at(grid, top, right + 1) -
+    at(grid, bottom + 1, left) +
+    at(grid, top, left);
+  const sums: number[] = [];
   for (let top = 0; top < size; top += 1) {
-    for (let left = 0; left < size; left += 1) {
-      for (let bottom = top; bottom < size; bottom += 1) {
+    for (let bottom = top; bottom < size; bottom += 1) {
+      for (let left = 0; left < size; left += 1) {
         for (let right = left; right < size; right += 1) {
-          let total = 0;
-          for (let row = top; row <= bottom; row += 1) {
-            for (let col = left; col <= right; col += 1) total += numbers[row * size + col] ?? 0;
-          }
-          if (total === target) hits += 1;
+          if (box(cut, top, left, bottom, right)) break;
+          sums.push(box(total, top, left, bottom, right));
         }
       }
     }
   }
-  return hits;
+  return sums;
+}
+
+/** How many hole-free rectangles sum to the target; a blank counts as 0. */
+export function countRectangles(
+  numbers: readonly number[],
+  holes: readonly number[],
+  size: number,
+  target: number,
+): number {
+  return rectangleSums(numbers, holes, size).filter((sum) => sum === target).length;
+}
+
+/** The first few positive targets no rectangle reaches; the largest positive total plus one always qualifies. */
+function missingTargets(game: RectState, sums: readonly number[]): number[] {
+  const reached = new Set(sums);
+  const top = game.numbers.reduce((total, value) => total + Math.max(0, value), 0);
+  return range(top + 1)
+    .map((value) => value + 1)
+    .filter((value) => !reached.has(value))
+    .slice(0, 6);
+}
+
+const neighbours = (cell: number, size: number): number[] => {
+  const row = Math.floor(cell / size);
+  const col = cell % size;
+  return [
+    row > 0 ? cell - size : -1,
+    row < size - 1 ? cell + size : -1,
+    col > 0 ? cell - 1 : -1,
+    col < size - 1 ? cell + 1 : -1,
+  ].filter((next) => next >= 0);
+};
+
+/** True when the cells left after cutting `cell` too still form one edge-connected board. */
+function staysConnected(size: number, holes: ReadonlySet<number>, cell: number): boolean {
+  const open = range(size * size).filter((index) => index !== cell && !holes.has(index));
+  const start = open[0];
+  if (start === undefined) return false;
+  const seen = new Set([start]);
+  const queue = [start];
+  for (let next = queue.pop(); next !== undefined; next = queue.pop()) {
+    for (const near of neighbours(next, size)) {
+      if (near !== cell && !holes.has(near) && !seen.has(near)) {
+        seen.add(near);
+        queue.push(near);
+      }
+    }
+  }
+  return seen.size === open.length;
+}
+
+/** Cuts 15–22 holes in clusters, mostly from the edges inward and some inside, keeping the board connected. */
+function cutHoles(rng: RngState, size: number): number[] {
+  const holes = new Set<number>();
+  const count = int(rng, 15, 22);
+  const cells = range(size * size);
+  const edge = cells.filter((cell) => neighbours(cell, size).length < 4);
+  for (let guard = 0; holes.size < count && guard < 200; guard += 1) {
+    const pool = (int(rng, 1, 3) <= 2 ? edge : cells).filter((cell) => !holes.has(cell));
+    if (!pool.length) break;
+    let cell = pick(rng, pool);
+    for (let grown = int(rng, 2, 5); grown > 0 && holes.size < count; grown -= 1) {
+      if (!holes.has(cell) && staysConnected(size, holes, cell)) holes.add(cell);
+      const next = neighbours(cell, size).filter((near) => !holes.has(near));
+      if (!next.length) break;
+      cell = pick(rng, next);
+    }
+  }
+  return [...holes].sort((a, b) => a - b);
+}
+
+/** A board's cell values: a blank by the step's share, else 1 to the step's top, negative a third of the time. */
+function dealNumbers(game: RectState, cells: number, holes: ReadonlySet<number>): number[] {
+  const { rng } = game;
+  const { blank, negative: signed, numbers } = levelValues('rect-sum', game.difficulty);
+  const blankChance = (blank as number) / 10;
+  const top = (numbers as readonly [number, number])[1];
+  return range(cells).map((cell) => {
+    if (holes.has(cell)) return 0;
+    if (int(rng, 1, 10) <= blankChance) return 0;
+    const value = int(rng, 1, top);
+    return value * (signed && int(rng, 1, 3) === 1 ? -1 : 1);
+  });
+}
+
+// Step 5: about thirty connected cells in a 7×7 box. About one board in five is a trap: a target of 0 over many
+// blanks when that counts more than fifty rectangles, else a target no rectangle reaches.
+function dealIrregular(game: RectState): void {
+  const { rng, size } = game;
+  game.holes = cutHoles(rng, size);
+  game.numbers = dealNumbers(game, size * size, new Set(game.holes));
+  const sums = rectangleSums(game.numbers, game.holes, size);
+  // With this many blanks a random rectangle often sums to 0; a 0 target is kept for the trap.
+  const nonzero = sums.filter((sum) => sum !== 0);
+  game.target = pick(rng, nonzero.length ? nonzero : sums);
+  if (int(rng, 1, 5) === 1) {
+    const zeros = sums.filter((sum) => sum === 0).length;
+    game.target = int(rng, 0, 1) === 0 && zeros > 50 ? 0 : pick(rng, missingTargets(game, sums));
+  }
+  game.answer = sums.filter((sum) => sum === game.target).length;
+}
+
+// Steps 1 to 4 deal the square board with the draws the golden records were made with.
+function dealSquare(game: RectState): void {
+  const { size, rng } = game;
+  game.holes = [];
+  game.numbers = dealNumbers(game, size ** 2, new Set());
+  const row = int(rng, 0, size - 1);
+  const column = int(rng, 0, size - 1);
+  const height = int(rng, 1, Math.min(size - row, 3));
+  const width = int(rng, 1, Math.min(size - column, 3));
+  game.target = 0;
+  for (let y = row; y < row + height; y += 1) {
+    for (let x = column; x < column + width; x += 1) game.target += game.numbers[y * size + x] ?? 0;
+  }
+  const sums = rectangleSums(game.numbers, [], size);
+  // About one board in eight has no matching rectangle at all, so "0" is a real answer.
+  if (int(rng, 1, 8) === 1) game.target = pick(rng, missingTargets(game, sums));
+  game.answer = sums.filter((sum) => sum === game.target).length;
 }
 
 function finish(game: RectState): void {
@@ -205,31 +354,8 @@ function newBoard(game: RectState, now: Millis): void {
   }
   game.round += 1;
   game.turn += 1;
-  const { size, rng } = game;
-  const { blank, negative: signed } = levelValues('rect-sum', game.difficulty);
-  const blankChance = (blank as number) / 10;
-  game.numbers = range(size ** 2).map(() => {
-    if (int(rng, 1, 10) <= blankChance) return 0;
-    const value = int(rng, 1, 4);
-    return value * (signed && int(rng, 1, 3) === 1 ? -1 : 1);
-  });
-  const row = int(rng, 0, size - 1);
-  const column = int(rng, 0, size - 1);
-  const height = int(rng, 1, Math.min(size - row, 3));
-  const width = int(rng, 1, Math.min(size - column, 3));
-  game.target = 0;
-  for (let y = row; y < row + height; y += 1) {
-    for (let x = column; x < column + width; x += 1) game.target += game.numbers[y * size + x] ?? 0;
-  }
-  // About one board in eight has no matching rectangle at all, so "0" is a real answer.
-  if (int(rng, 1, 8) === 1) {
-    const top = game.numbers.reduce((total, value) => total + Math.max(0, value), 0);
-    const missing = range(top + 1)
-      .map((value) => value + 1)
-      .filter((value) => !squareCount(game.numbers, size, value));
-    game.target = pick(rng, missing.slice(0, 6));
-  }
-  game.answer = squareCount(game.numbers, game.size, game.target);
+  if (levelValues('rect-sum', game.difficulty).holes) dealIrregular(game);
+  else dealSquare(game);
   game.buzzer = null;
   game.locked = [];
   game.buzzed = false;
@@ -239,7 +365,7 @@ function newBoard(game: RectState, now: Millis): void {
   game.raceAt = now;
   for (const seat of game.seats) {
     const [soonest, latest] = rectPace[botLevel(seat, game.botDifficulty)];
-    seat.buzzAt = now + int(rng, soonest, latest);
+    seat.buzzAt = now + int(game.rng, soonest, latest);
   }
 }
 
@@ -339,12 +465,12 @@ function play(game: RectState, id: string, move: unknown, now: Millis): true | s
     const { value } = move;
     if (
       value === null ||
-      (Number.isInteger(value) && Number(value) >= 0 && Number(value) <= 2500)
+      (Number.isInteger(value) && Number(value) >= 0 && Number(value) <= RECT_ANSWER_LIMIT)
     ) {
       say(game, seat, value as number | null, now);
       return true;
     }
-    return '직사각형 수는 0~2500 사이의 정수로 입력해 주세요.';
+    return `직사각형 수는 0~${String(RECT_ANSWER_LIMIT)} 사이의 정수로 입력해 주세요.`;
   }
   return false;
 }
@@ -458,6 +584,12 @@ const stepOf = (game: RectState, now: Millis): Step<RectState> => ({
   deadline: deadlineOf(game, now),
 });
 
+/** A square step's side, or the box an irregular board is cut from. */
+function boardSide(level: GameLevel): number {
+  const { size } = levelValues('rect-sum', level);
+  return typeof size === 'number' ? size : RECT_IRREGULAR_BOX;
+}
+
 function create(
   options: RectOptions,
   seed: number,
@@ -488,7 +620,7 @@ function create(
     // rectSolo, rectWins and rectGoal let Either Or seat its solo players and run its one-answer extra duel.
     winsToQualify: options.rectWins ?? (exile ? 1 : 2),
     goal: options.rectGoal,
-    size: levelValues('rect-sum', difficulty).size as number,
+    size: boardSide(difficulty),
     drafted: Array.isArray(options.rectSolo),
     tables: 0,
     teams: [],
@@ -561,6 +693,7 @@ function view(game: RectState, viewer: Viewer): RectView {
   const id = viewer === 'spectator' ? null : seatId(viewer);
   const seat = game.seats.find((player) => player.id === id && !player.left);
   if (game.phase === 'teams') return teamsView(game, seat);
+  const holes = new Set(game.holes);
   const finished = game.phase === 'finished';
   const boards = [
     {
@@ -568,7 +701,10 @@ function view(game: RectState, viewer: Viewer): RectView {
       style: 'paper',
       keep: true,
       columns: game.size,
-      cells: game.numbers.map((value) => (value ? { text: value } : {})),
+      // A hole is not part of the board: it carries no paper and no number.
+      cells: game.numbers.map((value, index) =>
+        holes.has(index) ? { tone: 'hole', ariaLabel: '구멍' } : value ? { text: value } : {},
+      ),
     },
   ];
   const team = teamOf(game, seat);
@@ -592,7 +728,7 @@ function view(game: RectState, viewer: Viewer): RectView {
         ? `정답은 ${String(game.answer)}개였어요. 다음 문제를 준비하고 있어요.`
         : game.phase === 'race' && team && game.locked.includes(team.id)
           ? '오답을 말해서 이 문제에서는 우리 팀이 다시 답할 수 없어요.'
-          : `네모 안 숫자의 합이 ${String(game.target)}인 네모를 모두 세요. 한 칸짜리도 네모이고 빈칸은 0이에요. 하나도 없으면 0개예요.`;
+          : `네모 안 숫자의 합이 ${String(game.target)}인 네모를 모두 세요. 한 칸짜리도 네모이고 빈칸은 0이에요.${holes.size ? ' 구멍 난 칸이 든 네모는 세지 않아요.' : ''} 하나도 없으면 0개예요.`;
   const goal = `${String(game.round)}번째 문제 · ${game.exile ? '한 번' : `${String(game.winsToQualify)}번`} 맞히면 ${game.exile ? '생존' : '승리'} · 승리 ${String(game.teams.filter((unit) => unit.won).length)}/${String(game.needed)}`;
   return {
     title,
@@ -609,7 +745,7 @@ function view(game: RectState, viewer: Viewer): RectView {
         ? {
             type: 'number',
             min: 0,
-            max: 2500,
+            max: RECT_ANSWER_LIMIT,
             label: '네모 개수',
             action: { type: 'say' },
             submitLabel: '말하기',

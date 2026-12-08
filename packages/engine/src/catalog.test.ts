@@ -164,7 +164,11 @@ describe('game levels', () => {
         expect(row.steps).toHaveLength(5);
         // A text value, such as a piece name, has no order of its own.
         if (typeof row.steps[0] === 'string') continue;
+        // GAMES-10's table gives Count the Rectangles a blank share that moves with the board: 0, 50, 40, 40, 60%.
+        if (id === 'rect-sum' && row.key === 'blank') continue;
         for (let step = 1; step < 5; step += 1) {
+          // A step named in words, such as an irregular board, is not on the numeric scale.
+          if (typeof row.steps[step] === 'string') continue;
           expect(
             rank(row.steps[step], row.harder),
             `${id} ${row.key} step ${String(step + 1)}`,
