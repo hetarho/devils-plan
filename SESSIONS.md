@@ -51,6 +51,7 @@
 | T233 | themes | work/workspace-themes | 71cc019 | 2026-12-08T06:35Z |
 
 ## log
+- 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
 - 261208 sketch hidden-word-natural-similarity done: GAMES r34, T234-T236; plan-push blocked by STATE conflict with unpushed 9644d91 c0086b4 from another session
 - 261208 gusta-create-task GAMES r34 → T234 T235 T236; ideation hidden-word-natural-similarity converted
 - 261208 gusta-update-ssot GAMES r35 GAMES-10✎ GAMES-1✎ spot-redesign; doing-affected: T211 T212 T213 todo (replaced next)
@@ -70,4 +71,3 @@
 - 261208 T225 done
 - 261208 T224 done
 - 261208 fix web: Hidden Word seats, slips, counter, banner drawn nine-slice; words no longer run over the art on phones
-- 261208 sketch difficulty-redesign done: GAMES r32 PLAY r17, T200-T223; plan-push waiting on integration-frozen (rejoin gate)
