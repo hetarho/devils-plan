@@ -80,6 +80,7 @@
 | T205 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 001867df1011 | 2026-12-08T13:32Z |
 
 ## log
+- 261208 T205 independent cell-colouring solver verified each dealt loop was the unique solution on 200 separate seeds per size (1,000 puzzles total); 10×10 deal p95 224.1 ms under Node 24.22.1 with TS transpilation for the smoke run.
 - 261208 T205 done
 - 261208 3331478 landed on main after pnpm test (1238 passed, 15 skipped); CI/CD 48067690146 and Chromium/WebKit E2E 48067690418 passed
 - 261208 T236 done
@@ -99,4 +100,3 @@
 - 261208 T249 done
 - 261208 T221 done
 - 261208 T210 done
-- 261208 T218 done
