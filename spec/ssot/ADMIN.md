@@ -1,5 +1,5 @@
 # ADMIN Admin mode
-> r4 | An owner-only admin mode that can seat AI decision models as Wall Go computer players, watch practice games played by computers alone and close rooms
+> r5 | An owner-only admin mode that can seat AI models as Wall Go computer players, watch practice games played by computers alone and close rooms
 
 ## decisions
 - ADMIN-1 [o] The ID screen has an admin mode switch. Entering the owner's admin password there makes that browser an admin. →~PLAY-3 →!ARCH-14
@@ -9,23 +9,31 @@
   - The server decides admin status and refuses every admin-only request from a connection that is not admin ← hiding a control is not a guard
   - The password value never appears in the spec, the code, the logs or the web bundle.
 - ADMIN-2 [o] An admin host can give a Wall Go computer seat an AI player, beside the five bot levels. →!GAMES-11 →~GAMES-14
-  | value | label | OpenRouter model |
-  |---|---|---|
-  | `ai-jev` | AI · Jev 1.14 | `typesafe/jev-1.14` |
-  | `ai-pplx` | AI · Perplexity Decider | `perplexity/pplx-decider-v1.2` |
-  | `ai-liquid` | AI · Liquid d1.3-ultra | `liquid/d1.3-ultra` |
-  - The table order is the menu order; Jev 1.14 comes first as the recommended choice.
+  | value | label | OpenRouter model | asked through |
+  |---|---|---|---|
+  | `ai-qwen` | AI · Qwen4 35B | `qwen/qwen4-35b-a3b` | chat completions, reasoning off |
+  | `ai-deepseek` | AI · DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash-1017` | chat completions, reasoning off |
+  | `ai-jev` | AI · Jev 1.14 | `typesafe/jev-1.14` | decision API |
+  | `ai-pplx` | AI · Perplexity Decider | `perplexity/pplx-decider-v1.2` | decision API |
+  | `ai-liquid` | AI · Liquid d1.3-ultra | `liquid/d1.3-ultra` | decision API |
+  - The table order is the menu order; Qwen4 35B comes first as the recommended choice ← measured 261208 on the ADMIN-8 question, 2-player: the strongest and the cheapest, about $0.0012 a game and 2.3 s median per answer; DeepSeek V4.1 Flash next at about $0.0014
+  - No GPT-6 Luna ← above $0.005 a game and slower than the cheap models
+  - The AI choices sit in the same menu group whatever API they use.
   - Each bot seat holds its own choice, so AI players can face each other. Choosing a bot level or the room default replaces the seat's AI choice.
   - Lobby: the AI choices appear in a bot seat's level menu for an admin host only. The room default stays one of the five levels.
   - Practice: the AI choices appear in every computer seat's menu only while Wall Go is selected, and each choice fills its own seat, so one Wall Go practice can hold two models, or a model and a level. Choosing another game returns a menu holding an AI choice to the practice bot level. →!GAMES-11
   - The server refuses an AI choice from a connection that is not admin, and refuses to start any game other than Wall Go while a seat holds an AI choice, naming the reason.
   - Every viewer sees an AI seat by its name and its AI label: in the lobby through the seat's menu, and on the game's seat chips and in the result ranking in place of the bot mark. A computer at a bot level keeps the bot mark. The choice is kept when the group returns to the lobby.
   - An AI player is a separate kind of computer player: it sits outside the order of the five levels and outside the GAMES-20 calibration. →~GAMES-20
-- ADMIN-3 [o] On its turn an AI seat asks its model through the OpenRouter decision API and plays the legal move given the highest probability, through the same action path as a person. →!GAMES-14 →!ARCH-14
-  - It sends only what its own seat may see: a rules summary, the board, and the legal moves of that moment.
-  - Placement offers each open cell with each pawn kind still allowed. A turn offers each move together with each wall its destination allows, so one answer decides both.
+- ADMIN-3 [o] On its turn an AI seat asks its model through OpenRouter, by the API its ADMIN-2 row names, and plays the option the model picks through the same action path as a person. →!GAMES-14 →!ARCH-14
+  - A decision-API model ranks the options by probability; the seat plays the highest.
+  - A chat model, with its reasoning off, replies with the key of one listed option; the seat plays that option. Its reply format allows only the listed keys.
+  - It sends only what its own seat may see, as ADMIN-8 lays out. →=ADMIN-8
+  - A placement option places one pawn kind on one open cell. A turn option is one move together with one wall its destination allows, so one answer decides both; the two still show one after the other. →=ADMIN-9
   - The game turn limit still applies to an AI seat.
 - ADMIN-4 [o] An AI turn never stalls the game. Without the key, on a failed or illegal answer, or after 10 s, that turn plays the built-in `expert` bot's move.
+  - A failed answer is an HTTP error, a reply it cannot read, or a reply naming no listed option, from either API.
+  - An illegal answer includes an option whose actions are out of the phase's order: a placement other than one placing action, a turn other than one move followed by one wall. None of it plays.
   - Admins in the room see a short notice for each such turn: `AI 키 없음 — 기본 봇으로 둠` without the key, `AI 응답 실패 — 기본 봇으로 둠` otherwise. Other players see no notice.
   - The server keeps serving every room without the key; only AI turns fall back.
 - ADMIN-5 [o] No AI player in any game other than Wall Go, no AI benchmark or calibration report, and no admin tool beyond the AI seat choice, the practice observe mode and closing a room from the room list.
@@ -47,19 +55,33 @@
   - An observed game enters no person's record, statistics or GAMES-20 calibration, and the admin earns no pieces or score from it. →~GAMES-20 →~ARCH-9
   - Leaving the room ends it as any practice room left without a person: the game stops, no computer or AI turn runs after it, and the room closes.
   - The server refuses an observe start from a connection that is not admin, and for a game without a computer seat, naming the reason. The AI choice checks of ADMIN-2 and the fallback of ADMIN-4 stay as they are. →=ADMIN-4
+- ADMIN-8 [o] An AI seat's question draws the board with the cell names its options use and offers only the built-in `expert` bot's three best options, each with what it leads to ← measured 261208, 2-player, 10 games a line: the seat view as JSON with every legal option won 0 of 80 across models; this question won Qwen4 35B 8 of 10 against the two-move `expert` and 4 of 10 against the three-move one, where a random pick among the same three won 16 of 40 and 6 of 40 and a list of 8 won 2 of 10 →=GAMES-14
+  - The question holds a rules summary, a text board, the sealed territory now, the cells reached first now, and the phase: placing pawns, or move and wall. It holds no seat id and nothing from another seat's private view.
+  - The text board names columns a–g left to right and rows 1–7 top to bottom, as the options do: `Y` the seat's own pawn, `R` a rival's (`R1` and `R2` with two rivals), `o` round, `#` square, `|` and `---` walls, the frame the board's edge.
+  - Cells reached first are the open cells a player's pawns can walk to in fewer steps than any rival pawn, counted as the `expert` bot counts them. Every count shows the seat and its largest rival.
+  - Options are the 3 best by the `expert` bot's judgment, or all of them when 3 or fewer are legal. A turn ranks the 8 moves the `expert` look-ahead starts from by that look-ahead's value; a placement ranks every option by the `expert` bot's placement value.
+  - Each option's text ends with the board right after it: `→ after it: cells you reach first N vs rival M; sealed you A vs rival B`, or, when the option ends the board, `→ board ends now, you X vs rival Y: you WIN` (or `LOSE`). The rival is the largest rival.
+  - The decision-API instructions tell the model it plays `Y` on the board. A chat model gets the same question and option texts.
+  - The engine builds the board text, the option results and the shortlist as pure functions; the server only sends them. →=ARCH-14
+- ADMIN-9 [o] An AI turn shows its move first and its wall after it, as a bot's turn does: two published steps, never one. →~GAMES-14
+  - The move plays and every viewer sees it. The wall plays 500 ms later, the `expert` bot's step delay, whether the move came from the model or the built-in fallback.
+  - The server holds the chosen wall for that turn and never asks the model again within it.
+  - A held wall is dropped when the match ends or restarts, the room closes or empties, or the turn moves on without it.
+  - A wall step with no held wall, as after a server restart between the two steps, plays the `expert` bot's wall without asking the model.
 
 ## flow
 - Admin mode: ID screen → admin mode → password → admin(→ turn off → player) | wrong password → notice
-- AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → decision API → move(| fallback `expert` move + admin notice)
+- AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → question(text board + `expert` best 3) → decision API | chat completions → option(| fallback `expert` move + admin notice) → move shown → 500 ms → wall shown
 - Practice AI seat: admin → practice picker → Wall Go → each 컴퓨터 n menu(level | AI choice) → start → each computer plays its own choice
 - Practice observe: admin → practice picker → game with a computer seat → `관전` on → 컴퓨터 1 … N menus → start → admin watches as a spectator → result → 한 판 더 | 다른 게임 연습하기(switch kept) | leave → room closes
 - Close a room: admin → room list → room row `강제 종료` → confirm naming the room → room removed → everyone in it → room list + `관리자가 방을 닫았어요`(| missing room → notice)
 
 ## constraints
 - The admin password, the admin token secret and the OpenRouter key never reach a web client, a log line or the repository in plaintext. →!ARCH-14
-- Tests and CI never call the real decision API. →!ARCH-14
+- Tests and CI never call a real OpenRouter API, decision or chat. →!ARCH-14
 
 ## chg
+- r5 261208 ADMIN-2✎ 3 decision models → Qwen4 35B first, DeepSeek V4.1 Flash (chat) + 3 decision models, no Luna. ADMIN-3✎ decision API, all options, seat view → row API, ADMIN-8 question. ADMIN-4✎ +both APIs, out-of-order illegal. ADMIN-8+ question, `expert` best 3. ADMIN-9+ move, wall 500 ms later. Constraint✎ any OpenRouter API.
 - r4 261208 ADMIN-5✎ no admin tool beyond the AI seat choice and closing a room → also the practice observe mode, none in casual or tournament rooms; ADMIN-7+ an admin watches a practice game where computers take every seat, AI models included.
 - r3 261208 ADMIN-5✎ no admin tool beyond the AI seat choice → beyond the AI seat choice and closing a room from the room list; ADMIN-6+ an admin closes a listed room at once, everyone in it returns to the room list.
 - r2 261208 ADMIN-2✎ practice: one AI choice filled every computer seat → each computer seat's menu holds its own AI choice; an AI seat shows its AI label in place of the bot mark on the game's seat chips and in the result ranking.
