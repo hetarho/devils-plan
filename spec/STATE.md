@@ -24,7 +24,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
 | T200 | Engine: five game steps in the level table | GAMES | - | todo | - |
 | T201 | Contracts and server: five game steps, older names still accepted | GAMES PLAY | T200 | todo | - |
 | T202 | Web picker and status: five steps or "-" | GAMES DESIGN | T201 | todo | - |
@@ -52,5 +51,4 @@
 
 ## next
 - gusta-implement-task T205 T219
-- gusta-implement-task T231
 - gusta-implement-task T200

@@ -71,6 +71,9 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
         identity.renewTab();
         app.enterAsNew(message.room);
         return;
+      case 'notice':
+        app.setNotice(message.text);
+        return;
       case 'rejected':
         app.setNotice(message.reason);
         return;

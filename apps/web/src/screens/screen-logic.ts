@@ -1,4 +1,4 @@
-import type { PlayerView, RoomMode, RoomSummary, RoomView } from '@archive/contracts';
+import type { AiBot, PlayerView, RoomMode, RoomSummary, RoomView } from '@archive/contracts';
 import {
   BOT_LEVELS,
   GAME_BY_ID,
@@ -7,6 +7,7 @@ import {
   type BotLevel,
   type Game,
 } from '@archive/engine';
+import { AI_BOTS, AI_GAMES, isAiBot } from '@archive/contracts';
 import { FX } from '../ui/effects.ts';
 
 // The decisions of the entry, room list, lobby and game picker screens as pure functions of plain data
@@ -101,12 +102,25 @@ export const gameLevelLabel = (level: string): string =>
 
 export const isHost = (view: Pick<RoomView, 'hostId' | 'selfId'>) => view.hostId === view.selfId;
 
+/** The label of an AI choice, or '' for anything else (ADMIN-2). */
+export const aiLabel = (value: string | null | undefined): string =>
+  AI_BOTS.find(({ id }) => id === value)?.label ?? '';
+
+/** The AI choices of the Wall Go-only optgroup (ADMIN-2). */
+export const AI_GROUP_LABEL = 'AI (벽바둑 전용)';
+
+/** Whether the picker offers the AI choices: an admin, with a game that accepts an AI seat (ADMIN-2). */
+export const aiOffered = (admin: boolean, game: string): boolean =>
+  admin && (AI_GAMES as readonly string[]).includes(game);
+
 export interface SeatModel {
   slot: number;
   player: PlayerView | null;
   host: boolean;
   /** The bot's own level when set, else the room default. */
   level: BotLevel | null;
+  /** The seat's AI choice, which replaces its level. */
+  ai: AiBot | null;
   /** The label of the effective level, shown to a non-host. */
   levelLabel: string;
 }
@@ -123,7 +137,8 @@ export function seatModels(view: RoomView): SeatModel[] {
       player,
       host: player?.id === view.hostId,
       level: player?.botDifficulty ?? null,
-      levelLabel: botLevelLabel(player?.botDifficulty ?? baseline),
+      ai: player?.botAi ?? null,
+      levelLabel: aiLabel(player?.botAi) || botLevelLabel(player?.botDifficulty ?? baseline),
     };
   });
 }
@@ -188,6 +203,8 @@ export interface PickerChoice {
   difficulty: string;
   botDifficulty: string;
   matchVariant: string;
+  /** An AI choice beside the computer level; empty for none. */
+  botAi?: string;
 }
 
 export const EXILE_VARIANT = 'exile';
@@ -253,11 +270,14 @@ export function pickerModel(
 }
 
 /** What the picker's start button sends: the game, its level and the options its table enables. */
-export function startPayload(model: PickerModel, choice: PickerChoice) {
+export function startPayload(model: PickerModel, choice: PickerChoice, admin = false) {
   return {
     game: model.game,
     difficulty: choice.difficulty as 'easy' | 'normal' | 'hard',
     ...(model.showBotLevel && { botDifficulty: choice.botDifficulty as BotLevel }),
+    ...(model.showBotLevel &&
+      aiOffered(admin, model.game) &&
+      isAiBot(choice.botAi) && { botAi: choice.botAi }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
   };
 }

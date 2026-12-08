@@ -438,6 +438,13 @@ describe('room creation over HTTP', () => {
     expect(server.last.sent.at(-1)).toEqual({ type: 'room.join', room: ROOM, name: '손님' });
   });
 
+  it('shows a notice message through the short notice', () => {
+    const { server, store } = setup();
+    server.last.accept();
+    server.last.push({ type: 'notice', text: 'AI 키 없음 — 기본 봇으로 둠' });
+    expect(store.getState().notice).toBe('AI 키 없음 — 기본 봇으로 둠');
+  });
+
   describe('admin mode', () => {
     const ADMIN = 'A'.repeat(43);
 

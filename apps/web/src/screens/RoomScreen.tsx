@@ -14,6 +14,7 @@ import { isHost } from './screen-logic.ts';
  */
 export function RoomScreen({ store, session }: { store: AppStore; session: Session }) {
   const view = useApp(store, (state) => state.view);
+  const admin = useApp(store, (state) => state.admin);
   const [picking, setPicking] = useState(false);
   const stage = view?.stage;
   useEffect(() => {
@@ -38,6 +39,7 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
       return (
         <Picker
           view={view}
+          admin={admin}
           session={session}
           onNotice={setNotice}
           onBack={() => {
@@ -51,6 +53,7 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
     return (
       <Lobby
         view={view}
+        admin={admin}
         session={session}
         onNotice={setNotice}
         onPick={() => {
