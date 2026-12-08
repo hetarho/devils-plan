@@ -49,7 +49,23 @@ const KEY_SHAPES: Readonly<Record<string, readonly Cell[]>> = {
     [0, 2],
     [1, 2],
   ],
+  'S자 4칸': [
+    [1, 0],
+    [2, 0],
+    [0, 1],
+    [1, 1],
+  ],
+  // The F pentomino: chiral and without symmetry, the closest flat form of the broadcast's notched bar.
+  '비대칭 5칸': [
+    [1, 0],
+    [2, 0],
+    [0, 1],
+    [1, 1],
+    [1, 2],
+  ],
 };
+// A deal that does not close is drawn again from the same RNG, this many times at most.
+const DEAL_TRIES = 400;
 const LIMIT = 25 * 60 * 1000;
 const PRIZE_TOKENS = 2;
 
@@ -119,9 +135,20 @@ const at = <T>(values: readonly T[], index: number): T => {
   return value;
 };
 
-function keyPanel(rng: RngState, shape: readonly Cell[], size: number): FitPanel {
+/**
+ * Deals the twelve key pieces into a square hole. Without `flip` no piece is turned over, so a one-sided shape
+ * keeps one handedness; with it the hole needs both handednesses at least once.
+ */
+export function keyPanel(
+  rng: RngState,
+  shape: readonly Cell[],
+  size: number,
+  flip: boolean,
+): FitPanel {
+  const handed = chiral(shape);
   const poses = range(ROTATION_STEPS * 2)
     .map((index) => ({ rotation: index % ROTATION_STEPS, flip: index >= ROTATION_STEPS }))
+    .filter((pose) => flip || !pose.flip)
     .map((pose) => ({ ...pose, cells: orient(shape, pose.rotation, pose.flip) }))
     .filter(
       (pose, index, all) =>
@@ -137,7 +164,9 @@ function keyPanel(rng: RngState, shape: readonly Cell[], size: number): FitPanel
     ...(cell % size ? [cell - 1] : []),
     ...(cell % size < size - 1 ? [cell + 1] : []),
   ];
-  for (;;) {
+  // Upright and flat pieces are dealt half and half; a shape that cannot lie both ways has no such quota.
+  const both = poses.some((pose) => pose.upright) && poses.some((pose) => !pose.upright);
+  for (let attempt = 0; attempt < DEAL_TRIES; attempt += 1) {
     const taken = new Set<number>();
     const spots: {
       pose: (typeof poses)[number];
@@ -145,7 +174,7 @@ function keyPanel(rng: RngState, shape: readonly Cell[], size: number): FitPanel
       touch: number;
       cells: number[];
     }[] = [];
-    const quota = [KEY_COUNT / 2, KEY_COUNT / 2];
+    const quota = both ? [KEY_COUNT / 2, KEY_COUNT / 2] : [KEY_COUNT, KEY_COUNT];
     while (spots.length < KEY_COUNT) {
       const options = poses
         .filter((pose) => (quota[Number(pose.upright)] ?? 0) > 0)
@@ -170,7 +199,9 @@ function keyPanel(rng: RngState, shape: readonly Cell[], size: number): FitPanel
       quota[Number(chosen.pose.upright)] = (quota[Number(chosen.pose.upright)] ?? 0) - 1;
       spots.push(chosen);
     }
-    if (spots.length === KEY_COUNT) {
+    const flips = spots.filter((spot) => spot.pose.flip).length;
+    const needsBoth = flip && handed;
+    if (spots.length === KEY_COUNT && (!needsBoth || (flips > 0 && flips < KEY_COUNT))) {
       return {
         width: size,
         height: size,
@@ -178,13 +209,16 @@ function keyPanel(rng: RngState, shape: readonly Cell[], size: number): FitPanel
         pieces: shuffle(rng, spots).map(({ pose, anchor }, piece) => ({
           piece,
           shape: shape.map(([x, y]): Cell => [x, y]),
-          handed: chiral(shape),
+          handed,
           tint: TINTS[piece % TINTS.length] ?? 'ivory',
           solution: { anchor, rotation: pose.rotation, flip: pose.flip },
         })),
       };
     }
   }
+  throw new Error(
+    `vault key hole not dealt in ${String(DEAL_TRIES)} tries (${String(size)}×${String(size)})`,
+  );
 }
 
 function create(
@@ -197,7 +231,7 @@ function create(
   const values = levelValues('vault', options.difficulty ?? 'normal');
   const shape = KEY_SHAPES[String(values.keyShape)];
   if (!shape) throw new Error(`vault without a key shape: ${String(values.keyShape)}`);
-  const panel = keyPanel(rng, shape, Number(values.panel));
+  const panel = keyPanel(rng, shape, Number(values.panel), values.flip === true);
   const level = options.botDifficulty ?? options.difficulty;
   return {
     phase: 'room',

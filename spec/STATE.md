@@ -34,7 +34,6 @@
 | T214 | Secret Code: letter numbering and broadcast-style conditions | GAMES | T204 | todo | - |
 | T215 | Divine Test steps: 3×3, 5×5 and 7×7 | GAMES | T204 | todo | - |
 | T216 | Equation Tower: goals 1 to 6 moves away | GAMES | T204 | todo | - |
-| T217 | Vault key shapes by step | GAMES | T200 | todo | - |
 | T218 | Piece Puzzle steps: 4 to 8 pieces | GAMES | T204 | todo | - |
 | T219 | Symmetry Puzzle library: three-piece sets and an easier green | GAMES | - | todo | - |
 | T220 | Symmetry Puzzle steps: colours and pieces by step | GAMES DESIGN | T204 T219 | todo | - |
@@ -48,6 +47,5 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
-- gusta-implement-task T217
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219

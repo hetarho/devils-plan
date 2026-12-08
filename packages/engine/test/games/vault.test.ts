@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import engine, { type VaultState } from '../../src/games/vault.ts';
+import engine, { keyPanel, type VaultState } from '../../src/games/vault.ts';
+import { levelValues } from '../../src/levels.ts';
+import { createRng } from '../../src/rng.ts';
+import type { Cell } from '../../src/games/shared/fit.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
@@ -61,9 +64,62 @@ describe('vault golden records', () => {
   });
 });
 
+const STEPS = [1, 2, 3, 4, 5];
+const deal = (step: number, seed: number) =>
+  defined(
+    engine.create({ difficulty: String(step) }, seed, [{ name: 'a', bot: false }], 0).state
+      .panels[0],
+  );
+
+describe('vault key shapes by step', () => {
+  it('holds the five shapes, flips and panel sizes in the level table', () => {
+    const rows = STEPS.map((step) => levelValues('vault', String(step)));
+    expect(rows.map((row) => row.keyShape)).toEqual([
+      '일자 3칸',
+      'ㄱ자 4칸',
+      'ㄱ자 4칸',
+      'S자 4칸',
+      '비대칭 5칸',
+    ]);
+    expect(rows.map((row) => row.flip)).toEqual([false, false, true, true, true]);
+    expect(rows.map((row) => row.panel)).toEqual([7, 8, 8, 8, 10]);
+  });
+
+  it('deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds', () => {
+    for (const step of [2, 3, 4, 5]) {
+      for (let seed = 1; seed <= 200; seed += 1) {
+        const flips = deal(step, seed).pieces.map((piece) => piece.solution.flip);
+        if (step === 2) expect(flips.every((flip) => !flip)).toBe(true);
+        else expect(new Set(flips).size).toBe(2);
+      }
+    }
+  });
+
+  it('deals every shape within 50 ms at the 95th percentile over 200 seeds', () => {
+    for (const step of STEPS) {
+      const times = Array.from({ length: 200 }, (_, index) => {
+        const started = performance.now();
+        deal(step, index + 1);
+        return performance.now() - started;
+      }).sort((a, b) => a - b);
+      expect(times[189]).toBeLessThan(50);
+    }
+  });
+
+  it('gives up a hole that cannot be dealt instead of looping', () => {
+    const hook: Cell[] = [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 2],
+    ];
+    expect(() => keyPanel(createRng(1), hook, 6, true)).toThrow(/not dealt/);
+  });
+});
+
 describe('vault play', () => {
   it('deals twelve identical key pieces whose solution fills the key hole exactly', () => {
-    for (const difficulty of ['easy', 'normal', 'hard']) {
+    for (const difficulty of ['1', '2', '3', '4', '5']) {
       for (let seed = 1; seed <= 10; seed += 1) {
         const { panels } = engine.create(
           { difficulty },

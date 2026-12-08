@@ -179,17 +179,18 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   ),
   // Only the Divine Test's given blocks differ by level.
   magic: values(entry('given', '미리 놓인 블록', '개', [14, 14, 0, 0, 0], 'down')),
-  // The twelve key pieces and the 25-minute limit are the same at every level. The bar piece has no mirror image, so the
-  // flip control appears only with the hook; `keyShape` picks the piece and `flip` is the rule that follows from it.
+  // The twelve key pieces and the 25-minute limit are the same at every level. `keyShape` picks the piece and `panel`
+  // its hole: a hook never fits 6×6 and deals slowly on 7×7, and the 5-cell piece deals in a few ms only from 10×10.
+  // The bar has no mirror image; step 2 deals the hook with one handedness, so `flip` is on only from step 3.
   vault: values(
     entry(
       'keyShape',
       '열쇠 조각',
       '',
-      ['일자 3칸', '일자 3칸', 'ㄱ자 4칸', 'ㄱ자 4칸', 'ㄱ자 4칸'],
+      ['일자 3칸', 'ㄱ자 4칸', 'ㄱ자 4칸', 'S자 4칸', '비대칭 5칸'],
       'on',
     ),
-    entry('panel', '열쇠판', '', [7, 7, 8, 8, 8], 'up', square),
+    entry('panel', '열쇠판', '', [7, 8, 8, 8, 10], 'up', square),
     entry('flip', '조각 뒤집기 필요', '', [false, false, true, true, true], 'on'),
   ),
   // A goal needs at least this many moves from the tower as it stands.
