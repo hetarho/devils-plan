@@ -45,6 +45,7 @@
 | T227 | admai | gusta-session-start-admai-c65723dd | a91d020a6aad | 2026-12-08T06:14Z |
 
 ## log
+- 261208 sketch spot-redesign start
 - 261208 sketch hidden-word-natural-similarity start
 - 261208 T227 done
 - 261208 T228 done
@@ -64,4 +65,3 @@
 - 261208 fix web resume: two tabs of one browser in one room each resume their own seat (tab token in sessionStorage)
 - 261208 T199 done
 - 261208 T198 done
-- 261208 T197 done
