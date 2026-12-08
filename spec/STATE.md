@@ -30,7 +30,6 @@
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
 | T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
 | T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
-| T211 | Spot the Difference: scene format, art checker and manifest | GAMES DESIGN | - | todo | - |
 | T212 | Spot the Difference: the pilot scene drawn by Codex | GAMES DESIGN | T211 | todo | - |
 | T213 | Spot the Difference engine: dealt scenes, X marks and steps | GAMES | T204 T211 T212 | todo | spot-scene |
 | T214 | Secret Code: letter numbering and broadcast-style conditions | GAMES | T204 | todo | - |
@@ -55,7 +54,7 @@
 | T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
-- gusta-implement-task T211
+- gusta-implement-task T212
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T239 T241
