@@ -57,8 +57,6 @@
 | T239 | Contracts and server: a practice start names each computer seat's choice | GAMES ADMIN PLAY ARCH | - | todo | - |
 | T240 | Practice picker: one menu per computer seat, AI models for admins in Wall Go | GAMES ADMIN PLAY DESIGN | T239 T241 | todo | - |
 | T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
-| T242 | Theme asset setting and CSS asset gating | DESIGN | - | todo | - |
-| T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
 
 ## next
 - gusta-implement-task T239 T241
