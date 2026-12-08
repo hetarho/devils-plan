@@ -2525,7 +2525,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3583625
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "f19a646e3e8e603a5b792c6c4faf71c6b0f71aad",
     "cohort": [
@@ -2796,15 +2796,28 @@
           "Reload, then log out"
         ],
         "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-        "observed": "Not run: this unit has no browser tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Phone 390x844 and desktop 1280x800: 방 목록으로 stays in view folded, open and while admin; a wrong password shows 비밀번호가 맞지 않아요.; the password logs in (관리자 모드 켜짐) and survives a reload; 관리자 모드 끄기 brings the field back and survives a reload.",
+        "evidence": [
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-folded.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-open.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-wrong.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-admin.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-reloaded.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-phone-off.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-folded.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-open.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-wrong.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-admin.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-reloaded.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/entry-desktop-off.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       },
       {
@@ -2818,15 +2831,24 @@
           "Repeat at phone width"
         ],
         "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-        "observed": "Not run: this unit has no computer-use tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Wall Go practice has one menu per computer (T240): AI · Jev 1.14 for 컴퓨터 1 and AI · Perplexity Decider for 컴퓨터 2 at 1280x800 and 360x780. Both AI seats placed, moved and built walls, the admin saw AI 키 없음 — 기본 봇으로 둠, and every game reached 최종 결과 (two games per width, 63–80 s each).",
+        "evidence": [
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-end.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g2-chips.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-end.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g2-chips.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       },
       {
@@ -2837,15 +2859,18 @@
           "Look at the seat chips and board at 360 px and 1280 px wide"
         ],
         "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
-        "observed": "not run: this unit had no browser tool",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in this unit; the capable host observes it.",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Chips read 컴퓨터 1 / AI · Jev 1.14 and 컴퓨터 2 / AI · Perplexity Decider, shortened with an ellipsis inside the chip; the board stays 564x564 at 1280 and 286x286 at 360 from the first chip to the end.",
+        "evidence": [
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-g1-chips.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-g1-chips.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       },
       {
@@ -2861,17 +2886,22 @@
           "Check the picker at 360 px and 1280 px wide"
         ],
         "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
-        "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Admin, Wall Go practice at 1280x800 and 360x780: menus 컴퓨터 1 and 컴퓨터 2, each the five levels then the three AI models; set to Jev and Perplexity; both computers move, the no-key notice shows, chips and the result ranking name both models; 한 판 더 keeps both; after 다른 게임 연습하기 → Wall Go the menus read ai-jev and ai-pplx. A non-admin at 360 and 1280 sees two menus with the five levels only. Document height equals the viewport, no inner scroll area, start button in view at both widths.",
         "evidence": [
-          "apps/web/src/screens/screens.test.ts"
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-picker.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-1280-returned.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-picker.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/practice-360-returned.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-360-picker.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/nonadmin-1280-picker.png"
         ],
-        "status": "not-run",
-        "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": "Adds no e2e spec and replaces none."
       },
       {
@@ -2881,15 +2911,17 @@
           "Run pnpm test and the E2E workflow on the final integration candidate"
         ],
         "expected": "The full suite passes.",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Builds, integration and the full suites belong to the shared final gate; no e2e is added.",
+        "observed": "The gate's pnpm test on this candidate passed (100 files, 1023 tests). The E2E workflow runs on the push; its result is read after landing (post-land) and reported then.",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-9cea68de-5e12-44be-9c9e-bc3139468a5b.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       },
       {
@@ -2902,15 +2934,19 @@
           "Open the room list as a non-admin"
         ],
         "expected": "Confirm sheet names the room, cancel sends nothing, confirm removes the row at once, tab B lands on the room list with 관리자가 방을 닫았어요., non-admin sees no 강제 종료",
-        "observed": "Not run: no browser tool in this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Tab A admin, tab B host of a casual room, tab C non-admin: the sheet 방 강제 종료 reads 「<room>」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.; 취소 leaves the row and tab B in its lobby; confirming removes the row at once and tab B lands on the room list with 관리자가 방을 닫았어요.; tab C shows no 강제 종료.",
+        "evidence": [
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-confirm.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-guest-closed.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-after.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       },
       {
@@ -2921,15 +2957,25 @@
           "Check each row's height and the number of scroll areas"
         ],
         "expected": "Rows stay one line at their height, one scroll only",
-        "observed": "Not run: no browser tool in this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No browser tool in the unit; integration-stage check owned by the capable host",
+        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in Chromium driven by one-off scripts outside the repo; the agent inspected the listed screenshots. Same rooms for admin and non-admin: row heights match at 320 (113/91/91/91/91), 360 (90/91/69/69/91), 768 and 1280 (68/69/...); the close control sits inside each row; one page scroll, no inner scroll area.",
+        "evidence": [
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-admin.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-320-plain.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-admin.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-360-plain.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-admin.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rows-768-plain.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-360.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-768.png",
+          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out5/rooms-admin-1280.png"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
         "duplicationReason": ""
       }
     ],
