@@ -4,53 +4,68 @@ import type { DecisionClient, DecisionRequest, DecisionResult } from './decision
 // is read from the environment at boot and lives only in this closure; it is never returned, thrown or
 // logged. The timeout is the caller's `signal`: no second timer here. Tests inject `fetch` and never reach
 // the network.
+//
+// Contract (OpenRouter docs, api/reference/decisions, alpha, read 261208): the body is
+// `{ model, state, questions: { <key>: { type: 'choice', instructions, criteria: { <option>: text } } } }`
+// and a 200 answers `{ answers: { <key>: { type: 'choice', choice, probabilities: { <option>: p } } } }`;
+// an answer of `type: 'refusal'` carries no choice. Errors answer `{ error: { code, message } }`.
 
 export const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
+
+/** The one question every request asks. */
+export const QUESTION = 'move';
+const INSTRUCTIONS =
+  'You play the seat whose id is `activeId` in the view. Choose the option that gives that seat the best chance to win.';
 
 export interface OpenRouterDeps {
   apiKey: string;
   /** The HTTP boundary; defaults to the global `fetch`. */
   fetch?: typeof fetch;
+  /** Where a failed call's short reason goes; defaults to `console.warn`. Never receives the key. */
+  log?: (line: string) => void;
 }
 
 type Ranking = { id: string; probability: number }[];
 
-// The request and response shape are not verified against the live API (the docs were not readable when
-// this was written). Both mappings stay in these two functions so a later fix touches one place.
+/** The criteria key of the option at `index`: short ASCII keys every provider accepts. */
+const optionKey = (index: number) => `o${String(index + 1)}`;
 
 /** Only the board and the options go out (ADMIN-3). */
 export function toRequestBody(request: Pick<DecisionRequest, 'model' | 'context' | 'options'>) {
   return {
     model: request.model,
-    input: request.context,
-    options: request.options.map(({ id, text }) => ({ id, description: text })),
+    state: request.context,
+    questions: {
+      [QUESTION]: {
+        type: 'choice',
+        instructions: INSTRUCTIONS,
+        criteria: Object.fromEntries(
+          request.options.map(({ text }, index) => [optionKey(index), text]),
+        ),
+      },
+    },
   };
 }
 
-const isEntry = (value: unknown): value is { id: string; probability: number } => {
-  if (typeof value !== 'object' || value === null) return false;
-  const { id, probability } = value as Record<string, unknown>;
-  return typeof id === 'string' && typeof probability === 'number' && Number.isFinite(probability);
-};
-
-/** The first non-empty array of `{ id, probability }` in the body; anything else is unreadable. */
-export function fromResponse(body: unknown, depth = 0): Ranking | undefined {
-  if (typeof body !== 'object' || body === null || depth > 3) return undefined;
-  if (Array.isArray(body)) {
-    if (body.length > 0 && body.every(isEntry)) {
-      return body.map(({ id, probability }) => ({ id, probability }));
-    }
-    for (const item of body) {
-      const found = fromResponse(item, depth + 1);
-      if (found) return found;
-    }
-    return undefined;
-  }
-  for (const value of Object.values(body)) {
-    const found = fromResponse(value, depth + 1);
-    if (found) return found;
-  }
-  return undefined;
+/** The options' probabilities from a 200 body, by option id, highest first; anything else is unreadable. */
+export function fromResponse(
+  body: unknown,
+  options: readonly { id: string }[],
+): Ranking | undefined {
+  const answers = (body as { answers?: unknown } | null)?.answers;
+  const answer = (answers as Record<string, unknown> | undefined)?.[QUESTION] as
+    { type?: unknown; probabilities?: unknown } | undefined;
+  if (answer?.type !== 'choice') return undefined;
+  const probabilities = answer.probabilities;
+  if (typeof probabilities !== 'object' || probabilities === null) return undefined;
+  const ranking: Ranking = [];
+  options.forEach(({ id }, index) => {
+    const probability = (probabilities as Record<string, unknown>)[optionKey(index)];
+    if (typeof probability === 'number' && Number.isFinite(probability))
+      ranking.push({ id, probability });
+  });
+  if (!ranking.length) return undefined;
+  return ranking.sort((a, b) => b.probability - a.probability);
 }
 
 const failed: DecisionResult = { ok: false, reason: 'failed' };
@@ -58,6 +73,14 @@ const failed: DecisionResult = { ok: false, reason: 'failed' };
 export function openRouterDecisions(deps: OpenRouterDeps): DecisionClient {
   const { apiKey } = deps;
   const send = deps.fetch ?? fetch;
+  const log =
+    deps.log ??
+    ((line: string) => {
+      console.warn(line);
+    });
+  const report = (model: string, reason: string) => {
+    log(`AI decision failed · ${model} · ${reason.split(apiKey).join('***').slice(0, 300)}`);
+  };
   return {
     async decide(request) {
       try {
@@ -72,11 +95,27 @@ export function openRouterDecisions(deps: OpenRouterDeps): DecisionClient {
           body: JSON.stringify(toRequestBody(request)),
           signal: request.signal,
         });
-        if (!response.ok) return failed;
-        const ranking = fromResponse(await response.json());
-        return ranking ? { ok: true, ranking } : failed;
-      } catch {
-        // An abort, a network error or an unreadable body: the error text is dropped on purpose.
+        const body: unknown = await response.json().catch(() => undefined);
+        if (!response.ok) {
+          const message = (body as { error?: { message?: unknown } } | undefined)?.error?.message;
+          report(
+            request.model,
+            `HTTP ${String(response.status)} ${typeof message === 'string' ? message : ''}`,
+          );
+          return failed;
+        }
+        const ranking = fromResponse(body, request.options);
+        if (!ranking) {
+          const answer = (body as { answers?: Record<string, { type?: unknown }> } | undefined)
+            ?.answers?.[QUESTION];
+          const type = typeof answer?.type === 'string' ? answer.type : 'none';
+          report(request.model, `unreadable answer (${type})`);
+          return failed;
+        }
+        return { ok: true, ranking };
+      } catch (error) {
+        // An abort or a network error: only its name is kept, never its text.
+        report(request.model, error instanceof Error ? error.name : 'error');
         return failed;
       }
     },

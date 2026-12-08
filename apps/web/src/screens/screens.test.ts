@@ -8,12 +8,16 @@ import {
   inviteLink,
   aiLabel,
   aiOffered,
+  botSeatName,
   gameLevelLabel,
   inviteState,
   lobbyTexts,
   nextLevelMemory,
+  pickerBots,
   pickerModel,
   pieceSummary,
+  roomRowClose,
+  closeRoomPrompt,
   roomRowState,
   seatModels,
   startOpensPicker,
@@ -27,8 +31,8 @@ import { groupRows } from './LevelSummary.tsx';
 const choice = (patch: Partial<PickerChoice> = {}): PickerChoice => ({
   game: '',
   difficulty: '3',
-  botDifficulty: 'normal',
   matchVariant: '',
+  bots: [],
   ...patch,
 });
 
@@ -62,6 +66,14 @@ describe('room list', () => {
       open: false,
       state: '종료',
     });
+  });
+
+  it('offers the close control to an admin only and names the room (ADMIN-6)', () => {
+    expect(roomRowClose(true)).toBe(true);
+    expect(roomRowClose(false)).toBe(false);
+    expect(closeRoomPrompt({ title: '한 판' })).toBe(
+      '「한 판」 방을 닫을까요? 안에 있는 사람은 방 목록으로 돌아가요.',
+    );
   });
 
   it('reads the invited room from the link and names it from the list', () => {
@@ -166,23 +178,25 @@ describe('game picker', () => {
     const view = withBots('practice', 1, 1);
     const solo = pickerModel(view, choice({ game: 'cube-count' }));
     expect(solo).toMatchObject({ practice: true, count: 1, showBotLevel: false });
-    expect(startPayload(solo, choice({ game: 'cube-count', botDifficulty: 'expert' }))).toEqual({
+    expect(startPayload(solo, choice({ game: 'cube-count' }), false, view)).toEqual({
       game: 'cube-count',
       difficulty: '3',
     });
     const table = pickerModel(view, choice({ game: 'shelf' }));
     expect(table.showBotLevel).toBe(true);
     expect(
-      startPayload(table, choice({ game: 'shelf', difficulty: '5', botDifficulty: 'expert' })),
-    ).toEqual({
-      game: 'shelf',
-      botDifficulty: 'expert',
-    });
+      startPayload(
+        table,
+        choice({ game: 'shelf', difficulty: '5', bots: ['expert', 'easy', 'hard'] }),
+        false,
+        view,
+      ),
+    ).toEqual({ game: 'shelf', bots: ['expert', 'easy', 'hard'] });
     const exile = pickerModel(view, choice({ game: 'rect-sum', matchVariant: 'exile' }));
     expect(exile.showBotLevel).toBe(true);
-    expect(startPayload(exile, choice({ game: 'rect-sum', matchVariant: 'exile' }))).toMatchObject({
-      matchVariant: 'exile',
-    });
+    expect(
+      startPayload(exile, choice({ game: 'rect-sum', matchVariant: 'exile' }), false, view),
+    ).toMatchObject({ matchVariant: 'exile', bots: ['normal'] });
   });
 
   it('counts only people in practice, and everyone in a lobby', () => {
@@ -224,12 +238,16 @@ describe('game picker', () => {
     ]);
     const view = withBots('practice', 1, 1);
     const model = pickerModel(view, choice({ game: 'loop-fence' }));
-    expect(startPayload(model, choice({ game: 'loop-fence', difficulty: '5' }))).toEqual({
+    expect(
+      startPayload(model, choice({ game: 'loop-fence', difficulty: '5' }), false, view),
+    ).toEqual({
       game: 'loop-fence',
       difficulty: '5',
     });
     // An older name that is still stored is sent as its step.
-    expect(startPayload(model, choice({ game: 'loop-fence', difficulty: 'hard' }))).toMatchObject({
+    expect(
+      startPayload(model, choice({ game: 'loop-fence', difficulty: 'hard' }), false, view),
+    ).toMatchObject({
       difficulty: '5',
     });
   });
@@ -252,17 +270,56 @@ describe('game picker', () => {
     for (const game of GAMES) expect(covers).toContain(game.cover);
   });
 
-  it('offers the AI choices to an admin on Wall Go only and sends botAi then', () => {
+  it('gives one menu per computer seat, named in order', () => {
+    const view = withBots('practice', 1, 1);
+    const menus = (game: string, variant = '') =>
+      pickerModel(view, choice({ game, matchVariant: variant })).botSeats;
+    expect(menus('boundary')).toBe(2);
+    expect(menus('shelf')).toBe(3);
+    expect(menus('rect-sum', 'exile')).toBe(1);
+    expect(menus('cube-count')).toBe(0);
+    expect([0, 1, 2].map(botSeatName)).toEqual(['컴퓨터 1', '컴퓨터 2', '컴퓨터 3']);
+    expect(pickerModel(withBots('casual', 2, 0), choice({ game: 'shelf' })).botSeats).toBe(0);
+  });
+
+  it('starts each menu at the kept seat, the practice level or normal, and falls back off Wall Go', () => {
     const view = withBots('practice', 1, 1);
     const model = pickerModel(view, choice({ game: 'boundary' }));
-    const ai = choice({ game: 'boundary', botAi: 'ai-jev' });
+    expect(pickerBots(view, choice(), false, model)).toEqual(['normal', 'normal']);
+    view.settings.botDifficulty = 'hard';
+    expect(pickerBots(view, choice(), false, model)).toEqual(['hard', 'hard']);
+    view.settings.botSeats = ['ai-jev', 'easy'];
+    expect(pickerBots(view, choice(), true, model)).toEqual(['ai-jev', 'easy']);
+    // A non-admin never holds an AI value, and a pick overrides the kept seat.
+    expect(pickerBots(view, choice(), false, model)).toEqual(['hard', 'easy']);
+    expect(pickerBots(view, choice({ bots: ['expert'] }), true, model)).toEqual(['expert', 'easy']);
+    // Another game turns the AI value back into the practice level.
+    const other = pickerModel(view, choice({ game: 'shelf' }));
+    expect(pickerBots(view, choice({ bots: ['ai-pplx'] }), true, other)).toEqual([
+      'hard',
+      'easy',
+      'hard',
+    ]);
+  });
+
+  it('offers the AI choices to an admin on Wall Go only and sends each menu in bots', () => {
+    const view = withBots('practice', 1, 1);
+    const model = pickerModel(view, choice({ game: 'boundary' }));
+    const ai = choice({ game: 'boundary', bots: ['ai-jev', 'ai-pplx'] });
     expect(aiOffered(true, 'boundary')).toBe(true);
     expect(aiOffered(false, 'boundary')).toBe(false);
     expect(aiOffered(true, 'shelf')).toBe(false);
-    expect(startPayload(model, ai, true)).toMatchObject({ botAi: 'ai-jev' });
-    expect(startPayload(model, ai, false)).not.toHaveProperty('botAi');
+    const sent = startPayload(model, ai, true, view);
+    expect(sent).toMatchObject({ bots: ['ai-jev', 'ai-pplx'] });
+    expect(sent).not.toHaveProperty('botAi');
+    expect(sent).not.toHaveProperty('botDifficulty');
+    expect(startPayload(model, ai, false, view)).toMatchObject({ bots: ['normal', 'normal'] });
     const other = pickerModel(view, choice({ game: 'shelf' }));
-    expect(startPayload(other, { ...ai, game: 'shelf' }, true)).not.toHaveProperty('botAi');
+    expect(startPayload(other, { ...ai, game: 'shelf' }, true, view).bots).toEqual([
+      'normal',
+      'normal',
+      'normal',
+    ]);
   });
 
   it('labels a seat holding an AI choice by it', () => {

@@ -164,6 +164,14 @@ export function createLobby({ clock, store, ids }: LobbyDeps) {
       return { room, self };
     },
 
+    /** Removes a listed room at an admin's request; a practice room answers like a missing one (ADMIN-5, ADMIN-6). */
+    close(code: string): Room {
+      const room = findRoom(code);
+      need(room.settings.mode !== 'practice', 404, NO_ROOM);
+      store.delete(room.code);
+      return room;
+    },
+
     view({ room, self }: Seat): RoomView {
       return lobbyView(room, self, clock.now());
     },

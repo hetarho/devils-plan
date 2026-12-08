@@ -36,6 +36,21 @@ const legacy = JSON.parse(
   ),
 ) as Record<string, unknown>;
 
+describe('closing a room (ADMIN-6)', () => {
+  it('removes a listed room and answers a missing or practice code with the same notice', () => {
+    const { lobby, store } = setup();
+    const open = lobby.create({ title: '열린 방', name: '호스트' }, PHONE);
+    const practice = lobby.create({ title: '연습', name: '나', mode: 'practice' }, LAPTOP);
+    const missing = refusal(() => lobby.close('000000'));
+    expect(missing).toEqual([404, '방을 찾을 수 없습니다. 방 코드를 확인해 주세요.']);
+    expect(refusal(() => lobby.close(practice.room.code))).toEqual(missing);
+    expect(store.get(practice.room.code)).toBeDefined();
+    expect(lobby.close(open.room.code)).toBe(open.room);
+    expect(store.get(open.room.code)).toBeUndefined();
+    expect(lobby.list()).toEqual([]);
+  });
+});
+
 describe('lobby against the legacy server', () => {
   it('reproduces the recorded legacy lobby views and room list', () => {
     const { lobby } = setup({

@@ -16,11 +16,11 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
+| ADMIN | 3 | 3 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 13 | 13 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
-| ADMIN | 3 | 3 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -46,15 +46,8 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T239 | Contracts and server: a practice start names each computer seat's choice | GAMES ADMIN PLAY ARCH | - | todo | - |
-| T240 | Practice picker: one menu per computer seat, AI models for admins in Wall Go | GAMES ADMIN PLAY DESIGN | T239 T241 | todo | - |
-| T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
-| T244 | Contracts and server: an admin closes a listed room | ADMIN ARCH PLAY | - | todo | - |
-| T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
 - gusta-implement-task T217
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
-- gusta-implement-task T239 T241
-- gusta-implement-task T244

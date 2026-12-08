@@ -167,6 +167,26 @@ describe('wall go screen', () => {
     expect(rosterFlow(board())).toBe('');
   });
 
+  it('tags an AI seat with its own AI label, a level computer 봇 and the viewer 나', () => {
+    const view = board({
+      seats: [seat('a', 0), seat('b', 1, { bot: true }), seat('c', 2, { bot: true })],
+    });
+    const labels = new Map([
+      ['b', 'AI · Jev 1.14'],
+      ['c', 'AI · Liquid d1.3-ultra'],
+    ]);
+    expect(seatTags(view, 'a', labels).map((tag) => tag.tag)).toEqual([
+      '나',
+      'AI · Jev 1.14',
+      'AI · Liquid d1.3-ultra',
+    ]);
+    expect(seatTags(view, 'a', new Map([['b', 'AI · Jev 1.14']])).map((tag) => tag.tag)).toEqual([
+      '나',
+      'AI · Jev 1.14',
+      '봇',
+    ]);
+  });
+
   it('settles one row per seat, with the largest area only between equal areas', () => {
     const result = {
       winners: ['a'],
