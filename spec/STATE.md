@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | ADMIN | 2 | 2 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
-| DESIGN | 11 | 11 | - | 0 |
+| DESIGN | 12 | 12 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
@@ -56,6 +56,8 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 | T240 | Practice picker: one menu per computer seat, AI models for admins in Wall Go | GAMES ADMIN PLAY DESIGN | T239 T241 | todo | - |
 | T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
+| T242 | Theme asset setting and CSS asset gating | DESIGN | - | todo | - |
+| T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
 
 ## next
 - gusta-implement-task T211
