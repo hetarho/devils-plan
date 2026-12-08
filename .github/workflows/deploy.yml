@@ -30,6 +30,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The Spot the Difference art tool test decodes and encodes its atlas in headless Chromium.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
 
   # The stack (ARCH-9, ARCH-12): static, api and db containers from deploy/next. The api image is

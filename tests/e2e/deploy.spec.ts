@@ -114,11 +114,12 @@ test('a restart in the middle of a game keeps the game running', async ({ browse
     // Each resumed player can take an action in the same scene and both see it advance.
     for (const { page } of [host, guest]) await expect(ready(page)).toBeVisible();
     await ready(host.page).click();
-    await expect(host.page.getByText('다른 참가자를 기다리는 중', { exact: true })).toBeVisible();
+    await expect(host.page.locator('.spot-status')).toContainText('다른 참가자를 기다리는 중');
     await ready(guest.page).click();
+    // Both pages leave the look for the blank (or already the marking) together.
     await Promise.all(
       [host, guest].map(({ page }) =>
-        expect(page.getByRole('heading', { name: '가림막 뒤에서 소품을 바꾸는 중' })).toBeVisible(),
+        expect(page.locator('.spot-board')).toHaveAttribute('data-phase', /^(curtain|mark)$/),
       ),
     );
   } finally {
