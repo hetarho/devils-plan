@@ -1,6 +1,7 @@
 import type { AnyEngine } from '@archive/engine';
 import { createAdmin } from '../admin.ts';
 import { createApp } from '../app.ts';
+import { type DecisionClient, missingKeyClient } from '../match/decisions.ts';
 import { type TimerClock, clearingStore, createMatches, createRoomTimers } from '../match/index.ts';
 import type { Ids, Room, Store } from '../rooms/index.ts';
 import { type Hub, createHub } from '../ws/index.ts';
@@ -22,6 +23,8 @@ export interface ServerDeps {
   matchId(): string;
   /** The effective admin password hash and the optional token secret (ARCH-14); main.ts reads them. Without it no connection can be admin. */
   admin?: { passwordHash: string; tokenSecret?: string | undefined };
+  /** Where AI seats get their moves; without it every AI turn reports a missing key and plays the built-in move. */
+  decisions?: DecisionClient;
 }
 
 export function composeServer(deps: ServerDeps) {
@@ -42,6 +45,10 @@ export function composeServer(deps: ServerDeps) {
     random: () => deps.random(),
     matchId: () => deps.matchId(),
     publish,
+    decisions: deps.decisions ?? missingKeyClient,
+    notifyAdmins: (room, text) => {
+      joined.hub?.notifyAdmins(room, text);
+    },
   });
   const modes = createModes({ clock, store, lobby, matches, engines, publish });
   const hub = createHub({

@@ -239,6 +239,15 @@ export function createHub({
   return {
     publish,
 
+    /** Sends `notice` to the room's admin connections only; every other connection hears nothing (ADMIN-4). */
+    notifyAdmins(room: Room, text: string): void {
+      for (const state of connections) {
+        if (state.admin && state.seat?.room.code === room.code) {
+          state.peer.send({ type: 'notice', text });
+        }
+      }
+    },
+
     /** Whether the connection holding this seat is admin; T228 and T229 read it. */
     isAdmin: (seat: Seat) => holders.get(seatKey(seat.room, seat.self.id))?.admin === true,
 

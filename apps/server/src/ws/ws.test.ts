@@ -474,6 +474,40 @@ describe('WebSocket admin status (ADMIN-1, ARCH-14)', () => {
     expect(seatTwo(await admin.drain())).toMatchObject({ botAi: 'ai-pplx', botDifficulty: 'hard' });
   });
 
+  it('sends a notice to the admin connections of the room only (ADMIN-4)', async () => {
+    const { url, checker, hub, lobby, host } = await adminSetup();
+    const resume = { room: host.room.code, token: host.token };
+    const admin = await open(url);
+    admin.send({
+      type: 'hello',
+      deviceId: PHONE,
+      version: VERSION,
+      admin: checker.tokenFor(PHONE),
+      resume,
+    });
+    const guest = await open(url);
+    guest.hello(LAPTOP);
+    guest.send({ type: 'room.join', room: host.room.code, name: '손님' });
+    // An admin in another room is no part of this one.
+    const other = lobby.create({ title: '다른 방', name: '이웃' }, TABLET);
+    const neighbour = await open(url);
+    neighbour.send({
+      type: 'hello',
+      deviceId: TABLET,
+      version: VERSION,
+      admin: checker.tokenFor(TABLET),
+      resume: { room: other.room.code, token: other.token },
+    });
+    await admin.drain();
+    await guest.drain();
+    await neighbour.drain();
+
+    hub.notifyAdmins(host.room, 'AI 키 없음 — 기본 봇으로 둠');
+    expect(await admin.drain()).toEqual([{ type: 'notice', text: 'AI 키 없음 — 기본 봇으로 둠' }]);
+    expect(await guest.drain()).toEqual([]);
+    expect(await neighbour.drain()).toEqual([]);
+  });
+
   it('never puts the password in a reply or a log line', async () => {
     const throwing = {
       tokenFor: () => 'x',

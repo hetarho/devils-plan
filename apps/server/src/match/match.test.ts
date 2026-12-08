@@ -1,9 +1,24 @@
-import { type ServerMessage, roomViewSchema } from '@archive/contracts';
-import { type AnyEngine, type GameEngine, loadEngine } from '@archive/engine';
-import { describe, expect, it } from 'vitest';
+import { AI_BOTS, type ServerMessage, roomViewSchema } from '@archive/contracts';
+import {
+  type AnyEngine,
+  type GameEngine,
+  isRejection,
+  loadEngine,
+  wallGoAiActor,
+  wallGoAiOptions,
+  wallGoBuiltInActions,
+} from '@archive/engine';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { createLobby, memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { createHub } from '../ws/index.ts';
+import { AI_CONFIG, NOTICE_FAILED, NOTICE_NO_KEY, WALL_GO_RULES, bestOption } from './ai-turns.ts';
+import {
+  type DecisionClient,
+  type DecisionResult,
+  fakeDecisionClient,
+  missingKeyClient,
+} from './decisions.ts';
 import { type MatchRoom, clearingStore, createMatches, createRoomTimers } from './index.ts';
 import { manualTimerClock } from './testing.ts';
 
@@ -91,7 +106,7 @@ const START = 1_800_000_000_000;
 const HOST = 'device-host-000001';
 const GUEST = 'device-guest-00001';
 
-function setup(engines?: ReadonlyMap<string, AnyEngine>) {
+function setup(engines?: ReadonlyMap<string, AnyEngine>, decisions?: DecisionClient) {
   const clock = manualTimerClock(START);
   const timers = createRoomTimers(clock);
   const store = clearingStore(memoryStore(), timers);
@@ -99,6 +114,8 @@ function setup(engines?: ReadonlyMap<string, AnyEngine>) {
   let seeds = 7;
   let matchIds = 0;
   const published: string[] = [];
+  /** What the room's admins were told, in order. */
+  const notices: { room: string; text: string }[] = [];
   const matches = createMatches({
     clock,
     store,
@@ -110,6 +127,10 @@ function setup(engines?: ReadonlyMap<string, AnyEngine>) {
       published.push(room.code);
       hub.publish(room);
     },
+    notifyAdmins: (room, text) => {
+      notices.push({ room: room.code, text });
+    },
+    ...(decisions && { decisions }),
   });
   const hub = createHub({
     lobby,
@@ -135,7 +156,7 @@ function setup(engines?: ReadonlyMap<string, AnyEngine>) {
   const b = connect(GUEST);
   b.send({ type: 'room.join', room: room.code, name: '손님' });
   a.send({ type: 'room.seat', slot: 3, occupied: true });
-  return { clock, timers, store, lobby, matches, room, host, a, b, published };
+  return { clock, timers, store, lobby, matches, room, host, a, b, published, notices };
 }
 
 describe('match runtime', () => {
@@ -375,5 +396,281 @@ describe('match runtime', () => {
     a.send({ type: 'game.answer', ...round, round: 5, value: sample });
     expect(a.inbox.at(-1)).toMatchObject({ type: 'rejected', request: 'game.answer' });
     expect(room.match?.state).toEqual(before);
+  });
+});
+
+// AI seats play Wall Go through the injected decision client (ADMIN-3, ADMIN-4). The fake client answers from the
+// options it was sent, so no test touches the network or waits on a real timer.
+describe('AI seats', () => {
+  type Wall = Parameters<typeof wallGoAiActor>[0];
+  let wall: AnyEngine;
+  beforeAll(async () => {
+    wall = await loadEngine('boundary');
+  });
+
+  const flush = () =>
+    new Promise<void>((resolve) => {
+      setImmediate(resolve);
+    });
+  const never = () => new Promise<DecisionResult>(() => undefined);
+  function deferred() {
+    let resolve: (result: DecisionResult) => void = () => undefined;
+    const promise = new Promise<DecisionResult>((done) => {
+      resolve = done;
+    });
+    return { promise, resolve };
+  }
+  const rank = (ids: Record<string, number>): DecisionResult => ({
+    ok: true,
+    ranking: Object.entries(ids).map(([id, probability]) => ({ id, probability })),
+  });
+  const stateOf = (room: MatchRoom) => room.match?.state as Wall;
+
+  /** The state `actions` lead to from `state`, through the engine's own `act` as a person's move would. */
+  function after(state: Wall, seat: number, actions: readonly unknown[], now = START): unknown {
+    let current: unknown = state;
+    for (const action of actions) {
+      const next = wall.act(current, seat, action, now);
+      if (isRejection(next)) throw new Error(next.reason);
+      current = next.state;
+    }
+    return current;
+  }
+
+  /** A table whose seats all hold an AI choice: the host and the guest, plus the computer seat when `seats` is 3. */
+  function table(decisions: DecisionClient, seats = 2) {
+    const engines = new Map<string, AnyEngine>([
+      ['gem-exchange', pileEngine],
+      ['boundary', wall],
+    ]);
+    const ready = setup(engines, decisions);
+    if (seats === 2) ready.a.send({ type: 'room.seat', slot: 3, occupied: false });
+    ready.room.players.forEach((player, index) => {
+      player.bot = true;
+      player.botAi = AI_BOTS[index]?.id ?? 'ai-jev';
+    });
+    return ready;
+  }
+
+  it('marks AI seats ai at expert and refuses any other game while a seat holds one (ADMIN-2)', () => {
+    const { room, a } = setup(
+      new Map<string, AnyEngine>([
+        ['gem-exchange', pileEngine],
+        ['boundary', wall],
+      ]),
+    );
+    const bot = room.players[2];
+    if (!bot) throw new Error('no computer seat');
+    bot.botAi = 'ai-jev';
+    const before = structuredClone(room);
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(a.inbox.at(-1)).toEqual({
+      type: 'error',
+      message: 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.',
+      request: 'room.start',
+    });
+    expect(room).toEqual(before);
+
+    // The practice fill counts as a choice too, for the computer seats without their own.
+    delete bot.botAi;
+    room.settings.botAi = 'ai-pplx';
+    const filled = structuredClone(room);
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
+    expect(room).toEqual(filled);
+
+    a.send({ type: 'room.start', game: 'boundary' });
+    expect(room.stage).toBe('question');
+    const seats = stateOf(room).seats;
+    const byName = (name: string) => seats.find((seat) => seat.name === name);
+    expect(byName('컴퓨터 1')).toMatchObject({ bot: true, ai: true, botDifficulty: 'expert' });
+    expect(byName('호스트')?.ai).toBeUndefined();
+    expect(byName('손님')?.ai).toBeUndefined();
+
+    // Without an AI choice any game starts as before.
+    a.send({ type: 'room.leave' });
+    const plain = setup();
+    plain.a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(plain.room.stage).toBe('question');
+  });
+
+  it('plays exactly the option the client ranks highest through the engine act path (ADMIN-3)', async () => {
+    let asked = 0;
+    const client = fakeDecisionClient(() => {
+      asked += 1;
+      // An id outside the list never wins, however likely the client calls it.
+      return asked === 1 ? rank({ '3': 0.2, '17': 0.9, nope: 1 }) : never();
+    });
+    const { room, a } = table(client);
+    a.send({ type: 'room.start', game: 'boundary' });
+    const first = structuredClone(stateOf(room));
+    const seat = wallGoAiActor(first);
+    if (seat === null) throw new Error('the first turn is not an AI turn');
+    const options = wallGoAiOptions(first);
+    const chosen = options[17];
+    if (!chosen) throw new Error('no option 17');
+
+    await flush();
+    expect(room.match?.state).toEqual(after(first, seat, chosen.actions));
+
+    // The request carries the seat's own view, the rules and the options, and nothing else.
+    const [request] = client.requests;
+    const player = room.players[seat];
+    expect(request?.model).toBe(AI_BOTS.find((bot) => bot.id === player?.botAi)?.model);
+    expect(request?.options).toEqual(options.map(({ id, text }) => ({ id, text })));
+    expect(request?.context).toBe(
+      `${WALL_GO_RULES}\n\nIt is your turn; \`activeId\` in your view is your seat id.\nYour view: ${JSON.stringify(wall.view(first, seat))}`,
+    );
+    for (const entry of room.players) {
+      expect(request?.context).not.toContain(entry.token ?? '\u0000');
+      expect(request?.context).not.toContain(entry.deviceId ?? '\u0000');
+    }
+    // The next seat's turn opened one request, and only one.
+    expect(client.requests).toHaveLength(2);
+  });
+
+  it('finishes an all-AI table that mixes the three models with a valid result', async () => {
+    let turns = 0;
+    const texts: string[] = [];
+    const client = fakeDecisionClient((request) => {
+      turns += 1;
+      const pick = (turns * 7) % request.options.length;
+      texts.push(request.options[pick]?.text ?? '');
+      return rank(
+        Object.fromEntries(
+          request.options.map((option, index) => [option.id, index === pick ? 0.9 : 0.01]),
+        ),
+      );
+    });
+    const { clock, room, a } = table(client, 3);
+    a.send({ type: 'room.start', game: 'boundary' });
+    await flush();
+
+    expect(room.stage).toBe('finished');
+    const scores = room.match?.result?.scores ?? [];
+    expect(scores).toHaveLength(3);
+    expect(scores.every((score) => score >= 0 && score <= 1)).toBe(true);
+    expect(new Set(client.requests.map((request) => request.model))).toEqual(
+      new Set(AI_BOTS.map((bot) => bot.model)),
+    );
+    // A turn offered each move with its wall, and the whole turn was played from one answer.
+    expect(texts.some((text) => /^move .*, wall /.test(text))).toBe(true);
+    expect(clock.pending()).toBe(0);
+  });
+
+  it.each([
+    ['a missing key', () => ({ ok: false, reason: 'no-key' }) as const, NOTICE_NO_KEY],
+    ['a failed call', () => ({ ok: false, reason: 'failed' }) as const, NOTICE_FAILED],
+    [
+      'a thrown error',
+      () => {
+        throw new Error('boom');
+      },
+      NOTICE_FAILED,
+    ],
+    ['an unknown option id', () => rank({ nope: 1, '9999': 1 }), NOTICE_FAILED],
+  ] as const)(
+    'plays the built-in move and tells the admins when it gets %s',
+    async (_name, answer, text) => {
+      let asked = 0;
+      const client = fakeDecisionClient(() => (++asked === 1 ? answer() : never()));
+      const { room, a, notices } = table(client);
+      a.send({ type: 'room.start', game: 'boundary' });
+      const first = structuredClone(stateOf(room));
+      const seat = wallGoAiActor(first);
+      if (seat === null) throw new Error('the first turn is not an AI turn');
+
+      await flush();
+      expect(room.match?.state).toEqual(after(first, seat, wallGoBuiltInActions(first)));
+      expect(notices).toEqual([{ room: room.code, text }]);
+    },
+  );
+
+  it('plays the built-in move once the answer is later than the timeout and drops the late answer', async () => {
+    const late = deferred();
+    let asked = 0;
+    const client = fakeDecisionClient(() => (++asked === 1 ? late.promise : never()));
+    const { clock, room, a, notices } = table(client);
+    a.send({ type: 'room.start', game: 'boundary' });
+    const first = structuredClone(stateOf(room));
+    const seat = wallGoAiActor(first);
+    if (seat === null) throw new Error('the first turn is not an AI turn');
+
+    clock.advance(AI_CONFIG.timeoutMs - 1);
+    expect(room.match?.state).toEqual(first);
+    expect(notices).toEqual([]);
+    clock.advance(1);
+    expect(room.match?.state).toEqual(
+      after(first, seat, wallGoBuiltInActions(first), START + AI_CONFIG.timeoutMs),
+    );
+    expect(notices).toEqual([{ room: room.code, text: NOTICE_FAILED }]);
+    expect(client.requests[0]?.signal.aborted).toBe(true);
+
+    const played = structuredClone(room.match?.state);
+    late.resolve(rank({ '0': 1 }));
+    await flush();
+    expect(room.match?.state).toEqual(played);
+    expect(notices).toHaveLength(1);
+    expect(client.requests).toHaveLength(2);
+  });
+
+  it('keeps one request in flight and drops an answer for a match that ended or restarted', async () => {
+    const answers: ReturnType<typeof deferred>[] = [];
+    const client = fakeDecisionClient(() => {
+      const next = deferred();
+      answers.push(next);
+      return next.promise;
+    });
+    const { room, a, matches, host, notices } = table(client);
+    a.send({ type: 'room.start', game: 'boundary' });
+    expect(client.requests).toHaveLength(1);
+    matches.resume(room);
+    matches.resume(room);
+    expect(client.requests).toHaveLength(1);
+
+    // The match ends while the answer is on its way: it is dropped.
+    const [guest] = room.players.filter((player) => player !== host.self);
+    if (!guest) throw new Error('no guest');
+    matches.leave({ room, self: guest });
+    expect(room.stage).toBe('finished');
+    const ended = structuredClone(room.match?.state);
+    answers[0]?.resolve(rank({ '0': 1 }));
+    await flush();
+    expect(room.match?.state).toEqual(ended);
+    expect(client.requests).toHaveLength(1);
+
+    // A restarted match asks for itself; the first match's answer, even if it came now, would not move it.
+    matches.rematch(host);
+    matches.start(host, { game: 'boundary' });
+    expect(room.match?.id).toBe('match-2');
+    expect(client.requests).toHaveLength(2);
+    const second = structuredClone(room.match?.state);
+    await flush();
+    expect(room.match?.state).toEqual(second);
+    answers[1]?.resolve(rank({ '0': 1 }));
+    await flush();
+    expect(room.match?.state).not.toEqual(second);
+    expect(notices).toEqual([]);
+  });
+
+  it('reports a missing key without a client and chooses the highest probability in list order', async () => {
+    const asked = { model: 'm', context: '', options: [], signal: new AbortController().signal };
+    expect(await missingKeyClient.decide(asked)).toEqual({ ok: false, reason: 'no-key' });
+    const options = ['a', 'b', 'c'].map((id) => ({ id, text: id, actions: [] }));
+    expect(
+      bestOption(options, [
+        { id: 'c', probability: 0.5 },
+        { id: 'b', probability: 0.5 },
+      ])?.id,
+    ).toBe('b');
+    expect(bestOption(options, [{ id: 'z', probability: 1 }])).toBeUndefined();
+    expect(bestOption(options, [{ id: 'a', probability: Number.NaN }])).toBeUndefined();
+    expect(
+      bestOption(options, [
+        { id: 'a', probability: 0.1 },
+        { id: 'a', probability: 0.8 },
+        { id: 'b', probability: 0.7 },
+      ])?.id,
+    ).toBe('a');
   });
 });
