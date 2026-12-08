@@ -24,6 +24,8 @@ export interface AppState {
   notice: string | null;
   /** The server's version when it differs from this build; the next screen change reloads (PLAY-14). */
   update: string | null;
+  /** Admin status as the server last said it; never set from the client (ADMIN-1). */
+  admin: boolean;
 }
 
 export interface AppActions {
@@ -39,6 +41,7 @@ export interface AppActions {
   enterAsNew(room: string): void;
   setNotice(notice: string | null): void;
   updateAvailable(version: string): void;
+  setAdmin(admin: boolean): void;
 }
 
 export type AppStore = StoreApi<AppState & AppActions>;
@@ -68,6 +71,7 @@ export function createAppStore({ deviceId, name, resuming, reload }: AppStoreDep
       entryRoom: null,
       notice: null,
       update: null,
+      admin: false,
       go,
       setConnection: (status, attempt) => {
         set({ connection: { status, attempt } });
@@ -89,6 +93,9 @@ export function createAppStore({ deviceId, name, resuming, reload }: AppStoreDep
       },
       setNotice: (notice) => {
         set({ notice });
+      },
+      setAdmin: (admin) => {
+        set({ admin });
       },
       updateAvailable: (version) => {
         set({ update: version });

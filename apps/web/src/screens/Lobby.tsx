@@ -1,9 +1,11 @@
-import type { RoomView } from '@archive/contracts';
+import { AI_BOTS } from '@archive/contracts';
+import type { AiBot, RoomView } from '@archive/contracts';
 import { BOT_LEVELS, PIECE_BONUS } from '@archive/engine';
 import type { BotLevel } from '@archive/engine';
 import { useState } from 'react';
 import type { Session } from '../net/session.ts';
 import {
+  AI_GROUP_LABEL,
   inviteLink,
   isHost,
   lobbyTexts,
@@ -25,7 +27,9 @@ export function Lobby({
   session,
   onPick,
   onNotice,
+  admin = false,
 }: {
+  admin?: boolean;
   view: RoomView;
   session: Session;
   onPick: () => void;
@@ -109,6 +113,7 @@ export function Lobby({
               seat={seat}
               view={view}
               host={host}
+              admin={admin}
               session={session}
               onSent={sent}
             />
@@ -189,12 +194,14 @@ function Seat({
   seat,
   view,
   host,
+  admin,
   session,
   onSent,
 }: {
   seat: SeatModel;
   view: RoomView;
   host: boolean;
+  admin: boolean;
   session: Session;
   onSent: Send;
 }) {
@@ -224,13 +231,14 @@ function Seat({
             className="seat-difficulty"
             data-slot={slot}
             aria-label={`${String(slot)}번 자리 봇 난이도`}
-            value={seat.level ?? ''}
+            value={seat.ai ?? seat.level ?? ''}
             onChange={(event) => {
               onSent(
                 session.send({
                   type: 'room.botLevel',
                   slot,
-                  difficulty: event.target.value === '' ? null : (event.target.value as BotLevel),
+                  difficulty:
+                    event.target.value === '' ? null : (event.target.value as BotLevel | AiBot),
                 }),
               );
             }}
@@ -241,6 +249,21 @@ function Seat({
                 {label}
               </option>
             ))}
+            {admin ? (
+              <optgroup label={AI_GROUP_LABEL}>
+                {AI_BOTS.map(({ id, label }) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </optgroup>
+            ) : (
+              seat.ai && (
+                <option value={seat.ai} disabled>
+                  {seat.levelLabel}
+                </option>
+              )
+            )}
           </select>
           {toggle}
         </div>

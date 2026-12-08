@@ -6,6 +6,8 @@ import {
   gameAvailable,
   inviteFromSearch,
   inviteLink,
+  aiLabel,
+  aiOffered,
   inviteState,
   lobbyTexts,
   nextLevelMemory,
@@ -217,5 +219,29 @@ describe('game picker', () => {
       import.meta.glob('../../public/assets/**/*.webp', { query: '?url' }),
     ).map((path) => path.replace('../../public', ''));
     for (const game of GAMES) expect(covers).toContain(game.cover);
+  });
+
+  it('offers the AI choices to an admin on Wall Go only and sends botAi then', () => {
+    const view = withBots('practice', 1, 1);
+    const model = pickerModel(view, choice({ game: 'boundary' }));
+    const ai = choice({ game: 'boundary', botAi: 'ai-jev' });
+    expect(aiOffered(true, 'boundary')).toBe(true);
+    expect(aiOffered(false, 'boundary')).toBe(false);
+    expect(aiOffered(true, 'shelf')).toBe(false);
+    expect(startPayload(model, ai, true)).toMatchObject({ botAi: 'ai-jev' });
+    expect(startPayload(model, ai, false)).not.toHaveProperty('botAi');
+    const other = pickerModel(view, choice({ game: 'shelf' }));
+    expect(startPayload(other, { ...ai, game: 'shelf' }, true)).not.toHaveProperty('botAi');
+  });
+
+  it('labels a seat holding an AI choice by it', () => {
+    const view = withBots('casual', 2, 1);
+    const seated = {
+      ...view,
+      players: view.players.map((p) => (p.bot ? { ...p, botAi: 'ai-pplx' as const } : p)),
+    };
+    const bot = seatModels(seated).find((s) => s.player?.bot);
+    expect(bot).toMatchObject({ ai: 'ai-pplx', levelLabel: aiLabel('ai-pplx') });
+    expect(aiLabel('ai-pplx')).toBe('AI · Perplexity Decider');
   });
 });

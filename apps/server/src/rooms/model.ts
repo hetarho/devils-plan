@@ -1,5 +1,5 @@
 import type { BotLevel, GameLevel } from '@archive/engine';
-import type { RoomMode, RoomStage } from '@archive/contracts';
+import type { AiBot, RoomMode, RoomStage } from '@archive/contracts';
 
 // A room as the server keeps it: plain JSON-serializable data, so a Store can write it as one row
 // (ARCH-9). Later tasks add the running game's fields.
@@ -13,6 +13,8 @@ export interface RoomSettings {
   capacity: number;
   startingPieces: number;
   botDifficulty?: BotLevel;
+  /** An admin's AI choice for the practice computer seats (ADMIN-2). */
+  botAi?: AiBot;
   mode?: RoomMode;
   matchVariant?: string;
 }
@@ -28,6 +30,8 @@ export interface Player {
   bot?: true;
   /** A bot seat's own level; absent follows the room default (GAMES-11). */
   botDifficulty?: BotLevel;
+  /** A bot seat's AI choice, set by an admin; replaces its level (ADMIN-2). */
+  botAi?: AiBot;
   pieces: number;
   pieceReserved: boolean;
   pieceBonus: number;

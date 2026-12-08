@@ -1,6 +1,6 @@
 import type { BotLevel } from '@archive/engine';
 import { isBotLevel } from '@archive/engine';
-import type { RoomSummary, RoomView } from '@archive/contracts';
+import { isAiBot, type RoomSummary, type RoomView } from '@archive/contracts';
 import { need } from './errors.ts';
 import { ROOM_LIMITS } from './limits.ts';
 import type { Player, Room } from './model.ts';
@@ -205,11 +205,18 @@ export function createLobby({ clock, store, ids }: LobbyDeps) {
       touch(room);
     },
 
-    /** The host sets the room's bot level, or one bot seat's level; null returns it to the default. */
-    setBotLevel({ room, self }: Seat, body: Body): void {
+    /**
+     * The host sets the room's bot level, or one bot seat's level; null returns it to the default.
+     * An AI choice needs an admin connection and a seat; a level or null removes it (ADMIN-2).
+     */
+    setBotLevel({ room, self }: Seat, body: Body, admin = false): void {
       need(room.hostId === self.id, 403, '방장만 자리를 관리할 수 있어요.');
       need(room.stage === 'lobby', 409, '대기실에서 자리를 바꿀 수 있어요.');
       const { slot, difficulty } = body;
+      if (isAiBot(difficulty)) {
+        need(admin, 403, '관리자만 AI를 고를 수 있어요.');
+        need(slot !== undefined, 400, 'AI는 봇 자리마다 골라 주세요.');
+      }
       if (slot === undefined) {
         need(isBotLevel(difficulty), 400, '기본 봇 난이도를 선택해 주세요.');
         room.settings.botDifficulty = difficulty;
@@ -224,9 +231,18 @@ export function createLobby({ clock, store, ids }: LobbyDeps) {
         );
         const bot = room.players.find((player) => player.slot === slot);
         need(bot?.bot, 409, '봇이 있는 자리의 난이도만 바꿀 수 있어요.');
-        need(difficulty === null || isBotLevel(difficulty), 400, '봇 난이도를 선택해 주세요.');
-        if (difficulty === null) delete bot.botDifficulty;
-        else bot.botDifficulty = difficulty satisfies BotLevel;
+        need(
+          difficulty === null || isBotLevel(difficulty) || isAiBot(difficulty),
+          400,
+          '봇 난이도를 선택해 주세요.',
+        );
+        if (isAiBot(difficulty)) {
+          bot.botAi = difficulty;
+        } else {
+          delete bot.botAi;
+          if (difficulty === null) delete bot.botDifficulty;
+          else bot.botDifficulty = difficulty satisfies BotLevel;
+        }
       }
       touch(room);
     },

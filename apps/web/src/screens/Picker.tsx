@@ -1,11 +1,14 @@
 import type { RoomView } from '@archive/contracts';
+import { AI_BOTS, isAiBot } from '@archive/contracts';
 import { BOT_LEVELS, GAME_BY_ID, GAMES, gameOrigin } from '@archive/engine';
 import type { Game } from '@archive/engine';
 import { useEffect, useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { LevelSummary } from './LevelSummary.tsx';
 import {
+  AI_GROUP_LABEL,
   EXILE_VARIANT,
+  aiOffered,
   gameAvailable,
   nextLevelMemory,
   pickerModel,
@@ -25,7 +28,9 @@ export function Picker({
   session,
   onBack,
   onNotice,
+  admin = false,
 }: {
+  admin?: boolean;
   view: RoomView;
   session: Session;
   onBack: () => void;
@@ -36,6 +41,7 @@ export function Picker({
     difficulty: 'normal',
     botDifficulty: view.settings.botDifficulty ?? 'normal',
     matchVariant: '',
+    botAi: '',
   });
   const [step, setStep] = useState<'games' | 'setup'>('games');
   useScreenEntry('picker-heading');
@@ -128,7 +134,7 @@ export function Picker({
         onSubmit={(event) => {
           event.preventDefault();
           onNotice(
-            session.send({ type: 'room.start', ...startPayload(model, choice) })
+            session.send({ type: 'room.start', ...startPayload(model, choice, admin) })
               ? null
               : NOT_CONNECTED,
           );
@@ -169,9 +175,12 @@ export function Picker({
               <select
                 name="botDifficulty"
                 id="practice-bot-difficulty"
-                value={choice.botDifficulty}
+                value={isAiBot(choice.botAi) ? choice.botAi : choice.botDifficulty}
                 onChange={(event) => {
-                  setChoice({ ...choice, botDifficulty: event.target.value });
+                  const value = event.target.value;
+                  if (AI_BOTS.some(({ id }) => id === value))
+                    setChoice({ ...choice, botAi: value });
+                  else setChoice({ ...choice, botDifficulty: value, botAi: '' });
                 }}
               >
                 {BOT_LEVELS.map(({ id, label }) => (
@@ -179,6 +188,15 @@ export function Picker({
                     {label}
                   </option>
                 ))}
+                {aiOffered(admin, model.game) && (
+                  <optgroup label={AI_GROUP_LABEL}>
+                    {AI_BOTS.map(({ id, label }) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </label>
           )}

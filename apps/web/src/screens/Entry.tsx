@@ -12,7 +12,10 @@ const INVALID_NAME = '아이디를 1~16자로 입력해 주세요.';
 export function Entry({ store, session }: { store: AppStore; session: Session }) {
   const saved = useApp(store, (state) => state.name);
   const entryRoom = useApp(store, (state) => state.entryRoom);
+  const admin = useApp(store, (state) => state.admin);
+  const notice = useApp(store, (state) => state.notice);
   const [name, setName] = useState(saved);
+  const [password, setPassword] = useState('');
   useScreenEntry('identity-heading');
   return (
     <section className="screen compact" aria-labelledby="identity-heading">
@@ -66,6 +69,52 @@ export function Entry({ store, session }: { store: AppStore; session: Session })
             {entryRoom ? `${entryRoom} 방에 새로 입장` : '방 목록으로'}
           </button>
         </form>
+        <details className="admin-mode">
+          <summary>관리자 모드</summary>
+          {admin ? (
+            <div className="form">
+              <p>관리자 모드 켜짐</p>
+              <button
+                className="frame"
+                type="button"
+                onClick={() => {
+                  session.adminLogout();
+                }}
+              >
+                관리자 모드 끄기
+              </button>
+            </div>
+          ) : (
+            <form
+              className="form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (password === '') return;
+                store.getState().setNotice(null);
+                if (!session.adminLogin(password)) {
+                  store.getState().setNotice('서버에 연결할 수 없어요. 다시 시도해 주세요.');
+                }
+                setPassword('');
+              }}
+            >
+              <label htmlFor="admin-password">관리자 비밀번호</label>
+              <input
+                id="admin-password"
+                type="password"
+                autoComplete="current-password"
+                maxLength={128}
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                }}
+              />
+              <button className="frame" type="submit">
+                확인
+              </button>
+              {notice && <p role="status">{notice}</p>}
+            </form>
+          )}
+        </details>
       </div>
     </section>
   );

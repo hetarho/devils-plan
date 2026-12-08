@@ -16,10 +16,11 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 9 | 9 | - | 0 |
+| ARCH | 10 | 10 | - | 0 |
 | DESIGN | 11 | 11 | - | 0 |
 | GAMES | 35 | 35 | - | 0 |
 | PLAY | 17 | 17 | - | 1 |
+| ADMIN | 1 | 1 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -55,3 +56,4 @@
 
 ## next
 - gusta-implement-task T201 T204 T205
+- gusta-implement-task T205 T219

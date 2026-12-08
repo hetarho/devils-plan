@@ -82,7 +82,7 @@ export function createModes(deps: ModesDeps) {
           if (mode === 'tournament') {
             tournaments.start(seat);
           } else if (mode === 'practice') {
-            practice.start(seat, message);
+            practice.start(seat, message, context.admin);
           } else {
             matches.start(seat, message);
           }

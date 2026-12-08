@@ -8,7 +8,7 @@ import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.
 import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -60,6 +60,8 @@ export interface WallSeat {
   color: number;
   bot: boolean;
   botDifficulty?: BotLevel | undefined;
+  /** The server drives this seat like a person, within the turn limit; the limit itself runs out as `expert` (ADMIN-3, ADMIN-4). */
+  ai?: true;
   breaker: boolean;
   left: boolean;
 }
@@ -185,6 +187,10 @@ function actor(game: WallState): WallSeat {
     : required(game.seats[game.index], 'seat in turn');
 }
 
+// An AI seat plays the built-in expert whenever the engine moves for it.
+const levelOf = (game: WallState, seat: WallSeat): BotLevel =>
+  seat.ai ? 'expert' : botLevel(seat, game.difficulty);
+
 const playing = (game: WallState, seat: WallSeat): boolean =>
   !seat.left && seat.id !== game.survivor;
 const orderByArea = (a: Standing, b: Standing): number =>
@@ -223,7 +229,7 @@ function schedule(game: WallState, now: Millis, keep = false): void {
   }
   const current = actor(game);
   if (current.left) game.dueAt = now;
-  else if (current.bot) game.dueAt = now + BOT_TIMES[botLevel(current, game.difficulty)];
+  else if (current.bot && !current.ai) game.dueAt = now + BOT_TIMES[levelOf(game, current)];
   else if (!keep) game.dueAt = now + TURN_TIME;
 }
 
@@ -657,7 +663,7 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
 }
 
 function scheme(game: WallState, seat: WallSeat): Prospect {
-  const level = botLevel(seat, game.difficulty);
+  const level = levelOf(game, seat);
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
   const depth = LOOKAHEAD[level];
   if (depth) {
@@ -671,7 +677,7 @@ function scheme(game: WallState, seat: WallSeat): Prospect {
 }
 
 function placement(game: WallState, seat: WallSeat): WallAction {
-  const level = botLevel(seat, game.difficulty);
+  const level = levelOf(game, seat);
   const ids = game.seats.filter((other) => playing(game, other)).map((other) => other.id);
   const mine = ids.indexOf(seat.id);
   const open = passages(new Set(game.walls));
@@ -700,9 +706,21 @@ function placement(game: WallState, seat: WallSeat): WallAction {
   };
 }
 
+// An AI seat whose move came through `act` and ran out of time on the wall builds the wall that suits the board best.
+function bestWall(game: WallState, seat: WallSeat, options: readonly Border[]): Border {
+  const walls = new Set(game.walls);
+  const ranked = options
+    .map((side) => ({
+      side,
+      value: outlook(game, seat.id, new Set(walls).add(side.edge), game.pieces, side.edge).value,
+    }))
+    .sort((a, b) => b.value - a.value);
+  return required(ranked[0], 'first wall').side;
+}
+
 function automated(game: WallState, seat: WallSeat): WallAction {
   if (game.phase === 'setup') {
-    if (seat.bot) return placement(game, seat);
+    if (seat.bot || seat.ai) return placement(game, seat);
     const open = Array.from({ length: TOTAL }, (_, index) => index).filter(
       (cell) => !game.pieces.some((piece) => piece.cell === cell),
     );
@@ -711,9 +729,12 @@ function automated(game: WallState, seat: WallSeat): WallAction {
   if (game.phase === 'wall') {
     const options = borders(new Set(game.walls), required(game.moved, 'moved pawn'));
     const planned = options.find((option) => option.edge === game.plan);
-    return { action: 'wall', edge: (planned ?? pick(game.rng, options)).edge };
+    return {
+      action: 'wall',
+      edge: (planned ?? (seat.ai ? bestWall(game, seat, options) : pick(game.rng, options))).edge,
+    };
   }
-  if (seat.bot) {
+  if (seat.bot || seat.ai) {
     const choice = scheme(game, seat);
     game.plan = choice.edge;
     return { action: 'move', ...choice.move };
@@ -758,15 +779,18 @@ function create(
 ): WallState {
   const rng = createRng(seed);
   const players = infos.map((info, index) => ({ ...info, id: seatId(index) }));
-  const seats = shuffle(rng, players).map(({ id, name, bot, botDifficulty }, color): WallSeat => ({
-    id,
-    name,
-    color,
-    bot,
-    ...(botDifficulty !== undefined && { botDifficulty }),
-    breaker: true,
-    left: false,
-  }));
+  const seats = shuffle(rng, players).map(
+    ({ id, name, bot, botDifficulty, ai }, color): WallSeat => ({
+      id,
+      name,
+      color,
+      bot,
+      ...(botDifficulty !== undefined && { botDifficulty }),
+      ...(ai && { ai: true as const }),
+      breaker: true,
+      left: false,
+    }),
+  );
   const game: WallState = {
     rng,
     difficulty: options.botDifficulty ?? options.difficulty ?? 'normal',
@@ -807,12 +831,13 @@ function view(game: WallState, viewer: Viewer): WallView {
     duel: game.duel,
     survivor: game.survivor,
     activeId: seat?.id ?? null,
-    seats: game.seats.map(({ id, name, color, bot, botDifficulty, breaker, left }) => ({
+    seats: game.seats.map(({ id, name, color, bot, botDifficulty, ai, breaker, left }) => ({
       id,
       name,
       color,
       bot,
       botDifficulty,
+      ...(ai && { ai }),
       breaker,
       left,
     })),
@@ -830,6 +855,82 @@ function view(game: WallState, viewer: Viewer): WallView {
     closing: game.closing ?? null,
     result: game.result,
   };
+}
+
+/** The room seat (the number `act` takes) whose AI turn is open, else null (ADMIN-3). */
+export function aiActor(game: WallState): number | null {
+  if (game.phase === 'finished') return null;
+  const seat = actor(game);
+  return seat.ai && playing(game, seat) ? Number(seat.id.slice(1)) : null;
+}
+
+export interface AiOption {
+  id: string;
+  text: string;
+  actions: WallAction[];
+}
+
+const COLUMNS = 'abcdefg';
+const cellName = (cell: number): string =>
+  `${COLUMNS[cell % SIZE] ?? '?'}${String(Math.floor(cell / SIZE) + 1)}`;
+const sideName = (from: number, to: number): string =>
+  ({ [-SIZE]: 'north', [SIZE]: 'south', 1: 'east', [-1]: 'west' })[to - from] ?? 'side';
+const kindName = (kind: Kind): string => (kind === 'circle' ? 'round' : 'square');
+
+/**
+ * Every option the AI seat in turn may choose, each as the actions to apply in order through `act`: a placement is
+ * one action, a turn is a move and the wall its destination allows, breaks included. Ids are indexes in this list.
+ */
+export function aiOptions(game: WallState): AiOption[] {
+  if (aiActor(game) === null) return [];
+  const seat = actor(game);
+  const list: Omit<AiOption, 'id'>[] = [];
+  if (game.phase === 'setup') {
+    const kinds = setupKinds(game);
+    for (let cell = 0; cell < TOTAL; cell += 1) {
+      if (game.pieces.some((piece) => piece.cell === cell)) continue;
+      for (const kind of kinds) {
+        list.push({
+          text: `place ${kindName(kind)} pawn at ${cellName(cell)}`,
+          actions: [{ action: 'setup', kind, cell }],
+        });
+      }
+    }
+  } else if (game.phase === 'move') {
+    for (const move of choices(seat, new Set(game.walls), game.pieces)) {
+      const base = new Set(game.walls);
+      if (move.break) base.delete(move.break);
+      const [a, b] = move.break ? move.break.split(':').map(Number) : [];
+      const breaking = move.break ? `, break wall ${cellName(a ?? 0)}|${cellName(b ?? 0)}` : '';
+      for (const side of borders(base, move.to)) {
+        list.push({
+          text: `move ${cellName(move.from)}→${cellName(move.to)}${breaking}, wall ${cellName(move.to)} ${sideName(side.from, side.to)}`,
+          actions: [
+            { action: 'move', ...move },
+            { action: 'wall', edge: side.edge },
+          ],
+        });
+      }
+    }
+  } else {
+    for (const side of borders(new Set(game.walls), required(game.moved, 'moved pawn'))) {
+      list.push({
+        text: `wall ${cellName(side.from)} ${sideName(side.from, side.to)}`,
+        actions: [{ action: 'wall', edge: side.edge }],
+      });
+    }
+  }
+  return list.map((option, id) => ({ id: String(id), ...option }));
+}
+
+/** The expert bot's actions for the seat in turn, read on a copy so the state and its RNG stay as they were. */
+export function builtInActions(game: WallState): WallAction[] {
+  if (game.phase === 'finished') return [];
+  const copy = cloneState(game);
+  const seat = actor(copy);
+  seat.ai = true;
+  const first = automated(copy, seat);
+  return first.action === 'move' ? [first, { action: 'wall', edge: copy.plan }] : [first];
 }
 
 const stepOf = (game: WallState): Step<WallState> => ({ state: game, deadline: game.dueAt });

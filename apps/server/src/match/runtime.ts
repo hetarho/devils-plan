@@ -11,6 +11,7 @@ import {
   isRejection,
 } from '@archive/engine';
 import {
+  AI_GAMES,
   type ClientMessage,
   type PlayerView,
   type RoomView,
@@ -28,7 +29,9 @@ import {
   need,
 } from '../rooms/index.ts';
 import type { Handlers } from '../ws/index.ts';
+import { aiChoiceOf, createAiTurns } from './ai-turns.ts';
 import type { TimerClock } from './clock.ts';
+import { type DecisionClient, missingKeyClient } from './decisions.ts';
 import { isPorted } from './engines.ts';
 import { type MatchResult, type MatchRoom, type RoomMatch, pointsOf, resultOf } from './model.ts';
 import { type RoomTimers, createRoomTimers } from './timers.ts';
@@ -47,6 +50,10 @@ export interface MatchDeps {
   matchId(): string;
   /** Sends every viewer of the room its new view; called after timer-driven changes. */
   publish(room: Room): void;
+  /** Where an AI seat's answers come from; without one every AI turn plays the built-in move (ARCH-14). */
+  decisions?: DecisionClient;
+  /** Tells the room's admins, and nobody else, that an AI turn fell back (ADMIN-4). */
+  notifyAdmins?(room: Room, text: string): void;
   timers?: RoomTimers;
 }
 
@@ -63,6 +70,7 @@ const NOT_PORTED = '아직 준비 중인 게임이에요.';
 const NO_MATCH = '진행 중인 경기가 없어요.';
 const NOT_CAST = '경기에 참가한 사람만 둘 수 있어요.';
 const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
+const AI_ONLY_WALL_GO = 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.';
 
 /** A game's score out of 100 with the reserved piece's bonus, capped at 100 (GAMES-3, GAMES-6). */
 export const gradeValue = (player: Player): number =>
@@ -167,6 +175,40 @@ export function createMatches(deps: MatchDeps) {
     store.set(room);
   }
 
+  /**
+   * Plays an AI seat's actions in order through the engine's `act`, as a person's would be, then settles and
+   * publishes. All or nothing: a refused action leaves the room as it was.
+   */
+  function playActions(room: MatchRoom, seat: number, actions: readonly unknown[]): boolean {
+    const { match } = room;
+    if (!match || room.stage !== 'question') return false;
+    const engine = engineOf(match);
+    const now = clock.now();
+    let step: Step<unknown> | undefined;
+    for (const action of actions) {
+      const next = engine.act(step ? step.state : match.state, seat, action, now);
+      if (isRejection(next)) return false;
+      step = next;
+    }
+    if (!step) return false;
+    apply(room, engine, step);
+    touch(room, now);
+    deps.publish(room);
+    return true;
+  }
+
+  const aiTurns = createAiTurns({
+    decisions: deps.decisions ?? missingKeyClient,
+    clock,
+    store,
+    engines,
+    turnKey: matchTurn,
+    notify: (room, text) => {
+      deps.notifyAdmins?.(room, text);
+    },
+    act: playActions,
+  });
+
   /** The legacy `openLobbyMatch` minus practice seats (T160): the settings for the host's choice. */
   function chosenSettings(room: Room, body: Start): RoomSettings {
     const game = body.game === undefined ? undefined : GAME_BY_ID.get(body.game);
@@ -213,12 +255,21 @@ export function createMatches(deps: MatchDeps) {
         : settings.difficulty;
     const seed = deps.random() >>> 0;
     const cast = room.players;
+    // An AI seat plays Wall Go only; any other game refuses it before anything changes (ADMIN-2).
+    const ai = cast.map((player) => aiChoiceOf(settings, player) !== undefined);
+    need(
+      !ai.includes(true) || (AI_GAMES as readonly string[]).includes(gameId),
+      409,
+      AI_ONLY_WALL_GO,
+    );
     // A reserved piece is paid before the game is built, because a game may spend a player's pieces.
     const pieces = cast.map((player) => player.pieces - Number(player.pieceReserved));
-    const seats: SeatInfo[] = cast.map(({ name, bot, botDifficulty }) => ({
+    const seats: SeatInfo[] = cast.map(({ name, bot, botDifficulty }, index) => ({
       name,
       bot: Boolean(bot),
-      ...(botDifficulty && { botDifficulty }),
+      ...(ai[index]
+        ? { botDifficulty: 'expert' as const, ai: true }
+        : botDifficulty && { botDifficulty }),
     }));
     const options = {
       difficulty: level,
@@ -298,13 +349,14 @@ export function createMatches(deps: MatchDeps) {
     const { match } = room;
     if (!match) return;
     const result = resultOf(engine, match.state);
-    if (result) {
-      finish(room, result);
-      return;
+    if (result) finish(room, result);
+    else {
+      timers.arm(room.code, match.deadline, () => {
+        fire(room.code);
+      });
     }
-    timers.arm(room.code, match.deadline, () => {
-      fire(room.code);
-    });
+    // An open AI turn is asked for once; a turn that moved on, or a match that ended, drops its request.
+    aiTurns.check(room);
   }
 
   function apply(room: MatchRoom, engine: AnyEngine, step: Step<unknown>): void {
@@ -463,6 +515,7 @@ export function createMatches(deps: MatchDeps) {
     /** Clears a removed room's timer. */
     remove(code: string): void {
       timers.clear(code);
+      aiTurns.cancel(code);
     },
 
     /** The whole view for one seat: the lobby view plus the running game's (ARCH-8). */
