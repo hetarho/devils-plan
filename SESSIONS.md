@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T07:50Z | 2026-12-08T08:15Z | T217 | gusta-session-start-go1208-6a5163c0 | 32ca8cddfba1 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T07:50Z | 2026-12-08T08:27Z | - | gusta-session-start-go1208-6a5163c0 | 32ca8cddfba1 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T08:26Z | 2026-12-08T08:26Z | - | gusta-session-start-admai-c65723dd | 57c717dca594 | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
@@ -59,8 +59,10 @@
 | T212 | go1208 | gusta-session-start-go1208-6a5163c0 | 02697a09e8cf | 2026-12-08T08:15Z |
 | T247 | admai | gusta-session-start-admai-c65723dd | 6c1171cee29d | 2026-12-08T08:23Z |
 | T248 | admai | gusta-session-start-admai-c65723dd | 449336392ffe | 2026-12-08T08:25Z |
+| T217 | go1208 | gusta-session-start-go1208-6a5163c0 | 32ca8cddfba1 | 2026-12-08T08:27Z |
 
 ## log
+- 261208 T217 done
 - 261208 T248 done
 - 261208 T247 done
 - 261208 gusta-update-ssot ADMIN r4 (ADMIN-5✎ ADMIN-7+ practice observe mode); gusta-create-task ADMIN → T247 T248
@@ -80,4 +82,3 @@
 - 261208 T243 done
 - 261208 T203 done
 - 261208 T242 done
-- 261208 T240 done
