@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import engine, { aiActor, aiOptions, builtInActions } from '../../src/games/boundary.ts';
+import engine, {
+  aiActor,
+  aiOptions,
+  aiQuestion,
+  builtInActions,
+  expertRanking,
+} from '../../src/games/boundary.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
@@ -196,6 +202,164 @@ describe('boundary AI seats', () => {
       expect(next.turn).toBeGreaterThan(state.turn);
       expect(JSON.stringify(builtInActions(state))).toBe(JSON.stringify(actions));
     }
+  });
+
+  it('plays only legal expert turns through whole two- and three-seat games', () => {
+    for (const [seed, count] of [
+      [11, 2],
+      [12, 3],
+    ] as const) {
+      const table = Array.from({ length: count }, (_, index) => ({
+        name: `e${String(index)}`,
+        bot: true,
+        botDifficulty: 'expert' as const,
+      }));
+      let state = engine.create({}, seed, table, 0).state;
+      for (let guard = 0; guard < 600 && state.phase !== 'finished'; guard += 1) {
+        if (state.phase === 'move') {
+          const mover = Number(defined(state.seats[state.index]).id.slice(1));
+          const [move, wall] = builtInActions(state);
+          state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
+        } else state = engine.advance(state, state.dueAt ?? 0).state;
+      }
+      expect(state.phase).toBe('finished');
+      expect(engine.result(state)?.scores).toHaveLength(count);
+    }
+    // Two whole matches of three-turn `expert` readings: about 4.4 s alone, past the 5 s default
+    // when the full workspace suite runs beside it.
+  }, 30_000);
+
+  it('ranks the eight options the expert reading starts from, best first', () => {
+    const state = toTurn(6);
+    const ranked = expertRanking(state, defined(state.seats[state.index]));
+    expect(ranked).toHaveLength(8);
+    const values = ranked.map((entry) => entry.value);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+    const [move, wall] = builtInActions(state) as [{ from: number; to: number }, { edge: string }];
+    const best = defined(values[0]);
+    const chosen = ranked.find(
+      (entry) =>
+        entry.prospect.edge === wall.edge &&
+        entry.prospect.move.from === move.from &&
+        entry.prospect.move.to === move.to,
+    );
+    expect(chosen?.value).toBe(best);
+  });
+
+  const asked = (state: State): NonNullable<ReturnType<typeof aiQuestion>> => {
+    const question = aiQuestion(state);
+    if (!question) throw new Error('no question');
+    return question;
+  };
+  const suffix =
+    / → (after it: cells you reach first \d+ vs rival \d+; sealed you \d+ vs rival \d+|board ends now, you \d+ vs rival \d+: you (WIN|LOSE))$/;
+
+  it('asks an AI seat about at most three of its legal options, leaving the state as it was', () => {
+    for (const state of [start(3), start(8, 3), toTurn(6), toTurn(7)]) {
+      const before = JSON.stringify(state);
+      const { context, options } = asked(state);
+      expect(JSON.stringify(state)).toBe(before);
+      const legal = aiOptions(state);
+      expect(options).toHaveLength(Math.min(3, legal.length));
+      for (const option of options) {
+        const same = defined(legal.find((entry) => entry.id === option.id));
+        expect(option.actions).toEqual(same.actions);
+        expect(option.text.startsWith(`${same.text} → `)).toBe(true);
+        expect(option.text.slice(same.text.length)).toMatch(suffix);
+      }
+      expect(context).toContain(
+        state.phase === 'setup' ? '\nPhase: placing pawns.' : '\nPhase: move and wall.',
+      );
+      expect(context).toMatch(/Cells you reach first now: you \d+, rival \d+\./);
+      expect(context).not.toMatch(/\bp\d\b|activeId/);
+    }
+  });
+
+  it('offers the top three of the expert ranking on a turn, in its order', () => {
+    for (const seed of [6, 7, 10]) {
+      const state = toTurn(seed);
+      const ranked = expertRanking(state, defined(state.seats[state.index])).slice(0, 3);
+      expect(asked(state).options.map((option) => option.actions)).toEqual(
+        ranked.map(({ prospect }) => [
+          { action: 'move', ...prospect.move },
+          { action: 'wall', edge: prospect.edge },
+        ]),
+      );
+    }
+  });
+
+  it('asks nothing on a wall step, a finished board or a turn without an AI seat', () => {
+    const state = toTurn(6);
+    const [move] = builtInActions(state);
+    expect(aiQuestion(accepted(state, aiSeat(state), defined(move)))).toBeNull();
+    expect(aiQuestion({ ...state, phase: 'finished' })).toBeNull();
+    const human = state.seats.findIndex((seat) => !seat.ai);
+    expect(aiQuestion({ ...state, index: human })).toBeNull();
+  });
+
+  it('draws the board as text with Y, R1 and R2 and no seat id', () => {
+    const state = start(1, 3);
+    state.seats.sort((a, b) => a.id.localeCompare(b.id));
+    Object.assign(state, {
+      phase: 'move',
+      index: 1,
+      walls: ['0:1', '24:31', '9:16', '47:48'],
+      pieces: [
+        { id: 'p1', color: 1, kind: 'square', cell: 0 },
+        { id: 'p1', color: 1, kind: 'circle', cell: 48 },
+        { id: 'p0', color: 0, kind: 'circle', cell: 24 },
+        { id: 'p0', color: 0, kind: 'square', cell: 8 },
+        { id: 'p2', color: 2, kind: 'square', cell: 12 },
+        { id: 'p2', color: 2, kind: 'circle', cell: 40 },
+      ],
+    });
+    const { context } = asked(state);
+    expect(context).toContain(
+      [
+        '     a   b   c   d   e   f   g',
+        '   +---+---+---+---+---+---+---+',
+        ' 1 |Y# | .   .   .   .   .   . |',
+        '   +   +   +   +   +   +   +   +',
+        ' 2 | .  R1#  .   .   .  R2#  . |',
+        '   +   +   +---+   +   +   +   +',
+        ' 3 | .   .   .   .   .   .   . |',
+        '   +   +   +   +   +   +   +   +',
+        ' 4 | .   .   .  R1o  .   .   . |',
+        '   +   +   +   +---+   +   +   +',
+        ' 5 | .   .   .   .   .   .   . |',
+        '   +   +   +   +   +   +   +   +',
+        ' 6 | .   .   .   .   .  R2o  . |',
+        '   +   +   +   +   +   +   +   +',
+        ' 7 | .   .   .   .   .   . |Yo |',
+        '   +---+---+---+---+---+---+---+',
+      ].join('\n'),
+    );
+    expect(context).toContain(
+      'Sealed territory now: you 0 cells, best rival 0 cells. Some area is still shared and open.',
+    );
+    expect(context).not.toMatch(/\bp\d\b|activeId/);
+  });
+
+  it('says who wins after an option that ends the board', () => {
+    const state = start(2);
+    const seat = state.seats.findIndex((entry) => entry.ai);
+    const me = defined(state.seats[seat]).id;
+    const rival = defined(state.seats[1 - seat]).id;
+    Object.assign(state, {
+      phase: 'move',
+      index: seat,
+      // Column a is walled off but for the a1|b1 side; the rival's pawns stand in it.
+      walls: ['7:8', '14:15', '21:22', '28:29', '35:36', '42:43'],
+      pieces: [
+        { id: rival, color: 0, kind: 'circle', cell: 7 },
+        { id: rival, color: 0, kind: 'square', cell: 21 },
+        { id: me, color: 1, kind: 'circle', cell: 2 },
+        { id: me, color: 1, kind: 'square', cell: 30 },
+      ],
+    });
+    expect(defined(asked(state).options[0]).text).toBe(
+      'move c1→b1, wall b1 west → board ends now, you 42 vs rival 7: you WIN',
+    );
   });
 
   it('leaves seats without ai as they were', () => {

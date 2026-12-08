@@ -99,6 +99,7 @@ describe('calibration harness', () => {
   // from the legacy 7×7 table until GAMES-20 re-measures it.
   // Equation Code left it at T221: its reference still plays nine cells, and the step's five to nine cells need the
   // reference to read the length, so its header alone still matches until GAMES-20 re-measures it.
+  // Wall Go's `expert` row was re-measured at T254 for the three-turn search; its other rows are the legacy table's.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],

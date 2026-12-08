@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { OPENROUTER_DECISIONS_URL, openRouterDecisions } from './openrouter.ts';
+import {
+  OPENROUTER_CHAT_URL,
+  OPENROUTER_DECISIONS_URL,
+  openRouterDecisions,
+} from './openrouter.ts';
 
 const KEY = 'sk-or-secret-key-123';
 const options = [
@@ -8,10 +12,18 @@ const options = [
 ];
 const request = (signal = new AbortController().signal) => ({
   model: 'typesafe/jev-1.14',
+  api: 'decision' as const,
   context: 'board',
   options,
   signal,
 });
+const chatRequest = (signal = new AbortController().signal) => ({
+  ...request(signal),
+  model: 'qwen/qwen4-35b-a3b',
+  api: 'chat' as const,
+});
+/** A chat completions 200 whose message holds `content`. */
+const replied = (content: unknown) => json({ choices: [{ message: { content } }] });
 
 interface Call {
   url: string;
@@ -69,8 +81,8 @@ describe('openRouterDecisions', () => {
         move: { type: 'choice', criteria: { o1: 'move A', o2: 'move B' } },
       },
     });
-    expect(typeof (body.questions as { move: { instructions: unknown } }).move.instructions).toBe(
-      'string',
+    expect((body.questions as { move: { instructions: unknown } }).move.instructions).toBe(
+      'You play Y on the board. Choose the option that gives you the best chance to win.',
     );
   });
 
@@ -137,5 +149,104 @@ describe('openRouterDecisions', () => {
       'AI decision failed · typesafe/jev-1.14 · AbortError',
     ]);
     expect(JSON.stringify([result, lines])).not.toContain(KEY);
+  });
+
+  describe('chat completions', () => {
+    it('posts the question with a reply format of the offered keys and plays the named option', async () => {
+      const { fetch, calls } = fakeFetch(() => replied('{"choice":"o2"}'));
+      const lines: string[] = [];
+      const result = await openRouterDecisions({
+        apiKey: KEY,
+        fetch,
+        log: (line) => lines.push(line),
+      }).decide(chatRequest());
+      expect(result).toEqual({
+        ok: true,
+        ranking: [{ id: 'move:3>11|wall:11:18', probability: 1 }],
+      });
+      expect(lines).toEqual([]);
+      expect(calls).toHaveLength(1);
+      expect(calls[0]?.url).toBe(OPENROUTER_CHAT_URL);
+      expect(calls[0]?.url).toBe('https://openrouter.ai/api/v1/chat/completions');
+      const headers = calls[0]?.init.headers as Record<string, string>;
+      expect(headers.Authorization).toBe(`Bearer ${KEY}`);
+      const body = JSON.parse(calls[0]?.init.body as string) as Record<string, unknown>;
+      expect(body).toEqual({
+        model: 'qwen/qwen4-35b-a3b',
+        messages: [
+          {
+            role: 'system',
+            content:
+              'You are a strong Wall Go player. Pick exactly one listed option. Reply with JSON only: {"choice":"<option key>"}.',
+          },
+          {
+            role: 'user',
+            content:
+              'board\n\nOptions (key: option):\no1: move A\no2: move B\n\nWhich option gives you the best chance to win? Reply {"choice":"oN"}.',
+          },
+        ],
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
+            name: 'pick',
+            strict: true,
+            schema: {
+              type: 'object',
+              properties: { choice: { type: 'string', enum: ['o1', 'o2'] } },
+              required: ['choice'],
+              additionalProperties: false,
+            },
+          },
+        },
+        reasoning: { enabled: false },
+        max_tokens: 2000,
+      });
+    });
+
+    it('falls back to a bare option key in the reply', async () => {
+      const { fetch } = fakeFetch(() => replied('I pick o1.'));
+      const result = await openRouterDecisions({ apiKey: KEY, fetch }).decide(chatRequest());
+      expect(result).toEqual({
+        ok: true,
+        ranking: [{ id: 'move:3>10|wall:10:17', probability: 1 }],
+      });
+    });
+
+    it.each([
+      [
+        'a non-2xx status',
+        () => json({ error: { code: 429, message: 'Rate limited' } }, 429),
+        'HTTP 429 Rate limited',
+      ],
+      ['a body that is not JSON', () => new Response('nope'), 'unreadable answer (chat)'],
+      ['a reply without text', () => replied(null), 'unreadable answer (chat)'],
+      ['a reply with no key', () => replied('{"choice":"best"}'), 'unreadable answer (chat)'],
+      ['a key outside the list', () => replied('{"choice":"o3"}'), 'unreadable answer (chat)'],
+    ])('fails on %s, logs a short reason and never the key', async (_name, answer, reason) => {
+      const { fetch } = fakeFetch(answer);
+      const lines: string[] = [];
+      const result = await openRouterDecisions({
+        apiKey: KEY,
+        fetch,
+        log: (line) => lines.push(line),
+      }).decide(chatRequest());
+      expect(result).toEqual({ ok: false, reason: 'failed' });
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('qwen/qwen4-35b-a3b');
+      expect(lines[0]).toContain(reason);
+      expect(JSON.stringify([result, lines])).not.toContain(KEY);
+    });
+
+    it('masks the key if an error message echoes it', async () => {
+      const { fetch } = fakeFetch(() =>
+        json({ error: { code: 401, message: `bad key ${KEY}` } }, 401),
+      );
+      const lines: string[] = [];
+      await openRouterDecisions({ apiKey: KEY, fetch, log: (line) => lines.push(line) }).decide(
+        chatRequest(),
+      );
+      expect(lines[0]).toContain('HTTP 401 bad key ***');
+      expect(lines.join('')).not.toContain(KEY);
+    });
   });
 });

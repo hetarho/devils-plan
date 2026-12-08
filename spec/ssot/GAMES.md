@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r37 | Original family games inspired by the previously researched Season 3 catalogue
+> r38 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -105,7 +105,8 @@
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
   - The `expert` bot reads three turns ahead on a move-and-wall turn: its own 8 best moves by a one-turn reading, the next seat's 5 best replies to each, then the following seat's 4 best, valued at the end by the same board reading and pruned where a branch cannot change its choice ← measured 261208: against the two-turn `expert` it won 39 of 40 two-player games, beside two of them it survived 30 of 30 three-player games, at about 0.1 s a move at most →~GAMES-11
-    - The following seat is the bot itself on two seats and the second rival on three. Every rival is read as playing against the bot. A move that ends the board takes its final value there. Equal best values are drawn by the game's random draw.
+    - The following seat is the bot itself on two seats and the second rival on three. Every rival is read as playing against the bot. A move that ends the board takes its final value there.
+    - Equal best values go to the move ranked earlier by the one-turn reading, with no random draw ← measured 261208 over three seed sets of 40 two-player games against the two-turn `expert`, seats alternating: 118 of 120 wins, against 105 of 120 when equal values were drawn at random
     - Its placement, the lower levels and the board reading stay. GAMES-20 tunes `normal` and is unaffected; `expert` only rises above its floor. →~GAMES-20
     - No reading deeper than three turns ← four or five cost 0.3–0.6 s a move, which the server computes in line with every room
 
@@ -247,6 +248,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r38 261208 GAMES-14✎ the `expert` three-turn reading drew equal best values at random → takes the move ranked earlier by the one-turn reading.
 - r37 261208 GAMES-14✎ the `expert` bot read its 8 best moves against 4 rival replies (two turns) → three turns: 8 of its own, 5 replies of the next seat, 4 of the following seat, pruned; placement, lower levels and the board reading unchanged.
 - r36 261208 GAMES-11✎ practice: one bot level for every computer seat → one menu per computer seat, named 컴퓨터 1, 컴퓨터 2 … in seat order, each kept on return to the picker and on 한 판 더; a start with one level for all is still accepted.
 - r35 261208 GAMES-10✎ GAMES-1✎ Spot the Difference as a grid of prop photos removed, replaced, turned and recoloured → one illustrated scene of 4×4 regions in three states each, marked with X after a look, its shown part, changes, marks and look time set by step.

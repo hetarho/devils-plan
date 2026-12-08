@@ -5,17 +5,24 @@ import type { DecisionClient, DecisionRequest, DecisionResult } from './decision
 // logged. The timeout is the caller's `signal`: no second timer here. Tests inject `fetch` and never reach
 // the network.
 //
+// A chat model is asked through chat completions instead (ADMIN-3): the same question, a reply format that allows
+// only the offered keys, reasoning off, and the named option comes back as the whole ranking.
+//
 // Contract (OpenRouter docs, api/reference/decisions, alpha, read 261208): the body is
 // `{ model, state, questions: { <key>: { type: 'choice', instructions, criteria: { <option>: text } } } }`
 // and a 200 answers `{ answers: { <key>: { type: 'choice', choice, probabilities: { <option>: p } } } }`;
 // an answer of `type: 'refusal'` carries no choice. Errors answer `{ error: { code, message } }`.
 
 export const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
+export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 /** The one question every request asks. */
 export const QUESTION = 'move';
 const INSTRUCTIONS =
-  'You play the seat whose id is `activeId` in the view. Choose the option that gives that seat the best chance to win.';
+  'You play Y on the board. Choose the option that gives you the best chance to win.';
+const CHAT_SYSTEM =
+  'You are a strong Wall Go player. Pick exactly one listed option. Reply with JSON only: {"choice":"<option key>"}.';
+const CHAT_MAX_TOKENS = 2000;
 
 export interface OpenRouterDeps {
   apiKey: string;
@@ -45,6 +52,53 @@ export function toRequestBody(request: Pick<DecisionRequest, 'model' | 'context'
       },
     },
   };
+}
+
+/** A chat completions body: the question as the user message and a reply format of exactly the offered keys. */
+export function toChatBody(request: Pick<DecisionRequest, 'model' | 'context' | 'options'>) {
+  const keys = request.options.map((_, index) => optionKey(index));
+  const lines = request.options.map(({ text }, index) => `${optionKey(index)}: ${text}`);
+  return {
+    model: request.model,
+    messages: [
+      { role: 'system', content: CHAT_SYSTEM },
+      {
+        role: 'user',
+        content: `${request.context}\n\nOptions (key: option):\n${lines.join('\n')}\n\nWhich option gives you the best chance to win? Reply {"choice":"oN"}.`,
+      },
+    ],
+    response_format: {
+      type: 'json_schema',
+      json_schema: {
+        name: 'pick',
+        strict: true,
+        schema: {
+          type: 'object',
+          properties: { choice: { type: 'string', enum: keys } },
+          required: ['choice'],
+          additionalProperties: false,
+        },
+      },
+    },
+    reasoning: { enabled: false },
+    max_tokens: CHAT_MAX_TOKENS,
+  };
+}
+
+/** The option a chat reply names, as a one-entry ranking; a key that was not offered is unreadable. */
+export function fromChatResponse(
+  body: unknown,
+  options: readonly { id: string }[],
+): Ranking | undefined {
+  const choices = (body as { choices?: unknown } | null)?.choices;
+  const first = Array.isArray(choices)
+    ? (choices[0] as { message?: { content?: unknown } })
+    : undefined;
+  const content = first?.message?.content;
+  if (typeof content !== 'string') return undefined;
+  const key = /"choice"\s*:\s*"(o\d+)"/.exec(content)?.[1] ?? /\bo\d+\b/.exec(content)?.[0];
+  const option = options.find((_, index) => optionKey(index) === key);
+  return option ? [{ id: option.id, probability: 1 }] : undefined;
 }
 
 /** The options' probabilities from a 200 body, by option id, highest first; anything else is unreadable. */
@@ -84,7 +138,8 @@ export function openRouterDecisions(deps: OpenRouterDeps): DecisionClient {
   return {
     async decide(request) {
       try {
-        const response = await send(OPENROUTER_DECISIONS_URL, {
+        const chat = request.api === 'chat';
+        const response = await send(chat ? OPENROUTER_CHAT_URL : OPENROUTER_DECISIONS_URL, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${apiKey}`,
@@ -92,7 +147,7 @@ export function openRouterDecisions(deps: OpenRouterDeps): DecisionClient {
             // HTTP header values are ByteString; the Korean site name travels percent-encoded.
             'X-Title': encodeURIComponent('두뇌게임'),
           },
-          body: JSON.stringify(toRequestBody(request)),
+          body: JSON.stringify(chat ? toChatBody(request) : toRequestBody(request)),
           signal: request.signal,
         });
         const body: unknown = await response.json().catch(() => undefined);
@@ -104,7 +159,11 @@ export function openRouterDecisions(deps: OpenRouterDeps): DecisionClient {
           );
           return failed;
         }
-        const ranking = fromResponse(body, request.options);
+        const ranking = (chat ? fromChatResponse : fromResponse)(body, request.options);
+        if (!ranking && chat) {
+          report(request.model, 'unreadable answer (chat)');
+          return failed;
+        }
         if (!ranking) {
           const answer = (body as { answers?: Record<string, { type?: unknown }> } | undefined)
             ?.answers?.[QUESTION];
