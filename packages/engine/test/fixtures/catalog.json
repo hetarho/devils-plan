@@ -537,199 +537,306 @@
     }
   ],
   "botLevelIds": ["beginner", "easy", "normal", "hard", "expert"],
-  "gameLevelIds": ["easy", "normal", "hard"],
+  "gameLevelIds": ["1", "2", "3", "4", "5"],
   "levelLabels": {
-    "easy": "쉬움",
-    "normal": "보통",
-    "hard": "어려움"
+    "1": "1 입문",
+    "2": "2 쉬움",
+    "3": "3 보통",
+    "4": "4 어려움",
+    "5": "5 방송"
   },
   "levelValues": {
     "branch-choice": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "cube-count": {
-      "easy": {
+      "1": {
         "size": 4,
         "height": 3,
         "cubes": [13, 23]
       },
-      "normal": {
+      "2": {
+        "size": 4,
+        "height": 3,
+        "cubes": [13, 23]
+      },
+      "3": {
         "size": 5,
         "height": 4,
         "cubes": [24, 38]
       },
-      "hard": {
+      "4": {
+        "size": 6,
+        "height": 5,
+        "cubes": [39, 58]
+      },
+      "5": {
         "size": 6,
         "height": 5,
         "cubes": [39, 58]
       }
     },
     "rect-sum": {
-      "easy": {
+      "1": {
         "size": 4,
         "blank": 50,
         "negative": false
       },
-      "normal": {
+      "2": {
+        "size": 4,
+        "blank": 50,
+        "negative": false
+      },
+      "3": {
         "size": 6,
         "blank": 40,
         "negative": false
       },
-      "hard": {
+      "4": {
+        "size": 8,
+        "blank": 30,
+        "negative": true
+      },
+      "5": {
         "size": 8,
         "blank": 30,
         "negative": true
       }
     },
     "memory-hands": {
-      "easy": {
+      "1": {
         "observe": 24
       },
-      "normal": {
+      "2": {
+        "observe": 24
+      },
+      "3": {
         "observe": 20
       },
-      "hard": {
+      "4": {
+        "observe": 14
+      },
+      "5": {
         "observe": 14
       }
     },
     "shelf": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "vault": {
-      "easy": {
+      "1": {
         "keyShape": "일자 3칸",
         "panel": 7,
         "flip": false
       },
-      "normal": {
+      "2": {
+        "keyShape": "일자 3칸",
+        "panel": 7,
+        "flip": false
+      },
+      "3": {
         "keyShape": "ㄱ자 4칸",
         "panel": 8,
         "flip": true
       },
-      "hard": {
+      "4": {
+        "keyShape": "ㄱ자 4칸",
+        "panel": 8,
+        "flip": true
+      },
+      "5": {
         "keyShape": "ㄱ자 4칸",
         "panel": 8,
         "flip": true
       }
     },
     "market": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "circuit": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "piece-fit": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "spot-diff": {
-      "easy": {
+      "1": {
         "watch": 200,
         "turned": 0
       },
-      "normal": {
+      "2": {
+        "watch": 200,
+        "turned": 0
+      },
+      "3": {
         "watch": 180,
         "turned": 1
       },
-      "hard": {
+      "4": {
+        "watch": 100,
+        "turned": 2
+      },
+      "5": {
         "watch": 100,
         "turned": 2
       }
     },
     "secret-code": {
-      "easy": {
+      "1": {
         "basic": 6,
         "lowestNumber": true,
         "shapeFirst": false
       },
-      "normal": {
+      "2": {
+        "basic": 6,
+        "lowestNumber": true,
+        "shapeFirst": false
+      },
+      "3": {
         "basic": 6,
         "lowestNumber": false,
         "shapeFirst": false
       },
-      "hard": {
+      "4": {
+        "basic": 5,
+        "lowestNumber": false,
+        "shapeFirst": true
+      },
+      "5": {
         "basic": 5,
         "lowestNumber": false,
         "shapeFirst": true
       }
     },
     "gem-exchange": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "loop-fence": {
-      "easy": {
+      "1": {
         "width": 4,
         "height": 4,
-        "clues": 16
+        "clues": 16,
+        "limit": 15
       },
-      "normal": {
+      "2": {
+        "width": 4,
+        "height": 4,
+        "clues": 16,
+        "limit": 15
+      },
+      "3": {
         "width": 5,
         "height": 5,
-        "clues": 19
+        "clues": 19,
+        "limit": 15
       },
-      "hard": {
+      "4": {
         "width": 7,
         "height": 6,
-        "clues": 26
+        "clues": 26,
+        "limit": 30
+      },
+      "5": {
+        "width": 7,
+        "height": 6,
+        "clues": 26,
+        "limit": 60
       }
     },
     "coin-trace": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "magic": {
-      "easy": {
+      "1": {
         "given": 14
       },
-      "normal": {
+      "2": {
+        "given": 14
+      },
+      "3": {
         "given": 0
       },
-      "hard": {
+      "4": {
+        "given": 0
+      },
+      "5": {
         "given": 0
       }
     },
     "auction-mosaic": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "symmetric": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "boundary": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "word-compass": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "flag-memory": {
-      "easy": {
+      "1": {
         "seen": 6,
         "duration": 1.7,
-        "repeats": 2,
+        "repeats": 3,
         "choices": 12,
         "picks": 3,
         "lookalike": false
       },
-      "normal": {
+      "2": {
+        "seen": 6,
+        "duration": 1.7,
+        "repeats": 3,
+        "choices": 12,
+        "picks": 3,
+        "lookalike": false
+      },
+      "3": {
         "seen": 10,
         "duration": 1,
         "repeats": 3,
@@ -737,62 +844,88 @@
         "picks": 5,
         "lookalike": false
       },
-      "hard": {
+      "4": {
         "seen": 12,
         "duration": 1,
-        "repeats": 2,
+        "repeats": 3,
+        "choices": 30,
+        "picks": 6,
+        "lookalike": true
+      },
+      "5": {
+        "seen": 12,
+        "duration": 1,
+        "repeats": 3,
         "choices": 30,
         "picks": 6,
         "lookalike": true
       }
     },
     "equation-tower": {
-      "easy": {
+      "1": {
         "depth": 1
       },
-      "normal": {
+      "2": {
+        "depth": 1
+      },
+      "3": {
         "depth": 2
       },
-      "hard": {
+      "4": {
+        "depth": 3
+      },
+      "5": {
         "depth": 3
       }
     },
     "link-auction": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "draw-limit": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "gradation": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "card-program": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "color-path": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     },
     "equation-code": {
-      "easy": {},
-      "normal": {},
-      "hard": {}
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {}
     }
   },
   "levelRows": {
     "branch-choice": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -846,7 +979,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -900,7 +1033,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -960,7 +1093,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1023,7 +1156,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1077,7 +1210,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1137,7 +1270,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1191,7 +1324,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1254,7 +1387,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1308,7 +1441,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1369,7 +1502,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1430,7 +1563,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1486,7 +1619,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1526,7 +1659,7 @@
             {
               "key": "negative",
               "label": "음수 숫자",
-              "text": "어려움에서 있음",
+              "text": "4 어려움·5 방송에서 있음",
               "stage": "rect-sum",
               "stageName": "네모 세기"
             },
@@ -1544,7 +1677,7 @@
     "cube-count": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1564,7 +1697,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1584,7 +1717,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1607,7 +1740,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1632,7 +1765,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1652,7 +1785,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1675,7 +1808,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1695,7 +1828,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1720,7 +1853,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1740,7 +1873,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1763,7 +1896,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1786,7 +1919,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1808,7 +1941,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1832,7 +1965,7 @@
     "rect-sum": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1852,7 +1985,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1872,7 +2005,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1894,7 +2027,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1919,7 +2052,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1939,7 +2072,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1961,7 +2094,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -1981,7 +2114,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2006,7 +2139,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2026,7 +2159,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2049,7 +2182,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2072,7 +2205,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2094,7 +2227,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "size",
@@ -2109,7 +2242,7 @@
             {
               "key": "negative",
               "label": "음수 숫자",
-              "text": "어려움에서 있음"
+              "text": "4 어려움·5 방송에서 있음"
             }
           ]
         }
@@ -2118,7 +2251,7 @@
     "memory-hands": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2128,7 +2261,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2138,7 +2271,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2149,7 +2282,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2162,7 +2295,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2172,7 +2305,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2183,7 +2316,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2193,7 +2326,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2206,7 +2339,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2216,7 +2349,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2227,7 +2360,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2238,7 +2371,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2250,7 +2383,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "observe",
@@ -2264,61 +2397,61 @@
     "shelf": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -2326,7 +2459,7 @@
     "vault": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2346,7 +2479,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2366,7 +2499,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2389,7 +2522,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2414,7 +2547,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2434,7 +2567,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2457,7 +2590,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2477,7 +2610,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2499,7 +2632,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2519,7 +2652,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2542,7 +2675,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2562,7 +2695,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2584,7 +2717,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "keyShape",
@@ -2599,7 +2732,7 @@
             {
               "key": "flip",
               "label": "조각 뒤집기 필요",
-              "text": "보통·어려움에서 있음"
+              "text": "3 보통·4 어려움·5 방송에서 있음"
             }
           ]
         }
@@ -2608,61 +2741,61 @@
     "market": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -2670,61 +2803,61 @@
     "circuit": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -2732,61 +2865,61 @@
     "piece-fit": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -2794,7 +2927,7 @@
     "spot-diff": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2809,7 +2942,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2824,7 +2957,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2841,7 +2974,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2860,7 +2993,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2875,7 +3008,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2892,7 +3025,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2907,7 +3040,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2926,7 +3059,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2941,7 +3074,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2958,7 +3091,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2975,7 +3108,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -2992,7 +3125,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "watch",
@@ -3011,7 +3144,7 @@
     "secret-code": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3031,7 +3164,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3051,7 +3184,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3072,7 +3205,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3097,7 +3230,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3117,7 +3250,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3138,7 +3271,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3158,7 +3291,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3182,7 +3315,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3202,7 +3335,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3225,7 +3358,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3247,7 +3380,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3269,7 +3402,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "basic",
@@ -3279,12 +3412,12 @@
             {
               "key": "lowestNumber",
               "label": "가장 작은 카드의 번호 공개",
-              "text": "쉬움에서 있음"
+              "text": "1 입문·2 쉬움에서 있음"
             },
             {
               "key": "shapeFirst",
               "label": "자리 단서는 색·모양부터",
-              "text": "어려움에서 있음"
+              "text": "4 어려움·5 방송에서 있음"
             }
           ]
         }
@@ -3293,61 +3426,61 @@
     "gem-exchange": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -3355,7 +3488,7 @@
     "loop-fence": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3371,11 +3504,16 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "16개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3391,11 +3529,16 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "16개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3414,11 +3557,16 @@
               "label": "숫자 칸",
               "text": "16개",
               "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3436,6 +3584,12 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "16개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
               "change": "down"
             }
           ]
@@ -3443,7 +3597,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3459,11 +3613,16 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "19개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3482,11 +3641,16 @@
               "label": "숫자 칸",
               "text": "19개",
               "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3502,11 +3666,16 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "19개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
             }
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3524,6 +3693,12 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "19개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
               "change": "down"
             }
           ]
@@ -3531,7 +3706,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3547,11 +3722,16 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "26개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3569,12 +3749,18 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "26개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
               "change": "up"
             }
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3593,11 +3779,17 @@
               "label": "숫자 칸",
               "text": "26개",
               "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
             }
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3613,13 +3805,18 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "26개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         }
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "width",
@@ -3635,6 +3832,11 @@
               "key": "clues",
               "label": "숫자 칸",
               "text": "16~26개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15~60분"
             }
           ]
         }
@@ -3643,61 +3845,61 @@
     "coin-trace": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -3705,7 +3907,7 @@
     "magic": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3715,7 +3917,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3725,7 +3927,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3736,7 +3938,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3749,7 +3951,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3759,7 +3961,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3770,7 +3972,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3780,7 +3982,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3792,7 +3994,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3802,7 +4004,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3813,7 +4015,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3823,7 +4025,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3835,7 +4037,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "given",
@@ -3849,61 +4051,61 @@
     "auction-mosaic": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -3911,61 +4113,61 @@
     "symmetric": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -3973,61 +4175,61 @@
     "boundary": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4035,61 +4237,61 @@
     "word-compass": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4097,7 +4299,7 @@
     "flag-memory": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4108,11 +4310,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1.7초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4132,7 +4329,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4143,11 +4340,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1.7초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4167,7 +4359,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4180,12 +4372,6 @@
               "label": "한 장 보는 시간",
               "text": "1.7초",
               "change": "up"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번",
-              "change": "down"
             },
             {
               "key": "choices",
@@ -4207,7 +4393,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4220,11 +4406,6 @@
               "label": "한 장 보는 시간",
               "text": "1.7초",
               "change": "up"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4249,7 +4430,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4260,11 +4441,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "3번"
             },
             {
               "key": "choices",
@@ -4284,7 +4460,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4297,12 +4473,6 @@
               "label": "한 장 보는 시간",
               "text": "1초",
               "change": "down"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "3번",
-              "change": "up"
             },
             {
               "key": "choices",
@@ -4324,7 +4494,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4335,11 +4505,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "3번"
             },
             {
               "key": "choices",
@@ -4359,7 +4524,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4371,12 +4536,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "3번",
-              "change": "up"
             },
             {
               "key": "choices",
@@ -4401,7 +4560,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4412,11 +4571,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4436,7 +4590,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4449,11 +4603,6 @@
               "label": "한 장 보는 시간",
               "text": "1초",
               "change": "down"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4476,7 +4625,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4488,12 +4637,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번",
-              "change": "down"
             },
             {
               "key": "choices",
@@ -4516,7 +4659,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4527,11 +4670,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2번"
             },
             {
               "key": "choices",
@@ -4553,7 +4691,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "seen",
@@ -4564,11 +4702,6 @@
               "key": "duration",
               "label": "한 장 보는 시간",
               "text": "1~1.7초"
-            },
-            {
-              "key": "repeats",
-              "label": "국기 영상 반복",
-              "text": "2~3번"
             },
             {
               "key": "choices",
@@ -4583,7 +4716,7 @@
             {
               "key": "lookalike",
               "label": "비슷한 국기끼리 출제",
-              "text": "어려움에서 있음"
+              "text": "4 어려움·5 방송에서 있음"
             }
           ]
         }
@@ -4592,7 +4725,7 @@
     "equation-tower": {
       "easy": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4602,7 +4735,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4612,7 +4745,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4623,7 +4756,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4636,7 +4769,7 @@
       },
       "normal": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4646,7 +4779,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4657,7 +4790,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4667,7 +4800,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4680,7 +4813,7 @@
       },
       "hard": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4690,7 +4823,7 @@
           ]
         },
         "from_easy": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4701,7 +4834,7 @@
           ]
         },
         "from_normal": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4712,7 +4845,7 @@
           ]
         },
         "from_hard": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4724,7 +4857,7 @@
       },
       "random": {
         "plain": {
-          "same": false,
+          "none": false,
           "rows": [
             {
               "key": "depth",
@@ -4738,61 +4871,61 @@
     "link-auction": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4800,61 +4933,61 @@
     "draw-limit": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4862,61 +4995,61 @@
     "gradation": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4924,61 +5057,61 @@
     "card-program": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -4986,61 +5119,61 @@
     "color-path": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
@@ -5048,83 +5181,97 @@
     "equation-code": {
       "easy": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "normal": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "hard": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_easy": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_normal": {
-          "same": true,
+          "none": true,
           "rows": []
         },
         "from_hard": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       },
       "random": {
         "plain": {
-          "same": true,
+          "none": true,
           "rows": []
         }
       }
     }
   },
   "cubeDifficulties": {
-    "easy": {
-      "label": "쉬움",
+    "1": {
+      "label": "1 입문",
       "size": 4,
       "height": 3,
       "min": 13,
       "max": 23
     },
-    "normal": {
-      "label": "보통",
+    "2": {
+      "label": "2 쉬움",
+      "size": 4,
+      "height": 3,
+      "min": 13,
+      "max": 23
+    },
+    "3": {
+      "label": "3 보통",
       "size": 5,
       "height": 4,
       "min": 24,
       "max": 38
     },
-    "hard": {
-      "label": "어려움",
+    "4": {
+      "label": "4 어려움",
+      "size": 6,
+      "height": 5,
+      "min": 39,
+      "max": 58
+    },
+    "5": {
+      "label": "5 방송",
       "size": 6,
       "height": 5,
       "min": 39,
@@ -5152,7 +5299,7 @@
     }
   },
   "unknownGameRows": {
-    "same": false,
+    "none": false,
     "rows": []
   }
 }

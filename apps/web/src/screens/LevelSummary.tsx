@@ -65,10 +65,10 @@ export interface LevelSummaryProps {
 }
 
 function LevelList({ gameId, level, previous }: LevelSummaryProps) {
-  const { same, rows } = levelRows(gameId, level, previous === undefined ? {} : { previous });
+  const { none, rows } = levelRows(gameId, level, previous === undefined ? {} : { previous });
   return (
     <div className="level-sheet">
-      {same && <p>{SAME_TEXT}</p>}
+      {none && <p>{SAME_TEXT}</p>}
       {groupRows(rows).map((group) => (
         <Fragment key={group.stage ?? ''}>
           {group.stageName && <h3>{group.stageName}</h3>}
@@ -93,9 +93,9 @@ export function LevelSummary(props: LevelSummaryProps) {
   const line = useRef<HTMLSpanElement>(null);
   const [clipped, setClipped] = useState(false);
   const [open, setOpen] = useState(false);
-  const { same, rows } = gameId
+  const { none, rows } = gameId
     ? levelRows(gameId, level, previous === undefined ? {} : { previous })
-    : { same: false, rows: [] };
+    : { none: false, rows: [] };
 
   useEffect(() => {
     const node = block.current;
@@ -117,7 +117,7 @@ export function LevelSummary(props: LevelSummaryProps) {
   }, [gameId, level, previous]);
 
   const groups = groupRows(rows);
-  const text = same
+  const text = none
     ? SAME_TEXT
     : groups
         .map((group) =>
@@ -138,7 +138,7 @@ export function LevelSummary(props: LevelSummaryProps) {
     >
       {gameId && (
         <span className="level-line" ref={line} title={text}>
-          {same
+          {none
             ? SAME_TEXT
             : groups.map((group, index) => (
                 <Fragment key={group.stage ?? ''}>

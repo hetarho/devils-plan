@@ -126,6 +126,26 @@ describe('loop-fence play', () => {
     expect(over.result?.messages?.p0).toBe('마지막까지 완성하지 못했어요.');
   });
 
+  it.each([
+    ['1', 15],
+    ['2', 15],
+    ['3', 15],
+    ['4', 30],
+    ['5', 60],
+    ['normal', 15],
+    ['hard', 60],
+  ])('closes the race at the limit of step %s: %i minutes', (difficulty, minutes) => {
+    const record = defined(records[0]);
+    const options = { ...(record.options as object), difficulty };
+    const people = record.seats.map((seat) => ({ ...seat, bot: false }));
+    const begun = engine.create(options, record.seed, people, 0).state;
+    const minute = 60 * 1000;
+    expect(begun.dueAt).toBe(minutes * minute);
+    const early = engine.advance(begun, minutes * minute - 1).state;
+    expect(early.phase).toBe('work');
+    expect(engine.advance(early, minutes * minute).state.phase).toBe('finished');
+  });
+
   it('gives the race to the seat that stays when the other leaves', () => {
     const left = engine.leave(started(), 1, 10).state;
     expect(left.phase).toBe('finished');

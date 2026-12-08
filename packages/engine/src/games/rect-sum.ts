@@ -3,7 +3,7 @@
 // for that board. Teams of three form first when the table seats enough people.
 
 import { botLevel, levelTable, type BotLevel } from '../bots.ts';
-import { levelValues, type GameLevel } from '../levels.ts';
+import { DEFAULT_GAME_LEVEL, levelValues, type GameLevel } from '../levels.ts';
 import { createRng, int, pick, type RngState } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -464,7 +464,7 @@ function create(
   seats: readonly SeatInfo[],
   now: Millis,
 ): RectState {
-  const difficulty = options.difficulty ?? 'normal';
+  const difficulty = options.difficulty ?? DEFAULT_GAME_LEVEL;
   const { botDifficulty } = options;
   const exile = options.matchVariant === 'exile';
   const game: RectState = {

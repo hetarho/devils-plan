@@ -3,7 +3,7 @@
 // scenes are scored; only a tie on the elimination line is replayed, by the tied seats.
 
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
-import { levelValues, type GameLevel } from '../levels.ts';
+import { DEFAULT_GAME_LEVEL, levelValues, type GameLevel } from '../levels.ts';
 import { createRng, int, shuffle, type RngState } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -300,7 +300,7 @@ function create(
   const { botDifficulty } = options;
   const game: SpotState = {
     rng: createRng(seed),
-    difficulty: options.difficulty ?? 'normal',
+    difficulty: options.difficulty ?? DEFAULT_GAME_LEVEL,
     botDifficulty,
     botWait: botWait[botLevel(undefined, botDifficulty)],
     phase: 'observe',

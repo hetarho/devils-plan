@@ -24,7 +24,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T200 | Engine: five game steps in the level table | GAMES | - | todo | - |
 | T201 | Contracts and server: five game steps, older names still accepted | GAMES PLAY | T200 | todo | - |
 | T202 | Web picker and status: five steps or "-" | GAMES DESIGN | T201 | todo | - |
 | T203 | Web 한 판 더: five steps or "-" | GAMES PLAY | T202 | todo | - |
@@ -55,4 +54,4 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
-- gusta-implement-task T200
+- gusta-implement-task T201 T204 T205

@@ -1,6 +1,6 @@
 // Loop Fence (울타리 치기), ported from the `fenceMatch` of games/matches/workbench-fence.mjs (ARCH-7, ARCH-13).
 // Every seat privately draws one closed loop on the same board of clue cells and presses the buzzer; a buzz on
-// a wrong answer passes nobody. The race ends when a single seat is left working or after fifteen minutes.
+// a wrong answer passes nobody. The race ends when a single seat is left working or at its step's limit (15, 15, 15, 30 or 60 minutes).
 
 import { botLevel, levelTable } from '../bots.ts';
 import { levelValues } from '../levels.ts';
@@ -12,7 +12,6 @@ import {
   closeRace,
   finishSeat,
   leaveRace,
-  RACE_LIMIT,
   raceBoard,
   raceDeadline,
   seatOf,
@@ -165,11 +164,12 @@ function create(
   const difficulty = options.difficulty ?? 'normal';
   const botDifficulty = options.botDifficulty ?? difficulty;
   const values = levelValues('loop-fence', difficulty);
-  const [width, height, clues] = [values.width, values.height, values.clues] as [
-    number,
-    number,
-    number,
-  ];
+  const [width, height, clues, limit] = [
+    values.width,
+    values.height,
+    values.clues,
+    values.limit,
+  ] as [number, number, number, number];
   const rng = createRng(seed);
   const { outer, hints } = seededFence(width, height, clues, rng);
   return {
@@ -183,7 +183,7 @@ function create(
     seats: seats.length,
     order: [],
     gone: [],
-    dueAt: now + RACE_LIMIT,
+    dueAt: now + limit * 60_000,
     botDifficulty,
     players: seats.map(({ name, bot, botDifficulty: level }, index) => ({
       id: seatId(index),

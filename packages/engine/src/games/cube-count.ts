@@ -2,7 +2,7 @@
 // (ARCH-7, ARCH-13): one assembly turns at a constant rate, seats enter the total cube count, a wrong guess locks
 // the seat for 20 seconds, and the board closes once all but one seat has solved it (PLAY-6).
 
-import { DIFFICULTIES, type CubeDifficulty, type GameLevel } from '../levels.ts';
+import { DEFAULT_GAME_LEVEL, DIFFICULTIES, toGameLevel, type CubeDifficulty } from '../levels.ts';
 import { createRng, int, type RngState } from '../rng.ts';
 import { challenge, numberInput } from '../toolkit.ts';
 import { observationEngine, type ObservationPuzzle } from './shared/observation.ts';
@@ -94,7 +94,7 @@ function cubeKey(board: Board): string {
 
 /** The first assembly of a seed, as the legacy `createQuiz(seed, { rounds: 1 })[0]`; Either Or's cube stage uses it. */
 export function cubePuzzle(seed: number, level: string): { board: Board; answer: number } {
-  return createPuzzle(createRng(seed), DIFFICULTIES[level as GameLevel]);
+  return createPuzzle(createRng(seed), DIFFICULTIES[toGameLevel(level) ?? DEFAULT_GAME_LEVEL]);
 }
 
 function quiz(
@@ -104,7 +104,7 @@ function quiz(
   history: unknown[],
 ): ObservationPuzzle[] {
   const rng = createRng(seed);
-  const difficulty = DIFFICULTIES[level as GameLevel];
+  const difficulty = DIFFICULTIES[toGameLevel(level) ?? DEFAULT_GAME_LEVEL];
   return Array.from({ length: rounds }, () => {
     let puzzle = createPuzzle(rng, difficulty);
     let key = cubeKey(puzzle.board);

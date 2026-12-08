@@ -207,7 +207,7 @@ describe('game picker', () => {
     const either = levelRows('branch-choice', 'normal');
     const groups = groupRows(either.rows);
     expect(groups.map((group) => group.stage)).toEqual(['cube-count', 'rect-sum', 'memory-hands']);
-    expect(levelRows('symmetric', 'normal')).toEqual({ same: true, rows: [] });
+    expect(levelRows('symmetric', 'normal')).toEqual({ none: true, rows: [] });
     // Every catalogue game has a level entry, so the summary never reads an unknown game.
     for (const game of GAMES) expect(() => levelRows(game.id, 'normal')).not.toThrow();
   });
