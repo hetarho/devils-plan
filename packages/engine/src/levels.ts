@@ -1,34 +1,69 @@
 // The one table of game-difficulty values (GAMES-21), ported from public/game-levels.js and the difficulty
 // options of public/puzzles.js. The rules read their numbers here and the views show the same rows.
 
+import type { BotLevel } from './bots.ts';
 import { GAME_BY_ID } from './catalog.ts';
 
-export const GAME_LEVEL_IDS = Object.freeze(['easy', 'normal', 'hard'] as const);
+export const GAME_LEVEL_IDS = Object.freeze(['1', '2', '3', '4', '5'] as const);
 export type GameLevel = (typeof GAME_LEVEL_IDS)[number];
 
+/** The step a new room and a new practice start at (GAMES-21). */
+export const DEFAULT_GAME_LEVEL: GameLevel = '3';
+
 export const LEVEL_LABELS: Readonly<Record<GameLevel, string>> = Object.freeze({
-  easy: '쉬움',
-  normal: '보통',
-  hard: '어려움',
+  '1': '1 입문',
+  '2': '2 쉬움',
+  '3': '3 보통',
+  '4': '4 어려움',
+  '5': '5 방송',
 });
 
-/** A number, a [min, max] range, a short Korean string, or a boolean for a rule only some levels turn on. */
+/** The older level names mean steps 1, 3 and 5 (GAMES-21). */
+export const LEGACY_GAME_LEVELS: Readonly<Record<string, GameLevel>> = Object.freeze({
+  easy: '1',
+  normal: '3',
+  hard: '5',
+});
+
+/** A step id stays, an older name becomes its step, anything else is null. */
+export function toGameLevel(value: unknown): GameLevel | null {
+  if (typeof value !== 'string') return null;
+  if ((GAME_LEVEL_IDS as readonly string[]).includes(value)) return value as GameLevel;
+  return Object.hasOwn(LEGACY_GAME_LEVELS, value) ? (LEGACY_GAME_LEVELS[value] ?? null) : null;
+}
+
+/** The computer level that stands for a game step where only an older series names a step (GAMES-11). */
+export const stepBotLevel = (level: GameLevel): BotLevel => STEP_BOT_LEVELS[level];
+const STEP_BOT_LEVELS: Readonly<Record<GameLevel, BotLevel>> = Object.freeze({
+  '1': 'easy',
+  '2': 'easy',
+  '3': 'normal',
+  '4': 'hard',
+  '5': 'hard',
+});
+
+/** A number, a [min, max] range, a short Korean string, or a boolean for a rule only some steps turn on. */
 export type LevelValue = number | string | boolean | readonly [number, number];
+
+/** Which way a value makes the puzzle harder: `up` as it rises, `down` as it falls, `on` once a rule turns on. */
+export type Harder = 'up' | 'down' | 'on';
+
+type Steps = readonly [LevelValue, LevelValue, LevelValue, LevelValue, LevelValue];
 
 export interface LevelEntry {
   readonly key: string;
   readonly label: string;
   readonly unit: string;
-  readonly easy: LevelValue;
-  readonly normal: LevelValue;
-  readonly hard: LevelValue;
+  /** The value at steps 1 to 5. */
+  readonly steps: Steps;
+  readonly harder: Harder;
   /** Turns a numeric value into its shown text, such as a board side into a square. */
   readonly show?: (value: number) => string;
 }
 
 export type LevelTableEntry =
   | { readonly values: readonly LevelEntry[] }
-  | { readonly same: true }
+  | { readonly none: true }
   | { readonly stages: readonly string[] };
 
 const freezeValue = (value: LevelValue): LevelValue =>
@@ -38,103 +73,181 @@ const entry = (
   key: string,
   label: string,
   unit: string,
-  easy: LevelValue,
-  normal: LevelValue,
-  hard: LevelValue,
+  steps: Steps,
+  harder: Harder,
   show?: (value: number) => string,
 ): LevelEntry =>
   Object.freeze({
     key,
     label,
     unit,
-    easy: freezeValue(easy),
-    normal: freezeValue(normal),
-    hard: freezeValue(hard),
+    steps: Object.freeze(steps.map(freezeValue)) as unknown as Steps,
+    harder,
     ...(show && { show }),
   });
 
 const square = (side: number): string => `${String(side)}×${String(side)}`;
 const values = (...entries: LevelEntry[]): LevelTableEntry =>
   Object.freeze({ values: Object.freeze(entries) });
-// A game whose rules are the same at every level, and a match whose stages are other games that carry the values.
-const same: LevelTableEntry = Object.freeze({ same: true as const });
+// A game whose challenge is the other players has no steps, and a match whose stages are other games carries their values.
+const none: LevelTableEntry = Object.freeze({ none: true as const });
 const stages = (...ids: string[]): LevelTableEntry => Object.freeze({ stages: Object.freeze(ids) });
 
-// Times are in seconds as shown; a rule that needs milliseconds converts them.
+/** Spot the Difference: how each kind of change is named in the `kinds` row, which the dealer reads back. */
+export const SPOT_KIND_NAMES = Object.freeze({
+  gone: '사라짐',
+  thing: '다른 물건',
+  colour: '색',
+  detail: '작은 부분',
+});
+
+/** Count the Rectangles: the side of the square box a step-5 irregular board is cut from (GAMES-10). */
+export const RECT_IRREGULAR_BOX = 7;
+/** Count the Rectangles: the largest count a seat can call, above every rectangle of the biggest board at any step. */
+export const RECT_ANSWER_LIMIT = 2500;
+
+// Times are in seconds as shown; a rule that needs milliseconds converts them. Until a game's own task, steps 1 and 2
+// carry its older easy values and steps 4 and 5 its older hard ones, so a row reads [easy, easy, normal, hard, hard].
 export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.freeze({
   'cube-count': values(
-    entry('size', '판 크기', '칸', 4, 5, 6),
-    entry('height', '최대 높이', '층', 3, 4, 5),
-    entry('cubes', '큐브 수', '개', [13, 23], [24, 38], [39, 58]),
+    // GAMES-10: step 5 is the broadcast's 10×10 base with ten layers.
+    entry('size', '판 크기', '칸', [3, 4, 5, 7, 10], 'up'),
+    entry('height', '최대 높이', '층', [2, 3, 4, 6, 10], 'up'),
+    entry(
+      'cubes',
+      '큐브 수',
+      '개',
+      [
+        [5, 9],
+        [13, 23],
+        [24, 38],
+        [70, 120],
+        [300, 400],
+      ],
+      'up',
+    ),
   ),
   'flag-memory': values(
-    entry('seen', '보는 국기', '개', 6, 10, 12),
-    entry('duration', '한 장 보는 시간', '초', 1.7, 1, 1),
-    entry('repeats', '국기 영상 반복', '번', 2, 3, 2),
-    entry('choices', '보기', '개', 12, 25, 30),
-    entry('picks', '찾을 국기', '개', 3, 5, 6),
-    entry('lookalike', '비슷한 국기끼리 출제', '', false, false, true),
+    entry('seen', '보는 국기', '개', [6, 6, 10, 12, 12], 'up'),
+    entry('duration', '한 장 보는 시간', '초', [1.7, 1.7, 1, 1, 1], 'down'),
+    // GAMES-10: three passes at every step.
+    entry('repeats', '국기 영상 반복', '번', [3, 3, 3, 3, 3], 'down'),
+    entry('choices', '보기', '개', [12, 12, 25, 30, 30], 'up'),
+    entry('picks', '찾을 국기', '개', [3, 3, 5, 6, 6], 'up'),
+    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, true, true], 'on'),
   ),
   // GAMES-16 fixes 20 seconds at normal, longer on easy and shorter on hard.
-  'memory-hands': values(entry('observe', '카드 보는 시간', '초', 24, 20, 14)),
+  'memory-hands': values(entry('observe', '카드 보는 시간', '초', [24, 24, 20, 14, 14], 'down')),
   // GAMES-10 and GAMES-16: Count the Rectangles plays these values in the main match, the exile match and inside Either Or.
   'rect-sum': values(
-    entry('size', '판 크기', '', 4, 6, 8, square),
-    entry('blank', '빈칸 비율', '%', 50, 40, 30),
-    entry('negative', '음수 숫자', '', false, false, true),
+    // Step 5 is an irregular board cut from a 7×7 box (RECT_IRREGULAR_BOX), as in the broadcast's episode 1 boards.
+    entry('size', '판 크기', '', [3, 4, 6, 6, '불규칙'], 'up', square),
+    entry(
+      'numbers',
+      '숫자',
+      '',
+      [
+        [1, 4],
+        [1, 4],
+        [1, 4],
+        [1, 9],
+        [1, 9],
+      ],
+      'up',
+    ),
+    // The blank share follows the GAMES-10 table, not one direction: a bigger board takes fewer blanks to stay countable.
+    entry('blank', '빈칸 비율', '%', [0, 50, 40, 40, 60], 'up'),
+    entry('negative', '음수 숫자', '', [false, false, false, false, true], 'on'),
+    entry('holes', '구멍 난 칸', '', [false, false, false, false, true], 'on'),
   ),
-  // The five changes themselves are fixed (SPOT_DIFFERENCE_COUNT); the 120-second tie-break watch is not a level value.
+  // GAMES-10: the part of the scene shown, the changes and marks, the look time and the kinds of change.
   'spot-diff': values(
-    entry('watch', '보는 시간', '초', 200, 180, 100),
-    entry('turned', '돌아간 물건', '개', 0, 1, 2),
+    // A window of whole regions inside the 4×4 picture, columns × rows.
+    entry('window', '보이는 그림', '', ['3×2', '3×3', '4×3', '4×4', '4×4'], 'up'),
+    entry('changes', '바뀐 곳', '곳', [3, 4, 5, 5, 5], 'up'),
+    // The marks left over after the changes are found shrink (2, 2, 1, 1, 0), so a step is harder as marks − changes
+    // falls; the row shows the absolute count, so the catalogue test checks that spare instead of this row's order.
+    entry('marks', '표식', '개', [5, 6, 6, 6, 5], 'down'),
+    // The look grows with the part shown; the 2 minutes to mark are the same at every step.
+    entry('look', '보는 시간', '초', [60, 90, 120, 150, 180], 'up'),
+    entry(
+      'kinds',
+      '바뀌는 종류',
+      '',
+      [
+        SPOT_KIND_NAMES.gone,
+        SPOT_KIND_NAMES.gone,
+        `${SPOT_KIND_NAMES.gone}·${SPOT_KIND_NAMES.thing}`,
+        `${SPOT_KIND_NAMES.gone}·${SPOT_KIND_NAMES.thing}·${SPOT_KIND_NAMES.colour}`,
+        `${SPOT_KIND_NAMES.gone}·${SPOT_KIND_NAMES.thing}·${SPOT_KIND_NAMES.colour}·${SPOT_KIND_NAMES.detail}`,
+      ],
+      'on',
+    ),
   ),
   'secret-code': values(
     // Hard withholds "가운데 두 번호의 합".
-    entry('basic', '기본 조건', '개', 6, 6, 5),
-    entry('lowestNumber', '가장 작은 카드의 번호 공개', '', true, false, false),
-    entry('shapeFirst', '자리 단서는 색·모양부터', '', false, false, true),
+    entry('basic', '기본 조건', '개', [6, 6, 6, 5, 5], 'down'),
+    // The lowest card's number is a help, so a step that shows it is the easier one.
+    entry(
+      'lowestNumber',
+      '가장 작은 카드의 번호 공개',
+      '',
+      [true, true, false, false, false],
+      'down',
+    ),
+    entry('shapeFirst', '자리 단서는 색·모양부터', '', [false, false, false, true, true], 'on'),
   ),
   // The broadcast named no grid size, so the sizes are the site's own difficulty steps.
   'loop-fence': values(
-    entry('width', '판 가로', '칸', 4, 5, 7),
-    entry('height', '판 세로', '칸', 4, 5, 6),
-    entry('clues', '숫자 칸', '개', 16, 19, 26),
+    entry('width', '판 가로', '칸', [4, 4, 5, 7, 7], 'up'),
+    entry('height', '판 세로', '칸', [4, 4, 5, 6, 6], 'up'),
+    entry('clues', '숫자 칸', '개', [16, 16, 19, 26, 26], 'up'),
+    entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
   ),
   // Only the Divine Test's given blocks differ by level.
-  magic: values(entry('given', '미리 놓인 블록', '개', 14, 0, 0)),
-  // The twelve key pieces and the 25-minute limit are the same at every level. The bar piece has no mirror image, so the
-  // flip control appears only with the hook; `keyShape` picks the piece and `flip` is the rule that follows from it.
+  magic: values(entry('given', '미리 놓인 블록', '개', [14, 14, 0, 0, 0], 'down')),
+  // The twelve key pieces and the 25-minute limit are the same at every level. `keyShape` picks the piece and `panel`
+  // its hole: a hook never fits 6×6 and deals slowly on 7×7, and the 5-cell piece deals in a few ms only from 10×10.
+  // The bar has no mirror image; step 2 deals the hook with one handedness, so `flip` is on only from step 3.
   vault: values(
-    entry('keyShape', '열쇠 조각', '', '일자 3칸', 'ㄱ자 4칸', 'ㄱ자 4칸'),
-    entry('panel', '열쇠판', '', 7, 8, 8, square),
-    entry('flip', '조각 뒤집기 필요', '', false, true, true),
+    entry(
+      'keyShape',
+      '열쇠 조각',
+      '',
+      ['일자 3칸', 'ㄱ자 4칸', 'ㄱ자 4칸', 'S자 4칸', '비대칭 5칸'],
+      'on',
+    ),
+    entry('panel', '열쇠판', '', [7, 8, 8, 8, 10], 'up', square),
+    entry('flip', '조각 뒤집기 필요', '', [false, false, true, true, true], 'on'),
   ),
   // A goal needs at least this many moves from the tower as it stands.
-  'equation-tower': values(entry('depth', '목표까지 최소 이동', '번', 1, 2, 3)),
-  // Either Or plays the cube, rectangle and Memory Poker stages at the room's level; Garden reads no game level.
+  'equation-tower': values(entry('depth', '목표까지 최소 이동', '번', [1, 1, 2, 3, 3], 'up')),
+  // Either Or plays the cube, rectangle and Memory Poker stages at the room's step; Garden reads no game level.
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
-  shelf: same,
-  market: same,
-  circuit: same,
-  'piece-fit': same,
-  'gem-exchange': same,
-  'coin-trace': same,
-  'auction-mosaic': same,
-  symmetric: same,
-  boundary: same,
-  'word-compass': same,
-  'link-auction': same,
-  'draw-limit': same,
-  gradation: same,
-  'card-program': same,
-  'color-path': same,
-  'equation-code': same,
+  // Games without steps: their difficulty is the bot level (GAMES-10). Piece Puzzle, Symmetry Puzzle, Equation Code
+  // and Color Link join the table with their own tasks.
+  shelf: none,
+  market: none,
+  circuit: none,
+  'piece-fit': none,
+  'gem-exchange': none,
+  'coin-trace': none,
+  'auction-mosaic': none,
+  symmetric: none,
+  boundary: none,
+  'word-compass': none,
+  'link-auction': none,
+  'draw-limit': none,
+  gradation: none,
+  'card-program': none,
+  'color-path': none,
+  'equation-code': none,
 });
 
-function checkLevel(level: string): asserts level is GameLevel {
-  if (!(GAME_LEVEL_IDS as readonly string[]).includes(level)) {
-    throw new Error(`Unknown game level: ${level}`);
-  }
+function levelOf(level: string): GameLevel {
+  const step = toGameLevel(level);
+  if (!step) throw new Error(`Unknown game level: ${level}`);
+  return step;
 }
 
 function entryOf(gameId: string): LevelTableEntry | null {
@@ -144,19 +257,29 @@ function entryOf(gameId: string): LevelTableEntry | null {
 const rowsOf = (table: LevelTableEntry): readonly LevelEntry[] =>
   'values' in table ? table.values : [];
 
-/** Every value the game's rules play with at `level`; an unknown game or level throws. */
+const stepIndex = (level: GameLevel): number => GAME_LEVEL_IDS.indexOf(level);
+const valueAt = (row: LevelEntry, level: GameLevel): LevelValue =>
+  row.steps[stepIndex(level)] ?? row.steps[0];
+
+/** True when the game has game steps: its own values, or stages that are games with steps. */
+export function hasSteps(gameId: string): boolean {
+  const table = entryOf(gameId);
+  return table !== null && !('none' in table);
+}
+
+/** Every value the game's rules play with at `level`; an unknown game or level throws. The older names are accepted. */
 export function levelValues(gameId: string, level: string): Record<string, LevelValue> {
   const table = entryOf(gameId);
   if (!table) throw new Error(`No level table for game: ${gameId}`);
-  checkLevel(level);
-  return Object.fromEntries(rowsOf(table).map((row) => [row.key, row[level]]));
+  const step = levelOf(level);
+  return Object.fromEntries(rowsOf(table).map((row) => [row.key, valueAt(row, step)]));
 }
 
 const isRange = (value: LevelValue): value is readonly [number, number] => Array.isArray(value);
 const sameValue = (a: LevelValue, b: LevelValue): boolean =>
   isRange(a) && isRange(b) ? a[0] === b[0] && a[1] === b[1] : a === b;
 const differs = (row: LevelEntry): boolean =>
-  GAME_LEVEL_IDS.some((level) => !sameValue(row[level], row.easy));
+  row.steps.some((value) => !sameValue(value, row.steps[0]));
 
 function display(
   value: LevelValue,
@@ -169,16 +292,21 @@ function display(
 }
 
 function span(row: LevelEntry): string {
-  const all = GAME_LEVEL_IDS.map((level) => row[level]);
+  const all = row.steps;
   const first = all[0];
-  if (first !== undefined && (typeof first === 'number' || isRange(first))) {
+  if (typeof first === 'number' || isRange(first)) {
     const show = row.show ?? String;
-    const low = Math.min(...all.map((value) => (isRange(value) ? value[0] : Number(value))));
-    const high = Math.max(...all.map((value) => (isRange(value) ? value[1] : Number(value))));
-    return `${show(low)}~${show(high)}${row.unit}`;
+    // A step named in words, such as an irregular board, follows the numeric range.
+    const bounds = all.flatMap((value): number[] =>
+      isRange(value) ? [value[0], value[1]] : typeof value === 'number' ? [value] : [],
+    );
+    const words = [...new Set(all.filter((value) => typeof value === 'string'))];
+    const low = Math.min(...bounds);
+    const high = Math.max(...bounds);
+    return [`${show(low)}~${show(high)}${row.unit}`, ...words].join(' / ');
   }
   if (typeof first === 'boolean') {
-    return `${GAME_LEVEL_IDS.filter((level) => row[level])
+    return `${GAME_LEVEL_IDS.filter((level) => valueAt(row, level))
       .map((level) => LEVEL_LABELS[level])
       .join('·')}에서 있음`;
   }
@@ -207,7 +335,8 @@ export interface LevelRow {
 }
 
 export interface LevelRows {
-  same: boolean;
+  /** True for a game without steps; its rows are empty. */
+  none: boolean;
   rows: LevelRow[];
 }
 
@@ -229,12 +358,12 @@ function stageRows(
       stageName: GAME_BY_ID.get(id)?.name ?? id,
     })),
   );
-  return { same: false, rows };
+  return { none: false, rows };
 }
 
 /**
- * The rows a view shows for a game at `level`: only values that differ between the levels, with Korean text and,
- * against `previous`, whether each rose, fell or changed. `"random"` shows each value's easy-to-hard span.
+ * The rows a view shows for a game at `level`: only values that differ between the steps, with Korean text and,
+ * against `previous`, whether each rose, fell or changed. `"random"` shows each value's range from step 1 to step 5.
  * `variant` is accepted so that views never change their call; no game varies by it yet.
  */
 export function levelRows(
@@ -243,23 +372,25 @@ export function levelRows(
   { previous }: LevelRowsOptions = {},
 ): LevelRows {
   const table = entryOf(gameId);
-  if (!table) return { same: false, rows: [] };
-  if ('same' in table) return { same: true, rows: [] };
-  if (level !== 'random') checkLevel(level);
+  if (!table) return { none: false, rows: [] };
+  if ('none' in table) return { none: true, rows: [] };
+  const step = level === 'random' ? null : levelOf(level);
   if ('stages' in table) return stageRows(table.stages, level, previous);
-  const known = previous !== undefined && (GAME_LEVEL_IDS as readonly string[]).includes(previous);
+  const before = previous === undefined ? null : toGameLevel(previous);
   const rows = table.values.filter(differs).map((row): LevelRow => {
-    if (level === 'random') return { key: row.key, label: row.label, text: span(row) };
+    if (step === null) return { key: row.key, label: row.label, text: span(row) };
     const shown: LevelRow = {
       key: row.key,
       label: row.label,
-      text: display(row[level], row.unit, row.show),
+      text: display(valueAt(row, step), row.unit, row.show),
     };
     const moved =
-      known && previous !== level ? change(row[level], row[previous as GameLevel]) : undefined;
+      before !== null && before !== step
+        ? change(valueAt(row, step), valueAt(row, before))
+        : undefined;
     return moved ? { ...shown, change: moved } : shown;
   });
-  return { same: false, rows };
+  return { none: false, rows };
 }
 
 /** The cube-count board per level (the difficulty options of public/puzzles.js), read from the level table. */

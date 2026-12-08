@@ -34,7 +34,10 @@ export const seatTokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
 export const ROOM_MODES = ['casual', 'tournament', 'practice'] as const;
 export const roomModeSchema = z.enum(ROOM_MODES);
 export type RoomMode = z.infer<typeof roomModeSchema>;
-export const gameLevelSchema = z.enum(GAME_LEVEL_IDS);
+/** A game step as the room view always shows it (GAMES-21). */
+export const gameStepSchema = z.enum(GAME_LEVEL_IDS);
+/** A requested game level: a step, or an older name an app build or API caller from before still sends (PLAY-14). */
+export const gameLevelSchema = z.enum([...GAME_LEVEL_IDS, 'easy', 'normal', 'hard']);
 export const botLevelSchema = z.enum(BOT_LEVEL_IDS as readonly [BotLevel, ...BotLevel[]]);
 
 /** AI computer players, in menu order; Jev 1.14 is the recommended first choice (ADMIN-2). */
@@ -46,6 +49,9 @@ export const AI_BOTS = Object.freeze([
 export const aiBotSchema = z.enum(['ai-jev', 'ai-pplx', 'ai-liquid']);
 export type AiBot = z.infer<typeof aiBotSchema>;
 export const isAiBot = (value: unknown): value is AiBot => aiBotSchema.safeParse(value).success;
+/** One computer seat's choice: a bot level or an AI player (GAMES-11, ADMIN-2). */
+export const botChoiceSchema = z.union([botLevelSchema, aiBotSchema]);
+export type BotChoice = z.infer<typeof botChoiceSchema>;
 /** The games that accept an AI seat (ADMIN-2). */
 export const AI_GAMES = ['boundary'] as const;
 export const roomStageSchema = z.enum([
@@ -69,6 +75,10 @@ export const roomSettingsSchema = z.looseObject({
   botDifficulty: botLevelSchema.optional(),
   /** Practice fill only (ADMIN-2). */
   botAi: aiBotSchema.optional(),
+  /** Practice computer seats' own choices, in seat order (GAMES-11, ADMIN-2). */
+  botSeats: z.array(botChoiceSchema).max(15).optional(),
+  /** Practice observe mode: computers hold every seat and the admin watches (ADMIN-7). */
+  observe: z.boolean().optional(),
   mode: roomModeSchema.optional(),
   matchVariant: z.string().optional(),
   stakes: z.unknown().optional(),
@@ -171,7 +181,7 @@ export const roomViewSchema = z
     roundLimit: z.int().nonnegative().optional(),
     gameIndex: z.int().nonnegative(),
     gameId: z.string().optional(),
-    gameDifficulty: gameLevelSchema.optional(),
+    gameDifficulty: gameStepSchema.optional(),
     matchId: z.string().optional(),
     startedAt: z.number().optional(),
     nextAt: z.number().optional(),

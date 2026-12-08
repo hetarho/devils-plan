@@ -1,11 +1,10 @@
-// Spot the Difference (달라진 그림 찾기), ported from the spot match of games/matches/arena.mjs (ARCH-7, ARCH-13).
-// Seats memorise a prop table, wait behind the curtain, then privately mark the five changed places. Three
-// scenes are scored; only a tie on the elimination line is replayed, by the tied seats.
+// Spot the Difference (달라진 그림 찾기), GAMES-10: seats look at part of a dealt scene, wait through the blank, then
+// privately put X marks on the changed picture. Three scenes are scored; only a tie on the elimination line is
+// replayed, by the tied seats.
 
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
-import { levelValues, type GameLevel } from '../levels.ts';
-import { createRng, int, shuffle, type RngState } from '../rng.ts';
-import { range } from '../toolkit.ts';
+import { DEFAULT_GAME_LEVEL, levelValues, type GameLevel } from '../levels.ts';
+import { createRng, int, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
 import {
   cloneState,
@@ -17,14 +16,18 @@ import {
 } from './shared/match.ts';
 import {
   drawSpotScene,
-  SPOT_CELL_COUNT,
-  SPOT_DIFFERENCE_COUNT,
-  SPOT_THEMES,
-  type SpotCell,
+  SPOT_SCENES,
+  SPOT_SIDE,
+  spotInWindow,
+  spotScoredMarks,
+  spotWindowBounds,
+  type SpotChange,
   type SpotDeck,
+  type SpotPoint,
+  type SpotWindow,
 } from './shared/spot-scenes.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 export type SpotPhase = 'observe' | 'curtain' | 'mark' | 'review' | 'finished';
 
@@ -36,7 +39,8 @@ export interface SpotSeat {
   score: number;
   /** Places found in each tie-break scene. */
   extra: number[];
-  markers: number[];
+  /** The X marks on the picture, in whole per mille. */
+  marks: SpotPoint[];
   locked: boolean;
   ready: boolean;
   /** Places found in the last scored scene; unset for a seat that sat it out. */
@@ -60,11 +64,12 @@ export interface SpotState {
   cut: number;
   /** Seat ids replaying a tie on the elimination line. */
   tieSeats?: string[];
-  sceneKey: string;
-  theme: string;
-  before: (SpotCell | null)[];
-  after: (SpotCell | null)[];
-  changed: number[];
+  sceneId: string;
+  window: SpotWindow;
+  /** One state per region of the picture, before and after the change. */
+  before: number[];
+  after: number[];
+  changes: SpotChange[];
   dueAt?: number;
   result?: LegacyResult;
 }
@@ -83,10 +88,15 @@ export type SpotView = Record<string, unknown>;
 
 // The table's bot wait, shared with Count the Rectangles (games/matches/arena.mjs).
 const botWait = levelTable({ beginner: 3800, easy: 2800, normal: 1550, hard: 850, expert: 600 });
-// Chance in a hundred that a bot finds each changed spot. Expert keeps a small miss so that a table of experts
-// still breaks its tie at the elimination line. `normal` is calibrated against the reference player (GAMES-20).
-const spotFind = levelTable({ beginner: 25, easy: 45, normal: 53, hard: 85, expert: 95 });
-const tieWatch = 120000;
+// Chance in a hundred that a bot finds a changed place, before the kind of change scales it. Expert keeps a small
+// miss so that a table of experts still breaks its tie at the elimination line. At step 3 `normal` finds about 2.65
+// places, as the earlier normal did (5 × 53%), over that step's mix of kinds; T223 measures it against the reference
+// player (GAMES-20).
+const spotFind = levelTable({ beginner: 25, easy: 45, normal: 54, hard: 85, expert: 95 });
+// A change of a kind that is harder to see is found less often.
+const SPOT_BOT_KIND = Object.freeze({ gone: 1, thing: 0.9, colour: 0.7, detail: 0.6 });
+// A tie-break look lasts two thirds of the step's.
+const TIE_LOOK = 2 / 3;
 const curtainTime = 10000;
 const markTime = 120000;
 const reviewTime = 4500;
@@ -97,11 +107,15 @@ const playing = (game: SpotState, seat: SpotSeat) =>
   !seat.left && (!game.tieSeats || game.tieSeats.includes(seat.id));
 /** The phase as it is now; a move applied in a loop may have changed it. */
 const phaseOf = (game: SpotState): SpotPhase => game.phase;
-const themeOf = (game: SpotState) => {
-  const theme = SPOT_THEMES.find((entry) => entry.id === game.theme);
-  if (!theme) throw new Error(`unknown spot theme ${game.theme}`);
-  return theme;
+const sceneOf = (game: SpotState) => {
+  const scene = SPOT_SCENES.find((entry) => entry.id === game.sceneId);
+  if (!scene) throw new Error(`unknown spot scene ${game.sceneId}`);
+  return scene;
 };
+const stepValues = (game: SpotState) => levelValues('spot-diff', game.difficulty);
+const markLimit = (game: SpotState) => stepValues(game).marks as number;
+/** The scored places of the dealt change, as boxes. */
+const placesOf = (game: SpotState) => game.changes.map((change) => change.box);
 
 function compare(a: SpotSeat, b: SpotSeat): number {
   if (Boolean(a.left) !== Boolean(b.left)) return a.left ? 1 : -1;
@@ -117,17 +131,16 @@ function newScene(game: SpotState, now: Millis): void {
   game.round += 1;
   game.turn += 1;
   game.phase = 'observe';
-  const { key, theme, before, after, changed } = drawSpotScene(
+  const { scene, window, before, after, changes } = drawSpotScene(
     game.spotDeck,
     game.rng,
     game.difficulty,
   );
-  Object.assign(game, { sceneKey: key, theme: theme.id, before, after, changed });
-  game.dueAt =
-    now +
-    (game.tieSeats ? tieWatch : (levelValues('spot-diff', game.difficulty).watch as number) * 1000);
+  Object.assign(game, { sceneId: scene.id, window, before, after, changes });
+  const look = (stepValues(game).look as number) * 1000;
+  game.dueAt = now + (game.tieSeats ? Math.round(look * TIE_LOOK) : look);
   for (const player of game.seats) {
-    player.markers = [];
+    player.marks = [];
     player.locked = !playing(game, player);
     player.ready = player.locked;
   }
@@ -168,7 +181,7 @@ function score(game: SpotState, now: Millis): void {
   for (const seat of game.seats) {
     const counts = playing(game, seat);
     seat.latest = counts
-      ? seat.markers.filter((marker) => game.changed.includes(marker)).length
+      ? spotScoredMarks(placesOf(game), seat.marks).filter(Boolean).length
       : undefined;
     if (!counts) continue;
     if (game.tieSeats) seat.extra.push(seat.latest ?? 0);
@@ -192,12 +205,14 @@ function score(game: SpotState, now: Millis): void {
 
 interface Move {
   type?: unknown;
-  cell?: unknown;
+  x?: unknown;
+  y?: unknown;
+  index?: unknown;
 }
 
 const isMove = (value: unknown): value is Move => typeof value === 'object' && value !== null;
-const isCell = (value: unknown): value is number =>
-  Number.isInteger(value) && (value as number) >= 0 && (value as number) < SPOT_CELL_COUNT;
+const isCoordinate = (value: unknown): value is number =>
+  Number.isInteger(value) && (value as number) >= 0 && (value as number) < SPOT_SIDE;
 
 /** Applies a move to the state in place: true, a refusal reason, or false for the legacy silent refusal. */
 function play(game: SpotState, id: string, move: unknown, now: Millis): true | string | false {
@@ -210,11 +225,20 @@ function play(game: SpotState, id: string, move: unknown, now: Millis): true | s
   }
   if (seat.locked) return '이미 표시한 위치를 확정했어요.';
   if (game.phase !== 'mark') return '그림을 살펴보는 단계가 끝나면 위치를 표시할 수 있어요.';
-  if (move.type === 'mark' && isCell(move.cell)) {
-    const { cell } = move;
-    if (seat.markers.includes(cell)) seat.markers = seat.markers.filter((other) => other !== cell);
-    else if (seat.markers.length < SPOT_DIFFERENCE_COUNT) seat.markers.push(cell);
-    else return '다른 곳은 다섯 군데까지 표시할 수 있어요. 표시 하나를 지우고 다시 골라 주세요.';
+  if (move.type === 'mark' && isCoordinate(move.x) && isCoordinate(move.y)) {
+    const point = { x: move.x, y: move.y };
+    if (!spotInWindow(game.window, point)) return '보이는 그림 안에만 표식을 놓을 수 있어요.';
+    const limit = markLimit(game);
+    if (seat.marks.length >= limit) {
+      return `표식은 ${String(limit)}개까지 놓을 수 있어요. 지금 ${String(seat.marks.length)}개를 놓았으니 하나를 지우고 다시 놓아 주세요.`;
+    }
+    seat.marks.push(point);
+    return true;
+  }
+  if (move.type === 'unmark' && Number.isInteger(move.index)) {
+    const index = move.index as number;
+    if (index < 0 || index >= seat.marks.length) return '그 번호의 표식이 없어요.';
+    seat.marks.splice(index, 1);
     return true;
   }
   if (move.type !== 'lock') return false;
@@ -239,12 +263,16 @@ function step(game: SpotState, now: Millis): void {
   } else if (game.phase === 'mark') {
     for (const seat of bots.filter((player) => !player.locked)) {
       const chance = spotFind[botLevel(seat, game.botDifficulty)];
-      const found = game.changed.filter(() => int(game.rng, 1, 100) <= chance);
-      const guesses = shuffle(
-        game.rng,
-        range(SPOT_CELL_COUNT).filter((cell) => !found.includes(cell)),
-      );
-      seat.markers = [...found, ...guesses].slice(0, SPOT_DIFFERENCE_COUNT);
+      const found = game.changes
+        .filter((change) => int(game.rng, 1, 10000) <= chance * SPOT_BOT_KIND[change.kind] * 100)
+        .map(({ box: [x, y, w, h] }) => ({ x: Math.round(x + w / 2), y: Math.round(y + h / 2) }));
+      // The other marks fall anywhere in the shown part, as a guess.
+      const [x0, y0, x1, y1] = spotWindowBounds(game.window);
+      const guesses = Array.from({ length: markLimit(game) - found.length }, () => ({
+        x: int(game.rng, x0, x1),
+        y: int(game.rng, y0, y1),
+      }));
+      seat.marks = [...found, ...guesses].slice(0, markLimit(game));
       play(game, seat.id, { type: 'lock' }, now);
     }
   }
@@ -300,7 +328,7 @@ function create(
   const { botDifficulty } = options;
   const game: SpotState = {
     rng: createRng(seed),
-    difficulty: options.difficulty ?? 'normal',
+    difficulty: options.difficulty ?? DEFAULT_GAME_LEVEL,
     botDifficulty,
     botWait: botWait[botLevel(undefined, botDifficulty)],
     phase: 'observe',
@@ -313,7 +341,7 @@ function create(
       botDifficulty: level,
       score: 0,
       extra: [],
-      markers: [],
+      marks: [],
       locked: false,
       ready: false,
     })),
@@ -321,11 +349,11 @@ function create(
       ? { ...options.spotDeck, seen: [...options.spotDeck.seen] }
       : { seen: [] },
     cut: 0,
-    sceneKey: '',
-    theme: '',
+    sceneId: '',
+    window: { col: 0, row: 0, cols: 0, rows: 0 },
     before: [],
     after: [],
-    changed: [],
+    changes: [],
   };
   // The two lowest seats go out and smaller tables keep at least one survivor. A host that drops a different
   // number says so in `losers` or `stakes.out`.
@@ -343,40 +371,30 @@ function view(game: SpotState, viewer: Viewer): SpotView {
   const observe = game.phase === 'observe';
   const marking = game.phase === 'mark' && counts && !seat.locked;
   const reveal = game.phase === 'review' || game.phase === 'finished';
-  const theme = themeOf(game);
-  const scene = observe ? game.before : game.after;
-  const board =
-    game.phase === 'curtain'
-      ? []
-      : [
-          {
-            label: `${theme.title} · ${observe ? '원래 배치' : '바뀐 배치'}`,
-            columns: 4,
-            style: 'scene',
-            scene: theme.id,
-            cells: scene.map((object, cell) => {
-              const marked = Boolean(seat?.markers.includes(cell));
-              const answer = reveal && game.changed.includes(cell);
-              const item = object
-                ? (theme.names[object.prop] ?? '') +
-                  (object.turn ? ` · ${String(object.turn * 90)}도 방향` : '')
-                : '빈자리';
-              return {
-                ...(object && { image: theme.image, sprite: object.prop, imageTurn: object.turn }),
-                text: marked ? '×' : answer ? '○' : undefined,
-                tone: answer ? 'mint' : undefined,
-                ariaLabel: `${String(Math.floor(cell / 4) + 1)}행 ${String((cell % 4) + 1)}열 · ${item}${marked ? ' · 표식' : ''}`,
-                action: marking ? { type: 'mark', cell } : undefined,
-              };
-            }),
-          },
-        ];
+  const scene = sceneOf(game);
+  const limit = markLimit(game);
+  const marks = counts ? seat.marks : [];
+  const spot = {
+    scene: scene.id,
+    title: scene.title,
+    image: scene.image,
+    window: game.window,
+    // The picture on screen only: the original while it is looked at, the altered one afterwards, none in the blank.
+    states: game.phase === 'curtain' ? null : observe ? game.before : game.after,
+    marks,
+    limit,
+    changes: game.changes.length,
+    ...(reveal && {
+      places: placesOf(game),
+      ...(counts && { hits: spotScoredMarks(placesOf(game), marks) }),
+    }),
+  };
   const watching = Boolean(game.tieSeats) && !counts;
   const titles: Record<SpotPhase, string> = {
-    observe: seat?.ready && counts ? '다른 참가자를 기다리는 중' : '원래 배치를 기억하세요',
-    curtain: '가림막 뒤에서 소품을 바꾸는 중',
+    observe: seat?.ready && counts ? '다른 참가자를 기다리는 중' : '원래 그림을 기억하세요',
+    curtain: '그림을 바꾸는 중',
     mark: marking
-      ? '바뀐 곳에 표식 놓기'
+      ? '바뀐 곳에 X 표시하기'
       : counts
         ? '표식을 남겼어요'
         : watching
@@ -386,16 +404,15 @@ function view(game: SpotState, viewer: Viewer): SpotView {
     finished: '경기 결과',
   };
   const title = titles[game.phase];
-  const markers = seat?.markers.length ?? 0;
   return {
     title: game.round > 3 ? `연장전 · ${title}` : title,
     phase: game.phase,
     dueAt: game.dueAt,
-    boards: board,
+    spot,
     help: marking
-      ? `바뀐 곳은 모두 ${String(SPOT_DIFFERENCE_COUNT)}곳이에요. 표식 ${String(markers)}/${String(SPOT_DIFFERENCE_COUNT)} · 다시 누르면 표식을 빼요.`
+      ? `바뀐 곳은 모두 ${String(game.changes.length)}곳이에요. 표식 ${String(marks.length)}/${String(limit)} · 표식을 누르면 빼요.`
       : observe
-        ? '가림막이 내려오면 10초 뒤 바뀐 배치가 나와요. 모두 준비되면 바로 넘어가요.'
+        ? '그림이 사라지고 10초 뒤 바뀐 그림이 나와요. 모두 준비되면 바로 넘어가요.'
         : undefined,
     groups: marking
       ? [{ label: '내 표식', controls: [action('표식 고정', 'lock')] }]

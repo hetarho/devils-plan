@@ -15,6 +15,7 @@ export const CUSTOM_SCREENS = Object.freeze([
   'gem-exchange',
   'auction-mosaic',
   'symmetric',
+  'spot-diff',
   'garden',
 ] as const);
 export type CustomScreen = (typeof CUSTOM_SCREENS)[number];

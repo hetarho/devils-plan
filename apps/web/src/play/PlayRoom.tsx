@@ -3,7 +3,8 @@ import { Suspense, lazy, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
-import { seatOf, wallOf } from '../games/boundary/wall-model.ts';
+import { aiLabelsOf, seatOf, wallOf } from '../games/boundary/wall-model.ts';
+import { aiLabel } from '../screens/screen-logic.ts';
 import type { WallAction } from '../games/boundary/wall-model.ts';
 import { gomokuOf, seatOf as gomokuSeatOf } from '../games/link-auction/gomoku-model.ts';
 import type { GomokuAction } from '../games/link-auction/gomoku-model.ts';
@@ -17,6 +18,8 @@ import { circuitOf, seatOf as circuitSeatOf } from '../games/circuit/circuit-mod
 import type { CircuitAction } from '../games/circuit/circuit-model.ts';
 import { symmetricOf } from '../games/symmetric/symmetric-model.ts';
 import type { SymmetricAction } from '../games/symmetric/symmetric-model.ts';
+import { spotOf } from '../games/spot-diff/spot-model.ts';
+import type { SpotAction } from '../games/spot-diff/spot-model.ts';
 import { gardenOf } from '../games/garden/garden-model.ts';
 import type { GardenMove } from '../games/garden/garden-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
@@ -68,6 +71,11 @@ const SymmetricGame = lazy(() =>
   import('../games/symmetric/SymmetricGame.tsx').then((module) => ({
     default: module.SymmetricGame,
   })),
+);
+
+// Spot the Difference's screen too.
+const SpotGame = lazy(() =>
+  import('../games/spot-diff/SpotGame.tsx').then((module) => ({ default: module.SpotGame })),
 );
 
 // Heavy 13's screen too.
@@ -234,6 +242,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Spot the Difference sends its moves as the match does: a `type` the engine reads.
+  const onSpotPlay = useCallback(
+    (turn: string, action: SpotAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action,
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // Garden's moves ride inside Either Or's: the room turn keys the match, the park turn keys the move.
   const garden = gardenOf(view);
   const onGardenPlay = useCallback(
@@ -267,6 +288,7 @@ export function PlayRoom({
     screen?.kind === 'custom' && screen.id === 'circuit' ? circuitOf(view) : undefined;
   const symmetric =
     screen?.kind === 'custom' && screen.id === 'symmetric' ? symmetricOf(view) : undefined;
+  const spot = screen?.kind === 'custom' && screen.id === 'spot-diff' ? spotOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -288,6 +310,7 @@ export function PlayRoom({
       shelf ||
       circuit ||
       symmetric ||
+      spot ||
       garden ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
@@ -339,7 +362,12 @@ export function PlayRoom({
         </Suspense>
       ) : wall ? (
         <Suspense fallback={shell()}>
-          <WallGame wall={wall} selfId={seatOf(view, wall)} onPlay={onWallPlay}>
+          <WallGame
+            wall={wall}
+            selfId={seatOf(view, wall)}
+            aiLabels={aiLabelsOf(view, wall, aiLabel)}
+            onPlay={onWallPlay}
+          >
             {shell}
           </WallGame>
         </Suspense>
@@ -386,6 +414,12 @@ export function PlayRoom({
           <SymmetricGame symmetric={symmetric} onPlay={onSymmetricPlay}>
             {shell}
           </SymmetricGame>
+        </Suspense>
+      ) : spot ? (
+        <Suspense fallback={shell()}>
+          <SpotGame spot={spot} onPlay={onSpotPlay}>
+            {shell}
+          </SpotGame>
         </Suspense>
       ) : garden ? (
         <Suspense fallback={shell()}>

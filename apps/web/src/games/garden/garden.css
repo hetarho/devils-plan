@@ -252,7 +252,7 @@
   color: #f9f3cf;
 }
 .garden-mini-grass {
-  background: #75954c url('/assets/garden/turf.png') center / 110px;
+  background: #75954c var(--theme-asset-image, url('/assets/garden/turf.png')) center / 110px;
   background-blend-mode: screen;
   border: 1px solid #b0bd6140;
   box-shadow: 0 2px #435326;

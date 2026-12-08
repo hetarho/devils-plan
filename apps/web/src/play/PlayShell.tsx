@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import { LevelList } from '../screens/LevelSummary.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { AnswerClock } from './AnswerClock.tsx';
 import { GameWarning } from './GameWarning.tsx';
-import type { ClockModel, StandingRow, StatusModel } from './play-model.ts';
+import type { ClockModel, LevelInfo, StandingRow, StatusModel } from './play-model.ts';
 import type { WarningStore } from './warnings.ts';
 // The legacy page order: tabletop, match, tables, then play, so the shell's rules win as before.
 import './styles/tabletop.css';
@@ -85,7 +86,10 @@ function Information({
   results,
   roomScore,
   tableInfo,
-}: Pick<PlayShellProps, 'standings' | 'winner' | 'results' | 'roomScore' | 'tableInfo'>) {
+  levelInfo,
+}: Pick<PlayShellProps, 'standings' | 'winner' | 'results' | 'roomScore' | 'tableInfo'> & {
+  levelInfo?: LevelInfo | undefined;
+}) {
   return (
     <>
       {winner && (
@@ -113,6 +117,11 @@ function Information({
         </p>
       )}
       {tableInfo}
+      {levelInfo && (
+        <section className="level-info" aria-label="게임 난이도 값">
+          <LevelList {...levelInfo} />
+        </section>
+      )}
     </>
   );
 }
@@ -229,6 +238,7 @@ export function PlayShell(props: PlayShellProps) {
               results={props.results}
               {...(props.roomScore ? { roomScore: props.roomScore } : {})}
               tableInfo={props.tableInfo}
+              levelInfo={status.levelInfo}
             />
           </div>
           <div id="round-actions">{actions}</div>
@@ -249,6 +259,7 @@ export function PlayShell(props: PlayShellProps) {
             results={props.results}
             {...(props.roomScore ? { roomScore: props.roomScore } : {})}
             tableInfo={props.tableInfo}
+            levelInfo={status.levelInfo}
           />
         </div>
       </Sheet>

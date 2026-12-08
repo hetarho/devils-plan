@@ -500,6 +500,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="paper"] .match-cell { aspect-ratio: 1; min-height: 0; padding: 0; }
 [data-match-style="paper"] .match-grid { padding: 7px; background: #b49566; gap: 2px; }
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
+/* Count the Rectangles: a hole is cut out of the board, a dark recess with no paper, no border and no number. */
+[data-match-style="paper"] .match-cell.match-tone-hole { background: #2b261f; border-color: transparent; box-shadow: inset 0 2px 5px #000a; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }
 .match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
 /* A prop is a drawn object, not a button face: its picture stands in flow as a square frame of the props atlas, and
@@ -801,7 +803,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* The marks, each 16px: the lead's brass token after its 선, a reset request's flag, the hand that passes a bank. */
 [data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before,
 [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after {
-  content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-block: -1px; background: url("/assets/matches/bank-atlas.webp") no-repeat; }
+  content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-block: -1px; background: var(--theme-asset-image, url("/assets/matches/bank-atlas.webp")) no-repeat; }
 [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { margin: 0 0 0 2px; vertical-align: -3px; background-size: 504.414% 467.617%; background-position: 65.591% 2.299%; }
 [data-match-style="bank-table"] div[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 494.682% 467.617%; background-position: 97.001% 2.299%; }
 [data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 616.903% 467.617%; background-position: 5.245% 34.1%; }
@@ -1422,7 +1424,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @media (min-width: 1000px) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue) > .match-token-detail::after {
     content: ""; display: inline-block; width: 18px; height: 20px; margin-left: 6px; vertical-align: -2px;
-    background: url("/assets/matches/market-atlas.webp") 6.149% 35.329% / 683.761% 606.061% no-repeat;
+    background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 6.149% 35.329% / 683.761% 606.061% no-repeat;
     filter: drop-shadow(0 0 1px #fff4d8) drop-shadow(0 0 1px #fff4d8) drop-shadow(0 1px 2px #000c);
   }
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-tone-blue > .match-token-detail::after { background-position: 35.432% 34.731%; }
@@ -1431,7 +1433,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { display: inline-flex; align-items: center; gap: 3px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
   content: ""; flex: none; width: 14px; height: 10px;
-  background: url("/assets/matches/market-atlas.webp") 97.319% 35.606% / 481.928% 704.225% no-repeat;
+  background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 97.319% 35.606% / 481.928% 704.225% no-repeat;
 }
 
 /* My account: the ivory readout with the cash tray at its lower right, beside the pieces; under the blackout the reason
@@ -1473,7 +1475,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label::after {
   content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
-  background: url("/assets/matches/market-atlas.webp") 34.769% 97.678% / 533.333% 492.005% no-repeat;
+  background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 34.769% 97.678% / 533.333% 492.005% no-repeat;
 }
 
 /* The desk: each button keeps its face and carries its object at its left — a stamp for buying and selling, the wax
@@ -1583,7 +1585,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: inline; max-width: none; color: inherit; font-size: 12px; font-weight: 650; line-height: 1.3; }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail::after {
     content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
-    background: url("/assets/matches/market-atlas.webp") 34.769% 97.678% / 533.333% 492.005% no-repeat;
+    background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 34.769% 97.678% / 533.333% 492.005% no-repeat;
   }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-disclosure-lock > .match-picture { top: 0; }
 }

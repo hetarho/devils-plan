@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import type { AnyEngine, GameEngine } from '../../src/types.ts';
 import { isRejection } from '../../src/types.ts';
 import type { GoldenRecord } from '../golden.ts';
+import type { GoldenScriptInput } from '../golden-record.ts';
 
 /** Every record of `packages/engine/test/golden/<id>.json.gz`. */
 export function goldenRecords(id: string): GoldenRecord[] {
@@ -45,6 +46,15 @@ export function roundTripping(engine: AnyEngine): AnyEngine {
     view: (state, viewer) => engine.view(throughJson(state), viewer),
   };
 }
+
+/** A recording script that plays the record's own inputs, each act and advance at its recorded time, then stops. */
+export const scriptOf =
+  (record: GoldenRecord) =>
+  (_state: unknown, stepIndex: number): GoldenScriptInput | null => {
+    const step = record.steps[stepIndex];
+    if (!step) return null;
+    return step.input.kind === 'create' ? step.input : { ...step.input, at: step.now };
+  };
 
 /** The state after replaying the record's steps up to and including `last`. */
 export function stateAt(engine: AnyEngine, record: GoldenRecord, last: number): unknown {

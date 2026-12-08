@@ -69,6 +69,20 @@ export function seatOf(view: RoomView, wall: WallView): string {
   const me = view.players.find((player) => player.id === view.selfId);
   return (me && wall.seats.find((seat) => seat.name === me.name)?.id) ?? '';
 }
+/** The AI label of each wall seat whose room player holds an AI choice, keyed by wall seat id (ADMIN-2). */
+export function aiLabelsOf(
+  view: RoomView,
+  wall: WallView,
+  label: (value: string | null | undefined) => string,
+): Map<string, string> {
+  const labels = new Map<string, string>();
+  for (const player of view.players) {
+    const text = label(player.botAi);
+    const seat = text ? wall.seats.find((entry) => entry.name === player.name) : undefined;
+    if (seat) labels.set(seat.id, text);
+  }
+  return labels;
+}
 /** The board while the first round's areas are on show, before the one-on-one is drawn. */
 export type Shown = Omit<WallView, 'phase'> & { phase: WallView['phase'] | 'recap' };
 
@@ -213,7 +227,11 @@ export interface SeatTag {
 }
 
 /** The roster: every seat a tag of one height with one note line, in the order of play (DESIGN-9). */
-export function seatTags(view: Shown, self: string): SeatTag[] {
+export function seatTags(
+  view: Shown,
+  self: string,
+  aiLabels: ReadonlyMap<string, string> = new Map(),
+): SeatTag[] {
   const order = isClosed(view) ? [] : playOrder(view);
   const place = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
   return view.seats
@@ -241,7 +259,7 @@ export function seatTags(view: Shown, self: string): SeatTag[] {
         ...(place(seat.id) < order.length ? { place: place(seat.id) } : {}),
         active: seat.id === view.activeId,
         then: place(seat.id) < order.length - 1,
-        tag: seat.id === self ? '나' : seat.bot ? '봇' : '',
+        tag: seat.id === self ? '나' : (aiLabels.get(seat.id) ?? (seat.bot ? '봇' : '')),
         breaking,
         note,
       };

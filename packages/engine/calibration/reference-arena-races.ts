@@ -1,8 +1,7 @@
 // Rectangle Count and Spot the Difference reference players (GAMES-20): bounded solving and memory models that stand
 // in for an average player who has learned the rules. Each decides only from the view of its own seat (the shown grid,
-// its target sum and the round line; the scene cells shown in observation and after the cover) and acts only through
-// the moves that view offers: the buzzer control, the number entry, the ready and lock controls and a scene cell's
-// mark action. It imports nothing from the engines' bots and shares no code with them.
+// its target sum and the round line; the region states shown in observation and after the blank) and acts only
+// through the moves that view offers: the buzzer control, the number entry, the ready and lock controls and an X mark. It imports nothing from the engines' bots and shares no code with them.
 // Ported from games/calibration/reference-arena-races.mjs.
 //
 // Model constants, fixed before the first baseline run and not changed to reach a target:
@@ -20,15 +19,20 @@
 //   A count done after another seat's buzz waits until the buzzer is free again. After a wrong call its seat is locked
 //   for that grid, as the match rules say, and it waits for the next grid.
 //
-// Spot the Difference, a bounded memory model. Processing unit = one cell of the 4×4 scene held from observation: the
-// prop on it and its direction, or that it is empty.
-// - Capacity: 7 cells, the span of about seven chunks (Miller 1956), one cell with its prop and direction as one chunk.
-// - Attention order: a seeded shuffle of the 16 cells for each scene. Encoding takes 4000 ms per cell: naming the prop
-//   and its direction and rehearsing it. It says it is ready once it holds 7 cells, or when observation ends.
-// - Marking: after the cover it marks each held cell whose shown state differs from the held one, 2500 ms per mark. The
-//   dealer says five places change, and a wrong mark costs nothing, so it then fills the rest of its five marks with a
-//   seeded guess among the cells it did not hold. It locks after five marks or when the mark time runs out.
+// Spot the Difference, a bounded memory model. Processing unit = one region of the shown part held from observation:
+// the state it is drawn in.
+// - Capacity: 7 regions, the span of about seven chunks (Miller 1956), one region with its state as one chunk.
+// - Attention order: a seeded shuffle of the regions of the shown part for each scene. Encoding takes 4000 ms per
+//   region: naming what is drawn there and rehearsing it. It says it is ready once it holds 7 regions, or when
+//   observation ends.
+// - Marking: after the blank it marks each held region whose shown state now differs from the held one, at the spot
+//   where its thing changed (the person sees where; the manifest's box for the two states stands for that), 2500 ms per
+//   mark. The dealer says how many places change and a wrong mark costs nothing, so it then fills the rest of the
+//   view's mark limit with seeded points in regions it did not hold. It locks after the last mark or when the mark
+//   time runs out.
 
+import { SPOT_ART, type SpotPair, type SpotScene } from '../src/games/shared/spot-art.ts';
+import { SPOT_SCENES } from '../src/games/shared/spot-scene-data.ts';
 import type { Reference } from './harness.ts';
 import { randomSource, type Random } from './random.ts';
 
@@ -47,7 +51,8 @@ export const rectModel: Readonly<RectModel> = Object.freeze({
   jitter: 0.25,
   entryMs: 2000,
 });
-export const spotModel = Object.freeze({ capacity: 7, encodeMs: 4000, markMs: 2500, marks: 5 });
+// The player holds `capacity` regions of the shown part; the marks come from the view's limit.
+export const spotModel = Object.freeze({ capacity: 7, encodeMs: 4000, markMs: 2500 });
 
 const chance = (random: Random, probability: number): boolean =>
   random.int(1, 10000) <= Math.round(probability * 10000);
@@ -178,59 +183,80 @@ export function createRectReference(_seat: number, seed: number): Reference {
   };
 }
 
-// Spot the Difference: a cell's shown state as one comparable string.
-const cellState = (cell: { sprite?: string; imageTurn?: number }): string =>
-  cell.sprite === undefined ? 'empty' : `${cell.sprite}/${String(cell.imageTurn ?? 0)}`;
+/** The part of the Spot the Difference view the reference reads. */
+interface SpotView {
+  window: { col: number; row: number; cols: number; rows: number };
+  states: number[] | null;
+  marks: { x: number; y: number }[];
+  limit: number;
+}
+
+const spotPairOf = (a: number, b: number) =>
+  `${String(Math.min(a, b))}-${String(Math.max(a, b))}` as SpotPair;
+const spotRegions = (window: SpotView['window']): number[] =>
+  Array.from({ length: window.cols * window.rows }, (_, index) => {
+    const row = window.row + Math.floor(index / window.cols);
+    return row * SPOT_ART.grid + window.col + (index % window.cols);
+  });
 
 export function createSpotReference(_seat: number, seed: number): Reference {
   const model = spotModel;
   const random = randomSource(seed);
   // A new scene starts with the first observation view after any other phase.
   let observing = false;
-  let held: Map<number, string> | null = null;
+  let held: Map<number, number> | null = null;
+  let scene: SpotScene | null = null;
   let readyAt = 0;
-  let marks: number[] | null = null;
+  let marks: { x: number; y: number }[] | null = null;
   let markStart = 0;
   return {
     plan(raw, now) {
-      const view = raw as RaceView;
-      const board = view.boards?.[0];
+      const view = raw as RaceView & { spot?: SpotView & { scene: string } };
+      const { spot } = view;
       if (view.phase !== 'observe') observing = false;
       if (view.phase === 'observe') {
         const ready = findControl(view, 'ready');
-        if (!ready || !board) return null;
+        if (!ready || !spot?.states) return null;
         if (!observing) {
           observing = true;
-          const order = random
-            .shuffle(board.cells.map((_cell, index) => index))
-            .slice(0, model.capacity);
-          held = new Map(order.map((cell) => [cell, cellState(board.cells[cell] ?? {})]));
+          // The player keeps the states of `capacity` regions of the shown part in mind.
+          const order = random.shuffle(spotRegions(spot.window)).slice(0, model.capacity);
+          held = new Map(order.map((region) => [region, spot.states?.[region] ?? 0]));
+          scene = SPOT_SCENES.find((entry) => entry.id === spot.scene) ?? null;
           readyAt = now + model.encodeMs * order.length;
           marks = null;
         }
         return { at: Math.max(now, readyAt), move: ready };
       }
-      if (view.phase !== 'mark' || !board || !held) return null;
+      if (view.phase !== 'mark' || !spot?.states || !held || !scene) return null;
       const lock = findControl(view, 'lock');
       if (!lock) return null;
       if (!marks) {
-        const changed = [...held]
-          .filter(([cell, state]) => cellState(board.cells[cell] ?? {}) !== state)
-          .map(([cell]) => cell);
-        const unheld = random.shuffle(
-          board.cells.map((_cell, index) => index).filter((cell) => !held?.has(cell)),
-        );
-        marks = [...changed, ...unheld].slice(0, model.marks);
+        // A remembered region that now looks different is marked where its thing changed; the rest of the marks
+        // go to other places of the shown part.
+        const changed = [...held].flatMap(([region, state]) => {
+          const now = spot.states?.[region] ?? state;
+          const box = scene?.regions[region]?.places[spotPairOf(state, now)];
+          return now === state || !box
+            ? []
+            : [{ x: Math.round(box[0] + box[2] / 2), y: Math.round(box[1] + box[3] / 2) }];
+        });
+        const unheld = random
+          .shuffle(spotRegions(spot.window).filter((region) => !held?.has(region)))
+          .map((region) => ({
+            x: (region % SPOT_ART.grid) * 250 + random.int(20, 230),
+            y: Math.floor(region / SPOT_ART.grid) * 250 + random.int(20, 230),
+          }));
+        marks = [...changed, ...unheld].slice(0, spot.limit);
         markStart = now;
       }
-      const placed = board.cells.flatMap((cell, index) => (cell.text === '×' ? [index] : []));
-      const next = marks.find((cell) => !placed.includes(cell));
+      const next = marks[spot.marks.length];
       if (next === undefined) return { at: now, move: lock };
-      const at = markStart + model.markMs * (placed.length + 1);
+      const at = markStart + model.markMs * (spot.marks.length + 1);
       if (view.dueAt != null && Number.isFinite(view.dueAt) && at >= view.dueAt) {
         return { at: now, move: lock };
       }
-      return { at: Math.max(now, at), move: board.cells[next]?.action ?? lock };
+      return { at: Math.max(now, at), move: { type: 'mark', ...next } };
     },
   };
 }

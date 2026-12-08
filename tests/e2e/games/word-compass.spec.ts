@@ -26,6 +26,23 @@ test('each seat hides its own word, the other never sees it and the presenter hi
         .locator('.match-controls', { has: page.getByRole('heading', { name: '내 봉투' }) })
         .getByRole('button');
       await expect(words.first()).toBeVisible();
+      if (page === host.page) {
+        const theme = page.getByRole('combobox', { name: '화면 테마' });
+        const label = words.first().locator('.match-token-label');
+        for (const id of ['terminal', 'editor']) {
+          await theme.selectOption(id);
+          await expect(page.locator('html')).toHaveAttribute('data-theme', id);
+          await expect
+            .poll(() =>
+              label.evaluate(
+                (node) => getComputedStyle(node).color === getComputedStyle(document.body).color,
+              ),
+            )
+            .toBe(true);
+        }
+        await theme.selectOption('default');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'default');
+      }
       // Each word lies whole on its slip: its text stays inside the slip it is drawn on.
       const cut = await words.evaluateAll((buttons) =>
         buttons

@@ -102,13 +102,13 @@
   border-image-repeat: stretch;
 }
 .match-cell.match-prop-hint-card > .match-picture {
-  border-image-source: url('/assets/matches/word/hint-card.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/hint-card.webp'));
   border-image-slice: 15 fill;
   border-image-width: 5px;
 }
 /* The hot card's bow and tails stand whole in its right column. */
 .match-cell.match-prop-hint-card-hot > .match-picture {
-  border-image-source: url('/assets/matches/word/hint-card-hot.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/hint-card-hot.webp'));
   border-image-slice: 42 71 14 15 fill;
   border-image-width: 12px 21px 4px 5px;
 }
@@ -117,35 +117,38 @@
   background-position: 65.9% 7.984% !important;
 }
 .match-cell.match-prop-answer-slip > .match-picture {
-  border-image-source: url('/assets/matches/word/answer-slip.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/answer-slip.webp'));
   border-image-slice: 17 fill;
   border-image-width: 5px;
 }
 /* The right slip's wax seal stands whole at its right end. */
 .match-cell.match-prop-answer-slip-correct > .match-picture {
-  border-image-source: url('/assets/matches/word/answer-slip-correct.webp');
+  border-image-source: var(
+    --theme-asset-image,
+    url('/assets/matches/word/answer-slip-correct.webp')
+  );
   border-image-slice: 17 56 17 17 fill;
   border-image-width: 5px 17px 5px 5px;
 }
 .match-cell:is(.match-prop-word-seat, .match-prop-word-seat-done) > .match-picture {
-  border-image-source: url('/assets/matches/word/seat-plate.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/seat-plate.webp'));
   border-image-slice: 21 42 20 fill;
   border-image-width: 8px 17px;
 }
 .match-cell.match-prop-word-seat-setting > .match-picture {
-  border-image-source: url('/assets/matches/word/seat-plate-lit.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/seat-plate-lit.webp'));
   border-image-slice: 21 42 20 fill;
   border-image-width: 8px 17px;
 }
 /* The counter's crest stands whole in its top row. */
 .match-cell.match-prop-hint-counter > .match-picture {
-  border-image-source: url('/assets/matches/word/hint-counter.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/hint-counter.webp'));
   border-image-slice: 52 27 23 fill;
   border-image-width: 16px 8px 7px;
 }
 /* The banner's folded tails stand whole at both ends. */
 .match-cell.match-prop-result-banner > .match-picture {
-  border-image-source: url('/assets/matches/word/result-banner.webp');
+  border-image-source: var(--theme-asset-image, url('/assets/matches/word/result-banner.webp'));
   border-image-slice: 10 68 27 fill;
   border-image-width: 5px 34px 13px;
 }
@@ -212,7 +215,7 @@
   right: 15px;
   width: 16px;
   height: 16px;
-  background: url('/assets/matches/word-atlas.webp') no-repeat;
+  background: var(--theme-asset-image, url('/assets/matches/word-atlas.webp')) no-repeat;
 }
 [data-match-layout='word'] [data-match-style='word-players'] .match-prop-word-seat-setting::after {
   background-size: 523.766% 467.617%;
@@ -307,7 +310,8 @@
   inset: 0 0 0 18px;
   z-index: -2;
   border: 0 solid transparent;
-  border-image: url('/assets/matches/word/answer-slip.webp') 17 fill / 5px stretch;
+  border-image: var(--theme-asset-image, url('/assets/matches/word/answer-slip.webp')) 17 fill / 5px
+    stretch;
   filter: drop-shadow(0 1px 2px #000a);
 }
 [data-match-layout='word'] .match-cell.match-prop.match-prop-word-envelope > .match-picture {
@@ -390,7 +394,8 @@
   inset: 0 0 0 18px;
   z-index: -1;
   border: 0 solid transparent;
-  border-image: url('/assets/matches/word/answer-slip.webp') 17 fill / 5px stretch;
+  border-image: var(--theme-asset-image, url('/assets/matches/word/answer-slip.webp')) 17 fill / 5px
+    stretch;
   filter: drop-shadow(0 1px 2px #000a);
 }
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::before {
@@ -401,7 +406,7 @@
   width: 32px;
   height: 32px;
   translate: 0 -50%;
-  background: url('/assets/matches/props-atlas.webp') no-repeat;
+  background: var(--theme-asset-image, url('/assets/matches/props-atlas.webp')) no-repeat;
   background-size: 400% 400%;
   background-position: 33.3333% 0%;
   filter: drop-shadow(0 1px 2px #000a);

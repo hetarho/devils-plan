@@ -14,12 +14,16 @@ import {
   seatLimit,
 } from './catalog.ts';
 import {
+  DEFAULT_GAME_LEVEL,
   DIFFICULTIES,
   GAME_LEVEL_IDS,
   GAME_LEVELS,
   LEVEL_LABELS,
+  hasSteps,
   levelRows,
   levelValues,
+  stepBotLevel,
+  toGameLevel,
 } from './levels.ts';
 import { MAX_STARTING_PIECES, PIECE_BONUS, PIECE_REWARDS, STARTING_PIECES } from './pieces.ts';
 
@@ -83,26 +87,120 @@ describe('pieces and bot levels', () => {
 });
 
 describe('game levels', () => {
-  it('keeps the level ids and labels', () => {
-    expect([...GAME_LEVEL_IDS]).toEqual(legacy.gameLevelIds);
+  const NO_STEPS = [
+    'shelf',
+    'market',
+    'circuit',
+    'gem-exchange',
+    'coin-trace',
+    'auction-mosaic',
+    'boundary',
+    'word-compass',
+    'link-auction',
+    'draw-limit',
+    'gradation',
+    'card-program',
+    // Until their own tasks give them steps.
+    'piece-fit',
+    'symmetric',
+    'equation-code',
+    'color-path',
+  ];
+  const EARLIER = { easy: '1', normal: '3', hard: '5' } as const;
+
+  it('keeps the five step ids and labels', () => {
+    expect([...GAME_LEVEL_IDS]).toEqual(['1', '2', '3', '4', '5']);
     expect(LEVEL_LABELS).toEqual(legacy.levelLabels);
+    expect(Object.values(LEVEL_LABELS)).toEqual([
+      '1 입문',
+      '2 쉬움',
+      '3 보통',
+      '4 어려움',
+      '5 방송',
+    ]);
+    expect(DEFAULT_GAME_LEVEL).toBe('3');
+  });
+
+  it('turns the older names into steps and refuses anything else', () => {
+    expect(toGameLevel('easy')).toBe('1');
+    expect(toGameLevel('normal')).toBe('3');
+    expect(toGameLevel('hard')).toBe('5');
+    for (const step of GAME_LEVEL_IDS) expect(toGameLevel(step)).toBe(step);
+    for (const other of ['random', 'x', '', '6', 3, null, undefined]) {
+      expect(toGameLevel(other)).toBeNull();
+    }
+  });
+
+  it('maps the steps to bot levels', () => {
+    expect(GAME_LEVEL_IDS.map(stepBotLevel)).toEqual(['easy', 'easy', 'normal', 'hard', 'hard']);
   });
 
   it('has a level table for every catalogue game', () => {
     expect(Object.keys(GAME_LEVELS).sort()).toEqual(GAMES.map((entry) => entry.id).sort());
   });
 
-  it('keeps every value each rule plays with', () => {
-    for (const entry of legacy.games) {
+  it('keeps every value each rule plays with at step 3, and the earlier values at the other steps', () => {
+    for (const entry of GAMES) {
+      const recorded = legacy.levelValues[entry.id as keyof typeof legacy.levelValues];
       for (const level of GAME_LEVEL_IDS) {
-        expect(levelValues(entry.id, level)).toEqual(
-          legacy.levelValues[entry.id as keyof typeof legacy.levelValues][level],
-        );
+        expect(levelValues(entry.id, level)).toEqual(recorded[level]);
+      }
+      expect(levelValues(entry.id, 'normal')).toEqual(levelValues(entry.id, '3'));
+      for (const [name, step] of Object.entries(EARLIER)) {
+        expect(levelValues(entry.id, name)).toEqual(levelValues(entry.id, step));
       }
     }
   });
 
-  it('shows the same rows, comparisons and random spans', () => {
+  it('declares a direction for every row and never makes a higher step easier', () => {
+    const rank = (value: unknown, harder: string): number => {
+      const number = Array.isArray(value) ? Number(value[1]) : Number(value);
+      return harder === 'down' ? -number : number;
+    };
+    for (const [id, table] of Object.entries(GAME_LEVELS)) {
+      if (!('values' in table)) continue;
+      for (const row of table.values) {
+        expect(['up', 'down', 'on']).toContain(row.harder);
+        expect(row.steps).toHaveLength(5);
+        // A text value, such as a piece name, has no order of its own.
+        if (typeof row.steps[0] === 'string') continue;
+        // GAMES-10's table gives Count the Rectangles a blank share that moves with the board: 0, 50, 40, 40, 60%.
+        if (id === 'rect-sum' && row.key === 'blank') continue;
+        // Spot the Difference shows its absolute marks (5, 6, 6, 6, 5); its spare marks fall and spot-diff.test.ts checks them.
+        if (id === 'spot-diff' && row.key === 'marks') continue;
+        for (let step = 1; step < 5; step += 1) {
+          // A step named in words, such as an irregular board, is not on the numeric scale.
+          if (typeof row.steps[step] === 'string') continue;
+          expect(
+            rank(row.steps[step], row.harder),
+            `${id} ${row.key} step ${String(step + 1)}`,
+          ).toBeGreaterThanOrEqual(rank(row.steps[step - 1], row.harder));
+        }
+      }
+    }
+  });
+
+  it('marks the games without steps and keeps Either Or on its stages', () => {
+    for (const id of NO_STEPS) {
+      expect(hasSteps(id), id).toBe(false);
+      for (const level of GAME_LEVEL_IDS) {
+        expect(levelRows(id, level)).toEqual({ none: true, rows: [] });
+      }
+    }
+    for (const entry of GAMES.filter(({ id }) => !NO_STEPS.includes(id))) {
+      expect(hasSteps(entry.id), entry.id).toBe(true);
+    }
+    expect(hasSteps('nope')).toBe(false);
+    for (const level of GAME_LEVEL_IDS) {
+      const either = levelRows('branch-choice', level);
+      expect(either.none).toBe(false);
+      expect(new Set(either.rows.map((row) => row.stage))).toEqual(
+        new Set(['cube-count', 'rect-sum', 'memory-hands']),
+      );
+    }
+  });
+
+  it('shows the same rows, comparisons and random ranges under the older names', () => {
     for (const entry of legacy.games) {
       const recorded = legacy.levelRows[entry.id as keyof typeof legacy.levelRows] as Record<
         string,
@@ -117,7 +215,14 @@ describe('game levels', () => {
     }
   });
 
-  it('keeps the cube-count difficulty options', () => {
+  it('shows each value from step 1 to step 5 for a random level', () => {
+    const rows = levelRows('cube-count', 'random').rows;
+    expect(rows.map((row) => row.text)).toEqual(['3~10칸', '2~10층', '5~400개']);
+    expect(levelRows('loop-fence', 'random').rows.at(-1)?.text).toBe('15~60분');
+    expect(levelRows('loop-fence', '5').rows.at(-1)?.text).toBe('60분');
+  });
+
+  it('keeps the cube-count difficulty options per step', () => {
     expect(plain(DIFFICULTIES)).toEqual(legacy.cubeDifficulties);
   });
 
@@ -126,8 +231,8 @@ describe('game levels', () => {
     expect(() => levelValues('cube-count', 'x')).toThrow(
       legacy.errors.levelValuesUnknownLevel.error,
     );
-    expect(levelValues('shelf', 'easy')).toEqual(legacy.errors.levelValuesSame.ok);
+    expect(levelValues('shelf', '1')).toEqual(legacy.errors.levelValuesSame.ok);
     expect(() => levelRows('cube-count', 'x')).toThrow(legacy.errors.levelRowsUnknownLevel.error);
-    expect(levelRows('nope', 'easy')).toEqual(legacy.unknownGameRows);
+    expect(levelRows('nope', '1')).toEqual(legacy.unknownGameRows);
   });
 });

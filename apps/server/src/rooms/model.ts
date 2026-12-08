@@ -1,5 +1,5 @@
 import type { BotLevel, GameLevel } from '@archive/engine';
-import type { AiBot, RoomMode, RoomStage } from '@archive/contracts';
+import type { AiBot, BotChoice, RoomMode, RoomStage } from '@archive/contracts';
 
 // A room as the server keeps it: plain JSON-serializable data, so a Store can write it as one row
 // (ARCH-9). Later tasks add the running game's fields.
@@ -15,6 +15,10 @@ export interface RoomSettings {
   botDifficulty?: BotLevel;
   /** An admin's AI choice for the practice computer seats (ADMIN-2). */
   botAi?: AiBot;
+  /** The practice computer seats' own choices, in seat order (GAMES-11, ADMIN-2). */
+  botSeats?: BotChoice[];
+  /** Practice observe mode: the admin watches and computers hold every seat (ADMIN-7). */
+  observe?: boolean;
   mode?: RoomMode;
   matchVariant?: string;
 }

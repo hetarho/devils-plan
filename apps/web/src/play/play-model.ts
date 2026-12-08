@@ -1,13 +1,17 @@
 import type { PlayerView, RoomView } from '@archive/contracts';
 import { payloadKey } from '@archive/contracts';
-import { GAME_BY_ID, GOMOKU_ID, ROULETTE_ID, WALL_ID, gameOrigin } from '@archive/engine';
+import {
+  DEFAULT_GAME_LEVEL,
+  GAME_BY_ID,
+  ROULETTE_ID,
+  gameOrigin,
+  hasSteps,
+  toGameLevel,
+} from '@archive/engine';
 import { gameLevelLabel } from '../screens/screen-logic.ts';
 
 // What the play shell shows of a room view, as plain data (DESIGN-7, PLAY-12): the heading row, the status
 // strip's round, question, score and clock, and the standings that go to the game information.
-
-/** Games whose rules are the same at every game level and so show no level in the heading row. */
-const FIXED_LEVEL = new Set([GOMOKU_ID, ROULETTE_ID, WALL_ID]);
 
 /** The legacy wording: whole seconds, minutes once over two. */
 export function clockText(seconds: number): string {
@@ -93,6 +97,14 @@ export interface StatusModel {
   spectator: boolean;
   /** The room's cumulative score, put in the game information when the table shows the match score. */
   roomScore: string;
+  /** The game and the applied step the game information lists read-only; absent before a game is chosen (GAMES-21). */
+  levelInfo: LevelInfo | undefined;
+}
+
+export interface LevelInfo {
+  gameId: string;
+  level: string;
+  variant?: string;
 }
 
 export function playerOf(view: RoomView): PlayerView | undefined {
@@ -138,10 +150,10 @@ export function statusModel(view: RoomView, tableShowsScore = false): StatusMode
   const game = view.gameId === undefined ? undefined : GAME_BY_ID.get(view.gameId);
   const me = playerOf(view);
   const level = view.gameDifficulty ?? view.settings.difficulty;
-  const levelPart =
-    view.gameId !== undefined && FIXED_LEVEL.has(view.gameId)
-      ? []
-      : [`게임 난이도 ${gameLevelLabel(level)}`];
+  const steps = view.gameId === undefined || hasSteps(view.gameId);
+  const levelPart = [`게임 난이도 ${steps ? gameLevelLabel(level) : '-'}`];
+  // An older name shows its step, a level drawn at random its range, and anything else the default step.
+  const shown = level === 'random' ? level : (toGameLevel(level) ?? DEFAULT_GAME_LEVEL);
   return {
     heading: finished ? '최종 결과' : (game?.name ?? view.settings.title),
     origin: finished || !game ? '' : gameOrigin(game),
@@ -154,6 +166,14 @@ export function statusModel(view: RoomView, tableShowsScore = false): StatusMode
     finished,
     spectator: !view.playing,
     roomScore: tableShowsScore && me ? `${String(me.totalScore)}점` : '',
+    levelInfo:
+      view.gameId === undefined || finished
+        ? undefined
+        : {
+            gameId: view.gameId,
+            level: shown,
+            ...(view.settings.matchVariant ? { variant: view.settings.matchVariant } : {}),
+          },
   };
 }
 

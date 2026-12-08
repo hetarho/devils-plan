@@ -1,5 +1,5 @@
-import type { ClientMessage } from '@archive/contracts';
-import { GAME_BY_ID, practiceSeatCount } from '@archive/engine';
+import { type ClientMessage, isAiBot } from '@archive/contracts';
+import { GAME_BY_ID, practiceSeatCount, toGameLevel } from '@archive/engine';
 import { type Lobby, type Seat, need } from '../rooms/index.ts';
 import type { Matches } from '../match/index.ts';
 import { type ModeRoom, modeRoom } from './model.ts';
@@ -47,13 +47,26 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
         matches.start(seat, body);
         return;
       }
-      need(body.botAi === undefined || admin, 403, '관리자만 AI를 고를 수 있어요.');
-      const host = hostOf(room, seat);
+      need(
+        (body.botAi === undefined && !(body.bots ?? []).some(isAiBot)) || admin,
+        403,
+        '관리자만 AI를 고를 수 있어요.',
+      );
       const count = practiceSeatCount(game, body.matchVariant);
+      // Observe mode is an admin's, and only where a computer sits at the table (ADMIN-7).
+      const observe = body.observe === true;
+      if (observe) {
+        need(admin, 403, '관리자만 관전할 수 있어요.');
+        need(count > 1, 409, '컴퓨터와 하는 게임만 관전할 수 있어요.');
+      }
+      const host = hostOf(room, seat);
       const level = room.settings.botDifficulty;
       const ai = room.settings.botAi;
+      const botSeats = room.settings.botSeats;
+      const watched = room.settings.observe;
       clearBots(room, host);
-      seatBots(room, host, count);
+      // The admin is one of the room's players, so observe seats `count` computers beside them.
+      seatBots(room, host, observe ? count + 1 : count);
       const seated = room.practiceBots;
       if (count > 1 && body.botDifficulty !== undefined) {
         room.settings.botDifficulty = body.botDifficulty;
@@ -66,16 +79,46 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
           player.botAi = body.botAi;
         }
       }
+      // Each computer seat takes its own choice, in the order of their names (ascending slot); a seat
+      // without an entry keeps the older single fill above or follows the room level (GAMES-11).
+      delete room.settings.botSeats;
+      if (body.bots !== undefined) room.settings.botSeats = body.bots;
+      const seatedPlayers = room.players
+        .filter((entry) => seated?.includes(entry.id))
+        .sort((a, b) => a.slot - b.slot);
+      body.bots?.forEach((choice, index) => {
+        const player = seatedPlayers[index];
+        if (!player) return;
+        if (isAiBot(choice)) {
+          player.botAi = choice;
+          delete player.botDifficulty;
+        } else {
+          player.botDifficulty = choice;
+          delete player.botAi;
+        }
+      });
+      if (observe) room.settings.observe = true;
+      else delete room.settings.observe;
+      // The runtime casts the room's players, so the computers alone take the table and the admin
+      // watches from outside the cast, out of every award and score (ADMIN-7).
+      const everyone = room.players;
+      if (observe) room.players = everyone.filter((entry) => seated?.includes(entry.id));
       try {
         matches.start(host, body);
       } catch (error) {
+        if (observe) room.players = everyone;
         clearBots(room, host);
         if (level === undefined) delete room.settings.botDifficulty;
         else room.settings.botDifficulty = level;
         if (ai === undefined) delete room.settings.botAi;
         else room.settings.botAi = ai;
+        if (botSeats === undefined) delete room.settings.botSeats;
+        else room.settings.botSeats = botSeats;
+        if (watched === undefined) delete room.settings.observe;
+        else room.settings.observe = watched;
         throw error;
       }
+      if (observe) room.players = everyone;
       if (seated) room.practiceBots = seated;
     },
 
@@ -85,18 +128,20 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
       need(room.settings.mode === 'practice', 409, '연습 방에서만 한 판 더를 할 수 있어요.');
       need(room.hostId === seat.self.id, 403, '방장만 진행할 수 있습니다.');
       need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
-      const { game, matchVariant, botAi } = room.settings;
+      const { game, matchVariant, botAi, botSeats, observe } = room.settings;
       practice.backToLobby(seat);
-      // The AI choice was an admin's at the first start, so the replay keeps it without asking again.
+      // An AI choice was an admin's at the first start, so the replay keeps it without asking again.
       practice.start(
         seat,
         {
           ...(game !== undefined && { game }),
-          difficulty,
+          difficulty: toGameLevel(difficulty) ?? difficulty,
           ...(matchVariant !== undefined && { matchVariant }),
           ...(botAi !== undefined && { botAi }),
+          ...(botSeats !== undefined && { bots: botSeats }),
+          ...(observe && { observe }),
         },
-        botAi !== undefined,
+        botAi !== undefined || (botSeats ?? []).some(isAiBot) || observe === true,
       );
     },
 

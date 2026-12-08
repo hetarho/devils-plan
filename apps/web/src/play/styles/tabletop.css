@@ -79,7 +79,7 @@
 }
 .garden-mini-tile span { min-width: 0; display: grid; place-items: center; font: 800 7px/1 sans-serif; color: #f9f3cf; }
 .garden-mini-grass {
-  background: #75954c url("/assets/garden/turf.png") center / 110px;
+  background: #75954c var(--theme-asset-image, url("/assets/garden/turf.png")) center / 110px;
   background-blend-mode: screen;
   border: 1px solid #b0bd6140;
   box-shadow: 0 2px #435326;
@@ -268,7 +268,7 @@
 .gomoku-rules p { margin: 5px 0 0; }
 
 :root {
-  --boards-atlas: url("/assets/matches/boards-atlas.webp");
+  --boards-atlas: var(--theme-asset-image, url("/assets/matches/boards-atlas.webp"));
   --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
   --wall-board-light: #c4b694;
   --wall-board-dark: #b7aa88;
@@ -338,7 +338,7 @@
 .wall-edge::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: calc(13cqw * 512 / 444); height: calc(var(--wall-thick) * 512 / 88);
   translate: -50% -50%; pointer-events: none;
-  background: url("/assets/matches/walls-atlas.webp") var(--wall-art) / 400% 400% no-repeat;
+  background: var(--theme-asset-image, url("/assets/matches/walls-atlas.webp")) var(--wall-art) / 400% 400% no-repeat;
 }
 .wall-edge.vertical::before { rotate: 90deg; }
 .wall-edge.vertical { width: 2.4%; height: 13%; }
@@ -445,11 +445,11 @@
 /* While the pawns are placed, a brass arrow between the tags shows the way the placing goes: on, then back. */
 :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
   content: ""; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -9px; width: 13px; height: 13px; translate: 0 -50%;
-  background: url("/assets/matches/walls-atlas.webp") 0 33.333% / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
+  background: var(--theme-asset-image, url("/assets/matches/walls-atlas.webp")) 0 33.333% / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000c); pointer-events: none;
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wall-seat em { grid-area: who; font-style: normal; font-size: 11px; color: #cfc3a6; }
+.wall-seat em { grid-area: who; min-width: 0; max-width: 9ch; font-style: normal; font-size: 11px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat small.wall-breaker::after {
   content: ""; display: inline-block; width: 15px; height: 8.2px; margin-left: 2px; vertical-align: 0;

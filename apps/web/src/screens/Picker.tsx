@@ -1,6 +1,16 @@
+import { ThemeImage } from '../themes/ThemeImage.tsx';
 import type { RoomView } from '@archive/contracts';
-import { AI_BOTS, isAiBot } from '@archive/contracts';
-import { BOT_LEVELS, GAME_BY_ID, GAMES, gameOrigin } from '@archive/engine';
+import { AI_BOTS } from '@archive/contracts';
+import {
+  BOT_LEVELS,
+  DEFAULT_GAME_LEVEL,
+  GAME_BY_ID,
+  GAME_LEVEL_IDS,
+  GAMES,
+  LEVEL_LABELS,
+  gameOrigin,
+  hasSteps,
+} from '@archive/engine';
 import type { Game } from '@archive/engine';
 import { useEffect, useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
@@ -9,8 +19,10 @@ import {
   AI_GROUP_LABEL,
   EXILE_VARIANT,
   aiOffered,
+  botSeatName,
   gameAvailable,
   nextLevelMemory,
+  pickerBots,
   pickerModel,
   startPayload,
 } from './screen-logic.ts';
@@ -38,15 +50,15 @@ export function Picker({
 }) {
   const [choice, setChoice] = useState<PickerChoice>({
     game: '',
-    difficulty: 'normal',
-    botDifficulty: view.settings.botDifficulty ?? 'normal',
+    difficulty: DEFAULT_GAME_LEVEL,
     matchVariant: '',
-    botAi: '',
+    bots: [],
   });
   const [step, setStep] = useState<'games' | 'setup'>('games');
   useScreenEntry('picker-heading');
   const memory = useRef<LevelMemory | undefined>(undefined);
-  const model = pickerModel(view, choice);
+  const model = pickerModel(view, choice, admin);
+  const bots = pickerBots(view, choice, admin, model);
   // A change of level marks the values against the one shown before; a change of game starts without marks.
   const levels = nextLevelMemory(
     memory.current,
@@ -134,14 +146,14 @@ export function Picker({
         onSubmit={(event) => {
           event.preventDefault();
           onNotice(
-            session.send({ type: 'room.start', ...startPayload(model, choice, admin) })
+            session.send({ type: 'room.start', ...startPayload(model, choice, admin, view) })
               ? null
               : NOT_CONNECTED,
           );
         }}
       >
         <div className="picker-game">
-          <img className="game-art" alt="" src={game.cover} />
+          <ThemeImage className="game-art" alt="" src={game.cover} />
           <div>
             <p className="picker-kicker">{model.heading}</p>
             <h1 id="setup-heading" className="display-text" tabIndex={-1}>
@@ -157,48 +169,86 @@ export function Picker({
         <div className="settings-grid">
           <label id="match-difficulty-setting">
             게임 난이도
-            <select
-              name="difficulty"
-              value={choice.difficulty}
-              onChange={(event) => {
-                setChoice({ ...choice, difficulty: event.target.value });
-              }}
-            >
-              <option value="easy">쉬움</option>
-              <option value="normal">보통</option>
-              <option value="hard">어려움</option>
-            </select>
-          </label>
-          {model.showBotLevel && (
-            <label id="practice-bot-difficulty-setting">
-              봇 난이도
+            {hasSteps(model.game) ? (
               <select
-                name="botDifficulty"
-                id="practice-bot-difficulty"
-                value={isAiBot(choice.botAi) ? choice.botAi : choice.botDifficulty}
+                name="difficulty"
+                value={choice.difficulty}
                 onChange={(event) => {
-                  const value = event.target.value;
-                  if (AI_BOTS.some(({ id }) => id === value))
-                    setChoice({ ...choice, botAi: value });
-                  else setChoice({ ...choice, botDifficulty: value, botAi: '' });
+                  setChoice({ ...choice, difficulty: event.target.value });
                 }}
               >
-                {BOT_LEVELS.map(({ id, label }) => (
+                {GAME_LEVEL_IDS.map((id) => (
                   <option key={id} value={id}>
-                    {label}
+                    {LEVEL_LABELS[id]}
                   </option>
                 ))}
-                {aiOffered(admin, model.game) && (
-                  <optgroup label={AI_GROUP_LABEL}>
-                    {AI_BOTS.map(({ id, label }) => (
-                      <option key={id} value={id}>
-                        {label}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
               </select>
-            </label>
+            ) : (
+              // A game without steps keeps the control's box, so the layout does not jump between games (DESIGN-7).
+              <select id="no-game-steps" disabled value="">
+                <option value="">-</option>
+              </select>
+            )}
+          </label>
+          {model.showBotLevel && (
+            <fieldset
+              id="practice-bot-difficulty-setting"
+              className={
+                model.botSeats > 1 || model.observeOffered ? 'bot-menus many' : 'bot-menus'
+              }
+            >
+              {model.botSeats > 1 && <legend>봇 난이도</legend>}
+              {model.observeOffered && (
+                <label className="bot-setting observe-switch" htmlFor="practice-observe">
+                  <input
+                    type="checkbox"
+                    id="practice-observe"
+                    name="observe"
+                    checked={model.observe}
+                    onChange={(event) => {
+                      setChoice({ ...choice, observe: event.target.checked });
+                    }}
+                  />
+                  관전
+                </label>
+              )}
+              {bots.map((value, index) => {
+                const id =
+                  model.botSeats === 1
+                    ? 'practice-bot-difficulty'
+                    : `practice-bot-difficulty-${String(index + 1)}`;
+                return (
+                  <label key={id} htmlFor={id}>
+                    {model.botSeats === 1 ? '봇 난이도' : botSeatName(index)}
+                    <select
+                      name={`bot${String(index + 1)}`}
+                      id={id}
+                      value={value}
+                      onChange={(event) => {
+                        const next: string[] = bots.slice();
+                        next[index] = event.target.value;
+                        setChoice({ ...choice, bots: next });
+                      }}
+                    >
+                      {BOT_LEVELS.map(({ id: level, label }) => (
+                        <option key={level} value={level}>
+                          {label}
+                        </option>
+                      ))}
+                      {aiOffered(admin, model.game) && (
+                        <optgroup label={AI_GROUP_LABEL}>
+                          {AI_BOTS.map(({ id: ai, label }) => (
+                            <option key={ai} value={ai}>
+                              {label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                    </select>
+                  </label>
+                );
+              })}
+            </fieldset>
           )}
           {model.variantEnabled && (
             <label id="match-variant-setting">
@@ -256,7 +306,7 @@ function GameChoice({
       disabled={!available}
       onClick={onChoose}
     >
-      <img className="game-art" alt="" loading="lazy" src={game.cover} />
+      <ThemeImage className="game-art" alt="" loading="lazy" src={game.cover} />
       <span>
         <strong className="display-text">{game.name}</strong>
         <small className="game-origin" id={origin}>

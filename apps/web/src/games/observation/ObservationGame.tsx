@@ -1,3 +1,5 @@
+import { useThemeImageAssets } from '../../themes/preference.ts';
+import { ThemeImage } from '../../themes/ThemeImage.tsx';
 import type { ClientMessage, RoomView } from '@archive/contracts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, SyntheticEvent } from 'react';
@@ -51,6 +53,9 @@ const boardKey = (view: RoomView) =>
     puzzleOf(view)?.phase ?? '',
   ].join('/');
 
+const flagCode = (path: string) =>
+  ((path.split('/').at(-1) ?? '').split('.')[0] ?? '').toUpperCase();
+
 function PuzzleGrids({
   content,
   onPick,
@@ -82,7 +87,13 @@ function PuzzleGrids({
             data-layout={grid.layout}
           >
             {grid.cells.map((cell, index) => {
-              const image = cell.image ? <img src={cell.image} alt="" /> : null;
+              const image = cell.image ? (
+                <ThemeImage
+                  src={cell.image}
+                  alt=""
+                  fallback={<span className="puzzle-flag-code">{flagCode(cell.image)}</span>}
+                />
+              ) : null;
               if (cell.action === undefined) {
                 return (
                   <div
@@ -107,7 +118,7 @@ function PuzzleGrids({
                   data-result={cell.result}
                   data-pick={action}
                   aria-pressed={pressed}
-                  aria-label={`${String(Math.floor(index / grid.columns) + 1)}행 ${String((index % grid.columns) + 1)}열 ${cell.text}`}
+                  aria-label={`${String(Math.floor(index / grid.columns) + 1)}행 ${String((index % grid.columns) + 1)}열 ${cell.text || (cell.image ? flagCode(cell.image) : '')}`}
                   disabled={
                     !allowed || (!pressed && selected !== undefined && selected.length === max)
                   }
@@ -197,6 +208,7 @@ function Observation({
   children: (parts: ObservationParts) => ReactNode;
 }) {
   const cube = isCube(view);
+  const imageAssets = useThemeImageAssets();
   const key = boardKey(view);
   const input = puzzle.input;
 
@@ -227,6 +239,7 @@ function Observation({
 
   // Pictures of the flash sequence load before their slide is due.
   useEffect(() => {
+    if (!imageAssets) return;
     for (const src of new Set(
       puzzle.memory.flatMap((item) =>
         item.grids.flatMap((grid) => grid.cells.map((cell) => cell.image)),
@@ -234,7 +247,7 @@ function Observation({
     )) {
       if (src) new Image().src = src;
     }
-  }, [puzzle.memory]);
+  }, [imageAssets, puzzle.memory]);
 
   const allowed = mayAnswer(view);
   const [selection, setSelection] = useState<string[]>(() => [...(puzzle.draft ?? [])]);

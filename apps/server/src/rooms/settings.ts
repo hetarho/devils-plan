@@ -1,11 +1,11 @@
 import {
   GAME_BY_ID,
-  GAME_LEVEL_IDS,
-  type GameLevel,
+  DEFAULT_GAME_LEVEL,
   GAMES,
   MAX_STARTING_PIECES,
   isBotLevel,
   seatLimit,
+  toGameLevel,
 } from '@archive/engine';
 import { ROOM_MODES, type RoomMode } from '@archive/contracts';
 import { need } from './errors.ts';
@@ -21,22 +21,21 @@ export const SERIES_ROUNDS: readonly number[] = Object.freeze([3, 5, 7]);
 export const LOBBY_CAPACITY = Math.max(...GAMES.map((game) => game.seats));
 
 const hasControl = (text: string) => /\p{C}/u.test(text);
-const isLevel = (value: unknown): value is GameLevel =>
-  (GAME_LEVEL_IDS as readonly unknown[]).includes(value);
 const isMode = (value: unknown): value is RoomMode =>
   (ROOM_MODES as readonly unknown[]).includes(value);
 
 export type Body = Record<string, unknown>;
 
 export function matchSettings(body: Body): Pick<RoomSettings, 'difficulty' | 'rounds'> {
-  const { difficulty = 'normal', rounds = 5 } = body;
-  need(difficulty === 'random' || isLevel(difficulty), 400, '난이도를 선택해 주세요.');
+  const { difficulty = DEFAULT_GAME_LEVEL, rounds = 5 } = body;
+  const level = difficulty === 'random' ? difficulty : toGameLevel(difficulty);
+  need(level !== null, 400, '난이도를 선택해 주세요.');
   need(
     typeof rounds === 'number' && SERIES_ROUNDS.includes(rounds),
     400,
     '라운드 수를 확인해 주세요.',
   );
-  return { difficulty, rounds };
+  return { difficulty: level, rounds };
 }
 
 export function roomSettings(body: Body): RoomSettings {
