@@ -27,7 +27,6 @@
 |---|---|---|---|---|---|
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
-| T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
 | T219 | Symmetry Puzzle library: three-piece sets and an easier green | GAMES | - | todo | - |
 | T220 | Symmetry Puzzle steps: colours and pieces by step | GAMES DESIGN | T204 T219 | todo | - |
 | T221 | Equation Code steps: 5 to 9 cells | GAMES | T204 | todo | - |
@@ -39,6 +38,6 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
-- gusta-implement-task T210
+- gusta-implement-task T221
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
