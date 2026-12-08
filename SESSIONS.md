@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:22Z | T254 | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:28Z | - | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | cb5ed68b638a6b8739245f5d |
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 
 ## inbox
@@ -69,8 +69,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T254 | wallai | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | 2026-12-08T12:28Z |
 
 ## log
+- 261208 T254 done
 - 261208 gusta-update-ssot ADMIN r5 ARCH r11 GAMES r37; gusta-create-task T254 T255 T256 T257 (request wallai)
 - 261208 gusta-update-ssot ADMIN ARCH GAMES start (request wallai)
 - 261208 T235 done
@@ -90,4 +92,3 @@
 - 261208 T213 done
 - 261208 T204 done
 - 261208 T217 done
-- 261208 T248 done
