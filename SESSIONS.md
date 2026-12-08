@@ -40,6 +40,7 @@
 - 261208 decided GAMES-11 T239: practice start contract → room.start carries bots, one level or AI value per computer seat in name order, stored as settings.botSeats; a missing or short list leaves the rest at the room bot level; the older single botDifficulty and botAi stay accepted (alt: replace the single fields | per-seat room.botLevel messages before start)
 - 261208 decided ADMIN-2 T241: where an AI seat shows its model in game → the AI label replaces the bot mark on the Wall Go seat chips (shortened with an ellipsis inside the chip, the board never resizes) and in the result ranking as 컴퓨터 1 (AI · Jev 1.14); the lobby name keeps (봇) because its seat menu already shows the label (alt: the label in the lobby name too | a short AI mark without the model)
 - 261208 decided DESIGN-7 T240: practice picker layout for two or three menus → the menus sit in the existing bot level spot as a compact wrapping grid with no new scroll area and the start button in view, checked from 360 px to 1280 px by the host agent check (alt: a fold-out sheet per seat | a second setup step)
+- 261208 decided ADMIN-6: ADMIN-6 화면: 관리자에게만 방 줄마다 '강제 종료' 버튼, 누르면 방 이름을 보여 주는 확인 시트(기존 Sheet)에서 한 번 더 확인. 대안: 줄 안에서 바뀌는 인라인 확인, 브라우저 기본 confirm 창. 이유: 줄 높이·스크롤을 늘리지 않고(DESIGN-7) 실수 방지, 기존 시트 재사용. 좁은 폭에서는 보이는 글자를 '종료'로 줄이고 aria-label은 전체 이름.
 
 ## unlanded
 | id | tag | branch | commit | at |
