@@ -799,31 +799,31 @@
       "1": {
         "width": 4,
         "height": 4,
-        "clues": 16,
+        "clues": 60,
         "limit": 15
       },
       "2": {
-        "width": 4,
-        "height": 4,
-        "clues": 16,
+        "width": 5,
+        "height": 5,
+        "clues": 55,
         "limit": 15
       },
       "3": {
-        "width": 5,
-        "height": 5,
-        "clues": 19,
+        "width": 6,
+        "height": 6,
+        "clues": 50,
         "limit": 15
       },
       "4": {
-        "width": 7,
-        "height": 6,
-        "clues": 26,
+        "width": 8,
+        "height": 8,
+        "clues": 40,
         "limit": 30
       },
       "5": {
-        "width": 7,
-        "height": 6,
-        "clues": 26,
+        "width": 10,
+        "height": 10,
+        "clues": 30,
         "limit": 60
       }
     },
@@ -4666,7 +4666,7 @@
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "16개"
+              "text": "60%"
             },
             {
               "key": "limit",
@@ -4691,7 +4691,7 @@
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "16개"
+              "text": "60%"
             },
             {
               "key": "limit",
@@ -4718,8 +4718,8 @@
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "16개",
-              "change": "down"
+              "text": "60%",
+              "change": "up"
             },
             {
               "key": "limit",
@@ -4746,8 +4746,8 @@
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "16개",
-              "change": "down"
+              "text": "60%",
+              "change": "up"
             },
             {
               "key": "limit",
@@ -4765,17 +4765,17 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "5칸"
+              "text": "6칸"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "5칸"
+              "text": "6칸"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "19개"
+              "text": "50%"
             },
             {
               "key": "limit",
@@ -4790,20 +4790,20 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "5칸",
+              "text": "6칸",
               "change": "up"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "5칸",
+              "text": "6칸",
               "change": "up"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "19개",
-              "change": "up"
+              "text": "50%",
+              "change": "down"
             },
             {
               "key": "limit",
@@ -4818,17 +4818,17 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "5칸"
+              "text": "6칸"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "5칸"
+              "text": "6칸"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "19개"
+              "text": "50%"
             },
             {
               "key": "limit",
@@ -4843,20 +4843,20 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "5칸",
+              "text": "6칸",
               "change": "down"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "5칸",
+              "text": "6칸",
               "change": "down"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "19개",
-              "change": "down"
+              "text": "50%",
+              "change": "up"
             },
             {
               "key": "limit",
@@ -4874,17 +4874,17 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "7칸"
+              "text": "10칸"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "6칸"
+              "text": "10칸"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "26개"
+              "text": "30%"
             },
             {
               "key": "limit",
@@ -4899,20 +4899,20 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "7칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "26개",
-              "change": "up"
+              "text": "30%",
+              "change": "down"
             },
             {
               "key": "limit",
@@ -4928,20 +4928,20 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "7칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "6칸",
+              "text": "10칸",
               "change": "up"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "26개",
-              "change": "up"
+              "text": "30%",
+              "change": "down"
             },
             {
               "key": "limit",
@@ -4957,17 +4957,17 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "7칸"
+              "text": "10칸"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "6칸"
+              "text": "10칸"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "26개"
+              "text": "30%"
             },
             {
               "key": "limit",
@@ -4984,17 +4984,17 @@
             {
               "key": "width",
               "label": "판 가로",
-              "text": "4~7칸"
+              "text": "4~10칸"
             },
             {
               "key": "height",
               "label": "판 세로",
-              "text": "4~6칸"
+              "text": "4~10칸"
             },
             {
               "key": "clues",
               "label": "숫자 칸",
-              "text": "16~26개"
+              "text": "30~60%"
             },
             {
               "key": "limit",

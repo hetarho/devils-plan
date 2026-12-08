@@ -99,6 +99,9 @@ describe('calibration harness', () => {
   // from the legacy 7×7 table until GAMES-20 re-measures it.
   // Equation Code left it at T221: its reference still plays nine cells, and the step's five to nine cells need the
   // reference to read the length, so its header alone still matches until GAMES-20 re-measures it.
+  // Loop Fence left it at T206: step 3 now deals a 6×6 winding loop that the bots draw edge by edge, while the
+  // legacy reference still plays the 4×4 board, so the bot rates move (beginner 93%, easy and normal 100% against
+  // 7%, 43%, 47%); its header alone still matches until GAMES-20 re-measures it with the reference reading the size.
   // Wall Go's `expert` row was re-measured at T254 for the three-turn search; its other rows are the legacy table's.
   const ported = [
     ['wall', undefined],
@@ -113,7 +116,6 @@ describe('calibration harness', () => {
     ['coin-trace', undefined],
     // T188 (cube-count and flag-memory run the engine's own room flow, so their tables are not the legacy replay's)
     ['gradation', undefined],
-    ['loop-fence', undefined],
     ['auction-mosaic', undefined],
     // T189
     ['symmetric', undefined],
