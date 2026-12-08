@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T09:20Z | 2026-12-08T10:03Z | T215 | gusta-session-start-go1208-6a5163c0 | c2d4af4eab61 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T09:20Z | 2026-12-08T10:08Z | - | gusta-session-start-go1208-6a5163c0 | 41a087cd23d8 | 82076ffde6d00468dc02d447 |
 | cifix | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T10:07Z | 2026-12-08T10:07Z | - | gusta-session-start-cifix-6209faaf | a5f466dc67bc | 79f2065efc355d1bded3c03c |
 
 ## inbox
@@ -60,8 +60,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T209 | go1208 | gusta-session-start-go1208-6a5163c0 | 6325436282be | 2026-12-08T09:40Z |
 | T214 | go1208 | gusta-session-start-go1208-6a5163c0 | 7f1983486e46 | 2026-12-08T10:02Z |
+| T215 | go1208 | gusta-session-start-go1208-6a5163c0 | 41a087cd23d8 | 2026-12-08T10:08Z |
 
 ## log
+- 261208 T215 done
 - 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
 - 261208 T214 done
 - 261208 T209 done
@@ -81,4 +83,3 @@
 - 261208 T208 done
 - 261208 fix rooms: admin room rows keep their height at 320-680 px (T245 host check)
 - 261208 T207 done
-- 261208 T245 done
