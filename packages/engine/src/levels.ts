@@ -259,15 +259,21 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('reach', '경로 최소 길이', '칸', [4, 5, 5, 6, 6], 'up'),
     entry('colours', '쓰는 색', '가지', [10, 10, 12, 12, 14], 'up'),
   ),
-  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle joins the table with its
-  // own task.
+  // GAMES-10: the colours dealt, the pieces in each set, the green set and the race cap (GAMES-16). Step 3 deals a
+  // three-piece green, step 4 an easier four-piece green and step 5 the jagged one.
+  symmetric: values(
+    entry('colours', '색 수', '가지', [1, 2, 3, 3, 3], 'up'),
+    entry('pieces', '한 색의 조각', '개', [3, 3, 3, 4, 4], 'up'),
+    entry('green', '초록 세트', '', ['없음', '없음', '3조각', '쉬운 4조각', '뾰족한 4조각'], 'on'),
+    entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
+  ),
+  // Games without steps: their difficulty is the bot level (GAMES-10).
   shelf: none,
   market: none,
   circuit: none,
   'gem-exchange': none,
   'coin-trace': none,
   'auction-mosaic': none,
-  symmetric: none,
   boundary: none,
   'word-compass': none,
   'link-auction': none,

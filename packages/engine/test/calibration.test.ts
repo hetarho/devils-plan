@@ -102,6 +102,8 @@ describe('calibration harness', () => {
   // Loop Fence left it at T206: step 3 now deals a 6×6 winding loop that the bots draw edge by edge, while the
   // legacy reference still plays the 4×4 board, so the bot rates move (beginner 93%, easy and normal 100% against
   // 7%, 43%, 47%); its header alone still matches until GAMES-20 re-measures it with the reference reading the size.
+  // Symmetry Puzzle left it at T220: step 3 now deals three-piece sets in all three colours, so the bots' own play
+  // differs from the legacy four-piece table until GAMES-20 re-measures it; its header alone still matches.
   // Wall Go's `expert` row was re-measured at T254 for the three-turn search; its other rows are the legacy table's.
   const ported = [
     ['wall', undefined],
@@ -118,7 +120,6 @@ describe('calibration harness', () => {
     ['gradation', undefined],
     ['auction-mosaic', undefined],
     // T189
-    ['symmetric', undefined],
     ['card-program', undefined],
   ] as const;
   it.each(ported)(
