@@ -2153,7 +2153,91 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "e1668b6e-9baa-4919-bddd-ca76a2210d92",
+    "owner": "rejoin",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 3048356
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "ef89b11917f2f262a2ff418b36b0759fbc096505",
+    "cohort": [
+      {
+        "id": "a332ddb66f3760ded3421ce2",
+        "tag": "rejoin",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rejoin-c99609b4",
+        "head": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+        "agentChecks": [
+          {
+            "id": "T198-browser-liveness",
+            "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
+            "steps": [
+              "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
+              "Show the tab again or restore the network",
+              "Wait for the reconnect and the next view"
+            ],
+            "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
+            "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
+            "evidence": [
+              "apps/web/src/net/socket.test.ts"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage check that needs a real browser with a half-open socket",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
+          },
+          {
+            "id": "T199-resume-e2e",
+            "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
+            "steps": [
+              "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
+            ],
+            "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
+            "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
+            "evidence": [
+              "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
+            ],
+            "status": "not-run",
+            "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "-"
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      }
+    ],
+    "at": "2026-12-08T04:44:19.293Z",
+    "deadline": "2026-12-08T05:44:08.698Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "a153c123-e2fe-476d-84d5-f25fc804604f",
