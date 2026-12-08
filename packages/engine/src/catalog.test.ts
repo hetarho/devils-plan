@@ -101,7 +101,6 @@ describe('game levels', () => {
     'gradation',
     'card-program',
     // Until their own tasks give them steps.
-    'piece-fit',
     'symmetric',
     'equation-code',
     'color-path',

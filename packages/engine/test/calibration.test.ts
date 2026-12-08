@@ -93,7 +93,8 @@ describe('calibration harness', () => {
   // header still matches the legacy table until T223 re-measures it. Secret Code left it at T214: letter numbering and
   // the step's clue mix change the deal the bots and the reference play. Equation Tower left it at T216: the goals now
   // lie in the step's range of moves and are drawn level by level, so the towers the bots and the reference play change;
-  // its header still matches the legacy table until GAMES-20 re-measures it.
+  // its header still matches the legacy table until GAMES-20 re-measures it. Piece Puzzle left it at T218: the step's
+  // four to eight pieces change what the bots and the reference play, so its header alone still matches until then.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],
@@ -111,7 +112,6 @@ describe('calibration harness', () => {
     ['loop-fence', undefined],
     ['auction-mosaic', undefined],
     // T189
-    ['piece-fit', undefined],
     ['symmetric', undefined],
     ['card-program', undefined],
     ['color-path', undefined],

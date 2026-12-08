@@ -81,7 +81,7 @@ describe('piece-fit play', () => {
     expect(state.order).toEqual([]);
     expect(state.phase).toBe('work');
     expect(engine.view(state, 0)).toMatchObject({
-      help: '아직 완성이 아니에요. 조각 여덟 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.',
+      help: '아직 완성이 아니에요. 조각 여섯 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.',
     });
   });
 
@@ -108,7 +108,7 @@ describe('piece-fit play', () => {
     expect(state.result?.ranking).toHaveLength(record.seats.length);
   });
 
-  it('closes the race at fifteen minutes and ranks the seats by progress', () => {
+  it('closes the race at fifteen minutes at step 3 and ranks the seats by progress', () => {
     const state = apply(started(), 0, { type: 'place', set: 0, piece: 0, anchor: 2 });
     const over = engine.advance(state, 15 * 60 * 1000).state;
     expect(over.phase).toBe('finished');

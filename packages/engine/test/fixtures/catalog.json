@@ -688,11 +688,26 @@
       "5": {}
     },
     "piece-fit": {
-      "1": {},
-      "2": {},
-      "3": {},
-      "4": {},
-      "5": {}
+      "1": {
+        "pieces": 4,
+        "limit": 15
+      },
+      "2": {
+        "pieces": 5,
+        "limit": 15
+      },
+      "3": {
+        "pieces": 6,
+        "limit": 15
+      },
+      "4": {
+        "pieces": 7,
+        "limit": 30
+      },
+      "5": {
+        "pieces": 8,
+        "limit": 60
+      }
     },
     "spot-diff": {
       "1": {
@@ -3412,62 +3427,215 @@
     "piece-fit": {
       "easy": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
+              "change": "down"
+            }
+          ]
         }
       },
       "normal": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "6개",
+              "change": "down"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15분",
+              "change": "down"
+            }
+          ]
         }
       },
       "hard": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
+            }
+          ]
         },
         "from_easy": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
+            }
+          ]
         },
         "from_normal": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개",
+              "change": "up"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
+            }
+          ]
         },
         "from_hard": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
+            }
+          ]
         }
       },
       "random": {
         "plain": {
-          "none": true,
-          "rows": []
+          "none": false,
+          "rows": [
+            {
+              "key": "pieces",
+              "label": "조각 수",
+              "text": "4~8개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "15~60분"
+            }
+          ]
         }
       }
     },

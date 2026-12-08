@@ -1,8 +1,10 @@
 // Piece Puzzle (피스 퍼즐), ported from the `mosaicMatch` of games/matches/workbench-pieces.mjs (ARCH-7, ARCH-13).
-// Every seat privately fits eight original pieces into the one target silhouette and presses the buzzer; a buzz on
-// unfinished work passes nobody. The race ends when a single seat is left working or after fifteen minutes.
+// Every seat privately fits the step's four to eight original pieces into the one target silhouette and presses the
+// buzzer; a buzz on unfinished work passes nobody. The race ends when a single seat is left working or at the step's
+// limit (15, 15, 15, 30 or 60 minutes), both read from the level table (GAMES-10).
 
 import { levelTable } from '../bots.ts';
+import { levelValues } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
 import { range, sum } from '../toolkit.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -41,17 +43,22 @@ import {
   type RaceSeat,
 } from './shared/race.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 // Piece Puzzle, per piece placed. GAMES-20 (T097): normal measured against the independent solver in
 // games/calibration/reference-pieces.mjs; the other levels keep the shared values.
 const pieceCourses = levelTable({ ...playerCourses, normal: 9400 });
 
+const COUNT_WORDS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟'] as const;
+const countWord = (count: number): string => COUNT_WORDS[count] ?? String(count);
+
 const PUZZLE = {
   title: '피스 퍼즐',
   label: '조립 틀',
-  help: '조각 여덟 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춘 뒤 버저를 눌러요. 마지막까지 통과하지 못한 한 명이 떨어져요.',
-  wrong: '아직 완성이 아니에요. 조각 여덟 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.',
+  help: (count: number) =>
+    `조각 ${countWord(count)} 개를 돌리거나 뒤집어 조립 틀에 나온 모양과 똑같이 맞춘 뒤 버저를 눌러요. 마지막까지 통과하지 못한 한 명이 떨어져요.`,
+  wrong: (count: number) =>
+    `아직 완성이 아니에요. 조각 ${countWord(count)} 개를 모두 조립 틀 안에 놓은 뒤 버저를 눌러요.`,
   refused: '조각이 윤곽 안에 들어가고 다른 조각과 겹치지 않는지 확인해 주세요.',
 };
 
@@ -100,7 +107,28 @@ function outlines(count: number, width: number, target: number): [number, number
   return found;
 }
 
-const piecePaths = outlines(5, 7, 27).map(winding);
+// One bank of winding silhouettes per piece count. Sizes sum to the target, and the layout's width and height are the
+// `outlines` arguments (rows, width, target cells).
+const SHAPES: Readonly<
+  Record<number, { rows: number; width: number; target: number; sizes: readonly number[] }>
+> = {
+  4: { rows: 4, width: 5, target: 14, sizes: [3, 4, 3, 4] },
+  5: { rows: 4, width: 6, target: 17, sizes: [3, 4, 3, 4, 3] },
+  6: { rows: 5, width: 6, target: 20, sizes: [3, 4, 3, 4, 3, 3] },
+  7: { rows: 5, width: 7, target: 24, sizes: [3, 4, 3, 4, 3, 4, 3] },
+  8: { rows: 5, width: 7, target: 27, sizes: [3, 4, 3, 4, 3, 4, 3, 3] },
+};
+
+const pathBanks = new Map<number, Cell[][]>();
+function pathsFor(count: number): Cell[][] {
+  const cached = pathBanks.get(count);
+  if (cached) return cached;
+  const shape = SHAPES[count];
+  if (!shape) throw new Error(`piece-fit has no silhouettes for ${String(count)} pieces`);
+  const paths = outlines(shape.rows, shape.width, shape.target).map(winding);
+  pathBanks.set(count, paths);
+  return paths;
+}
 
 function layout(
   path: readonly Cell[],
@@ -136,10 +164,11 @@ function layout(
   return { width, height, pieces, target: path.map(([x, y]) => y * width + x) };
 }
 
-function makeLayouts(rng: RngState): FitPanel[] {
-  const path = pick(rng, piecePaths);
-  // Eight pieces, as handed out on the broadcast.
-  return [layout(path, shuffle(rng, [3, 4, 3, 4, 3, 4, 3, 3]), 7, 5, rng)];
+function makeLayouts(rng: RngState, count: number): FitPanel[] {
+  const shape = SHAPES[count];
+  if (!shape) throw new Error(`piece-fit has no silhouettes for ${String(count)} pieces`);
+  const path = pick(rng, pathsFor(count));
+  return [layout(path, shuffle(rng, [...shape.sizes]), shape.width, shape.rows, rng)];
 }
 
 function assemblySurface(panel: FitPanel, work: FitWork, set: number, disabled: boolean) {
@@ -200,7 +229,7 @@ const progressOf =
 function buzz(game: FitState, player: FitSeat): void {
   if (game.panels.every((_, set) => panelDone(player.work, set))) {
     finishSeat(game, player, progressOf(game));
-  } else player.message = PUZZLE.wrong;
+  } else player.message = PUZZLE.wrong(game.panels[0]?.pieces.length ?? 0);
 }
 
 function create(
@@ -209,9 +238,13 @@ function create(
   seats: readonly SeatInfo[],
   now: Millis,
 ): FitState {
-  const panels = makeLayouts(createRng(seed));
+  const { pieces, limit } = levelValues('piece-fit', options.difficulty ?? 'normal') as {
+    pieces: number;
+    limit: number;
+  };
+  const panels = makeLayouts(createRng(seed), pieces);
   const race = createRace(
-    options,
+    { ...options, limitMs: limit * 60_000 },
     seed,
     seats,
     now,
@@ -226,11 +259,12 @@ function view(game: FitState, viewer: Viewer): FitView {
   const player = seatOf(game, viewer === 'spectator' ? null : seatId(viewer));
   const panel = game.panels[0];
   if (!panel) throw new Error('piece-fit without a panel');
+  const count = panel.pieces.length;
   const common = { phase: game.phase, round: 1, title };
   if (!player) {
     return {
       ...common,
-      help,
+      help: help(count),
       boards: [
         surfaceBoard(
           panel,
@@ -258,7 +292,7 @@ function view(game: FitState, viewer: Viewer): FitView {
   }
   return {
     ...common,
-    help: player.message ?? help,
+    help: player.message ?? help(count),
     ...(active ? { dueAt: game.dueAt } : {}),
     boards: [...boards, raceBoard(game, '조립 중')],
     groups,
