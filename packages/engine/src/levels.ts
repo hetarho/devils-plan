@@ -217,8 +217,13 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     entry('clues', '숫자 칸', '개', [16, 16, 19, 26, 26], 'up'),
     entry('limit', '제한 시간', '분', [15, 15, 15, 30, 60], 'up'),
   ),
-  // Only the Divine Test's given blocks differ by level.
-  magic: values(entry('given', '미리 놓인 블록', '개', [14, 14, 0, 0, 0], 'down')),
+  // GAMES-10: the square's side, the tiles placed beforehand and the limit. Step 4 places 12 tiles on its 7×7 and step 2
+  // places 8 on its 5×5, so `given` is not ordered by step; the 1 is fixed at the top centre at every step.
+  magic: values(
+    entry('size', '시험판', '', [3, 5, 5, 7, 7], 'up', square),
+    entry('given', '미리 놓인 타일', '개', [0, 8, 0, 12, 0], 'down'),
+    entry('limit', '제한 시간', '분', [10, 30, 30, 60, 60], 'up'),
+  ),
   // The twelve key pieces and the 25-minute limit are the same at every level. `keyShape` picks the piece and `panel`
   // its hole: a hook never fits 6×6 and deals slowly on 7×7, and the 5-cell piece deals in a few ms only from 10×10.
   // The bar has no mirror image; step 2 deals the hook with one handedness, so `flip` is on only from step 3.

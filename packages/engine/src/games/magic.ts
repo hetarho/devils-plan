@@ -1,6 +1,7 @@
 // The God's Test (신의 시험), ported from the `magic` match of games/matches/workbench-pieces.mjs (ARCH-7, ARCH-13).
-// One challenger fills a 7×7 magic square from the tiles 1–49 within an hour; the 1 is fixed. The moment every row,
-// column and diagonal sum is equal the test is passed and a reward is chosen. Other seats only hear how it ended.
+// One challenger fills a 3×3, 5×5 or 7×7 magic square, as the game step sets (GAMES-10), from the tiles 1 to size²
+// within the step's limit; the 1 is fixed at the top centre. The moment every row, column and diagonal sum is equal
+// the test is passed and a reward is chosen. Other seats only hear how it ended.
 
 import { botLevel } from '../bots.ts';
 import { levelValues } from '../levels.ts';
@@ -17,28 +18,36 @@ import {
 import { isMove } from './shared/fit.ts';
 import { playerCourses, type RaceOptions, type RaceSeat } from './shared/race.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
-const SIZE = 7;
-const CELLS = SIZE ** 2;
-// The 1 tile is fixed in the middle of the top row.
-const START = (SIZE - 1) / 2;
-const LIMIT = 60 * 60 * 1000;
 const REWARD = 10;
 const REWARD_TIME = 30 * 1000;
 
-const LINES = [
-  ...range(SIZE).map((y) => range(SIZE).map((x) => y * SIZE + x)),
-  ...range(SIZE).map((x) => range(SIZE).map((y) => y * SIZE + x)),
-  range(SIZE).map((index) => index * (SIZE + 1)),
-  range(SIZE).map((index) => (index + 1) * (SIZE - 1)),
+// The one 3×3 magic square, with its 1 at the top centre, and its mirror image: the only two arrangements of 1 to 9
+// that put the 1 there. A 3×3 has no wrapped-around (pandiagonal) square, so it is not drawn from `pattern`.
+const LO_SHU: readonly (readonly number[])[] = [
+  [8, 1, 6, 3, 5, 7, 4, 9, 2],
+  [6, 1, 8, 7, 5, 3, 2, 9, 4],
 ];
 
-const SLOPES = range(SIZE - 1).flatMap((x) =>
-  range(SIZE - 1)
-    .map((y): [number, number] => [x + 1, y + 1])
-    .filter(([a, b]) => a !== b && (a + b) % SIZE !== 0),
-);
+/** The tile placed first: the 1 sits in the middle of the top row. */
+const startOf = (size: number): number => (size - 1) / 2;
+
+/** Every row, column and diagonal of a square of this side, as cell indexes. */
+const linesOf = (size: number): number[][] => [
+  ...range(size).map((y) => range(size).map((x) => y * size + x)),
+  ...range(size).map((x) => range(size).map((y) => y * size + x)),
+  range(size).map((index) => index * (size + 1)),
+  range(size).map((index) => (index + 1) * (size - 1)),
+];
+
+// Slopes of the two families of parallel lines whose wrapped-around sums stay equal (a prime side only).
+const slopesOf = (size: number): [number, number][] =>
+  range(size - 1).flatMap((x) =>
+    range(size - 1)
+      .map((y): [number, number] => [x + 1, y + 1])
+      .filter(([a, b]) => a !== b && (a + b) % size !== 0),
+  );
 
 const at = <T>(values: readonly T[], index: number): T => {
   const value = values[index];
@@ -46,35 +55,41 @@ const at = <T>(values: readonly T[], index: number): T => {
   return value;
 };
 
-// These squares stay magic when wrapped around, so the board is slid until 1 sits on its fixed square.
-function pattern(rng: RngState): number[] {
-  const [a, b] = pick(rng, SLOPES);
+// A 5×5 or 7×7 square stays magic when wrapped around, so the board is slid until 1 sits on its fixed square. The
+// 3×3 is one of the two Lo Shu arrangements.
+function pattern(rng: RngState, size: number): number[] {
+  if (size === 3) return [...pick(rng, LO_SHU)];
+  const cells = size ** 2;
+  const slopes = slopesOf(size);
+  const [a, b] = pick(rng, slopes);
   const [c, d] = pick(
     rng,
-    SLOPES.filter(([x, y]) => (a * y - b * x) % SIZE !== 0),
+    slopes.filter(([x, y]) => (a * y - b * x) % size !== 0),
   );
-  const major = shuffle(rng, range(SIZE));
-  const minor = shuffle(rng, range(SIZE));
-  const square = range(CELLS).map((cell) => {
-    const x = cell % SIZE;
-    const y = Math.floor(cell / SIZE);
-    return SIZE * at(major, (a * x + b * y) % SIZE) + at(minor, (c * x + d * y) % SIZE) + 1;
+  const major = shuffle(rng, range(size));
+  const minor = shuffle(rng, range(size));
+  const square = range(cells).map((cell) => {
+    const x = cell % size;
+    const y = Math.floor(cell / size);
+    return size * at(major, (a * x + b * y) % size) + at(minor, (c * x + d * y) % size) + 1;
   });
   const first = square.indexOf(1);
-  const slideX = (first % SIZE) - START + SIZE;
-  const slideY = Math.floor(first / SIZE);
-  return range(CELLS).map((cell) =>
+  const slideX = (first % size) - startOf(size) + size;
+  const slideY = Math.floor(first / size);
+  return range(cells).map((cell) =>
     at(
       square,
-      ((Math.floor(cell / SIZE) + slideY) % SIZE) * SIZE + (((cell % SIZE) + slideX) % SIZE),
+      ((Math.floor(cell / size) + slideY) % size) * size + (((cell % size) + slideX) % size),
     ),
   );
 }
 
-const solved = (cells: readonly (number | null)[]): boolean => {
+/** Any arrangement of the tiles whose every line sums alike is magic, not only the dealt one. */
+const solved = (cells: readonly (number | null)[], size: number): boolean => {
   if (!cells.every(Boolean)) return false;
+  const lines = linesOf(size);
   const total = (line: readonly number[]): number => sum(line.map((index) => Number(cells[index])));
-  return LINES.every((line) => total(line) === total(at(LINES, 0)));
+  return lines.every((line) => total(line) === total(at(lines, 0)));
 };
 
 export interface MagicSeat extends RaceSeat {
@@ -90,6 +105,9 @@ export interface MagicResult extends LegacyResult {
 export interface MagicState {
   phase: 'work' | 'reward' | 'finished';
   round: number;
+  /** The side of the square, and the minutes the step gives (GAMES-10). */
+  size: number;
+  minutes: number;
   /** The square the challenger's clues come from; bots play it and no view carries it. */
   solution: number[];
   rng: RngState;
@@ -104,7 +122,7 @@ export interface MagicState {
 export type MagicOptions = RaceOptions;
 export type MagicView = Record<string, unknown>;
 
-// One challenger, one attempt, one hour. Other seats, if any, only hear how it ended.
+// One challenger, one attempt, the step's limit. Other seats, if any, only hear how it ended.
 function create(
   options: MagicOptions,
   seed: number,
@@ -112,23 +130,28 @@ function create(
   now: Millis,
 ): MagicState {
   const rng = createRng(seed);
-  const solution = pattern(rng);
-  const { given } = levelValues('magic', options.difficulty ?? 'normal');
+  const { size: side, given, limit } = levelValues('magic', options.difficulty ?? 'normal');
+  const size = Number(side);
+  const minutes = Number(limit);
+  const start = startOf(size);
+  const solution = pattern(rng, size);
   const clues = new Set(
     shuffle(
       rng,
-      range(CELLS).filter((cell) => cell !== START),
+      range(size ** 2).filter((cell) => cell !== start),
     ).slice(0, Number(given)),
   );
   const level = options.botDifficulty ?? options.difficulty;
   return {
     phase: 'work',
     round: 1,
+    size,
+    minutes,
     solution,
     rng,
     botDifficulty: level,
     startedAt: now,
-    dueAt: now + LIMIT,
+    dueAt: now + minutes * 60_000,
     players: seats.map(({ name, bot, botDifficulty: own }, seat) => ({
       id: seatId(seat),
       name,
@@ -139,7 +162,7 @@ function create(
         ? {}
         : {
             cells: solution.map((value, cell) =>
-              cell === START || clues.has(cell) ? value : null,
+              cell === start || clues.has(cell) ? value : null,
             ),
           }),
     })),
@@ -152,7 +175,7 @@ function close(game: MagicState, passed: boolean, reward?: string): void {
   game.phase = 'finished';
   game.passed = passed;
   const note = !passed
-    ? '한 시간 안에 마방진을 완성하지 못했어요.'
+    ? `${String(game.minutes)}분 안에 마방진을 완성하지 못했어요.`
     : reward === 'token'
       ? '신의 시험을 통과했어요. 상금의 징표 1개를 골랐어요.'
       : `신의 시험을 통과했어요. 피스 ${String(REWARD)}개를 받아요.`;
@@ -205,30 +228,41 @@ function view(game: MagicState, viewer: Viewer): MagicView {
       groups: [],
     };
   }
+  const { size, minutes } = game;
+  const cells = size ** 2;
+  const start = startOf(size);
   const active = game.phase === 'work';
   const used = new Set(player.cells);
   const surface = player.cells.map((block, cell) => ({
     text: block,
-    tone: cell === START ? 'amber' : block ? 'ivory' : 'mosaic-recess',
-    ...(active && cell !== START ? { drop: { type: 'place', cell } } : {}),
-    ...(active && block && cell !== START ? { drag: { block } } : {}),
+    tone: cell === start ? 'amber' : block ? 'ivory' : 'mosaic-recess',
+    ...(active && cell !== start ? { drop: { type: 'place', cell } } : {}),
+    ...(active && block && cell !== start ? { drag: { block } } : {}),
   }));
   const help =
     game.phase === 'reward'
       ? '시험을 통과했어요. 피스 10개와 상금의 징표 1개 가운데 보상을 하나 골라요.'
       : game.result
         ? game.result.messages?.[player.id]
-        : '숫자 타일 1~49를 한 번씩 놓아 모든 가로줄, 세로줄, 두 대각선의 합을 똑같이 맞춰요. 1은 맨 윗줄 가운데에 붙어 있고, 한 시간 안에 완성하는 순간 통과해요.';
+        : `숫자 타일 1~${String(cells)}를 한 번씩 놓아 모든 가로줄, 세로줄, 두 대각선의 합을 똑같이 맞춰요. 1은 맨 윗줄 가운데에 붙어 있고, ${String(minutes)}분 안에 완성하는 순간 통과해요.`;
   return {
     ...common,
     ...(game.result ? {} : { dueAt: game.dueAt }),
     help,
-    boards: [{ label: '7×7 시험판', columns: SIZE, style: 'mosaic', cells: surface }, status],
+    boards: [
+      {
+        label: `${String(size)}×${String(size)} 시험판`,
+        columns: size,
+        style: 'mosaic',
+        cells: surface,
+      },
+      status,
+    ],
     groups: active
       ? [
           {
             label: '숫자 타일',
-            controls: range(CELLS)
+            controls: range(cells)
               .map((index) => index + 1)
               .filter((block) => !used.has(block))
               .map((block) => ({ label: String(block), tone: 'ivory', drag: { block } })),
@@ -281,7 +315,12 @@ function play(game: MagicState, id: string, data: unknown, now: Millis): true | 
   }
   if (game.phase !== 'work') return false;
   const { block, cell } = move;
-  if (typeof block !== 'number' || !Number.isInteger(block) || block <= 1 || block > CELLS) {
+  if (
+    typeof block !== 'number' ||
+    !Number.isInteger(block) ||
+    block <= 1 ||
+    block > game.size ** 2
+  ) {
     return '1은 고정되어 있어요. 다른 숫자 블록을 골라 주세요.';
   }
   const previous = player.cells.indexOf(block);
@@ -295,15 +334,15 @@ function play(game: MagicState, id: string, data: unknown, now: Millis): true | 
     typeof cell !== 'number' ||
     !Number.isInteger(cell) ||
     cell < 0 ||
-    cell >= CELLS ||
-    cell === START
+    cell >= game.size ** 2 ||
+    cell === startOf(game.size)
   ) {
     return '1이 고정된 칸을 피해서 보드 위에 블록을 놓아 주세요.';
   }
   if (previous !== -1) player.cells[previous] = player.cells[cell] ?? null;
   player.cells[cell] = block;
   // The test is passed the moment the square is right. There is no separate check to ask for.
-  if (solved(player.cells)) {
+  if (solved(player.cells, game.size)) {
     game.phase = 'reward';
     game.passed = true;
     game.dueAt = (Number.isFinite(now) ? now : game.startedAt) + REWARD_TIME;

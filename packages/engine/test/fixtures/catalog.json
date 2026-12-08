@@ -821,19 +821,29 @@
     },
     "magic": {
       "1": {
-        "given": 14
+        "size": 3,
+        "given": 0,
+        "limit": 10
       },
       "2": {
-        "given": 14
+        "size": 5,
+        "given": 8,
+        "limit": 30
       },
       "3": {
-        "given": 0
+        "size": 5,
+        "given": 0,
+        "limit": 30
       },
       "4": {
-        "given": 0
+        "size": 7,
+        "given": 12,
+        "limit": 60
       },
       "5": {
-        "given": 0
+        "size": 7,
+        "given": 0,
+        "limit": 60
       }
     },
     "auction-mosaic": {
@@ -4865,9 +4875,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분"
             }
           ]
         },
@@ -4875,9 +4895,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분"
             }
           ]
         },
@@ -4885,10 +4915,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개",
-              "change": "up"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분",
+              "change": "down"
             }
           ]
         },
@@ -4896,10 +4937,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "14개",
-              "change": "up"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10분",
+              "change": "down"
             }
           ]
         }
@@ -4909,9 +4961,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분"
             }
           ]
         },
@@ -4919,10 +4981,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0개",
-              "change": "down"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분",
+              "change": "up"
             }
           ]
         },
@@ -4930,9 +5003,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분"
             }
           ]
         },
@@ -4940,9 +5023,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "5×5",
+              "change": "down"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "30분",
+              "change": "down"
             }
           ]
         }
@@ -4952,9 +5047,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         },
@@ -4962,10 +5067,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0개",
-              "change": "down"
+              "label": "미리 놓인 타일",
+              "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
             }
           ]
         },
@@ -4973,9 +5089,21 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7",
+              "change": "up"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분",
+              "change": "up"
             }
           ]
         },
@@ -4983,9 +5111,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
+              "label": "미리 놓인 타일",
               "text": "0개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "60분"
             }
           ]
         }
@@ -4995,9 +5133,19 @@
           "none": false,
           "rows": [
             {
+              "key": "size",
+              "label": "시험판",
+              "text": "3×3~7×7"
+            },
+            {
               "key": "given",
-              "label": "미리 놓인 블록",
-              "text": "0~14개"
+              "label": "미리 놓인 타일",
+              "text": "0~12개"
+            },
+            {
+              "key": "limit",
+              "label": "제한 시간",
+              "text": "10~60분"
             }
           ]
         }
