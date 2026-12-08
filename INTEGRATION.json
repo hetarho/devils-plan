@@ -2638,10 +2638,11 @@
       "branch": "gusta-session-start-wallai-d5c9d98e",
       "head": "adffa2dccf890abf425a043279f35b5d3bb30a7e",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T11:52:19.309Z",
+      "status": "paused",
+      "at": "2026-12-08T11:52:21.957Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
