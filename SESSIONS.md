@@ -49,6 +49,7 @@
 | T231 | admai | gusta-session-start-admai-c65723dd | 1d91a273db2c | 2026-12-08T06:30Z |
 
 ## log
+- 261208 gusta-update-ssot GAMES start
 - 261208 T231 done
 - 261208 T230 done
 - 261208 T229 done
@@ -68,4 +69,3 @@
 - 261208 gusta-create-task GAMES PLAY start
 - 261208 gusta-update-ssot GAMES r32 PLAY r17 done
 - 261208 gusta-update-ssot GAMES PLAY start
-- 261208 fix contracts: control group label optional; Hidden Word guesser with a piece lost every view from the guesses on
