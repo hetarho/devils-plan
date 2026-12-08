@@ -11,14 +11,15 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| hidden-word-natural-similarity | open@261208 |
+| hidden-word-natural-similarity | ready@261208 |
+| spot-redesign | open@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 9 | 9 | - | 0 |
 | DESIGN | 10 | 10 | - | 0 |
-| GAMES | 33 | 33 | - | 0 |
+| GAMES | 34 | 33 | GAMES-16✎ | 0 |
 | PLAY | 17 | 17 | - | 1 |
 
 ## tasks
@@ -50,4 +51,5 @@
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 
 ## next
+- gusta-create-task GAMES
 - gusta-implement-task T200
