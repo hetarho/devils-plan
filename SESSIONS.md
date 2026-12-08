@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | fencefit | ihaelam-ui-MacBookPro | pair | 2026-12-08T13:50Z | 2026-12-08T13:50Z | - | fix/cont1208-fence-fit | 4a84261f45ac | f57684e5acdb5bf5e572e64f |
 | towerjud | ihaelam-ui-MacBookPro | pair | 2026-12-08T14:29Z | 2026-12-08T14:29Z | - | fix/cont1208-tower-judgment | 2b04ecc0fd13 | 554a87246006d549314ae1ed |
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T14:31Z | 2026-12-08T14:40Z | T260 | gusta-session-start-wallai-d5c9d98e | 8bc54856bfcd | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T14:31Z | 2026-12-08T14:44Z | - | gusta-session-start-wallai-d5c9d98e | 7cd9c7e83d58 | cb5ed68b638a6b8739245f5d |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -110,8 +110,10 @@
 | T219 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 4a84261f45ac | 2026-12-08T13:52Z |
 | T220 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 2026-12-08T13:59Z |
 | T223 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2b04ecc0fd13 | 2026-12-08T14:41Z |
+| T260 | wallai | gusta-session-start-wallai-d5c9d98e | 7cd9c7e83d58 | 2026-12-08T14:44Z |
 
 ## log
+- 261208 T260 done
 - 261208 T223 done
 - 261208 GAMES r39 GAMES-14✎ (three-seat own-lead reading, break priced by the open board); ADMIN r6 ADMIN-2✎ ADMIN-3✎ ADMIN-8✎ (Perplexity first, near-best options, one option asks no model) → T260 T261 T262 T263
 - 261208 gusta-update-ssot GAMES ADMIN start (request: wall go max^n, break value, AI question v3)
@@ -131,4 +133,3 @@
 - 261208 T256 done
 - 261208 T254 done
 - 261208 gusta-update-ssot ADMIN r5 ARCH r11 GAMES r37; gusta-create-task T254 T255 T256 T257 (request wallai)
-- 261208 T235 done
