@@ -2862,10 +2862,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-e2efix-e965b318",
-      "head": "3c6b362a6001e8b1a24699ab3980260e47aadfcb",
+      "head": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T12:28:41.516Z",
+      "at": "2026-12-08T12:30:54.896Z",
       "agentChecks": [],
       "verificationCommands": []
     }
