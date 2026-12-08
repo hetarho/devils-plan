@@ -1,5 +1,5 @@
 # PLAY Brain games
-> r15 | A shared game lobby and an original spatial puzzle for family and friends
+> r16 | A shared game lobby and an original spatial puzzle for family and friends
 
 ## decisions
 - PLAY-1 [o] Players observe a solid 3D cube assembly that turns continuously at a constant rate and enter the total number of cubes. Each round uses a newly generated assembly. Columns are filled down to the base.
@@ -42,13 +42,19 @@
   - On a narrow screen, give the public countdown the first position in the status strip immediately above the board. Use high-contrast, steady-width digits and reserve the strip's height across turn changes.
   - A personal retry lock or the deadline for a private step is visible only to the player it applies to. A viewer without access to a private step continues to see the public turn clock.
 - PLAY-13 [o] A player who closes or reloads the tab returns to the same room and seat on the same device while the room exists, without entering the ID again.
+  - A reload or reconnect of the same tab takes its seat back at once, even while the server still holds that tab's earlier connection ← a dropped connection is not an open tab
   - A new tab resumes the device's seat only while no other open tab holds it; otherwise it enters as a new player ← one device can still seat several players
+  - While a reload resumes a seat the app shows that it is reconnecting to the room, never the room list; a refused resume shows the room list with the reason
   - Leaving the room ends the resume
 - PLAY-14 [o] A site update keeps the rooms in play. An open app keeps its current screen and loads the new version at its next screen change. →=ARCH-8
+- PLAY-15 [o] An open app notices a silently dropped connection and reconnects, so views sent during the drop are not missed. →=ARCH-8
+  - within 10 s while the tab is shown, and within 5 s after the tab is shown again or the network comes back
+  - the reconnect shows the room's current view; a running game shows its connection warning until then
 
 ## flow
 - New player → choose ID → choose a mode → room list → open or join a named lobby → host picks one game → play → results → same lobby
 - Practice → pick a game → play → results → (한 판 더 at a chosen difficulty → play | 다른 게임 연습하기 → pick a game)
 
 ## chg
+- r16 261208 PLAY-13✎ a held seat refused every resume → a reload or reconnect of the same tab takes its seat back from its earlier held connection; a resuming reload shows reconnecting, not the room list. PLAY-15+ notice a silently dropped connection within 10 s (5 s after the tab is shown or goes online) and reconnect.
 - r15 261207 PLAY-13+ Resume the same room and seat on the same device after the tab closes. PLAY-14+ Keep rooms through a site update and reload open apps at the next screen change.
