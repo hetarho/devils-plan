@@ -70,6 +70,7 @@
 - 261208 suggest T205: T205 native Node smoke check exposed strip-only rejection of constructor parameter properties; engine code needs erasable TypeScript for the native Node calibration and golden recorders. In the first draft, clue propagation must force only UNKNOWN edges or a satisfied clue with a known fence contradicts itself.
 - 261208 decided T205 GAMES-10: T205: how to keep 10×10 deals under 300 ms while thinning to the 30% floor? → each uniqueness check stops after 1000 nodes; a clue whose removal check runs past it stays, so 10×10 stops at 38.9% mean (p95 165 ms) instead of about 34% at seconds a deal; removal is tested by refuting every other count in the cell, exact and faster than a cap-2 recount (alt: an unlimited search, too slow | a 4000-node budget, 37% at p95 about 270-440 ms)
 - 261208 suggest T206: Node 24.22.1 smoke test of committed T205 (70abeaa) reproduced ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX. Before wiring it into Loop Fence, declare FenceSolver grid/clues fields normally and assign them in the constructor. Native tsc-free golden recording and pnpm calibrate need to import this module; Vitest transpiles the unsupported syntax.
+- 261208 suggest T223: Native Node 24 fix for the Loop Fence generator is available in local commit a0959a7. If T206 has not applied equivalent code, apply only that commit before running T223 Loop Fence calibration. Native Node 24.22.1 import and independently verified solutions passed at every size on that fix.
 
 ## unlanded
 | id | tag | branch | commit | at |
