@@ -619,6 +619,22 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="word"] .match-dock .match-control-list { flex-wrap: nowrap; }
 #game .match-panel[data-match-layout="word"] .match-dock .match-control { min-height: 44px; padding: 3px 8px; word-break: keep-all; line-height: 1.2; }
 [data-match-layout="word"] .match-dock .match-prop-piece-token { flex-direction: row; gap: 4px; --prop-size: 30px; }
+/* The five words of my envelope are slips in rows of equal cells, five to a row where they fit and at most three in
+   the side column, and each slip's picture shrinks with its cell, so its word stays whole on the paper at every size. */
+[data-match-layout="word"] .match-dock .match-control-list:has(> .match-prop-word-slip) { display: grid; gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 24px) / 5)), 1fr)); }
+#game .match-panel[data-match-layout="word"][data-arrange="side"] .match-dock .match-control-list:has(> .match-prop-word-slip) {
+  grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 12px) / 3)), 1fr)); }
+#game .match-panel[data-match-layout="word"] .match-dock .match-control.match-prop-word-slip { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 0; }
+[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-picture { width: min(100%, var(--prop-size));
+  margin-block: calc(min(100%, var(--prop-size)) * -36 / 136); }
+[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-token-label { width: 88%; font-size: 15px; overflow-wrap: anywhere; }
+/* On a narrow stage the envelope takes its own row with its caption over the slips, so the slips get the row's width
+   and the entry under them keeps its own. */
+@container stage (max-width: 559px) {
+  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > .match-prop-word-slip) { display: block; flex-basis: 100%; }
+  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > .match-prop-word-slip) > .match-caption { max-width: none; margin: 0 0 4px; }
+}
 [data-match-layout="word"] .match-dock .match-entry > label { flex: 1 1 auto; min-width: 0; gap: 2px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
 [data-match-layout="word"] .match-dock .match-entry input { min-width: 0; width: 100%; min-height: 44px; }
 /* A short label stands left of its field; a long one, such as the first answer, wraps the field under it. */

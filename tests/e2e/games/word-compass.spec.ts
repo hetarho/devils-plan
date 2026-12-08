@@ -26,6 +26,19 @@ test('each seat hides its own word, the other never sees it and the presenter hi
         .locator('.match-controls', { has: page.getByRole('heading', { name: '내 봉투' }) })
         .getByRole('button');
       await expect(words.first()).toBeVisible();
+      // Each word lies whole on its slip: its text stays inside the slip it is drawn on.
+      const cut = await words.evaluateAll((buttons) =>
+        buttons
+          .filter((button) => {
+            const range = document.createRange();
+            range.selectNodeContents(button);
+            const text = range.getBoundingClientRect();
+            const slip = button.getBoundingClientRect();
+            return text.left < slip.left - 0.5 || text.right > slip.right + 0.5;
+          })
+          .map((button) => button.textContent),
+      );
+      expect(cut).toEqual([]);
       const word = (await words.first().innerText()).trim();
       chosen.push(word);
       await words.first().click();
