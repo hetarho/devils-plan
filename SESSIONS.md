@@ -33,6 +33,7 @@
 - 261208 decided ADMIN-3 ADMIN-4 T227 T229: AI 좌석 진행 → 엔진은 AI 자리를 사람처럼 90초 제한으로 기다리고, 서버가 이동+벽 조합 선택지를 결정 API에 보내 최고 확률 수를 같은 act 경로로 둔다(동률은 목록 순서). 키 없음·실패·10초 초과는 그 턴 expert 수, 차례 시간이 다 되면 엔진도 expert 수. 관리자에게만 notice 메시지로 짧게 알림 (alt: 엔진 안 봇 지연 안에서 기다림 | 모든 사람에게 알림)
 - 261208 decided ADMIN-1 ARCH-14: 도메인 → 관리자·AI 좌석은 새 ADMIN 도메인과 ARCH-14로 기획했다. GAMES r32·PLAY r17에 아직 태스크로 안 나뉜 변경이 있어 그 문서를 개정하면 그 변경과 섞이기 때문 (alt: GAMES-11·PLAY-3 개정)
 - 261208 suggest ADMIN-3 T230: OpenRouter 키를 만들 때 키 자체에 사용 한도(credit limit)를 걸어 두면 관리자 토큰이 새더라도 비용이 묶인다. 앱 안에는 따로 지출 한도를 두지 않았다.
+- 261208 suggest T230: OpenRouter decision API shape unverified: do a first live check with the key (request {model,input,options[{id,description}]}, ranking from the first {id,probability} array; X-Title is percent-encoded) and fix toRequestBody/fromResponse in apps/server/src/match/openrouter.ts if it differs
 
 ## unlanded
 | id | tag | branch | commit | at |
