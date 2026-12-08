@@ -36,6 +36,7 @@
 - 261208 suggest T230: OpenRouter decision API shape unverified: do a first live check with the key (request {model,input,options[{id,description}]}, ranking from the first {id,probability} array; X-Title is percent-encoded) and fix toRequestBody/fromResponse in apps/server/src/match/openrouter.ts if it differs
 - 261208 decided T200: Flags repeats row [easy 2, normal 3, hard 2] is not monotone, so the order test would fail → set 3 at all five steps as GAMES-10 says (three passes at every step); normal unchanged (alt: exempt the row from the order test | keep 2 at steps 1,2,4,5)
 - 261208 decided GAMES-11 T240: practice per-seat computer menus: which games? → every practice game with two or more computers shows one menu per computer, one computer keeps the single menu (alt: Wall Go only | one shared menu plus per-seat overrides) — the lobby's per-seat rule, no game-specific split
+- 261208 decided GAMES-11 PLAY-9 T240: practice menu names and defaults → 컴퓨터 1, 컴퓨터 2 … in the seats' naming order; each starts at the practice bot level (normal by default), is kept on return to the picker and on 한 판 더, and an AI choice falls back to the practice level when the game changes away from Wall Go (alt: plain 봇 1/봇 2 labels | reset menus on every return)
 
 ## unlanded
 | id | tag | branch | commit | at |
