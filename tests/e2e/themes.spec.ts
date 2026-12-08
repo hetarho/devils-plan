@@ -27,19 +27,29 @@ test('workspace themes keep the current game and persist the presentation', asyn
 
   const stage = page.locator('#game');
   await expect(stage.locator('.board-stage')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
-  const piece = stage.locator('[data-match-style="scene"] .match-picture').first();
+  // The picture is the question, so it stays in every theme (DESIGN-14). A mark on the board node shows
+  // that a theme change keeps the same board mounted in the same phase.
+  const board = stage.locator('.spot-board');
+  const picture = board.locator('.spot-canvas');
   const ready = stage.getByRole('button', { name: '다 외웠어요' });
+  const mounted = () =>
+    board.evaluate((node) => (node as { themeMark?: boolean }).themeMark === true);
   await expect(ready).toBeEnabled();
-  await expect(piece).toHaveAttribute('data-image-token', /.+/);
-  await expect(piece).toHaveCSS('background-image', 'none');
+  await expect(board).toHaveAttribute('data-phase', 'observe');
+  await expect(picture).toBeVisible();
+  await board.evaluate((node) => {
+    (node as { themeMark?: boolean }).themeMark = true;
+  });
   await theme.selectOption('editor');
   await expect(page).toHaveTitle('workspace.ts');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(24, 27, 34)');
-  await expect(piece).toHaveCSS('background-image', 'none');
+  await expect(picture).toBeVisible();
   await expect(ready).toBeEnabled();
   await theme.selectOption('default');
   await expect(page).toHaveTitle('두뇌게임');
-  await expect(piece).toHaveCSS('background-image', /url\(/);
+  await expect(picture).toBeVisible();
   await expect(sound).toBeEnabled();
   await expect(ready).toBeEnabled();
+  await expect(board).toHaveAttribute('data-phase', 'observe');
+  expect(await mounted()).toBe(true);
 });
