@@ -93,6 +93,7 @@
 - 261208 suggest T223: Symmetry Puzzle normal 8900 ms per piece passed 400 matches each: 53.1% (48.9–57.4) seed 12008 and 54.8% (50.4–59.1) seed 26120. 8800 ms still exceeded target at 55.9% on seed 26120. Logs /tmp/devils-plan-webkit.pBhz1L/calibration/symmetric-8900-*.txt.
 - 261208 decided GAMES-14 T261: break price: the request says the sealed sum is taken after the move and also 'as the bench breakCost', which reads the board the move starts from → the board the move starts from, so the measured strength carries over (alt: the board after the move)
 - 261208 decided GAMES-14 T261: break price for a person seat inside an expert reading → the open-board price, the reading treats a person as the strongest player (alt: the room level's price via levelOf | always 2.5)
+- 261208 decided GAMES-14 T261: break price in lower-level readings → every mover's break costs 2.5 there, so a hard bot reading an expert rival stays byte-identical (alt: price by the mover's level in every reading)
 
 ## unlanded
 | id | tag | branch | commit | at |
