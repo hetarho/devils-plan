@@ -272,7 +272,7 @@ button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px;
    their shape and only the plain middle stretches. Positions are the plaque's box in gems-table-atlas frame 0. */
 .gem-catalogue { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; min-height: 50px; padding: 9px 26px; }
 .gem-catalogue-plaque { position: absolute; inset: 0; display: flex; pointer-events: none; filter: drop-shadow(0 3px 6px #000a); }
-.gem-catalogue-plaque i { height: 100%; background: url("/assets/matches/gems-table-atlas.webp") no-repeat; }
+.gem-catalogue-plaque i { height: 100%; background: var(--theme-asset-image, url("/assets/matches/gems-table-atlas.webp")) no-repeat; }
 .gem-catalogue-plaque i:first-child { flex: none; aspect-ratio: 72 / 136; background-size: 2844.44% 1505.88%; background-position: 2.024% 9.833%; }
 .gem-catalogue-plaque i:nth-child(2) { flex: 1; background-size: 2560% 1505.88%; background-position: 10.163% 9.833%; }
 .gem-catalogue-plaque i:last-child { flex: none; aspect-ratio: 72 / 136; background-size: 2844.44% 1505.88%; background-position: 20.293% 9.833%; }
@@ -336,7 +336,7 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 .gem-pin { position: absolute; z-index: 2; top: 2px; left: 50%; translate: -50% 0; display: flex; align-items: flex-start; width: calc(100% + 16px); pointer-events: none; filter: drop-shadow(0 3px 4px #000c); }
 #game .gem .gem-slot .gem-pin > .gem-card { flex: none; width: 50%; rotate: -7deg; }
 .gem-pin .gem-card-value { font-size: 12px; }
-.gem-pin-tag { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; min-width: 0; margin: 6px 0 0 -6%; padding: 13% 3px 6px; flex: 1; rotate: 5deg; background: url("/assets/matches/gems-table-atlas.webp") no-repeat; background-size: 867.8% 648.1%; background-position: 35.816% 5.6%; color: #3a2414; line-height: 1.15; text-align: center; white-space: nowrap; }
+.gem-pin-tag { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; min-width: 0; margin: 6px 0 0 -6%; padding: 13% 3px 6px; flex: 1; rotate: 5deg; background: var(--theme-asset-image, url("/assets/matches/gems-table-atlas.webp")) no-repeat; background-size: 867.8% 648.1%; background-position: 35.816% 5.6%; color: #3a2414; line-height: 1.15; text-align: center; white-space: nowrap; }
 .gem-pin-tag[data-frame="2"] { background-position: 64.073% 5.6%; }
 .gem-pin-tag b { font: 800 12px/1.15 var(--font-display); }
 .gem-pin-tag span { font-size: 11px; font-weight: 800; letter-spacing: -.03em; }

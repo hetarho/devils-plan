@@ -1,3 +1,4 @@
+import { useThemeImageAssets } from '../../themes/preference.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import {
@@ -95,7 +96,9 @@ export function GardenGame({
   const working = useRef(false);
 
   const [renderer, setRenderer] = useState<ParkRenderer | null>(null);
-  const [kind, setKind] = useState<'webgl' | 'flat'>('webgl');
+  const [rendererKind, setKind] = useState<'webgl' | 'flat'>('webgl');
+  const imageAssets = useThemeImageAssets();
+  const kind = imageAssets ? rendererKind : 'flat';
   const [straight, setStraight] = useState(false);
   const [selected, setSelected] = useState<Spot | null>(null);
   const [hover, setHover] = useState<Spot | null>(null);

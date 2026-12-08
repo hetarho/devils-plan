@@ -1,9 +1,22 @@
+import { useSyncExternalStore } from 'react';
 import { setQuietPresentation } from '../ui/effects.ts';
 import { defaultTheme, findTheme } from './catalog.ts';
 import type { Theme } from './catalog.ts';
 
 const STORAGE_KEY = 'brain-games-theme';
 let activeTheme = defaultTheme;
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function useThemeImageAssets(): boolean {
+  return useSyncExternalStore(subscribe, () => activeTheme.imageAssets);
+}
 
 export function readTheme(): Theme {
   try {
@@ -31,9 +44,13 @@ export function applyTheme(theme: Theme): void {
     root.style.setProperty(name, value);
   }
   root.dataset.theme = theme.id;
+  root.toggleAttribute('data-image-free', !theme.imageAssets);
   root.toggleAttribute('data-workspace-theme', theme.workspace !== undefined);
   root.toggleAttribute('data-quiet-theme', theme.quiet === true);
   document.title = theme.title;
-  setQuietPresentation(theme.quiet === true);
-  activeTheme = theme;
+  setQuietPresentation(theme.quiet === true, theme.imageAssets);
+  if (theme !== activeTheme) {
+    activeTheme = theme;
+    for (const listener of listeners) listener();
+  }
 }

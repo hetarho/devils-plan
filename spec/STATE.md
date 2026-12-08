@@ -20,7 +20,7 @@
 | DESIGN | 12 | 12 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
-| ADMIN | 2 | 2 | - | 0 |
+| ADMIN | 3 | 3 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -52,11 +52,12 @@
 | T239 | Contracts and server: a practice start names each computer seat's choice | GAMES ADMIN PLAY ARCH | - | todo | - |
 | T240 | Practice picker: one menu per computer seat, AI models for admins in Wall Go | GAMES ADMIN PLAY DESIGN | T239 T241 | todo | - |
 | T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
-| T242 | Theme asset setting and CSS asset gating | DESIGN | - | todo | - |
-| T243 | Readable game visuals without image assets | DESIGN | T242 | todo | - |
+| T244 | Contracts and server: an admin closes a listed room | ADMIN ARCH PLAY | - | todo | - |
+| T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
 
 ## next
 - gusta-implement-task T208
 - gusta-implement-task T204 T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T239 T241
+- gusta-implement-task T244

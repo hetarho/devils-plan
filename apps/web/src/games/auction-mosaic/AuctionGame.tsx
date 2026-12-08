@@ -1,3 +1,4 @@
+import { assetImage } from '../../themes/assets.ts';
 import { useLayoutEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { AtlasSprite } from '../../results/AtlasSprite.tsx';
@@ -47,6 +48,7 @@ export type OnAuctionPlay = (turn: string, action: AuctionAction) => unknown;
 
 const ATLAS = '/assets/matches/auction-atlas.webp';
 const TOKEN = [0, 1, 2];
+const SHAPE_MARK = ['○', '△', '☆'];
 const BOX = [3, 4, 5];
 const SLOT = [6, 7, 8];
 const COIN: Record<number, number> = { 1: 9, 2: 10, 3: 11, 5: 12, 10: 13 };
@@ -74,7 +76,12 @@ const BOUNDS: Record<number, readonly [number, number, number, number]> = {
 };
 
 const sprite = (frame: number, className?: string) => (
-  <AtlasSprite url={ATLAS} frame={frame} {...(className ? { className } : {})} />
+  <AtlasSprite
+    url={ATLAS}
+    frame={frame}
+    fallback={frame <= (SLOT.at(-1) ?? 0) ? SHAPE_MARK[frame % SHAPES.length] : undefined}
+    {...(className ? { className } : {})}
+  />
 );
 const prop = (frame: number, className?: string) => (
   <AtlasSprite url={TABLE_ATLAS} frame={frame} {...(className ? { className } : {})} />
@@ -84,7 +91,7 @@ const prop = (frame: number, className?: string) => (
 function wear(frame: number): CSSProperties {
   const [left, top, width, height] = BOUNDS[frame] ?? [0, 0, 1, 1];
   return {
-    backgroundImage: `url("${TABLE_ATLAS}")`,
+    backgroundImage: assetImage(TABLE_ATLAS),
     backgroundSize: `${String(400 / width)}% ${String(400 / height)}%`,
     backgroundPosition: `${String((100 * ((frame % 4) + left)) / (4 - width))}% ${String((100 * (Math.floor(frame / 4) + top)) / (4 - height))}%`,
     backgroundRepeat: 'no-repeat',
