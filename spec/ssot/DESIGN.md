@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r10 | Shared tokens, decorative assets, and game presentation
+> r11 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -15,7 +15,7 @@
   - Highlight every legal card destination during selection or drag, including occupied slots. Keep the board and seats stationary while editing cards. Show legal squares for the selected piece and distinguish captures from empty destinations.
 - DESIGN-6 [o] Use color-coded shape stamps on the primary cards in Secret Code and distinct printed suits, patterned backs and placement markers in Memory Poker. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
 - DESIGN-7 [o] A game screen is one screen: it fills the viewport like a game and is played without scrolling. The page never scrolls, and a screen never has two scrolling areas. Every game uses this one play shell.
-  - The title, origin and settings share one compact row above the table. On a small screen the site bar gives way and only its sound switch stays, at the end of that row.
+  - The title, origin and settings share one compact row above the table. On a small screen the site bar gives way and its compact theme and sound controls stay at the end of that row.
   - The screen holds the table and my move: what everyone looks at and what I can press now. The table scales to the room it gets. My move is docked beside it on a wide stage and under it on a tall one.
   - Everything else is put away and opened on request: rules, standings, records, and boards or cards that are only there to consult. They open in a sheet, from the bottom edge on a narrow screen and over the table on a wide one. An open sheet is the only thing that scrolls.
   - A fact that a decision on the table rests on belongs to the table: a limit, a running total, a cost, the values in play, whose turn it is and the order, and the outcome of a round. It is shown where the move is made, at a size that reads at a glance. It is never put away, left inside a caption or shown only in the sheet.
@@ -52,5 +52,13 @@
   - A shared link shows a 1200×630 card: the wordmark 두뇌게임 in the display face (→!DESIGN-1), the site description, and the mark on the charcoal table. The card's words are set in the font, not drawn into the art.
   - Adding the site to a home screen keeps it a browser page; it does not become a stand-alone app window.
 
+- DESIGN-12 [o] Offer the textured default, a terminal theme, and a code editor theme in the site bar. Apply the local selection across entry, rooms, play, and results without interrupting a round.
+  - Remember the selection on this browser. Use the default when the preference is missing or unavailable.
+  - Define the names, chrome, palette, and presentation preferences in a shared theme catalog. Screens consume shared style tokens and use the same controls and game state in every theme.
+
+- DESIGN-13 [o] Give the terminal a prompt and the editor a file tab, with flat surfaces, monospace type, and a matching browser tab title. Reduce decorative game art, sound, and effects in both themes.
+  - Keep controls, instructions, alerts, and playable pieces readable and distinguishable. Returning to the default restores the player's sound choice.
+
 ## chg
+- r11 261208 DESIGN-7✎ DESIGN-12+ DESIGN-13+ Sound switch alone → compact theme and sound controls during narrow play. Add persistent terminal and code editor presentations.
 - r10 261206 DESIGN-7✎ DESIGN-11+ Facts a decision rests on put away or left in captions with what is only consulted → shown on the table where the move is made and never put away. Game objects drawn as pictures from the atlases, read values as text over them.
