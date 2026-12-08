@@ -2164,7 +2164,7 @@
       "branch": "gusta-session-start-admai-c65723dd",
       "head": "259a839f00101c8a54c9020802864881dfdafe12",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T06:40:17.613Z",
       "agentChecks": [
         {
@@ -2210,7 +2210,8 @@
           "duplicationReason": ""
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac"
     },
     "ef5c4b06a19846e1980a2a6a": {
       "id": "ef5c4b06a19846e1980a2a6a",
@@ -2223,12 +2224,13 @@
       "branch": "work/workspace-themes",
       "head": "c432663af3268df5edf4c1001ed6bbffa9c4c24a",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T06:39:25.401Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm --filter @archive/web build"
-      ]
+      ],
+      "landed": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac"
     },
     "82076ffde6d00468dc02d447": {
       "id": "82076ffde6d00468dc02d447",
@@ -2247,330 +2249,331 @@
       "verificationCommands": []
     }
   },
-  "gate": {
-    "token": "95e80976-82bd-48c2-b722-fbe86e1bc4f6",
-    "owner": "admai",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 3099565
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "96606d8254341e533874eb03f4896143f258bb75",
-    "cohort": [
-      {
-        "id": "463f3ad40a7001d29b1c80f8",
-        "tag": "admai",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-admai-c65723dd",
-        "head": "259a839f00101c8a54c9020802864881dfdafe12",
-        "agentChecks": [
-          {
-            "id": "T226-admin-entry-layout",
-            "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
-            "steps": [
-              "Open the ID screen at phone width and at desktop width",
-              "Open the folded 관리자 모드 and log in with the password",
-              "Reload, then log out"
-            ],
-            "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-            "observed": "Not run: this unit has no browser tool.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "The check is an integration-stage browser check and its owner is the capable host.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T231-ai-fallback",
-            "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
-            "steps": [
-              "Start the server without OPENROUTER_API_KEY",
-              "Log in as admin and open practice",
-              "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
-              "Play a few turns",
-              "Repeat at phone width"
-            ],
-            "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-            "observed": "Not run: this unit has no computer-use tool.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "ef5c4b06a19846e1980a2a6a",
-        "tag": "themes",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "work/workspace-themes",
-        "head": "c432663af3268df5edf4c1001ed6bbffa9c4c24a",
-        "agentChecks": [],
-        "verificationCommands": [
-          "pnpm --filter @archive/web build"
-        ],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      }
-    ],
-    "at": "2026-12-08T06:40:22.417Z",
-    "deadline": "2026-12-08T13:03:36.638Z",
-    "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 215329,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-        "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
-          "",
-          "",
-          " Test Files  97 passed (97)",
-          "      Tests  954 passed | 4 skipped (958)",
-          "   Start at  15:42:16",
-          "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      },
-      {
-        "command": "pnpm --filter @archive/web build",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 2975,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-        "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
-        "tail": [
-          "- Using dynamic import() to code-split the application",
-          "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
-          "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
-          "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
-          "",
-          "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
-          "",
-          "✓ built in 1.99s"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T226-admin-entry-layout",
-        "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
-        "steps": [
-          "Open the ID screen at phone width and at desktop width",
-          "Open the folded 관리자 모드 and log in with the password",
-          "Reload, then log out"
-        ],
-        "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in headless Chromium driven step by step by a one-off script outside the repo; every screenshot listed was inspected by the agent. At both widths: 방 목록으로 stays fully in view folded, open and while admin; a wrong password shows 비밀번호가 맞지 않아요. and stays logged out; the owner's password shows 관리자 모드 켜짐; it survives a reload; 관리자 모드 끄기 brings the password field back and that survives a reload.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-folded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-open.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-wrong.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-reloaded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-off.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-folded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-open.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-wrong.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-admin.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-reloaded.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-off.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T231-ai-fallback",
-        "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
-        "steps": [
-          "Start the server without OPENROUTER_API_KEY",
-          "Log in as admin and open practice",
-          "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
-          "Play a few turns",
-          "Repeat at phone width"
-        ],
-        "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
-        "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in headless Chromium driven step by step by a one-off script outside the repo; every screenshot listed was inspected by the agent. Desktop and phone (run in parallel, separate practice rooms): the bot level menu lists the five levels then AI · Jev 1.14, AI · Perplexity Decider, AI · Liquid d1.3-ultra; the start button stays in view at phone width; after starting with AI · Jev 1.14 the computer seats place, move and build walls, the admin sees the toast AI 키 없음 — 기본 봇으로 둠, and the game reaches 최종 결과 with 한 판 더 / 다른 게임 연습하기 (desktop 63 s, 21 human moves; phone 52 s, 20 human moves). Note outside this check: in-game seat chips and results name the AI seats 컴퓨터 1/2 (봇) without the AI label.",
-        "evidence": [
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-start.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-notice.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-mid.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-end.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-picker.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-start.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-notice.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-end.png",
-          "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/results.json"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-        "duplicationReason": ""
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 215329,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-            "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
-              "",
-              "",
-              " Test Files  97 passed (97)",
-              "      Tests  954 passed | 4 skipped (958)",
-              "   Start at  15:42:16",
-              "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          },
-          {
-            "command": "pnpm --filter @archive/web build",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 2975,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
-            "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
-            "tail": [
-              "- Using dynamic import() to code-split the application",
-              "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
-              "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
-              "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
-              "",
-              "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
-              "",
-              "✓ built in 1.99s"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-08T06:44:15.027Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
-    "branch": "integration/95e80976-82bd-48c2-b722-fbe86e1bc4f6",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+      "owner": "admai",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 3099565
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "96606d8254341e533874eb03f4896143f258bb75",
+      "cohort": [
+        {
+          "id": "463f3ad40a7001d29b1c80f8",
+          "tag": "admai",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-admai-c65723dd",
+          "head": "259a839f00101c8a54c9020802864881dfdafe12",
+          "agentChecks": [
+            {
+              "id": "T226-admin-entry-layout",
+              "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+              "steps": [
+                "Open the ID screen at phone width and at desktop width",
+                "Open the folded 관리자 모드 and log in with the password",
+                "Reload, then log out"
+              ],
+              "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+              "observed": "Not run: this unit has no browser tool.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T231-ai-fallback",
+              "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+              "steps": [
+                "Start the server without OPENROUTER_API_KEY",
+                "Log in as admin and open practice",
+                "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+                "Play a few turns",
+                "Repeat at phone width"
+              ],
+              "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+              "observed": "Not run: this unit has no computer-use tool.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "ef5c4b06a19846e1980a2a6a",
+          "tag": "themes",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "work/workspace-themes",
+          "head": "c432663af3268df5edf4c1001ed6bbffa9c4c24a",
+          "agentChecks": [],
+          "verificationCommands": [
+            "pnpm --filter @archive/web build"
+          ],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        }
+      ],
+      "at": "2026-12-08T06:50:31.989Z",
+      "deadline": "2026-12-08T13:03:36.638Z",
+      "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 215329,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+          "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+            "",
+            "",
+            " Test Files  97 passed (97)",
+            "      Tests  954 passed | 4 skipped (958)",
+            "   Start at  15:42:16",
+            "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        },
+        {
+          "command": "pnpm --filter @archive/web build",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 2975,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+          "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
+          "tail": [
+            "- Using dynamic import() to code-split the application",
+            "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+            "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+            "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+            "",
+            "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+            "",
+            "✓ built in 1.99s"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T226-admin-entry-layout",
+          "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+          "steps": [
+            "Open the ID screen at phone width and at desktop width",
+            "Open the folded 관리자 모드 and log in with the password",
+            "Reload, then log out"
+          ],
+          "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in headless Chromium driven step by step by a one-off script outside the repo; every screenshot listed was inspected by the agent. At both widths: 방 목록으로 stays fully in view folded, open and while admin; a wrong password shows 비밀번호가 맞지 않아요. and stays logged out; the owner's password shows 관리자 모드 켜짐; it survives a reload; 관리자 모드 끄기 brings the password field back and that survives a reload.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-folded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-open.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-wrong.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-reloaded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-phone-off.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-folded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-open.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-wrong.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-admin.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-reloaded.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/entry-desktop-off.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T231-ai-fallback",
+          "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "Log in as admin and open practice",
+            "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+            "Play a few turns",
+            "Repeat at phone width"
+          ],
+          "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+          "observed": "Observed on the exact candidate (built web + server on the PGlite stack, no OPENROUTER_API_KEY, default admin hash) in headless Chromium driven step by step by a one-off script outside the repo; every screenshot listed was inspected by the agent. Desktop and phone (run in parallel, separate practice rooms): the bot level menu lists the five levels then AI · Jev 1.14, AI · Perplexity Decider, AI · Liquid d1.3-ultra; the start button stays in view at phone width; after starting with AI · Jev 1.14 the computer seats place, move and build walls, the admin sees the toast AI 키 없음 — 기본 봇으로 둠, and the game reaches 최종 결과 with 한 판 더 / 다른 게임 연습하기 (desktop 63 s, 21 human moves; phone 52 s, 20 human moves). Note outside this check: in-game seat chips and results name the AI seats 컴퓨터 1/2 (봇) without the AI label.",
+          "evidence": [
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-start.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-notice.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-mid.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-desktop-end.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-picker.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-start.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-notice.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/practice-phone-end.png",
+            "/tmp/claude-2378/s/663678968770/scratchpad/accept/out/results.json"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+          "duplicationReason": ""
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 215329,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+              "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-f634165f-e668-47ec-bd66-bbb57c2f16f2.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+                "",
+                "",
+                " Test Files  97 passed (97)",
+                "      Tests  954 passed | 4 skipped (958)",
+                "   Start at  15:42:16",
+                "   Duration  113.46s (tests 79%, transform 13%, import 8%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            },
+            {
+              "command": "pnpm --filter @archive/web build",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 2975,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "96606d8254341e533874eb03f4896143f258bb75",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "9b76d09b7e29d3d123c61e36a2d62d48a44ff7ac",
+              "tree": "9bfd4e8a891a9a37d1551d15dbc0fac5fc6b58a9",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4df0cc84-2d02-4565-a92f-a6b9fcc1197e.log",
+              "tail": [
+                "- Using dynamic import() to code-split the application",
+                "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+                "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+                "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/word-compass.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+                "",
+                "[INEFFECTIVE_DYNAMIC_IMPORT] ../../packages/engine/src/games/boundary.ts is dynamically imported by ../../packages/engine/src/registry.ts but also statically imported by ../../packages/engine/src/index.ts, dynamic import will not move module into another chunk.",
+                "",
+                "✓ built in 1.99s"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-08T06:44:15.027Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+      "branch": "integration/95e80976-82bd-48c2-b722-fbe86e1bc4f6",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "1f383acf-3331-49b8-ad96-151e56a77d1c",
       "owner": "rejoin",
@@ -7519,163 +7522,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-25e5e49c-d9df-4616-b634-9d3d1e9670f4",
       "branch": "integration/25e5e49c-d9df-4616-b634-9d3d1e9670f4",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "a69df0c3-a730-4e2a-a5c6-2eb06316541b",
-      "owner": "safari",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 94508
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "df2145106dad52922f032351a782bfc572ddb105",
-      "cohort": [
-        {
-          "id": "7ef0845de9abe58ca458da40",
-          "tag": "safari",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-self-improve-safari-1d238c9c",
-          "head": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-          "agentChecks": [],
-          "verificationCommands": [
-            "npm test"
-          ],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "e84b8ba1c261712d0b220a7d",
-          "tag": "garden",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-garden-8c192c5e",
-          "status": "working",
-          "at": "2026-12-03T12:13:55.719Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "592bb274702d5ca1796814c7",
-          "tag": "art",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "catalogue-game-covers",
-          "status": "working",
-          "at": "2026-12-04T06:00:41.556Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "1fdcc419a4cf7256a2fca870",
-          "tag": "symtable",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-symtable-60ad38a8",
-          "status": "paused",
-          "at": "2026-12-04T07:02:51.723Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "13a3c7473e5a9f3e5d2ac7e0",
-          "tag": "wallfit",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-wallfit-ac22f595",
-          "status": "paused",
-          "at": "2026-12-04T09:19:27.278Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-05T13:40:32.624Z",
-      "deadline": "2026-12-05T14:39:39.496Z",
-      "candidate": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 6056,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "df2145106dad52922f032351a782bfc572ddb105",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-          "tree": "4bbac68297b6373b287a71ea50b005133441b01e",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-33681458-38ee-48d2-bd1b-8442626e34fd.log",
-          "tail": [
-            "ℹ tests 266",
-            "ℹ suites 0",
-            "ℹ pass 266",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 5827.883542"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 6056,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "df2145106dad52922f032351a782bfc572ddb105",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "81e3096d5dadd7c51a4d3ee23aa7ef4f9bd80c06",
-              "tree": "4bbac68297b6373b287a71ea50b005133441b01e",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-33681458-38ee-48d2-bd1b-8442626e34fd.log",
-              "tail": [
-                "ℹ tests 266",
-                "ℹ suites 0",
-                "ℹ pass 266",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 5827.883542"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-05T13:40:04.926Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-a69df0c3-a730-4e2a-a5c6-2eb06316541b",
-      "branch": "integration/a69df0c3-a730-4e2a-a5c6-2eb06316541b",
       "version": {
         "skipped": "off"
       },
