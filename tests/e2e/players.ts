@@ -66,11 +66,12 @@ export async function addBot(page: Page) {
   await expect(page.getByRole('button', { name: /번 자리 봇 빼기$/ })).toHaveCount(1);
 }
 
-/** The host picks a game by its catalogue name and starts it. */
+/** The host picks a game by its catalogue name, which opens its settings, and starts it (GAMES-2). */
 export async function startGame(page: Page, game: string) {
   await page.locator('#start-game').click();
   await expect(page.locator('#picker-heading')).toBeVisible();
-  await page.getByRole('radio', { name: game }).check();
+  await page.getByRole('button', { name: game, exact: true }).click();
+  await expect(page.locator('#setup-heading')).toHaveText(game);
   await page.getByRole('button', { name: '선택한 게임 시작' }).click();
 }
 

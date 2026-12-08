@@ -45,32 +45,12 @@ legend { margin-bottom: var(--space-2); }
 #game-order li::marker, .lobby-games li::marker { color: var(--ink-amber); }
 .order-button { border: 0; background: transparent; color: var(--ink-amber); min-width: 40px; min-height: 40px; }
 .lobby-games { margin: var(--space-2) 0 var(--space-5); line-height: 1.9; }
-.catalogue-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-3); }
-.catalogue-filters .secondary[aria-pressed="true"] { color: var(--ink); background-image: var(--surface-action-active); }
 .game-catalogue {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   padding: 3px;
 }
-/* The catalogue is one page with nothing scrolling inside it. The kinds stay at the top while the games pass under
-   them, and the bar that names the chosen game and starts it stays at the bottom of the window. */
-.catalogue-filters { position: sticky; top: 0; z-index: 3; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2); background: #201b19f5; box-shadow: 0 10px 14px -10px #000c; }
-.picker-bar {
-  position: sticky; bottom: 0; z-index: 4;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2) var(--space-3);
-  margin: var(--space-4) calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-5) var(--space-4);
-  background: #1d1917f7; border-top: 1px solid #dabd8545; box-shadow: 0 -14px 24px #000b;
-}
-/* The bar keeps one height while picking (GAMES-21): every line has a fixed block, and a setting the chosen game does
-   not use keeps its room, hidden. */
-.picker-bar > .picker-choice { grid-column: 1 / -1; margin: 0; font: 650 17px/1.3 var(--font-display); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.picker-bar > .picker-choice.is-chosen { color: var(--ink-amber); }
-.picker-bar > #match-format { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13px; line-height: 1.5; block-size: 1lh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.picker-bar > .settings-grid { grid-column: 1; grid-row: 3; margin: 0; }
-.picker-bar > .level-summary { grid-column: 1; grid-row: 4; }
-.picker-bar #practice-bot-difficulty-setting[hidden] { display: block !important; visibility: hidden; }
-.picker-bar > .primary { grid-column: 2; grid-row: 3 / span 2; align-self: end; min-width: 150px; }
 /* What the chosen level sets for the chosen game: one fixed-height line clipped with "…", the rest in the sheet. */
 .level-summary { display: flex; align-items: flex-start; gap: var(--space-2); --level-lines: 1; font-size: 13px; line-height: 1.5; block-size: calc(var(--level-lines) * 1lh); min-width: 0; color: var(--ink-muted); }
 .level-line { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--level-lines); line-clamp: var(--level-lines); overflow: hidden; max-block-size: 100%; overflow-wrap: anywhere; }
@@ -89,30 +69,21 @@ legend { margin-bottom: var(--space-2); }
 .level-list .level-row { white-space: normal; display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-1); border-bottom: 1px solid #dabd8522; }
 .level-list .level-label { flex: 1; color: var(--ink-muted); }
 @media (prefers-reduced-motion: reduce) { .level-mark { animation: none; } }
-/* A short wide window, such as a phone held sideways, folds the bar into three rows so it leaves the list room. */
-@media (max-height: 520px) and (min-width: 681px) {
-  .picker-bar { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: var(--space-2); }
-  .picker-bar > .picker-choice { grid-column: 1; grid-row: 1; }
-  .picker-bar > #match-format { grid-column: 2 / -1; grid-row: 1; align-self: center; }
-  .picker-bar > .settings-grid { grid-column: 1 / 3; grid-row: 2; }
-  .picker-bar > .settings-grid > label { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
-  .picker-bar > .settings-grid select { margin-top: 0; min-width: 0; }
-  .picker-bar > .level-summary { grid-column: 1 / 3; grid-row: 3; }
-  .picker-bar > .primary { grid-column: 3; grid-row: 2 / span 2; }
-}
+/* The first step of the picker (GAMES-2): every game is a card, and pressing one opens its settings. */
 .game-choice {
   --frame-width: var(--frame-small);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-content: start;
   gap: var(--space-2);
   padding: var(--space-2);
+  color: inherit;
+  text-align: start;
   background-image: var(--surface-quiet);
   cursor: pointer;
 }
-.game-choice:has(:checked) { background-image: var(--surface-action); }
-@media (hover: hover) { .game-choice:hover { background-image: var(--surface-action); } }
-.game-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.game-choice[aria-current] { background-image: var(--surface-action); }
+@media (hover: hover) { .game-choice:not(:disabled):hover { background-image: var(--surface-action); } }
+.game-choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .game-art {
   grid-column: 1 / -1;
   place-self: center;
@@ -121,7 +92,6 @@ legend { margin-bottom: var(--space-2); }
   object-fit: cover;
   object-position: 69% center; /* Keep the assembly in frame on the wide Cube Count cover. */
 }
-.game-choice input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--focus); }
 .game-choice strong { font-size: 16px; }
 .game-choice small { display: block; font-size: 12px; font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
 .game-origin, .game-choice small.game-origin {
@@ -134,8 +104,27 @@ legend { margin-bottom: var(--space-2); }
 }
 .settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .settings-grid input, .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
-#match-variant-setting:has(select:disabled) { visibility: hidden; }
 #match-format { min-block-size: 1lh; }
+/* The second step of the picker: the chosen game beside its cover, its settings, the values its level sets and the
+   start, which stays in view at the bottom of the window when the step is taller than it. */
+.picker-setup { display: grid; gap: var(--space-4); }
+.picker-game { display: grid; grid-template-columns: clamp(88px, 20vw, 150px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.picker-game .game-art { grid-column: auto; place-self: start; width: 100%; }
+.picker-game p { margin: var(--space-1) 0 0; }
+.picker-game .picker-kicker { margin: 0; font-size: 13px; color: var(--ink-amber); }
+#setup-heading { margin: var(--space-1) 0 0; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; }
+.picker-setup .settings-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; }
+.picker-setup .level-summary { --level-lines: 2; }
+.picker-setup > .primary { position: sticky; bottom: var(--space-3); z-index: 2; justify-self: end; min-width: 180px; margin: 0; box-shadow: 0 8px 20px #000c; }
+@media (max-width: 680px) { .picker-setup > .primary { justify-self: stretch; } }
+/* A short wide window, such as a phone held sideways, puts the game on the left and its settings and start on the
+   right, so the settings stay in view with the start. */
+@media (min-width: 681px) and (max-height: 560px) {
+  .catalogue-screen:has(> .picker-setup) { margin-top: var(--space-3); }
+  .picker-setup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--space-3) var(--space-4); }
+  .picker-game { grid-row: 1 / span 3; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); }
+  .picker-setup :is(.settings-grid, .level-summary, > .primary) { grid-column: 2; }
+}
 .bot-setting { display: flex; align-items: center; gap: var(--space-2); }
 .bot-setting input { width: 1rem; height: 1rem; margin: 0; }
 #create-room { white-space: nowrap; }
@@ -379,22 +368,14 @@ legend { margin-bottom: var(--space-2); }
   .occupancy, .room-status { font-size: 11px; }
   .settings-grid { gap: var(--space-2); }
   .settings-grid select { padding-inline: var(--space-1); }
-  #match-format { min-block-size: 2lh; }
   .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .board-panel { --frame-width: var(--frame-medium); }
   .board-stage { height: clamp(240px, 72vw, 334px); }
   .game-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .picker-bar { margin: var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); grid-template-columns: minmax(0, 1fr) auto; }
-  .picker-bar > .settings-grid { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 13px; line-height: 1.35; }
-  .picker-bar > .settings-grid > label { display: grid; grid-template-rows: 2lh auto; align-items: end; }
-  .picker-bar > .level-summary { grid-column: 1 / -1; grid-row: 3; --level-lines: 2; }
-  .picker-bar > #match-format { grid-column: 1; grid-row: 4; align-self: center; block-size: 2lh; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-  .picker-bar > .primary { grid-row: 4; min-width: 0; }
   #variant-board { padding: var(--space-3); }
   .puzzle-tile { min-height: 34px; padding-inline: 2px; }
 }
 @media (max-width: 360px) {
-  #match-format { min-block-size: 3lh; }
   .screen-heading .primary { padding-inline: var(--space-1); }
   .screen-heading { gap: var(--space-2); }
   .settings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

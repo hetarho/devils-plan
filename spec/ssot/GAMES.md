@@ -1,10 +1,11 @@
 # GAMES Game catalogue and series
-> r30 | Original family games inspired by the previously researched Season 3 catalogue
+> r31 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The [broadcast audit](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
 - GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty and sees the values it sets. →!GAMES-21 The picker displays the selected game's progression, and the game applies its own round count and end condition.
+  - The picker has two steps. The first lists every game, with no filter by kind. Choosing a game opens the second, which shows that game with its difficulty, the bot level and progression where they apply, the level's values and the start button, and goes back to the list. ← a start bar under the list took a quarter of the window (owner 261208)
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -203,4 +204,5 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r31 261208 GAMES-2✎ One picker page with kind filters and a start bar under the list → the list of every game, then a second step for the chosen game's settings and start.
 - r30 261207 GAMES-16✎ Piggy Bank final disclosure unspecified → record the existing sealed-bank policy and the display of settled openings.

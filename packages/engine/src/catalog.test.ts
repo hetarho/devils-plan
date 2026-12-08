@@ -3,7 +3,6 @@ import legacy from '../test/fixtures/catalog.json' with { type: 'json' };
 import { BOT_LEVEL_IDS, BOT_LEVELS } from './bots.ts';
 import {
   BROADCAST_ROUNDS,
-  CATEGORIES,
   GAME_BY_ID,
   GAMES,
   GOMOKU_ID,
@@ -35,18 +34,17 @@ const game = (id: string) => {
 };
 
 describe('catalogue', () => {
-  it('keeps every entry, order, seat limit, format, category and multiplayer-only flag', () => {
+  it('keeps every entry, order, seat limit, format and multiplayer-only flag', () => {
     expect(plain(GAMES)).toEqual(legacy.games);
   });
 
-  it('keeps the id constants, categories and regulation rounds', () => {
+  it('keeps the id constants and regulation rounds', () => {
     expect({
       rouletteId: ROULETTE_ID,
       gomokuId: GOMOKU_ID,
       wallId: WALL_ID,
       heavyId: HEAVY_ID,
     }).toEqual(legacy.ids);
-    expect(plain(CATEGORIES)).toEqual(legacy.categories);
     expect(plain(BROADCAST_ROUNDS)).toEqual(legacy.broadcastRounds);
   });
 

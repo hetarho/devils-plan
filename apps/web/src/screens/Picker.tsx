@@ -1,11 +1,10 @@
 import type { RoomView } from '@archive/contracts';
-import { BOT_LEVELS, CATEGORIES, GAMES, gameOrigin } from '@archive/engine';
+import { BOT_LEVELS, GAME_BY_ID, GAMES, gameOrigin } from '@archive/engine';
 import type { Game } from '@archive/engine';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { LevelSummary } from './LevelSummary.tsx';
 import {
-  CATALOGUE_ALL,
   EXILE_VARIANT,
   gameAvailable,
   nextLevelMemory,
@@ -17,7 +16,10 @@ import { useScreenEntry } from './useScreenEntry.ts';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
 
-/** The game picker of a lobby and of practice: the catalogue, the game and bot levels with their values, and the start (GAMES-2, GAMES-4, GAMES-21). */
+/**
+ * The game picker of a lobby and of practice in two steps (GAMES-2): every game first, then the chosen game
+ * with its game and bot levels, its progression, the values the level sets and the start (GAMES-4, GAMES-21).
+ */
 export function Picker({
   view,
   session,
@@ -35,7 +37,7 @@ export function Picker({
     botDifficulty: view.settings.botDifficulty ?? 'normal',
     matchVariant: '',
   });
-  const [category, setCategory] = useState('');
+  const [step, setStep] = useState<'games' | 'setup'>('games');
   useScreenEntry('picker-heading');
   const memory = useRef<LevelMemory | undefined>(undefined);
   const model = pickerModel(view, choice);
@@ -47,30 +49,84 @@ export function Picker({
     choice.difficulty,
   );
   memory.current = levels;
+  // A game the table no longer allows, after someone leaves or joins, returns the host to the list.
+  const game = step === 'setup' ? GAME_BY_ID.get(model.game) : undefined;
+
+  // Each step opens at its top with its heading focused; going back focuses the game chosen before.
+  const moved = useRef(false);
+  const setup = game !== undefined;
+  useEffect(() => {
+    if (!moved.current) return;
+    if (setup) {
+      window.scrollTo(0, 0);
+      document.getElementById('setup-heading')?.focus({ preventScroll: true });
+      return;
+    }
+    const card = document.querySelector<HTMLElement>(`.game-choice[data-game="${choice.game}"]`);
+    if (card) {
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'center' });
+    } else document.getElementById('picker-heading')?.focus();
+    // Only a change of step moves the focus, never a change of setting.
+  }, [setup]);
+  useEffect(() => {
+    if (step === 'setup' && !setup) setStep('games');
+  }, [step, setup]);
+  const go = (next: 'games' | 'setup') => {
+    moved.current = true;
+    setStep(next);
+  };
+
+  if (!game) {
+    return (
+      <section className="screen catalogue-screen" aria-labelledby="picker-heading">
+        <button type="button" className="muted-button" id="close-picker" onClick={onBack}>
+          {model.back}
+        </button>
+        <header className="screen-heading">
+          <div>
+            <h1 id="picker-heading" tabIndex={-1}>
+              {model.heading}
+            </h1>
+            <p className="subtle intro" id="picker-count">
+              {model.intro}
+            </p>
+          </div>
+        </header>
+        <div id="game-catalogue" className="game-catalogue" role="group" aria-label="게임 선택">
+          {GAMES.map((entry) => (
+            <GameChoice
+              key={entry.id}
+              game={entry}
+              available={gameAvailable(entry, model.participants)}
+              chosen={choice.game === entry.id}
+              onChoose={() => {
+                setChoice({ ...choice, game: entry.id });
+                go('setup');
+              }}
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section className="screen catalogue-screen" aria-labelledby="picker-heading">
-      <button type="button" className="muted-button" id="close-picker" onClick={onBack}>
-        {model.back}
+    <section className="screen catalogue-screen" aria-labelledby="setup-heading">
+      <button
+        type="button"
+        className="muted-button"
+        id="picker-back"
+        onClick={() => {
+          go('games');
+        }}
+      >
+        ← 게임 목록
       </button>
-      <header className="screen-heading">
-        <div>
-          <h1 id="picker-heading" tabIndex={-1}>
-            {model.heading}
-          </h1>
-          <p className="subtle intro" id="picker-count">
-            {model.intro}
-          </p>
-        </div>
-      </header>
       <form
-        className="frame panel form-panel form"
+        className="frame panel form-panel form picker-setup"
         onSubmit={(event) => {
           event.preventDefault();
-          if (!model.game) {
-            onNotice('게임을 하나 골라 주세요.');
-            return;
-          }
           onNotice(
             session.send({ type: 'room.start', ...startPayload(model, choice) })
               ? null
@@ -78,73 +134,41 @@ export function Picker({
           );
         }}
       >
-        <fieldset>
-          <legend>게임 선택</legend>
-          <div
-            id="catalogue-filters"
-            className="catalogue-filters"
-            role="group"
-            aria-label="게임 종류"
-          >
-            {['', ...CATEGORIES].map((name) => (
-              <button
-                key={name}
-                type="button"
-                className="frame secondary"
-                data-category={name}
-                aria-pressed={category === name}
-                onClick={() => {
-                  setCategory(name);
-                }}
-              >
-                {name || CATALOGUE_ALL}
-              </button>
-            ))}
+        <div className="picker-game">
+          <img className="game-art" alt="" src={game.cover} />
+          <div>
+            <p className="picker-kicker">{model.heading}</p>
+            <h1 id="setup-heading" className="display-text" tabIndex={-1}>
+              {game.name}
+            </h1>
+            <p className="game-origin">{gameOrigin(game)}</p>
+            <p className="subtle">{game.description}</p>
+            <p id="match-format" className="subtle">
+              {model.format}
+            </p>
           </div>
-          <div id="game-catalogue" className="game-catalogue">
-            {GAMES.map((game) => (
-              <GameChoice
-                key={game.id}
-                game={game}
-                hidden={category !== '' && game.category !== category}
-                available={gameAvailable(game, model.participants)}
-                checked={model.game === game.id}
-                onChoose={() => {
-                  setChoice({ ...choice, game: game.id });
-                }}
-              />
-            ))}
-          </div>
-        </fieldset>
-        <div className="picker-bar">
-          <p
-            id="picker-choice"
-            className={model.game ? 'picker-choice is-chosen' : 'picker-choice'}
-            role="status"
-          >
-            {model.choiceName}
-          </p>
-          <div className="settings-grid">
-            <label id="match-difficulty-setting">
-              게임 난이도
-              <select
-                name="difficulty"
-                value={choice.difficulty}
-                onChange={(event) => {
-                  setChoice({ ...choice, difficulty: event.target.value });
-                }}
-              >
-                <option value="easy">쉬움</option>
-                <option value="normal">보통</option>
-                <option value="hard">어려움</option>
-              </select>
-            </label>
-            <label id="practice-bot-difficulty-setting" hidden={!model.showBotLevel}>
+        </div>
+        <div className="settings-grid">
+          <label id="match-difficulty-setting">
+            게임 난이도
+            <select
+              name="difficulty"
+              value={choice.difficulty}
+              onChange={(event) => {
+                setChoice({ ...choice, difficulty: event.target.value });
+              }}
+            >
+              <option value="easy">쉬움</option>
+              <option value="normal">보통</option>
+              <option value="hard">어려움</option>
+            </select>
+          </label>
+          {model.showBotLevel && (
+            <label id="practice-bot-difficulty-setting">
               봇 난이도
               <select
                 name="botDifficulty"
                 id="practice-bot-difficulty"
-                disabled={!model.showBotLevel}
                 value={choice.botDifficulty}
                 onChange={(event) => {
                   setChoice({ ...choice, botDifficulty: event.target.value });
@@ -157,11 +181,12 @@ export function Picker({
                 ))}
               </select>
             </label>
+          )}
+          {model.variantEnabled && (
             <label id="match-variant-setting">
-              네모 세기 진행 방식
+              진행 방식
               <select
                 name="matchVariant"
-                disabled={!model.variantEnabled}
                 value={model.variant}
                 onChange={(event) => {
                   setChoice({ ...choice, matchVariant: event.target.value });
@@ -173,20 +198,17 @@ export function Picker({
                 </option>
               </select>
             </label>
-          </div>
-          <LevelSummary
-            gameId={model.game}
-            level={choice.difficulty}
-            {...(model.variantEnabled && { variant: model.variant })}
-            {...(levels.previous !== undefined && { previous: levels.previous })}
-          />
-          <p id="match-format" className="subtle">
-            {model.format}
-          </p>
-          <button className="frame primary" type="submit">
-            선택한 게임 시작
-          </button>
+          )}
         </div>
+        <LevelSummary
+          gameId={model.game}
+          level={choice.difficulty}
+          {...(model.variantEnabled && { variant: model.variant })}
+          {...(levels.previous !== undefined && { previous: levels.previous })}
+        />
+        <button className="frame primary" type="submit">
+          선택한 게임 시작
+        </button>
       </form>
     </section>
   );
@@ -194,23 +216,27 @@ export function Picker({
 
 function GameChoice({
   game,
-  hidden,
   available,
-  checked,
+  chosen,
   onChoose,
 }: {
   game: Game;
-  hidden: boolean;
   available: boolean;
-  checked: boolean;
+  chosen: boolean;
   onChoose: () => void;
 }) {
   const origin = `origin-${game.id}`;
   const description = `description-${game.id}`;
   return (
-    <label
+    <button
+      type="button"
       className={available ? 'frame game-choice' : 'frame game-choice unavailable'}
-      hidden={hidden}
+      data-game={game.id}
+      aria-label={game.name}
+      aria-describedby={`${origin} ${description}`}
+      aria-current={chosen || undefined}
+      disabled={!available}
+      onClick={onChoose}
     >
       <img className="game-art" alt="" loading="lazy" src={game.cover} />
       <span>
@@ -225,16 +251,6 @@ function GameChoice({
             : `${String(game.minSeats)}~${String(game.seats)}명`}
         </small>
       </span>
-      <input
-        type="radio"
-        name="game"
-        value={game.id}
-        aria-label={game.name}
-        aria-describedby={`${origin} ${description}`}
-        disabled={!available}
-        checked={checked}
-        onChange={onChoose}
-      />
-    </label>
+    </button>
   );
 }

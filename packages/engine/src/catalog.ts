@@ -6,15 +6,6 @@ export const GOMOKU_ID = 'link-auction';
 export const WALL_ID = 'boundary';
 export const HEAVY_ID = 'shelf';
 
-export type GameCategory = '공간' | '관찰·기억' | '수리·언어' | '선택·전략';
-
-export const CATEGORIES: readonly GameCategory[] = Object.freeze([
-  '공간',
-  '관찰·기억',
-  '수리·언어',
-  '선택·전략',
-]);
-
 const multiplayerOnly = new Set([
   'branch-choice',
   'memory-hands',
@@ -83,7 +74,6 @@ export interface Game {
   readonly episode: number;
   readonly match: string;
   readonly name: string;
-  readonly category: GameCategory;
   readonly description: string;
   /** The most seats the game's broadcast field allows. */
   readonly seats: number;
@@ -92,7 +82,7 @@ export interface Game {
   readonly format: string;
 }
 
-type GameRow = readonly [string, number, string, string, GameCategory, string, number];
+type GameRow = readonly [string, number, string, string, string, number];
 
 const rows: readonly GameRow[] = [
   [
@@ -100,7 +90,6 @@ const rows: readonly GameRow[] = [
     1,
     '메인 매치',
     '양자택일',
-    '선택·전략',
     '다른 참가자와 함께 열 번의 선택을 내리고, 미니게임과 피스가 이어지는 매치를 진행합니다.',
     16,
   ],
@@ -109,7 +98,6 @@ const rows: readonly GameRow[] = [
     1,
     '메인 매치 미니게임',
     '큐브 세기',
-    '공간',
     '회전하는 블록의 전체 큐브 수를 맞힙니다.',
     16,
   ],
@@ -118,7 +106,6 @@ const rows: readonly GameRow[] = [
     1,
     '메인 매치 미니게임',
     '네모 세기',
-    '수리·언어',
     '개인이나 3인 팀으로 참가해 직사각형을 센 뒤 버저를 선점합니다.',
     16,
   ],
@@ -127,7 +114,6 @@ const rows: readonly GameRow[] = [
     2,
     '메인 매치 미니게임',
     '기억 포커',
-    '관찰·기억',
     '카드 위치를 기억한 뒤 공용 카드와 합쳐 높은 포커 족보를 만듭니다.',
     16,
   ],
@@ -136,7 +122,6 @@ const rows: readonly GameRow[] = [
     2,
     '감옥 매치',
     '무거운 13',
-    '선택·전략',
     '바위와 색 칩을 골라 공유 받침대에 실제로 쌓고, 무게 합이 13이 되는 순간을 피합니다.',
     7,
   ],
@@ -145,7 +130,6 @@ const rows: readonly GameRow[] = [
     3,
     '생활동 히든 스테이지',
     '생활동 비밀금고',
-    '수리·언어',
     '숨은 콘센트와 벽 속 구멍을 찾아 피스 열두 개로 열쇠를 맞추고, 저주가 지키는 상금의 징표에 도전합니다.',
     7,
   ],
@@ -154,7 +138,6 @@ const rows: readonly GameRow[] = [
     4,
     '메인 매치',
     '미스터리 거래소',
-    '선택·전략',
     '시장 정보를 얻고 주식을 사고팔면서 자산을 운용합니다.',
     12,
   ],
@@ -163,7 +146,6 @@ const rows: readonly GameRow[] = [
     5,
     '감옥 매치',
     '러시안 룰렛',
-    '선택·전략',
     '차례마다 크레딧으로 타일을 확인하거나 돌려서 벌점 칸을 피합니다.',
     6,
   ],
@@ -172,7 +154,6 @@ const rows: readonly GameRow[] = [
     6,
     '유배지 매치',
     '피스 퍼즐',
-    '공간',
     '여러 조각을 겹치지 않게 배치해 빈 실루엣을 채웁니다.',
     4,
   ],
@@ -181,7 +162,6 @@ const rows: readonly GameRow[] = [
     6,
     '유배지 매치',
     '달라진 그림 찾기',
-    '관찰·기억',
     '기억한 판과 비교해 바뀐 칸을 모두 찾아냅니다.',
     4,
   ],
@@ -190,7 +170,6 @@ const rows: readonly GameRow[] = [
     7,
     '유배지 매치',
     '비밀 코드',
-    '수리·언어',
     '모양, 색, 숫자 단서를 모두 만족하는 카드 네 장을 찾습니다.',
     4,
   ],
@@ -199,7 +178,6 @@ const rows: readonly GameRow[] = [
     7,
     '메인 매치',
     '보석 암시장',
-    '선택·전략',
     '비공개 보석 카드를 한 장씩 교환해 구매자 칸과 같은 보석으로 점수를 냅니다.',
     9,
   ],
@@ -208,7 +186,6 @@ const rows: readonly GameRow[] = [
     8,
     '유배지 매치',
     '울타리 치기',
-    '공간',
     '칸마다 숫자가 가리키는 개수의 선을 그려 닫힌 고리 하나를 만듭니다.',
     4,
   ],
@@ -217,7 +194,6 @@ const rows: readonly GameRow[] = [
     8,
     '감옥 매치',
     '돼지 저금통',
-    '관찰·기억',
     '동전을 넣은 저금통을 주고받고, 상대의 주장을 믿거나 의심합니다.',
     4,
   ],
@@ -226,7 +202,6 @@ const rows: readonly GameRow[] = [
     8,
     '유배지 히든 스테이지',
     '신의 시험',
-    '수리·언어',
     '숫자 블록을 놓아 7×7판의 가로·세로·대각선을 같은 합으로 맞춥니다.',
     1,
   ],
@@ -235,7 +210,6 @@ const rows: readonly GameRow[] = [
     9,
     '메인 매치',
     '경매 빙고',
-    '선택·전략',
     '이름표로 도형을 고르고 동전으로 입찰해, 낙찰한 도형으로 빙고 줄을 만듭니다.',
     8,
   ],
@@ -244,7 +218,6 @@ const rows: readonly GameRow[] = [
     10,
     '유배지 매치',
     '대칭 퍼즐',
-    '공간',
     '같은 색 조각 네 개를 자유롭게 돌려 대칭 도형을 만드세요. 세 색을 모두 맞추면 버저를 누릅니다.',
     3,
   ],
@@ -253,7 +226,6 @@ const rows: readonly GameRow[] = [
     10,
     '감옥 매치',
     '벽바둑 2',
-    '공간',
     '공유 판에서 말을 옮기고 벽을 세워 가장 넓은 영역을 확보합니다.',
     3,
   ],
@@ -262,7 +234,6 @@ const rows: readonly GameRow[] = [
     11,
     '메인 매치',
     '히든 워드',
-    '수리·언어',
     '내 단어를 숨기고 유사도 단서로 상대의 단어를 추리합니다.',
     6,
   ],
@@ -271,7 +242,6 @@ const rows: readonly GameRow[] = [
     12,
     '유배지 매치',
     '만국기',
-    '관찰·기억',
     '잠깐 나타난 국기를 기억하고 섞인 보기에서 찾아냅니다.',
     3,
   ],
@@ -280,7 +250,6 @@ const rows: readonly GameRow[] = [
     12,
     '감옥 매치',
     '수식의 탑',
-    '수리·언어',
     '공유 수식 탑의 블록을 움직여 목표값과 높이를 맞춥니다.',
     3,
   ],
@@ -289,7 +258,6 @@ const rows: readonly GameRow[] = [
     13,
     '유배지 최종전',
     '포인트 오목',
-    '선택·전략',
     '한 판에 돌을 모아 정확히 다섯 개를 이어요. 빈칸 세 곳에 비공개로 칩을 겁니다.',
     2,
   ],
@@ -298,7 +266,6 @@ const rows: readonly GameRow[] = [
     13,
     '메인 매치',
     'HIT, STAY',
-    '선택·전략',
     '공개 카드와 비공개 손패로 칩을 걸고 카드를 뽑거나 멈춥니다.',
     5,
   ],
@@ -307,7 +274,6 @@ const rows: readonly GameRow[] = [
     13,
     '감옥 매치',
     '그라데이션',
-    '수리·언어',
     '숫자 큐브 7개를 그라데이션 컵에 숨겨 담고, 한 컵씩 맞대어 큰 수로 승점을 얻습니다.',
     3,
   ],
@@ -316,7 +282,6 @@ const rows: readonly GameRow[] = [
     14,
     '결승 1회전',
     '카드 장기',
-    '공간',
     '이동 카드 순서를 숨기고, 공개한 카드대로 말을 옮겨 상대 진영을 공략합니다.',
     2,
   ],
@@ -325,7 +290,6 @@ const rows: readonly GameRow[] = [
     14,
     '결승 2회전',
     '컬러 링크',
-    '공간',
     '번갈아 색 말을 놓고, 상대가 불가능을 선언하면 겹치지 않는 경로를 증명합니다.',
     2,
   ],
@@ -334,20 +298,18 @@ const rows: readonly GameRow[] = [
     14,
     '결승 3회전',
     '수식 신호등',
-    '수리·언어',
     '서로 수식을 숨긴 뒤 자리 일치와 포함 신호로 상대 수식을 추리합니다.',
     2,
   ],
 ];
 
 export const GAMES: readonly Game[] = Object.freeze(
-  rows.map(([id, episode, match, name, category, description, seats]) =>
+  rows.map(([id, episode, match, name, description, seats]) =>
     Object.freeze({
       id,
       episode,
       match,
       name,
-      category,
       description,
       seats,
       cover: id === 'cube-count' ? '/assets/cube-cover.webp' : `/assets/covers/${id}.webp`,

@@ -1,7 +1,6 @@
 import type { PlayerView, RoomMode, RoomSummary, RoomView } from '@archive/contracts';
 import {
   BOT_LEVELS,
-  GAMES,
   GAME_BY_ID,
   LEVEL_LABELS,
   practiceSeatCount,
@@ -214,7 +213,6 @@ export interface PickerModel {
   variant: string;
   showBotLevel: boolean;
   format: string;
-  choiceName: string;
   heading: string;
   back: string;
   intro: string;
@@ -246,7 +244,6 @@ export function pickerModel(
       progression === EXILE_VARIANT
         ? '한 번 맞히면 생존 · 마지막 한 명이 남으면 종료'
         : (game?.format ?? ''),
-    choiceName: game?.name ?? '게임을 골라 주세요',
     heading: practice ? '연습할 게임' : '이번에 할 게임',
     back: practice ? '← 연습 끝내기' : '← 대기실',
     intro: practice
@@ -286,5 +283,3 @@ export function nextLevelMemory(
     memory?.key !== key ? undefined : memory.level !== level ? memory.level : memory.previous;
   return { key, level, previous };
 }
-
-export const CATALOGUE_ALL = `전체 ${String(GAMES.length)}`;
