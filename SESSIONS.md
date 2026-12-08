@@ -75,6 +75,7 @@
 | T257 | wallai | gusta-session-start-wallai-d5c9d98e | 0fc590ca3bfe | 2026-12-08T12:41Z |
 
 ## log
+- 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
 - 261208 T257 done
 - 261208 T255 done
 - 261208 T256 done
@@ -94,4 +95,3 @@
 - 261208 T214 done
 - 261208 T209 done
 - 261208 T237 done
-- 261208 T213 done
