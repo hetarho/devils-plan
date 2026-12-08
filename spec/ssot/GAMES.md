@@ -1,11 +1,11 @@
 # GAMES Game catalogue and series
-> r31 | Original family games inspired by the previously researched Season 3 catalogue
+> r32 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The [broadcast audit](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
-- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game difficulty and sees the values it sets. →!GAMES-21 The picker displays the selected game's progression, and the game applies its own round count and end condition.
-  - The picker has two steps. The first lists every game, with no filter by kind. Choosing a game opens the second, which shows that game with its difficulty, the bot level and progression where they apply, the level's values and the start button, and goes back to the list. ← a start bar under the list took a quarter of the window (owner 261208)
+- GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game step, preset to step 3, and sees the values it sets. A game without steps shows "-" instead. →!GAMES-21 The picker displays the selected game's progression, and the game applies its own round count and end condition.
+  - The picker has two steps. The first lists every game, with no filter by kind. Choosing a game opens the second, which shows that game with its step control or "-", the bot level and progression where they apply, the level's values and the start button, and goes back to the list. ← a start bar under the list took a quarter of the window (owner 261208)
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -30,19 +30,44 @@
   - At the end of the final stage, display the match outcome. The real match requires at least two occupied seats, with computers added from the lobby.
 
 - GAMES-8 [o] In Flags Around the World, flash local public-domain flag images in a repeated order, then show a short blank interval and a shuffled image-only answer grid. Keep the screen free of country names during observation, selection and feedback. Award a fraction for each correct pick.
-  - Standalone games last three rounds. Normal observes ten flags at one second each for three passes, waits five seconds, then finds five targets among 25 choices in up to one minute. The board holds only as many of the observed flags as there are targets, and no other flag on it was shown. Easy observes six flags for two slower passes and finds three among 12. Hard observes twelve flags across two passes and finds six among 30 with more look-alikes. Waiting and answering follow the room clock.
+  - Look-alikes at step 5 follow the broadcast, which mixed Ireland with Côte d'Ivoire and flags of the same colours in another arrangement. [Episode 12 captions](https://www.subtitlecat.com/subs/1813/The.Devil%27s.Plan.S03E12.en.html)
+  - Standalone games last three rounds. Step 5 observes ten flags at one second each for three passes, waits five seconds, then finds five targets among 25 choices that include look-alikes, in up to one minute. Lower steps show fewer flags for longer and offer fewer choices. →=GAMES-10 The board holds only as many of the observed flags as there are targets, and no other flag on it was shown. Waiting and answering follow the room clock.
   - Acceptance: watch the same sequence in two sessions, see a blank interval, submit a mixture of correct and incorrect images for proportionate credit, and confirm the clock can close a round. [Episode 12 captions](https://subtitlely.com/subtitle/b50b8yjzyww4t0yiwuci7v9s) · [Flagpedia assets](https://flagpedia.net/download/images).
 - GAMES-9 [o] Play one turn-based Russian Roulette match on an original digital signal board. Six seats play the reference table, a six-tile ring with two concealed penalty tiles. A smaller table uses one tile per seat so that every penalty lands on a player, with two penalty tiles from five seats and one below five. Every seat starts with 16 private credits. Penalty tiles move when the ring rotates or tiles are swapped.
   - Draw the seat order. Each seat acts in clockwise order once per round. Move the first seat one position clockwise in each subsequent round. Take one action per turn. Inspect two neighboring positions publicly for one credit or privately for two. Rotate the ring one seat for three credits or two for four. Privately contribute one to three credits to a shared pool. Reaching six exchanges the selected two adjacent tiles and resets the pool. Skip exhausted seats and reveal results when half of the seats, rounded up, have exhausted their credits. That is three at the reference table of six. Players away from penalty tiles receive full play credit.
   - Show the active seat, current rotation, public inspection results and actor names in a shared history. Record private actions as such for other players. Show private details and remaining credits to their owner. Occupied computer seats use the same tool and turn rules.
   - Acceptance: act as two separate players. Only the current seat can spend credits. Verify public actions appear to both players, private information stays with its owner, and the match resolves into series results. [Episode 5 captions](https://www.subtitlecat.com/subs/1791/The.Devil%27s.Plan.S03E05.en.html).
-- GAMES-10 [o] Use the previous standard scale as the easy starting point for simple puzzles. At normal and hard, increase the size, choices, constraints, or information load that players must handle. Use opponent decisions for the challenge in shared games. Check generated puzzles against valid solutions and record mechanical gaps for all catalogue entries. [28-game rules review](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-rules28.md).
+- GAMES-10 [o] A game whose puzzle can be sized has five game steps. Step 5 plays the broadcast as the cast played it: its sizes, counts and times, and the kind of reasoning its puzzles demanded. Step 1 is a version a first-time player finishes and enjoys. Steps 2 to 4 fill the distance between them evenly. →!GAMES-21
+  - Each step changes the size, choices, constraints, information or time a player handles. A higher step is never easier in any value it changes, and no step goes beyond step 5's broadcast value.
+  - Difficulty comes from the puzzle as well as its size. Where the broadcast puzzle was solved by deduction to one answer, every step deals a puzzle with exactly one solution. Check generated puzzles against valid solutions at every step.
+  - A game whose challenge is the other players has no steps. Its difficulty comes from the bot level. →~GAMES-11 These are Heavy 13, Mystery Exchange, Russian Roulette, Gem Black Market, Piggy Bank, Auction Bingo, Wall Go 2, Hidden Word, Point Gomoku, HIT STAY, Gradation and Card Janggi.
+  - Step values, step 1 to step 5. The level table in `packages/engine/src/levels.ts` holds the exact numbers. A number moves only to keep the steps in order after generator and bot measurement. →=GAMES-21
+    | game | 1 입문 | 2 쉬움 | 3 보통 | 4 어려움 | 5 방송 | broadcast evidence |
+    |---|---|---|---|---|---|---|
+    | Loop Fence | 4×4 | 5×5 | 6×6 | 8×8 | 10×10 with zeros | ep 8: clues 0 to 3 with zeros on one board; the size comes from fan reconstructions [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E08.en.html) |
+    | Cube Count | 3×3 base, 2 layers, 5–9 cubes | 4×4, 3, 13–23 | 5×5, 4, 24–38 | 7×7, 6, 70–120 | 10×10, 10, 300–400 | ep 1: one assembly on a 10×10 base, answer 360 [dub transcript](https://scrapsfromtheloft.com/tv-series/the-devils-plan-s03e01-episode-1-transcript/) |
+    | Count the Rectangles | 3×3, numbers 1–4, no blanks | 4×4, 1–4, half blank | 6×6, 1–4, 40% blank | 6×6, 1–9, 40% blank | an irregular board with holes, 1–9 and negatives, many blanks, trap targets with no answer or a very large count | ep 1: irregular boards with blanks, negatives at level II, answers from 0 to 114; ep 12 again |
+    | Memory Poker | 9 cards, 30 s | 12, 30 s | 16, 30 s | 16, 25 s | 16, 20 s | ep 2: 16 cards for 20 seconds [captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html) |
+    | Spot the Difference | 12 props, 45 s | 16, 60 s, turns | 24, 90 s, turns | 32, 120 s, colour changes | a crowded scene of 40 or more props, 180 s, colour changes | ep 6: 3 minutes of viewing, large crowded scenes, colour changes missed most [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E06.en.html) |
+    | Secret Code | 12 cards, one card shown | 18 cards, position clues | 26 cards, equalities and position clues | inequalities added, fewer position clues | 26 cards, five or six conditions with inequalities and relations, no position clues | ep 7: conditions such as the product of the first and fourth ≤ 50 and the lowest card having the least common colour [captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) |
+    | Divine Test | 3×3, 10 min | 5×5 with 8 tiles placed, 30 min | 5×5, 30 min | 7×7 with 12 tiles placed, 60 min | 7×7, 60 min | ep 8 to 11: 7×7 from 1 to 49, only the 1 fixed, one hour |
+    | Equation Tower | goals 1 move away | 1–2 moves | 2–3 | 3–4 | 3–6 | ep 12: goals took 2 to 7 moves, mostly 3 to 5 [captions](https://www.subtitlecat.com/subs/1813/The.Devil%27s.Plan.S03E12.en.html) |
+    | Flags Around the World | 5 flags at 2 s, find 3 among 9 | 6 at 1.5 s, 3 among 12 | 8 at 1.2 s, 4 among 16 | 10 at 1 s, 5 among 25 | 10 at 1 s, 5 among 25 with look-alikes | ep 12 →~GAMES-8 |
+    | Vault | straight 3-cell key | hook 4-cell key placed one way | hook with flips | S 4-cell key with flips | asymmetric 5-cell key with flips | ep 3: twelve identical notched bars woven on a 6×6 lattice, orientation matters; step 5 is the closest flat form |
+    | Piece Puzzle | 4 pieces | 5 | 6 | 7 | 8 | ep 6: eight pieces of five types |
+    | Symmetry Puzzle | blue, 3 pieces | blue and red, 3 each | three colours, 3 each | three colours, 4 each, an easier green | three colours, 4 each, the jagged green | ep 10 →~GAMES-19 |
+    | Equation Code | 5 cells | 6 | 7 | 8 | 9 | ep 14 final |
+    | Color Link | 5×5 board, routes of 4 or more cells | 5×5, 5 or more | 6×6, 5 or more | 6×6, 6 or more | 7×7, 6 or more | ep 14 final |
+  - Every step of Loop Fence deals a winding loop, and its clues thin out as the step rises. Flags keep three passes and the five-second wait at every step. The Divine Test fixes only the 1 apart from the placed tiles. Spot the Difference changes props by removing, adding or replacing them at every step, turns them from step 2 and recolours them from step 4.
+  - Either Or plays its Cube Count, Count the Rectangles and Memory Poker stages at the room's step. Garden has no steps.
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
-  - Loop Fence gives clue counts around cells and checks one connected closed loop. Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. The normal deck uses 26 cards. Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
+  - Loop Fence gives clue counts around cells and checks one connected closed loop.
+  - Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. A card's number is its letter's place in the alphabet, A=1 to Z=26, and a smaller deck at a lower step keeps the first letters. ← all three broadcast answers (AOQV 55, ANPW 54, CLMS 47) and their conditions fit this; it was not seen on screen
+  - Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
 
 - GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
   - Computer players solve shared puzzles after a delay, participate in group scoring, and use the turn rules of turn-based games.
-  - Bot difficulty has five ordered levels, separate from the three game difficulty levels.
+  - Bot difficulty has five ordered levels, separate from the five game steps.
     | value | label |
     |---|---|
     | `beginner` | 아주 쉬움 |
@@ -52,7 +77,7 @@
     | `expert` | 아주 어려움 |
   - Default the lobby bot difficulty to normal. The host can change the room default and give each occupied bot seat any of the five levels. The seat can return to the room default. Keep the seats and their selections when the group returns to the lobby.
   - In practice mode, show the five bot levels when the selected game and progression add computer seats. Start practice with the chosen room bot level and keep it when the player returns to the picker or plays the same game again. Keep the game difficulty independent. →~PLAY-7 →~PLAY-9
-  - Compatibility: stored and requested `easy`, `normal` and `hard` keep their names and their place in the order. Older preselected series without a default use the resolved game level. A seat without a valid level uses the room default, then normal. The game difficulty keeps its own three levels.
+  - Compatibility: stored and requested `easy`, `normal` and `hard` keep their names and their place in the order. Older preselected series without a default use the resolved game level. A seat without a valid level uses the room default, then normal. A request that names the game level `easy`, `normal` or `hard` plays game step 1, 3 or 5. →~GAMES-21
   - Every supported game accepts all five levels, both extremes included. Apply each computer's effective level to its solving or answer time and to its decisions. On average a higher level answers no slower and decides no worse than a lower one.
   - Bots of every level keep the original rules, results and public information. They act only through moves a human seat could make and decide only from what their seat may see.
   - Acceptance: the host assigns two bots different levels, starts with the occupied seats and sees both act at the selected levels. Both choices persist after returning to the lobby. All-bot tables at `beginner` and at `expert` finish with valid results in every supported game.
@@ -77,7 +102,7 @@
 - GAMES-15 [o] Heavy 13 uses three shared stands and private rock and color inventories.
   - Each player commits a rock with a color chip. Place wild colors first, then higher weights, then seat priority. Allow one pass if another player is still waiting. The wild chip can use any stand.
   - At a sum of thirteen or more, remove the existing rocks and count each as one penalty. Keep the new rock. The latest penalty sets the next first seat. All levels play two sets of seven without clearing the stands.
-  - Rank by least penalty. During a tie the earlier penalty ranks higher. Every difficulty level plays the same rules and starts with three empty stands.
+  - Rank by least penalty. During a tie the earlier penalty ranks higher. The game has no steps, and every match starts with three empty stands. →~GAMES-10
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
@@ -93,10 +118,10 @@
     - Spot the Difference always changes exactly five places and tells the players so.
     - Piece Puzzle and Symmetry Puzzle pass a player only at the buzzer. A buzz on unfinished work passes nobody and costs nothing. Symmetry pieces rotate but never flip, and nothing confirms a colour before the buzzer.
   - Keep these site rules where the broadcast states none or its ruling cannot run without a dealer.
-    - Race puzzles close after 15 minutes and rank unfinished seats by progress.
+    - Race puzzles close after 15 minutes at steps 1 to 3, 30 minutes at step 4 and 60 minutes at step 5, and rank unfinished seats by progress. ← the broadcast set no limit and the cast took long at its size
     - A deadlocked first-player auction in Gem Black Market is settled by lot. The broadcast settled it by mutual agreement.
     - Steps with no stated limit get a timer and a default action so that an idle seat cannot stall the table.
-    - Memory Poker shows the cards for 20 seconds at normal difficulty, longer on easy and shorter on hard.
+    - Memory Poker shows the cards for 20 seconds at step 5, as in the broadcast, and longer at lower steps. →=GAMES-10
 
 - GAMES-17 [o] Each game's regulation rounds, qualification and tiebreaks follow its catalogue entry in `packages/engine/src/catalog.ts`. The [round comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-rounds.md) is background for them. Variable matches end when they meet their game-specific objective. Keep older series API settings for existing callers.
   - Cube Count plays a single board with the reference lock and closing rule. →=PLAY-6
@@ -106,13 +131,13 @@
   - A card from the hand inserts at an occupied slot and shifts later cards. Moving a card between two occupied slots exchanges their positions. The first empty slot appends to the order.
   - The order stays private, with the existing limits for each deck. Sealing ends edits and the existing public reveal rules apply. →! DESIGN-5
 
-- GAMES-19 [o] Symmetry Puzzle is played on a private bench without a grid. Each seat gets a blue, a red and a green set of original polygon pieces. Join all pieces of a colour into one shape with mirror symmetry, do so for every colour, then press the buzzer once. →!GAMES-16 →!DESIGN-8
+- GAMES-19 [o] Symmetry Puzzle is played on a private bench without a grid. Each seat gets the colour sets of the room's step, a blue, a red and a green set of original polygon pieces at step 5. →=GAMES-10 Join all pieces of a colour into one shape with mirror symmetry, do so for every colour, then press the buzzer once. →!GAMES-16 →!DESIGN-8
   - Evidence: the exile match of 재재, 김동재 and 오현민 in the [episode 10 Korean captions](https://subtitlely.com/subtitle/r64v032o1broptj585fesx7o).
     - Stated by the dealer: complete every colour, press the buzzer once, and no piece may be flipped over. [English captions](https://www.subtitlecat.com/subs/1798/The.Devil%27s.Plan.S03E10.en.html) at 00:21:08.
     - Described by the players in the Korean captions: 현민 pairs up the angles of the blue pieces, and 동재 compares the angles of the irregular, pointed green pieces. The pieces are therefore slanted polygons joined along oblique edges.
-    - Established for this site: every piece outline, the number of pieces and the sets. A set has a few pieces, four by default. Never present them as the broadcast designs or counts.
+    - Established for this site: every piece outline, the number of pieces and the sets. A set has three or four pieces, as its step sets. Never present them as the broadcast designs or counts.
   - Handling: move a piece anywhere on the bench and turn it to any angle, by drag, touch or keyboard. A piece never flips. Pieces may lie over each other while being arranged. Show no grid, target outline or axis.
-  - Each set comes from a library of pre-cut, original polygons with a verified example assembly. Deal a set without changing its cuts. Blue is the easiest, with angles that pair up. Green is the hardest, with irregular pointed pieces. Red sits between them. The seed picks the sets and deals each piece at its own angle, apart from the others. Room difficulty does not change the sets.
+  - Each set comes from a library of pre-cut, original polygons with a verified example assembly. Deal a set without changing its cuts. Blue is the easiest, with angles that pair up. Green is the hardest, with irregular pointed pieces. Red sits between them. The seed picks the sets and deals each piece at its own angle, apart from the others. The step sets the colours, the pieces per set and whether green is an easier set or the jagged one.
   - Judging happens only at the buzzer. A colour passes when all three hold.
     - No two of its pieces overlap.
     - All of its pieces form one connected shape, joined along edges. A shared corner alone does not join.
@@ -143,6 +168,7 @@
   - Scope: replay the server's own play, action and scoring flow wherever the game allows. Variants with computer seats are measured too, such as the exile Rectangle Count and the Garden and mini games inside Either Or.
     - A game with one participant, or where computer seats never play against a person, gets no win-rate target. The report gives the reason.
     - An action, variant or game the simulation does not cover is never reported as calibrated.
+  - Game step: measure at step 3, the default. At other steps a bot's solving or answer time follows the size of the dealt puzzle, so each bot level keeps its order at every step.
   - Tuning: first reproduce the game's current `normal` rate. When it misses the tolerance, change only that game's `normal` judgment, memory or timing parameters.
     - The five levels, the level chosen at the start, and each game's rules, scoring and turn flow stay.
     - Another level changes only as far as needed to restore the order of adjacent levels after `normal` moves.
@@ -154,18 +180,19 @@
     - Russian Roulette: `beginner` survives at least 10 points below the table's average survival and `expert` at least 10 points above it.
   - Report: for each game, the measure and target, the comparison group, the seeds and sample, the rates before and after with 95% intervals, the reference method, and what the simulation covers and leaves out. The representative games are in the [bot level calibration report](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261206-botcal.md), every other game is in the [all-game calibration report](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261206-gamecal.md). Both state that a human check is still needed.
   - Human check: when human play is available, rules-learned players who finished one practice match play `normal` bots in each representative game, at least 100 matches from at least 10 players per game. Record their win rates with 95% intervals. Retune when the interval leaves the tolerance. Until then the report states that no human comparison has been made.
-- GAMES-21 [o] Wherever a game difficulty is chosen, show the values that level sets for the selected game. They change as soon as the level, the game or its progression changes. →~GAMES-2 →!DESIGN-7 →~GAMES-10
+- GAMES-21 [o] Wherever a game step is chosen, show the values that step sets for the selected game. They change as soon as the level, the game or its progression changes. →~GAMES-2 →!DESIGN-7 →~GAMES-10
   - One source: the shown values are read from the same level table the game's rules read. No screen keeps its own copy of a number or of a level description. ← the shown values cannot drift from play
   - The level table records the values the rules already play with. Showing them changes no level.
-  - Content: each value that differs between easy, normal and hard in the selected game and progression, with its name, the selected level's number and its unit. A rule that only some levels turn on is one named line, such as negative numbers on hard.
-    - A game whose rules are the same at every level says so in one line, never as an empty list.
+  - Steps and labels: `1 입문`, `2 쉬움`, `3 보통`, `4 어려움`, `5 방송`. A new room and a new practice start at step 3. →~GAMES-10
+  - A game without steps shows "-" in place of the step control, and nothing can be chosen there. Its values say in one line that the game has no steps, never as an empty list.
+  - Content: each value that differs between the steps in the selected game and progression, with its name, the selected step's number and its unit. A rule that only some steps turn on is one named line, such as negative numbers at step 5.
     - A match whose stages are other games, such as Either Or, shows the values of its stages that change.
   - Switching the level briefly marks which values rose or fell against the level shown before.
   - Places, each showing the level currently chosen there:
     - the game picker of a lobby and of practice, for the host who chooses
     - the 한 판 더 choice on practice results →~PLAY-9
     - the game information of a running game, where every participant opens the applied level's values read-only. The host's unsubmitted picker choice is never sent to the others. ← submitting the picker starts the game at once
-  - A level drawn at random at the start, which only the older series API requests, shows that one of the three levels is drawn and each value's range from easy to hard. No picker offers it.
+  - Compatibility: the older names `easy`, `normal` and `hard` mean steps 1, 3 and 5. A level drawn at random at the start, which only the older series API requests, draws one of the five steps and shows each value's range from step 1 to step 5. No picker offers it.
   - Layout: a short summary of one fixed height sits next to the difficulty control, and the full list opens in the existing sheet when the values do not fit there. The summary adds no second scrolling area and never pushes the start or 한 판 더 button out of view.
   - Bot difficulty is not explained in this list. It stays its own setting. →~GAMES-11
 
@@ -204,5 +231,6 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r32 261208 GAMES-10✎ GAMES-21✎ GAMES-2✎ GAMES-8✎ GAMES-11✎ GAMES-15✎ GAMES-16✎ GAMES-19✎ GAMES-20✎ three levels below the broadcast and a level control on every game → five steps up to the broadcast, "-" without steps.
 - r31 261208 GAMES-2✎ One picker page with kind filters and a start bar under the list → the list of every game, then a second step for the chosen game's settings and start.
 - r30 261207 GAMES-16✎ Piggy Bank final disclosure unspecified → record the existing sealed-bank policy and the display of settled openings.
