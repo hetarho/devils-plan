@@ -33,11 +33,9 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 | T255 | Wall Go AI question: text board, counts and the expert's best 3 options | ADMIN ARCH GAMES | T254 | todo | - |
-| T256 | AI turn: the move first, the held wall 500 ms later, out-of-order answers refused | ADMIN ARCH | - | todo | - |
 | T257 | AI choices: Qwen4 35B and DeepSeek through chat completions, asked the new question | ADMIN ARCH | T255 T256 | todo | - |
 
 ## next
-- gusta-implement-task T256
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T236

@@ -12,9 +12,18 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { createLobby, memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { createHub } from '../ws/index.ts';
-import { AI_CONFIG, NOTICE_FAILED, NOTICE_NO_KEY, WALL_GO_RULES, bestOption } from './ai-turns.ts';
+import {
+  AI_CONFIG,
+  type AiTurnDeps,
+  NOTICE_FAILED,
+  NOTICE_NO_KEY,
+  WALL_GO_RULES,
+  bestOption,
+  inPhaseOrder,
+} from './ai-turns.ts';
 import {
   type DecisionClient,
+  type DecisionRequest,
   type DecisionResult,
   fakeDecisionClient,
   missingKeyClient,
@@ -107,7 +116,11 @@ const START = 1_800_000_000_000;
 const HOST = 'device-host-000001';
 const GUEST = 'device-guest-00001';
 
-function setup(engines?: ReadonlyMap<string, AnyEngine>, decisions?: DecisionClient) {
+function setup(
+  engines?: ReadonlyMap<string, AnyEngine>,
+  decisions?: DecisionClient,
+  aiOptions?: AiTurnDeps['options'],
+) {
   const clock = manualTimerClock(START);
   const timers = createRoomTimers(clock);
   const store = clearingStore(memoryStore(), timers);
@@ -132,6 +145,7 @@ function setup(engines?: ReadonlyMap<string, AnyEngine>, decisions?: DecisionCli
       notices.push({ room: room.code, text });
     },
     ...(decisions && { decisions }),
+    ...(aiOptions && { aiOptions }),
   });
   const hub = createHub({
     lobby,
@@ -448,12 +462,12 @@ describe('AI seats', () => {
   }
 
   /** A table whose seats all hold an AI choice: the host and the guest, plus the computer seat when `seats` is 3. */
-  function table(decisions: DecisionClient, seats = 2) {
+  function table(decisions: DecisionClient, seats = 2, aiOptions?: AiTurnDeps['options']) {
     const engines = new Map<string, AnyEngine>([
       ['gem-exchange', pileEngine],
       ['boundary', wall],
     ]);
-    const ready = setup(engines, decisions);
+    const ready = setup(engines, decisions, aiOptions);
     if (seats === 2) ready.a.send({ type: 'room.seat', slot: 3, occupied: false });
     ready.room.players.forEach((player, index) => {
       player.bot = true;
@@ -555,6 +569,11 @@ describe('AI seats', () => {
     const { clock, room, a } = table(client, 3);
     a.send({ type: 'room.start', game: 'boundary' });
     await flush();
+    // Each turn's wall plays one step after its move.
+    for (let step = 0; step < 400 && room.stage !== 'finished'; step += 1) {
+      clock.advance(AI_CONFIG.wallDelayMs);
+      await flush();
+    }
 
     expect(room.stage).toBe('finished');
     const scores = room.match?.result?.scores ?? [];
@@ -660,6 +679,222 @@ describe('AI seats', () => {
     answers[1]?.resolve(rank({ '0': 1 }));
     await flush();
     expect(room.match?.state).not.toEqual(second);
+    expect(notices).toEqual([]);
+  });
+
+  type Answer = (request: DecisionRequest) => DecisionResult | Promise<DecisionResult>;
+  /** The first listed option that breaks no wall, so the move leaves the walls as they were. */
+  const plain = <T extends { id: string; text: string }>(options: readonly T[]) =>
+    options.find((option) => option.text.startsWith('move ') && !option.text.includes('break'));
+
+  /**
+   * A two-seat AI table played up to its first move-and-wall turn: placements take the first option at once, that
+   * turn's request is answered by `answer` once `release` runs, and every later move turn waits for ever.
+   */
+  async function moveTable(answer: Answer, aiOptions?: AiTurnDeps['options']) {
+    let open: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    const moves: DecisionRequest[] = [];
+    const client = fakeDecisionClient(async (request) => {
+      if (request.options.some((option) => option.text.startsWith('place ')))
+        return rank({ '0': 1 });
+      moves.push(request);
+      if (moves.length > 1) return never();
+      await gate;
+      return answer(request);
+    });
+    const ready = table(client, 2, aiOptions);
+    ready.a.send({ type: 'room.start', game: 'boundary' });
+    await flush();
+    const first = structuredClone(stateOf(ready.room));
+    const seat = wallGoAiActor(first);
+    if (first.phase !== 'move' || seat === null) throw new Error('no AI move turn');
+    const release = async () => {
+      open();
+      await flush();
+    };
+    return { ...ready, client, moves, first, seat, release };
+  }
+
+  it("plays a turn option's move, then its held wall a step later, from one request (ADMIN-9)", async () => {
+    const { clock, room, a, first, seat, moves, published, notices, release } = await moveTable(
+      (request) => rank({ [plain(request.options)?.id ?? 'nope']: 1 }),
+    );
+    const option = plain(wallGoAiOptions(first));
+    if (!option) throw new Error('no plain move');
+    const [move, built] = option.actions;
+    const before = published.length;
+
+    await release();
+    const moved = after(first, seat, [move]) as Wall;
+    expect(room.match?.state).toEqual(moved);
+    expect(moved).toMatchObject({ phase: 'wall', walls: first.walls });
+    expect(moved.pieces).not.toEqual(first.pieces);
+    expect(published).toHaveLength(before + 1);
+    expect(a.last()?.wall).toMatchObject({
+      phase: 'wall',
+      walls: first.walls,
+      pieces: moved.pieces,
+    });
+
+    clock.advance(AI_CONFIG.wallDelayMs - 1);
+    expect(room.match?.state).toEqual(moved);
+    expect(moves).toHaveLength(1);
+    clock.advance(1);
+    const walled = after(moved, seat, [built], START + AI_CONFIG.wallDelayMs) as Wall;
+    expect(room.match?.state).toEqual(walled);
+    expect(walled.walls).toHaveLength(first.walls.length + 1);
+    expect(published).toHaveLength(before + 2);
+    expect(a.last()?.wall).toMatchObject({ walls: walled.walls });
+    // The wall step asked nothing: the only later request is the next seat's own move turn.
+    expect(moves).toHaveLength(2);
+    expect(moves[1]?.options.every((entry) => entry.text.startsWith('move '))).toBe(true);
+    expect(notices).toEqual([]);
+  });
+
+  /** The `expert` move plays now, its wall a step later, with one admin notice. */
+  function expectFallbackInTwoSteps(
+    ready: Awaited<ReturnType<typeof moveTable>>,
+    text: string,
+    now = START,
+  ) {
+    const { clock, room, first, seat, moves, published, notices } = ready;
+    const [move, built] = wallGoBuiltInActions(first);
+    const moved = after(first, seat, [move], now);
+    expect(room.match?.state).toEqual(moved);
+    expect(stateOf(room).phase).toBe('wall');
+    expect(notices).toEqual([{ room: room.code, text }]);
+    const before = published.length;
+    clock.advance(AI_CONFIG.wallDelayMs - 1);
+    expect(room.match?.state).toEqual(moved);
+    clock.advance(1);
+    expect(room.match?.state).toEqual(
+      after(moved as Wall, seat, [built], now + AI_CONFIG.wallDelayMs),
+    );
+    expect(published).toHaveLength(before + 1);
+    expect(notices).toHaveLength(1);
+    expect(moves).toHaveLength(2);
+  }
+
+  it.each([
+    ['a missing key', () => ({ ok: false, reason: 'no-key' }) as const, NOTICE_NO_KEY],
+    ['a failed answer', () => ({ ok: false, reason: 'failed' }) as const, NOTICE_FAILED],
+  ] as const)('falls back in two steps on %s (ADMIN-4, ADMIN-9)', async (_name, answer, text) => {
+    const ready = await moveTable(answer);
+    await ready.release();
+    expectFallbackInTwoSteps(ready, text);
+  });
+
+  it('falls back in two steps after the timeout (ADMIN-4, ADMIN-9)', async () => {
+    const ready = await moveTable(() => never());
+    await ready.release();
+    expect(ready.room.match?.state).toEqual(ready.first);
+    ready.clock.advance(AI_CONFIG.timeoutMs);
+    expectFallbackInTwoSteps(ready, NOTICE_FAILED, START + AI_CONFIG.timeoutMs);
+  });
+
+  it('plays none of an option out of the phase order and falls back in two steps (ADMIN-4)', async () => {
+    // A wall before its move: the engine never lists one, so the option source offers it.
+    const wallFirst: AiTurnDeps['options'] = (state) =>
+      wallGoAiOptions(state).map((option) =>
+        state.phase === 'move'
+          ? {
+              ...option,
+              text: `wall first: ${option.text}`,
+              actions: [...option.actions].reverse(),
+            }
+          : option,
+      );
+    const ready = await moveTable(() => rank({ '0': 1 }), wallFirst);
+    expect(ready.moves[0]?.options[0]?.text).toMatch(/^wall first: move /);
+    await ready.release();
+    expectFallbackInTwoSteps(ready, NOTICE_FAILED);
+  });
+
+  it('keeps the phase order: one placement, or one move then one wall', () => {
+    const at = (...kinds: string[]) => kinds.map((action) => ({ action }));
+    expect(inPhaseOrder('setup', at('setup'))).toBe(true);
+    expect(inPhaseOrder('setup', at('setup', 'setup'))).toBe(false);
+    expect(inPhaseOrder('setup', at('move'))).toBe(false);
+    expect(inPhaseOrder('move', at('move', 'wall'))).toBe(true);
+    expect(inPhaseOrder('move', at('wall', 'move'))).toBe(false);
+    expect(inPhaseOrder('move', at('move'))).toBe(false);
+    expect(inPhaseOrder('move', at('move', 'wall', 'wall'))).toBe(false);
+    expect(inPhaseOrder('move', [null, 'wall'])).toBe(false);
+    expect(inPhaseOrder('wall', at('wall'))).toBe(false);
+  });
+
+  const dropCases: [string, (ready: Awaited<ReturnType<typeof moveTable>>) => void][] = [
+    [
+      'the match ends',
+      ({ room, host, matches }) => {
+        const guest = room.players.find((player) => player !== host.self);
+        if (!guest) throw new Error('no guest');
+        matches.leave({ room, self: guest });
+        expect(room.stage).toBe('finished');
+      },
+    ],
+    [
+      'the match restarts',
+      ({ room, host, matches }) => {
+        matches.leave({
+          room,
+          self: room.players.find((player) => player !== host.self) ?? host.self,
+        });
+        matches.rematch(host);
+        matches.start(host, { game: 'boundary' });
+        expect(room.match?.id).toBe('match-2');
+      },
+    ],
+    [
+      'the room is removed',
+      ({ room, matches }) => {
+        matches.remove(room.code);
+      },
+    ],
+    [
+      'the turn moves on',
+      ({ room, seat, matches }) => {
+        const { match } = room;
+        if (!match) throw new Error('no match');
+        match.state = after(stateOf(room), seat, wallGoBuiltInActions(stateOf(room)));
+        matches.resume(room);
+      },
+    ],
+  ];
+
+  it.each(dropCases)('drops a held wall when %s (ADMIN-9)', async (_name, change) => {
+    const ready = await moveTable((request) => rank({ [plain(request.options)?.id ?? 'nope']: 1 }));
+    await ready.release();
+    expect(stateOf(ready.room).phase).toBe('wall');
+    change(ready);
+    const changed = structuredClone(ready.room.match?.state);
+    const before = ready.published.length;
+    ready.clock.advance(AI_CONFIG.wallDelayMs);
+    expect(ready.room.match?.state).toEqual(changed);
+    expect(ready.published).toHaveLength(before);
+    expect(ready.notices).toEqual([]);
+  });
+
+  it('plays the expert wall a step later in a wall step with no held wall, asking nothing (ADMIN-9)', async () => {
+    const ready = await moveTable((request) => rank({ [plain(request.options)?.id ?? 'nope']: 1 }));
+    const { clock, room, matches, seat, moves, notices } = ready;
+    await ready.release();
+    // As after a restart between the two steps: the held wall is gone and the restored room is resumed.
+    matches.remove(room.code);
+    matches.resume(room);
+    const moved = structuredClone(stateOf(room));
+    expect(moved.phase).toBe('wall');
+    clock.advance(AI_CONFIG.wallDelayMs - 1);
+    expect(room.match?.state).toEqual(moved);
+    clock.advance(1);
+    expect(room.match?.state).toEqual(
+      after(moved, seat, wallGoBuiltInActions(moved), START + AI_CONFIG.wallDelayMs),
+    );
+    expect(moves).toHaveLength(2);
+    expect(moves[1]?.options.every((entry) => entry.text.startsWith('move '))).toBe(true);
     expect(notices).toEqual([]);
   });
 

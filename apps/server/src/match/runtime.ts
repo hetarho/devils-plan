@@ -32,7 +32,7 @@ import {
   need,
 } from '../rooms/index.ts';
 import type { Handlers } from '../ws/index.ts';
-import { aiChoiceOf, createAiTurns } from './ai-turns.ts';
+import { type AiTurnDeps, aiChoiceOf, createAiTurns } from './ai-turns.ts';
 import type { TimerClock } from './clock.ts';
 import { type DecisionClient, missingKeyClient } from './decisions.ts';
 import { isPorted } from './engines.ts';
@@ -57,6 +57,8 @@ export interface MatchDeps {
   decisions?: DecisionClient;
   /** Tells the room's admins, and nobody else, that an AI turn fell back (ADMIN-4). */
   notifyAdmins?(room: Room, text: string): void;
+  /** The options an AI seat picks from; the engine's legal options by default (a test seam, ADMIN-4). */
+  aiOptions?: AiTurnDeps['options'];
   timers?: RoomTimers;
 }
 
@@ -210,6 +212,7 @@ export function createMatches(deps: MatchDeps) {
       deps.notifyAdmins?.(room, text);
     },
     act: playActions,
+    ...(deps.aiOptions && { options: deps.aiOptions }),
   });
 
   /** The legacy `openLobbyMatch` minus practice seats (T160): the settings for the host's choice. */
