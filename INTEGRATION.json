@@ -2162,11 +2162,54 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-admai-c65723dd",
-      "head": "5051f1e50b303863d25a0b732f6cf16e7e894bae",
+      "head": "259a839f00101c8a54c9020802864881dfdafe12",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T06:33:52.247Z",
-      "agentChecks": [],
+      "at": "2026-12-08T06:40:13.185Z",
+      "agentChecks": [
+        {
+          "id": "T226-admin-entry-layout",
+          "scenario": "Admin mode switch on the ID screen at phone and desktop widths",
+          "steps": [
+            "Open the ID screen at phone width and at desktop width",
+            "Open the folded 관리자 모드 and log in with the password",
+            "Reload, then log out"
+          ],
+          "expected": "The folded switch does not push the main button out of view. Login, reload and logout work.",
+          "observed": "Not run: this unit has no browser tool.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The check is an integration-stage browser check and its owner is the capable host.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T231-ai-fallback",
+          "scenario": "Without OPENROUTER_API_KEY, an admin in a practice room picks Wall Go and AI · Jev 1.14, plays a few turns; the AI seat moves, the notice appears and the game finishes.",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "Log in as admin and open practice",
+            "Pick Wall Go and choose AI · Jev 1.14 beside the computer level",
+            "Play a few turns",
+            "Repeat at phone width"
+          ],
+          "expected": "AI seat moves; 'AI 키 없음 — 기본 봇으로 둠' appears; the game finishes.",
+          "observed": "Not run: this unit has no computer-use tool.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration-stage check needs a browser and a started server. This unit has no computer-use tool.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     },
     "ef5c4b06a19846e1980a2a6a": {
