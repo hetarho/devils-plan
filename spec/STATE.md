@@ -11,7 +11,6 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| hidden-word-natural-similarity | ready@261208 |
 | spot-redesign | open@261208 |
 
 ## ssot
@@ -49,7 +48,9 @@
 | T221 | Equation Code steps: 5 to 9 cells | GAMES | T204 | todo | - |
 | T222 | Color Link steps: 5×5 to 7×7 boards | GAMES | T204 | todo | - |
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
+| T234 | Word data builder: one non-negative similarity, closest sense, three checks | GAMES | - | todo | - |
+| T235 | Hidden Word data: regenerate the scores and re-record the golden replay | GAMES | T234 T204 | todo | - |
+| T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 
 ## next
-- gusta-create-task GAMES
 - gusta-implement-task T200
