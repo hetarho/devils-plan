@@ -4,7 +4,6 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e | hq-dev1-pve2-vm2 | pair | 2026-12-08T01:38Z | 2026-12-08T01:38Z | - | gusta-session-start-e2e-a01d3667 | 322e1e15a511 | 32f7aa0bf9840a30c55c5f7c |
 | rejoin | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T03:08Z | 2026-12-08T03:08Z | - | gusta-session-start-rejoin-c99609b4 | daec824e1053 | a332ddb66f3760ded3421ce2 |
 
 ## inbox
@@ -23,6 +22,7 @@
 - 261207 suggest GAMES-11: 봇 난이도(다섯 단계)도 단계마다 무엇이 달라지는지(답하는 시간·실수율) 같은 방식으로 보여 줄 수 있음 — 이번 요청 범위 밖이라 원하면 /gusta-sketch로
 - 261207 suggest ARCH-10 T167: T167 works with the already installed three.js renderer, but ARCH-10 calls for React Three Fiber and Drei. Keep final acceptance evidence for the current renderer and track replacing it with the declared React 19-compatible dependencies; do not treat the offline-install workaround as a change to ARCH-10.
 - 261207 suggest T186 T135 T136: 654e602에서 보정 비교를 재확인했다. pnpm calibrate shelf --matches 10 --seed 1은 레거시 보정표와 5개 레벨 수치가 다르고, pnpm calibrate roulette --matches 1 --seed 1은 simulate.ts의 생존 결과 연결 자리에서 종료된다. 게임 엔진과 브라우저는 검수를 통과했다. 보정 실행기의 좌석·진행 규칙을 대조해 표 일치 여부를 별도로 검증한다.
+- 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
 
 ## unlanded
 | id | tag | branch | commit | at |
