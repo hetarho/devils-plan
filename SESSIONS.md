@@ -40,6 +40,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 fix web: Hidden Word seats, slips, counter, banner drawn nine-slice; words no longer run over the art on phones
 - 261208 sketch difficulty-redesign done: GAMES r32 PLAY r17, T200-T223; plan-push waiting on integration-frozen (rejoin gate)
 - 261208 ideation difficulty-redesign converted
 - 261208 gusta-create-task GAMES r32 PLAY r17 -> T200-T223
@@ -59,4 +60,3 @@
 - 261208 T191 owner cleanup 261208: legacy devils-plan-prod stack down, edge Caddy keeps only the main domain, Worker and api/next DNS records removed; check-site ok on 04ee12b, median API 7 ms
 - 261208 T191 done
 - 261208 owner 261208 confirmed the switch; T191 unparked
-- 261208 T190 post-land 261208: owner switched devils-plan.haeram.me to the new stack (Caddy reload, Worker custom domain removed, A record DNS only); check-site from this host: page served, health ok dc29c7f, websocket welcome, median API 7 ms
