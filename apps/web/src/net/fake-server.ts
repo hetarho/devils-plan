@@ -117,6 +117,7 @@ export class ManualTimers implements Timers {
 export const ROOM = '123456';
 export const TOKEN = 'a'.repeat(48);
 export const DEVICE = 'device-0123456789abcdef';
+export const TAB = 'tab-0123456789abcdef';
 
 /** A lobby view of `room` with `players` named in order, valid under `roomViewSchema`. */
 export function lobbyView(room: string, players: string[], selfIndex = 0): RoomView {

@@ -20,7 +20,14 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
     // After a game the same members come back to the lobby, not to the picker.
     if (stage !== 'lobby') setPicking(false);
   }, [stage]);
-  if (!view) return null;
+  if (!view) {
+    // Only a reload that resumes a seat shows the room screen without a view (PLAY-13).
+    return (
+      <p className="notice" role="status">
+        방에 다시 연결하는 중…
+      </p>
+    );
+  }
   const setNotice = (message: string | null) => {
     store.getState().setNotice(message);
   };

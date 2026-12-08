@@ -3,6 +3,7 @@ import {
   playerNameSchema,
   roomCodeSchema,
   seatTokenSchema,
+  tabIdSchema,
 } from '@archive/contracts';
 
 // The device's identity and seats (ARCH-8, PLAY-13): a random device ID and the typed player ID in
@@ -23,6 +24,8 @@ export const LEGACY_ID_KEY = 'brain-games-id';
 export const LAST_ROOM_KEY = 'brain-games-last-room';
 /** The room this tab sits in, resumed by a reload of the same tab (sessionStorage). */
 export const TAB_SEAT_KEY = 'brain-games-tab-seat';
+/** This tab's random ID, kept only across a reload of the tab (sessionStorage; ARCH-8). */
+export const TAB_ID_KEY = 'brain-games-tab';
 export const seatKey = (room: string) => `brain-games-seat:${room}`;
 
 export interface SeatRef {
@@ -35,11 +38,21 @@ export interface IdentityDeps {
   session: KeyValueStore | null;
   /** A new device ID; injected so tests stay deterministic. */
   newDeviceId?: () => string;
+  /** The page load is a reload of this tab: only then may it keep its stored tab ID (ARCH-8). */
+  reloaded: boolean;
+  /** A new tab ID, the same form as a device ID. */
+  newTabId?: () => string;
 }
 
 export type Identity = ReturnType<typeof createIdentity>;
 
-export function createIdentity({ local, session, newDeviceId = randomDeviceId }: IdentityDeps) {
+export function createIdentity({
+  local,
+  session,
+  newDeviceId = randomDeviceId,
+  reloaded,
+  newTabId = randomDeviceId,
+}: IdentityDeps) {
   const read = (store: KeyValueStore | null, key: string) => {
     try {
       return store?.getItem(key) ?? null;
@@ -68,8 +81,23 @@ export function createIdentity({ local, session, newDeviceId = randomDeviceId }:
   }
   const device: string = deviceId;
 
+  // A duplicated or restored tab copies sessionStorage, so only a reload may keep the stored tab ID.
+  const stored = read(session, TAB_ID_KEY);
+  let tab: string =
+    stored !== null && reloaded && tabIdSchema.safeParse(stored).success ? stored : '';
+  if (tab === '') {
+    tab = newTabId();
+    write(session, TAB_ID_KEY, tab);
+  }
+
   return {
     deviceId: () => device,
+    tabId: (): string => tab,
+    /** Another tab took this tab's seat: make a new tab ID so a reconnect does not take it back. */
+    renewTab: () => {
+      tab = newTabId();
+      write(session, TAB_ID_KEY, tab);
+    },
     /** The saved player ID that prefills the entry, from the legacy key. */
     name: () => {
       const saved = read(local, LEGACY_ID_KEY);

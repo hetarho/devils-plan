@@ -23,7 +23,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T199 | Web same-tab resume: tab ID in hello, displaced tab renews it, reconnecting first screen | ARCH PLAY | T197 | todo | - |
 
 ## next
-- gusta-implement-task T199
+- no runnable task: plan next with gusta-sketch

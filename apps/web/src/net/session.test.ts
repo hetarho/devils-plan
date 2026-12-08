@@ -8,12 +8,14 @@ import {
   ManualTimers,
   MemoryStorage,
   ROOM,
+  TAB,
   TOKEN,
 } from './fake-server.ts';
 import {
   DEVICE_KEY,
   LAST_ROOM_KEY,
   LEGACY_ID_KEY,
+  TAB_ID_KEY,
   TAB_SEAT_KEY,
   createIdentity,
   seatKey,
@@ -29,20 +31,30 @@ function setup({
   local = new MemoryStorage(),
   session = new MemoryStorage(),
   now = 1_000_000,
+  reloaded = false,
   fetch,
 }: {
   local?: MemoryStorage;
   session?: MemoryStorage;
   now?: number;
+  reloaded?: boolean;
   fetch?: FetchLike;
 } = {}) {
   const server = new FakeServer();
   const timers = new ManualTimers();
   const reloads: number[] = [];
-  const identity = createIdentity({ local, session, newDeviceId: () => DEVICE });
+  let tabs = 0;
+  const identity = createIdentity({
+    local,
+    session,
+    newDeviceId: () => DEVICE,
+    reloaded,
+    newTabId: () => (tabs++ === 0 ? TAB : `${TAB}-renewed${String(tabs)}`),
+  });
   const store = createAppStore({
     deviceId: identity.deviceId(),
     name: identity.name(),
+    resuming: identity.resume() !== null,
     reload: createReloader({ session, now: () => now, reload: () => reloads.push(now) }),
   });
   const client = createSession({
@@ -71,7 +83,13 @@ describe('socket client against a fake server', () => {
     expect(server.urls).toEqual(['ws://test/ws']);
     server.last.accept();
     expect(server.last.sent).toEqual([
-      { type: 'hello', deviceId: DEVICE, version: VERSION, resume: { room: ROOM, token: TOKEN } },
+      {
+        type: 'hello',
+        deviceId: DEVICE,
+        tab: TAB,
+        version: VERSION,
+        resume: { room: ROOM, token: TOKEN },
+      },
     ]);
   });
 
@@ -79,7 +97,9 @@ describe('socket client against a fake server', () => {
     const local = new MemoryStorage();
     const { server } = setup({ local });
     server.last.accept();
-    expect(server.last.sent).toEqual([{ type: 'hello', deviceId: DEVICE, version: VERSION }]);
+    expect(server.last.sent).toEqual([
+      { type: 'hello', deviceId: DEVICE, tab: TAB, version: VERSION },
+    ]);
     expect(local.getItem(DEVICE_KEY)).toBe(DEVICE);
   });
 
@@ -132,7 +152,13 @@ describe('socket client against a fake server', () => {
     timers.flush();
     server.last.accept();
     expect(server.last.sent).toEqual([
-      { type: 'hello', deviceId: DEVICE, version: VERSION, resume: { room: ROOM, token: TOKEN } },
+      {
+        type: 'hello',
+        deviceId: DEVICE,
+        tab: TAB,
+        version: VERSION,
+        resume: { room: ROOM, token: TOKEN },
+      },
     ]);
     server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE });
     expect(store.getState().connection).toEqual({ status: 'open', attempt: 0 });
@@ -162,7 +188,7 @@ describe('socket client against a fake server', () => {
       [seatKey(ROOM)]: TOKEN,
     });
     const { server, store, session, client } = setup({ local });
-    expect(store.getState().screen).toBe('rooms');
+    expect(store.getState().screen).toBe('room');
     server.last.accept();
     server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE });
     server.last.push({ type: 'seatHeld', room: ROOM });
@@ -219,10 +245,96 @@ describe('socket client against a fake server', () => {
       [seatKey(ROOM)]: TOKEN,
     });
     const session = new MemoryStorage({ [TAB_SEAT_KEY]: ROOM });
-    const identity = createIdentity({ local, session, newDeviceId: () => DEVICE });
+    const identity = createIdentity({
+      local,
+      session,
+      newDeviceId: () => DEVICE,
+      reloaded: false,
+    });
     expect(identity.resume()).toEqual({ room: ROOM, token: TOKEN });
     session.removeItem(TAB_SEAT_KEY);
     expect(identity.resume()).toEqual({ room: other, token: 'c'.repeat(48) });
+  });
+});
+
+describe('the tab ID (ARCH-8, PLAY-13)', () => {
+  const STORED = 'stored-tab-0123456789';
+
+  it('keeps the stored tab ID across a reload and sends it in hello', () => {
+    const session = new MemoryStorage({ [TAB_ID_KEY]: STORED });
+    const { server } = setup({ session, reloaded: true });
+    server.last.accept();
+    expect(server.last.sent).toEqual([
+      { type: 'hello', deviceId: DEVICE, tab: STORED, version: VERSION },
+    ]);
+    expect(session.getItem(TAB_ID_KEY)).toBe(STORED);
+  });
+
+  it('makes and stores a new tab ID on any other load, or when the stored one is invalid', () => {
+    const copied = new MemoryStorage({ [TAB_ID_KEY]: STORED });
+    setup({ session: copied, reloaded: false });
+    expect(copied.getItem(TAB_ID_KEY)).toBe(TAB);
+
+    const invalid = new MemoryStorage({ [TAB_ID_KEY]: 'short' });
+    setup({ session: invalid, reloaded: true });
+    expect(invalid.getItem(TAB_ID_KEY)).toBe(TAB);
+
+    const missing = new MemoryStorage();
+    const { server } = setup({ session: missing, reloaded: true });
+    expect(missing.getItem(TAB_ID_KEY)).toBe(TAB);
+    server.last.accept();
+    expect(server.last.sent[0]).toMatchObject({ type: 'hello', tab: TAB });
+  });
+
+  it('renews the tab ID when the seat is held, so the next hello does not take it back', () => {
+    const local = new MemoryStorage({ [LAST_ROOM_KEY]: ROOM, [seatKey(ROOM)]: TOKEN });
+    const session = new MemoryStorage({ [TAB_SEAT_KEY]: ROOM });
+    const { server, timers, store } = setup({ local, session, reloaded: true });
+    server.last.accept();
+    server.last.push({ type: 'seatHeld', room: ROOM });
+    expect(store.getState()).toMatchObject({ screen: 'entry', entryRoom: ROOM });
+    const renewed = session.getItem(TAB_ID_KEY);
+    expect(renewed).not.toBe(TAB);
+    expect(renewed).not.toBeNull();
+
+    server.last.drop();
+    timers.flush();
+    server.last.accept();
+    expect(server.last.sent[0]).toMatchObject({ type: 'hello', tab: renewed });
+  });
+});
+
+describe('the first screen (PLAY-13)', () => {
+  it('shows the room screen without a view while a seat resumes, and the room list when refused', () => {
+    const local = new MemoryStorage({
+      [LEGACY_ID_KEY]: '호스트',
+      [LAST_ROOM_KEY]: ROOM,
+      [seatKey(ROOM)]: TOKEN,
+    });
+    const { server, store } = setup({ local });
+    expect(store.getState()).toMatchObject({ screen: 'room', view: null });
+    server.last.accept();
+    server.last.push({ type: 'error', message: '방에 다시 입장해 주세요.', request: 'hello' });
+    expect(store.getState()).toMatchObject({
+      screen: 'rooms',
+      view: null,
+      notice: '방에 다시 입장해 주세요.',
+    });
+  });
+
+  it('leaves the resume screen on the first view', () => {
+    const local = new MemoryStorage({ [LAST_ROOM_KEY]: ROOM, [seatKey(ROOM)]: TOKEN });
+    const { server, store } = setup({ local });
+    server.last.accept();
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    expect(store.getState()).toMatchObject({ screen: 'room' });
+    expect(store.getState().view?.code).toBe(ROOM);
+  });
+
+  it('stays on the room list with a saved name and the entry without one, with no seat to resume', () => {
+    const named = setup({ local: new MemoryStorage({ [LEGACY_ID_KEY]: '호스트' }) });
+    expect(named.store.getState().screen).toBe('rooms');
+    expect(setup().store.getState().screen).toBe('entry');
   });
 });
 
@@ -285,7 +397,13 @@ describe('room creation over HTTP', () => {
     expect(server.sockets).toHaveLength(2);
     server.last.accept();
     expect(server.last.sent).toEqual([
-      { type: 'hello', deviceId: DEVICE, version: VERSION, resume: { room: ROOM, token: TOKEN } },
+      {
+        type: 'hello',
+        deviceId: DEVICE,
+        tab: TAB,
+        version: VERSION,
+        resume: { room: ROOM, token: TOKEN },
+      },
     ]);
   });
 

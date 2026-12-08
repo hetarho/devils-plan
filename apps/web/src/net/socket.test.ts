@@ -83,10 +83,16 @@ describe('socket liveness', () => {
     const tab = new MemoryStorage({ [TAB_SEAT_KEY]: ROOM });
     const server = new FakeServer();
     const timers = new ManualTimers();
-    const identity = createIdentity({ local, session: tab, newDeviceId: () => DEVICE });
+    const identity = createIdentity({
+      local,
+      session: tab,
+      newDeviceId: () => DEVICE,
+      reloaded: false,
+    });
     const store = createAppStore({
       deviceId: DEVICE,
       name: '',
+      resuming: identity.resume() !== null,
       reload: () => false,
     });
     const client = createSession({

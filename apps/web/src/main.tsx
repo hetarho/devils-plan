@@ -23,10 +23,14 @@ const storage = (name: 'localStorage' | 'sessionStorage'): KeyValueStore | null 
 const local = storage('localStorage');
 const session = storage('sessionStorage');
 
-const identity = createIdentity({ local, session });
+// Only a reload of this tab keeps its tab ID; a new, duplicated or restored tab makes a new one (ARCH-8).
+const navigation = performance.getEntriesByType('navigation')[0] as
+  PerformanceNavigationTiming | undefined;
+const identity = createIdentity({ local, session, reloaded: navigation?.type === 'reload' });
 const store = createAppStore({
   deviceId: identity.deviceId(),
   name: identity.name(),
+  resuming: identity.resume() !== null,
   reload: createReloader({
     session,
     now: () => Date.now(),

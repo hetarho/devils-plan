@@ -31,6 +31,7 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
     return {
       type: 'hello',
       deviceId: identity.deviceId(),
+      tab: identity.tabId(),
       version,
       ...(resume && { resume }),
     };
@@ -56,6 +57,7 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       case 'seatHeld':
         resuming = null;
         identity.release();
+        identity.renewTab();
         app.enterAsNew(message.room);
         return;
       case 'rejected':
