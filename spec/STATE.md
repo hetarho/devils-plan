@@ -32,13 +32,11 @@
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T260 | Wall Go expert bot: on three seats every seat plays for its own lead | GAMES | - | doing@261208.wallai | - |
 | T261 | Wall Go expert bot: a break priced by how open the board is | GAMES | T260 | todo | - |
 | T262 | AI question v3: near-best options, a guide to keep o1, one option asks no model | ADMIN GAMES | T261 | todo | - |
 | T263 | AI menu order: Perplexity Decider first | ADMIN | - | todo | - |
 
 ## next
-- gusta-implement-task T260
 - gusta-implement-task T205
 - gusta-implement-task T205 T219
 - gusta-implement-task T236
