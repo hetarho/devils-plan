@@ -75,6 +75,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 gusta-update-ssot GAMES r38 (GAMES-14 expert ties: first root, no RNG) + gusta-create-task T259
 - 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
 - 261208 T257 done
 - 261208 T255 done
@@ -94,4 +95,3 @@
 - 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
 - 261208 T214 done
 - 261208 T209 done
-- 261208 T237 done
