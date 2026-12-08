@@ -1,0 +1,116 @@
+/* Shared chrome and table surfaces for a monochrome workspace. Marks that describe play keep their own styling. */
+:root[data-workspace-monochrome] {
+  --workspace-hover: var(--workspace-canvas);
+  --wall-table-surface: var(--workspace-canvas);
+  --wall-board-light: var(--workspace-canvas);
+  --wall-board-dark: var(--workspace-canvas);
+  --wall-board-line: var(--workspace-border);
+  --wall-frame-shadow: 0 0 0 1px var(--workspace-border);
+}
+
+:root[data-workspace-monochrome] .topbar {
+  border-bottom-width: 1px;
+}
+
+:root[data-workspace-monochrome]
+  :is(
+    .panel,
+    .mode-card,
+    .game-choice,
+    .secondary,
+    .sheet,
+    .sheet-close,
+    .game-warning,
+    .room-score,
+    .game-level,
+    .match-info > details,
+    .match-info > .match-results,
+    .wall-seat,
+    .gem-seat,
+    .auc-seat,
+    input:not([type='checkbox'], [type='radio']),
+    select
+  ) {
+  background: var(--workspace-canvas);
+  border-color: var(--workspace-border);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+:root[data-workspace-monochrome]
+  :is(.game-choice, .secondary, .sheet-close, .info-toggle):is(:hover, :focus-visible),
+:root[data-workspace-monochrome] .game-choice[aria-current] {
+  border-color: var(--ink-muted);
+}
+
+:root[data-workspace-monochrome]
+  #game
+  :is(
+    .board-stage,
+    .match-panel,
+    .match-surface,
+    .match-controls,
+    .match-panel[data-overflow] .match-dock,
+    .gomoku-table,
+    .gomoku-grid,
+    .wall-table,
+    .auc,
+    .auc-floor,
+    .auc-help,
+    .gem,
+    .gem-floor,
+    .heavy-table,
+    .roulette-table,
+    .info-toggle,
+    .match-help-toggle,
+    .match-control,
+    .match-card-caption
+  ) {
+  background: var(--workspace-canvas);
+  border-color: var(--workspace-border);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+:root[data-workspace-monochrome] #game .match-control:not(:disabled):is(:hover, :focus-visible) {
+  border-color: var(--ink-muted);
+}
+
+:root[data-workspace-monochrome]
+  #game
+  :is(
+    .match-action-heading,
+    .match-caption,
+    .match-help,
+    .room-score > b,
+    .observation-clock[data-urgent],
+    .game-level > summary,
+    .match-info > details > summary,
+    .gomoku-message,
+    .gomoku-seats,
+    .wall-seat small,
+    .match-control > .match-token-label,
+    .match-control > .match-token-detail
+  ) {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-workspace-monochrome] .gomoku-cell {
+  background:
+    linear-gradient(var(--workspace-border), var(--workspace-border)) center / 1px 100% no-repeat,
+    linear-gradient(90deg, var(--workspace-border), var(--workspace-border)) center / 100% 1px
+      no-repeat;
+}
+
+:root[data-workspace-monochrome] .gomoku-cell.black::before {
+  border: 1px solid var(--ink-muted);
+}
+
+:root[data-workspace-monochrome] .primary {
+  background: var(--workspace-canvas);
+  border-color: var(--workspace-primary, var(--ink));
+  color: var(--workspace-primary, var(--ink));
+  box-shadow: none;
+  text-shadow: none;
+}

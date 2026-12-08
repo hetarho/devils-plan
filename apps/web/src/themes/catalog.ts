@@ -1,7 +1,7 @@
 type WorkspaceTokens = Record<
   `--workspace-${'canvas' | 'panel' | 'field' | 'raised' | 'border' | 'ink' | 'muted' | 'accent' | 'success' | 'error' | 'tab-border' | 'tab-padding'}`,
   string
->;
+> & { '--workspace-primary'?: string };
 
 export interface Theme {
   id: string;
@@ -11,6 +11,7 @@ export interface Theme {
   quiet?: boolean;
   workspace?: {
     mark: string;
+    monochrome?: boolean;
     tokens: WorkspaceTokens;
   };
 }
@@ -32,18 +33,20 @@ export const themes: readonly Theme[] = [
     imageAssets: false,
     quiet: true,
     workspace: {
-      mark: '›_',
+      mark: '>_',
+      monochrome: true,
       tokens: {
-        '--workspace-canvas': '#101613',
-        '--workspace-panel': '#18211c',
-        '--workspace-field': '#101814',
-        '--workspace-raised': '#24382d',
-        '--workspace-border': '#41584b',
-        '--workspace-ink': '#d6e5d9',
-        '--workspace-muted': '#a4b8a9',
-        '--workspace-accent': '#8bdeb0',
-        '--workspace-success': '#8bdeb0',
-        '--workspace-error': '#f3a9a4',
+        '--workspace-canvas': '#000000',
+        '--workspace-panel': '#000000',
+        '--workspace-field': '#000000',
+        '--workspace-raised': '#000000',
+        '--workspace-border': '#393939',
+        '--workspace-ink': '#f2f2f2',
+        '--workspace-muted': '#d4d4d4',
+        '--workspace-accent': '#f2f2f2',
+        '--workspace-success': '#f2f2f2',
+        '--workspace-error': '#f2f2f2',
+        '--workspace-primary': '#c4f29a',
         '--workspace-tab-border': '0px',
         '--workspace-tab-padding': '0px',
       },
