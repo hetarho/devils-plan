@@ -4097,15 +4097,18 @@
           "pnpm test on the shared integration candidate"
         ],
         "expected": "typecheck, lint, format check and every Vitest project pass",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": ""
       },
       {
@@ -4133,15 +4136,18 @@
           "Run pnpm test on the final integration candidate, then read CI"
         ],
         "expected": "pnpm test passes",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Full suites are left to the shared final gate after the live sessions are ready",
+        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": ""
       },
       {
@@ -4151,15 +4157,18 @@
           "pnpm test on the final integration candidate"
         ],
         "expected": "pnpm test passes",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "batch and CI checks belong to the shared final gate",
+        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": ""
       },
       {
@@ -4169,15 +4178,18 @@
           "pnpm test on the final integration candidate"
         ],
         "expected": "Typecheck, lint, format check and every Vitest project pass.",
-        "observed": "This unit did not run it.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Belongs to the batch tier and the shared final gate, which the host runs.",
+        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": ""
       },
       {
