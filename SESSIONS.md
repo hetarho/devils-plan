@@ -71,6 +71,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN r5 ARCH r11 GAMES r37; gusta-create-task T254 T255 T256 T257 (request wallai)
 - 261208 gusta-update-ssot ADMIN ARCH GAMES start (request wallai)
 - 261208 T235 done
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
@@ -90,4 +91,3 @@
 - 261208 T204 done
 - 261208 T217 done
 - 261208 T248 done
-- 261208 T247 done
