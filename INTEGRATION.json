@@ -2104,8 +2104,8 @@
       "branch": "gusta-session-start-rejoin-c99609b4",
       "head": "9f5a7b23c4987c691b9199f2204a99086497f5ab",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T03:21:26.773Z",
+      "status": "ready",
+      "at": "2026-12-08T03:21:30.798Z",
       "agentChecks": [
         {
           "id": "T198-browser-liveness",
