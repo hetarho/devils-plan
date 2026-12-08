@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:17Z | T208 | gusta-session-start-go1208-6a5163c0 | 4374313933fc | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:26Z | - | gusta-session-start-go1208-6a5163c0 | 4374313933fc | 82076ffde6d00468dc02d447 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -58,8 +58,10 @@
 | T244 | admai | gusta-session-start-admai-c65723dd | 4a461a107b6e | 2026-12-08T07:14Z |
 | T245 | admai | gusta-session-start-admai-c65723dd | 82d5c33f7a8b | 2026-12-08T07:16Z |
 | T207 | go1208 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 2026-12-08T07:16Z |
+| T208 | go1208 | gusta-session-start-go1208-6a5163c0 | 4374313933fc | 2026-12-08T07:26Z |
 
 ## log
+- 261208 T208 done
 - 261208 fix rooms: admin room rows keep their height at 320-680 px (T245 host check)
 - 261208 T207 done
 - 261208 T245 done
@@ -79,4 +81,3 @@
 - 261208 T200 done
 - 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
 - 261208 ideation spot-redesign converted
-- 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
