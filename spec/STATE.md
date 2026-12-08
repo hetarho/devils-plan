@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | ARCH | 9 | 9 | - | 0 |
 | DESIGN | 10 | 10 | - | 0 |
-| GAMES | 35 | 33 | GAMES-16✎ GAMES-10✎ GAMES-1✎ | 0 |
+| GAMES | 35 | 34 | GAMES-10✎ GAMES-1✎ | 0 |
 | PLAY | 17 | 17 | - | 1 |
 
 ## tasks
