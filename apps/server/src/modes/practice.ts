@@ -1,5 +1,5 @@
 import { type ClientMessage, isAiBot } from '@archive/contracts';
-import { GAME_BY_ID, practiceSeatCount } from '@archive/engine';
+import { GAME_BY_ID, practiceSeatCount, toGameLevel } from '@archive/engine';
 import { type Lobby, type Seat, need } from '../rooms/index.ts';
 import type { Matches } from '../match/index.ts';
 import { type ModeRoom, modeRoom } from './model.ts';
@@ -117,7 +117,7 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
         seat,
         {
           ...(game !== undefined && { game }),
-          difficulty,
+          difficulty: toGameLevel(difficulty) ?? difficulty,
           ...(matchVariant !== undefined && { matchVariant }),
           ...(botAi !== undefined && { botAi }),
           ...(botSeats !== undefined && { bots: botSeats }),

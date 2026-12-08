@@ -1,7 +1,16 @@
 import { ThemeImage } from '../themes/ThemeImage.tsx';
 import type { RoomView } from '@archive/contracts';
 import { AI_BOTS } from '@archive/contracts';
-import { BOT_LEVELS, GAME_BY_ID, GAMES, gameOrigin } from '@archive/engine';
+import {
+  BOT_LEVELS,
+  DEFAULT_GAME_LEVEL,
+  GAME_BY_ID,
+  GAME_LEVEL_IDS,
+  GAMES,
+  LEVEL_LABELS,
+  gameOrigin,
+  hasSteps,
+} from '@archive/engine';
 import type { Game } from '@archive/engine';
 import { useEffect, useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
@@ -41,7 +50,7 @@ export function Picker({
 }) {
   const [choice, setChoice] = useState<PickerChoice>({
     game: '',
-    difficulty: 'normal',
+    difficulty: DEFAULT_GAME_LEVEL,
     matchVariant: '',
     bots: [],
   });
@@ -160,17 +169,26 @@ export function Picker({
         <div className="settings-grid">
           <label id="match-difficulty-setting">
             게임 난이도
-            <select
-              name="difficulty"
-              value={choice.difficulty}
-              onChange={(event) => {
-                setChoice({ ...choice, difficulty: event.target.value });
-              }}
-            >
-              <option value="easy">쉬움</option>
-              <option value="normal">보통</option>
-              <option value="hard">어려움</option>
-            </select>
+            {hasSteps(model.game) ? (
+              <select
+                name="difficulty"
+                value={choice.difficulty}
+                onChange={(event) => {
+                  setChoice({ ...choice, difficulty: event.target.value });
+                }}
+              >
+                {GAME_LEVEL_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {LEVEL_LABELS[id]}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              // A game without steps keeps the control's box, so the layout does not jump between games (DESIGN-7).
+              <select id="no-game-steps" disabled value="">
+                <option value="">-</option>
+              </select>
+            )}
           </label>
           {model.showBotLevel && (
             <fieldset

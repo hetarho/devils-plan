@@ -8,9 +8,12 @@ import type {
 } from '@archive/contracts';
 import {
   BOT_LEVELS,
+  DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
   LEVEL_LABELS,
+  hasSteps,
   practiceSeatCount,
+  toGameLevel,
   type BotLevel,
   type Game,
 } from '@archive/engine';
@@ -114,8 +117,12 @@ export function inviteState(items: readonly RoomSummary[], code: string) {
 export const botLevelLabel = (level: string | null | undefined): string =>
   BOT_LEVELS.find(({ id }) => id === level)?.label ?? '';
 
-export const gameLevelLabel = (level: string): string =>
-  level === 'random' ? '게임마다 랜덤' : ((LEVEL_LABELS as Record<string, string>)[level] ?? level);
+/** The step's label; an older name shows its step, and a level drawn at the start shows as random (GAMES-21). */
+export const gameLevelLabel = (level: string): string => {
+  if (level === 'random') return '게임마다 랜덤';
+  const step = toGameLevel(level);
+  return step ? LEVEL_LABELS[step] : level;
+};
 
 export const isHost = (view: Pick<RoomView, 'hostId' | 'selfId'>) => view.hostId === view.selfId;
 
@@ -325,7 +332,10 @@ export function startPayload(
   const bots = pickerBots(view, choice, admin, model);
   return {
     game: model.game,
-    difficulty: choice.difficulty as 'easy' | 'normal' | 'hard',
+    // A game without steps sends no step (GAMES-21).
+    ...(hasSteps(model.game) && {
+      difficulty: toGameLevel(choice.difficulty) ?? DEFAULT_GAME_LEVEL,
+    }),
     ...(model.botSeats > 0 && { bots }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
   };

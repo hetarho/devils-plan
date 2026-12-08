@@ -169,4 +169,24 @@ describe('PostgreSQL store', () => {
     await second.store.flush();
     expect((await row(db, code))?.state.stage).toBe('finished');
   });
+
+  it('plays a room stored with an older difficulty name at its step (GAMES-21)', async () => {
+    const db = await database();
+    const first = await boot(db, START);
+    const host = first.server.lobby.create(
+      { title: '이전 방', name: '호스트', games: ['cube-count'] },
+      DEVICE,
+    );
+    // A row written before the steps names `hard` in its settings.
+    (host.room.settings as { difficulty: string }).difficulty = 'hard';
+    first.store.set(host.room);
+    await first.store.flush();
+
+    const second = await boot(db, START + 1_000);
+    const a = second.connect({ room: host.room.code, token: host.token });
+    a.send({ type: 'room.start' });
+    const room = second.store.get(host.room.code) as ModeRoom;
+    expect(room.match?.difficulty).toBe('5');
+    expect(a.last()?.gameDifficulty).toBe('5');
+  });
 });

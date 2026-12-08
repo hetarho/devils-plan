@@ -34,7 +34,10 @@ export const seatTokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
 export const ROOM_MODES = ['casual', 'tournament', 'practice'] as const;
 export const roomModeSchema = z.enum(ROOM_MODES);
 export type RoomMode = z.infer<typeof roomModeSchema>;
-export const gameLevelSchema = z.enum(GAME_LEVEL_IDS);
+/** A game step as the room view always shows it (GAMES-21). */
+export const gameStepSchema = z.enum(GAME_LEVEL_IDS);
+/** A requested game level: a step, or an older name an app build or API caller from before still sends (PLAY-14). */
+export const gameLevelSchema = z.enum([...GAME_LEVEL_IDS, 'easy', 'normal', 'hard']);
 export const botLevelSchema = z.enum(BOT_LEVEL_IDS as readonly [BotLevel, ...BotLevel[]]);
 
 /** AI computer players, in menu order; Jev 1.14 is the recommended first choice (ADMIN-2). */
@@ -176,7 +179,7 @@ export const roomViewSchema = z
     roundLimit: z.int().nonnegative().optional(),
     gameIndex: z.int().nonnegative(),
     gameId: z.string().optional(),
-    gameDifficulty: gameLevelSchema.optional(),
+    gameDifficulty: gameStepSchema.optional(),
     matchId: z.string().optional(),
     startedAt: z.number().optional(),
     nextAt: z.number().optional(),

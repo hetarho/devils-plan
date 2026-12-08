@@ -36,6 +36,15 @@ describe('admin and AI message contracts', () => {
     expect(client({ type: 'room.botLevel', difficulty: 'ai-nope' })).toBe(false);
     expect(client({ type: 'room.start', botAi: 'ai-liquid' })).toBe(true);
     expect(client({ type: 'room.start', botAi: 'gpt' })).toBe(false);
+    // Steps and the older names are requested; anything else is refused (GAMES-21, PLAY-14).
+    for (const difficulty of ['1', '5', 'easy', 'normal', 'hard']) {
+      expect(client({ type: 'room.start', difficulty })).toBe(true);
+      expect(client({ type: 'room.replay', difficulty })).toBe(true);
+    }
+    for (const difficulty of ['0', '6', 'random', 'expert']) {
+      expect(client({ type: 'room.start', difficulty })).toBe(false);
+      expect(client({ type: 'room.replay', difficulty })).toBe(false);
+    }
     expect(client({ type: 'room.start', bots: ['ai-jev', 'hard', 'beginner'] })).toBe(true);
     expect(client({ type: 'room.start', bots: [] })).toBe(true);
     expect(client({ type: 'room.start', bots: Array(15).fill('normal') })).toBe(true);

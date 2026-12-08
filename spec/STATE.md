@@ -16,24 +16,18 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ADMIN | 3 | 3 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 12 | 12 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
+| ADMIN | 3 | 3 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T200 | Engine: five game steps in the level table | GAMES | - | todo | - |
-| T201 | Contracts and server: five game steps, older names still accepted | GAMES PLAY | T200 | todo | - |
-| T202 | Web picker and status: five steps or "-" | GAMES DESIGN | T201 | todo | - |
-| T203 | Web 한 판 더: five steps or "-" | GAMES PLAY | T202 | todo | - |
 | T204 | Engine test helper: re-record a golden replay from the current engine | GAMES | T200 | todo | - |
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
-| T207 | Cube Count steps up to a 10×10 base | GAMES PLAY | T200 | todo | - |
-| T208 | Count the Rectangles: irregular boards, 1–9 and trap targets | GAMES | T200 | todo | - |
 | T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
 | T210 | Flags steps and broadcast look-alikes | GAMES | T204 | todo | - |
 | T211 | Spot the Difference: scene format, art checker and manifest | GAMES DESIGN | - | todo | - |
@@ -58,4 +52,4 @@
 ## next
 - gusta-implement-task T211
 - gusta-implement-task T205 T219
-- gusta-implement-task T200
+- gusta-implement-task T204 T205

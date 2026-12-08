@@ -2,7 +2,7 @@
 // them. Ported from games/matches/economy-either.mjs (ARCH-13). State is plain data, the RNG state included; each
 // stage is the ported engine of that game, nested as its own state (rect-sum, garden, memory-hands).
 
-import { botDueAt, botLevel, levelTable, type BotLevel } from '../bots.ts';
+import { botDueAt, botLevel, cubePaceScale, levelTable, type BotLevel } from '../bots.ts';
 import { int as roll, pick, shuffle } from '../rng.ts';
 import { range } from '../toolkit.ts';
 import type { AnyEngine, GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
@@ -369,9 +369,11 @@ function beginCubes(game: EitherState, now: Millis): void {
   game.cubes = cubePuzzle(game.seed, game.difficulty);
   stage(game, 'cubes', now, CUBE_TIME);
   for (const row of game.players) {
+    // A bigger assembly takes longer to count and is easier to miscount (GAMES-10).
+    const scale = cubePaceScale(game.cubes.answer);
     const [soonest, latest] = cubePace[levelOf(game, row)];
-    row.cubeAt = now + roll(game.rng, soonest, latest);
-    row.cubeSlip = roll(game.rng, 1, 20) <= cubeSlip[levelOf(game, row)];
+    row.cubeAt = now + roll(game.rng, Math.round(soonest * scale), Math.round(latest * scale));
+    row.cubeSlip = roll(game.rng, 1, 20) <= Math.min(20, cubeSlip[levelOf(game, row)] * scale);
   }
 }
 

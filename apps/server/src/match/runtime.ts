@@ -1,6 +1,7 @@
 import {
   type AnyEngine,
   BROADCAST_ROUNDS,
+  DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
   GAME_LEVEL_IDS,
   type GameLevel,
@@ -9,6 +10,8 @@ import {
   type SeatInfo,
   type Step,
   isRejection,
+  stepBotLevel,
+  toGameLevel,
 } from '@archive/engine';
 import {
   AI_GAMES,
@@ -249,10 +252,11 @@ export function createMatches(deps: MatchDeps) {
     const gameId = settings.games[room.gameIndex];
     const engine = gameId === undefined ? undefined : engines.get(gameId);
     need(gameId !== undefined && isPorted(engine), 409, NOT_PORTED);
+    // A room read back from before the steps may hold easy, normal or hard; it plays steps 1, 3 and 5.
     const level: GameLevel =
       settings.difficulty === 'random'
-        ? (GAME_LEVEL_IDS[deps.random() % GAME_LEVEL_IDS.length] ?? 'normal')
-        : settings.difficulty;
+        ? (GAME_LEVEL_IDS[deps.random() % GAME_LEVEL_IDS.length] ?? DEFAULT_GAME_LEVEL)
+        : (toGameLevel(settings.difficulty) ?? DEFAULT_GAME_LEVEL);
     const seed = deps.random() >>> 0;
     const cast = room.players;
     // An AI seat plays Wall Go only; any other game refuses it before anything changes (ADMIN-2).
@@ -274,7 +278,7 @@ export function createMatches(deps: MatchDeps) {
     const options = {
       difficulty: level,
       rounds: settings.rounds,
-      botDifficulty: settings.botDifficulty ?? level,
+      botDifficulty: settings.botDifficulty ?? stepBotLevel(level),
       pieces,
       ...(settings.matchVariant !== undefined && { matchVariant: settings.matchVariant }),
     };
