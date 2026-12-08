@@ -34,6 +34,7 @@
 - 261208 decided ADMIN-1 ARCH-14: 도메인 → 관리자·AI 좌석은 새 ADMIN 도메인과 ARCH-14로 기획했다. GAMES r32·PLAY r17에 아직 태스크로 안 나뉜 변경이 있어 그 문서를 개정하면 그 변경과 섞이기 때문 (alt: GAMES-11·PLAY-3 개정)
 - 261208 suggest ADMIN-3 T230: OpenRouter 키를 만들 때 키 자체에 사용 한도(credit limit)를 걸어 두면 관리자 토큰이 새더라도 비용이 묶인다. 앱 안에는 따로 지출 한도를 두지 않았다.
 - 261208 suggest T230: OpenRouter decision API shape unverified: do a first live check with the key (request {model,input,options[{id,description}]}, ranking from the first {id,probability} array; X-Title is percent-encoded) and fix toRequestBody/fromResponse in apps/server/src/match/openrouter.ts if it differs
+- 261208 decided T200: Flags repeats row [easy 2, normal 3, hard 2] is not monotone, so the order test would fail → set 3 at all five steps as GAMES-10 says (three passes at every step); normal unchanged (alt: exempt the row from the order test | keep 2 at steps 1,2,4,5)
 
 ## unlanded
 | id | tag | branch | commit | at |
