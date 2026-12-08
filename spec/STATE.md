@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T204 | Engine test helper: re-record a golden replay from the current engine | GAMES | T200 | todo | - |
 | T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
 | T209 | Memory Poker steps: 9, 12 and 16 cards | GAMES | T204 | todo | - |
@@ -47,5 +46,6 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
-- gusta-implement-task T204 T205
+- gusta-implement-task T209 T210
+- gusta-implement-task T205
 - gusta-implement-task T205 T219
