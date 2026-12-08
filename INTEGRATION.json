@@ -2392,8 +2392,8 @@
       "branch": "gusta-session-start-go1208-6a5163c0",
       "head": "7823d04f642e532eb269124998a243feab24e8eb",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T09:08:59.739Z",
+      "status": "ready",
+      "at": "2026-12-08T09:09:03.876Z",
       "agentChecks": [
         {
           "id": "T202-wallgo-picker-no-steps",
