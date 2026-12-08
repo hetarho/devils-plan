@@ -94,6 +94,7 @@
 - 261208 decided GAMES-14 T261: break price: the request says the sealed sum is taken after the move and also 'as the bench breakCost', which reads the board the move starts from → the board the move starts from, so the measured strength carries over (alt: the board after the move)
 - 261208 decided GAMES-14 T261: break price for a person seat inside an expert reading → the open-board price, the reading treats a person as the strongest player (alt: the room level's price via levelOf | always 2.5)
 - 261208 decided GAMES-14 T261: break price in lower-level readings → every mover's break costs 2.5 there, so a hard bot reading an expert rival stays byte-identical (alt: price by the mover's level in every reading)
+- 261208 decided GAMES-14 T260: which reading on a board where a seat left → by the count of playing seats on that turn: three use own-lead, two use alpha-beta (alt: by the table size at the start)
 
 ## unlanded
 | id | tag | branch | commit | at |
