@@ -119,11 +119,6 @@
 - 261207 suggest T186 T135 T136: 654e602에서 보정 비교를 재확인했다. pnpm calibrate shelf --matches 10 --seed 1은 레거시 보정표와 5개 레벨 수치가 다르고, pnpm calibrate roulette --matches 1 --seed 1은 simulate.ts의 생존 결과 연결 자리에서 종료된다. 게임 엔진과 브라우저는 검수를 통과했다. 보정 실행기의 좌석·진행 규칙을 대조해 표 일치 여부를 별도로 검증한다.
 - 261207 parked T190: Owner steps for the domain switch (README "도메인 전환"): 1) on the VPS set DEVILS_PLAN_DOMAIN_PROD=devils-plan.haeram.me in /srv/edge/.env, back up /srv/edge/conf.d/devils-plan.caddy, copy deploy/edge/conf.d/devils-plan.caddy over it, caddy validate then reload with both domain vars; 2) in Cloudflare remove the Worker custom domain for devils-plan and add an A record devils-plan -> 43.203.82.239 with the proxy off; 3) run node scripts/check-site.mjs https://devils-plan.haeram.me and confirm page, health, websocket and median API time; 4) set HEALTH_ORIGIN to the main domain. Way back: delete the A record, re-add the Worker domain (wrangler deploy). Rooms on the legacy site end at the switch; no notice (ARCH-13).
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T190 | cut | gusta-session-start-cut-07cd3b14 | 470ae047e1e8 | 2026-12-07T23:47Z |
-
 ## log
 - 261207 T190 done
 - 261207 owner 261208: preview host opened (next.devils-plan.haeram.me); run T190 code part now, the worker re-parks the exact owner switch steps
