@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r32 | Original family games inspired by the previously researched Season 3 catalogue
+> r33 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -62,7 +62,8 @@
   - Either Or plays its Cube Count, Count the Rectangles and Memory Poker stages at the room's step. Garden has no steps.
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
   - Loop Fence gives clue counts around cells and checks one connected closed loop.
-  - Secret Code uses number order within clues, and checks that the four selected card labels are submitted in alphabetical order. A card's number is its letter's place in the alphabet, A=1 to Z=26, and a smaller deck at a lower step keeps the first letters. ← all three broadcast answers (AOQV 55, ANPW 54, CLMS 47) and their conditions fit this; it was not seen on screen
+  - Secret Code uses number order within clues, and its code is the four chosen card labels in alphabetical order. A card's number is its letter's place in the alphabet, A=1 to Z=26, and a smaller deck at a lower step keeps the first letters. ← all three broadcast answers (AOQV 55, ANPW 54, CLMS 47) and their conditions fit this; it was not seen on screen
+  - The player never orders the code. The rack keeps its cards in alphabetical order as they are placed, so a full rack is the code as written, and a typed code is read in any letter order and either case. ← the test is finding the four cards; the order is only how the code is written down
   - Spot the Difference gives credit for each correct changed cell within the selection limit. [Episode 6 captions](https://subtitlely.com/subtitle/gwd84ea1tpw9q34l16lnu31n) · [Episode 7 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html) · [Episode 8 captions](https://subtitlely.com/subtitle/m4rpgug0i7yda9mat4dtrtzc).
 
 - GAMES-11 [o] Let the host manage computer players one seat at a time in the lobby. Human players can join during the lobby. After starting, display computer players by name and label their results.
@@ -231,6 +232,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r33 261208 GAMES-10✎ Secret Code checks that the four labels are submitted in alphabetical order → the rack sorts its cards alphabetically and a typed code is read in any letter order and either case.
 - r32 261208 GAMES-10✎ GAMES-21✎ GAMES-2✎ GAMES-8✎ GAMES-11✎ GAMES-15✎ GAMES-16✎ GAMES-19✎ GAMES-20✎ three levels below the broadcast and a level control on every game → five steps up to the broadcast, "-" without steps.
 - r31 261208 GAMES-2✎ One picker page with kind filters and a start bar under the list → the list of every game, then a second step for the chosen game's settings and start.
 - r30 261207 GAMES-16✎ Piggy Bank final disclosure unspecified → record the existing sealed-bank policy and the display of settled openings.
