@@ -3016,8 +3016,8 @@
       "branch": "fix/cont1208-fence-fit",
       "head": "22b41f4c095758a842fe6a5f3241dd08662c64df",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T13:51:34.718Z",
+      "status": "ready",
+      "at": "2026-12-08T13:51:39.213Z",
       "agentChecks": [],
       "verificationCommands": []
     }
