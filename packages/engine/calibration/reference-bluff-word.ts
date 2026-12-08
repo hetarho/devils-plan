@@ -55,6 +55,7 @@ interface Cell {
   role?: string;
   text?: string;
   detail?: string;
+  caption?: string;
   action?: Move;
 }
 interface BankView {
@@ -241,8 +242,13 @@ const regionScore = 90;
 const direct = 95;
 const indirectClues = 2;
 
-export function createWordReference(seat: number, seed: number): Reference {
-  const id = seatId(seat);
+export function createWordReference(
+  seat: number,
+  seed: number,
+  context?: { name?: string },
+): Reference {
+  // Answer rows name their seat by its table name; the harness passes it in, else the seat id stands in.
+  const id = context?.name ?? seatId(seat);
   const random = randomSource(seed);
   const when = scheduler(random);
   const ownWords = new Set<string>();
@@ -263,15 +269,17 @@ export function createWordReference(seat: number, seed: number): Reference {
       const offered = controls(view);
       const secret = findBoard(view, '내 비밀 단어')?.cells[0]?.text;
       if (secret) ownWords.add(secret);
-      const clueBoards = (view.boards ?? []).filter((board) =>
-        /^\d+차 공개 힌트$/.test(board.label ?? ''),
+      // The word's hints are one board in the order given, each stage opened by its `N차` mark.
+      const hintCells = findBoard(view, '공개 힌트')?.cells ?? [];
+      const clues = hintCells
+        .filter((cell) => cell.role === 'hint')
+        .map((cell) => ({ word: cell.text ?? '', score: Number.parseFloat(cell.detail ?? '') }));
+      const stageMark = `${/(\d+)차/.exec(view.title ?? '')?.[1] ?? ''}차`;
+      const markAt = hintCells.findIndex(
+        (cell) => cell.role === 'stage' && cell.text === stageMark,
       );
-      const clues = clueBoards.flatMap((board) =>
-        board.cells.map((cell) => ({
-          word: cell.text ?? '',
-          score: Number.parseFloat(cell.detail ?? ''),
-        })),
-      );
+      const thisStage =
+        markAt < 0 ? 0 : hintCells.slice(markAt + 1).filter((cell) => cell.role === 'hint').length;
       const envelope = offered.filter((action) => action.type === 'envelope');
       if (envelope.length) {
         const at = when(`envelope:${view.title ?? ''}`, now, [10000, 30000]);
@@ -285,10 +293,6 @@ export function createWordReference(seat: number, seed: number): Reference {
       if (view.entry?.action.type === 'hint' && secret) {
         const at = when(`hint:${view.title ?? ''}:${String(clues.length)}`, now, [15000, 30000]);
         if (at > now) return { at, move: null };
-        const stage = Number(/(\d+)차/.exec(view.title ?? '')?.[1]);
-        const thisStage =
-          clueBoards.find((board) => board.label === `${String(stage)}차 공개 힌트`)?.cells
-            .length ?? 0;
         const used = new Set(clues.map((clue) => clue.word));
         const unused = nearestClues(secret).filter((clue) => clue !== secret && !used.has(clue));
         const wantDirect = thisStage >= indirectClues;
@@ -298,16 +302,14 @@ export function createWordReference(seat: number, seed: number): Reference {
           move: { ...view.entry.action, value: random.pick(fitting.length ? fitting : unused) },
         };
       }
-      // Its misses on this word: its own rows in the revealed answers of the current presenter, without a hit mark.
-      const misses = (view.boards ?? [])
-        .filter((board) => /^\d+차 공개 답안$/.test(board.label ?? ''))
-        .flatMap((board) =>
-          board.cells.filter(
-            (cell) =>
-              cell.text === id && !(cell.detail ?? '').includes('정답') && cell.detail !== '미제출',
-          ),
+      // Its misses on this word: its own rows in the revealed answers (answer as text, seat name as detail), without
+      // the points caption of a right answer.
+      const misses = (findBoard(view, '공개 답안')?.cells ?? [])
+        .filter(
+          (cell) =>
+            cell.role === 'answer' && cell.detail === id && !cell.caption && cell.text !== '미제출',
         )
-        .flatMap((cell) => (cell.detail ?? '').split(' / '));
+        .flatMap((cell) => (cell.text ?? '').split(' / '));
       if (view.entry?.action.type === 'guess') {
         const at = when(`guess:${view.title ?? ''}:${String(clues.length)}`, now, [20000, 60000]);
         if (at > now) return { at, move: null };
