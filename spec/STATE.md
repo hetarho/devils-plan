@@ -16,7 +16,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ADMIN | 3 | 3 | - | 0 |
+| ADMIN | 4 | 4 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 13 | 13 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
@@ -48,8 +48,11 @@
 | T236 | Hidden Word bots: re-measure the normal level on the new scores | GAMES | T235 | todo | - |
 | T237 | Spot the Difference screen: the picture with X marks | GAMES DESIGN | T213 | todo | spot-scene |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
+| T247 | Contracts and server: an admin's practice start in observe mode seats computers only | ADMIN GAMES PLAY | - | todo | - |
+| T248 | Practice picker: the admin's 관전 switch and one computer menu per seat | ADMIN GAMES PLAY DESIGN | T247 | todo | - |
 
 ## next
+- gusta-implement-task T247
 - gusta-implement-task T211
 - gusta-implement-task T205 T219
 - gusta-implement-task T204 T205
