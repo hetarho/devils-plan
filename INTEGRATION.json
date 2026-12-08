@@ -2396,10 +2396,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-go1208-6a5163c0",
-      "head": "b52f1aeabd816122edc5f2a872f158b2926704b1",
+      "head": "af7ce8bd2d08e37ba9c09ec82588f9038a59ab0d",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T10:39:53.716Z",
+      "at": "2026-12-08T10:50:47.191Z",
       "agentChecks": [
         {
           "id": "T202-wallgo-picker-no-steps",
