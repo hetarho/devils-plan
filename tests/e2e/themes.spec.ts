@@ -21,13 +21,18 @@ test('workspace themes keep the current game and persist the presentation', asyn
   await startGame(page, '달라진 그림 찾기');
 
   const stage = page.locator('#game');
+  const piece = stage.locator('[data-match-style="scene"] .match-picture').first();
   const ready = stage.getByRole('button', { name: '다 외웠어요' });
   await expect(ready).toBeEnabled();
+  await expect(piece).toHaveAttribute('data-image-token', /.+/);
+  await expect(piece).toHaveCSS('background-image', 'none');
   await theme.selectOption('editor');
   await expect(page).toHaveTitle('workspace.ts');
+  await expect(piece).toHaveCSS('background-image', 'none');
   await expect(ready).toBeEnabled();
   await theme.selectOption('default');
   await expect(page).toHaveTitle('두뇌게임');
+  await expect(piece).toHaveCSS('background-image', /url\(/);
   await expect(sound).toBeEnabled();
   await expect(ready).toBeEnabled();
 });

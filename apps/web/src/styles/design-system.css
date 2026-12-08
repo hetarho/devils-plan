@@ -19,8 +19,8 @@
   --space-7: 48px;
   --target-size: 44px;
 
-  --charcoal-texture: url("/assets/design/charcoal-cloth.webp");
-  --frame-texture: url("/assets/design/brass-frame.webp");
+  --charcoal-texture: var(--theme-asset-image, url("/assets/design/charcoal-cloth.webp"));
+  --frame-texture: var(--theme-asset-image, url("/assets/design/brass-frame.webp"));
   --frame-slice: 27;
   --frame-small: 5px;
   --frame-medium: 8px;

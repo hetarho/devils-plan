@@ -1,3 +1,4 @@
+import { assetImage } from '../themes/assets.ts';
 // The server-driven match renderer, ported from the legacy match-view.js (ARCH-13: the same screen, the same
 // classes, the same sends). It draws the boards, cells, controls, entry and results a match view carries, fits
 // them to the one play screen (DESIGN-7) and sends each press, tap or drag as the legacy action. It stays
@@ -98,7 +99,7 @@ function appendDiagram(parent: HTMLElement, destinations: readonly number[]) {
 // One square frame of a 4×4 sheet as a small picture: a marker, a token, a chip.
 function sprite(className: string, { atlas, frame }: Icon) {
   const icon = element('i', undefined, className);
-  icon.style.backgroundImage = `url("${atlas}")`;
+  icon.style.backgroundImage = assetImage(atlas);
   icon.style.backgroundSize = '400% 400%';
   icon.style.backgroundPosition = frameAt(frame);
   icon.setAttribute('aria-hidden', 'true');
@@ -211,7 +212,7 @@ function appendPicture(
     prop ? 'match-picture match-prop-picture' : 'match-picture',
   );
   if (frame !== undefined && Number.isInteger(frame)) {
-    figure.style.backgroundImage = `url("${image}")`;
+    figure.style.backgroundImage = assetImage(image);
     figure.style.backgroundSize = '400% 400%';
     if (!prop) figure.style.backgroundPosition = frameAt(frame);
     else {
@@ -220,11 +221,9 @@ function appendPicture(
         figure.style.setProperty('--prop-lit', frameAt(lit));
     }
   } else {
-    const picture = element('img');
-    picture.alt = '';
-    picture.src = image;
-    picture.draggable = false;
-    figure.append(picture);
+    figure.style.backgroundImage = assetImage(image);
+    figure.style.backgroundSize = 'contain';
+    figure.style.backgroundPosition = 'center';
   }
   if (turn !== undefined && Number.isInteger(turn)) figure.style.rotate = `${String(turn * 90)}deg`;
   figure.setAttribute('aria-hidden', 'true');
@@ -967,9 +966,20 @@ export function createMatchView(
       node.append(badge);
     }
     if (model.caption) node.append(element('small', model.caption, 'match-card-caption'));
-    if (served && model.image)
+    if (served && model.image) {
       appendPicture(node, model.image, model.sprite, { turn: model.imageTurn });
-    else if (art) {
+      if (parent.style === 'scene') {
+        const picture = node.querySelector<HTMLElement>('.match-picture');
+        if (picture) {
+          const mark =
+            model.sprite === undefined
+              ? (model.image.split('/').at(-1)?.split('.')[0] ?? '')
+              : String(model.sprite + 1).padStart(2, '0');
+          const direction = ['↑', '→', '↓', '←'][(model.imageTurn ?? 0) % 4] ?? '';
+          picture.dataset.imageToken = `${mark} ${direction}`;
+        }
+      }
+    } else if (art) {
       appendPicture(node, art.atlas, art.frame, { lit: art.lit, prop: art.prop });
       if (art.mark) {
         const mark = element('span', art.mark, 'match-prop-mark');

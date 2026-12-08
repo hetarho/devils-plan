@@ -1,0 +1,198 @@
+/* Only image-backed layers read this override. CSS gradients, outlines and shapes still paint. */
+:root[data-image-free] {
+  --theme-asset-image: none;
+  --plain-panel: var(--workspace-panel, color-mix(in srgb, var(--ink) 12%, #10100f));
+  --plain-line: var(--workspace-border, var(--ink-soft));
+}
+
+:root[data-image-free]
+  :is(.mode-card .sprite, .mode-note .sprite, .tour-emblem, .tour-trophy, .tour-kind-icon) {
+  display: none;
+}
+
+:root[data-image-free] :is(.picker-game, .mode-card, .tour-stage:has(.tour-stage-body)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-image-free] :is(.match-prop > .match-picture, .fx-canvas, .fx-banner-icon) {
+  display: none;
+}
+
+:root[data-image-free] .match-seat-plate,
+:root[data-image-free] .match-mini-card {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+}
+
+:root[data-image-free] .match-mini-card {
+  background-color: var(--plain-panel);
+  color: var(--ink);
+}
+
+:root[data-image-free] .match-mini-back {
+  background-color: var(--plain-line);
+}
+
+:root[data-image-free] [data-seat-turn] .match-seat-plate {
+  border-color: var(--ink-amber);
+}
+
+:root[data-image-free] #game [data-match-layout='word'] .match-cell.match-prop {
+  border-color: var(--plain-line);
+  background: var(--plain-panel);
+  padding-inline: 8px;
+}
+
+:root[data-image-free]
+  #game
+  [data-match-layout='word']
+  .match-cell.match-prop
+  > :is(.match-token-label, .match-token-detail, .match-card-caption) {
+  padding-inline: 0;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-image-free]
+  #game
+  [data-match-layout='word']
+  :is(.match-prop-hint-card-hot, .match-prop-word-seat-setting, .match-prop-answer-slip-correct) {
+  border-color: var(--ink-amber);
+}
+
+:root[data-image-free] #game [data-match-layout='word'] .match-entry-word {
+  color: var(--ink);
+}
+
+:root[data-image-free] .match-picture[data-image-token] {
+  display: grid;
+  place-items: center;
+  rotate: none !important; /* Orientation is part of the text marker. */
+  font: 700 clamp(12px, 3vmin, 20px) / 1 var(--font-text);
+  color: var(--ink);
+  background-color: var(--plain-panel);
+  border: 1px solid var(--plain-line);
+}
+
+:root[data-image-free] .match-picture[data-image-token]::after {
+  content: attr(data-image-token);
+}
+
+:root[data-image-free] [data-match-style='scene'] .match-grid {
+  background: var(--surface-field);
+  border-color: var(--plain-line);
+}
+
+:root[data-image-free] [data-match-style='scene'] .match-cell {
+  border-color: var(--plain-line);
+}
+
+.puzzle-flag-code {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.5em;
+  padding: 0.2em;
+  border: 1px solid var(--plain-line);
+  border-radius: 2px;
+  color: var(--ink);
+  background: var(--plain-panel);
+  font-weight: 700;
+}
+
+:root[data-image-free] .wall-edge:not(button) {
+  border-radius: 2px;
+  background: #303840;
+}
+
+:root[data-image-free] .wall-edge.wall-built {
+  background: #1c485a;
+}
+
+:root[data-image-free] .wall-edge:is(.wall-target, .wall-break)::before {
+  width: 100%;
+  height: 50%;
+  border-radius: 2px;
+  rotate: none;
+  background: #285b77;
+}
+
+:root[data-image-free] .wall-edge:is(.wall-target, .wall-break).vertical::before {
+  width: 50%;
+  height: 100%;
+}
+
+:root[data-image-free] .wall-edge.wall-break::before {
+  background: #994a44;
+}
+
+:root[data-image-free] :is(.wall-kind-pawn, .wall-seat i, .wall-score i) {
+  border: 1px solid var(--pawn-shadow);
+  border-radius: 2px;
+  background: var(--pawn);
+}
+
+:root[data-image-free] .wall-kind-pawn.circle {
+  border-radius: 50%;
+}
+
+:root[data-image-free] .sprite[data-art-fallback] {
+  display: inline-grid;
+  place-items: center;
+  font: 700 clamp(12px, 2.7vh, 24px) / 1 var(--font-text);
+  color: var(--ink-amber);
+}
+
+:root[data-image-free] .sprite[data-art-fallback]::before {
+  content: attr(data-art-fallback);
+}
+
+:root[data-image-free] .gem-card {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+  background: var(--plain-panel);
+  color: var(--ink);
+}
+
+:root[data-image-free] .gem-card::after {
+  content: attr(data-gem-label);
+  font: 650 clamp(9px, 1.2vmin, 12px) / 1.2 var(--font-text);
+}
+
+:root[data-image-free] .gem-card:not([data-kind])::after {
+  content: '▧';
+  color: var(--ink-muted);
+}
+
+:root[data-image-free] .gem-card-value {
+  position: static;
+  width: auto;
+  aspect-ratio: auto;
+  color: var(--ink-amber);
+  text-shadow: none;
+}
+
+:root[data-image-free] .gem-pin-tag {
+  padding-top: 4px;
+  border: 1px solid var(--plain-line);
+  background: var(--plain-panel);
+  color: var(--ink);
+}
+
+:root[data-image-free] :is(.auction .auc-seat, .roulette-plate) {
+  border: 1px solid var(--plain-line);
+  background-color: var(--plain-panel);
+}
+
+:root[data-image-free] .roulette-chip:not(.is-fresh) .roulette-chip-label {
+  display: inline;
+  color: var(--ink);
+}
+
+:root[data-image-free] :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
+  content: '›';
+  color: var(--ink-amber);
+}

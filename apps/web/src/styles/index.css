@@ -8,6 +8,7 @@
 @import './effects.css';
 @import './sheet.css';
 @import '../themes/workspace.css';
+@import '../themes/image-free.css';
 
 @theme inline {
   --color-ink: var(--ink);
