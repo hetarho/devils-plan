@@ -182,7 +182,7 @@ export function createHub({
         publish(seat.room);
         return;
       case 'room.botLevel':
-        lobby.setBotLevel(seat, message);
+        lobby.setBotLevel(seat, message, state.admin);
         publish(seat.room);
         return;
       default: {

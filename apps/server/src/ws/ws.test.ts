@@ -434,6 +434,46 @@ describe('WebSocket admin status (ADMIN-1, ARCH-14)', () => {
     expect(await app.next()).toEqual({ type: 'admin', admin: false });
   });
 
+  it('accepts an AI seat choice from an admin host only (ADMIN-2)', async () => {
+    const { url, checker, lobby, host } = await adminSetup();
+    lobby.setSeat(host, { slot: 2, occupied: true });
+    const resume = { room: host.room.code, token: host.token };
+    const seatTwo = (messages: ServerMessage[]) => views(messages).at(-1)?.players[1];
+
+    const plain = await open(url);
+    plain.send({ type: 'hello', deviceId: PHONE, version: VERSION, resume });
+    await plain.drain();
+    plain.send({ type: 'room.botLevel', slot: 2, difficulty: 'ai-jev' });
+    expect(await plain.next()).toEqual({
+      type: 'error',
+      message: '관리자만 AI를 고를 수 있어요.',
+      request: 'room.botLevel',
+    });
+    expect(host.room.players[1]?.botAi).toBeUndefined();
+    plain.send({ type: 'room.botLevel', slot: 2, difficulty: 'hard' });
+    expect(seatTwo(await plain.drain())).toMatchObject({ botDifficulty: 'hard' });
+    plain.ws.close();
+    await plain.closed;
+
+    const admin = await open(url);
+    admin.send({
+      type: 'hello',
+      deviceId: PHONE,
+      version: VERSION,
+      admin: checker.tokenFor(PHONE),
+      resume,
+    });
+    await admin.drain();
+    admin.send({ type: 'room.botLevel', difficulty: 'ai-jev' });
+    expect(await admin.next()).toEqual({
+      type: 'error',
+      message: 'AI는 봇 자리마다 골라 주세요.',
+      request: 'room.botLevel',
+    });
+    admin.send({ type: 'room.botLevel', slot: 2, difficulty: 'ai-pplx' });
+    expect(seatTwo(await admin.drain())).toMatchObject({ botAi: 'ai-pplx', botDifficulty: 'hard' });
+  });
+
   it('never puts the password in a reply or a log line', async () => {
     const throwing = {
       tokenFor: () => 'x',

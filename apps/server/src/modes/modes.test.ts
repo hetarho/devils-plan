@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { manualTimerClock } from '../match/testing.ts';
 import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
+import { createAdmin } from '../admin.ts';
 import { type ModeRoom, composeServer } from './index.ts';
 
 // A fake engine stands in for the game ports: every seat acts once with `done`, computers act a second
@@ -88,26 +89,39 @@ function setup() {
     engines: new Map<string, AnyEngine>(GAME_IDS.map((id) => [id, fake as unknown as AnyEngine])),
     random: () => seeds++,
     matchId: () => `match-${String(++matchIds)}`,
+    admin: { passwordHash: 'scrypt:1024:8:1:AAAA:AAAA', tokenSecret: 'test-secret' },
   });
+  const adminToken = (deviceId: string) =>
+    createAdmin({
+      passwordHash: 'scrypt:1024:8:1:AAAA:AAAA',
+      tokenSecret: 'test-secret',
+      clock,
+    }).tokenFor(deviceId);
 
-  function connect(deviceId: string, resume?: { room: string; token: string }) {
+  function connect(deviceId: string, resume?: { room: string; token: string }, admin = false) {
     const inbox: ServerMessage[] = [];
     const connection = server.hub.connect({ send: (message) => inbox.push(message) });
     const send = (message: object) => {
       connection.receive(JSON.stringify(message));
     };
-    send({ type: 'hello', deviceId, version: 'test', ...(resume && { resume }) });
+    send({
+      type: 'hello',
+      deviceId,
+      version: 'test',
+      ...(admin && { admin: adminToken(deviceId) }),
+      ...(resume && { resume }),
+    });
     const last = (): RoomView | undefined =>
       inbox.flatMap((message) => (message.type === 'view' ? [message.view] : [])).at(-1);
     const error = () => inbox.filter((message) => message.type === 'error').at(-1);
     return { inbox, send, last, error };
   }
 
-  function open(body: object) {
+  function open(body: object, admin = false) {
     const host = server.lobby.create({ title: '모드 방', name: '호스트', ...body }, device(1));
     const room = host.room as ModeRoom;
     playersNow = () => room.players.length;
-    const a = connect(device(1), { room: room.code, token: host.token });
+    const a = connect(device(1), { room: room.code, token: host.token }, admin);
     return { room, a, join: (n: number, name: string) => join(room, n, name) };
   }
 
@@ -121,6 +135,55 @@ function setup() {
   const act = { gameIndex: 0, turn: '/0/0', action: { type: 'done' } };
   return { clock, server, open, act };
 }
+
+describe('practice AI seats (ADMIN-2)', () => {
+  it('fills the computer seats with an admin AI choice and refuses it from anyone else', () => {
+    const { room, a } = setup().open({ mode: 'practice' });
+    a.send({ type: 'room.start', game: 'gem-exchange', botAi: 'ai-jev' });
+    expect(a.error()).toMatchObject({ message: '관리자만 AI를 고를 수 있어요.' });
+    expect(room.stage).toBe('lobby');
+    expect(room.players).toHaveLength(1);
+    expect(room.settings).not.toHaveProperty('botAi');
+
+    const admin = setup().open({ mode: 'practice' }, true);
+    admin.a.send({ type: 'room.start', game: 'gem-exchange', botAi: 'ai-jev' });
+    expect(admin.room.stage).toBe('question');
+    expect(admin.room.settings.botAi).toBe('ai-jev');
+    expect(admin.room.players.map((player) => player.botAi)).toEqual([
+      undefined,
+      'ai-jev',
+      'ai-jev',
+      'ai-jev',
+    ]);
+    expect(admin.a.last()?.players.map((player) => player.botAi)).toEqual([
+      undefined,
+      'ai-jev',
+      'ai-jev',
+      'ai-jev',
+    ]);
+  });
+
+  it('keeps the choice for 한 판 더 and clears it when a start carries none', () => {
+    const { clock, open, act } = setup();
+    const { room, a } = open({ mode: 'practice' }, true);
+    a.send({ type: 'room.start', game: 'gem-exchange', botAi: 'ai-pplx' });
+    a.send({ type: 'game.act', ...act });
+    clock.advance(1_000);
+    expect(room.stage).toBe('finished');
+    a.send({ type: 'room.replay', difficulty: 'easy' });
+    expect(room.stage).toBe('question');
+    expect(room.settings.botAi).toBe('ai-pplx');
+    expect(room.players[1]?.botAi).toBe('ai-pplx');
+
+    a.send({ type: 'game.act', ...act });
+    clock.advance(1_000);
+    a.send({ type: 'room.rematch' });
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(room.stage).toBe('question');
+    expect(room.settings).not.toHaveProperty('botAi');
+    expect(room.players.some((player) => player.botAi)).toBe(false);
+  });
+});
 
 describe('practice room', () => {
   it('seats practice computers, offers 한 판 더 at a chosen difficulty and clears them for the picker', () => {

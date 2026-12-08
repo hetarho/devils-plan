@@ -26,11 +26,9 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T227 | Let the Wall Go engine hold AI seats and list their options | ADMIN GAMES ARCH | - | todo | - |
-| T228 | Accept AI seat choices from admins only | ADMIN GAMES PLAY ARCH | T225 | todo | - |
 | T229 | Play AI seats' Wall Go turns from an injected decision client | ADMIN GAMES ARCH | T227 T228 | todo | - |
 | T230 | Call the OpenRouter decision API when the key is set | ADMIN ARCH | T229 | todo | - |
 | T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
 
 ## next
-- gusta-implement-task T228
 - gusta-implement-task T227

@@ -39,7 +39,7 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
 
   const practice = {
     /** Starts the chosen game with the practice seats filled; a refused start leaves the lobby as it was. */
-    start(seat: Seat, body: PracticeStart): void {
+    start(seat: Seat, body: PracticeStart, admin = false): void {
       const room = modeRoom(seat.room);
       const game = body.game === undefined ? undefined : GAME_BY_ID.get(body.game);
       // An unknown game or a non-host request gets the match runtime's own refusal, with nothing seated.
@@ -47,14 +47,24 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
         matches.start(seat, body);
         return;
       }
+      need(body.botAi === undefined || admin, 403, '관리자만 AI를 고를 수 있어요.');
       const host = hostOf(room, seat);
       const count = practiceSeatCount(game, body.matchVariant);
       const level = room.settings.botDifficulty;
+      const ai = room.settings.botAi;
       clearBots(room, host);
       seatBots(room, host, count);
       const seated = room.practiceBots;
       if (count > 1 && body.botDifficulty !== undefined) {
         room.settings.botDifficulty = body.botDifficulty;
+      }
+      // The AI choice fills this game's computer seats only; a start without it clears the last one.
+      delete room.settings.botAi;
+      if (count > 1 && body.botAi !== undefined) {
+        room.settings.botAi = body.botAi;
+        for (const player of room.players.filter((entry) => seated?.includes(entry.id))) {
+          player.botAi = body.botAi;
+        }
       }
       try {
         matches.start(host, body);
@@ -62,6 +72,8 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
         clearBots(room, host);
         if (level === undefined) delete room.settings.botDifficulty;
         else room.settings.botDifficulty = level;
+        if (ai === undefined) delete room.settings.botAi;
+        else room.settings.botAi = ai;
         throw error;
       }
       if (seated) room.practiceBots = seated;
@@ -73,13 +85,19 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
       need(room.settings.mode === 'practice', 409, '연습 방에서만 한 판 더를 할 수 있어요.');
       need(room.hostId === seat.self.id, 403, '방장만 진행할 수 있습니다.');
       need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
-      const { game, matchVariant } = room.settings;
+      const { game, matchVariant, botAi } = room.settings;
       practice.backToLobby(seat);
-      practice.start(seat, {
-        ...(game !== undefined && { game }),
-        difficulty,
-        ...(matchVariant !== undefined && { matchVariant }),
-      });
+      // The AI choice was an admin's at the first start, so the replay keeps it without asking again.
+      practice.start(
+        seat,
+        {
+          ...(game !== undefined && { game }),
+          difficulty,
+          ...(matchVariant !== undefined && { matchVariant }),
+          ...(botAi !== undefined && { botAi }),
+        },
+        botAi !== undefined,
+      );
     },
 
     /** 다른 게임 연습하기: back to the picker; the practice computers leave. */
