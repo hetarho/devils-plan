@@ -2178,12 +2178,14 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "work/workspace-themes",
-      "head": "71cc01972b1dcf375a126b3f8c8145fde6d00e0e",
+      "head": "f87a249342354cf17e606eadb494faf7eddfc136",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T06:35:01.291Z",
+      "at": "2026-12-08T06:37:14.695Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "pnpm --filter @archive/web build"
+      ]
     }
   },
   "gate": null,
