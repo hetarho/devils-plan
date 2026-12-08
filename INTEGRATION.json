@@ -2845,11 +2845,112 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-wallai-d5c9d98e",
-      "head": "1df0f6b0af12015db106cb9177e7291c6015237f",
+      "head": "5610184f1c79d39cddc4cda5ae5b574839f768c0",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T12:37:54.026Z",
-      "agentChecks": [],
+      "at": "2026-12-08T12:41:53.290Z",
+      "agentChecks": [
+        {
+          "id": "T254-gate",
+          "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+          "steps": [
+            "Run pnpm test on the final integration candidate",
+            "Read the CI E2E workflow result for the pushed commit"
+          ],
+          "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+          "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+          "evidence": [
+            "vibe check --tier task typecheck ok (tree 97d95164)",
+            "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+          ],
+          "status": "not-run",
+          "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T256-unit-two-step-ai-turn",
+          "scenario": "An AI seat's Wall Go turn shows in two steps. First the move plays (from the model or the expert fallback) and is published. Then the held wall plays 500 ms later without a second request. An out-of-order option plays none of its actions and falls back. A held wall is dropped when its turn goes away.",
+          "steps": [
+            "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm exec vitest run apps/server/src/match/match.test.ts apps/server/src/modes/modes.test.ts apps/server/src/ws/ws.test.ts",
+            "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm run --if-present typecheck"
+          ],
+          "expected": "The move-phase model answer publishes phase wall with the moved pawn and no new wall. The wall plays at +500 ms and the turn makes only one request. No key, a failed answer and the timeout each play the expert move, then its wall, with one notice. A wall-first option falls back with NOTICE_FAILED. The hold drops on match end, restart, room removal or a moved turn key. With no hold, the wall step plays the expert wall without a request or notice. Existing tests pass and typecheck is clean.",
+          "observed": "3 test files and 76 tests passed. tsc -b passed.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16753117-0175-4db0-b67c-f0d6b273fbbe.log",
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-06a3c9c8-7c0b-4326-85ac-b5835d769b49.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T256-integration-final-gate",
+          "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+          "steps": [
+            "pnpm test on the shared integration candidate"
+          ],
+          "expected": "typecheck, lint, format check and every Vitest project pass",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T257-ai-chat-unit",
+          "scenario": "AI seats with chat or decision models are asked the engine question through an injected fetch or fake client",
+          "steps": [
+            "Run the vitest projects for apps/server/src/match, packages/contracts and apps/web/src/screens through vibe check --tier task"
+          ],
+          "expected": "AI_BOTS holds the five ADMIN-2 rows in order with their api. A chat request has the specified body and picks the named option. Failures return a failed result without the key. An AI seat sends the engine question with at most 3 options and plays the answer in two steps.",
+          "observed": "32 test files and 180 tests pass. Typecheck, eslint and prettier are clean on the changed scope.",
+          "evidence": [
+            "vibe check log check-fb0cb2f4-d4bd-4b19-9745-37709bf757e1.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T257-live-api",
+          "scenario": "A real OpenRouter chat or decision call from an AI seat",
+          "steps": [
+            "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+          ],
+          "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+          "observed": "not run",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [],
       "reason": "stop-file"
     },
