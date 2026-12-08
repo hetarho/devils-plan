@@ -26,7 +26,7 @@ import {
 import { required } from './shared/required.ts';
 import type { ViewBoard, ViewCell } from './memory-hands.ts';
 
-export const ENGINE_VERSION = 3;
+export const ENGINE_VERSION = 4;
 
 const FORMS = ['◆', '●', '▲', '■', '⬟'];
 const FORM_SHAPES = ['diamond', 'circle', 'triangle', 'square', 'pentagon'];
@@ -458,9 +458,10 @@ function end(game: SecretCodeState): void {
   required(game.result, 'result').ranking = [...solvers, ...unsolved, ...gone];
 }
 
-// Multiples of the room's private-match delay a bot takes to work out a new problem (GAMES-20 calibration: normal
-// answers sooner than the other levels' 15, at their accuracy below).
-const THINK = levelTable({ beginner: 15, easy: 15, normal: 10, hard: 15, expert: 15 });
+// Multiples of the room's private-match delay a bot takes to work out a new problem (GAMES-20 calibration, re-measured
+// at step 3 by T223: normal answers sooner than the other levels' 15, at their accuracy below, and hard sooner than
+// normal so that it stays the stronger level).
+const THINK = levelTable({ beginner: 15, easy: 15, normal: 7.5, hard: 12, expert: 15 });
 
 // A round lasts until somebody answers correctly; a problem nobody can still answer is replaced inside the same round.
 function round(game: SecretCodeState, now: Millis): void {

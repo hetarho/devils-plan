@@ -43,11 +43,11 @@ import {
   type RaceSeat,
 } from './shared/race.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
-// Piece Puzzle, per piece placed. GAMES-20 (T097): normal measured against the independent solver in
-// games/calibration/reference-pieces.mjs; the other levels keep the shared values.
-const pieceCourses = levelTable({ ...playerCourses, normal: 9400 });
+// Piece Puzzle, per piece placed. GAMES-20 (T097, re-measured at step 3 by T223): normal measured against the
+// independent solver in calibration/reference-pieces.ts; the other levels keep the shared values.
+const pieceCourses = levelTable({ ...playerCourses, normal: 9000 });
 
 const COUNT_WORDS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟'] as const;
 const countWord = (count: number): string => COUNT_WORDS[count] ?? String(count);

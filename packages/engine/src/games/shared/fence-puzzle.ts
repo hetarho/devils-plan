@@ -154,13 +154,14 @@ const copySearch = (state: Search): Search => ({
 });
 
 class FenceSolver {
+  private readonly grid: Grid;
+  private readonly clues: Int8Array;
   private readonly queue: Int32Array;
   private size = 0;
 
-  constructor(
-    private readonly grid: Grid,
-    private readonly clues: Int8Array,
-  ) {
+  constructor(grid: Grid, clues: Int8Array) {
+    this.grid = grid;
+    this.clues = clues;
     this.queue = new Int32Array(grid.edges * 8 + grid.points + clues.length);
   }
 

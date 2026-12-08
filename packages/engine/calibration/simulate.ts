@@ -2,6 +2,7 @@
 // Bot level calibration (GAMES-20): one bot seat against reference seats over seeded matches, per bot level, on the
 // workspace engines. Ported from games/calibration/simulate.mjs.
 // Usage: pnpm calibrate <game> [--matches 400] [--seed 1] [--levels beginner,normal] [--seats N] [--variant V]
+//   [--step 1–5, default 3]
 // Not part of `pnpm test`; a full run takes minutes. The output depends only on the arguments.
 //
 // One adapter per game names its engine, table size, create options and the reference player (ported by T186–T189).
@@ -10,6 +11,7 @@
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { BOT_LEVEL_IDS, isBotLevel, type BotLevel } from '../src/bots.ts';
+import { GAME_LEVEL_IDS, type GameLevel } from '../src/levels.ts';
 import { createRng, shuffle } from '../src/rng.ts';
 import { range } from '../src/toolkit.ts';
 import type { Millis, SeatInfo } from '../src/types.ts';
@@ -329,6 +331,7 @@ export interface SimulateOptions {
   levels: readonly BotLevel[];
   seats?: number | undefined;
   variant?: string | undefined;
+  step?: GameLevel | undefined;
 }
 
 export const knownGames = (): string[] => Object.keys(adapters);
@@ -341,6 +344,7 @@ export function parseOptions(argv: readonly string[]): SimulateOptions {
     levels: BOT_LEVEL_IDS.join(','),
     seats: undefined,
     variant: undefined,
+    step: undefined,
   };
   for (let index = 0; index < rest.length; index += 2) {
     const name = (rest[index] ?? '').replace(/^--/, '');
@@ -352,6 +356,8 @@ export function parseOptions(argv: readonly string[]): SimulateOptions {
   }
   const levels = String(flags.levels).split(',');
   if (!levels.every(isBotLevel)) throw new Error(`levels are ${BOT_LEVEL_IDS.join(', ')}`);
+  const step = GAME_LEVEL_IDS.find((id) => id === flags.step);
+  if (flags.step !== undefined && !step) throw new Error(`steps are ${GAME_LEVEL_IDS.join(', ')}`);
   return {
     game,
     matches: Number(flags.matches),
@@ -359,6 +365,7 @@ export function parseOptions(argv: readonly string[]): SimulateOptions {
     levels,
     ...(flags.seats !== undefined && { seats: Number(flags.seats) }),
     ...(flags.variant !== undefined && { variant: flags.variant }),
+    ...(step && { step }),
   };
 }
 
@@ -369,12 +376,13 @@ export async function simulate({
   levels,
   seats,
   variant,
+  step,
 }: SimulateOptions): Promise<string> {
   // A variant with its own measure has its own adapter.
   const base = adapters[game];
   if (!base) throw new Error(`unknown game ${game}`);
   const adapter = (variant ? base.variants?.[variant] : undefined) ?? base;
-  const options = { name: game, matches, seed, levels, seats, variant };
+  const options = { name: game, matches, seed, levels, seats, variant, step };
   return adapter.stages ? runStages(adapter, options) : runRegistry(adapter, options);
 }
 

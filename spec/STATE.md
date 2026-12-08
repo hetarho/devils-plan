@@ -16,19 +16,22 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ADMIN | 5 | 5 | - | 0 |
+| ADMIN | 6 | 6 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 13 | 13 | - | 0 |
-| GAMES | 38 | 38 | - | 0 |
+| GAMES | 39 | 39 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 | T259 | Wall Go expert bot: equal best values go to the first root | GAMES ARCH | - | todo | - |
+| T260 | Wall Go expert bot: on three seats every seat plays for its own lead | GAMES | - | todo | - |
+| T261 | Wall Go expert bot: a break priced by how open the board is | GAMES | T260 | todo | - |
+| T262 | AI question v3: near-best options, a guide to keep o1, one option asks no model | ADMIN GAMES | T261 | todo | - |
+| T263 | AI menu order: Perplexity Decider first | ADMIN | - | todo | - |
 
 ## next
-- gusta-implement-task T223
 - gusta-implement-task T259
+- gusta-implement-task T260

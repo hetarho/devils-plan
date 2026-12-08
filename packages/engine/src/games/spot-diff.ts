@@ -27,7 +27,7 @@ import {
   type SpotWindow,
 } from './shared/spot-scenes.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 export type SpotPhase = 'observe' | 'curtain' | 'mark' | 'review' | 'finished';
 
@@ -89,10 +89,9 @@ export type SpotView = Record<string, unknown>;
 // The table's bot wait, shared with Count the Rectangles (games/matches/arena.mjs).
 const botWait = levelTable({ beginner: 3800, easy: 2800, normal: 1550, hard: 850, expert: 600 });
 // Chance in a hundred that a bot finds a changed place, before the kind of change scales it. Expert keeps a small
-// miss so that a table of experts still breaks its tie at the elimination line. At step 3 `normal` finds about 2.65
-// places, as the earlier normal did (5 × 53%), over that step's mix of kinds; T223 measures it against the reference
-// player (GAMES-20).
-const spotFind = levelTable({ beginner: 25, easy: 45, normal: 54, hard: 85, expert: 95 });
+// miss so that a table of experts still breaks its tie at the elimination line. `normal` was measured at step 3 against
+// the reference player by T223 (GAMES-20).
+const spotFind = levelTable({ beginner: 25, easy: 45, normal: 67, hard: 85, expert: 95 });
 // A change of a kind that is harder to see is found less often.
 const SPOT_BOT_KIND = Object.freeze({ gone: 1, thing: 0.9, colour: 0.7, detail: 0.6 });
 // A tie-break look lasts two thirds of the step's.

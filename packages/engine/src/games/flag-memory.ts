@@ -7,7 +7,7 @@ import { createRng, shuffle } from '../rng.ts';
 import { challenge, grid, memory, option, pickInput, range, tile, type Tile } from '../toolkit.ts';
 import { observationEngine, type ObservationPuzzle } from './shared/observation.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 const flagGroups = [
   'at pl mc id lv',
