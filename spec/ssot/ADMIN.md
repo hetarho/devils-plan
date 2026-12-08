@@ -1,5 +1,5 @@
 # ADMIN Admin mode
-> r3 | An owner-only admin mode that can seat AI decision models as Wall Go computer players and close rooms
+> r4 | An owner-only admin mode that can seat AI decision models as Wall Go computer players, watch practice games played by computers alone and close rooms
 
 ## decisions
 - ADMIN-1 [o] The ID screen has an admin mode switch. Entering the owner's admin password there makes that browser an admin. →~PLAY-3 →!ARCH-14
@@ -28,8 +28,9 @@
 - ADMIN-4 [o] An AI turn never stalls the game. Without the key, on a failed or illegal answer, or after 10 s, that turn plays the built-in `expert` bot's move.
   - Admins in the room see a short notice for each such turn: `AI 키 없음 — 기본 봇으로 둠` without the key, `AI 응답 실패 — 기본 봇으로 둠` otherwise. Other players see no notice.
   - The server keeps serving every room without the key; only AI turns fall back.
-- ADMIN-5 [o] No AI player in any game other than Wall Go, no AI benchmark or calibration report, and no admin tool beyond the AI seat choice and closing a room from the room list.
+- ADMIN-5 [o] No AI player in any game other than Wall Go, no AI benchmark or calibration report, and no admin tool beyond the AI seat choice, the practice observe mode and closing a room from the room list.
   - No closing a practice room, no removing or banning a player, and no deleting records.
+  - No observe mode in casual or tournament rooms, which keep their spectating as it is, and no speed control or pause in an observed game.
 - ADMIN-6 [o] An admin can close any room the room list shows, waiting or in a game, at once. →~PLAY-3 →~PLAY-7 →!ARCH-8
   - Only an admin sees a `강제 종료` control on each room row. It asks once more, naming the room, before it closes the room. The row keeps its one-line height and the list keeps its one scroll, from a phone to a wide window. →!DESIGN-7
   - The server refuses a close request from a connection that is not admin. A room that no longer exists, or that the list does not show, gets a short notice.
@@ -37,11 +38,21 @@
   - A game in progress ends without a result: its scores and ranking are never recorded. Records kept outside the room stay. →~ARCH-9
   - The closed room's seat tokens and invite links never enter it again; they get the existing missing-room notice. →=PLAY-13
   - The server log names only the closed room's code, never a password or a token. →!ARCH-14
+- ADMIN-7 [o] In practice, an admin can turn on observe mode: computers take every seat of the game, the admin's own seat included, and the admin watches without playing. →!PLAY-7 →!GAMES-11
+  - The practice picker's game setup shows an admin a `관전` on/off switch beside the computer menus, for every game that seats a computer in practice. A game without a computer seat shows no switch and starts as a solo practice. Other players never see the switch.
+  - On, the computer menus grow by one to the game's practice seat count, `컴퓨터 1` … `컴퓨터 N`, three in Wall Go. Off, they are the usual N-1. Each menu offers what it does without observe mode, so a Wall Go table can hold three AI models. →=ADMIN-2
+  - The switch and the menus fit the setup in place: no new scroll area, and the start button stays in view from a phone to a wide window. →!DESIGN-7
+  - The admin stays in the room without a seat and watches through the spectator view, with its badge and the public turn clock. Every computer acts through the same action path as a person, at its usual pace. →=PLAY-12
+  - The finished game shows the practice result screen. 한 판 더 and 다른 게임 연습하기 keep the switch and each seat's choice. →~PLAY-9
+  - An observed game enters no person's record, statistics or GAMES-20 calibration, and the admin earns no pieces or score from it. →~GAMES-20 →~ARCH-9
+  - Leaving the room ends it as any practice room left without a person: the game stops, no computer or AI turn runs after it, and the room closes.
+  - The server refuses an observe start from a connection that is not admin, and for a game without a computer seat, naming the reason. The AI choice checks of ADMIN-2 and the fallback of ADMIN-4 stay as they are. →=ADMIN-4
 
 ## flow
 - Admin mode: ID screen → admin mode → password → admin(→ turn off → player) | wrong password → notice
 - AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → decision API → move(| fallback `expert` move + admin notice)
 - Practice AI seat: admin → practice picker → Wall Go → each 컴퓨터 n menu(level | AI choice) → start → each computer plays its own choice
+- Practice observe: admin → practice picker → game with a computer seat → `관전` on → 컴퓨터 1 … N menus → start → admin watches as a spectator → result → 한 판 더 | 다른 게임 연습하기(switch kept) | leave → room closes
 - Close a room: admin → room list → room row `강제 종료` → confirm naming the room → room removed → everyone in it → room list + `관리자가 방을 닫았어요`(| missing room → notice)
 
 ## constraints
@@ -49,6 +60,7 @@
 - Tests and CI never call the real decision API. →!ARCH-14
 
 ## chg
+- r4 261208 ADMIN-5✎ no admin tool beyond the AI seat choice and closing a room → also the practice observe mode, none in casual or tournament rooms; ADMIN-7+ an admin watches a practice game where computers take every seat, AI models included.
 - r3 261208 ADMIN-5✎ no admin tool beyond the AI seat choice → beyond the AI seat choice and closing a room from the room list; ADMIN-6+ an admin closes a listed room at once, everyone in it returns to the room list.
 - r2 261208 ADMIN-2✎ practice: one AI choice filled every computer seat → each computer seat's menu holds its own AI choice; an AI seat shows its AI label in place of the bot mark on the game's seat chips and in the result ranking.
 - r1 261208 initial

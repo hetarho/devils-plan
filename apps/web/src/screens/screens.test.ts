@@ -322,6 +322,73 @@ describe('game picker', () => {
     ]);
   });
 
+  it('offers observe to an admin in a practice game with a computer seat only', () => {
+    const view = withBots('practice', 1, 1);
+    const on = choice({ game: 'boundary', observe: true });
+    const model = pickerModel(view, on, true);
+    expect(model).toMatchObject({ observeOffered: true, observe: true, botSeats: 3 });
+    expect(
+      pickerModel(view, choice({ game: 'rect-sum', matchVariant: 'exile', observe: true }), true)
+        .botSeats,
+    ).toBe(2);
+    expect(pickerModel(view, choice({ game: 'boundary', observe: false }), true)).toMatchObject({
+      observeOffered: true,
+      observe: false,
+      botSeats: 2,
+    });
+    // A non-admin, a lobby and a solo game never offer it, whatever the choice holds.
+    expect(pickerModel(view, on, false)).toMatchObject({
+      observeOffered: false,
+      observe: false,
+      botSeats: 2,
+    });
+    expect(pickerModel(withBots('casual', 2, 0), on, true).observeOffered).toBe(false);
+    expect(
+      pickerModel(view, choice({ game: 'cube-count', observe: true }), true).observeOffered,
+    ).toBe(false);
+  });
+
+  it('starts the observe switch from the pick, else the room, else off, and sends it with every menu', () => {
+    const view = withBots('practice', 1, 1);
+    const pick = (patch: Partial<PickerChoice>) =>
+      pickerModel(view, choice({ game: 'boundary', ...patch }), true);
+    expect(pick({}).observe).toBe(false);
+    view.settings.observe = true;
+    expect(pick({}).observe).toBe(true);
+    expect(pick({ observe: false }).observe).toBe(false);
+    view.settings.botSeats = ['ai-jev', 'easy', 'ai-liquid'];
+    const model = pick({ observe: true, bots: ['ai-pplx'] });
+    expect(pickerBots(view, choice({ bots: ['ai-pplx'] }), true, model)).toEqual([
+      'ai-pplx',
+      'easy',
+      'ai-liquid',
+    ]);
+    expect(
+      startPayload(
+        model,
+        choice({ game: 'boundary', observe: true, bots: ['ai-pplx'] }),
+        true,
+        view,
+      ),
+    ).toMatchObject({
+      observe: true,
+      bots: ['ai-pplx', 'easy', 'ai-liquid'],
+    });
+    // Off drops the last menu and keeps the others' choices; nothing says observe.
+    const off = pick({ observe: false });
+    const sent = startPayload(off, choice({ game: 'boundary', observe: false }), true, view);
+    expect(sent.bots).toEqual(['ai-jev', 'easy']);
+    expect(sent).not.toHaveProperty('observe');
+    expect(
+      startPayload(
+        pickerModel(view, choice({ game: 'boundary' }), false),
+        choice({ game: 'boundary' }),
+        false,
+        view,
+      ),
+    ).not.toHaveProperty('observe');
+  });
+
   it('labels a seat holding an AI choice by it', () => {
     const view = withBots('casual', 2, 1);
     const seated = {

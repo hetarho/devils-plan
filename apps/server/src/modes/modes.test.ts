@@ -2,6 +2,7 @@ import type { RoomView, ServerMessage } from '@archive/contracts';
 import { type AnyEngine, GAME_IDS, type GameEngine, loadEngine } from '@archive/engine';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { NOTICE_NO_KEY } from '../match/ai-turns.ts';
+import { type FakeDecisionClient, fakeDecisionClient } from '../match/decisions.ts';
 import { manualTimerClock } from '../match/testing.ts';
 import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
@@ -91,7 +92,7 @@ const TURN_LIMIT_MS = 90_000;
 const START = 1_800_000_000_000;
 const device = (n: number) => `device-${String(n).padStart(10, '0')}`;
 
-function setup() {
+function setup(decisions?: FakeDecisionClient) {
   const clock = manualTimerClock(START);
   let seeds = 11;
   let matchIds = 0;
@@ -100,6 +101,7 @@ function setup() {
     store: memoryStore(),
     ids: sequenceIds(),
     version: 'test',
+    ...(decisions && { decisions }),
     engines: new Map<string, AnyEngine>([
       ...GAME_IDS.map((id): [string, AnyEngine] => [id, fake as unknown as AnyEngine]),
       ['boundary', wall],
@@ -297,6 +299,136 @@ describe('practice AI seats (ADMIN-2)', () => {
     }
     expect(noticed()[0]).toEqual({ type: 'notice', text: NOTICE_NO_KEY });
     expect(guest.inbox.some((message) => message.type === 'notice')).toBe(false);
+  });
+});
+
+describe('practice observe mode (ADMIN-7)', () => {
+  const observeStart = { type: 'room.start', game: 'boundary', observe: true };
+
+  it('seats computers only for the match and keeps the admin in the room as a spectator', () => {
+    const { room, a } = setup().open({ mode: 'practice' }, true);
+    a.send({ ...observeStart, bots: ['ai-jev', 'ai-pplx', 'ai-liquid'] });
+    expect(room.stage).toBe('question');
+    expect(room.players.map((player) => player.name)).toEqual([
+      '호스트',
+      '컴퓨터 1',
+      '컴퓨터 2',
+      '컴퓨터 3',
+    ]);
+    expect(room.players.map((player) => player.botAi)).toEqual([
+      undefined,
+      'ai-jev',
+      'ai-pplx',
+      'ai-liquid',
+    ]);
+    const admin = room.players[0];
+    expect(room.match?.cast).toEqual(room.players.slice(1).map((player) => player.id));
+    expect(room.match?.cast).not.toContain(admin?.id);
+    expect(room.settings.observe).toBe(true);
+    expect(a.last()?.settings.observe).toBe(true);
+    expect(a.last()?.players.find((player) => player.id === admin?.id)?.playing).toBe(false);
+    expect(a.last()?.playing).toBe(false);
+  });
+
+  it('seats each computer at its level and follows the room level without bots', () => {
+    const levels = setup().open({ mode: 'practice' }, true);
+    levels.a.send({ ...observeStart, bots: ['beginner', 'hard', 'expert'] });
+    expect(levels.room.players.map((player) => player.botDifficulty)).toEqual([
+      undefined,
+      'beginner',
+      'hard',
+      'expert',
+    ]);
+    const plain = setup().open({ mode: 'practice' }, true);
+    plain.a.send({ ...observeStart, botDifficulty: 'easy' });
+    expect(plain.room.players).toHaveLength(4);
+    expect(plain.room.match?.cast).toHaveLength(3);
+    expect(plain.room.settings.botDifficulty).toBe('easy');
+    expect(plain.room.players.every((player) => player.botDifficulty === undefined)).toBe(true);
+  });
+
+  it('refuses a non-admin and a game without a computer seat and leaves the lobby as it was', () => {
+    const plain = setup().open({ mode: 'practice' });
+    plain.a.send({ ...observeStart, bots: ['hard'] });
+    expect(plain.a.error()).toMatchObject({ message: '관리자만 관전할 수 있어요.' });
+    const solo = setup().open({ mode: 'practice' }, true);
+    solo.a.send({ type: 'room.start', game: 'cube-count', observe: true, bots: ['hard'] });
+    expect(solo.a.error()).toMatchObject({ message: '컴퓨터와 하는 게임만 관전할 수 있어요.' });
+    const other = setup().open({ mode: 'practice' }, true);
+    other.a.send({ type: 'room.start', game: 'gem-exchange', observe: true, bots: ['ai-jev'] });
+    expect(other.a.error()).toMatchObject({
+      message: 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.',
+    });
+    for (const { room } of [plain, solo, other]) {
+      expect(room.stage).toBe('lobby');
+      expect(room.players).toHaveLength(1);
+      expect(room.settings).not.toHaveProperty('observe');
+      expect(room.settings).not.toHaveProperty('botSeats');
+    }
+  });
+
+  it('keeps observe for 한 판 더 and the picker, and a later start without it seats the admin', async () => {
+    const { clock, open } = setup();
+    const { room, a } = open({ mode: 'practice' }, true);
+    a.send({ ...observeStart, bots: ['ai-jev', 'hard', 'easy'] });
+    for (let turn = 0; turn < 400 && room.stage === 'question'; turn += 1) {
+      await flush();
+      clock.advance(TURN_LIMIT_MS);
+    }
+    expect(room.stage).toBe('finished');
+    const admin = room.players[0];
+    expect(admin?.gameScores).toEqual([]);
+    expect(admin?.score).toBe(0);
+    a.send({ type: 'room.replay', difficulty: 'easy' });
+    expect(room.stage).toBe('question');
+    expect(room.match?.cast).not.toContain(admin?.id);
+    expect(room.match?.cast).toHaveLength(3);
+    expect(room.players.map((player) => player.botAi)).toEqual([
+      undefined,
+      'ai-jev',
+      undefined,
+      undefined,
+    ]);
+    expect(room.settings.observe).toBe(true);
+
+    for (let turn = 0; turn < 400 && room.stage === 'question'; turn += 1) {
+      await flush();
+      clock.advance(TURN_LIMIT_MS);
+    }
+    a.send({ type: 'room.replay', difficulty: 'easy' });
+    expect(room.stage).toBe('question');
+    for (let turn = 0; turn < 400 && room.stage === 'question'; turn += 1) {
+      await flush();
+      clock.advance(TURN_LIMIT_MS);
+    }
+    a.send({ type: 'room.rematch' });
+    expect(room.settings.observe).toBe(true);
+    expect(room.players).toHaveLength(1);
+    a.send({ type: 'room.start', game: 'boundary' });
+    expect(room.settings).not.toHaveProperty('observe');
+    expect(room.players).toHaveLength(3);
+    expect(room.match?.cast).toContain(room.players[0]?.id);
+  });
+
+  it('closes the room when the admin leaves and runs no more computer or AI turns', async () => {
+    const decisions = fakeDecisionClient(() => ({ ok: false, reason: 'failed' }));
+    const { clock, open, server } = setup(decisions);
+    const { room, a } = open({ mode: 'practice' }, true);
+    a.send({ ...observeStart, bots: ['ai-jev', 'ai-pplx', 'ai-liquid'] });
+    expect(room.stage).toBe('question');
+    // The first AI turn has asked for its decision before the admin leaves.
+    await flush();
+    const asked = decisions.requests.length;
+    const state = room.match?.state;
+    a.send({ type: 'room.leave' });
+    expect(server.store.get(room.code)).toBeUndefined();
+    for (let turn = 0; turn < 20; turn += 1) {
+      await flush();
+      clock.advance(TURN_LIMIT_MS);
+    }
+    expect(decisions.requests).toHaveLength(asked);
+    expect(room.match?.state).toBe(state);
+    expect(clock.pending()).toBe(0);
   });
 });
 

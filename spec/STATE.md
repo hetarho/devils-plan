@@ -16,7 +16,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ADMIN | 3 | 3 | - | 0 |
+| ADMIN | 4 | 4 | - | 0 |
 | ARCH | 10 | 10 | - | 0 |
 | DESIGN | 13 | 13 | - | 0 |
 | GAMES | 36 | 36 | - | 0 |
