@@ -2070,7 +2070,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2563038
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "024f9cd331deecd8280db73e9b9623090446c65f",
     "cohort": [
@@ -2181,14 +2181,186 @@
     "at": "2026-12-08T01:21:31.511Z",
     "deadline": "2026-12-08T09:15:57.398Z",
     "candidate": "bb1882c6943a4240f76deae800385fe9c4625415",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 184198,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
+        "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-c6eecb44-3686-40e0-9b7e-ee8699bc2343.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
+          "",
+          "",
+          " Test Files  94 passed (94)",
+          "      Tests  873 passed | 4 skipped (877)",
+          "   Start at  10:23:00",
+          "   Duration  107.55s (tests 82%, transform 10%, import 8%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      },
+      {
+        "command": "pnpm run --if-present e2e",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 1360,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
+        "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3941d1f3-5baa-4475-bf99-a4011f3aaec6.log",
+        "tail": [
+          "",
+          "> archive-room@ e2e /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
+          "> playwright test --project=chromium",
+          "",
+          "Error: http://127.0.0.1:4310/api/health is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1."
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T191-full-gate",
+        "scenario": "The full pnpm test, the builds, the api and static image builds and the e2e run pass after the removal.",
+        "steps": [
+          "Run pnpm test on the final integration candidate",
+          "Run pnpm run e2e",
+          "Build deploy/next/api.Dockerfile and static.Dockerfile"
+        ],
+        "expected": "All pass on the candidate.",
+        "observed": "Not run in this unit.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Builds, integration and full suites belong to the shared final gate; the Docker image builds need a capable host.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "bb1882c6943a4240f76deae800385fe9c4625415",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 184198,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
+            "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-c6eecb44-3686-40e0-9b7e-ee8699bc2343.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
+              "",
+              "",
+              " Test Files  94 passed (94)",
+              "      Tests  873 passed | 4 skipped (877)",
+              "   Start at  10:23:00",
+              "   Duration  107.55s (tests 82%, transform 10%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm run --if-present e2e",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1360,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
+            "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3941d1f3-5baa-4475-bf99-a4011f3aaec6.log",
+            "tail": [
+              "",
+              "> archive-room@ e2e /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
+              "> playwright test --project=chromium",
+              "",
+              "Error: http://127.0.0.1:4310/api/health is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-08T01:24:51.897Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
     "branch": "integration/8a16cbbb-b7ec-415b-b142-3898faadbf4a",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
