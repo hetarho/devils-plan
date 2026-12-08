@@ -2180,8 +2180,8 @@
       "branch": "work/workspace-themes",
       "head": "f87a249342354cf17e606eadb494faf7eddfc136",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T06:37:14.695Z",
+      "status": "ready",
+      "at": "2026-12-08T06:37:18.844Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm --filter @archive/web build"
