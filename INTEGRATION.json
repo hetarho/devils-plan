@@ -2618,7 +2618,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3780968
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "57c717dca59497de07979117413d20d188c4d153",
     "cohort": [
@@ -2851,36 +2851,33 @@
       {
         "command": "pnpm test",
         "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
+        "ok": true,
+        "exitCode": 0,
         "cached": false,
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 185991,
+        "ms": 170627,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "57c717dca59497de07979117413d20d188c4d153",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "7823d04f642e532eb269124998a243feab24e8eb",
-        "tree": "43b358168cd61f2e48f631d519fd6e2ce4414380",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41d84c9b-beaf-422f-9091-79656ca68b0e.log",
+        "commit": "e54f76f5c044967b04b37efedfb2f190d7d26409",
+        "tree": "b3b4d57447b32f8a3fbb6964bc084dae61b0099f",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-8d553362-97ef-41fd-bebf-d9c3aa65a44a.log",
         "tail": [
           "",
-          " Test Files  1 failed | 104 passed | 1 skipped (106)",
-          "      Tests  1 failed | 1082 passed | 5 skipped (1088)",
-          "   Start at  18:10:39",
-          "   Duration  108.37s (tests 83%, transform 10%, import 6%)",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a0b47f4d-55ac-4588-b56d-1c7e73013559",
           "",
-          " ELIFECYCLE  Command failed with exit code 1.",
-          " ELIFECYCLE  Test failed. See above for more details."
+          "",
+          " Test Files  105 passed | 1 skipped (106)",
+          "      Tests  1083 passed | 5 skipped (1088)",
+          "   Start at  18:15:08",
+          "   Duration  105.09s (tests 83%, transform 10%, import 6%)"
         ],
-        "failedTests": [
-          "× keeps observe for 한 판 더 and the picker, and a later start without it seats the admin 5152ms",
-          "FAIL  |server| apps/server/src/modes/modes.test.ts > practice observe mode (ADMIN-7) > keeps observe for 한 판 더 and the picker, and a later start without it seats the admin"
-        ],
+        "failedTests": [],
         "cleanup": {
           "scope": "process-group",
           "signalled": false,
@@ -2888,7 +2885,94 @@
         }
       }
     ],
-    "agentChecks": [],
+    "agentChecks": [
+      {
+        "id": "T202-wallgo-picker-no-steps",
+        "scenario": "Wall Go picker shows \"-\" in the step control's place, same box size, nothing choosable, no-steps line shown, start button in view",
+        "steps": [
+          "Open the practice picker and choose Wall Go",
+          "Measure the step control's box at 390×664 and at 1280×800, and compare it with the box shown for Loop Fence",
+          "Try to open or change the \"-\" control",
+          "Check that the summary reads `난이도 단계가 없는 게임이에요` and that the start button is in view"
+        ],
+        "expected": "A disabled \"-\" box the size of the step select. Nothing opens. The one no-steps line shows. The start button stays in view at both sizes.",
+        "observed": "Not observed. This unit has no computer-use tool. Unit tests cover the payload (no `difficulty` sent) and the status model, but not the rendered box size.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "No computer-use or browser tool in this unit, and the check belongs to the integration stage. No e2e fallback was added.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": "The unit tests do not render layout, so no existing check covers the box size or the start button's position."
+      },
+      {
+        "id": "T207-studio-step5",
+        "scenario": "A step 5 assembly (10×10 base, 10 layers, 300–400 cubes) turns smoothly in the three.js studio, and its shadows cover the whole board",
+        "steps": [
+          "Start a Cube Count practice game at step 5",
+          "Open the studio board at 390×664 and watch the assembly turn for 5 s",
+          "Repeat at 1280×800",
+          "Read the driver's frame rate and look for shadow clipping at the board edge"
+        ],
+        "expected": "At least 30 fps over 5 s at both sizes, and no shadow clipped at the board edge",
+        "observed": "Not run. This unit has no computer-use tool. The code change is made (shadow camera, light and floor fit the largest board) and unit checks pass.",
+        "evidence": [
+          "packages/engine/test/games/cube-steps.test.ts",
+          "apps/web/src/games/cube-count/studio-board.ts"
+        ],
+        "status": "not-run",
+        "reason": "No computer-use or browser tool in this unit; the check needs a real WebGL browser at two viewport sizes.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": "No other check covers WebGL frame rate or shadow coverage."
+      },
+      {
+        "id": "T208-batch-gate",
+        "scenario": "The full workspace suite and the browser e2e run on the integration candidate",
+        "steps": [
+          "Run pnpm test on the final integration candidate",
+          "Push to main and read the E2E workflow result (Chromium and WebKit), including tests/e2e/games/rect-sum.spec.ts"
+        ],
+        "expected": "All checks pass and the rect-sum e2e still buzzes and refuses 2500 as a wrong call",
+        "observed": "not run in this unit",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "ARCH-3 leaves the full suite and the e2e to the shared final gate and CI after the participating sessions are ready",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T212-spot-owner",
+        "scenario": "캠핑 장면을 실제 게임에서 검토합니다.",
+        "steps": [
+          "T213과 T237이 반영된 통합 후보에서 Spot the Difference 게임을 엽니다.",
+          "16개 영역의 상태와 변경을 확인하고, 전체 그림이 370px 너비일 때도 변경이 보이는지 살펴봅니다."
+        ],
+        "expected": "캠핑 장면이 이음새 없이 표시되고 각 변경이 알아볼 수 있으며 게임에서 정상적으로 표시됩니다.",
+        "observed": "이 단위에서는 게임 화면 관찰을 실행하지 않았습니다.",
+        "evidence": [
+          "apps/web/public/assets/spot/camping.webp",
+          "packages/engine/src/games/shared/spot-scene-data.ts"
+        ],
+        "status": "not-run",
+        "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
     "rounds": [
       {
         "candidate": "7823d04f642e532eb269124998a243feab24e8eb",
@@ -3022,6 +3106,48 @@
             "duplicationReason": ""
           }
         ]
+      },
+      {
+        "candidate": "e54f76f5c044967b04b37efedfb2f190d7d26409",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 170627,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "57c717dca59497de07979117413d20d188c4d153",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "e54f76f5c044967b04b37efedfb2f190d7d26409",
+            "tree": "b3b4d57447b32f8a3fbb6964bc084dae61b0099f",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-8d553362-97ef-41fd-bebf-d9c3aa65a44a.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a0b47f4d-55ac-4588-b56d-1c7e73013559",
+              "",
+              "",
+              " Test Files  105 passed | 1 skipped (106)",
+              "      Tests  1083 passed | 5 skipped (1088)",
+              "   Start at  18:15:08",
+              "   Duration  105.09s (tests 83%, transform 10%, import 6%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-08T09:16:55.151Z"
       }
     ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a0b47f4d-55ac-4588-b56d-1c7e73013559",
