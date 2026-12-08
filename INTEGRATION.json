@@ -2854,7 +2854,447 @@
       "reason": "stop-file"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "0604acc5-aae0-4303-9b30-1d36b192ee13",
+    "owner": "go1208",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 3799268
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "a5f466dc67bcbf19e4494dafe0928338be8dafc1",
+    "cohort": [
+      {
+        "id": "82076ffde6d00468dc02d447",
+        "tag": "go1208",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-go1208-6a5163c0",
+        "head": "5f3fd114b765df3fe45239acb60f9e40eb56cceb",
+        "agentChecks": [
+          {
+            "id": "T202-wallgo-picker-no-steps",
+            "scenario": "Wall Go picker shows \"-\" in the step control's place, same box size, nothing choosable, no-steps line shown, start button in view",
+            "steps": [
+              "Open the practice picker and choose Wall Go",
+              "Measure the step control's box at 390×664 and at 1280×800, and compare it with the box shown for Loop Fence",
+              "Try to open or change the \"-\" control",
+              "Check that the summary reads `난이도 단계가 없는 게임이에요` and that the start button is in view"
+            ],
+            "expected": "A disabled \"-\" box the size of the step select. Nothing opens. The one no-steps line shows. The start button stays in view at both sizes.",
+            "observed": "Not observed. This unit has no computer-use tool. Unit tests cover the payload (no `difficulty` sent) and the status model, but not the rendered box size.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No computer-use or browser tool in this unit, and the check belongs to the integration stage. No e2e fallback was added.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "The unit tests do not render layout, so no existing check covers the box size or the start button's position."
+          },
+          {
+            "id": "T203-unit",
+            "scenario": "한 판 더 on practice results lists five steps, preselects the played step (older names map), and shows '-' for a stepless game",
+            "steps": [
+              "Run vitest on apps/web/src/results",
+              "Check REPLAY_LEVELS labels, replayDefault for '4', 'hard' and 'easy', and hasSteps for loop-fence and boundary"
+            ],
+            "expected": "Five labelled steps, played step preselected, older names map to steps 1/5, a stepless game reports no steps",
+            "observed": "12 tests passed; typecheck passed",
+            "evidence": [
+              "vibe check --tier task passed",
+              "pnpm run --if-present typecheck passed"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T207-studio-step5",
+            "scenario": "A step 5 assembly (10×10 base, 10 layers, 300–400 cubes) turns smoothly in the three.js studio, and its shadows cover the whole board",
+            "steps": [
+              "Start a Cube Count practice game at step 5",
+              "Open the studio board at 390×664 and watch the assembly turn for 5 s",
+              "Repeat at 1280×800",
+              "Read the driver's frame rate and look for shadow clipping at the board edge"
+            ],
+            "expected": "At least 30 fps over 5 s at both sizes, and no shadow clipped at the board edge",
+            "observed": "Not run. This unit has no computer-use tool. The code change is made (shadow camera, light and floor fit the largest board) and unit checks pass.",
+            "evidence": [
+              "packages/engine/test/games/cube-steps.test.ts",
+              "apps/web/src/games/cube-count/studio-board.ts"
+            ],
+            "status": "not-run",
+            "reason": "No computer-use or browser tool in this unit; the check needs a real WebGL browser at two viewport sizes.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "No other check covers WebGL frame rate or shadow coverage."
+          },
+          {
+            "id": "T208-hole-look",
+            "scenario": "A step 5 Count the Rectangles board shows its holes differently from blank cells, with no paper and no number, on a 390×664 phone window",
+            "steps": [
+              "Build the web and server, then start tests/e2e/stack.mjs on port 4390",
+              "Open Chromium at 390×664, enter an ID, choose practice, pick 네모 세기 and set step 5, then start",
+              "Wait for the 합이 N인 직사각형 board, take a screenshot and read the computed styles of the hole cells and the plain cells"
+            ],
+            "expected": "Hole cells have no paper background, no border and no text, and look different from blank paper cells. The board fits without page scroll and the help line mentions holes",
+            "observed": "49 cells, 22 of them .match-tone-hole. A hole has background rgb(43,38,31), a transparent border and empty text. A blank cell has paper rgb(240,220,180) with a border rgb(100,79,52). The page scrollHeight was 664, equal to the viewport, and scrollWidth was 390. The help line about holes was shown",
+            "evidence": [
+              "/tmp/t208/board.png",
+              "/tmp/t208/check.mjs output: {holes:22,cells:49,hole:{bg:rgb(43,38,31),border:rgba(0,0,0,0),text:''},plain:{bg:rgb(240,220,180)},docScroll:{sh:664,ih:664,sw:390},help:1}"
+            ],
+            "status": "pass",
+            "reason": "Observed with a targeted Playwright script against the locally built stack, at the task stage",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T208-batch-gate",
+            "scenario": "The full workspace suite and the browser e2e run on the integration candidate",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Push to main and read the E2E workflow result (Chromium and WebKit), including tests/e2e/games/rect-sum.spec.ts"
+            ],
+            "expected": "All checks pass and the rect-sum e2e still buzzes and refuses 2500 as a wrong call",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "ARCH-3 leaves the full suite and the e2e to the shared final gate and CI after the participating sessions are ready",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T212-spot-owner",
+            "scenario": "캠핑 장면을 실제 게임에서 검토합니다.",
+            "steps": [
+              "T213과 T237이 반영된 통합 후보에서 Spot the Difference 게임을 엽니다.",
+              "16개 영역의 상태와 변경을 확인하고, 전체 그림이 370px 너비일 때도 변경이 보이는지 살펴봅니다."
+            ],
+            "expected": "캠핑 장면이 이음새 없이 표시되고 각 변경이 알아볼 수 있으며 게임에서 정상적으로 표시됩니다.",
+            "observed": "이 단위에서는 게임 화면 관찰을 실행하지 않았습니다.",
+            "evidence": [
+              "apps/web/public/assets/spot/camping.webp",
+              "packages/engine/src/games/shared/spot-scene-data.ts"
+            ],
+            "status": "not-run",
+            "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T237-frames",
+            "scenario": "Spot the Difference board keeps one size and fits without scrolling at 390×664, 768×1024 and 1280×800 through look, blank, marking and review",
+            "steps": [
+              "Start a two-seat room with 달라진 그림 찾기 at step 3, set the host viewport",
+              "Record the board box and scroll state in look, blank, mark and review"
+            ],
+            "expected": "Same board box in all four phases, document scroll 0, no inner scroll area, action button inside the viewport",
+            "observed": "Board box identical across the phases at all three widths, docScroll 0, no scrolling elements, button inside the viewport. A first run found a 17 px shift at 390 from a wrapping status line; fixed with a fixed-height head and rerun.",
+            "evidence": [
+              "temporary Playwright frame spec, since deleted; screenshots .tmp/spot-390-mark.png and .tmp/spot-1280-review.png read"
+            ],
+            "status": "pass",
+            "reason": "Headless Chromium via Playwright, not computer use; hit styling not seen live, only misses.",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T237-e2e-ci",
+            "scenario": "CI e2e of the rewritten spot-diff spec on Chromium and WebKit after the push",
+            "steps": [
+              "Push to main",
+              "Read the E2E workflow result for the commit"
+            ],
+            "expected": "spot-diff.spec.ts passes",
+            "observed": "Not run. Chromium passed locally once.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Integration and post-land stage belongs to the host",
+            "replaces": [],
+            "stage": "post-land",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T209-browser-fit",
+            "scenario": "The 9-card and 12-card Memory Poker boards fit a phone and a desktop window without scroll and keep the card ratio.",
+            "steps": [
+              "Build web and server and start the e2e stack on port 4399.",
+              "Open practice in headless Chromium at 390x664 and at 1280x800, pick the Memory Poker game and set game step 1 or 2.",
+              "Vote for naming, name an opponent, then measure the board in the observe, mark and marked phases."
+            ],
+            "expected": "Step 1 shows a 3x3 board labelled 9장 게임판 and step 2 a 4-column board labelled 12장 게임판. The card ratio stays 8:9, the page and panel do not scroll, and the grid ends inside the viewport.",
+            "observed": "Step 1 showed 9 cells in 3 columns and step 2 showed 12 cells in 4 columns. The ratio was 0.889 in every phase. The document had scrollHeight equal to clientHeight, no scrolling element sat inside #game, and the grid bottom stayed inside the viewport at both sizes. One caveat: the 16-card board at step 3 in the mark phase at 390x664 scrolls the panel by 9 px. T209 did not change that, and one observe line is recorded.",
+            "evidence": [
+              "/tmp/pokercheck/check.mjs with output in /tmp/pokercheck/o*.txt and screenshots in /tmp/pokercheck/*.png",
+              "spec/tasks/done/T209.poker-steps.md result verified line"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T215-unit-rows-deal-judge-texts",
+            "scenario": "The Divine Test deals a 3×3, 5×5 or 7×7 square by step, with the 1 at the top centre, and judges any magic arrangement.",
+            "steps": [
+              "Read the level rows for steps 1 to 5 (size, given, limit).",
+              "Deal 500 spread seeds per size (3×3, 5×5, 7×7) and sum every row, column and diagonal.",
+              "Give the challenger the mirror image of the dealt square and place its last tile.",
+              "Read the view and the failure message at steps 1, 3 and 5."
+            ],
+            "expected": "Rows hold size 3/5/5/7/7, given 0/8/0/12/0 and limit 10/30/30/60/60. Every dealt solution is magic with the 1 at the top centre, and 3×3 deals only the Lo Shu square and its mirror image. The mirror image passes and a non-magic full square does not. The texts read `N×N 시험판`, `1~N²` and the time.",
+            "observed": "Every case in packages/engine/test/games/magic.test.ts passes (28 tests). The step-3 golden reproduces its re-recorded fixture, and a computer challenger finishes at each of the five steps.",
+            "evidence": [
+              "packages/engine/test/games/magic.test.ts",
+              "packages/engine/test/golden/magic.json.gz",
+              "vibe check --tier task for T215: ok, exit 0"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T215-integration-browser-divine-test",
+            "scenario": "A challenger sees the 5×5 Divine Test board at the default step, and a visitor sees no board.",
+            "steps": [
+              "Open a casual room and start 신의 시험 at the default step.",
+              "Check the `5×5 시험판` label and the `숫자 타일 1~25를` text.",
+              "Place a tile and take it back through the tile box.",
+              "Check that a second seat sees no board."
+            ],
+            "expected": "The challenger sees the 5×5 board and the 1~25 tiles, and the placement and take-back work. The visitor sees no board or tiles.",
+            "observed": "Not run. This unit has no browser tool, and ARCH-3 leaves the Playwright run to CI.",
+            "evidence": [
+              "tests/e2e/games/magic.spec.ts updated to 5×5 and 1~25"
+            ],
+            "status": "not-run",
+            "reason": "No computer-use or browser tool in this unit. ARCH-3 says to push to main and read the E2E workflow result.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "The updated e2e spec is the existing coverage, so no extra suite was added."
+          },
+          {
+            "id": "T218-pieces-per-step",
+            "scenario": "Piece Puzzle deals 4, 5, 6, 7 or 8 pieces per step with the step's race cap",
+            "steps": [
+              "Create a piece-fit race at each step 1 to 5 over 200 seeds",
+              "Place every piece on its recorded solution",
+              "Compare the covered cells with the target silhouette and check that each piece is connected",
+              "Read the race deadline"
+            ],
+            "expected": "Pieces are 4, 5, 6, 7 and 8; they tile the silhouette exactly and each is connected; the cap is 15, 15, 15, 30 and 60 minutes",
+            "observed": "Passed in packages/engine/test/games/piece-steps.test.ts: 7 tests, 200 seeds at each of the five steps",
+            "evidence": [
+              "packages/engine/test/games/piece-steps.test.ts",
+              "packages/engine/test/games/piece-fit.test.ts",
+              "vibe check --tier task: typecheck and vitest passed; full packages/engine run 701 passed, 11 skipped"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T210-unit",
+            "scenario": "Flags step rows, board size, columns and step 5 look-alikes",
+            "steps": [
+              "Read the level rows for steps 1 to 5",
+              "Deal 200 seeds per step and count the board's options and columns",
+              "Count wrong flags in the targets' look-alike groups at step 5"
+            ],
+            "expected": "Rows match GAMES-10, the board always holds exactly `choices` options, columns are 3/4/4/5/5, and step 5 has at least 3 look-alikes per deal",
+            "observed": "All of it held in flag-steps.test.ts. The engine and contracts suites passed (826 tests) and the golden was re-recorded.",
+            "evidence": [
+              "packages/engine/test/games/flag-steps.test.ts",
+              "packages/engine/test/games/flag-memory.record.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T221-ac1",
+            "scenario": "Equation Code steps: bots of every level make a legal guess every turn at 5, 6, 7, 8 and 9 cells",
+            "steps": [
+              "Create 100 two-bot matches per cell count, rotating the five bot levels",
+              "Advance each match through its first three rounds",
+              "Check every guess in the history"
+            ],
+            "expected": "Every history line has a guess of exactly the step's length, made only of the 16 symbols",
+            "observed": "All 500 matches passed in equation-steps.test.ts",
+            "evidence": [
+              "packages/engine/test/games/equation-steps.test.ts",
+              "vibe check --tier task run, commit af7ce8b"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T221-ac2",
+            "scenario": "Equation Code e2e spec at step 3 (7 cells): seal stays private and a guess returns colour signals to both seats",
+            "steps": [
+              "Start Equation Code from a casual room at the default step 3",
+              "Seal a 7-cell equation on each seat",
+              "Submit a 7-character guess on each seat and read the signals"
+            ],
+            "expected": "Both seats see the 7칸 title, a wrong shape is refused, and the signals appear on both screens",
+            "observed": "Not run locally. ARCH-3 leaves the Playwright suite to CI after the push.",
+            "evidence": [
+              "tests/e2e/games/equation-code.spec.ts"
+            ],
+            "status": "not-run",
+            "reason": "No local e2e until launch (ARCH-3); the capable host's CI runs it on the pushed commit",
+            "replaces": [],
+            "stage": "post-land",
+            "required": true,
+            "owner": "CI",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T249-gate-batch",
+            "scenario": "The phase 2 batch gate (pnpm test) passes on the integration candidate that includes the T221 fixture rewrite",
+            "steps": [
+              "Run pnpm test once on the final integration candidate in the shared batch gate"
+            ],
+            "expected": "format:check, lint, typecheck and the Vitest projects all pass; no Prettier warning on packages/engine/test/fixtures/catalog.json",
+            "observed": "Not run in this unit: only prettier --check on the fixture, pnpm run format:check and the task-tier typecheck ran here on 107925ef99e8fd29b9f7e714a1b11daada4f5915, and all three passed",
+            "evidence": [
+              "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3f5631a2-ee5e-465d-b0c2-2761b6fe0f80.log"
+            ],
+            "status": "not-run",
+            "reason": "Full pnpm test is the shared final batch gate, owned by the host after the participating sessions are ready",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T222-unit-steps",
+            "scenario": "Color Link engine reads the step's board side, route length and colours",
+            "steps": [
+              "Create color-path at each of steps 1 to 5 and read size, reach and colours from the state",
+              "Declare a board whose rim pairs cross impossible, with a human prover conceding and with a computer prover",
+              "Trace a route of exactly the shortest length, then one cell short, as a human prover and as a computer prover",
+              "Deal two fixed pairs over 200 seeds per step",
+              "Play computer-vs-computer matches and time the advances that change the board"
+            ],
+            "expected": "Sizes are 5, 5, 6, 6, 7 and routes 4, 5, 5, 6, 6. An impossible declaration wins and a valid proof is accepted. A route one cell short is refused. Every seed deals within 60 tries. A computer's moving turn takes under 500 ms at the 95th percentile.",
+            "observed": "packages/engine/test/games/color-path-steps.test.ts: 27 tests pass. In the earlier measurement over 16 bot matches per step the slowest p95 was 1.7 ms (step 5, max 35 ms).",
+            "evidence": [
+              "packages/engine/test/games/color-path-steps.test.ts",
+              "packages/engine/test/golden/color-path.json.gz"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-08T12:12:10.358Z",
+    "deadline": "2026-12-08T22:00:00+09:00",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "0abe0b34-c8b7-4ea0-9426-905aacdde6e8",
