@@ -102,17 +102,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T259 | wallai | gusta-session-start-wallai-d5c9d98e | 165a041065ef | 2026-12-08T13:09Z |
-| T236 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 2026-12-08T13:10Z |
-| T205 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 001867df1011 | 2026-12-08T13:32Z |
-| T206 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | ed20a7f437b0 | 2026-12-08T13:45Z |
-| T219 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 4a84261f45ac | 2026-12-08T13:52Z |
-| T220 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 2026-12-08T13:59Z |
-| T223 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2b04ecc0fd13 | 2026-12-08T14:41Z |
-| T260 | wallai | gusta-session-start-wallai-d5c9d98e | 7cd9c7e83d58 | 2026-12-08T14:44Z |
-| T261 | wallai | gusta-session-start-wallai-d5c9d98e | e8ef0ffb3de3 | 2026-12-08T14:49Z |
-| T262 | wallai | gusta-session-start-wallai-d5c9d98e | 4130e2b33c28 | 2026-12-08T14:56Z |
-| T263 | wallai | gusta-session-start-wallai-d5c9d98e | be1f25f3e9dc | 2026-12-08T14:57Z |
 
 ## log
 - 261208 T263 done
