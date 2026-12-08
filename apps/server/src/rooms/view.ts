@@ -25,6 +25,7 @@ function playerView(player: Player): RoomView['players'][number] {
     gameScores: player.gameScores,
     playing: true,
     ...(player.bot && { botDifficulty: player.botDifficulty ?? null }),
+    ...(player.bot && player.botAi && { botAi: player.botAi }),
     pieces: player.pieces,
     pieceReserved: player.pieceReserved,
     pieceBonus: player.pieceBonus,

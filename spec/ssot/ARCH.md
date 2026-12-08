@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r9 | Runtime, serving, game source review, and verification
+> r10 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -59,8 +59,16 @@
   - outside the workflow, by hand: the edge Caddy fragment and its domain variable in /srv/edge, and the DNS records
   - a scheduled workflow checks the health endpoint every 30 minutes and a failed run notifies the owner through GitHub; logs stay in Docker on the VPS; no external error tracking
 - ARCH-13 [x] Build the workspace beside the legacy site and switch the domain once ← done: the domain serves the workspace and the legacy site is removed
+- ARCH-14 [o] Secrets and paid external calls stay in apps/server ← the repository and the web bundle are public →!ADMIN
+  - api reads `ADMIN_PASSWORD_HASH`, `ADMIN_TOKEN_SECRET` and `OPENROUTER_API_KEY` from its environment; deploy/next/compose.yml passes each from the VPS `.env` when set. None is committed, logged or sent to a client
+  - the admin password exists only as a salted scrypt hash: a committed default that `ADMIN_PASSWORD_HASH` replaces. Admin login runs over the WebSocket after `hello`, with failed attempts limited
+  - admin status is an HMAC token bound to the device ID, kept in localStorage `brain-games-admin` beside the device ID and sent with `hello`; a connection whose token checks out is admin until it logs out →!ARCH-8
+  - the OpenRouter decision API is called only from apps/server, through an injected decision client with a timeout; engines stay pure and synchronous and expose the legal options and the built-in move →=ARCH-6 →=ARCH-7
+  - without `OPENROUTER_API_KEY` the server starts and serves every room; each decision reports a missing key
+  - tests and CI use a fake decision client and never call the real API
 
 ## chg
+- r10 261208 ARCH-14+ server-only secrets (admin password hash, admin token secret, OpenRouter key), admin token in `hello`, decision API only behind an injected server client; tests use a fake.
 - r9 261208 ARCH-8✎ device ID key `brain-games-id`→`brain-games-device`; any held seat → `seatHeld` became same device and tab ID takes the seat over; added a tab ID in `hello`, app-level `ping`/`pong` liveness, and a failing request no longer ends the process.
 - r8 261208 ARCH-3✎ batch `pnpm test` and local e2e before push → `pnpm test` only; until launch e2e runs only in CI and its result is read after the push to main.
 - r7 261208 ARCH-1- legacy buildless site removed. ARCH-13- side-by-side build and one domain switch done. ARCH-3✎ CI `pnpm test` and e2e:ci both on every push → `pnpm test` gates the deploy, e2e:ci in its own workflow until launch. ARCH-6✎ ARCH-7✎ ARCH-8✎ ARCH-11✎ ARCH-12✎ legacy and cutover wording dropped; golden records stay as fixtures.

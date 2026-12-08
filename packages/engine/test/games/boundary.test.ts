@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import engine from '../../src/games/boundary.ts';
+import engine, { aiActor, aiOptions, builtInActions } from '../../src/games/boundary.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
-import { isRejection } from '../../src/types.ts';
+import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
 import {
   asRecorded,
@@ -80,5 +80,137 @@ describe('boundary golden records', () => {
       expect(room.messages[index]).toBe(`영역 ${String(points)}칸`);
       expect(room.pieces[index]).toBe(legacy.pieces[id] ?? 0);
     }
+  });
+});
+
+describe('boundary AI seats', () => {
+  const seats = (count: number): SeatInfo[] =>
+    Array.from({ length: count }, (_, index) => ({
+      name: `p${String(index)}`,
+      bot: index > 0,
+      ...(index > 0 && { ai: true }),
+    }));
+  const start = (seed: number, count = 2): State => engine.create({}, seed, seats(count), 0).state;
+  const accepted = (
+    state: State,
+    seat: number,
+    action: Record<string, unknown>,
+    now = 0,
+  ): State => {
+    const next = engine.act(state, seat, action, now);
+    if (isRejection(next)) throw new Error(next.reason);
+    return next.state;
+  };
+  const aiSeat = (state: State): number => {
+    const seat = aiActor(state);
+    if (seat === null) throw new Error('no AI turn is open');
+    return seat;
+  };
+  const toTurn = (seed: number): State => {
+    let state = start(seed);
+    while (state.phase === 'setup') {
+      const seat = Number(defined(state.setup[state.index]).slice(1));
+      state = accepted(state, seat, defined(builtInActions(state)[0]));
+    }
+    return state;
+  };
+
+  it('waits the turn limit for an AI seat and plays the expert move when it runs out', () => {
+    const state = start(3);
+    const open = aiActor(state);
+    expect(open).not.toBeNull();
+    expect(state.seats.every((seat) => seat.ai === undefined || seat.ai)).toBe(true);
+    expect(state.dueAt).toBe(90000);
+    expect(JSON.stringify(engine.advance(state, 89999).state)).toBe(JSON.stringify(state));
+    const expected = defined(builtInActions(state)[0]);
+    const timed = engine.advance(state, 90000).state;
+    const placed = defined(timed.pieces.at(-1));
+    expect(placed.cell).toBe(expected.cell);
+    expect(placed.kind).toBe(expected.kind);
+  });
+
+  it('accepts an AI seat acting like a person and builds the expert wall when its limit runs out mid-turn', () => {
+    let state = toTurn(5);
+    expect(state.phase).toBe('move');
+    for (let guard = 0; guard < 12 && state.phase !== 'finished'; guard += 1) {
+      const seat = aiActor(state);
+      if (seat === null) {
+        state = engine.advance(state, state.dueAt ?? 0).state;
+        continue;
+      }
+      const [first] = defined(aiOptions(state)[0]?.actions);
+      state = accepted(state, seat, defined(first), state.dueAt ?? 0);
+      if (state.phase === 'wall') {
+        const late = engine.advance(state, state.dueAt ?? 0).state;
+        expect(late.walls.length).toBe(state.walls.length + 1);
+      }
+    }
+  });
+
+  it('lists every legal placement and every move with each wall its destination allows', () => {
+    for (const seed of [1, 2, 3]) {
+      let state = start(seed, 3);
+      const seat = aiSeat(state);
+      const options = aiOptions(state);
+      const kinds = state.phase === 'setup' ? 2 : 1;
+      expect(seat).toBeGreaterThanOrEqual(0);
+      expect(options.length).toBe(49 * kinds);
+      expect(new Set(options.map((option) => option.id)).size).toBe(options.length);
+      expect(defined(options[0]).text).toMatch(/^place (round|square) pawn at [a-g][1-7]$/);
+      state = toTurn(seed);
+      const turn = aiOptions(state);
+      const seatIndex = aiSeat(state);
+      expect(turn.length).toBeGreaterThan(0);
+      const walls = new Set(turn.map((option) => (option.actions[1] as { edge: string }).edge));
+      expect(walls.size).toBeGreaterThan(0);
+      for (const option of turn) {
+        let next = state;
+        for (const action of option.actions)
+          next = accepted(next, seatIndex, action, state.dueAt ?? 0);
+        expect(next.turn).toBeGreaterThan(state.turn);
+      }
+      expect(turn.some((option) => option.text.includes('break wall'))).toBe(
+        state.seats[seatIndex]?.breaker === true &&
+          turn.some((option) => (option.actions[0] as { break?: string }).break !== undefined),
+      );
+    }
+  });
+
+  it('lists nothing outside an AI turn', () => {
+    const state = start(4);
+    const human = state.seats.findIndex((seat) => !seat.ai);
+    const other = { ...state, index: state.setup.indexOf(defined(state.seats[human]).id) };
+    expect(aiActor(other)).toBeNull();
+    expect(aiOptions(other)).toEqual([]);
+  });
+
+  it('gives the expert actions without touching the state, and act accepts them', () => {
+    for (const seed of [6, 7]) {
+      const state = toTurn(seed);
+      const before = JSON.stringify(state);
+      const actions = builtInActions(state);
+      expect(JSON.stringify(state)).toBe(before);
+      expect(actions.map((action) => action.action)).toEqual(['move', 'wall']);
+      let next = state;
+      for (const action of actions) next = accepted(next, aiSeat(state), action);
+      expect(next.turn).toBeGreaterThan(state.turn);
+      expect(JSON.stringify(builtInActions(state))).toBe(JSON.stringify(actions));
+    }
+  });
+
+  it('leaves seats without ai as they were', () => {
+    const plain = engine.create(
+      {},
+      9,
+      [
+        { name: 'a', bot: true },
+        { name: 'b', bot: true },
+      ],
+      0,
+    ).state;
+    expect(plain.seats.some((seat) => 'ai' in seat)).toBe(false);
+    expect(aiActor(plain)).toBeNull();
+    expect(plain.dueAt).toBeLessThan(90000);
+    expect(engine.view(plain, 'spectator').seats.every((seat) => !('ai' in seat))).toBe(true);
   });
 });

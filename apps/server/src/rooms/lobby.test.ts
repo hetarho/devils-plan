@@ -191,6 +191,54 @@ describe('host, bot seats and bot levels', () => {
   });
 });
 
+describe('AI seats (ADMIN-2)', () => {
+  const botTwo = () => {
+    const { lobby } = setup();
+    const host = lobby.create({ title: 'AI', name: '호스트' }, PHONE);
+    lobby.setSeat(host, { slot: 2, occupied: true });
+    return { lobby, host };
+  };
+
+  it('keeps an admin host AI choice on the seat until a level or null replaces it', () => {
+    const { lobby, host } = botTwo();
+    lobby.setBotLevel(host, { slot: 2, difficulty: 'beginner' });
+    lobby.setBotLevel(host, { slot: 2, difficulty: 'ai-liquid' }, true);
+    expect(lobby.view(host).players[1]).toMatchObject({
+      botAi: 'ai-liquid',
+      botDifficulty: 'beginner',
+    });
+    // The choice survives a store round trip (one JSON row per room, ARCH-9).
+    const restored = JSON.parse(JSON.stringify(host.room)) as typeof host.room;
+    expect(restored.players[1]?.botAi).toBe('ai-liquid');
+    expect(lobby.view(host).players[0]).not.toHaveProperty('botAi');
+
+    lobby.setBotLevel(host, { slot: 2, difficulty: 'expert' });
+    expect(lobby.view(host).players[1]).not.toHaveProperty('botAi');
+    lobby.setBotLevel(host, { slot: 2, difficulty: 'ai-jev' }, true);
+    lobby.setBotLevel(host, { slot: 2, difficulty: null });
+    expect(lobby.view(host).players[1]).not.toHaveProperty('botAi');
+  });
+
+  it('refuses an AI choice from a non-admin or without a seat, and changes nothing', () => {
+    const { lobby, host } = botTwo();
+    expect(
+      refusal(() => {
+        lobby.setBotLevel(host, { slot: 2, difficulty: 'ai-jev' });
+      }),
+    ).toEqual([403, '관리자만 AI를 고를 수 있어요.']);
+    for (const admin of [true, false]) {
+      expect(
+        refusal(() => {
+          lobby.setBotLevel(host, { difficulty: 'ai-jev' }, admin);
+        })[0],
+      ).toBe(admin ? 400 : 403);
+    }
+    expect(host.room.players[1]?.botAi).toBeUndefined();
+    expect(host.room.settings.botDifficulty).toBe('normal');
+    expect(host.room.settings).not.toHaveProperty('botAi');
+  });
+});
+
 describe('leaving', () => {
   it('passes the host to the first human and closes a room with only bots left', () => {
     const { lobby, store } = setup();

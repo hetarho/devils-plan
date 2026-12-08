@@ -4,6 +4,7 @@ import {
   type ServerMessage,
   clientMessageSchema,
 } from '@archive/contracts';
+import type { Admin } from '../admin.ts';
 import { type Lobby, type Room, RoomError, type Seat, need } from '../rooms/index.ts';
 
 // The connections of every open app and what they hold: the device, at most one seat, and the
@@ -19,6 +20,8 @@ export interface Peer {
 export interface RequestContext<M extends ClientMessage = ClientMessage> {
   seat: Seat;
   message: M;
+  /** Whether the connection that sent the request is admin (ADMIN-1). */
+  admin: boolean;
   reply(message: ServerMessage): void;
   publish(room: Room): void;
 }
@@ -42,6 +45,8 @@ export interface HubDeps {
    * removes the seat.
    */
   beforeLeave?: (seat: Seat) => void;
+  /** Checks admin passwords and tokens; without it no connection can become admin. */
+  admin?: Admin | undefined;
   /** Where an unexpected request failure is logged; defaults to `console.error`. */
   log?: (...args: unknown[]) => void;
 }
@@ -57,12 +62,18 @@ interface State {
   deviceId: string | null;
   tab: string | null;
   seat: Seat | null;
+  /** Set by a right password or a valid token; the server's only source of admin status (ADMIN-1). */
+  admin: boolean;
+  /** Names this connection in the admin login limit. */
+  id: string;
 }
 
 const UNREADABLE = '요청 값을 읽을 수 없습니다.';
 const HELLO_FIRST = '연결을 확인하지 못했어요. 페이지를 새로 고쳐 주세요.';
 const NOT_SEATED = '방에 다시 입장해 주세요.';
 const ALREADY_SEATED = '이미 방에 입장해 있어요.';
+const ADMIN_OUTSIDE_ROOM = '방에서 나온 뒤에 관리자 모드를 바꿀 수 있어요.';
+const ADMIN_OFF = '관리자 모드를 쓸 수 없어요.';
 const UNSUPPORTED = '아직 처리할 수 없는 요청이에요.';
 const FAILED = '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
 
@@ -74,12 +85,14 @@ export function createHub({
   handlers = {},
   view,
   beforeLeave,
+  admin,
   log = console.error,
 }: HubDeps) {
   const viewOf = view ?? ((seat: Seat) => lobby.view(seat));
   const connections = new Set<State>();
   /** Which connection holds each seat, so one seat is open in one tab at a time (PLAY-13). */
   const holders = new Map<string, State>();
+  let connectionCount = 0;
 
   function hold(state: State, seat: Seat): void {
     state.seat = seat;
@@ -111,7 +124,14 @@ export function createHub({
     need(state.deviceId === null, 409, HELLO_FIRST);
     state.deviceId = message.deviceId;
     state.tab = message.tab ?? null;
-    state.peer.send({ type: 'welcome', version, deviceId: message.deviceId });
+    // The token is checked against this hello's own device ID, so one device's token never works for another.
+    state.admin = !!message.admin && !!admin?.verifyToken(message.deviceId, message.admin);
+    state.peer.send({
+      type: 'welcome',
+      version,
+      deviceId: message.deviceId,
+      ...(state.admin ? { admin: true } : {}),
+    });
     if (!message.resume) return;
     const seat = lobby.resume(message.resume.room, message.resume.token, message.deviceId);
     const holder = holders.get(seatKey(seat.room, seat.self.id));
@@ -132,6 +152,19 @@ export function createHub({
     state.peer.send({ type: 'view', view: viewOf(seat) });
   }
 
+  async function adminLogin(
+    state: State,
+    deviceId: string,
+    message: Extract<ClientMessage, { type: 'admin.login' }>,
+  ): Promise<void> {
+    need(admin, 400, ADMIN_OFF);
+    const result = await admin.login(deviceId, state.id, message.password);
+    if (!connections.has(state)) return;
+    need(result.ok, 403, result.ok ? '' : result.message);
+    state.admin = true;
+    state.peer.send({ type: 'admin', admin: true, token: result.token });
+  }
+
   function seated(state: State, message: ClientMessage): void {
     const { seat } = state;
     need(seat, 403, NOT_SEATED);
@@ -149,7 +182,7 @@ export function createHub({
         publish(seat.room);
         return;
       case 'room.botLevel':
-        lobby.setBotLevel(seat, message);
+        lobby.setBotLevel(seat, message, state.admin);
         publish(seat.room);
         return;
       default: {
@@ -158,6 +191,7 @@ export function createHub({
         handler({
           seat,
           message,
+          admin: state.admin,
           reply: (reply) => {
             state.peer.send(reply);
           },
@@ -167,13 +201,20 @@ export function createHub({
     }
   }
 
-  function dispatch(state: State, message: ClientMessage): void {
+  function dispatch(state: State, message: ClientMessage): Promise<void> | void {
     if (message.type === 'hello') {
       hello(state, message);
       return;
     }
     const { deviceId } = state;
     need(deviceId !== null, 400, HELLO_FIRST);
+    if (message.type === 'admin.login' || message.type === 'admin.logout') {
+      need(!state.seat, 409, ADMIN_OUTSIDE_ROOM);
+      if (message.type === 'admin.login') return adminLogin(state, deviceId, message);
+      state.admin = false;
+      state.peer.send({ type: 'admin', admin: false });
+      return;
+    }
     if (message.type === 'room.join') {
       need(!state.seat, 409, ALREADY_SEATED);
       const joined = lobby.join(message.room, message.name, deviceId);
@@ -185,12 +226,42 @@ export function createHub({
     seated(state, message);
   }
 
+  /** Refuses a failed request to its sender; the hub keeps serving (ARCH-8). The body is never logged. */
+  function refuse(state: State, request: string, error: unknown): void {
+    if (error instanceof RoomError) {
+      state.peer.send({ type: 'error', message: error.message, request });
+      return;
+    }
+    log('request failed', { request, room: state.seat?.room.code ?? null }, error);
+    state.peer.send({ type: 'error', message: FAILED, request });
+  }
+
   return {
     publish,
 
+    /** Sends `notice` to the room's admin connections only; every other connection hears nothing (ADMIN-4). */
+    notifyAdmins(room: Room, text: string): void {
+      for (const state of connections) {
+        if (state.admin && state.seat?.room.code === room.code) {
+          state.peer.send({ type: 'notice', text });
+        }
+      }
+    },
+
+    /** Whether the connection holding this seat is admin; T228 and T229 read it. */
+    isAdmin: (seat: Seat) => holders.get(seatKey(seat.room, seat.self.id))?.admin === true,
+
     /** Opens a connection for a socket; nothing reaches it before its `hello`. */
     connect(peer: Peer): Connection {
-      const state: State = { peer, deviceId: null, tab: null, seat: null };
+      connectionCount += 1;
+      const state: State = {
+        peer,
+        deviceId: null,
+        tab: null,
+        seat: null,
+        admin: false,
+        id: String(connectionCount),
+      };
       connections.add(state);
       return {
         receive(text) {
@@ -211,15 +282,14 @@ export function createHub({
             return;
           }
           try {
-            dispatch(state, parsed.data);
-          } catch (error) {
-            if (error instanceof RoomError) {
-              peer.send({ type: 'error', message: error.message, request });
-              return;
+            const pending = dispatch(state, parsed.data);
+            if (pending) {
+              pending.catch((error: unknown) => {
+                if (connections.has(state)) refuse(state, request, error);
+              });
             }
-            // A failure outside the room rules is refused to its sender; the hub keeps serving (ARCH-8).
-            log('request failed', { request, room: state.seat?.room.code ?? null }, error);
-            peer.send({ type: 'error', message: FAILED, request });
+          } catch (error) {
+            refuse(state, request, error);
           }
         },
         close() {

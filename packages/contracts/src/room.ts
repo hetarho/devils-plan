@@ -36,6 +36,18 @@ export const roomModeSchema = z.enum(ROOM_MODES);
 export type RoomMode = z.infer<typeof roomModeSchema>;
 export const gameLevelSchema = z.enum(GAME_LEVEL_IDS);
 export const botLevelSchema = z.enum(BOT_LEVEL_IDS as readonly [BotLevel, ...BotLevel[]]);
+
+/** AI computer players, in menu order; Jev 1.14 is the recommended first choice (ADMIN-2). */
+export const AI_BOTS = Object.freeze([
+  { id: 'ai-jev', label: 'AI · Jev 1.14', model: 'typesafe/jev-1.14' },
+  { id: 'ai-pplx', label: 'AI · Perplexity Decider', model: 'perplexity/pplx-decider-v1.2' },
+  { id: 'ai-liquid', label: 'AI · Liquid d1.3-ultra', model: 'liquid/d1.3-ultra' },
+] as const);
+export const aiBotSchema = z.enum(['ai-jev', 'ai-pplx', 'ai-liquid']);
+export type AiBot = z.infer<typeof aiBotSchema>;
+export const isAiBot = (value: unknown): value is AiBot => aiBotSchema.safeParse(value).success;
+/** The games that accept an AI seat (ADMIN-2). */
+export const AI_GAMES = ['boundary'] as const;
 export const roomStageSchema = z.enum([
   'lobby',
   'question',
@@ -55,6 +67,8 @@ export const roomSettingsSchema = z.looseObject({
   capacity: z.int().min(1).max(16),
   startingPieces: z.int().min(0).max(10),
   botDifficulty: botLevelSchema.optional(),
+  /** Practice fill only (ADMIN-2). */
+  botAi: aiBotSchema.optional(),
   mode: roomModeSchema.optional(),
   matchVariant: z.string().optional(),
   stakes: z.unknown().optional(),
@@ -68,6 +82,8 @@ export const playerViewSchema = z.looseObject({
   bot: z.boolean(),
   /** A bot seat's own level; null follows the room default (GAMES-11). */
   botDifficulty: botLevelSchema.nullable().optional(),
+  /** A bot seat's AI choice, replacing its level (ADMIN-2). */
+  botAi: aiBotSchema.optional(),
   playing: z.boolean(),
   score: z.number(),
   gameScores: z.array(z.number()),

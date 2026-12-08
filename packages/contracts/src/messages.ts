@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { gameActionSchema } from './match-view.ts';
 import {
+  aiBotSchema,
   botLevelSchema,
   gameLevelSchema,
   playerNameSchema,
@@ -18,6 +19,8 @@ export const buildVersionSchema = z.string().min(1).max(64);
 export const deviceIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/);
 /** The random tab ID kept in sessionStorage across a reload of one tab (ARCH-8, PLAY-13). */
 export const tabIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/);
+/** Admin status token: base64url HMAC-SHA256 bound to the device ID (ARCH-14). */
+export const adminTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 
 /** Where a round-scoped request was made; a request for another match, game or round is stale. */
 const roundRef = {
@@ -36,7 +39,10 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     tab: tabIdSchema.optional(),
     version: buildVersionSchema,
     resume: z.object({ room: roomCodeSchema, token: seatTokenSchema }).optional(),
+    admin: adminTokenSchema.optional(),
   }),
+  message('admin.login', { password: z.string().min(1).max(128) }),
+  message('admin.logout', {}),
   message('room.join', { room: roomCodeSchema, name: playerNameSchema }),
   message('room.leave', {}),
   /** App-level liveness check, answered with `pong`, also before `hello` (PLAY-15). */
@@ -46,12 +52,13 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     difficulty: gameLevelSchema.optional(),
     matchVariant: z.string().optional(),
     botDifficulty: botLevelSchema.optional(),
+    botAi: aiBotSchema.optional(),
   }),
   message('room.seat', { slot: z.int().min(1).max(16), occupied: z.boolean() }),
   /** Without `slot` sets the room default; null returns a bot seat to the default (GAMES-11). */
   message('room.botLevel', {
     slot: z.int().min(1).max(16).optional(),
-    difficulty: botLevelSchema.nullable(),
+    difficulty: z.union([botLevelSchema, aiBotSchema]).nullable(),
   }),
   message('room.pieces', { gameIndex: z.int().nonnegative(), use: z.boolean() }),
   message('room.reveal', roundRef),
@@ -83,7 +90,15 @@ export const rejectionCodeSchema = z.enum(['invalid_move', 'unavailable_move', '
 
 export const serverMessageSchema = z.discriminatedUnion('type', [
   /** The first reply; a web build with another version reloads at its next screen change (PLAY-14). */
-  message('welcome', { version: buildVersionSchema, deviceId: deviceIdSchema }),
+  message('welcome', {
+    version: buildVersionSchema,
+    deviceId: deviceIdSchema,
+    admin: z.boolean().optional(),
+  }),
+  /** Answers `admin.login` or `admin.logout`; a failed login answers `error` instead (ADMIN-1). */
+  message('admin', { admin: z.boolean(), token: adminTokenSchema.optional() }),
+  /** An admin-only notice, such as an AI turn's fallback (ADMIN-4). */
+  message('notice', { text: z.string().min(1).max(200) }),
   /** The whole room as this viewer sees it, after every change and on (re)connect (ARCH-8). */
   message('view', { view: roomViewSchema }),
   /** Seat token for a join, kept with the device ID to resume the seat (PLAY-13). */

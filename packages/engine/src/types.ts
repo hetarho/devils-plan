@@ -18,6 +18,8 @@ export interface SeatInfo {
   bot: boolean;
   /** The seat's own computer level; a seat without one uses the room's bot default (GAMES-11). */
   botDifficulty?: BotLevel;
+  /** The server drives this seat through a decision model (ARCH-14). Only Wall Go reads it; other engines ignore it. */
+  ai?: boolean;
 }
 
 /** A next state and the next time `advance` must run, or null when nothing is scheduled. */

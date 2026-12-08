@@ -16,10 +16,11 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 9 | 9 | - | 0 |
+| ARCH | 10 | 10 | - | 0 |
 | DESIGN | 11 | 11 | - | 0 |
 | GAMES | 35 | 35 | - | 0 |
 | PLAY | 17 | 17 | - | 1 |
+| ADMIN | 1 | 1 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -55,4 +56,5 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
 
 ## next
+- gusta-implement-task T205 T219
 - gusta-implement-task T200

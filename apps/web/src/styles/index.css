@@ -7,6 +7,7 @@
 @import './modes.css';
 @import './effects.css';
 @import './sheet.css';
+@import '../themes/workspace.css';
 
 @theme inline {
   --color-ink: var(--ink);
