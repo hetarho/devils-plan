@@ -1691,8 +1691,8 @@
       "branch": "gusta-session-start-start-34c41dc5",
       "head": "4d5836e660380305daad7b4f69cfba64abdeea61",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T13:15:19.876Z",
+      "status": "landed",
+      "at": "2026-12-08T01:44:47.269Z",
       "agentChecks": [
         {
           "id": "T133-golden-27",
@@ -1741,7 +1741,14 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "adcb07766ebad0454cb2f5976930a74d656f4135",
+      "reconciled": {
+        "at": "2026-12-08T01:44:47.269Z",
+        "from": "paused",
+        "reason": "owner 261208 cleanup: paused session, its work is already in main (cut holds only a stop report)",
+        "verified": false
+      }
     },
     "1fbc4a04a7d592cc38dc5547": {
       "id": "1fbc4a04a7d592cc38dc5547",
