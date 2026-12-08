@@ -57,6 +57,7 @@
 - 261208 suggest GAMES-16: T234 builder result for T235 and the owner: with one global curve fitted on the 54 broadcast clues, whole-answer held-out runs reach 95 percent on only 3 of the 21 clues at 95 or more (r33 balanced model: 16 of 21), with 2 of 33 premature, and the full build leaves 59 of 500 answers with no hint at 95 percent (median 2, most 56). The curve is the closest non-decreasing fit, so it stays low at the top where the similarity ranks the broadcast clues loosely. GAMES-16 allows no gate or floor, so more 95 percent hints would have to come from a better answer-level signal or more broadcast clues. WS-353 Spearman is 0.687 (fastText 0.631).
 - 261208 decided ADMIN-8 T255: 3인 판 AI 질문지의 rival 수치는? → 가장 큰 상대의 값(실측은 2인 LLM만) (alt: 상대별로 모두 표시 | 상대 합계)
 - 261208 suggest ARCH-3: move task check `sh -c 'pnpm run --if-present typecheck && pnpm eslint packages/engine/src packages/engine/test && pnpm vitest run packages/engine'` to the final gate (ARCH batch): it averaged 71s over 2 runs
+- 261208 decided GAMES-14 T254: expert가 3수 읽기로 강해지면 hard와의 차이가 커지는데 hard도 바꿀까? → 이번에는 hard·배치·평가 함수를 바꾸지 않는다 (alt: hard를 2수 읽기 상위 8·응수 4로 올림 | hard를 3수 좁게(6,4,3)로)
 
 ## unlanded
 | id | tag | branch | commit | at |
