@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T205 | Loop Fence: unique-solution puzzles with winding loops | GAMES | - | todo | - |
 | T206 | Loop Fence steps: 4×4 to 10×10, race cap and phone fit | GAMES DESIGN | T204 T205 | todo | - |
 | T219 | Symmetry Puzzle library: three-piece sets and an easier green | GAMES | - | todo | - |
 | T220 | Symmetry Puzzle steps: colours and pieces by step | GAMES DESIGN | T204 T219 | todo | - |
@@ -34,6 +33,6 @@
 | T259 | Wall Go expert bot: equal best values go to the first root | GAMES ARCH | - | todo | - |
 
 ## next
-- gusta-implement-task T205
-- gusta-implement-task T205 T219
+- gusta-implement-task T206
+- gusta-implement-task T219
 - gusta-implement-task T259
