@@ -128,13 +128,13 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
     ),
   ),
   'flag-memory': values(
-    entry('seen', '보는 국기', '개', [6, 6, 10, 12, 12], 'up'),
-    entry('duration', '한 장 보는 시간', '초', [1.7, 1.7, 1, 1, 1], 'down'),
+    entry('seen', '보는 국기', '개', [5, 6, 8, 10, 10], 'up'),
+    entry('duration', '한 장 보는 시간', '초', [2, 1.5, 1.2, 1, 1], 'down'),
     // GAMES-10: three passes at every step.
     entry('repeats', '국기 영상 반복', '번', [3, 3, 3, 3, 3], 'down'),
-    entry('choices', '보기', '개', [12, 12, 25, 30, 30], 'up'),
-    entry('picks', '찾을 국기', '개', [3, 3, 5, 6, 6], 'up'),
-    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, true, true], 'on'),
+    entry('choices', '보기', '개', [9, 12, 16, 25, 25], 'up'),
+    entry('picks', '찾을 국기', '개', [3, 3, 4, 5, 5], 'up'),
+    entry('lookalike', '비슷한 국기끼리 출제', '', [false, false, false, false, true], 'on'),
   ),
   // GAMES-10: 9, 12 and 16 face-up cards, shown for 30 seconds and then 25 and 20 at the broadcast's 16 cards.
   'memory-hands': values(

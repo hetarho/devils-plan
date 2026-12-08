@@ -84,9 +84,16 @@ describe('flag-memory golden records', () => {
   });
 
   it('plays an extra round for a tie at the fewest hits and gives the room its result', () => {
-    const record = defined(records[1]);
-    const last = record.steps.length - 1;
-    const state = stateAt(asRecorded(engine), record, last) as Parameters<typeof engine.result>[0];
+    const ended = records.map((record) => {
+      const last = record.steps.length - 1;
+      return {
+        record,
+        last,
+        state: stateAt(asRecorded(engine), record, last) as Parameters<typeof engine.result>[0],
+      };
+    });
+    const tied = defined(ended.find(({ state }) => state.flagTieRound !== undefined));
+    const { record, last, state } = tied;
     expect(state.flagTieRound).toBe(3);
     const legacy = defined(record.steps[last]).result as {
       score: number;
