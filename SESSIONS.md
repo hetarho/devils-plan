@@ -57,6 +57,7 @@
 | T203 | go1208 | gusta-session-start-go1208-6a5163c0 | 915a3d1e1397 | 2026-12-08T07:05Z |
 
 ## log
+- 261208 ADMIN r3 (ADMIN-5✎ ADMIN-6+) tasked: T244 server+contracts, T245 web (dep T244)
 - 261208 gusta-update-ssot ADMIN start (request: admin closes rooms from the room list)
 - 261208 T243 done
 - 261208 T203 done
@@ -76,4 +77,3 @@
 - 261208 gusta-create-task GAMES r34 → T234 T235 T236; ideation hidden-word-natural-similarity converted
 - 261208 gusta-update-ssot GAMES r35 GAMES-10✎ GAMES-1✎ spot-redesign; doing-affected: T211 T212 T213 todo (replaced next)
 - 261208 gusta-create-task GAMES start
-- 261208 T233 done
