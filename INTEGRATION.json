@@ -2390,10 +2390,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-go1208-6a5163c0",
-      "head": "4915a62cb27f0ccdf78068419707f02ab8eab0f7",
+      "head": "7823d04f642e532eb269124998a243feab24e8eb",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T09:08:28.977Z",
+      "at": "2026-12-08T09:08:59.739Z",
       "agentChecks": [
         {
           "id": "T202-wallgo-picker-no-steps",
@@ -2521,6 +2521,46 @@
           "reason": "이 단위에 computer-use 도구가 없으며 게임 화면에는 T213과 T237이 필요합니다.",
           "replaces": [],
           "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T237-frames",
+          "scenario": "Spot the Difference board keeps one size and fits without scrolling at 390×664, 768×1024 and 1280×800 through look, blank, marking and review",
+          "steps": [
+            "Start a two-seat room with 달라진 그림 찾기 at step 3, set the host viewport",
+            "Record the board box and scroll state in look, blank, mark and review"
+          ],
+          "expected": "Same board box in all four phases, document scroll 0, no inner scroll area, action button inside the viewport",
+          "observed": "Board box identical across the phases at all three widths, docScroll 0, no scrolling elements, button inside the viewport. A first run found a 17 px shift at 390 from a wrapping status line; fixed with a fixed-height head and rerun.",
+          "evidence": [
+            "temporary Playwright frame spec, since deleted; screenshots .tmp/spot-390-mark.png and .tmp/spot-1280-review.png read"
+          ],
+          "status": "pass",
+          "reason": "Headless Chromium via Playwright, not computer use; hit styling not seen live, only misses.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T237-e2e-ci",
+          "scenario": "CI e2e of the rewritten spot-diff spec on Chromium and WebKit after the push",
+          "steps": [
+            "Push to main",
+            "Read the E2E workflow result for the commit"
+          ],
+          "expected": "spot-diff.spec.ts passes",
+          "observed": "Not run. Chromium passed locally once.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration and post-land stage belongs to the host",
+          "replaces": [],
+          "stage": "post-land",
           "required": true,
           "owner": "host",
           "candidate": null,
