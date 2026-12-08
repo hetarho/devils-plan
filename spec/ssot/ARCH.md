@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r7 | Runtime, serving, game source review, and verification
+> r8 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -7,8 +7,8 @@
 - ARCH-3 [o] Verify puzzle invariants, independent room participants, and browser completion of the solo and room flows. `pnpm test` runs the typecheck, lint, format check and Vitest projects; the e2e scripts run Playwright (→~ARCH-11).
   - prepare: `pnpm run --if-present setup`
   - task, before each done commit: `pnpm run --if-present typecheck`
-  - Run the focused tests that cover the changed behavior and the task's acceptance. For new Playwright specs, check discovery at the task stage and hand browser execution to the final integration gate.
-  - batch, once on the final integration candidate before code push: `pnpm test` `pnpm run --if-present e2e`
+  - Run the focused tests that cover the changed behavior and the task's acceptance. For new Playwright specs, check discovery at the task stage and leave browser execution to CI.
+  - batch, once on the final integration candidate before code push: `pnpm test`. Until launch no session runs the e2e scripts locally: push to main, then read the E2E workflow's result for that commit and fix what it reports ← a local browser run held each push for many minutes (owner 261208)
   - CI, on every push and pull request that changes code: `pnpm test` gates the deploy; `pnpm run --if-present e2e:ci` runs in its own workflow and does not gate the deploy until launch ← a deploy waited about 30 minutes on the browser suite
 - ARCH-4 [o] For every game derived from a reference, record verification evidence before implementing its rules.
   - Record the episode and time or a direct rules reference alongside each core mechanic. Mark which facts were observed in the footage, stated in the rules or subtitles, supplied by the owner, or established for this site.
@@ -57,4 +57,5 @@
 - ARCH-13 [x] Build the workspace beside the legacy site and switch the domain once ← done: the domain serves the workspace and the legacy site is removed
 
 ## chg
+- r8 261208 ARCH-3✎ batch `pnpm test` and local e2e before push → `pnpm test` only; until launch e2e runs only in CI and its result is read after the push to main.
 - r7 261208 ARCH-1- legacy buildless site removed. ARCH-13- side-by-side build and one domain switch done. ARCH-3✎ CI `pnpm test` and e2e:ci both on every push → `pnpm test` gates the deploy, e2e:ci in its own workflow until launch. ARCH-6✎ ARCH-7✎ ARCH-8✎ ARCH-11✎ ARCH-12✎ legacy and cutover wording dropped; golden records stay as fixtures.
