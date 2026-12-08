@@ -122,6 +122,7 @@
 - 261208 decided T190: Owner 261208: README keeps only what is needed day to day, so the domain switch section T190 added is removed (alt: keep it as T190 AC1 asked); the steps live in the parked owner entry.
 - 261208 suggest T191: Retire the preview host with T191: next.devils-plan.haeram.me lost its DNS record at the 261208 switch. Delete deploy/edge/conf.d/devils-plan-next.caddy in the repo; the owner removes /srv/edge/conf.d/devils-plan-next.caddy and DEVILS_PLAN_NEXT_DOMAIN from /srv/edge/.env and recreates the edge Caddy container (docker compose up -d, after docker compose config shows the remaining domain vars), else Caddy logs a failed renewal in about two months. NEXT_SITE_ORIGIN and HEALTH_ORIGIN already point at https://devils-plan.haeram.me.
 - 261208 decided T191 T190: Owner 261208: confirmed the switched site. devils-plan.haeram.me serves the new stack (check-site: page, health, websocket ok, median API 7-13 ms); go ahead with T191 and remove the legacy site, Worker files and legacy deploy.
+- 261208 suggest T191: Run a gusta-sketch to retire ARCH-1, close ARCH-13 and drop the legacy parts of ARCH-3 (pnpm test no longer runs node tests). Owner by hand after T191: remove /srv/edge/conf.d/devils-plan-next.caddy, DEVILS_PLAN_NEXT_DOMAIN and DEVILS_PLAN_API_DOMAIN_PROD from /srv/edge/.env, recreate the edge Caddy, stop the old devils-plan-prod stack, delete the Worker and the SITE_ORIGIN and NEXT_DEPLOY repo variables.
 
 ## log
 - 261208 owner 261208 confirmed the switch; T191 unparked
