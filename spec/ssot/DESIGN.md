@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r12 | Shared tokens, decorative assets, and game presentation
+> r13 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -63,7 +63,11 @@
   - Keep visual game information and interactions available in an image-free theme. Plain marks distinguish represented objects and observation variants. Generated geometry may remain where the shape is the question.
   - Apply the choice during play. The selected artwork and its fallback share the same layout, values, and round state.
 
+- DESIGN-15 [o] Use a command prompt palette in the terminal theme. Draw the page, panels, fields, and ordinary controls on black with white or neutral gray text. Use pale green for the primary action.
+  - Keep the game information and the cues that distinguish a piece or a move. →!DESIGN-14
+
 ## chg
+- r13 261208 DESIGN-15+ Set the terminal palette to black and neutral text with a pale green primary action.
 - r12 261208 DESIGN-11✎ DESIGN-13✎ DESIGN-14+ Reduced decorative artwork → a catalog setting for all image assets, with CSS and text in the terminal and editor.
 - r11 261208 DESIGN-7✎ DESIGN-12+ DESIGN-13+ Sound switch alone → compact theme and sound controls during narrow play. Add persistent terminal and code editor presentations.
 - r10 261206 DESIGN-7✎ DESIGN-11+ Facts a decision rests on put away or left in captions with what is only consulted → shown on the table where the move is made and never put away. Game objects drawn as pictures from the atlases, read values as text over them.

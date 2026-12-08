@@ -11,6 +11,11 @@ test('workspace themes keep the current game and persist the presentation', asyn
 
   await theme.selectOption('terminal');
   await expect(page).toHaveTitle('terminal');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.getByRole('button', { name: '방 목록으로' })).toHaveCSS(
+    'color',
+    'rgb(196, 242, 154)',
+  );
   await expect(sound).toBeDisabled();
   await page.reload();
   await expect(theme).toHaveValue('terminal');
@@ -21,6 +26,7 @@ test('workspace themes keep the current game and persist the presentation', asyn
   await startGame(page, '달라진 그림 찾기');
 
   const stage = page.locator('#game');
+  await expect(stage.locator('.board-stage')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   const piece = stage.locator('[data-match-style="scene"] .match-picture').first();
   const ready = stage.getByRole('button', { name: '다 외웠어요' });
   await expect(ready).toBeEnabled();
@@ -28,6 +34,7 @@ test('workspace themes keep the current game and persist the presentation', asyn
   await expect(piece).toHaveCSS('background-image', 'none');
   await theme.selectOption('editor');
   await expect(page).toHaveTitle('workspace.ts');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(24, 27, 34)');
   await expect(piece).toHaveCSS('background-image', 'none');
   await expect(ready).toBeEnabled();
   await theme.selectOption('default');

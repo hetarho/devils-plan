@@ -9,6 +9,7 @@
 @import './sheet.css';
 @import '../themes/workspace.css';
 @import '../themes/image-free.css';
+@import '../themes/monochrome.css';
 
 @theme inline {
   --color-ink: var(--ink);
