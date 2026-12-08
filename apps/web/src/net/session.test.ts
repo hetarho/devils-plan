@@ -255,6 +255,28 @@ describe('socket client against a fake server', () => {
     session.removeItem(TAB_SEAT_KEY);
     expect(identity.resume()).toEqual({ room: other, token: 'c'.repeat(48) });
   });
+
+  it('resumes each tab own seat when two tabs of one browser sit in the same room', () => {
+    // One browser: the tabs share localStorage, each keeps its own sessionStorage (PLAY-13).
+    const local = new MemoryStorage();
+    const first = new MemoryStorage();
+    const second = new MemoryStorage();
+    const host = 'b'.repeat(48);
+    const tab = (session: MemoryStorage) =>
+      createIdentity({ local, session, newDeviceId: () => DEVICE, reloaded: true });
+    tab(first).seated({ room: ROOM, token: host });
+    tab(second).seated({ room: ROOM, token: TOKEN });
+    // The seat that sat down first comes back to its own seat on a reload, not to the later one.
+    expect(tab(first).resume()).toEqual({ room: ROOM, token: host });
+    expect(tab(second).resume()).toEqual({ room: ROOM, token: TOKEN });
+    // A new tab takes the device's latest seat.
+    expect(tab(new MemoryStorage()).resume()).toEqual({ room: ROOM, token: TOKEN });
+    // One tab leaving keeps the other's resume.
+    tab(second).forget(ROOM);
+    expect(tab(first).resume()).toEqual({ room: ROOM, token: host });
+    tab(first).forget(ROOM);
+    expect(tab(first).resume()).toBeNull();
+  });
 });
 
 describe('the tab ID (ARCH-8, PLAY-13)', () => {

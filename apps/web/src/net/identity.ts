@@ -24,6 +24,8 @@ export const LEGACY_ID_KEY = 'brain-games-id';
 export const LAST_ROOM_KEY = 'brain-games-last-room';
 /** The room this tab sits in, resumed by a reload of the same tab (sessionStorage). */
 export const TAB_SEAT_KEY = 'brain-games-tab-seat';
+/** The seat token of the room this tab sits in (sessionStorage), so two tabs in one room each resume their own. */
+export const TAB_TOKEN_KEY = 'brain-games-tab-token';
 /** This tab's random ID, kept only across a reload of the tab (sessionStorage; ARCH-8). */
 export const TAB_ID_KEY = 'brain-games-tab';
 export const seatKey = (room: string) => `brain-games-seat:${room}`;
@@ -73,6 +75,15 @@ export function createIdentity({
     const token = read(local, seatKey(room));
     return seatTokenSchema.safeParse(token).success && token !== null ? { room, token } : null;
   };
+  /** This tab's own seat; a page from before the tab token falls back to the device's token for the room. */
+  const tabSeat = (): SeatRef | null => {
+    const room = read(session, TAB_SEAT_KEY);
+    const token = read(session, TAB_TOKEN_KEY);
+    if (room !== null && token !== null && roomCodeSchema.safeParse(room).success) {
+      if (seatTokenSchema.safeParse(token).success) return { room, token };
+    }
+    return token === null ? seatIn(room) : null;
+  };
 
   let deviceId = read(local, DEVICE_KEY);
   if (!deviceIdSchema.safeParse(deviceId).success || deviceId === null) {
@@ -107,23 +118,38 @@ export function createIdentity({
       write(local, LEGACY_ID_KEY, name.trim());
     },
     /** The seat to resume: this tab's own seat after a reload, else the device's last seat. */
-    resume: (): SeatRef | null =>
-      seatIn(read(session, TAB_SEAT_KEY)) ?? seatIn(read(local, LAST_ROOM_KEY)),
-    /** A join was seated: keep its token for the room and mark it as this tab's and the device's latest. */
+    resume: (): SeatRef | null => tabSeat() ?? seatIn(read(local, LAST_ROOM_KEY)),
+    /**
+     * A join was seated: keep its token for the room as the device's latest, and as this tab's own, since
+     * two tabs of one browser share localStorage and may sit in the same room (PLAY-13).
+     */
     seated: ({ room, token }: SeatRef) => {
       write(local, seatKey(room), token);
       write(local, LAST_ROOM_KEY, room);
       write(session, TAB_SEAT_KEY, room);
+      write(session, TAB_TOKEN_KEY, token);
     },
     /** Another tab holds the seat: this tab stops resuming it and enters as a new player (PLAY-13). */
     release: () => {
       write(session, TAB_SEAT_KEY, null);
+      write(session, TAB_TOKEN_KEY, null);
     },
-    /** Leaving or a refused resume ends the room's resume on this device (PLAY-13). */
+    /**
+     * Leaving or a refused resume ends this seat's resume (PLAY-13). The device's token for the room goes
+     * only when it is this seat's, so another tab's seat in the same room still resumes.
+     */
     forget: (room: string) => {
-      write(local, seatKey(room), null);
-      if (read(local, LAST_ROOM_KEY) === room) write(local, LAST_ROOM_KEY, null);
-      if (read(session, TAB_SEAT_KEY) === room) write(session, TAB_SEAT_KEY, null);
+      const own = tabSeat();
+      const mine = own?.room === room ? own.token : null;
+      const device = read(local, seatKey(room));
+      if (mine === null || device === mine) {
+        write(local, seatKey(room), null);
+        if (read(local, LAST_ROOM_KEY) === room) write(local, LAST_ROOM_KEY, null);
+      }
+      if (read(session, TAB_SEAT_KEY) === room) {
+        write(session, TAB_SEAT_KEY, null);
+        write(session, TAB_TOKEN_KEY, null);
+      }
     },
   };
 }
