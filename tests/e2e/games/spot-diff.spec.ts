@@ -16,7 +16,22 @@ test('look, wait through the blank, mark places privately and lock them', async 
     for (const page of pages) {
       await expect(page.getByText('원래 그림을 기억하세요')).toBeVisible();
       await expect(board(page)).toHaveAttribute('data-phase', 'observe');
+      // The canvas appears before the atlas loads and the first picture is drawn.
+      await expect
+        .poll(() =>
+          board(page)
+            .locator('canvas')
+            .evaluate(
+              (canvas: HTMLCanvasElement) =>
+                canvas.getContext('2d')?.getImageData(canvas.width / 2, canvas.height / 2, 1, 1)
+                  .data[3],
+            ),
+        )
+        .toBe(255);
     }
+    await host.page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const look = await board(host.page).boundingBox();
 
     for (const page of pages) {
