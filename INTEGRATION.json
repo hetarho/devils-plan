@@ -2102,10 +2102,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-rejoin-c99609b4",
-      "head": "9f5a7b23c4987c691b9199f2204a99086497f5ab",
+      "head": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-08T04:39:46.020Z",
+      "status": "working",
+      "at": "2026-12-08T04:43:33.405Z",
       "agentChecks": [
         {
           "id": "T198-browser-liveness",
