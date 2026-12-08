@@ -4,7 +4,6 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T05:03Z | 2026-12-08T06:33Z | - | gusta-session-start-admai-c65723dd | 5051f1e50b30 | 463f3ad40a7001d29b1c80f8 |
 | themes | hq-dev1-pve2-vm2 | pair | 2026-12-08T06:34Z | 2026-12-08T06:39Z | - | work/workspace-themes | c432663af326 | ef5c4b06a19846e1980a2a6a |
 
 ## inbox
