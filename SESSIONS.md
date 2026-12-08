@@ -39,16 +39,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T224 | admai | gusta-session-start-admai-c65723dd | e9d16ec5fb4e | 2026-12-08T06:00Z |
-| T225 | admai | gusta-session-start-admai-c65723dd | 7d32de6dc70b | 2026-12-08T06:04Z |
-| T226 | admai | gusta-session-start-admai-c65723dd | 8331bf88fbc8 | 2026-12-08T06:06Z |
-| T228 | admai | gusta-session-start-admai-c65723dd | 54ee3f700f4c | 2026-12-08T06:09Z |
-| T227 | admai | gusta-session-start-admai-c65723dd | a91d020a6aad | 2026-12-08T06:14Z |
-| T229 | admai | gusta-session-start-admai-c65723dd | d4bc404622d1 | 2026-12-08T06:24Z |
-| T230 | admai | gusta-session-start-admai-c65723dd | 5f7cecaa5235 | 2026-12-08T06:26Z |
-| T231 | admai | gusta-session-start-admai-c65723dd | 1d91a273db2c | 2026-12-08T06:30Z |
-| T232 | themes | work/workspace-themes | 71cc019 | 2026-12-08T06:34Z |
-| T233 | themes | work/workspace-themes | 71cc019 | 2026-12-08T06:35Z |
 
 ## log
 - 261208 ideation spot-redesign converted
