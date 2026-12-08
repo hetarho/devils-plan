@@ -169,7 +169,7 @@ describe('match runtime', () => {
 
     a.send({ type: 'room.start', game: 'gem-exchange', difficulty: 'hard' });
     expect(room.stage).toBe('question');
-    expect(room.match).toMatchObject({ id: 'match-1', gameId: 'gem-exchange', difficulty: 'hard' });
+    expect(room.match).toMatchObject({ id: 'match-1', gameId: 'gem-exchange', difficulty: '5' });
     expect(timers.dueAt(room.code)).toBe(START + TURN_MS);
     const opened = b.last();
     expect(opened).toMatchObject({ stage: 'question', gameId: 'gem-exchange', matchId: 'match-1' });

@@ -48,8 +48,14 @@ describe('lobby against the legacy server', () => {
     lobby.setBotLevel(host, { slot: 3, difficulty: 'expert' });
 
     const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
-    expect(json(lobby.view(host))).toEqual(legacy['lobby-host']);
-    expect(json(lobby.view(guest))).toEqual(legacy['lobby-guest']);
+    // The recording predates the game steps: its `normal` is a new room's step 3 now (GAMES-21).
+    const stepped = (view: unknown) => {
+      const copy = structuredClone(view) as { settings: { difficulty: string } };
+      copy.settings.difficulty = '3';
+      return copy;
+    };
+    expect(json(lobby.view(host))).toEqual(stepped(legacy['lobby-host']));
+    expect(json(lobby.view(guest))).toEqual(stepped(legacy['lobby-guest']));
     expect(json(lobby.list())).toEqual(legacy['room-list']);
     expect(roomViewSchema.safeParse(lobby.view(guest)).error).toBeUndefined();
     expect(roomListSchema.safeParse(lobby.list()).error).toBeUndefined();

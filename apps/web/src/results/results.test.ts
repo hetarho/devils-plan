@@ -94,7 +94,8 @@ describe('finished actions', () => {
 
   it('preselects the level just played, else normal', () => {
     const view = finished();
-    expect(replayDefault({ ...view, gameDifficulty: 'hard' })).toBe('hard');
+    // The picker still names the older levels until the web steps task lands; the server now sends steps.
+    expect(replayDefault({ ...view, gameDifficulty: 'hard' as never })).toBe('hard');
     expect(replayDefault({ ...view, settings: { ...view.settings, difficulty: 'random' } })).toBe(
       'normal',
     );
