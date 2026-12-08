@@ -9,7 +9,7 @@ import {
 } from '@archive/engine';
 import type { Player, RoomSettings, Store } from '../rooms/index.ts';
 import type { Timer, TimerClock } from './clock.ts';
-import type { DecisionClient, DecisionResult } from './decisions.ts';
+import { type DecisionClient, type DecisionResult, missingKeyClient } from './decisions.ts';
 import type { MatchRoom } from './model.ts';
 
 // An AI seat's Wall Go turn: when it opens, ask the injected decision client for the options' probabilities and
@@ -232,7 +232,9 @@ export function createAiTurns({
     const player = match && room.players.find((entry) => entry.id === match.cast[turn.seat]);
     if (!match || !player) return;
     // Only the engine's question goes out: a text board of this seat's own side and its best options (ADMIN-8).
-    const question = wallGoAiQuestion(match.state as State);
+    // Without a key nothing goes out, so the turn falls back at once without reading the board for a question (ADMIN-4).
+    const keyless = decisions === missingKeyClient;
+    const question = keyless ? null : wallGoAiQuestion(match.state as State);
     const options = question ? (optionsOf?.(match.state as State) ?? question.options) : [];
     const flight: Flight = { key: turn.key, options, controller: new AbortController() };
     flights.set(room.code, flight);
@@ -248,9 +250,11 @@ export function createAiTurns({
     };
     new Promise<DecisionResult>((resolve) => {
       resolve(
-        bot && question
-          ? decisions.decide({ ...request, model: bot.model, api: bot.api })
-          : { ok: false, reason: 'failed' },
+        keyless
+          ? { ok: false, reason: 'no-key' }
+          : bot && question
+            ? decisions.decide({ ...request, model: bot.model, api: bot.api })
+            : { ok: false, reason: 'failed' },
       );
     }).then(
       (result) => {

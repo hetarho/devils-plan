@@ -207,7 +207,9 @@ describe('practice AI seats (ADMIN-2)', () => {
     expect(room.stage).toBe('question');
     expect(room.settings).not.toHaveProperty('botAi');
     expect(room.players.some((player) => player.botAi)).toBe(false);
-  });
+    // Two whole Wall Go matches whose AI turns fall back to the three-turn `expert` reading: about 2.6 s alone,
+    // past the 5 s default when the full workspace suite runs beside it.
+  }, 30_000);
 
   it('seats each computer with its own choice from bots, in the order of their names (GAMES-11)', async () => {
     const { clock, open } = setup();
@@ -263,7 +265,9 @@ describe('practice AI seats (ADMIN-2)', () => {
       undefined,
       undefined,
     ]);
-  });
+    // Three whole Wall Go matches with an AI seat on the three-turn `expert` fallback: past the 5 s default
+    // when the full workspace suite runs beside it.
+  }, 30_000);
 
   it('refuses an AI value in bots from a non-admin or for another game and leaves the lobby as it was', () => {
     const plain = setup().open({ mode: 'practice' });
