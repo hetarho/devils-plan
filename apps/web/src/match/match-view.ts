@@ -1,4 +1,4 @@
-import { assetImage } from '../themes/assets.ts';
+import { assetImage, assetImageValue } from '../themes/assets.ts';
 // The server-driven match renderer, ported from the legacy match-view.js (ARCH-13: the same screen, the same
 // classes, the same sends). It draws the boards, cells, controls, entry and results a match view carries, fits
 // them to the one play screen (DESIGN-7) and sends each press, tap or drag as the legacy action. It stays
@@ -110,7 +110,7 @@ const paint = (
   { image, size, position }: { image: string; size: string; position: string },
 ) => {
   Object.assign(node.style, {
-    backgroundImage: image,
+    backgroundImage: assetImageValue(image),
     backgroundSize: size,
     backgroundPosition: position,
   });

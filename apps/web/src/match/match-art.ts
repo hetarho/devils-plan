@@ -1,4 +1,3 @@
-import { assetImage } from '../themes/assets.ts';
 // Which picture stands for a place or a button the server sends without one (DESIGN-11). The server names moves,
 // not pictures; this file is the only place that turns a kind of move into a drawn object, and it never changes what
 // is sent. Ported from the legacy match-art.js; the atlases are the copies under /assets/matches/.
@@ -166,7 +165,7 @@ export function crop(atlas: string, frame: number, box: BoxFractions): Crop {
   const [left, top, right, bottom] = box;
   const along = (offset: number, span: number) => `${((offset / (4 - span)) * 100).toFixed(3)}%`;
   return {
-    image: assetImage(atlas),
+    image: `url("${atlas}")`,
     size: `${(400 / (right - left)).toFixed(3)}% ${(400 / (bottom - top)).toFixed(3)}%`,
     position: `${along((frame % 4) + left, right - left)} ${along(Math.floor(frame / 4) + top, bottom - top)}`,
   };
