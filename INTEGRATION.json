@@ -3516,7 +3516,523 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
+    "owner": "wallai",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 22514
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+    "cohort": [
+      {
+        "id": "cb5ed68b638a6b8739245f5d",
+        "tag": "wallai",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-wallai-d5c9d98e",
+        "head": "ac9cc31e17652f78223d2f46f3448ece97136625",
+        "agentChecks": [
+          {
+            "id": "T254-gate",
+            "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Read the CI E2E workflow result for the pushed commit"
+            ],
+            "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+            "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+            "evidence": [
+              "vibe check --tier task typecheck ok (tree 97d95164)",
+              "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+            ],
+            "status": "not-run",
+            "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T256-unit-two-step-ai-turn",
+            "scenario": "An AI seat's Wall Go turn shows in two steps. First the move plays (from the model or the expert fallback) and is published. Then the held wall plays 500 ms later without a second request. An out-of-order option plays none of its actions and falls back. A held wall is dropped when its turn goes away.",
+            "steps": [
+              "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm exec vitest run apps/server/src/match/match.test.ts apps/server/src/modes/modes.test.ts apps/server/src/ws/ws.test.ts",
+              "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm run --if-present typecheck"
+            ],
+            "expected": "The move-phase model answer publishes phase wall with the moved pawn and no new wall. The wall plays at +500 ms and the turn makes only one request. No key, a failed answer and the timeout each play the expert move, then its wall, with one notice. A wall-first option falls back with NOTICE_FAILED. The hold drops on match end, restart, room removal or a moved turn key. With no hold, the wall step plays the expert wall without a request or notice. Existing tests pass and typecheck is clean.",
+            "observed": "3 test files and 76 tests passed. tsc -b passed.",
+            "evidence": [
+              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16753117-0175-4db0-b67c-f0d6b273fbbe.log",
+              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-06a3c9c8-7c0b-4326-85ac-b5835d769b49.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T256-integration-final-gate",
+            "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+            "steps": [
+              "pnpm test on the shared integration candidate"
+            ],
+            "expected": "typecheck, lint, format check and every Vitest project pass",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T257-ai-chat-unit",
+            "scenario": "AI seats with chat or decision models are asked the engine question through an injected fetch or fake client",
+            "steps": [
+              "Run the vitest projects for apps/server/src/match, packages/contracts and apps/web/src/screens through vibe check --tier task"
+            ],
+            "expected": "AI_BOTS holds the five ADMIN-2 rows in order with their api. A chat request has the specified body and picks the named option. Failures return a failed result without the key. An AI seat sends the engine question with at most 3 options and plays the answer in two steps.",
+            "observed": "32 test files and 180 tests pass. Typecheck, eslint and prettier are clean on the changed scope.",
+            "evidence": [
+              "vibe check log check-fb0cb2f4-d4bd-4b19-9745-37709bf757e1.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T257-live-api",
+            "scenario": "A real OpenRouter chat or decision call from an AI seat",
+            "steps": [
+              "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+            ],
+            "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T260-unit-maxn",
+            "scenario": "A three-seat all-expert Wall Go table reads every seat for its own lead (max^n), and the bot plays the first entry of expertRanking",
+            "steps": [
+              "Run vibe check --tier task with vitest on packages/engine/test/games/boundary.test.ts, with the new T260 test at seed 5 after six moves",
+              "Run the boundary, golden and calibration engine tests together",
+              "Run apps/server/src/match/match.test.ts"
+            ],
+            "expected": "builtInActions equals expertRanking[0]; 8 non-increasing values; whole-game, T259, golden and two-seat calibration tests pass without re-recording",
+            "observed": "27 boundary tests passed; boundary+golden+calibration 51 passed; match.test.ts 28 passed; typecheck ok",
+            "evidence": [
+              "vibe check log check-4c85cd68-baaf-460f-8da3-f0c322019efd.log",
+              "vibe check typecheck log check-6e722c3b-6821-4eda-97af-068b6c0fc981.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T260-unit-timing-parity",
+            "scenario": "Timing of one three-seat expert turn, and parity with the 261208 bench benchMaxN",
+            "steps": [
+              "Run a scratch script outside the repo over 12 seeded all-expert three-seat games (seeds 1001-1012, first board, 506 turns)",
+              "Compare builtInActions with bench benchMaxN(state,[8,5,4]).actions on each turn"
+            ],
+            "expected": "Largest time at most 0.3 s; actions equal to the bench's",
+            "observed": "max 95.5 ms, mean 52.3 ms, p95 77.1 ms; parity 506/506; widths stay [8,5,4]",
+            "evidence": [
+              "T260 result line outcome in spec/tasks/done/T260.wall-expert-own-lead.md"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T260-integration-final-gate",
+            "scenario": "The full workspace suite on the shared integration candidate",
+            "steps": [
+              "Run pnpm test on the final integration candidate, then read CI"
+            ],
+            "expected": "pnpm test passes",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Full suites are left to the shared final gate after the live sessions are ready",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T261-unit-break-price",
+            "scenario": "Three-seat all-expert first board, seed 1, after 23 turns: expertRanking break roots carry the open-board price; the same seat at hard carries 2.5",
+            "steps": [
+              "vibe check --tier task --diff-base e8ef0ffb3de3 --task T261 -- typecheck, eslint, prettier, vitest boundary/golden/calibration/server match+modes"
+            ],
+            "expected": "every break root toll = max(2.5, 12*(1-sealed/49)) plus whole cut cells; hard seat 2.5; golden and two-seat calibration unchanged",
+            "observed": "110 tests passed in 5 files; typecheck, lint, format clean",
+            "evidence": [
+              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-eb8cef21-ebec-45cd-90b4-476163785f06.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T261-final-gate",
+            "scenario": "Full workspace suite and CI e2e on the integration candidate",
+            "steps": [
+              "pnpm test on the final integration candidate"
+            ],
+            "expected": "pnpm test passes",
+            "observed": "not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "batch and CI checks belong to the shared final gate",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T262-unit-shortlist",
+            "scenario": "An AI seat's question offers only the expert options within 0.5 of the best value, at most 3, best first, with o1 the search's choice. At least one seeded turn has a single option.",
+            "steps": [
+              "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
+            ],
+            "expected": "On seeds 6, 7 and 10 (two seats) and on start(1,3) moved to its first turn (three seats), the options equal the expertRanking entries within 0.5 of the best, sliced to 3. o1 equals ranking[0]. At least one turn has one option.",
+            "observed": "Passed. The boundary and match test files passed together, 59 tests.",
+            "evidence": [
+              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T262-unit-guide",
+            "scenario": "A two-seat question carries the two-seat guide and a three-seat question carries the three-seat guide. Neither contains the old 'Prefer options that grow' sentence.",
+            "steps": [
+              "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
+            ],
+            "expected": "Each question contains its own seat-count wording and the keep-o1 sentence. Neither contains the old sentence.",
+            "observed": "Passed",
+            "evidence": [
+              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T262-unit-one-option-server",
+            "scenario": "When a question has one option, the server plays it without calling the decision client and without sending a notice. The move shows first and the wall follows 500 ms later. Without a key, the turn still falls back with the keyless notice.",
+            "steps": [
+              "npx vitest run apps/server/src/match/match.test.ts via vibe check --tier task"
+            ],
+            "expected": "The fake client receives only placement requests. The state equals the move, then the wall after wallDelayMs, with one publish in between. No notices are sent. The keyless table sends only NOTICE_NO_KEY.",
+            "observed": "Passed",
+            "evidence": [
+              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T262-batch-gate",
+            "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
+            "steps": [
+              "pnpm test on the final integration candidate"
+            ],
+            "expected": "Typecheck, lint, format check and every Vitest project pass.",
+            "observed": "This unit did not run it.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Belongs to the batch tier and the shared final gate, which the host runs.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      },
+      {
+        "id": "f57684e5acdb5bf5e572e64f",
+        "tag": "fencefit",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "fix/cont1208-fence-fit",
+        "head": "22b41f4c095758a842fe6a5f3241dd08662c64df",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      },
+      {
+        "id": "554a87246006d549314ae1ed",
+        "tag": "towerjud",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "fix/cont1208-tower-judgment",
+        "head": "b834ec8e359b1bdc31d63765575a2c98538b7ebd",
+        "agentChecks": [
+          {
+            "id": "T236-calibrate",
+            "scenario": "Hidden Word normal level is within the GAMES-20 tolerance on the regenerated scores",
+            "steps": [
+              "pnpm calibrate word-compass (seed 1, 400 matches per level)",
+              "pnpm calibrate word-compass --seed 2 (400 matches per level)"
+            ],
+            "expected": "normal rank rate within 45–55% of the 50% target, and each level at least as strong as the one below",
+            "observed": "Seed 1: beginner 0.0%, easy 0.5%, normal 49.0% (95% interval 45.6–52.4), hard 87.5%, expert 87.5%. Seed 2: beginner 0.1%, easy 0.3%, normal 51.0% (47.7–54.3), hard 88.8%, expert 88.8%. All values are simulated estimates against the reference player. No bot parameter changed.",
+            "evidence": [
+              "spec/tasks/done/T236.word-compass-calibration.md"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T205-unit-deal",
+            "scenario": "Loop Fence deal module: 200 seeds at each of 4×4, 5×5, 6×6, 8×8, 10×10. Checks a unique solution equal to the dealt loop, a hole-free region, winding, the clue floor, zeros and deal time",
+            "steps": [
+              "Run the focused engine test packages/engine/src/games/shared/fence-puzzle.test.ts through vibe check --tier task",
+              "The test brute-forces every loop on 2×2 and 3×2 boards against 60 random clue sets each to validate countFenceSolutions",
+              "The test recounts every dealt board with cap 2 and no budget, checks the loop against its clues and the region's connectivity, and logs share, zeros, dented sides and p95"
+            ],
+            "expected": "Every board has exactly one solution, the dealt loop; at least 80% of 10×10 loops dent from 3+ sides; clue shares stop at the floor or when no clue can go; zeros appear on 10×10 boards; 10×10 p95 under 300 ms",
+            "observed": "7 passed. 10×10: 195/200 dented from 3+ sides (97.5%), zeros on 200/200 boards, clue share mean 38.9% (30–49%; each removal check stops after 1000 search nodes), p50 108 ms, p95 165 ms. Floors met: 4×4 62.5%, 5×5 56.0%, 6×6 50.0%, 8×8 mean 40.9%",
+            "evidence": [
+              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16c404b8-0f55-4b2f-bfb5-3e24803b0acd.log",
+              "spec/tasks/done/T205.fence-generator.md result"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T205-batch",
+            "scenario": "Full workspace pnpm test on the integration candidate",
+            "steps": [
+              "Run pnpm test on the shared final integration candidate"
+            ],
+            "expected": "typecheck, lint, format and every Vitest project pass",
+            "observed": "not run in this unit; left to the shared final gate",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "batch and integration checks belong to the host's shared final gate",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T206-fence-phone-fit",
+            "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
+            "steps": [
+              "Start the built web and server on a spare port",
+              "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
+              "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
+              "Drag between two posts in each viewport and confirm a rail is drawn"
+            ],
+            "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
+            "observed": "Run on the integration candidate.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Final browser observation of the fixed candidate",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
+          },
+          {
+            "id": "T206-integration-gate",
+            "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Read the E2E workflow result for the pushed commit"
+            ],
+            "expected": "All suites pass with the T206 changes",
+            "observed": "Not run by this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Builds, integration and full suites belong to the one shared final gate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": "-"
+          },
+          {
+            "id": "T219-library-unit",
+            "scenario": "The symmetry set library holds three variants each of blue, red and green 3-piece sets and of an easier 4-piece green, beside today's unchanged sets",
+            "steps": [
+              "vibe check --tier task -- vitest run packages/engine/src/games/shared/symmetry-sets.test.ts packages/engine/test/games/symmetric.test.ts && pnpm run typecheck"
+            ],
+            "expected": "The legacy sets match the fixture byte for byte. Every new set's example assembly passes judge using turns only. Pieces dealt apart fail. No outline repeats. Blue angles pair up. Greens have pointed, notched pieces that are not symmetric alone. Variety rises from blue to red to green, and the easier green sits below the jagged green",
+            "observed": "28 tests passed; typecheck passed; eslint and prettier clean; spec lint has no errors (5 warnings, all on other tasks)",
+            "evidence": [
+              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-3aea4a5d-9206-4fa1-b152-1ddd5ad81461.log",
+              "commit 0681776"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T220-bench-fit-390x664",
+            "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
+            "steps": [
+              "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
+              "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
+              "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
+            ],
+            "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
+            "observed": "Not observed: no browser or computer-use tool in this unit. Engine tests confirm the view sends one set at step 1 and three at step 5. The one-tab flex row is narrower than the three-tab row that already fit.",
+            "evidence": [
+              "packages/engine/test/games/symmetric-steps.test.ts",
+              "apps/web/src/games/symmetric/symmetric.css"
+            ],
+            "status": "not-run",
+            "reason": "No browser tool is available in this unit and a local e2e run is excluded by ARCH-3. The capable host's final gate tests the fixed candidate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "3b4f8f4b1e893cc71ce9cbb3",
+        "tag": "cont1208",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-cont1208-0c2b0eb0",
+        "status": "paused",
+        "at": "2026-12-08T14:42:13.527Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-08T14:58:09.825Z",
+    "deadline": "2026-12-08T22:31:25.375Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "7dfc6945-3c79-4849-b611-4cdd9dcaa7ee",
