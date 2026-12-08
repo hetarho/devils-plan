@@ -881,7 +881,10 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="vault-wall"] .match-cell { min-height: 55px; }
 [data-match-style="tower-board"] .match-grid { gap: 3px 12px; }
 [data-match-style="tower-board"] .match-cell { min-height: clamp(24px, 4vw, 40px); }
-[data-match-style="fence"] { --fence-rail: 4px; }
+[data-match-style="fence"] {
+  --fence-rail: 4px;
+  --fence-hit-overhang: min(0px, calc((100% - 26px) / 2));
+}
 [data-match-style="fence"] .match-grid { gap: 0; padding: 4px; background: #dec9a1; }
 [data-match-style="fence"] .match-cell { aspect-ratio: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; padding: 0; color: #242721; background: none; }
 /* A rail runs out of its own cell to the centre of the post cell at each end, so joined rails meet under a post. */
@@ -913,21 +916,37 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   left: calc(50% - var(--fence-rail) / 2); width: var(--fence-rail);
 }
 [data-match-style="fence"] .match-tone-fence-cross .match-token-label { color: #934936; }
-/* Press area (T206): an edge is pressed along at least 24 px even where the drawn cell is smaller, as on a 10×10 board
-   on a phone. The area reaches over the post cells on both sides, but only along the middle of the rail, so each post
-   keeps its corners to start a drag from. While a drag or a hold is on, the posts are the drop targets and take it back. */
+/* Extend the press area along the rail. The post's centre remains available to start a drag. While a piece is held,
+   the posts take priority as drop targets. */
 [data-match-style="fence"] :is([class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"])::after {
   content: ""; position: absolute; z-index: 3;
 }
 [data-match-style="fence"] [class*="match-tone-fence-h-"]::after {
-  left: min(0px, calc((100% - 24px) / 2)); right: min(0px, calc((100% - 24px) / 2)); top: 20%; bottom: 20%;
+  inset: calc(50% - 1px) var(--fence-hit-overhang);
 }
 [data-match-style="fence"] [class*="match-tone-fence-v-"]::after {
-  top: min(0px, calc((100% - 24px) / 2)); bottom: min(0px, calc((100% - 24px) / 2)); left: 20%; right: 20%;
+  inset: var(--fence-hit-overhang) calc(50% - 1px);
+}
+[data-match-style="fence"] .match-tone-fence-dot::after {
+  content: ""; position: absolute; z-index: 4; inset: calc(50% - 1px);
 }
 .match-holding [data-match-style="fence"] :is([class*="match-tone-fence-h-"], [class*="match-tone-fence-v-"])::after { display: none; }
 [data-match-style="fence"] .match-tone-mint { background: #a3b18a; }
 [data-match-style="fence"] .match-tone-red { background: #dba385; }
+@media (min-width: 761px) and (max-height: 520px) {
+  #game > .game-layout.table-layout:has(.match-table [data-match-style="fence"]) {
+    grid-template: "stage status" minmax(0, 1fr) / minmax(0, 1fr) 156px;
+  }
+  #game .table-layout:has(.match-table [data-match-style="fence"]) > .answer-panel {
+    align-content: start; align-items: start;
+  }
+}
+@media (max-width: 460px), (min-width: 761px) and (max-height: 520px) {
+  #game .table-layout:has(.match-table [data-match-style="fence"]) > .board-panel { border-width: 6px; padding: 2px; }
+  #game .match-panel:has(.match-table [data-match-style="fence"]) { padding: 2px 8px; }
+  #game .match-table [data-match-style="fence"] { padding: 3px; }
+  #game .match-table [data-match-style="fence"] > .match-caption { display: none; }
+}
 
 [data-match-style="mosaic"] { width: min(100%, 460px); justify-self: center; }
 .match-rack .match-control-list[data-rack] {

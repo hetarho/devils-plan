@@ -682,6 +682,8 @@ export function createMatchView(
     for (const grid of table.querySelectorAll<HTMLElement>(SQUARE_GRIDS)) {
       const cell = grid.firstElementChild?.getBoundingClientRect();
       if (!cell || !grid.parentElement) continue;
+      // Fence posts and rails share each square. The rails have their own press area in match.css.
+      if (grid.parentElement.dataset.matchStyle === 'fence') continue;
       if (grid.parentElement.getBoundingClientRect().width >= table.clientWidth - 12) continue;
       // A board that is only read stays legible at a smaller square than one I press.
       const [least, roomy] = grid.querySelector('button') ? [30, 44] : [20, 32];
