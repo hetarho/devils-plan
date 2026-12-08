@@ -121,6 +121,7 @@
 - 261208 decided ARCH-3 ARCH-11: Owner 261208: until launch the browser e2e is not a deploy condition. CI/CD (deploy.yml) waits only on pnpm test; e2e.yml runs Playwright on Chromium and WebKit in parallel on every code push and PR, and a red run never holds a deploy back (alt: keep e2e:ci gating every deploy, about 30 min per push). Put the gate back at launch.
 
 ## log
+- 261208 fix ci: browser e2e moved from deploy.yml to its own e2e.yml until launch; deploy waits on pnpm test only
 - 261207 T190 done
 - 261207 owner 261208: preview host opened (next.devils-plan.haeram.me); run T190 code part now, the worker re-parks the exact owner switch steps
 - 261207 T196 done
@@ -140,4 +141,3 @@
 - 261207 T177 done
 - 261207 T195 done
 - 261207 fix Gomoku: current actions and legacy result views verified in 45 focused tests (1e56530)
-- 261207 T176 done
