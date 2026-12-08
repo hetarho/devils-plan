@@ -1964,10 +1964,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-cut-07cd3b14",
-      "head": "0f9aa4abcda085ebd82a48da43770c4126f58670",
+      "head": "09b22623db74c8b8a14fbc041b37e02333e611cd",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-07T23:48:01.299Z",
+      "status": "working",
+      "at": "2026-12-08T01:15:23.627Z",
       "agentChecks": [
         {
           "id": "T190-site-check",
