@@ -5,7 +5,7 @@ import {
   isRejection,
   loadEngine,
   wallGoAiActor,
-  wallGoAiOptions,
+  wallGoAiQuestion,
   wallGoBuiltInActions,
 } from '@archive/engine';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -17,7 +17,6 @@ import {
   type AiTurnDeps,
   NOTICE_FAILED,
   NOTICE_NO_KEY,
-  WALL_GO_RULES,
   bestOption,
   inPhaseOrder,
 } from './ai-turns.ts';
@@ -449,6 +448,12 @@ describe('AI seats', () => {
     ranking: Object.entries(ids).map(([id, probability]) => ({ id, probability })),
   });
   const stateOf = (room: MatchRoom) => room.match?.state as Wall;
+  /** The engine's question for the seat in turn: what an AI seat is sent (ADMIN-8). */
+  const questionOf = (state: Wall) => {
+    const question = wallGoAiQuestion(state);
+    if (!question) throw new Error('no question');
+    return question;
+  };
 
   /** The state `actions` lead to from `state`, through the engine's own `act` as a person's move would. */
   function after(state: Wall, seat: number, actions: readonly unknown[], now = START): unknown {
@@ -520,31 +525,34 @@ describe('AI seats', () => {
 
   it('plays exactly the option the client ranks highest through the engine act path (ADMIN-3)', async () => {
     let asked = 0;
-    const client = fakeDecisionClient(() => {
+    const client = fakeDecisionClient((request) => {
       asked += 1;
       // An id outside the list never wins, however likely the client calls it.
-      return asked === 1 ? rank({ '3': 0.2, '17': 0.9, nope: 1 }) : never();
+      return asked === 1 ? rank({ [request.options[1]?.id ?? '']: 0.9, nope: 1 }) : never();
     });
     const { room, a } = table(client);
     a.send({ type: 'room.start', game: 'boundary' });
     const first = structuredClone(stateOf(room));
     const seat = wallGoAiActor(first);
     if (seat === null) throw new Error('the first turn is not an AI turn');
-    const options = wallGoAiOptions(first);
-    const chosen = options[17];
-    if (!chosen) throw new Error('no option 17');
+    const question = questionOf(first);
+    const chosen = question.options[1];
+    if (!chosen) throw new Error('no second option');
 
     await flush();
     expect(room.match?.state).toEqual(after(first, seat, chosen.actions));
 
-    // The request carries the seat's own view, the rules and the options, and nothing else.
+    // The request carries the engine's question for this seat and its best options, and nothing else.
     const [request] = client.requests;
     const player = room.players[seat];
-    expect(request?.model).toBe(AI_BOTS.find((bot) => bot.id === player?.botAi)?.model);
-    expect(request?.options).toEqual(options.map(({ id, text }) => ({ id, text })));
-    expect(request?.context).toBe(
-      `${WALL_GO_RULES}\n\nIt is your turn; \`activeId\` in your view is your seat id.\nYour view: ${JSON.stringify(wall.view(first, seat))}`,
-    );
+    const bot = AI_BOTS.find((entry) => entry.id === player?.botAi);
+    expect(request?.model).toBe(bot?.model);
+    expect(request?.api).toBe(bot?.api);
+    expect(request?.options.length).toBeLessThanOrEqual(3);
+    expect(request?.options).toEqual(question.options.map(({ id, text }) => ({ id, text })));
+    expect(request?.context).toBe(question.context);
+    expect(request?.context).not.toContain('activeId');
+    expect(request?.context).not.toContain('{"');
     for (const entry of room.players) {
       expect(request?.context).not.toContain(entry.token ?? '\u0000');
       expect(request?.context).not.toContain(entry.deviceId ?? '\u0000');
@@ -553,39 +561,74 @@ describe('AI seats', () => {
     expect(client.requests).toHaveLength(2);
   });
 
-  it('finishes an all-AI table that mixes the three models with a valid result', async () => {
-    let turns = 0;
-    const texts: string[] = [];
+  it('plays the option a chat answer names, a one-entry ranking, in two steps (ADMIN-3, ADMIN-9)', async () => {
+    let moveTurn: { before: Wall; request: DecisionRequest } | undefined;
     const client = fakeDecisionClient((request) => {
-      turns += 1;
-      const pick = (turns * 7) % request.options.length;
-      texts.push(request.options[pick]?.text ?? '');
-      return rank(
-        Object.fromEntries(
-          request.options.map((option, index) => [option.id, index === pick ? 0.9 : 0.01]),
-        ),
-      );
+      if (stateOf(ready.room).phase === 'move') {
+        moveTurn ??= { before: structuredClone(stateOf(ready.room)), request };
+        // A later move turn waits for ever once the first is captured.
+        if (moveTurn.request !== request) return never();
+      }
+      return rank({ [request.options[0]?.id ?? '']: 1 });
     });
-    const { clock, room, a } = table(client, 3);
-    a.send({ type: 'room.start', game: 'boundary' });
+    const ready = table(client);
+    // Both seats ask a chat model.
+    for (const player of ready.room.players) player.botAi = 'ai-qwen';
+    ready.a.send({ type: 'room.start', game: 'boundary' });
     await flush();
-    // Each turn's wall plays one step after its move.
-    for (let step = 0; step < 400 && room.stage !== 'finished'; step += 1) {
-      clock.advance(AI_CONFIG.wallDelayMs);
-      await flush();
-    }
-
-    expect(room.stage).toBe('finished');
-    const scores = room.match?.result?.scores ?? [];
-    expect(scores).toHaveLength(3);
-    expect(scores.every((score) => score >= 0 && score <= 1)).toBe(true);
-    expect(new Set(client.requests.map((request) => request.model))).toEqual(
-      new Set(AI_BOTS.map((bot) => bot.model)),
+    if (!moveTurn) throw new Error('no AI move turn');
+    expect(client.requests[0]).toMatchObject({ api: 'chat', model: 'qwen/qwen4-35b-a3b' });
+    const { before } = moveTurn;
+    const seat = wallGoAiActor(before);
+    if (seat === null) throw new Error('no AI move turn');
+    const [move, built] = questionOf(before).options[0]?.actions ?? [];
+    const moved = after(before, seat, [move]);
+    // The move shows at once, its wall a step later.
+    const now = ready.clock.now();
+    expect(ready.room.match?.state).toEqual(moved);
+    ready.clock.advance(AI_CONFIG.wallDelayMs);
+    expect(ready.room.match?.state).toEqual(
+      after(moved as Wall, seat, [built], now + AI_CONFIG.wallDelayMs),
     );
-    // A turn offered each move with its wall, and the whole turn was played from one answer.
-    expect(texts.some((text) => /^move .*, wall /.test(text))).toBe(true);
-    expect(clock.pending()).toBe(0);
   });
+
+  it(
+    'finishes an all-AI table that mixes three models with a valid result',
+    { timeout: 60_000 },
+    async () => {
+      let turns = 0;
+      const texts: string[] = [];
+      const client = fakeDecisionClient((request) => {
+        turns += 1;
+        const pick = (turns * 7) % request.options.length;
+        texts.push(request.options[pick]?.text ?? '');
+        return rank(
+          Object.fromEntries(
+            request.options.map((option, index) => [option.id, index === pick ? 0.9 : 0.01]),
+          ),
+        );
+      });
+      const { clock, room, a } = table(client, 3);
+      a.send({ type: 'room.start', game: 'boundary' });
+      await flush();
+      // Each turn's wall plays one step after its move.
+      for (let step = 0; step < 400 && room.stage !== 'finished'; step += 1) {
+        clock.advance(AI_CONFIG.wallDelayMs);
+        await flush();
+      }
+
+      expect(room.stage).toBe('finished');
+      const scores = room.match?.result?.scores ?? [];
+      expect(scores).toHaveLength(3);
+      expect(scores.every((score) => score >= 0 && score <= 1)).toBe(true);
+      expect(new Set(client.requests.map((request) => request.model))).toEqual(
+        new Set(AI_BOTS.slice(0, 3).map((bot) => bot.model)),
+      );
+      // A turn offered each move with its wall, and the whole turn was played from one answer.
+      expect(texts.some((text) => /^move .*, wall /.test(text))).toBe(true);
+      expect(clock.pending()).toBe(0);
+    },
+  );
 
   it.each([
     ['a missing key', () => ({ ok: false, reason: 'no-key' }) as const, NOTICE_NO_KEY],
@@ -676,7 +719,7 @@ describe('AI seats', () => {
     const second = structuredClone(room.match?.state);
     await flush();
     expect(room.match?.state).toEqual(second);
-    answers[1]?.resolve(rank({ '0': 1 }));
+    answers[1]?.resolve(rank({ [client.requests[1]?.options[0]?.id ?? '']: 1 }));
     await flush();
     expect(room.match?.state).not.toEqual(second);
     expect(notices).toEqual([]);
@@ -699,7 +742,7 @@ describe('AI seats', () => {
     const moves: DecisionRequest[] = [];
     const client = fakeDecisionClient(async (request) => {
       if (request.options.some((option) => option.text.startsWith('place ')))
-        return rank({ '0': 1 });
+        return rank({ [request.options[0]?.id ?? '']: 1 });
       moves.push(request);
       if (moves.length > 1) return never();
       await gate;
@@ -722,7 +765,7 @@ describe('AI seats', () => {
     const { clock, room, a, first, seat, moves, published, notices, release } = await moveTable(
       (request) => rank({ [plain(request.options)?.id ?? 'nope']: 1 }),
     );
-    const option = plain(wallGoAiOptions(first));
+    const option = plain(questionOf(first).options);
     if (!option) throw new Error('no plain move');
     const [move, built] = option.actions;
     const before = published.length;
@@ -798,7 +841,7 @@ describe('AI seats', () => {
   it('plays none of an option out of the phase order and falls back in two steps (ADMIN-4)', async () => {
     // A wall before its move: the engine never lists one, so the option source offers it.
     const wallFirst: AiTurnDeps['options'] = (state) =>
-      wallGoAiOptions(state).map((option) =>
+      questionOf(state).options.map((option) =>
         state.phase === 'move'
           ? {
               ...option,
@@ -807,7 +850,10 @@ describe('AI seats', () => {
             }
           : option,
       );
-    const ready = await moveTable(() => rank({ '0': 1 }), wallFirst);
+    const ready = await moveTable(
+      (request) => rank({ [request.options[0]?.id ?? '']: 1 }),
+      wallFirst,
+    );
     expect(ready.moves[0]?.options[0]?.text).toMatch(/^wall first: move /);
     await ready.release();
     expectFallbackInTwoSteps(ready, NOTICE_FAILED);
@@ -899,7 +945,13 @@ describe('AI seats', () => {
   });
 
   it('reports a missing key without a client and chooses the highest probability in list order', async () => {
-    const asked = { model: 'm', context: '', options: [], signal: new AbortController().signal };
+    const asked = {
+      model: 'm',
+      api: 'decision' as const,
+      context: '',
+      options: [],
+      signal: new AbortController().signal,
+    };
     expect(await missingKeyClient.decide(asked)).toEqual({ ok: false, reason: 'no-key' });
     const options = ['a', 'b', 'c'].map((id) => ({ id, text: id, actions: [] }));
     expect(

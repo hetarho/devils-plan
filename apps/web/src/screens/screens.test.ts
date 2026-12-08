@@ -1,3 +1,4 @@
+import { AI_BOTS } from '@archive/contracts';
 import { GAME_BY_ID, GAMES, GAME_LEVEL_IDS, LEVEL_LABELS, levelRows } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { lobbyView } from '../net/fake-server.ts';
@@ -398,5 +399,13 @@ describe('game picker', () => {
     const bot = seatModels(seated).find((s) => s.player?.bot);
     expect(bot).toMatchObject({ ai: 'ai-pplx', levelLabel: aiLabel('ai-pplx') });
     expect(aiLabel('ai-pplx')).toBe('AI · Perplexity Decider');
+    // The menus list the five choices in the contract's order, Qwen4 35B first (ADMIN-2).
+    expect(AI_BOTS.map((bot) => aiLabel(bot.id))).toEqual([
+      'AI · Qwen4 35B',
+      'AI · DeepSeek V4.1 Flash',
+      'AI · Jev 1.14',
+      'AI · Perplexity Decider',
+      'AI · Liquid d1.3-ultra',
+    ]);
   });
 });

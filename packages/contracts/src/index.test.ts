@@ -3,6 +3,7 @@ import {
   AI_BOTS,
   CONTRACTS_ENGINE,
   CONTRACTS_PACKAGE,
+  aiBotSchema,
   clientMessageSchema,
   isAiBot,
   playerViewSchema,
@@ -107,7 +108,20 @@ describe('admin and AI message contracts', () => {
   it('accepts botAi on player views and room settings', () => {
     expect(playerViewSchema.safeParse({ botAi: 'nope' }).success).toBe(false);
     expect(roomSettingsSchema.safeParse({ botAi: 'nope' }).success).toBe(false);
-    expect(AI_BOTS.map((b) => b.id)).toEqual(['ai-jev', 'ai-pplx', 'ai-liquid']);
+    expect(AI_BOTS.map((b) => [b.id, b.api])).toEqual([
+      ['ai-qwen', 'chat'],
+      ['ai-deepseek', 'chat'],
+      ['ai-jev', 'decision'],
+      ['ai-pplx', 'decision'],
+      ['ai-liquid', 'decision'],
+    ]);
+    for (const bot of AI_BOTS) expect(aiBotSchema.safeParse(bot.id).success).toBe(true);
+    // Stored choices from before the chat models still parse.
+    for (const old of ['ai-jev', 'ai-pplx', 'ai-liquid']) expect(isAiBot(old)).toBe(true);
+    for (const value of ['ai-qwen', 'ai-deepseek'])
+      expect(roomSettingsSchema.safeParse({ botAi: value }).success).toBe(
+        roomSettingsSchema.safeParse({ botAi: 'ai-jev' }).success,
+      );
     expect(isAiBot('ai-pplx')).toBe(true);
     expect(isAiBot('expert')).toBe(false);
   });

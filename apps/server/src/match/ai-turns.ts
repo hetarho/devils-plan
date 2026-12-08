@@ -4,7 +4,7 @@ import {
   type WallGoAiOption,
   isRejection,
   wallGoAiActor,
-  wallGoAiOptions,
+  wallGoAiQuestion,
   wallGoBuiltInActions,
 } from '@archive/engine';
 import type { Player, RoomSettings, Store } from '../rooms/index.ts';
@@ -30,18 +30,6 @@ export const AI_CONFIG = Object.freeze({
 
 export const NOTICE_NO_KEY = 'AI 키 없음 — 기본 봇으로 둠';
 export const NOTICE_FAILED = 'AI 응답 실패 — 기본 봇으로 둠';
-
-/** GAMES-14 in a few lines for the model. Nothing in it is private. */
-export const WALL_GO_RULES = [
-  'You play Wall Go on a shared 7x7 grid. Cells are named a1 (top left) to g7 (bottom right); north is up.',
-  'Each player places one pawn of either kind in seat order, then the other pawn in reverse order.',
-  'A turn moves one pawn and builds one wall on an open edge of its destination.',
-  'Square pawns advance one or two squares straight. Round pawns move one square, then may turn left or right for one more.',
-  'Pawns cannot step through each other. A player may break one wall, along the chosen move.',
-  "The board ends once walls separate every player's pawns. A player scores the cells of the territories their pawns stand in; ties go to the largest single territory.",
-  'The board also ends when no pawn can move in any area that rivals still share; such an area scores for no one.',
-  'Win by owning more territory than your rivals: wall off a large area for your pawns and keep your rivals out of it.',
-].join('\n');
 
 /** A seat's AI choice: its own, else the practice fill (ADMIN-2). Only a computer seat can hold one. */
 export const aiChoiceOf = (settings: RoomSettings, player: Player): AiBot | undefined =>
@@ -115,8 +103,8 @@ export interface AiTurnDeps {
    * nothing: returns false and leaves the room as it was when any action is refused.
    */
   act: (room: MatchRoom, seat: number, actions: readonly unknown[]) => boolean;
-  /** The options an AI seat may pick from; the engine's legal options unless a test or the question source swaps it. */
-  options?: (state: Parameters<typeof wallGoAiOptions>[0]) => WallGoAiOption[];
+  /** The options an AI seat may pick from; the question's best 3 unless a test swaps them (ADMIN-8). */
+  options?: (state: Parameters<typeof wallGoAiQuestion>[0]) => WallGoAiOption[];
   log?: (...args: unknown[]) => void;
 }
 
@@ -130,7 +118,7 @@ export function createAiTurns({
   turnKey,
   notify,
   act,
-  options: optionsOf = wallGoAiOptions,
+  options: optionsOf,
   log = console.error,
 }: AiTurnDeps) {
   /** At most one request per room is in flight. */
@@ -241,26 +229,29 @@ export function createAiTurns({
 
   function ask(room: MatchRoom, turn: Turn): void {
     const { match } = room;
-    const engine = match && engines.get(match.gameId);
     const player = match && room.players.find((entry) => entry.id === match.cast[turn.seat]);
-    if (!match || !engine || !player) return;
-    const options = optionsOf(match.state as State);
+    if (!match || !player) return;
+    // Only the engine's question goes out: a text board of this seat's own side and its best options (ADMIN-8).
+    const question = wallGoAiQuestion(match.state as State);
+    const options = question ? (optionsOf?.(match.state as State) ?? question.options) : [];
     const flight: Flight = { key: turn.key, options, controller: new AbortController() };
     flights.set(room.code, flight);
     flight.timer = clock.setTimer(clock.now() + AI_CONFIG.timeoutMs, () => {
       flight.controller.abort();
       land(room.code, flight, { ok: false, reason: 'failed' });
     });
-    const model = AI_BOTS.find((bot) => bot.id === aiChoiceOf(room.settings, player))?.model;
-    // Only this seat's own view goes out: the rules, what the seat sees and the options it may pick.
-    const context = `${WALL_GO_RULES}\n\nIt is your turn; \`activeId\` in your view is your seat id.\nYour view: ${JSON.stringify(engine.view(match.state, turn.seat))}`;
+    const bot = AI_BOTS.find((entry) => entry.id === aiChoiceOf(room.settings, player));
     const request = {
-      context,
+      context: question?.context ?? '',
       options: options.map(({ id, text }) => ({ id, text })),
       signal: flight.controller.signal,
     };
     new Promise<DecisionResult>((resolve) => {
-      resolve(model ? decisions.decide({ ...request, model }) : { ok: false, reason: 'failed' });
+      resolve(
+        bot && question
+          ? decisions.decide({ ...request, model: bot.model, api: bot.api })
+          : { ok: false, reason: 'failed' },
+      );
     }).then(
       (result) => {
         land(room.code, flight, result);

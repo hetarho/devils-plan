@@ -40,13 +40,28 @@ export const gameStepSchema = z.enum(GAME_LEVEL_IDS);
 export const gameLevelSchema = z.enum([...GAME_LEVEL_IDS, 'easy', 'normal', 'hard']);
 export const botLevelSchema = z.enum(BOT_LEVEL_IDS as readonly [BotLevel, ...BotLevel[]]);
 
-/** AI computer players, in menu order; Jev 1.14 is the recommended first choice (ADMIN-2). */
+/**
+ * AI computer players, in menu order; Qwen4 35B is the recommended first choice (ADMIN-2). `api` names how the
+ * model is asked: a chat model through chat completions, a decision model through the decision API (ADMIN-3).
+ */
 export const AI_BOTS = Object.freeze([
-  { id: 'ai-jev', label: 'AI · Jev 1.14', model: 'typesafe/jev-1.14' },
-  { id: 'ai-pplx', label: 'AI · Perplexity Decider', model: 'perplexity/pplx-decider-v1.2' },
-  { id: 'ai-liquid', label: 'AI · Liquid d1.3-ultra', model: 'liquid/d1.3-ultra' },
+  { id: 'ai-qwen', label: 'AI · Qwen4 35B', model: 'qwen/qwen4-35b-a3b', api: 'chat' },
+  {
+    id: 'ai-deepseek',
+    label: 'AI · DeepSeek V4.1 Flash',
+    model: 'deepseek/deepseek-v4.1-flash-1017',
+    api: 'chat',
+  },
+  { id: 'ai-jev', label: 'AI · Jev 1.14', model: 'typesafe/jev-1.14', api: 'decision' },
+  {
+    id: 'ai-pplx',
+    label: 'AI · Perplexity Decider',
+    model: 'perplexity/pplx-decider-v1.2',
+    api: 'decision',
+  },
+  { id: 'ai-liquid', label: 'AI · Liquid d1.3-ultra', model: 'liquid/d1.3-ultra', api: 'decision' },
 ] as const);
-export const aiBotSchema = z.enum(['ai-jev', 'ai-pplx', 'ai-liquid']);
+export const aiBotSchema = z.enum(['ai-qwen', 'ai-deepseek', 'ai-jev', 'ai-pplx', 'ai-liquid']);
 export type AiBot = z.infer<typeof aiBotSchema>;
 export const isAiBot = (value: unknown): value is AiBot => aiBotSchema.safeParse(value).success;
 /** One computer seat's choice: a bot level or an AI player (GAMES-11, ADMIN-2). */

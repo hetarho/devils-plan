@@ -5,7 +5,9 @@
 export interface DecisionRequest {
   /** The OpenRouter model of the seat's AI choice. */
   model: string;
-  /** What the seat may know: a rules summary and its own view. Never another seat's private data or a secret. */
+  /** How the model is asked: the decision API or chat completions (ADMIN-3, ARCH-14). */
+  api: 'decision' | 'chat';
+  /** What the seat may know: the engine's question about its own board. Never another seat's private data or a secret. */
   context: string;
   options: { id: string; text: string }[];
   /** Aborted when the answer is no longer wanted; a client should stop its call then. */
