@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:14Z | - | gusta-session-start-wallai-d5c9d98e | 0fbafc8f0916 | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:28Z | T256 | gusta-session-start-wallai-d5c9d98e | bf876023d1a3 | cb5ed68b638a6b8739245f5d |
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 | e2efix | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T12:30Z | 2026-12-08T12:30Z | - | gusta-session-start-e2efix-e965b318 | 0431a148c1ac | ce35c4567b88468ecd7b9cd1 |
 
@@ -56,12 +56,21 @@
 - 261208 decided T214 GAMES-10: T214 Secret Code step mix: how to encode the five steps and the relation conditions? → level rows deck 12/18/26/26/26, lowestNumber at step 1, conditions (clue cards before position clues) [3–4 eq + number, 4, 6, 5–6, 5–6], inequalities [0,0,0,1–2,1–3], relations [0,0,0,0,1–2], positions text (none, colour/shape, colour/shape/number, colour/shape only where needed, none); clues are picked most-narrowing first within each category's quota, one clue per measure, and step 4 keeps the unique try with the fewest position clues among its first 9. The conditions row is exempted by name from the monotone-steps test because GAMES-10 gives step 1 fewer equalities on a smaller deck. Relations are "most" and "least" common colour or shape of one card among the four (ties share the place); "second most common" was dropped because with four cards it always equals "least". Secret Code left the full legacy calibration table comparison (header still checked) until GAMES-20 re-measures it. (alt: a fixed equality count per step with a monotone row | random picks without the greedy search, which rarely leaves one set at step 5 | keep "second most" as a separate label)
 - 261208 suggest GAMES-16: T234 orderings: 6 of 72 scoreable pairs still flip in the GAMES-16 builder and none is fixed by a word rule: 콩 검은콩 81.5 < 소금 93.5, 상어 백상아리 89.0 < 바다 94.5, 도마 칼 84.0 < 접시 85.0, 침대 이불 93.5 < 소파 94.0, 수박 여름 82.0 < 겨울 83.0, 생선 고등어 91.5 < 닭 92.0. The compound-head and kind-of links (검은콩, 백상아리) weigh the same as every other signal, and the 54 broadcast clues hold too few of them to raise that weight. Four flips are within one point, so the owner may want to look at 도마, 침대, 수박 and 생선 before the set is final. 8 of the 80 pairs have a word outside the noun vocabulary (체다치즈, 새끼고양이, 캣타워, 반려견, 야구모자, 종합병원, 저축은행, 시립도서관, 그랜드피아노 span 8 pairs) and cannot be scored.
 - 261208 suggest GAMES-16: T234 builder result for T235 and the owner: with one global curve fitted on the 54 broadcast clues, whole-answer held-out runs reach 95 percent on only 3 of the 21 clues at 95 or more (r33 balanced model: 16 of 21), with 2 of 33 premature, and the full build leaves 59 of 500 answers with no hint at 95 percent (median 2, most 56). The curve is the closest non-decreasing fit, so it stays low at the top where the similarity ranks the broadcast clues loosely. GAMES-16 allows no gate or floor, so more 95 percent hints would have to come from a better answer-level signal or more broadcast clues. WS-353 Spearman is 0.687 (fastText 0.631).
+- 261208 decided ADMIN-8 T255: 3인 판 AI 질문지의 rival 수치는? → 가장 큰 상대의 값(실측은 2인 LLM만) (alt: 상대별로 모두 표시 | 상대 합계)
 - 261208 suggest ARCH-3: move task check `sh -c 'pnpm run --if-present typecheck && pnpm eslint packages/engine/src packages/engine/test && pnpm vitest run packages/engine'` to the final gate (ARCH batch): it averaged 71s over 2 runs
+- 261208 decided GAMES-14 T254: expert가 3수 읽기로 강해지면 hard와의 차이가 커지는데 hard도 바꿀까? → 이번에는 hard·배치·평가 함수를 바꾸지 않는다 (alt: hard를 2수 읽기 상위 8·응수 4로 올림 | hard를 3수 좁게(6,4,3)로)
+- 261208 decided ADMIN-2 T257: 새 AI 선택지 두 개의 메뉴 배치는? → 기존 AI 선택지와 같은 메뉴 묶음, 표 순서대로 Qwen4 35B 첫째 (alt: 채팅 모델을 결정 모델 뒤에 | 별도 묶음으로 분리)
+- 261208 decided ADMIN-9 T256: 이동 뒤 예약된 벽 없이 벽 단계가 열리면(스냅샷 복구 등)? → 500ms 뒤 expert 봇의 벽을 두고 모델에 묻지 않으며 알림도 없다 (alt: 모델에 벽만 다시 묻기 | 90초 턴 제한까지 기다려 엔진 bestWall)
+- 261208 decided GAMES-20 T254: calibration 테스트의 legacy-wall.txt가 expert 줄을 고정하는데 어떻게? → expert 줄만 같은 명령으로 다시 기록하고 테스트 주석에 T254 재측정을 적는다 (alt: 벽바둑을 ported에서 빼고 헤더만 비교 | expert 줄만 비교에서 제외)
+- 261208 decided ARCH-7 T254: 봇 선택만 바뀌는 expert 변경에 벽바둑 ENGINE_VERSION을 올릴까? → T235 선례대로 한 단계 올리고 golden은 expert 좌석이 없어 재기록하지 않는다 (alt: 규칙·화면 불변이라 그대로 둠)
+- 261208 decided ARCH-14 T257: 채팅 모델 클라이언트를 어떻게 붙일까? → 하나의 결정 클라이언트가 AI_BOTS의 api 값으로 분기하고 채팅 답은 고른 보기 하나를 확률 1로 돌려준다 (alt: 별도 ChatClient를 main.ts에서 주입 | 결정 API로 채팅 모델 호출 시도)
+- 261208 suggest GAMES-14: 후속 제안: 벽바둑 expert를 더 강하게 하려면 4수(8,5,4,3: 3수 상대 29-11, 한 수 274ms)·배치 탐색·시간 예산 반복 심화를 서버 비동기 계산(워커)과 함께 검토한다. 지금은 서버 동기 계산 시간 때문에 3수로 멈춘다
 
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T254 | wallai | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | 2026-12-08T12:28Z |
 
 ## log
 - 261208 fix e2e: flag-memory spec expects the default step 3 grid of 16 choices (T210)
@@ -82,5 +91,5 @@
 - 261208 T213 done
 - 261208 T204 done
 - 261208 T217 done
-- 261208 T248 done
-- 261208 T247 done
+- 261208 T254 done
+- 261208 gusta-update-ssot ADMIN r5 ARCH r11 GAMES r37; gusta-create-task T254 T255 T256 T257 (request wallai)
