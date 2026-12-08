@@ -50,6 +50,7 @@
 | T232 | themes | work/workspace-themes | 71cc019 | 2026-12-08T06:34Z |
 
 ## log
+- 261208 gusta-update-ssot GAMES r34 GAMES-16 Hidden Word one natural similarity
 - 261208 T232 done
 - 261208 gusta-update-ssot GAMES start
 - 261208 T231 done
@@ -69,4 +70,3 @@
 - 261208 ADMIN r1 + ARCH r10 (ARCH-14+) planned; gusta-create-task → T224-T231 (admin login, Wall Go AI seats, OpenRouter client)
 - 261208 gusta-create-ssot ADMIN start (request admin mode + Wall Go AI seats)
 - 261208 gusta-create-task GAMES PLAY start
-- 261208 gusta-update-ssot GAMES r32 PLAY r17 done
