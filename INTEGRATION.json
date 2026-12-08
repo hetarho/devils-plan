@@ -2981,10 +2981,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-cont1208-0c2b0eb0",
-      "head": "37673ec890ecb792ba4590eb73c649bb82ba8e97",
+      "head": "c44619f3b508a545adf7ee2ff59e30a03f7f549c",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-08T14:42:01.463Z",
+      "status": "working",
+      "at": "2026-12-08T14:42:10.811Z",
       "agentChecks": [
         {
           "id": "T236-calibrate",
