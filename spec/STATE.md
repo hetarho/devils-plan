@@ -47,9 +47,6 @@
 | T221 | Equation Code steps: 5 to 9 cells | GAMES | T204 | todo | - |
 | T222 | Color Link steps: 5×5 to 7×7 boards | GAMES | T204 | todo | - |
 | T223 | Re-measure normal bots at game step 3 | GAMES | T206 T207 T208 T209 T210 T213 T214 T215 T216 T217 T218 T220 T221 T222 | todo | - |
-| T232 | Local theme catalog and live switch | DESIGN | - | todo | - |
-| T233 | Terminal and code editor presentation | DESIGN | T232 | todo | - |
 
 ## next
 - gusta-implement-task T200
-- gusta-implement-task T232 → T233
