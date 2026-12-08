@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
-| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:33Z | T206 | gusta-session-start-cont1208-0c2b0eb0 | ed20a7f437b0 | 3b4f8f4b1e893cc71ce9cbb3 |
+| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:45Z | - | gusta-session-start-cont1208-0c2b0eb0 | ed20a7f437b0 | 3b4f8f4b1e893cc71ce9cbb3 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -82,8 +82,10 @@
 | T259 | wallai | gusta-session-start-wallai-d5c9d98e | 165a041065ef | 2026-12-08T13:09Z |
 | T236 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 2026-12-08T13:10Z |
 | T205 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 001867df1011 | 2026-12-08T13:32Z |
+| T206 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | ed20a7f437b0 | 2026-12-08T13:45Z |
 
 ## log
+- 261208 T206 done
 - 261208 T205 independent cell-colouring solver verified each dealt loop was the unique solution on 200 separate seeds per size (1,000 puzzles total); 10×10 deal p95 224.1 ms under Node 24.22.1 with TS transpilation for the smoke run.
 - 261208 T205 done
 - 261208 3331478 landed on main after pnpm test (1238 passed, 15 skipped); CI/CD 48067690146 and Chromium/WebKit E2E 48067690418 passed
@@ -103,4 +105,3 @@
 - 261208 T222 done
 - 261208 T249 done
 - 261208 T221 done
-- 261208 T210 done
