@@ -63,6 +63,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 fix e2e: flag-memory spec expects the default step 3 grid of 16 choices (T210)
 - 261208 T235 done
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
@@ -82,4 +83,3 @@
 - 261208 T217 done
 - 261208 T248 done
 - 261208 T247 done
-- 261208 gusta-update-ssot ADMIN r4 (ADMIN-5✎ ADMIN-7+ practice observe mode); gusta-create-task ADMIN → T247 T248
