@@ -2847,7 +2847,7 @@
       "branch": "gusta-session-start-wallai-d5c9d98e",
       "head": "ac9cc31e17652f78223d2f46f3448ece97136625",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T14:58:04.897Z",
       "agentChecks": [
         {
@@ -3131,7 +3131,7 @@
       ],
       "verificationCommands": [],
       "reason": "session-ended",
-      "landed": "c650741347a59f7ee5b930f6ba1bdff652b82f69"
+      "landed": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd"
     },
     "ce35c4567b88468ecd7b9cd1": {
       "id": "ce35c4567b88468ecd7b9cd1",
@@ -3347,10 +3347,11 @@
       "branch": "fix/cont1208-fence-fit",
       "head": "22b41f4c095758a842fe6a5f3241dd08662c64df",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T13:51:39.213Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd"
     },
     "554a87246006d549314ae1ed": {
       "id": "554a87246006d549314ae1ed",
@@ -3363,7 +3364,7 @@
       "branch": "fix/cont1208-tower-judgment",
       "head": "b834ec8e359b1bdc31d63765575a2c98538b7ebd",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-08T14:49:37.724Z",
       "agentChecks": [
         {
@@ -3513,835 +3514,837 @@
           "duplicationReason": ""
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd"
     }
   },
-  "gate": {
-    "token": "2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
-    "owner": "wallai",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 22514
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
-    "cohort": [
-      {
-        "id": "cb5ed68b638a6b8739245f5d",
-        "tag": "wallai",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-wallai-d5c9d98e",
-        "head": "ac9cc31e17652f78223d2f46f3448ece97136625",
-        "agentChecks": [
-          {
-            "id": "T254-gate",
-            "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-            "steps": [
-              "Run pnpm test on the final integration candidate",
-              "Read the CI E2E workflow result for the pushed commit"
-            ],
-            "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-            "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
-            "evidence": [
-              "vibe check --tier task typecheck ok (tree 97d95164)",
-              "vibe check --tier task vitest boundary+golden+calibration 43 passed"
-            ],
-            "status": "not-run",
-            "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T256-unit-two-step-ai-turn",
-            "scenario": "An AI seat's Wall Go turn shows in two steps. First the move plays (from the model or the expert fallback) and is published. Then the held wall plays 500 ms later without a second request. An out-of-order option plays none of its actions and falls back. A held wall is dropped when its turn goes away.",
-            "steps": [
-              "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm exec vitest run apps/server/src/match/match.test.ts apps/server/src/modes/modes.test.ts apps/server/src/ws/ws.test.ts",
-              "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm run --if-present typecheck"
-            ],
-            "expected": "The move-phase model answer publishes phase wall with the moved pawn and no new wall. The wall plays at +500 ms and the turn makes only one request. No key, a failed answer and the timeout each play the expert move, then its wall, with one notice. A wall-first option falls back with NOTICE_FAILED. The hold drops on match end, restart, room removal or a moved turn key. With no hold, the wall step plays the expert wall without a request or notice. Existing tests pass and typecheck is clean.",
-            "observed": "3 test files and 76 tests passed. tsc -b passed.",
-            "evidence": [
-              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16753117-0175-4db0-b67c-f0d6b273fbbe.log",
-              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-06a3c9c8-7c0b-4326-85ac-b5835d769b49.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T256-integration-final-gate",
-            "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-            "steps": [
-              "pnpm test on the shared integration candidate"
-            ],
-            "expected": "typecheck, lint, format check and every Vitest project pass",
-            "observed": "not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T257-ai-chat-unit",
-            "scenario": "AI seats with chat or decision models are asked the engine question through an injected fetch or fake client",
-            "steps": [
-              "Run the vitest projects for apps/server/src/match, packages/contracts and apps/web/src/screens through vibe check --tier task"
-            ],
-            "expected": "AI_BOTS holds the five ADMIN-2 rows in order with their api. A chat request has the specified body and picks the named option. Failures return a failed result without the key. An AI seat sends the engine question with at most 3 options and plays the answer in two steps.",
-            "observed": "32 test files and 180 tests pass. Typecheck, eslint and prettier are clean on the changed scope.",
-            "evidence": [
-              "vibe check log check-fb0cb2f4-d4bd-4b19-9745-37709bf757e1.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T257-live-api",
-            "scenario": "A real OpenRouter chat or decision call from an AI seat",
-            "steps": [
-              "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-            ],
-            "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-            "observed": "not run",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T260-unit-maxn",
-            "scenario": "A three-seat all-expert Wall Go table reads every seat for its own lead (max^n), and the bot plays the first entry of expertRanking",
-            "steps": [
-              "Run vibe check --tier task with vitest on packages/engine/test/games/boundary.test.ts, with the new T260 test at seed 5 after six moves",
-              "Run the boundary, golden and calibration engine tests together",
-              "Run apps/server/src/match/match.test.ts"
-            ],
-            "expected": "builtInActions equals expertRanking[0]; 8 non-increasing values; whole-game, T259, golden and two-seat calibration tests pass without re-recording",
-            "observed": "27 boundary tests passed; boundary+golden+calibration 51 passed; match.test.ts 28 passed; typecheck ok",
-            "evidence": [
-              "vibe check log check-4c85cd68-baaf-460f-8da3-f0c322019efd.log",
-              "vibe check typecheck log check-6e722c3b-6821-4eda-97af-068b6c0fc981.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T260-unit-timing-parity",
-            "scenario": "Timing of one three-seat expert turn, and parity with the 261208 bench benchMaxN",
-            "steps": [
-              "Run a scratch script outside the repo over 12 seeded all-expert three-seat games (seeds 1001-1012, first board, 506 turns)",
-              "Compare builtInActions with bench benchMaxN(state,[8,5,4]).actions on each turn"
-            ],
-            "expected": "Largest time at most 0.3 s; actions equal to the bench's",
-            "observed": "max 95.5 ms, mean 52.3 ms, p95 77.1 ms; parity 506/506; widths stay [8,5,4]",
-            "evidence": [
-              "T260 result line outcome in spec/tasks/done/T260.wall-expert-own-lead.md"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T260-integration-final-gate",
-            "scenario": "The full workspace suite on the shared integration candidate",
-            "steps": [
-              "Run pnpm test on the final integration candidate, then read CI"
-            ],
-            "expected": "pnpm test passes",
-            "observed": "not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Full suites are left to the shared final gate after the live sessions are ready",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T261-unit-break-price",
-            "scenario": "Three-seat all-expert first board, seed 1, after 23 turns: expertRanking break roots carry the open-board price; the same seat at hard carries 2.5",
-            "steps": [
-              "vibe check --tier task --diff-base e8ef0ffb3de3 --task T261 -- typecheck, eslint, prettier, vitest boundary/golden/calibration/server match+modes"
-            ],
-            "expected": "every break root toll = max(2.5, 12*(1-sealed/49)) plus whole cut cells; hard seat 2.5; golden and two-seat calibration unchanged",
-            "observed": "110 tests passed in 5 files; typecheck, lint, format clean",
-            "evidence": [
-              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-eb8cef21-ebec-45cd-90b4-476163785f06.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T261-final-gate",
-            "scenario": "Full workspace suite and CI e2e on the integration candidate",
-            "steps": [
-              "pnpm test on the final integration candidate"
-            ],
-            "expected": "pnpm test passes",
-            "observed": "not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "batch and CI checks belong to the shared final gate",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T262-unit-shortlist",
-            "scenario": "An AI seat's question offers only the expert options within 0.5 of the best value, at most 3, best first, with o1 the search's choice. At least one seeded turn has a single option.",
-            "steps": [
-              "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
-            ],
-            "expected": "On seeds 6, 7 and 10 (two seats) and on start(1,3) moved to its first turn (three seats), the options equal the expertRanking entries within 0.5 of the best, sliced to 3. o1 equals ranking[0]. At least one turn has one option.",
-            "observed": "Passed. The boundary and match test files passed together, 59 tests.",
-            "evidence": [
-              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T262-unit-guide",
-            "scenario": "A two-seat question carries the two-seat guide and a three-seat question carries the three-seat guide. Neither contains the old 'Prefer options that grow' sentence.",
-            "steps": [
-              "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
-            ],
-            "expected": "Each question contains its own seat-count wording and the keep-o1 sentence. Neither contains the old sentence.",
-            "observed": "Passed",
-            "evidence": [
-              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T262-unit-one-option-server",
-            "scenario": "When a question has one option, the server plays it without calling the decision client and without sending a notice. The move shows first and the wall follows 500 ms later. Without a key, the turn still falls back with the keyless notice.",
-            "steps": [
-              "npx vitest run apps/server/src/match/match.test.ts via vibe check --tier task"
-            ],
-            "expected": "The fake client receives only placement requests. The state equals the move, then the wall after wallDelayMs, with one publish in between. No notices are sent. The keyless table sends only NOTICE_NO_KEY.",
-            "observed": "Passed",
-            "evidence": [
-              "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T262-batch-gate",
-            "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
-            "steps": [
-              "pnpm test on the final integration candidate"
-            ],
-            "expected": "Typecheck, lint, format check and every Vitest project pass.",
-            "observed": "This unit did not run it.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Belongs to the batch tier and the shared final gate, which the host runs.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "f57684e5acdb5bf5e572e64f",
-        "tag": "fencefit",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "fix/cont1208-fence-fit",
-        "head": "22b41f4c095758a842fe6a5f3241dd08662c64df",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "554a87246006d549314ae1ed",
-        "tag": "towerjud",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "fix/cont1208-tower-judgment",
-        "head": "b834ec8e359b1bdc31d63765575a2c98538b7ebd",
-        "agentChecks": [
-          {
-            "id": "T236-calibrate",
-            "scenario": "Hidden Word normal level is within the GAMES-20 tolerance on the regenerated scores",
-            "steps": [
-              "pnpm calibrate word-compass (seed 1, 400 matches per level)",
-              "pnpm calibrate word-compass --seed 2 (400 matches per level)"
-            ],
-            "expected": "normal rank rate within 45–55% of the 50% target, and each level at least as strong as the one below",
-            "observed": "Seed 1: beginner 0.0%, easy 0.5%, normal 49.0% (95% interval 45.6–52.4), hard 87.5%, expert 87.5%. Seed 2: beginner 0.1%, easy 0.3%, normal 51.0% (47.7–54.3), hard 88.8%, expert 88.8%. All values are simulated estimates against the reference player. No bot parameter changed.",
-            "evidence": [
-              "spec/tasks/done/T236.word-compass-calibration.md"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T205-unit-deal",
-            "scenario": "Loop Fence deal module: 200 seeds at each of 4×4, 5×5, 6×6, 8×8, 10×10. Checks a unique solution equal to the dealt loop, a hole-free region, winding, the clue floor, zeros and deal time",
-            "steps": [
-              "Run the focused engine test packages/engine/src/games/shared/fence-puzzle.test.ts through vibe check --tier task",
-              "The test brute-forces every loop on 2×2 and 3×2 boards against 60 random clue sets each to validate countFenceSolutions",
-              "The test recounts every dealt board with cap 2 and no budget, checks the loop against its clues and the region's connectivity, and logs share, zeros, dented sides and p95"
-            ],
-            "expected": "Every board has exactly one solution, the dealt loop; at least 80% of 10×10 loops dent from 3+ sides; clue shares stop at the floor or when no clue can go; zeros appear on 10×10 boards; 10×10 p95 under 300 ms",
-            "observed": "7 passed. 10×10: 195/200 dented from 3+ sides (97.5%), zeros on 200/200 boards, clue share mean 38.9% (30–49%; each removal check stops after 1000 search nodes), p50 108 ms, p95 165 ms. Floors met: 4×4 62.5%, 5×5 56.0%, 6×6 50.0%, 8×8 mean 40.9%",
-            "evidence": [
-              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16c404b8-0f55-4b2f-bfb5-3e24803b0acd.log",
-              "spec/tasks/done/T205.fence-generator.md result"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T205-batch",
-            "scenario": "Full workspace pnpm test on the integration candidate",
-            "steps": [
-              "Run pnpm test on the shared final integration candidate"
-            ],
-            "expected": "typecheck, lint, format and every Vitest project pass",
-            "observed": "not run in this unit; left to the shared final gate",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "batch and integration checks belong to the host's shared final gate",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T206-fence-phone-fit",
-            "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
-            "steps": [
-              "Start the built web and server on a spare port",
-              "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
-              "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
-              "Drag between two posts in each viewport and confirm a rail is drawn"
-            ],
-            "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
-            "observed": "Run on the integration candidate.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Final browser observation of the fixed candidate",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
-          },
-          {
-            "id": "T206-integration-gate",
-            "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
-            "steps": [
-              "Run pnpm test on the final integration candidate",
-              "Read the E2E workflow result for the pushed commit"
-            ],
-            "expected": "All suites pass with the T206 changes",
-            "observed": "Not run by this unit.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Builds, integration and full suites belong to the one shared final gate.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": "-"
-          },
-          {
-            "id": "T219-library-unit",
-            "scenario": "The symmetry set library holds three variants each of blue, red and green 3-piece sets and of an easier 4-piece green, beside today's unchanged sets",
-            "steps": [
-              "vibe check --tier task -- vitest run packages/engine/src/games/shared/symmetry-sets.test.ts packages/engine/test/games/symmetric.test.ts && pnpm run typecheck"
-            ],
-            "expected": "The legacy sets match the fixture byte for byte. Every new set's example assembly passes judge using turns only. Pieces dealt apart fail. No outline repeats. Blue angles pair up. Greens have pointed, notched pieces that are not symmetric alone. Variety rises from blue to red to green, and the easier green sits below the jagged green",
-            "observed": "28 tests passed; typecheck passed; eslint and prettier clean; spec lint has no errors (5 warnings, all on other tasks)",
-            "evidence": [
-              "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-3aea4a5d-9206-4fa1-b152-1ddd5ad81461.log",
-              "commit 0681776"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T220-bench-fit-390x664",
-            "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
-            "steps": [
-              "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
-              "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
-              "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
-            ],
-            "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
-            "observed": "Not observed: no browser or computer-use tool in this unit. Engine tests confirm the view sends one set at step 1 and three at step 5. The one-tab flex row is narrower than the three-tab row that already fit.",
-            "evidence": [
-              "packages/engine/test/games/symmetric-steps.test.ts",
-              "apps/web/src/games/symmetric/symmetric.css"
-            ],
-            "status": "not-run",
-            "reason": "No browser tool is available in this unit and a local e2e run is excluded by ARCH-3. The capable host's final gate tests the fixed candidate.",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "3b4f8f4b1e893cc71ce9cbb3",
-        "tag": "cont1208",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-cont1208-0c2b0eb0",
-        "status": "paused",
-        "at": "2026-12-08T14:42:13.527Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-08T14:58:09.825Z",
-    "deadline": "2026-12-08T22:31:25.375Z",
-    "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 83849,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-        "tail": [
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "",
-          " Test Files  115 passed | 13 skipped (128)",
-          "      Tests  1287 passed | 17 skipped (1304)",
-          "   Start at  23:58:54",
-          "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T254-gate",
-        "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-        "steps": [
-          "Run pnpm test on the final integration candidate",
-          "Read the CI E2E workflow result for the pushed commit"
-        ],
-        "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-        "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T256-integration-final-gate",
-        "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-        "steps": [
-          "pnpm test on the shared integration candidate"
-        ],
-        "expected": "typecheck, lint, format check and every Vitest project pass",
-        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T257-live-api",
-        "scenario": "A real OpenRouter chat or decision call from an AI seat",
-        "steps": [
-          "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-        ],
-        "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-        "observed": "not run",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T260-integration-final-gate",
-        "scenario": "The full workspace suite on the shared integration candidate",
-        "steps": [
-          "Run pnpm test on the final integration candidate, then read CI"
-        ],
-        "expected": "pnpm test passes",
-        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T261-final-gate",
-        "scenario": "Full workspace suite and CI e2e on the integration candidate",
-        "steps": [
-          "pnpm test on the final integration candidate"
-        ],
-        "expected": "pnpm test passes",
-        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T262-batch-gate",
-        "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
-        "steps": [
-          "pnpm test on the final integration candidate"
-        ],
-        "expected": "Typecheck, lint, format check and every Vitest project pass.",
-        "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T205-batch",
-        "scenario": "Full workspace pnpm test on the integration candidate",
-        "steps": [
-          "Run pnpm test on the shared final integration candidate"
-        ],
-        "expected": "typecheck, lint, format and every Vitest project pass",
-        "observed": "The shared pnpm test passed on this commit, including typecheck, ESLint, Prettier and Vitest. 1,287 tests passed and 17 were skipped.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T206-fence-phone-fit",
-        "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
-        "steps": [
-          "Start the built web and server on a spare port",
-          "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
-          "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
-          "Drag between two posts in each viewport and confirm a rail is drawn"
-        ],
-        "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
-        "observed": "Both Chromium and WebKit showed the complete 10×10 board in a four-seat step 5 room without page or match panel overflow at 390×664 and 844×390. All 220 rails measured at least 26.5 px and 24.5 px respectively. A touch drag in Chromium and a pointer drag in WebKit each drew a rail without resizing the board.",
-        "evidence": [
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/chromium.log",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/webkit.log",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-390.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-844.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-webkit-390.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-webkit-844.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
-      },
-      {
-        "id": "T206-integration-gate",
-        "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
-        "steps": [
-          "Run pnpm test on the final integration candidate",
-          "Read the E2E workflow result for the pushed commit"
-        ],
-        "expected": "All suites pass with the T206 changes",
-        "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
-        "evidence": [
-          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-          "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": "-"
-      },
-      {
-        "id": "T220-bench-fit-390x664",
-        "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
-        "steps": [
-          "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
-          "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
-          "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
-        ],
-        "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
-        "observed": "At 390×664, Chromium and WebKit showed the board, colour tabs, turn buttons and buzzer fully in the viewport without page scroll. Step 1 showed only the blue tab. Step 5 showed blue, red and green tabs.",
-        "evidence": [
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/chromium.log",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/webkit.log",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-intro.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-broadcast.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-webkit-intro.png",
-          "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-webkit-broadcast.png"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "duplicationReason": ""
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 83849,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-            "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
-            "tail": [
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "",
-              " Test Files  115 passed | 13 skipped (128)",
-              "      Tests  1287 passed | 17 skipped (1304)",
-              "   Start at  23:58:54",
-              "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-08T14:59:47.281Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
-    "branch": "integration/2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
+      "owner": "wallai",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 22514
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+      "cohort": [
+        {
+          "id": "cb5ed68b638a6b8739245f5d",
+          "tag": "wallai",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-wallai-d5c9d98e",
+          "head": "ac9cc31e17652f78223d2f46f3448ece97136625",
+          "agentChecks": [
+            {
+              "id": "T254-gate",
+              "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+              "steps": [
+                "Run pnpm test on the final integration candidate",
+                "Read the CI E2E workflow result for the pushed commit"
+              ],
+              "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+              "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+              "evidence": [
+                "vibe check --tier task typecheck ok (tree 97d95164)",
+                "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+              ],
+              "status": "not-run",
+              "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T256-unit-two-step-ai-turn",
+              "scenario": "An AI seat's Wall Go turn shows in two steps. First the move plays (from the model or the expert fallback) and is published. Then the held wall plays 500 ms later without a second request. An out-of-order option plays none of its actions and falls back. A held wall is dropped when its turn goes away.",
+              "steps": [
+                "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm exec vitest run apps/server/src/match/match.test.ts apps/server/src/modes/modes.test.ts apps/server/src/ws/ws.test.ts",
+                "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm run --if-present typecheck"
+              ],
+              "expected": "The move-phase model answer publishes phase wall with the moved pawn and no new wall. The wall plays at +500 ms and the turn makes only one request. No key, a failed answer and the timeout each play the expert move, then its wall, with one notice. A wall-first option falls back with NOTICE_FAILED. The hold drops on match end, restart, room removal or a moved turn key. With no hold, the wall step plays the expert wall without a request or notice. Existing tests pass and typecheck is clean.",
+              "observed": "3 test files and 76 tests passed. tsc -b passed.",
+              "evidence": [
+                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16753117-0175-4db0-b67c-f0d6b273fbbe.log",
+                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-06a3c9c8-7c0b-4326-85ac-b5835d769b49.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T256-integration-final-gate",
+              "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+              "steps": [
+                "pnpm test on the shared integration candidate"
+              ],
+              "expected": "typecheck, lint, format check and every Vitest project pass",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T257-ai-chat-unit",
+              "scenario": "AI seats with chat or decision models are asked the engine question through an injected fetch or fake client",
+              "steps": [
+                "Run the vitest projects for apps/server/src/match, packages/contracts and apps/web/src/screens through vibe check --tier task"
+              ],
+              "expected": "AI_BOTS holds the five ADMIN-2 rows in order with their api. A chat request has the specified body and picks the named option. Failures return a failed result without the key. An AI seat sends the engine question with at most 3 options and plays the answer in two steps.",
+              "observed": "32 test files and 180 tests pass. Typecheck, eslint and prettier are clean on the changed scope.",
+              "evidence": [
+                "vibe check log check-fb0cb2f4-d4bd-4b19-9745-37709bf757e1.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T257-live-api",
+              "scenario": "A real OpenRouter chat or decision call from an AI seat",
+              "steps": [
+                "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+              ],
+              "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+              "observed": "not run",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T260-unit-maxn",
+              "scenario": "A three-seat all-expert Wall Go table reads every seat for its own lead (max^n), and the bot plays the first entry of expertRanking",
+              "steps": [
+                "Run vibe check --tier task with vitest on packages/engine/test/games/boundary.test.ts, with the new T260 test at seed 5 after six moves",
+                "Run the boundary, golden and calibration engine tests together",
+                "Run apps/server/src/match/match.test.ts"
+              ],
+              "expected": "builtInActions equals expertRanking[0]; 8 non-increasing values; whole-game, T259, golden and two-seat calibration tests pass without re-recording",
+              "observed": "27 boundary tests passed; boundary+golden+calibration 51 passed; match.test.ts 28 passed; typecheck ok",
+              "evidence": [
+                "vibe check log check-4c85cd68-baaf-460f-8da3-f0c322019efd.log",
+                "vibe check typecheck log check-6e722c3b-6821-4eda-97af-068b6c0fc981.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T260-unit-timing-parity",
+              "scenario": "Timing of one three-seat expert turn, and parity with the 261208 bench benchMaxN",
+              "steps": [
+                "Run a scratch script outside the repo over 12 seeded all-expert three-seat games (seeds 1001-1012, first board, 506 turns)",
+                "Compare builtInActions with bench benchMaxN(state,[8,5,4]).actions on each turn"
+              ],
+              "expected": "Largest time at most 0.3 s; actions equal to the bench's",
+              "observed": "max 95.5 ms, mean 52.3 ms, p95 77.1 ms; parity 506/506; widths stay [8,5,4]",
+              "evidence": [
+                "T260 result line outcome in spec/tasks/done/T260.wall-expert-own-lead.md"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T260-integration-final-gate",
+              "scenario": "The full workspace suite on the shared integration candidate",
+              "steps": [
+                "Run pnpm test on the final integration candidate, then read CI"
+              ],
+              "expected": "pnpm test passes",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Full suites are left to the shared final gate after the live sessions are ready",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T261-unit-break-price",
+              "scenario": "Three-seat all-expert first board, seed 1, after 23 turns: expertRanking break roots carry the open-board price; the same seat at hard carries 2.5",
+              "steps": [
+                "vibe check --tier task --diff-base e8ef0ffb3de3 --task T261 -- typecheck, eslint, prettier, vitest boundary/golden/calibration/server match+modes"
+              ],
+              "expected": "every break root toll = max(2.5, 12*(1-sealed/49)) plus whole cut cells; hard seat 2.5; golden and two-seat calibration unchanged",
+              "observed": "110 tests passed in 5 files; typecheck, lint, format clean",
+              "evidence": [
+                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-eb8cef21-ebec-45cd-90b4-476163785f06.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T261-final-gate",
+              "scenario": "Full workspace suite and CI e2e on the integration candidate",
+              "steps": [
+                "pnpm test on the final integration candidate"
+              ],
+              "expected": "pnpm test passes",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "batch and CI checks belong to the shared final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T262-unit-shortlist",
+              "scenario": "An AI seat's question offers only the expert options within 0.5 of the best value, at most 3, best first, with o1 the search's choice. At least one seeded turn has a single option.",
+              "steps": [
+                "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
+              ],
+              "expected": "On seeds 6, 7 and 10 (two seats) and on start(1,3) moved to its first turn (three seats), the options equal the expertRanking entries within 0.5 of the best, sliced to 3. o1 equals ranking[0]. At least one turn has one option.",
+              "observed": "Passed. The boundary and match test files passed together, 59 tests.",
+              "evidence": [
+                "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T262-unit-guide",
+              "scenario": "A two-seat question carries the two-seat guide and a three-seat question carries the three-seat guide. Neither contains the old 'Prefer options that grow' sentence.",
+              "steps": [
+                "npx vitest run packages/engine/test/games/boundary.test.ts via vibe check --tier task"
+              ],
+              "expected": "Each question contains its own seat-count wording and the keep-o1 sentence. Neither contains the old sentence.",
+              "observed": "Passed",
+              "evidence": [
+                "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T262-unit-one-option-server",
+              "scenario": "When a question has one option, the server plays it without calling the decision client and without sending a notice. The move shows first and the wall follows 500 ms later. Without a key, the turn still falls back with the keyless notice.",
+              "steps": [
+                "npx vitest run apps/server/src/match/match.test.ts via vibe check --tier task"
+              ],
+              "expected": "The fake client receives only placement requests. The state equals the move, then the wall after wallDelayMs, with one publish in between. No notices are sent. The keyless table sends only NOTICE_NO_KEY.",
+              "observed": "Passed",
+              "evidence": [
+                "vibe check log /Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-4309bbfd-c4b3-48cc-89f7-422bc807c103.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T262-batch-gate",
+              "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
+              "steps": [
+                "pnpm test on the final integration candidate"
+              ],
+              "expected": "Typecheck, lint, format check and every Vitest project pass.",
+              "observed": "This unit did not run it.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Belongs to the batch tier and the shared final gate, which the host runs.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "f57684e5acdb5bf5e572e64f",
+          "tag": "fencefit",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "fix/cont1208-fence-fit",
+          "head": "22b41f4c095758a842fe6a5f3241dd08662c64df",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "554a87246006d549314ae1ed",
+          "tag": "towerjud",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "fix/cont1208-tower-judgment",
+          "head": "b834ec8e359b1bdc31d63765575a2c98538b7ebd",
+          "agentChecks": [
+            {
+              "id": "T236-calibrate",
+              "scenario": "Hidden Word normal level is within the GAMES-20 tolerance on the regenerated scores",
+              "steps": [
+                "pnpm calibrate word-compass (seed 1, 400 matches per level)",
+                "pnpm calibrate word-compass --seed 2 (400 matches per level)"
+              ],
+              "expected": "normal rank rate within 45–55% of the 50% target, and each level at least as strong as the one below",
+              "observed": "Seed 1: beginner 0.0%, easy 0.5%, normal 49.0% (95% interval 45.6–52.4), hard 87.5%, expert 87.5%. Seed 2: beginner 0.1%, easy 0.3%, normal 51.0% (47.7–54.3), hard 88.8%, expert 88.8%. All values are simulated estimates against the reference player. No bot parameter changed.",
+              "evidence": [
+                "spec/tasks/done/T236.word-compass-calibration.md"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T205-unit-deal",
+              "scenario": "Loop Fence deal module: 200 seeds at each of 4×4, 5×5, 6×6, 8×8, 10×10. Checks a unique solution equal to the dealt loop, a hole-free region, winding, the clue floor, zeros and deal time",
+              "steps": [
+                "Run the focused engine test packages/engine/src/games/shared/fence-puzzle.test.ts through vibe check --tier task",
+                "The test brute-forces every loop on 2×2 and 3×2 boards against 60 random clue sets each to validate countFenceSolutions",
+                "The test recounts every dealt board with cap 2 and no budget, checks the loop against its clues and the region's connectivity, and logs share, zeros, dented sides and p95"
+              ],
+              "expected": "Every board has exactly one solution, the dealt loop; at least 80% of 10×10 loops dent from 3+ sides; clue shares stop at the floor or when no clue can go; zeros appear on 10×10 boards; 10×10 p95 under 300 ms",
+              "observed": "7 passed. 10×10: 195/200 dented from 3+ sides (97.5%), zeros on 200/200 boards, clue share mean 38.9% (30–49%; each removal check stops after 1000 search nodes), p50 108 ms, p95 165 ms. Floors met: 4×4 62.5%, 5×5 56.0%, 6×6 50.0%, 8×8 mean 40.9%",
+              "evidence": [
+                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16c404b8-0f55-4b2f-bfb5-3e24803b0acd.log",
+                "spec/tasks/done/T205.fence-generator.md result"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T205-batch",
+              "scenario": "Full workspace pnpm test on the integration candidate",
+              "steps": [
+                "Run pnpm test on the shared final integration candidate"
+              ],
+              "expected": "typecheck, lint, format and every Vitest project pass",
+              "observed": "not run in this unit; left to the shared final gate",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "batch and integration checks belong to the host's shared final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T206-fence-phone-fit",
+              "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
+              "steps": [
+                "Start the built web and server on a spare port",
+                "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
+                "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
+                "Drag between two posts in each viewport and confirm a rail is drawn"
+              ],
+              "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
+              "observed": "Run on the integration candidate.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Final browser observation of the fixed candidate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
+            },
+            {
+              "id": "T206-integration-gate",
+              "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
+              "steps": [
+                "Run pnpm test on the final integration candidate",
+                "Read the E2E workflow result for the pushed commit"
+              ],
+              "expected": "All suites pass with the T206 changes",
+              "observed": "Not run by this unit.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Builds, integration and full suites belong to the one shared final gate.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": "-"
+            },
+            {
+              "id": "T219-library-unit",
+              "scenario": "The symmetry set library holds three variants each of blue, red and green 3-piece sets and of an easier 4-piece green, beside today's unchanged sets",
+              "steps": [
+                "vibe check --tier task -- vitest run packages/engine/src/games/shared/symmetry-sets.test.ts packages/engine/test/games/symmetric.test.ts && pnpm run typecheck"
+              ],
+              "expected": "The legacy sets match the fixture byte for byte. Every new set's example assembly passes judge using turns only. Pieces dealt apart fail. No outline repeats. Blue angles pair up. Greens have pointed, notched pieces that are not symmetric alone. Variety rises from blue to red to green, and the easier green sits below the jagged green",
+              "observed": "28 tests passed; typecheck passed; eslint and prettier clean; spec lint has no errors (5 warnings, all on other tasks)",
+              "evidence": [
+                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-3aea4a5d-9206-4fa1-b152-1ddd5ad81461.log",
+                "commit 0681776"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T220-bench-fit-390x664",
+              "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
+              "steps": [
+                "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
+                "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
+                "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
+              ],
+              "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
+              "observed": "Not observed: no browser or computer-use tool in this unit. Engine tests confirm the view sends one set at step 1 and three at step 5. The one-tab flex row is narrower than the three-tab row that already fit.",
+              "evidence": [
+                "packages/engine/test/games/symmetric-steps.test.ts",
+                "apps/web/src/games/symmetric/symmetric.css"
+              ],
+              "status": "not-run",
+              "reason": "No browser tool is available in this unit and a local e2e run is excluded by ARCH-3. The capable host's final gate tests the fixed candidate.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "3b4f8f4b1e893cc71ce9cbb3",
+          "tag": "cont1208",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-cont1208-0c2b0eb0",
+          "status": "paused",
+          "at": "2026-12-08T14:42:13.527Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-08T15:22:19.802Z",
+      "deadline": "2026-12-08T22:31:25.375Z",
+      "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 83849,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "tail": [
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "",
+            " Test Files  115 passed | 13 skipped (128)",
+            "      Tests  1287 passed | 17 skipped (1304)",
+            "   Start at  23:58:54",
+            "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T254-gate",
+          "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+          "steps": [
+            "Run pnpm test on the final integration candidate",
+            "Read the CI E2E workflow result for the pushed commit"
+          ],
+          "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+          "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T256-integration-final-gate",
+          "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+          "steps": [
+            "pnpm test on the shared integration candidate"
+          ],
+          "expected": "typecheck, lint, format check and every Vitest project pass",
+          "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T257-live-api",
+          "scenario": "A real OpenRouter chat or decision call from an AI seat",
+          "steps": [
+            "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+          ],
+          "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+          "observed": "not run",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T260-integration-final-gate",
+          "scenario": "The full workspace suite on the shared integration candidate",
+          "steps": [
+            "Run pnpm test on the final integration candidate, then read CI"
+          ],
+          "expected": "pnpm test passes",
+          "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T261-final-gate",
+          "scenario": "Full workspace suite and CI e2e on the integration candidate",
+          "steps": [
+            "pnpm test on the final integration candidate"
+          ],
+          "expected": "pnpm test passes",
+          "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T262-batch-gate",
+          "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
+          "steps": [
+            "pnpm test on the final integration candidate"
+          ],
+          "expected": "Typecheck, lint, format check and every Vitest project pass.",
+          "observed": "The shared pnpm test passed on the fixed candidate, including typecheck, ESLint, Prettier and 1,287 Vitest cases. GitHub CI/CD on the same SHA also passed with 1,287 passed and 17 skipped.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779391"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T205-batch",
+          "scenario": "Full workspace pnpm test on the integration candidate",
+          "steps": [
+            "Run pnpm test on the shared final integration candidate"
+          ],
+          "expected": "typecheck, lint, format and every Vitest project pass",
+          "observed": "The shared pnpm test passed on this commit, including typecheck, ESLint, Prettier and Vitest. 1,287 tests passed and 17 were skipped.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T206-fence-phone-fit",
+          "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
+          "steps": [
+            "Start the built web and server on a spare port",
+            "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
+            "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
+            "Drag between two posts in each viewport and confirm a rail is drawn"
+          ],
+          "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
+          "observed": "Both Chromium and WebKit showed the complete 10×10 board in a four-seat step 5 room without page or match panel overflow at 390×664 and 844×390. All 220 rails measured at least 26.5 px and 24.5 px respectively. A touch drag in Chromium and a pointer drag in WebKit each drew a rail without resizing the board.",
+          "evidence": [
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/chromium.log",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/webkit.log",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-390.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-844.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-webkit-390.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/fence-webkit-844.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
+        },
+        {
+          "id": "T206-integration-gate",
+          "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
+          "steps": [
+            "Run pnpm test on the final integration candidate",
+            "Read the E2E workflow result for the pushed commit"
+          ],
+          "expected": "All suites pass with the T206 changes",
+          "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T220-bench-fit-390x664",
+          "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
+          "steps": [
+            "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
+            "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
+            "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
+          ],
+          "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
+          "observed": "At 390×664, Chromium and WebKit showed the board, colour tabs, turn buttons and buzzer fully in the viewport without page scroll. Step 1 showed only the blue tab. Step 5 showed blue, red and green tabs.",
+          "evidence": [
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/chromium.log",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/webkit.log",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-intro.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-broadcast.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-webkit-intro.png",
+            "/tmp/devils-plan-webkit.pBhz1L/candidate-86aacce/symmetry-webkit-broadcast.png"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "duplicationReason": ""
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 83849,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+              "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+              "tail": [
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "",
+                " Test Files  115 passed | 13 skipped (128)",
+                "      Tests  1287 passed | 17 skipped (1304)",
+                "   Start at  23:58:54",
+                "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-08T14:59:47.281Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
+      "branch": "integration/2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "7dfc6945-3c79-4849-b611-4cdd9dcaa7ee",
       "owner": "wk1208",
@@ -12091,382 +12094,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
       "branch": "integration/0c84ba38-281b-45c0-a04c-bb572384cb0b",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "91b6b71e-0468-4cb1-8a52-592bc59870d2",
-      "owner": "readmore",
-      "via": "merge",
-      "executor": {
-        "host": "hq-dev1-pve2-vm2",
-        "pid": 181123
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "89568c288c59fb315f2de0e4b96124e37951de0e",
-      "cohort": [
-        {
-          "id": "ccdcc4a0d9979876a7fa1287",
-          "tag": "readmore",
-          "host": "hq-dev1-pve2-vm2",
-          "device": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-readmore-4f2c7c6f",
-          "head": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-          "agentChecks": [
-            {
-              "id": "T123-ac1",
-              "scenario": "Card Janggi planning and move phases and Color Link route proof and lead choice show the board or grid with the action, for the current and the opposite player, on a phone in both orientations, without opening a chip.",
-              "steps": [
-                "Build real engine views for both seats of card-program and color-path in a scratch copy of the product at /tmp/t123-scratch",
-                "Inject each view into the page in Chromium at 390x664, 360x640, 844x390, 667x375 and 1280x800",
-                "Measure each group's visibility, whether the panel scrolls, and which pieces sit behind a chip"
-              ],
-              "expected": "Board or grid and my move are in view with no chip opened in portrait. In landscape the table scrolls as one piece only when my move does not fit, as DESIGN-7 allows.",
-              "observed": "Portrait 390x664 and 360x640: board and my move in view, no chip needed. The rival's live cards go behind a chip only while I order my own cards. 844x390 and 667x375: the move phase and the rival's view fit, and card planning and colour placement scroll as one piece. At 360x640 the planning board shrinks to about 21px squares to keep my move unscrolled.",
-              "evidence": [
-                "/tmp/t123-scratch/run.mjs",
-                "/tmp/t123-scratch/out.json",
-                "/tmp/t123-scratch/shot-844-0.png"
-              ],
-              "status": "pass",
-              "reason": "Real engine views injected into Chromium; no computer-use tool and no full two-browser room.",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T123-ac2",
-              "scenario": "The same two games in a real room and in WebKit on a phone, for the Safari path declared in ARCH-2.",
-              "steps": [
-                "Open a room with a second seat in Chromium and WebKit on a phone viewport",
-                "Play Card Janggi planning and move, and the Color Link route proof and lead choice"
-              ],
-              "expected": "Same table and move visibility as the Chromium view check, with no chip opened.",
-              "observed": "Not run in this unit.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "No computer-use or WebKit tool in this unit; the final integration gate belongs to the capable host.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": "Checks a different browser and a full room path, which the unit check does not cover."
-            },
-            {
-              "id": "T124-tower-live-limits",
-              "scenario": "Equation Tower shows the announced move limits and current points to the active and waiting seats during bids and builds on both phone sizes.",
-              "steps": [
-                "Open a Tower view with 4, 12 and 16 seats at 390x664 and 844x390.",
-                "Check the open bid, declaring, waiting, undercut (as the bidder and as a rival) and build (as the builder and as a watcher) states.",
-                "Read the score board and press the related controls with the information dialog closed."
-              ],
-              "expected": "Every seat's points and the standing limit, or the builder's moves used out of the limit, are readable on the table. Names keep one line. The buzzer, entry field and move buttons are visible without scrolling.",
-              "observed": "The score board stays on the table in every state. The standing limit and the builder's moves-used/limit are marked on their seats. All controls are within the viewport in every case except the 16-seat Tower build at 844x390, where the table scrolls as one piece (it already scrolled there before this change). Standalone Tower rooms seat three at most, so the 12 and 16 seat views were driven from the engine.",
-              "evidence": [
-                "Playwright Chromium over real engine views via a scratch server (/tmp/t124-scratch/run.mjs, screenshots in /tmp/t124-scratch/out)",
-                "games/matches/workbench.test.mjs"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T124-either-live-standings",
-              "scenario": "Either Or keeps the current points and priority with the vote on both phone sizes at 4 and 16 seats.",
-              "steps": [
-                "Open an Either Or vote at 4 and 16 seats at 390x664 and 844x390, as a voter and as another seat.",
-                "Read the standings and press the vote buttons with the information dialog closed."
-              ],
-              "expected": "Points and priority for every seat sit beside the vote. The vote buttons stay visible. The history stays in the game information.",
-              "observed": "The standings board stays on the table in every vote view and the vote buttons are within the viewport. The standings go back to the game information in other phases. This is covered by the unit test.",
-              "evidence": [
-                "Playwright Chromium scratch run (/tmp/t124-scratch/out)",
-                "games/matches/either.test.mjs"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T124-integration",
-              "scenario": "The fixed candidate shows the Tower limits and scores and the Either Or standings in a real room on both phone sizes.",
-              "steps": [
-                "Start a room with a second seat on the candidate build.",
-                "Open Equation Tower and Either Or on a phone-sized screen."
-              ],
-              "expected": "Limits, points and priority stay in view with the controls reachable.",
-              "observed": "Not run: this unit has no computer-use tool and integration belongs to the shared final gate.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "This unit has no computer-use tool. The shared final gate tests the fixed candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T125-hit-final-bet-reach",
-              "scenario": "Four seats in HIT, STAY's final-bet phase: read the amount and limit, choose a legal amount and submit with every control in view.",
-              "steps": [
-                "Drive a real 4-seat draw-limit room (bots in three seats) to bid-after with the human seat to act, through a scratch server outside the product.",
-                "Open the panel at 390x664, 844x390 and 1280x800 with touch on the phone sizes.",
-                "Check that each dock control and the amount field are inside the viewport and hit-testable, then type 20 and check validity and the confirm button's place.",
-                "Repeat for bid-before at 4 seats and bid-after at 5 seats."
-              ],
-              "expected": "Chips, limit, amount and confirm all stay inside the viewport with no page scroll, and the legal range reads in the amount field.",
-              "observed": "All dock controls and the entry sat inside the viewport and were hit-testable at the three sizes. The page never scrolled, the typed amount stayed valid and the confirm button kept its place. At 844x390 with four or more seats the seats scroll as one piece inside the table, which is the existing T119 fallback. The on-screen keyboard was not exercised.",
-              "evidence": [
-                "spec/tasks/done/T125.hit-compact-betting.md",
-                "/tmp/t125-scratch/run.mjs",
-                "/tmp/t125-scratch/after-390x664.png",
-                "/tmp/t125-scratch/after-1280x800.png"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T125-hit-final-bet-integration",
-              "scenario": "The same final-bet phase on the fixed integration candidate, in Chromium and Safari.",
-              "steps": [
-                "The capable host serves its fixed candidate.",
-                "Open a four-seat HIT, STAY room to the final bet at 390x664, 844x390 and 1280x800.",
-                "Check that the range, the controls and the confirm button are all in view."
-              ],
-              "expected": "Matches the worker's scratch observation on the fixed candidate.",
-              "observed": "",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "This unit has no integration tooling and does not test the candidate. The shared final gate and the Safari check belong to the host.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "cdda4062ea71e688f64ef712",
-          "tag": "clockui",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "work/public-turn-clock",
-          "status": "paused",
-          "at": "2026-12-07T03:24:14.537Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "8ea522b06aec0a3b8af5c5aa",
-          "tag": "livefix",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-livefix-147f460d",
-          "status": "paused",
-          "at": "2026-12-07T05:52:58.077Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "c97bf3bf329720491d0d3761",
-          "tag": "readview",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-readview-8b02793a",
-          "status": "paused",
-          "at": "2026-12-07T06:19:39.088Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "bd1f03a9de208b813fc1161e",
-          "tag": "wordfit",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-wordfit-91cbe5b3",
-          "status": "paused",
-          "at": "2026-12-07T05:25:45.657Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-07T07:45:17.574Z",
-      "deadline": "2026-12-07T08:43:36.130Z",
-      "candidate": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-      "checks": [
-        {
-          "command": "npm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 10336,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "89568c288c59fb315f2de0e4b96124e37951de0e",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-          "tree": "5e2878a1a92fa183b2f3ee7dc74b9dc3fc52c452",
-          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41848dd0-c341-4d30-8833-b773a7097f84.log",
-          "tail": [
-            "ℹ tests 315",
-            "ℹ suites 0",
-            "ℹ pass 315",
-            "ℹ fail 0",
-            "ℹ cancelled 0",
-            "ℹ skipped 0",
-            "ℹ todo 0",
-            "ℹ duration_ms 10098.934693"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [
-        {
-          "id": "T123-ac2",
-          "scenario": "The same two games in a real room and in WebKit on a phone, for the Safari path declared in ARCH-2.",
-          "steps": [
-            "Open a room with a second seat in Chromium and WebKit on a phone viewport",
-            "Play Card Janggi planning and move, and the Color Link route proof and lead choice"
-          ],
-          "expected": "Same table and move visibility as the Chromium view check, with no chip opened.",
-          "observed": "Not run in this unit.",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "No computer-use or WebKit tool in this unit; the final integration gate belongs to the capable host.",
-          "replaces": [],
-          "stage": "integration",
-          "required": false,
-          "owner": "host",
-          "candidate": null,
-          "duplicationReason": "Checks a different browser and a full room path, which the unit check does not cover."
-        },
-        {
-          "id": "T124-integration",
-          "scenario": "The fixed candidate shows the Tower limits and scores and the Either Or standings in a real room on both phone sizes.",
-          "steps": [
-            "Start a room with a second seat on the candidate build.",
-            "Open Equation Tower and Either Or on a phone-sized screen."
-          ],
-          "expected": "Limits, points and priority stay in view with the controls reachable.",
-          "observed": "Not run: this unit has no computer-use tool and integration belongs to the shared final gate.",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "This unit has no computer-use tool. The shared final gate tests the fixed candidate.",
-          "replaces": [],
-          "stage": "integration",
-          "required": false,
-          "owner": "capable host",
-          "candidate": null,
-          "duplicationReason": ""
-        },
-        {
-          "id": "T125-hit-final-bet-integration",
-          "scenario": "The same final-bet phase on the fixed integration candidate, in Chromium and Safari.",
-          "steps": [
-            "The capable host serves its fixed candidate.",
-            "Open a four-seat HIT, STAY room to the final bet at 390x664, 844x390 and 1280x800.",
-            "Check that the range, the controls and the confirm button are all in view."
-          ],
-          "expected": "Matches the worker's scratch observation on the fixed candidate.",
-          "observed": "On candidate 6b77d13 the real draw-limit engine drove a 4-seat room (bots in three seats) to the final bet (bid-after) with the human seat to act, this deal facing a raise (레이즈할 총액, legal range 17-25); the candidate's own client rendered it in Playwright Chromium and Playwright WebKit (build 2359, Linux) at 390x664, 844x390 and 1280x800 (touch on the phone sizes). In all six runs the amount field reads the range 17-25, the three dock controls (16칩 콜, 최대 25칩, 폴드) and the 레이즈 confirm button are inside the viewport and hit-testable, typing 20 stays valid with the confirm button in place, the page never scrolls and no page error occurred. Screenshots inspected by eye. The previous candidate 89568c2 (same code) gave the same result for a 1-28 opening bet. Real Safari on macOS or iOS was not driven: this Linux host has no Safari, so WebKit stands in; the on-screen keyboard was not exercised.",
-          "evidence": [
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/run.mjs",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-390x664-s4-bid-after.png",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-844x390-s4-bid-after.png",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/chromium-1280x800-s4-bid-after.png",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-390x664-s4-bid-after.png",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-844x390-s4-bid-after.png",
-            "/tmp/claude-2378/-home-deep-haeram-devils-plan/7d114072-cd71-4861-bbc2-577aed543145/scratchpad/accept2/out/webkit-1280x800-s4-bid-after.png"
-          ],
-          "status": "pass",
-          "reason": "Safari approximated by Playwright WebKit on Linux; a real iPhone/Safari check remains for after landing.",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "host",
-          "candidate": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-          "duplicationReason": ""
-        }
-      ],
-      "rounds": [
-        {
-          "candidate": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-          "checks": [
-            {
-              "command": "npm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 10336,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "89568c288c59fb315f2de0e4b96124e37951de0e",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "6b77d13015b7eabb0560e4f3a5ca9fb774034628",
-              "tree": "5e2878a1a92fa183b2f3ee7dc74b9dc3fc52c452",
-              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41848dd0-c341-4d30-8833-b773a7097f84.log",
-              "tail": [
-                "ℹ tests 315",
-                "ℹ suites 0",
-                "ℹ pass 315",
-                "ℹ fail 0",
-                "ℹ cancelled 0",
-                "ℹ skipped 0",
-                "ℹ todo 0",
-                "ℹ duration_ms 10098.934693"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-07T07:44:08.977Z"
-        }
-      ],
-      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-91b6b71e-0468-4cb1-8a52-592bc59870d2",
-      "branch": "integration/91b6b71e-0468-4cb1-8a52-592bc59870d2",
       "version": {
         "skipped": "off"
       },
