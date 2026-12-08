@@ -1,3 +1,4 @@
+import { assetImage } from '../../themes/assets.ts';
 import type { RoomView } from '@archive/contracts';
 
 // What Russian Roulette's screen decides from the table a seat is sent, as plain data (GAMES-9, DESIGN-7): what this
@@ -162,7 +163,7 @@ export function plateArt(): {
   const column = PLATE_FRAME % 4;
   const row = Math.floor(PLATE_FRAME / 4);
   return {
-    backgroundImage: `url("${ATLAS}")`,
+    backgroundImage: assetImage(ATLAS),
     backgroundSize: `${String((SHEET / PLATE_BOX.width) * 100)}% ${String((SHEET / PLATE_BOX.height) * 100)}%`,
     backgroundPosition: `${String(((column * CELL + PLATE_BOX.left) / (SHEET - PLATE_BOX.width)) * 100)}% ${String(((row * CELL + PLATE_BOX.top) / (SHEET - PLATE_BOX.height)) * 100)}%`,
   };

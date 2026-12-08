@@ -1,3 +1,4 @@
+import { ThemeImage } from '../themes/ThemeImage.tsx';
 import type { RoomView } from '@archive/contracts';
 import { AI_BOTS } from '@archive/contracts';
 import { BOT_LEVELS, GAME_BY_ID, GAMES, gameOrigin } from '@archive/engine';
@@ -143,7 +144,7 @@ export function Picker({
         }}
       >
         <div className="picker-game">
-          <img className="game-art" alt="" src={game.cover} />
+          <ThemeImage className="game-art" alt="" src={game.cover} />
           <div>
             <p className="picker-kicker">{model.heading}</p>
             <h1 id="setup-heading" className="display-text" tabIndex={-1}>
@@ -271,7 +272,7 @@ function GameChoice({
       disabled={!available}
       onClick={onChoose}
     >
-      <img className="game-art" alt="" loading="lazy" src={game.cover} />
+      <ThemeImage className="game-art" alt="" loading="lazy" src={game.cover} />
       <span>
         <strong className="display-text">{game.name}</strong>
         <small className="game-origin" id={origin}>

@@ -9,8 +9,6 @@
   --ink-success: var(--workspace-success);
   --ink-error: var(--workspace-error);
   --focus: var(--workspace-accent);
-  --charcoal-texture: none;
-  --frame-texture: none;
   --frame-small: 1px;
   --frame-medium: 1px;
   --frame-large: 1px;
@@ -100,22 +98,6 @@
 :root[data-workspace-theme] :is(.panel, .mode-card, .primary, .secondary) {
   box-shadow: none;
   text-shadow: none;
-}
-
-:root[data-workspace-theme]
-  :is(
-    .game-art,
-    .mode-card .sprite,
-    .mode-note .sprite,
-    .tour-emblem,
-    .tour-trophy,
-    .tour-kind-icon
-  ) {
-  display: none;
-}
-
-:root[data-workspace-theme] :is(.picker-game, .mode-card, .tour-stage:has(> .game-art)) {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 :root[data-workspace-theme] .mode-card {
