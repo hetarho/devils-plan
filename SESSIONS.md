@@ -39,6 +39,7 @@
 - 261208 decided GAMES-11 PLAY-9 T240: practice menu names and defaults → 컴퓨터 1, 컴퓨터 2 … in the seats' naming order; each starts at the practice bot level (normal by default), is kept on return to the picker and on 한 판 더, and an AI choice falls back to the practice level when the game changes away from Wall Go (alt: plain 봇 1/봇 2 labels | reset menus on every return)
 - 261208 decided GAMES-11 T239: practice start contract → room.start carries bots, one level or AI value per computer seat in name order, stored as settings.botSeats; a missing or short list leaves the rest at the room bot level; the older single botDifficulty and botAi stay accepted (alt: replace the single fields | per-seat room.botLevel messages before start)
 - 261208 decided ADMIN-2 T241: where an AI seat shows its model in game → the AI label replaces the bot mark on the Wall Go seat chips (shortened with an ellipsis inside the chip, the board never resizes) and in the result ranking as 컴퓨터 1 (AI · Jev 1.14); the lobby name keeps (봇) because its seat menu already shows the label (alt: the label in the lobby name too | a short AI mark without the model)
+- 261208 decided DESIGN-7 T240: practice picker layout for two or three menus → the menus sit in the existing bot level spot as a compact wrapping grid with no new scroll area and the start button in view, checked from 360 px to 1280 px by the host agent check (alt: a fold-out sheet per seat | a second setup step)
 
 ## unlanded
 | id | tag | branch | commit | at |
