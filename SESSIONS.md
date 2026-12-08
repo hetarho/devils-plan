@@ -48,6 +48,7 @@
 | T200 | go1208 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 2026-12-08T06:53Z |
 
 ## log
+- 261208 gusta-create-task ADMIN@2 GAMES@36 PLAY@18 → T239 T240 T241
 - 261208 gusta-update-ssot ADMIN r2 (ADMIN-2✎) GAMES r36 (GAMES-11✎) PLAY r18 (PLAY-9✎): per-seat practice computer choices with AI models
 - 261208 T200 done
 - 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
@@ -67,4 +68,3 @@
 - 261208 sketch spot-redesign start
 - 261208 sketch hidden-word-natural-similarity start
 - 261208 T227 done
-- 261208 T228 done
