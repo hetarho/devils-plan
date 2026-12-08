@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:37Z | T257 | gusta-session-start-wallai-d5c9d98e | 1df0f6b0af12 | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:41Z | - | gusta-session-start-wallai-d5c9d98e | 0fc590ca3bfe | cb5ed68b638a6b8739245f5d |
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 
 ## inbox
@@ -72,8 +72,10 @@
 | T254 | wallai | gusta-session-start-wallai-d5c9d98e | 0e1c2e7b1fbd | 2026-12-08T12:28Z |
 | T256 | wallai | gusta-session-start-wallai-d5c9d98e | bf876023d1a3 | 2026-12-08T12:33Z |
 | T255 | wallai | gusta-session-start-wallai-d5c9d98e | 896ece71d127 | 2026-12-08T12:37Z |
+| T257 | wallai | gusta-session-start-wallai-d5c9d98e | 0fc590ca3bfe | 2026-12-08T12:41Z |
 
 ## log
+- 261208 T257 done
 - 261208 T255 done
 - 261208 T256 done
 - 261208 T254 done
@@ -93,4 +95,3 @@
 - 261208 T209 done
 - 261208 T237 done
 - 261208 T213 done
-- 261208 T204 done
