@@ -41,6 +41,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
 - 261208 ideation spot-redesign converted
 - 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
 - 261208 sketch hidden-word-natural-similarity done: GAMES r34, T234-T236; plan-push blocked by STATE conflict with unpushed 9644d91 c0086b4 from another session
@@ -60,4 +61,3 @@
 - 261208 T228 done
 - 261208 T226 done
 - 261208 T225 done
-- 261208 T224 done
