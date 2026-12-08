@@ -104,6 +104,7 @@
 | T220 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 2026-12-08T13:59Z |
 
 ## log
+- 261208 gusta-update-ssot GAMES ADMIN start (request: wall go max^n, break value, AI question v3)
 - 261208 T220 done
 - 261208 T219 done
 - 261208 T206 done
@@ -123,4 +124,3 @@
 - 261208 T235 done
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
-- 261208 T222 done
