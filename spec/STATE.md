@@ -15,14 +15,17 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 8 | 8 | - | 0 |
+| ARCH | 9 | 9 | - | 0 |
 | DESIGN | 10 | 10 | - | 0 |
 | GAMES | 31 | 31 | - | 0 |
-| PLAY | 15 | 15 | - | 1 |
+| PLAY | 16 | 16 | - | 1 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
+| T197 | Socket contract and hub: same-tab seat takeover, ping/pong, contained request failures | ARCH PLAY | - | todo | - |
+| T198 | Web socket liveness: notice a silently dropped connection and reconnect | ARCH PLAY | T197 | todo | - |
+| T199 | Web same-tab resume: tab ID in hello, displaced tab renews it, reconnecting first screen | ARCH PLAY | T197 | todo | - |
 
 ## next
-- no runnable task: plan next with gusta-sketch
+- gusta-implement-task T197

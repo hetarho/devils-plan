@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r8 | Runtime, serving, game source review, and verification
+> r9 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -34,7 +34,11 @@
   - HTTP (Hono) under /api for health, the room list and room creation; one WebSocket at /ws per open app; every message is validated with packages/contracts
   - after each accepted action or time step the server sends every connected viewer its whole new view; a connecting or reconnecting client receives its current view, never deltas ← a view is 0.5–2 KB gzip (measured 261207)
   - each room keeps one timer at its next deadline; bots and countdowns advance from it, never from client requests
-  - identity: a random device ID in localStorage (key `brain-games-id`) plus a per-seat token issued at join →!PLAY-13
+  - identity: a random device ID in localStorage (key `brain-games-device`), a random tab ID in sessionStorage sent with `hello`, plus a per-seat token issued at join →!PLAY-13
+  - a tab keeps its tab ID only across a reload of itself; any other page load (new, duplicated or restored tab) makes a new one ← a duplicated tab copies sessionStorage
+  - one connection holds a seat at a time: a `hello` with the holder's device and tab ID takes the seat over and the earlier connection receives `seatHeld`; any other tab ID receives `seatHeld` while the holder stays connected →!PLAY-13
+  - liveness: the app sends `ping` at a fixed interval and at once when the tab is shown again or the network comes back; the server answers `pong`, also before `hello`; with no server message within the reply window the app drops that socket, ignores its late messages and reconnects →!PLAY-15 ← browsers cannot see the server's protocol pings, and a half-open socket stays open without views
+  - a request that fails outside the room rules is logged and refused to its sender; it never ends the process ← one room's fault would otherwise drop every room's connections
   - the server sends its build version on connect; a web build with another version reloads at its next screen change →!PLAY-14
   - limits: at most 200 rooms; IDs of 1–16 characters; a room is removed 12 hours after its last change
 - ARCH-9 [o] Rooms, and later records, persist in PostgreSQL ← a relational base for records and ratings later
@@ -57,5 +61,6 @@
 - ARCH-13 [x] Build the workspace beside the legacy site and switch the domain once ← done: the domain serves the workspace and the legacy site is removed
 
 ## chg
+- r9 261208 ARCH-8✎ device ID key `brain-games-id`→`brain-games-device`; any held seat → `seatHeld` became same device and tab ID takes the seat over; added a tab ID in `hello`, app-level `ping`/`pong` liveness, and a failing request no longer ends the process.
 - r8 261208 ARCH-3✎ batch `pnpm test` and local e2e before push → `pnpm test` only; until launch e2e runs only in CI and its result is read after the push to main.
 - r7 261208 ARCH-1- legacy buildless site removed. ARCH-13- side-by-side build and one domain switch done. ARCH-3✎ CI `pnpm test` and e2e:ci both on every push → `pnpm test` gates the deploy, e2e:ci in its own workflow until launch. ARCH-6✎ ARCH-7✎ ARCH-8✎ ARCH-11✎ ARCH-12✎ legacy and cutover wording dropped; golden records stay as fixtures.
