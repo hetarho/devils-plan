@@ -2164,8 +2164,8 @@
       "branch": "gusta-session-start-admai-c65723dd",
       "head": "57c717dca59497de07979117413d20d188c4d153",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-08T08:26:32.152Z",
+      "status": "landed",
+      "at": "2026-12-08T09:09:08.431Z",
       "agentChecks": [
         {
           "id": "T226-admin-entry-layout",
@@ -2359,8 +2359,14 @@
         }
       ],
       "verificationCommands": [],
-      "landed": "72b3b9ee7a08e8d1d7eb21e109dd3502768768ba",
-      "reason": "session-ended"
+      "landed": "57c717dca59497de07979117413d20d188c4d153",
+      "reason": "session-ended",
+      "reconciled": {
+        "at": "2026-12-08T09:09:08.431Z",
+        "from": "ready",
+        "reason": "head-in-land",
+        "verified": false
+      }
     },
     "ef5c4b06a19846e1980a2a6a": {
       "id": "ef5c4b06a19846e1980a2a6a",
