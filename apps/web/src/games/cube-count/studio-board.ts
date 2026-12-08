@@ -28,6 +28,12 @@ import type { Board } from './cube-geometry.ts';
 
 const FINISHES = [0xcbbcac, 0xd1c4b5, 0xc1aea6, 0xd6c6b4].map((hex) => new Color(hex));
 const MAXIMUM_CUBES = Math.max(...Object.values(DIFFICULTIES).map((level) => level.max));
+const LARGEST_BASE = Math.max(...Object.values(DIFFICULTIES).map((level) => level.size));
+const LARGEST_HEIGHT = Math.max(...Object.values(DIFFICULTIES).map((level) => level.height));
+// The turning assembly stays inside a sphere about its centre: half the base diagonal and half the height.
+// The key light looks at that centre and its shadow camera covers the sphere, whatever the board.
+const SHADOW_REACH = Math.ceil(Math.hypot(LARGEST_BASE, LARGEST_BASE, LARGEST_HEIGHT) / 2) + 1;
+const LIGHT_DISTANCE = SHADOW_REACH * 2;
 const TILT_PROJECTION = Math.SQRT1_2;
 
 function studioLights(scene: any, renderer: any) {
@@ -40,10 +46,20 @@ function studioLights(scene: any, renderer: any) {
   reflections.dispose();
 
   const key = new DirectionalLight(0xffe3bc, 2.65);
-  key.position.set(-4, 8, 5);
+  const centre = LARGEST_HEIGHT / 2;
+  key.target.position.set(0, centre, 0);
+  scene.add(key.target);
+  key.position.set(-4, 8, 5).setLength(LIGHT_DISTANCE).add(key.target.position);
   key.castShadow = true;
-  key.shadow.mapSize.set(512, 512);
-  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 18 });
+  key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, {
+    left: -SHADOW_REACH,
+    right: SHADOW_REACH,
+    top: SHADOW_REACH,
+    bottom: -SHADOW_REACH,
+    near: 0.5,
+    far: LIGHT_DISTANCE + SHADOW_REACH + centre,
+  });
   key.shadow.normalBias = 0.025;
   key.shadow.bias = -0.00008;
   key.shadow.radius = 5;
@@ -71,7 +87,10 @@ export function createStudioBoard(canvas: HTMLCanvasElement): CubeBoard | null {
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
   const environment = studioLights(scene, renderer);
-  const floor = new Mesh(new PlaneGeometry(23, 23), new ShadowMaterial({ opacity: 0.4 }));
+  const floor = new Mesh(
+    new PlaneGeometry(SHADOW_REACH * 4, SHADOW_REACH * 4),
+    new ShadowMaterial({ opacity: 0.4 }),
+  );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.015;
   floor.receiveShadow = true;

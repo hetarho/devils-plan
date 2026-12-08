@@ -207,6 +207,80 @@ describe('practice AI seats (ADMIN-2)', () => {
     expect(room.players.some((player) => player.botAi)).toBe(false);
   });
 
+  it('seats each computer with its own choice from bots, in the order of their names (GAMES-11)', async () => {
+    const { clock, open } = setup();
+    const { room, a } = open({ mode: 'practice' }, true);
+    a.send({ type: 'room.start', game: 'boundary', bots: ['ai-jev', 'hard'] });
+    expect(room.stage).toBe('question');
+    expect(room.players.map((player) => player.name)).toEqual(['호스트', '컴퓨터 1', '컴퓨터 2']);
+    expect(room.players.map((player) => player.botAi)).toEqual([undefined, 'ai-jev', undefined]);
+    expect(room.players.map((player) => player.botDifficulty)).toEqual([
+      undefined,
+      undefined,
+      'hard',
+    ]);
+    expect(room.settings.botSeats).toEqual(['ai-jev', 'hard']);
+    expect(a.last()?.settings.botSeats).toEqual(['ai-jev', 'hard']);
+
+    // 한 판 더 seats the same choices, AI included.
+    const playOut = async () => {
+      for (let turn = 0; turn < 400 && room.stage === 'question'; turn += 1) {
+        await flush();
+        clock.advance(TURN_LIMIT_MS);
+      }
+    };
+    await playOut();
+    expect(room.stage).toBe('finished');
+    a.send({ type: 'room.replay', difficulty: 'easy' });
+    expect(room.stage).toBe('question');
+    expect(room.players.map((player) => player.botAi)).toEqual([undefined, 'ai-jev', undefined]);
+    expect(room.players.map((player) => player.botDifficulty)).toEqual([
+      undefined,
+      undefined,
+      'hard',
+    ]);
+    expect(room.settings.botSeats).toEqual(['ai-jev', 'hard']);
+
+    // A start without bots clears the list; a shorter list leaves the rest on the room level.
+    await playOut();
+    a.send({ type: 'room.rematch' });
+    a.send({ type: 'room.start', game: 'boundary', bots: ['beginner'] });
+    expect(room.players.map((player) => player.botDifficulty)).toEqual([
+      undefined,
+      'beginner',
+      undefined,
+    ]);
+    expect(room.settings.botSeats).toEqual(['beginner']);
+    await playOut();
+    a.send({ type: 'room.rematch' });
+    a.send({ type: 'room.start', game: 'boundary', botDifficulty: 'easy' });
+    expect(room.settings).not.toHaveProperty('botSeats');
+    expect(room.settings.botDifficulty).toBe('easy');
+    expect(room.players.map((player) => player.botDifficulty)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it('refuses an AI value in bots from a non-admin or for another game and leaves the lobby as it was', () => {
+    const plain = setup().open({ mode: 'practice' });
+    plain.a.send({ type: 'room.start', game: 'boundary', bots: ['ai-jev', 'hard'] });
+    expect(plain.a.error()).toMatchObject({ message: '관리자만 AI를 고를 수 있어요.' });
+    expect(plain.room.stage).toBe('lobby');
+    expect(plain.room.players).toHaveLength(1);
+    expect(plain.room.settings).not.toHaveProperty('botSeats');
+
+    const other = setup().open({ mode: 'practice' }, true);
+    other.a.send({ type: 'room.start', game: 'gem-exchange', bots: ['hard', 'ai-pplx'] });
+    expect(other.a.error()).toMatchObject({
+      message: 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.',
+    });
+    expect(other.room.stage).toBe('lobby');
+    expect(other.room.players).toHaveLength(1);
+    expect(other.room.settings).not.toHaveProperty('botSeats');
+  });
+
   it('tells the admins of the room, and only them, when an AI turn falls back (ADMIN-4)', async () => {
     const { clock, open } = setup();
     const { room, a, join } = open({}, true);
@@ -240,7 +314,7 @@ describe('practice room', () => {
       '컴퓨터 3',
     ]);
     expect(room.settings.botDifficulty).toBe('hard');
-    expect(room.match?.difficulty).toBe('easy');
+    expect(room.match?.difficulty).toBe('1');
 
     a.send({ type: 'game.act', ...act });
     clock.advance(1_000);
@@ -250,7 +324,7 @@ describe('practice room', () => {
     // 한 판 더 starts the same game at once at the chosen level, with fresh scores and starting pieces.
     a.send({ type: 'room.replay', difficulty: 'hard' });
     expect(room.stage).toBe('question');
-    expect(room.match).toMatchObject({ id: 'match-2', gameId: 'gem-exchange', difficulty: 'hard' });
+    expect(room.match).toMatchObject({ id: 'match-2', gameId: 'gem-exchange', difficulty: '5' });
     expect(room.settings.botDifficulty).toBe('hard');
     expect(room.players).toHaveLength(4);
     expect(a.last()?.players.map((player) => [player.score, player.pieces])).toEqual([
@@ -327,6 +401,78 @@ describe('casual room', () => {
     const lobby = open({ mode: 'casual', startingPieces: 1 });
     lobby.a.send({ type: 'room.pieces', gameIndex: 0, use: true });
     expect(lobby.a.error()).toMatchObject({ message: '지금은 피스 사용을 예약할 수 없어요.' });
+  });
+});
+
+/** The engine options of the room's running game, which the fake keeps in its state. */
+const optionsOf = (room: ModeRoom) => (room.match?.state as Sim | undefined)?.options;
+
+describe('game steps (GAMES-21)', () => {
+  it.each([
+    ['1', '1'],
+    ['5', '5'],
+    ['easy', '1'],
+    ['normal', '3'],
+    ['hard', '5'],
+    [undefined, '3'],
+  ])('starts a lobby game asked at %s on step %s, and shows only the step', (asked, step) => {
+    const { open } = setup();
+    const { room, a, join } = open({ mode: 'casual' });
+    join(2, '손님');
+    a.send({ type: 'room.start', game: 'gem-exchange', ...(asked && { difficulty: asked }) });
+    expect(room.stage).toBe('question');
+    expect(room.match?.difficulty).toBe(step);
+    expect(a.last()?.gameDifficulty).toBe(step);
+    expect(optionsOf(room)).toMatchObject({ difficulty: step });
+  });
+
+  it('refuses a level that is neither a step nor an older name, and 한 판 더 takes an older name', () => {
+    const { clock, open, act } = setup();
+    const { room, a } = open({ mode: 'practice' });
+    a.send({ type: 'room.start', game: 'gem-exchange', difficulty: '6' });
+    expect(a.inbox.at(-1)).toMatchObject({ type: 'error' });
+    expect(room.stage).toBe('lobby');
+    a.send({ type: 'room.start', game: 'gem-exchange', difficulty: '2' });
+    a.send({ type: 'game.act', ...act });
+    clock.advance(1_000);
+    expect(room.stage).toBe('finished');
+    a.send({ type: 'room.replay', difficulty: 'normal' });
+    expect(room.match?.difficulty).toBe('3');
+    expect(a.last()?.gameDifficulty).toBe('3');
+  });
+
+  it("draws a random level from all five steps and gives the older series that step's bots", () => {
+    const { open } = setup();
+    const drawn = new Map<string, unknown>();
+    for (let index = 0; index < 5; index += 1) {
+      const { room, a, join } = open({ games: ['gem-exchange'], difficulty: 'random' });
+      join(2, '손님');
+      a.send({ type: 'room.start' });
+      drawn.set(
+        room.match?.difficulty ?? '',
+        (optionsOf(room) as { botDifficulty: string }).botDifficulty,
+      );
+    }
+    expect([...drawn.keys()].sort()).toEqual(['1', '2', '3', '4', '5']);
+    expect([...drawn.entries()].sort()).toEqual([
+      ['1', 'easy'],
+      ['2', 'easy'],
+      ['3', 'normal'],
+      ['4', 'hard'],
+      ['5', 'hard'],
+    ]);
+  });
+
+  it('gives an older series that names easy easy bots unless it sets a bot default', () => {
+    const { open } = setup();
+    const named = open({ games: ['gem-exchange'], difficulty: 'easy' });
+    named.join(2, '손님');
+    named.a.send({ type: 'room.start' });
+    expect(optionsOf(named.room)).toMatchObject({ difficulty: '1', botDifficulty: 'easy' });
+    const set = open({ games: ['gem-exchange'], difficulty: 'easy', botDifficulty: 'expert' });
+    set.join(2, '손님');
+    set.a.send({ type: 'room.start' });
+    expect(optionsOf(set.room)).toMatchObject({ difficulty: '1', botDifficulty: 'expert' });
   });
 });
 
@@ -474,6 +620,27 @@ describe('the composed server', () => {
     a.send({ type: 'room.leave' });
     expect(server.store.get(room.code)).toBeUndefined();
     expect(clock.pending()).toBe(0);
+  });
+
+  it('stops a closed room’s timer and settles nothing (ADMIN-6)', () => {
+    const { clock, server, open } = setup();
+    const { room, a, join } = open({ mode: 'casual' }, true);
+    const b = join(2, '손님');
+    a.send({ type: 'room.seat', slot: 3, occupied: true });
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    expect(server.timers.dueAt(room.code)).toBe(START + BOT_MS);
+    const heard = b.inbox.length;
+
+    a.send({ type: 'admin.closeRoom', room: room.code });
+    expect(b.inbox.slice(heard)).toEqual([{ type: 'closed', room: room.code }]);
+    expect(server.store.get(room.code)).toBeUndefined();
+    expect(server.timers.dueAt(room.code)).toBeNull();
+    expect(clock.pending()).toBe(0);
+
+    clock.advance(BOT_MS * 10);
+    expect(b.inbox.slice(heard)).toEqual([{ type: 'closed', room: room.code }]);
+    expect(server.store.get(room.code)).toBeUndefined();
+    expect(room.stage).toBe('question');
   });
 
   it('plays a match end to end through the composed hub with the room timer', () => {

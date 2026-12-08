@@ -140,7 +140,7 @@ describe('HTTP api', () => {
     });
     const { state } = createRoomResponseSchema.parse(await response.json());
     expect(state.mode).toBe('series');
-    expect(state.settings).toMatchObject({ game: 'cube-count', rounds: 3, difficulty: 'normal' });
+    expect(state.settings).toMatchObject({ game: 'cube-count', rounds: 3, difficulty: '3' });
     expect(state.settings.botDifficulty).toBeUndefined();
   });
 });

@@ -36,6 +36,21 @@ const legacy = JSON.parse(
   ),
 ) as Record<string, unknown>;
 
+describe('closing a room (ADMIN-6)', () => {
+  it('removes a listed room and answers a missing or practice code with the same notice', () => {
+    const { lobby, store } = setup();
+    const open = lobby.create({ title: '열린 방', name: '호스트' }, PHONE);
+    const practice = lobby.create({ title: '연습', name: '나', mode: 'practice' }, LAPTOP);
+    const missing = refusal(() => lobby.close('000000'));
+    expect(missing).toEqual([404, '방을 찾을 수 없습니다. 방 코드를 확인해 주세요.']);
+    expect(refusal(() => lobby.close(practice.room.code))).toEqual(missing);
+    expect(store.get(practice.room.code)).toBeDefined();
+    expect(lobby.close(open.room.code)).toBe(open.room);
+    expect(store.get(open.room.code)).toBeUndefined();
+    expect(lobby.list()).toEqual([]);
+  });
+});
+
 describe('lobby against the legacy server', () => {
   it('reproduces the recorded legacy lobby views and room list', () => {
     const { lobby } = setup({
@@ -48,8 +63,14 @@ describe('lobby against the legacy server', () => {
     lobby.setBotLevel(host, { slot: 3, difficulty: 'expert' });
 
     const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
-    expect(json(lobby.view(host))).toEqual(legacy['lobby-host']);
-    expect(json(lobby.view(guest))).toEqual(legacy['lobby-guest']);
+    // The recording predates the game steps: its `normal` is a new room's step 3 now (GAMES-21).
+    const stepped = (view: unknown) => {
+      const copy = structuredClone(view) as { settings: { difficulty: string } };
+      copy.settings.difficulty = '3';
+      return copy;
+    };
+    expect(json(lobby.view(host))).toEqual(stepped(legacy['lobby-host']));
+    expect(json(lobby.view(guest))).toEqual(stepped(legacy['lobby-guest']));
     expect(json(lobby.list())).toEqual(legacy['room-list']);
     expect(roomViewSchema.safeParse(lobby.view(guest)).error).toBeUndefined();
     expect(roomListSchema.safeParse(lobby.list()).error).toBeUndefined();

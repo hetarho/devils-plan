@@ -26,6 +26,8 @@ export interface AppState {
   update: string | null;
   /** Admin status as the server last said it; never set from the client (ADMIN-1). */
   admin: boolean;
+  /** Raised when the room list changed on the server, so the list fetches again at once (ADMIN-6). */
+  roomsStamp: number;
 }
 
 export interface AppActions {
@@ -42,6 +44,7 @@ export interface AppActions {
   setNotice(notice: string | null): void;
   updateAvailable(version: string): void;
   setAdmin(admin: boolean): void;
+  roomsChanged(): void;
 }
 
 export type AppStore = StoreApi<AppState & AppActions>;
@@ -72,6 +75,7 @@ export function createAppStore({ deviceId, name, resuming, reload }: AppStoreDep
       notice: null,
       update: null,
       admin: false,
+      roomsStamp: 0,
       go,
       setConnection: (status, attempt) => {
         set({ connection: { status, attempt } });
@@ -93,6 +97,9 @@ export function createAppStore({ deviceId, name, resuming, reload }: AppStoreDep
       },
       setNotice: (notice) => {
         set({ notice });
+      },
+      roomsChanged: () => {
+        set({ roomsStamp: get().roomsStamp + 1 });
       },
       setAdmin: (admin) => {
         set({ admin });

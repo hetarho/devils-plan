@@ -1,4 +1,6 @@
 import type { RoomView } from '@archive/contracts';
+import { DEFAULT_GAME_LEVEL, hasSteps } from '@archive/engine';
+import type { GameLevel } from '@archive/engine';
 import { useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { LevelSummary } from '../screens/LevelSummary.tsx';
@@ -42,10 +44,11 @@ export function FinalStandings({ model }: { model: ResultModel }) {
 }
 
 /** 한 판 더 (PLAY-9): the levels the game picker offers, the played one preselected, with its values shown. */
-function ReplayChoice({ view, send }: { view: RoomView; send: (level: string) => void }) {
-  const [{ level, previous }, setLevel] = useState<{ level: string; previous?: string }>({
+function ReplayChoice({ view, send }: { view: RoomView; send: (level?: GameLevel) => void }) {
+  const [{ level, previous }, setLevel] = useState<{ level: GameLevel; previous?: GameLevel }>({
     level: replayDefault(view),
   });
+  const steps = view.gameId === undefined || hasSteps(view.gameId);
   return (
     <div id="replay-choice" className="replay-choice">
       {view.gameId && (
@@ -58,26 +61,33 @@ function ReplayChoice({ view, send }: { view: RoomView; send: (level: string) =>
       )}
       <label>
         <span className="replay-caption">게임 난이도</span>{' '}
-        <select
-          id="replay-difficulty"
-          value={level}
-          onChange={(event) => {
-            setLevel({ level: event.target.value, previous: level });
-          }}
-        >
-          {REPLAY_LEVELS.map((entry) => (
-            <option key={entry.id} value={entry.id}>
-              {entry.label}
-            </option>
-          ))}
-        </select>
+        {steps ? (
+          <select
+            id="replay-difficulty"
+            value={level}
+            onChange={(event) => {
+              setLevel({ level: event.target.value as GameLevel, previous: level });
+            }}
+          >
+            {REPLAY_LEVELS.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {entry.label}
+              </option>
+            ))}
+          </select>
+        ) : (
+          // A game without steps shows "-" and offers no choice (GAMES-21).
+          <select id="replay-difficulty" disabled value="">
+            <option value="">-</option>
+          </select>
+        )}
       </label>
       <button
         type="button"
         className="frame primary"
         id="replay"
         onClick={() => {
-          send(level);
+          send(steps ? level : undefined);
         }}
       >
         한 판 더
@@ -112,7 +122,7 @@ export function EndActionsPanel({
           key={view.matchId ?? view.gameIndex}
           view={view}
           send={(difficulty) => {
-            send({ type: 'room.replay', difficulty: difficulty as 'easy' | 'normal' | 'hard' });
+            send({ type: 'room.replay', difficulty: difficulty ?? DEFAULT_GAME_LEVEL });
           }}
         />
       )}

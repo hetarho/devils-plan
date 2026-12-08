@@ -151,6 +151,12 @@ const quizProfiles = levelTable<QuizProfile>({
   expert: { cube: [4200, 7500], quiz: [850, 2100], cubeAccuracy: 95, flagAccuracy: 95, error: 1 },
 });
 
+/** The mean cube count of step 3, the size the cube times below were measured at (GAMES-20, GAMES-10). */
+export const CUBE_PACE_BASE = 31;
+
+/** How much longer a computer takes to count an assembly of this many cubes: 1 up to the step 3 mean. */
+export const cubePaceScale = (answer: number): number => Math.max(1, answer / CUBE_PACE_BASE);
+
 function wrongNumber(input: NumberInput, sample: number, rng: RngState, error: number): number {
   const difference = int(rng, 1, error);
   const offset = pick(rng, [-difference, difference]);
@@ -205,8 +211,9 @@ export function planBotAnswers<Id>(
     const profile = quizProfiles[botLevel(player, difficulty)];
     const { input } = puzzle.view;
     if (puzzle.view.board && input.mode === 'number') {
-      const time = cubeLock ? (profile.roomCube ?? profile.cube) : profile.cube;
-      const at = readyAt + int(rng, ...time);
+      const [soonest, latest] = cubeLock ? (profile.roomCube ?? profile.cube) : profile.cube;
+      const scale = cubePaceScale(puzzle.sample as number);
+      const at = readyAt + int(rng, Math.round(soonest * scale), Math.round(latest * scale));
       // A computer that slips guesses wrong first. Without a lock the slip comes just ahead of its planned answer;
       // where a wrong guess locks the terminal, it answers again only after the lock has passed.
       const miss = int(rng, 1, 100) > profile.cubeAccuracy;

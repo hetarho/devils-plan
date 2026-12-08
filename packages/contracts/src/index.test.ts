@@ -36,6 +36,45 @@ describe('admin and AI message contracts', () => {
     expect(client({ type: 'room.botLevel', difficulty: 'ai-nope' })).toBe(false);
     expect(client({ type: 'room.start', botAi: 'ai-liquid' })).toBe(true);
     expect(client({ type: 'room.start', botAi: 'gpt' })).toBe(false);
+    // Steps and the older names are requested; anything else is refused (GAMES-21, PLAY-14).
+    for (const difficulty of ['1', '5', 'easy', 'normal', 'hard']) {
+      expect(client({ type: 'room.start', difficulty })).toBe(true);
+      expect(client({ type: 'room.replay', difficulty })).toBe(true);
+    }
+    for (const difficulty of ['0', '6', 'random', 'expert']) {
+      expect(client({ type: 'room.start', difficulty })).toBe(false);
+      expect(client({ type: 'room.replay', difficulty })).toBe(false);
+    }
+    expect(client({ type: 'room.start', bots: ['ai-jev', 'hard', 'beginner'] })).toBe(true);
+    expect(client({ type: 'room.start', bots: [] })).toBe(true);
+    expect(client({ type: 'room.start', bots: Array(15).fill('normal') })).toBe(true);
+    expect(client({ type: 'room.start', bots: Array(16).fill('normal') })).toBe(false);
+    expect(client({ type: 'room.start', bots: ['gpt'] })).toBe(false);
+  });
+
+  it('accepts admin.closeRoom and closed with a room code only (ADMIN-6)', () => {
+    expect(client({ type: 'admin.closeRoom', room: '123456' })).toBe(true);
+    expect(client({ type: 'admin.closeRoom' })).toBe(false);
+    expect(server({ type: 'closed', room: '123456' })).toBe(true);
+    expect(server({ type: 'closed' })).toBe(false);
+  });
+
+  it('accepts botSeats on room settings and refuses an unknown value', () => {
+    const base = {
+      title: 't',
+      games: [],
+      difficulty: 'normal',
+      rounds: 1,
+      capacity: 4,
+      startingPieces: 1,
+    };
+    expect(roomSettingsSchema.safeParse({ ...base, botSeats: ['ai-jev', 'easy'] }).success).toBe(
+      true,
+    );
+    expect(roomSettingsSchema.safeParse({ ...base, botSeats: ['nope'] }).success).toBe(false);
+    expect(
+      roomSettingsSchema.safeParse({ ...base, botSeats: Array(16).fill('easy') }).success,
+    ).toBe(false);
   });
 
   it('accepts server messages and keeps old ones valid', () => {

@@ -83,6 +83,25 @@ describe('status', () => {
     expect(status.settings).toContain('금요 게임방');
   });
 
+  it('reads the step in the status strip, or "-" for a game without steps (GAMES-21)', () => {
+    const view = sampleView();
+    const stepped = { ...view, gameId: 'loop-fence', gameDifficulty: '3' as const };
+    expect(statusModel(stepped).settings).toContain('게임 난이도 3 보통');
+    expect(statusModel(stepped).levelInfo).toEqual({ gameId: 'loop-fence', level: '3' });
+    const old = {
+      ...stepped,
+      gameDifficulty: undefined,
+      settings: { ...view.settings, difficulty: 'hard' },
+    };
+    expect(statusModel(old).settings).toContain('게임 난이도 5 방송');
+    expect(statusModel(old).levelInfo?.level).toBe('5');
+    for (const gameId of ['boundary', 'draw-limit', 'link-auction', 'circuit']) {
+      const plain = statusModel({ ...view, gameId, gameDifficulty: '3' as const });
+      expect(plain.settings).toMatch(/게임 난이도 -$/);
+      expect(plain.levelInfo).toMatchObject({ gameId });
+    }
+  });
+
   it('moves the score to the room score when the table shows the match score (PLAY-10)', () => {
     expect(statusModel(sampleView(), false).score).toMatch(/점$/);
     const covered = statusModel(sampleView(), true);
