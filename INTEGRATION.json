@@ -1966,8 +1966,8 @@
       "branch": "gusta-session-start-cut-07cd3b14",
       "head": "09b22623db74c8b8a14fbc041b37e02333e611cd",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T01:15:23.627Z",
+      "status": "paused",
+      "at": "2026-12-08T01:15:26.232Z",
       "agentChecks": [
         {
           "id": "T190-site-check",
@@ -1990,7 +1990,7 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "scope-blocked",
+      "reason": "session-ended",
       "landed": "0f9aa4abcda085ebd82a48da43770c4126f58670"
     },
     "32f7aa0bf9840a30c55c5f7c": {
