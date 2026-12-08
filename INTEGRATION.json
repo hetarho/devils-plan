@@ -1785,11 +1785,18 @@
       "branch": "gusta-session-start-dawn-9c14c8bc",
       "head": "e963f4c8e96eb656b44d18777ec6e5cf0bf6a3a3",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-07T17:40:58.180Z",
+      "status": "landed",
+      "at": "2026-12-08T01:44:56.072Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "adcb07766ebad0454cb2f5976930a74d656f4135",
+      "reconciled": {
+        "at": "2026-12-08T01:44:56.072Z",
+        "from": "paused",
+        "reason": "owner 261208 cleanup: paused session, its work is already in main (cut holds only a stop report)",
+        "verified": false
+      }
     },
     "f75dba452c7d95d1aa751160": {
       "id": "f75dba452c7d95d1aa751160",
