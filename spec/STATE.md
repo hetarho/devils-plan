@@ -11,6 +11,7 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
+| difficulty-redesign | open@261208 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
