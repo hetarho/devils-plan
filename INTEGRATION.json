@@ -2510,10 +2510,11 @@
       "branch": "work/terminal-black-theme",
       "head": "5f5dc74406b496c4adab35e83457d417627c1889",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T07:49:05.473Z",
+      "status": "paused",
+      "at": "2026-12-08T07:49:08.186Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": {
