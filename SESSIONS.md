@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rejoin | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T03:08Z | 2026-12-08T03:19Z | T199 | gusta-session-start-rejoin-c99609b4 | e648777501c5 | a332ddb66f3760ded3421ce2 |
+| rejoin | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T03:08Z | 2026-12-08T03:21Z | - | gusta-session-start-rejoin-c99609b4 | e648777501c5 | a332ddb66f3760ded3421ce2 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -33,8 +33,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T197 | rejoin | gusta-session-start-rejoin-c99609b4 | a1f3484b6418 | 2026-12-08T03:16Z |
 | T198 | rejoin | gusta-session-start-rejoin-c99609b4 | b747269ba4e3 | 2026-12-08T03:19Z |
+| T199 | rejoin | gusta-session-start-rejoin-c99609b4 | e648777501c5 | 2026-12-08T03:21Z |
 
 ## log
+- 261208 T199 done
 - 261208 T198 done
 - 261208 T197 done
 - 261208 rejoin request planned: PLAY r16 (PLAY-13✎ PLAY-15+) ARCH r9 (ARCH-8✎) → T197 T198 T199
@@ -54,4 +56,3 @@
 - 261207 T168 done
 - 261207 T135 done
 - 261207 T189 done
-- 261207 T188 done
