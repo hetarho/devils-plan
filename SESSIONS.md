@@ -120,11 +120,11 @@
 - 261208 decided ARCH-3 ARCH-11: Owner 261208: until launch the browser e2e is not a deploy condition. CI/CD (deploy.yml) waits only on pnpm test; e2e.yml runs Playwright on Chromium and WebKit in parallel on every code push and PR, and a red run never holds a deploy back (alt: keep e2e:ci gating every deploy, about 30 min per push). Put the gate back at launch.
 - 261208 decided ARCH-9: Owner 261208: the first preview rollout stopped at the ARCH-9 memory check (caps 416 MB, 383 MB available). Lowered the caps of static (64m to 32m) and backup (32m to 16m) to need 368 MB instead of raising the Lightsail plan (alt: raise the plan, the ARCH-9 default | free memory from other projects first). PostgreSQL stays at 128 MB, api at 192m. Revisit if the static or backup container is OOM-killed.
 - 261208 decided T190: Owner 261208: README keeps only what is needed day to day, so the domain switch section T190 added is removed (alt: keep it as T190 AC1 asked); the steps live in the parked owner entry.
-- 261208 parked T191: T191 waits for the owner: devils-plan.haeram.me runs on the new stack since 261208; after a few days of use the owner confirms the switched site in the inbox, then the legacy code, Worker, image and legacy Caddy site go. Until then keep the Worker (the way back is re-adding its custom domain).
 - 261208 suggest T191: Retire the preview host with T191: next.devils-plan.haeram.me lost its DNS record at the 261208 switch. Delete deploy/edge/conf.d/devils-plan-next.caddy in the repo; the owner removes /srv/edge/conf.d/devils-plan-next.caddy and DEVILS_PLAN_NEXT_DOMAIN from /srv/edge/.env and recreates the edge Caddy container (docker compose up -d, after docker compose config shows the remaining domain vars), else Caddy logs a failed renewal in about two months. NEXT_SITE_ORIGIN and HEALTH_ORIGIN already point at https://devils-plan.haeram.me.
 - 261208 decided T191 T190: Owner 261208: confirmed the switched site. devils-plan.haeram.me serves the new stack (check-site: page, health, websocket ok, median API 7-13 ms); go ahead with T191 and remove the legacy site, Worker files and legacy deploy.
 
 ## log
+- 261208 owner 261208 confirmed the switch; T191 unparked
 - 261208 T190 post-land 261208: owner switched devils-plan.haeram.me to the new stack (Caddy reload, Worker custom domain removed, A record DNS only); check-site from this host: page served, health ok dc29c7f, websocket welcome, median API 7 ms
 - 261208 owner 261208: README switch section removed; steps re-parked without the README pointer and with the Workers Builds disconnect
 - 261208 fix ci: browser e2e moved from deploy.yml to its own e2e.yml until launch; deploy waits on pnpm test only
@@ -144,4 +144,3 @@
 - 261207 T183 done
 - 261207 T182 done
 - 261207 T181 done
-- 261207 T177 done
