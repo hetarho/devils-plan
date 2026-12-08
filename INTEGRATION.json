@@ -2162,10 +2162,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-admai-c65723dd",
-      "head": "eb609f5b17f966d9ecf1dbf45a98a9bb42557549",
+      "head": "72ad79ff6ddeb7352e7af8832bbb463da0d9e7b4",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T07:03:35.767Z",
+      "at": "2026-12-08T07:04:07.703Z",
       "agentChecks": [
         {
           "id": "T226-admin-entry-layout",
@@ -2208,6 +2208,51 @@
           "owner": "capable host",
           "candidate": null,
           "duplicationReason": ""
+        },
+        {
+          "id": "T241-chip-look",
+          "scenario": "A Wall Go seat chip with an AI label keeps the board's size and place",
+          "steps": [
+            "Start a Wall Go practice as admin with an AI seat",
+            "Look at the seat chips and board at 360 px and 1280 px wide"
+          ],
+          "expected": "The AI label is shortened with an ellipsis inside the chip and the board does not resize.",
+          "observed": "not run: this unit had no browser tool",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No browser tool in this unit; the capable host observes it.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T240-ac4",
+          "scenario": "Admin sets two Wall Go practice computers to different AI models and plays; menus fit at 360 px and 1280 px",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "As admin open practice and pick Wall Go",
+            "Set 컴퓨터 1 to AI · Jev 1.14 and 컴퓨터 2 to AI · Perplexity Decider, then start and play a few turns",
+            "Check the notice, the seat chips and the result ranking",
+            "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
+            "Repeat as a non-admin",
+            "Check the picker at 360 px and 1280 px wide"
+          ],
+          "expected": "Both computers move, 'AI 키 없음 — 기본 봇으로 둠' appears, chips and ranking name both models, the same two choices return after 한 판 더 and the picker, a non-admin sees two menus with five levels, and the menus fit with no new scroll and the start button in view.",
+          "observed": "Not run: this unit has no computer-use tool. Unit tests cover menu counts, defaults, AI fallback and the bots payload.",
+          "evidence": [
+            "apps/web/src/screens/screens.test.ts"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage computer-use check; no browser or computer-use tool in this unit.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Adds no e2e spec and replaces none."
         }
       ],
       "verificationCommands": [],
