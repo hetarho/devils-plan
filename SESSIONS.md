@@ -50,17 +50,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T200 | go1208 | gusta-session-start-go1208-6a5163c0 | 81cc09b86ee9 | 2026-12-08T06:53Z |
-| T239 | admai | gusta-session-start-admai-c65723dd | ba03a0a4e9c6 | 2026-12-08T06:59Z |
-| T201 | go1208 | gusta-session-start-go1208-6a5163c0 | f702d27c9217 | 2026-12-08T06:59Z |
-| T241 | admai | gusta-session-start-admai-c65723dd | 5d776dbc0878 | 2026-12-08T07:01Z |
-| T202 | go1208 | gusta-session-start-go1208-6a5163c0 | cb788c0254f0 | 2026-12-08T07:03Z |
-| T240 | admai | gusta-session-start-admai-c65723dd | eb609f5b17f9 | 2026-12-08T07:03Z |
-| T203 | go1208 | gusta-session-start-go1208-6a5163c0 | 915a3d1e1397 | 2026-12-08T07:05Z |
-| T244 | admai | gusta-session-start-admai-c65723dd | 4a461a107b6e | 2026-12-08T07:14Z |
-| T245 | admai | gusta-session-start-admai-c65723dd | 82d5c33f7a8b | 2026-12-08T07:16Z |
-| T207 | go1208 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 2026-12-08T07:16Z |
-| T208 | go1208 | gusta-session-start-go1208-6a5163c0 | 4374313933fc | 2026-12-08T07:26Z |
 | T211 | go1208 | gusta-session-start-go1208-6a5163c0 | 70f5ef5d9791 | 2026-12-08T07:54Z |
 
 ## log
