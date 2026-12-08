@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 | cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:04Z | T236 | gusta-session-start-cont1208-0c2b0eb0 | 2ffed161b5a1 | 3b4f8f4b1e893cc71ce9cbb3 |
-| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:06Z | 2026-12-08T13:07Z | T259 | gusta-session-start-wallai-d5c9d98e | 165a041065ef | cb5ed68b638a6b8739245f5d |
+| wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:06Z | 2026-12-08T13:09Z | - | gusta-session-start-wallai-d5c9d98e | 165a041065ef | cb5ed68b638a6b8739245f5d |
 | wk1208 | ihaelam-ui-MacBookPro | pair | 2026-12-08T13:09Z | 2026-12-08T13:09Z | - | gusta-session-start-wk1208-4855f2ef | 6870d83eb26a | 49eb4bbc2634c055c8566608 |
 
 ## inbox
@@ -74,8 +74,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T259 | wallai | gusta-session-start-wallai-d5c9d98e | 165a041065ef | 2026-12-08T13:09Z |
 
 ## log
+- 261208 T259 done
 - 261208 gusta-update-ssot GAMES r38 (GAMES-14 expert ties: first root, no RNG) + gusta-create-task T259
 - 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
 - 261208 T257 done
@@ -95,4 +97,3 @@
 - 261208 T215 done
 - 261208 fix ci: Chromium for the spot art test in the CI test job; deploy/themes e2e follow the spot picture screen
 - 261208 T214 done
-- 261208 T209 done
