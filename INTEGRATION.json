@@ -3185,8 +3185,8 @@
       "branch": "fix/cont1208-tower-judgment",
       "head": "cf168a04d92c2bb689eef33ec34ccad2ecd23c6d",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T14:44:18.472Z",
+      "status": "ready",
+      "at": "2026-12-08T14:44:23.229Z",
       "agentChecks": [
         {
           "id": "T236-calibrate",
