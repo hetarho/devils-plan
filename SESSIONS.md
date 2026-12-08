@@ -96,6 +96,7 @@
 - 261208 decided GAMES-14 T261: break price in lower-level readings → every mover's break costs 2.5 there, so a hard bot reading an expert rival stays byte-identical (alt: price by the mover's level in every reading)
 - 261208 decided GAMES-14 T260: which reading on a board where a seat left → by the count of playing seats on that turn: three use own-lead, two use alpha-beta (alt: by the table size at the start)
 - 261208 decided ADMIN-8 T262: three-seat AI guide wording → '(your move, then each rival's best reply in turn)' and 'the rivals answer next; the search has already read those answers', two seats keep the bench text (alt: one two-seat text for every table)
+- 261208 decided ADMIN-3 T262: AI turn without the key whose question would hold one option → falls back with the keyless notice as ADMIN-4, so the missing key stays visible (alt: play the one option silently)
 
 ## unlanded
 | id | tag | branch | commit | at |
