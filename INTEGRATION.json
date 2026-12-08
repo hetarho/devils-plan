@@ -2162,7 +2162,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3080166
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
     "cohort": [
@@ -2235,14 +2235,138 @@
     "at": "2026-12-08T04:57:10.105Z",
     "deadline": "2026-12-08T05:56:59.117Z",
     "candidate": "0b2ddc9f554f7f9da9d32b6ff124892a7953bef2",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 189725,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "0b2ddc9f554f7f9da9d32b6ff124892a7953bef2",
+        "tree": "d836d407d7b2c819733dfef5534b53607cc7d9a3",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ff50a004-8227-4e76-97c2-9a28bf751e27.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-1f383acf-3331-49b8-ad96-151e56a77d1c",
+          "",
+          "",
+          " Test Files  95 passed (95)",
+          "      Tests  896 passed | 4 skipped (900)",
+          "   Start at  13:58:43",
+          "   Duration  107.88s (tests 81%, transform 11%, import 8%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T198-browser-liveness",
+        "scenario": "Phone lock or network switch leaves a half-open socket; the next hint shows within the PLAY-15 bounds",
+        "steps": [
+          "Open a room in a real browser and let the socket go half-open (lock the phone or switch networks)",
+          "Show the tab again or restore the network",
+          "Wait for the reconnect and the next view"
+        ],
+        "expected": "The app drops the dead socket and reconnects within 10 s while the tab is shown and within 5 s after it is shown again or the network returns, and the room's current view appears",
+        "observed": "Not run. A half-open socket cannot be produced reliably in CI browsers, and this unit has no browser tool. The logic is covered by deterministic unit tests with FakeServer and ManualTimers.",
+        "evidence": [
+          "apps/web/src/net/socket.test.ts"
+        ],
+        "status": "not-run",
+        "reason": "Integration-stage check that needs a real browser with a half-open socket",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "No Playwright spec was added; the unit tests cover the logic and the real-browser check is handed to the final gate's capable host."
+      },
+      {
+        "id": "T199-resume-e2e",
+        "scenario": "A reopened page resumes the seat and a second open page enters anew (tests/e2e/resume.spec.ts)",
+        "steps": [
+          "pnpm exec playwright test --list tests/e2e/resume.spec.ts"
+        ],
+        "expected": "The spec is still discovered by Playwright. Its browser run is left to the E2E workflow after the push (ARCH-3).",
+        "observed": "The spec is discovered: 2 tests (chromium, webkit). The browser run was not done here.",
+        "evidence": [
+          "playwright --list output: resume.spec.ts:7:1 in chromium and webkit"
+        ],
+        "status": "not-run",
+        "reason": "ARCH-3: no local e2e run before launch. The E2E workflow runs it after the push.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "-"
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "0b2ddc9f554f7f9da9d32b6ff124892a7953bef2",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 189725,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "e8b9262a68228c438cf684c0dfd6971026a4a76d",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "0b2ddc9f554f7f9da9d32b6ff124892a7953bef2",
+            "tree": "d836d407d7b2c819733dfef5534b53607cc7d9a3",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ff50a004-8227-4e76-97c2-9a28bf751e27.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-1f383acf-3331-49b8-ad96-151e56a77d1c",
+              "",
+              "",
+              " Test Files  95 passed (95)",
+              "      Tests  896 passed | 4 skipped (900)",
+              "   Start at  13:58:43",
+              "   Duration  107.88s (tests 81%, transform 11%, import 8%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-08T05:00:32.274Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-1f383acf-3331-49b8-ad96-151e56a77d1c",
     "branch": "integration/1f383acf-3331-49b8-ad96-151e56a77d1c",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
