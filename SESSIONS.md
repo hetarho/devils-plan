@@ -59,6 +59,7 @@
 | T207 | go1208 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 2026-12-08T07:16Z |
 
 ## log
+- 261208 fix rooms: admin room rows keep their height at 320-680 px (T245 host check)
 - 261208 T207 done
 - 261208 T245 done
 - 261208 T244 done
@@ -78,4 +79,3 @@
 - 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
 - 261208 ideation spot-redesign converted
 - 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
-- 261208 sketch hidden-word-natural-similarity done: GAMES r34, T234-T236; plan-push blocked by STATE conflict with unpushed 9644d91 c0086b4 from another session
