@@ -17,6 +17,8 @@ export interface RoomSettings {
   botAi?: AiBot;
   /** The practice computer seats' own choices, in seat order (GAMES-11, ADMIN-2). */
   botSeats?: BotChoice[];
+  /** Practice observe mode: the admin watches and computers hold every seat (ADMIN-7). */
+  observe?: boolean;
   mode?: RoomMode;
   matchVariant?: string;
 }

@@ -46,6 +46,10 @@ describe('admin and AI message contracts', () => {
       expect(client({ type: 'room.replay', difficulty })).toBe(false);
     }
     expect(client({ type: 'room.start', bots: ['ai-jev', 'hard', 'beginner'] })).toBe(true);
+    // Observe mode is an optional boolean; a start without it still parses (ADMIN-7).
+    expect(client({ type: 'room.start', game: 'boundary', observe: true })).toBe(true);
+    expect(client({ type: 'room.start', game: 'boundary' })).toBe(true);
+    expect(client({ type: 'room.start', observe: 'yes' })).toBe(false);
     expect(client({ type: 'room.start', bots: [] })).toBe(true);
     expect(client({ type: 'room.start', bots: Array(15).fill('normal') })).toBe(true);
     expect(client({ type: 'room.start', bots: Array(16).fill('normal') })).toBe(false);
@@ -75,6 +79,20 @@ describe('admin and AI message contracts', () => {
     expect(
       roomSettingsSchema.safeParse({ ...base, botSeats: Array(16).fill('easy') }).success,
     ).toBe(false);
+  });
+
+  it('accepts observe on room settings as an optional boolean', () => {
+    const base = {
+      title: 't',
+      games: [],
+      difficulty: 'normal',
+      rounds: 1,
+      capacity: 4,
+      startingPieces: 1,
+    };
+    expect(roomSettingsSchema.safeParse({ ...base, observe: true }).success).toBe(true);
+    expect(roomSettingsSchema.safeParse(base).success).toBe(true);
+    expect(roomSettingsSchema.safeParse({ ...base, observe: 1 }).success).toBe(false);
   });
 
   it('accepts server messages and keeps old ones valid', () => {

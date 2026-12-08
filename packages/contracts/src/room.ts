@@ -77,6 +77,8 @@ export const roomSettingsSchema = z.looseObject({
   botAi: aiBotSchema.optional(),
   /** Practice computer seats' own choices, in seat order (GAMES-11, ADMIN-2). */
   botSeats: z.array(botChoiceSchema).max(15).optional(),
+  /** Practice observe mode: computers hold every seat and the admin watches (ADMIN-7). */
+  observe: z.boolean().optional(),
   mode: roomModeSchema.optional(),
   matchVariant: z.string().optional(),
   stakes: z.unknown().optional(),
