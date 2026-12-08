@@ -59,7 +59,6 @@
 | T241 | Show an AI seat's model on the Wall Go seat chips and in the result ranking | ADMIN DESIGN | - | todo | - |
 | T244 | Contracts and server: an admin closes a listed room | ADMIN ARCH PLAY | - | todo | - |
 | T245 | Web: 강제 종료 on the room list for an admin | ADMIN PLAY DESIGN | T244 | todo | - |
-| T246 | Command prompt palette for the terminal theme | DESIGN | - | todo | - |
 
 ## next
 - gusta-implement-task T239 T241
