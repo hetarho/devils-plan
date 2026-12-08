@@ -49,6 +49,8 @@ export interface RaceGame<Seat extends RaceSeat = RaceSeat> {
 export interface RaceOptions {
   difficulty?: string;
   botDifficulty?: string;
+  /** When the race closes, in milliseconds after it starts; `RACE_LIMIT` when absent. */
+  limitMs?: number;
 }
 
 /** The seat as long as it has not left. */
@@ -172,7 +174,7 @@ export function createRace<Extra extends object>(
     round: 1,
     order: [],
     gone: [],
-    dueAt: now + RACE_LIMIT,
+    dueAt: now + (options.limitMs ?? RACE_LIMIT),
     botDifficulty,
     rng: createRng(seed),
   };

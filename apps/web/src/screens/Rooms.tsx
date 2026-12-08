@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NET_CONFIG } from '../net/config.ts';
 import { RoomRequestError } from '../net/rooms-api.ts';
 import type { Session } from '../net/session.ts';
+import { Sheet } from '../ui/Sheet.tsx';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
 import {
@@ -12,7 +13,9 @@ import {
   PRACTICE_TITLE,
   defaultRoomTitle,
   inviteFromSearch,
+  closeRoomPrompt,
   inviteState,
+  roomRowClose,
   roomRowState,
 } from './screen-logic.ts';
 import type { ModeCard } from './screen-logic.ts';
@@ -23,7 +26,7 @@ const TITLE_MAX = 32;
 const NOT_CONNECTED = '서버에 연결할 수 없어요. 다시 시도해 주세요.';
 
 /** Refreshes the room list over HTTP every `roomListPollMs` while the screen is mounted. */
-function useRoomList(session: Session, onError: (message: string | null) => void) {
+function useRoomList(session: Session, stamp: number, onError: (message: string | null) => void) {
   const [items, setItems] = useState<RoomSummary[]>([]);
   useEffect(() => {
     let stopped = false;
@@ -44,7 +47,7 @@ function useRoomList(session: Session, onError: (message: string | null) => void
       stopped = true;
       clearTimeout(timer);
     };
-  }, [session, onError]);
+  }, [session, stamp, onError]);
   return items;
 }
 
@@ -60,7 +63,10 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
   const setNotice = (message: string | null) => {
     store.getState().setNotice(message);
   };
-  const items = useRoomList(session, (message) => {
+  const admin = useApp(store, (state) => state.admin);
+  const stamp = useApp(store, (state) => state.roomsStamp);
+  const [closing, setClosing] = useState<RoomSummary | null>(null);
+  const items = useRoomList(session, stamp, (message) => {
     // A failed refresh says so once, and a good one clears only that notice.
     if (message !== null) {
       listError.current = message;
@@ -178,7 +184,7 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
           </button>
         </div>
       )}
-      <div className="frame panel room-table">
+      <div className={admin ? 'frame panel room-table admin' : 'frame panel room-table'}>
         <div className="table-heading">
           <span>방 이름</span>
           <span>인원</span>
@@ -189,10 +195,54 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
           {items.length === 0 ? (
             <p className="empty-list">아직 열린 방이 없어요.</p>
           ) : (
-            items.map((item) => <RoomRow key={item.code} item={item} busy={busy} onJoin={join} />)
+            items.map((item) => (
+              <RoomRow
+                key={item.code}
+                item={item}
+                busy={busy}
+                admin={admin}
+                onJoin={join}
+                onClose={setClosing}
+              />
+            ))
           )}
         </div>
       </div>
+      <Sheet
+        open={closing !== null}
+        onOpenChange={(open) => {
+          if (!open) setClosing(null);
+        }}
+        title="방 강제 종료"
+      >
+        {closing && (
+          <div className="close-room">
+            <p>{closeRoomPrompt(closing)}</p>
+            <div className="close-actions">
+              <button
+                type="button"
+                className="frame primary"
+                data-confirm-close={closing.code}
+                onClick={() => {
+                  if (!session.closeRoom(closing.code)) setNotice(NOT_CONNECTED);
+                  setClosing(null);
+                }}
+              >
+                강제 종료
+              </button>
+              <button
+                type="button"
+                className="frame secondary"
+                onClick={() => {
+                  setClosing(null);
+                }}
+              >
+                취소
+              </button>
+            </div>
+          </div>
+        )}
+      </Sheet>
     </section>
   );
 }
@@ -200,16 +250,20 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
 function RoomRow({
   item,
   busy,
+  admin,
   onJoin,
+  onClose,
 }: {
   item: RoomSummary;
   busy: boolean;
+  admin: boolean;
   onJoin: (code: string) => unknown;
+  onClose: (item: RoomSummary) => void;
 }) {
   const { open, state } = roomRowState(item);
   const mode = item.mode ? MODE_BY_ID.get(item.mode) : undefined;
   return (
-    <div className="room-row">
+    <div className={admin ? 'room-row admin' : 'room-row'}>
       <span className="room-title">
         {item.title}
         {mode && <span className="room-mode">{mode.name}</span>}
@@ -227,6 +281,22 @@ function RoomRow({
       >
         입장
       </button>
+      {roomRowClose(admin) && (
+        <button
+          type="button"
+          className="frame secondary close-room-button"
+          data-close={item.code}
+          aria-label={`${item.title} 강제 종료`}
+          onClick={() => {
+            onClose(item);
+          }}
+        >
+          <span className="close-full">강제 종료</span>
+          <span className="close-short" aria-hidden="true">
+            종료
+          </span>
+        </button>
+      )}
     </div>
   );
 }

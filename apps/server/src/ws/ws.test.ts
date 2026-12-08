@@ -15,6 +15,7 @@ const VERSION = 'abc1234';
 const PHONE = 'device-phone-0001';
 const LAPTOP = 'device-laptop-0001';
 const TABLET = 'device-tablet-0001';
+const MOBILE = 'device-mobile-0001';
 const TAB_X = 'tab-x-0000000001';
 const TAB_Y = 'tab-y-0000000001';
 
@@ -506,6 +507,113 @@ describe('WebSocket admin status (ADMIN-1, ARCH-14)', () => {
     expect(await admin.drain()).toEqual([{ type: 'notice', text: 'AI 키 없음 — 기본 봇으로 둠' }]);
     expect(await guest.drain()).toEqual([]);
     expect(await neighbour.drain()).toEqual([]);
+  });
+
+  it('closes a waiting room for an admin and tells everyone in it (ADMIN-6)', async () => {
+    const { url, checker, lobby, host, log } = await adminSetup();
+    const resume = { room: host.room.code, token: host.token };
+    const hostApp = await open(url);
+    hostApp.hello(PHONE, resume);
+    const guest = await open(url);
+    guest.hello(LAPTOP);
+    guest.send({ type: 'room.join', room: host.room.code, name: '손님' });
+    const guestSeat = await (async () => {
+      for (const message of await guest.drain()) if (message.type === 'seated') return message;
+      throw new Error('not seated');
+    })();
+    const admin = await open(url);
+    admin.send({
+      type: 'hello',
+      deviceId: TABLET,
+      version: VERSION,
+      admin: checker.tokenFor(TABLET),
+    });
+    await hostApp.drain();
+    await admin.drain();
+
+    admin.send({ type: 'admin.closeRoom', room: host.room.code });
+    const closed = { type: 'closed', room: host.room.code };
+    expect(await admin.drain()).toEqual([closed]);
+    expect(await hostApp.drain()).toEqual([closed]);
+    expect(await guest.drain()).toEqual([closed]);
+    expect(lobby.list()).toEqual([]);
+    expect(log).toHaveBeenCalledOnce();
+    expect(log).toHaveBeenCalledWith('room closed by admin', { room: host.room.code });
+    const logged = JSON.stringify(log.mock.calls);
+    expect(logged).not.toContain(host.token);
+    expect(logged).not.toContain(guestSeat.token);
+    expect(logged).not.toContain(checker.tokenFor(TABLET));
+    expect(logged).not.toContain(PASSWORD);
+
+    // Seats hold nothing: a resume and a join both meet the missing-room notice.
+    const missing = '방을 찾을 수 없습니다. 방 코드를 확인해 주세요.';
+    const back = await open(url);
+    back.hello(PHONE, resume);
+    expect(await back.drain()).toEqual([
+      { type: 'welcome', version: VERSION, deviceId: PHONE },
+      { type: 'error', message: missing, request: 'hello' },
+    ]);
+    const late = await open(url);
+    late.hello(MOBILE);
+    await late.drain();
+    late.send({ type: 'room.join', room: host.room.code, name: '늦은 손님' });
+    expect(await late.next()).toEqual({ type: 'error', message: missing, request: 'room.join' });
+  });
+
+  it('closes the room an admin sits in and tells that admin once', async () => {
+    const { url, checker, lobby, host } = await adminSetup();
+    const admin = await open(url);
+    admin.send({
+      type: 'hello',
+      deviceId: PHONE,
+      version: VERSION,
+      admin: checker.tokenFor(PHONE),
+      resume: { room: host.room.code, token: host.token },
+    });
+    await admin.drain();
+    admin.send({ type: 'admin.closeRoom', room: host.room.code });
+    expect(await admin.drain()).toEqual([{ type: 'closed', room: host.room.code }]);
+    expect(lobby.list()).toEqual([]);
+  });
+
+  it('refuses a close from a connection that is not admin, seated or not', async () => {
+    const { url, lobby, host } = await adminSetup();
+    const seated = await open(url);
+    seated.hello(PHONE, { room: host.room.code, token: host.token });
+    await seated.drain();
+    seated.send({ type: 'admin.closeRoom', room: host.room.code });
+    expect(await seated.next()).toEqual({
+      type: 'error',
+      message: '관리자만 할 수 있어요.',
+      request: 'admin.closeRoom',
+    });
+    const stranger = await open(url);
+    stranger.hello(LAPTOP);
+    await stranger.drain();
+    stranger.send({ type: 'admin.closeRoom', room: host.room.code });
+    expect(await stranger.next()).toMatchObject({ type: 'error', request: 'admin.closeRoom' });
+    expect(lobby.list()).toHaveLength(1);
+    expect(host.room.players).toHaveLength(1);
+    expect(await seated.drain()).toEqual([]);
+  });
+
+  it('answers a missing room code and a practice room code with the same notice', async () => {
+    const { url, checker, lobby } = await adminSetup();
+    const practice = lobby.create({ title: '연습', name: '나', mode: 'practice' }, LAPTOP);
+    const admin = await open(url);
+    admin.send({
+      type: 'hello',
+      deviceId: TABLET,
+      version: VERSION,
+      admin: checker.tokenFor(TABLET),
+    });
+    await admin.drain();
+    admin.send({ type: 'admin.closeRoom', room: '000000' });
+    const missing = await admin.next();
+    expect(missing).toMatchObject({ type: 'error', request: 'admin.closeRoom' });
+    admin.send({ type: 'admin.closeRoom', room: practice.room.code });
+    expect(await admin.next()).toEqual(missing);
+    expect(practice.room.players).toHaveLength(1);
   });
 
   it('never puts the password in a reply or a log line', async () => {

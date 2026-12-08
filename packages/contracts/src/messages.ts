@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { gameActionSchema } from './match-view.ts';
 import {
   aiBotSchema,
+  botChoiceSchema,
   botLevelSchema,
   gameLevelSchema,
   playerNameSchema,
@@ -43,6 +44,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   }),
   message('admin.login', { password: z.string().min(1).max(128) }),
   message('admin.logout', {}),
+  /** An admin closes a listed room, waiting or in a game (ADMIN-6). */
+  message('admin.closeRoom', { room: roomCodeSchema }),
   message('room.join', { room: roomCodeSchema, name: playerNameSchema }),
   message('room.leave', {}),
   /** App-level liveness check, answered with `pong`, also before `hello` (PLAY-15). */
@@ -53,6 +56,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     matchVariant: z.string().optional(),
     botDifficulty: botLevelSchema.optional(),
     botAi: aiBotSchema.optional(),
+    /** Practice: one choice per computer seat, in the order of their names (GAMES-11, ADMIN-2). */
+    bots: z.array(botChoiceSchema).max(15).optional(),
   }),
   message('room.seat', { slot: z.int().min(1).max(16), occupied: z.boolean() }),
   /** Without `slot` sets the room default; null returns a bot seat to the default (GAMES-11). */
@@ -105,6 +110,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   message('seated', { room: roomCodeSchema, token: seatTokenSchema }),
   /** Sent after `room.leave`: the resume ends and the app returns to the room list. */
   message('left', { room: roomCodeSchema }),
+  /** A room an admin closed (ADMIN-6): the seat ends and the app returns to the room list. */
+  message('closed', { room: roomCodeSchema }),
   /** A refused gameplay action, sent only to its author (PLAY-8). */
   message('rejected', {
     request: z.string(),

@@ -2,13 +2,13 @@
 // (ARCH-7, ARCH-13): one assembly turns at a constant rate, seats enter the total cube count, a wrong guess locks
 // the seat for 20 seconds, and the board closes once all but one seat has solved it (PLAY-6).
 
-import { DIFFICULTIES, type CubeDifficulty, type GameLevel } from '../levels.ts';
+import { DEFAULT_GAME_LEVEL, DIFFICULTIES, toGameLevel, type CubeDifficulty } from '../levels.ts';
 import { createRng, int, type RngState } from '../rng.ts';
 import { challenge, numberInput } from '../toolkit.ts';
 import { observationEngine, type ObservationPuzzle } from './shared/observation.ts';
 
 export const ENGINE_VERSION = 1;
-/** The largest total a seat can enter. */
+/** The largest total a seat can enter up to step 3; a step whose assembly is bigger raises it to its own maximum. */
 export const MAX_GUESS = 99;
 
 type Board = number[][];
@@ -94,7 +94,7 @@ function cubeKey(board: Board): string {
 
 /** The first assembly of a seed, as the legacy `createQuiz(seed, { rounds: 1 })[0]`; Either Or's cube stage uses it. */
 export function cubePuzzle(seed: number, level: string): { board: Board; answer: number } {
-  return createPuzzle(createRng(seed), DIFFICULTIES[level as GameLevel]);
+  return createPuzzle(createRng(seed), DIFFICULTIES[toGameLevel(level) ?? DEFAULT_GAME_LEVEL]);
 }
 
 function quiz(
@@ -104,7 +104,8 @@ function quiz(
   history: unknown[],
 ): ObservationPuzzle[] {
   const rng = createRng(seed);
-  const difficulty = DIFFICULTIES[level as GameLevel];
+  const difficulty = DIFFICULTIES[toGameLevel(level) ?? DEFAULT_GAME_LEVEL];
+  const limit = Math.max(MAX_GUESS, difficulty.max);
   return Array.from({ length: rounds }, () => {
     let puzzle = createPuzzle(rng, difficulty);
     let key = cubeKey(puzzle.board);
@@ -115,7 +116,7 @@ function quiz(
     history.push(key);
     if (history.length > 24) history.shift();
     const { board, answer } = puzzle;
-    const built = challenge('큐브는 모두 몇 개일까요?', numberInput(1, MAX_GUESS), answer, {
+    const built = challenge('큐브는 모두 몇 개일까요?', numberInput(1, limit), answer, {
       explanation: `전체 큐브 ${String(answer)}개`,
     });
     return { ...built, view: { ...built.view, board } };

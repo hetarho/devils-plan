@@ -500,6 +500,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="paper"] .match-cell { aspect-ratio: 1; min-height: 0; padding: 0; }
 [data-match-style="paper"] .match-grid { padding: 7px; background: #b49566; gap: 2px; }
 [data-match-style="paper"] .match-cell:not([class*="match-tone-"]) { background: #f0dcb4; color: #3a3328; border-color: #644f34; }
+/* Count the Rectangles: a hole is cut out of the board, a dark recess with no paper, no border and no number. */
+[data-match-style="paper"] .match-cell.match-tone-hole { background: #2b261f; border-color: transparent; box-shadow: inset 0 2px 5px #000a; }
 .match-picture { position: absolute; inset: 0; border-radius: inherit; background-repeat: no-repeat; }
 .match-picture img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
 /* A prop is a drawn object, not a button face: its picture stands in flow as a square frame of the props atlas, and

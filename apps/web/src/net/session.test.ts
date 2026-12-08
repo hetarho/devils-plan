@@ -445,6 +445,35 @@ describe('room creation over HTTP', () => {
     expect(store.getState().notice).toBe('AI 키 없음 — 기본 봇으로 둠');
   });
 
+  it('closes a room: the seated tab returns to the list, another keeps its screen (ADMIN-6)', () => {
+    const { server, store, client, local } = setup();
+    server.last.accept();
+    client.join(ROOM, '호스트');
+    server.last.push({ type: 'seated', room: ROOM, token: TOKEN });
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    server.last.push({ type: 'closed', room: ROOM });
+    expect(store.getState()).toMatchObject({
+      screen: 'rooms',
+      view: null,
+      notice: '관리자가 방을 닫았어요.',
+      roomsStamp: 1,
+    });
+    expect(local.getItem(seatKey(ROOM))).toBeNull();
+    server.last.push({ type: 'closed', room: '654321' });
+    expect(store.getState()).toMatchObject({
+      screen: 'rooms',
+      notice: '방을 닫았어요.',
+      roomsStamp: 2,
+    });
+  });
+
+  it('sends admin.closeRoom with the room code (ADMIN-6)', () => {
+    const { server, client } = setup();
+    server.last.accept();
+    client.closeRoom(ROOM);
+    expect(server.last.sent.at(-1)).toEqual({ type: 'admin.closeRoom', room: ROOM });
+  });
+
   describe('admin mode', () => {
     const ADMIN = 'A'.repeat(43);
 

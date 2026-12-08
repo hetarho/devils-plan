@@ -1,7 +1,14 @@
 import type { RoomView } from '@archive/contracts';
 import { describe, expect, it } from 'vitest';
 import { lobbyView } from '../net/fake-server.ts';
-import { endActions, heavyResult, replayDefault, resultModel } from './results-model.ts';
+import { hasSteps } from '@archive/engine';
+import {
+  endActions,
+  heavyResult,
+  REPLAY_LEVELS,
+  replayDefault,
+  resultModel,
+} from './results-model.ts';
 import {
   announcements,
   logLine,
@@ -54,6 +61,24 @@ describe('result sheet', () => {
     expect(resultModel(single).rows[0]?.perGame).toEqual([]);
   });
 
+  it('names an AI seat by its AI label, a level computer 봇 and the viewer 나', () => {
+    const view = finished();
+    const players = view.players.map((player, index) => ({
+      ...player,
+      name: ['컴퓨터 1', '컴퓨터 2', '나'][index] ?? '',
+      bot: index < 2,
+      ...(index === 0 ? { botAi: 'ai-jev' as const } : {}),
+      totalScore: [9, 5, 3][index] ?? 0,
+    }));
+    const model = resultModel({ ...view, players, selfId: players[2]?.id ?? '' });
+    expect(model.rows.map((row) => row.label)).toEqual([
+      '1위 · 컴퓨터 1 (AI · Jev 1.14)',
+      '2위 · 컴퓨터 2 (봇)',
+      '3위 · 나 (나)',
+    ]);
+    expect(model.winner).toBe('우승 · 컴퓨터 1 (AI · Jev 1.14)');
+  });
+
   it('reads Heavy 13 from its settled ranking, with penalties, departures and pieces', () => {
     const heavy = {
       seats: [
@@ -92,12 +117,32 @@ describe('finished actions', () => {
     expect(guest.wait).toContain('결과를 확정');
   });
 
-  it('preselects the level just played, else normal', () => {
+  it('lists the five steps and preselects the step just played, else step 3', () => {
     const view = finished();
-    expect(replayDefault({ ...view, gameDifficulty: 'hard' })).toBe('hard');
+    expect(REPLAY_LEVELS.map((level) => level.label)).toEqual([
+      '1 입문',
+      '2 쉬움',
+      '3 보통',
+      '4 어려움',
+      '5 방송',
+    ]);
+    expect(replayDefault({ ...view, gameDifficulty: '4' })).toBe('4');
     expect(replayDefault({ ...view, settings: { ...view.settings, difficulty: 'random' } })).toBe(
-      'normal',
+      '3',
     );
+  });
+
+  it('reads an older name as its step', () => {
+    const view = finished();
+    expect(replayDefault({ ...view, gameDifficulty: 'hard' as never })).toBe('5');
+    expect(replayDefault({ ...view, settings: { ...view.settings, difficulty: 'easy' } })).toBe(
+      '1',
+    );
+  });
+
+  it('shows no step choice for a game without steps', () => {
+    expect(hasSteps('loop-fence')).toBe(true);
+    expect(hasSteps('boundary')).toBe(false);
   });
 });
 

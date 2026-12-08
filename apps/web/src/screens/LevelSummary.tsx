@@ -7,7 +7,7 @@ import { gameLevelLabel } from './screen-logic.ts';
 // What a game difficulty sets for a game (GAMES-21): a summary of one fixed height beside the level control
 // and the full list in the sheet. Every value, name and unit comes from `levelRows` of the level table.
 
-const SAME_TEXT = '모든 난이도에서 규칙이 같아요';
+const SAME_TEXT = '난이도 단계가 없는 게임이에요';
 // A change is told by its symbol and its name as well as by its colour.
 const MARKS: Record<LevelChange, { symbol: string; name: string }> = {
   up: { symbol: '▲', name: '이전보다 높음' },
@@ -64,11 +64,12 @@ export interface LevelSummaryProps {
   previous?: string;
 }
 
-function LevelList({ gameId, level, previous }: LevelSummaryProps) {
-  const { same, rows } = levelRows(gameId, level, previous === undefined ? {} : { previous });
+/** The full list of the values a level sets, read-only: the sheet's body and a running game's information. */
+export function LevelList({ gameId, level, previous }: LevelSummaryProps) {
+  const { none, rows } = levelRows(gameId, level, previous === undefined ? {} : { previous });
   return (
     <div className="level-sheet">
-      {same && <p>{SAME_TEXT}</p>}
+      {none && <p>{SAME_TEXT}</p>}
       {groupRows(rows).map((group) => (
         <Fragment key={group.stage ?? ''}>
           {group.stageName && <h3>{group.stageName}</h3>}
@@ -93,9 +94,9 @@ export function LevelSummary(props: LevelSummaryProps) {
   const line = useRef<HTMLSpanElement>(null);
   const [clipped, setClipped] = useState(false);
   const [open, setOpen] = useState(false);
-  const { same, rows } = gameId
+  const { none, rows } = gameId
     ? levelRows(gameId, level, previous === undefined ? {} : { previous })
-    : { same: false, rows: [] };
+    : { none: false, rows: [] };
 
   useEffect(() => {
     const node = block.current;
@@ -117,7 +118,7 @@ export function LevelSummary(props: LevelSummaryProps) {
   }, [gameId, level, previous]);
 
   const groups = groupRows(rows);
-  const text = same
+  const text = none
     ? SAME_TEXT
     : groups
         .map((group) =>
@@ -138,7 +139,7 @@ export function LevelSummary(props: LevelSummaryProps) {
     >
       {gameId && (
         <span className="level-line" ref={line} title={text}>
-          {same
+          {none
             ? SAME_TEXT
             : groups.map((group, index) => (
                 <Fragment key={group.stage ?? ''}>

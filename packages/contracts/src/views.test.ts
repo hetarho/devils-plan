@@ -10,11 +10,15 @@ import { errorBodySchema, payloadKey, roomListSchema, roomViewSchema } from './r
 // game the opening view of the host and a guest and the host's result screen.
 const games: Record<string, Record<string, unknown>> = legacy.games;
 
+// The recording predates the game steps, so its `gameDifficulty: "normal"` is step 3 in a view now (GAMES-21).
+const current = (view: unknown): unknown =>
+  JSON.parse(JSON.stringify(view).replaceAll('"gameDifficulty":"normal"', '"gameDifficulty":"3"'));
+
 describe('legacy room views', () => {
   it.each([legacy['lobby-host'], legacy['lobby-guest'], legacy['tournament-interlude']])(
     'lobby and tournament view %#',
     (view) => {
-      expect(roomViewSchema.safeParse(view).error).toBeUndefined();
+      expect(roomViewSchema.safeParse(current(view)).error).toBeUndefined();
     },
   );
 
@@ -25,12 +29,18 @@ describe('legacy room views', () => {
 
   it.each(Object.keys(games))('%s parses in play and on the result screen', (id) => {
     const views = games[id] ?? {};
-    expect(roomViewSchema.parse(views.finished).stage).toBe('finished');
+    expect(roomViewSchema.parse(current(views.finished)).stage).toBe('finished');
     // The game's own payload sits where games/<id>.ts checks it.
-    expect(roomViewSchema.parse(views.play)[payloadKey(id)]).toBeDefined();
+    expect(roomViewSchema.parse(current(views.play))[payloadKey(id)]).toBeDefined();
     for (const view of Object.values(views)) {
-      expect(roomViewSchema.safeParse(view).error).toBeUndefined();
+      expect(roomViewSchema.safeParse(current(view)).error).toBeUndefined();
     }
+  });
+
+  it('shows a game step in the view and no older name', () => {
+    const view = current(games['cube-count']?.play) as { gameDifficulty: string };
+    expect(roomViewSchema.safeParse(view).error).toBeUndefined();
+    expect(roomViewSchema.safeParse({ ...view, gameDifficulty: 'normal' }).success).toBe(false);
   });
 
   it('room list and HTTP error bodies', () => {

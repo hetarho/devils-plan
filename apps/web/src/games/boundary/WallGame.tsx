@@ -84,11 +84,13 @@ interface Held {
 export function WallGame({
   wall,
   selfId,
+  aiLabels,
   onPlay,
   children,
 }: {
   wall: WallView;
   selfId: string;
+  aiLabels?: ReadonlyMap<string, string>;
   onPlay: OnWallPlay;
   children: (parts: WallParts) => ReactNode;
 }) {
@@ -342,7 +344,7 @@ export function WallGame({
   const nameOf = (id: string) => view.seats.find((seat) => seat.id === id)?.name ?? '';
   const built = new Set(board.before ? changes(board.before, view).built : []);
   const line = turnLine(view, selfId);
-  const tags = seatTags(view, selfId);
+  const tags = seatTags(view, selfId, aiLabels);
   const me = view.seats.find((seat) => seat.id === selfId);
   const goal = choices?.[0]?.to;
 

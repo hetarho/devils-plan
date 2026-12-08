@@ -47,6 +47,8 @@ export interface HubDeps {
   beforeLeave?: (seat: Seat) => void;
   /** Checks admin passwords and tokens; without it no connection can become admin. */
   admin?: Admin | undefined;
+  /** Stops what a room was running after an admin closed it, with no result (ADMIN-6). */
+  onClose?: (room: Room) => void;
   /** Where an unexpected request failure is logged; defaults to `console.error`. */
   log?: (...args: unknown[]) => void;
 }
@@ -73,6 +75,7 @@ const HELLO_FIRST = '연결을 확인하지 못했어요. 페이지를 새로 �
 const NOT_SEATED = '방에 다시 입장해 주세요.';
 const ALREADY_SEATED = '이미 방에 입장해 있어요.';
 const ADMIN_OUTSIDE_ROOM = '방에서 나온 뒤에 관리자 모드를 바꿀 수 있어요.';
+const ADMIN_ONLY = '관리자만 할 수 있어요.';
 const ADMIN_OFF = '관리자 모드를 쓸 수 없어요.';
 const UNSUPPORTED = '아직 처리할 수 없는 요청이에요.';
 const FAILED = '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
@@ -85,6 +88,7 @@ export function createHub({
   handlers = {},
   view,
   beforeLeave,
+  onClose,
   admin,
   log = console.error,
 }: HubDeps) {
@@ -165,6 +169,23 @@ export function createHub({
     state.peer.send({ type: 'admin', admin: true, token: result.token });
   }
 
+  /** Closes a room for good: everyone seated in it, and the admin who asked, hear `closed` (ADMIN-6). */
+  function closeRoom(state: State, code: string): void {
+    need(state.admin, 403, ADMIN_ONLY);
+    const room = lobby.close(code);
+    onClose?.(room);
+    const closed: ServerMessage = { type: 'closed', room: room.code };
+    let notified = false;
+    for (const other of connections) {
+      if (other.seat?.room.code !== room.code) continue;
+      release(other);
+      other.peer.send(closed);
+      if (other === state) notified = true;
+    }
+    if (!notified) state.peer.send(closed);
+    log('room closed by admin', { room: room.code });
+  }
+
   function seated(state: State, message: ClientMessage): void {
     const { seat } = state;
     need(seat, 403, NOT_SEATED);
@@ -213,6 +234,10 @@ export function createHub({
       if (message.type === 'admin.login') return adminLogin(state, deviceId, message);
       state.admin = false;
       state.peer.send({ type: 'admin', admin: false });
+      return;
+    }
+    if (message.type === 'admin.closeRoom') {
+      closeRoom(state, message.room);
       return;
     }
     if (message.type === 'room.join') {

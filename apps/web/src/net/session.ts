@@ -65,6 +65,16 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
         identity.forget(message.room);
         app.clearRoom('rooms');
         return;
+      case 'closed':
+        identity.forget(message.room);
+        if (app.view?.code === message.room) {
+          app.clearRoom('rooms');
+          app.setNotice('관리자가 방을 닫았어요.');
+        } else {
+          app.setNotice('방을 닫았어요.');
+        }
+        app.roomsChanged();
+        return;
       case 'seatHeld':
         resuming = null;
         identity.release();
@@ -143,6 +153,8 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
       identity.clearAdminToken();
       return connection.send({ type: 'admin.logout' });
     },
+    /** An admin closes a listed room (ADMIN-6); the server refuses anyone else. */
+    closeRoom: (room: string) => connection.send({ type: 'admin.closeRoom', room }),
     leave: () => connection.send({ type: 'room.leave' }),
   };
 }
