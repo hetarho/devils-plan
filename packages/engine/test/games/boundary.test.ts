@@ -307,6 +307,89 @@ describe('boundary AI seats', () => {
     expect(wall).toEqual({ action: 'wall', edge: best.prospect.edge });
   });
 
+  // The cells of every area that holds one seat's pawns alone, counted from the board's walls and pawns.
+  const sealedCells = (state: State): number => {
+    const walls = new Set(state.walls);
+    const region = Array<number>(49).fill(-1);
+    let sealed = 0;
+    for (let first = 0; first < 49; first += 1) {
+      if ((region[first] ?? -1) >= 0) continue;
+      const cells = [first];
+      region[first] = first;
+      for (const cell of cells) {
+        const [x, y] = [cell % 7, Math.floor(cell / 7)];
+        for (const [dx, dy] of [
+          [1, 0],
+          [0, 1],
+          [-1, 0],
+          [0, -1],
+        ] as const) {
+          if (x + dx < 0 || x + dx > 6 || y + dy < 0 || y + dy > 6) continue;
+          const to = cell + dx + dy * 7;
+          const link =
+            cell < to ? `${String(cell)}:${String(to)}` : `${String(to)}:${String(cell)}`;
+          if (walls.has(link) || (region[to] ?? -1) >= 0) continue;
+          region[to] = first;
+          cells.push(to);
+        }
+      }
+      const owners = new Set(
+        state.pieces.filter((piece) => cells.includes(piece.cell)).map((piece) => piece.id),
+      );
+      if (owners.size === 1) sealed += cells.length;
+    }
+    return sealed;
+  };
+
+  // Seed 1 of an all-expert three-seat table first ranks break roots after 23 turns, with 16 cells sealed
+  // (scanned seeds 1–4: the first break roots came after 23–35 turns).
+  const BREAK_SEED = 1;
+  const BREAK_TURN = 23;
+
+  it('prices a break in the expert reading by how open the board is, and at 2.5 for a lower-level mover (T261)', () => {
+    const table = Array.from({ length: 3 }, (_, index) => ({
+      name: `e${String(index)}`,
+      bot: true,
+      botDifficulty: 'expert' as const,
+    }));
+    let state = engine.create({}, BREAK_SEED, table, 0).state;
+    while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
+    // The toll is the break's price plus any settled land given up, CUT_COST (100) a cell.
+    const cut = (toll: number, price: number): number => (toll - price) / 100;
+    for (let moves = 0; moves < BREAK_TURN; moves += 1) {
+      const mover = Number(defined(state.seats[state.index]).id.slice(1));
+      const [move, wall] = builtInActions(state);
+      state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
+    }
+    expect(state.phase).toBe('move');
+    expect(state.round).toBe(1);
+    const seat = defined(state.seats[state.index]);
+    const breaks = expertRanking(state, seat).filter((entry) => entry.prospect.move.break);
+    expect(breaks.length).toBeGreaterThan(0);
+    const price = Math.max(2.5, 12 * (1 - sealedCells(state) / 49));
+    expect(price).toBeGreaterThan(2.5);
+    for (const { prospect } of breaks) {
+      expect(cut(prospect.toll, price)).toBeGreaterThanOrEqual(0);
+      expect(cut(prospect.toll, price)).toBeCloseTo(Math.round(cut(prospect.toll, price)), 9);
+    }
+    // The same seat at `hard` breaks at the flat 2.5 inside the expert reading.
+    const hard = {
+      ...state,
+      seats: state.seats.map((other) =>
+        other.id === seat.id ? { ...other, botDifficulty: 'hard' as const } : other,
+      ),
+    };
+    const flat = expertRanking(hard, defined(hard.seats[hard.index])).filter(
+      (entry) => entry.prospect.move.break,
+    );
+    expect(flat.length).toBeGreaterThan(0);
+    for (const { prospect } of flat) {
+      expect(cut(prospect.toll, 2.5)).toBeGreaterThanOrEqual(0);
+      expect(cut(prospect.toll, 2.5)).toBeCloseTo(Math.round(cut(prospect.toll, 2.5)), 9);
+    }
+    // 23 three-seat `expert` turns and two rankings: about 2 s alone.
+  }, 15_000);
+
   const asked = (state: State): NonNullable<ReturnType<typeof aiQuestion>> => {
     const question = aiQuestion(state);
     if (!question) throw new Error('no question');

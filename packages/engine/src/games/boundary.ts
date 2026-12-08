@@ -11,7 +11,8 @@ import { required } from './shared/required.ts';
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
 // 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
 // 5: on three playing seats the expert bot reads every seat as playing for its own lead (max^n), so its choices change (T260).
-export const ENGINE_VERSION = 5;
+// 6: the expert reading prices a break by how open the board is, so three-seat expert choices change (T261).
+export const ENGINE_VERSION = 6;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -29,6 +30,7 @@ const DUEL_CIRCLES: readonly (readonly number[])[] = [
   [12, 36],
 ];
 const BREAK_COST = 2.5;
+const BREAK_OPEN = 12; // a break's price on an open board, in cells of lead (GAMES-14)
 const CLUTTER = 0.8;
 const OPEN_BORDER = 0.6;
 // How a computer weighs a board, in cells of lead.
@@ -620,17 +622,32 @@ export interface Prospect {
   value: number;
 }
 
+// In an `expert` reading (priced) a break by an expert, an AI seat or a person costs more the less of the board is sealed
+// before the move; a lower-level mover, and every lower-level reading, keeps BREAK_COST (GAMES-14).
+const breakPrice = (game: WallState, seat: WallSeat, sealed: number, priced: boolean): number =>
+  priced && (!seat.bot || seat.ai || levelOf(game, seat) === 'expert')
+    ? Math.max(BREAK_COST, BREAK_OPEN * (1 - sealed / TOTAL))
+    : BREAK_COST;
+
 // Every move and wall a seat can make, best first. toll is what the move itself costs: a spent break and settled land given up.
 function prospects(
   game: WallState,
   seat: WallSeat,
   walls: WallSet,
   pieces: readonly Pawn[],
+  priced = false,
 ): Prospect[] {
+  const { entries } = territory(game, walls, pieces);
   const held = required(
-    territory(game, walls, pieces).entries.find((entry) => entry.id === seat.id),
+    entries.find((entry) => entry.id === seat.id),
     'own standing',
   ).points;
+  const cost = breakPrice(
+    game,
+    seat,
+    entries.reduce((sum, entry) => sum + entry.points, 0),
+    priced,
+  );
   const list: Prospect[] = [];
   for (const move of choices(seat, walls, pieces)) {
     const moved = pieces.map((piece) =>
@@ -641,8 +658,7 @@ function prospects(
     for (const side of borders(base, move.to)) {
       const built = new Set(base).add(side.edge);
       const { value, settled, live } = outlook(game, seat.id, built, moved, side.edge);
-      const toll =
-        (move.break ? BREAK_COST : 0) + (live ? Math.max(0, held - settled) * CUT_COST : 0);
+      const toll = (move.break ? cost : 0) + (live ? Math.max(0, held - settled) * CUT_COST : 0);
       list.push({
         move,
         edge: side.edge,
@@ -707,7 +723,7 @@ function ownLead(
     if (depth === plies.length) return leaf(walls, pieces, last);
     const mover = required(order[(start + turn) % order.length], 'seat in reading');
     const own = ids.indexOf(mover.id);
-    const list = prospects(game, mover, walls, pieces).slice(0, plies[depth]);
+    const list = prospects(game, mover, walls, pieces, true).slice(0, plies[depth]);
     if (!list.length) return read(depth + 1, turn + 1, walls, pieces, last);
     let best: number[] | null = null;
     for (const option of list) {
@@ -721,7 +737,7 @@ function ownLead(
     }
     return required(best, 'own-lead reading');
   };
-  const roots = prospects(game, seat, new Set(game.walls), game.pieces).slice(0, plies[0]);
+  const roots = prospects(game, seat, new Set(game.walls), game.pieces, true).slice(0, plies[0]);
   return roots.map((prospect) => {
     const values = prospect.live
       ? read(1, 1, prospect.walls, prospect.pieces, seat.id)
@@ -757,7 +773,7 @@ function search(
     if (depth === plies.length) return ended(walls, pieces, lastMine);
     const mover = required(order[(start + turn) % order.length], 'seat in reading');
     const mine = mover === seat;
-    const list = prospects(game, mover, walls, pieces).slice(0, plies[depth]);
+    const list = prospects(game, mover, walls, pieces, true).slice(0, plies[depth]);
     if (!list.length) return read(depth + 1, turn + 1, walls, pieces, low, high, lastMine);
     let alpha = low;
     let beta = high;
@@ -777,7 +793,7 @@ function search(
     }
     return best;
   };
-  const roots = prospects(game, seat, new Set(game.walls), game.pieces).slice(0, plies[0]);
+  const roots = prospects(game, seat, new Set(game.walls), game.pieces, true).slice(0, plies[0]);
   let best = -Infinity;
   return roots.map((prospect) => {
     const low = exact || best === -Infinity ? -Infinity : best + prospect.toll - TIE;
