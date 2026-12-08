@@ -2162,10 +2162,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-admai-c65723dd",
-      "head": "449336392ffe325050207b8e7f718ccad405437c",
+      "head": "a64c575b4b829cd2ee3765a2cf4f72b279a3b19c",
       "land": "main",
       "status": "working",
-      "at": "2026-12-08T08:25:13.214Z",
+      "at": "2026-12-08T08:25:36.475Z",
       "agentChecks": [
         {
           "id": "T226-admin-entry-layout",
@@ -2331,6 +2331,31 @@
           "owner": "host",
           "candidate": null,
           "duplicationReason": ""
+        },
+        {
+          "id": "T248-observe-picker",
+          "scenario": "Admin practice observe picker with three AI models in Wall Go",
+          "steps": [
+            "Start the server without OPENROUTER_API_KEY",
+            "As an admin open practice and pick Wall Go",
+            "Turn on 관전 and set 컴퓨터 1 to AI · Jev 1.14, 컴퓨터 2 to AI · Perplexity Decider, 컴퓨터 3 to AI · Liquid d1.3-ultra",
+            "Start, then watch to the result",
+            "Choose 한 판 더, then 다른 게임 연습하기 → Wall Go",
+            "Leave a second game mid-game",
+            "Open practice as a non-admin",
+            "Check the setup at 360 px and 1280 px"
+          ],
+          "expected": "The admin sees the spectator badge and the public turn clock. All three computers move on their own and `AI 키 없음 — 기본 봇으로 둠` appears. The ranking names the three models and not the admin. 한 판 더 and the picker show 관전 on with the same three choices. Leaving returns the admin to the room list and the room is gone. A non-admin sees no 관전 switch. At both widths the switch and three menus fit, nothing new scrolls and the start button stays in view.",
+          "observed": "Not run: this unit has no browser or computer-use tool.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The unit has no computer-use tool, and the check is integration-stage, owned by the capable host.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Replaces no e2e spec and adds none."
         }
       ],
       "verificationCommands": [],
