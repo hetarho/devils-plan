@@ -3524,7 +3524,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 22514
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
     "cohort": [
@@ -4029,14 +4029,289 @@
     "at": "2026-12-08T14:58:09.825Z",
     "deadline": "2026-12-08T22:31:25.375Z",
     "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 83849,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+        "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+        "tail": [
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "",
+          " Test Files  115 passed | 13 skipped (128)",
+          "      Tests  1287 passed | 17 skipped (1304)",
+          "   Start at  23:58:54",
+          "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T254-gate",
+        "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
+        "steps": [
+          "Run pnpm test on the final integration candidate",
+          "Read the CI E2E workflow result for the pushed commit"
+        ],
+        "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
+        "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+        "evidence": [
+          "vibe check --tier task typecheck ok (tree 97d95164)",
+          "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+        ],
+        "status": "not-run",
+        "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T256-integration-final-gate",
+        "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
+        "steps": [
+          "pnpm test on the shared integration candidate"
+        ],
+        "expected": "typecheck, lint, format check and every Vitest project pass",
+        "observed": "not run in this unit",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T257-live-api",
+        "scenario": "A real OpenRouter chat or decision call from an AI seat",
+        "steps": [
+          "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
+        ],
+        "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
+        "observed": "not run",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T260-integration-final-gate",
+        "scenario": "The full workspace suite on the shared integration candidate",
+        "steps": [
+          "Run pnpm test on the final integration candidate, then read CI"
+        ],
+        "expected": "pnpm test passes",
+        "observed": "not run in this unit",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Full suites are left to the shared final gate after the live sessions are ready",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T261-final-gate",
+        "scenario": "Full workspace suite and CI e2e on the integration candidate",
+        "steps": [
+          "pnpm test on the final integration candidate"
+        ],
+        "expected": "pnpm test passes",
+        "observed": "not run in this unit",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "batch and CI checks belong to the shared final gate",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T262-batch-gate",
+        "scenario": "Run the full workspace suite (pnpm test) and CI on the integration candidate.",
+        "steps": [
+          "pnpm test on the final integration candidate"
+        ],
+        "expected": "Typecheck, lint, format check and every Vitest project pass.",
+        "observed": "This unit did not run it.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Belongs to the batch tier and the shared final gate, which the host runs.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T205-batch",
+        "scenario": "Full workspace pnpm test on the integration candidate",
+        "steps": [
+          "Run pnpm test on the shared final integration candidate"
+        ],
+        "expected": "typecheck, lint, format and every Vitest project pass",
+        "observed": "not run in this unit; left to the shared final gate",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "batch and integration checks belong to the host's shared final gate",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T206-fence-phone-fit",
+        "scenario": "A four-seat step 5 Loop Fence room fits the whole 10×10 board and draws an edge on 390×664 and 844×390",
+        "steps": [
+          "Start the built web and server on a spare port",
+          "Open a four-seat Loop Fence room at step 5 in Chromium and WebKit",
+          "Measure the full board, panel overflow, page overflow and the centreline targets for every open rail at 390×664 and 844×390",
+          "Drag between two posts in each viewport and confirm a rail is drawn"
+        ],
+        "expected": "Both phone layouts show the entire board without scroll. Every rail has at least a 24 px hit span along its length. A drag draws an edge and the board stays the same size.",
+        "observed": "Run on the integration candidate.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Final browser observation of the fixed candidate",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "Focused observation of 10×10 phone geometry outside the existing E2E suite"
+      },
+      {
+        "id": "T206-integration-gate",
+        "scenario": "The shared final gate runs pnpm test and the loop-fence e2e on the integration candidate",
+        "steps": [
+          "Run pnpm test on the final integration candidate",
+          "Read the E2E workflow result for the pushed commit"
+        ],
+        "expected": "All suites pass with the T206 changes",
+        "observed": "Not run by this unit.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Builds, integration and full suites belong to the one shared final gate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": "-"
+      },
+      {
+        "id": "T220-bench-fit-390x664",
+        "scenario": "Symmetry Puzzle bench at step 1 (one blue tab) and step 5 (three tabs) fits a 390×664 phone screen",
+        "steps": [
+          "Start a Symmetry Puzzle practice room at step 1 on a 390×664 viewport",
+          "Check that the dock shows only the blue tab, the turn controls and the buzzer without cutting any of them off",
+          "Start another room at step 5 on the same viewport and check that the dock shows three tabs, with the bench and buzzer in view and no page scroll"
+        ],
+        "expected": "Both benches fit without page scroll or clipped controls; step 1 shows exactly one colour tab, step 5 shows three.",
+        "observed": "Not observed: no browser or computer-use tool in this unit. Engine tests confirm the view sends one set at step 1 and three at step 5. The one-tab flex row is narrower than the three-tab row that already fit.",
+        "evidence": [
+          "packages/engine/test/games/symmetric-steps.test.ts",
+          "apps/web/src/games/symmetric/symmetric.css"
+        ],
+        "status": "not-run",
+        "reason": "No browser tool is available in this unit and a local e2e run is excluded by ARCH-3. The capable host's final gate tests the fixed candidate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 83849,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
+            "tree": "8fb5647b044dc04534ce298e54b568c79e019855",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+            "tail": [
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "(node:97105) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "",
+              " Test Files  115 passed | 13 skipped (128)",
+              "      Tests  1287 passed | 17 skipped (1304)",
+              "   Start at  23:58:54",
+              "   Duration  51.49s (tests 84%, import 13%, transform 2%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-08T14:59:47.281Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
     "branch": "integration/2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
