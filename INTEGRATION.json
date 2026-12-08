@@ -3524,7 +3524,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 22514
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "954d1dee5958d0a2fdda32c3b1b8aee4f32aba07",
     "cohort": [
@@ -4076,18 +4076,18 @@
           "Read the CI E2E workflow result for the pushed commit"
         ],
         "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-        "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
+        "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
         "evidence": [
-          "vibe check --tier task typecheck ok (tree 97d95164)",
-          "vibe check --tier task vitest boundary+golden+calibration 43 passed"
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
         ],
-        "status": "not-run",
-        "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": ""
       },
       {
@@ -4248,15 +4248,18 @@
           "Read the E2E workflow result for the pushed commit"
         ],
         "expected": "All suites pass with the T206 changes",
-        "observed": "Not run by this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Builds, integration and full suites belong to the one shared final gate.",
+        "observed": "The shared pnpm test passed on the exact candidate with 1,287 tests passed and 17 skipped. GitHub E2E on this pushed candidate passed all 36 scenarios in Chromium and all 36 in WebKit.",
+        "evidence": [
+          "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5c81eb38-2a17-436e-a58a-aead141aa870.log",
+          "https://github.com/hetarho/devils-plan/actions/runs/48087779331"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd",
         "duplicationReason": "-"
       },
       {
