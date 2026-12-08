@@ -4,6 +4,7 @@ import { type ServerMessage, serverMessageSchema } from '@archive/contracts';
 import { serve } from '@hono/node-server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import WebSocket from 'ws';
+import { WRONG_PASSWORD, createAdmin, hashAdminPassword } from '../admin.ts';
 import { createApp } from '../app.ts';
 import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
@@ -339,5 +340,131 @@ describe('WebSocket handshake and contract', () => {
   it('closes upgrades on other paths', async () => {
     const { url } = await setup();
     await expect(open(url.replace('/ws', '/other'))).rejects.toThrow();
+  });
+});
+
+describe('WebSocket admin status (ADMIN-1, ARCH-14)', () => {
+  const PASSWORD = 'test-only-password';
+
+  async function adminSetup(admin: Partial<HubDeps> = {}) {
+    const passwordHash = await hashAdminPassword(PASSWORD, { N: 1024 });
+    const log = vi.fn();
+    const checker = createAdmin({ passwordHash, clock: { now: () => Date.now() }, log });
+    const ready = await setup(WS_CONFIG, { admin: checker, log, ...admin });
+    return { ...ready, checker, log, passwordHash };
+  }
+
+  it('logs in with the password, answers a token and logs out', async () => {
+    const { url, checker } = await adminSetup();
+    const app = await open(url);
+    app.hello(PHONE);
+    expect((await app.next()).type).toBe('welcome');
+
+    app.send({ type: 'admin.login', password: 'wrong' });
+    expect(await app.next()).toEqual({
+      type: 'error',
+      message: WRONG_PASSWORD,
+      request: 'admin.login',
+    });
+    app.send({ type: 'admin.login', password: PASSWORD });
+    expect(await app.next()).toEqual({
+      type: 'admin',
+      admin: true,
+      token: checker.tokenFor(PHONE),
+    });
+    app.send({ type: 'admin.logout' });
+    expect(await app.next()).toEqual({ type: 'admin', admin: false });
+  });
+
+  it("makes a hello with the device ID's own token admin, and nobody else", async () => {
+    const { url, checker, passwordHash } = await adminSetup();
+    const token = checker.tokenFor(PHONE);
+    const hello = async (deviceId: string, admin: string) => {
+      const app = await open(url);
+      app.send({ type: 'hello', deviceId, version: VERSION, admin });
+      return app;
+    };
+
+    const owner = await hello(PHONE, token);
+    expect(await owner.next()).toEqual({
+      type: 'welcome',
+      version: VERSION,
+      deviceId: PHONE,
+      admin: true,
+    });
+    const otherDevice = await hello(LAPTOP, token);
+    expect(await otherDevice.next()).toEqual({
+      type: 'welcome',
+      version: VERSION,
+      deviceId: LAPTOP,
+    });
+    const forged = await hello(PHONE, `${token.slice(0, 42)}${token.endsWith('A') ? 'B' : 'A'}`);
+    expect(await forged.next()).toEqual({ type: 'welcome', version: VERSION, deviceId: PHONE });
+
+    const replaced = createAdmin({
+      passwordHash: await hashAdminPassword('another-test-password', { N: 1024 }),
+      clock: { now: () => Date.now() },
+      log: vi.fn(),
+    });
+    expect(replaced.verifyToken(PHONE, token)).toBe(false);
+    expect(passwordHash).not.toContain(PASSWORD);
+  });
+
+  it('keeps a token connection admin in its seat and changes the mode only outside a room', async () => {
+    const { url, checker, hub, host } = await adminSetup();
+    const app = await open(url);
+    app.send({
+      type: 'hello',
+      deviceId: PHONE,
+      version: VERSION,
+      admin: checker.tokenFor(PHONE),
+      resume: { room: host.room.code, token: host.token },
+    });
+    await app.drain();
+    expect(hub.isAdmin(host)).toBe(true);
+
+    // Inside a room the admin mode cannot change.
+    app.send({ type: 'admin.logout' });
+    expect(await app.next()).toMatchObject({ type: 'error', request: 'admin.logout' });
+    expect(hub.isAdmin(host)).toBe(true);
+
+    app.send({ type: 'room.leave' });
+    await app.drain();
+    app.send({ type: 'admin.logout' });
+    expect(await app.next()).toEqual({ type: 'admin', admin: false });
+  });
+
+  it('never puts the password in a reply or a log line', async () => {
+    const throwing = {
+      tokenFor: () => 'x',
+      verifyToken: () => false,
+      login: () => Promise.reject(new Error('boom')),
+    };
+    const { url, log } = await adminSetup({ admin: throwing });
+    const app = await open(url);
+    app.hello(PHONE);
+    await app.next();
+    app.send({ type: 'admin.login', password: PASSWORD });
+    const reply = await app.next();
+    expect(reply).toMatchObject({ type: 'error', request: 'admin.login' });
+    expect(JSON.stringify(reply)).not.toContain(PASSWORD);
+    expect(log).toHaveBeenCalledOnce();
+    expect(JSON.stringify(log.mock.calls)).not.toContain(PASSWORD);
+    expect(log).toHaveBeenCalledWith(
+      'request failed',
+      { request: 'admin.login', room: null },
+      expect.any(Error),
+    );
+  });
+
+  it('refuses admin messages before hello and when no admin check is set', async () => {
+    const { url } = await setup();
+    const app = await open(url);
+    app.send({ type: 'admin.login', password: PASSWORD });
+    expect(await app.next()).toMatchObject({ type: 'error', request: 'admin.login' });
+    app.hello(PHONE);
+    await app.next();
+    app.send({ type: 'admin.login', password: PASSWORD });
+    expect(await app.next()).toMatchObject({ type: 'error', request: 'admin.login' });
   });
 });

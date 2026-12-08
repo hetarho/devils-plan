@@ -72,6 +72,10 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: *db-url
+      # Secrets the owner puts in the VPS .env (ARCH-14); empty means unset. rollout.sh leaves them alone.
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      ADMIN_TOKEN_SECRET: ${ADMIN_TOKEN_SECRET:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
     depends_on:
       db:
         condition: service_healthy

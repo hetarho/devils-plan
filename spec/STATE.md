@@ -25,7 +25,6 @@
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
-| T225 | Verify the admin password and admin token on the server | ADMIN ARCH | T224 | todo | - |
 | T226 | Turn admin mode on and off from the ID screen | ADMIN ARCH PLAY DESIGN | T225 | todo | - |
 | T227 | Let the Wall Go engine hold AI seats and list their options | ADMIN GAMES ARCH | - | todo | - |
 | T228 | Accept AI seat choices from admins only | ADMIN GAMES PLAY ARCH | T225 | todo | - |
@@ -34,4 +33,5 @@
 | T231 | Show the AI choices to admins and the fallback notice | ADMIN GAMES DESIGN | T226 T228 T229 | todo | - |
 
 ## next
-- gusta-implement-task T225 T227
+- gusta-implement-task T226 T228
+- gusta-implement-task T227
