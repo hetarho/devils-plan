@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from functools import lru_cache
 from zipfile import ZipFile
 
@@ -18,6 +19,8 @@ PARTICLES = (
     "이나", "이며", "이고", "이란", "에는", "에도", "과는", "와는", "만을", "로는", "라고", "이라고",
     "은", "는", "이", "가", "을", "를", "의", "에", "도", "만", "와", "과", "로", "나",
 )
+# A noun followed by the copula, as in the gloss "수도는 파리이다".
+COPULAS = ("이었다", "이라는", "이다", "이자", "인")
 DIRECT_RELATIONS = {
     "유의어": 1.0, "동의어": 1.0, "비슷한말": 1.0, "상위어": 0.85, "하위어": 0.85,
     "반의어": 0.65, "반대말": 0.65, "참고어": 0.45, "참고어휘": 0.45,
@@ -25,6 +28,7 @@ DIRECT_RELATIONS = {
 GENERIC_HEADS = {"것", "곳", "때", "말", "사람", "상태", "수", "종류", "정도", "모습", "물건", "부분", "행동", "의미"}
 COOCCURRENCE_WEIGHT = 1.3125
 COOCCURRENCE_SMOOTHING = 3
+HEAD_STRENGTH = 0.75
 
 
 def entries(value):
@@ -37,10 +41,32 @@ def fields(value):
     return {item["att"]: item["val"] for item in entries(value) if "val" in item}
 
 
+class Relations:
+    """Lexical links. A sense keeps the links it declares; `shared` holds the links read from the other side."""
+
+    def __init__(self):
+        self.senses = defaultdict(list)
+        self.shared = defaultdict(dict)
+
+    def add_sense(self, word):
+        self.senses[word].append({})
+
+    def declare(self, word, sense, other, strength):
+        if word == other:
+            return
+        links = self.senses[word][sense]
+        links[other] = max(strength, links.get(other, 0))
+        self.share(other, word, strength)
+
+    def share(self, word, other, strength):
+        if word != other:
+            self.shared[word][other] = max(strength, self.shared[word].get(other, 0))
+
+
 def read_dictionary(path, vocabulary):
     definitions = defaultdict(list)
     categories = defaultdict(list)
-    relations = defaultdict(dict)
+    relations = Relations()
     with ZipFile(path) as archive:
         for member in sorted(archive.namelist()):
             if not member.endswith(".json"):
@@ -57,23 +83,23 @@ def read_dictionary(path, vocabulary):
                     continue
                 for sense in entries(entry.get("Sense")):
                     definition = fields(sense.get("feat")).get("definition")
+                    slot = None
                     if definition:
                         definitions[word].append(definition)
                         categories[word].append(metadata.get("semanticCategory", ""))
+                        relations.add_sense(word)
+                        slot = len(definitions[word]) - 1
                     for related in entries(sense.get("SenseRelation")):
                         relation = fields(related["feat"])
                         kind = relation.get("type")
                         other = relation.get("lemma")
-                        if kind in DIRECT_RELATIONS and other in vocabulary:
-                            connect(relations, word, other, DIRECT_RELATIONS[kind])
+                        if kind in DIRECT_RELATIONS and other in vocabulary and other != word:
+                            if slot is None:
+                                relations.share(word, other, DIRECT_RELATIONS[kind])
+                                relations.share(other, word, DIRECT_RELATIONS[kind])
+                            else:
+                                relations.declare(word, slot, other, DIRECT_RELATIONS[kind])
     return definitions, relations, categories
-
-
-def connect(relations, left, right, strength):
-    if left == right:
-        return
-    for word, other in ((left, right), (right, left)):
-        relations[word][other] = max(strength, relations[word].get(other, 0))
 
 
 def noun_lookup(vocabulary):
@@ -81,7 +107,8 @@ def noun_lookup(vocabulary):
     def lookup(token):
         if token in vocabulary:
             return token
-        for suffix in PARTICLES:
+        # Strip one ending, and only when what remains is a vocabulary word.
+        for suffix in PARTICLES + COPULAS:
             if token.endswith(suffix):
                 noun = token[:-len(suffix)]
                 if noun in vocabulary:
@@ -113,12 +140,13 @@ def count_sentences(paths, vocabulary, answers):
     return frequencies, pairs, sentence_count
 
 
-def meaning_vectors(words, vectors, definitions, frequencies, relations, compounds):
+def meaning_vectors(words, vectors, definitions, frequencies, relations):
     lookup = noun_lookup(vectors)
     senses = []
     owners = []
+    slots = []
     for index, word in enumerate(words):
-        for definition in definitions.get(word, ()):
+        for slot, definition in enumerate(definitions.get(word, ())):
             terms = WORD.findall(definition)
             nouns = [noun for noun in map(lookup, terms) if noun and noun != word]
             if not nouns:
@@ -130,16 +158,26 @@ def meaning_vectors(words, vectors, definitions, frequencies, relations, compoun
                 continue
             senses.append(vector / norm)
             owners.append(index)
+            slots.append(slot)
             if terms[-1] in vectors and terms[-1] not in GENERIC_HEADS:
-                connect(relations, word, terms[-1], 0.7)
+                relations.declare(word, slot, terms[-1], 0.7)
             for other in USES.findall(definition):
                 if other in vectors and other not in GENERIC_HEADS:
-                    connect(relations, word, other, 0.6)
-        head = max((part for part in compounds.get(word, ()) if part != word and word.endswith(part)),
-                   key=len, default=None)
-        if head in vectors and head not in GENERIC_HEADS and len(head) > 1:
-            connect(relations, word, head, 0.75)
-    return np.asarray(senses, dtype=np.float32), np.asarray(owners, dtype=np.intp)
+                    relations.declare(word, slot, other, 0.6)
+    return (np.asarray(senses, dtype=np.float32), np.asarray(owners, dtype=np.intp),
+            np.asarray(slots, dtype=np.intp))
+
+
+@dataclass
+class Association:
+    """One answer's word-level signals and, for each dictionary sense, its sense-bound signals."""
+
+    cosine: np.ndarray
+    cooccurrence: np.ndarray
+    head: np.ndarray
+    meaning: np.ndarray
+    relation: np.ndarray
+    has_meaning: bool
 
 
 class AssociationSignals:
@@ -149,52 +187,59 @@ class AssociationSignals:
         self.vectors = np.stack(list(vectors.values()))
         frequencies, self.pairs, self.sentence_count = corpus
         self.frequencies = np.asarray([frequencies[word] for word in self.words], dtype=np.float32)
-        self.definitions, self.owners = meaning_vectors(
-            self.words, vectors, definitions, frequencies, relations, compounds,
+        self.definitions, self.owners, self.slots = meaning_vectors(
+            self.words, vectors, definitions, frequencies, relations,
         )
         self.sense_indices = defaultdict(list)
         for index, owner in enumerate(self.owners):
             self.sense_indices[owner].append(index)
-        # Give each word's best-aligned sense no cost and discount its less typical senses.
-        alignment = np.einsum("ij,ij->i", self.definitions, self.vectors[self.owners])
-        best_alignment = np.full(len(self.words), -np.inf, dtype=np.float32)
-        np.maximum.at(best_alignment, self.owners, alignment)
-        self.sense_costs = best_alignment[self.owners] - alignment
+        self.covered = np.bincount(self.owners, minlength=len(self.words)) > 0
+        self.sense_counts = {self.indices[word]: len(senses) for word, senses in definitions.items()}
         self.relations = relations
+        # A compound whose last part is a noun of its own links to that head.
+        self.head_of = {}
+        self.compounds_of = defaultdict(list)
+        for word, parts in compounds.items():
+            head = max((part for part in parts if part != word and word.endswith(part)), key=len, default=None)
+            if word in self.indices and head in self.indices and head not in GENERIC_HEADS and len(head) > 1:
+                self.head_of[self.indices[word]] = self.indices[head]
+                self.compounds_of[self.indices[head]].append(self.indices[word])
 
     def for_answer(self, answer):
         index = self.indices[answer]
-        distribution = self.vectors @ self.vectors[index]
+        size = len(self.words)
+        cosine = self.vectors @ self.vectors[index]
 
-        # Keep a weaker meaning signal when one side has no dictionary gloss.
-        meaning = 0.75 * distribution
-        unsupported_gloss = np.zeros(len(self.words), dtype=np.float32)
-        senses = self.sense_indices.get(index)
-        if senses:
-            pairs = self.definitions @ self.definitions[senses].T
-            costs = self.sense_costs[:, None] + self.sense_costs[senses]
-            matches = (pairs - costs).max(axis=1)
-            best = np.full(len(self.words), -np.inf, dtype=np.float32)
-            unweighted = best.copy()
-            np.maximum.at(best, self.owners, matches)
-            np.maximum.at(unweighted, self.owners, pairs.max(axis=1))
-            covered = np.isfinite(best)
-            meaning[covered] = best[covered]
-            unsupported_gloss[covered] = unweighted[covered] - best[covered]
-
-        # The corpus corroborates the fastText context signal. Discount scarce observations.
-        context = distribution.copy()
+        # The corpus corroborates the fastText signal. Discount scarce observations.
+        cooccurrence = np.zeros(size, dtype=np.float32)
         cooccurring = self.pairs[answer]
         if cooccurring:
             neighbors = np.fromiter((self.indices[word] for word in cooccurring), dtype=np.intp)
             counts = np.fromiter(cooccurring.values(), dtype=np.float32)
             expected = self.frequencies[index] * self.frequencies[neighbors] / self.sentence_count
             npmi = np.log(counts / expected) / np.log(self.sentence_count / counts)
-            context[neighbors] += COOCCURRENCE_WEIGHT * np.maximum(0, npmi) * counts / (counts + COOCCURRENCE_SMOOTHING)
-            unsupported_gloss[neighbors] *= np.maximum(0, 1 - counts / 2)
+            cooccurrence[neighbors] = np.maximum(0, npmi) * counts / (counts + COOCCURRENCE_SMOOTHING)
 
-        relationship = np.zeros(len(self.words), dtype=np.float32)
-        for other, strength in self.relations.get(answer, {}).items():
-            relationship[self.indices[other]] = strength
-        unsupported_gloss *= np.maximum(0, 1 - relationship / 0.45)
-        return np.asarray([meaning, context, relationship, unsupported_gloss], dtype=np.float32)
+        head = np.zeros(size, dtype=np.float32)
+        if index in self.head_of:
+            head[self.head_of[index]] = 1
+        head[self.compounds_of.get(index, [])] = 1
+
+        # Each dictionary sense of the answer keeps its own meaning match and relations.
+        count = max(1, self.sense_counts.get(index, 0))
+        meaning = np.zeros((count, size), dtype=np.float32)
+        relation = np.zeros((count, size), dtype=np.float32)
+        owned = self.sense_indices.get(index)
+        if owned:
+            pairs = self.definitions @ self.definitions[owned].T
+            for column, sense in enumerate(owned):
+                best = np.zeros(size, dtype=np.float32)
+                np.maximum.at(best, self.owners, pairs[:, column])
+                meaning[self.slots[sense]] = best
+        for slot, links in enumerate(self.relations.senses.get(answer, ())):
+            for other, strength in links.items():
+                relation[slot, self.indices[other]] = strength
+        for other, strength in self.relations.shared.get(answer, {}).items():
+            column = self.indices[other]
+            relation[:, column] = np.maximum(relation[:, column], strength)
+        return Association(cosine, cooccurrence, head, meaning, relation, bool(owned))
