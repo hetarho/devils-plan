@@ -4,8 +4,8 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T09:20Z | 2026-12-08T12:05Z | - | gusta-session-start-go1208-6a5163c0 | 9a8b8b21ab28 | 82076ffde6d00468dc02d447 |
 | wallai | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T12:14Z | 2026-12-08T12:14Z | - | gusta-session-start-wallai-d5c9d98e | 0fbafc8f0916 | cb5ed68b638a6b8739245f5d |
+| go1208 | hq-dev1-pve2-vm2 | pair | 2026-12-08T12:19Z | 2026-12-08T12:19Z | - | gusta-session-start-go1208-6a5163c0 | 7f0b097d25eb | - |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -56,22 +56,12 @@
 - 261208 suggest GAMES-16: T234 orderings: 6 of 72 scoreable pairs still flip in the GAMES-16 builder and none is fixed by a word rule: 콩 검은콩 81.5 < 소금 93.5, 상어 백상아리 89.0 < 바다 94.5, 도마 칼 84.0 < 접시 85.0, 침대 이불 93.5 < 소파 94.0, 수박 여름 82.0 < 겨울 83.0, 생선 고등어 91.5 < 닭 92.0. The compound-head and kind-of links (검은콩, 백상아리) weigh the same as every other signal, and the 54 broadcast clues hold too few of them to raise that weight. Four flips are within one point, so the owner may want to look at 도마, 침대, 수박 and 생선 before the set is final. 8 of the 80 pairs have a word outside the noun vocabulary (체다치즈, 새끼고양이, 캣타워, 반려견, 야구모자, 종합병원, 저축은행, 시립도서관, 그랜드피아노 span 8 pairs) and cannot be scored.
 - 261208 suggest GAMES-16: T234 builder result for T235 and the owner: with one global curve fitted on the 54 broadcast clues, whole-answer held-out runs reach 95 percent on only 3 of the 21 clues at 95 or more (r33 balanced model: 16 of 21), with 2 of 33 premature, and the full build leaves 59 of 500 answers with no hint at 95 percent (median 2, most 56). The curve is the closest non-decreasing fit, so it stays low at the top where the similarity ranks the broadcast clues loosely. GAMES-16 allows no gate or floor, so more 95 percent hints would have to come from a better answer-level signal or more broadcast clues. WS-353 Spearman is 0.687 (fastText 0.631).
 - 261208 decided ADMIN-8 T255: 3인 판 AI 질문지의 rival 수치는? → 가장 큰 상대의 값(실측은 2인 LLM만) (alt: 상대별로 모두 표시 | 상대 합계)
+- 261208 suggest ARCH-3: move task check `sh -c 'pnpm run --if-present typecheck && pnpm eslint packages/engine/src packages/engine/test && pnpm vitest run packages/engine'` to the final gate (ARCH batch): it averaged 71s over 2 runs
 
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T209 | go1208 | gusta-session-start-go1208-6a5163c0 | 6325436282be | 2026-12-08T09:40Z |
-| T214 | go1208 | gusta-session-start-go1208-6a5163c0 | 7f1983486e46 | 2026-12-08T10:02Z |
-| T215 | go1208 | gusta-session-start-go1208-6a5163c0 | 41a087cd23d8 | 2026-12-08T10:08Z |
-| T216 | go1208 | gusta-session-start-go1208-6a5163c0 | 7d3fd3344cba | 2026-12-08T10:19Z |
-| T218 | go1208 | gusta-session-start-go1208-6a5163c0 | 4eef693dff81 | 2026-12-08T10:27Z |
-| T210 | go1208 | gusta-session-start-go1208-6a5163c0 | 3031637880e5 | 2026-12-08T10:39Z |
-| T221 | go1208 | gusta-session-start-go1208-6a5163c0 | af7ce8bd2d08 | 2026-12-08T10:50Z |
-| T249 | go1208 | gusta-session-start-go1208-6a5163c0 | 107925ef99e8 | 2026-12-08T10:52Z |
-| T222 | go1208 | gusta-session-start-go1208-6a5163c0 | 4d2f66d68b21 | 2026-12-08T11:01Z |
-| T234 | go1208 | gusta-session-start-go1208-6a5163c0 | a2682b417b80 | 2026-12-08T11:34Z |
-| T235 | go1208 | gusta-session-start-go1208-6a5163c0 | 9a8b8b21ab28 | 2026-12-08T12:05Z |
 
 ## log
 - 261208 gusta-update-ssot ADMIN ARCH GAMES start (request wallai)
