@@ -57,8 +57,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    mem_limit: 32m
-    memswap_limit: 32m
+    # Sleeps all day and runs one pg_dump of a small database; caps kept low so the stack fits
+    # the shared VPS (owner 261208).
+    mem_limit: 16m
+    memswap_limit: 16m
     volumes:
       - ./backup:/backup:ro
       - ./backups:/backups
@@ -97,8 +99,9 @@ services:
     restart: unless-stopped
     expose:
       - '8080'
-    mem_limit: 64m
-    memswap_limit: 96m
+    # Caddy serving the built files only (owner 261208: lowered from 64m to fit the shared VPS).
+    mem_limit: 32m
+    memswap_limit: 64m
     healthcheck:
       test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
       interval: 30s
