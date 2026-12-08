@@ -63,6 +63,7 @@
 | T208 | go1208 | gusta-session-start-go1208-6a5163c0 | 4374313933fc | 2026-12-08T07:26Z |
 
 ## log
+- 261208 fix ai: OpenRouter decisions request/response now match the documented contract (state + questions.choice -> answers.probabilities); failed calls log status/message without the key
 - 261208 fix hidden word: use theme ink on private envelope choices
 - 261208 T208 done
 - 261208 fix rooms: admin room rows keep their height at 320-680 px (T245 host check)
@@ -82,4 +83,3 @@
 - 261208 gusta-create-task ADMIN@2 GAMES@36 PLAY@18 → T239 T240 T241
 - 261208 gusta-update-ssot ADMIN r2 (ADMIN-2✎) GAMES r36 (GAMES-11✎) PLAY r18 (PLAY-9✎): per-seat practice computer choices with AI models
 - 261208 T200 done
-- 261208 gusta-update-ssot ADMIN GAMES PLAY start (admai request: per-seat practice computer levels and AI models)
