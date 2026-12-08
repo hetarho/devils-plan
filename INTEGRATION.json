@@ -2164,8 +2164,8 @@
       "branch": "gusta-session-start-admai-c65723dd",
       "head": "72ad79ff6ddeb7352e7af8832bbb463da0d9e7b4",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-08T07:04:07.703Z",
+      "status": "ready",
+      "at": "2026-12-08T07:04:20.239Z",
       "agentChecks": [
         {
           "id": "T226-admin-entry-layout",
