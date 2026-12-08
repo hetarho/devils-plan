@@ -46,6 +46,7 @@ export function applyTheme(theme: Theme): void {
   root.dataset.theme = theme.id;
   root.toggleAttribute('data-image-free', !theme.imageAssets);
   root.toggleAttribute('data-workspace-theme', theme.workspace !== undefined);
+  root.toggleAttribute('data-workspace-monochrome', theme.workspace?.monochrome === true);
   root.toggleAttribute('data-quiet-theme', theme.quiet === true);
   document.title = theme.title;
   setQuietPresentation(theme.quiet === true, theme.imageAssets);
