@@ -249,8 +249,10 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   ),
   // Either Or plays the cube, rectangle and Memory Poker stages at the room's step; Garden reads no game level.
   'branch-choice': stages('cube-count', 'rect-sum', 'memory-hands'),
-  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle, Equation Code
-  // and Color Link join the table with their own tasks.
+  // GAMES-10: the equation's length in cells; sealing, guessing and the signals follow it.
+  'equation-code': values(entry('cells', '수식 칸 수', '칸', [5, 6, 7, 8, 9], 'up')),
+  // Games without steps: their difficulty is the bot level (GAMES-10). Symmetry Puzzle and Color Link join the table
+  // with their own tasks.
   shelf: none,
   market: none,
   circuit: none,
@@ -265,7 +267,6 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   gradation: none,
   'card-program': none,
   'color-path': none,
-  'equation-code': none,
 });
 
 function levelOf(level: string): GameLevel {

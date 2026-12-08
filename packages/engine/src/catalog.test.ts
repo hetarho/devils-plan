@@ -102,7 +102,6 @@ describe('game levels', () => {
     'card-program',
     // Until their own tasks give them steps.
     'symmetric',
-    'equation-code',
     'color-path',
   ];
   const EARLIER = { easy: '1', normal: '3', hard: '5' } as const;
