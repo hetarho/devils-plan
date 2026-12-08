@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:06Z | T207 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 82076ffde6d00468dc02d447 |
+| go1208 | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T06:46Z | 2026-12-08T07:16Z | - | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 82076ffde6d00468dc02d447 |
 | admai | hq-dev1-pve2-vm2 | autopilot | 2026-12-08T07:05Z | 2026-12-08T07:16Z | - | gusta-session-start-admai-c65723dd | 82d5c33f7a8b | 463f3ad40a7001d29b1c80f8 |
 
 ## inbox
@@ -57,8 +57,10 @@
 | T203 | go1208 | gusta-session-start-go1208-6a5163c0 | 915a3d1e1397 | 2026-12-08T07:05Z |
 | T244 | admai | gusta-session-start-admai-c65723dd | 4a461a107b6e | 2026-12-08T07:14Z |
 | T245 | admai | gusta-session-start-admai-c65723dd | 82d5c33f7a8b | 2026-12-08T07:16Z |
+| T207 | go1208 | gusta-session-start-go1208-6a5163c0 | 40e1e6119e10 | 2026-12-08T07:16Z |
 
 ## log
+- 261208 T207 done
 - 261208 T245 done
 - 261208 T244 done
 - 261208 ADMIN r3 (ADMIN-5✎ ADMIN-6+) tasked: T244 server+contracts, T245 web (dep T244)
@@ -78,4 +80,3 @@
 - 261208 ideation spot-redesign converted
 - 261208 gusta-create-task GAMES r35 -> T211 T212 T213 (rewritten) T237 T238
 - 261208 sketch hidden-word-natural-similarity done: GAMES r34, T234-T236; plan-push blocked by STATE conflict with unpushed 9644d91 c0086b4 from another session
-- 261208 gusta-create-task GAMES r34 → T234 T235 T236; ideation hidden-word-natural-similarity converted
