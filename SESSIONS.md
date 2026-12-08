@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:52Z | T220 | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 3b4f8f4b1e893cc71ce9cbb3 |
+| cont1208 | ihaelam-ui-MacBookPro | autopilot | 2026-12-08T13:04Z | 2026-12-08T13:59Z | - | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 3b4f8f4b1e893cc71ce9cbb3 |
 | fencefit | ihaelam-ui-MacBookPro | pair | 2026-12-08T13:50Z | 2026-12-08T13:50Z | - | fix/cont1208-fence-fit | 4a84261f45ac | f57684e5acdb5bf5e572e64f |
 
 ## inbox
@@ -88,8 +88,10 @@
 | T205 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 001867df1011 | 2026-12-08T13:32Z |
 | T206 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | ed20a7f437b0 | 2026-12-08T13:45Z |
 | T219 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | 4a84261f45ac | 2026-12-08T13:52Z |
+| T220 | cont1208 | gusta-session-start-cont1208-0c2b0eb0 | afa3ef0054e4 | 2026-12-08T13:59Z |
 
 ## log
+- 261208 T220 done
 - 261208 T219 done
 - 261208 T206 done
 - 261208 T205 independent cell-colouring solver verified each dealt loop was the unique solution on 200 separate seeds per size (1,000 puzzles total); 10×10 deal p95 224.1 ms under Node 24.22.1 with TS transpilation for the smoke run.
@@ -109,4 +111,3 @@
 - 261208 gusta-update-ssot ADMIN ARCH start (wallai request: AI move-then-wall, expert shortlist question, chat LLM choices)
 - 261208 T234 done
 - 261208 T222 done
-- 261208 T249 done
