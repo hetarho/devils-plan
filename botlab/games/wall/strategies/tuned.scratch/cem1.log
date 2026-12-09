@@ -1,0 +1,18 @@
+  gen 0 76.7% plies=8-5-4-3&openBorder=0.3&clutter=1.6&closing=0.5&settled=0&rivalBorder=0
+  gen 0 52.5% plies=8-5-4-3&openBorder=0.844&clutter=1.24&closing=0.995&settled=-0.102&rivalBorder=0.0191
+  gen 0 72.5% plies=8-5-4-3&openBorder=0.289&clutter=1.74&closing=-0.729&settled=0.118&rivalBorder=0.116
+  gen 0 77.5% plies=8-5-4-3&openBorder=0.294&clutter=1.02&closing=-1.6&settled=0.0447&rivalBorder=0.119
+  gen 0 75.0% plies=8-5-4-3&openBorder=0.53&clutter=1.43&closing=2.04&settled=0.0483&rivalBorder=-0.0602
+  gen 0 66.7% plies=8-5-4-3&openBorder=0.269&clutter=1.35&closing=1.27&settled=0.00377&rivalBorder=-0.0171
+gen 0: mean-candidate 76.7%, best 77.5% → mu plies=8-5-4-3&openBorder=0.298&clutter=1.37&closing=-0.235&settled=0.0156&rivalBorder=0.0417 sigma 0.07,0.11,0.12,0.07,0.11
+  gen 1 65.0% plies=8-5-4-3&openBorder=0.298&clutter=1.37&closing=-0.235&settled=0.0156&rivalBorder=0.0417
+  gen 1 70.0% plies=8-5-4-3&openBorder=0.281&clutter=1.39&closing=0.178&settled=-0.00952&rivalBorder=0.0963
+  gen 1 70.0% plies=8-5-4-3&openBorder=0.364&clutter=1.55&closing=-0.841&settled=0.032&rivalBorder=0.0624
+  gen 1 68.3% plies=8-5-4-3&openBorder=0.225&clutter=1.33&closing=-0.216&settled=0.0556&rivalBorder=0.0111
+  gen 1 65.8% plies=8-5-4-3&openBorder=0.287&clutter=1.73&closing=0.762&settled=0.0279&rivalBorder=0.0767
+  gen 1 69.2% plies=8-5-4-3&openBorder=0.263&clutter=0.843&closing=0.246&settled=0.0285&rivalBorder=0.00281
+gen 1: mean-candidate 65.0%, best 70.0% → mu plies=8-5-4-3&openBorder=0.313&clutter=1.44&closing=-0.302&settled=0.0126&rivalBorder=0.0681 sigma 0.06,0.06,0.07,0.05,0.06
+  gen 2 75.8% plies=8-5-4-3&openBorder=0.313&clutter=1.44&closing=-0.302&settled=0.0126&rivalBorder=0.0681
+  gen 2 71.7% plies=8-5-4-3&openBorder=0.297&clutter=1.37&closing=-0.404&settled=0.008&rivalBorder=0.05
+  gen 2 80.8% plies=8-5-4-3&openBorder=0.383&clutter=1.51&closing=-0.0325&settled=0.0129&rivalBorder=0.0982
+  gen 2 74.2% plies=8-5-4-3&openBorder=0.366&clutter=1.63&closing=-0.343&settled=0.0489&rivalBorder=0.074

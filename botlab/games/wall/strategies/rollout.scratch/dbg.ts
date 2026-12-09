@@ -1,0 +1,10 @@
+import { duelBoard, play, SETUP, setupKinds, render, type Board } from '../../core.ts';
+import { fromBoard, genTurns, MAXT, tFrom } from '../rollout.fast.ts';
+const b: Board = duelBoard(0);
+for (const c of [32, 20, 3, 44]) play(b, { place: c, kind: 0 });
+console.log(render(b), b.turn, b.cell, b.owner, b.kind);
+const pos = fromBoard(b);
+console.log(pos.pc, pos.po, pos.pk, pos.np, pos.turn);
+const buf = new Int32Array(MAXT);
+const n = genTurns(pos, pos.turn, buf);
+console.log(n, Array.from(buf.subarray(0, n)).map(tFrom));

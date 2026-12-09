@@ -1,0 +1,7 @@
+duel book n=200 openBorder=0.3&clutter=1.6               score 56.8% ±7.0 margin +1.33 | 10.8 ms mean, 157 max | 43 s
+duel book n=200 openBorder=0.45&clutter=1.6              score 54.0% ±6.6 margin +0.41 | 8.8 ms mean, 55 max | 33 s
+duel book n=200 openBorder=0.45                          score 57.5% ±7.1 margin +1.32 | 9.1 ms mean, 61 max | 34 s
+duel book n=200 openBorder=0.3&clutter=1.6&plies=16-10-6 score 72.0% ±6.1 margin +3.69 | 22.8 ms mean, 102 max | 60 s
+duel book n=200 openBorder=0.3&clutter=1.6&plies=8-5-4-3 score 74.5% ±6.0 margin +5.02 | 32.9 ms mean, 168 max | 88 s
+duel book n=200 openBorder=0.45&clutter=1.2&plies=8-5-4-3 score 71.8% ±6.3 margin +4.43 | 35.0 ms mean, 332 max | 87 s
+duel book n=200 plies=8-5-4-3                            score 60.0% ±7.1 margin +2.80 | 40.0 ms mean, 296 max | 100 s
