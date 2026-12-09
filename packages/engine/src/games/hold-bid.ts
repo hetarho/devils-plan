@@ -149,7 +149,7 @@ export const HOLD_LEVELS = levelTable<HoldLevel>({
   beginner: { mode: 'fraction', max: 0.03 },
   easy: { mode: 'fraction', max: 0.07 },
   normal: { mode: 'pace', noise: 0.5, boost: 0.28, skipBehind: true, allIn: 0 },
-  hard: { mode: 'pace', noise: 0.3, boost: 0.8, skipBehind: true, allIn: 0 },
+  hard: { mode: 'pace', noise: 0.3, boost: 1.15, skipBehind: true, allIn: 0 },
   expert: { mode: 'pace', noise: 0.15, boost: 0.5, skipBehind: false, allIn: 0.75 },
 });
 
