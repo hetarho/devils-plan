@@ -3909,11 +3909,31 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-legend-ed819827",
-      "head": "aab15135b7543b1aa2e792a0e4654f543f61504f",
+      "head": "be93b8d8a85989db478cc0f782fe47520a7e2d47",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T11:34:48.937Z",
-      "agentChecks": [],
+      "at": "2026-12-09T11:35:14.677Z",
+      "agentChecks": [
+        {
+          "id": "T295-report-sections",
+          "scenario": "The evidence report exists with a praise source, an episode and match type, and a mechanics table for each of the four legend entries",
+          "steps": [
+            "Open spec/reports/261209-legend-evidence.md",
+            "Check that each of the four entries has the three parts"
+          ],
+          "expected": "The file exists and each section has a praise source, an episode and match type, and a mechanics table",
+          "observed": "Not run. This unit has no web access, so the report was not written.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No fetch, search or browser tool in this unit, and curl and wget are barred. AC 2 forbids writing the report from memory.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [],
       "reason": "session-ended"
     }
