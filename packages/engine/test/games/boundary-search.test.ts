@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import engine, { type Kind, type WallState } from '../../src/games/boundary.ts';
+import { advance, fromState, playingIds, resultValues } from '../../src/games/boundary/position.ts';
 import { searchRoots, type SearchRoot } from '../../src/games/boundary/search.ts';
 import type { SeatInfo } from '../../src/types.ts';
 
@@ -418,5 +419,60 @@ describe('Wall Go expert search', () => {
     } finally {
       vi.restoreAllMocks();
     }
+  });
+});
+
+// A finished board's value (GAMES-14, T325): each seat holds a band of columns, a vertical wall closes the band and
+// two pawns stand in it, so `advance` ends the board and `resultValues` reads the areas the game scores.
+describe('Wall Go expert search: the value of a finished board', () => {
+  /** `bands[i]` is the last column of seat i's band; the columns after the last band are empty. */
+  function values(variant: 'classic' | undefined, bands: number[]): number[] {
+    const base = engine.create(
+      { ...(variant && { variant }), botDifficulty: 'expert' },
+      3,
+      infos(bands.length),
+      0,
+    ).state;
+    const walls: string[] = [];
+    const pieces: WallState['pieces'] = [];
+    let first = 0;
+    bands.forEach((last, i) => {
+      const seat = base.seats[i];
+      if (!seat) throw new Error('no seat');
+      for (let row = 0; row < 7; row += 1) {
+        if (last < 6) walls.push(`${String(row * 7 + last)}:${String(row * 7 + last + 1)}`);
+      }
+      for (const row of [0, 6]) {
+        pieces.push({ id: seat.id, kind: 'circle', cell: row * 7 + first, color: seat.color });
+      }
+      first = last + 1;
+    });
+    const game: WallState = { ...base, walls, pieces, phase: 'move', moved: null, index: 0 };
+    const p = fromState(game, playingIds(game));
+    expect(advance(p, 0)).toBe(-1);
+    const out = new Float64Array(4);
+    resultValues(p, out);
+    return Array.from(out.subarray(0, bands.length));
+  }
+
+  it('gives every tied winner of a season 2 board of three or four seats 0.5 and the rest 0', () => {
+    expect(values('classic', [1, 3, 5])).toEqual([0.5, 0.5, 0.5]);
+    expect(values('classic', [1, 3, 5, 6])).toEqual([0.5, 0.5, 0.5, 0]);
+    expect(values('classic', [2, 5, 6])).toEqual([0.5, 0.5, 0]);
+    expect(values('classic', [0, 2, 3, 5])).toEqual([0, 0.5, 0, 0.5]);
+  });
+
+  it('keeps a lone winner at 1 and a two-seat tie at 0.5 each', () => {
+    expect(values('classic', [2, 4, 5])).toEqual([1, 0, 0]);
+    expect(values('classic', [3, 4, 5, 6])).toEqual([1, 0, 0, 0]);
+    expect(values('classic', [1, 5])).toEqual([0, 1]);
+    expect(values('classic', [2, 5])).toEqual([0.5, 0.5]);
+  });
+
+  it('lets placement order settle a season 3 three-seat first board', () => {
+    const order = engine.create({ botDifficulty: 'expert' }, 3, infos(3), 0).state;
+    const earliest = order.seats.findIndex((seat) => seat.id === order.setup[0]);
+    const expected = [0, 1, 2].map((seat) => (seat === earliest ? 1 : 0));
+    expect(values(undefined, [1, 3, 5])).toEqual(expected);
   });
 });

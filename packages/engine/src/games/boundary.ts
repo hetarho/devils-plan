@@ -17,7 +17,8 @@ import { searchRoots } from './boundary/search.ts';
 // 8: the season 2 variant `classic` is added (T296); the season 3 rules are unchanged.
 // 9: a classic seat whose every pawn is walled in passes on time-out (T309), and the four-seat classic expert plays
 //    the tree search instead of the `hard` reading (T310); the season 3 rules are unchanged.
-export const ENGINE_VERSION = 9;
+// 10: the search values tied first place on three and four season 2 seats 0.5 each, so `expert` choices there change (T325).
+export const ENGINE_VERSION = 10;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;

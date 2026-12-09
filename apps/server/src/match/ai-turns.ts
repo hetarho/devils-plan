@@ -76,6 +76,11 @@ interface Turn {
 interface Flight {
   key: string;
   options: readonly WallGoAiOption[];
+  /**
+   * The question's first option, the `expert` move with its wall, kept before any test swap of `options`. A fallback
+   * on this turn plays it instead of searching the same board again (ADMIN-8: one search serves both).
+   */
+  expert?: readonly unknown[];
   controller: AbortController;
   timer?: Timer;
 }
@@ -105,6 +110,8 @@ export interface AiTurnDeps {
   act: (room: MatchRoom, seat: number, actions: readonly unknown[]) => boolean;
   /** The options an AI seat may pick from; the question's shortlist unless a test swaps them (ADMIN-8). */
   options?: (state: Parameters<typeof wallGoAiQuestion>[0]) => WallGoAiOption[];
+  /** The built-in `expert` move; `wallGoBuiltInActions` unless a test counts its calls. */
+  builtIn?: (state: Parameters<typeof wallGoBuiltInActions>[0]) => unknown[];
   log?: (...args: unknown[]) => void;
 }
 
@@ -119,6 +126,7 @@ export function createAiTurns({
   notify,
   act,
   options: optionsOf,
+  builtIn = wallGoBuiltInActions,
   log = console.error,
 }: AiTurnDeps) {
   /** At most one request per room is in flight. */
@@ -188,7 +196,12 @@ export function createAiTurns({
     // answer: none of it played.
     notify(room, !result.ok && result.reason === 'no-key' ? NOTICE_NO_KEY : NOTICE_FAILED);
     const { match } = room;
-    if (match) playTurn(room, turn.seat, wallGoBuiltInActions(match.state as State));
+    if (!match) return;
+    // The question already searched this board: its first option is the `expert` move, so a move turn plays it
+    // without a second search. Setup, keyless and one-option turns kept nothing and ask the built-in bot.
+    if (flight.expert && phaseOf(room) === 'move' && playTurn(room, turn.seat, flight.expert))
+      return;
+    playTurn(room, turn.seat, builtIn(match.state as State));
   }
 
   /** The held wall's delay is up: it plays only while its turn is still the open one. */
@@ -200,7 +213,7 @@ export function createAiTurns({
       const turn = room && openTurn(room);
       if (!room?.match || turn?.key !== hold.key) return;
       if (hold.wall !== undefined && act(room, hold.seat, [hold.wall])) return;
-      act(room, hold.seat, wallGoBuiltInActions(room.match.state as State));
+      act(room, hold.seat, builtIn(room.match.state as State));
     } catch (error) {
       log('ai wall failed', { room: code }, error);
     }
@@ -236,7 +249,13 @@ export function createAiTurns({
     const keyless = decisions === missingKeyClient;
     const question = keyless ? null : wallGoAiQuestion(match.state as State);
     const options = question ? (optionsOf?.(match.state as State) ?? question.options) : [];
-    const flight: Flight = { key: turn.key, options, controller: new AbortController() };
+    const expert = question?.options[0]?.actions;
+    const flight: Flight = {
+      key: turn.key,
+      options,
+      ...(expert && { expert }),
+      controller: new AbortController(),
+    };
     flights.set(room.code, flight);
     flight.timer = clock.setTimer(clock.now() + AI_CONFIG.timeoutMs, () => {
       flight.controller.abort();

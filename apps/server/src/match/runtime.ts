@@ -70,6 +70,8 @@ export interface MatchDeps {
   notifyAdmins?(room: Room, text: string): void;
   /** The options an AI seat picks from; the engine's legal options by default (a test seam, ADMIN-4). */
   aiOptions?: AiTurnDeps['options'];
+  /** Test seam: the built-in `expert` move of an AI turn's fallback. */
+  aiBuiltIn?: AiTurnDeps['builtIn'];
   timers?: RoomTimers;
   /**
    * Deals Hidden Word without the words of the room's previous five deals (GAMES-22). Off until the new edition is
@@ -238,6 +240,7 @@ export function createMatches(deps: MatchDeps) {
     },
     act: playActions,
     ...(deps.aiOptions && { options: deps.aiOptions }),
+    ...(deps.aiBuiltIn && { builtIn: deps.aiBuiltIn }),
   });
 
   /** The legacy `openLobbyMatch` minus practice seats (T160): the settings for the host's choice. */

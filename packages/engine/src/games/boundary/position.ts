@@ -776,9 +776,26 @@ export function advance(p: Pos, mover: number): number {
 
 /**
  * The value per seat of the board the last `advance` ended: 1 for the winner by cells, then largest area, then
- * placement order; a two-seat tie in cells and largest area is 0.5 each.
+ * placement order; a two-seat tie in cells and largest area is 0.5 each. On a season 2 table of three or four seats
+ * every seat tied for first in cells and largest area gets 0.5, as the game shares the win (GAMES-14).
  */
 export function resultValues(p: Pos, out: Float64Array): void {
+  if (p.classic && p.seats >= 3) {
+    let top = 0;
+    for (let s = 1; s < p.seats; s += 1) {
+      const ps = POINTS[s] as number;
+      const pb = POINTS[top] as number;
+      if (ps > pb || (ps === pb && (BIGGEST[s] as number) > (BIGGEST[top] as number))) top = s;
+    }
+    let winners = 0;
+    for (let s = 0; s < p.seats; s += 1) {
+      const tied = POINTS[s] === POINTS[top] && BIGGEST[s] === BIGGEST[top];
+      out[s] = tied ? 1 : 0;
+      if (tied) winners += 1;
+    }
+    if (winners > 1) for (let s = 0; s < p.seats; s += 1) if (out[s] === 1) out[s] = 0.5;
+    return;
+  }
   let best = 0;
   for (let s = 1; s < p.seats; s += 1) {
     const ps = POINTS[s] as number;

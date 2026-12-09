@@ -119,6 +119,7 @@ function setup(
   engines?: ReadonlyMap<string, AnyEngine>,
   decisions?: DecisionClient,
   aiOptions?: AiTurnDeps['options'],
+  aiBuiltIn?: AiTurnDeps['builtIn'],
 ) {
   const clock = manualTimerClock(START);
   const timers = createRoomTimers(clock);
@@ -145,6 +146,7 @@ function setup(
     },
     ...(decisions && { decisions }),
     ...(aiOptions && { aiOptions }),
+    ...(aiBuiltIn && { aiBuiltIn }),
   });
   const hub = createHub({
     lobby,
@@ -937,6 +939,79 @@ describe('AI seats', () => {
     await ready.release();
     expectFallbackInTwoSteps(ready, NOTICE_FAILED);
   });
+
+  it.each([
+    ['a failed answer', 'failed'],
+    ['the timeout', 'timeout'],
+  ] as const)(
+    "plays the question's o1 on a four-seat classic table after %s without searching again (ADMIN-4, ADMIN-8, ADMIN-9)",
+    async (_name, how) => {
+      let builtInCalls = 0;
+      let expert: readonly unknown[] | undefined;
+      let moves = 0;
+      let at = 0;
+      let before: Wall | undefined;
+      const ref: { room?: MatchRoom; clock?: { now: () => number } } = {};
+      const client = fakeDecisionClient((request) => {
+        if (request.options.some((option) => option.text.startsWith('place ')))
+          return rank({ [request.options[0]?.id ?? '']: 1 });
+        moves += 1;
+        if (moves > 1) return never();
+        // The turn that asks lists several options; its first is the `expert` move with its wall.
+        expect(request.options.length).toBeGreaterThan(1);
+        before = structuredClone(stateOf(ref.room as MatchRoom));
+        expert = questionOf(before).options[0]?.actions;
+        at = ref.clock?.now() ?? 0;
+        return how === 'failed' ? ({ ok: false, reason: 'failed' } as const) : never();
+      });
+      const ready = setup(
+        new Map<string, AnyEngine>([
+          ['gem-exchange', pileEngine],
+          ['boundary', wall],
+        ]),
+        client,
+        undefined,
+        (state) => {
+          builtInCalls += 1;
+          return wallGoBuiltInActions(state);
+        },
+      );
+      ref.room = ready.room;
+      ref.clock = ready.clock;
+      ready.a.send({ type: 'room.seat', slot: 4, occupied: true });
+      ready.room.players.forEach((player, index) => {
+        player.bot = true;
+        player.botAi = AI_BOTS[index]?.id ?? 'ai-jev';
+      });
+      ready.a.send({
+        type: 'room.start',
+        game: 'boundary',
+        matchVariant: 'classic',
+        entry: 'boundary-classic',
+      });
+      expect(ready.room.stage).toBe('question');
+      expect(stateOf(ready.room).seats).toHaveLength(4);
+      await untilAsked(ready.clock, () => moves > 0);
+      if (!before || !expert) throw new Error('no asked move turn');
+      const seat = wallGoAiActor(before);
+      if (seat === null) throw new Error('no AI seat');
+      if (how === 'timeout') {
+        ready.clock.advance(AI_CONFIG.timeoutMs);
+        at += AI_CONFIG.timeoutMs;
+      } else await flush();
+      const [move, built] = expert;
+      const moved = after(before, seat, [move], at) as Wall;
+      expect(ready.room.match?.state).toEqual(moved);
+      expect(ready.notices).toEqual([{ room: ready.room.code, text: NOTICE_FAILED }]);
+      ready.clock.advance(AI_CONFIG.wallDelayMs - 1);
+      expect(ready.room.match?.state).toEqual(moved);
+      ready.clock.advance(1);
+      expect(ready.room.match?.state).toEqual(
+        after(moved, seat, [built], at + AI_CONFIG.wallDelayMs),
+      );
+      expect(builtInCalls).toBe(0);
+    },
+  );
 
   it('keeps the phase order: one placement, or one move then one wall', () => {
     const at = (...kinds: string[]) => kinds.map((action) => ({ action }));
