@@ -26,6 +26,7 @@
 }
 /* While the component measures, the table takes only the height its content needs. */
 .grad[data-measure] {
+  align-self: start;
   min-height: 0;
   align-content: start;
 }
@@ -102,9 +103,11 @@
   max-width: none;
 }
 
+/* The plates stay on one row; a long name ellipsises inside its plate first. */
 .grad-plates {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
   justify-content: center;
   gap: 4px;
   margin: 0;
@@ -117,6 +120,7 @@
 .grad-plate {
   position: relative;
   display: grid;
+  flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
   justify-items: center;
@@ -184,7 +188,7 @@
   display: grid;
   gap: 2px;
   justify-items: center;
-  padding: 4px 6px 6px;
+  padding: 4px 4px 6px;
   border-radius: 10px;
   isolation: isolate;
 }
@@ -242,7 +246,7 @@
 .grad-cups {
   display: grid;
   grid-template-columns: repeat(7, var(--grad-cup));
-  gap: 4px;
+  gap: 3px;
 }
 
 .grad-cup,
@@ -507,10 +511,10 @@ button.grad-cup {
   font-size: 0.85rem;
   opacity: 0.9;
 }
-/* Ten cubes: two rows of five on a stacked table, one row of ten when the table lies sideways. */
+/* Ten cubes: two rows of five, or one row of ten where the width holds them (--grad-cubes, set with the sizes). */
 .grad-cubes {
   display: grid;
-  grid-template-columns: repeat(5, var(--grad-big));
+  grid-template-columns: repeat(var(--grad-cubes, 5), var(--grad-big));
   gap: 4px;
 }
 .grad[data-layout='landscape'] .grad-cubes {

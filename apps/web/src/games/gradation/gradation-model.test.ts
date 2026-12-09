@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   FIT,
   FRAME,
+  cubeColumns,
   cubeLabel,
   cupFrame,
   dockOf,
@@ -352,18 +353,25 @@ describe('the table fit (T328)', () => {
   });
 
   it('caps the cups by seven across and the stand and cubes by five across in portrait', () => {
-    const phone = widthCaps(390, 'portrait');
-    expect(phone.cup).toBe(Math.floor((390 - 16 - 36) / 7));
+    const phone = widthCaps(358, 'portrait');
+    expect(phone.cup).toBe(Math.floor((358 - 16 - 26) / 7));
     expect(phone.cup).toBeGreaterThanOrEqual(FIT.minCup.portrait);
     expect(phone.big).toBeGreaterThanOrEqual(phone.cup);
     expect(widthCaps(2000, 'portrait')).toEqual({ cup: FIT.maxCup, big: FIT.maxBig });
   });
 
   it('fits fourteen cups and the stand in one row in landscape', () => {
-    const side = widthCaps(844, 'landscape');
+    const side = widthCaps(804, 'landscape');
     expect(side.cup).toBe(side.big);
     expect(side.cup).toBeGreaterThanOrEqual(FIT.minCup.landscape);
-    expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(844 - FIT.rootPad);
+    expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(804 - FIT.rootPad);
+  });
+
+  it('docks the ten cubes in one row only where they fit', () => {
+    expect(cubeColumns(358, 64)).toBe(5);
+    expect(cubeColumns(934, 80)).toBe(10);
+    expect(cubeColumns(10 * 50 + 36 + FIT.rootPad, 50)).toBe(10);
+    expect(cubeColumns(10 * 50 + 35 + FIT.rootPad, 50)).toBe(5);
   });
 
   it('solves the size where a linear height meets the room', () => {

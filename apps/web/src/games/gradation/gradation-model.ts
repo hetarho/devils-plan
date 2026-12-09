@@ -441,9 +441,9 @@ export const FIT = Object.freeze({
   /** The largest cup and the largest stand cup or cube. */
   maxCup: 88,
   maxBig: 110,
-  /** Fixed px across: the root's side padding, a screen's padding with its six cup gaps, the dock's cube gaps. */
+  /** Fixed px across: the root's side padding, a screen's side padding with its six cup gaps, the dock's cube gaps. */
   rootPad: 16,
-  screenRow: 12 + 6 * 4,
+  screenRow: 8 + 6 * 3,
   cubeGap: 4,
   /** The stand holds two cups, each column 1.25 stand cups wide, beside the round track in portrait. */
   standColumn: 1.25,
@@ -494,3 +494,7 @@ export function solveSize(
   if (!(slope > 0)) return high.size;
   return Math.floor(low.size + (room - low.height) / slope);
 }
+
+/** My ten cubes in one row when the width holds them at `big`, otherwise two rows of five. */
+export const cubeColumns = (width: number, big: number): 5 | 10 =>
+  10 * big + 9 * FIT.cubeGap <= width - FIT.rootPad ? 10 : 5;

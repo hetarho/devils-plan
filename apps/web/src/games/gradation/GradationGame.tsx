@@ -8,6 +8,7 @@ import {
   FRAME,
   SHADE_KEYS,
   TABLE_FRAME,
+  cubeColumns,
   cubeLabel,
   dockOf,
   facing,
@@ -510,6 +511,7 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   const draw = (cup: number, big: number) => {
     node.style.setProperty('--grad-cup', `${String(cup)}px`);
     node.style.setProperty('--grad-big', `${String(big)}px`);
+    node.style.setProperty('--grad-cubes', String(cubeColumns(width, big)));
   };
   const heightAt = (cup: number, big: number) => {
     draw(cup, big);
