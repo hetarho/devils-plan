@@ -150,6 +150,21 @@ export function informative(board: Surface): boolean {
 }
 
 /** Whether a drop target takes this drag. */
+/**
+ * The phase heading of 외로운 숫자 for one viewer. The step is theirs only while the view offers it: a seat that
+ * has made it, a seat that is out and anyone watching read that the table waits (DESIGN-7).
+ */
+export function loneNumberHeading(phase: unknown, groups: readonly Surface[]): string | undefined {
+  const offered = (style: string) =>
+    groups.some((group) => group.style === style && group.controls?.length);
+  if (phase === 'out')
+    return offered('lone-number-hand') ? '카드 두 장 내기' : '모두 낼 때까지 기다리는 중';
+  if (phase === 'keep')
+    return offered('lone-number-keep') ? '한 장 남기기' : '모두 남길 때까지 기다리는 중';
+  if (phase === 'result') return '남긴 카드 공개';
+  return undefined;
+}
+
 export const accepts = (model: Model | undefined, payload: Payload) =>
   Boolean(model?.drop && (!model.dropFrom || model.dropFrom.includes(payload.from ?? null)));
 

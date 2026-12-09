@@ -58,7 +58,6 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 | T327 | Gradation table header: score plaque, seat plates and labels that hold their text | DESIGN PLAY ARCH | - | todo | - |
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
-| T340 | 외로운 숫자 table: seven seats, the hand and the keep choice on the screen at every size | DESIGN GAMES PLAY | - | todo | - |
 | T341 | 하나와 스물 table: six seats, readable cards and the whole builder on the screen at every size | DESIGN GAMES PLAY ARCH | T338 T340 | todo | - |
 | T342 | Play shell for legend games: the whole origin line on a narrow screen, no standings that contradict the table | DESIGN GAMES PLAY | - | todo | - |
 | T343 | Picker: inductee captions read over their covers, a blocked legend card dimmed once | DESIGN GAMES | - | todo | - |

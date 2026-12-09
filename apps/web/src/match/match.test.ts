@@ -2,8 +2,8 @@ import { GAMES, loadEngine } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { CUSTOM_SCREENS, SCREENS, screenFor } from '../games/index.ts';
 import { HIT, PROPS, artFor, crop, frameAt } from './match-art.ts';
-import { accepts, informative, looks, relocated } from './match-model.ts';
-import type { Look, Model } from './match-model.ts';
+import { accepts, informative, loneNumberHeading, looks, relocated } from './match-model.ts';
+import type { Look, Model, Surface } from './match-model.ts';
 
 // The pure decisions of the ported match renderer (T166): which picture a move gets (DESIGN-11), which pieces
 // moved between two drawings, which board is only consulted, and which screen each catalogue game uses.
@@ -87,6 +87,31 @@ describe('match model', () => {
     const payload = { ...held?.drag, ...target?.drop };
     const result = engine.act(state, 0, payload, 0);
     expect('reason' in result).toBe(false);
+  });
+
+  it('heads 외로운 숫자 with a step only for the seat that can still make it', async () => {
+    // T340: a seat that has put its pair out and anyone watching read that the table waits, not "카드 두 장 내기".
+    const engine = await loadEngine('lone-number');
+    const seats = [1, 2, 3].map((n) => ({ name: `자리${String(n)}`, bot: false }));
+    const { state } = engine.create({}, 4, seats, 0);
+    const read = (from: unknown, viewer: number | 'spectator') =>
+      engine.view(from, viewer) as { phase: string; groups: Surface[] };
+    const heading = (from: unknown, viewer: number | 'spectator') => {
+      const view = read(from, viewer);
+      return loneNumberHeading(view.phase, view.groups);
+    };
+    expect(heading(state, 0)).toBe('카드 두 장 내기');
+    expect(heading(state, 'spectator')).toBe('모두 낼 때까지 기다리는 중');
+    const [held, target] = read(state, 0).groups[0]?.controls ?? [];
+    const put = engine.act(state, 0, { ...held?.drag, ...target?.drop }, 0);
+    if ('reason' in put) throw new Error(put.reason);
+    expect(heading(put.state, 0)).toBe('모두 낼 때까지 기다리는 중');
+    expect(heading(put.state, 1)).toBe('카드 두 장 내기');
+    expect(loneNumberHeading('keep', [{ style: 'lone-number-keep', controls: [{}] }])).toBe(
+      '한 장 남기기',
+    );
+    expect(loneNumberHeading('keep', [])).toBe('모두 남길 때까지 기다리는 중');
+    expect(loneNumberHeading('finished', [])).toBeUndefined();
   });
 
   it('takes a drop only from the places it names', () => {

@@ -12,6 +12,7 @@ import {
   accepts,
   columnsOf,
   informative,
+  loneNumberHeading,
   looks,
   matchScoreText,
   onJanggiTable,
@@ -747,7 +748,10 @@ function loneNumberBoard(model: LoneNumberTable, phase: View['phase']) {
   const result = phase === 'result' || phase === 'finished' ? model.last : null;
   const outcome = element('p', undefined, 'lone-number-outcome');
   if (result) {
-    outcome.textContent = result.winner ? `${String(result.number)} 승리` : '모두 겹쳐 승자 없음';
+    const winner = model.seats.find(({ id }) => id === result.winner);
+    outcome.textContent = result.winner
+      ? `${winner ? winner.name + ' · ' : ''}${String(result.number)} 승리`
+      : '모두 겹쳐 승자 없음';
     if (result.winner && result.voided.length)
       outcome.append(` · ${result.voided.join(', ')} 무효`);
   }
@@ -1692,9 +1696,8 @@ export function createMatchView(
     const loneNumber =
       view.layout === 'lone-number' ? (view.table as LoneNumberTable | undefined) : undefined;
     if (loneNumber) {
-      if (view.phase === 'out') heading.textContent = '카드 두 장 내기';
-      if (view.phase === 'keep') heading.textContent = '한 장 남기기';
-      if (view.phase === 'result') heading.textContent = '남긴 카드 공개';
+      const step = loneNumberHeading(view.phase, groups);
+      if (step) heading.textContent = step;
       tableNodes.push(loneNumberBoard(loneNumber, view.phase));
       if (loneNumber.me) dockNodes.push(loneNumberDock(loneNumber.me, groups, control));
     }
