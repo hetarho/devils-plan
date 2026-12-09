@@ -39,7 +39,7 @@ function scene(count = 24, change?: (things: SpotLayerThing[]) => void): SpotLay
   return {
     id: 'market',
     title: '시장',
-    image: '/assets/spot/market.webp',
+    image: '/assets/spot/layers/market.webp',
     size: SPOT_LAYERS.size,
     background: [0, 0, SPOT_LAYERS.size, SPOT_LAYERS.size],
     things,
@@ -146,8 +146,26 @@ describe('spot layer manifest', () => {
     expect(validateSpotLayerScenes([noOpen]).join('\n')).toContain('0-1: open is missing');
   });
 
-  it('keeps the shipped list empty until scenes are drawn, and sound once they are', () => {
+  it('ships a valid campsite with enough open changes for every step', () => {
     expect(validateSpotLayerScenes(SPOT_LAYER_SCENES)).toEqual([]);
-    expect(SPOT_LAYER_SCENES).toEqual([]);
+    const campsite = SPOT_LAYER_SCENES.find((entry) => entry.id === 'camping');
+    expect(campsite).toBeDefined();
+    expect(campsite?.image).toBe('/assets/spot/layers/camping.webp');
+    const things = campsite?.things ?? [];
+    expect(
+      things.filter((entry) =>
+        spotLayerPairs(entry.states.length - 1)
+          .filter((pair) => pair.startsWith('0-'))
+          .every((pair) => entry.open[pair]),
+      ).length,
+    ).toBeGreaterThanOrEqual(18);
+    for (const kind of ['thing', 'colour', 'detail'] as const) {
+      const count = things.flatMap((entry) =>
+        spotLayerPairs(entry.states.length - 1).filter(
+          (pair) => entry.open[pair] && spotLayerPairKind(entry, pair) === kind,
+        ),
+      ).length;
+      expect(count).toBeGreaterThanOrEqual(4);
+    }
   });
 });

@@ -204,7 +204,7 @@ describe('spot layers build tool', () => {
     expect(scene).toMatchObject({
       id: 'test-yard',
       title: '시험 마당',
-      image: '/assets/spot/test-yard.webp',
+      image: '/assets/spot/layers/test-yard.webp',
       size: SIZE,
       background: [0, 0, SIZE, SIZE],
     });

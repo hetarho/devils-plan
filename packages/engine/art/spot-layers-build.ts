@@ -30,7 +30,7 @@ import {
 } from '../src/games/shared/spot-layers.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
-const DEFAULT_WEB = path.join(ROOT, 'apps/web/public/assets/spot');
+const DEFAULT_WEB = path.join(ROOT, 'apps/web/public/assets/spot/layers');
 const DEFAULT_DATA = path.join(ROOT, 'packages/engine/src/games/shared/spot-layer-data.ts');
 const SHEET_SMALL = 370;
 

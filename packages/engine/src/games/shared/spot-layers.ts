@@ -88,7 +88,7 @@ export interface SpotLayerScene {
 }
 
 export function spotLayerImagePath(id: string): string {
-  return `/assets/spot/${id}.webp`;
+  return `/assets/spot/layers/${id}.webp`;
 }
 
 /** The pairs a thing with `variants` variants deals: with state 0 for each drawn state, and the base against each variant. */
