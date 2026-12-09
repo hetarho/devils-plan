@@ -1,5 +1,5 @@
 # REPORT 261209-gradart
-> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:32:19.535Z | to:- | push:main
+> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:32:19.535Z | to:2026-12-09T15:04:51.945Z | push:main
 
 ## done
 - planning T320 T321 T322 T323: completed · claude (a9d37a9df8f7)
@@ -132,8 +132,6 @@
 ## checks
 - phase gate 1 165c0ab7: pass (-)
 - shared integration: unregistered-sessions (-); full verification is not repeated automatically.
-- time: 25m — planning 7m/1, implementation 17m/4 (model 16m, task checks 1m), gate 0m, CI 0m, host 1m, phase gates 2m/1 (beside units); slowest T320 T321 T322 T323 7m; input 14.6M tokens, cache read 97%
-- task checks: 6 runs, 1m
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
 
@@ -146,7 +144,9 @@ Agent acceptance — review missing or incorrect criteria.
 | T328-fit-probe / unit / implementing session (required) | Gradation duel fills the table at five viewports through a whole duel (F2, F3, F6, whole-review sizes), default theme plus terminal theme, with a 16-character Korean host, a 16-character Latin guest and a computer seat | Commit the work, unpack it with git archive into the session scratch and link node_modules (T327 probe kit)<br>Run zz-look.spec.ts (Chromium) with an added size readout: arranging, tray of 30, waiting setup, my turn, the rival's view of the stand, reveal, waiting play, next duel, terminal theme<br>Read metrics.json (pageScroll*, scrollers, clipped, small, spill, sizes) and open the 390×844, 390×664, 844×390, 1280×800 and terminal 390×844 PNGs | No page scroll; scrollers and clipped empty; small only the shell's 게임 정보; my cups ≥64px at 1280×800; duel group ≥85% of the limiting dimension at 1024 and 1280; pressed controls ≥44px at 390 widths and ≥36px at 844×390; 844×390 laid out sideways with no board-stage scroll; bottom band ≤15% at 390×844 | Run 14 on 0aa81f80 (the final commit 4854e0d0 differs only in a doc comment): 37 measurements clean, no zoom. 390×844: cup 45, cube 56, drop 70×56, 96% width, band 5-8%. 390×664: 45, 56, 70×56, band 2-4%. 844×390 landscape: 42, 42, 53×42, 98% width, no scroll. 1024×768: 56, 70, 88×70, 98% width. 1280×800: 65, 81, 101×81, 98% width. Terminal 390×844 47/58, 1280×800 68/85. Not measured: waiting phases at 390×844. Close button label wraps one syllable per line at 390 widths. | /private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots14/metrics.json<br>/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots14/b-tray30-default-host-390x664.png<br>/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots0/metrics.json | pass |
 | T328-final-observation / integration / capable host (required) | Final observation of the gradation table fit (F1-F8 closed) on the integration candidate | On the integration candidate, play one gradation duel through arranging, my turn, the rival's stand view, reveal and the next duel at 390×844 (including the waiting phases), 390×664, 844×390, 1024×768 and 1280×800<br>Check no page or inner scroll, nothing clipped, pressed controls at their floors, the sideways layout at 844×390, and the terminal theme | The T328 acceptance holds on the integration candidate | not run in this unit |  | not-run |
 <!-- gusta:agent-acceptance:end -->
+- time: 51m — planning 3m/1, implementation 47m/2 (model 46m, task checks 1m), gate 0m, CI 0m, host 1m; slowest T328 40m; input 27.3M tokens, cache read 98%
+- task checks: 6 runs, 1m
 
 ## next
-- loop stopped: integration-waiting
+- loop stopped: scope-done
 - verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
