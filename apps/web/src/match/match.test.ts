@@ -2,7 +2,16 @@ import { GAMES, loadEngine } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { CUSTOM_SCREENS, SCREENS, screenFor } from '../games/index.ts';
 import { HIT, PROPS, artFor, crop, frameAt } from './match-art.ts';
-import { accepts, informative, loneNumberHeading, looks, relocated } from './match-model.ts';
+import {
+  accepts,
+  hiLoCap,
+  hiLoHandColumns,
+  hiLoLeftover,
+  informative,
+  loneNumberHeading,
+  looks,
+  relocated,
+} from './match-model.ts';
 import type { Look, Model, Surface } from './match-model.ts';
 
 // The pure decisions of the ported match renderer (T166): which picture a move gets (DESIGN-11), which pieces
@@ -112,6 +121,27 @@ describe('match model', () => {
     );
     expect(loneNumberHeading('keep', [])).toBe('모두 남길 때까지 기다리는 중');
     expect(loneNumberHeading('finished', [])).toBeUndefined();
+  });
+
+  it('writes 하나와 스물 facts as the table shows them (T341)', () => {
+    // the cap only while a betting round is open; its place is kept at discard, equation and reveal
+    expect(hiLoCap('bet', 17)).toEqual({ shown: true, text: '베팅 한도 17칩' });
+    for (const phase of ['discard', 'equation', 'reveal', 'finished'])
+      expect(hiLoCap(phase, 0)).toEqual({ shown: false, text: '베팅 한도 —' });
+    // a hand of seven to ten cards: one row, or two even rows
+    expect(hiLoHandColumns(7)).toEqual({ one: 7, two: 4 });
+    expect(hiLoHandColumns(10)).toEqual({ one: 10, two: 5 });
+    // a pot no seat won is carried only while a round follows (GAMES-26)
+    const name = (id: string) => (id === 'p2' ? '둘째' : undefined);
+    expect(hiLoLeftover({ carried: 0 }, name)).toBeNull();
+    expect(hiLoLeftover({ carried: 6, final: false }, name)).toEqual({ text: '이월 판돈 6칩' });
+    expect(hiLoLeftover({ carried: 41, final: true, heir: 'p2' }, name)).toEqual({
+      name: '둘째',
+      text: '남은 판돈 41칩',
+    });
+    expect(hiLoLeftover({ carried: 38, final: true, heir: null }, name)).toEqual({
+      text: '남은 판돈 38칩 주인 없음',
+    });
   });
 
   it('takes a drop only from the places it names', () => {

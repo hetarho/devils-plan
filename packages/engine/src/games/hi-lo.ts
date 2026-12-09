@@ -24,7 +24,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 3;
+export const ENGINE_VERSION = 4;
 
 /** Seats a table holds (GAMES-26). */
 export const MIN_SEATS = 2;
@@ -299,6 +299,10 @@ export interface Reveal {
   whole: string | null;
   /** The chips no seat won, carried into the next round's pot; an early end gives them to the one seat left with chips, otherwise the match's end leaves them to no one. */
   carried: number;
+  /** No round follows this one: the last round was played, or fewer than two seats still have chips. */
+  final: boolean;
+  /** The one seat left with chips that takes the pot no seat won when no round follows; null when no one does. */
+  heir: string | null;
   byFold: boolean;
   high: string[];
   low: string[];
@@ -948,6 +952,8 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
     pot: game.pot,
     whole: settlement.whole,
     carried: settlement.carried,
+    final: false,
+    heir: null,
     byFold,
     high: settlement.high,
     low: settlement.low,
@@ -981,9 +987,15 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
     seat.botAt = undefined;
     if (seat.dealt && seat.chips === 0 && seat.out === undefined) seat.out = game.round;
   }
+  // A pot no seat won is carried only when a round follows; otherwise afterReveal gives it to the one seat left
+  // with chips before the last round, or to no one (GAMES-26).
+  const staying = seatsStaying(game);
+  record.final = game.round >= HI_LO.rounds || staying.length < 2;
+  if (record.final && settlement.carried && game.round < HI_LO.rounds)
+    record.heir = staying[0]?.id ?? null;
   const winners = game.seats.filter((seat) => (awards[seat.id] ?? 0) > 0).map(format);
   game.log.push(
-    `${String(game.round)}라운드 · ${winners.length ? `${winners.join(', ')} 승리` : '승자 없음'} · 판돈 ${String(game.pot)}칩${settlement.carried ? ' 이월' : ''}`,
+    `${String(game.round)}라운드 · ${winners.length ? `${winners.join(', ')} 승리` : '승자 없음'} · 판돈 ${String(game.pot)}칩${settlement.carried && !record.final ? ' 이월' : ''}`,
   );
   game.last = record;
   game.pot = settlement.carried;
@@ -994,13 +1006,17 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
   touch(game);
 }
 
+/** The seats that could be dealt another round: still at the table with chips for the ante. */
+const seatsStaying = (game: HiLoState): HiLoSeat[] =>
+  game.seats.filter((seat) => !seat.left && seat.chips >= HI_LO.ante);
+
 /** Ends the match after the last round or when fewer than two seats still playing have chips (GAMES-26 r47). */
 function afterReveal(game: HiLoState, time: Millis): void {
   if (game.round >= HI_LO.rounds) {
     settleFinal(game);
     return;
   }
-  const playing = game.seats.filter((seat) => !seat.left && seat.chips >= HI_LO.ante);
+  const playing = seatsStaying(game);
   if (playing.length > 1) {
     startRound(game, time);
     return;
@@ -1008,7 +1024,7 @@ function afterReveal(game: HiLoState, time: Millis): void {
   // the one seat left takes a carried pot, as the last seat in a round would; with none left it goes to no one
   const lone = playing[0];
   if (lone && game.pot > 0) {
-    game.log.push(`${format(lone)} · 이월 판돈 ${String(game.pot)}칩을 가져감`);
+    game.log.push(`${format(lone)} · 남은 판돈 ${String(game.pot)}칩을 가져감`);
     lone.chips += game.pot;
     game.pot = 0;
   }
@@ -1331,7 +1347,7 @@ function view(game: HiLoState, viewer: Viewer): HiLoView {
     title,
     phase: game.phase,
     dueAt: done ? undefined : game.dueAt,
-    help: '하이는 20에, 로우는 1에 가까운 식이 이겨요. 카드를 모두 한 번씩 써서 식을 만들고, 곱하기·나누기를 먼저 계산해요. 베팅이 끝나면 하이·로우·스윙 중 하나를 몰래 고르고 90초 안에 식을 내요. 스윙은 두 쪽에서 모두 이겨야 판돈을 모두 가져요.',
+    help: '하이는 20에, 로우는 1에 가까운 식이 이겨요. 카드를 모두 한 번씩 써서 식을 만들고, 곱하기·나누기를 먼저 계산해요. 베팅이 끝나면 하이·로우·스윙 중 하나를 몰래 고르고 90초 안에 식을 내요. 스윙은 두 쪽에서 모두 이겨야 판돈을 모두 가져요. 루트는 적용할 숫자 바로 앞에 놓으세요. 이긴 자리가 없으면 판돈은 다음 라운드로 넘어가요.',
     groups,
     results: game.log.slice(-3),
     table: {
