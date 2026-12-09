@@ -161,6 +161,7 @@
 | T320 | gradart | gusta-session-start-gradart-4d1ccd6d | a6b08e5 | 2026-12-09T13:42Z |
 
 ## log
+- 261209 gusta-update-ssot GAMES r45 (GAMES-14 season 2 expert bar, shared first place, four-seat site rule); gusta-create-task T325
 - 261209 gusta-update-ssot GAMES-14 start (request 3: four-seat classic expert, shared first place)
 - 261209 T320 done
 - 261209 DESIGN r15 (DESIGN-16✎ DESIGN-17+) tasked T320-T323: Gradation picture table data, art, screen, motion
@@ -180,4 +181,3 @@
 - 261209 T310 done
 - 261209 T309 done
 - 261209 T296 done
-- 261209 T308 done
