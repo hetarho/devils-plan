@@ -118,6 +118,7 @@
 | T270 | hwdir | gusta-session-start-hwdir-3d22aa9b | 3b0a2ad61421 | 2026-12-09T03:57Z |
 
 ## log
+- 261209 gusta-update-ssot GAMES-14 r41 ADMIN-8 r7; gusta-create-task T275 T276 (request wallmcts)
 - 261209 T270 done
 - 261209 T267 done
 - 261209 T274 done
@@ -137,4 +138,3 @@
 - 261208 T260 done
 - 261208 T223 done
 - 261208 GAMES r39 GAMES-14✎ (three-seat own-lead reading, break priced by the open board); ADMIN r6 ADMIN-2✎ ADMIN-3✎ ADMIN-8✎ (Perplexity first, near-best options, one option asks no model) → T260 T261 T262 T263
-- 261208 gusta-update-ssot GAMES ADMIN start (request: wall go max^n, break value, AI question v3)
