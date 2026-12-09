@@ -4143,8 +4143,8 @@
       "branch": "gusta-session-start-gradart-4d1ccd6d",
       "head": "445524dd3f0f0e90127ef2c32235ad8ad14badaa",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T13:57:46.565Z",
+      "status": "paused",
+      "at": "2026-12-09T13:57:49.326Z",
       "agentChecks": [
         {
           "id": "T321-atlas-art",
@@ -4233,7 +4233,8 @@
           "duplicationReason": "Adds no automated e2e. It is the task's own computer-use acceptance and stands in for no existing e2e coverage."
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
