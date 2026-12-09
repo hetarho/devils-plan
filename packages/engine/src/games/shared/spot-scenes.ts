@@ -1,7 +1,7 @@
 // Spot the Difference dealer (GAMES-10): deals a scene from the manifest's region states, scores X marks against the
 // changed places and reads the step's window and kinds. The deck is plain data and every draw uses the RNG state.
 
-import { levelValues, SPOT_KIND_NAMES } from '../../levels.ts';
+import { levelValues, SPOT_KIND_NAMES, SPOT_WINDOW_SHARES } from '../../levels.ts';
 import { int, pick, shuffle, type RngState } from '../../rng.ts';
 import { range } from '../../toolkit.ts';
 import { required } from './required.ts';
@@ -65,13 +65,12 @@ export interface SpotDeal {
 const stateOf = (states: readonly number[], region: number): number =>
   required(states[region], `state of region ${String(region)}`);
 
-/** The step's shown part: its text is columns × rows. */
+/** The step's shown part in whole regions: the row's share of the picture on the grid (T316 moved the row to shares). */
 export function spotWindowSize(level: string): { cols: number; rows: number } {
   const text = String(levelValues('spot-diff', level).window);
-  const [cols, rows] = text.split('×').map(Number);
-  if (!Number.isInteger(cols) || !Number.isInteger(rows))
-    throw new Error(`bad spot window ${text}`);
-  return { cols: required(cols, 'columns'), rows: required(rows, 'rows') };
+  const share = SPOT_WINDOW_SHARES[text];
+  if (!share) throw new Error(`bad spot window ${text}`);
+  return { cols: share.w * SPOT_ART.grid, rows: share.h * SPOT_ART.grid };
 }
 
 /** The kinds of change the step allows. `gone` is always among them. */

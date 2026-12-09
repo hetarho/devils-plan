@@ -11,6 +11,7 @@ import {
   spotPairOf,
   spotScoredMarks,
   spotWindowRegions,
+  spotWindowSize,
   SPOT_SCENES,
   type SpotDeck,
 } from './spot-scenes.ts';
@@ -29,7 +30,7 @@ describe('spot scene dealer', () => {
         // Whole regions inside the 4×4 picture.
         expect(window.col + window.cols).toBeLessThanOrEqual(SPOT_ART.grid);
         expect(window.row + window.rows).toBeLessThanOrEqual(SPOT_ART.grid);
-        expect(`${String(window.cols)}×${String(window.rows)}`).toBe(values.window);
+        expect(window).toMatchObject(spotWindowSize(level));
         const inside = spotWindowRegions(window);
         expect(inside).toHaveLength(window.cols * window.rows);
         expect(before).toHaveLength(SPOT_ART.grid ** 2);
