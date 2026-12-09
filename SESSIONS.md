@@ -114,6 +114,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261209 fix wall-clock: Wall Go shows the public turn clock to players and spectators (PLAY-12); found in the T248 observe acceptance
 - 261209 gusta-update-ssot GAMES DESIGN start (request: legend bundle of season 1-2 games)
 - 261209 T276 done
 - 261209 gusta-create-task T271 split into resumable partitions and dependent audits T277-T292
@@ -133,4 +134,3 @@
 - 261209 gusta-update-ssot GAMES-16 GAMES-22 start
 - 261209 sketch hidden-word-variety start
 - 261208 T263 done
-- 261208 T262 done
