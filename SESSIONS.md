@@ -112,16 +112,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T264 | hwdir | gusta-session-start-hwdir-3d22aa9b | d04ca32f9540 | 2026-12-09T02:57Z |
-| T265 | hwdir | gusta-session-start-hwdir-3d22aa9b | 6aa1d7493cd3 | 2026-12-09T03:21Z |
-| T268 | hwdir | gusta-session-start-hwdir-3d22aa9b | 498cde7a2ab1 | 2026-12-09T03:22Z |
-| T269 | hwdir | gusta-session-start-hwdir-3d22aa9b | b662bb300b1d | 2026-12-09T03:28Z |
-| T266 | hwdir | gusta-session-start-hwdir-3d22aa9b | e3eb3a05bc65 | 2026-12-09T03:39Z |
-| T274 | hwdir | gusta-session-start-hwdir-3d22aa9b | c13ea8331b84 | 2026-12-09T03:47Z |
-| T267 | hwdir | gusta-session-start-hwdir-3d22aa9b | 7465dcad803a | 2026-12-09T03:51Z |
-| T270 | hwdir | gusta-session-start-hwdir-3d22aa9b | 3b0a2ad61421 | 2026-12-09T03:57Z |
-| T275 | wallmcts | gusta-session-start-wallmcts-2a4899d9 | 633b062920a0 | 2026-12-09T04:14Z |
-| T276 | wallmcts | gusta-session-start-wallmcts-2a4899d9 | 5177d53010fa | 2026-12-09T04:26Z |
 
 ## log
 - 261209 T276 done
