@@ -24,7 +24,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 
 /** Seats a table holds (GAMES-26). */
 export const MIN_SEATS = 2;
@@ -259,6 +259,8 @@ export interface HiLoSeat {
   folded: boolean;
   /** Chips put in the current betting round. */
   put: number;
+  /** Raised in the current betting round: a computer raises at most once a round (GAMES-26 r48). */
+  raised: boolean;
   hidden: Card | null;
   /** Open cards, public. */
   open: Card[];
@@ -354,7 +356,9 @@ export type HiLoAction =
 /**
  * How a computer plays (GAMES-11, GAMES-26). `search` is how many equations it tries per side, `side` whether it
  * picks its side at random or by the closer distance, `swing` the distance both sides must be within for 스윙,
- * `raise` and `call` the strengths at which it raises and stops folding, `noise` the spread on its strength and
+ * `raise` and `call` the strengths at which it raises and stops folding, `openShare` the most of the cap its
+ * first-betting-round raise takes the bet to, `raiseShare` the share of the room left it raises by in the second
+ * round (a computer raises at most once a betting round, GAMES-26 r48), `noise` the spread on its strength and
  * `readOpen` whether it reads rivals' open cards and folds against a visibly stronger side. `normal` is tuned by T303
  * against GAMES-20.
  */
@@ -364,18 +368,32 @@ export interface HiLoLevel {
   swing: number;
   raise: number;
   call: number;
+  openShare: number;
+  raiseShare: number;
   noise: number;
   readOpen: boolean;
 }
 
 export const HI_LO_LEVELS = levelTable<HiLoLevel>({
-  beginner: { search: 4, side: 'random', swing: 0, raise: 2, call: 0, noise: 0.5, readOpen: false },
+  beginner: {
+    search: 4,
+    side: 'random',
+    swing: 0,
+    raise: 2,
+    call: 0,
+    openShare: 0.1,
+    raiseShare: 0.2,
+    noise: 0.5,
+    readOpen: false,
+  },
   easy: {
     search: 8,
     side: 'random',
     swing: 0,
     raise: 0.85,
     call: 0,
+    openShare: 0.15,
+    raiseShare: 0.3,
     noise: 0.35,
     readOpen: false,
   },
@@ -385,6 +403,8 @@ export const HI_LO_LEVELS = levelTable<HiLoLevel>({
     swing: 0.35,
     raise: 0.7,
     call: 0.2,
+    openShare: 0.2,
+    raiseShare: 0.4,
     noise: 0.35,
     readOpen: false,
   },
@@ -394,6 +414,8 @@ export const HI_LO_LEVELS = levelTable<HiLoLevel>({
     swing: 0.4,
     raise: 0.6,
     call: 0.25,
+    openShare: 0.25,
+    raiseShare: 0.5,
     noise: 0.15,
     readOpen: false,
   },
@@ -403,6 +425,8 @@ export const HI_LO_LEVELS = levelTable<HiLoLevel>({
     swing: 0.5,
     raise: 0.55,
     call: 0.3,
+    openShare: 0.3,
+    raiseShare: 0.6,
     noise: 0.05,
     readOpen: true,
   },
@@ -495,21 +519,31 @@ function botBet(game: HiLoState, index: number): HiLoAction {
       if ((side === 'high' ? seen.high : seen.low) + VISIBLE_MARGIN < distance) behind = true;
     }
   }
+  // at most one raise a betting round; later it checks, calls or folds
+  const mayRaise = !seat.raised && strength >= level.raise && room >= 1;
+  // the first round's raise stays under a small share of the cap; the second round's is a share of the room left
+  const raiseTo = (): number | null => {
+    if (game.betting === 1) {
+      const ceiling = Math.min(game.cap, Math.max(1, Math.floor(game.cap * level.openShare)));
+      if (ceiling <= game.bet) return null;
+      return Math.min(ceiling, game.bet + Math.max(1, Math.round((ceiling - game.bet) * strength)));
+    }
+    return Math.min(
+      game.cap,
+      game.bet + Math.max(1, Math.round(room * level.raiseShare * strength)),
+    );
+  };
   if (!facing) {
-    if (!behind && strength >= level.raise && game.cap >= 1) {
-      return {
-        type: 'raise',
-        to: Math.min(game.cap, Math.max(1, Math.round(game.cap * strength * 0.6))),
-      };
+    if (!behind && mayRaise) {
+      const to = raiseTo();
+      if (to !== null) return { type: 'raise', to };
     }
     return { type: 'check' };
   }
   if (behind || (level.call > 0 && strength < level.call)) return { type: 'fold' };
-  if (strength >= level.raise && room >= 1) {
-    return {
-      type: 'raise',
-      to: Math.min(game.cap, game.bet + Math.max(1, Math.round(room * strength * 0.6))),
-    };
+  if (mayRaise) {
+    const to = raiseTo();
+    if (to !== null) return { type: 'raise', to };
   }
   return { type: 'call' };
 }
@@ -638,6 +672,7 @@ function startBetting(game: HiLoState, time: Millis): void {
   game.cap = Math.min(...inRound.map((index) => at(game.seats, index).chips));
   game.seats.forEach((seat) => {
     seat.put = 0;
+    seat.raised = false;
   });
   // nobody can stake a chip: the step is skipped
   if (game.cap < 1) {
@@ -699,6 +734,7 @@ function playBet(
     if (to > game.cap) return `이번 베팅은 ${String(game.cap)}칩까지만 올릴 수 있어요.`;
     pay(game, seat, to - seat.put);
     game.bet = to;
+    seat.raised = true;
     // every other seat answers the raise, starting with the seat after the raiser in table order
     const order = tableOrder(game);
     const from = order.indexOf(index);
@@ -1186,6 +1222,7 @@ function create(
       dealt: false,
       folded: false,
       put: 0,
+      raised: false,
       hidden: null,
       open: [],
       ops: operatorCards(index),
