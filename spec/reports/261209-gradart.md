@@ -4,6 +4,7 @@
 ## done
 - planning T320 T321 T322 T323: completed · claude (a9d37a9df8f7)
 - task T320: completed · claude/sonnet@high (1c85c435c4a9)
+- task T321: completed · codex/gpt-6.2-sol@medium (35fe3dde2faa)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -86,6 +87,8 @@
 - 261209 decided T320 DESIGN-17: 전용 화면이 읽을 데이터 → 엔진 view에 선택 필드 table을 추가(gem-exchange 선례), boards·groups·수·결과는 그대로(T320). 숨김 정보는 보드와 같은 규칙: 받침의 상대 컵 숫자는 공개 때만, 관전자는 가림막 없음. 레거시 golden 비교에서는 table만 빼고, table이 보드와 일치하고 숨긴 숫자를 내보내지 않음을 새 테스트로 확인. 대안: 클라이언트가 보드의 한국어 문구를 파싱(승점·연승·남은 색이 문장 안에만 있고 문구가 바뀌면 깨져 기각).
 - 261209 decided T322 DESIGN-17: 화면 배치 → CUSTOM_SCREENS에 gradation 전용 화면(T322): 대결 두 자리의 가림막이 마주 보고 내 가림막이 가장 가깝게, 사이에 받침·7라운드 트랙·대결 점수판, 가장자리에 모든 자리 명패(승수·연승·대기 순서). 독에는 배열 중 큐브 0~9와 가림막 닫기. 현재 라운드 결과는 테이블, 지난 라운드·지난 대결 기록은 참고용이라 시트(DESIGN-7). 대안: 범용 렌더러에 atlas만 입히기(HIT 방식, 마주 보는 테이블 배치가 안 되어 기각).
 - 261209 decided T323 DESIGN-17: 나머지 공백 → 효과는 별도 태스크 T323(이전/다음 table 비교로 사건을 뽑는 순수 함수 + effects.ts 배너·버스트·소리, 터미널·에디터는 조용히, 모션 줄이기면 끝 상태만). 그림 없는 테마는 gradation.css 안 :root[data-image-free] 규칙으로(공유 image-free.css는 다른 세션과 충돌 피해 수정 안 함). e2e는 새 스위트 없이 기존 gradation.spec.ts 시나리오를 유지하고 접근 이름을 최대한 같게 해 로케이터만 고침, 브라우저 실행은 CI. 실행 추천: T320 claude/sonnet@high, T321 codex/gpt-6.2-sol@medium, T322 claude/opus@medium, T323 claude/sonnet@high.
+- 261209 decided GAMES-14: Wall Go 4-seat (season 2) `expert`: which search and which bar? Chosen (GAMES-14 r45): the three-seat search and constants (60,000 child evaluations, each seat for its own value, held break = 10 cells) as a site rule with unmeasured strength; "same move as the lab search in every position" is required only on the season 3 rules the lab plays (2 and 3 seats), and every season 2 table is held to the same legal move for the same position; a finished board is valued as the game scores it (1 lone winner, 0.5 each tied winner, 0 rest). Alternatives: drop 4-seat `expert` to the `hard` reading (tried in T309, refused by review); take 4 seats out of the bundle (loses 2-4 seat support). Reason: the four-seat rules are the site's own and no lab reads them, so only determinism can be checked; the search must count wins the way the game does.
+- 261209 decided GAMES-14: Gaps filled for request 3 (Wall Go season 2 expert). (1) Season 2 two- and three-seat tables have no lab implementation either, so they get the same determinism-only bar as four seats rather than lab equality; alternative: keep lab equality wording for them (uncheckable). (2) Shared first place is valued 0.5 for each tied winner, the share the engine's result gives a shared win and the existing two-seat tie value, and applies to season 2 three-seat tables as well as four (both share winners in finish); alternative: 1 for every tied winner (would rate a shared win equal to a lone win). (3) The season 3 three-seat lab search breaks a full tie by placement order, which is how the game picks its first survivor (settle sorts by area then setup order), so no suggest is filed and the lab golden stays. (4) Fallback reuse of the question's search is already ADMIN-8 ("One search serves both the expert move and the options") and GAMES-14 ("One search serves a turn"), so no SSOT change; T325 fixes it in code.
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -107,6 +110,13 @@
 - 261209 parked T296: T296: review findings remain after 2 fix rounds (P2 packages/engine/src/games/boundary/position.ts:781, P2 packages/engine/src/games/boundary.ts:1215, P2 spec/tasks/done/T310.review-t296.md:21); decide how to proceed
 
 ## checks
+<!-- gusta:agent-acceptance -->
+Agent acceptance — review missing or incorrect criteria.
+
+| id / stage / owner | scenario | steps | expected | observed | evidence | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T321-atlas-art / integration / host (required) | 고정 통합 후보에서 그라데이션 아틀라스의 32개 셀과 엎은 컵의 흑백 구분을 확인한다. | 후보의 두 WebP를 열고 각 JSON의 프레임 순서대로 16개 셀씩 확인한다.<br>컵 받침대의 원형 홈과 라운드 트랙의 사각 홈이 각각 7개인지 확인한다.<br>엎은 컵 네 프레임을 먹빛, 짙은 회색, 밝은 회색, 백색 순서로 흑백 배경 위에 나란히 놓고 비교한다. | 32개 셀 모두 지정된 소품과 투명 여백이 있다. 글자, 숫자, 로고, 사람, 방송 세트 소품이 없다. 두 레일의 홈은 각각 7개다. 흑백에서도 네 컵이 어두운 순서대로 구분된다. | 작업 트리에서 디코딩한 32개 셀과 흑백 컵을 확인했다. 컵 명도는 37.71, 94.17, 159.96, 222.22/255였고, 인접한 컵의 최소 차이는 56.46/255였다. 두 WebP는 각각 260,318바이트와 298,676바이트다. | spec/tasks/done/T321.gradation-art.md<br>작업 커밋 35fe3dde2faa7a94b954f388e2f0cba327102230<br>태스크 검사와 타입 검사 통과. 아카이브 이후 spec lint에 새 오류나 경고 없음.<br>duplication 기존 Gradation 브라우저 테스트는 플레이 흐름을 확인한다. 이 검수는 아틀라스의 그림과 흑백 구분을 확인한다. | not-run |
+<!-- gusta:agent-acceptance:end -->
 
 ## next
 - continue remaining work
