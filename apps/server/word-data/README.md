@@ -1,6 +1,6 @@
 # Hidden Word association data
 
-The answer pool in `answers.txt` contains 500 original envelope words. The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` still hold only the original 500 answer columns; the added answers get their columns when the matrix is rebuilt (T267 stores the larger matrix). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers.
 
@@ -80,3 +80,27 @@ The union holds 270,455 distinct word and gloss pairs, 260,372 typed 우리말�
 Directions stay separate. For 프랑스 → 파리 the denominator is the 92,863 sentences of 프랑스 and for 파리 → 프랑스 the 19,944 of 파리, with 3,641 shared sentences, so the two conditional shares are 3.9% and 18.3%. 파리 has both a city sense and insect senses. A dictionary edge `word → target` and a Wikipedia link `word → target` are stored one way; the reverse is a different row. `evidence.py check` runs a small asymmetric fixture and the pinned numbers.
 
 Terms: raw dumps are not committed. Redistributed derived tables carry the attributions in `source-versions.json` under CC BY-SA.
+
+## Answer catalogue
+
+`python3 apps/server/word-data/validate-answers.py [--list-problems]` checks the catalogue and exits 1 on an error. It counts normalized forms once (Unicode NFC, spaces removed, homonyms as one string), keeps the first 500 equal to the shipped answers, requires every answer in the 165,038-word noun vocabulary (the row a typed hint of that exact word reaches), and requires every added answer to have a row in `reviewed-clues.tsv` with an opening and a decisive column of at least one supported noun each and three in all. Clue words that repeat the answer or fall outside the vocabulary are listed as bot-clue candidates; the check lists none now. `reviewed-clues.tsv` only raises a word's relevance as a presenter hint and never a score. A rank-only or hint-only word is not an answer.
+
+Added answers by category (1,512), each line of `answers.txt` holding twelve words of one category in the order below:
+
+| category | added |
+| --- | ---: |
+| 음식과 요리 | 137 |
+| 채소와 과일과 재료 | 129 |
+| 집과 생활용품 | 126 |
+| 옷과 몸과 건강 | 144 |
+| 장소와 일과 직업 | 147 |
+| 여가와 운동과 놀이 | 126 |
+| 자연과 동물과 식물 | 124 |
+| 식물과 날씨와 계절 | 93 |
+| 교통과 여행 | 93 |
+| 학교와 기술과 돈과 매체 | 107 |
+| 행사와 사람과 생활 행동 | 139 |
+| 음악과 색과 모양과 그릇 | 65 |
+| 그 밖의 일상 사물 | 82 |
+
+Review: every 17th word of each category was read for familiarity and a natural clue (예: 김치 호떡 필통 생일 미용실 마라톤 하늘 여행). Tokenization fragments, specialist terms, spelling variants and non-nouns (the first candidate pass removed 232 duplicates or words outside the vocabulary, and a weeding pass removed awkward compounds) did not count toward the total. The clues are authored for the answer's intended sense and were filtered to supported nouns; the dictionary-gloss evidence of `bot_clues.py` needs the build inputs and is not run here, so T271 checks the generated table.
