@@ -52,3 +52,31 @@ python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
   --gloss-model model_qint8_avx512_vnni.onnx --gloss-tokenizer tokenizer.json \
   --benchmark ws353.csv
 ```
+
+## Offline dictionary and directional evidence
+
+`sources.py` and `evidence.py` hold the build-only evidence for an entered hint and a proposed secret. They read prepared inputs from a local directory, never the network, and write outside the web and runtime packages. `source-versions.json` records every input's size, SHA-256, edition, attribution and terms. NamuWiki is not an input.
+
+```sh
+python3 apps/server/word-data/sources.py import --inputs <prepared dir> --out <index dir>
+python3 apps/server/word-data/evidence.py lookup --index <index dir>/index.sqlite --inputs <prepared dir> 프랑스 파리
+python3 apps/server/word-data/evidence.py check --index <index dir>/index.sqlite --inputs <prepared dir>
+```
+
+The prepared dir is `research/hidden-word/data` at `60f0f56f`. The import rejects a missing or changed input before reading it. It writes `index.partial.sqlite` stage by stage (vocab, senses, relations, wiki), marks each finished stage with its data in one transaction, resumes after an interruption and renames the file when complete. Rows go in a fixed order, so IDs and the content digest repeat: a clean run and an interrupted-then-resumed run both gave `522c2e1c…63f2c8`, in about 22 s.
+
+Coverage on the pinned 165,038-word vocabulary, measured:
+
+| source | words with a meaning | share |
+| --- | ---: | ---: |
+| Korean Basic Dictionary | 25,658 | 15.6% |
+| Standard Korean Dictionary | 81,013 | 49.1% |
+| 우리말샘 | 88,435 | 53.6% |
+| Korean Wiktionary | 20,619 | 12.5% |
+| union | 88,800 | 53.8% |
+
+The union holds 270,455 distinct word and gloss pairs, 260,372 typed 우리말샘 relations and 3,615,710 directed Wikipedia word links. These equal the research counts (88,800, 270,455, 260,372), because the prepared lexicon is already limited to this vocabulary. Counts straight from the raw dumps are larger: the raw 우리말샘 XML (2026-06-02) and the Standard Dictionary (spellcheck-ko commit 3bac2835) hold many entries outside the noun list, and the Basic Dictionary release is dated 2026-11-19, a different edition from either.
+
+Directions stay separate. For 프랑스 → 파리 the denominator is the 92,863 sentences of 프랑스 and for 파리 → 프랑스 the 19,944 of 파리, with 3,641 shared sentences, so the two conditional shares are 3.9% and 18.3%. 파리 has both a city sense and insect senses. A dictionary edge `word → target` and a Wikipedia link `word → target` are stored one way; the reverse is a different row. `evidence.py check` runs a small asymmetric fixture and the pinned numbers.
+
+Terms: raw dumps are not committed. Redistributed derived tables carry the attributions in `source-versions.json` under CC BY-SA.

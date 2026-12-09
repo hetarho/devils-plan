@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "vocabulary": {
+    "file": "association.json.gz",
+    "words": 165038,
+    "sha256": "994348ed98dddcf87864e7c562ee0f2d9e6f87a959affaf9f47d68ab3467860b",
+    "note": "Reference vocabulary: the ordered noun list the game table reads. A word's ID is its index here."
+  },
+  "prepared": {
+    "lexicon.sqlite": { "bytes": 56586240, "sha256": "d71b3e82b0469cb357002e296f455318cbb44624269f7c11c9d1080a9785897c" },
+    "urimalsaem.sqlite": { "bytes": 40468480, "sha256": "85a2af94d64fa0622074e4378d919282f6390bcef726bd1be9f92ec0ea69063b" },
+    "evidence-0.sqlite": { "bytes": 43831296, "sha256": "3f08a8249f43c91c6a2664a04977e49ac4a59e87e23298309413aecf481d56ff" },
+    "evidence-1.sqlite": { "bytes": 48410624, "sha256": "ffbee91cc69fb0807f1fc9d9a1c076501880b199afde3d0f44eaeb0eca353bdb" },
+    "evidence-2.sqlite": { "bytes": 45481984, "sha256": "0292a062bf4182049e9b28e3d2c78c681621267ae163c9059793958b47420d04" },
+    "evidence-3.sqlite": { "bytes": 46350336, "sha256": "9f05426a647cc6d4d3469d85e65c6b9671a982d4c54923252b1538f8ff44ce1c" },
+    "evidence.json": { "bytes": 240, "sha256": "5d324495e581b6d1737c3d1022bd27f20e6ef03654580ab37c4e72db39991ab2" }
+  },
+  "preparedLocation": "research/hidden-word/data at commit 60f0f56f (branch research/hidden-word-20261209); pass its path as --inputs",
+  "expected": {
+    "definedWords": 88800,
+    "wordGlossPairs": 270455,
+    "typedRelations": 260372,
+    "sentences": 17320234,
+    "memberships": 79018501,
+    "directedLinks": 3615710
+  },
+  "sources": [
+    {
+      "id": "basic",
+      "name": "National Institute of Korean Language, Korean Basic Dictionary",
+      "edition": "JSON release dated 2026-11-19",
+      "use": "meanings, lexical relations",
+      "terms": "krdict copyright policy; attribution to the National Institute of Korean Language",
+      "url": "https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo"
+    },
+    {
+      "id": "standard",
+      "name": "National Institute of Korean Language, Standard Korean Dictionary",
+      "edition": "spellcheck-ko/korean-dict-nikl-stdict commit 3bac283568a6a2ef5e2645a752fd011de56893a2",
+      "use": "meanings with headword reference IDs",
+      "terms": "CC BY-SA 2.0 KR; attribution and share-alike",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/"
+    },
+    {
+      "id": "urimalsaem",
+      "name": "National Institute of Korean Language, 우리말샘",
+      "edition": "XML dated 2026-06-02 via spellcheck-ko/korean-dict-nikl commit 42c0d01889f34536e9cf94fe57f62bd2055b1bde",
+      "use": "meanings with sense IDs, domains, typed directed relations",
+      "terms": "opendict copyright policy and CC BY-SA 2.0 KR; attribution and share-alike",
+      "url": "https://opendict.korean.go.kr/service/copyrightPolicy"
+    },
+    {
+      "id": "wiktionary",
+      "name": "Korean Wiktionary contributors via Wiktextract (kaikki.org)",
+      "edition": "2026-11-01 dump, extracted 2026-11-02; compressed SHA-256 09d515e5f601058d0548c5cc712bf8c20b13ea6d68e5a075476ae43eb24de250",
+      "use": "meanings and lexical relations",
+      "terms": "Wikimedia Terms of Use section 7; CC BY-SA 4.0 with attribution to contributors",
+      "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content"
+    },
+    {
+      "id": "kowiki-text",
+      "name": "Korean Wikipedia contributors, article text",
+      "edition": "wikimedia/wikipedia 20231101.ko, three parquet shards",
+      "use": "sentence membership (17,320,234 sentences, 79,018,501 word memberships)",
+      "terms": "CC BY-SA 4.0 with attribution to contributors",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ko"
+    },
+    {
+      "id": "kowiki-links",
+      "name": "Korean Wikipedia contributors, link dumps",
+      "edition": "kowiki 20261201 page, redirect, linktarget, pagelinks, categorylinks",
+      "use": "directed article links (3,615,710 word-to-word edges)",
+      "terms": "CC BY-SA 4.0 with attribution to contributors",
+      "url": "https://dumps.wikimedia.org/kowiki/20261201/"
+    }
+  ],
+  "excluded": [
+    "NamuWiki is not an input: it was used only to cross-check episode facts."
+  ],
+  "redistribution": "Raw dictionary and Wikipedia dumps are not committed. Derived tables stay build-only outside the web and runtime packages. Anything redistributed carries the source attributions above under CC BY-SA terms."
+}
