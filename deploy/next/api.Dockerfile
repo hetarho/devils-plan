@@ -1,5 +1,7 @@
 # The api container (ARCH-12): apps/server bundled by esbuild into dist/main.js and dist/migrate.js,
-# run as the `node` user beside the committed drizzle/ migrations (ARCH-9) and dist/word-data (Hidden Word, staged from apps/server/word-data). Build from the repository
+# run as the `node` user beside the committed drizzle/ migrations (ARCH-9) and dist/word-data (Hidden Word).
+# `pnpm stage:data` fills dist/word-data from apps/server/word-data: the word table, the score matrix or its
+# editions (manifest and shards) and the licenses, so the COPY below carries all of it. Build from the repository
 # root: docker build -f deploy/next/api.Dockerfile --build-arg BUILD_VERSION=<sha> .
 # api.Dockerfile.dockerignore beside this file limits the context to the server and its packages.
 FROM node:24-alpine AS build

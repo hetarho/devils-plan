@@ -1,8 +1,33 @@
 # Hidden Word association data
 
-The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` still hold only the original 500 answer columns; the added answers get their columns when the matrix is rebuilt (T267 stores the larger matrix). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` still hold only the original 500 answer columns; the added answers get their columns when the matrix is rebuilt and stored as shards (see Score shards). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
-`association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers.
+`association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
+
+## Score shards
+
+The matrix has one row per supported hint word and one byte per answer, in the order of `association.json.gz` (`words` and the keys of `answers`). Column order is part of the format. The original edition is the contiguous `scores.bin` (500 columns, 82,519,000 bytes). A larger matrix is an edition folder written by `score_shards.py`:
+
+```text
+editions/<id>/association.json.gz   the table the rows belong to
+editions/<id>/scores-0000.bin …     raw rows [first, first + rows), no header, uneven lengths allowed
+editions/<id>/scores.manifest.json  written last; no manifest, no edition
+```
+
+A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33,554 rows at width 2,000) and so is far from the repository host's 100 MiB limit. The manifest records the format and version, the edition id, the rows, width and total bytes, SHA-256 digests of the vocabulary order, the answer order and the table file, and per shard its first row, row count, file name, byte size and SHA-256. The writer fills a temporary sibling folder, writes the manifest last and renames the folder into place; an existing edition is never replaced.
+
+**Expected size for 165,038 × 2,000:** 330,076,000 raw bytes in 5 shards, four of 67,108,000 bytes (33,554 rows) and one of 30,822 rows, 61,644,000 bytes, plus the 1–2 MB table. `score_shards.py size` prints it.
+
+```sh
+python3 apps/server/word-data/score_shards.py shard --data <folder with scores.bin> --out apps/server/word-data/editions/<id> --edition <id>
+python3 apps/server/word-data/score_shards.py verify apps/server/word-data/editions/<id>   # sizes, digests, no stray or missing shard
+python3 apps/server/word-data/score_shards.py check-sizes apps/server/word-data --tracked   # fails on any tracked file of 100 MiB or more
+python3 apps/server/word-data/score_shards.py selftest
+```
+
+`openWordData(dir)` in `src/match/word-data.ts` reads either layout: the manifest and shards when `scores.manifest.json` is there, else `scores.bin`. Both answer `byte(hint, column)` the same way, synchronously, from a 128-row cache over open file handles. It checks the table's vocabulary and column order against the manifest, every shard's size and, unless told not to, its checksum while opening (measured: 82 MB in about 0.25 s, so about 1 s for 330 MB). A truncated, missing, reordered or foreign shard stops the open with every handle closed, and a failed row read leaves its cache slot empty.
+
+Local development, the packaged server and the container share this layout: `pnpm stage:data` copies the table, `scores.bin`, `editions/` and the licenses into `dist/word-data`, and the api image's existing `COPY dist` carries them. `source-versions.json` travels with them for the attribution of the derived data (CC BY-SA 3.0, below).
 
 ## How clues are scored
 
