@@ -537,6 +537,7 @@ button.grad-cup {
 }
 .grad-lock {
   min-height: 36px;
+  white-space: nowrap;
 }
 
 .grad-ghost {
