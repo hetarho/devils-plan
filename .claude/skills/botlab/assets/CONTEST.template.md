@@ -32,6 +32,11 @@ decide(state: <State>, context: { seat: number; budgetMs: number; random: () => 
   in the product: e.g. the server computes bot moves in line with every room.>
 - No network, no files, no child processes, no reading of anything outside `<core.ts>`, `<the ported bot>` and your
   own files. Do not edit any file you did not create.
+- Import no `node:` module and never touch `process`: the winning strategies are loaded into a browser page for
+  the demo. Measure time with `performance.now()`.
+- <Only when the product engine must replay identically (see PROFILE.md): also accept a work budget, e.g.
+  `?work=30000` = stop after that many evaluated positions instead of after `budgetMs`, keep nothing between turns
+  in that mode, and report your strength in both forms. Delete this bullet otherwise.>
 
 ## What you get
 

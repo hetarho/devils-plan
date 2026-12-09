@@ -146,6 +146,7 @@ const TEXT = {
     level: '레벨', player: '선수', family: '만드는 방법', rating: '세기', beats: '아래 레벨 상대', games: '판', table3: '3인 탁자 (본인 / 아래 레벨 각자)', meanMs: '평균 ms', maxMs: '최대 ms', confirmed: '확인', notConfirmed: '미확인',
     demo: '직접 두어 보기', demoSub: '이 페이지 안에서 봇이 실제로 생각해 둡니다. 측정에 쓴 것과 같은 코드입니다.',
     mode: '방식', modePlay: '내가 둔다', modeWatch: '봇끼리 두는 것을 본다', seat: (n) => `자리 ${n}`, me: '나', start: '새 판 시작', seatsLabel: (n) => `${n}인`,
+    over: '끝', won: '이겼습니다', lost: '졌습니다', drawn: '비겼습니다',
     thinking: (name) => `${name} 생각 중…`, yourTurn: '당신 차례입니다. 보드에서 고르세요.', tally: (w, d, l) => `이번 상대와의 전적: ${w}승 ${d}무 ${l}패`,
     notHere: '이 페이지에서 둘 수 없음(엔진 전용)', noDemo: '이 게임의 실험실에는 브라우저용 선수 목록(players.ts)이 없어 시연을 넣지 못했습니다.', loadFailed: '시연을 불러오지 못했습니다: ',
     moved: (seat, text, ms) => `자리 ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(규칙에 없는 수를 내서 아무 수로 대신함)', other: '그 밖의 후보',
@@ -154,6 +155,7 @@ const TEXT = {
     families: '레벨을 만드는 방법 비교', familiesSub: '방법 하나만으로 사다리를 만들었을 때 가장 좁은 단계가 얼마나 벌어지는지입니다. 넓을수록 레벨이 분명하게 갈립니다.',
     candidates: '후보', inOrder: '순서대로인가', span: '폭', ownLadder: '그 방법만의 사다리', smallest: '가장 좁은 단계', yes: '예', no: '아니오', winAt: (p) => `승률 ${p}`,
     matrix: '서로 붙었을 때', matrixSub: '행의 선수가 열의 선수에게 얻은 점수 비율입니다. 파랑은 50% 위, 빨강은 아래입니다.',
+    given: (own, widest, step) => `이 사다리는 이미 정해져 있던 것을 그대로 확인한 것입니다(가장 좁은 단계 ${own}). 같은 후보들에서 단계가 가장 고르게 벌어지는 사다리는 ${widest} (가장 좁은 단계 ${step})입니다.`,
     fit: (rms) => `선수마다 숫자 하나로 리그 결과를 대진당 ${rms} 오차로 설명합니다.`, upsets: '숫자 하나로 설명되지 않는 대진: ', dropped: '새 오프닝에서 확인되지 않아 바꾼 단계: ',
     time: '결정당 시간', timeSub: '사다리 레벨의 평균 시간입니다(막대). 가장 오래 걸린 수는 표에 있습니다.',
     layers: '층별 결과', layer: '층', product: '산출물', result: '결과',
@@ -169,6 +171,7 @@ const TEXT = {
     level: 'Level', player: 'Player', family: 'Made by', rating: 'Rating', beats: 'Against the level below', games: 'Games', table3: 'Table of 3 (it / each lower)', meanMs: 'Mean ms', maxMs: 'Max ms', confirmed: 'confirmed', notConfirmed: 'not confirmed',
     demo: 'Play it', demoSub: 'The bots think and move inside this page, with the code that was measured.',
     mode: 'Mode', modePlay: 'I play', modeWatch: 'Watch bots play', seat: (n) => `Seat ${n}`, me: 'Me', start: 'New game', seatsLabel: (n) => `${n} seats`,
+    over: 'Game over', won: 'won', lost: 'lost', drawn: 'drawn',
     thinking: (name) => `${name} is thinking…`, yourTurn: 'Your turn: pick on the board.', tally: (w, d, l) => `Against this opponent: ${w} won, ${d} drawn, ${l} lost`,
     notHere: 'cannot play in this page (engine only)', noDemo: 'This game\'s lab has no browser player list (players.ts), so no demo is included.', loadFailed: 'The demo failed to load: ',
     moved: (seat, text, ms) => `Seat ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(it gave an illegal turn; a legal one was played instead)', other: 'Other candidates',
@@ -177,6 +180,7 @@ const TEXT = {
     families: 'Ways of making levels, compared', familiesSub: 'The narrowest step of a ladder built from one way alone. Wider means levels that are easier to tell apart.',
     candidates: 'Candidates', inOrder: 'In order?', span: 'Span', ownLadder: 'Its own ladder', smallest: 'Narrowest step', yes: 'yes', no: 'no', winAt: (p) => `${p} win rate`,
     matrix: 'Head to head', matrixSub: 'The share of points the row player took off the column player. Blue is above 50%, red below.',
+    given: (own, widest, step) => `This ladder was given and is checked as it is (narrowest step ${own}). From the same candidates, the most evenly stepped ladder is ${widest} (narrowest step ${step}).`,
     fit: (rms) => `One number per player explains the league to within ${rms} per pairing.`, upsets: 'Pairings one number does not explain: ', dropped: 'Steps the fresh openings did not confirm, and so replaced: ',
     time: 'Time per decision', timeSub: 'Mean time of the ladder levels (bars). The slowest decision is in the table.',
     layers: 'Results by layer', layer: 'Layer', product: 'Deliverable', result: 'Result',
@@ -310,6 +314,10 @@ function ladderChart() {
   });
   document.getElementById('ladder-table').append(tableOf([T.level, T.player, T.family, T.rating, T.beats, '', T.games, ...(tables ? [T.table3] : []), T.meanMs, T.maxMs], rows, tables ? [3, 6, 8, 9] : [3, 6, 7, 8]));
   if (L.dropped.length) document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.dropped + L.dropped.join('; ')));
+  if (L.given) {
+    const step = (points) => `${points.toFixed(0)}, ${T.winAt(pct(winAt(points), 0))}`;
+    document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.given(step(L.given.smallestStep), L.given.widest.join(' < '), step(L.given.widestStep))));
+  }
 }
 
 // ---- every candidate on one scale ----
@@ -553,8 +561,15 @@ function render(game, message) {
     board.replaceChildren(el('pre', {}, lab.model.card.board(game.state, Math.max(0, game.viewer))));
     if (mine) game.legal.forEach((option, at) => extra.append(el('button', { 'data-pick': `#${at}` }, lab.model.card.turn(game.state, option))));
   }
-  const caption = lab.view?.caption ? lab.view.caption(game.state, game.viewer) : over ? '' : lab.model.card.standing(game.state, Math.max(0, mover));
+  const caption = lab.view?.caption ? lab.view.caption(game.state, game.viewer) : over ? ended(game) : lab.model.card.standing(game.state, Math.max(0, mover));
   document.getElementById('caption').textContent = [caption, message].filter(Boolean).join(' — ');
+}
+// without a view of its own, the end is told from each seat's result
+function ended(game) {
+  const value = (seat) => demo.lab.model.utility(game.state, seat);
+  const word = (score) => (score > 0.5 ? T.won : score < 0.5 ? T.lost : T.drawn);
+  if (game.viewer >= 0) return `${T.over} — ${word(value(game.viewer))}`;
+  return `${T.over} — ${game.seats.map((_, at) => `${T.seat(at + 1)} ${word(value(at))}`).join(' · ')}`;
 }
 function record(game, seat, text, ms, fault) {
   const item = el('li', {}, T.moved(seat + 1, text, ms === null ? null : ms.toFixed(0)) + (fault ? ` ${T.illegal}` : ''));
