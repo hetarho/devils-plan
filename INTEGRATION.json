@@ -3909,10 +3909,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-legend-ed819827",
-      "head": "ba148fbac98352b0c4cd7420624b5b9674ee84e6",
+      "head": "21de204200e1bba8508a207793499672429ba29a",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T18:19:14.241Z",
+      "at": "2026-12-09T18:59:24.968Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
@@ -3922,10 +3922,12 @@
             "Check that each of the four entries has the three parts"
           ],
           "expected": "The file exists and each section has a praise source, an episode and match type, and a mechanics table",
-          "observed": "Not run. This unit has no web access, so the report was not written.",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "No fetch, search or browser tool in this unit, and curl and wget are barred. AC 2 forbids writing the report from memory.",
+          "observed": "Read on the session head 21de204200e1. The report is at spec/reports/261209-legendev.md (the lint accepts only a tag without a hyphen, so it is not named 261209-legend-evidence.md). Its summary table gives season, episode and match type, the praise finding and the rule verdict for each row. The four inducted entries each have their own part: 하나와 스물 (section 1) and 벽바둑 (시즌 2 규칙) (section 3) with a 시즌·회차·매치 line, a 호평 line with sources and a rule table; 하나 빼기 and 시간 경매 (under 5. 후보, inducted by GAMES r43 as 외로운 숫자 and 버티는 손) with a 호평 line with sources and a rule table, their episode and match type in the summary table (시즌 2 · 2화 · 1일차 감옥 매치, 시즌 2 · 4화 · 2일차 감옥 매치). Sections 2 and 4 cover the two first candidates that were not inducted.",
+          "evidence": [
+            "spec/reports/261209-legendev.md"
+          ],
+          "status": "pass",
+          "reason": "Read by the host in the session worktree.",
           "replaces": [],
           "stage": "unit",
           "required": true,
@@ -3990,10 +3992,16 @@
             "Play a stay move with its wall, and a break followed by a move, and check the result rows"
           ],
           "expected": "Two seats show four fixed-square pawns and no break control. Three and four seats show up to four seat tags and the break toggle. The board keeps one size, with no page scroll and no covered control.",
-          "observed": "Not observed: this unit has no computer-use tool.",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "No computer-use tool in this unit; the screen look is for the capable host.",
+          "observed": "Built app of the session head 21de204200e1, Chromium driven by Playwright, casual rooms with computers. Two seats at 390×844 and 1280×800: the four fixed pawns stand on the board at the start, no pawn-kind buttons, no break toggle. Three and four seats at both sizes (four seats also at 390×664, 844×390 and 1024×768): three or four seat tags, the 벽 깨기 1회 toggle from the second turn, and after choosing a pawn the stay button 제자리에서 벽 세우기 142×44 inside the view. Played a stay move with its wall and a break followed by a move. The board kept one box through every step (316×316 at 390×844, 564×564 at 1280×800, 260×260 at 390×664, 190×190 at 844×390, 475×475 at 1024×768); the page never scrolled and no control was covered. A two-seat and a four-seat game played to the end showed the result rows (rank, colour mark, name, area, 승리 or 패배).",
+          "evidence": [
+            "/private/tmp/claude-501/s/772490182635/scratchpad/accept/head-wall.log",
+            "/private/tmp/claude-501/s/772490182635/scratchpad/accept/head-wall2-4p-default.log",
+            "/private/tmp/claude-501/s/772490182635/scratchpad/accept/head-wall2-2p-default.log",
+            "/private/tmp/claude-501/s/772490182635/scratchpad/accept/head-shots/wall-4p-phone-5-breaking.png",
+            "/private/tmp/claude-501/s/772490182635/scratchpad/accept/head-shots/wall2-4p-default-5-settled-phone.png"
+          ],
+          "status": "pass",
+          "reason": "Observed by the host on a build of the session head.",
           "replaces": [],
           "stage": "unit",
           "required": true,
@@ -4433,6 +4441,86 @@
           "owner": "host",
           "candidate": null,
           "duplicationReason": "The single CI browser scenario checks that both seats receive the same outcome. The agent check covers viewport fit, theme behavior, input timing, cancellation, and privacy."
+        },
+        {
+          "id": "T340-table-fit",
+          "scenario": "A seven-seat 외로운 숫자 table with a 16-character name keeps every seat, my hand, the resting card and the keep choice on the screen at five sizes in both themes",
+          "steps": [
+            "On the fixed candidate open a casual room of 외로운 숫자 with seven seats (me and six computers) and a 16-character name",
+            "At 390×844, 390×664, 844×390, 1024×768 and 1280×800, in the default and terminal themes, go through putting out two cards, keeping one, the results of rounds 1 and 6 and a survival round if one comes",
+            "Record scroll sizes, the boxes of the hand, the resting card and the keep choice, the used-card rows, seat tag heights, control sizes, the marks of my seat and the winner, and the result line"
+          ],
+          "expected": "No panel or page scroll at any size or step; seat tags keep one height per size; the six used cards stay on one row; hand, keep and 규칙 controls are at least 44 px; my seat and the winning seat are marked by more than a thin line and the result line names the winner.",
+          "observed": "Not run yet: observed on a scratch build only, not on the integration candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration stage: the host observes it on the fixed candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T341-table-fit",
+          "scenario": "A six-seat 하나와 스물 table with two 16-character names keeps every seat, the facts and my whole move on the screen at five sizes in both themes",
+          "steps": [
+            "On the fixed candidate open a casual room of 하나와 스물 with six seats (two people and four computers) and two 16-character names",
+            "At 390×844, 390×664, 844×390, 1024×768 and 1280×800, in the default and terminal themes, go through both betting rounds, a 곱하기 discard if the deal gives one, the equation step and the reveal",
+            "Record scroll sizes per step, the bottom of 식 제출, card size and tier marks, name lines, seat tag heights, control sizes, 베팅 한도 outside betting and the sheet a revealed seat opens"
+          ],
+          "expected": "No panel or page scroll at any size or step and 식 제출 inside the viewport; a number reads whole inside its card with its written tier mark; names stay on one line; seat tags keep one height per size through the steps; every control is at least 44 px; 베팅 한도 shows only while betting; a revealed seat opens its whole equations.",
+          "observed": "Not run yet: observed on a scratch build only, not on the integration candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration stage: the host observes it on the fixed candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T342-shell",
+          "scenario": "The play heading shows each legend entry’s whole origin line and the card games list no standings during play",
+          "steps": [
+            "On the fixed candidate open casual rooms of the four legend entries",
+            "At 390×844, 390×664, 844×390, 1024×768 and 1280×800, in the default and terminal themes, record the origin line’s scrollWidth against clientWidth and its box, the title’s box, the place of the theme and sound controls and the heading row’s height",
+            "During 하나와 스물, 외로운 숫자 and 버티는 손 look at the status panel and the game information sheet"
+          ],
+          "expected": "The origin line reads whole at every size, under the title where both do not fit on one row; the title is not cut and the controls stay in the row; during the three card games no standings list shows, and 벽바둑 (시즌 2 규칙) keeps its list.",
+          "observed": "Not run yet: observed on a scratch build only, not on the integration candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration stage: the host observes it on the fixed candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T343-captions",
+          "scenario": "Every caption line of the four inductee cards reads over its cover, and a blocked legend card is dimmed once",
+          "steps": [
+            "On the fixed candidate open the legend list at 390×844, 390×664, 844×390, 1024×768 and 1280×800 in the default and terminal themes, with one entry blocked by the seat count",
+            "Per caption line record its box, its colour, the brightest cover colour under it and the contrast",
+            "Record the blocked card’s computed opacity and its cover’s filter"
+          ],
+          "expected": "Every caption line has a contrast of at least 4.5:1 against the brightest pixels under its box; the blocked card has opacity 1 and its cover keeps grayscale(1) brightness(.68); the terminal theme shows the same cards without pictures.",
+          "observed": "Not run yet: observed on a scratch build only, not on the integration candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration stage: the host observes it on the fixed candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
         }
       ],
       "verificationCommands": [],
