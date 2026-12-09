@@ -4,7 +4,6 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T15:04Z | - | gusta-session-start-gradart-4d1ccd6d | 4854e0d08aca | ab522b7783aec98fbaa02857 |
 | legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T15:01Z | - | gusta-session-start-legend-ed819827 | 76e2c577f8dc | da429f87aa50b2d824121121 |
 
 ## inbox
