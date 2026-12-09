@@ -7,12 +7,14 @@ import { createRng, pick, shuffle, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
 import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
+import { searchRoots } from './boundary/search.ts';
 
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
 // 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
 // 5: on three playing seats the expert bot reads every seat as playing for its own lead (max^n), so its choices change (T260).
 // 6: the expert reading prices a break by how open the board is, so three-seat expert choices change (T261).
-export const ENGINE_VERSION = 6;
+// 7: the expert bot plays the first root of the measured tree search and AI seats are offered its most visited roots (T276).
+export const ENGINE_VERSION = 7;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -30,7 +32,6 @@ const DUEL_CIRCLES: readonly (readonly number[])[] = [
   [12, 36],
 ];
 const BREAK_COST = 2.5;
-const BREAK_OPEN = 12; // a break's price on an open board, in cells of lead (GAMES-14)
 const CLUTTER = 0.8;
 const OPEN_BORDER = 0.6;
 // How a computer weighs a board, in cells of lead.
@@ -54,18 +55,6 @@ const LOOKAHEAD = levelTable<Depth | null>({
   hard: { candidates: CANDIDATES, replies: REPLIES },
   expert: null,
 });
-// expert reads three turns (GAMES-14): its own best moves, the next seat's best replies, then the following seat's.
-const SEARCH_ROOTS = CANDIDATES + 2;
-const SEARCH_REPLIES = REPLIES + 2;
-const SEARCH_FOLLOW = 4;
-const SEARCH = levelTable<readonly number[] | null>({
-  beginner: null,
-  easy: null,
-  normal: null,
-  hard: null,
-  expert: [SEARCH_ROOTS, SEARCH_REPLIES, SEARCH_FOLLOW],
-});
-const TIE = 1e-9; // how far below the best root a later root's window opens, so an equal root keeps its exact value
 const BOT_TIMES = levelTable({ beginner: 1650, easy: 1200, normal: 950, hard: 700, expert: 500 });
 
 export type Kind = (typeof KINDS)[number];
@@ -622,32 +611,18 @@ export interface Prospect {
   value: number;
 }
 
-// In an `expert` reading (priced) a break by an expert, an AI seat or a person costs more the less of the board is sealed
-// before the move; a lower-level mover, and every lower-level reading, keeps BREAK_COST (GAMES-14).
-const breakPrice = (game: WallState, seat: WallSeat, sealed: number, priced: boolean): number =>
-  priced && (!seat.bot || seat.ai || levelOf(game, seat) === 'expert')
-    ? Math.max(BREAK_COST, BREAK_OPEN * (1 - sealed / TOTAL))
-    : BREAK_COST;
-
 // Every move and wall a seat can make, best first. toll is what the move itself costs: a spent break and settled land given up.
 function prospects(
   game: WallState,
   seat: WallSeat,
   walls: WallSet,
   pieces: readonly Pawn[],
-  priced = false,
 ): Prospect[] {
   const { entries } = territory(game, walls, pieces);
   const held = required(
     entries.find((entry) => entry.id === seat.id),
     'own standing',
   ).points;
-  const cost = breakPrice(
-    game,
-    seat,
-    entries.reduce((sum, entry) => sum + entry.points, 0),
-    priced,
-  );
   const list: Prospect[] = [];
   for (const move of choices(seat, walls, pieces)) {
     const moved = pieces.map((piece) =>
@@ -658,7 +633,8 @@ function prospects(
     for (const side of borders(base, move.to)) {
       const built = new Set(base).add(side.edge);
       const { value, settled, live } = outlook(game, seat.id, built, moved, side.edge);
-      const toll = (move.break ? cost : 0) + (live ? Math.max(0, held - settled) * CUT_COST : 0);
+      const toll =
+        (move.break ? BREAK_COST : 0) + (live ? Math.max(0, held - settled) * CUT_COST : 0);
       list.push({
         move,
         edge: side.edge,
@@ -693,137 +669,13 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
   return option.value;
 }
 
-export interface Ranked {
-  prospect: Prospect;
-  value: number;
-}
-
-// The three-turn reading on three or more playing seats (max^n, GAMES-14): every seat in turn keeps the option with the
-// best outlook from its own side, less only its own toll; equal values keep the first in prospect order. No pruning, so
-// every root value is exact. Roots stay in prospect order.
-function ownLead(
-  game: WallState,
-  seat: WallSeat,
-  plies: readonly number[],
-  order: readonly WallSeat[],
-): Ranked[] {
-  const start = order.indexOf(seat);
-  const ids = order.map((other) => other.id);
-  const mine = ids.indexOf(seat.id);
-  // last is the seat that just moved; every other seat reads the board as a rival's reply.
-  const leaf = (walls: WallSet, pieces: readonly Pawn[], last: string): number[] =>
-    ids.map((id) => outlook(game, id, walls, pieces, null, id !== last).value);
-  const read = (
-    depth: number,
-    turn: number,
-    walls: WallSet,
-    pieces: readonly Pawn[],
-    last: string,
-  ): number[] => {
-    if (depth === plies.length) return leaf(walls, pieces, last);
-    const mover = required(order[(start + turn) % order.length], 'seat in reading');
-    const own = ids.indexOf(mover.id);
-    const list = prospects(game, mover, walls, pieces, true).slice(0, plies[depth]);
-    if (!list.length) return read(depth + 1, turn + 1, walls, pieces, last);
-    let best: number[] | null = null;
-    for (const option of list) {
-      const values = (
-        option.live
-          ? read(depth + 1, turn + 1, option.walls, option.pieces, mover.id)
-          : leaf(option.walls, option.pieces, mover.id)
-      ).slice();
-      values[own] = (values[own] ?? 0) - option.toll;
-      if (!best || (values[own] ?? 0) > (best[own] ?? 0)) best = values;
-    }
-    return required(best, 'own-lead reading');
-  };
-  const roots = prospects(game, seat, new Set(game.walls), game.pieces, true).slice(0, plies[0]);
-  return roots.map((prospect) => {
-    const values = prospect.live
-      ? read(1, 1, prospect.walls, prospect.pieces, seat.id)
-      : leaf(prospect.walls, prospect.pieces, seat.id);
-    return { prospect, value: (values[mine] ?? 0) - prospect.toll };
-  });
-}
-
-// The three-turn reading: alpha-beta over the best prospects of each seat in turn, every rival read as playing against
-// the seat, valued by outlook at the end. exact gives every root its exact value; otherwise a root that cannot reach
-// the best so far is cut short and keeps only a bound below it. Roots stay in prospect order.
-// Three or more playing seats read for their own lead instead (ownLead), where every value is exact.
-function search(
-  game: WallState,
-  seat: WallSeat,
-  plies: readonly number[],
-  exact: boolean,
-): Ranked[] {
-  const order = game.seats.filter((other) => playing(game, other));
-  if (order.length >= 3) return ownLead(game, seat, plies, order);
-  const start = order.indexOf(seat);
-  const ended = (walls: WallSet, pieces: readonly Pawn[], mine: boolean): number =>
-    outlook(game, seat.id, walls, pieces, null, !mine).value;
-  const read = (
-    depth: number,
-    turn: number,
-    walls: WallSet,
-    pieces: readonly Pawn[],
-    low: number,
-    high: number,
-    lastMine: boolean,
-  ): number => {
-    if (depth === plies.length) return ended(walls, pieces, lastMine);
-    const mover = required(order[(start + turn) % order.length], 'seat in reading');
-    const mine = mover === seat;
-    const list = prospects(game, mover, walls, pieces, true).slice(0, plies[depth]);
-    if (!list.length) return read(depth + 1, turn + 1, walls, pieces, low, high, lastMine);
-    let alpha = low;
-    let beta = high;
-    let best = mine ? -Infinity : Infinity;
-    for (const option of list) {
-      const value = option.live
-        ? read(depth + 1, turn + 1, option.walls, option.pieces, alpha, beta, mine)
-        : ended(option.walls, option.pieces, mine);
-      if (mine) {
-        best = Math.max(best, value - option.toll);
-        alpha = Math.max(alpha, best);
-      } else {
-        best = Math.min(best, value);
-        beta = Math.min(beta, best);
-      }
-      if (alpha >= beta) break;
-    }
-    return best;
-  };
-  const roots = prospects(game, seat, new Set(game.walls), game.pieces, true).slice(0, plies[0]);
-  let best = -Infinity;
-  return roots.map((prospect) => {
-    const low = exact || best === -Infinity ? -Infinity : best + prospect.toll - TIE;
-    const value =
-      (prospect.live
-        ? read(1, 1, prospect.walls, prospect.pieces, low, Infinity, true)
-        : ended(prospect.walls, prospect.pieces, true)) - prospect.toll;
-    best = Math.max(best, value);
-    return { prospect, value };
-  });
-}
-
-/** The `expert` bot's move-and-wall options with their exact three-turn values, best first (GAMES-14, ADMIN-8). */
-export function expertRanking(game: WallState, seat: WallSeat): Ranked[] {
-  return search(game, seat, required(SEARCH.expert, 'expert reading'), true).sort(
-    (a, b) => b.value - a.value,
-  );
-}
-
-function scheme(game: WallState, seat: WallSeat): Prospect {
+// A computer's move and the wall it plans with it. expert plays the first root of the tree search (GAMES-14), which
+// draws nothing from the game RNG; the lower levels pick among their one-turn or two-turn readings.
+function scheme(game: WallState, seat: WallSeat): { move: Move; edge: string } {
   const level = levelOf(game, seat);
-  const plies = SEARCH[level];
-  if (plies) {
-    const ranked = search(game, seat, plies, false);
-    const best = Math.max(...ranked.map((entry) => entry.value));
-    // Equal best values go to the first root in the one-turn reading's order, drawing nothing from the game RNG (T259).
-    return required(
-      ranked.find((entry) => entry.value >= best - SLACK[level]),
-      'best root',
-    ).prospect;
+  if (level === 'expert') {
+    const { move, edge } = required(searchRoots(game, seat)[0], 'search root');
+    return { move, edge };
   }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
   const depth = LOOKAHEAD[level];
@@ -1106,6 +958,8 @@ export interface AiQuestion {
 }
 
 const SHORTLIST = 3;
+// A move-turn option needs at least this share of the most visited root's visits (ADMIN-8).
+const AI_SHORTLIST = { share: 0.5 };
 const BOARD_RULES = [
   'Wall Go, 7x7 board. Columns a-g left to right, rows 1-7 top to bottom; north is up (row 1 side).',
   'Each turn you move ONE of your pawns, then build ONE wall on an open side of the cell it moved to. The move and the wall are one option.',
@@ -1114,15 +968,15 @@ const BOARD_RULES = [
   'Winning plan: keep your pawns in the largest area, build walls that close that area off with only your pawns inside, and build walls that squeeze rivals into small areas. A wall that leaves a gap a rival can walk through gains nothing.',
   'In the board below: Y = your pawn, R = rival pawn, o = round, # = square, | and --- are walls, the frame is the edge.',
 ].join('\n');
-const SHORTLIST_GAP = 0.5; // how far below the best value an AI option may be (ADMIN-8)
+const SHORTLIST_GAP = 0.5; // how far below the best placement value an AI placement option may be (ADMIN-8)
 const COUNTS_TEXT =
   'Each option lists what the board looks like right after it: "cells you reach first" counts the open cells your pawns can walk to in fewer steps than any rival pawn (your likely territory); "sealed" counts cells in closed areas only your pawns occupy.';
 const KEEP_TEXT =
   'Keep o1 unless another option clearly wins more: it ends the board with you winning, or seals clearly more cells for you.';
 // The guide for two playing seats and for three: o1 is the search's choice, and the counts cannot see the replies (ADMIN-8).
 const RANKED_GUIDE = {
-  two: `The options are the strongest found by a search that reads three turns ahead (your move, the rival's best reply, your next move), listed best first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rival answers next; the search has already read that answer. ${KEEP_TEXT}`,
-  three: `The options are the strongest found by a search that reads three turns ahead (your move, then each rival's best reply in turn), listed best first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rivals answer next; the search has already read those answers. ${KEEP_TEXT}`,
+  two: `The options are the strongest found by a search that plays many turns ahead, listed strongest first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rival answers next; the search has already read that answer. ${KEEP_TEXT}`,
+  three: `The options are the strongest found by a search that plays many turns ahead (your move, then each rival's best reply in turn), listed strongest first: o1 is the search's choice. ${COUNTS_TEXT} Counts right after a move can mislead, because the rivals answer next; the search has already read those answers. ${KEEP_TEXT}`,
 };
 
 /** The seat's own value and its largest rival's, from values listed by `ids`. */
@@ -1206,8 +1060,9 @@ function withResult(game: WallState, id: string, option: AiOption): AiOption {
   };
 }
 
-// The `expert` bot's best options among aiOptions, within SHORTLIST_GAP of its best value and at most SHORTLIST, best
-// first: its three-turn ranking on a turn, its placement value in setup (ADMIN-8).
+// The `expert` bot's best options among aiOptions, at most SHORTLIST, best first (ADMIN-8): on a turn the search's roots
+// with at least AI_SHORTLIST.share of the first root's visits, in its rank order; in setup those within SHORTLIST_GAP of
+// the best placement value.
 function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]): AiOption[] {
   if (game.phase === 'setup') {
     return options
@@ -1221,7 +1076,7 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
       .slice(0, SHORTLIST)
       .map((entry) => entry.option);
   }
-  const same = (option: AiOption, { move, edge: wall }: Prospect): boolean => {
+  const same = (option: AiOption, { move, edge: wall }: { move: Move; edge: string }): boolean => {
     const [step, built] = option.actions as [Move, { edge: string }];
     return (
       step.from === move.from &&
@@ -1230,23 +1085,25 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
       built.edge === wall
     );
   };
-  const ranking = expertRanking(game, seat);
-  const best = required(ranking[0], 'best ranked option').value;
-  return ranking
-    .filter((entry) => entry.value >= best - SHORTLIST_GAP)
+  // One search serves the list; its first root is the expert move, so o1 is builtInActions' move (GAMES-14).
+  const roots = searchRoots(game, seat);
+  const top = required(roots[0], 'first search root').visits;
+  const listed = roots
     .slice(0, SHORTLIST)
-    .map(({ prospect }) =>
-      required(
-        options.find((option) => same(option, prospect)),
-        'ranked option',
-      ),
-    );
+    .filter((root) => root.visits > 0 && root.visits >= AI_SHORTLIST.share * top);
+  // a turn with one legal move is not searched: its root has no visits and is offered alone
+  return (listed.length ? listed : roots.slice(0, 1)).map((root) =>
+    required(
+      options.find((option) => same(option, root)),
+      'ranked option',
+    ),
+  );
 }
 
 /**
  * The question for the AI seat in turn (ADMIN-8): a rules summary, the text board, the sealed and reached-first
- * counts and the phase, with the `expert` bot's options of `aiOptions` within 0.5 of its best, at most 3, best first,
- * each ending with what it leads to; the guide names o1 the search's choice.
+ * counts and the phase, with the `expert` bot's best options of `aiOptions`, at most 3, best first (the search's roots
+ * with at least half the top visits on a turn), each ending with what it leads to; the guide names o1 the search's choice.
  * Null outside a placement or move of an AI seat. Pure: the state and its RNG stay as they were.
  */
 export function aiQuestion(game: WallState): AiQuestion | null {

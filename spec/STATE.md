@@ -29,8 +29,6 @@
 | T271 | Generate the first resumable cloze partition for the expanded word edition | GAMES | T265 T266 T267 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T292 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
-| T275 | Wall Go: port the measured tree search into the engine | GAMES ARCH | - | todo | - |
-| T276 | Wall Go expert plays the tree search and AI seats get its most visited moves | GAMES ADMIN ARCH | T275 | todo | - |
 | T277 | Generate cloze partition 1 of 13 for the expanded word edition | GAMES | T271 | todo | - |
 | T278 | Generate cloze partition 2 of 13 for the expanded word edition | GAMES | T277 | todo | - |
 | T279 | Generate cloze partition 3 of 13 for the expanded word edition | GAMES | T278 | todo | - |
@@ -50,4 +48,4 @@
 
 ## next
 - gusta-implement-task T271
-- gusta-implement-task T275
+- gusta-implement-task T266 T267
