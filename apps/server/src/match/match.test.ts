@@ -959,7 +959,8 @@ describe('AI seats', () => {
         if (moves > 1) return never();
         // The turn that asks lists several options; its first is the `expert` move with its wall.
         expect(request.options.length).toBeGreaterThan(1);
-        before = structuredClone(stateOf(ref.room as MatchRoom));
+        if (!ref.room) throw new Error('no room yet');
+        before = structuredClone(stateOf(ref.room));
         expert = questionOf(before).options[0]?.actions;
         at = ref.clock?.now() ?? 0;
         return how === 'failed' ? ({ ok: false, reason: 'failed' } as const) : never();
