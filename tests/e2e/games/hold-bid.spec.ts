@@ -13,7 +13,9 @@ async function hold(page: Page) {
   await expect(button).toHaveAttribute('aria-pressed', 'true');
 }
 
-test('both seats see the winner after one hand lets go inside the count', async ({ browser }) => {
+test('both seats see the winner after the last hand lets go, having passed inside the count', async ({
+  browser,
+}) => {
   const { host, guest } = await startRoomGame(browser, '버티는 손', {
     label: '버티는손',
     bundle: 'legend',
@@ -24,10 +26,12 @@ test('both seats see the winner after one hand lets go inside the count', async 
     await expect(table(host.page).getByText(/^카운트 \d초$/)).toBeVisible();
     await host.page.mouse.up();
 
-    // The server settles a sole remaining hand at the count boundary.
+    // The remaining hand is not decided at the count boundary: the bid runs until it lets go.
     const winner = `${guest.name} 승리`;
-    await expect(table(guest.page).getByRole('status')).toHaveText(winner);
+    await expect(table(guest.page).locator('[data-hold-bid-phase="bid"]')).toBeVisible();
+    await expect(table(guest.page).getByRole('status')).toHaveCount(0);
     await guest.page.mouse.up();
+    await expect(table(guest.page).getByRole('status')).toHaveText(winner);
     await expect(table(host.page).getByRole('status')).toHaveText(winner);
   } finally {
     await closePlayers([host, guest]);

@@ -77,15 +77,23 @@ describe('hold-bid rules', () => {
     expect(() => engine.create({}, 1, seatsOf(7), 0)).toThrow(RangeError);
   });
 
-  it('counts a seat that is not holding when the count starts as a pass: the sole hand wins at the count end for nothing', () => {
+  it('counts a seat that is not holding when the count starts as a pass: the sole hand is not decided at 0.0 s but spends until it lets go', () => {
     let state = pressed(3, [0]);
     state = advance(state, COUNT_AT);
     expect(state.auction.stage).toBe('count');
     state = advance(state, BID_AT);
+    // the auction runs on with one hand
+    expect(state.phase).toBe('auction');
+    expect(state.auction.stage).toBe('bid');
+    expect(state.history).toEqual([]);
+    state = advance(state, BID_AT + 20_000);
+    expect(state.phase).toBe('auction');
+    state = release(state, 0, BID_AT + 20_050);
+    state = advance(state, BID_AT + 20_100);
     expect(state.phase).toBe('result');
-    expect(state.history).toEqual([{ auction: 1, winner: 'p0', tenths: 0 }]);
-    expect(seatAt(state, 0)).toMatchObject({ markers: 1, budgetMs });
-    expect(state.seats.map((seat) => seat.budgetMs)).toEqual([budgetMs, budgetMs, budgetMs]);
+    expect(state.history).toEqual([{ auction: 1, winner: 'p0', tenths: 200 }]);
+    expect(seatAt(state, 0)).toMatchObject({ markers: 1, budgetMs: budgetMs - 20_000 });
+    expect(state.seats.slice(1).map((seat) => seat.budgetMs)).toEqual([budgetMs, budgetMs]);
   });
 
   it('spends nothing for a release inside the 5-second count', () => {
@@ -94,24 +102,36 @@ describe('hold-bid rules', () => {
     state = release(state, 1, COUNT_AT + 2500);
     expect(state.auction.releases).toEqual([]);
     state = advance(state, BID_AT);
-    expect(state.history[0]).toMatchObject({ winner: 'p0', tenths: 0 });
-    expect(state.seats.map((seat) => seat.budgetMs)).toEqual([budgetMs, budgetMs]);
+    // seat 0 is the sole hand now and spends until it lets go; seat 1 passed for nothing
+    expect(state.phase).toBe('auction');
+    state = release(state, 0, BID_AT + 1_000);
+    state = advance(state, BID_AT + 1_100);
+    expect(state.history[0]).toMatchObject({ winner: 'p0', tenths: 10 });
+    expect(state.seats.map((seat) => seat.budgetMs)).toEqual([budgetMs - 1_000, budgetMs]);
   });
 
-  it("drains the holders from the count end in tenths and gives the last hand the 표식 for the other's tenths", () => {
+  it('keeps the auction running and both budgets draining until the last hand lets go, which pays its own hold', () => {
     let state = pressed(2, [0, 1]);
     state = advance(state, BID_AT);
     expect(state.auction.stage).toBe('bid');
-    // seat 0 lets go 12.34 s into the bid: tenth 123; the auction is decided when that tenth is over
-    state = release(state, 0, BID_AT + 12_340);
+    // seat 0 lets go 1.0 s into the bid: nothing is decided and the clock goes on
+    state = release(state, 0, BID_AT + 1_000);
     expect(state.phase).toBe('auction');
-    expect(engine.advance(state, BID_AT + 12_390).deadline).toBe(BID_AT + 12_400);
-    state = advance(state, BID_AT + 12_400);
+    expect(state.history).toEqual([]);
+    const middle = advance(state, BID_AT + 2_000);
+    expect(middle.phase).toBe('auction');
+    expect(middle.history).toEqual([]);
+    expect(middle.log).toEqual([]);
+    expect(seatAt(middle, 1).holding).toBe(true);
+    // seat 1 lets go 3.4 s into the bid: tenth 34; the auction is decided when that tenth is over
+    state = release(middle, 1, BID_AT + 3_400);
+    expect(state.phase).toBe('auction');
+    expect(engine.advance(state, BID_AT + 3_450).deadline).toBe(BID_AT + 3_500);
+    state = advance(state, BID_AT + 3_500);
     expect(state.phase).toBe('result');
-    expect(state.history).toEqual([{ auction: 1, winner: 'p1', tenths: 123 }]);
-    expect(seatAt(state, 0).budgetMs).toBe(budgetMs - 12_300);
-    expect(seatAt(state, 1)).toMatchObject({ budgetMs: budgetMs - 12_300, markers: 1 });
-    expect(seatAt(state, 0).markers).toBe(0);
+    expect(state.history).toEqual([{ auction: 1, winner: 'p1', tenths: 34 }]);
+    expect(seatAt(state, 0)).toMatchObject({ budgetMs: budgetMs - 1_000, markers: 0 });
+    expect(seatAt(state, 1)).toMatchObject({ budgetMs: budgetMs - 3_400, markers: 1 });
   });
 
   it('voids the 표식 when the last releases fall on the same tenth, and wins it when the next one is missed', () => {
@@ -125,12 +145,16 @@ describe('hold-bid rules', () => {
       [0, budgetMs - 5000],
     ]);
 
-    // the second release lands in the next tenth, after the first tenth was decided
+    // the second release lands in the next tenth: the first hand let go alone and the second is the last, for 5.1 s
     let late = release(base, 0, BID_AT + 5010);
     late = advance(late, BID_AT + 5100);
-    // the auction is over, so the second release is refused
-    expect(refusal(late, 1, { type: 'release' }, BID_AT + 5100)).toBeTruthy();
-    expect(late.history[0]).toMatchObject({ winner: 'p1', tenths: 50 });
+    expect(late.phase).toBe('auction');
+    late = release(late, 1, BID_AT + 5110);
+    late = advance(late, BID_AT + 5200);
+    expect(late.history[0]).toEqual({ auction: 1, winner: 'p1', tenths: 51 });
+    expect(late.seats.map((seat) => seat.budgetMs)).toEqual([budgetMs - 5000, budgetMs - 5100]);
+    // the auction is over, so a further release is refused
+    expect(refusal(late, 1, { type: 'release' }, BID_AT + 5200)).toBeTruthy();
   });
 
   it('voids a three-seat auction when two hands are still the last on one tenth', () => {
@@ -151,17 +175,27 @@ describe('hold-bid rules', () => {
     const state = pressed(2, [0, 1]);
     seatAt(state, 1).budgetMs = 3000;
     const stepped = advance(state, BID_AT);
-    // the exhaustion is at 3000 into the bid; the tenth after it decides the auction
+    // the exhaustion is at 3000 into the bid; seat 0 still holds, so the auction goes on
     expect(engine.advance(stepped, BID_AT).deadline).toBe(BID_AT + 3000);
-    const exact = advance(advance(stepped, BID_AT + 3000), BID_AT + 3100);
-    const late = advance(stepped, BID_AT + 99_000);
-    expect(exact.history).toEqual([{ auction: 1, winner: 'p0', tenths: 30 }]);
+    const dry = advance(stepped, BID_AT + 3000);
+    expect(dry.phase).toBe('auction');
+    expect(seatAt(dry, 1).holding).toBe(false);
+    const exact = advance(release(dry, 0, BID_AT + 7000), BID_AT + 7100);
+    expect(exact.history).toEqual([{ auction: 1, winner: 'p0', tenths: 70 }]);
     expect(seatAt(exact, 1).budgetMs).toBe(0);
-    expect(seatAt(exact, 0).budgetMs).toBe(budgetMs - 3000);
-    // the late call settles the auction at the same instants and then moves through the pause
-    expect(late.history[0]).toEqual(exact.history[0]);
-    expect(seatAt(late, 1).budgetMs).toBe(0);
-    expect(seatAt(late, 0).budgetMs).toBe(budgetMs - 3000);
+    expect(seatAt(exact, 0).budgetMs).toBe(budgetMs - 7000);
+    // a late call lets the dry seat go at its own instant and changes nothing but the clock
+    const late = advance(stepped, BID_AT + 99_000);
+    expect(late.phase).toBe('auction');
+    expect(late.auction.releases).toEqual([{ seat: 1, at: BID_AT + 3000 }]);
+  });
+
+  it('lets go a sole hand whose budget runs out, and it takes the 표식 with that spending', () => {
+    const state = pressed(3, [0]);
+    seatAt(state, 0).budgetMs = 3000;
+    const settled = advance(advance(state, BID_AT), BID_AT + 3100);
+    expect(settled.history).toEqual([{ auction: 1, winner: 'p0', tenths: 30 }]);
+    expect(seatAt(settled, 0)).toMatchObject({ budgetMs: 0, markers: 1 });
   });
 
   it('voids the auction when two seats run dry on the same tenth', () => {
@@ -211,17 +245,20 @@ describe('hold-bid rules', () => {
     state = advance(state, BID_AT + 2000);
     const left = engine.leave(state, 0, BID_AT + 2050).state;
     expect(seatAt(left, 0).left).toBe(true);
-    const done = advance(left, BID_AT + 2100);
-    expect(done.history[0]).toMatchObject({ winner: 'p1', tenths: 20 });
+    // seat 1 still holds, so the auction goes on until it lets go
+    expect(advance(left, BID_AT + 2100).phase).toBe('auction');
+    const done = advance(release(left, 1, BID_AT + 6000), BID_AT + 6100);
+    expect(done.history[0]).toMatchObject({ winner: 'p1', tenths: 60 });
     expect(
-      refusal(advance(done, BID_AT + 2100 + resultMs), 0, { type: 'hold' }, 40_000),
+      refusal(advance(done, BID_AT + 6100 + resultMs), 0, { type: 'hold' }, 40_000),
     ).toBeTruthy();
   });
 
   it("keeps every budget out of every view until the final ranking, the viewer's own included", () => {
     let state = advance(pressed(2, [0, 1]), BID_AT);
     state = release(state, 0, BID_AT + 4000);
-    state = advance(state, BID_AT + 4100);
+    state = release(state, 1, BID_AT + 5000);
+    state = advance(state, BID_AT + 5100);
     for (const viewer of [0, 1, 'spectator'] as const) {
       const json = JSON.stringify(engine.view(state, viewer));
       expect(json).not.toContain('budget');
@@ -229,7 +266,7 @@ describe('hold-bid rules', () => {
     }
     // only the winner is announced, with how long the auction ran; the bids stay secret
     const table = (engine.view(state, 'spectator') as { table: { last: unknown } }).table;
-    expect(table.last).toEqual({ auction: 1, winner: 'p1', tenths: 40 });
+    expect(table.last).toEqual({ auction: 1, winner: 'p1', tenths: 50 });
     expect(JSON.stringify(table)).not.toContain('"p0","holding"');
   });
 
@@ -547,6 +584,34 @@ describe('hold-bid bots', () => {
     }
     // every level bid after a pause at least once, so each was compared
     expect(planned.size).toBe(BOT_LEVEL_IDS.length);
+  });
+
+  it('charges a rival the running time only for the auctions it won when a computer reads the public record', () => {
+    const level: BotLevel = 'expert';
+    const record = (winner: string) =>
+      [1, 2, 3].map((auction) => ({ auction, winner, tenths: 1000 }));
+    const sight = (history: ReturnType<typeof record>) => ({
+      level,
+      budgetMs,
+      left: 5,
+      markers: 0,
+      history,
+      seats: [
+        { id: 'p0', markers: 0 },
+        { id: 'p1', markers: 0 },
+      ],
+      self: 'p0',
+    });
+    const bids = (history: ReturnType<typeof record>) =>
+      Array.from({ length: 60 }, (_, seed) => bidOf(createRng(seed + 1), sight(history)));
+    // the rival won three auctions of 100 s: it has at most 300 s left, which a bid of 300.1 s outlasts
+    const outlast = 300_000 + tenthMs;
+    const afterRivalWon = bids(record('p1'));
+    expect(afterRivalWon).toContain(outlast);
+    for (const bid of afterRivalWon)
+      expect(bid === null || bid === outlast || bid < 150_000).toBe(true);
+    // the rival lost them: what it spent is unknown, so with two seats it is still charged nothing
+    expect(bids(record('p0')).every((bid) => bid === null || bid < 150_000)).toBe(true);
   });
 
   it('lets expert take more 표식 than beginner in at least 7 of 10 seeded two-seat matches', () => {
