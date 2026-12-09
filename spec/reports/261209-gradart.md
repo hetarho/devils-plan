@@ -1,5 +1,5 @@
 # REPORT 261209-gradart
-> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:32:19.535Z | to:- | push:main
+> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:32:19.535Z | to:2026-12-09T13:57:29.262Z | push:main
 
 ## done
 - planning T320 T321 T322 T323: completed · claude (a9d37a9df8f7)
@@ -125,6 +125,9 @@ Agent acceptance — review missing or incorrect criteria.
 | T322-hidden / integration / host (required) | Hidden information on screen: the rival's cup on the stand shows only its shade until the reveal, and a spectator sees no tray values | As the follower, watch the leader's cup land on the stand before the reveal<br>As a spectator, view the table during arranging and play | The stand shows the leader's name and shade with no number until the reveal; a spectator sees face-down cups and no cube values | not observed on screen; the model test (gradation-model.test.ts) covering hiddenCups/standOf/myCups passed | vibe check --tier task passed: vitest apps/web/src/games/gradation (17 tests with match.test.ts) | not-run |
 | gradation-duel-motion / integration / host (required) | One Gradation duel played to a result shows the table motion and effects without shifting the layout or scrolling | Start a Gradation room or practice duel and drop cubes into cups, then close the screen<br>Play a cup onto the stand each round and watch the reveal and the round winner's mark<br>Play on to a duel win and to the second win in a row<br>Repeat at 390×844 and 1280×800 in the default theme, and at 390×844 in the terminal theme | A cube drops into its cup, a played cup slides onto the stand, both cups lift only at the reveal, and the round winner is marked. The duel banner reads '<name> 대결 승리' and the match banner reads '<name> 2연승 · 승리' with the victory effect. The terminal theme stays quiet, and nothing shifts the layout or scrolls the page. | Not observed: this unit has no computer-use or browser tool. | duplication Adds no automated e2e. It is the task's own computer-use acceptance and stands in for no existing e2e coverage. | not-run |
 <!-- gusta:agent-acceptance:end -->
+- time: 25m — planning 7m/1, implementation 17m/4 (model 16m, task checks 1m), gate 0m, CI 0m, host 1m, phase gates 2m/1 (beside units); slowest T320 T321 T322 T323 7m; input 14.6M tokens, cache read 97%
+- task checks: 6 runs, 1m
 
 ## next
-- continue remaining work
+- loop stopped: scope-done
+- verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
