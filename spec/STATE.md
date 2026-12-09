@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
-| DESIGN | 15 | 15 | - | 0 |
-| GAMES | 45 | 45 | - | 0 |
+| DESIGN | 16 | 16 | - | 0 |
+| GAMES | 47 | 47 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -50,12 +50,12 @@
 | T295 | Legend evidence report: praise, episode and mechanics of the four entries | GAMES ARCH | - | todo | - |
 | T296 | Wall Go season 2 rules as a legend entry | GAMES ARCH | T293 T295 | todo | - |
 | T301 | 하나와 스물 engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
-| T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 | todo | - |
+| T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 T331 T329 | todo | - |
 | T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T301 T304 T306 | todo | - |
 | T304 | 외로운 숫자 engine, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
-| T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
+| T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 T331 | todo | - |
 | T306 | 버티는 손 engine, server hold timing, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
-| T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
+| T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 T331 | todo | - |
 | T313 | Spot the Difference: layered scene format and its build tool | GAMES DESIGN | - | todo | - |
 | T314 | Spot the Difference: the campsite redrawn as a layered scene | GAMES DESIGN | T313 | todo | - |
 | T315 | Spot the Difference: dealing a layered scene | GAMES | T313 T314 | todo | - |
@@ -64,9 +64,15 @@
 | T318 | Spot the Difference: remove the grid scene code | GAMES | T317 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
+| T329 | Fix review findings of T301 | ARCH | - | todo | - |
+| T330 | Season 2 Wall Go art: the fourth seat's green pawns | DESIGN | - | todo | - |
+| T331 | Legend games in the play shell: the entry's name and line, and the game's own progress | GAMES PLAY | - | todo | - |
+| T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
 
 ## next
 - gusta-implement-task T313
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
 - gusta-implement-task T324 T325
+- gusta-implement-task T329
+- gusta-implement-task T331 T332 T330
