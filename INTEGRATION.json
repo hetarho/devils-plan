@@ -3535,7 +3535,7 @@
       "branch": "gusta-session-start-hwdir-3d22aa9b",
       "head": "83de3f8e99b1fe682e672ac42672414c7bb10002",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-09T06:17:42.273Z",
       "agentChecks": [
         {
@@ -3780,7 +3780,8 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f"
     },
     "113007cccb8cdbf2ad8128f5": {
       "id": "113007cccb8cdbf2ad8128f5",
@@ -3793,7 +3794,7 @@
       "branch": "gusta-session-start-wallmcts-2a4899d9",
       "head": "32d360f1bbfc80945b843dd08de260d27d4d0908",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-09T06:15:38.943Z",
       "agentChecks": [
         {
@@ -3879,778 +3880,780 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f"
     }
   },
-  "gate": {
-    "token": "e825f5cb-5903-4ce0-b901-44a1a6bb1199",
-    "owner": "hwdir",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 2494174
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "2000e750bcf28fc168c644632e22557bf7a00fde",
-    "cohort": [
-      {
-        "id": "c02eb5f5220cfa0215f79ce0",
-        "tag": "hwdir",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-hwdir-3d22aa9b",
-        "head": "83de3f8e99b1fe682e672ac42672414c7bb10002",
-        "agentChecks": [
-          {
-            "id": "T265-unit-directional-scoring",
-            "scenario": "Directional scoring through one path: fixtures for both orientations, half-point rounding ties, exact answer, missing evidence, closest homonym sense and the masked-word reader",
-            "steps": [
-              "Run python3 apps/server/word-data/directional.py check in the plain interpreter, under vibe check --tier task",
-              "Run the same check in the scipy environment so the closest-sense fixture runs"
-            ],
-            "expected": "All fixtures pass: a hint to a secret differs from the reverse, x.5 half points round up, the exact answer scores 100, missing evidence scores the floor, and a homonym hint scores by its closest sense",
-            "observed": "Passed in both runs. The closest-sense fixture was skipped in the plain interpreter because scipy is missing and ran in the scipy environment.",
-            "evidence": [
-              "vibe check --tier task exit 0",
-              "directional.py check output: directional fixtures ok"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T265-unit-frozen-matrix",
-            "scenario": "Regenerate the original 500 columns through the common path and compare to the frozen reference matrix",
-            "steps": [
-              "Run build_columns for the 500 original answers using the study's cached base evidence and the evidence shards and graphs",
-              "Run directional.py compare against the reference scores.bin",
-              "Run directional.py cells on the output",
-              "Cmp the lookup against the reference association.json.gz"
-            ],
-            "expected": "Identical scores.bin digest (523d13a6…), the 3,388 non-exact cells at 95 or more match, 프랑스→파리, 빵→우유 and 의자→책상 read 95.0, and the lookup is identical",
-            "observed": "0 of 82,519,000 cells differ, sha256 523d13a64a8bcb728c8dccb7c8767559ee4b74ae7777395e4790b451e0497d2c, 3,388 transitions in both with 0 differing, the three cells read 95.0, the lookup is byte-identical (99dd7c99…450f5). An added 프랑스 column reads 파리→프랑스 96.0.",
-            "evidence": [
-              "/tmp/t265/out/scores.bin (scratch, not committed)",
-              "directional.py compare output with different 0",
-              "directional.py cells output with mismatch []"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T265-integration-build-and-klue",
-            "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
-            "steps": [
-              "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
-              "Score one added secret with the KLUE model and compare its row with a cached one"
-            ],
-            "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
-            "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T269-unit-history",
-            "scenario": "A room's six consecutive Hidden Word starts share no word. The seventh frees the first deal and keeps deals 2–6 excluded.",
-            "steps": [
-              "Two-seat casual room with the real word-compass engine on a 300-answer fixture: start, finish and rematch six times",
-              "Compare the 180 dealt words",
-              "Start a seventh time and read the exclusion handed to create"
-            ],
-            "expected": "All 180 words are distinct. The seventh start excludes 150 words, those of deals 2–6 and none from deal 1.",
-            "observed": "Passed in modes/word-history.test.ts. Practice start and 한 판 더 pass the same way.",
-            "evidence": [
-              "apps/server/src/modes/word-history.test.ts"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T269-unit-isolation",
-            "scenario": "The window does not advance for a refused or repeated start, a reconnect, a second round or another game. A new room, a restored room and a legacy room each handle it correctly.",
-            "steps": [
-              "Repeat a start while the game runs, refuse a start with too few seats, reconnect with the same tab, advance the clock to round 2, start another game",
-              "Open a new room with the same players and a tournament stage that deals Hidden Word",
-              "Restore a persisted room, a legacy room with no history, and a PGlite round trip; check the views"
-            ],
-            "expected": "The history stays unchanged in each of those cases. A new room starts empty. A restore keeps the history. A legacy room is seeded once from its held deal, or starts empty. The views never contain the history.",
-            "observed": "Passed in modes/word-history.test.ts and in the existing server suites, 125 tests in all.",
-            "evidence": [
-              "apps/server/src/modes/word-history.test.ts"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T269-integration-final",
-            "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
-            "steps": [
-              "The host runs `pnpm test` once on the final candidate",
-              "The host reads the E2E workflow result for the pushed commit"
-            ],
-            "expected": "Both pass with no regression from the room history.",
-            "observed": "Not run in this unit.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Builds, integration and full suites belong to the shared final gate.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T274-gate-rerun",
-            "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
-            "steps": [
-              "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
-              "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
-            ],
-            "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
-            "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
-            "evidence": [
-              "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
-            ],
-            "status": "not-run",
-            "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T267-shards-unit",
-            "scenario": "Sharded and contiguous score editions answer byte(hint, column) identically, and damaged editions are rejected with every file handle closed",
-            "steps": [
-              "Write an edition with uneven shards [1,127,3,64,5] and a contiguous scores.bin from the same 200x36 matrix",
-              "Read every cell forward and backward past the 128-row cache, and the first and last rows",
-              "Damage the edition in turn: truncated shard, missing shard, shard from another edition, manifest from another edition, reordered vocabulary, escaping shard path, gap between shards",
-              "Truncate a shard under an open reader, then restore it"
-            ],
-            "expected": "Both layouts return identical bytes. Every damaged edition is rejected at open and the process's open-file count is unchanged. A failed row read leaves its cache slot empty and the row reads correctly after the file is restored.",
-            "observed": "word-data.test.ts: 15 passed, including an edition written by score_shards.py and read back by the TS reader. score_shards.py selftest passed.",
-            "evidence": [
-              "vibe check --tier task passed (typecheck, prettier, eslint, vitest word-data.test.ts, score_shards.py selftest)",
-              "apps/server/src/match/word-data.test.ts"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T267-stage-task",
-            "scenario": "A staged server build carries a verifiable sharded edition and no tracked file reaches 100 MiB",
-            "steps": [
-              "Cut a trial edition from the 500-column scores.bin (2 shards)",
-              "Run pnpm run stage:data",
-              "Run score_shards.py verify on the staged edition and check-sizes on dist/word-data",
-              "Open the legacy matrix and the staged edition in the TS reader and compare cells"
-            ],
-            "expected": "The manifest, table, licenses and every shard are staged. Verify and check-sizes pass. The reader matches the legacy matrix with 0 differences.",
-            "observed": "Staged dist/word-data held both layouts, source-versions.json and the license. verify passed and check-sizes returned 0. 0 differences on sampled cells and on the first and last rows. Opening the 82 MB edition with checksums took 0.33 s, against 0.08 s for the legacy matrix. The trial edition and dist output were removed afterwards.",
-            "evidence": [
-              "manual run in the worktree on 2026-12-09, not committed"
-            ],
-            "status": "pass",
-            "reason": "Used a 500-column trial edition. The real 165,038 x 2,000 edition (330,076,000 bytes, 5 shards) does not exist until T271, so its 330 MB open time (about 1 s) is extrapolated.",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T267-image-build",
-            "scenario": "Container image build carries dist/word-data",
-            "steps": [
-              "docker build -f deploy/next/api.Dockerfile ."
-            ],
-            "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
-            "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T270-editions-unit",
-            "scenario": "Matches pinned to a score edition run side by side and replay from a snapshot",
-            "steps": [
-              "Register the original and an expanded fixture edition for the same word pair",
-              "Run two bot matches interleaved, each round-tripped through JSON at every step, and compare with solo runs",
-              "Restore a version-4 snapshot without an edition field mid-hints and finish it",
-              "Create a match for an edition that is not loaded"
-            ],
-            "expected": "Each match keeps its own scores, words, neighbors and 95% transition. The snapshot without an edition plays on the original table. An unavailable edition is refused.",
-            "observed": "Matches are pinned to their edition, and the interleaved runs are identical to the solo runs. The restored snapshot equals the uninterrupted original run. The unloaded edition throws on create and on advance. Unit and server-fixture tests passed (58 passed).",
-            "evidence": [
-              "packages/engine/test/games/word-compass.edition.test.ts",
-              "packages/engine/test/games/word-data.test.ts",
-              "apps/server/src/match/word-data.test.ts"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "113007cccb8cdbf2ad8128f5",
-        "tag": "wallmcts",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-wallmcts-2a4899d9",
-        "head": "32d360f1bbfc80945b843dd08de260d27d4d0908",
-        "agentChecks": [
-          {
-            "id": "T275-lab-parity",
-            "scenario": "The ported search plays the same move as the lab search mcts?work=60000&reuse=0&bk=10",
-            "steps": [
-              "Scratch script in /tmp/wallmcts-T275 plays 20 seeded two-seat and 5 three-seat games: the engine expert places pawns and the lab decideMove plays each move",
-              "At each move position it compares the port's searchRoots entry 0 and its whole root list (visits, mean) with the lab tree's root list"
-            ],
-            "expected": "Entry 0 equals the lab move on every position",
-            "observed": "1697 of 1697 positions had the same move, wall and break, and 1697 of 1697 had an identical full root list",
-            "evidence": [
-              "/tmp/wallmcts-T275/full.log: {positions:1697, sameMove:1697, sameList:1697}",
-              "packages/engine/test/games/boundary-search.test.ts holds 7 golden cases, 10 tests passing"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T275-timing",
-            "scenario": "How long one search call takes on the dev machine",
-            "steps": [
-              "Scratch time.mts replays all 1697 recorded positions through searchRoots alone and times each call"
-            ],
-            "expected": "About 40 ms on average and well under 0.3 s at most",
-            "observed": "Mean 36.5 ms, max 110 ms (two-seat 33.5/78.7 ms, three-seat 47.6/110 ms)",
-            "evidence": [
-              "time.mts output: all n=1697 mean=36.5 max=110"
-            ],
-            "status": "pass",
-            "reason": "",
-            "replaces": [],
-            "stage": "unit",
-            "required": true,
-            "owner": "implementer",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T275-final-gate",
-            "scenario": "Full workspace suite on the integration candidate",
-            "steps": [
-              "pnpm test on the shared final candidate"
-            ],
-            "expected": "Typecheck, lint, format check and all Vitest projects pass",
-            "observed": "Not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "The batch suite belongs to the shared final gate",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T276-full-gate",
-            "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
-            "steps": [
-              "Run pnpm test on the final integration candidate",
-              "Read the E2E workflow result for the pushed commit"
-            ],
-            "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
-            "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
-            "evidence": [
-              "spec/tasks/done/T276.wall-expert-search.md result verified line"
-            ],
-            "status": "not-run",
-            "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-09T06:17:47.057Z",
-    "deadline": "2026-12-09T07:17:35.858Z",
-    "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 222584,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "tree": "768e1e037c19bea7d8a4c0d44c568c585a6dcf8f",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
-          "",
-          "",
-          " Test Files  119 passed | 13 skipped (132)",
-          "      Tests  1332 passed | 17 skipped (1349)",
-          "   Start at  15:24:29",
-          "   Duration  141.67s (tests 82%, import 15%, transform 3%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T265-integration-build-and-klue",
-        "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
-        "steps": [
-          "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
-          "Score one added secret with the KLUE model and compare its row with a cached one"
-        ],
-        "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
-        "observed": "Not run.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "A full build from the raw fastText, dictionary, corpus and e5 inputs is hours of work and the only GPU is busy with the T271 cloze rows; the unit-stage frozen-matrix check (0 of 82,519,000 cells differ) stands.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "capable host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T269-integration-final",
-        "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
-        "steps": [
-          "The host runs `pnpm test` once on the final candidate",
-          "The host reads the E2E workflow result for the pushed commit"
-        ],
-        "expected": "Both pass with no regression from the room history.",
-        "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures), including word-history.test.ts after its PGlite test got a 30 s timeout. The E2E workflow result is read after the push and reported separately.",
-        "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T274-gate-rerun",
-        "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
-        "steps": [
-          "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
-          "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
-        ],
-        "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
-        "observed": "pnpm test on candidate d61eb51e: 119 test files passed, 13 skipped, 1,332 tests passed, 0 failures. db.test.ts and fence-steps.test.ts are among the passing files (they ran and failed in phase gate 1, so they are not skipped).",
-        "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T267-image-build",
-        "scenario": "Container image build carries dist/word-data",
-        "steps": [
-          "docker build -f deploy/next/api.Dockerfile ."
-        ],
-        "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
-        "observed": "Not run locally.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The deploy workflow builds deploy/next/api.Dockerfile on the push to main; the Dockerfile changed only in a comment and stage:data feeds the existing COPY.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T275-final-gate",
-        "scenario": "Full workspace suite on the integration candidate",
-        "steps": [
-          "pnpm test on the shared final candidate"
-        ],
-        "expected": "Typecheck, lint, format check and all Vitest projects pass",
-        "observed": "pnpm test (typecheck, lint, format check, all Vitest projects) passed on candidate d61eb51e in 223 s: 1,332 tests passed, 0 failures.",
-        "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "T276-full-gate",
-        "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
-        "steps": [
-          "Run pnpm test on the final integration candidate",
-          "Read the E2E workflow result for the pushed commit"
-        ],
-        "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
-        "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures). The E2E workflow runs on the pushed commit after landing and does not gate the deploy (ARCH-3); its result is read after the push and reported separately.",
-        "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "duplicationReason": ""
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "531e0ca70091855b8515b06412ccc92532ae7f27",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": false,
-            "exitCode": 1,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 232804,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "531e0ca70091855b8515b06412ccc92532ae7f27",
-            "tree": "30ff797b0b527f038d0f324d0f22340615ef3409",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-fb5117ab-811d-48f5-90ee-b8a90e2dd1aa.log",
-            "tail": [
-              "",
-              " Test Files  2 failed | 117 passed | 13 skipped (132)",
-              "      Tests  3 failed | 1329 passed | 17 skipped (1349)",
-              "   Start at  15:19:32",
-              "   Duration  140.64s (tests 83%, import 14%, transform 3%)",
-              "",
-              " ELIFECYCLE  Command failed with exit code 1.",
-              " ELIFECYCLE  Test failed. See above for more details."
-            ],
-            "failedTests": [
-              "× deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds 5298ms",
-              "× deals every shape within 50 ms at the 95th percentile over 200 seeds 5085ms",
-              "× writes the room and its history in one row and reads both back from PostgreSQL 8186ms",
-              "FAIL  |server| apps/server/src/modes/word-history.test.ts > Hidden Word history across restores (ARCH-9) > writes the room and its history in one row and reads both back from PostgreSQL",
-              "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds",
-              "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals every shape within 50 ms at the 95th percentile over 200 seeds"
-            ],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-09T06:21:54.447Z",
-        "agentChecks": [
-          {
-            "id": "T265-integration-build-and-klue",
-            "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
-            "steps": [
-              "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
-              "Score one added secret with the KLUE model and compare its row with a cached one"
-            ],
-            "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
-            "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T269-integration-final",
-            "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
-            "steps": [
-              "The host runs `pnpm test` once on the final candidate",
-              "The host reads the E2E workflow result for the pushed commit"
-            ],
-            "expected": "Both pass with no regression from the room history.",
-            "observed": "Not run in this unit.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Builds, integration and full suites belong to the shared final gate.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T274-gate-rerun",
-            "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
-            "steps": [
-              "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
-              "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
-            ],
-            "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
-            "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
-            "evidence": [
-              "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
-            ],
-            "status": "not-run",
-            "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T267-image-build",
-            "scenario": "Container image build carries dist/word-data",
-            "steps": [
-              "docker build -f deploy/next/api.Dockerfile ."
-            ],
-            "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
-            "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T275-final-gate",
-            "scenario": "Full workspace suite on the integration candidate",
-            "steps": [
-              "pnpm test on the shared final candidate"
-            ],
-            "expected": "Typecheck, lint, format check and all Vitest projects pass",
-            "observed": "Not run in this unit",
-            "evidence": [],
-            "status": "not-run",
-            "reason": "The batch suite belongs to the shared final gate",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T276-full-gate",
-            "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
-            "steps": [
-              "Run pnpm test on the final integration candidate",
-              "Read the E2E workflow result for the pushed commit"
-            ],
-            "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
-            "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
-            "evidence": [
-              "spec/tasks/done/T276.wall-expert-search.md result verified line"
-            ],
-            "status": "not-run",
-            "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ]
-      },
-      {
-        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 222584,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
-            "tree": "768e1e037c19bea7d8a4c0d44c568c585a6dcf8f",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
-              "",
-              "",
-              " Test Files  119 passed | 13 skipped (132)",
-              "      Tests  1332 passed | 17 skipped (1349)",
-              "   Start at  15:24:29",
-              "   Duration  141.67s (tests 82%, import 15%, transform 3%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-09T06:26:52.013Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
-    "branch": "integration/e825f5cb-5903-4ce0-b901-44a1a6bb1199",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+      "owner": "hwdir",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 2494174
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "2000e750bcf28fc168c644632e22557bf7a00fde",
+      "cohort": [
+        {
+          "id": "c02eb5f5220cfa0215f79ce0",
+          "tag": "hwdir",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-hwdir-3d22aa9b",
+          "head": "83de3f8e99b1fe682e672ac42672414c7bb10002",
+          "agentChecks": [
+            {
+              "id": "T265-unit-directional-scoring",
+              "scenario": "Directional scoring through one path: fixtures for both orientations, half-point rounding ties, exact answer, missing evidence, closest homonym sense and the masked-word reader",
+              "steps": [
+                "Run python3 apps/server/word-data/directional.py check in the plain interpreter, under vibe check --tier task",
+                "Run the same check in the scipy environment so the closest-sense fixture runs"
+              ],
+              "expected": "All fixtures pass: a hint to a secret differs from the reverse, x.5 half points round up, the exact answer scores 100, missing evidence scores the floor, and a homonym hint scores by its closest sense",
+              "observed": "Passed in both runs. The closest-sense fixture was skipped in the plain interpreter because scipy is missing and ran in the scipy environment.",
+              "evidence": [
+                "vibe check --tier task exit 0",
+                "directional.py check output: directional fixtures ok"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T265-unit-frozen-matrix",
+              "scenario": "Regenerate the original 500 columns through the common path and compare to the frozen reference matrix",
+              "steps": [
+                "Run build_columns for the 500 original answers using the study's cached base evidence and the evidence shards and graphs",
+                "Run directional.py compare against the reference scores.bin",
+                "Run directional.py cells on the output",
+                "Cmp the lookup against the reference association.json.gz"
+              ],
+              "expected": "Identical scores.bin digest (523d13a6…), the 3,388 non-exact cells at 95 or more match, 프랑스→파리, 빵→우유 and 의자→책상 read 95.0, and the lookup is identical",
+              "observed": "0 of 82,519,000 cells differ, sha256 523d13a64a8bcb728c8dccb7c8767559ee4b74ae7777395e4790b451e0497d2c, 3,388 transitions in both with 0 differing, the three cells read 95.0, the lookup is byte-identical (99dd7c99…450f5). An added 프랑스 column reads 파리→프랑스 96.0.",
+              "evidence": [
+                "/tmp/t265/out/scores.bin (scratch, not committed)",
+                "directional.py compare output with different 0",
+                "directional.py cells output with mismatch []"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T265-integration-build-and-klue",
+              "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
+              "steps": [
+                "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
+                "Score one added secret with the KLUE model and compare its row with a cached one"
+              ],
+              "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
+              "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T269-unit-history",
+              "scenario": "A room's six consecutive Hidden Word starts share no word. The seventh frees the first deal and keeps deals 2–6 excluded.",
+              "steps": [
+                "Two-seat casual room with the real word-compass engine on a 300-answer fixture: start, finish and rematch six times",
+                "Compare the 180 dealt words",
+                "Start a seventh time and read the exclusion handed to create"
+              ],
+              "expected": "All 180 words are distinct. The seventh start excludes 150 words, those of deals 2–6 and none from deal 1.",
+              "observed": "Passed in modes/word-history.test.ts. Practice start and 한 판 더 pass the same way.",
+              "evidence": [
+                "apps/server/src/modes/word-history.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T269-unit-isolation",
+              "scenario": "The window does not advance for a refused or repeated start, a reconnect, a second round or another game. A new room, a restored room and a legacy room each handle it correctly.",
+              "steps": [
+                "Repeat a start while the game runs, refuse a start with too few seats, reconnect with the same tab, advance the clock to round 2, start another game",
+                "Open a new room with the same players and a tournament stage that deals Hidden Word",
+                "Restore a persisted room, a legacy room with no history, and a PGlite round trip; check the views"
+              ],
+              "expected": "The history stays unchanged in each of those cases. A new room starts empty. A restore keeps the history. A legacy room is seeded once from its held deal, or starts empty. The views never contain the history.",
+              "observed": "Passed in modes/word-history.test.ts and in the existing server suites, 125 tests in all.",
+              "evidence": [
+                "apps/server/src/modes/word-history.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T269-integration-final",
+              "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
+              "steps": [
+                "The host runs `pnpm test` once on the final candidate",
+                "The host reads the E2E workflow result for the pushed commit"
+              ],
+              "expected": "Both pass with no regression from the room history.",
+              "observed": "Not run in this unit.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Builds, integration and full suites belong to the shared final gate.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T274-gate-rerun",
+              "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
+              "steps": [
+                "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
+                "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
+              ],
+              "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
+              "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
+              "evidence": [
+                "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
+              ],
+              "status": "not-run",
+              "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T267-shards-unit",
+              "scenario": "Sharded and contiguous score editions answer byte(hint, column) identically, and damaged editions are rejected with every file handle closed",
+              "steps": [
+                "Write an edition with uneven shards [1,127,3,64,5] and a contiguous scores.bin from the same 200x36 matrix",
+                "Read every cell forward and backward past the 128-row cache, and the first and last rows",
+                "Damage the edition in turn: truncated shard, missing shard, shard from another edition, manifest from another edition, reordered vocabulary, escaping shard path, gap between shards",
+                "Truncate a shard under an open reader, then restore it"
+              ],
+              "expected": "Both layouts return identical bytes. Every damaged edition is rejected at open and the process's open-file count is unchanged. A failed row read leaves its cache slot empty and the row reads correctly after the file is restored.",
+              "observed": "word-data.test.ts: 15 passed, including an edition written by score_shards.py and read back by the TS reader. score_shards.py selftest passed.",
+              "evidence": [
+                "vibe check --tier task passed (typecheck, prettier, eslint, vitest word-data.test.ts, score_shards.py selftest)",
+                "apps/server/src/match/word-data.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T267-stage-task",
+              "scenario": "A staged server build carries a verifiable sharded edition and no tracked file reaches 100 MiB",
+              "steps": [
+                "Cut a trial edition from the 500-column scores.bin (2 shards)",
+                "Run pnpm run stage:data",
+                "Run score_shards.py verify on the staged edition and check-sizes on dist/word-data",
+                "Open the legacy matrix and the staged edition in the TS reader and compare cells"
+              ],
+              "expected": "The manifest, table, licenses and every shard are staged. Verify and check-sizes pass. The reader matches the legacy matrix with 0 differences.",
+              "observed": "Staged dist/word-data held both layouts, source-versions.json and the license. verify passed and check-sizes returned 0. 0 differences on sampled cells and on the first and last rows. Opening the 82 MB edition with checksums took 0.33 s, against 0.08 s for the legacy matrix. The trial edition and dist output were removed afterwards.",
+              "evidence": [
+                "manual run in the worktree on 2026-12-09, not committed"
+              ],
+              "status": "pass",
+              "reason": "Used a 500-column trial edition. The real 165,038 x 2,000 edition (330,076,000 bytes, 5 shards) does not exist until T271, so its 330 MB open time (about 1 s) is extrapolated.",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T267-image-build",
+              "scenario": "Container image build carries dist/word-data",
+              "steps": [
+                "docker build -f deploy/next/api.Dockerfile ."
+              ],
+              "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
+              "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T270-editions-unit",
+              "scenario": "Matches pinned to a score edition run side by side and replay from a snapshot",
+              "steps": [
+                "Register the original and an expanded fixture edition for the same word pair",
+                "Run two bot matches interleaved, each round-tripped through JSON at every step, and compare with solo runs",
+                "Restore a version-4 snapshot without an edition field mid-hints and finish it",
+                "Create a match for an edition that is not loaded"
+              ],
+              "expected": "Each match keeps its own scores, words, neighbors and 95% transition. The snapshot without an edition plays on the original table. An unavailable edition is refused.",
+              "observed": "Matches are pinned to their edition, and the interleaved runs are identical to the solo runs. The restored snapshot equals the uninterrupted original run. The unloaded edition throws on create and on advance. Unit and server-fixture tests passed (58 passed).",
+              "evidence": [
+                "packages/engine/test/games/word-compass.edition.test.ts",
+                "packages/engine/test/games/word-data.test.ts",
+                "apps/server/src/match/word-data.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "113007cccb8cdbf2ad8128f5",
+          "tag": "wallmcts",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-wallmcts-2a4899d9",
+          "head": "32d360f1bbfc80945b843dd08de260d27d4d0908",
+          "agentChecks": [
+            {
+              "id": "T275-lab-parity",
+              "scenario": "The ported search plays the same move as the lab search mcts?work=60000&reuse=0&bk=10",
+              "steps": [
+                "Scratch script in /tmp/wallmcts-T275 plays 20 seeded two-seat and 5 three-seat games: the engine expert places pawns and the lab decideMove plays each move",
+                "At each move position it compares the port's searchRoots entry 0 and its whole root list (visits, mean) with the lab tree's root list"
+              ],
+              "expected": "Entry 0 equals the lab move on every position",
+              "observed": "1697 of 1697 positions had the same move, wall and break, and 1697 of 1697 had an identical full root list",
+              "evidence": [
+                "/tmp/wallmcts-T275/full.log: {positions:1697, sameMove:1697, sameList:1697}",
+                "packages/engine/test/games/boundary-search.test.ts holds 7 golden cases, 10 tests passing"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T275-timing",
+              "scenario": "How long one search call takes on the dev machine",
+              "steps": [
+                "Scratch time.mts replays all 1697 recorded positions through searchRoots alone and times each call"
+              ],
+              "expected": "About 40 ms on average and well under 0.3 s at most",
+              "observed": "Mean 36.5 ms, max 110 ms (two-seat 33.5/78.7 ms, three-seat 47.6/110 ms)",
+              "evidence": [
+                "time.mts output: all n=1697 mean=36.5 max=110"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "implementer",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T275-final-gate",
+              "scenario": "Full workspace suite on the integration candidate",
+              "steps": [
+                "pnpm test on the shared final candidate"
+              ],
+              "expected": "Typecheck, lint, format check and all Vitest projects pass",
+              "observed": "Not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The batch suite belongs to the shared final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T276-full-gate",
+              "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+              "steps": [
+                "Run pnpm test on the final integration candidate",
+                "Read the E2E workflow result for the pushed commit"
+              ],
+              "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+              "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+              "evidence": [
+                "spec/tasks/done/T276.wall-expert-search.md result verified line"
+              ],
+              "status": "not-run",
+              "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-09T06:27:54.207Z",
+      "deadline": "2026-12-09T07:17:35.858Z",
+      "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 222584,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "tree": "768e1e037c19bea7d8a4c0d44c568c585a6dcf8f",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+            "",
+            "",
+            " Test Files  119 passed | 13 skipped (132)",
+            "      Tests  1332 passed | 17 skipped (1349)",
+            "   Start at  15:24:29",
+            "   Duration  141.67s (tests 82%, import 15%, transform 3%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T265-integration-build-and-klue",
+          "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
+          "steps": [
+            "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
+            "Score one added secret with the KLUE model and compare its row with a cached one"
+          ],
+          "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
+          "observed": "Not run.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "A full build from the raw fastText, dictionary, corpus and e5 inputs is hours of work and the only GPU is busy with the T271 cloze rows; the unit-stage frozen-matrix check (0 of 82,519,000 cells differ) stands.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T269-integration-final",
+          "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
+          "steps": [
+            "The host runs `pnpm test` once on the final candidate",
+            "The host reads the E2E workflow result for the pushed commit"
+          ],
+          "expected": "Both pass with no regression from the room history.",
+          "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures), including word-history.test.ts after its PGlite test got a 30 s timeout. The E2E workflow result is read after the push and reported separately.",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T274-gate-rerun",
+          "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
+          "steps": [
+            "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
+            "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
+          ],
+          "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
+          "observed": "pnpm test on candidate d61eb51e: 119 test files passed, 13 skipped, 1,332 tests passed, 0 failures. db.test.ts and fence-steps.test.ts are among the passing files (they ran and failed in phase gate 1, so they are not skipped).",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T267-image-build",
+          "scenario": "Container image build carries dist/word-data",
+          "steps": [
+            "docker build -f deploy/next/api.Dockerfile ."
+          ],
+          "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
+          "observed": "Not run locally.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The deploy workflow builds deploy/next/api.Dockerfile on the push to main; the Dockerfile changed only in a comment and stage:data feeds the existing COPY.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T275-final-gate",
+          "scenario": "Full workspace suite on the integration candidate",
+          "steps": [
+            "pnpm test on the shared final candidate"
+          ],
+          "expected": "Typecheck, lint, format check and all Vitest projects pass",
+          "observed": "pnpm test (typecheck, lint, format check, all Vitest projects) passed on candidate d61eb51e in 223 s: 1,332 tests passed, 0 failures.",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T276-full-gate",
+          "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+          "steps": [
+            "Run pnpm test on the final integration candidate",
+            "Read the E2E workflow result for the pushed commit"
+          ],
+          "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+          "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures). The E2E workflow runs on the pushed commit after landing and does not gate the deploy (ARCH-3); its result is read after the push and reported separately.",
+          "evidence": [
+            "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "duplicationReason": ""
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "531e0ca70091855b8515b06412ccc92532ae7f27",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": false,
+              "exitCode": 1,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 232804,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "531e0ca70091855b8515b06412ccc92532ae7f27",
+              "tree": "30ff797b0b527f038d0f324d0f22340615ef3409",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-fb5117ab-811d-48f5-90ee-b8a90e2dd1aa.log",
+              "tail": [
+                "",
+                " Test Files  2 failed | 117 passed | 13 skipped (132)",
+                "      Tests  3 failed | 1329 passed | 17 skipped (1349)",
+                "   Start at  15:19:32",
+                "   Duration  140.64s (tests 83%, import 14%, transform 3%)",
+                "",
+                " ELIFECYCLE  Command failed with exit code 1.",
+                " ELIFECYCLE  Test failed. See above for more details."
+              ],
+              "failedTests": [
+                "× deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds 5298ms",
+                "× deals every shape within 50 ms at the 95th percentile over 200 seeds 5085ms",
+                "× writes the room and its history in one row and reads both back from PostgreSQL 8186ms",
+                "FAIL  |server| apps/server/src/modes/word-history.test.ts > Hidden Word history across restores (ARCH-9) > writes the room and its history in one row and reads both back from PostgreSQL",
+                "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds",
+                "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals every shape within 50 ms at the 95th percentile over 200 seeds"
+              ],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-09T06:21:54.447Z",
+          "agentChecks": [
+            {
+              "id": "T265-integration-build-and-klue",
+              "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
+              "steps": [
+                "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
+                "Score one added secret with the KLUE model and compare its row with a cached one"
+              ],
+              "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
+              "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T269-integration-final",
+              "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
+              "steps": [
+                "The host runs `pnpm test` once on the final candidate",
+                "The host reads the E2E workflow result for the pushed commit"
+              ],
+              "expected": "Both pass with no regression from the room history.",
+              "observed": "Not run in this unit.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Builds, integration and full suites belong to the shared final gate.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T274-gate-rerun",
+              "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
+              "steps": [
+                "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
+                "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
+              ],
+              "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
+              "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
+              "evidence": [
+                "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
+              ],
+              "status": "not-run",
+              "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T267-image-build",
+              "scenario": "Container image build carries dist/word-data",
+              "steps": [
+                "docker build -f deploy/next/api.Dockerfile ."
+              ],
+              "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
+              "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T275-final-gate",
+              "scenario": "Full workspace suite on the integration candidate",
+              "steps": [
+                "pnpm test on the shared final candidate"
+              ],
+              "expected": "Typecheck, lint, format check and all Vitest projects pass",
+              "observed": "Not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The batch suite belongs to the shared final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T276-full-gate",
+              "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+              "steps": [
+                "Run pnpm test on the final integration candidate",
+                "Read the E2E workflow result for the pushed commit"
+              ],
+              "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+              "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+              "evidence": [
+                "spec/tasks/done/T276.wall-expert-search.md result verified line"
+              ],
+              "status": "not-run",
+              "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ]
+        },
+        {
+          "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 222584,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
+              "tree": "768e1e037c19bea7d8a4c0d44c568c585a6dcf8f",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+                "",
+                "",
+                " Test Files  119 passed | 13 skipped (132)",
+                "      Tests  1332 passed | 17 skipped (1349)",
+                "   Start at  15:24:29",
+                "   Duration  141.67s (tests 82%, import 15%, transform 3%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-09T06:26:52.013Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+      "branch": "integration/e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
       "owner": "wallai",
@@ -12208,1023 +12211,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
       "branch": "integration/eea29020-a63a-46d4-aac3-af4f3deb1210",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "0c84ba38-281b-45c0-a04c-bb572384cb0b",
-      "owner": "gate",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 84067
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-      "cohort": [
-        {
-          "id": "f75dba452c7d95d1aa751160",
-          "tag": "gate",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-gate-5e3914ec",
-          "head": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-          "agentChecks": [
-            {
-              "id": "T135-golden-shelf",
-              "scenario": "The shelf engine reproduces every legacy golden record, restores midway from JSON and refuses an illegal move with the legacy reason",
-              "steps": [
-                "Replay the 4 shelf golden records (2 and 3 seats, easy and hard bots) through expectGolden, plain and with the state round-tripped through JSON",
-                "Restore the state in the placement phase, advance it, and compare it with the live state",
-                "Send a pass from a waiting seat and a move from a seat that does not exist, then compare the state with its copy from before"
-              ],
-              "expected": "All views and results match at every step; the waiting seat gets 내 차례가 되면 바위를 올릴 수 있어요.; the unknown seat gets the legacy unavailable text; the state is unchanged",
-              "observed": "packages/engine/test/games/shelf.test.ts: 11 passed. packages/contracts/src/games/shelf.test.ts: 3 passed. vibe check --tier task (pnpm run --if-present typecheck) ok.",
-              "evidence": [
-                "packages/engine/test/games/shelf.test.ts",
-                "packages/contracts/src/games/shelf.test.ts"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T135-integration",
-              "scenario": "Heavy 13 room flow through the server and web",
-              "steps": [
-                "Not run: this unit has no integration tool and the port has no web or server screen yet"
-              ],
-              "expected": "Left to the shared final gate",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-ac1-legacy-side-by-side",
-              "scenario": "Heavy 13 phases match the legacy screen at 390×664, 844×390 and 1280×800 without page scroll",
-              "steps": [
-                "Start the legacy server on port 4180 and the workspace e2e stack",
-                "Play the same two-human room flow on each",
-                "At each viewport, record the table text and the page scroll for the select, reveal, place and finished phases"
-              ],
-              "expected": "Same text and controls in every phase, no page scroll",
-              "observed": "Table text identical in all four phases at all three sizes. Page scroll was 0 everywhere after the fix for leftover flying-rock copies, which had caused 296 px of scroll at the finished state. Stand height differs by 2–6 px because of the shell status strip. Screenshots compared by eye for select and place only.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts",
-                "spec/tasks/done/T168.web-heavy.md"
-              ],
-              "status": "pass",
-              "reason": "Playwright driver with throwaway probes, deleted after use; not a computer-use observation",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-ac2-controls-warning-motion",
-              "scenario": "Controls send the legacy actions, a rejected action shows the private warning, reduced motion keeps the information",
-              "steps": [
-                "Capture the select, pass and place action bodies on the legacy and workspace servers",
-                "Run the full flow with reducedMotion set to reduce"
-              ],
-              "expected": "Same action bodies; same text with reduced motion",
-              "observed": "The select bodies are equal. The new pass frame was observed. The legacy pass and place bodies were read from public/heavy-view.js, not captured. The full flow ran and showed the same text under reduced motion. The rejected-action private warning was not provoked for this game; it goes through the shell's PLAY-8 path.",
-              "evidence": [
-                "spec/tasks/done/T168.web-heavy.md"
-              ],
-              "status": "pass",
-              "reason": "Partly code-read; the rejected-action warning is unobserved for this game",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-shelf-e2e-final-suite",
-              "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-              "steps": [
-                "Collect with pnpm run e2e --list",
-                "Run the spec in the final Chromium suite"
-              ],
-              "expected": "Both sessions reach the ranking with the same standings",
-              "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts"
-              ],
-              "status": "not-run",
-              "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-two-seats",
-              "scenario": "Russian Roulette: two seats, turn gating, public versus private checks, play to the result (GAMES-9, ARCH-4)",
-              "steps": [
-                "Two players enter a casual room; the host starts 러시안 룰렛",
-                "Both sessions show 16 credits; only the seat on turn has the 도구 사용 button and the other seat's tool tray is inert",
-                "The seat on turn runs a public check; both sessions show the action chip and only the actor's credits drop",
-                "The other seat runs a private check; its owner sees 비공개 확인, the first seat sees only 비공개 행동",
-                "Play public checks until a seat runs out of credits; both hubs show the result and the stamps"
-              ],
-              "expected": "Only the seat on turn can spend, public actions reach both sessions, private details stay with their owner, and the match resolves into results on both screens.",
-              "observed": "Passed in Chromium against the local e2e stack (14.7 s). A layout probe at 390×664, 844×390 and 1280×800 with reduced motion on showed no page scroll and the ring, tool tray and apply button inside the viewport.",
-              "evidence": [
-                "tests/e2e/games/circuit.spec.ts",
-                "playwright test --project=chromium tests/e2e/games/circuit.spec.ts: 1 passed"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "worker",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-final-gate",
-              "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-              "steps": [
-                "Run pnpm run --if-present e2e on the final integration candidate",
-                "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-              ],
-              "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-              "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "3815886abf701e68d409e53e",
-          "tag": "rbld",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-rbld-0936426d",
-          "status": "paused",
-          "at": "2026-12-07T11:06:28.113Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "7814afffb68b03a316e6dc22",
-          "tag": "start",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-start-34c41dc5",
-          "status": "paused",
-          "at": "2026-12-07T13:15:19.876Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "1fbc4a04a7d592cc38dc5547",
-          "tag": "night",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-night-7c249206",
-          "status": "paused",
-          "at": "2026-12-07T16:39:48.297Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "c09e87292053e9fd693c9deb",
-          "tag": "dawn",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-dawn-9c14c8bc",
-          "status": "paused",
-          "at": "2026-12-07T17:40:58.180Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-07T19:23:40.578Z",
-      "deadline": "2026-12-08T07:00:00+09:00",
-      "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-      "checks": [
-        {
-          "command": "pnpm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 72232,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-761eeefd-d770-4367-9149-965bad9fb3bd.log",
-          "tail": [
-            "",
-            " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-            "",
-            "",
-            " Test Files  94 passed (94)",
-            "      Tests  873 passed | 4 skipped (877)",
-            "   Start at  04:14:09",
-            "   Duration  43.88s (tests 84%, import 8%, transform 8%)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        },
-        {
-          "command": "pnpm run --if-present e2e",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 495593,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
-          "tail": [
-            "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.6s)",
-            "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.6s)",
-            "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
-            "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (834ms)",
-            "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
-            "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
-            "",
-            "  35 passed (8.2m)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [
-        {
-          "id": "T135-integration",
-          "scenario": "Heavy 13 room flow through the server and web",
-          "steps": [
-            "Not run: this unit has no integration tool and the port has no web or server screen yet"
-          ],
-          "expected": "Left to the shared final gate",
-          "observed": "The Heavy 13 browser scenario drove the real room server and web client through both sets and showed the same final standing to two seats.",
-          "evidence": [
-            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
-            "tests/e2e/games/shelf.spec.ts"
-          ],
-          "status": "pass",
-          "reason": "",
-          "replaces": [],
-          "stage": "integration",
-          "required": false,
-          "owner": "host",
-          "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "duplicationReason": ""
-        },
-        {
-          "id": "T168-shelf-e2e-final-suite",
-          "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-          "steps": [
-            "Collect with pnpm run e2e --list",
-            "Run the spec in the final Chromium suite"
-          ],
-          "expected": "Both sessions reach the ranking with the same standings",
-          "observed": "Chromium on the fixed candidate played 14 rounds. Both seats committed rocks and chips, opened the second set and received the same sorted standings and penalty totals.",
-          "evidence": [
-            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
-            "tests/e2e/games/shelf.spec.ts"
-          ],
-          "status": "pass",
-          "reason": "",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "capable host",
-          "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "duplicationReason": ""
-        },
-        {
-          "id": "T169-circuit-final-gate",
-          "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-          "steps": [
-            "Run pnpm run --if-present e2e on the final integration candidate",
-            "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-          ],
-          "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-          "observed": "The Chromium suite and the WebKit Roulette scenario passed on this candidate. Both local servers used seed 12345678 and the same seats. At 390×664, 844×390 and 1280×800 I compared tool selection, public check, masked and owner views of a private check, rotation, exchange and tile reveal. Text for the phase and the outcomes agreed, with the two adjacent tile numbers listed in a different order in the exchange hint. The React game has larger controls and the shared information panel. The board and action controls fit each viewport without page scroll after layout settled.",
-          "evidence": [
-            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/circuit-candidate-webkit.log",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual-candidate.log",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/legacy.json",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate.json",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-private-masked-390x664.png",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-exchange-844x390.png",
-            "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b/.tmp/roulette-visual/candidate-result-1280x800.png"
-          ],
-          "status": "pass",
-          "reason": "",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "host",
-          "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "duplicationReason": ""
-        }
-      ],
-      "rounds": [
-        {
-          "candidate": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 81316,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-              "tree": "fa4d98e19deec6940657ee47561e55916598ba02",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-b736392d-5bfd-4e31-8ccd-4261949e8728.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  03:13:51",
-                "   Duration  44.55s (tests 83%, transform 9%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 1208608,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "341b2e66c2e6e573d1da076c92e297e0b20f7613",
-              "tree": "fa4d98e19deec6940657ee47561e55916598ba02",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-f736eec0-3b7a-49e8-ba88-8e2fdff73f3e.log",
-              "tail": [
-                "    [chromium] › tests/e2e/games/gradation.spec.ts:17:1 › seats hide their cubes, the other sees only a colour on the stand and both finish a round ",
-                "    [chromium] › tests/e2e/games/link-auction.spec.ts:9:1 › the selector marks three points, both seats bid and the stone shows on both boards ",
-                "    [chromium] › tests/e2e/games/magic.spec.ts:11:1 › the challenger places and takes back a tile; the other seat sees only the status ",
-                "    [chromium] › tests/e2e/games/market.spec.ts:7:1 › each seat buys a stock, finishes trading and the round moves on for both ",
-                "    [chromium] › tests/e2e/games/piece-fit.spec.ts:8:1 › a piece is placed in the frame, an early buzz passes nobody and the other seat sees only the order ",
-                "  1 skipped",
-                "  23 passed (20.1m)",
-                " ELIFECYCLE  Command failed with exit code 1."
-              ],
-              "failedTests": [
-                "1) [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both",
-                "2) [chromium] › tests/e2e/games/boundary.spec.ts:9:1 › two players place pawns in turn and each pawn shows on both boards",
-                "3) [chromium] › tests/e2e/games/branch-choice.spec.ts:8:1 › both seats cast the first two private votes and the table moves on together",
-                "4) [chromium] › tests/e2e/games/color-path.spec.ts:8:1 › a placed colour end shows on both screens and turns the move over to the other seat",
-                "5) [chromium] › tests/e2e/games/draw-limit.spec.ts:22:1 › two seats play one hand and the public log and next hand show on both screens",
-                "6) [chromium] › tests/e2e/games/gem-exchange.spec.ts:7:1 › both seats seal the first-player auction and the exchange table opens for both",
-                "7) [chromium] › tests/e2e/games/gradation.spec.ts:17:1 › seats hide their cubes, the other sees only a colour on the stand and both finish a round",
-                "8) [chromium] › tests/e2e/games/link-auction.spec.ts:9:1 › the selector marks three points, both seats bid and the stone shows on both boards",
-                "9) [chromium] › tests/e2e/games/magic.spec.ts:11:1 › the challenger places and takes back a tile; the other seat sees only the status",
-                "10) [chromium] › tests/e2e/games/market.spec.ts:7:1 › each seat buys a stock, finishes trading and the round moves on for both",
-                "11) [chromium] › tests/e2e/games/piece-fit.spec.ts:8:1 › a piece is placed in the frame, an early buzz passes nobody and the other seat sees only the order"
-              ],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-07T18:34:47.715Z",
-          "agentChecks": [
-            {
-              "id": "T135-integration",
-              "scenario": "Heavy 13 room flow through the server and web",
-              "steps": [
-                "Not run: this unit has no integration tool and the port has no web or server screen yet"
-              ],
-              "expected": "Left to the shared final gate",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-shelf-e2e-final-suite",
-              "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-              "steps": [
-                "Collect with pnpm run e2e --list",
-                "Run the spec in the final Chromium suite"
-              ],
-              "expected": "Both sessions reach the ranking with the same standings",
-              "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts"
-              ],
-              "status": "not-run",
-              "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-final-gate",
-              "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-              "steps": [
-                "Run pnpm run --if-present e2e on the final integration candidate",
-                "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-              ],
-              "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-              "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "03fe7ae9b51d5357d6d4344559720d132d268716",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 74025,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
-              "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-fe939d24-595c-463e-914a-21ca3512dcbb.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  03:54:55",
-                "   Duration  43.73s (tests 83%, transform 9%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": true,
-              "stale": false,
-              "ms": 6692,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "03fe7ae9b51d5357d6d4344559720d132d268716",
-              "tree": "99f02969981ced1538ea0d2df4e0a2676b6e06e6",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-24a7c673-d9b0-405d-8e9f-46e603382d79.log",
-              "tail": [
-                "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
-                "[WebServer] 두뇌게임 API · http://127.0.0.1:4811 · e2e",
-                "[WebServer] e2e stack · http://127.0.0.1:4810 · data /var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/devils-plan-e2e-TPwZdG",
-                "",
-                "Running 35 tests using 1 worker",
-                "",
-                "(node:67601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-                "(Use `node --trace-warnings ...` to show where the warning was created)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": true,
-                "escalated": true
-              }
-            }
-          ],
-          "at": "2026-12-07T18:55:48.779Z",
-          "agentChecks": [
-            {
-              "id": "T135-integration",
-              "scenario": "Heavy 13 room flow through the server and web",
-              "steps": [
-                "Not run: this unit has no integration tool and the port has no web or server screen yet"
-              ],
-              "expected": "Left to the shared final gate",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-shelf-e2e-final-suite",
-              "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-              "steps": [
-                "Collect with pnpm run e2e --list",
-                "Run the spec in the final Chromium suite"
-              ],
-              "expected": "Both sessions reach the ranking with the same standings",
-              "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts"
-              ],
-              "status": "not-run",
-              "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-final-gate",
-              "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-              "steps": [
-                "Run pnpm run --if-present e2e on the final integration candidate",
-                "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-              ],
-              "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-              "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 72685,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
-              "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7f4885f3-ff8e-4338-a602-0b3647b03afe.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  03:57:33",
-                "   Duration  43.86s (tests 83%, transform 8%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 537311,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "dc29c7f3f1f8c7b68592ce6f18e3dbdb02ae88ff",
-              "tree": "e8e32e29bd9a0f6598ee0fc26b0384ba823e2ab9",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-42b1634c-ec1a-496e-9a73-04ab15a173f2.log",
-              "tail": [
-                "",
-                "    ────────────────────────────────────────────────────────────────────────────────────────────────",
-                "",
-                "  2 failed",
-                "    [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running ",
-                "    [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both ",
-                "  33 passed (8.9m)",
-                " ELIFECYCLE  Command failed with exit code 1."
-              ],
-              "failedTests": [
-                "1) [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running",
-                "2) [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both"
-              ],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-07T19:07:16.927Z",
-          "agentChecks": [
-            {
-              "id": "T135-integration",
-              "scenario": "Heavy 13 room flow through the server and web",
-              "steps": [
-                "Not run: this unit has no integration tool and the port has no web or server screen yet"
-              ],
-              "expected": "Left to the shared final gate",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-shelf-e2e-final-suite",
-              "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-              "steps": [
-                "Collect with pnpm run e2e --list",
-                "Run the spec in the final Chromium suite"
-              ],
-              "expected": "Both sessions reach the ranking with the same standings",
-              "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts"
-              ],
-              "status": "not-run",
-              "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-final-gate",
-              "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-              "steps": [
-                "Run pnpm run --if-present e2e on the final integration candidate",
-                "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-              ],
-              "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-              "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "0cc44b88218e7ecb91972848b1b9e310428b89eb",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 72577,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "0cc44b88218e7ecb91972848b1b9e310428b89eb",
-              "tree": "c858fcf463b7c6b9e568b1a2c14a5aa08a30f05c",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-38e5c75c-6f50-43ad-81da-026207dd726a.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  04:09:28",
-                "   Duration  43.85s (tests 83%, transform 9%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": true,
-              "stale": false,
-              "ms": 58113,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "0cc44b88218e7ecb91972848b1b9e310428b89eb",
-              "tree": "c858fcf463b7c6b9e568b1a2c14a5aa08a30f05c",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-ae000dd4-7838-4381-a8db-818e1f476330.log",
-              "tail": [
-                "(Use `node --trace-warnings ...` to show where the warning was created)",
-                "[WebServer] (node:81726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-                "[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)",
-                "[WebServer] 두뇌게임 API · http://127.0.0.1:4821 · e2e",
-                "  ✓   2 [chromium] › tests/e2e/deploy.spec.ts:61:1 › a restart in the middle of a game keeps the game running (5.8s)",
-                "  ✓   3 [chromium] › tests/e2e/games/auction-mosaic.spec.ts:7:1 › both seats tag a box, seal a coin bid and the round ends for both (11.9s)",
-                "  ✓   4 [chromium] › tests/e2e/games/boundary.spec.ts:11:1 › two players place pawns in turn and each pawn shows on both boards (3.1s)",
-                "  ✓   5 [chromium] › tests/e2e/games/branch-choice.spec.ts:31:1 › both seats cast the first two private votes and the table moves on together (6.7s)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": true,
-                "escalated": true
-              }
-            }
-          ],
-          "at": "2026-12-07T19:11:12.578Z",
-          "agentChecks": [
-            {
-              "id": "T135-integration",
-              "scenario": "Heavy 13 room flow through the server and web",
-              "steps": [
-                "Not run: this unit has no integration tool and the port has no web or server screen yet"
-              ],
-              "expected": "Left to the shared final gate",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Integration and browser checks belong to the capable host's final gate after the participating sessions are ready; no e2e was added.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T168-shelf-e2e-final-suite",
-              "scenario": "Two players commit rocks and chips over both sets and see the same result (shelf.spec.ts)",
-              "steps": [
-                "Collect with pnpm run e2e --list",
-                "Run the spec in the final Chromium suite"
-              ],
-              "expected": "Both sessions reach the ranking with the same standings",
-              "observed": "Collected by --list. A local Chromium run of the spec passed in 1.1 min, but the final integration gate has not run it on its fixed candidate.",
-              "evidence": [
-                "tests/e2e/games/shelf.spec.ts"
-              ],
-              "status": "not-run",
-              "reason": "Browser execution is handed to the final integration gate (ARCH-3)",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T169-circuit-final-gate",
-              "scenario": "circuit.spec.ts in the final Chromium and WebKit suite, plus a side-by-side look at the legacy screen",
-              "steps": [
-                "Run pnpm run --if-present e2e on the final integration candidate",
-                "Compare each phase with the legacy server at 390×664, 844×390 and 1280×800"
-              ],
-              "expected": "The spec passes in Chromium and WebKit, and the screen matches the legacy one.",
-              "observed": "Not run in this unit. The spec was collected (35 tests listed) and passed once in Chromium by the worker, but the legacy comparison was not made.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Browser execution of the full suite and the cross-browser run belong to the shared final gate (ARCH-3); this unit had no integration candidate.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 72232,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-              "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-761eeefd-d770-4367-9149-965bad9fb3bd.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  04:14:09",
-                "   Duration  43.88s (tests 84%, import 8%, transform 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 495593,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "01f86c6a4662f84aaa6cd69139164cf60c9d982c",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "654e602def3669d9d9bbb4f9745707e5b32cc815",
-              "tree": "491be4c8736fe6123bea97c948f1ac798a3c240f",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7848448f-3992-45ce-856b-5f0b238d68d4.log",
-              "tail": [
-                "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.6s)",
-                "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.6s)",
-                "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
-                "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (834ms)",
-                "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
-                "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
-                "",
-                "  35 passed (8.2m)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-07T19:23:11.656Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-0c84ba38-281b-45c0-a04c-bb572384cb0b",
-      "branch": "integration/0c84ba38-281b-45c0-a04c-bb572384cb0b",
       "version": {
         "skipped": "off"
       },
