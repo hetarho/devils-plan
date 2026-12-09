@@ -129,3 +129,16 @@ Added answers by category (1,512), each line of `answers.txt` holding twelve wor
 | 그 밖의 일상 사물 | 82 |
 
 Review: every 17th word of each category was read for familiarity and a natural clue (예: 김치 호떡 필통 생일 미용실 마라톤 하늘 여행). Tokenization fragments, specialist terms, spelling variants and non-nouns (the first candidate pass removed 232 duplicates or words outside the vocabulary, and a weeding pass removed awkward compounds) did not count toward the total. The clues are authored for the answer's intended sense and were filtered to supported nouns; the dictionary-gloss evidence of `bot_clues.py` needs the build inputs and is not run here, so T271 checks the generated table.
+
+## Building the 2,012-answer edition in partitions
+
+The masked-word channel needs one KLUE RoBERTa row per added secret (165,038 hints). It is the long step: measured 261209 on one RTX 2080 Ti, 17.7 s per answer across three processes, with no throughput gain from sharing the GPU. Split the 1,512 added answers into 13 resumable partitions: parts 0–3 contain 117 rows each and parts 4–12 contain 116, or about 34–35 minutes per part at that measured rate. Run every part with the same pinned model, input set and shared output directory. `build.py cloze` writes one finished file per answer, so rerunning a part keeps completed per-answer rows and skips them; `--part k/13` selects one partition.
+
+```sh
+python3 apps/server/word-data/build.py cloze --model <pinned klue-roberta folder> --out <shared work>/cloze --part 0/13   # use the same --model and --out for parts 1/13 through 12/13; rerun a part to resume
+python3 apps/server/word-data/build.py cloze-assemble --study <study work folder> --rows <shared work>/cloze --out <work>/cloze-cache
+python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <work>/cloze-cache --out <work>/scores
+python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/<id> --edition <id>
+```
+
+`cloze-assemble` stops when any added row is missing. The original 500 rows come from the study's pinned table by answer name.

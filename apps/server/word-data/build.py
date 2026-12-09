@@ -314,7 +314,76 @@ def write_lookup(words, answers, scores, out=DATA_DIR):
     (out / "association.json.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
 
 
+def cloze_partition(argv):
+    """Resumable masked-word rows for the added secrets: one finished file per answer, so an interrupted
+    run keeps what it wrote and the next run skips it. `--part k/n` takes every n-th added answer."""
+    import os
+    import directional
+
+    parser = argparse.ArgumentParser(prog="build.py cloze")
+    parser.add_argument("--model", required=True, help="local KLUE RoBERTa folder")
+    parser.add_argument("--out", required=True, help="folder for rows/<answer index>.npy")
+    parser.add_argument("--part", default="0/1", help="k/n: this process's share of the added answers")
+    parser.add_argument("--first", type=int, default=500, help="answers before this index come from the study cache")
+    args = parser.parse_args(argv)
+    k, n = (int(v) for v in args.part.split("/"))
+    rows = Path(args.out) / "rows"
+    rows.mkdir(parents=True, exist_ok=True)
+    with gzip.open(DATA_DIR / "association.json.gz", "rt", encoding="utf-8") as stream:
+        words = json.load(stream)["words"]
+    source = directional.ClozeSource(None, args.model, words)
+    for index in range(args.first + k, len(ANSWERS), n):
+        target = rows / f"{index:04d}.npy"
+        if target.exists():
+            continue
+        row = source.row(ANSWERS[index])
+        partial = rows / f"{index:04d}.partial"
+        with open(partial, "wb") as handle:
+            np.save(handle, row)
+        os.replace(partial, target)
+        print(f"cloze {index} {ANSWERS[index]}", flush=True)
+
+
+def cloze_assemble(argv):
+    """Join the study's table of the original secrets and the finished rows into one cache folder
+    (`cloze-answers.json`, `cloze-lp.npy`, `cloze-neutral.npy`) that `--cloze-cache` reads. A missing row stops it."""
+    parser = argparse.ArgumentParser(prog="build.py cloze-assemble")
+    parser.add_argument("--study", required=True, help="study folder with cloze-answers.json, cloze-lp.npy, cloze-neutral.npy")
+    parser.add_argument("--rows", required=True, help="the cloze --out folder")
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args(argv)
+    study = Path(args.study)
+    names = {w: k for k, w in enumerate(json.loads((study / "cloze-answers.json").read_text(encoding="utf-8")))}
+    table = np.load(study / "cloze-lp.npy", mmap_mode="r")
+    neutral = np.load(study / "cloze-neutral.npy", mmap_mode="r")
+    first = 500
+    if not set(ANSWERS[:first]).issubset(names):
+        raise SystemExit("the study's table lacks some of the original 500 secrets")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    lp = np.lib.format.open_memmap(out / "cloze-lp.npy", "w+", np.float32, (len(ANSWERS), table.shape[1]))
+    zero = np.zeros(len(ANSWERS), np.float32)
+    for index, answer in enumerate(ANSWERS[:first]):
+        zero[index] = neutral[names[answer]]
+        lp[index] = table[names[answer]]
+    for index in range(first, len(ANSWERS)):
+        path = Path(args.rows) / "rows" / f"{index:04d}.npy"
+        if not path.exists():
+            raise SystemExit(f"row {index} ({ANSWERS[index]}) is not computed yet; rerun build.py cloze")
+        lp[index] = np.load(path)
+    lp.flush()
+    np.save(out / "cloze-neutral.npy", zero)
+    (out / "cloze-answers.json").write_text(json.dumps(ANSWERS, ensure_ascii=False), encoding="utf-8")
+
+
 def main(argv=None):
+    import sys
+
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "cloze":
+        return cloze_partition(argv[1:])
+    if argv and argv[0] == "cloze-assemble":
+        return cloze_assemble(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vectors", help="Korean fastText .vec or .vec.gz file")
     parser.add_argument("nouns", nargs="+", help="MeCab-Ko-Dic seed CSV files")

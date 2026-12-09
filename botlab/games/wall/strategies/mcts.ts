@@ -26,6 +26,7 @@ import {
 
 export interface Params {
   ms: number; // time per decision
+  work: number; // when > 0, stop after this many child evaluations instead of after `ms`: the same position then always gets the same move, on any machine
   c: number; // PUCT exploration
   temp: number; // cells of lead for one logit of win chance
   prior: number; // prior sharpness: logits per unit of win chance
@@ -45,6 +46,7 @@ export interface Params {
 
 export const DEFAULTS: Params = {
   ms: 80,
+  work: 0,
   c: 1.0,
   temp: 4,
   prior: 12,
@@ -181,9 +183,13 @@ function writeResult(p: Pos, out: Float32Array, at: number): void {
 }
 
 /** Scores and sorts the children of a live node at position p (p.turn is the mover). */
+/** Child evaluations done so far: the search's unit of work, which a `work` budget counts. */
+let evals = 0;
+
 function expand(tree: Tree, node: number, p: Pos, P: Params): void {
   const mover = tree.mover[node] as number;
   const n = genTurns(p, mover, buf);
+  evals += n + 1;
   for (let i = 0; i < n; i += 1) {
     const t = buf[i] as number;
     make(p, t);
@@ -441,6 +447,7 @@ function pvDepth(tree: Tree, root: number): number {
 
 export function decideMove(board: Board, seat: number, P: Params, memo: Memo, stats?: Stats): Turn {
   const started = performance.now();
+  const from = evals;
   const pos = fromBoard(board);
   const { tree, root } = rootFor(memo, pos, seat, P);
   memo.root = root;
@@ -454,9 +461,18 @@ export function decideMove(board: Board, seat: number, P: Params, memo: Memo, st
   if (n === 1) return toTurn(tree.turn[f] as number);
   let iters = 0;
   const deadline = started + P.ms;
-  while (performance.now() < deadline) {
-    iterate(tree, root, pos, P);
-    iters += 1;
+  if (P.work > 0) {
+    // every iteration costs at least one unit, so the loop ends even where nothing is left to expand
+    while (evals - from < P.work) {
+      iterate(tree, root, pos, P);
+      evals += 1;
+      iters += 1;
+    }
+  } else {
+    while (performance.now() < deadline) {
+      iterate(tree, root, pos, P);
+      iters += 1;
+    }
   }
   let best = f;
   for (let e = f + 1; e < f + n; e += 1) {

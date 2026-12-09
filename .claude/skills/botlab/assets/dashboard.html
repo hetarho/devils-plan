@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  /* Roles, not raw colours: the dark values are chosen steps of the same hues, not an automatic flip. */
+  .viz-root {
+    color-scheme: light;
+    --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+    --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+    --mid: #efefef; --pole-up: #257de0; --pole-down: #ec4647;
+    --good: #0aac23; --serious: #f18a59; --good-ink: #006c10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+      --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+      --mid: #383838; --pole-up: #338ced; --pole-down: #eb6263; --good-ink: #53c556;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+    --mid: #383838; --pole-up: #338ced; --pole-down: #eb6263; --good-ink: #53c556;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 28px 20px 64px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--ink-2); margin: 0 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 26px; font-weight: 650; line-height: 1.25; }
+  .tile .note { color: var(--ink-2); font-size: 13px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .status svg { width: 16px; height: 16px; flex: none; }
+  svg text { fill: var(--ink-2); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg text.strong { fill: var(--ink); font-weight: 600; }
+  svg .gridline { stroke: var(--grid); stroke-width: 1; }
+  svg .baseline { stroke: var(--axis); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--ink-2); font-size: 13px; margin: 6px 0 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th { text-align: left; color: var(--ink-2); font-weight: 500; }
+  th, td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  .scroll { overflow-x: auto; }
+  #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); max-width: 280px; display: none; }
+  #tip b { display: block; font-size: 15px; }
+  #tip span { color: var(--ink-2); display: block; }
+  .mark { cursor: default; }
+  .mark:hover, .mark:focus { filter: brightness(1.15); outline: none; }
+  /* demo */
+  .demo { display: grid; grid-template-columns: minmax(280px, 520px) minmax(240px, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } }
+  #board svg { width: 100%; height: auto; display: block; user-select: none; }
+  #board pre { font: 13px/1.25 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; margin: 0; }
+  #board .cell { fill: var(--surface); }
+  #board .cell.can { cursor: pointer; }
+  #board .cell.can:hover, #board .cell.can:focus { fill: color-mix(in srgb, var(--series-1) 14%, var(--surface)); outline: none; }
+  #board .grid { stroke: var(--grid); stroke-width: 1; pointer-events: none; }
+  #board .frame { fill: none; stroke: var(--axis); stroke-width: 2; pointer-events: none; }
+  #board .rim { fill: var(--ink-2); }
+  #board .hint { fill: var(--ink-2); opacity: 0.55; pointer-events: none; }
+  #board .wall { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+  #board .wall.breakable { stroke: var(--series-8); pointer-events: auto; cursor: pointer; }
+  #board .build { stroke: var(--series-1); stroke-width: 5; stroke-linecap: round; opacity: 0.45; pointer-events: none; }
+  #board .hit { stroke: transparent; stroke-width: 22; stroke-linecap: round; cursor: pointer; }
+  #board .hit:hover, #board .hit:focus { stroke: color-mix(in srgb, var(--series-1) 45%, transparent); outline: none; }
+  #board .pawn { stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+  #board .pawn.picked { stroke: var(--ink); stroke-width: 3; }
+  .controls label { display: block; color: var(--ink-2); font-size: 13px; margin-top: 10px; }
+  .controls select, .controls button, #extra button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 10px; }
+  .controls select { width: 100%; }
+  .controls button, #extra button { cursor: pointer; }
+  .controls button.primary { background: var(--series-1); border-color: var(--series-1); color: #ffffff; font-weight: 600; margin-top: 14px; width: 100%; }
+  #extra { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  #caption { margin: 10px 0 0; min-height: 1.5em; }
+  #seats { list-style: none; padding: 0; margin: 12px 0 0; font-size: 14px; }
+  #seats i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  #log { color: var(--ink-2); font-size: 13px; max-height: 150px; overflow-y: auto; margin-top: 10px; padding-left: 34px; }
+  #tally { margin-top: 10px; font-size: 14px; }
+  .muted { color: var(--ink-2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="lead"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card" id="sec-ladder"><h2></h2><p class="sub"></p><div class="scroll" id="ladder"></div><div class="scroll" id="ladder-table"></div></section>
+  <section class="card" id="sec-demo"><h2></h2><p class="sub"></p>
+    <div class="demo">
+      <div><div id="board"></div><div id="extra"></div><p id="caption"></p></div>
+      <div class="controls">
+        <label for="mode"></label><select id="mode"></select>
+        <div id="seat-controls"></div>
+        <button class="primary" id="start"></button>
+        <ul id="seats"></ul>
+        <div id="tally"></div>
+        <ol id="log"></ol>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="sec-scale"><h2></h2><p class="sub"></p><div class="legend" id="scale-legend"></div><div class="scroll" id="scale"></div>
+    <details><summary></summary><div class="scroll" id="scale-table"></div></details></section>
+  <section class="card" id="sec-families"><h2></h2><p class="sub"></p><div class="scroll" id="families"></div></section>
+  <section class="card" id="sec-matrix"><h2></h2><p class="sub"></p><div class="scroll" id="matrix"></div></section>
+  <section class="card" id="sec-time"><h2></h2><p class="sub"></p><div class="scroll" id="time"></div></section>
+  <section class="card" id="sec-layers" hidden><h2></h2><div class="scroll" id="layers"></div></section>
+  <p class="muted" id="foot"></p>
+</div><div id="tip"></div></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="modules">__MODULES__</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const BUNDLE = JSON.parse(document.getElementById('modules').textContent);
+const L = DATA.levels;
+const TEXT = {
+  ko: {
+    title: (game) => `${game} 난이도 대시보드`,
+    made: (date, games) => `${date} 측정 · 리그 ${games}판 · 좌우를 바꾼 쌍으로 대국`,
+    clear: '모든 단계 확인됨', unclear: '확인되지 않은 단계 있음',
+    tileVerdict: '난이도 사다리', tileLevels: '레벨', tileWeakest: '가장 좁은 단계', tileGames: '확인 대국', tileSlowest: '가장 오래 걸린 수',
+    weakestNote: (upper, lower) => `${upper} 대 ${lower}`, levelsNote: (count) => `후보 ${count}개 중에서 고름`, gamesNote: '새 오프닝, 단계마다', slowestNote: (name) => `${name}, 벽시계 기준`,
+    ladder: '난이도 사다리', ladderSub: '각 레벨이 바로 아래 레벨을 이기는 비율과 95% 구간입니다. 구간 전체가 50% 위에 있어야 그 단계가 확인된 것입니다.',
+    level: '레벨', player: '선수', family: '만드는 방법', rating: '세기', beats: '아래 레벨 상대', games: '판', table3: '3인 탁자 (본인 / 아래 레벨 각자)', meanMs: '평균 ms', maxMs: '최대 ms', confirmed: '확인', notConfirmed: '미확인',
+    demo: '직접 두어 보기', demoSub: '이 페이지 안에서 봇이 실제로 생각해 둡니다. 측정에 쓴 것과 같은 코드입니다.',
+    mode: '방식', modePlay: '내가 둔다', modeWatch: '봇끼리 두는 것을 본다', seat: (n) => `자리 ${n}`, me: '나', start: '새 판 시작', seatsLabel: (n) => `${n}인`,
+    over: '끝', won: '이겼습니다', lost: '졌습니다', drawn: '비겼습니다',
+    thinking: (name) => `${name} 생각 중…`, yourTurn: '당신 차례입니다. 보드에서 고르세요.', tally: (w, d, l) => `이번 상대와의 전적: ${w}승 ${d}무 ${l}패`,
+    notHere: '이 페이지에서 둘 수 없음(엔진 전용)', noDemo: '이 게임의 실험실에는 브라우저용 선수 목록(players.ts)이 없어 시연을 넣지 못했습니다.', loadFailed: '시연을 불러오지 못했습니다: ',
+    moved: (seat, text, ms) => `자리 ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(규칙에 없는 수를 내서 아무 수로 대신함)', other: '그 밖의 후보',
+    scale: '모든 후보를 한 눈금에', scaleSub: '리그 결과로 맞춘 세기(Elo 눈금)와 95% 구간입니다. 100 차이는 64%, 200은 76%, 400은 91% 승률입니다. 테두리가 있는 점이 사다리에 뽑힌 선수입니다.',
+    scaleTable: '표로 보기', leagueScore: '리그 점수', faults: '반칙', notOffered: '시간 한계 초과',
+    families: '레벨을 만드는 방법 비교', familiesSub: '방법 하나만으로 사다리를 만들었을 때 가장 좁은 단계가 얼마나 벌어지는지입니다. 넓을수록 레벨이 분명하게 갈립니다.',
+    candidates: '후보', inOrder: '순서대로인가', span: '폭', ownLadder: '그 방법만의 사다리', smallest: '가장 좁은 단계', yes: '예', no: '아니오', winAt: (p) => `승률 ${p}`,
+    matrix: '서로 붙었을 때', matrixSub: '행의 선수가 열의 선수에게 얻은 점수 비율입니다. 파랑은 50% 위, 빨강은 아래입니다.',
+    given: (own, widest, step) => `이 사다리는 이미 정해져 있던 것을 그대로 확인한 것입니다(가장 좁은 단계 ${own}). 같은 후보들에서 단계가 가장 고르게 벌어지는 사다리는 ${widest} (가장 좁은 단계 ${step})입니다.`,
+    fit: (rms) => `선수마다 숫자 하나로 리그 결과를 대진당 ${rms} 오차로 설명합니다.`, upsets: '숫자 하나로 설명되지 않는 대진: ', dropped: '새 오프닝에서 확인되지 않아 바꾼 단계: ',
+    time: '결정당 시간', timeSub: '사다리 레벨의 평균 시간입니다(막대). 가장 오래 걸린 수는 표에 있습니다.',
+    layers: '층별 결과', layer: '층', product: '산출물', result: '결과',
+    foot: 'botlab 툴킷이 만든 페이지입니다. 수치는 이 페이지에 담긴 측정 파일에서 그렸습니다.', against: '상대', score: '점수', expected: '예상',
+  },
+  en: {
+    title: (game) => `${game} difficulty dashboard`,
+    made: (date, games) => `Measured ${date} · ${games} league games · mirrored pairs`,
+    clear: 'Every step confirmed', unclear: 'Some steps not confirmed',
+    tileVerdict: 'Difficulty ladder', tileLevels: 'Levels', tileWeakest: 'Narrowest step', tileGames: 'Confirmation games', tileSlowest: 'Slowest decision',
+    weakestNote: (upper, lower) => `${upper} against ${lower}`, levelsNote: (count) => `picked from ${count} candidates`, gamesNote: 'fresh openings, per step', slowestNote: (name) => `${name}, wall-clock`,
+    ladder: 'Difficulty ladder', ladderSub: 'How often each level beats the level below it, with the 95% interval. A step is confirmed only when the whole interval lies above 50%.',
+    level: 'Level', player: 'Player', family: 'Made by', rating: 'Rating', beats: 'Against the level below', games: 'Games', table3: 'Table of 3 (it / each lower)', meanMs: 'Mean ms', maxMs: 'Max ms', confirmed: 'confirmed', notConfirmed: 'not confirmed',
+    demo: 'Play it', demoSub: 'The bots think and move inside this page, with the code that was measured.',
+    mode: 'Mode', modePlay: 'I play', modeWatch: 'Watch bots play', seat: (n) => `Seat ${n}`, me: 'Me', start: 'New game', seatsLabel: (n) => `${n} seats`,
+    over: 'Game over', won: 'won', lost: 'lost', drawn: 'drawn',
+    thinking: (name) => `${name} is thinking…`, yourTurn: 'Your turn: pick on the board.', tally: (w, d, l) => `Against this opponent: ${w} won, ${d} drawn, ${l} lost`,
+    notHere: 'cannot play in this page (engine only)', noDemo: 'This game\'s lab has no browser player list (players.ts), so no demo is included.', loadFailed: 'The demo failed to load: ',
+    moved: (seat, text, ms) => `Seat ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(it gave an illegal turn; a legal one was played instead)', other: 'Other candidates',
+    scale: 'Every candidate on one scale', scaleSub: 'Strength fitted to the league (Elo points) with 95% intervals. A gap of 100 is a 64% win rate, 200 is 76%, 400 is 91%. Ringed dots are the ladder.',
+    scaleTable: 'As a table', leagueScore: 'League score', faults: 'Faults', notOffered: 'over the time limit',
+    families: 'Ways of making levels, compared', familiesSub: 'The narrowest step of a ladder built from one way alone. Wider means levels that are easier to tell apart.',
+    candidates: 'Candidates', inOrder: 'In order?', span: 'Span', ownLadder: 'Its own ladder', smallest: 'Narrowest step', yes: 'yes', no: 'no', winAt: (p) => `${p} win rate`,
+    matrix: 'Head to head', matrixSub: 'The share of points the row player took off the column player. Blue is above 50%, red below.',
+    given: (own, widest, step) => `This ladder was given and is checked as it is (narrowest step ${own}). From the same candidates, the most evenly stepped ladder is ${widest} (narrowest step ${step}).`,
+    fit: (rms) => `One number per player explains the league to within ${rms} per pairing.`, upsets: 'Pairings one number does not explain: ', dropped: 'Steps the fresh openings did not confirm, and so replaced: ',
+    time: 'Time per decision', timeSub: 'Mean time of the ladder levels (bars). The slowest decision is in the table.',
+    layers: 'Results by layer', layer: 'Layer', product: 'Deliverable', result: 'Result',
+    foot: 'Made by the botlab toolkit. Every number is drawn from the measurement files embedded in this page.', against: 'against', score: 'score', expected: 'expected',
+  },
+};
+const T = TEXT[DATA.lang] || TEXT.ko;
+const pct = (value, digits = 1) => `${(100 * value).toFixed(digits)}%`;
+const winAt = (gap) => 1 / (1 + 10 ** (-gap / 400));
+const el = (tag, attrs = {}, text) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const svgEl = (tag, attrs = {}, text) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const css = (name) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+
+// ---- one tooltip for every mark: the value leads, the label follows ----
+const tip = document.getElementById('tip');
+function hover(node, lines) {
+  node.classList.add('mark');
+  node.setAttribute('tabindex', '0');
+  const show = (x, y) => {
+    tip.replaceChildren();
+    lines().forEach((line, at) => tip.append(el(at === 0 ? 'b' : 'span', {}, line)));
+    tip.style.display = 'block';
+    const box = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - box.width - 8))}px`;
+    tip.style.top = `${Math.max(8, Math.min(y + 14, innerHeight - box.height - 8))}px`;
+  };
+  node.addEventListener('pointermove', (event) => show(event.clientX, event.clientY));
+  node.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+  node.addEventListener('focus', () => { const box = node.getBoundingClientRect(); show(box.right, box.top); });
+  node.addEventListener('blur', () => (tip.style.display = 'none'));
+}
+function tableOf(header, rows, numeric = []) {
+  const table = el('table');
+  const head = el('tr');
+  header.forEach((text, at) => head.append(el('th', numeric.includes(at) ? { class: 'num' } : {}, text)));
+  table.append(head);
+  for (const row of rows) {
+    const line = el('tr');
+    row.forEach((cell, at) => {
+      const td = el('td', numeric.includes(at) ? { class: 'num' } : {});
+      if (cell instanceof Node) td.append(cell); else td.textContent = String(cell);
+      line.append(td);
+    });
+    table.append(line);
+  }
+  return table;
+}
+function status(ok) {
+  const span = el('span', { class: 'status' });
+  const icon = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+  icon.append(svgEl('circle', { cx: 8, cy: 8, r: 8, fill: ok ? css('--good') : css('--serious') }));
+  icon.append(svgEl('path', ok ? { d: 'M4.5 8.2l2.3 2.3 4.7-5', fill: 'none', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } : { d: 'M8 4v5M8 11.5v.5', fill: 'none', stroke: '#0b0b0b', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  span.append(icon, document.createTextNode(ok ? T.confirmed : T.notConfirmed));
+  return span;
+}
+const families = [...new Set(L.candidates.map((entry) => entry.family))];
+const familyColor = (family) => `var(--series-${Math.min(8, families.indexOf(family) + 1)})`;
+const byName = new Map(L.candidates.map((entry) => [entry.name, entry]));
+const ladderNames = new Map(L.ladder.map((entry) => [entry.name, entry.level]));
+
+function header() {
+  document.title = DATA.title || T.title(L.game);
+  document.getElementById('title').textContent = DATA.title || T.title(L.game);
+  const leagueGames = L.candidates.reduce((sum, entry) => sum + entry.games, 0) / 2;
+  document.getElementById('lead').textContent = [DATA.summary?.lead, T.made(L.made.slice(0, 10), Math.round(leagueGames))].filter(Boolean).join(' — ');
+  const tiles = document.getElementById('tiles');
+  const tile = (label, value, note) => {
+    const box = el('div', { class: 'tile' });
+    box.append(el('div', { class: 'label' }, label));
+    const big = el('div', { class: 'value' });
+    if (value instanceof Node) big.append(value); else big.textContent = value;
+    box.append(big, el('div', { class: 'note' }, note));
+    tiles.append(box);
+  };
+  const narrow = [...L.confirmed].sort((a, b) => a.low - b.low)[0];
+  const verdict = el('span', { class: 'status', style: 'font-size:17px' });
+  verdict.append(status(L.clear).firstChild, document.createTextNode(L.clear ? T.clear : T.unclear));
+  tile(T.tileVerdict, verdict, T.levelsNote(L.candidates.length));
+  tile(T.tileLevels, String(L.ladder.length), L.ladder.map((entry) => entry.level).join(' < '));
+  if (narrow) tile(T.tileWeakest, pct(narrow.score), `${T.weakestNote(narrow.upper, narrow.lower)} · ${pct(narrow.low)}–${pct(narrow.high)}`);
+  tile(T.tileGames, String(L.confirmed.reduce((sum, check) => sum + check.games, 0)), T.gamesNote);
+  const slow = L.ladder.map((entry) => byName.get(entry.name)).sort((a, b) => b.maxMs - a.maxMs)[0];
+  tile(T.tileSlowest, `${slow.maxMs.toFixed(0)} ms`, T.slowestNote(slow.name));
+  for (const fact of DATA.summary?.facts ?? []) tile(fact.label, fact.value, fact.note ?? '');
+}
+
+// ---- the ladder: each step's win rate with its interval, against the 50% line ----
+function ladderChart() {
+  const section = document.getElementById('sec-ladder');
+  section.querySelector('h2').textContent = T.ladder;
+  section.querySelector('.sub').textContent = T.ladderSub;
+  const steps = L.confirmed.map((check, at) => ({ check, upper: L.ladder[at + 1], lower: L.ladder[at] })).reverse();
+  const left = 190, right = 120, row = 44, top = 26, width = 760;
+  const plot = width - left - right;
+  const x = (rate) => left + plot * rate;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + steps.length * row + 26}`, width, role: 'img', 'aria-label': T.ladder, style: 'max-width:100%;height:auto' });
+  for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
+    svg.append(svgEl('line', { class: tick === 0.5 ? 'baseline' : 'gridline', x1: x(tick), x2: x(tick), y1: top - 6, y2: top + steps.length * row }));
+    svg.append(svgEl('text', { x: x(tick), y: top + steps.length * row + 16, 'text-anchor': 'middle' }, `${tick * 100}%`));
+  }
+  steps.forEach(({ check, upper, lower }, at) => {
+    const y = top + at * row + row / 2;
+    svg.append(svgEl('text', { class: 'strong', x: left - 12, y: y - 2, 'text-anchor': 'end' }, `${upper.level}`));
+    svg.append(svgEl('text', { x: left - 12, y: y + 13, 'text-anchor': 'end' }, `${T.against} ${lower.level}`));
+    const group = svgEl('g');
+    group.append(svgEl('rect', { x: left, y: y - row / 2, width: plot, height: row, fill: 'transparent' }));
+    group.append(svgEl('line', { x1: x(check.low), x2: x(check.high), y1: y, y2: y, stroke: css('--series-1'), 'stroke-width': 2, 'stroke-linecap': 'round' }));
+    group.append(svgEl('circle', { cx: x(check.score), cy: y, r: 6, fill: css('--series-1'), stroke: css('--surface'), 'stroke-width': 2 }));
+    hover(group, () => [pct(check.score), `${upper.level} (${upper.name}) ${T.against} ${lower.level} (${lower.name})`, `95%: ${pct(check.low)}–${pct(check.high)} · ${check.games} ${T.games}`]);
+    svg.append(group);
+    svg.append(svgEl('text', { class: 'strong', x: left + plot + 12, y: y + 4 }, pct(check.score)));
+  });
+  document.getElementById('ladder').append(svg);
+  const tables = L.confirmed.some((check) => check.table);
+  const rows = [...L.ladder].reverse().map((entry) => {
+    const at = L.ladder.indexOf(entry);
+    const check = at > 0 ? L.confirmed[at - 1] : null;
+    const data = byName.get(entry.name);
+    return [entry.level, entry.name, entry.family, entry.rating.toFixed(0), check ? `${pct(check.score)} (${pct(check.low)}–${pct(check.high)})` : '—', check ? status(check.clear) : '—', check ? check.games : '—',
+      ...(tables ? [check?.table ? `${pct(check.table.upper)} / ${pct(check.table.lower)}` : '—'] : []), data.meanMs.toFixed(1), data.maxMs.toFixed(0)];
+  });
+  document.getElementById('ladder-table').append(tableOf([T.level, T.player, T.family, T.rating, T.beats, '', T.games, ...(tables ? [T.table3] : []), T.meanMs, T.maxMs], rows, tables ? [3, 6, 8, 9] : [3, 6, 7, 8]));
+  if (L.dropped.length) document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.dropped + L.dropped.join('; ')));
+  if (L.given) {
+    const step = (points) => `${points.toFixed(0)}, ${T.winAt(pct(winAt(points), 0))}`;
+    document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.given(step(L.given.smallestStep), L.given.widest.join(' < '), step(L.given.widestStep))));
+  }
+}
+
+// ---- every candidate on one scale ----
+function scaleChart() {
+  const section = document.getElementById('sec-scale');
+  section.querySelector('h2').textContent = T.scale;
+  section.querySelector('.sub').textContent = T.scaleSub;
+  section.querySelector('summary').textContent = T.scaleTable;
+  const legend = document.getElementById('scale-legend');
+  for (const family of families) {
+    const item = el('span');
+    item.append(el('i', { style: `background:${familyColor(family)}` }), document.createTextNode(family));
+    legend.append(item);
+  }
+  const sorted = [...L.candidates].sort((a, b) => b.rating - a.rating);
+  const low = Math.min(...sorted.map((entry) => entry.low)), high = Math.max(...sorted.map((entry) => entry.high));
+  const step = high - low > 1600 ? 400 : 200;
+  const from = Math.floor(low / step) * step, to = Math.ceil(high / step) * step;
+  const left = 200, right = 110, row = 26, top = 10, width = 820;
+  const plot = width - left - right;
+  const x = (rating) => left + (plot * (rating - from)) / (to - from);
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + sorted.length * row + 28}`, width, role: 'img', 'aria-label': T.scale, style: 'max-width:100%;height:auto' });
+  for (let tick = from; tick <= to; tick += step) {
+    svg.append(svgEl('line', { class: 'gridline', x1: x(tick), x2: x(tick), y1: top, y2: top + sorted.length * row }));
+    svg.append(svgEl('text', { x: x(tick), y: top + sorted.length * row + 16, 'text-anchor': 'middle' }, String(tick)));
+  }
+  sorted.forEach((entry, at) => {
+    const y = top + at * row + row / 2;
+    const level = ladderNames.get(entry.name);
+    svg.append(svgEl('text', { class: level ? 'strong' : '', x: left - 12, y: y + 4, 'text-anchor': 'end' }, `${entry.name} · ${entry.family}`));
+    const group = svgEl('g');
+    group.append(svgEl('rect', { x: left, y: y - row / 2, width: plot, height: row, fill: 'transparent' }));
+    group.append(svgEl('line', { x1: x(entry.low), x2: x(entry.high), y1: y, y2: y, stroke: familyColor(entry.family), 'stroke-width': 2, 'stroke-linecap': 'round' }));
+    group.append(svgEl('circle', { cx: x(entry.rating), cy: y, r: level ? 7 : 5, fill: familyColor(entry.family), stroke: level ? css('--ink') : css('--surface'), 'stroke-width': 2 }));
+    hover(group, () => [entry.rating.toFixed(0), `${entry.name} · ${entry.family}`, `95%: ${entry.low.toFixed(0)}…${entry.high.toFixed(0)}`, `${T.meanMs} ${entry.meanMs.toFixed(1)} · ${T.maxMs} ${entry.maxMs.toFixed(0)}`]);
+    svg.append(group);
+    if (level) svg.append(svgEl('text', { class: 'strong', x: left + plot + 12, y: y + 4 }, level));
+  });
+  document.getElementById('scale').append(svg);
+  const index = new Map(L.candidates.map((entry, at) => [entry.name, at]));
+  document.getElementById('scale-table').append(tableOf([T.player, T.family, T.rating, '95%', T.leagueScore, T.meanMs, T.maxMs, T.faults, ''],
+    sorted.map((entry) => {
+      const row = L.matrix[index.get(entry.name)];
+      const points = row.reduce((sum, cell) => sum + cell.points, 0), games = row.reduce((sum, cell) => sum + cell.games, 0);
+      return [entry.name, entry.family, entry.rating.toFixed(0), `${entry.low.toFixed(0)}…${entry.high.toFixed(0)}`, pct(points / Math.max(1, games)), entry.meanMs.toFixed(1), entry.maxMs.toFixed(0), entry.faults, entry.eligible ? '' : T.notOffered];
+    }), [2, 3, 4, 5, 6, 7]));
+}
+
+function familiesTable() {
+  const section = document.getElementById('sec-families');
+  section.querySelector('h2').textContent = T.families;
+  section.querySelector('.sub').textContent = T.familiesSub;
+  const rows = [...L.families].sort((a, b) => b.smallestStep - a.smallestStep).map((family) => {
+    const name = el('span');
+    name.append(el('i', { style: `display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${familyColor(family.family)}` }), document.createTextNode(family.family));
+    return [name, family.members.length, family.monotone ? T.yes : T.no, family.span.toFixed(0), family.ladder.join(' < ') || '—', family.ladder.length > 1 ? `${family.smallestStep.toFixed(0)} (${T.winAt(pct(winAt(family.smallestStep), 0))})` : '—'];
+  });
+  document.getElementById('families').append(tableOf([T.family, T.candidates, T.inOrder, T.span, T.ownLadder, T.smallest], rows, [1, 3]));
+  const note = [T.fit(pct(L.fit.rms))];
+  if (L.fit.upsets.length) note.push(T.upsets + L.fit.upsets.map((upset) => `${upset.a} vs ${upset.b} ${pct(upset.observed, 0)} (${T.expected} ${pct(upset.expected, 0)})`).join('; '));
+  document.getElementById('families').append(el('p', { class: 'muted' }, note.join(' ')));
+}
+
+// ---- head to head: polarity around 50%, so two hues and a neutral midpoint ----
+function mix(a, b, t) {
+  const parse = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  const [x, y] = [parse(a), parse(b)];
+  return `rgb(${x.map((value, at) => Math.round(value + (y[at] - value) * t)).join(',')})`;
+}
+function matrixChart() {
+  const section = document.getElementById('sec-matrix');
+  section.querySelector('h2').textContent = T.matrix;
+  section.querySelector('.sub').textContent = T.matrixSub;
+  const order = L.candidates.map((_, at) => at).sort((a, b) => L.candidates[b].rating - L.candidates[a].rating);
+  const size = order.length > 14 ? 30 : 38, left = 150, top = 104, gap = 2;
+  const width = left + order.length * size + 72;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + order.length * size + 8}`, width, role: 'img', 'aria-label': T.matrix, style: 'max-width:100%;height:auto' });
+  const mid = css('--mid'), up = css('--pole-up'), down = css('--pole-down');
+  order.forEach((a, row) => {
+    const name = L.candidates[a].name;
+    svg.append(svgEl('text', { class: ladderNames.has(name) ? 'strong' : '', x: left - 8, y: top + row * size + size / 2 + 4, 'text-anchor': 'end' }, name));
+    const label = svgEl('text', { class: ladderNames.has(name) ? 'strong' : '', x: 0, y: 0, transform: `translate(${left + row * size + size / 2 + 4},${top - 8}) rotate(-50)` }, name);
+    svg.append(label);
+    order.forEach((b, column) => {
+      if (a === b) return;
+      const cell = L.matrix[a][b];
+      if (!cell.games) return;
+      const rate = cell.points / cell.games;
+      const strength = Math.min(1, Math.abs(rate - 0.5) * 2);
+      const rect = svgEl('rect', { x: left + column * size + gap / 2, y: top + row * size + gap / 2, width: size - gap, height: size - gap, rx: 3, fill: mix(mid, rate >= 0.5 ? up : down, strength) });
+      hover(rect, () => [pct(rate, 0), `${name} ${T.against} ${L.candidates[b].name}`, `${cell.games} ${T.games}`]);
+      svg.append(rect);
+      if (size >= 30) {
+        const ink = strength > 0.55 ? '#ffffff' : css('--ink');
+        const text = svgEl('text', { x: left + column * size + size / 2, y: top + row * size + size / 2 + 4, 'text-anchor': 'middle', style: `fill:${ink};font-size:11px;pointer-events:none` }, (100 * rate).toFixed(0));
+        svg.append(text);
+      }
+    });
+  });
+  document.getElementById('matrix').append(svg);
+}
+
+function timeChart() {
+  const section = document.getElementById('sec-time');
+  section.querySelector('h2').textContent = T.time;
+  section.querySelector('.sub').textContent = T.timeSub;
+  const rows = [...L.ladder].reverse().map((entry) => ({ entry, data: byName.get(entry.name) }));
+  const most = Math.max(1, ...rows.map((row) => row.data.meanMs));
+  const left = 190, right = 90, row = 34, top = 8, width = 760, bar = 18;
+  const plot = width - left - right;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + rows.length * row + 8}`, width, role: 'img', 'aria-label': T.time, style: 'max-width:100%;height:auto' });
+  svg.append(svgEl('line', { class: 'baseline', x1: left, x2: left, y1: top, y2: top + rows.length * row }));
+  rows.forEach(({ entry, data }, at) => {
+    const y = top + at * row + row / 2;
+    const length = Math.max(2, (plot * data.meanMs) / most);
+    svg.append(svgEl('text', { class: 'strong', x: left - 12, y: y + 4, 'text-anchor': 'end' }, `${entry.level} · ${entry.name}`));
+    // square at the baseline, rounded at the data end
+    const shape = svgEl('path', { d: `M${left} ${y - bar / 2}h${Math.max(0, length - 4)}a4 4 0 0 1 4 4v${bar - 8}a4 4 0 0 1 -4 4h${-Math.max(0, length - 4)}z`, fill: css('--series-1') });
+    hover(shape, () => [`${data.meanMs.toFixed(1)} ms`, `${entry.level} · ${entry.name}`, `${T.maxMs} ${data.maxMs.toFixed(0)}`]);
+    svg.append(shape);
+    svg.append(svgEl('text', { class: 'strong', x: left + length + 8, y: y + 4 }, `${data.meanMs.toFixed(1)} ms`));
+  });
+  document.getElementById('time').append(svg);
+}
+
+function layersTable() {
+  const layers = DATA.summary?.layers ?? [];
+  if (!layers.length) return;
+  const section = document.getElementById('sec-layers');
+  section.hidden = false;
+  section.querySelector('h2').textContent = T.layers;
+  document.getElementById('layers').append(tableOf([T.layer, T.product, T.result], layers.map((entry) => [entry.layer, entry.product, entry.result])));
+}
+
+// ---- the demo: the lab's own model, players and view, loaded as modules from this page ----
+async function loadLab() {
+  const urls = new Map();
+  for (const module of BUNDLE.modules) {
+    let code = module.code;
+    for (const [token, id] of module.deps) code = code.split(token).join(urls.get(id));
+    urls.set(module.id, URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+  }
+  return import(urls.get(BUNDLE.entry));
+}
+const demo = { lab: null, game: null, tally: new Map() };
+const playable = () => [...L.ladder.map((entry) => ({ label: `${entry.level} — ${entry.name}`, spec: entry.spec, name: entry.name })),
+  ...L.candidates.filter((entry) => !ladderNames.has(entry.name)).map((entry) => ({ label: `${entry.name} (${entry.family})`, spec: entry.spec, name: entry.name }))]
+  .map((entry) => ({ ...entry, ok: BUNDLE.playable.includes(entry.spec) }));
+
+function demoControls() {
+  const section = document.getElementById('sec-demo');
+  section.querySelector('h2').textContent = T.demo;
+  section.querySelector('.sub').textContent = T.demoSub;
+  document.querySelector('label[for=mode]').textContent = T.mode;
+  const mode = document.getElementById('mode');
+  for (const seats of BUNDLE.seats) {
+    mode.append(el('option', { value: `play:${seats}` }, `${T.modePlay} · ${T.seatsLabel(seats)}`));
+    mode.append(el('option', { value: `watch:${seats}` }, `${T.modeWatch} · ${T.seatsLabel(seats)}`));
+  }
+  document.getElementById('start').textContent = T.start;
+  const build = () => {
+    const [kind, count] = mode.value.split(':');
+    const box = document.getElementById('seat-controls');
+    box.replaceChildren();
+    const options = playable();
+    const strongest = options.filter((entry) => entry.ok && ladderNames.has(entry.name)).at(-1) ?? options.find((entry) => entry.ok);
+    for (let seat = 0; seat < Number(count); seat += 1) {
+      const id = `seat-${seat}`;
+      box.append(el('label', { for: id }, T.seat(seat + 1)));
+      const select = el('select', { id });
+      if (kind === 'play') select.append(el('option', { value: '@me' }, T.me));
+      let grouped = false;
+      for (const entry of options) {
+        if (!grouped && !ladderNames.has(entry.name)) { select.append(el('option', { disabled: '' }, `— ${T.other} —`)); grouped = true; }
+        const option = el('option', { value: entry.spec }, entry.ok ? entry.label : `${entry.label} — ${T.notHere}`);
+        if (!entry.ok) option.disabled = true;
+        select.append(option);
+      }
+      select.value = kind === 'play' && seat === 0 ? '@me' : (strongest?.spec ?? '');
+      box.append(select);
+    }
+  };
+  mode.addEventListener('change', build);
+  build();
+  document.getElementById('start').addEventListener('click', () => { start().catch(fail); });
+  document.getElementById('board').addEventListener('click', (event) => pick(event.target.closest('[data-pick]')?.getAttribute('data-pick')));
+  document.getElementById('board').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event.target.getAttribute?.('data-pick')); } });
+  document.getElementById('extra').addEventListener('click', (event) => pick(event.target.getAttribute?.('data-pick')));
+}
+function fail(error) {
+  document.getElementById('caption').textContent = T.loadFailed + (error?.message ?? String(error));
+}
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function start() {
+  const { lab } = demo;
+  const [kind, count] = document.getElementById('mode').value.split(':');
+  const seats = [];
+  for (let seat = 0; seat < Number(count); seat += 1) {
+    const spec = document.getElementById(`seat-${seat}`).value;
+    const base = (Date.now() % 1e9) + seat * 7919;
+    seats.push(spec === '@me' ? { human: true, name: T.me } : { human: false, spec, name: playable().find((entry) => entry.spec === spec)?.label ?? spec, strategy: await lab.player(spec), random: lab.seeded(base), memo: {} });
+  }
+  const opening = lab.seeded(Date.now() % 1e9);
+  // a lab whose demo runs on its product engine starts the game itself, knowing who sits where
+  const state = lab.start ? lab.start(seats.map((seat) => (seat.human ? '@me' : seat.spec)), opening) : lab.model.start(Number(count), opening);
+  const game = { state, seats, watch: kind === 'watch', chosen: [], legal: [], paths: [], log: [], viewer: seats.findIndex((seat) => seat.human) };
+  demo.game = game;
+  document.getElementById('log').replaceChildren();
+  const list = document.getElementById('seats');
+  list.replaceChildren();
+  seats.forEach((seat, at) => {
+    const item = el('li');
+    item.append(el('i', { style: `background:${lab.view?.colors?.[at] ?? `var(--series-${at + 1})`}` }), document.createTextNode(`${T.seat(at + 1)} — ${seat.name}`));
+    list.append(item);
+  });
+  await turn(game);
+}
+function offered(game) {
+  const depth = game.chosen.length;
+  const live = game.paths.filter((path) => game.chosen.every((target, at) => path[at] === target));
+  return [...new Set(live.map((path) => path[depth]).filter((target) => target !== undefined))];
+}
+function render(game, message) {
+  const { lab } = demo;
+  const board = document.getElementById('board');
+  const extra = document.getElementById('extra');
+  extra.replaceChildren();
+  const over = lab.model.over(game.state);
+  const mover = over ? -1 : lab.model.turn(game.state);
+  const mine = !over && game.seats[mover].human;
+  const next = mine ? offered(game) : [];
+  if (lab.view?.draw) {
+    // the lab's own drawing of its own state: markup written by the lab's code, not by a player or a model
+    board.innerHTML = lab.view.draw(game.state, game.viewer, { chosen: game.chosen, next });
+    for (const target of next) {
+      if (board.querySelector(`[data-pick="${CSS.escape(target)}"]`)) continue;
+      extra.append(el('button', { 'data-pick': target }, lab.view.label ? lab.view.label(target) : target));
+    }
+  } else {
+    board.replaceChildren(el('pre', {}, lab.model.card.board(game.state, Math.max(0, game.viewer))));
+    if (mine) game.legal.forEach((option, at) => extra.append(el('button', { 'data-pick': `#${at}` }, lab.model.card.turn(game.state, option))));
+  }
+  const caption = lab.view?.caption ? lab.view.caption(game.state, game.viewer) : over ? ended(game) : lab.model.card.standing(game.state, Math.max(0, mover));
+  document.getElementById('caption').textContent = [caption, message].filter(Boolean).join(' — ');
+}
+// without a view of its own, the end is told from each seat's result
+function ended(game) {
+  const value = (seat) => demo.lab.model.utility(game.state, seat);
+  const word = (score) => (score > 0.5 ? T.won : score < 0.5 ? T.lost : T.drawn);
+  if (game.viewer >= 0) return `${T.over} — ${word(value(game.viewer))}`;
+  return `${T.over} — ${game.seats.map((_, at) => `${T.seat(at + 1)} ${word(value(at))}`).join(' · ')}`;
+}
+function record(game, seat, text, ms, fault) {
+  const item = el('li', {}, T.moved(seat + 1, text, ms === null ? null : ms.toFixed(0)) + (fault ? ` ${T.illegal}` : ''));
+  const log = document.getElementById('log');
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+}
+async function turn(game) {
+  const { lab } = demo;
+  while (demo.game === game) {
+    if (lab.model.over(game.state)) return finish(game);
+    const mover = lab.model.turn(game.state);
+    const seat = game.seats[mover];
+    game.legal = lab.model.legal(game.state);
+    if (seat.human) {
+      game.chosen = [];
+      game.paths = lab.view?.path ? game.legal.map((option) => lab.view.path(game.state, option)) : game.legal.map((_, at) => [`#${at}`]);
+      render(game, T.yourTurn);
+      return;
+    }
+    render(game, T.thinking(seat.name));
+    await pause(game.watch ? 260 : 60);
+    if (demo.game !== game) return;
+    const started = performance.now();
+    const context = { seat: mover, budgetMs: BUNDLE.budgetMs, random: seat.random, memo: seat.memo };
+    if (seat.strategy.move) {
+      // a seat the product engine plays by itself: it moves on the state and says what it did
+      const text = await seat.strategy.move(game.state, context);
+      if (demo.game !== game) return;
+      record(game, mover, text, performance.now() - started, false);
+      continue;
+    }
+    let chosen = await seat.strategy.decide(lab.seen(lab.model, game.state, mover), context);
+    const ms = performance.now() - started;
+    if (demo.game !== game) return;
+    const key = chosen ? lab.model.key(chosen) : '';
+    const legal = game.legal.find((option) => lab.model.key(option) === key);
+    if (!legal) chosen = game.legal[Math.floor(seat.random() * game.legal.length)];
+    record(game, mover, lab.model.card.turn(game.state, legal ?? chosen), ms, !legal);
+    lab.model.play(game.state, legal ?? chosen);
+  }
+}
+function pick(target) {
+  const game = demo.game;
+  const { lab } = demo;
+  if (!game || lab.model.over(game.state) || !game.seats[lab.model.turn(game.state)].human) return;
+  if (!target || !offered(game).includes(target)) {
+    // a click anywhere else lets go of what was picked so far
+    if (game.chosen.length) { game.chosen = []; render(game, T.yourTurn); }
+    return;
+  }
+  game.chosen.push(target);
+  // where only one continuation is left, take it without asking
+  for (let next = offered(game); next.length === 1; next = offered(game)) game.chosen.push(next[0]);
+  const done = game.paths.findIndex((path) => path.length === game.chosen.length && path.every((step, at) => step === game.chosen[at]));
+  if (done < 0) return render(game, T.yourTurn);
+  const mover = lab.model.turn(game.state);
+  record(game, mover, lab.model.card.turn(game.state, game.legal[done]), null, false);
+  lab.model.play(game.state, game.legal[done]);
+  game.chosen = [];
+  turn(game).catch(fail);
+}
+function finish(game) {
+  const { lab } = demo;
+  render(game, '');
+  if (game.viewer < 0 || game.seats.length !== 2) return;
+  const rival = game.seats[1 - game.viewer].name;
+  const value = lab.model.utility(game.state, game.viewer);
+  const tally = demo.tally.get(rival) ?? [0, 0, 0];
+  tally[value > 0.5 ? 0 : value < 0.5 ? 2 : 1] += 1;
+  demo.tally.set(rival, tally);
+  document.getElementById('tally').textContent = `${rival} — ${T.tally(...tally)}`;
+}
+
+header();
+ladderChart();
+scaleChart();
+familiesTable();
+matrixChart();
+timeChart();
+layersTable();
+document.getElementById('foot').textContent = T.foot;
+if (!BUNDLE.modules.length) {
+  document.getElementById('sec-demo').querySelector('h2').textContent = T.demo;
+  document.getElementById('sec-demo').querySelector('.sub').textContent = BUNDLE.reason || T.noDemo;
+  document.querySelector('.demo').hidden = true;
+} else {
+  demoControls();
+  loadLab().then((lab) => { demo.lab = lab; return start(); }).catch(fail);
+}
+</script>
+</body>
+</html>
