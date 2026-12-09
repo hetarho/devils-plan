@@ -128,6 +128,7 @@
 - 261209 suggest GAMES-26: T295 60-second limit: source says the equation must be finished in 90 seconds or the seat loses → revise
 - 261209 suggest GAMES-24: T295 draw after 50 moves or third repetition: source says with one side at three pieces and 10 or more blocked turns the side with fewer pieces loses, no draw → revise
 - 261209 suggest GAMES-24: T295 60-second turn: source says 90 seconds → revise
+- 261209 suggest GAMES-23: T295 Nine Mens Morris entry: no praise found and the season 1 reception page criticises the final as low-level play → fails the praise condition, revise the entry list
 
 ## unlanded
 | id | tag | branch | commit | at |
