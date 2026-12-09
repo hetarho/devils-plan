@@ -144,6 +144,7 @@
 - 261209 decided T322: T322 computer-use layout AC (owner implementing session) with no computer-use tool in the unit → marked as an explicit handoff to the capable host, as T-precedents in tasks/done did (alt: park T322 until a computer-use session | Playwright screenshot fallback, which the unit contract forbids)
 - 261209 decided T324 GAMES-28 GAMES-11: T324: 버티는 손 봇이 숨은 잔액 대신 무엇으로 남은 시간을 아나? → 자리마다 자기 입찰 기록(bids, 경매마다 ms, 넘김 0)을 두고 공개 결과로 계산한다: 이기면 그 경매의 진행 시간, 지면 자기가 버틴 시간. 봇에게는 실제 잔액과 정확히 같고 실제 잔액을 읽지 않는다. ENGINE_VERSION은 hold-bid가 main에 나간 적이 없어 1로 둔다 (alt: 공개 결과만으로 추정 — 진 경매의 지출을 몰라 부정확 | 실제 잔액 사용 — GAMES-28 위반)
 - 261209 suggest T314: T314 real-data acceptance requires T313 spot-layers.test.ts to replace its empty-list assertion and check open counts; that test is outside T314 touches. Current generated campsite has 23 things with all 0 pairs open, and 12 thing, 4 colour and 7 detail open variant pairs; update the test in an approved scope before closing.
+- 261209 suggest T314: T313 spotLayerImagePath and its validator hard-code /assets/spot/<id>.webp, but T314 requires /assets/spot/layers/camping.webp and retains the old pilot at the former URL. The generated manifest therefore points to the pilot, not the atlas; update the helper, builder defaults and tests in approved scope before closing T314.
 
 ## unlanded
 | id | tag | branch | commit | at |
