@@ -4273,8 +4273,8 @@
       "branch": "gusta-session-start-gradart-4d1ccd6d",
       "head": "4ca106c63eabac00600da35e8cbddf328db4bfc1",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T15:04:55.368Z",
+      "status": "ready",
+      "at": "2026-12-09T15:05:00.693Z",
       "agentChecks": [
         {
           "id": "T321-atlas-art",
