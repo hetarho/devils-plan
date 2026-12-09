@@ -157,6 +157,7 @@
 - 261209 decided T329 GAMES-26: T329 GAMES-26 r46: how does the engine carry an unwon pot? -> finishRound keeps it in state.pot, startRound adds the antes on top, the reveal record gets carried (chips carried, 0 otherwise) for T302 to show, and the match end clears the pot with a log line; ENGINE_VERSION stays 1 since hi-lo has never reached main (T324 precedent) (alt: a separate carry field on the state | raise ENGINE_VERSION to 2)
 - 261209 decided T333 GAMES-26: GAMES-26 r47 / T333: 하나와 스물에서 이월 판돈이 생긴 라운드 뒤 칩 가진(나가지 않은) 자리가 0~1개만 남으면? → 경기는 거기서 끝난다(GAMES-26 종료 조건을 "한 자리가 모든 칩" → "칩 가진 자리가 둘 미만"으로). 10라운드 전에 한 자리만 남으면 그 자리가 이월 판돈을 가져간다(다음 라운드가 열렸다면 혼자 남은 자리가 받았을 판돈) — 그래서 그 자리가 모든 칩을 가진다. 칩 가진 자리가 없거나 10라운드 뒤면 판돈은 누구의 것도 아니다(r46 그대로). 대안: 혼자 남은 자리로 빈 라운드를 실제로 한 번 더 진행(결과는 같고 라운드 표시만 하나 늘어남) | 0자리일 때 낸 만큼 환급(r46이 거절한 환급) | 판돈 소멸 유지(리뷰가 거절). ARCH-7: 규칙이 바뀌었으므로 hi-lo ENGINE_VERSION을 1→2로 올린다(main 미배포 예외에 기대지 않음).
 - 261209 decided T334 GAMES-26: T334 리뷰 P2(하나와 스물에서 이월 판돈 뒤 칩 가진 자리가 0~1개일 때의 종료·지급을 소유자가 확인)는 어떻게 닫나? → 맡김 단위는 소유자에게 물을 수 없어 GAMES-26 r47과 T333 구현을 그대로 두고 결과에 증거로 답해 닫는다. 소유자 확인은 결정함 eecaf850에 그대로 남고, 소유자가 다르게 정하면 /gusta-sketch로 GAMES-26과 hi-lo.ts를 함께 고친다 (alt: 소유자 답이 올 때까지 T334를 parked로 둠 — T302 등 하나와 스물 화면 작업이 멈춤 | 이월 판돈을 없애는 r46으로 되돌림 — T329 리뷰가 거절)
+- 261209 parked T329: T329: review findings remain after 2 fix rounds (P2 spec/tasks/done/T334.review-t329.md:15); decide how to proceed
 
 ## unlanded
 | id | tag | branch | commit | at |
