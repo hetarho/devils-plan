@@ -3549,11 +3549,93 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-wallmcts-2a4899d9",
-      "head": "5177d53010fa7a96e60bc199e9b7c3ced95e31e2",
+      "head": "d309507c077b2fc4d7750f4192cd4913e7a5944b",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T04:15:36.210Z",
-      "agentChecks": [],
+      "at": "2026-12-09T04:26:49.423Z",
+      "agentChecks": [
+        {
+          "id": "T275-lab-parity",
+          "scenario": "The ported search plays the same move as the lab search mcts?work=60000&reuse=0&bk=10",
+          "steps": [
+            "Scratch script in /tmp/wallmcts-T275 plays 20 seeded two-seat and 5 three-seat games: the engine expert places pawns and the lab decideMove plays each move",
+            "At each move position it compares the port's searchRoots entry 0 and its whole root list (visits, mean) with the lab tree's root list"
+          ],
+          "expected": "Entry 0 equals the lab move on every position",
+          "observed": "1697 of 1697 positions had the same move, wall and break, and 1697 of 1697 had an identical full root list",
+          "evidence": [
+            "/tmp/wallmcts-T275/full.log: {positions:1697, sameMove:1697, sameList:1697}",
+            "packages/engine/test/games/boundary-search.test.ts holds 7 golden cases, 10 tests passing"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T275-timing",
+          "scenario": "How long one search call takes on the dev machine",
+          "steps": [
+            "Scratch time.mts replays all 1697 recorded positions through searchRoots alone and times each call"
+          ],
+          "expected": "About 40 ms on average and well under 0.3 s at most",
+          "observed": "Mean 36.5 ms, max 110 ms (two-seat 33.5/78.7 ms, three-seat 47.6/110 ms)",
+          "evidence": [
+            "time.mts output: all n=1697 mean=36.5 max=110"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T275-final-gate",
+          "scenario": "Full workspace suite on the integration candidate",
+          "steps": [
+            "pnpm test on the shared final candidate"
+          ],
+          "expected": "Typecheck, lint, format check and all Vitest projects pass",
+          "observed": "Not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The batch suite belongs to the shared final gate",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T276-full-gate",
+          "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+          "steps": [
+            "Run pnpm test on the final integration candidate",
+            "Read the E2E workflow result for the pushed commit"
+          ],
+          "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+          "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+          "evidence": [
+            "spec/tasks/done/T276.wall-expert-search.md result verified line"
+          ],
+          "status": "not-run",
+          "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
