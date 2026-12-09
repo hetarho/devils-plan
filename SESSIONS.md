@@ -119,7 +119,6 @@
 - 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
-- 261209 suggest GAMES-26: T295 fourth tile dealt hidden: source says one hidden card, two open, bet, one more open card, bet → revise
 - 261209 suggest GAMES-26: T295 declare high or low: source says a hidden high, low or swing marker, swing must win both sides with two equations → revise
 - 261209 suggest GAMES-26: T295 equal distances share: source says high tie goes to the largest number card, low tie to the smallest, then card tier → revise
 - 261209 suggest GAMES-26: T295 60-second limit: source says the equation must be finished in 90 seconds or the seat loses → revise
@@ -138,6 +137,7 @@
 | T295 | legend | gusta-session-start-legend-ed819827 | 7ab15c847181 | 2026-12-09T11:54Z |
 
 ## log
+- 261209 T295 finding applied in GAMES r43 (1e395e29)
 - 261209 T295 finding applied in GAMES r43 (0607c92b)
 - 261209 T295 finding applied in GAMES r43 (b8afeee5)
 - 261209 T295 finding applied in GAMES r43 (0c5a73b8)
@@ -157,4 +157,3 @@
 - 261209 T266 done
 - 261209 T269 done
 - 261209 T268 done
-- 261209 T265 done
