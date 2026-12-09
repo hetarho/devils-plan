@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r40 | Original family games inspired by the previously researched Season 3 catalogue
+> r41 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -104,16 +104,15 @@
   - Also end the board when no pawn can move in any area that rivals still share, because no wall can be built there again. Such an area scores for no one. This ending is a site rule: the broadcast rules do not cover pawns stuck together.
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
-  - The `expert` bot reads three turns ahead on a move-and-wall turn: its own 8 best moves by a one-turn reading, the next seat's 5 best replies to each, then the following seat's 4 best, valued at the end by the same board reading ← measured 261208: against the two-turn `expert` it won 39 of 40 two-player games at about 0.1 s a move at most →~GAMES-11
-    - The following seat is the bot itself on two seats and the second rival on three. A move that ends the board takes its final value there.
-    - On two playing seats the rival is read as playing against the bot, and a branch that cannot change the bot's choice is cut short.
-    - On three playing seats each seat is read as playing for its own lead over its largest rival, by the same board reading from its own side; a move's own costs count only for the seat that plays it ← measured 261208, 3-player, 30 games a line, seats rotating: one such seat beside two that read every rival against themselves took first place on the first board 16 of 30 on each of two seed sets, against 10 for that earlier reading, and was among the final winners 28 and 26 times against 20; the reverse took first place 2 of 30. Bots of the earlier reading leave first place to a person playing for their own gain.
-    - A three-seat move takes at most 0.3 s; narrower widths keep it there ← measured 261208 at 8, 5 and 4: 128–215 ms a move at most, run beside other measurements
-    - In an `expert` reading a break costs the larger of 2.5 and 12 × the share of the 49 cells not yet sealed on the board the move starts from, in cells of lead ← measured 261208, 3-player, one seat against two own-lead seats, 30 games a line: at a flat 2.5 it broke in 24–25 games at the 21st move in the median, first place 10 of 30, among final winners 20; priced so, it broke in 10 games at the 37th–39th move, first place 17 and 16 on two seed sets, among winners 26 and 25; never breaking, first place 7. One flat-2.5 seat beside two priced ones took first place 10 of 30.
-    - That price holds for a seat that is `expert`, an AI player or a person. A seat at a lower level breaks at 2.5 in it, and the lower levels price every break at 2.5 in their own reading. →~GAMES-20
-    - Equal best values go to the move ranked earlier by the one-turn reading, with no random draw ← measured 261208 over three seed sets of 40 two-player games against the two-turn `expert`, seats alternating: 118 of 120 wins, against 105 of 120 when equal values were drawn at random
+  - The `expert` bot plays a move-and-wall turn by a tree search over whole turns, each a move with its wall, that stops after a fixed work of 60,000 child evaluations ← measured 261209: against the three-turn reading it replaces, it won 93.0% (87.4–98.6) of 100 two-player games with seats and openings swapped, and 76.0% (68.0–84.0) of 100 against the same search stopped at 30,000 →~GAMES-11
+    - It is the lab search `mcts` in `botlab/games/wall/` with `work=60000`, `reuse=0`, `bk=10` and its other defaults. The engine plays the same move as that search in every position.
+    - Each node values its children by a one-turn board reading. A two-player value is a win chance from the territory lead; on three playing seats only first place counts, and every seat in the search plays for its own value.
+    - On three playing seats a seat that still holds its break counts it as 10 cells of value ← measured 261209, 3-player, beside two three-turn seats, 90 games: it survived the first board in 98.9% and took first place there in 60.0% (49.7–69.5)
+    - Nothing carries over between turns and nothing is drawn at random, so the same position gives the same move on any machine. Equal visits go to the higher mean value, then to the earlier move in the one-turn reading's order.
+    - One search serves a turn: the wall step plays the wall chosen with the move.
+    - A move takes about 40 ms on average and under 0.3 s at most ← measured 261209: 38 ms on average and 104–139 ms at most, against about 100 ms and 128–215 ms for the three-turn reading through the engine. The server computes it in line with every room.
     - Its placement, the lower levels and the board reading stay. GAMES-20 tunes `normal` and is unaffected; `expert` only rises above its floor. →~GAMES-20
-    - No reading deeper than three turns ← four or five cost 0.3–0.6 s a move, which the server computes in line with every room
+    - `hard` stays as it is, so the step from `hard` to `expert` widens ← measured 261209 on a league of 17 candidates over 1,632 games: the search rates 828, the three-turn reading 313 and `hard` -231
 
 - GAMES-15 [o] Heavy 13 uses three shared stands and private rock and color inventories.
   - Each player commits a rock with a color chip. Place wild colors first, then higher weights, then seat priority. Allow one pass if another player is still waiting. The wild chip can use any stand.
@@ -255,6 +254,7 @@
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r41 261209 GAMES-14✎ the `expert` turn read three turns (8, 5 and 4 best), each seat for its own lead on three seats, priced a break by how open the board is and kept a three-seat move within 0.3 s by narrow widths → a deterministic tree search over whole turns stopped at 60,000 child evaluations, a held break worth 10 cells on three seats, about 40 ms a move; `hard` unchanged.
 - r40 261209 GAMES-16✎ closeness and broadcast fitting → entered-hint-to-secret association checked against surveys and play speed. GAMES-22+ at least 2,000 everyday answers with all 30 words of the room’s previous five Hidden Word deals excluded.
 - r39 261208 GAMES-14✎ on three seats the `expert` reading read every rival as playing against the bot and priced every break at 2.5 → each seat plays for its own lead, an `expert` reading prices a break by the share of the board still open, at least 2.5, and a three-seat move stays within 0.3 s.
 - r38 261208 GAMES-14✎ the `expert` three-turn reading drew equal best values at random → takes the move ranked earlier by the one-turn reading.
