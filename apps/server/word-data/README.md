@@ -132,11 +132,11 @@ Review: every 17th word of each category was read for familiarity and a natural 
 
 ## Building the 2,012-answer edition in partitions
 
-The masked-word channel needs one KLUE RoBERTa row per added secret (165,038 hints). It is the long step: measured 261209 on one RTX 2080 Ti, 19 s an answer, and three processes sharing the GPU gave no gain (17.7 s an answer in all), so the 1,512 added answers take about 7.5 hours. `build.py cloze` writes one finished file per answer, so an interrupted run keeps its rows and the next run skips them; `--part k/n` splits the answers between processes.
+The masked-word channel needs one KLUE RoBERTa row per added secret (165,038 hints). It is the long step: measured 261209 on one RTX 2080 Ti, 17.7 s per answer across three processes, with no throughput gain from sharing the GPU. Split the 1,512 added answers into 13 resumable partitions: parts 0–3 contain 117 rows each and parts 4–12 contain 116, or about 34–35 minutes per part at that measured rate. Run every part with the same pinned model, input set and shared output directory. `build.py cloze` writes one finished file per answer, so rerunning a part keeps completed per-answer rows and skips them; `--part k/13` selects one partition.
 
 ```sh
-python3 apps/server/word-data/build.py cloze --model <klue-roberta folder> --out <work>/cloze --part 0/3   # likewise 1/3, 2/3; rerun to resume
-python3 apps/server/word-data/build.py cloze-assemble --study <study work folder> --rows <work>/cloze --out <work>/cloze-cache
+python3 apps/server/word-data/build.py cloze --model <pinned klue-roberta folder> --out <shared work>/cloze --part 0/13   # use the same --model and --out for parts 1/13 through 12/13; rerun a part to resume
+python3 apps/server/word-data/build.py cloze-assemble --study <study work folder> --rows <shared work>/cloze --out <work>/cloze-cache
 python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <work>/cloze-cache --out <work>/scores
 python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/<id> --edition <id>
 ```
