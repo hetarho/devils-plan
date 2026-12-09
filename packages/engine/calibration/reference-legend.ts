@@ -22,7 +22,8 @@
 //
 // 버티는 손 (relative rank at a table of N)
 // - It counts its own budget from its own bids and the winner announcements, as a person keeps count.
-// - It keeps the typical length of an auction from the announced winners' times (the runner-up's hold), starting from
+// - It keeps the typical length of an auction from the announced winners' times (the winner's own hold under GAMES-28
+//   r48: the last hand spends until it lets go, nobody else's time), starting from
 //   its even pace of 31.6 s. Each auction it passes with chance 0.25, and also when it cannot afford 0.7 of that typical
 //   length; otherwise it bids the typical length times a random factor between 0.7 and 1.5, at most 2.5 times its even
 //   pace (budget over auctions left) and at most its budget, in tenths of a second.
@@ -359,7 +360,8 @@ export function createHoldReference(_seat: number, seed: number): Reference {
       const { table } = view;
       const self = table.seats.find((entry) => entry.me);
       if (!self || !table.me) return null;
-      // An announced result closes an auction: the winner spent the auction's time, any other bidder its own bid.
+      // An announced result closes an auction: under GAMES-28 r48 the winner spent its own hold, which is the auction's
+      // announced time, and any other bidder its own bid.
       const { last } = table;
       if (last && last.auction > counted) {
         counted = last.auction;

@@ -6,6 +6,7 @@ import engine, {
   buildDeck,
   evaluate,
   HI_LO,
+  HI_LO_LEVELS,
   type Card,
   type HiLoAction,
   type HiLoSeat,
@@ -818,6 +819,9 @@ describe('hi-lo swing', () => {
     // nobody gets chips back: missing the time loses the round
     expect(state.seats.map((seat, index) => seat.chips - (before[index] ?? 0))).toEqual([0, 0]);
     expect(state.last).toMatchObject({ pot: 6, carried: 6, whole: null, high: [], low: [] });
+    // a round follows, so the pot is called carried
+    expect(state.last).toMatchObject({ final: false, heir: null });
+    expect(state.log.at(-1)).toContain('판돈 6칩 이월');
     expect(state.last?.seats.map((seat) => seat.award)).toEqual([0, 0]);
     const next = nextRound(state);
     expect(next.round).toBe(2);
@@ -889,6 +893,9 @@ describe('hi-lo swing', () => {
     expect(state).toMatchObject({ phase: 'equation', pot: 41 });
     state = engine.advance(state, 200 + HI_LO.equationMs).state;
     expect(state.last).toMatchObject({ round: 1, pot: 41, carried: 41, whole: null });
+    // no round follows: the pot is not called carried, and the reveal names the seat that takes it
+    expect(state.last).toMatchObject({ final: true, heir: seatAt(state, folder).id });
+    expect(state.log.at(-1)).not.toContain('이월');
     expect(state.seats.map((seat) => seat.chips)).toEqual(
       [0, 1, 2].map((index) => (index === folder ? 19 : 0)),
     );
@@ -898,7 +905,23 @@ describe('hi-lo swing', () => {
     expect(seatAt(finished, folder).chips).toBe(3 * HI_LO.startChips);
     expect(finished.ranked[0]).toBe(seatAt(finished, folder).id);
     expect([raiser, caller].map((index) => seatAt(finished, index).rank)).toEqual([2, 2]);
-    expect(finished.log.at(-1)).toContain('이월 판돈 41칩을 가져감');
+    expect(finished.log.at(-1)).toContain('남은 판돈 41칩을 가져감');
+  });
+
+  it('does not call a pot carried after the last round, and states both rules in its help (GAMES-26 r47)', () => {
+    const last = checkToEquations(started(2), 1000);
+    last.pot = 6;
+    last.round = HI_LO.rounds;
+    const state = engine.advance(last, 1000 + HI_LO.equationMs).state;
+    expect(state.last).toMatchObject({ carried: 6, final: true, heir: null });
+    expect(state.log.at(-1)).not.toContain('이월');
+    const finished = nextRound(state);
+    expect(finished.phase).toBe('finished');
+    expect(finished.log.join(' ')).not.toContain('이월');
+    expect(finished.log.at(-1)).toContain('아무에게도 가지 않음');
+    const help = (engine.view(started(2), 0) as { help: string }).help;
+    expect(help).toContain('루트는 적용할 숫자 바로 앞에 놓으세요.');
+    expect(help).toContain('이긴 자리가 없으면 판돈은 다음 라운드로 넘어가요.');
   });
 
   it('ends the match with the carried pot going to no one when no seat has chips left (GAMES-26 r47)', () => {
@@ -909,6 +932,8 @@ describe('hi-lo swing', () => {
     expect(state).toMatchObject({ phase: 'equation', pot: 2 * HI_LO.startChips });
     state = engine.advance(state, 100 + HI_LO.equationMs).state;
     expect(state.last).toMatchObject({ carried: 2 * HI_LO.startChips, whole: null });
+    expect(state.last).toMatchObject({ final: true, heir: null });
+    expect(state.log.at(-1)).not.toContain('이월');
     const finished = nextRound(state);
     expect(finished).toMatchObject({ phase: 'finished', round: 1, pot: 0 });
     expect(finished.seats.map((seat) => [seat.chips, seat.out, seat.rank])).toEqual([
@@ -1118,6 +1143,51 @@ describe('hi-lo bots', () => {
         );
       }
     }
+  });
+
+  it('raises at most once a betting round, small in the first, with three computers who like their cards (GAMES-26 r48)', () => {
+    const first = engine.create({}, 11, seatsOf(3, 'expert'), 0);
+    let state = first.state;
+    let next = first.deadline;
+    // run the deal to the first betting step of round 1
+    while (
+      next !== null &&
+      !(state.phase === 'bet' && state.betting === 1 && state.pending.length)
+    ) {
+      const moved = engine.advance(state, next);
+      state = moved.state;
+      next = moved.deadline;
+    }
+    // every seat holds 10, 7 and 3: 10 + 7 + 3 reaches 20 exactly, a hand a computer wants to raise on
+    for (const seat of state.seats) {
+      seat.hidden = num(10, 'gold');
+      seat.open = [num(7, 'silver'), num(3, 'bronze')];
+    }
+    const ceiling = Math.floor(state.cap * HI_LO_LEVELS.expert.openShare);
+    const raises = new Map<number, number>();
+    let highest = 0;
+    while (next !== null && state.phase === 'bet' && state.betting === 1) {
+      const actor = state.actor ?? -1;
+      const before = state.bet;
+      const moved = engine.advance(state, next);
+      state = moved.state;
+      next = moved.deadline;
+      if (state.bet > before) raises.set(actor, (raises.get(actor) ?? 0) + 1);
+      highest = Math.max(highest, state.bet);
+    }
+    expect([...raises.values()].every((count) => count === 1)).toBe(true);
+    expect(raises.size).toBeGreaterThanOrEqual(2);
+    expect(highest).toBeGreaterThan(0);
+    expect(highest).toBeLessThanOrEqual(ceiling);
+    expect(highest).toBeLessThan(state.cap);
+    // the round goes on to its second betting round
+    while (next !== null && !(state.phase === 'bet' && state.betting === 2)) {
+      const moved = engine.advance(state, next);
+      state = moved.state;
+      next = moved.deadline;
+    }
+    expect(state.betting).toBe(2);
+    expect(state.round).toBe(1);
   });
 
   it('lets expert end with more chips than beginner in at least 7 of 10 seeded two-seat matches', () => {

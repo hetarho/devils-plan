@@ -1345,7 +1345,7 @@ describe('hold-bid on the server', () => {
     const plan = state().auction.plans[2];
     expect(plan).toBeTruthy();
     if (!plan) return;
-    // a person holds on so the computer's release is not the end of a one-hand auction
+    // a person holds on, so the computer's release leaves a hand and the auction goes on
     act('a', 'hold');
     clock.advance(plan.releaseAt - 1 - clock.now());
     expect(state().seats[2]?.holding).toBe(true);
@@ -1353,6 +1353,26 @@ describe('hold-bid on the server', () => {
     clock.advance(1);
     // the room's one timer fired at the chosen instant: the seat let go then, not at a later tick
     expect(state().auction.releases).toEqual([{ seat: 2, at: plan.releaseAt }]);
+  });
+
+  it('keeps the auction running for the last hand until it lets go, and charges it its own hold', () => {
+    const { clock, state, act, countEnd } = begin();
+    const plan = state().auction.plans[2];
+    if (!plan) throw new Error('the computer seat passed');
+    act('a', 'hold');
+    // well after the computer has let go the person is the sole hand, and nothing is decided
+    clock.advance(plan.releaseAt + 3_000 - clock.now());
+    expect(state().phase).toBe('auction');
+    expect(state().auction.stage).toBe('bid');
+    expect(state().history).toEqual([]);
+    const letGoAt = clock.now();
+    act('a', 'release');
+    expect(state().phase).toBe('auction');
+    clock.advance(200);
+    expect(state().phase).toBe('result');
+    const tenths = Math.floor((letGoAt - countEnd) / 100);
+    expect(state().history).toEqual([{ auction: 1, winner: 'p0', tenths }]);
+    expect(state().seats[0]?.budgetMs).toBe(600_000 - tenths * 100);
   });
 
   it('ignores an absence outside a hold-bid match', () => {

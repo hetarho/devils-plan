@@ -525,9 +525,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   body:has(#game:not([hidden])) main.shell { width: calc(100% - 16px); }
   #game:not([hidden]) { padding: 6px 0 8px; gap: 6px 10px; }
   #game > .screen-heading { padding-right: 82px; min-height: 30px; align-items: center; }
-  #game > .screen-heading > div { flex-wrap: nowrap; }
+  /* Neither the title nor a legend game's origin line is cut: where they do not fit side by side, the origin goes
+     whole under the title. The row keeps its height either way. */
+  #game > .screen-heading > div { align-items: baseline; align-content: center; }
   #game h1 { flex: none; max-width: 100%; }
-  #game .game-origin { flex: 0 1 auto; min-width: 0; }
+  #game .game-origin { flex: none; overflow: visible; line-height: 15px; }
   #game #game-settings { display: none; }
 }
 

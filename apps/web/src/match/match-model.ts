@@ -150,6 +150,48 @@ export function informative(board: Surface): boolean {
 }
 
 /** Whether a drop target takes this drag. */
+/**
+ * The phase heading of 외로운 숫자 for one viewer. The step is theirs only while the view offers it: a seat that
+ * has made it, a seat that is out and anyone watching read that the table waits (DESIGN-7).
+ */
+export function loneNumberHeading(phase: unknown, groups: readonly Surface[]): string | undefined {
+  const offered = (style: string) =>
+    groups.some((group) => group.style === style && group.controls?.length);
+  if (phase === 'out')
+    return offered('lone-number-hand') ? '카드 두 장 내기' : '모두 낼 때까지 기다리는 중';
+  if (phase === 'keep')
+    return offered('lone-number-keep') ? '한 장 남기기' : '모두 남길 때까지 기다리는 중';
+  if (phase === 'result') return '남긴 카드 공개';
+  return undefined;
+}
+
+/** 하나와 스물's betting cap: shown only while a bet can be made. Outside betting its text only keeps the place,
+ *  so the facts beside it never move. */
+export const hiLoCap = (phase: unknown, cap: number) =>
+  phase === 'bet'
+    ? { shown: true, text: '베팅 한도 ' + String(cap) + '칩' }
+    : { shown: false, text: '베팅 한도 —' };
+
+/** How my cards are laid out in the equation step: all in one row, or half of them in each of two even rows. */
+export const hiLoHandColumns = (cards: number) => ({ one: cards, two: Math.ceil(cards / 2) });
+
+/**
+ * What the reveal says of a pot no seat won: carried while a round follows; otherwise the one seat left with chips
+ * takes it, or no one does (GAMES-26). Null when every chip of the pot was won.
+ */
+export function hiLoLeftover(
+  last: { carried: number; final?: boolean; heir?: string | null },
+  nameOf: (id: string) => string | undefined,
+): { name?: string; text: string } | null {
+  if (!last.carried) return null;
+  const chips = String(last.carried) + '칩';
+  if (!last.final) return { text: '이월 판돈 ' + chips };
+  const name = last.heir ? nameOf(last.heir) : undefined;
+  return name
+    ? { name, text: '남은 판돈 ' + chips }
+    : { text: '남은 판돈 ' + chips + ' 주인 없음' };
+}
+
 export const accepts = (model: Model | undefined, payload: Payload) =>
   Boolean(model?.drop && (!model.dropFrom || model.dropFrom.includes(payload.from ?? null)));
 

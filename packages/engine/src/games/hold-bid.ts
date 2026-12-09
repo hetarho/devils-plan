@@ -5,11 +5,15 @@
 // One auction runs on the server's clock, in this order:
 //   gather  every seat that wants the auction presses and holds its button
 //   count   the 5-second free window: a seat not holding at its start has passed, a release spends nothing
-//   bid     the holders' budgets drain in tenths of a second until all but one has let go; a seat whose budget runs
+//   bid     the holders' budgets drain in tenths of a second until every hand has let go; a seat whose budget runs
 //           out is let go at that instant
-// The auction stops when at most one hand is left; the sole hand wins one 표식 and spent what the last release spent.
-// Two or more last releases on the same tenth void the 표식. The decision waits for the end of that tenth so a
-// release that reaches the server inside it still counts as one of the last.
+// The auction runs while any hand holds, the last one included: the last hand to let go wins one 표식, having paid its
+// own hold (the running time at the stop), like every seat pays its own. A sole hand at the count's end is an
+// ordinary bid with one hand. Two or more last releases on the same tenth void the 표식. The decision waits for the end
+// of that tenth so a release that reaches the server inside it still counts as one of the last.
+//
+// A computer's bid is the time it will itself spend, because it holds until its chosen instant whatever the others do
+// (HOLD_LEVELS). The levels that read the public record (`rivalCeilings`) charge a rival only for the auctions it won.
 
 import { botLevel, levelTable, type BotLevel } from '../bots.ts';
 import { createRng, int, type RngState } from '../rng.ts';
@@ -23,7 +27,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 /** Seats a table holds (GAMES-28). */
 export const MIN_SEATS = 2;
@@ -90,7 +94,7 @@ export interface Auction {
   stage: HoldStage;
   /** Every let-go since the count began, in the order the server noticed them. */
   releases: Release[];
-  /** The tenth the hands first dropped to one or none; the auction is decided when that tenth is over. */
+  /** The tenth of the last release (no hand left); the auction is decided when that tenth is over. */
   endTenth?: number;
   /** A plan per seat; null for a person and for a computer that passes. */
   plans: (BotPlan | null)[];
@@ -128,12 +132,13 @@ export type HoldView = Record<string, unknown>;
 /** `hold` presses the button before the count; `release` lets go, at any time. */
 export type HoldAction = { type: 'hold' } | { type: 'release' };
 
-// How a computer sizes its bid (GAMES-11, GAMES-28). Every seat that stops early spends what it held, and the last hand
-// spends the same, so a bid costs the second-longest hold and a seat that can outlast every rival pays only the
-// runner-up. `fraction` bids a random share of what is left, at most `max`; `pace` bids about its budget over the
-// auctions that remain, with `noise` of spread, and passes when it has spent more than the even pace (`skipBehind`);
-// `allIn` is the chance that a seat which reads the public winners and sees it can match every rival's whole budget
-// bids that much. `normal` is tuned by T303 against GAMES-20 (spec/reports/261209-legcal.md).
+// How a computer sizes its bid (GAMES-11, GAMES-28). A bid is the time the computer itself spends: every seat pays its
+// own hold, the winner's included, and a computer holds to its chosen instant whatever the others do. `fraction` bids a
+// random share of what is left, at most `max`; `pace` bids about its budget over the auctions that remain, with
+// `noise` of spread, and passes when it has spent more than the even pace (`skipBehind`); `reach` is the chance that a
+// seat which reads the public winners (`rivalCeilings`) and sees that outlasting every rival's whole remaining budget
+// costs no more than `REACH_PACES` times its even pace bids that much. `normal` was tuned by T303 against GAMES-20
+// under the old last-hand rule; T339 measures it again (spec/reports/261209-legendcal.md).
 type HoldLevel =
   | { mode: 'fraction'; max: number }
   | {
@@ -142,15 +147,18 @@ type HoldLevel =
       /** How much above its even pace the bid aims. */
       boost: number;
       skipBehind: boolean;
-      allIn: number;
+      reach: number;
     };
+
+/** The most a bid that outlasts every rival may cost, in even paces (a seat's budget over the auctions left). */
+const REACH_PACES = 3;
 
 export const HOLD_LEVELS = levelTable<HoldLevel>({
   beginner: { mode: 'fraction', max: 0.03 },
   easy: { mode: 'fraction', max: 0.07 },
-  normal: { mode: 'pace', noise: 0.5, boost: 0.28, skipBehind: true, allIn: 0 },
-  hard: { mode: 'pace', noise: 0.3, boost: 1.15, skipBehind: true, allIn: 0 },
-  expert: { mode: 'pace', noise: 0.15, boost: 0.5, skipBehind: false, allIn: 0.75 },
+  normal: { mode: 'pace', noise: 0.5, boost: 1.6, skipBehind: true, reach: 0 },
+  hard: { mode: 'pace', noise: 0.3, boost: 2.0, skipBehind: true, reach: 0 },
+  expert: { mode: 'pace', noise: 0.15, boost: 3.0, skipBehind: true, reach: 0.75 },
 });
 
 /** How soon after the auction opens a computer presses, by level: it is in time but not instant. */
@@ -190,7 +198,7 @@ export interface Sight {
 
 /**
  * What a seat has left from what it did and what was announced. A seat that wins pays the auction's running time,
- * since the runner-up let go then; any other bid costs what the seat held, which is never longer than that time.
+ * which is its own hold; any other bid costs what the seat held, which is never longer than that time.
  */
 export function ownBudget(
   bids: readonly number[],
@@ -259,17 +267,16 @@ export function sightOf(game: HoldState, seat: HoldSeat, index: number): Sight {
 }
 
 /**
- * The most a rival can have left, from the public record alone. The last hand spends the auction's running time and
- * so does the runner-up; so a winner spent that time, and with one rival at the table every auction cost it that
- * time too. With more rivals one that won nothing may have spent nothing.
+ * The most a rival can have left, from the public record alone. A winner held to the stop, so it spent the auction's
+ * running time; a seat that lost an auction may have spent anything from nothing up to that time, so it is charged
+ * nothing.
  */
 function rivalCeilings(sight: Sight): number[] {
-  const duel = sight.seats.length === 2;
   return sight.seats
     .filter((seat) => seat.id !== sight.self)
     .map((seat) =>
       sight.history
-        .filter((record) => duel || record.winner === seat.id)
+        .filter((record) => record.winner === seat.id)
         .reduce<number>(
           (left, record) => left - record.tenths * HOLD_BID.tenthMs,
           HOLD_BID.budgetMs,
@@ -293,10 +300,16 @@ export function bidOf(rng: RngState, sight: Sight): number | null {
     if (level.skipBehind && sight.budgetMs < fair * 0.75 && draw() < 0.5) return null;
     want = even * level.boost * Math.exp(level.noise * (draw() * 2 - 1));
     const ceiling = Math.max(0, ...rivalCeilings(sight));
-    // Able to outlast every rival's whole budget: the winner pays only the runner-up, so mostly bid exactly that.
-    // The rest of the time the seat keeps its pace, so two such seats do not always empty each other.
-    if (level.allIn > 0 && sight.budgetMs >= ceiling && draw() < level.allIn) {
-      want = Math.min(sight.budgetMs, ceiling + HOLD_BID.tenthMs);
+    // Able to outlast every rival's whole remaining budget at a cost within a few even paces: mostly bid exactly that,
+    // and pay it whatever the rivals do. Otherwise the seat keeps its pace, so two such seats do not always empty each other.
+    const reachCost = ceiling + HOLD_BID.tenthMs;
+    if (
+      level.reach > 0 &&
+      sight.budgetMs >= reachCost &&
+      reachCost <= even * REACH_PACES &&
+      draw() < level.reach
+    ) {
+      want = reachCost;
     }
   }
   if (want < HOLD_BID.tenthMs) return null;
@@ -383,19 +396,19 @@ function settleFinal(game: HoldState): void {
   delete game.dueAt;
 }
 
-/** Decides the auction: charges every release its tenths and gives the sole hand its 표식, or none. */
+/** Decides the auction: charges every release its own tenths and gives the one last release its 표식, or none. */
 function decide(game: HoldState, time: Millis): void {
   const { auction } = game;
-  const hands = holders(game);
   const stop = auction.endTenth ?? 0;
   for (const release of auction.releases) {
     const seat = at(game.seats, release.seat);
     seat.budgetMs = Math.max(0, seat.budgetMs - tenthOf(auction, release.at) * HOLD_BID.tenthMs);
   }
+  // the last releases are those on the stop's tenth; one alone takes the 표식, several void it, no release means no bid
+  const last = auction.releases.filter((release) => tenthOf(auction, release.at) === stop);
   let winner: HoldSeat | undefined;
-  if (hands.length === 1) {
-    winner = at(game.seats, at(hands, 0));
-    winner.budgetMs = Math.max(0, winner.budgetMs - stop * HOLD_BID.tenthMs);
+  if (last.length === 1) {
+    winner = at(game.seats, at(last, 0).seat);
     winner.markers += 1;
     winner.wins.push(auction.index);
   }
@@ -418,14 +431,14 @@ function decide(game: HoldState, time: Millis): void {
   game.dueAt = time + HOLD_BID.resultMs;
 }
 
-/** Records a let-go after the count and notes the tenth the hands first drop to one or none. */
+/** Records a let-go after the count and notes the tenth of the release that leaves no hand. */
 function letGo(game: HoldState, index: number, time: Millis): void {
   const seat = at(game.seats, index);
   const { auction } = game;
   seat.holding = false;
   seat.heldSince = null;
   auction.releases.push({ seat: index, at: time });
-  if (auction.endTenth === undefined && holders(game).length <= 1) {
+  if (auction.endTenth === undefined && holders(game).length === 0) {
     auction.endTenth = tenthOf(auction, time);
   }
 }
@@ -481,8 +494,9 @@ function auctionEvents(game: HoldState): Event[] {
         auction.stage = 'bid';
         const hands = holders(game);
         for (const index of hands) at(game.seats, index).heldSince = auction.countEndsAt;
-        // one hand or none at the count's end: nobody can outlast it, so the auction is decided at once
-        if (hands.length <= 1) {
+        // no hand at the count's end: nobody bids, so the auction is decided at once with no winner; a sole hand
+        // is an ordinary bid that runs until it lets go
+        if (hands.length === 0) {
           auction.endTenth = 0;
           decide(game, auction.countEndsAt);
         }
