@@ -5,7 +5,6 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T14:22Z | T318 | gusta-session-start-spotlay-355c2532 | 8864dce43e9f | 5449902dc7a1e349fdc4e5bf |
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T14:23Z | - | gusta-session-start-legend-ed819827 | c0bc238a0423 | da429f87aa50b2d824121121 |
 | gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T14:24Z | - | gusta-session-start-gradart-4d1ccd6d | 736913e4ac89 | ab522b7783aec98fbaa02857 |
 
 ## inbox
