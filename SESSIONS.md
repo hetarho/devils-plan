@@ -158,6 +158,7 @@
 - 261209 decided T334 GAMES-26: T334 리뷰 P2(하나와 스물에서 이월 판돈 뒤 칩 가진 자리가 0~1개일 때의 종료·지급을 소유자가 확인)는 어떻게 닫나? → 맡김 단위는 소유자에게 물을 수 없어 GAMES-26 r47과 T333 구현을 그대로 두고 결과에 증거로 답해 닫는다. 소유자 확인은 결정함 eecaf850에 그대로 남고, 소유자가 다르게 정하면 /gusta-sketch로 GAMES-26과 hi-lo.ts를 함께 고친다 (alt: 소유자 답이 올 때까지 T334를 parked로 둠 — T302 등 하나와 스물 화면 작업이 멈춤 | 이월 판돈을 없애는 r46으로 되돌림 — T329 리뷰가 거절)
 - 261209 parked T329: T329: review findings remain after 2 fix rounds (P2 spec/tasks/done/T334.review-t329.md:15); decide how to proceed
 - 261209 suggest GAMES-14: T303: Wall Go season 2 (classic) normal is outside 45-55% on verification seed 1000 (2 seats 40.9%, 3 seats 55.9%; spec/reports/261209-legendcal.md); boundary.ts is outside T303 touches. Plan a follow-up with touches on boundary.ts to tune normal per seat count (2 seats up, 3 seats down).
+- 261209 decided T294: How should the picker show an inductee before its individual cover ships? → use the Wall Go cover already in the catalogue for the classic variant, and the illustrated legend shelf if a new game cover cannot load (alt: blank card or add the separate game covers early). This keeps the picker readable and lets T302, T305 and T307 supply their own art.
 
 ## unlanded
 | id | tag | branch | commit | at |
