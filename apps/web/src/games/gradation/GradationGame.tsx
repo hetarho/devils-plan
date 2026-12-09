@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent, ReactNode, RefObject } from 'react';
 import { AtlasSprite } from '../../results/AtlasSprite.tsx';
 import { FX, animateClass, banner, burst, flash, sound } from '../../ui/effects.ts';
 import { useStageFit } from '../gem-exchange/stage-fit.ts';
 import {
+  FIT,
   FRAME,
   SHADE_KEYS,
   TABLE_FRAME,
@@ -11,6 +12,7 @@ import {
   dockOf,
   facing,
   gradationEvents,
+  gradationLayout,
   hiddenCups,
   lastRound,
   myCups,
@@ -20,8 +22,10 @@ import {
   roundPips,
   shadeOf,
   shadesLeft,
+  solveSize,
   standOf,
   standOpen,
+  widthCaps,
 } from './gradation-model.ts';
 import type {
   CupModel,
@@ -88,6 +92,7 @@ export function GradationGame({
   );
   const drag = useRef<{ held: Held; x: number; y: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
+  useTableFit(root, game);
   useStageFit(root, game);
 
   // A held cup or cube is let go when the phase or turn moves on; a refused move keeps it (PLAY-8).
@@ -484,6 +489,97 @@ export function GradationGame({
 
   const info = <GradationRecords table={table} />;
   return <>{children({ table: tableNode, info })}</>;
+}
+
+/**
+ * Sizes the table from the stage it is given (T328, DESIGN-7): the layout from the stage's shape, the cup as large as
+ * the width allows and the height holds, then the stand cups and cubes take the spare height. The height grows
+ * linearly with a size, so two measured drawings solve it; a last check steps down while anything still overflows.
+ * The shell's stage zoom (`useStageFit`, called after this) stays only as the last guard.
+ */
+function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
+  box.style.zoom = '';
+  const width = stage.clientWidth;
+  const room = stage.clientHeight;
+  if (!width || !room) return;
+  const layout = gradationLayout(width, room);
+  node.dataset.layout = layout;
+  node.dataset.measure = '';
+  const caps = widthCaps(width, layout);
+  const floor = Math.min(FIT.minCup[layout], caps.cup);
+  const draw = (cup: number, big: number) => {
+    node.style.setProperty('--grad-cup', `${String(cup)}px`);
+    node.style.setProperty('--grad-big', `${String(big)}px`);
+  };
+  const heightAt = (cup: number, big: number) => {
+    draw(cup, big);
+    return node.offsetHeight;
+  };
+  const top = Math.max(floor + 1, caps.cup);
+  let cup = Math.max(
+    floor,
+    Math.min(
+      caps.cup,
+      solveSize(
+        room,
+        { size: floor, height: heightAt(floor, floor) },
+        { size: top, height: heightAt(top, top) },
+      ),
+    ),
+  );
+  let big = cup;
+  if (caps.big > cup)
+    big = Math.max(
+      cup,
+      Math.min(
+        caps.big,
+        solveSize(
+          room,
+          { size: cup, height: heightAt(cup, cup) },
+          { size: caps.big, height: heightAt(cup, caps.big) },
+        ),
+      ),
+    );
+  draw(cup, big);
+  for (
+    let step = 0;
+    step < 16 && (node.offsetHeight > room + 1 || node.scrollWidth > width + 1);
+    step += 1
+  ) {
+    if (big > cup) big = Math.max(cup, big - 4);
+    else if (cup > floor) cup = big = cup - 2;
+    else break;
+    draw(cup, big);
+  }
+  delete node.dataset.measure;
+}
+
+/** Fits the table after every drawing and whenever its stage changes size; registered before the stage zoom. */
+function useTableFit(table: RefObject<HTMLElement | null>, drawing: unknown) {
+  useLayoutEffect(() => {
+    const node = table.current;
+    const box = node?.closest<HTMLElement>('#variant-board');
+    const stage = node?.closest<HTMLElement>('#board-stage');
+    if (node && box && stage) fitTable(node, stage, box);
+  }, [table, drawing]);
+
+  useEffect(() => {
+    const node = table.current;
+    const box = node?.closest<HTMLElement>('#variant-board');
+    const stage = node?.closest<HTMLElement>('#board-stage');
+    if (!node || !box || !stage) return;
+    let size = '';
+    const watch = new ResizeObserver(() => {
+      const now = `${String(stage.clientWidth)}x${String(stage.clientHeight)}`;
+      if (now === size) return;
+      size = now;
+      fitTable(node, stage, box);
+    });
+    watch.observe(stage);
+    return () => {
+      watch.disconnect();
+    };
+  }, [table]);
 }
 
 const find = (root: HTMLElement, selector: string) => root.querySelector<HTMLElement>(selector);

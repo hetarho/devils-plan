@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
+  FIT,
   FRAME,
   cubeLabel,
   cupFrame,
   dockOf,
   facing,
+  gradationLayout,
   gradationEvents,
   hiddenCups,
   lastRound,
   myCups,
   plates,
   roundLabel,
+  solveSize,
   standOf,
   standOpen,
+  widthCaps,
 } from './gradation-model.ts';
 import type { GradationTable } from './gradation-model.ts';
 
@@ -334,5 +338,37 @@ describe('gradationEvents', () => {
       { kind: 'duel-won', id: 'p1', name: '둘' },
       { kind: 'match-won', id: 'p1', name: '둘', streak: 2 },
     ]);
+  });
+});
+
+describe('the table fit (T328)', () => {
+  it('lays a short, wide stage out sideways and every other stage stacked', () => {
+    expect(gradationLayout(844, 300)).toBe('landscape');
+    expect(gradationLayout(800, 520)).toBe('landscape');
+    expect(gradationLayout(800, 540)).toBe('portrait');
+    expect(gradationLayout(700, 480)).toBe('portrait');
+    expect(gradationLayout(390, 600)).toBe('portrait');
+    expect(gradationLayout(940, 670)).toBe('portrait');
+  });
+
+  it('caps the cups by seven across and the stand and cubes by five across in portrait', () => {
+    const phone = widthCaps(390, 'portrait');
+    expect(phone.cup).toBe(Math.floor((390 - 16 - 36) / 7));
+    expect(phone.cup).toBeGreaterThanOrEqual(FIT.minCup.portrait);
+    expect(phone.big).toBeGreaterThanOrEqual(phone.cup);
+    expect(widthCaps(2000, 'portrait')).toEqual({ cup: FIT.maxCup, big: FIT.maxBig });
+  });
+
+  it('fits fourteen cups and the stand in one row in landscape', () => {
+    const side = widthCaps(844, 'landscape');
+    expect(side.cup).toBe(side.big);
+    expect(side.cup).toBeGreaterThanOrEqual(FIT.minCup.landscape);
+    expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(844 - FIT.rootPad);
+  });
+
+  it('solves the size where a linear height meets the room', () => {
+    expect(solveSize(600, { size: 40, height: 400 }, { size: 60, height: 500 })).toBe(80);
+    expect(solveSize(450, { size: 40, height: 400 }, { size: 60, height: 500 })).toBe(50);
+    expect(solveSize(450, { size: 40, height: 400 }, { size: 60, height: 400 })).toBe(60);
   });
 });

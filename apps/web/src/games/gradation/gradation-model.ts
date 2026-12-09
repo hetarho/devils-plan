@@ -424,3 +424,73 @@ export function gradationEvents(
   }
   return events;
 }
+
+/** How the duel sits on the table (T328): stacked, or the two screens left and right of the stand on a short, wide stage. */
+export type GradationLayout = 'portrait' | 'landscape';
+
+/**
+ * The fit of the table to its stage (T328, DESIGN-7). The px that do not scale with the cup (paddings, gaps, the round
+ * track) match gradation.css; the measured fit in the component corrects whatever they miss.
+ */
+export const FIT = Object.freeze({
+  /** A stage at least this much wider than tall and at most this tall lays the duel out sideways. */
+  wideAspect: 1.5,
+  shortHeight: 520,
+  /** The smallest cup each layout draws: a press area of 44px on a phone held upright, 36px held sideways. */
+  minCup: { portrait: 44, landscape: 36 } as Record<GradationLayout, number>,
+  /** The largest cup and the largest stand cup or cube. */
+  maxCup: 88,
+  maxBig: 110,
+  /** Fixed px across: the root's side padding, a screen's padding with its six cup gaps, the dock's cube gaps. */
+  rootPad: 16,
+  screenRow: 12 + 6 * 4,
+  cubeGap: 4,
+  /** The stand holds two cups, each column 1.25 stand cups wide, beside the round track in portrait. */
+  standColumn: 1.25,
+  track: 96,
+  duelGap: 12,
+});
+
+/** The layout for a stage of `width` × `height` px. */
+export function gradationLayout(width: number, height: number): GradationLayout {
+  return width >= height * FIT.wideAspect && height <= FIT.shortHeight ? 'landscape' : 'portrait';
+}
+
+/**
+ * The largest sizes the stage's width allows: `cup` for the seven cups of a screen, `big` for the stand cups and my
+ * cubes. Portrait stacks the screens and docks the cubes in two rows of five; landscape puts both screens and the
+ * stand in one row and the ten cubes in one row under them.
+ */
+export function widthCaps(width: number, layout: GradationLayout): { cup: number; big: number } {
+  const room = width - FIT.rootPad;
+  const stand = 2 * FIT.standColumn;
+  if (layout === 'landscape') {
+    const cup = (room - 2 * FIT.screenRow - 2 * FIT.duelGap - 8) / (14 + stand);
+    const cubes = (room - 9 * FIT.cubeGap) / 10;
+    const size = Math.floor(Math.min(cup, cubes, FIT.maxCup));
+    return { cup: size, big: size };
+  }
+  const cup = Math.floor(Math.min((room - FIT.screenRow) / 7, FIT.maxCup));
+  const big = Math.floor(
+    Math.min(
+      (room - 4 * FIT.cubeGap) / 5,
+      (room - 2 * FIT.track - 8) / stand,
+      FIT.maxBig,
+    ),
+  );
+  return { cup, big: Math.max(cup, big) };
+}
+
+/**
+ * The size at which a height that grows linearly with it meets `room`, from two measured points; the larger point
+ * when the height does not grow.
+ */
+export function solveSize(
+  room: number,
+  low: { size: number; height: number },
+  high: { size: number; height: number },
+): number {
+  const slope = (high.height - low.height) / (high.size - low.size);
+  if (!(slope > 0)) return high.size;
+  return Math.floor(low.size + (room - low.height) / slope);
+}

@@ -1,17 +1,33 @@
 /* Gradation's picture table (T322, DESIGN-17): two screens facing across the stand, plates on the edge, my dock below. */
 
+/* The table fills its stage (T328): the component measures the stage and sets --grad-cup (a screen's seven cups) and
+   --grad-big (the stand cups and my cubes) and data-layout; the spare height spreads evenly between the rows. */
+#game #variant-board:has(> .grad) {
+  height: 100%;
+  padding: 0;
+}
+
 .grad {
-  --grad-cup: clamp(34px, min(8.4vw, 7.2vh), 64px);
+  --grad-cup: 44px;
+  --grad-big: var(--grad-cup);
   --grad-gap: clamp(4px, 1vh, 10px);
-  --grad-caption: clamp(60px, 21vw, 100px);
+  --grad-caption: max(60px, calc(var(--grad-big) * 1.25));
   position: relative;
   display: grid;
+  align-content: space-evenly;
   gap: var(--grad-gap);
+  box-sizing: border-box;
   width: 100%;
-  max-width: 760px;
+  min-height: 100%;
   margin: 0 auto;
+  padding: 6px 8px;
   color: var(--ink);
   touch-action: manipulation;
+}
+/* While the component measures, the table takes only the height its content needs. */
+.grad[data-measure] {
+  min-height: 0;
+  align-content: start;
 }
 
 .grad .sprite {
@@ -159,6 +175,7 @@
 
 .grad-duel {
   display: grid;
+  justify-items: center;
   gap: var(--grad-gap);
 }
 
@@ -257,9 +274,15 @@ button.grad-cup {
   grid-area: 1 / 1;
 }
 
+.grad-cup-value {
+  font-size: calc(var(--grad-cup) * 0.42);
+}
+.grad-stand-cup .grad-cup-value,
+.grad-cube b {
+  font-size: calc(var(--grad-big) * 0.42);
+}
 .grad-cup-value,
 .grad-cube b {
-  font-size: calc(var(--grad-cup) * 0.42);
   line-height: 1;
   color: #fff8e8;
   text-shadow:
@@ -350,6 +373,7 @@ button.grad-cup {
 
 .grad-middle {
   display: grid;
+  width: 100%;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--grad-gap);
@@ -395,7 +419,7 @@ button.grad-cup {
   position: relative;
   display: grid;
   justify-items: center;
-  min-width: calc(var(--grad-cup) * 2.6);
+  min-width: calc(var(--grad-big) * 2.6);
   isolation: isolate;
 }
 .grad-stand-art {
@@ -411,7 +435,7 @@ button.grad-cup {
 .grad-stand-cups {
   display: flex;
   gap: 6px;
-  min-height: calc(var(--grad-cup) * 1.4);
+  min-height: calc(var(--grad-big) * 1.4);
   align-items: end;
 }
 .grad-stand-cup {
@@ -419,8 +443,9 @@ button.grad-cup {
   width: var(--grad-caption);
   min-width: 0;
 }
-.grad-stand-cup .grad-cup-art {
-  width: calc(var(--grad-cup) * 1.1);
+.grad-stand-cup .grad-cup-art,
+.grad-stand-drop .grad-cup-art {
+  width: var(--grad-big);
   max-width: 100%;
   aspect-ratio: 1;
 }
@@ -482,13 +507,17 @@ button.grad-cup {
   font-size: 0.85rem;
   opacity: 0.9;
 }
+/* Ten cubes: two rows of five on a stacked table, one row of ten when the table lies sideways. */
 .grad-cubes {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, var(--grad-cup)));
-  gap: 3px;
-  width: min(100%, calc(var(--grad-cup) * 10 + 27px));
+  grid-template-columns: repeat(5, var(--grad-big));
+  gap: 4px;
+}
+.grad[data-layout='landscape'] .grad-cubes {
+  grid-template-columns: repeat(10, var(--grad-big));
 }
 .grad-cube {
+  width: var(--grad-big);
   aspect-ratio: 1;
   cursor: pointer;
 }
@@ -539,21 +568,47 @@ button.grad-cup {
   }
 }
 
-/* A wide, short stage: the stand and track sit between the screens in a row. */
-@media (min-aspect-ratio: 3 / 2) and (max-height: 520px) {
-  .grad {
-    --grad-cup: clamp(28px, 6.6vh, 44px);
-  }
-  .grad-duel {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-  }
-  .grad-middle {
-    grid-template-columns: auto;
-  }
-  .grad-cups {
-    grid-template-columns: repeat(7, var(--grad-cup));
-  }
+/* A short, wide stage (data-layout landscape, chosen in gradation-model.ts): the two screens left and right with the
+   stand and the round track between them, my dock under the row. */
+.grad[data-layout='landscape'] {
+  --grad-caption: max(52px, calc(var(--grad-big) * 1.25));
+  padding: 4px 8px;
+}
+.grad[data-layout='landscape'] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.grad[data-layout='landscape'] > :is(.grad-duel, .grad-dock) {
+  grid-column: 1 / -1;
+}
+.grad[data-layout='landscape'] .grad-stand-cups {
+  min-height: calc(var(--grad-big) * 1.1);
+}
+.grad[data-layout='landscape'] .grad-stand-cup figcaption {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.grad[data-layout='landscape'] .grad-duel {
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+}
+.grad[data-layout='landscape'] .grad-middle {
+  width: auto;
+  grid-template-columns: auto;
+  justify-items: center;
+}
+.grad[data-layout='landscape'] .grad-stand {
+  min-width: 0;
+}
+.grad[data-layout='landscape'] .grad-dock:has(.grad-cubes) {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.grad[data-layout='landscape'] .grad-dock .grad-prompt {
+  grid-column: 1 / -1;
 }
 
 /* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
