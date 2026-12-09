@@ -3909,10 +3909,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-legend-ed819827",
-      "head": "2ed43a146ca58b590869e529868cdf71b84aea25",
+      "head": "ddbad0a52b3e48b1fc865c74d28eb307f72cfbcd",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T13:24:28.310Z",
+      "at": "2026-12-09T13:36:35.919Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
@@ -3932,6 +3932,185 @@
           "owner": "host",
           "candidate": null,
           "duplicationReason": ""
+        },
+        {
+          "id": "T293-picker-bundle-steps",
+          "scenario": "The picker shows three steps, bundles → games → setup, in a lobby and in practice; a tournament room shows no bundle step",
+          "steps": [
+            "Open the running app at 390×844 and 1280×800 in the default and terminal themes",
+            "In a casual lobby press the start button and see the two bundle tiles",
+            "Choose 데블스 플랜 3, then a game, then go back twice, checking the heading focus at each step",
+            "Repeat in practice and in a tournament room"
+          ],
+          "expected": "Bundles, then the bundle's games, then the game's setup; each step goes back one step and focuses its heading; a tournament room shows no bundle step",
+          "observed": "not run: this session has no computer-use tool",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The unit session has no computer-use tool, so no screen could be observed. The deterministic parts are covered by Vitest and Playwright discovery.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": "Replaces no e2e scope; the picker is not covered by a Playwright spec."
+        },
+        {
+          "id": "T308-AC1",
+          "scenario": "Picker back navigation focuses the step heading: in a lobby or practice picker, open a bundle, open a game, press '← 게임 목록' and then '← 묶음 고르기'; at 390×844 and 1280×800 in the default theme.",
+          "steps": [
+            "Open a lobby or practice room as host and reach the picker (bundle step).",
+            "Choose a bundle, then choose a game to reach the setup step.",
+            "Press '← 게임 목록' and check which element has focus and that the page is at its top.",
+            "Press '← 묶음 고르기' and check which element has focus and that the page is at its top.",
+            "Repeat at 390×844 and 1280×800."
+          ],
+          "expected": "After '← 게임 목록' focus is on #games-heading; after '← 묶음 고르기' focus is on #picker-heading; the previously chosen card only carries aria-current and is not focused; the page is scrolled to the top on each step change.",
+          "observed": "Not observed in a browser: this unit has no computer-use tool and the web Vitest project has no DOM environment. Pure-function tests in apps/web/src/screens/screens.test.ts fix the focus target for both back paths (pickerStepEntry('setup','games') → 'games-heading', pickerStepEntry('games','bundles') → 'picker-heading').",
+          "evidence": [
+            "commit 0138a147613b9d8fbc50248ad47acc1b6a29e2d0",
+            "vibe check --tier task: typecheck, vitest apps/web/src/screens/screens.test.ts 24 passed, eslint, prettier check",
+            "spec/tasks/done/T308.review-t293.md result"
+          ],
+          "status": "not-run",
+          "reason": "Computer-use observation requires a capable host; this unit had no browser tool.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Narrows T293's not-run agent check to the two back paths this fix changes; it adds no e2e suite."
+        },
+        {
+          "id": "T296-screen-look",
+          "scenario": "The classic Wall Go table (legend entry 벽바둑 (시즌 2 규칙)) looks and plays right on a phone and a wide window",
+          "steps": [
+            "Open the legend bundle and start 벽바둑 (시즌 2 규칙) with two seats at 390×844 and 1280×800",
+            "Check that the four fixed pawns are drawn, no pawn-kind buttons show, and there is no break toggle",
+            "Start with three and then four seats, then check up to four seat tags, the 벽 깨기 1회 toggle, and the stay button after selecting a pawn",
+            "Play a stay move with its wall, and a break followed by a move, and check the result rows"
+          ],
+          "expected": "Two seats show four fixed-square pawns and no break control. Three and four seats show up to four seat tags and the break toggle. The board keeps one size, with no page scroll and no covered control.",
+          "observed": "Not observed: this unit has no computer-use tool.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No computer-use tool in this unit; the screen look is for the capable host.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T309-AC1",
+          "scenario": "Classic (season 2) Wall Go table look at 390×844 and 1280×800: two seats show fixed pawns and no break toggle; three and four seats show the break toggle, the stay button and four seat tags, board at one size",
+          "steps": [
+            "Start a practice room, choose the 1·2 레전드 게임 bundle, pick 벽바둑 (시즌 2 규칙) with two computers (two seats) and start",
+            "At 390×844 and 1280×800 confirm the two fixed pawns per seat are drawn, no pawn-kind buttons and no break toggle appear",
+            "Return to the picker, start again with three computers (four seats): confirm the break toggle, the stay button and four seat tags, and that the board keeps one size through a move, a break and a wall"
+          ],
+          "expected": "Two seats: no break toggle, fixed pawns drawn. Three and four seats: break toggle, stay button and four seat tags visible without covering or cutting off the board at both sizes",
+          "observed": "not run: this unit has no computer-use tool",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "no computer-use tool in this unit; integration-stage screen check belongs to the capable host",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T310-AC1",
+          "scenario": "Classic Wall Go table look at 390×844 and 1280×800: two seats show fixed pawns and no break toggle; three and four seats show the break toggle on the board, the stay button and four seat tags in place",
+          "steps": [
+            "Open a practice room as admin, choose the 1·2 레전드 게임 bundle and 벽바둑 (시즌 2 규칙) with two computers, start and reach the move phase",
+            "Check at 390×844 and 1280×800 that no break toggle appears and the two fixed pawns per seat stand on their squares",
+            "Return to the picker, start with three computers (four seats), reach the move phase of a seat still holding its break",
+            "Check at both sizes that the break toggle marks the walls on the board, the stay button sits in my move, and four seat tags keep one fixed height without resizing the board"
+          ],
+          "expected": "Two seats: no break control, fixed pawns visible. Three and four seats: break walls chosen on the board, stay button present, four seat tags fit at both sizes with the board at one size (DESIGN-9, GAMES-14)",
+          "observed": "not run in this unit: no computer-use tool here",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Screen check is host-owned at the integration stage (T309 finding 4 carried over); this unit has no browser or computer-use tool",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T311-AC1",
+          "scenario": "In a 외로운 숫자 room on the generic match screen, a person presses one hand card and then a second card; the pair is submitted as putOut and the seat shows 냈어요 without waiting for the 30-second time-out.",
+          "steps": [
+            "Open a practice room, choose the 1·2 레전드 게임 bundle and 외로운 숫자 with two or more computers, start",
+            "On the first put-out step press one card in 내 손패 (it shows as held), then press a different card",
+            "Observe the heading change to 다른 사람을 기다리는 중 and the seat status 냈어요 before the clock runs out",
+            "Press the same held card twice and observe it only releases, submitting nothing"
+          ],
+          "expected": "The second press submits putOut {left, right} at once; the same card pressed again releases the hold and submits nothing.",
+          "observed": "Not run: the web Vitest project has no DOM environment and no computer-use tool was available; the pure merge rule and the engine acceptance were tested instead.",
+          "evidence": [
+            "packages/engine/test/games/lone-number.test.ts: 'lone-number screen' (2 tests)",
+            "apps/web/src/match/match.test.ts: 'submits a 외로운 숫자 pair as the renderer does'"
+          ],
+          "status": "not-run",
+          "reason": "Browser observation needs a live server and the T305 web table; the unit tests cover the renderer's accepts/merge rule and the engine's acceptance of the merged payload.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T312-AC1",
+          "scenario": "외로운 숫자 practice room: press 7 then 2 in the hand; the reveal shows left 7, right 2 for every viewer",
+          "steps": [
+            "Open a practice room, choose 1·2 레전드 게임 → 외로운 숫자 with two computers",
+            "On the put-out step press card 7, then card 2",
+            "Wait for the reveal of the put-out pairs"
+          ],
+          "expected": "The seat's own pair and the revealed pair read 7 on the left and 2 on the right; either card can then be kept",
+          "observed": "not run in this unit; the engine path is covered by the deterministic test 'keeps the left and right slots in the order they were submitted' (packages/engine/test/games/lone-number.test.ts)",
+          "evidence": [
+            "commit 3277cbf",
+            "vibe check --tier task: lone-number.test.ts 30 passed",
+            "vibe check --tier task -- pnpm run --if-present typecheck ok"
+          ],
+          "status": "not-run",
+          "reason": "browser observation is an integration check for the host; the web table that shows the two slots lands with T305",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T306-ac-integration",
+          "scenario": "Hold-bid server timing in a real running room with two browser seats: hold, release, close a tab, hide a page",
+          "steps": [
+            "Start a 2-seat hold-bid room on the built server",
+            "Both seats hold, one releases after the count, the other closes its tab or hides the page",
+            "Check the winner line and that the released seat is charged at the server time"
+          ],
+          "expected": "The released seat's time is the server's receipt time; a closed tab or hidden page releases the seat at that moment; the winner line names the winner only",
+          "observed": "Not run: this unit has no browser tool and the web screen is T307. The same behavior is covered by server Vitest over an in-process room and passes.",
+          "evidence": [
+            "apps/server/src/match/match.test.ts hold-bid on the server"
+          ],
+          "status": "not-run",
+          "reason": "Integration stage needs the built web screen from T307 and a capable host; this unit is tool-less for browsers",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": "Not an extra e2e suite: T307's one Playwright spec covers the screen; this only notes the host-owned integration observation."
         }
       ],
       "verificationCommands": [],
