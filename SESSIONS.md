@@ -107,6 +107,7 @@
 - 261209 decided T276: T276: the expert search lists one option on the first two move turns of every two-seat seed scanned (1-30), so the server AI-seat tests (seed 7) never got a move-turn request → add apps/server/src/match/match.test.ts to T276 touches and play those tests on (500 ms steps) to the first asked move turn, timing from that turn and expecting the next turn's request only when it asks (alt: inject a multi-option source in every such test, which stops testing the engine shortlist | park T276)
 - 261209 suggest ARCH-3: move task check `pnpm exec vitest run packages/engine/test/games/boundary.test.ts packages/engine/test/golden.test.ts packages/engine/test/calibration.test.ts apps/server/src/match apps/server/src/ws/ws.test.ts` to the final gate (ARCH batch): it averaged 76s over 2 runs
 - 261209 parked T271: units kept ending before finishing it, after a continuation and a split; last attempt kept at refs/gusta/units/hwdir/e447e66d-13. Needs a smaller split or a longer --timeout-ms.
+- 261209 suggest T248: T248 picker at 360x740: turning 관전 on adds 89 px of page scroll to the setup (0 with it off; 80 px more at 360x640); the start button stays in view and no inner scroll area appears. The three AI menus also cut their labels (AI · Perplexit…, AI · Liquid d1…) at 1280 and 360. A compact row for 관전 beside the 봇 난이도 legend and wider menus would close both
 
 ## unlanded
 | id | tag | branch | commit | at |
