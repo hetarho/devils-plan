@@ -21,6 +21,8 @@ import type { SymmetricAction } from '../games/symmetric/symmetric-model.ts';
 import { spotOf } from '../games/spot-diff/spot-model.ts';
 import type { SpotAction } from '../games/spot-diff/spot-model.ts';
 import { gardenOf } from '../games/garden/garden-model.ts';
+import { gradationOf, seatOf as gradationSeatOf } from '../games/gradation/gradation-model.ts';
+import type { GradationAction } from '../games/gradation/gradation-model.ts';
 import type { GardenMove } from '../games/garden/garden-model.ts';
 import type { ObservationParts } from '../games/observation/ObservationGame.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
@@ -92,6 +94,13 @@ const CircuitGame = lazy(() =>
 const GardenGame = lazy(() =>
   import('../games/garden/GardenGame.tsx').then((module) => ({
     default: module.GardenGame,
+  })),
+);
+
+// Gradation's screen too.
+const GradationGame = lazy(() =>
+  import('../games/gradation/GradationGame.tsx').then((module) => ({
+    default: module.GradationGame,
   })),
 );
 
@@ -255,6 +264,19 @@ export function PlayRoom({
     [session, gameIndex, matchId],
   );
 
+  // Gradation sends its moves as the match does: a `type` the engine reads.
+  const onGradationPlay = useCallback(
+    (turn: string, action: GradationAction) =>
+      session.send({
+        type: 'game.act',
+        gameIndex,
+        turn,
+        action,
+        ...(matchId ? { matchId } : {}),
+      }),
+    [session, gameIndex, matchId],
+  );
+
   // Garden's moves ride inside Either Or's: the room turn keys the match, the park turn keys the move.
   const garden = gardenOf(view);
   const onGardenPlay = useCallback(
@@ -289,6 +311,8 @@ export function PlayRoom({
   const symmetric =
     screen?.kind === 'custom' && screen.id === 'symmetric' ? symmetricOf(view) : undefined;
   const spot = screen?.kind === 'custom' && screen.id === 'spot-diff' ? spotOf(view) : undefined;
+  const gradation =
+    screen?.kind === 'custom' && screen.id === 'gradation' ? gradationOf(view) : undefined;
   const table =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
@@ -311,6 +335,7 @@ export function PlayRoom({
       circuit ||
       symmetric ||
       spot ||
+      gradation ||
       garden ? undefined : (
       <p className="empty-list" role="status">
         이 게임 화면은 이어지는 작업에서 옮겨 와요.
@@ -420,6 +445,16 @@ export function PlayRoom({
           <SpotGame spot={spot} onPlay={onSpotPlay}>
             {shell}
           </SpotGame>
+        </Suspense>
+      ) : gradation ? (
+        <Suspense fallback={shell()}>
+          <GradationGame
+            game={gradation}
+            selfId={gradationSeatOf(view, gradation)}
+            onPlay={onGradationPlay}
+          >
+            {shell}
+          </GradationGame>
         </Suspense>
       ) : garden ? (
         <Suspense fallback={shell()}>

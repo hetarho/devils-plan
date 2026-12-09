@@ -1,0 +1,549 @@
+/* Gradation's picture table (T322, DESIGN-17): two screens facing across the stand, plates on the edge, my dock below. */
+
+.grad {
+  --grad-cup: clamp(34px, min(8.4vw, 7.2vh), 64px);
+  --grad-gap: clamp(4px, 1vh, 10px);
+  position: relative;
+  display: grid;
+  gap: var(--grad-gap);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.grad .sprite {
+  --sprite-size: 100%;
+  width: 100%;
+}
+
+.grad-head {
+  display: flex;
+  justify-content: center;
+}
+
+.grad-plaque {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 4px 18px;
+  font-size: 0.95rem;
+}
+
+.grad-plaque-art {
+  position: absolute;
+  inset: -40% -6%;
+  z-index: -1;
+  width: auto !important;
+  height: auto;
+  opacity: 0.85;
+}
+
+.grad-plaque [data-match-score] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.grad-name {
+  max-width: 16ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.grad-plates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grad-plate {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  isolation: isolate;
+}
+
+.grad-plate-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  background-size: 400% 400%;
+  opacity: 0.9;
+}
+.grad-plate .sprite.grad-plate-art {
+  width: 100%;
+  aspect-ratio: auto;
+}
+.grad-plate[data-self] b {
+  color: var(--gold, #e9c46a);
+}
+.grad-plate[data-state='away'] {
+  opacity: 0.55;
+}
+.grad-plate-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.grad-streak {
+  display: inline-flex;
+  gap: 1px;
+}
+.grad-streak > span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+}
+
+.grad-duel {
+  display: grid;
+  gap: var(--grad-gap);
+}
+
+.grad-screen {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 4px 6px 6px;
+  border-radius: 10px;
+  isolation: isolate;
+}
+
+.grad-screen-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.7;
+}
+.grad-screen .sprite.grad-screen-art {
+  width: 100%;
+  aspect-ratio: auto;
+  background-size: 400% 400%;
+}
+.grad-screen[data-turn] {
+  box-shadow:
+    0 0 0 2px var(--gold, #e9c46a),
+    0 0 18px #e9c46a55;
+}
+
+.grad-screen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 10px;
+  font-size: 0.85rem;
+}
+
+.grad-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.grad-state {
+  opacity: 0.85;
+}
+.grad-lead {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.grad-lead .sprite {
+  width: 20px;
+  height: 20px;
+}
+.grad-lead i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold, #e9c46a);
+}
+
+.grad-cups {
+  display: grid;
+  grid-template-columns: repeat(7, var(--grad-cup));
+  gap: 4px;
+}
+
+.grad-cup,
+.grad-stand-cup,
+.grad-stand-drop,
+.grad-cube {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.grad-cup {
+  width: var(--grad-cup);
+  aspect-ratio: 1;
+}
+button.grad-cup {
+  cursor: pointer;
+}
+.grad-cup > *,
+.grad-stand-cup > .sprite,
+.grad-stand-drop > *,
+.grad-cube > * {
+  grid-area: 1 / 1;
+}
+
+.grad-cup-value,
+.grad-cube b {
+  font-size: calc(var(--grad-cup) * 0.42);
+  line-height: 1;
+  color: #fff8e8;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 6px #000c;
+}
+
+.grad-cup[data-shade='light'] .grad-cup-value,
+.grad-cup[data-shade='white'] .grad-cup-value {
+  color: #201a14;
+  text-shadow: 0 0 4px #fff8;
+}
+
+.grad-cup-shade {
+  align-self: end;
+  font-size: 0.62rem;
+  opacity: 0.8;
+}
+
+.grad-cup[data-state='used'] {
+  opacity: 0.55;
+}
+.grad-cup[aria-pressed='true'],
+.grad-cube[aria-pressed='true'] {
+  outline: 2px solid var(--gold, #e9c46a);
+  outline-offset: 1px;
+  border-radius: 8px;
+  transform: translateY(-3px);
+}
+.grad-cup[data-ready],
+.grad-stand-drop[data-ready] {
+  outline: 2px dashed var(--gold, #e9c46a);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.grad-left {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.74rem;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.grad-left i {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 3px;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+}
+.grad-left [data-shade='ink'] i {
+  background: #111;
+}
+.grad-left [data-shade='dark'] i {
+  background: #4a4a4a;
+}
+.grad-left [data-shade='light'] i {
+  background: #a8a8a8;
+}
+.grad-left [data-shade='white'] i {
+  background: #f4f1ea;
+}
+
+.grad-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--grad-gap);
+}
+
+.grad-track {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  isolation: isolate;
+}
+.grad-track-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.5;
+}
+.grad-track .sprite.grad-track-art {
+  aspect-ratio: auto;
+}
+.grad-round {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.grad-pips {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grad-pips li {
+  width: 14px;
+  height: 14px;
+}
+.grad-pips li[data-state='draw'] {
+  opacity: 0.5;
+}
+
+.grad-stand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: calc(var(--grad-cup) * 2.6);
+  isolation: isolate;
+}
+.grad-stand-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.8;
+}
+.grad-stand .sprite.grad-stand-art {
+  aspect-ratio: auto;
+}
+.grad-stand-cups {
+  display: flex;
+  gap: 6px;
+  min-height: calc(var(--grad-cup) * 1.4);
+  align-items: end;
+}
+.grad-stand-cup {
+  margin: 0;
+  width: calc(var(--grad-cup) * 1.1);
+}
+.grad-stand-cup .grad-cup-art {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.grad-stand-cup figcaption {
+  display: grid;
+  justify-items: center;
+  font-size: 0.7rem;
+  line-height: 1.15;
+}
+.grad-stand-cup[data-won] {
+  filter: drop-shadow(0 0 8px #e9c46a);
+}
+.grad-stand-drop {
+  width: calc(var(--grad-cup) * 1.1);
+  cursor: pointer;
+}
+.grad-stand-drop span {
+  align-self: end;
+  font-size: 0.68rem;
+}
+
+.grad-result {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.grad-dock {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding-top: 2px;
+  border-top: 1px solid #ffffff1a;
+}
+
+.grad-prompt {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.grad-dock-line {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.grad-cubes {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, var(--grad-cup)));
+  gap: 3px;
+  width: min(100%, calc(var(--grad-cup) * 10 + 27px));
+}
+.grad-cube {
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.grad-cube:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.grad-cube small {
+  align-self: end;
+  justify-self: end;
+  font-size: 0.6rem;
+  padding: 0 3px;
+}
+.grad-lock {
+  min-height: 36px;
+}
+
+.grad-ghost {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: var(--grad-cup);
+  aspect-ratio: 1;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+.grad-ghost > * {
+  grid-area: 1 / 1;
+}
+.grad-ghost b {
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+}
+
+.grad-records ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+/* A wide, short stage: the stand and track sit between the screens in a row. */
+@media (min-aspect-ratio: 3 / 2) and (max-height: 520px) {
+  .grad {
+    --grad-cup: clamp(28px, 6.6vh, 44px);
+  }
+  .grad-duel {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .grad-middle {
+    grid-template-columns: auto;
+  }
+  .grad-cups {
+    grid-template-columns: repeat(7, var(--grad-cup));
+  }
+}
+
+/* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
+:root[data-image-free]
+  .grad
+  :is(.grad-screen-art, .grad-plate-art, .grad-plaque-art, .grad-track-art, .grad-stand-art) {
+  display: none;
+}
+
+:root[data-image-free] .grad-screen,
+:root[data-image-free] .grad-plate,
+:root[data-image-free] .grad-stand {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+  background: var(--plain-panel);
+}
+
+:root[data-image-free] .grad-cup,
+:root[data-image-free] .grad-stand-cup > .grad-cup-art,
+:root[data-image-free] .grad-cube,
+:root[data-image-free] .grad-stand-drop {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+}
+
+:root[data-image-free] .grad-cup[data-shade='ink'] {
+  background: #111;
+}
+:root[data-image-free] .grad-cup[data-shade='dark'] {
+  background: #4d4d4d;
+}
+:root[data-image-free] .grad-cup[data-shade='light'] {
+  background: #a6a6a6;
+}
+:root[data-image-free] .grad-cup[data-shade='white'] {
+  background: #efefef;
+}
+:root[data-image-free] .grad-cup[data-state='place'] {
+  background: transparent;
+  border-style: dashed;
+}
+:root[data-image-free] .grad-cup[data-state='down']::after {
+  content: '?';
+  grid-area: 1 / 1;
+  opacity: 0.7;
+}
+:root[data-image-free] .grad-cup-shade {
+  opacity: 1;
+  font-weight: 700;
+}
+:root[data-image-free] .grad-cup[data-shade='light'] .grad-cup-shade,
+:root[data-image-free] .grad-cup[data-shade='white'] .grad-cup-shade {
+  color: #111;
+}
+:root[data-image-free] .grad-cube {
+  background: var(--plain-panel);
+}
+:root[data-image-free] .grad-cube b,
+:root[data-image-free] .grad-cup-value {
+  text-shadow: none;
+}
+:root[data-image-free] .grad-pips li {
+  border: 1px solid var(--plain-line);
+  border-radius: 50%;
+}
+:root[data-image-free] .grad-pips li:is([data-state='won'], [data-state='now']) {
+  background: var(--ink);
+}
+:root[data-image-free] .grad-streak > span {
+  border: 1px solid var(--plain-line);
+}
+:root[data-image-free] .grad-streak > span[data-lit] {
+  background: var(--ink);
+}
+
+:root[data-image-free] .grad-stand-cup[data-shade='ink'] > .grad-cup-art {
+  background-color: #111;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='dark'] > .grad-cup-art {
+  background-color: #4d4d4d;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='light'] > .grad-cup-art {
+  background-color: #a6a6a6;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='white'] > .grad-cup-art {
+  background-color: #efefef;
+}
