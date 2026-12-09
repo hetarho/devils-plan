@@ -29,7 +29,8 @@ test('both seats see the winner after the last hand lets go, having passed insid
     // The remaining hand is not decided at the count boundary: the bid runs until it lets go.
     const winner = `${guest.name} 승리`;
     await expect(table(guest.page).locator('[data-hold-bid-phase="bid"]')).toBeVisible();
-    await expect(table(guest.page).getByRole('status')).toHaveCount(0);
+    // The result line is a live region that is always there: it stays empty while the bid runs.
+    await expect(table(guest.page).getByRole('status')).toHaveText('');
     await guest.page.mouse.up();
     await expect(table(guest.page).getByRole('status')).toHaveText(winner);
     await expect(table(host.page).getByRole('status')).toHaveText(winner);
