@@ -130,6 +130,7 @@
 - 261209 suggest GAMES-24: T295 60-second turn: source says 90 seconds → revise
 - 261209 suggest GAMES-23: T295 Nine Mens Morris entry: no praise found and the season 1 reception page criticises the final as low-level play → fails the praise condition, revise the entry list
 - 261209 suggest GAMES-25: T295 knights racing on a shared board: source says a one-player hidden-stage puzzle visiting every square once on 6x6, 7x7 and 8x8 boards, with no reception found → revise or withdraw the entry
+- 261209 suggest GAMES-14: T295 season 2 variant, two pawns each: source says two seats play four pawns each, two on fixed squares and two placed A, B, B, A; three seats place two each → revise
 
 ## unlanded
 | id | tag | branch | commit | at |
