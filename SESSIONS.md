@@ -104,6 +104,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261209 gusta-create-task GAMES start
 - 261209 gusta-update-ssot GAMES-16 GAMES-22 start
 - 261209 sketch hidden-word-variety start
 - 261208 T263 done
@@ -123,4 +124,3 @@
 - 261208 fix browser tests: wait for the drawn Spot scene and drag a stable Symmetry tile
 - 261208 T259 done
 - 261208 gusta-update-ssot GAMES r38 (GAMES-14 expert ties: first root, no RNG) + gusta-create-task T259
-- 261208 gusta-update-ssot GAMES-14 start (request: expert tie-break)
