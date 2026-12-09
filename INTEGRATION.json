@@ -5190,19 +5190,20 @@
           "엎은 컵 네 프레임을 먹빛, 짙은 회색, 밝은 회색, 백색 순서로 흑백 배경 위에 나란히 놓고 비교한다."
         ],
         "expected": "32개 셀 모두 지정된 소품과 투명 여백이 있다. 글자, 숫자, 로고, 사람, 방송 세트 소품이 없다. 두 레일의 홈은 각각 7개다. 흑백에서도 네 컵이 어두운 순서대로 구분된다.",
-        "observed": "작업 트리에서 디코딩한 32개 셀과 흑백 컵을 확인했다. 컵 명도는 37.71, 94.17, 159.96, 222.22/255였고, 인접한 컵의 최소 차이는 56.46/255였다. 두 WebP는 각각 260,318바이트와 298,676바이트다.",
+        "observed": "Candidate 5ca471d carries the same four atlas blobs as T321 (git rev-parse: gradation-atlas.webp d06374a, gradation-table-atlas.webp 7b157e6, both json identical). Opened both WebP sheets as PNG: 16 cells each, every cell a prop on transparent margin, no letters, digits, logos, people or broadcast-set props. The cube rack and the round track each have 7 holes. A grayscale copy of gradation-atlas shows the four face-down cups in order ink, dark grey, light grey, white, clearly apart.",
         "evidence": [
-          "spec/tasks/done/T321.gradation-art.md",
-          "작업 커밋 35fe3dde2faa7a94b954f388e2f0cba327102230",
-          "태스크 검사와 타입 검사 통과. 아카이브 이후 spec lint에 새 오류나 경고 없음."
+          "git rev-parse 5ca471dba0ed533beb0e7729cc4c596e30d6b46f:apps/web/public/assets/matches/gradation-atlas.webp == 35fe3dd (T321) blob d06374a6b935",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/atlas/gradation-atlas.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/atlas/gradation-table-atlas.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/atlas/gradation-atlas-gray-small.png"
         ],
-        "status": "not-run",
-        "reason": "단위 세션에서 로컬 이미지 미리보기를 확인했다. 고정 통합 후보의 컴퓨터 사용 검수는 호스트에 인계한다.",
+        "status": "pass",
+        "reason": "Observed by the owner session (capable host) on the candidate's files; headless browser and image viewer, not a computer-use desktop session.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": "기존 Gradation 브라우저 테스트는 플레이 흐름을 확인한다. 이 검수는 아틀라스의 그림과 흑백 구분을 확인한다."
       },
       {
@@ -5214,15 +5215,21 @@
           "Record per viewport what is seen"
         ],
         "expected": "Duel pair and 선, round k/7, each duel seat's points, shades left, my tray and total against 30, the stand, every seat's wins, streak and waiting place and the public clock stay visible at a glance; nothing scrolls; image-free theme shows the same layout in CSS and text",
-        "observed": "not observed: this unit has no computer-use tool",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "No computer-use tool in this unit; handed to the capable host per the unit contract",
+        "observed": "Two runs of a 3-seat room (16-char Korean host, 16-char Latin guest, computer seat) on a build of candidate 5ca471d in Chromium, through arranging, a tray of 30, waiting setup, my turn, the rival's view of the stand, reveal, waiting play and the next duel at 390x844, 390x664, 844x390, 1024x768 and 1280x800, plus terminal 390x844 and 1280x800: 74 measurements, no page scroll, no inner scroller, nothing clipped, no text spill, no enabled control under 32px except the shell's 게임 정보. Screenshots show the duel pair with 선, k/7 round track, both duel points on the plaque, shades left per seat, my tray with 합 30/30, the stand, every seat plate with wins, streak and waiting place, and the clock in the header. The terminal theme shows the same layout in CSS and text.",
+        "evidence": [
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/metrics.json",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/metrics.json",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/b-tray30-default-host-390x664.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/d-my-turn-default-host-844x390.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/i-terminal-terminal-host-390x844.png"
+        ],
+        "status": "pass",
+        "reason": "Observed by the owner session with headless Playwright Chromium screenshots and box metrics; no computer-use desktop tool on this host.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": ""
       },
       {
@@ -5233,17 +5240,19 @@
           "As a spectator, view the table during arranging and play"
         ],
         "expected": "The stand shows the leader's name and shade with no number until the reveal; a spectator sees face-down cups and no cube values",
-        "observed": "not observed on screen; the model test (gradation-model.test.ts) covering hiddenCups/standOf/myCups passed",
+        "observed": "On candidate 5ca471d, the waiting (spectator) seat at 390x844 sees the leader's cup on the stand face down with the leader's name and 먹빛 and no number, both duel trays face down with no cube values. The follower in the duel likewise sees only the shade until 공개 판정, when both cups lift and show 7 and 0.",
         "evidence": [
-          "vibe check --tier task passed: vitest apps/web/src/games/gradation (17 tests with match.test.ts)"
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/e-other-sees-stand-default-guest-390x844.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/e-other-sees-stand-default-host-1280x800.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/f-reveal-motion-host-250.png"
         ],
-        "status": "not-run",
-        "reason": "No computer-use tool in this unit; on-screen check handed to the capable host",
+        "status": "pass",
+        "reason": "Observed by the owner session with headless Playwright Chromium screenshots.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": ""
       },
       {
@@ -5256,15 +5265,21 @@
           "Repeat at 390×844 and 1280×800 in the default theme, and at 390×844 in the terminal theme"
         ],
         "expected": "A cube drops into its cup, a played cup slides onto the stand, both cups lift only at the reveal, and the round winner is marked. The duel banner reads '<name> 대결 승리' and the match banner reads '<name> 2연승 · 승리' with the victory effect. The terminal theme stays quiet, and nothing shifts the layout or scrolls the page.",
-        "observed": "Not observed: this unit has no computer-use or browser tool.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "This unit had no computer-use or browser tool. The task's agent acceptance is handed to the capable host.",
+        "observed": "On a build of candidate 5ca471d (Chromium, two seats: the host in the default theme wins every round, the guest in the terminal theme), each played cup slid onto the stand, both stand cups lifted only at 공개 판정 and the round winner cup was marked with a glow; the first duel ended with the banner \"<host> 대결 승리\" and the laurel, the second with \"<host> 2연승 · 승리\" and the trophy over the table, layout and table size unchanged and nothing scrolling. The guest in the terminal theme got a flat text banner without burst or glow art. Cube drops into cups were seen in the 3-seat runs while arranging.",
+        "evidence": [
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-match2/match-default-host-300.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-match2/match-terminal-guest-300.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-match2/duel-terminal-guest.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/g-duel-result-motion-host-250.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/f-reveal-motion-host-250.png"
+        ],
+        "status": "pass",
+        "reason": "Observed by the owner session with headless Playwright Chromium frames; no computer-use desktop tool on this host.",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": "Adds no automated e2e. It is the task's own computer-use acceptance and stands in for no existing e2e coverage."
       },
       {
@@ -5274,15 +5289,19 @@
           "Open a Gradation duel on the integrated build at 390×844, 844×390, 1024×768 and 1280×800 in the default and terminal themes"
         ],
         "expected": "plaque, plates, captions and labels as accepted above, page never scrolls",
-        "observed": "not run in this unit: no integration candidate observed",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "integration stage belongs to the capable host",
+        "observed": "On candidate 5ca471d at 390x844, 390x664, 844x390, 1024x768 and 1280x800 (default) and 390x844, 1280x800 (terminal): the duel plaque sits only behind the score line at its size, names ellipsised on one line; seat plates hold the name and the wins/status line inside the picture; stand captions are one line under their own cup without overlap; shade labels and the shades-left row read at 12px/14px. The page never scrolls. Nit kept for later: the 밝/백 letters under the two lightest cups are low contrast against the cup, and a narrow waiting plate cuts 대기 1번 to 대.",
+        "evidence": [
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/e-other-sees-stand-default-guest-390x844.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/f-reveal-motion-host-250.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/metrics.json"
+        ],
+        "status": "pass",
+        "reason": "Observed by the owner session with headless Playwright Chromium screenshots and box metrics.",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "capable host",
-        "candidate": null,
+        "owner": "host",
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": "-"
       },
       {
@@ -5293,15 +5312,20 @@
           "Check no page or inner scroll, nothing clipped, pressed controls at their floors, the sideways layout at 844×390, and the terminal theme"
         ],
         "expected": "The T328 acceptance holds on the integration candidate",
-        "observed": "not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "integration-stage observation belongs to the capable host on the fixed candidate",
+        "observed": "On candidate 5ca471d one full duel and the start of the next were played in each of two runs through arranging, my turn, the rival's stand view, reveal, waiting play and the next duel at 390x844 (including the waiting phases), 390x664, 844x390, 1024x768 and 1280x800: no page or inner scroll, nothing clipped, pressed cups, cubes and the stand drop above their floors, the sideways layout at 844x390 with the two screens left and right and the stand between, and the terminal theme the same layout.",
+        "evidence": [
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/metrics.json",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/metrics.json",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c2/d-my-turn-default-host-844x390.png",
+          "/private/tmp/claude-501/s/600306476703/scratchpad/shots-c1/w-waiting-play-default-host-390x664.png"
+        ],
+        "status": "pass",
+        "reason": "Observed by the owner session with headless Playwright Chromium screenshots and box metrics.",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "capable host",
-        "candidate": null,
+        "owner": "host",
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": ""
       }
     ],
