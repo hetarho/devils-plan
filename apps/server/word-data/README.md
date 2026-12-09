@@ -129,3 +129,16 @@ Added answers by category (1,512), each line of `answers.txt` holding twelve wor
 | 그 밖의 일상 사물 | 82 |
 
 Review: every 17th word of each category was read for familiarity and a natural clue (예: 김치 호떡 필통 생일 미용실 마라톤 하늘 여행). Tokenization fragments, specialist terms, spelling variants and non-nouns (the first candidate pass removed 232 duplicates or words outside the vocabulary, and a weeding pass removed awkward compounds) did not count toward the total. The clues are authored for the answer's intended sense and were filtered to supported nouns; the dictionary-gloss evidence of `bot_clues.py` needs the build inputs and is not run here, so T271 checks the generated table.
+
+## Building the 2,012-answer edition in partitions
+
+The masked-word channel needs one KLUE RoBERTa row per added secret (165,038 hints). It is the long step: measured 261209 on one RTX 2080 Ti, 19 s an answer, and three processes sharing the GPU gave no gain (17.7 s an answer in all), so the 1,512 added answers take about 7.5 hours. `build.py cloze` writes one finished file per answer, so an interrupted run keeps its rows and the next run skips them; `--part k/n` splits the answers between processes.
+
+```sh
+python3 apps/server/word-data/build.py cloze --model <klue-roberta folder> --out <work>/cloze --part 0/3   # likewise 1/3, 2/3; rerun to resume
+python3 apps/server/word-data/build.py cloze-assemble --study <study work folder> --rows <work>/cloze --out <work>/cloze-cache
+python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <work>/cloze-cache --out <work>/scores
+python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/<id> --edition <id>
+```
+
+`cloze-assemble` stops when any added row is missing. The original 500 rows come from the study's pinned table by answer name.
