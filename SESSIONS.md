@@ -145,6 +145,7 @@
 - 261209 decided T324 GAMES-28 GAMES-11: T324: 버티는 손 봇이 숨은 잔액 대신 무엇으로 남은 시간을 아나? → 자리마다 자기 입찰 기록(bids, 경매마다 ms, 넘김 0)을 두고 공개 결과로 계산한다: 이기면 그 경매의 진행 시간, 지면 자기가 버틴 시간. 봇에게는 실제 잔액과 정확히 같고 실제 잔액을 읽지 않는다. ENGINE_VERSION은 hold-bid가 main에 나간 적이 없어 1로 둔다 (alt: 공개 결과만으로 추정 — 진 경매의 지출을 몰라 부정확 | 실제 잔액 사용 — GAMES-28 위반)
 - 261209 suggest T314: T314 real-data acceptance requires T313 spot-layers.test.ts to replace its empty-list assertion and check open counts; that test is outside T314 touches. Current generated campsite has 23 things with all 0 pairs open, and 12 thing, 4 colour and 7 detail open variant pairs; update the test in an approved scope before closing.
 - 261209 suggest T314: T313 spotLayerImagePath and its validator hard-code /assets/spot/<id>.webp, but T314 requires /assets/spot/layers/camping.webp and retains the old pilot at the former URL. The generated manifest therefore points to the pilot, not the atlas; update the helper, builder defaults and tests in approved scope before closing T314.
+- 261209 decided T326: T326 GAMES-28 ARCH-9: 버티는 손 봇 입찰 기록(bids)이 없는 이전 저장 상태를 어떻게 이어 가나? → act·advance·leave가 상태를 복사할 때 한 번 기록을 되살린다: 자리의 총 지출(진 경매에서 자기가 버틴 시간 + 이긴 경매의 공개 진행 시간)을 진 경매마다 진행 시간 한도로 오래된 순서대로 나눠 넣고, 진행 중인 경매는 그 계획의 입찰을 넣는다. 그러면 추산 잔액이 실제와 같아 기록을 가진 방과 똑같이 이어진다. 총 지출은 봇이 직접 한 일과 공개된 결과뿐이라 새 정보가 없다. ENGINE_VERSION은 1 그대로 (alt: 진 경매마다 진행 시간 전부를 쓴 것으로 가정 — 숨은 값을 안 읽지만 봇이 잔액을 크게 낮춰 보고 남은 경매를 넘김 | 진 경매를 모두 넘김(0)으로 가정 — 잔액을 높게 봐 과입찰 | ENGINE_VERSION을 올려 이전 상태 거부 — 저장된 방이 끝남)
 
 ## unlanded
 | id | tag | branch | commit | at |
