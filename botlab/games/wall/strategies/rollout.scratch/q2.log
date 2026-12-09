@@ -1,0 +1,5 @@
+rollout?adapt=0&temp=0.25 | book | | rollout?adapt=0&temp=0.25 | 28   | 1     | 31     | 47.5% | 34.1% – 60.9% | -17 | | | rollout?adapt=0&temp=0.25 | 1276      | 80.9    | 229    | 0      | | 120s
+rollout?adapt=0&temp=0.5&k=12 | book | | rollout?adapt=0&temp=0.5&k=12 | 48   | 0     | 12     | 80.0% | 69.9% – 90.1% | 241 | | | rollout?adapt=0&temp=0.5&k=12 | 1273      | 80.4    | 97     | 0      | | 111s
+rollout?adapt=0&temp=0.5&depth=10 | book | | rollout?adapt=0&temp=0.5&depth=10 | 40   | 1     | 19     | 67.5% | 54.8% – 80.2% | 127 | | | rollout?adapt=0&temp=0.5&depth=10 | 1243      | 81.9    | 127    | 0      | | 134s
+rollout?adapt=0&temp=0.5&lambda=0 | book | | rollout?adapt=0&temp=0.5&lambda=0 | 37   | 0     | 23     | 61.7% | 48.6% – 74.7% | 83  | | | rollout?adapt=0&temp=0.5&lambda=0 | 1205      | 82.3    | 253    | 0      | | 131s
+done

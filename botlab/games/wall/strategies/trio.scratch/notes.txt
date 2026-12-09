@@ -1,0 +1,22 @@
+trio notes (numbers measured; sim = core-only simulator trio.scratch/sim.ts, rivals = core expert = exact engine expert)
+
+baseline all-expert, book, 60 seeds (one rotation): first by seat 0/1/2 = 38/28/33%; duel leader wins 29%? (small n)
+duelstat expert-vs-expert: book 200 duels leader wins 49.0% (ties 4); own 100 duels leader wins 20.0% (!)
+fast replica: parity on 349 moves (3-seat and duel). speed 21ms -> 8.4ms (one-BFS influence), then merged terr+infl.
+v1 (root only, width 10, exact rival prediction, leaf = my best 1-ply lead -> sigmoid): sim book 30 seeds x3, first board only:
+   first 68.9% / second 16.7% / third 14.4%  (even 33.3%), mean 83ms max 351ms (machine load ~20)
+arena v1 book 30 rounds: survives 81.1%, first 60.0%, mean 58.9 ms, max 223, 0 faults (load ~20, took 10 min)
+sim full-game seeds 101-120: v2 (deep best-first + duel search) survive 91.7% first 70.0% duel 13/18;
+   v1-equiv (deep=0,duel=0) survive 73.3% first 60.0% duel 8/24
+duelsim trio(duel search) vs expert: book 50 games 69.0% (leader 62, follower 76); own 50 games 63.0% (leader 64, follower 62)
+budget test sim noduel seeds 201-240 (120 games): budget 75 -> first 66.7% (mean 92ms, max 878 spike); budget 150/cap 260 -> first 80.8% (mean 150)
+   => time is strength; speed of the rival replica matters a lot
+bitboard terr+influence (open-edge masks kept incrementally in apply/undo): parity 475 moves; expert 25.5ms vs fast 2.73ms (9x)
+time bank added: mean target 85ms/decision over the match, per-decision budget up to 180, cap 230
+v3 sim noduel seeds 201-240: first 92.5% (from 66.7%), mean 75.8 max 181. width 16: 94.2% (n.s.)
+   log: chosen root rank spread (rank0 27%, rank 8-9 11%); breaks mostly used at walls 25-40
+sim two copies (trio,trio,expert) seeds 301-320 full: first 21.7/51.7/26.7, survive 86.7/85.0/28.3 (slot1 moves right before slot2)
+sim trio vs expert variants (seeds 401-420 noduel): vs wide[12,6,4] first 88.3%; vs noisy(25% 2nd best) first 88.3%
+sim own mode seeds 501-520 full: first 91.7%, survive 98.3%, max 289 (load)
+ARENA v3 book 30 rounds: survives 100.0%, first 96.7%; mean 76.3 ms, max 188, 0 faults
+tracking: vs expert 15/15 hits; vs other trio copy hit rate ~20-40%

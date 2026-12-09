@@ -1,0 +1,2 @@
+rollout?adapt=0&temp=0.5&k=12 | book | | rollout?adapt=0&temp=0.5&k=12 | 34   | 0     | 26     | 56.7% | 44.5% – 68.9% | 47  | | | rollout?adapt=0&temp=0.5&k=12 | 1297      | 82.3    | 161    | 0      | | 148s
+rollout?adapt=0&temp=0.5&k=8 | book | | rollout?adapt=0&temp=0.5&k=8 | 39   | 0     | 21     | 65.0% | 52.4% – 77.6% | 108 | | | rollout?adapt=0&temp=0.5&k=8 | 1264      | 83.3    | 197    | 0      | | 154s
