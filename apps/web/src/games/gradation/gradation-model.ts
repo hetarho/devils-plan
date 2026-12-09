@@ -461,9 +461,9 @@ export function gradationLayout(width: number, height: number): GradationLayout 
 }
 
 /**
- * The largest sizes the stage's width (and, stacked, its height) allows: `cup` for the seven cups of a screen, `big` for the stand cups and my
- * cubes. Portrait stacks the screens and docks the cubes in two rows of five; landscape puts both screens and the
- * stand in one row and the ten cubes in one row under them.
+ * The largest sizes the stage's width (and, stacked, its height) allows: `cup` for the seven cups of a screen, `big`
+ * for the stand cups and my cubes. Portrait stacks the screens and docks the cubes in two rows of five, or one row of
+ * ten where they fit; landscape puts both screens and the stand in one row and the ten cubes in one row under them.
  */
 export function widthCaps(
   width: number,
