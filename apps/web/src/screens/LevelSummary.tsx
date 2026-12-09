@@ -1,4 +1,4 @@
-import { GAME_BY_ID, levelRows } from '@archive/engine';
+import { GAMES, GAME_BY_ID, levelRows } from '@archive/engine';
 import type { LevelChange, LevelRow } from '@archive/engine';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Sheet } from '../ui/Sheet.tsx';
@@ -89,7 +89,7 @@ export function LevelList({ gameId, level, previous }: LevelSummaryProps) {
  * whose rules are the same at every level. The block keeps one height, so it never pushes the start button.
  */
 export function LevelSummary(props: LevelSummaryProps) {
-  const { gameId, level, previous } = props;
+  const { gameId, level, previous, variant } = props;
   const block = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLSpanElement>(null);
   const [clipped, setClipped] = useState(false);
@@ -127,7 +127,13 @@ export function LevelSummary(props: LevelSummaryProps) {
             .join(' '),
         )
         .join(' / ');
-  const name = GAME_BY_ID.get(gameId)?.name ?? '';
+  const entry =
+    variant === undefined
+      ? undefined
+      : GAMES.find(
+          (row) => row.bundle === 'legend' && row.engine === gameId && row.variant === variant,
+        );
+  const name = (entry ?? GAME_BY_ID.get(gameId))?.name ?? '';
   return (
     <div
       id="picker-levels"

@@ -63,6 +63,9 @@ export function composeServer(deps: ServerDeps) {
     beforeLeave: (seat) => {
       modes.leave(seat);
     },
+    onAbsent: (seat) => {
+      matches.absent(seat);
+    },
     // A closed room ends without a result: the timer and any AI turn stop, nothing is settled (ADMIN-6).
     onClose: (room) => {
       matches.remove(room.code);

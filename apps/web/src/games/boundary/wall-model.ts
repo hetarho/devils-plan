@@ -265,6 +265,7 @@ export function seatTags(
   self: string,
   aiLabels: ReadonlyMap<string, string> = new Map(),
 ): SeatTag[] {
+  const classic = isClassic(view);
   const order = isClosed(view) ? [] : playOrder(view);
   const place = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
   return view.seats
@@ -281,7 +282,9 @@ export function seatTags(
         : watching
           ? '생존 확정'
           : breaking
-            ? '벽 부수기 1회'
+            ? classic
+              ? '벽 깨기 1회'
+              : '벽 부수기 1회'
             : first
               ? `1라운드 ${String(first.points)}칸`
               : '';

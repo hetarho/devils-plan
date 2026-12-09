@@ -1,3 +1,4 @@
+import type { RoomView } from '@archive/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   clockModel,
@@ -109,6 +110,37 @@ describe('status', () => {
       expect(plain.settings).toMatch(/게임 난이도 -$/);
       expect(plain.levelInfo).toMatchObject({ gameId });
     }
+  });
+
+  it('names a legend game by its entry and shows its own progress (GAMES-23)', () => {
+    const base = sampleView();
+    const legend = (gameId: string, entry: string, table?: object) =>
+      ({
+        ...base,
+        gameId,
+        settings: { ...base.settings, entry, matchVariant: 'classic' },
+        ...(table ? { match: { title: '', phase: '', turn: '', round: 0, table } } : {}),
+      }) as unknown as RoomView;
+    const wall = statusModel(legend('boundary', 'boundary-classic'));
+    expect(wall).toMatchObject({ heading: '벽바둑 (시즌 2 규칙)', round: '한 판' });
+    expect(wall.origin).toBe('시즌 2 · 10화 · 5일차 감옥 매치');
+    expect(statusModel(legend('hi-lo', 'hi-lo', { round: 3, rounds: 10 })).round).toBe(
+      '3라운드 / 10',
+    );
+    expect(statusModel(legend('lone-number', 'lone-number', { round: 2, rounds: 12 })).round).toBe(
+      '2라운드 / 12',
+    );
+    expect(statusModel(legend('hold-bid', 'hold-bid', { auction: 5, auctions: 19 })).round).toBe(
+      '경매 5 / 19',
+    );
+    expect(statusModel(legend('hold-bid', 'hold-bid')).round).toBe('');
+    const season3 = statusModel({
+      ...base,
+      gameId: 'boundary',
+      settings: { ...base.settings, entry: 'boundary' },
+    });
+    expect(season3.heading).not.toBe('벽바둑 (시즌 2 규칙)');
+    expect(season3.round).toBe('2라운드 / 3');
   });
 
   it('moves the score to the room score when the table shows the match score (PLAY-10)', () => {

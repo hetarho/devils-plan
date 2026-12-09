@@ -154,4 +154,26 @@ describe('calibration harness', () => {
     },
     comparisonTimeout,
   );
+
+  // T303: the legend games' reference players act only through legal moves of their own view, so a whole match finishes
+  // without a rejection, and the same seed plays the same match.
+  it.each([
+    ['hi-lo', 4],
+    ['lone-number', 5],
+    ['hold-bid', 4],
+    ['wall-classic', 2],
+    ['wall-classic-3', 3],
+  ] as const)(
+    'plays a %s match against its reference to a result, the same on every run',
+    async (game, seats) => {
+      const adapter = adapters[game];
+      if (!adapter) throw new Error(`missing the ${game} adapter`);
+      const spec = { level: 'normal', seed: 3, index: 1, seats, variant: undefined } as const;
+      const first = await playMatch(adapter, spec);
+      const scores = resultScores(first.engine, first.state);
+      expect(scores).toHaveLength(seats);
+      expect(resultScores(first.engine, (await playMatch(adapter, spec)).state)).toEqual(scores);
+    },
+    comparisonTimeout,
+  );
 });

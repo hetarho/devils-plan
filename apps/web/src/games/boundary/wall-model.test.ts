@@ -297,7 +297,7 @@ describe('wall go season 2 screen', () => {
       expect(tags).toHaveLength(count);
       expect(tags.map((tag) => tag.color)).toEqual(Array.from({ length: count }, (_, i) => i));
       expect(tags.every((tag) => tag.breaking === count > 2)).toBe(true);
-      expect(tags.every((tag) => (tag.note === '벽 부수기 1회') === count > 2)).toBe(true);
+      expect(tags.every((tag) => (tag.note === '벽 깨기 1회') === count > 2)).toBe(true);
     }
     expect(canBreak(classicBoard(2), 'a')).toBe(false);
     expect(canBreak(classicBoard(3), 'a')).toBe(true);

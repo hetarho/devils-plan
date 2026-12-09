@@ -458,6 +458,34 @@ describe('lone-number hidden information', () => {
     expect(settled.table.seats.map((seat) => seat.kept)).toEqual([7, 1, 4]);
   });
 
+  it('tells the drag-and-drop view and the ordered pair from the first version by its engine version', () => {
+    expect(engine.version).toBe(2);
+  });
+
+  it('keeps the left and right slots in the order they were submitted, a larger left card included', () => {
+    let state = start(3, 4);
+    state = accept(state, 0, { type: 'putOut', left: 7, right: 2 });
+    state = accept(state, 1, { type: 'putOut', left: 3, right: 1 });
+    state = accept(state, 2, { type: 'putOut', left: 4, right: 5 });
+    expect(seatAt(state, 0).out).toEqual([7, 2]);
+    interface Seen {
+      table: { seats: { out?: number[] }[]; me: { out: number[] | null } | null };
+    }
+    expect((engine.view(state, 0) as unknown as Seen).table.me?.out).toEqual([7, 2]);
+    for (const viewer of [1, 'spectator'] as const) {
+      expect(
+        (engine.view(state, viewer) as unknown as Seen).table.seats.map((seat) => seat.out),
+      ).toEqual([
+        [7, 2],
+        [3, 1],
+        [4, 5],
+      ]);
+    }
+    // either card of the pair can still be kept, whichever slot it sits in
+    expect(seatAt(accept(state, 0, { type: 'keep', card: 7 }), 0).kept).toBe(7);
+    expect(seatAt(accept(state, 0, { type: 'keep', card: 2 }), 0).kept).toBe(2);
+  });
+
   it('shows the used cards to everyone and never lists another seat hand', () => {
     let state = start(3, 4);
     state = playRound(

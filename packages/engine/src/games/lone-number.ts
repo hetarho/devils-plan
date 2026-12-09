@@ -15,7 +15,9 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 1;
+// 2: the first step's screen submits a pair as a drag and a drop instead of a pick, and the pair keeps the order it
+// was submitted in (left then right) instead of ascending (T311, T312).
+export const ENGINE_VERSION = 2;
 
 /** Seats a table holds (GAMES-27). */
 export const MIN_SEATS = 3;
@@ -112,10 +114,10 @@ export type LoneAction =
 
 // How a computer plays (GAMES-11): the temperature of its choices in points of expected score (infinite is a
 // random legal choice) and whether it reads the two cards each rival put out before it keeps one. `normal` is
-// tuned by T303 against GAMES-20.
+// tuned by T303 against GAMES-20 (spec/reports/261209-legcal.md).
 export const LONE_LEVELS = levelTable<{ temperature: number; readsReveal: boolean }>({
   beginner: { temperature: Number.POSITIVE_INFINITY, readsReveal: false },
-  easy: { temperature: 3, readsReveal: false },
+  easy: { temperature: 12, readsReveal: false },
   normal: { temperature: 1.2, readsReveal: false },
   hard: { temperature: 0.6, readsReveal: true },
   expert: { temperature: 0.3, readsReveal: true },
@@ -436,7 +438,8 @@ function play(game: LoneState, index: number, action: unknown, now: Millis): str
     if (!seat.hand.includes(left) || !seat.hand.includes(right)) {
       return '손에 있는 카드만 낼 수 있어요. 기다리는 카드와 쓴 카드는 낼 수 없어요.';
     }
-    seat.out = [Math.min(left, right), Math.max(left, right)];
+    // the left and right slots keep the order the seat chose them in (GAMES-27)
+    seat.out = [left, right];
   } else if (game.phase === 'keep' && move?.type === 'keep') {
     if (seat.kept !== null) return '이미 한 장을 골랐어요.';
     const { card } = move;

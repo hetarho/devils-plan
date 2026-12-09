@@ -38,6 +38,8 @@ export const BROADCAST_ROUNDS: Readonly<Record<string, number>> = Object.freeze(
   'color-path': 5,
   'branch-choice': 10,
   'lone-number': 18,
+  'hold-bid': 19,
+  'hi-lo': 10,
 });
 
 const formats: Readonly<Record<string, string>> = {
@@ -71,11 +73,15 @@ const formats: Readonly<Record<string, string>> = {
   'color-path': '5판 3선승',
   'equation-code': '먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기',
   'lone-number': '생존 라운드 3·6·9·12 · 마지막 세 자리의 6라운드',
+  'hold-bid': '경매 19회 · 자리마다 10분',
+  'hi-lo': '10라운드 · 한 명이 칩을 모두 가지면 종료',
 };
 
 export interface Game {
   readonly id: string;
   readonly episode: number;
+  /** The last episode of a reference match that runs over several, as 10~11화; absent for one episode. */
+  readonly lastEpisode?: number;
   readonly match: string;
   readonly name: string;
   readonly description: string;
@@ -347,6 +353,7 @@ interface LegendRow {
   readonly id: string;
   readonly season: 1 | 2;
   readonly episode: number;
+  readonly lastEpisode?: number;
   readonly match: string;
   readonly name: string;
   readonly description: string;
@@ -360,6 +367,19 @@ interface LegendRow {
 // The legend entries are added by the tasks that build their engines, in season and episode order.
 const legendRows: readonly LegendRow[] = [
   {
+    id: 'hi-lo',
+    season: 1,
+    episode: 10,
+    lastEpisode: 11,
+    match: '6일차 메인 매치',
+    name: '하나와 스물',
+    description:
+      '숫자·연산 카드로 식을 만들고 칩을 걸어요. 하이는 20에, 로우는 1에 가까운 식이 판돈을 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted: '게임의 완성도와 준결승다운 승부는 인정받았다는 평을 받은 메인 매치예요.',
+  },
+  {
     id: 'lone-number',
     season: 2,
     episode: 2,
@@ -370,6 +390,19 @@ const legendRows: readonly LegendRow[] = [
     seats: 7,
     minSeats: 3,
     inducted: '규칙이 직관적이고 눈치 싸움이 눈에 보여, 본 매치들과 맞서는 감옥 매치로 꼽혔어요.',
+  },
+  {
+    id: 'hold-bid',
+    season: 2,
+    episode: 4,
+    match: '2일차 감옥 매치',
+    name: '버티는 손',
+    description:
+      '자리마다 숨겨진 10분 가운데 얼마를 걸지 정해, 버튼을 누른 채 가장 오래 버티는 손이 경매를 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted:
+      '규칙이 빠짐없이 갖춰져 있다는 평을 받았고, 시청자들이 꼽은 감옥 매치 가운데 하나예요.',
   },
   {
     id: 'boundary-classic',
@@ -458,7 +491,12 @@ export function seatLimit(games: readonly string[]): number {
   );
 }
 
+/** The origin line under a title: the episode or episode range and the match, with the season for a legend entry. */
 export function gameOrigin(game: Game): string {
-  const origin = `${String(game.episode)}화 · ${game.match}`;
+  const episodes =
+    game.lastEpisode === undefined
+      ? String(game.episode)
+      : `${String(game.episode)}~${String(game.lastEpisode)}`;
+  const origin = `${episodes}화 · ${game.match}`;
   return game.bundle === 'legend' ? `시즌 ${String(game.season)} · ${origin}` : origin;
 }
