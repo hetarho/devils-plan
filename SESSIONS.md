@@ -110,6 +110,7 @@
 - 261209 suggest T248: T248 picker at 360x740: turning 관전 on adds 89 px of page scroll to the setup (0 with it off; 80 px more at 360x640); the start button stays in view and no inner scroll area appears. The three AI menus also cut their labels (AI · Perplexit…, AI · Liquid d1…) at 1280 and 360. A compact row for 관전 beside the 봇 난이도 legend and wider menus would close both
 - 261209 decided GAMES-23 ideation/legend-more-games: A. how many legend games and which → first batch of 4 whose rules the planner could state and a source can confirm: 하나와 스물 (S1 수식 하이로우), 나인 멘스 모리스 (S1 final), 벽바둑 시즌 2 규칙 (variant of Wall Go), 기사의 여행 (S2); 4인 3목, 균형의 만칼라, 리무브 원, 타임 옥션, 언노운 wait in ideation/legend-more-games until T295 confirms their rules; 비밀의 숫자, 동물원, 규칙 레이스 excluded for negotiation and cast size (alt: 6 entries including unverified rules | wait for the evidence report before any entry)
 - 261209 decided GAMES-2 GAMES-23: B. where the bundle choice sits → first picker step in lobby and practice, before the game list; tournament series stay season 3 (alt: a filter on the list | a bundle tab in the lobby)
+- 261209 decided DESIGN-16: C. hall of fame presentation → inductee cards (generated frame, season·episode·match line, one induction line in site fonts) and one cover per bundle, drawn by Codex ImageGen with no lettering (alt: a plain list with a season badge | a trophy-shelf 3D scene)
 
 ## unlanded
 | id | tag | branch | commit | at |
