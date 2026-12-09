@@ -121,6 +121,7 @@
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
 - 261209 suggest GAMES-23: T295 legend entry reference of the equation game: listed as a season 1 prison match; sources say day 6 main match, episodes 10-11 → revise
 - 261209 suggest GAMES-26: T295 tiles 0-9 two of each: source says 52 cards, 44 numbers 0-10 in gold, silver, bronze, black tiers, 4 root, 4 multiply → revise
+- 261209 suggest GAMES-26: T295 free use of four operators and grouping: source says operators are cards, each seat holds plus, minus, divide; root and multiply come from the deck with their draw rules → revise
 
 ## unlanded
 | id | tag | branch | commit | at |
