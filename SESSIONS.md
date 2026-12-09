@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T14:25Z | T318 | gusta-session-start-spotlay-355c2532 | 9bdc14681699 | 5449902dc7a1e349fdc4e5bf |
+| spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T14:25Z | - | gusta-session-start-spotlay-355c2532 | 9bdc14681699 | 5449902dc7a1e349fdc4e5bf |
 | gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T14:24Z | T328 | gusta-session-start-gradart-4d1ccd6d | bea9d0ae79e0 | ab522b7783aec98fbaa02857 |
 
 ## inbox
@@ -179,8 +179,10 @@
 | T317 | spotlay | gusta-session-start-spotlay-355c2532 | 58a1088fdac0 | 2026-12-09T14:22Z |
 | T301 | legend | gusta-session-start-legend-ed819827 | c0bc238a0423 | 2026-12-09T14:23Z |
 | T327 | gradart | gusta-session-start-gradart-4d1ccd6d | 736913e4ac89 | 2026-12-09T14:24Z |
+| T318 | spotlay | gusta-session-start-spotlay-355c2532 | 9bdc14681699 | 2026-12-09T14:25Z |
 
 ## log
+- 261209 T318 done
 - 261209 T327 done
 - 261209 T301 done
 - 261209 T317 done
@@ -200,4 +202,3 @@
 - 261209 T320 done
 - 261209 DESIGN r15 (DESIGN-16✎ DESIGN-17+) tasked T320-T323: Gradation picture table data, art, screen, motion
 - 261209 T313 done
-- 261209 T306 done
