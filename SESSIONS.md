@@ -135,6 +135,7 @@
 - 261209 parked T296: T296: review findings remain after 2 fix rounds (P2 packages/engine/src/games/boundary/position.ts:781, P2 packages/engine/src/games/boundary.ts:1215, P2 spec/tasks/done/T310.review-t296.md:21); decide how to proceed
 - 261209 decided DESIGN-17 DESIGN-17: 그라데이션 그림 테이블을 어디에 적을까 → 새 결정 DESIGN-17(r15)로 둠. 대칭 퍼즐(DESIGN-8)·벽 바둑(DESIGN-9)처럼 게임별 화면 결정이 따로 있어 같은 꼴로 맞춤. DESIGN-16의 "Season 3 screens keep their current look"은 레전드 모양만 막는 뜻이라 "do not take this look"으로 고쳐 DESIGN-17과의 모순을 없앰. 대안: DESIGN-11 하위 줄로 추가(게임 하나의 세부가 공통 결정에 섞여 기각).
 - 261209 decided T321 DESIGN-17: 그림 방향 → 기본 테이블(차콜 천·따뜻한 테두리 빛·놋쇠·상아)과 사이트 고유 소품, 그림 속 글자 없음. 컵 4음영은 색이 아니라 명도로 구분: 엎은 컵 몸통 평균 명도가 먹빛<짙은 회색<밝은 회색<백색이고 이웃 음영 사이 40/255 이상(T321 수용 기준). 대안: 색조로 구분(흑백·색약에서 정보가 사라져 기각), 방송 컵 모양 재현(GAMES-16 고유 그림 위반).
+- 261209 decided T321 DESIGN-17: 리소스 묶음 → atlas 두 장(각 4×4·셀 512): gradation-atlas(4음영×엎음/들림/씀 12칸, 놓을 곳, 빈 큐브, 다 쓴 큐브, 받침)과 gradation-table-atlas(가림막, 7칸 받침대, 명패 3상태, 선 표식, 연승 표식 2상태, 대기 표, 대결 점수판, 점수 핍 2상태, 라운드 트랙과 핍 2상태, 빈 리본). 효과는 fx atlas에 새 프레임 없이 기존 crown·laurel·trophy·burst 재사용. 대안: fx 프레임 추가(기존 프레임으로 충분해 보류).
 
 ## unlanded
 | id | tag | branch | commit | at |
