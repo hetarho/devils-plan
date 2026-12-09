@@ -3882,7 +3882,400 @@
       "reason": "session-ended"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "e825f5cb-5903-4ce0-b901-44a1a6bb1199",
+    "owner": "hwdir",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 2480226
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "2000e750bcf28fc168c644632e22557bf7a00fde",
+    "cohort": [
+      {
+        "id": "c02eb5f5220cfa0215f79ce0",
+        "tag": "hwdir",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-hwdir-3d22aa9b",
+        "head": "83de3f8e99b1fe682e672ac42672414c7bb10002",
+        "agentChecks": [
+          {
+            "id": "T265-unit-directional-scoring",
+            "scenario": "Directional scoring through one path: fixtures for both orientations, half-point rounding ties, exact answer, missing evidence, closest homonym sense and the masked-word reader",
+            "steps": [
+              "Run python3 apps/server/word-data/directional.py check in the plain interpreter, under vibe check --tier task",
+              "Run the same check in the scipy environment so the closest-sense fixture runs"
+            ],
+            "expected": "All fixtures pass: a hint to a secret differs from the reverse, x.5 half points round up, the exact answer scores 100, missing evidence scores the floor, and a homonym hint scores by its closest sense",
+            "observed": "Passed in both runs. The closest-sense fixture was skipped in the plain interpreter because scipy is missing and ran in the scipy environment.",
+            "evidence": [
+              "vibe check --tier task exit 0",
+              "directional.py check output: directional fixtures ok"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T265-unit-frozen-matrix",
+            "scenario": "Regenerate the original 500 columns through the common path and compare to the frozen reference matrix",
+            "steps": [
+              "Run build_columns for the 500 original answers using the study's cached base evidence and the evidence shards and graphs",
+              "Run directional.py compare against the reference scores.bin",
+              "Run directional.py cells on the output",
+              "Cmp the lookup against the reference association.json.gz"
+            ],
+            "expected": "Identical scores.bin digest (523d13a6…), the 3,388 non-exact cells at 95 or more match, 프랑스→파리, 빵→우유 and 의자→책상 read 95.0, and the lookup is identical",
+            "observed": "0 of 82,519,000 cells differ, sha256 523d13a64a8bcb728c8dccb7c8767559ee4b74ae7777395e4790b451e0497d2c, 3,388 transitions in both with 0 differing, the three cells read 95.0, the lookup is byte-identical (99dd7c99…450f5). An added 프랑스 column reads 파리→프랑스 96.0.",
+            "evidence": [
+              "/tmp/t265/out/scores.bin (scratch, not committed)",
+              "directional.py compare output with different 0",
+              "directional.py cells output with mismatch []"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T265-integration-build-and-klue",
+            "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
+            "steps": [
+              "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
+              "Score one added secret with the KLUE model and compare its row with a cached one"
+            ],
+            "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
+            "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T269-unit-history",
+            "scenario": "A room's six consecutive Hidden Word starts share no word. The seventh frees the first deal and keeps deals 2–6 excluded.",
+            "steps": [
+              "Two-seat casual room with the real word-compass engine on a 300-answer fixture: start, finish and rematch six times",
+              "Compare the 180 dealt words",
+              "Start a seventh time and read the exclusion handed to create"
+            ],
+            "expected": "All 180 words are distinct. The seventh start excludes 150 words, those of deals 2–6 and none from deal 1.",
+            "observed": "Passed in modes/word-history.test.ts. Practice start and 한 판 더 pass the same way.",
+            "evidence": [
+              "apps/server/src/modes/word-history.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T269-unit-isolation",
+            "scenario": "The window does not advance for a refused or repeated start, a reconnect, a second round or another game. A new room, a restored room and a legacy room each handle it correctly.",
+            "steps": [
+              "Repeat a start while the game runs, refuse a start with too few seats, reconnect with the same tab, advance the clock to round 2, start another game",
+              "Open a new room with the same players and a tournament stage that deals Hidden Word",
+              "Restore a persisted room, a legacy room with no history, and a PGlite round trip; check the views"
+            ],
+            "expected": "The history stays unchanged in each of those cases. A new room starts empty. A restore keeps the history. A legacy room is seeded once from its held deal, or starts empty. The views never contain the history.",
+            "observed": "Passed in modes/word-history.test.ts and in the existing server suites, 125 tests in all.",
+            "evidence": [
+              "apps/server/src/modes/word-history.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T269-integration-final",
+            "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
+            "steps": [
+              "The host runs `pnpm test` once on the final candidate",
+              "The host reads the E2E workflow result for the pushed commit"
+            ],
+            "expected": "Both pass with no regression from the room history.",
+            "observed": "Not run in this unit.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Builds, integration and full suites belong to the shared final gate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T274-gate-rerun",
+            "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
+            "steps": [
+              "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
+              "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
+            ],
+            "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
+            "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
+            "evidence": [
+              "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
+            ],
+            "status": "not-run",
+            "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T267-shards-unit",
+            "scenario": "Sharded and contiguous score editions answer byte(hint, column) identically, and damaged editions are rejected with every file handle closed",
+            "steps": [
+              "Write an edition with uneven shards [1,127,3,64,5] and a contiguous scores.bin from the same 200x36 matrix",
+              "Read every cell forward and backward past the 128-row cache, and the first and last rows",
+              "Damage the edition in turn: truncated shard, missing shard, shard from another edition, manifest from another edition, reordered vocabulary, escaping shard path, gap between shards",
+              "Truncate a shard under an open reader, then restore it"
+            ],
+            "expected": "Both layouts return identical bytes. Every damaged edition is rejected at open and the process's open-file count is unchanged. A failed row read leaves its cache slot empty and the row reads correctly after the file is restored.",
+            "observed": "word-data.test.ts: 15 passed, including an edition written by score_shards.py and read back by the TS reader. score_shards.py selftest passed.",
+            "evidence": [
+              "vibe check --tier task passed (typecheck, prettier, eslint, vitest word-data.test.ts, score_shards.py selftest)",
+              "apps/server/src/match/word-data.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T267-stage-task",
+            "scenario": "A staged server build carries a verifiable sharded edition and no tracked file reaches 100 MiB",
+            "steps": [
+              "Cut a trial edition from the 500-column scores.bin (2 shards)",
+              "Run pnpm run stage:data",
+              "Run score_shards.py verify on the staged edition and check-sizes on dist/word-data",
+              "Open the legacy matrix and the staged edition in the TS reader and compare cells"
+            ],
+            "expected": "The manifest, table, licenses and every shard are staged. Verify and check-sizes pass. The reader matches the legacy matrix with 0 differences.",
+            "observed": "Staged dist/word-data held both layouts, source-versions.json and the license. verify passed and check-sizes returned 0. 0 differences on sampled cells and on the first and last rows. Opening the 82 MB edition with checksums took 0.33 s, against 0.08 s for the legacy matrix. The trial edition and dist output were removed afterwards.",
+            "evidence": [
+              "manual run in the worktree on 2026-12-09, not committed"
+            ],
+            "status": "pass",
+            "reason": "Used a 500-column trial edition. The real 165,038 x 2,000 edition (330,076,000 bytes, 5 shards) does not exist until T271, so its 330 MB open time (about 1 s) is extrapolated.",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T267-image-build",
+            "scenario": "Container image build carries dist/word-data",
+            "steps": [
+              "docker build -f deploy/next/api.Dockerfile ."
+            ],
+            "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
+            "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T270-editions-unit",
+            "scenario": "Matches pinned to a score edition run side by side and replay from a snapshot",
+            "steps": [
+              "Register the original and an expanded fixture edition for the same word pair",
+              "Run two bot matches interleaved, each round-tripped through JSON at every step, and compare with solo runs",
+              "Restore a version-4 snapshot without an edition field mid-hints and finish it",
+              "Create a match for an edition that is not loaded"
+            ],
+            "expected": "Each match keeps its own scores, words, neighbors and 95% transition. The snapshot without an edition plays on the original table. An unavailable edition is refused.",
+            "observed": "Matches are pinned to their edition, and the interleaved runs are identical to the solo runs. The restored snapshot equals the uninterrupted original run. The unloaded edition throws on create and on advance. Unit and server-fixture tests passed (58 passed).",
+            "evidence": [
+              "packages/engine/test/games/word-compass.edition.test.ts",
+              "packages/engine/test/games/word-data.test.ts",
+              "apps/server/src/match/word-data.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      },
+      {
+        "id": "113007cccb8cdbf2ad8128f5",
+        "tag": "wallmcts",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-wallmcts-2a4899d9",
+        "head": "32d360f1bbfc80945b843dd08de260d27d4d0908",
+        "agentChecks": [
+          {
+            "id": "T275-lab-parity",
+            "scenario": "The ported search plays the same move as the lab search mcts?work=60000&reuse=0&bk=10",
+            "steps": [
+              "Scratch script in /tmp/wallmcts-T275 plays 20 seeded two-seat and 5 three-seat games: the engine expert places pawns and the lab decideMove plays each move",
+              "At each move position it compares the port's searchRoots entry 0 and its whole root list (visits, mean) with the lab tree's root list"
+            ],
+            "expected": "Entry 0 equals the lab move on every position",
+            "observed": "1697 of 1697 positions had the same move, wall and break, and 1697 of 1697 had an identical full root list",
+            "evidence": [
+              "/tmp/wallmcts-T275/full.log: {positions:1697, sameMove:1697, sameList:1697}",
+              "packages/engine/test/games/boundary-search.test.ts holds 7 golden cases, 10 tests passing"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T275-timing",
+            "scenario": "How long one search call takes on the dev machine",
+            "steps": [
+              "Scratch time.mts replays all 1697 recorded positions through searchRoots alone and times each call"
+            ],
+            "expected": "About 40 ms on average and well under 0.3 s at most",
+            "observed": "Mean 36.5 ms, max 110 ms (two-seat 33.5/78.7 ms, three-seat 47.6/110 ms)",
+            "evidence": [
+              "time.mts output: all n=1697 mean=36.5 max=110"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "implementer",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T275-final-gate",
+            "scenario": "Full workspace suite on the integration candidate",
+            "steps": [
+              "pnpm test on the shared final candidate"
+            ],
+            "expected": "Typecheck, lint, format check and all Vitest projects pass",
+            "observed": "Not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The batch suite belongs to the shared final gate",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T276-full-gate",
+            "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+            "steps": [
+              "Run pnpm test on the final integration candidate",
+              "Read the E2E workflow result for the pushed commit"
+            ],
+            "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+            "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+            "evidence": [
+              "spec/tasks/done/T276.wall-expert-search.md result verified line"
+            ],
+            "status": "not-run",
+            "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-09T06:17:47.057Z",
+    "deadline": "2026-12-09T07:17:35.858Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "2c1809b7-b381-4aa2-b776-d5bd053ed8c2",
