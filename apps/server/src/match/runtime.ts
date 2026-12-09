@@ -3,6 +3,7 @@ import {
   BROADCAST_ROUNDS,
   DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
+  GAMES,
   GAME_LEVEL_IDS,
   type GameLevel,
   PIECE_BONUS,
@@ -241,16 +242,28 @@ export function createMatches(deps: MatchDeps) {
         : '게임을 하나 골라 주세요.',
     );
     const seats = room.players.length;
-    need(seats <= game.seats, 409, `이 게임에는 최대 ${String(game.seats)}명이 참가할 수 있어요.`);
-    need(seats >= game.minSeats, 409, `이 게임에는 ${String(game.minSeats)}명 이상이 필요해요.`);
     const { matchVariant } = body;
+    // A legend entry on this game's engine seats its own field and starts only with its variant (GAMES-23).
+    const legend =
+      matchVariant === undefined
+        ? undefined
+        : GAMES.find((entry) => entry.engine === game.id && entry.variant === matchVariant);
+    const field = legend ?? game;
+    need(
+      seats <= field.seats,
+      409,
+      `이 게임에는 최대 ${String(field.seats)}명이 참가할 수 있어요.`,
+    );
+    need(seats >= field.minSeats, 409, `이 게임에는 ${String(field.minSeats)}명 이상이 필요해요.`);
     if (matchVariant !== undefined) {
       need(
-        game.id === 'rect-sum' && matchVariant === 'exile',
+        legend !== undefined || (game.id === 'rect-sum' && matchVariant === 'exile'),
         400,
         '게임 진행 방식을 확인해 주세요.',
       );
-      need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
+      if (legend === undefined) {
+        need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
+      }
     }
     const settings = matchSettings({ difficulty: body.difficulty });
     const next: RoomSettings = {

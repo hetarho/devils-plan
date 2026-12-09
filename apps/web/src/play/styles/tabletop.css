@@ -321,12 +321,16 @@
 .wall-pawn.wall-color-1.circle { --pawn-art: 100% 33.333%; }
 .wall-pawn.wall-color-2 { --pawn-art: 0 66.667%; }
 .wall-pawn.wall-color-2.circle { --pawn-art: 33.333% 66.667%; }
+/* The fourth seat of the season 2 rules: the next cells of the atlas, and a green body where the atlas has none. */
+.wall-pawn.wall-color-3 { --pawn-art: 66.667% 66.667%; }
+.wall-pawn.wall-color-3.circle { --pawn-art: 100% 66.667%; }
 @media (hover: hover) { .wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); } }
 .wall-pawn.motion-carried { scale: 1.16; cursor: grabbing; transition: scale .12s, filter .12s; filter: drop-shadow(0 12px 7px #2a221980); }
 @keyframes wall-dot { from { scale: 0; } }
 .wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
 .wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
 .wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
+.wall-color-3 { --pawn: #6f9a74; --pawn-shadow: #4d7352; }
 /* The layer measures the board, so a wall's press area can be sized against its squares (1cqw is 1% of the board). */
 .wall-layer { position: absolute; inset: 0; pointer-events: none; container-type: size; }
 /* Walls are pictures from the walls atlas, lying across their cell from left to right: a built wall (`wall-segment`,
@@ -431,6 +435,7 @@
 .wall-color-0 { --square-art: 0 33.333%; --circle-art: 33.333% 33.333%; }
 .wall-color-1 { --square-art: 66.667% 33.333%; --circle-art: 100% 33.333%; }
 .wall-color-2 { --square-art: 0 66.667%; --circle-art: 33.333% 66.667%; }
+.wall-color-3 { --square-art: 66.667% 66.667%; --circle-art: 100% 66.667%; }
 .wall-seat i, .wall-score i {
   position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
   font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;

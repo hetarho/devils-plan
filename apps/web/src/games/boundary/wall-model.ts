@@ -57,6 +57,8 @@ export interface WallView {
     scores: Standing[];
     pieces: Record<string, number>;
   } | null;
+  /** `classic` on the season 2 rules (GAMES-14); absent on the season 3 rules. */
+  variant?: 'classic';
 }
 
 export const wallOf = (view: RoomView): WallView | undefined => view.wall as WallView | undefined;
@@ -98,6 +100,24 @@ export const cellsOf = (edge: string): [number, number] => {
 
 export const label = (cell: number, size: number) =>
   `${String(Math.floor(cell / size) + 1)}행 ${String((cell % size) + 1)}열`;
+
+/** The season 2 rules: every pawn is one kind, moves are 0 to 2 squares and a break is a choice of its own (T296). */
+export const isClassic = (view: Pick<WallView, 'variant'>) => view.variant === 'classic';
+
+/** Whether a seat still holds the break of a season 2 table of three or four; two seats play without one. */
+export const canBreak = (view: Pick<WallView, 'variant' | 'seats'>, self: string) =>
+  isClassic(view) && view.seats.find((seat) => seat.id === self)?.breaker === true;
+
+/** The distinct walls the seat in turn may break, from its moves; empty when it has no break or none beside a pawn. */
+export const breakable = (moves: readonly Move[]): string[] => [
+  ...new Set(moves.flatMap((move) => (move.break ? [move.break] : []))),
+];
+
+/** The moves a classic seat chooses among: those without a break, or those with the chosen wall broken. */
+export const classicMoves = (moves: readonly Move[], broken: string | undefined): Move[] =>
+  moves
+    .filter((move) => (move.break ?? undefined) === broken)
+    .map(({ from, to }) => ({ from, to }));
 
 export const kindName = (kind: Kind) => (kind === 'square' ? '네모 말' : '둥근 말');
 
@@ -185,10 +205,16 @@ export function playOrder(view: Shown): string[] {
 }
 
 /** The pawns are placed in that order and then in reverse: the seat placing now has already placed one on the way back. */
-export const returning = (view: Shown) =>
-  view.pieces.some(
+export const returning = (view: Shown) => {
+  if (isClassic(view)) {
+    // two seats start with two pawns on fixed squares; they place the other two A, B, B, A
+    const fixed = view.seats.length === 2 ? 2 : 0;
+    return view.pieces.filter((piece) => piece.id === view.activeId).length > fixed;
+  }
+  return view.pieces.some(
     (piece) => piece.id === view.activeId && !(view.duel && piece.kind === 'circle'),
   );
+};
 
 export const isClosed = (view: Shown) => view.phase === 'finished' || view.phase === 'recap';
 
@@ -203,8 +229,15 @@ export function turnLine(view: Shown, self: string): TurnLine {
   if (view.phase === 'recap') return { stage: '1라운드 영역 정산 · 곧 1대1을 시작해요' };
   if (isClosed(view)) return { stage: '영역 정산' };
   const count = view.seats.length;
-  const stage =
-    count === 1 ? '연습' : count === 3 ? (view.duel ? '2라운드 1대1' : '1라운드 3인전') : '1대1';
+  const stage = isClassic(view)
+    ? '시즌 2 규칙'
+    : count === 1
+      ? '연습'
+      : count === 3
+        ? view.duel
+          ? '2라운드 1대1'
+          : '1라운드 3인전'
+        : '1대1';
   const step = view.phase === 'setup' ? '말 놓기' : view.phase === 'wall' ? '벽 세우기' : '말 이동';
   const active = view.seats.find((seat) => seat.id === view.activeId);
   return view.activeId === self
@@ -310,7 +343,7 @@ function scoreRow(
 export function resultRows(view: Shown): ScoreRow[] {
   if (!view.result) return [];
   const { scores, winners } = view.result;
-  const trio = view.seats.length === 3;
+  const trio = view.seats.length === 3 && !isClassic(view);
   return scores.flatMap((entry, index) => {
     const seat = view.seats.find((player) => player.id === entry.id);
     if (!seat) return [];
@@ -378,6 +411,16 @@ export const RULES = [
   '서로 다른 사람의 말이 같은 영역에 갇혀 아무도 움직일 수 없게 되면 더 나눌 수 없으니 그때도 끝나요. 그 영역은 누구의 땅도 아니에요.',
   '3인전에서는 네모 말과 둥근 말을 하나씩 쓰고, 한 사람당 한 번만 이동 경로의 벽 하나를 부수고 지나갈 수 있어요. 1등은 생존이 확정돼요.',
   '남은 두 사람은 네모 말 2개와 둥근 말 2개로 1대1을 해요. 둥근 말은 정해진 칸에서 시작하고, 3인전에서 더 넓었던 사람이 먼저 두며, 벽은 부술 수 없어요. 여기서 진 사람이 탈락해요.',
+] as const;
+
+/** The rules of the season 2 variant, as the game information shows them (GAMES-14). */
+export const CLASSIC_RULES = [
+  '말은 모두 한 종류예요. 차례마다 말 하나를 0~2칸 옮겨요. 2칸은 곧게 가거나 한 번 꺾을 수 있고, 다른 말이나 벽을 지나갈 수 없어요. 제자리에 두어도 돼요.',
+  '옮긴 말이 선 칸의 네 변 중 벽이 없는 한 곳에 꼭 벽을 세워요. 판의 가장자리는 벽이에요. 90초가 지나면 말은 움직이지 않고, 아무 말 옆 빈 변에 벽이 세워져요.',
+  '모든 사람의 말이 벽으로 서로 갈리면 끝나요. 내 말만 든 영역의 칸 수를 더해 겨루고, 같으면 가장 넓은 영역 하나를 비교하고, 그래도 같으면 공동 순위예요.',
+  '서로 다른 사람의 말이 같은 영역에 갇혀 움직일 수 없게 되면 그때도 끝나요. 이때는 각자 자기 말이 선 칸만 세어요.',
+  '2명은 말 네 개씩이에요. 두 개는 정해진 칸에서 시작하고 나머지는 A, B, B, A 순서로 놓아요. 벽 깨기는 없어요.',
+  '3~4명은 말 두 개씩을 순서대로, 다시 거꾸로 놓아요. 한 사람당 한 번, 자기 말 옆의 벽 하나를 부수고 같은 차례에 말을 움직일 수 있어요.',
 ] as const;
 
 /** What one press on a square does: select my pawn, send a move or a placement, or open the wall breaks to choose. */

@@ -3,9 +3,13 @@ import {
   areasRecord,
   breakAction,
   breakSide,
+  breakable,
+  canBreak,
   changes,
+  classicMoves,
   corner,
   edgePlace,
+  isClassic,
   mover,
   playOrder,
   press,
@@ -260,5 +264,94 @@ describe('wall go screen', () => {
     expect(corner(view, 8, 16)).toEqual([9]);
     // A wall on the first turn sends it round the other way.
     expect(corner({ ...view, walls: ['8:9'] }, 8, 16)).toEqual([15]);
+  });
+});
+
+// The season 2 rules (T296, GAMES-14): one pawn kind, up to four seats, a break only on three or more.
+describe('wall go season 2 screen', () => {
+  const classicBoard = (seats: number, extra: Partial<WallView> = {}) =>
+    board({
+      variant: 'classic',
+      activeId: 'a',
+      seats: ['a', 'b', 'c', 'd']
+        .slice(0, seats)
+        .map((id, color) => seat(id, color, { breaker: seats > 2 })),
+      pieces: [],
+      ...extra,
+    });
+
+  it('derives the variant and the seat count from the view and draws no pawn-kind step', () => {
+    expect(isClassic(board())).toBe(false);
+    const view = classicBoard(4, { phase: 'setup', setupKind: 'circle', setupKinds: ['circle'] });
+    expect(isClassic(view)).toBe(true);
+    expect(view.setupKinds).toHaveLength(1);
+    expect(turnLine(view, 'a').stage).toBe('시즌 2 규칙');
+    expect(turnLine(classicBoard(2), 'a').stage).toBe('시즌 2 규칙');
+    // a season 3 view keeps its stage text
+    expect(turnLine(board(), 'a').stage).toBe('1대1');
+  });
+
+  it('shows up to four seat tags, the break line only on three or more seats', () => {
+    for (const count of [2, 3, 4]) {
+      const tags = seatTags(classicBoard(count, { phase: 'setup' }), 'a');
+      expect(tags).toHaveLength(count);
+      expect(tags.map((tag) => tag.color)).toEqual(Array.from({ length: count }, (_, i) => i));
+      expect(tags.every((tag) => tag.breaking === count > 2)).toBe(true);
+      expect(tags.every((tag) => (tag.note === '벽 부수기 1회') === count > 2)).toBe(true);
+    }
+    expect(canBreak(classicBoard(2), 'a')).toBe(false);
+    expect(canBreak(classicBoard(3), 'a')).toBe(true);
+    expect(canBreak(board(), 'a')).toBe(false);
+  });
+
+  it('places on the way back after a seat has placed its pawns, counting the two fixed pawns of a pair', () => {
+    const own = (cell: number) => ({ id: 'a', color: 0, kind: 'circle' as const, cell });
+    const pair = classicBoard(2, { phase: 'setup', pieces: [own(8), own(40)] });
+    expect(rosterFlow(pair)).toBe('wall-pass-on');
+    expect(rosterFlow({ ...pair, pieces: [own(8), own(40), own(3)] })).toBe('wall-pass-back');
+    const table = classicBoard(3, { phase: 'setup', pieces: [own(1)] });
+    expect(rosterFlow(table)).toBe('wall-pass-back');
+    expect(rosterFlow({ ...table, pieces: [] })).toBe('wall-pass-on');
+  });
+
+  it('plays the moves without a break, or with the chosen wall broken, and keeps a stay', () => {
+    const moves = [
+      { from: 8, to: 8 },
+      { from: 8, to: 10 },
+      { from: 8, to: 9, break: '8:9' },
+      { from: 8, to: 10, break: '8:9' },
+    ];
+    expect(breakable(moves)).toEqual(['8:9']);
+    expect(classicMoves(moves, undefined)).toEqual([
+      { from: 8, to: 8 },
+      { from: 8, to: 10 },
+    ]);
+    expect(classicMoves(moves, '8:9')).toEqual([
+      { from: 8, to: 9 },
+      { from: 8, to: 10 },
+    ]);
+    const view = classicBoard(3, {
+      pieces: [{ id: 'a', color: 0, kind: 'circle', cell: 8 }],
+      moves: classicMoves(moves, undefined),
+    });
+    expect(press(view, 'a', 8, 10, undefined)).toEqual({
+      kind: 'send',
+      action: { action: 'move', from: 8, to: 10 },
+    });
+    expect(press(view, 'a', 8, 8, undefined)).toEqual({ kind: 'select', cell: 8 });
+  });
+
+  it('ranks a classic table of three as one board with no survivor outcome', () => {
+    const scores = [
+      { id: 'a', points: 20, biggest: 20 },
+      { id: 'b', points: 20, biggest: 20 },
+      { id: 'c', points: 5, biggest: 5 },
+    ];
+    const view = classicBoard(3, {
+      phase: 'finished',
+      activeId: null,
+      result: { winners: ['a', 'b'], ranking: ['a', 'b', 'c'], scores, pieces: {} },
+    });
+    expect(resultRows(view).map((row) => row.outcome)).toEqual(['무승부', '무승부', '패배']);
   });
 });

@@ -4,7 +4,10 @@ import engine, {
   aiOptions,
   aiQuestion,
   builtInActions,
+  CLASSIC_FIXED_SQUARES,
+  ENGINE_VERSION,
 } from '../../src/games/boundary.ts';
+import type { BotLevel } from '../../src/bots.ts';
 import { searchRoots, type SearchRoot } from '../../src/games/boundary/search.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
@@ -433,5 +436,227 @@ describe('boundary AI seats', () => {
     expect(aiActor(plain)).toBeNull();
     expect(plain.dueAt).toBeLessThan(90000);
     expect(engine.view(plain, 'spectator').seats.every((seat) => !('ai' in seat))).toBe(true);
+  });
+});
+
+describe('boundary season 2 rules (classic variant, GAMES-14)', () => {
+  const present = <T>(value: T | null | undefined): T => {
+    if (value === null || value === undefined) throw new Error('missing fixture value');
+    return value;
+  };
+  const people = (count: number): SeatInfo[] =>
+    Array.from({ length: count }, (_, index) => ({ name: `p${String(index)}`, bot: false }));
+  const bots = (count: number, level: BotLevel): SeatInfo[] =>
+    Array.from({ length: count }, (_, index) => ({
+      name: `b${String(index)}`,
+      bot: true,
+      botDifficulty: level,
+    }));
+  const classic = (seats: SeatInfo[], seed = 5): State =>
+    engine.create({ variant: 'classic' }, seed, seats, 0).state;
+  const accepted = (
+    state: State,
+    seat: number,
+    action: Record<string, unknown>,
+    now = 0,
+  ): State => {
+    const next = engine.act(state, seat, action, now);
+    if (isRejection(next)) throw new Error(next.reason);
+    return next.state;
+  };
+  const reason = (state: State, seat: number, action: Record<string, unknown>): string => {
+    const next = engine.act(state, seat, action, 0);
+    return isRejection(next) ? next.reason : '';
+  };
+  const seatNumber = (state: State): number =>
+    Number(defined(state.seats[state.index]).id.slice(1));
+  const place = (state: State, cells: number[]): State => {
+    let next = state;
+    for (const cell of cells) {
+      const seat = Number(defined(next.setup[next.index]).slice(1));
+      next = accepted(next, seat, { action: 'setup', cell });
+    }
+    return next;
+  };
+
+  it('keeps the version raised past the recorded season 3 games', () => {
+    expect(ENGINE_VERSION).toBeGreaterThanOrEqual(8);
+  });
+
+  it('seats two with two fixed pawns each and places two more in A, B, B, A order, with no break', () => {
+    const state = classic(people(2));
+    const [a, b] = state.seats;
+    const cellOf = ([column, row]: readonly [number, number]): number => (row - 1) * 7 + column - 1;
+    const fixed = CLASSIC_FIXED_SQUARES.map((squares) => squares.map(cellOf));
+    expect(state.pieces.filter((piece) => piece.id === defined(a).id).map((p) => p.cell)).toEqual(
+      fixed[0],
+    );
+    expect(state.pieces.filter((piece) => piece.id === defined(b).id).map((p) => p.cell)).toEqual(
+      fixed[1],
+    );
+    expect(state.setup).toEqual([defined(a).id, defined(b).id, defined(b).id, defined(a).id]);
+    expect(state.seats.every((seat) => !seat.breaker)).toBe(true);
+    expect(state.phase).toBe('setup');
+    const view = engine.view(state, 0);
+    expect(view.variant).toBe('classic');
+    expect(view.setupKinds).toEqual(['circle']);
+    expect(view.duel).toBe(false);
+    const done = place(state, [0, 6, 42, 48]);
+    expect(done.phase).toBe('move');
+    expect(done.pieces).toHaveLength(8);
+    // a break is refused: the walled-in pawn may not pass a wall
+    const mover = seatNumber(done);
+    const pawn = defined(done.pieces.find((piece) => piece.id === done.seats[done.index]?.id));
+    expect(
+      reason(done, mover, { action: 'move', from: pawn.cell, to: pawn.cell, break: '0:1' }),
+    ).not.toBe('');
+  });
+
+  it('seats three and four with two pawns each placed in order then in reverse, one break each', () => {
+    for (const count of [3, 4]) {
+      const state = classic(people(count));
+      expect(state.pieces).toHaveLength(0);
+      expect(state.seats.every((seat) => seat.breaker)).toBe(true);
+      const order = state.seats.map((seat) => seat.id);
+      expect(state.setup).toEqual([...order, ...order.slice().reverse()]);
+      const done = place(
+        state,
+        Array.from({ length: count * 2 }, (_, index) => index * 3),
+      );
+      expect(done.phase).toBe('move');
+      expect(done.pieces).toHaveLength(count * 2);
+    }
+  });
+
+  const board = (): State => place(classic(people(3), 9), [0, 6, 42, 48, 24, 10]);
+
+  it('moves 0, 1 or 2 squares and requires a wall on the moved pawn square, never through a pawn or wall', () => {
+    const state = board();
+    const seat = seatNumber(state);
+    const own = state.pieces.filter((piece) => piece.id === `p${String(seat)}`);
+    const pawn = defined(own[0]);
+    const moves = engine.view(state, seat).moves;
+    const cells = new Set(moves.filter((move) => move.from === pawn.cell).map((move) => move.to));
+    expect(cells.has(pawn.cell)).toBe(true);
+    const column = pawn.cell % 7;
+    const row = Math.floor(pawn.cell / 7);
+    const step = (dx: number, dy: number): number => (row + dy) * 7 + column + dx;
+    const open = (x: number, y: number): boolean =>
+      column + x >= 0 && column + x < 7 && row + y >= 0 && row + y < 7;
+    if (open(2, 0)) expect(cells.has(step(2, 0))).toBe(true);
+    if (open(1, 1)) expect(cells.has(step(1, 1))).toBe(true);
+    if (open(3, 0)) expect(cells.has(step(3, 0))).toBe(false);
+    if (open(2, 1)) expect(cells.has(step(2, 1))).toBe(false);
+    // a turn with no wall built is refused, and the wall must touch the square it ends on
+    const stay = { action: 'move', from: pawn.cell, to: pawn.cell };
+    const moved = accepted(state, seat, stay);
+    expect(moved.phase).toBe('wall');
+    expect(engine.view(moved, seat).borders.length).toBeGreaterThan(0);
+    expect(reason(moved, seat, { action: 'wall', edge: '30:31' })).not.toBe('');
+    const built = accepted(moved, seat, {
+      action: 'wall',
+      edge: defined(engine.view(moved, seat).borders[0]).edge,
+    });
+    expect(built.walls).toHaveLength(1);
+    expect(built.phase).toBe('move');
+  });
+
+  it('breaks one wall beside an own pawn once, with the move that turn', () => {
+    let state = board();
+    const first = seatNumber(state);
+    const pawn = defined(state.pieces.find((piece) => piece.id === `p${String(first)}`));
+    state = accepted(state, first, { action: 'move', from: pawn.cell, to: pawn.cell });
+    const edge = defined(engine.view(state, first).borders[0]).edge;
+    state = accepted(state, first, { action: 'wall', edge });
+    const played = new Set<number>([first]);
+    while (!played.has(seatNumber(state)) || seatNumber(state) !== first) {
+      const seat = seatNumber(state);
+      const mine = defined(state.pieces.find((piece) => piece.id === `p${String(seat)}`));
+      state = accepted(state, seat, { action: 'move', from: mine.cell, to: mine.cell });
+      const wall = defined(engine.view(state, seat).borders[0]).edge;
+      state = accepted(state, seat, { action: 'wall', edge: wall });
+      played.add(seat);
+    }
+    const options = engine.view(state, first).moves.filter((move) => move.break !== undefined);
+    expect(options.length).toBeGreaterThan(0);
+    expect(
+      options.every((move) => move.break === edge || state.walls.includes(move.break ?? '')),
+    ).toBe(true);
+    const wanted = defined(options.find((move) => move.break === edge));
+    const after = accepted(state, first, { action: 'move', ...wanted });
+    expect(after.walls).not.toContain(edge);
+    expect(after.seats.find((seat) => seat.id === `p${String(first)}`)?.breaker).toBe(false);
+  });
+
+  it('plays no move when the turn runs out and builds a random open wall on a random own pawn', () => {
+    const state = board();
+    const seat = seatNumber(state);
+    const before = state.pieces.map((piece) => piece.cell);
+    // one advance plays the stay and its wall: the wall step keeps the turn's deadline
+    const after = engine.advance(state, present(state.dueAt)).state;
+    expect(after.pieces.map((piece) => piece.cell)).toEqual(before);
+    expect(after.walls).toHaveLength(1);
+    const [a, b] = defined(after.walls[0]).split(':').map(Number);
+    expect(
+      after.pieces.some(
+        (piece) => piece.id === `p${String(seat)}` && (piece.cell === a || piece.cell === b),
+      ),
+    ).toBe(true);
+    expect(after.seats.every((who) => who.breaker)).toBe(true);
+  });
+
+  it('scores stuck mixed areas by the occupied squares only and shares equal areas', () => {
+    // a 2×2 pocket in the corner holds two pawns of each seat; none can move, so each seat counts its two squares
+    const state = classic(people(2), 3);
+    const [a, b] = state.seats.map((seat) => defined(seat).id);
+    const pawn = (id: string | undefined, cell: number) => ({
+      id: defined(id),
+      color: id === a ? 0 : 1,
+      kind: 'circle' as const,
+      cell,
+    });
+    const pocket: State = {
+      ...state,
+      phase: 'move',
+      index: 0,
+      pieces: [pawn(a, 0), pawn(b, 1), pawn(b, 7), pawn(a, 8)],
+      walls: ['1:2', '8:9', '7:14', '8:15'],
+    };
+    const mover = Number(defined(a).slice(1));
+    const stay = accepted(pocket, mover, { action: 'move', from: 0, to: 0 });
+    const done = accepted(stay, mover, { action: 'wall', edge: '0:1' });
+    expect(done.phase).toBe('finished');
+    const result = present(done.result);
+    expect(result.scores.map((entry) => [entry.points, entry.biggest])).toEqual([
+      [2, 2],
+      [2, 2],
+    ]);
+    expect(result.winners).toEqual([a, b]);
+    expect(result.pieces).toEqual({});
+  });
+
+  describe('bots', () => {
+    const levels: BotLevel[] = ['beginner', 'easy', 'normal', 'hard', 'expert'];
+    const finish = (seats: SeatInfo[], seed: number): State => {
+      let state = engine.create({ variant: 'classic' }, seed, seats, 0).state;
+      for (let guard = 0; guard < 3000 && state.phase !== 'finished'; guard += 1) {
+        state = engine.advance(state, present(state.dueAt)).state;
+      }
+      return state;
+    };
+    it.each(levels.flatMap((level) => [2, 3, 4].map((count) => [level, count] as const)))(
+      'finishes an all-%s table of %i with a valid result',
+      (level, count) => {
+        const state = finish(bots(count, level), count * 7);
+        expect(state.phase).toBe('finished');
+        const result = present(state.result);
+        expect(result.ranking).toHaveLength(count);
+        expect(result.winners.length).toBeGreaterThan(0);
+        expect(result.pieces).toEqual({});
+        expect(engine.result(state)?.scores).toHaveLength(count);
+        expect(state.round).toBe(1);
+      },
+      120_000,
+    );
   });
 });

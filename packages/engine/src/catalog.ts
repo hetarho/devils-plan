@@ -58,6 +58,8 @@ const formats: Readonly<Record<string, string>> = {
   'auction-mosaic': '도형 선택과 입찰 7라운드',
   symmetric: '색 조각 세트 완성 1회 · 단계에 따라 한 색에서 세 색까지',
   boundary: '3명: 3인전 뒤 남은 두 명의 1대1 · 2명: 1대1 한 판',
+  'boundary-classic':
+    '한 판 · 판이 갈라지면 넓이 순위 · 2명은 말 4개, 3~4명은 말 2개와 벽 깨기 한 번',
   'word-compass': '출제자 전원이 한 번씩 출제하는 2라운드',
   'flag-memory': '3라운드 · 최하위 동점이면 추가 경기',
   'equation-tower': '누군가 7점에 도달할 때까지 · 최하위 동점이면 연장전',
@@ -354,7 +356,23 @@ interface LegendRow {
 }
 
 // The legend entries are added by the tasks that build their engines, in season and episode order.
-const legendRows: readonly LegendRow[] = [];
+const legendRows: readonly LegendRow[] = [
+  {
+    id: 'boundary-classic',
+    season: 2,
+    episode: 10,
+    match: '5일차 감옥 매치',
+    name: '벽바둑 (시즌 2 규칙)',
+    description:
+      '말을 0~2칸 옮기고 벽을 하나 세워 판을 가릅니다. 2명은 말 네 개, 3~4명은 말 두 개와 벽 깨기 한 번으로 겨뤄요.',
+    seats: 4,
+    minSeats: 2,
+    inducted:
+      '말 하나, 벽 하나뿐인 규칙으로 끝까지 읽게 하는 완결된 추상 전략 게임이라는 평을 받았어요.',
+    engine: WALL_ID,
+    variant: 'classic',
+  },
+];
 
 const season3Games: readonly Game[] = rows.map(
   ([id, episode, match, name, description, seats]): Game =>
@@ -407,6 +425,9 @@ const soloPracticeGames = new Set([
 /** How many seats a practice room fills: solo games one, the exile variant two, the rest up to four. */
 export function practiceSeatCount(game: Game, variant?: string): number {
   if (variant === 'exile') return 2;
+  // a legend entry on this engine seats its own field
+  const entry = GAMES.find((row) => row.engine === game.id && row.variant === variant);
+  if (entry) return Math.min(entry.seats, Math.max(entry.minSeats, 4));
   if (soloPracticeGames.has(game.id)) return game.minSeats;
   return Math.min(game.seats, Math.max(game.minSeats, 4));
 }

@@ -69,5 +69,7 @@ export const view = z.object({
       pieces: z.record(z.string(), z.int().nonnegative()),
     })
     .nullable(),
+  /** `classic` on the season 2 rules (GAMES-14); absent on the season 3 rules. */
+  variant: z.literal('classic').optional(),
 });
 export type View = z.infer<typeof view>;

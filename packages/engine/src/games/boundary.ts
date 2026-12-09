@@ -7,14 +7,15 @@ import { createRng, pick, shuffle, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
 import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
-import { searchRoots } from './boundary/search.ts';
+import { searchRoots, type SearchRoot } from './boundary/search.ts';
 
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
 // 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
 // 5: on three playing seats the expert bot reads every seat as playing for its own lead (max^n), so its choices change (T260).
 // 6: the expert reading prices a break by how open the board is, so three-seat expert choices change (T261).
 // 7: the expert bot plays the first root of the measured tree search and AI seats are offered its most visited roots (T276).
-export const ENGINE_VERSION = 7;
+// 8: the season 2 variant `classic` is added (T296); the season 3 rules are unchanged.
+export const ENGINE_VERSION = 8;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -25,6 +26,22 @@ const DIRECTIONS: readonly (readonly [number, number])[] = [
   [0, -1],
 ];
 const KINDS = ['square', 'circle'] as const;
+/**
+ * The squares each seat's pawns start on in the two-seat season 2 variant, as 1-based [column, row] (GAMES-14): four
+ * squares mirrored about the board's centre ← a site choice, the source names none. Seat A is the first entry.
+ */
+export const CLASSIC_FIXED_SQUARES: readonly (readonly (readonly [number, number])[])[] = [
+  [
+    [2, 2],
+    [6, 6],
+  ],
+  [
+    [6, 2],
+    [2, 6],
+  ],
+];
+/** The most playing seats the `expert` tree search reads; a larger classic table plays the `hard` reading. */
+const SEARCH_SEATS = 3;
 const TURN_TIME = 90000;
 const SOLO_TURNS = 8;
 const DUEL_CIRCLES: readonly (readonly number[])[] = [
@@ -131,11 +148,17 @@ export interface WallState {
   survivor?: string | undefined;
   firstResult?: Standing | undefined;
   closing?: { walls: string[]; pieces: Pawn[] } | undefined;
+  /** The season 2 rules (GAMES-14); absent on the season 3 rules. */
+  variant?: 'classic' | undefined;
 }
 
 export interface WallOptions {
   difficulty?: string;
   botDifficulty?: BotLevel;
+  /** `classic` plays the season 2 rules (GAMES-14, GAMES-23). */
+  variant?: 'classic';
+  /** The room's variant as the server passes it; `classic` is the same as `variant`. */
+  matchVariant?: string;
 }
 
 export interface WallView {
@@ -159,6 +182,8 @@ export interface WallView {
   standings: Standing[] | null;
   closing: { walls: string[]; pieces: Pawn[] } | null;
   result: WallResult | null;
+  /** `classic` on the season 2 rules; absent on the season 3 rules. */
+  variant?: 'classic';
 }
 
 /** The room's result by seat index: the share of the game's points, the line shown and the pieces won. */
@@ -180,6 +205,8 @@ function neighbor(cell: number, [dx, dy]: readonly [number, number]): number {
   const y = Math.floor(cell / SIZE) + dy;
   return x < 0 || y < 0 || x >= SIZE || y >= SIZE ? -1 : y * SIZE + x;
 }
+
+const isClassic = (game: WallState): boolean => game.variant === 'classic';
 
 const seatOf = (game: WallState, id: string): WallSeat =>
   required(
@@ -206,6 +233,7 @@ const byId = <T extends { id: string }>(list: readonly T[], id: string): T | und
   list.find((entry) => entry.id === id);
 
 function setupKinds(game: WallState): Kind[] {
+  if (isClassic(game)) return ['circle'];
   if (game.duel) return ['square'];
   const placed = game.pieces
     .filter((piece) => piece.id === actor(game).id)
@@ -228,6 +256,23 @@ function layDuel(game: WallState, first: WallSeat, second: WallSeat): void {
   for (const seat of game.seats) seat.breaker = false;
 }
 
+// The season 2 start (GAMES-14): two seats begin with two pawns each on fixed squares and place two more A, B, B, A with
+// no break; three or four seats place two pawns each in order and back, and each holds one break.
+function layClassic(game: WallState): void {
+  if (game.seats.length !== 2) return;
+  const [a, b] = game.seats as [WallSeat, WallSeat];
+  game.setup = [a.id, b.id, b.id, a.id];
+  game.pieces = [a, b].flatMap((seat, index) =>
+    required(CLASSIC_FIXED_SQUARES[index], 'fixed squares').map(([column, row]): Pawn => ({
+      id: seat.id,
+      color: seat.color,
+      kind: 'circle',
+      cell: (row - 1) * SIZE + (column - 1),
+    })),
+  );
+  for (const seat of game.seats) seat.breaker = false;
+}
+
 function schedule(game: WallState, now: Millis, keep = false): void {
   if (game.phase === 'finished') {
     game.dueAt = null;
@@ -245,7 +290,47 @@ function borders(walls: WallSet, cell: number): Border[] {
     .map((other) => ({ from: cell, to: other, edge: edge(cell, other) }));
 }
 
-function choices(seat: WallSeat, walls: WallSet, pieces: readonly Pawn[]): Move[] {
+// The season 2 moves (GAMES-14): a break of a wall beside an own pawn (once a board), then 0, 1 or 2 squares, straight
+// or with one turn, never through a pawn or a wall, to a square with a side to wall. Pawn kinds do not matter.
+function classicChoices(seat: WallSeat, walls: WallSet, pieces: readonly Pawn[]): Move[] {
+  const occupied = new Set(pieces.map((piece) => piece.cell));
+  const own = pieces.filter((piece) => piece.id === seat.id);
+  const breaks: (string | undefined)[] = [undefined];
+  if (seat.breaker) {
+    for (const piece of own) {
+      for (const vector of DIRECTIONS) {
+        const other = neighbor(piece.cell, vector);
+        const link = other < 0 ? undefined : edge(piece.cell, other);
+        if (link && walls.has(link) && !breaks.includes(link)) breaks.push(link);
+      }
+    }
+  }
+  const moves: Move[] = [];
+  for (const broken of breaks) {
+    const standing = broken ? new Set([...walls].filter((wall) => wall !== broken)) : walls;
+    for (const piece of own) {
+      const reach = new Set<number>([piece.cell]);
+      for (const [direction, vector] of DIRECTIONS.entries()) {
+        const middle = neighbor(piece.cell, vector);
+        if (middle < 0 || occupied.has(middle) || standing.has(edge(piece.cell, middle))) continue;
+        reach.add(middle);
+        for (const turn of [direction, (direction + 1) % 4, (direction + 3) % 4]) {
+          const to = neighbor(middle, required(DIRECTIONS[turn], 'direction'));
+          if (to >= 0 && !occupied.has(to) && !standing.has(edge(middle, to))) reach.add(to);
+        }
+      }
+      for (const to of reach) {
+        if (borders(standing, to).length) {
+          moves.push({ from: piece.cell, to, ...(broken && { break: broken }) });
+        }
+      }
+    }
+  }
+  return moves;
+}
+
+function choices(game: WallState, seat: WallSeat, walls: WallSet, pieces: readonly Pawn[]): Move[] {
+  if (isClassic(game)) return classicChoices(seat, walls, pieces);
   const occupied = new Set(pieces.map((piece) => piece.cell));
   const paths = new Map<string, Move>();
   const add = (from: number, to: number, links: string[]): void => {
@@ -335,8 +420,24 @@ function territory(game: WallState, walls: WallSet, pieces: readonly Pawn[]): Te
     shared.size > 0 &&
     game.seats.some(
       (seat) =>
-        playing(game, seat) && choices(seat, walls, pieces).some((move) => shared.has(move.from)),
+        playing(game, seat) &&
+        choices(game, seat, walls, pieces).some(
+          (move) => (move.from !== move.to || !isClassic(game)) && shared.has(move.from),
+        ),
     );
+  // season 2 (GAMES-14): once no pawn can move, rivals stuck in one area each count only the squares they stand on
+  if (isClassic(game) && !contested) {
+    for (const [index, ids] of owners.entries()) {
+      if (ids.size < 2) continue;
+      for (const entry of entries.filter((seat) => ids.has(seat.id))) {
+        const held = pieces.filter(
+          (piece) => piece.id === entry.id && (region[piece.cell] ?? 0) === index,
+        ).length;
+        entry.points += held;
+        entry.biggest = Math.max(entry.biggest, held);
+      }
+    }
+  }
   return { entries, contested, open };
 }
 
@@ -350,7 +451,7 @@ function finish(game: WallState, ranked: Standing[]): void {
     ...ranked.map((entry) => entry.id),
     ...game.departed.slice().reverse(),
   ];
-  const trio = game.seats.length === 3;
+  const trio = game.seats.length === 3 && !isClassic(game);
   const stayed = (id: string): boolean => !game.departed.includes(id);
   const first = required(ranked[0], 'first place');
   const winners = trio
@@ -369,7 +470,10 @@ function finish(game: WallState, ranked: Standing[]): void {
           left: true,
         },
     ),
-    pieces: Object.fromEntries(game.seats.length > 1 ? winners.map((id) => [id, 1]) : []),
+    // a legend game pays no pieces (GAMES-23)
+    pieces: Object.fromEntries(
+      game.seats.length > 1 && !isClassic(game) ? winners.map((id) => [id, 1]) : [],
+    ),
   };
   game.phase = 'finished';
   game.plan = null;
@@ -400,7 +504,7 @@ function startRematch(game: WallState, ranked: Standing[], now: Millis): void {
 function settle(game: WallState, map: TerritoryMap, now: Millis): void {
   const lead = (entry: Standing): number => game.setup.indexOf(entry.id);
   const ranked = [...map.entries].sort((a, b) => orderByArea(a, b) || lead(a) - lead(b));
-  if (game.round === 1 && game.seats.length === 3 && ranked.length === 3) {
+  if (!isClassic(game) && game.round === 1 && game.seats.length === 3 && ranked.length === 3) {
     startRematch(game, ranked, now);
   } else finish(game, ranked);
 }
@@ -420,7 +524,7 @@ function proceed(game: WallState, now: Millis, from: number): void {
     const index = (from + step) % game.seats.length;
     const seat = required(game.seats[index], 'seat');
     if (!playing(game, seat)) continue;
-    if (choices(seat, new Set(game.walls), game.pieces).length) {
+    if (choices(game, seat, new Set(game.walls), game.pieces).length) {
       game.index = index;
       game.phase = 'move';
       game.moved = null;
@@ -471,7 +575,7 @@ function play(game: WallState, id: string, move: WallAction | null, now: Millis)
     return true;
   }
   if (game.phase === 'move' && move.action === 'move') {
-    const option = choices(seat, new Set(game.walls), game.pieces).find(
+    const option = choices(game, seat, new Set(game.walls), game.pieces).find(
       (path) =>
         path.from === move.from &&
         path.to === move.to &&
@@ -624,7 +728,7 @@ function prospects(
     'own standing',
   ).points;
   const list: Prospect[] = [];
-  for (const move of choices(seat, walls, pieces)) {
+  for (const move of choices(game, seat, walls, pieces)) {
     const moved = pieces.map((piece) =>
       piece.cell === move.from ? { ...piece, cell: move.to } : piece,
     );
@@ -673,12 +777,14 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
 // draws nothing from the game RNG; the lower levels pick among their one-turn or two-turn readings.
 function scheme(game: WallState, seat: WallSeat): { move: Move; edge: string } {
   const level = levelOf(game, seat);
-  if (level === 'expert') {
+  const searched = level === 'expert' && playingIds(game).length <= SEARCH_SEATS;
+  if (searched) {
     const { move, edge } = required(searchRoots(game, seat)[0], 'search root');
     return { move, edge };
   }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
-  const depth = LOOKAHEAD[level];
+  // the search reads three seats at most: a four-seat `expert` plays the `hard` reading without a slack
+  const depth = LOOKAHEAD[level === 'expert' ? 'hard' : level];
   if (depth) {
     options = options.slice(0, depth.candidates);
     for (const option of options) option.value = foresight(game, seat, option, depth);
@@ -757,8 +863,11 @@ function automated(game: WallState, seat: WallSeat): WallAction {
     game.plan = choice.edge;
     return { action: 'move', ...choice.move };
   }
-  const moves = choices(seat, new Set(game.walls), game.pieces);
-  const free = moves.filter((move) => !move.break);
+  const moves = choices(game, seat, new Set(game.walls), game.pieces);
+  // season 2: the time-out plays no move, so a random own pawn stays and a random open wall follows (GAMES-14)
+  const free = moves.filter((move) =>
+    isClassic(game) ? move.from === move.to && !move.break : !move.break,
+  );
   return { action: 'move', ...pick(game.rng, free.length ? free : moves) };
 }
 
@@ -809,6 +918,7 @@ function create(
       left: false,
     }),
   );
+  const classic = (options.variant ?? options.matchVariant) === 'classic';
   const game: WallState = {
     rng,
     difficulty: options.botDifficulty ?? options.difficulty ?? 'normal',
@@ -829,8 +939,12 @@ function create(
     plan: null,
     setup: [...seats, ...seats.slice().reverse()].map((seat) => seat.id),
     dueAt: null,
+    ...(classic && { variant: 'classic' as const }),
   };
-  if (seats.length === 2) layDuel(game, required(seats[0], 'seat'), required(seats[1], 'seat'));
+  if (classic) layClassic(game);
+  else if (seats.length === 2) {
+    layDuel(game, required(seats[0], 'seat'), required(seats[1], 'seat'));
+  }
   schedule(game, now);
   return game;
 }
@@ -864,7 +978,7 @@ function view(game: WallState, viewer: Viewer): WallView {
     dueAt: game.dueAt,
     setupKind: allowed.length === 1 ? (allowed[0] ?? null) : null,
     setupKinds: allowed,
-    moves: mine && game.phase === 'move' ? choices(seat, walls, game.pieces) : [],
+    moves: mine && game.phase === 'move' ? choices(game, seat, walls, game.pieces) : [],
     borders:
       mine && game.phase === 'wall' ? borders(walls, required(game.moved, 'moved pawn')) : [],
     moved: game.moved,
@@ -872,6 +986,7 @@ function view(game: WallState, viewer: Viewer): WallView {
     standings: game.standings,
     closing: game.closing ?? null,
     result: game.result,
+    ...(game.variant && { variant: game.variant }),
   };
 }
 
@@ -915,14 +1030,14 @@ export function aiOptions(game: WallState): AiOption[] {
       }
     }
   } else if (game.phase === 'move') {
-    for (const move of choices(seat, new Set(game.walls), game.pieces)) {
+    for (const move of choices(game, seat, new Set(game.walls), game.pieces)) {
       const base = new Set(game.walls);
       if (move.break) base.delete(move.break);
       const [a, b] = move.break ? move.break.split(':').map(Number) : [];
       const breaking = move.break ? `, break wall ${cellName(a ?? 0)}|${cellName(b ?? 0)}` : '';
       for (const side of borders(base, move.to)) {
         list.push({
-          text: `move ${cellName(move.from)}→${cellName(move.to)}${breaking}, wall ${cellName(move.to)} ${sideName(side.from, side.to)}`,
+          text: `${move.from === move.to ? `stay at ${cellName(move.from)}` : `move ${cellName(move.from)}→${cellName(move.to)}`}${breaking}, wall ${cellName(move.to)} ${sideName(side.from, side.to)}`,
           actions: [
             { action: 'move', ...move },
             { action: 'wall', edge: side.edge },
@@ -957,6 +1072,14 @@ export interface AiQuestion {
   options: AiOption[];
 }
 
+// The search's roots; a table of more seats than it reads gets the one-turn reading's best turns in the same shape.
+function rootsOf(game: WallState, seat: WallSeat): SearchRoot[] {
+  if (playingIds(game).length <= SEARCH_SEATS) return searchRoots(game, seat);
+  return prospects(game, seat, new Set(game.walls), game.pieces).map(
+    ({ move, edge: wall, value }) => ({ move, edge: wall, visits: 1, mean: value }),
+  );
+}
+
 const SHORTLIST = 3;
 // A move-turn option needs at least this share of the most visited root's visits (ADMIN-8).
 const AI_SHORTLIST = { share: 0.5 };
@@ -967,6 +1090,14 @@ const BOARD_RULES = [
   "The board ends when walls separate every player's pawns from every rival's. You score every cell of each closed area your pawns stand in; an area shared with a rival scores for no one if nobody can move there.",
   'Winning plan: keep your pawns in the largest area, build walls that close that area off with only your pawns inside, and build walls that squeeze rivals into small areas. A wall that leaves a gap a rival can walk through gains nothing.',
   'In the board below: Y = your pawn, R = rival pawn, o = round, # = square, | and --- are walls, the frame is the edge.',
+].join('\n');
+const CLASSIC_RULES = [
+  'Wall Go (season 2 rules), 7x7 board. Columns a-g left to right, rows 1-7 top to bottom; north is up (row 1 side).',
+  'Each turn you move ONE of your pawns 0, 1 or 2 cells (2 cells straight or with one turn, never through a pawn or a wall; 0 means it stays), then build ONE wall on an open side of the cell it ends on. The move and the wall are one option.',
+  'With three or more players you may once break one wall beside one of your pawns before moving; that is part of the option.',
+  "The board ends when walls separate every player's pawns from every rival's. You score every cell of each closed area only your pawns stand in; rivals stuck in one area score only the cells their pawns stand on.",
+  'Winning plan: keep your pawns in the largest area, build walls that close that area off with only your pawns inside, and squeeze rivals into small areas.',
+  'In the board below: Y = your pawn, R = rival pawn, o = pawn, | and --- are walls, the frame is the edge.',
 ].join('\n');
 const SHORTLIST_GAP = 0.5; // how far below the best placement value an AI placement option may be (ADMIN-8)
 const COUNTS_TEXT =
@@ -1086,7 +1217,7 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
     );
   };
   // One search serves the list; its first root is the expert move, so o1 is builtInActions' move (GAMES-14).
-  const roots = searchRoots(game, seat);
+  const roots = rootsOf(game, seat);
   const top = required(roots[0], 'first search root').visits;
   const listed = roots
     .slice(0, SHORTLIST)
@@ -1111,7 +1242,7 @@ export function aiQuestion(game: WallState): AiQuestion | null {
   const seat = actor(game);
   const { near, sealed, contested } = boardCounts(game, seat.id);
   const context = [
-    `${BOARD_RULES}\n${playingIds(game).length > 2 ? RANKED_GUIDE.three : RANKED_GUIDE.two}`,
+    `${isClassic(game) ? CLASSIC_RULES : BOARD_RULES}\n${playingIds(game).length > 2 ? RANKED_GUIDE.three : RANKED_GUIDE.two}`,
     boardText(game, seat.id),
     `Sealed territory now: you ${String(sealed[0])} cells, best rival ${String(sealed[1])} cells. ${contested ? 'Some area is still shared and open.' : 'No area is shared.'} Cells you reach first now: you ${String(near[0])}, rival ${String(near[1])}.\nPhase: ${game.phase === 'setup' ? 'placing pawns' : 'move and wall'}.`,
   ].join('\n\n');

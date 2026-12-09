@@ -76,6 +76,8 @@ export interface Pos {
   turn: number;
   /** Walls standing. */
   nw: number;
+  /** The season 2 rules (GAMES-14): moves of 0 to 2 squares, a break beside an own pawn, mixed stuck areas count occupied squares. */
+  classic: boolean;
 }
 
 export function newPos(): Pos {
@@ -86,12 +88,13 @@ export function newPos(): Pos {
     owner: new Int8Array(MAX_PAWNS),
     kind: new Int8Array(MAX_PAWNS),
     at: new Int8Array(TOTAL).fill(-1),
-    brk: new Uint8Array(3),
+    brk: new Uint8Array(4),
     lead: new Int8Array(3),
     np: 0,
     seats: 2,
     turn: 0,
     nw: 0,
+    classic: false,
   };
 }
 
@@ -140,6 +143,7 @@ export function fromState(game: WallState, ids: readonly string[]): Pos {
     p.at[piece.cell] = i;
   });
   p.seats = ids.length;
+  p.classic = game.variant === 'classic';
   for (let s = 0; s < 3; s += 1) {
     const id = ids[s];
     p.brk[s] = id !== undefined && game.seats.find((seat) => seat.id === id)?.breaker ? 1 : 0;
@@ -162,6 +166,7 @@ export function copyPos(src: Pos, dst: Pos): void {
   dst.seats = src.seats;
   dst.turn = src.turn;
   dst.nw = src.nw;
+  dst.classic = src.classic;
 }
 
 export const turnFrom = (t: number): number => t & 63;
@@ -190,8 +195,66 @@ function addWalls(
   return count;
 }
 
+/** Turns a classic seat may have at most; a board never offers more, the cap only guards the buffer. */
+const CLASSIC_TURNS = 1000;
+
+/**
+ * Every classic turn of the seat (GAMES-14 season 2 rules): an optional break of a wall beside an own pawn (once a
+ * board), then a move of 0, 1 or 2 squares (two straight or with one turn, never through a pawn or a wall), then a
+ * wall on an open edge of the destination square. Pawn kinds do not matter.
+ */
+function genClassic(p: Pos, seat: number, out: Int32Array): number {
+  const { walls, at } = p;
+  const breaks: number[] = [-1];
+  if (p.brk[seat] === 1) {
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== seat) continue;
+      for (let d = 0; d < 4; d += 1) {
+        const e = EDGE[(p.cell[i] as number) * 4 + d] as number;
+        if (e >= 0 && walls[e] === 1 && !breaks.includes(e)) breaks.push(e);
+      }
+    }
+  }
+  let n = 0;
+  for (const brk of breaks) {
+    if (brk >= 0) walls[brk] = 0;
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== seat) continue;
+      const from = p.cell[i] as number;
+      n = addWalls(walls, from, from, brk, out, n);
+      let seenLo = 0;
+      let seenHi = 0;
+      for (let d = 0; d < 4; d += 1) {
+        const mid = NEIGHBOR[from * 4 + d] as number;
+        if (mid < 0 || (at[mid] as number) >= 0 || walls[EDGE[from * 4 + d] as number] === 1) {
+          continue;
+        }
+        n = addWalls(walls, from, mid, brk, out, n);
+        for (let k = 0; k < 3; k += 1) {
+          const d1 = (d + k + 3) & 3; // turn one way, straight on, turn the other way
+          const to = NEIGHBOR[mid * 4 + d1] as number;
+          if (to < 0 || (at[to] as number) >= 0 || walls[EDGE[mid * 4 + d1] as number] === 1) {
+            continue;
+          }
+          if (to < 28) {
+            if ((seenLo & (1 << to)) !== 0) continue;
+            seenLo |= 1 << to;
+          } else {
+            if ((seenHi & (1 << (to - 28))) !== 0) continue;
+            seenHi |= 1 << (to - 28);
+          }
+          n = addWalls(walls, from, to, brk, out, n);
+        }
+      }
+    }
+    if (brk >= 0) walls[brk] = 1;
+  }
+  return Math.min(n, CLASSIC_TURNS);
+}
+
 /** Every turn (move and wall) of the seat, written to `out`; returns the count. */
 export function genTurns(p: Pos, seat: number, out: Int32Array): number {
+  if (p.classic) return genClassic(p, seat, out);
   const { walls, at } = p;
   const canBreak = p.brk[seat] === 1;
   let n = 0;
@@ -439,6 +502,8 @@ const REG = new Int8Array(TOTAL);
 const RSIZE = new Int8Array(TOTAL);
 const RMASK = new Uint8Array(TOTAL);
 const QUEUE = new Int8Array(TOTAL);
+/** Pawns of each seat standing in each area, classic boards only. */
+const OCCUPIED = new Int8Array(TOTAL * 3);
 
 /** Final points and largest area per seat, set by `advance` when the board ends. */
 const POINTS = new Int32Array(3);
@@ -484,6 +549,24 @@ function settle(p: Pos): void {
     const size = RSIZE[r] as number;
     POINTS[s] = (POINTS[s] as number) + size;
     if (size > (BIGGEST[s] as number)) BIGGEST[s] = size;
+  }
+  if (!p.classic) return;
+  // classic: pawns of several seats stuck in one area count only the squares they stand on
+  OCCUPIED.fill(0);
+  for (let i = 0; i < p.np; i += 1) {
+    const r = REG[p.cell[i] as number] as number;
+    const m = RMASK[r] as number;
+    if ((m & (m - 1)) !== 0) {
+      const at = r * 3 + (p.owner[i] as number);
+      OCCUPIED[at] = (OCCUPIED[at] as number) + 1;
+    }
+  }
+  for (let r = 0; r < count; r += 1) {
+    for (let s = 0; s < 3; s += 1) {
+      const held = OCCUPIED[r * 3 + s] as number;
+      POINTS[s] = (POINTS[s] as number) + held;
+      if (held > (BIGGEST[s] as number)) BIGGEST[s] = held;
+    }
   }
 }
 
@@ -556,6 +639,17 @@ function mobility(p: Pos, needAny: boolean): void {
 
 /** Whether the seat has a move (needs a fresh `scan` and `mobility`). */
 function seatMobile(p: Pos, s: number): boolean {
+  // a classic seat may stay put: any own pawn with a side to wall (or a wall to break) has a turn
+  if (p.classic) {
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== s) continue;
+      for (let d = 0; d < 4; d += 1) {
+        const e = EDGE[(p.cell[i] as number) * 4 + d] as number;
+        if (e >= 0 && (p.walls[e] === 0 || p.brk[s] === 1)) return true;
+      }
+    }
+    return false;
+  }
   const k = p.brk[s] === 1 ? 2 : 0;
   return (
     (((PAWN[s * 2] as number) & (MOB[k] as number)) |
