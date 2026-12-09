@@ -3,6 +3,7 @@
 
 ## done
 - planning T320 T321 T322 T323: completed · claude (a9d37a9df8f7)
+- task T320: completed · claude/sonnet@high (1c85c435c4a9)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
