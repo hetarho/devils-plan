@@ -7,7 +7,7 @@ import { createRng, pick, shuffle, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, Seat, SeatInfo, Step, Viewer } from '../types.ts';
 import { cloneState, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
-import { searchRoots, type SearchRoot } from './boundary/search.ts';
+import { searchRoots } from './boundary/search.ts';
 
 // 3: the expert bot reads three turns ahead, so its choices for a seed change (T254).
 // 4: the expert bot takes the first equal-best root instead of drawing among them (T259).
@@ -15,7 +15,9 @@ import { searchRoots, type SearchRoot } from './boundary/search.ts';
 // 6: the expert reading prices a break by how open the board is, so three-seat expert choices change (T261).
 // 7: the expert bot plays the first root of the measured tree search and AI seats are offered its most visited roots (T276).
 // 8: the season 2 variant `classic` is added (T296); the season 3 rules are unchanged.
-export const ENGINE_VERSION = 8;
+// 9: a classic seat whose every pawn is walled in passes on time-out (T309), and the four-seat classic expert plays
+//    the tree search instead of the `hard` reading (T310); the season 3 rules are unchanged.
+export const ENGINE_VERSION = 9;
 
 const SIZE = 7;
 const TOTAL = SIZE * SIZE;
@@ -40,8 +42,6 @@ export const CLASSIC_FIXED_SQUARES: readonly (readonly (readonly [number, number
     [2, 6],
   ],
 ];
-/** The most playing seats the `expert` tree search reads; a larger classic table plays `rootsOf`'s reading. */
-const SEARCH_SEATS = 3;
 const TURN_TIME = 90000;
 const SOLO_TURNS = 8;
 const DUEL_CIRCLES: readonly (readonly number[])[] = [
@@ -773,12 +773,12 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
   return option.value;
 }
 
-// A computer's move and the wall it plans with it. expert plays the first root of `rootsOf` (GAMES-14), which draws
+// A computer's move and the wall it plans with it. expert plays the first root of the tree search (GAMES-14), which draws
 // nothing from the game RNG; the lower levels pick among their one-turn or two-turn readings.
 function scheme(game: WallState, seat: WallSeat): { move: Move; edge: string } {
   const level = levelOf(game, seat);
   if (level === 'expert') {
-    const { move, edge } = required(rootsOf(game, seat)[0], 'first root');
+    const { move, edge } = required(searchRoots(game, seat)[0], 'first root');
     return { move, edge };
   }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
@@ -1075,23 +1075,6 @@ export interface AiQuestion {
   options: AiOption[];
 }
 
-// The `expert` roots, best first: the search's roots, or, on a table of more seats than the search reads (four
-// classic seats), the `hard` reading with its replies in the same shape, deterministic and without a slack, so the
-// expert move and the AI options still come from one reading and o1 is the move the expert plays (ADMIN-8).
-function rootsOf(game: WallState, seat: WallSeat): SearchRoot[] {
-  if (playingIds(game).length <= SEARCH_SEATS) return searchRoots(game, seat);
-  const depth = required(LOOKAHEAD.hard, 'hard reading');
-  const options = prospects(game, seat, new Set(game.walls), game.pieces).slice(
-    0,
-    depth.candidates,
-  );
-  for (const option of options) option.value = foresight(game, seat, option, depth);
-  // a stable sort keeps the one-turn reading's order between equal values
-  return options
-    .sort((a, b) => b.value - a.value)
-    .map(({ move, edge: wall, value }) => ({ move, edge: wall, visits: 1, mean: value }));
-}
-
 const SHORTLIST = 3;
 // A move-turn option needs at least this share of the most visited root's visits (ADMIN-8).
 const AI_SHORTLIST = { share: 0.5 };
@@ -1229,7 +1212,7 @@ function shortlist(game: WallState, seat: WallSeat, options: readonly AiOption[]
     );
   };
   // One search serves the list; its first root is the expert move, so o1 is builtInActions' move (GAMES-14).
-  const roots = rootsOf(game, seat);
+  const roots = searchRoots(game, seat);
   const top = required(roots[0], 'first search root').visits;
   const listed = roots
     .slice(0, SHORTLIST)

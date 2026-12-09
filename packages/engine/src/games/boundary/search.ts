@@ -7,15 +7,17 @@
 // Every node, when first reached, scores all its children with the one-turn reading of position.ts and keeps them
 // sorted, best first; the scores give the priors, the first value of an unvisited child and the leaf value (the best
 // child's score). Unvisited children open in prior order, so the tree widens progressively. Values are win chances
-// per seat: two seats squash the territory lead with a sigmoid, three seats take a softmax over seats (only first
-// place counts there, and a seat still holding its break counts it as `breakKeep` cells), and every node maximises its
-// own seat's value. A child's value mixes its mean with the tree's minimax of static values below it.
+// per seat: two seats squash the territory lead with a sigmoid, three or four seats take a softmax over seats (only
+// first place counts there, and a seat still holding its break counts it as `breakKeep` cells), and every node
+// maximises its own seat's value. A child's value mixes its mean with the tree's minimax of static values below it.
+// The lab measured two and three seats; the fourth classic seat (T310) is one more slot of the same value.
 //
 // The search is pure: each call builds its own tree and work counter, nothing carries over between calls and nothing
 // is drawn at random (ARCH-7).
 import type { Move, WallSeat, WallState } from '../boundary.ts';
 import {
   CNT,
+  MAX_SEATS,
   advance,
   copyPos,
   edgeName,
@@ -37,7 +39,7 @@ import {
 export const SEARCH_CONFIG = {
   /** Child evaluations after which the search stops. */
   work: 60000,
-  /** Cells of value for a seat still holding its break, on three playing seats. */
+  /** Cells of value for a seat still holding its break, on three or four playing seats. */
   breakKeep: 10,
   /** PUCT exploration. */
   c: 1.0,
@@ -59,7 +61,7 @@ export interface SearchRoot {
   mean: number;
 }
 
-const SM = 3; // value stride: one slot per seat on every board
+const SM = MAX_SEATS; // value stride: one slot per seat on every board
 const MAX_TURNS = 1024;
 const MAX_DEPTH = 512;
 
@@ -147,7 +149,7 @@ class Search {
   buf = new Int32Array(MAX_TURNS);
   tmpV = new Float32Array(MAX_TURNS * SM);
   order = new Int32Array(MAX_TURNS);
-  res = new Float64Array(3);
+  res = new Float64Array(SM);
   work = newPos();
   pathNode = new Int32Array(MAX_DEPTH);
   pathEntry = new Int32Array(MAX_DEPTH);
@@ -162,22 +164,24 @@ function staticValues(s: Search, p: Pos, out: Float32Array, at: number): void {
     const v = 1 / (1 + Math.exp(-d * K));
     out[at] = v;
     out[at + 1] = 1 - v;
-    out[at + 2] = 0;
+    for (let seat = 2; seat < SM; seat += 1) out[at + seat] = 0;
     return;
   }
   const res = s.res;
+  const seats = p.seats;
   let max = -Infinity;
-  for (let seat = 0; seat < 3; seat += 1) {
+  for (let seat = 0; seat < seats; seat += 1) {
     const x = ((CNT[seat] as number) + SEARCH_CONFIG.breakKeep * (p.brk[seat] as number)) * K;
     res[seat] = x;
     if (x > max) max = x;
   }
   let sum = 0;
-  for (let seat = 0; seat < 3; seat += 1) {
+  for (let seat = 0; seat < seats; seat += 1) {
     res[seat] = Math.exp((res[seat] as number) - max);
     sum += res[seat] as number;
   }
-  for (let seat = 0; seat < 3; seat += 1) out[at + seat] = (res[seat] as number) / sum;
+  for (let seat = 0; seat < SM; seat += 1)
+    out[at + seat] = seat < seats ? (res[seat] as number) / sum : 0;
 }
 
 function writeResult(s: Search, p: Pos, out: Float32Array, at: number): void {

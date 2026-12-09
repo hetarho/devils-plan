@@ -366,6 +366,35 @@ describe('Wall Go expert search', () => {
     expect(roots.reduce((sum, root) => sum + root.visits, 0)).toBeGreaterThan(0);
   });
 
+  it('searches a four-seat classic table too: visited roots, break turns included, best first (T310)', () => {
+    let game = engine.create(
+      { variant: 'classic', botDifficulty: 'expert' },
+      17,
+      infos(4),
+      0,
+    ).state;
+    // the computers place and play one round, so walls stand beside pawns and break turns exist
+    for (let step = 0; game.phase !== 'move' || game.walls.length < 4; step += 1) {
+      if (step > 40) throw new Error('the first round did not end');
+      game = engine.advance(game, game.dueAt ?? 0).state;
+    }
+    expect(game.phase).toBe('move');
+    const seat = game.seats[game.index];
+    if (!seat) throw new Error('no seat in turn');
+    const roots = searchRoots(game, seat);
+    // the roots come from the tree search, not a one-turn list with every visit count at 1
+    expect(roots.length).toBeGreaterThan(3);
+    expect(roots.reduce((sum, root) => sum + root.visits, 0)).toBeGreaterThan(100);
+    const [top] = roots;
+    if (!top) throw new Error('no root');
+    expect(top.visits).toBeGreaterThan(1);
+    expect(roots.some((root) => root.move.break !== undefined)).toBe(true);
+    expect(searchRoots(game, seat)).toEqual(roots);
+    // the move the search plays is legal on the real board
+    const moved = engine.act(game, Number(seat.id.slice(1)), { action: 'move', ...top.move }, 0);
+    expect('reason' in moved).toBe(false);
+  });
+
   it('is deterministic and stateless, leaving the state and its RNG unchanged', () => {
     const random = vi.spyOn(Math, 'random');
     const now = vi.spyOn(Date, 'now');
