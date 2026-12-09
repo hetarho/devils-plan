@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T14:44Z | T328 | gusta-session-start-gradart-4d1ccd6d | c93eef966128 | ab522b7783aec98fbaa02857 |
+| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T15:04Z | - | gusta-session-start-gradart-4d1ccd6d | 4854e0d08aca | ab522b7783aec98fbaa02857 |
 | legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T15:01Z | - | gusta-session-start-legend-ed819827 | 76e2c577f8dc | da429f87aa50b2d824121121 |
 
 ## inbox
@@ -195,8 +195,10 @@
 | T335 | legend | gusta-session-start-legend-ed819827 | 6f69ded15e2d | 2026-12-09T14:56Z |
 | T332 | legend | gusta-session-start-legend-ed819827 | 3141c3932321 | 2026-12-09T14:58Z |
 | T330 | legend | gusta-session-start-legend-ed819827 | 76e2c577f8dc | 2026-12-09T15:01Z |
+| T328 | gradart | gusta-session-start-gradart-4d1ccd6d | 4854e0d08aca | 2026-12-09T15:04Z |
 
 ## log
+- 261209 T328 done
 - 261209 T330 done
 - 261209 T332 done
 - 261209 T335 done
@@ -216,4 +218,3 @@
 - 261209 T315 done
 - 261209 T326 done
 - 261209 T314 done
-- 261209 T323 done
