@@ -28,7 +28,7 @@ const labels = labelMap(args.get('labels') ?? '');
 const only = (args.get('only') ?? '').split(',').filter(Boolean);
 const { model } = await loadLab(game);
 if (!dry) {
-  const key = await keyStatus();
+  const key = await keyStatus(modelId);
   if (!key.ok) {
     console.error(`cannot ask: the model key is not usable (${key.message}). Nothing was written. (--dry N shows the questions without a key.)`);
     process.exit(1);

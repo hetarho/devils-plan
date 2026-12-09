@@ -4,8 +4,9 @@ import { isRejection } from '../../../packages/engine/src/types.ts';
 import { chooser, direct, seeded, type GameLab, type MatchResult, type MatchSpec, type Random, type Strategy } from '../../kit.ts';
 import { MOVE, SETUP, legalTurns, setupKinds, type Board, type Turn } from './core.ts';
 import { act, actorId, engine, roomSeat, toBoard, type WallState } from './engine.ts';
-import { expertTurn, placements, search } from './expert.ts';
+import { placements } from './expert.ts';
 import model from './model.ts';
+import { resolve } from './players.ts';
 
 export type WallStrategy = Strategy<Board, Turn>;
 const LEVELS = ['beginner', 'easy', 'normal', 'hard', 'expert'];
@@ -17,21 +18,9 @@ const turnKey = (turn: Turn): string =>
     ? `P${String(turn.place)}k${String(turn.kind ?? -1)}`
     : `M${String(turn.from)}>${String(turn.to)}b${String(turn.brk ?? -1)}w${String(turn.wall)}`;
 
-const randomStrategy: WallStrategy = {
-  name: 'random',
-  decide(board, { random }) {
-    const turns = legalTurns(board);
-    return turns[Math.floor(random() * turns.length)] as Turn;
-  },
-};
-const coreExpert: WallStrategy = {
-  name: 'core:expert',
-  decide: (board, { random }) => expertTurn(board, random),
-};
-
 /**
- * Resolves a player spec: `engine:<level>` (the engine's own bot), `random`, `core:expert`, `core:rank?k=N`,
- * `choose?…` (a chooser over other specs, see the kit's chooser.ts), or `<file>[?key=value&…]` in strategies/.
+ * Resolves a player spec: `engine:<level>` (the engine's own bot), `choose?…` and `direct?…` (the kit's chooser.ts
+ * and direct.ts, which may call a model), and everything players.ts knows.
  */
 export async function player(spec: string): Promise<WallStrategy | { level: string }> {
   if (spec.startsWith('engine:')) {
@@ -39,61 +28,13 @@ export async function player(spec: string): Promise<WallStrategy | { level: stri
     if (!LEVELS.includes(level)) throw new Error(`unknown engine level ${level}`);
     return { level };
   }
-  if (spec === 'random') return randomStrategy;
-  if (spec.startsWith('split?')) {
-    // one strategy on the three-seat first board, another on one-on-one boards: `split?trio=<spec>&duel=<spec>`
-    // (a spec with its own `?` or `&` must be named in `sets`-style short form: use plain file names here)
-    const params = new URLSearchParams(spec.slice(6));
-    const [trio, duel] = (await Promise.all([player(params.get('trio') ?? 'core:expert'), player(params.get('duel') ?? 'core:expert')])) as [WallStrategy, WallStrategy];
-    return {
-      name: spec,
-      decide(board, context) {
-        const memo = (context.memo[board.seats === 3 ? 'trio' : 'duel'] ??= {}) as Record<string, unknown>;
-        return (board.seats === 3 ? trio : duel).decide(board, { ...context, memo });
-      },
-    };
-  }
   if (spec.startsWith('direct?')) {
     return { ...(await direct(lab, Object.fromEntries(new URLSearchParams(spec.slice(7))))), name: spec };
   }
   if (spec.startsWith('choose?')) {
     return { ...(await chooser(lab, Object.fromEntries(new URLSearchParams(spec.slice(7))))), name: spec };
   }
-  if (spec === 'core:expert') return coreExpert;
-  if (spec.startsWith('core:rank?')) {
-    // the expert's k-th option by its exact three-turn value (k=1 is its own choice); placements as the expert
-    const k = Number(new URLSearchParams(spec.slice(10)).get('k') ?? '1');
-    return {
-      name: spec,
-      decide(board, { random }) {
-        if (board.phase !== MOVE) return expertTurn(board, random);
-        const ranked = search(board, board.turn, undefined, true).sort((a, b) => b.value - a.value);
-        return (ranked[Math.min(k, ranked.length) - 1] as { turn: Turn }).turn;
-      },
-    };
-  }
-  if (spec.startsWith('core:mix?')) {
-    // the expert, except that with probability p it plays its second option: a dial for "how much does a small
-    // loss per decision cost over a game"
-    const p = Number(new URLSearchParams(spec.slice(9)).get('p') ?? '0.3');
-    return {
-      name: spec,
-      decide(board, { random }) {
-        if (board.phase !== MOVE) return expertTurn(board, random);
-        const ranked = search(board, board.turn, undefined, true).sort((a, b) => b.value - a.value);
-        return (ranked[random() < p && ranked.length > 1 ? 1 : 0] as { turn: Turn }).turn;
-      },
-    };
-  }
-  const [file, query = ''] = spec.split('?');
-  const module = (await import(new URL(`./strategies/${String(file)}.ts`, import.meta.url).href)) as {
-    default: WallStrategy | ((params: Record<string, string>) => WallStrategy);
-  };
-  const made =
-    typeof module.default === 'function'
-      ? module.default(Object.fromEntries(new URLSearchParams(query)))
-      : module.default;
-  return { ...made, name: spec };
+  return resolve(spec, { outer: (inner) => player(inner) as Promise<WallStrategy> });
 }
 
 function bookPlacement(board: Board, random: Random): Turn {
@@ -132,10 +73,24 @@ async function play(spec: MatchSpec): Promise<MatchResult> {
     const seat = roomSeat(id);
     const entry = players[seat] as WallStrategy | { level: string };
     if (state.phase === 'wall' || ('level' in entry && !(spec.opening === 'book' && state.phase === 'setup'))) {
-      // the engine's own bot plays this step
+      // the engine's own bot plays this step; its thinking is timed like any other seat's
       const due = state.dueAt;
       if (due === null) throw new Error('no deadline for an engine seat');
+      const counted = 'level' in entry && state.phase !== 'setup';
+      const moving = state.phase !== 'wall';
+      const started = performance.now();
+      const cpu = process.cpuUsage();
       state = engine.advance(state, due).state;
+      if (counted) {
+        const took = performance.now() - started;
+        const used = process.cpuUsage(cpu);
+        const usedMs = (used.user + used.system) / 1000;
+        if (moving) decisions[seat] = (decisions[seat] as number) + 1;
+        totalMs[seat] = (totalMs[seat] as number) + took;
+        totalCpu[seat] = (totalCpu[seat] as number) + usedMs;
+        if (took > (maxMs[seat] as number)) maxMs[seat] = took;
+        if (usedMs > (maxCpu[seat] as number)) maxCpu[seat] = usedMs;
+      }
       continue;
     }
     const { board } = toBoard(state);
@@ -222,6 +177,33 @@ const lab: GameLab<Board, Turn> = {
     return made;
   },
   model,
+  levels: {
+    // each family from its weakest to its strongest member
+    pool: [
+      // the product's five levels as they are
+      'engine:beginner=engine:beginner',
+      'engine:easy=engine:easy',
+      'engine:normal=engine:normal',
+      'engine:hard=engine:hard',
+      'engine:expert=engine:expert',
+      // one search, more or less work a move (deterministic, no memory between moves)
+      'work:w300=mcts?work=300&reuse=0&bk=10',
+      'work:w1k=mcts?work=1000&reuse=0&bk=10',
+      'work:w3k=mcts?work=3000&reuse=0&bk=10',
+      'work:w10k=mcts?work=10000&reuse=0&bk=10',
+      'work:w30k=mcts?work=30000&reuse=0&bk=10',
+      'work:w60k=mcts?work=60000&reuse=0&bk=10',
+      // the strong search with slips mixed in: a share of its moves come from the cheap one-turn policy
+      'slip:s60=weaken?p=0.6&of=mcts?work=30000&reuse=0&bk=10',
+      'slip:s40=weaken?p=0.4&of=mcts?work=30000&reuse=0&bk=10',
+      'slip:s25=weaken?p=0.25&of=mcts?work=30000&reuse=0&bk=10',
+      'slip:s12=weaken?p=0.12&of=mcts?work=30000&reuse=0&bk=10',
+      // different algorithms: any legal move, a one-turn reading
+      'algorithm:random=random',
+      'algorithm:greedy=greedy',
+    ],
+    names: ['beginner', 'easy', 'normal', 'hard', 'expert'],
+  },
   sets: {
     // the expert's three best turns by its own three-turn value: what the product's AI seat is shown today
     top3: ['core:rank?k=1', 'core:rank?k=2', 'core:rank?k=3'],
