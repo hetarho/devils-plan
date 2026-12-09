@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T04:08Z | T271 | gusta-session-start-hwdir-3d22aa9b | 04eacd84175c | c02eb5f5220cfa0215f79ce0 |
+| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T04:16Z | T271 | gusta-session-start-hwdir-3d22aa9b | c20a466dca0b | c02eb5f5220cfa0215f79ce0 |
 | wallmcts | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T03:57Z | 2026-12-09T04:15Z | T276 | gusta-session-start-wallmcts-2a4899d9 | 5177d53010fa | 113007cccb8cdbf2ad8128f5 |
 
 ## inbox
