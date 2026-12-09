@@ -19,6 +19,10 @@ import { pgStore } from './store.ts';
 
 const migrationsFolder = fileURLToPath(new URL('../../drizzle', import.meta.url));
 
+// Each test boots its own PGlite and applies the migrations: about 3 s alone, over the 5 s default while
+// the whole workspace runs in parallel.
+const PGLITE_TIMEOUT = 30_000;
+
 async function database() {
   const db = drizzle(new PGlite());
   await migrate(db, { migrationsFolder });
@@ -86,7 +90,7 @@ const row = async (db: Db, code: string) =>
       .where(sql`${rooms.code} = ${code}`)
   )[0];
 
-describe('migrations', () => {
+describe('migrations', { timeout: PGLITE_TIMEOUT }, () => {
   it('create the tables on an empty database and leave an up-to-date one as it is', async () => {
     const db = await database();
     await migrate(db, { migrationsFolder });
@@ -101,7 +105,7 @@ describe('migrations', () => {
   });
 });
 
-describe('PostgreSQL store', () => {
+describe('PostgreSQL store', { timeout: PGLITE_TIMEOUT }, () => {
   it('writes each change to the room row, once per turn however often the room changes', async () => {
     const db = await database();
     const { store, server, connect } = await boot(db, START);

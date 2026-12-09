@@ -1,9 +1,29 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import engine, { type FenceState } from '../../src/games/loop-fence.ts';
+import type * as FencePuzzle from '../../src/games/shared/fence-puzzle.ts';
 import { GAME_LEVEL_IDS, levelValues } from '../../src/levels.ts';
 import { BOT_LEVEL_IDS, type BotLevel } from '../../src/bots.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { defined } from './replay.ts';
+
+// A deal depends only on the board size, the clue floor and the RNG state, never on the bot level, and a
+// 10×10 deal takes about half a second. The bot timing tests below deal the same boards for every level,
+// so each deal is made once and replayed: the same board, and the RNG left where the deal left it.
+vi.mock('../../src/games/shared/fence-puzzle.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof FencePuzzle>();
+  const deals = new Map<string, { deal: FencePuzzle.FenceDeal; rng: number }>();
+  const dealFence: typeof original.dealFence = (width, height, clueFloor, rng) => {
+    const key = [width, height, clueFloor, rng.value].join(',');
+    const known = deals.get(key) ?? {
+      deal: original.dealFence(width, height, clueFloor, rng),
+      rng: rng.value,
+    };
+    deals.set(key, known);
+    rng.value = known.rng;
+    return structuredClone(known.deal);
+  };
+  return { ...original, dealFence };
+});
 
 const SEEDS = 50;
 const SIZES = [4, 5, 6, 8, 10];

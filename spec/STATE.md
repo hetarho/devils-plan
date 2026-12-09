@@ -31,8 +31,6 @@
 | T271 | Generate the complete scored 2,000-answer game edition | GAMES | T265 T266 T267 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T271 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T271 | todo | - |
-| T274 | Fix phase 1 gate failure | ARCH | - | todo |
 
 ## next
-- gusta-implement-task T274
 - gusta-implement-task T267
