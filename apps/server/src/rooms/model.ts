@@ -58,4 +58,9 @@ export interface Room {
   gameIndex: number;
   /** When the room last changed; it is removed `ROOM_LIMITS.idleMs` later. */
   updated: number;
+  /**
+   * Private: the answer words of this room's last five Hidden Word deals, oldest first (GAMES-22). Never in a
+   * view. Absent on a room saved before it existed; the first start or restore seeds it once.
+   */
+  wordDeals?: string[][];
 }

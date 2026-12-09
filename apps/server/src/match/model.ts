@@ -62,3 +62,37 @@ export function pointsOf(
   if (!Array.isArray(value) || value.length !== seats || !value.every(isScore)) return null;
   return value as number[];
 }
+
+/** The game whose deals a room remembers (GAMES-22). */
+export const WORD_GAME = 'word-compass';
+/** How many earlier deals stay excluded from the next one. */
+export const WORD_WINDOW = 5;
+/** Words in one deal: six envelopes of five. */
+const WORD_DEAL_SIZE = 30;
+
+/** The 30 words a Hidden Word state dealt, or null for another game or a state without a whole deal. */
+export function dealtWords(gameId: string, state: unknown): string[] | null {
+  if (gameId !== WORD_GAME || typeof state !== 'object' || state === null) return null;
+  const { envelopes } = state as { envelopes?: unknown };
+  if (!Array.isArray(envelopes)) return null;
+  const words = (envelopes as unknown[]).flatMap((envelope) =>
+    Array.isArray(envelope) ? (envelope as unknown[]) : [],
+  );
+  return words.length === WORD_DEAL_SIZE && words.every((word) => typeof word === 'string')
+    ? words
+    : null;
+}
+
+/**
+ * The room's remembered deals. A room saved before the history existed has none: it takes the deal of the Hidden
+ * Word game it currently holds, if any, and otherwise starts empty. Pure; callers store the result.
+ */
+export function wordDealsOf(room: MatchRoom): string[][] {
+  if (room.wordDeals) return room.wordDeals;
+  const deal = room.match && dealtWords(room.match.gameId, room.match.state);
+  return deal ? [deal] : [];
+}
+
+/** The history after one more accepted deal, keeping the last `WORD_WINDOW`. */
+export const withWordDeal = (deals: readonly string[][], deal: readonly string[]): string[][] =>
+  [...deals, [...deal]].slice(-WORD_WINDOW);

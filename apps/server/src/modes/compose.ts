@@ -25,6 +25,8 @@ export interface ServerDeps {
   admin?: { passwordHash: string; tokenSecret?: string | undefined };
   /** Where AI seats get their moves; without it every AI turn reports a missing key and plays the built-in move. */
   decisions?: DecisionClient;
+  /** Hidden Word excludes the room's previous five deals; off until the new edition is switched on (GAMES-22). */
+  excludeWordDeals?: boolean;
 }
 
 export function composeServer(deps: ServerDeps) {
@@ -46,6 +48,7 @@ export function composeServer(deps: ServerDeps) {
     matchId: () => deps.matchId(),
     publish,
     decisions: deps.decisions ?? missingKeyClient,
+    ...(deps.excludeWordDeals && { excludeWordDeals: true }),
     notifyAdmins: (room, text) => {
       joined.hub?.notifyAdmins(room, text);
     },

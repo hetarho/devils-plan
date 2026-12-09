@@ -36,7 +36,17 @@ import { type AiTurnDeps, aiChoiceOf, createAiTurns } from './ai-turns.ts';
 import type { TimerClock } from './clock.ts';
 import { type DecisionClient, missingKeyClient } from './decisions.ts';
 import { isPorted } from './engines.ts';
-import { type MatchResult, type MatchRoom, type RoomMatch, pointsOf, resultOf } from './model.ts';
+import {
+  type MatchResult,
+  type MatchRoom,
+  type RoomMatch,
+  WORD_GAME,
+  dealtWords,
+  pointsOf,
+  resultOf,
+  wordDealsOf,
+  withWordDeal,
+} from './model.ts';
 import { type RoomTimers, createRoomTimers } from './timers.ts';
 
 // Starting a game from the lobby, applying seat actions and advancing the engine from the room's one
@@ -60,6 +70,11 @@ export interface MatchDeps {
   /** The options an AI seat picks from; the engine's legal options by default (a test seam, ADMIN-4). */
   aiOptions?: AiTurnDeps['options'];
   timers?: RoomTimers;
+  /**
+   * Deals Hidden Word without the words of the room's previous five deals (GAMES-22). Off until the new edition is
+   * switched on for new games; the room remembers its deals either way.
+   */
+  excludeWordDeals?: boolean;
 }
 
 type Start = Pick<
@@ -284,8 +299,13 @@ export function createMatches(deps: MatchDeps) {
       botDifficulty: settings.botDifficulty ?? stepBotLevel(level),
       pieces,
       ...(settings.matchVariant !== undefined && { matchVariant: settings.matchVariant }),
+      ...(deps.excludeWordDeals && gameId === WORD_GAME && { exclude: wordDealsOf(room).flat() }),
     };
     const step = engine.create(options, seed, seats, now);
+    // The history changes with the accepted deal and nothing else: a refused start threw above (GAMES-22).
+    const history = wordDealsOf(room);
+    const deal = dealtWords(gameId, step.state);
+    room.wordDeals = deal ? withWordDeal(history, deal) : history;
 
     room.settings = settings;
     cast.forEach((player, index) => {
@@ -396,6 +416,8 @@ export function createMatches(deps: MatchDeps) {
 
   function returnToLobby(room: MatchRoom): void {
     timers.clear(room.code);
+    // A room saved before the history keeps the deal it is about to lose.
+    room.wordDeals = wordDealsOf(room);
     room.stage = 'lobby';
     room.round = 0;
     room.gameIndex = 0;
@@ -516,6 +538,7 @@ export function createMatches(deps: MatchDeps) {
     /** Re-arms a restored room's timer, for rooms read back at boot (ARCH-9). */
     resume(room: Room): void {
       const { match } = room as MatchRoom;
+      room.wordDeals = wordDealsOf(room);
       if (match && room.stage === 'question') settle(room, engineOf(match));
     },
 
