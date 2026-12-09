@@ -434,7 +434,7 @@ export function WallGame({
           {broken
             ? '벽을 골랐어요. 이제 말을 옮길 칸을 누르세요.'
             : breaking
-              ? '판에서 깜빡이는 벽 하나를 눌러 부술 벽을 고르세요.'
+              ? '판에서 깜빡이는 벽 하나를 눌러 깰 벽을 고르세요.'
               : '말을 고른 뒤 0~2칸 떨어진 칸을 누르세요. 제자리도 돼요.'}
         </p>,
       );
@@ -513,7 +513,9 @@ export function WallGame({
           </>
         )}
       </p>
-      <div className={`wall-roster ${rosterFlow(view)}`.trim()}>
+      <div
+        className={`wall-roster ${rosterFlow(view)}${tags.length > 3 ? ' wall-four' : ''}`.trim()}
+      >
         {tags.map((seat) => (
           <span
             key={seat.id}
@@ -616,7 +618,7 @@ export function WallGame({
                   aria-label={`${edge
                     .split(':')
                     .map((cell) => label(Number(cell), view.size))
-                    .join(' · ')} 사이 벽 부수기`}
+                    .join(' · ')} 사이 벽 깨기`}
                   onClick={() => {
                     setBroken(edge);
                     setBreaking(false);

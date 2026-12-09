@@ -493,6 +493,13 @@
 /* On a phone held sideways the final result takes the seats' room: each row already carries the colour and the name, and
    the three rows do not fit under the seats once the shell's row above the table has taken its height. */
 @media (max-height: 520px) {
+  /* Four seats beside the board on a phone held sideways: two columns of two-line tags take two rows of height, so the
+     prompt and both buttons under them stay inside the frame. The board keeps its size and place. */
+  @container seats (max-width: 261px) {
+    .wall-roster.wall-four { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 6px; }
+    .wall-roster.wall-four .wall-seat { grid-column: auto; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; }
+    .wall-roster.wall-four .wall-seat small { min-height: 15.4px; text-align: start; }
+  }
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table.wall-over > .wall-roster { display: none; }
     #game .wall-table.wall-over > .wall-tray { grid-row: seats-start / tray-end; }
@@ -504,6 +511,7 @@
    the tray keeps its height. */
 #game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 14px 0 8px; }
 #game .wall-table .wall-tray:has(.wall-kind) p { line-height: 18px; }
+#game .wall-table .wall-tray .wall-stay { min-height: 44px; }
 .wall-kind-pawn { flex: none; width: 30px; height: 30px; background: var(--boards-atlas) var(--square-art) / 400% 400% no-repeat; filter: drop-shadow(0 2px 2px #0009); }
 .wall-kind-pawn.circle { background-position: var(--circle-art); }
 .wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }
