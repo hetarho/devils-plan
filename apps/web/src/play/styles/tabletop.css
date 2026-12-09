@@ -504,6 +504,9 @@
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table.wall-over > .wall-roster { display: none; }
     #game .wall-table.wall-over > .wall-tray { grid-row: seats-start / tray-end; }
+    /* Four result rows fill that height: a long name gives way on its one line instead of wrapping to three. */
+    #game .wall-table.wall-over > .wall-tray:has(> .wall-score:nth-of-type(4)) .wall-score { flex-wrap: nowrap; }
+    #game .wall-table.wall-over > .wall-tray:has(> .wall-score:nth-of-type(4)) .wall-score-top { display: none; }
   }
 }
 .wall-cell.breaking::before { background: #8c3f2f; }
