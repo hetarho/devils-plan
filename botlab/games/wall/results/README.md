@@ -394,6 +394,8 @@ node $K/report.ts --game wall --title "벽바둑 난이도 대시보드"
 | T275 | `mcts.ts`·`mcts.fast.ts`를 `packages/engine/src/games/boundary/{position,search}.ts`로 이식. 시간 루프·트리 재사용·말 놓기·통계는 빼고 `work=60000, reuse=0, bk=10`의 동작만 남김 | 1,697국면에서 실험실 탐색과 같은 수(루트 방문 수·평균값까지 동일), 골든 테스트 7개, 호출 사이에 상태 없음 |
 | T276 | `expert`와 AI 좌석이 탐색의 첫 수를 둠. AI 좌석 선택지는 방문 수가 1위의 절반 이상인 수 최대 3개. 3턴 읽기 제거, `ENGINE_VERSION` 6 → 7 | 관련 테스트 116개 통과, 골든 리플레이(easy·hard) 재기록 없음, 보정 표의 expert 행 변화 없음(10승 0패) |
 
+**main 반영**: 2026-12-09 15:27, 커밋 `d61eb51e`(같은 시각에 돌던 다른 세션과 함께 공동 통합으로 검증·반영. 구현이 끝난 뒤 약 두 시간을 그 세션을 기다렸다). 반영된 main에서 `product.check.ts`를 다시 돌려 1대1 188수 중 188수, 3인전 240수 중 240수가 실험실 탐색과 같았고, main에서 다시 만든 `dashboard.html`은 커밋된 파일과 바이트까지 같다.
+
 이식한 뒤 실험실에서 따로 확인한 것:
 
 - **같은 수.** `node botlab/games/wall/product.check.ts`가 엔진 expert끼리의 대국에서 expert가 둔 수마다 실험실 탐색의 수와 비교한다: 1대1 142수 중 142수, 3인전 238수 중 238수가 같다. 그래서 7절의 수치는 제품의 `expert`에 그대로 성립한다.
