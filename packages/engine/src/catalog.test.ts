@@ -103,12 +103,13 @@ describe('catalogue', () => {
       wallId: WALL_ID,
       heavyId: HEAVY_ID,
     }).toEqual(legacy.ids);
-    expect(plain(BROADCAST_ROUNDS)).toEqual(legacy.broadcastRounds);
+    // 외로운 숫자 plays 18 rounds on a seven-seat table (T304); every other row is recorded
+    expect(plain(BROADCAST_ROUNDS)).toEqual({ ...legacy.broadcastRounds, 'lone-number': 18 });
   });
 
   it('indexes every game by id', () => {
-    // A legend entry on another engine is indexed after the recorded games and has no engine of its own to record.
-    expect([...GAME_BY_ID.keys()].filter((id) => !game(id).engine)).toEqual(
+    // The legend entries are indexed after the recorded games.
+    expect([...GAME_BY_ID.keys()].filter((id) => game(id).bundle === 'season3')).toEqual(
       legacy.games.map((entry) => entry.id),
     );
     expect(GAME_BY_ID.size).toBe(GAMES.length);
@@ -147,6 +148,7 @@ describe('pieces and bot levels', () => {
 describe('game levels', () => {
   const NO_STEPS = [
     'boundary-classic',
+    'lone-number',
     'shelf',
     'market',
     'circuit',
@@ -194,7 +196,7 @@ describe('game levels', () => {
   });
 
   it('keeps every value each rule plays with at step 3, and the earlier values at the other steps', () => {
-    for (const entry of GAMES.filter((row) => !row.engine)) {
+    for (const entry of GAMES.filter((row) => row.bundle === 'season3')) {
       const recorded = legacy.levelValues[entry.id as keyof typeof legacy.levelValues];
       for (const level of GAME_LEVEL_IDS) {
         expect(levelValues(entry.id, level)).toEqual(recorded[level]);

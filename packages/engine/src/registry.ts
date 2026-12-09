@@ -31,6 +31,7 @@ const loaders = {
   'card-program': () => import('./games/card-program.ts'),
   'color-path': () => import('./games/color-path.ts'),
   'equation-code': () => import('./games/equation-code.ts'),
+  'lone-number': () => import('./games/lone-number.ts'),
 } satisfies Record<string, () => Promise<{ default: AnyEngine }>>;
 
 export type GameId = keyof typeof loaders;

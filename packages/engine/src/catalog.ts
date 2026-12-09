@@ -37,6 +37,7 @@ export const BROADCAST_ROUNDS: Readonly<Record<string, number>> = Object.freeze(
   'card-program': 3,
   'color-path': 5,
   'branch-choice': 10,
+  'lone-number': 18,
 });
 
 const formats: Readonly<Record<string, string>> = {
@@ -69,6 +70,7 @@ const formats: Readonly<Record<string, string>> = {
   'card-program': '3판 2선승',
   'color-path': '5판 3선승',
   'equation-code': '먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기',
+  'lone-number': '생존 라운드 3·6·9·12 · 마지막 세 자리의 6라운드',
 };
 
 export interface Game {
@@ -357,6 +359,18 @@ interface LegendRow {
 
 // The legend entries are added by the tasks that build their engines, in season and episode order.
 const legendRows: readonly LegendRow[] = [
+  {
+    id: 'lone-number',
+    season: 2,
+    episode: 2,
+    match: '1일차 감옥 매치',
+    name: '외로운 숫자',
+    description:
+      '카드 두 장을 내고 한 장만 남겨, 아무도 남기지 않은 가장 낮은 숫자로 라운드를 이겨요.',
+    seats: 7,
+    minSeats: 3,
+    inducted: '규칙이 직관적이고 눈치 싸움이 눈에 보여, 본 매치들과 맞서는 감옥 매치로 꼽혔어요.',
+  },
   {
     id: 'boundary-classic',
     season: 2,

@@ -23,9 +23,11 @@ describe('legacy room views', () => {
   );
 
   it('cover every catalogue game', () => {
-    // A legend entry shows its engine's view, so it has no view schema of its own.
+    // A legend entry shows its engine's view, so it has no view schema of its own. A legend game with its own
+    // engine has a schema and is tested beside it (games/<id>.test.ts), not in the legacy recording.
     const own = GAMES.filter((game) => !game.engine).map((game) => game.id);
-    expect(Object.keys(games).sort()).toEqual(own.sort());
+    const recorded = GAMES.filter((game) => game.bundle === 'season3').map((game) => game.id);
+    expect(Object.keys(games).sort()).toEqual(recorded.sort());
     expect(Object.keys(GAME_VIEWS).sort()).toEqual(own.sort());
   });
 
