@@ -1,5 +1,5 @@
 # ADMIN Admin mode
-> r6 | An owner-only admin mode that can seat AI models as Wall Go computer players, watch practice games played by computers alone and close rooms
+> r7 | An owner-only admin mode that can seat AI models as Wall Go computer players, watch practice games played by computers alone and close rooms
 
 ## decisions
 - ADMIN-1 [o] The ID screen has an admin mode switch. Entering the owner's admin password there makes that browser an admin. →~PLAY-3 →!ARCH-14
@@ -61,9 +61,9 @@
   - The question holds a rules summary, a text board, the sealed territory now, the cells reached first now, and the phase: placing pawns, or move and wall. It holds no seat id and nothing from another seat's private view.
   - The text board names columns a–g left to right and rows 1–7 top to bottom, as the options do: `Y` the seat's own pawn, `R` a rival's (`R1` and `R2` with two rivals), `o` round, `#` square, `|` and `---` walls, the frame the board's edge.
   - Cells reached first are the open cells a player's pawns can walk to in fewer steps than any rival pawn, counted as the `expert` bot counts them. Every count shows the seat and its largest rival.
-  - Options are those whose value is within 0.5 of the `expert` bot's best, at most 3, best first, so `o1` is always its best ← measured 261208, 2-player, 20 games against the three-turn `expert`, seats alternating: offered the best 3, Jev took the first 30% of the time and won 0; with this rule Jev won 13 and Perplexity Decider 17, and about half the turns asked no model. Without a model, always the first won 31 of 40, a random pick within 0.5 19 of 40, among the best 3 5 of 32. 3-player, 30 games against two `expert` seats: Jev, Perplexity Decider and always the first each took first place 7 times, the `expert` 10.
-  - A turn ranks the 8 moves the `expert` look-ahead starts from by that look-ahead's exact value: the rival read against the seat on two playing seats, every seat for its own lead on three. A placement ranks every option by the `expert` bot's placement value. →=GAMES-14
-  - The question's guide says the options come from a search reading three turns ahead, best first, with `o1` the search's choice. It says the counts right after a move can mislead because the rivals answer next and the search has read those answers. It tells the model to keep `o1` unless another option clearly wins more: it ends the board with the seat winning, or seals clearly more cells for it. With two rivals the guide names each rival's best reply.
+  - On a turn, options are the `expert` search's root moves with at least half the visits of the most visited one, at most 3, most visited first, so `o1` is always the `expert` bot's move ← measured 261209, 2-player, 80 games a line against the search itself: a random pick from that list won 51.2% (39.9–62.6) and always the last 48.1% (37.0–59.3); with a quarter of the top visits a random pick won 37.5% (27.3–47.7), with the top 3 and no threshold 2.5% of 40. More than one option was listed on 42% of turns.
+  - One search serves both the `expert` move and the options, and equal visits rank as the search ranks them. A placement ranks every option by the `expert` bot's placement value and offers those within 0.5 of the best, at most 3, best first. →=GAMES-14
+  - The question's guide says the options come from a search that plays many turns ahead, strongest first, with `o1` the search's choice. It says the counts right after a move can mislead because the rivals answer next and the search has read those answers. It tells the model to keep `o1` unless another option clearly wins more: it ends the board with the seat winning, or seals clearly more cells for it. With two rivals the guide names each rival's best reply.
   - Each option's text ends with the board right after it: `→ after it: cells you reach first N vs rival M; sealed you A vs rival B`, or, when the option ends the board, `→ board ends now, you X vs rival Y: you WIN` (or `LOSE`). The rival is the largest rival.
   - The decision-API instructions tell the model it plays `Y` on the board. A chat model gets the same question and option texts.
   - The engine builds the board text, the option results and the shortlist as pure functions; the server only sends them. →=ARCH-14
@@ -75,7 +75,7 @@
 
 ## flow
 - Admin mode: ID screen → admin mode → password → admin(→ turn off → player) | wrong password → notice
-- AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → question(text board + `expert` options within 0.5, at most 3) → one option → played without asking | decision API | chat completions → option(| fallback `expert` move + admin notice) → move shown → 500 ms → wall shown
+- AI seat: admin host → bot seat menu → AI choice → start Wall Go → AI turn → question(text board + options from one `expert` search, at most 3) → one option → played without asking | decision API | chat completions → option(| fallback `expert` move + admin notice) → move shown → 500 ms → wall shown
 - Practice AI seat: admin → practice picker → Wall Go → each 컴퓨터 n menu(level | AI choice) → start → each computer plays its own choice
 - Practice observe: admin → practice picker → game with a computer seat → `관전` on → 컴퓨터 1 … N menus → start → admin watches as a spectator → result → 한 판 더 | 다른 게임 연습하기(switch kept) | leave → room closes
 - Close a room: admin → room list → room row `강제 종료` → confirm naming the room → room removed → everyone in it → room list + `관리자가 방을 닫았어요`(| missing room → notice)
@@ -85,6 +85,7 @@
 - Tests and CI never call a real OpenRouter API, decision or chat. →!ARCH-14
 
 ## chg
+- r7 261209 ADMIN-8✎ turn options within 0.5 of the three-turn `expert` value, at most 3, and a guide naming a three-turn search → the `expert` search's root moves with at least half the top visits, at most 3, most visited first, and a guide naming a search that plays many turns ahead; placement keeps 0.5.
 - r6 261208 ADMIN-2✎ menu order Qwen4 35B, DeepSeek V4.1 Flash, Jev, Perplexity Decider, Liquid → Perplexity Decider, Jev, DeepSeek V4.1 Flash, Qwen4 35B, Liquid. ADMIN-3✎ +a one-option question plays without asking, no notice. ADMIN-8✎ options the `expert` best 3 and a guide to grow the counts → those within 0.5 of the best, at most 3, best first, and a guide to keep `o1`, the search's choice.
 - r5 261208 ADMIN-2✎ 3 decision models → Qwen4 35B first, DeepSeek V4.1 Flash (chat) + 3 decision models, no Luna. ADMIN-3✎ decision API, all options, seat view → row API, ADMIN-8 question. ADMIN-4✎ +both APIs, out-of-order illegal. ADMIN-8+ question, `expert` best 3. ADMIN-9+ move, wall 500 ms later. Constraint✎ any OpenRouter API.
 - r4 261208 ADMIN-5✎ no admin tool beyond the AI seat choice and closing a room → also the practice observe mode, none in casual or tournament rooms; ADMIN-7+ an admin watches a practice game where computers take every seat, AI models included.
