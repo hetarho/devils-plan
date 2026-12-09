@@ -1,11 +1,12 @@
 # GAMES Game catalogue and series
-> r41 | Original family games inspired by the previously researched Season 3 catalogue
+> r42 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
   - Reference evidence comes from the previously reviewed episode explanations and [game index](https://www.puzzlthink.com/ko/survival-games/devils-plan-3), with [additional puzzle references](https://quoridorgame.com/ko/season/3/) and the [exile rule record](https://namu.moe/w/데블스%20플랜%3A%20데드%20어게인/유배지). The [broadcast audit](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-audit06.md) records source evidence, verified gaps, and one check per entry.
 - GAMES-2 [o] The host picks one game after participants gather in the lobby. Require the game's minimum occupied count and cap starts at its broadcast field. An inherently multiplayer table can use manual bot seats. The same lobby and participants are available after results. The host chooses the game step, preset to step 3, and sees the values it sets. A game without steps shows "-" instead. →!GAMES-21 The picker displays the selected game's progression, and the game applies its own round count and end condition.
-  - The picker has two steps. The first lists every game, with no filter by kind. Choosing a game opens the second, which shows that game with its step control or "-", the bot level and progression where they apply, the level's values and the start button, and goes back to the list. ← a start bar under the list took a quarter of the window (owner 261208)
+  - The picker has three steps. The first chooses a bundle: 1·2 레전드 게임 or 데블스 플랜 3 (→!GAMES-23). The second lists every game of that bundle, with no filter by kind, and goes back to the bundles. Choosing a game opens the third, which shows that game with its step control or "-", the bot level and progression where they apply, the level's values and the start button, and goes back to the list. ← a start bar under the list took a quarter of the window (owner 261208)
+  - Practice chooses the bundle the same way. A tournament series keeps its preset season 3 games and shows no bundle step. →~PLAY-7
 - GAMES-3 [o] Each puzzle round or self-contained match contributes between zero and one point. Each game's score is that fraction of its maximum round points, rounded to an integer out of 100. The series total sums those game scores. The highest total wins and equal totals share the rank.
   - The puzzle and validation are server authoritative. The round screen displays the current game and round, the participant's current game score, and their series total.
   - At the end of a game the host can start the next one. The final results show totals and individual game scores. Rematch resets scores and retains the ordered games. A room with one game still works.
@@ -104,6 +105,7 @@
   - Also end the board when no pawn can move in any area that rivals still share, because no wall can be built there again. Such an area scores for no one. This ending is a site rule: the broadcast rules do not cover pawns stuck together.
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
+  - The season 2 rules are a variant of this game, started from its legend entry (→!GAMES-23) and never from the season 3 entry: two to four seats on the same board, two pawns each of one kind that move up to two squares, straight or with one turn, and build one wall; no break; placement in order then in reverse order; one board whose areas rank every seat, ties by the largest single area; the stuck-pawn ending above applies. Everything else, the 90-second turn, the time-out move and the bots, is shared with the season 3 rules. ← one engine keeps the two rule sets from drifting
   - The `expert` bot plays a move-and-wall turn by a tree search over whole turns, each a move with its wall, that stops after a fixed work of 60,000 child evaluations ← measured 261209: against the three-turn reading it replaces, it won 93.0% (87.4–98.6) of 100 two-player games with seats and openings swapped, and 76.0% (68.0–84.0) of 100 against the same search stopped at 30,000 →~GAMES-11
     - It is the lab search `mcts` in `botlab/games/wall/` with `work=60000`, `reuse=0`, `bk=10` and its other defaults. The engine plays the same move as that search in every position.
     - Each node values its children by a one-turn board reading. A two-player value is a win chance from the territory lead; on three playing seats only first place counts, and every seat in the search plays for its own value.
@@ -245,15 +247,52 @@
 | 컬러 링크, connect matching endpoints without overlap | place paired colors, challenge an arrangement, then trace noncrossing paths | 14 · 결승 2회전 |
 | 수식 신호등, infer an expression from symbol feedback | compose a private equation and exchange positional signals in a duel | 14 · 결승 3회전 |
 
+- GAMES-23 [o] The catalogue has two bundles the host chooses before a game. 데블스 플랜 3 holds every game listed under GAMES-5. 1·2 레전드 게임 is a hall of fame: matches of seasons 1 and 2 that viewers and critics praised, each inducted with the reason. →!GAMES-1 →~GAMES-5
+  - Each entry is a site game built on the type of play of its reference match (→=GAMES-1). Its title is the site's own and never a name the broadcast coined; the common name of a traditional game played before the broadcast (Nine Men's Morris, Knight's Tour) may stand. One line under the title gives the season, the episode and the match type, as GAMES-5 does for season 3.
+  - A reference whose later form already plays on the site enters as a variant of that game and gets no new title. →=GAMES-14
+  - An entry is chosen on four conditions: its praise is confirmed by a source (a wiki's reception section, an article, a review); two or more seats can play it online under one on-screen rule set to the end, so no match that rests on multi-day alliances, face-to-face negotiation or a physical set; a computer seat can take part (→!GAMES-11 →!GAMES-20); a reference that reuses an engine or screen comes first. A candidate not chosen stays in ideation with the reason.
+  - Evidence before rules (→!ARCH-4): a legend evidence report in `spec/reports/` records for every entry the source of its praise, its episode and match type, and each mechanic below as confirmed by a source, a site rule, or contradicted. A contradicted mechanic is not built another way until this decision is revised; the catalogue entry carries the episode the report confirms.
+  - Entries, in season and episode order:
+    | title | reference | type of play | seats |
+    |---|---|---|---|
+    | 하나와 스물 | season 1 · 감옥 매치 수식 하이로우 | build an equation from drawn number tiles, bet chips, declare high or low →=GAMES-26 | 2–6 |
+    | 나인 멘스 모리스 | season 1 · 결승 1회전 | place, move and capture by mills →=GAMES-24 | 2 |
+    | 벽바둑 (시즌 2 규칙) | season 2 · 감옥 매치 벽바둑 | one pawn kind, no break, up to four seats →=GAMES-14 | 2–4 |
+    | 기사의 여행 | season 2 · 기사의 여행 | knights on one shared board, visited squares close, the last knight that can move wins →=GAMES-25 | 2–4 |
+  - A legend game has no steps; its difficulty is the bot level (→=GAMES-10 →=GAMES-11). A legend game pays no pieces (→=GAMES-6) ← the piece economy follows season 3's reward evidence.
+  - In the legend list each entry is an inductee card: a framed cover, the season·episode·match line and one induction line. The bundle step shows one cover per bundle. →!DESIGN-16
+
+- GAMES-24 [o] Nine Men's Morris is played by two seats on the 24-point board of three nested squares joined at their midpoints, nine pieces each. Draw who starts. →!GAMES-23
+  - Placing: in turn, one piece on an empty point. Moving: once a player's nine are placed, one piece along a line to an adjacent empty point. A player down to three pieces moves any piece to any empty point.
+  - A mill is three of one player's pieces on one line. Forming a mill removes one rival piece that is not in a mill; when every rival piece is in a mill, any. Opening a mill and closing it again counts again.
+  - A player loses with two pieces left or with no legal move on their turn. The game is a draw after 50 consecutive moves of the moving phase without a removal, or when one position with the same player to move appears a third time ← site rule, so a table cannot run forever
+  - A turn lasts 60 seconds; when it runs out a legal action is drawn at random, as in Wall Go. The whole board is public; nothing is hidden.
+  - Bots: five levels by search depth and evaluation, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/morris.ts`.
+
+- GAMES-25 [o] Knight's Tour seats two to four knights on one shared 8×8 board. Draw seat order. →!GAMES-23
+  - Placement: in order, each seat puts its knight on an empty square. Then a turn moves the seat's knight as a chess knight to a square no knight has visited. Every square a knight has stood on is closed for the rest of the game and marked on the board.
+  - A seat whose knight has no legal move on its turn is out and ranks by the order of leaving, last out highest. The last knight able to move wins; one knight left wins at once.
+  - A turn lasts 30 seconds; when it runs out a legal move is drawn at random. The whole board is public.
+  - The 8×8 board, free placement and the closed-square marks are site rules. The knight move and the elimination by having no move are the reference mechanics.
+  - Bots: five levels by lookahead over reachable squares, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/knight.ts`.
+
+- GAMES-26 [o] 하나와 스물 seats two to six players who build equations and bet on them: an equation declared high is judged by its distance from 20, one declared low by its distance from 1. →!GAMES-23
+  - Each seat starts a match with 20 chips, pays 1 chip into the pot each round, and plays until one seat holds every chip or 10 rounds are played; rank by chips. ← site values
+  - A round: deal each seat two open number tiles and one hidden; a betting round of call, raise or fold; a fourth tile dealt hidden; a second betting round; then each seat still in secretly declares high or low and submits one equation that uses each of its four tiles once with +, −, ×, ÷ and any grouping, read as an exact rational value.
+  - Reveal every equation and declaration. The closest high equation and the closest low equation each take half the pot; when every seat declared the same side its winner takes the whole pot; equal distances share. A seat without a valid equation loses the round.
+  - Tiles are 0 to 9, two of each, reshuffled every round. The tile set, the chip values, the two betting rounds and the 60-second limit on each step with a default of call or fold and the lowest-distance equation are site rules; the targets 20 and 1, the private declaration and the split pot are the reference mechanics.
+  - Bots: five levels by how many equations they search and how they bet, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hi-lo.ts`.
+
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
   - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
 
 ## flow
-- Open or join a lobby → choose one game → play the match → shared results → same lobby
+- Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r42 261209 GAMES-2✎ picker of two steps → three, a bundle first. GAMES-14✎ season 2 rules added as a variant started from the legend entry. GAMES-23+ two bundles, the 1·2 legend hall of fame with its title rule, selection conditions, evidence report and four entries. GAMES-24+ Nine Men's Morris. GAMES-25+ Knight's Tour. GAMES-26+ 하나와 스물.
 - r41 261209 GAMES-14✎ the `expert` turn read three turns (8, 5 and 4 best), each seat for its own lead on three seats, priced a break by how open the board is and kept a three-seat move within 0.3 s by narrow widths → a deterministic tree search over whole turns stopped at 60,000 child evaluations, a held break worth 10 cells on three seats, about 40 ms a move; `hard` unchanged.
 - r40 261209 GAMES-16✎ closeness and broadcast fitting → entered-hint-to-secret association checked against surveys and play speed. GAMES-22+ at least 2,000 everyday answers with all 30 words of the room’s previous five Hidden Word deals excluded.
 - r39 261208 GAMES-14✎ on three seats the `expert` reading read every rival as playing against the bot and priced every break at 2.5 → each seat plays for its own lead, an `expert` reading prices a break by the share of the board still open, at least 2.5, and a three-seat move stays within 0.3 s.
