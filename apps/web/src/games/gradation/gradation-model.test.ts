@@ -367,7 +367,9 @@ describe('the table fit (T328)', () => {
     const side = widthCaps(804, 'landscape');
     expect(side.cup).toBe(side.big);
     expect(side.cup).toBeGreaterThanOrEqual(FIT.minCup.landscape);
-    expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(804 - FIT.rootPad);
+    expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(
+      804 - FIT.rootPad,
+    );
   });
 
   it('docks the ten cubes in one row only where they fit', () => {

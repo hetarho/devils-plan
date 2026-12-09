@@ -617,6 +617,11 @@ button.grad-cup {
 .grad[data-layout='landscape'] .grad-dock .grad-prompt {
   grid-column: 1 / -1;
 }
+.grad[data-layout='landscape'] .grad-dock:not(:has(.grad-cubes)) {
+  grid-auto-flow: column;
+  justify-content: center;
+  column-gap: 12px;
+}
 
 /* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
 :root[data-image-free]

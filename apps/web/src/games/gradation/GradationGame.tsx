@@ -514,9 +514,20 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   };
   // The rows that hold the cups and cubes are what can grow past the width; decorations may overhang harmlessly.
   const rows = Array.from(node.querySelectorAll<HTMLElement>('.grad-duel, .grad-dock'));
+  // Two readings of the height, the stage's scroll height and the bottom of the table's last row: in Chromium either
+  // can lag behind a change of the size properties within one layout, so the larger one decides.
+  const rowsBottom = () => {
+    const top = node.getBoundingClientRect().top;
+    let bottom = top;
+    for (const row of Array.from(node.children))
+      if (!row.classList.contains('grad-ghost'))
+        bottom = Math.max(bottom, row.getBoundingClientRect().bottom);
+    return bottom - top;
+  };
   const over = () =>
     Math.max(
       stage.scrollHeight / room,
+      rowsBottom() / room,
       ...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)),
     );
   const fits = (cup: number, big: number) => {

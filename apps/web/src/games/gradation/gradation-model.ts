@@ -437,7 +437,7 @@ export const FIT = Object.freeze({
   wideAspect: 1.5,
   shortHeight: 520,
   /** The smallest cup each layout draws: a press area of 44px on a phone held upright, 36px held sideways. */
-  minCup: { portrait: 44, landscape: 36 } as Record<GradationLayout, number>,
+  minCup: { portrait: 44, landscape: 36 },
   /** The largest cup and the largest stand cup or cube. */
   maxCup: 88,
   maxBig: 110,
