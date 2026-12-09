@@ -306,7 +306,115 @@ describe('hold-bid determinism and state', () => {
       play(6).seats.map((seat) => seat.markers),
     );
   });
+
+  it('plays on from a room the engine saved before seats kept their bids', () => {
+    // saved by the engine at ee760bd7, also version 1, after the first auction: a person and two computers, no bids
+    const saved = structuredClone(BASE_SAVE) as unknown as HoldState;
+    const step = engine.advance(saved, BASE_SAVE.dueAt);
+    expect(step.state.phase).toBe('auction');
+    expect(step.state.auction.index).toBe(2);
+    expect(step.state.seats.map((seat) => seat.bids.length)).toEqual([0, 2, 2]);
+    for (const seat of step.state.seats.filter((one) => one.bot)) {
+      expect(ownBudget(seat.bids, step.state.history, seat.id)).toBe(seat.budgetMs);
+    }
+    expect(runOut(step.state, step.deadline).history).toHaveLength(auctions);
+  });
+
+  it('rebuilds a missing record so every computer reckons what it has left, in a pause and in an auction', () => {
+    const strip = (state: HoldState) => {
+      const copy = structuredClone(state) as unknown as { seats: Partial<HoldSeat>[] };
+      for (const seat of copy.seats) delete seat.bids;
+      return copy as unknown as HoldState;
+    };
+    const seats: SeatInfo[] = [
+      { name: '사람', bot: false },
+      ...(['normal', 'hard', 'expert'] as const).map((level) => ({
+        name: level,
+        bot: true,
+        botDifficulty: level,
+      })),
+    ];
+    let step = engine.create({}, 4, seats, 0);
+    const phases = new Set<string>();
+    for (let turn = 0; step.deadline !== null; turn += 1) {
+      const now = step.deadline;
+      const next = engine.advance(step.state, now);
+      if (turn % 7 === 0) {
+        phases.add(step.state.phase);
+        const rebuilt = engine.advance(strip(step.state), now).state;
+        for (const seat of rebuilt.seats.filter((one) => one.bot)) {
+          expect(ownBudget(seat.bids, rebuilt.history, seat.id)).toBe(seat.budgetMs);
+        }
+        // the rebuilt record reckons the same, so the play goes on exactly as with the kept one
+        expect(strip(rebuilt)).toEqual(strip(next.state));
+      }
+      step = next;
+    }
+    expect(phases).toEqual(new Set(['auction', 'result']));
+  });
 });
+
+/** A 버티는 손 room as the engine at ee760bd7 saved it, before `HoldSeat.bids` existed (T326). */
+const BASE_SAVE = {
+  rng: { value: 2630631676 },
+  phase: 'result',
+  turn: 2,
+  seats: [
+    {
+      id: 'p0',
+      name: '사람',
+      bot: false,
+      budgetMs: 597000,
+      markers: 0,
+      wins: [],
+      holding: false,
+      heldSince: null,
+    },
+    {
+      id: 'p1',
+      name: '보통봇',
+      bot: true,
+      botDifficulty: 'normal',
+      budgetMs: 576900,
+      markers: 0,
+      wins: [],
+      holding: false,
+      heldSince: null,
+    },
+    {
+      id: 'p2',
+      name: '고수봇',
+      bot: true,
+      botDifficulty: 'expert',
+      budgetMs: 576900,
+      markers: 1,
+      wins: [1],
+      holding: false,
+      heldSince: null,
+    },
+  ],
+  auction: {
+    index: 1,
+    openedAt: 0,
+    startedAt: 4000,
+    countEndsAt: 9000,
+    stage: 'bid',
+    releases: [
+      { seat: 0, at: 12000 },
+      { seat: 1, at: 32100 },
+    ],
+    plans: [
+      null,
+      { holdAt: 1500, releaseAt: 32100, pressed: true },
+      { holdAt: 600, releaseAt: 609000, pressed: true },
+    ],
+    endTenth: 231,
+  },
+  history: [{ auction: 1, winner: 'p2', tenths: 231 }],
+  ranked: [],
+  log: ['1번째 경매 · 고수봇 (봇) 승리'],
+  dueAt: 36200,
+};
 
 /** Runs a match through `advance` alone; the clock jumps from deadline to deadline. */
 function runOut(first: HoldState, deadline: number | null) {

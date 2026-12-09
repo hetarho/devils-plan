@@ -63,10 +63,8 @@
 | T321 | Gradation art: cups, cubes, screen, stand and seat plates | DESIGN GAMES | - | todo | - |
 | T322 | Gradation picture screen: cups, cubes, screen and stand on the table | DESIGN PLAY GAMES ARCH | T320 T321 | todo | - |
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
-| T326 | Fix review findings of T324 | ARCH | - | todo |
 
 ## next
-- gusta-implement-task T326
 - gusta-implement-task T325
 - gusta-implement-task T294 T301
 - gusta-implement-task T271

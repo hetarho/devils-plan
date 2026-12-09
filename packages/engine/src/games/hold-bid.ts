@@ -204,6 +204,47 @@ export function ownBudget(
   }, HOLD_BID.budgetMs);
 }
 
+/**
+ * Gives the record back to a state saved before seats kept their bids, so a restored room plays on (ARCH-9). What a
+ * computer spent is what it held in the auctions it lost and the announced running time of those it won, all things
+ * it did or was told, so the record rebuilt from that sum tells it nothing new: each lost auction gets what is left
+ * of the sum, at most its running time, oldest first, and an auction under way gets its plan's bid. The reckoning
+ * then equals what the seat has left, as a kept record does.
+ */
+function recallBids(game: HoldState): void {
+  game.seats.forEach((seat, index) => {
+    const stored: Partial<Pick<HoldSeat, 'bids'>> = seat;
+    if (stored.bids) return;
+    seat.bids = [];
+    if (!seat.bot) return;
+    const ran = (record: AuctionRecord) => record.tenths * HOLD_BID.tenthMs;
+    let lost = game.history.reduce<number>(
+      (rest, record) => (record.winner === seat.id ? rest - ran(record) : rest),
+      HOLD_BID.budgetMs - seat.budgetMs,
+    );
+    for (const record of game.history) {
+      if (record.winner === seat.id) {
+        seat.bids.push(ran(record));
+        continue;
+      }
+      const bid = Math.min(ran(record), Math.max(0, lost));
+      lost -= bid;
+      seat.bids.push(bid);
+    }
+    if (game.phase === 'auction' && game.auction.index > game.history.length) {
+      const plan = game.auction.plans[index];
+      seat.bids.push(plan ? plan.releaseAt - game.auction.countEndsAt : 0);
+    }
+  });
+}
+
+/** A working copy of a stored state, with what an older save lacks filled in. */
+function load(state: HoldState): HoldState {
+  const game = cloneState(state);
+  recallBids(game);
+  return game;
+}
+
 /** What `seat` may see as auction `index` opens. */
 export function sightOf(game: HoldState, seat: HoldSeat, index: number): Sight {
   return {
@@ -661,7 +702,7 @@ const engine: GameEngine<HoldState, unknown, HoldView, HoldOptions> & {
     return stepOf(create(options, seed, seats, now), now);
   },
   act(state, seat, action, now) {
-    const game = cloneState(state);
+    const game = load(state);
     catchUp(game, now);
     const outcome = play(game, seat, action, now);
     if (outcome !== true) return { reason: outcome };
@@ -669,12 +710,12 @@ const engine: GameEngine<HoldState, unknown, HoldView, HoldOptions> & {
     return stepOf(game, now);
   },
   advance(state, now) {
-    const game = cloneState(state);
+    const game = load(state);
     catchUp(game, now);
     return stepOf(game, now);
   },
   leave(state, seat, now) {
-    const game = cloneState(state);
+    const game = load(state);
     depart(game, seat, now);
     catchUp(game, now);
     return stepOf(game, now);
