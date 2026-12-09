@@ -19,7 +19,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 15 | 15 | - | 0 |
-| GAMES | 44 | 44 | - | 0 |
+| GAMES | 45 | 45 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -52,6 +52,7 @@
 | T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
 | T324 | Fix review findings of T306 | ARCH | - | todo |
+| T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
 | T313 | Spot the Difference: layered scene format and its build tool | GAMES DESIGN | - | todo | - |
 | T314 | Spot the Difference: the campsite redrawn as a layered scene | GAMES DESIGN | T313 | todo | - |
 | T315 | Spot the Difference: dealing a layered scene | GAMES | T313 T314 | todo | - |
@@ -65,7 +66,7 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 
 ## next
-- gusta-implement-task T324
+- gusta-implement-task T324 T325
 - gusta-implement-task T294 T301
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
