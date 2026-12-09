@@ -105,6 +105,7 @@
 - 261209 decided T275: GAMES-14 T275 T276: 한 태스크로 할까 나눌까, 탐색 코드는 어디에 두나? → 둘로 나눈다: T275가 packages/engine/src/games/boundary/(position.ts, search.ts)에 순수 탐색을 옮기고 골든으로 확인, T276이 boundary.ts의 expert·AI 선택지·버전·보정·3턴 읽기 삭제를 맡는다. 이유: 이식 정확도와 제품 동작 변경을 따로 검증 (alt: 한 태스크 | boundary.ts 안에 직접)
 - 261209 decided T271: T271 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261209 decided T271: T271 masked-word build: how to bound work units? → 13 answer partitions of 116–117 rows (about 35 min each at the measured 17.7 s per answer), preserving resumability under the 60 min unit cap (alt: 3 partitions at about 2.5 h each | one 7.5 h task).
+- 261209 decided T276: T276: the expert search lists one option on the first two move turns of every two-seat seed scanned (1-30), so the server AI-seat tests (seed 7) never got a move-turn request → add apps/server/src/match/match.test.ts to T276 touches and play those tests on (500 ms steps) to the first asked move turn, timing from that turn and expecting the next turn's request only when it asks (alt: inject a multi-option source in every such test, which stops testing the engine shortlist | park T276)
 
 ## unlanded
 | id | tag | branch | commit | at |
