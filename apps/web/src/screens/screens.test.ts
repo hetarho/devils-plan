@@ -17,12 +17,14 @@ import {
   nextLevelMemory,
   pickerBots,
   pickerModel,
+  pickerStepEntry,
   pieceSummary,
   roomRowClose,
   closeRoomPrompt,
   roomRowState,
   seatModels,
   startOpensPicker,
+  shownPickerStep,
   startPayload,
 } from './screen-logic.ts';
 import type { PickerChoice } from './screen-logic.ts';
@@ -142,6 +144,27 @@ describe('lobby', () => {
 });
 
 describe('game picker', () => {
+  it('focuses the heading of every step it enters, going back as well as on (T293, T308)', () => {
+    // Going on: each new step opens at its heading.
+    expect(pickerStepEntry('bundles', 'games')).toBe('games-heading');
+    expect(pickerStepEntry('games', 'setup')).toBe('setup-heading');
+    // Going back on both paths lands on the step's heading, never on the card chosen before.
+    expect(pickerStepEntry('setup', 'games')).toBe('games-heading');
+    expect(pickerStepEntry('games', 'bundles')).toBe('picker-heading');
+    // A change of setting inside a step moves nothing.
+    expect(pickerStepEntry('setup', 'setup')).toBeNull();
+    expect(pickerStepEntry('bundles', 'bundles')).toBeNull();
+  });
+
+  it('shows setup while its game plays, the games of a chosen bundle, else the bundles', () => {
+    expect(shownPickerStep('setup', true, true)).toBe('setup');
+    expect(shownPickerStep('games', false, true)).toBe('games');
+    // A game the table no longer allows drops the host to the list of the bundle still chosen.
+    expect(shownPickerStep('setup', false, true)).toBe('games');
+    expect(shownPickerStep('games', false, false)).toBe('bundles');
+    expect(shownPickerStep('bundles', false, true)).toBe('bundles');
+  });
+
   it('disables games the table cannot seat', () => {
     const duel = GAME_BY_ID.get('link-auction');
     const solo = GAME_BY_ID.get('magic');

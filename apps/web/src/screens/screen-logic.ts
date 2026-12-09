@@ -238,6 +238,38 @@ export interface PickerChoice {
 export const EXILE_VARIANT = 'exile';
 export const RECT_SUM_ID = 'rect-sum';
 
+/** The picker's three steps (GAMES-2, GAMES-23): the bundle, then its games, then the chosen game's setup. */
+export type PickerStep = 'bundles' | 'games' | 'setup';
+
+/** The heading element of each step, the one a step focuses when it opens. */
+export const PICKER_HEADINGS: Readonly<Record<PickerStep, string>> = Object.freeze({
+  bundles: 'picker-heading',
+  games: 'games-heading',
+  setup: 'setup-heading',
+});
+
+/**
+ * The step the picker shows: setup while its game is still playable, otherwise the games of a chosen bundle,
+ * otherwise the bundles. A game the table no longer allows, after someone leaves or joins, returns the host
+ * to the list.
+ */
+export function shownPickerStep(
+  step: PickerStep,
+  gameShown: boolean,
+  bundleChosen: boolean,
+): PickerStep {
+  if (gameShown) return 'setup';
+  return step !== 'bundles' && bundleChosen ? 'games' : 'bundles';
+}
+
+/**
+ * What a change of step focuses on entry: the heading of the step now shown, going on and going back alike
+ * (T293). A change of setting inside a step moves nothing, so this is null while the step stays.
+ */
+export function pickerStepEntry(from: PickerStep, to: PickerStep): string | null {
+  return from === to ? null : PICKER_HEADINGS[to];
+}
+
 /** Whether the picker lists the game as chosen: a full or too small table disables it (GAMES-2). */
 export function gameAvailable(game: Game, participants: number | null): boolean {
   return participants === null || (game.seats >= participants && game.minSeats <= participants);

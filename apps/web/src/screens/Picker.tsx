@@ -19,26 +19,21 @@ import { LevelSummary } from './LevelSummary.tsx';
 import {
   AI_GROUP_LABEL,
   EXILE_VARIANT,
+  PICKER_HEADINGS,
   aiOffered,
   botSeatName,
   gameAvailable,
   nextLevelMemory,
   pickerBots,
   pickerModel,
+  pickerStepEntry,
+  shownPickerStep,
   startPayload,
 } from './screen-logic.ts';
-import type { LevelMemory, PickerChoice } from './screen-logic.ts';
+import type { LevelMemory, PickerChoice, PickerStep } from './screen-logic.ts';
 import { useScreenEntry } from './useScreenEntry.ts';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
-
-type Step = 'bundles' | 'games' | 'setup';
-const STEPS: readonly Step[] = ['bundles', 'games', 'setup'];
-const HEADINGS: Readonly<Record<Step, string>> = {
-  bundles: 'picker-heading',
-  games: 'games-heading',
-  setup: 'setup-heading',
-};
 
 /**
  * The game picker of a lobby and of practice in three steps (GAMES-2): the bundle first (GAMES-23), then
@@ -65,8 +60,8 @@ export function Picker({
     matchVariant: '',
     bots: [],
   });
-  const [step, setStep] = useState<Step>('bundles');
-  useScreenEntry('picker-heading');
+  const [step, setStep] = useState<PickerStep>('bundles');
+  useScreenEntry(PICKER_HEADINGS.bundles);
   const memory = useRef<LevelMemory | undefined>(undefined);
   const model = pickerModel(view, choice, admin);
   const bots = pickerBots(view, choice, admin, model);
@@ -81,38 +76,24 @@ export function Picker({
   // A game the table no longer allows, after someone leaves or joins, returns the host to the list.
   const game = step === 'setup' ? GAME_BY_ID.get(model.game) : undefined;
   const bundle = BUNDLES.find(({ id }) => id === model.bundle);
-  const shown: Step =
-    game !== undefined ? 'setup' : step !== 'bundles' && bundle ? 'games' : 'bundles';
+  const shown = shownPickerStep(step, game !== undefined, bundle !== undefined);
 
-  // Each step opens at its top. Going on focuses the new step's heading; going back focuses the card chosen
-  // before, so the host lands where they left.
+  // Each step opens at its top with its heading focused, going on and going back alike (T293 acceptance);
+  // the card chosen before keeps its aria-current mark instead of the focus.
   const moved = useRef(false);
-  const before = useRef<Step>(shown);
+  const before = useRef<PickerStep>(shown);
   useEffect(() => {
-    const from = before.current;
+    const heading = pickerStepEntry(before.current, shown);
     before.current = shown;
-    if (!moved.current || from === shown) return;
-    const forward = STEPS.indexOf(shown) > STEPS.indexOf(from);
-    const card = forward
-      ? null
-      : document.querySelector<HTMLElement>(
-          shown === 'games'
-            ? `.game-choice[data-game="${choice.game}"]`
-            : `.game-choice[data-bundle="${choice.bundle}"]`,
-        );
-    if (forward) window.scrollTo(0, 0);
-    if (card) {
-      card.focus({ preventScroll: true });
-      card.scrollIntoView({ block: 'center' });
-    } else {
-      document.getElementById(HEADINGS[shown])?.focus({ preventScroll: true });
-    }
+    if (!moved.current || heading === null) return;
+    window.scrollTo(0, 0);
+    document.getElementById(heading)?.focus({ preventScroll: true });
     // Only a change of step moves the focus, never a change of setting.
   }, [shown]);
   useEffect(() => {
     if (step !== shown) setStep(shown);
   }, [step, shown]);
-  const go = (next: Step) => {
+  const go = (next: PickerStep) => {
     moved.current = true;
     setStep(next);
   };
