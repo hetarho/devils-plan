@@ -1,5 +1,5 @@
 # IDEATION spot-more-places
-> st:open@261208 | stage:1 | Spot the Difference: a natural scene of freely placed, overlapping objects instead of a 4×4 grid, so a player can neither see a grid nor learn a picture's 16 places
+> st:ready@261209 | stage:1 | Spot the Difference: a natural scene of freely placed, overlapping objects instead of a 4×4 grid, so a player can neither see a grid nor learn a picture's 16 places
 
 ## vision
 - Problem: with one changing place per region, a player who has seen a picture several times knows the 16 places that can ever change and checks only those.

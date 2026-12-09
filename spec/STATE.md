@@ -11,7 +11,7 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| spot-more-places | open@261208 |
+| spot-more-places | ready@261209 |
 | legend-more-games | open@261209 |
 
 ## ssot
@@ -20,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 14 | 14 | - | 0 |
-| GAMES | 43 | 43 | - | 0 |
+| GAMES | 44 | 43 | GAMES-10✎ | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -59,5 +59,6 @@
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
 
 ## next
+- gusta-create-task GAMES
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
