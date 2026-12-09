@@ -157,6 +157,7 @@
 | T313 | spotlay | gusta-session-start-spotlay-355c2532 | 5d20a26418c5 | 2026-12-09T13:35Z |
 
 ## log
+- 261209 DESIGN r15 (DESIGN-16✎ DESIGN-17+) tasked T320-T323: Gradation picture table data, art, screen, motion
 - 261209 T313 done
 - 261209 T306 done
 - 261209 gusta-update-ssot DESIGN start (gradart request: Gradation picture table)
@@ -176,4 +177,3 @@
 - 261209 T308 done
 - 261209 T293 done
 - 261209 gusta-create-task GAMES r43: T296 T301 T302 T303 revised, T304 T305 T306 T307 created, T297 T298 T299 T300 withdrawn with GAMES-24/25
-- 261209 T295 finding applied in GAMES r43 (919ba913)
