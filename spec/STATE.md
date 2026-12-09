@@ -36,7 +36,7 @@
 | T271 | Generate the complete scored 2,000-answer game edition | GAMES | T265 T266 T267 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T271 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T271 | todo | - |
-| T275 | Wall Go: port the measured tree search into the engine | GAMES ARCH | - | todo | - |
+| T275 | Wall Go: port the measured tree search into the engine | GAMES ARCH | - | doing@261209.wallmcts | - |
 | T276 | Wall Go expert plays the tree search and AI seats get its most visited moves | GAMES ADMIN ARCH | T275 | todo | - |
 
 ## next
