@@ -124,7 +124,7 @@
   min-width: 0;
   max-width: 100%;
   justify-items: center;
-  padding: 6px 16px;
+  padding: 6px 12px;
   font-size: 0.78rem;
   line-height: 1.25;
   color: #fff8e8;
@@ -165,7 +165,13 @@
   align-items: center;
   gap: 4px;
   max-width: 100%;
+  min-width: 0;
   white-space: nowrap;
+}
+.grad-plate-line > small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .grad-streak {
   display: inline-flex;
@@ -580,6 +586,9 @@ button.grad-cup {
 }
 .grad[data-layout='landscape'] {
   grid-template-columns: auto minmax(0, 1fr);
+}
+.grad[data-layout='landscape'] .grad-plaque-score {
+  max-width: 300px;
 }
 .grad[data-layout='landscape'] > :is(.grad-duel, .grad-dock) {
   grid-column: 1 / -1;
