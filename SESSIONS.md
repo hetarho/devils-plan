@@ -146,6 +146,7 @@
 | T304 | legend | gusta-session-start-legend-ed819827 | 95cc7c923cb5 | 2026-12-09T13:11Z |
 
 ## log
+- 261209 gusta-update-ssot GAMES start: GAMES-10 spot layered scenes
 - 261209 T304 done
 - 261209 sketch spot-more-places start: free layered scenes instead of the 4x4 grid
 - 261209 T310 done
@@ -165,4 +166,3 @@
 - 261209 T295 finding applied in GAMES r43 (36c551f4)
 - 261209 T295 finding applied in GAMES r43 (6cbd159a)
 - 261209 T295 finding applied in GAMES r43 (1e395e29)
-- 261209 T295 finding applied in GAMES r43 (0607c92b)
