@@ -2,14 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { BOT_LEVEL_IDS, type BotLevel } from '../../src/bots.ts';
 import { BROADCAST_ROUNDS, GAME_BY_ID, gameOrigin } from '../../src/catalog.ts';
 import engine, {
+  bidOf,
   HOLD_BID,
   HOLD_LEVELS,
+  ownBudget,
+  sightOf,
   type HoldAction,
   type HoldSeat,
   type HoldState,
 } from '../../src/games/hold-bid.ts';
 import { GAME_LEVELS } from '../../src/levels.ts';
 import { loadEngine } from '../../src/registry.ts';
+import { createRng } from '../../src/rng.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 
 const { gatherMs, countMs, budgetMs, tenthMs, resultMs, auctions } = HOLD_BID;
@@ -356,6 +360,9 @@ describe('hold-bid bots', () => {
           expect(seat.budgetMs).toBeGreaterThanOrEqual(0);
           expect(seat.budgetMs % tenthMs).toBe(0);
           expect(seat.rank).toBeGreaterThanOrEqual(1);
+          // a computer's reckoning from its own bids and the announced results is what it really has left
+          expect(seat.bids).toHaveLength(auctions);
+          expect(ownBudget(seat.bids, state.history, seat.id)).toBe(seat.budgetMs);
         }
         expect(state.seats.reduce((sum, seat) => sum + seat.markers, 0)).toBe(
           state.history.filter((record) => record.winner !== null).length,
@@ -363,6 +370,76 @@ describe('hold-bid bots', () => {
       }
     });
   }
+
+  it('plans the first auction with 19 auctions left and the last with 1', () => {
+    const seats: SeatInfo[] = [
+      { name: '봇', bot: true, botDifficulty: 'normal' },
+      { name: '사람', bot: false },
+    ];
+    // the computer's bid is the first draw from the seed's generator
+    const first = engine.create({}, 4, seats, 0).state;
+    const opening = sightOf(first, seatAt(first, 0), 1);
+    expect(opening.left).toBe(auctions);
+    const firstBid = (first.auction.plans[0]?.releaseAt ?? 0) - first.auction.countEndsAt;
+    expect(firstBid).toBe(bidOf(createRng(4), opening));
+    expect(firstBid).not.toBe(bidOf(createRng(4), { ...opening, left: auctions + 1 }));
+
+    // the pause after auction 18, which no seat bid in: the next to open is the last
+    const pause = structuredClone(first);
+    pause.phase = 'result';
+    pause.dueAt = 50_000;
+    pause.auction.index = auctions - 1;
+    pause.history = Array.from({ length: auctions - 1 }, (_, index) => ({
+      auction: index + 1,
+      winner: null,
+      tenths: 0,
+    }));
+    seatAt(pause, 0).bids = Array.from({ length: auctions - 1 }, () => 0);
+    const last = advance(pause, 50_000);
+    expect(last.auction.index).toBe(auctions);
+    const closing = sightOf(last, seatAt(last, 0), auctions);
+    expect(closing.left).toBe(1);
+    const lastBid = (last.auction.plans[0]?.releaseAt ?? 0) - last.auction.countEndsAt;
+    expect(lastBid).toBe(bidOf(structuredClone(pause.rng), closing));
+    expect(lastBid).not.toBe(bidOf(structuredClone(pause.rng), { ...closing, left: 2 }));
+  });
+
+  it('bids from its own bids and the announced results, never from its hidden balance', () => {
+    // one computer of every level at one table
+    const seats: SeatInfo[] = BOT_LEVEL_IDS.map((level) => ({
+      name: level,
+      bot: true,
+      botDifficulty: level,
+    }));
+    const step = engine.create({}, 21, seats, 0);
+    let state = step.state;
+    let next = step.deadline;
+    const planned = new Set<number>();
+    while (state.phase !== 'finished') {
+      if (next === null) throw new Error('the match stalled');
+      if (state.phase === 'result') {
+        // in each pause a seat's reckoning is its real balance, and changing only the hidden balances leaves the
+        // next auction's plans as they were
+        for (const seat of state.seats) {
+          expect(sightOf(state, seat, state.auction.index + 1).budgetMs).toBe(seat.budgetMs);
+        }
+        const hidden = structuredClone(state);
+        for (const seat of hidden.seats) {
+          if (seat.budgetMs >= 2 * tenthMs) {
+            seat.budgetMs = Math.floor(seat.budgetMs / 2 / tenthMs) * tenthMs;
+          }
+        }
+        const plans = advance(state, next).auction.plans;
+        expect(advance(hidden, next).auction.plans).toEqual(plans);
+        plans.forEach((plan, index) => plan && planned.add(index));
+      }
+      const moved = engine.advance(state, next);
+      state = moved.state;
+      next = moved.deadline;
+    }
+    // every level bid after a pause at least once, so each was compared
+    expect(planned.size).toBe(BOT_LEVEL_IDS.length);
+  });
 
   it('lets expert take more 표식 than beginner in at least 7 of 10 seeded two-seat matches', () => {
     let wins = 0;

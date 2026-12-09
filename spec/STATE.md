@@ -51,7 +51,6 @@
 | T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T301 T304 T306 | todo | - |
 | T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
-| T324 | Fix review findings of T306 | ARCH | - | todo |
 | T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
 | T313 | Spot the Difference: layered scene format and its build tool | GAMES DESIGN | - | todo | - |
 | T314 | Spot the Difference: the campsite redrawn as a layered scene | GAMES DESIGN | T313 | todo | - |
@@ -66,7 +65,7 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 
 ## next
-- gusta-implement-task T324 T325
+- gusta-implement-task T325
 - gusta-implement-task T294 T301
 - gusta-implement-task T271
 - gusta-implement-task T320 T321

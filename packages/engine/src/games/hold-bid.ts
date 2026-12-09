@@ -63,6 +63,11 @@ export interface HoldSeat {
   rank?: number | undefined;
   /** A person who walked out; the seat passes every auction that is left. */
   left?: boolean | undefined;
+  /**
+   * A computer's own bid in each auction so far, in ms, 0 for a pass: what it did, which it remembers. Its decisions
+   * read what it has left from these and the public record, never from `budgetMs`. Empty for a person.
+   */
+  bids: number[];
 }
 
 /** What a computer seat chose when the auction opened: when it presses and when it lets go. */
@@ -167,10 +172,15 @@ const canHold = (seat: HoldSeat) => !seat.left && seat.budgetMs >= HOLD_BID.tent
 
 // ── what a computer seat may see ─────────────────────────────────────────────────────────────────────────────
 
-/** The seat's own budget and markers and the public record: the winners and how long each auction ran. */
-interface Sight {
+/**
+ * What a computer seat knows: what it has left as it worked out from its own bids, its markers, the auctions left and
+ * the public record, the winners and how long each auction ran. The real budget is hidden from its owner too (GAMES-28).
+ */
+export interface Sight {
   level: BotLevel;
+  /** What the seat has left by its own reckoning. */
   budgetMs: number;
+  /** The auctions left, the one being opened included. */
   left: number;
   markers: number;
   history: readonly AuctionRecord[];
@@ -178,11 +188,28 @@ interface Sight {
   self: string;
 }
 
-function sightOf(game: HoldState, seat: HoldSeat): Sight {
+/**
+ * What a seat has left from what it did and what was announced. A seat that wins pays the auction's running time,
+ * since the runner-up let go then; any other bid costs what the seat held, which is never longer than that time.
+ */
+export function ownBudget(
+  bids: readonly number[],
+  history: readonly AuctionRecord[],
+  self: string,
+): number {
+  return history.reduce<number>((left, record, index) => {
+    const ran = record.tenths * HOLD_BID.tenthMs;
+    const spent = record.winner === self ? ran : Math.min(bids[index] ?? 0, ran);
+    return Math.max(0, left - spent);
+  }, HOLD_BID.budgetMs);
+}
+
+/** What `seat` may see as auction `index` opens. */
+export function sightOf(game: HoldState, seat: HoldSeat, index: number): Sight {
   return {
     level: botLevel(seat, game.botDifficulty),
-    budgetMs: seat.budgetMs,
-    left: HOLD_BID.auctions - game.auction.index + 1,
+    budgetMs: ownBudget(seat.bids, game.history, seat.id),
+    left: HOLD_BID.auctions - index + 1,
     markers: seat.markers,
     history: game.history,
     seats: game.seats.map(({ id, markers }) => ({ id, markers })),
@@ -213,7 +240,7 @@ const roundToTenth = (ms: number) =>
   Math.max(HOLD_BID.tenthMs, Math.round(ms / HOLD_BID.tenthMs) * HOLD_BID.tenthMs);
 
 /** How long the seat bids, or null to pass; always a whole tenth within what the seat has left. */
-function bidOf(rng: RngState, sight: Sight): number | null {
+export function bidOf(rng: RngState, sight: Sight): number | null {
   const level = HOLD_LEVELS[sight.level];
   const draw = () => int(rng, 0, 999_999) / 1_000_000;
   let want: number;
@@ -266,9 +293,12 @@ function openAuction(game: HoldState, index: number, time: Millis): void {
   game.phase = 'auction';
   game.turn += 1;
   delete game.dueAt;
+  // the plans read the auction being opened, not `game.auction`, which is still the one before it; a seat that cannot
+  // press passes, as a person's view offers it no button
   auction.plans = game.seats.map((seat) => {
-    if (!seat.bot || !canHold(seat)) return null;
-    const bid = bidOf(game.rng, sightOf(game, seat));
+    if (!seat.bot) return null;
+    const bid = canHold(seat) ? bidOf(game.rng, sightOf(game, seat, index)) : null;
+    seat.bids.push(bid ?? 0);
     if (bid === null) return null;
     const wait = pressWait[botLevel(seat, game.botDifficulty)];
     return { holdAt: time + wait, releaseAt: auction.countEndsAt + bid, pressed: false };
@@ -519,6 +549,7 @@ function create(
       wins: [],
       holding: false,
       heldSince: null,
+      bids: [],
     })),
     auction: blankAuction(),
     history: [],
