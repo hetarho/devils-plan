@@ -53,8 +53,10 @@
 | T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
 | T306 | 버티는 손 engine, server hold timing, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
+| T311 | Fix review findings of T304 | ARCH | - | todo |
 
 ## next
+- gusta-implement-task T311
 - gusta-implement-task T306
 - gusta-implement-task T294 T301
 - gusta-implement-task T271
