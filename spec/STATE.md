@@ -56,7 +56,6 @@
 | T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
 | T306 | 버티는 손 engine, server hold timing, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
-| T316 | Spot the Difference: play the layered campsite | GAMES DESIGN ARCH | T315 | todo | - |
 | T317 | Spot the Difference: the calibration reference remembers things | GAMES | T316 | todo | - |
 | T318 | Spot the Difference: remove the grid scene code | GAMES | T317 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
@@ -67,7 +66,7 @@
 | T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
 
 ## next
-- gusta-implement-task T316
+- gusta-implement-task T317
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
