@@ -133,7 +133,7 @@ export type HoldAction = { type: 'hold' } | { type: 'release' };
 // runner-up. `fraction` bids a random share of what is left, at most `max`; `pace` bids about its budget over the
 // auctions that remain, with `noise` of spread, and passes when it has spent more than the even pace (`skipBehind`);
 // `allIn` is the chance that a seat which reads the public winners and sees it can match every rival's whole budget
-// bids that much. `normal` is tuned by T303 against GAMES-20.
+// bids that much. `normal` is tuned by T303 against GAMES-20 (spec/reports/261209-legcal.md).
 type HoldLevel =
   | { mode: 'fraction'; max: number }
   | {
@@ -146,11 +146,11 @@ type HoldLevel =
     };
 
 export const HOLD_LEVELS = levelTable<HoldLevel>({
-  beginner: { mode: 'fraction', max: 1 },
-  easy: { mode: 'fraction', max: 0.4 },
-  normal: { mode: 'pace', noise: 0.5, boost: 1, skipBehind: true, allIn: 0 },
-  hard: { mode: 'pace', noise: 0.3, boost: 1.15, skipBehind: true, allIn: 0 },
-  expert: { mode: 'pace', noise: 0.15, boost: 1.3, skipBehind: false, allIn: 0.75 },
+  beginner: { mode: 'fraction', max: 0.03 },
+  easy: { mode: 'fraction', max: 0.07 },
+  normal: { mode: 'pace', noise: 0.5, boost: 0.28, skipBehind: true, allIn: 0 },
+  hard: { mode: 'pace', noise: 0.3, boost: 0.8, skipBehind: true, allIn: 0 },
+  expert: { mode: 'pace', noise: 0.15, boost: 0.5, skipBehind: false, allIn: 0.75 },
 });
 
 /** How soon after the auction opens a computer presses, by level: it is in time but not instant. */

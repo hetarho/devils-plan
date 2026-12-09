@@ -114,10 +114,10 @@ export type LoneAction =
 
 // How a computer plays (GAMES-11): the temperature of its choices in points of expected score (infinite is a
 // random legal choice) and whether it reads the two cards each rival put out before it keeps one. `normal` is
-// tuned by T303 against GAMES-20.
+// tuned by T303 against GAMES-20 (spec/reports/261209-legcal.md).
 export const LONE_LEVELS = levelTable<{ temperature: number; readsReveal: boolean }>({
   beginner: { temperature: Number.POSITIVE_INFINITY, readsReveal: false },
-  easy: { temperature: 3, readsReveal: false },
+  easy: { temperature: 12, readsReveal: false },
   normal: { temperature: 1.2, readsReveal: false },
   hard: { temperature: 0.6, readsReveal: true },
   expert: { temperature: 0.3, readsReveal: true },

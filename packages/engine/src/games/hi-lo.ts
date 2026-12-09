@@ -371,21 +371,21 @@ export interface HiLoLevel {
 export const HI_LO_LEVELS = levelTable<HiLoLevel>({
   beginner: { search: 4, side: 'random', swing: 0, raise: 2, call: 0, noise: 0.5, readOpen: false },
   easy: {
-    search: 24,
+    search: 8,
     side: 'random',
     swing: 0,
     raise: 0.85,
-    call: 0.1,
+    call: 0,
     noise: 0.35,
     readOpen: false,
   },
   normal: {
-    search: 150,
+    search: 40,
     side: 'best',
     swing: 0.35,
     raise: 0.7,
     call: 0.2,
-    noise: 0.25,
+    noise: 0.35,
     readOpen: false,
   },
   hard: {
