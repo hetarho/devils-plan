@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T13:36Z | T314 | gusta-session-start-spotlay-355c2532 | 1aed3acb64ac | 5449902dc7a1e349fdc4e5bf |
 | gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:32Z | 2026-12-09T13:54Z | T323 | gusta-session-start-gradart-4d1ccd6d | 165c0ab7de25 | ab522b7783aec98fbaa02857 |
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T13:48Z | T324 | gusta-session-start-legend-ed819827 | ee760bd7b757 | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T13:56Z | - | gusta-session-start-legend-ed819827 | ee760bd7b757 | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -163,8 +163,10 @@
 | T320 | gradart | gusta-session-start-gradart-4d1ccd6d | a6b08e5 | 2026-12-09T13:42Z |
 | T321 | gradart | gusta-session-start-gradart-4d1ccd6d | fe52d75928e1 | 2026-12-09T13:47Z |
 | T322 | gradart | gusta-session-start-gradart-4d1ccd6d | 80d6e8c33f0c | 2026-12-09T13:53Z |
+| T324 | legend | gusta-session-start-legend-ed819827 | ee760bd7b757 | 2026-12-09T13:56Z |
 
 ## log
+- 261209 T324 done
 - 261209 T322 done
 - 261209 T321 done
 - 261209 gusta-update-ssot GAMES r45 (GAMES-14 season 2 expert bar, shared first place, four-seat site rule); gusta-create-task T325
@@ -184,4 +186,3 @@
 - 261209 gusta-update-ssot GAMES start: GAMES-10 spot layered scenes
 - 261209 T304 done
 - 261209 sketch spot-more-places start: free layered scenes instead of the 4x4 grid
-- 261209 T310 done
