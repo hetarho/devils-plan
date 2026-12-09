@@ -8,6 +8,7 @@
 - task T315: completed · claude/sonnet@high (d9c44341606a)
 - task T316: completed · claude/opus@medium (1252ed7211cf)
 - task T317: completed · claude/sonnet@medium (e5d696853329)
+- task T318: completed · claude/haiku@high (e00bf481cb14)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -98,6 +99,7 @@
 - 261209 decided T327: 그라데이션 배치 수정(소유자 검수 F1~F8)을 몇 태스크로? → 둘: T327 머리(점수판·명패·받침 이름·음영 글자, F1 F4 F5 F7 F8) 뒤 T328 대결 크기(컵·큐브 크기, 폰 가로 배치, 세로 배분, F2 F3 F6 + F1~F8 전체 probe). 대안: 한 태스크. 이유: 같은 두 파일이지만 60분 단위 안에 probe(2.5분/회)를 여러 번 돌리며 끝내려면 관심사별로 나누는 편이 안전하다.
 - 261209 decided T327: 그라데이션 배치 수정에 새 그림(가로 테이블 판·큰 명패)을 그릴까? → 그리지 않는다: 기존 gradation-table-atlas의 duel-plaque·seat-plate*를 글자 상자에 맞춰(셀 안 물체 경계를 상자에 맞추는 background 크기·위치) 쓴다. 대안: Codex ImageGen으로 가로로 긴 판·명패 추가(T321 방식). 이유: F1·F4는 그림이 아니라 크기 지정 문제이고, 새 atlas는 시간·검수가 더 든다. 늘린 그림이 어색하면 /gusta-sketch로 그림 추가를 정한다.
 - 261209 decided T327: 요청이 숫자로 정하지 않은 기준 → 음영 글자·남은 컵 줄은 390폭 12px 이상·1024폭 이상 14px 이상(상아색/먹색+받침이나 그림자), 대결 묶음은 1280×800·1024×768에서 테이블 영역의 제한 축 85% 이상, 390×844 대기·공개 화면 아래 빈 띠는 테이블 높이 15% 이하, 독 큐브는 390폭에서 5×2 두 줄로 44px 확보, 폰 가로는 data-layout=landscape(가림막 좌우·받침 가운데). 대안: 더 느슨/엄격한 숫자, 큐브 한 줄 가로 스크롤(DESIGN-7 위반이라 제외). 이유: 소유자가 준 44/36/64px 기준과 F6·F7 서술을 재현 가능한 숫자로 옮김.
+- 261209 decided GAMES-26 T301: 하나와 스물 gaps the source leaves open → 연산 카드(더하기·빼기·나누기)는 라운드마다 자리에 돌아오고 곱하기는 덱으로 돌아감; 루트·곱하기로 받는 추가 숫자 카드는 공개; 곱하기를 받은 자리가 버릴 카드를 직접 고르고 시간이 다 되면 받은 곱하기를 버림; 하이·로우 모두 비면(전원 실격·스윙 전부 실패) 판돈을 남은 자리에 균등 환급; 동점 분배의 나머지 칩은 버림 (alt: 연산 카드 영구 소모 | 추가 숫자 비공개 | 시간 초과 시 더하기 버림)
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
