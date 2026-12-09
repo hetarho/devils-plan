@@ -45,10 +45,6 @@
 | T290 | Audit the complete expanded word score edition | GAMES | T289 | todo | - |
 | T291 | Compare behavior across the expanded word score edition | GAMES | T290 | todo | - |
 | T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
-| T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
-| T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 T331 T329 | todo | - |
-| T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 T331 | todo | - |
-| T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 T331 | todo | - |
 | T313 | Spot the Difference: layered scene format and its build tool | GAMES DESIGN | - | todo | - |
 | T314 | Spot the Difference: the campsite redrawn as a layered scene | GAMES DESIGN | T313 | todo | - |
 | T315 | Spot the Difference: dealing a layered scene | GAMES | T313 T314 | todo | - |
@@ -64,7 +60,6 @@
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
 
 ## next
-- gusta-implement-task T294
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
 - gusta-implement-task T313

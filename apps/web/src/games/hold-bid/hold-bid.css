@@ -1,0 +1,193 @@
+#game #variant-board:has(.hold-bid-table) {
+  box-sizing: border-box;
+  height: 100cqh;
+  padding: 0;
+}
+
+.hold-bid-table {
+  display: grid;
+  grid-template: 'board' auto 'button' auto 'seats' auto / minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: clamp(6px, 2cqh, 18px);
+  padding: clamp(8px, 2cqh, 20px) clamp(10px, 3cqw, 28px);
+  background: var(--theme-asset-image, linear-gradient(155deg, #59442c38, #11100ec2 65%));
+}
+
+.hold-bid-board {
+  grid-area: board;
+  display: grid;
+  gap: 4px;
+  width: min(100%, 22rem);
+  text-align: center;
+}
+
+.hold-bid-clock {
+  position: relative;
+  display: grid;
+  place-content: center;
+  isolation: isolate;
+  height: clamp(64px, 19cqh, 112px);
+  border-radius: 9px;
+  background: #d8b887;
+  color: #251b12;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.hold-bid-clock > .sprite,
+.hold-bid-button > .sprite {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.hold-bid-clock strong {
+  font-size: clamp(29px, 10cqh, 54px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hold-bid-result {
+  min-height: 1.35em;
+  margin: 0;
+  color: var(--ink-amber);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hold-bid-button {
+  grid-area: button;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 25cqh, 186px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff9ef;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 4px #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+.hold-bid-button[aria-pressed='true'] {
+  scale: 0.93;
+  filter: brightness(0.85);
+}
+
+.hold-bid-button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.hold-bid-button:focus-visible {
+  outline: 2px solid var(--ink-amber);
+  outline-offset: 3px;
+}
+
+.hold-bid-seats {
+  grid-area: seats;
+  display: grid;
+  width: min(100%, 54rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hold-bid-seat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 1px solid #dabd854d;
+  border-radius: 6px;
+  background: #15110ee0;
+  color: #fff0d8;
+  font-size: 13px;
+}
+
+.hold-bid-seat b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hold-bid-markers {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hold-bid-markers .sprite {
+  --sprite-size: 17px;
+}
+
+@container stage (min-width: 560px) {
+  .hold-bid-table {
+    grid-template: 'board button' auto 'seats seats' auto / minmax(0, 2fr) minmax(0, 1fr);
+    width: min(100%, 64rem);
+    justify-self: center;
+    align-items: center;
+  }
+
+  .hold-bid-seats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+:root[data-image-free] .hold-bid-clock,
+:root[data-image-free] .hold-bid-button,
+:root[data-image-free] .hold-bid-seat {
+  border: 1px solid var(--ink-amber);
+  background: var(--workspace-raised);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:root[data-image-free] .hold-bid-button {
+  background: var(--ink-amber);
+  color: var(--workspace-canvas);
+}
+
+:root[data-image-free] .hold-bid-markers .sprite {
+  border: 2px solid var(--ink-amber);
+  border-radius: 50%;
+}
+
+#game .table-layout:has(.hold-bid-table) > .answer-panel > #question:empty {
+  display: none;
+}
+
+/* Keep the status strip aligned when the public countdown gives way to elapsed time on the board. */
+@media (max-width: 1179px), (max-height: 599px) {
+  #game .table-layout:has(.hold-bid-table) > .answer-panel > #answer-clock[data-idle] {
+    order: -1;
+    inline-size: 7.8em;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
