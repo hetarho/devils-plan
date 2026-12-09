@@ -62,10 +62,8 @@
 | T341 | 하나와 스물 table: six seats, readable cards and the whole builder on the screen at every size | DESIGN GAMES PLAY ARCH | T338 T340 | todo | - |
 | T342 | Play shell for legend games: the whole origin line on a narrow screen, no standings that contradict the table | DESIGN GAMES PLAY | - | todo | - |
 | T343 | Picker: inductee captions read over their covers, a blocked legend card dimmed once | DESIGN GAMES | - | todo | - |
-| T344 | Fix review findings of T339 | ARCH | - | todo |
 
 ## next
-- gusta-implement-task T344
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
 - gusta-implement-task T313
