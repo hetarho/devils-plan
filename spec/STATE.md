@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
-| DESIGN | 16 | 16 | - | 0 |
-| GAMES | 47 | 47 | - | 0 |
+| DESIGN | 17 | 17 | - | 0 |
+| GAMES | 48 | 48 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -58,8 +58,16 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 | T327 | Gradation table header: score plaque, seat plates and labels that hold their text | DESIGN PLAY ARCH | - | todo | - |
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
+| T337 | 버티는 손: the last holding hand keeps spending until it lets go | GAMES ARCH | - | todo | - |
+| T338 | 하나와 스물: computers raise at most once a betting round, small in the first | GAMES ARCH | - | todo | - |
+| T339 | Re-measure the `normal` bots of 버티는 손 and 하나와 스물 after the rule and betting fixes | GAMES | T337 T338 | todo | - |
+| T340 | 외로운 숫자 table: seven seats, the hand and the keep choice on the screen at every size | DESIGN GAMES PLAY | - | todo | - |
+| T341 | 하나와 스물 table: six seats, readable cards and the whole builder on the screen at every size | DESIGN GAMES PLAY ARCH | T338 T340 | todo | - |
+| T342 | Play shell for legend games: the whole origin line on a narrow screen, no standings that contradict the table | DESIGN GAMES PLAY | - | todo | - |
+| T343 | Picker: inductee captions read over their covers, a blocked legend card dimmed once | DESIGN GAMES | - | todo | - |
 
 ## next
+- gusta-implement-task T337 T338
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
 - gusta-implement-task T313
