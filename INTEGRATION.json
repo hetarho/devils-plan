@@ -4191,11 +4191,74 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-spotlay-355c2532",
-      "head": "9bdc14681699919d9eb2558f70c96c0829a51a3d",
+      "head": "9eef4e74c72bd7bf56aae3ea03c3619a3ef0ff26",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T14:25:36.213Z",
-      "agentChecks": [],
+      "at": "2026-12-09T14:26:14.167Z",
+      "agentChecks": [
+        {
+          "id": "T314-in-game",
+          "scenario": "Review the layered campsite in the game after T316 is integrated.",
+          "steps": [
+            "Open Spot the Difference on the fixed integration candidate and inspect the campsite at phone and desktop sizes.",
+            "Play through a scene change and confirm the layered objects render and respond correctly."
+          ],
+          "expected": "The campsite renders as one natural scene, with readable changes and correct layered interaction.",
+          "observed": "Not run; no integration candidate or computer-use session was available in this unit.",
+          "evidence": [
+            "T314 archived as done@261209; task-tier unit tests and typecheck passed."
+          ],
+          "status": "not-run",
+          "reason": "Requires the capable host and the shared integration candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T316-frames",
+          "scenario": "Spot the Difference room game on the layered campsite: board layout through look, blank, mark and review at three viewports",
+          "steps": [
+            "E2E_PORT=4771 pnpm exec playwright test tests/e2e/games/spot-diff.spec.ts --project=chromium",
+            "At 390x664, 768x1024 and 1280x800 in each of observe, curtain, mark and review: read the board box once it is stable, check page and inner scroll, check the action button is in view, take a screenshot",
+            "At review, check the five .spot-place circles sit inside the board"
+          ],
+          "expected": "The board box is the same in all four phases at each size, nothing scrolls, the action button is in view, the campsite reads as one scene with overlapping things, and the review circles sit on the changed things",
+          "observed": "Passed in 17 s. Each size kept one board box (for example 338x253.5 at 390x664). Nothing scrolled. Five circles were inside the board. Screenshots show the composited campsite with overlapping things and circles on the changed things.",
+          "evidence": [
+            "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-spotlay-355c2532/22cdee6a-9abc-4df3-8089-9910fc0d974b/scratchpad/frames/spot-review-1280x800.png",
+            "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-spotlay-355c2532/22cdee6a-9abc-4df3-8089-9910fc0d974b/scratchpad/frames/spot-observe-390x664.png"
+          ],
+          "status": "pass",
+          "reason": "Headless Playwright frames in local Chromium, run by the implementer at task stage as the acceptance specifies",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementer",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T316-look",
+          "scenario": "Computer-use look at the layered campsite on the integration candidate",
+          "steps": [
+            "Open a Spot the Difference practice or room game on the integration candidate and look at the campsite through look, blank, mark and review on a phone size and a desktop size"
+          ],
+          "expected": "The campsite reads as one scene with overlapping things, review circles sit on changed things, and the board stays put",
+          "observed": "Not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration-stage computer-use look; this unit has no computer-use tool and no integration candidate",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     },
     "ab522b7783aec98fbaa02857": {
