@@ -135,6 +135,7 @@
 | T295 | legend | gusta-session-start-legend-ed819827 | 7ab15c847181 | 2026-12-09T11:54Z |
 
 ## log
+- 261209 gusta-create-task GAMES r43: T296 T301 T302 T303 revised, T304 T305 T306 T307 created, T297 T298 T299 T300 withdrawn with GAMES-24/25
 - 261209 T295 finding applied in GAMES r43 (919ba913)
 - 261209 T295 finding applied in GAMES r43 (c25f4bd8)
 - 261209 T295 finding applied in GAMES r43 (66e92c24)
@@ -154,4 +155,3 @@
 - 261209 plan-push b3a76e8: GAMES r42, DESIGN r14, T293-T303 on main
 - 261209 gusta-update-ssot GAMES r42 (GAMES-2✎ GAMES-14✎ GAMES-23+ GAMES-24+ GAMES-25+ GAMES-26+) DESIGN r14 (DESIGN-16+); gusta-create-task T293-T303 for the legend bundle; ideation legend-more-games opened
 - 261209 fix wall-clock: Wall Go shows the public turn clock to players and spectators (PLAY-12); found in the T248 observe acceptance
-- 261209 gusta-update-ssot GAMES DESIGN start (request: legend bundle of season 1-2 games)
