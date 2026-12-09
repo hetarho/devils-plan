@@ -26,11 +26,10 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T267 | Store and read versioned score rows in bounded local files | GAMES ARCH | T235 | todo | - |
 | T270 | Pin each active match to its scoring edition | GAMES ARCH | T267 T268 | todo | - |
 | T271 | Generate the complete scored 2,000-answer game edition | GAMES | T265 T266 T267 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T271 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T271 | todo | - |
 
 ## next
-- gusta-implement-task T267
+- gusta-implement-task T270 T271
