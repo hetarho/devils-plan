@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r46 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r47 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -286,9 +286,10 @@
   - Betting: a seat may check while nobody has bet in that betting round; otherwise it calls, raises or folds. A raise never takes the round's bet above the chip count of the seat with the fewest chips in the round. A betting step lasts 60 seconds; when it runs out the seat checks when it may and folds otherwise ← site rule.
   - After the second betting round each seat still in secretly sets a marker, 하이, 로우 or 스윙, and submits within 90 seconds one equation that uses every card it holds, each once; 스윙 submits two equations, one per side. A seat without an equation in time loses the round. Operators apply in the usual arithmetic order, 곱하기 and 나누기 before 더하기 and 빼기, with no grouping ← the cards carry no brackets. Values are real numbers; dividing by zero is invalid.
   - Reveal every equation and marker. The closest 하이 equation and the closest 로우 equation each take half the pot, an odd chip discarded; when every seat chose one side its winner takes the whole pot. A 스윙 seat must win both sides to take the whole pot; a 스윙 that loses either side loses both, and the sides are judged among the other seats ← the site's reading of the source.
-    - When only one side has a winning seat, that seat takes the whole pot. When no seat wins either side, because every seat missed its equation time or failed its 스윙, the pot goes back to no seat and carries into the next round's pot; a pot left when the match ends belongs to no one ← site rule: missing the time loses the round, so no losing seat gets its chips back.
+    - When only one side has a winning seat, that seat takes the whole pot. When no seat wins either side, because every seat missed its equation time or failed its 스윙, the pot goes back to no seat and carries into the next round's pot ← site rule: missing the time loses the round, so no losing seat gets its chips back.
   - Ties: on 하이 the seat whose largest number card is larger wins, on 로우 the seat whose smallest number card is smaller; the same number is split by tier, the higher tier on 하이 and the lower on 로우.
-  - Site rules: two to six seats; 20 chips to start; a seat at 0 chips is out; the match ends when one seat holds every chip or after 10 rounds, ranked by chips.
+  - Site rules: two to six seats; 20 chips to start; a seat at 0 chips is out; the match ends after 10 rounds or when fewer than two seats still playing have chips, ranked by chips.
+    - When the match ends that way before the 10th round, a carried pot goes to the one seat still playing with chips, as a round's last seat in takes the pot. After the 10th round, or with no seat still playing with chips, it belongs to no one ← site rule: no round is dealt to fewer than two seats, and the seat that stays in takes what the next round would give it.
     - Seats out at 0 chips rank below every seat with chips; a seat that went out in a later round ranks above one that went out earlier, and seats out in the same round share the rank ← site rule, so seats that go out early are not all tied last.
   - Bots: five levels by how many equations they search and how they bet, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hi-lo.ts`.
 
@@ -317,6 +318,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r47 261209 GAMES-26✎ the match ends when one seat holds every chip → when fewer than two seats still playing have chips; a carried pot at such an end before the 10th round: no one's → the one seat left with chips, no one's when none is left.
 - r46 261209 GAMES-23✎ a legend game in play, game information and results: named by its engine's game → by its entry with the entry's line; round slot: the shared lobby count → the game's own progress. GAMES-26✎ a pot no seat wins: undecided → carries into the next round, no one's at the end; seats out at 0 chips: ranked by chips → below seats with chips, a later exit above an earlier one.
 - r45 261209 GAMES-14✎ `expert` plays the lab search's move in every position → only on the season 3 rules, the same move for the same position on season 2 tables; a tied finished board on three or four seats gave 1 to the earliest seat → 0.5 to each tied winner, the season 3 three-seat first board unchanged. Four seats use the three-seat search and constants, a site rule.
 - r44 261209 GAMES-10✎ Spot the Difference: 4×4 regions in three states → 24–30 free, overlapping things in two or three states; shown part: whole regions → a window of the same share placed anywhere.
