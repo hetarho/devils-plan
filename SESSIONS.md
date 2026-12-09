@@ -119,6 +119,7 @@
 - 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
+- 261209 decided GAMES-23 GAMES-27 T304: Title of the season 2 day 1 prison match entry (broadcast 하나 빼기 / Remove One, both barred by GAMES-23) → 외로운 숫자, engine id lone-number: names the lowest-unique-number mechanic; alt: 둘 중 하나 (describes the two-cards-out step only) | 홀로 낮은 수 (awkward Korean)
 
 ## unlanded
 | id | tag | branch | commit | at |
