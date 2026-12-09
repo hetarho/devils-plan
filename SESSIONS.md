@@ -138,6 +138,7 @@
 - 261209 decided T321 DESIGN-17: 리소스 묶음 → atlas 두 장(각 4×4·셀 512): gradation-atlas(4음영×엎음/들림/씀 12칸, 놓을 곳, 빈 큐브, 다 쓴 큐브, 받침)과 gradation-table-atlas(가림막, 7칸 받침대, 명패 3상태, 선 표식, 연승 표식 2상태, 대기 표, 대결 점수판, 점수 핍 2상태, 라운드 트랙과 핍 2상태, 빈 리본). 효과는 fx atlas에 새 프레임 없이 기존 crown·laurel·trophy·burst 재사용. 대안: fx 프레임 추가(기존 프레임으로 충분해 보류).
 - 261209 decided T320 DESIGN-17: 전용 화면이 읽을 데이터 → 엔진 view에 선택 필드 table을 추가(gem-exchange 선례), boards·groups·수·결과는 그대로(T320). 숨김 정보는 보드와 같은 규칙: 받침의 상대 컵 숫자는 공개 때만, 관전자는 가림막 없음. 레거시 golden 비교에서는 table만 빼고, table이 보드와 일치하고 숨긴 숫자를 내보내지 않음을 새 테스트로 확인. 대안: 클라이언트가 보드의 한국어 문구를 파싱(승점·연승·남은 색이 문장 안에만 있고 문구가 바뀌면 깨져 기각).
 - 261209 decided T322 DESIGN-17: 화면 배치 → CUSTOM_SCREENS에 gradation 전용 화면(T322): 대결 두 자리의 가림막이 마주 보고 내 가림막이 가장 가깝게, 사이에 받침·7라운드 트랙·대결 점수판, 가장자리에 모든 자리 명패(승수·연승·대기 순서). 독에는 배열 중 큐브 0~9와 가림막 닫기. 현재 라운드 결과는 테이블, 지난 라운드·지난 대결 기록은 참고용이라 시트(DESIGN-7). 대안: 범용 렌더러에 atlas만 입히기(HIT 방식, 마주 보는 테이블 배치가 안 되어 기각).
+- 261209 decided T323 DESIGN-17: 나머지 공백 → 효과는 별도 태스크 T323(이전/다음 table 비교로 사건을 뽑는 순수 함수 + effects.ts 배너·버스트·소리, 터미널·에디터는 조용히, 모션 줄이기면 끝 상태만). 그림 없는 테마는 gradation.css 안 :root[data-image-free] 규칙으로(공유 image-free.css는 다른 세션과 충돌 피해 수정 안 함). e2e는 새 스위트 없이 기존 gradation.spec.ts 시나리오를 유지하고 접근 이름을 최대한 같게 해 로케이터만 고침, 브라우저 실행은 CI. 실행 추천: T320 claude/sonnet@high, T321 codex/gpt-6.2-sol@medium, T322 claude/opus@medium, T323 claude/sonnet@high.
 
 ## unlanded
 | id | tag | branch | commit | at |
