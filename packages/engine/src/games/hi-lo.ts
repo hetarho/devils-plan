@@ -295,6 +295,8 @@ export interface Reveal {
   pot: number;
   /** The seat that took the whole pot by folds or by a winning 스윙, else null. */
   whole: string | null;
+  /** The chips no seat won, carried into the next round's pot; at the match's end they belong to no one. */
+  carried: number;
   byFold: boolean;
   high: string[];
   low: string[];
@@ -566,9 +568,9 @@ function drawNumber(game: HiLoState): Card {
   return at(game.deck.splice(index, 1), 0);
 }
 
+/** Opens a round on top of the pot an earlier round carried, if any. */
 function startRound(game: HiLoState, time: Millis): void {
   game.round += 1;
-  game.pot = 0;
   game.last = null;
   game.deck = shuffle(game.rng, buildDeck());
   game.seats.forEach((seat, index) => {
@@ -697,7 +699,10 @@ function playBet(
     if (to > game.cap) return `이번 베팅은 ${String(game.cap)}칩까지만 올릴 수 있어요.`;
     pay(game, seat, to - seat.put);
     game.bet = to;
-    game.pending = tableOrder(game).filter((other) => other !== index);
+    // every other seat answers the raise, starting with the seat after the raiser in table order
+    const order = tableOrder(game);
+    const from = order.indexOf(index);
+    game.pending = [...order.slice(from + 1), ...order.slice(0, from)];
     game.log.push(`${format(seat)} ${String(to)}칩으로 레이즈`);
   } else {
     return UNAVAILABLE;
@@ -725,7 +730,14 @@ function settleByFold(game: HiLoState, time: Millis): boolean {
   if (inRound.length > 1) return false;
   const winner = at(game.seats, at(inRound, 0));
   const awards: Record<string, number> = { [winner.id]: game.pot };
-  finishRound(game, time, { whole: winner.id, byFold: true, high: [], low: [], awards });
+  finishRound(game, time, {
+    whole: winner.id,
+    carried: 0,
+    byFold: true,
+    high: [],
+    low: [],
+    awards,
+  });
   return true;
 }
 
@@ -869,13 +881,13 @@ function reveal(game: HiLoState, time: Millis): void {
     } else if (high.length || low.length) {
       const winners = high.length ? high : low;
       for (const entry of winners) give(entry.seat, Math.floor(game.pot / winners.length));
-    } else {
-      // every seat lost its round: the pot goes back to the seats still in, evenly
-      for (const index of inRound) give(index, Math.floor(game.pot / inRound.length));
     }
   }
+  // no seat won either side (every seat missed its time or failed its 스윙): the pot carries over
+  const carried = !sweep && !high.length && !low.length ? game.pot : 0;
   finishRound(game, time, {
     whole,
+    carried,
     byFold: false,
     high: high.map((entry) => at(game.seats, entry.seat).id),
     low: low.map((entry) => at(game.seats, entry.seat).id),
@@ -885,6 +897,7 @@ function reveal(game: HiLoState, time: Millis): void {
 
 interface Settlement {
   whole: string | null;
+  carried: number;
   byFold: boolean;
   high: string[];
   low: string[];
@@ -898,6 +911,7 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
     round: game.round,
     pot: game.pot,
     whole: settlement.whole,
+    carried: settlement.carried,
     byFold,
     high: settlement.high,
     low: settlement.low,
@@ -933,10 +947,10 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
   }
   const winners = game.seats.filter((seat) => (awards[seat.id] ?? 0) > 0).map(format);
   game.log.push(
-    `${String(game.round)}라운드 · ${winners.length ? `${winners.join(', ')} 승리` : '승자 없음'} · 판돈 ${String(game.pot)}칩`,
+    `${String(game.round)}라운드 · ${winners.length ? `${winners.join(', ')} 승리` : '승자 없음'} · 판돈 ${String(game.pot)}칩${settlement.carried ? ' 이월' : ''}`,
   );
   game.last = record;
-  game.pot = 0;
+  game.pot = settlement.carried;
   game.phase = 'reveal';
   game.actor = null;
   game.pending = [];
@@ -955,8 +969,10 @@ function afterReveal(game: HiLoState, time: Millis): void {
   startRound(game, time);
 }
 
-/** Ranks by chips; seats that ran out earlier rank lower, equal seats share the rank. */
+/** Ranks by chips; seats that ran out earlier rank lower, equal seats share the rank. A carried pot goes to no one. */
 function settleFinal(game: HiLoState): void {
+  if (game.pot > 0) game.log.push(`남은 판돈 ${String(game.pot)}칩은 아무에게도 가지 않음`);
+  game.pot = 0;
   const key = (seat: HiLoSeat) => [seat.chips, seat.out ?? Infinity] as const;
   const ordered = [...game.seats].sort((a, b) => {
     const [x, y] = [key(a), key(b)];

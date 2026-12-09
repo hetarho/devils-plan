@@ -94,6 +94,9 @@ describe('catalogue', () => {
     expect(
       gameOrigin({ ...entry, bundle: 'legend', season: 1, episode: 10, match: '6일차 메인 매치' }),
     ).toBe('시즌 1 · 10화 · 6일차 메인 매치');
+    // a match that ran over two episodes shows the range (T329)
+    expect(gameOrigin(game('hi-lo'))).toBe('시즌 1 · 10~11화 · 6일차 메인 매치');
+    expect(game('boundary-classic').lastEpisode).toBeUndefined();
   });
 
   it('keeps the id constants and regulation rounds', () => {

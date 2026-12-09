@@ -80,6 +80,8 @@ const formats: Readonly<Record<string, string>> = {
 export interface Game {
   readonly id: string;
   readonly episode: number;
+  /** The last episode of a reference match that runs over several, as 10~11화; absent for one episode. */
+  readonly lastEpisode?: number;
   readonly match: string;
   readonly name: string;
   readonly description: string;
@@ -351,6 +353,7 @@ interface LegendRow {
   readonly id: string;
   readonly season: 1 | 2;
   readonly episode: number;
+  readonly lastEpisode?: number;
   readonly match: string;
   readonly name: string;
   readonly description: string;
@@ -367,6 +370,7 @@ const legendRows: readonly LegendRow[] = [
     id: 'hi-lo',
     season: 1,
     episode: 10,
+    lastEpisode: 11,
     match: '6일차 메인 매치',
     name: '하나와 스물',
     description:
@@ -487,7 +491,12 @@ export function seatLimit(games: readonly string[]): number {
   );
 }
 
+/** The origin line under a title: the episode or episode range and the match, with the season for a legend entry. */
 export function gameOrigin(game: Game): string {
-  const origin = `${String(game.episode)}화 · ${game.match}`;
+  const episodes =
+    game.lastEpisode === undefined
+      ? String(game.episode)
+      : `${String(game.episode)}~${String(game.lastEpisode)}`;
+  const origin = `${episodes}화 · ${game.match}`;
   return game.bundle === 'legend' ? `시즌 ${String(game.season)} · ${origin}` : origin;
 }

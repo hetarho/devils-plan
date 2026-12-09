@@ -61,7 +61,6 @@
 | T321 | Gradation art: cups, cubes, screen, stand and seat plates | DESIGN GAMES | - | todo | - |
 | T322 | Gradation picture screen: cups, cubes, screen and stand on the table | DESIGN PLAY GAMES ARCH | T320 T321 | todo | - |
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
-| T329 | Fix review findings of T301 | ARCH | - | todo | - |
 | T330 | Season 2 Wall Go art: the fourth seat's green pawns | DESIGN | - | todo | - |
 | T331 | Legend games in the play shell: the entry's name and line, and the game's own progress | GAMES PLAY | - | todo | - |
 | T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
@@ -69,7 +68,6 @@
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
 
 ## next
-- gusta-implement-task T329
 - gusta-implement-task T331 T332 T330
 - gusta-implement-task T303
 - gusta-implement-task T294

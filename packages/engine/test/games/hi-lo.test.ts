@@ -296,6 +296,27 @@ describe('hi-lo betting', () => {
     expect(state.last?.byFold).toBe(true);
   });
 
+  it('answers a raise from the seat after the raiser in table order, again after a re-raise (T329)', () => {
+    let state = started(4);
+    expect(state.round).toBe(1);
+    expect(state.actor).toBe(0);
+    state = accept(state, 0, { type: 'check' }, 100);
+    state = accept(state, 1, { type: 'raise', to: 2 }, 100);
+    // seat 2 answers first, not seat 0 that checked before the raise
+    expect(state.pending).toEqual([2, 3, 0]);
+    expect(state.actor).toBe(2);
+    state = accept(state, 2, { type: 'raise', to: 3 }, 100);
+    expect(state.pending).toEqual([3, 0, 1]);
+    const order: number[] = [];
+    while (state.phase === 'bet' && state.betting === 1) {
+      const actor = state.actor ?? -1;
+      order.push(actor);
+      state = accept(state, actor, { type: 'call' }, 100);
+    }
+    expect(order).toEqual([3, 0, 1]);
+    expect(state.seats.map((seat) => seat.chips)).toEqual([16, 16, 16, 16]);
+  });
+
   it('opens a second betting round after the third open card', () => {
     let state = started(2);
     for (const seat of state.seats)
@@ -784,13 +805,72 @@ describe('hi-lo swing', () => {
     expect(state.last?.whole).toBeNull();
   });
 
-  it('returns the pot evenly when every seat lost its round', () => {
+  /** Advances past the reveal pause into whatever follows it. */
+  const nextRound = (state: HiLoState): HiLoState => engine.advance(state, state.dueAt ?? 0).state;
+
+  it('carries the pot into the next round when every seat missed its equation time (GAMES-26 r46)', () => {
     let state = checkToEquations(started(2), 1000);
     state.pot = 6;
     const before = state.seats.map((seat) => seat.chips);
     state = engine.advance(state, 1000 + HI_LO.equationMs).state;
     expect(state.phase).toBe('reveal');
-    expect(state.seats.map((seat, index) => seat.chips - (before[index] ?? 0))).toEqual([3, 3]);
+    // nobody gets chips back: missing the time loses the round
+    expect(state.seats.map((seat, index) => seat.chips - (before[index] ?? 0))).toEqual([0, 0]);
+    expect(state.last).toMatchObject({ pot: 6, carried: 6, whole: null, high: [], low: [] });
+    expect(state.last?.seats.map((seat) => seat.award)).toEqual([0, 0]);
+    const next = nextRound(state);
+    expect(next.round).toBe(2);
+    expect(next.pot).toBe(6 + 2 * HI_LO.ante);
+  });
+
+  it('carries the pot when every 스윙 fails, and a pot left at the match end goes to no one (GAMES-26 r46)', () => {
+    let state = checkToEquations(started(2), 1000);
+    state.pot = 6;
+    // seat 0 is closest on 하이 and seat 1 on 로우: neither swing wins both sides, so both lose both
+    deal(state, 0, [num(10), num(10, 'silver'), num(1), num(0, 'black')]);
+    deal(state, 1, [num(3), num(2), num(1, 'silver'), num(0, 'gold')]);
+    const before = state.seats.map((seat) => seat.chips);
+    state = accept(state, 0, swingMove(), 2000);
+    state = accept(
+      state,
+      1,
+      {
+        type: 'submit',
+        marker: 'swing',
+        high: ids(
+          num(3),
+          op(1, 'plus'),
+          num(2),
+          op(1, 'divide'),
+          num(1, 'silver'),
+          op(1, 'minus'),
+          num(0, 'gold'),
+        ),
+        low: ids(
+          num(3),
+          op(1, 'minus'),
+          num(2),
+          op(1, 'plus'),
+          num(0, 'gold'),
+          op(1, 'divide'),
+          num(1, 'silver'),
+        ),
+      },
+      2000,
+    );
+    expect(state.phase).toBe('reveal');
+    expect(state.seats.map((seat, index) => seat.chips - (before[index] ?? 0))).toEqual([0, 0]);
+    expect(state.last).toMatchObject({ carried: 6, whole: null, high: [], low: [] });
+    const next = nextRound(state);
+    expect(next.round).toBe(2);
+    expect(next.pot).toBe(6 + 2 * HI_LO.ante);
+    // the same carry on the last round: the match ends and no seat takes the pot
+    const last = structuredClone(state);
+    last.round = HI_LO.rounds;
+    const finished = nextRound(last);
+    expect(finished.phase).toBe('finished');
+    expect(finished.pot).toBe(0);
+    expect(finished.seats.map((seat) => seat.chips)).toEqual(state.seats.map((seat) => seat.chips));
   });
 });
 
@@ -922,6 +1002,24 @@ describe('hi-lo match', () => {
     expect(current.ranked[0]).toBe('p0');
   });
 
+  it('ranks seats out at 0 chips below every seat with chips, a later exit above an earlier one (GAMES-26 r46)', () => {
+    let state = engine.create({}, 5, seatsOf(5, 'normal'), 0).state;
+    const chips = [30, 5, 0, 0, 0];
+    const out = [undefined, undefined, 3, 5, 3];
+    state.seats.forEach((seat, index) => {
+      seat.chips = chips[index] ?? 0;
+      seat.out = out[index];
+    });
+    state.round = HI_LO.rounds;
+    state.phase = 'reveal';
+    state.dueAt = 100;
+    state = engine.advance(state, 100).state;
+    expect(state.phase).toBe('finished');
+    expect(state.ranked).toEqual(['p0', 'p1', 'p3', 'p2', 'p4']);
+    // seats out in the same round share the rank
+    expect(state.seats.map((seat) => seat.rank)).toEqual([1, 2, 4, 3, 4]);
+  });
+
   it('is deterministic and the same whether a call is late or stepped', () => {
     const first = engine.create({}, 21, seatsOf(4, 'hard'), 0);
     const stepped = runOut(first.state, first.deadline);
@@ -1005,7 +1103,8 @@ describe('hi-lo catalogue entry', () => {
       minSeats: 2,
       cover: '/assets/covers/hi-lo.webp',
     });
-    expect(game && gameOrigin(game)).toBe('시즌 1 · 10화 · 6일차 메인 매치');
+    // the match ran over episodes 10 and 11 (GAMES-23, T329)
+    expect(game && gameOrigin(game)).toBe('시즌 1 · 10~11화 · 6일차 메인 매치');
     expect(game?.inducted).toBeTruthy();
     expect(BROADCAST_ROUNDS['hi-lo']).toBe(10);
     expect(GAME_LEVELS['hi-lo']).toEqual({ none: true });
