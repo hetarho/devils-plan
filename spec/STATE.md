@@ -26,7 +26,7 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T271 | Generate the first resumable cloze partition for the expanded word edition | GAMES | T265 T266 T267 | doing@261209.hwdir | - |
+| T271 | Generate the first resumable cloze partition for the expanded word edition | GAMES | T265 T266 T267 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T292 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
 | T275 | Wall Go: port the measured tree search into the engine | GAMES ARCH | - | todo | - |
