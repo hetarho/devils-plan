@@ -339,28 +339,34 @@ describe('Hidden Word history across restores (ARCH-9)', () => {
     expect(room.wordDeals).toEqual([dealt]);
   });
 
-  it('writes the room and its history in one row and reads both back from PostgreSQL', async () => {
-    const db = drizzle(new PGlite());
-    await migrate(db, {
-      migrationsFolder: fileURLToPath(new URL('../../drizzle', import.meta.url)),
-    });
-    const clock = manualTimerClock(START);
-    const store = await pgStore(db, { clock });
-    const made = build({ store });
-    const { room, a } = made.casual();
-    for (let start = 0; start < 2; start += 1) {
-      a.send({ type: 'room.start', game: WORD_GAME });
-      if (start === 0) {
-        finish(room);
-        a.send({ type: 'room.rematch' });
+  // PGlite boots and migrates per test: about 3 s alone, over 5 s under the parallel suite.
+  it(
+    'writes the room and its history in one row and reads both back from PostgreSQL',
+    { timeout: 30_000 },
+    async () => {
+      const db = drizzle(new PGlite());
+      await migrate(db, {
+        migrationsFolder: fileURLToPath(new URL('../../drizzle', import.meta.url)),
+      });
+      const clock = manualTimerClock(START);
+      const store = await pgStore(db, { clock });
+      const made = build({ store });
+      const { room, a } = made.casual();
+      for (let start = 0; start < 2; start += 1) {
+        a.send({ type: 'room.start', game: WORD_GAME });
+        if (start === 0) {
+          finish(room);
+          a.send({ type: 'room.rematch' });
+        }
       }
-    }
-    await store.flush();
-    const reread = await pgStore(db, { clock });
-    const saved = reread.rooms().find((entry) => entry.code === room.code) as ModeRoom | undefined;
-    expect(saved?.wordDeals).toEqual(room.wordDeals);
-    expect(saved?.wordDeals).toHaveLength(2);
-    // The saved history ends with the deal of the saved match: one write holds both.
-    expect(saved?.wordDeals?.at(-1)).toEqual(dealtWords(WORD_GAME, saved?.match?.state));
-  });
+      await store.flush();
+      const reread = await pgStore(db, { clock });
+      const saved = reread.rooms().find((entry) => entry.code === room.code) as
+        ModeRoom | undefined;
+      expect(saved?.wordDeals).toEqual(room.wordDeals);
+      expect(saved?.wordDeals).toHaveLength(2);
+      // The saved history ends with the deal of the saved match: one write holds both.
+      expect(saved?.wordDeals?.at(-1)).toEqual(dealtWords(WORD_GAME, saved?.match?.state));
+    },
+  );
 });

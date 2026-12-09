@@ -71,7 +71,11 @@ const deal = (step: number, seed: number) =>
       .panels[0],
   );
 
-describe('vault key shapes by step', () => {
+// The 200-seed sweeps deal 800–1,000 panels; under the parallel suite they pass 5 s in total
+// while each deal stays far inside the 50 ms bound asserted below.
+const SWEEP_TIMEOUT = 30_000;
+
+describe('vault key shapes by step', { timeout: SWEEP_TIMEOUT }, () => {
   it('holds the five shapes, flips and panel sizes in the level table', () => {
     const rows = STEPS.map((step) => levelValues('vault', String(step)));
     expect(rows.map((row) => row.keyShape)).toEqual([
