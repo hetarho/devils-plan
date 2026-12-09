@@ -88,9 +88,10 @@ Agent acceptance — review missing or incorrect criteria.
 | T275-final-gate / integration / capable host (required) | Full workspace suite on the integration candidate | pnpm test on the shared final candidate | Typecheck, lint, format check and all Vitest projects pass | Not run in this unit |  | not-run |
 | T276-full-gate / integration / host (required) | The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist | Run pnpm test on the final integration candidate<br>Read the E2E workflow result for the pushed commit | pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions | Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed. | spec/tasks/done/T276.wall-expert-search.md result verified line | not-run |
 <!-- gusta:agent-acceptance:end -->
-- time: 29m — planning 6m/1, implementation 20m/2 (model 17m, task checks 3m), gate 0m, CI 0m, host 2m; slowest T276 11m; input 16.6M tokens, cache read 98%
+- shared integration: unregistered-sessions (-); full verification is not repeated automatically.
+- time: 29m — planning 6m/1, implementation 20m/2 (model 17m, task checks 3m), gate 0m, CI 0m, host 3m; slowest T276 11m; input 16.6M tokens, cache read 98%
 - task checks: 5 runs, 3m; avg over 60s: `pnpm exec vitest run packages/engine/test/games/boundary.test.ts packages/engine/test/golden.test.ts packages/engine/test/calibration.test.ts apps/server/src/match apps/server/src/ws/ws.test.ts` avg 76s ×2 — suggested for the batch gate (inbox)
 
 ## next
-- loop stopped: scope-done
+- loop stopped: integration-waiting
 - verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
