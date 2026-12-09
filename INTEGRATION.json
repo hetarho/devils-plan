@@ -3911,8 +3911,8 @@
       "branch": "gusta-session-start-legend-ed819827",
       "head": "2eb1f1e6b6ab57e177de18a9756c6d2532f43219",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T13:47:20.499Z",
+      "status": "paused",
+      "at": "2026-12-09T13:47:23.174Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
