@@ -125,6 +125,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261209 plan-push b3a76e8: GAMES r42, DESIGN r14, T293-T303 on main
 - 261209 gusta-update-ssot GAMES r42 (GAMES-2✎ GAMES-14✎ GAMES-23+ GAMES-24+ GAMES-25+ GAMES-26+) DESIGN r14 (DESIGN-16+); gusta-create-task T293-T303 for the legend bundle; ideation legend-more-games opened
 - 261209 fix wall-clock: Wall Go shows the public turn clock to players and spectators (PLAY-12); found in the T248 observe acceptance
 - 261209 gusta-update-ssot GAMES DESIGN start (request: legend bundle of season 1-2 games)
@@ -144,4 +145,3 @@
 - 261209 ideation hidden-word-variety converted
 - 261209 gusta-create-task GAMES start
 - 261209 gusta-update-ssot GAMES-16 GAMES-22 start
-- 261209 sketch hidden-word-variety start
