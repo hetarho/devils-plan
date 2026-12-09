@@ -8,6 +8,7 @@ import { BID, LINES, TARGET, emptyLine, legalBids, legalLines, type Board, type 
 import { act, advance, engine, roomSeat, toBoard, type GomokuState } from './engine.ts';
 import { LEVELS, botTurn, drawFrom, type Level } from './expert.ts';
 import model, { BOOK_ROUNDS } from './model.ts';
+import { resolve } from './players.ts';
 
 export type GomokuStrategy = Strategy<Board, Turn>;
 
@@ -46,23 +47,10 @@ export async function player(spec: string): Promise<GomokuStrategy | { level: st
     if (!LEVELS[level]) throw new Error(`unknown engine level ${level}`);
     return { level };
   }
-  if (spec === 'random') return randomStrategy;
-  if (spec.startsWith('core:')) {
-    const [name = '', query = ''] = spec.slice(5).split('?');
-    const base = LEVELS[name];
-    if (!base) throw new Error(`unknown level ${name}`);
-    const level: Level = { ...base };
-    for (const [field, value] of new URLSearchParams(query)) (level as unknown as Record<string, number>)[field] = Number(value);
-    return { name: spec, decide: (board, { random }) => botTurn(board, level, drawFrom(random)) };
-  }
   if (spec.startsWith('direct?')) return { ...(await direct(lab, Object.fromEntries(new URLSearchParams(spec.slice(7))))), name: spec };
   if (spec.startsWith('choose?')) return { ...(await chooser(lab, Object.fromEntries(new URLSearchParams(spec.slice(7))))), name: spec };
-  const [file, query = ''] = spec.split('?');
-  const module = (await import(new URL(`./strategies/${String(file)}.ts`, import.meta.url).href)) as {
-    default: GomokuStrategy | ((params: Record<string, string>) => GomokuStrategy);
-  };
-  const made = typeof module.default === 'function' ? module.default(Object.fromEntries(new URLSearchParams(query))) : module.default;
-  return { ...made, name: spec };
+  // everything that needs no engine and no model call lives in players.ts, which a demo page loads by itself
+  return resolve(spec, { outer: (inner) => player(inner) as Promise<GomokuStrategy> });
 }
 
 /** The book marks a line inside the central 9×9 and gives every point a bid of 1 to 3 from each seat. */
@@ -187,6 +175,25 @@ const lab: GameLab<Board, Turn> = {
     return made;
   },
   model,
+  // candidates for the difficulty ladder (levels.ts), each family weakest first
+  levels: {
+    pool: [
+      'level:beginner=core:beginner',
+      'level:easy=core:easy',
+      'level:normal=core:normal',
+      'level:hard=core:hard',
+      'level:expert=core:expert',
+      'slip:s60=weaken?p=0.6&how=random&of=champion',
+      'slip:s30=weaken?p=0.3&how=random&of=champion',
+      'slip:s10=weaken?p=0.1&how=random&of=champion',
+      'algorithm:random=random',
+      'algorithm:greedy=greedy',
+      'algorithm:exploit=exploit',
+      'algorithm:mixer=mixer',
+      'algorithm:champion=champion',
+    ],
+    names: ['beginner', 'easy', 'normal', 'hard', 'expert'],
+  },
   sets: {
     // the champion's first three choices: its most likely bids in order (k=1 draws from its mix), its best lines
     top3: ['champion?k=1', 'champion?k=2', 'champion?k=3'],

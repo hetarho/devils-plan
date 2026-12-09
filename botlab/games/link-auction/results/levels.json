@@ -1,0 +1,1066 @@
+{
+ "game": "link-auction",
+ "seats": 2,
+ "made": "2026-12-09T04:01:17.563Z",
+ "settings": {
+  "pairs": 8,
+  "confirmPairs": 40,
+  "seed": 501,
+  "budgetMs": 100,
+  "opening": "book",
+  "maxMs": 300,
+  "tableRounds": 0
+ },
+ "candidates": [
+  {
+   "family": "level",
+   "name": "beginner",
+   "spec": "core:beginner",
+   "rating": -631.4581562675936,
+   "low": -773.4889990551193,
+   "high": -559.3238501970266,
+   "games": 192,
+   "meanMs": 0.09979295588235573,
+   "cpuMs": 0.12770208728652743,
+   "maxMs": 5.050536000000022,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "level",
+   "name": "easy",
+   "spec": "core:easy",
+   "rating": -104.97277394224518,
+   "low": -162.09890662823858,
+   "high": -61.69754479237483,
+   "games": 192,
+   "meanMs": 0.11520284582541934,
+   "cpuMs": 0.1269492409867172,
+   "maxMs": 5.161473999999998,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "level",
+   "name": "normal",
+   "spec": "core:normal",
+   "rating": -39.58755766915223,
+   "low": -82.73209109879542,
+   "high": 5.114754559742591,
+   "games": 192,
+   "meanMs": 0.1029391634438293,
+   "cpuMs": 0.10904926335174957,
+   "maxMs": 0.5649899999998524,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "level",
+   "name": "hard",
+   "spec": "core:hard",
+   "rating": 184.29954307460054,
+   "low": 143.880732578764,
+   "high": 235.15064733367205,
+   "games": 192,
+   "meanMs": 0.09635464624035754,
+   "cpuMs": 0.10006364712847841,
+   "maxMs": 0.6609690000004775,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "level",
+   "name": "expert",
+   "spec": "core:expert",
+   "rating": 152.5198340058796,
+   "low": 115.08243619105214,
+   "high": 197.14001391418594,
+   "games": 192,
+   "meanMs": 0.09420497355093874,
+   "cpuMs": 0.09945385481148003,
+   "maxMs": 1.2273439999999027,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "slip",
+   "name": "s60",
+   "spec": "weaken?p=0.6&how=random&of=champion",
+   "rating": -281.4835285587216,
+   "low": -376.6633331480629,
+   "high": -205.65286594401587,
+   "games": 192,
+   "meanMs": 3.438571861838092,
+   "cpuMs": 3.5679933049300074,
+   "maxMs": 46.72305699999998,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "slip",
+   "name": "s30",
+   "spec": "weaken?p=0.3&how=random&of=champion",
+   "rating": 81.1476192019081,
+   "low": 32.7056679430407,
+   "high": 128.58522339293665,
+   "games": 192,
+   "meanMs": 5.383618192044926,
+   "cpuMs": 5.447294289897515,
+   "maxMs": 35.900937,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "slip",
+   "name": "s10",
+   "spec": "weaken?p=0.1&how=random&of=champion",
+   "rating": 288.2546179548864,
+   "low": 224.31890661770151,
+   "high": 352.1484280651822,
+   "games": 192,
+   "meanMs": 6.3597190154206915,
+   "cpuMs": 6.389517275034161,
+   "maxMs": 41.36669299999994,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "algorithm",
+   "name": "random",
+   "spec": "random",
+   "rating": -691.0529308828579,
+   "low": -832.1147406503627,
+   "high": -616.4639078664524,
+   "games": 192,
+   "meanMs": 0.026188920308498554,
+   "cpuMs": 0.02636614028644878,
+   "maxMs": 0.5273140000008425,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "algorithm",
+   "name": "greedy",
+   "spec": "greedy",
+   "rating": -89.67163550105678,
+   "low": -148.85464469764648,
+   "high": -35.00175871546359,
+   "games": 192,
+   "meanMs": 0.19571001179939648,
+   "cpuMs": 0.20435766961651927,
+   "maxMs": 1.1723070000007283,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "algorithm",
+   "name": "exploit",
+   "spec": "exploit",
+   "rating": 299.7379457819407,
+   "low": 242.91377169248474,
+   "high": 368.3440801978162,
+   "games": 192,
+   "meanMs": 3.5655804470588497,
+   "cpuMs": 3.6138169934640527,
+   "maxMs": 16.52092300000004,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "algorithm",
+   "name": "mixer",
+   "spec": "mixer",
+   "rating": 416.13351140120596,
+   "low": 359.35314093785706,
+   "high": 499.8354724730938,
+   "games": 192,
+   "meanMs": 6.678909570138075,
+   "cpuMs": 6.693445372422022,
+   "maxMs": 43.97024199999987,
+   "faults": 0,
+   "eligible": true
+  },
+  {
+   "family": "algorithm",
+   "name": "champion",
+   "spec": "champion",
+   "rating": 416.13351140120596,
+   "low": 366.2647423313138,
+   "high": 496.6672213151474,
+   "games": 192,
+   "meanMs": 6.630009080961294,
+   "cpuMs": 6.656331003920234,
+   "maxMs": 40.866925000000265,
+   "faults": 0,
+   "eligible": true
+  }
+ ],
+ "matrix": [
+  [
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 1.5,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 12.5,
+    "games": 16
+   },
+   {
+    "points": 5,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 10,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 2.5,
+    "games": 16
+   },
+   {
+    "points": 2.5,
+    "games": 16
+   },
+   {
+    "points": 14.5,
+    "games": 16
+   },
+   {
+    "points": 5.5,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 15.5,
+    "games": 16
+   },
+   {
+    "points": 11,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 13.5,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 10.5,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 9,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 13.5,
+    "games": 16
+   },
+   {
+    "points": 5.5,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 10,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 3,
+    "games": 16
+   },
+   {
+    "points": 3,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 14.5,
+    "games": 16
+   },
+   {
+    "points": 3.5,
+    "games": 16
+   },
+   {
+    "points": 1.5,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 3,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 3,
+    "games": 16
+   },
+   {
+    "points": 2,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 11,
+    "games": 16
+   },
+   {
+    "points": 10.5,
+    "games": 16
+   },
+   {
+    "points": 7,
+    "games": 16
+   },
+   {
+    "points": 6,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 5,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 11,
+    "games": 16
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 11,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 10,
+    "games": 16
+   },
+   {
+    "points": 5.5,
+    "games": 16
+   },
+   {
+    "points": 5.5,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0.5,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 6,
+    "games": 16
+   },
+   {
+    "points": 5,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 1,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 5,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 0,
+    "games": 16
+   },
+   {
+    "points": 3,
+    "games": 16
+   },
+   {
+    "points": 3,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 14,
+    "games": 16
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 6,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 4,
+    "games": 16
+   },
+   {
+    "points": 4,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 10.5,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   },
+   {
+    "points": 8,
+    "games": 16
+   }
+  ],
+  [
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 15,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 10.5,
+    "games": 16
+   },
+   {
+    "points": 16,
+    "games": 16
+   },
+   {
+    "points": 13,
+    "games": 16
+   },
+   {
+    "points": 12,
+    "games": 16
+   },
+   {
+    "points": 8,
+    "games": 16
+   },
+   {
+    "points": 0,
+    "games": 0
+   }
+  ]
+ ],
+ "fit": {
+  "rms": 0.09891086335428022,
+  "upsets": [
+   {
+    "a": "beginner",
+    "b": "exploit",
+    "observed": 0.25,
+    "expected": 0.004677068760285241,
+    "games": 16
+   },
+   {
+    "a": "hard",
+    "b": "exploit",
+    "observed": 0,
+    "expected": 0.339725692006378,
+    "games": 16
+   },
+   {
+    "a": "expert",
+    "b": "exploit",
+    "observed": 0,
+    "expected": 0.2999668811890368,
+    "games": 16
+   },
+   {
+    "a": "s30",
+    "b": "exploit",
+    "observed": 0.5,
+    "expected": 0.2212654585843919,
+    "games": 16
+   }
+  ]
+ },
+ "families": [
+  {
+   "family": "level",
+   "members": [
+    "beginner",
+    "easy",
+    "normal",
+    "hard",
+    "expert"
+   ],
+   "monotone": false,
+   "span": 815.7576993421942,
+   "ladder": [
+    "beginner",
+    "easy",
+    "normal",
+    "expert",
+    "hard"
+   ],
+   "smallestStep": 31.779709068720933
+  },
+  {
+   "family": "slip",
+   "members": [
+    "s60",
+    "s30",
+    "s10"
+   ],
+   "monotone": true,
+   "span": 569.738146513608,
+   "ladder": [
+    "s60",
+    "s30",
+    "s10"
+   ],
+   "smallestStep": 207.10699875297828
+  },
+  {
+   "family": "algorithm",
+   "members": [
+    "random",
+    "greedy",
+    "exploit",
+    "mixer",
+    "champion"
+   ],
+   "monotone": true,
+   "span": 1107.186442284064,
+   "ladder": [],
+   "smallestStep": 0
+  }
+ ],
+ "ladder": [
+  {
+   "level": "beginner",
+   "name": "random",
+   "family": "algorithm",
+   "spec": "random",
+   "rating": -691.0529308828579
+  },
+  {
+   "level": "easy",
+   "name": "s60",
+   "family": "slip",
+   "spec": "weaken?p=0.6&how=random&of=champion",
+   "rating": -281.4835285587216
+  },
+  {
+   "level": "normal",
+   "name": "normal",
+   "family": "level",
+   "spec": "core:normal",
+   "rating": -39.58755766915223
+  },
+  {
+   "level": "hard",
+   "name": "hard",
+   "family": "level",
+   "spec": "core:hard",
+   "rating": 184.29954307460054
+  },
+  {
+   "level": "expert",
+   "name": "champion",
+   "family": "algorithm",
+   "spec": "champion",
+   "rating": 416.13351140120596
+  }
+ ],
+ "confirmed": [
+  {
+   "upper": "s60",
+   "lower": "random",
+   "score": 0.9625,
+   "low": 0.9211671577779383,
+   "high": 1,
+   "games": 80,
+   "clear": true
+  },
+  {
+   "upper": "normal",
+   "lower": "s60",
+   "score": 0.9,
+   "low": 0.8372297637084058,
+   "high": 0.9627702362915942,
+   "games": 80,
+   "clear": true
+  },
+  {
+   "upper": "hard",
+   "lower": "normal",
+   "score": 0.8625,
+   "low": 0.7924304832363804,
+   "high": 0.9325695167636197,
+   "games": 80,
+   "clear": true
+  },
+  {
+   "upper": "champion",
+   "lower": "hard",
+   "score": 0.83125,
+   "low": 0.7464021818572232,
+   "high": 0.9160978181427769,
+   "games": 80,
+   "clear": true
+  }
+ ],
+ "dropped": [],
+ "clear": true,
+ "voided": 0,
+ "given": null
+}
