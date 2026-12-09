@@ -119,7 +119,6 @@
 - 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
-- 261209 suggest GAMES-14: T295 season 2 variant, two pawns each: source says two seats play four pawns each, two on fixed squares and two placed A, B, B, A; three seats place two each → revise
 - 261209 suggest GAMES-14: T295 season 2 variant, no break: source says in a three-seat game each seat may break one wall once; none with two seats → revise
 - 261209 suggest GAMES-23: T295 candidates 하나 빼기 (Remove One) and 시간 경매 (Time Auction): rules and praise confirmed in spec/reports/261209-legend-evidence.md → admit as legend entries
 
@@ -130,6 +129,7 @@
 | T295 | legend | gusta-session-start-legend-ed819827 | 7ab15c847181 | 2026-12-09T11:54Z |
 
 ## log
+- 261209 T295 finding applied in GAMES r43 (66e92c24)
 - 261209 T295 finding applied in GAMES r43 (eae1752f)
 - 261209 T295 finding applied in GAMES r43 (ec501885)
 - 261209 T295 finding applied in GAMES r43 (328d71db)
@@ -149,4 +149,3 @@
 - 261209 gusta-update-ssot GAMES DESIGN start (request: legend bundle of season 1-2 games)
 - 261209 T276 done
 - 261209 gusta-create-task T271 split into resumable partitions and dependent audits T277-T292
-- 261209 T275 done
