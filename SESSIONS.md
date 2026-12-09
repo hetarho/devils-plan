@@ -163,6 +163,7 @@
 - 261209 suggest T302: GAMES-26 r47의 종료 조건에 맞춰 packages/engine/src/catalog.ts의 하나와 스물 진행 요약을 갱신해야 한다. 현재 한 명이 칩을 모두 가지면 종료로 표시하며 T302 touches 밖이다.
 - 261209 suggest T302: PLAY-8 공통 경고는 재시도 시 사라져야 하지만 PlayRoom의 onPlay는 warning store를 비우지 않는다. T302 범위 밖인 PlayRoom.tsx의 공통 전송에서 처리할 후속 작업이 필요하다.
 - 261209 decided T307: How does the registered custom screen enter the play shell? Add PlayRoom.tsx to T307 touches for its lazy render and existing action and shared-clock wiring, plus the screen-local CSS. Alternative: route through the generic renderer, which cannot implement this custom screen cleanly.
+- 261209 decided DESIGN-7: DESIGN-7 r17 / T342: where the whole season·episode·match line reads on a narrow screen. Chosen: the heading row never cuts the title or the origin; where they do not fit side by side the origin sits whole on a second line under the title in smaller type, the row keeping one height through a game. Alternatives: a shortened origin (S2 · 4화) in the row with the whole line only in the game information (breaks GAMES-23's whole line during play); the origin only in the game information sheet on phones (hides the line T331 promised). Reason: GAMES-23 asks for the whole line during play and two lines of small type fit the row's control height. Change with /gusta-sketch.
 
 ## unlanded
 | id | tag | branch | commit | at |
