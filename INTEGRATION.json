@@ -3909,10 +3909,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-legend-ed819827",
-      "head": "c0bc238a04235415500ad40606ed21598794b383",
+      "head": "213448d56f18034cf7b636160862996bd9781ccc",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T14:23:16.271Z",
+      "at": "2026-12-09T14:24:15.796Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
@@ -4111,6 +4111,72 @@
           "owner": "capable host",
           "candidate": null,
           "duplicationReason": "Not an extra e2e suite: T307's one Playwright spec covers the screen; this only notes the host-owned integration observation."
+        },
+        {
+          "id": "T324-integration-gate",
+          "scenario": "The T324 hold-bid bot fix passes the shared final gate on the integration candidate: the full Vitest projects, lint and format (pnpm test) and the CI E2E workflow.",
+          "steps": [
+            "On the fixed integration candidate that contains commit 2df4e39, run pnpm test once.",
+            "Read the E2E workflow result for that pushed commit."
+          ],
+          "expected": "pnpm test passes, including the engine test hold-bid.test.ts (23 tests) and the server match.test.ts hold-bid describe; the E2E workflow reports no hold-bid regression.",
+          "observed": "Not run in this unit. Only the task tier ran: typecheck, the focused hold-bid, catalog and contracts tests (47 passed), the server match tests matching 'hold' (8 passed), and eslint and prettier on the two changed files.",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-7b09f63d-2c46-4b56-914e-93a3f28a9067.log"
+          ],
+          "status": "not-run",
+          "reason": "Per ARCH-3 and the unit contract, the batch suite and CI belong to the shared final gate once the live sessions are ready; this unit runs task-tier checks only.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T325-screen",
+          "scenario": "A four-seat season 2 Wall Go table with AI seats shows an AI turn's move then its wall, and tied finishes, on screen",
+          "steps": [
+            "Start the Wall Go season 2 legend entry with four seats, some of them AI",
+            "Watch an AI turn whose answer failed or timed out",
+            "Check the move shows first and the wall about 500 ms later, and the admin notice appears"
+          ],
+          "expected": "The move and wall show in two steps and a tied finish shows shared winners.",
+          "observed": "Not run: this unit has no browser tools; the table's screen look is deferred to the capable host.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No computer-use tools in this unit; the table's screen look is left to the shared final gate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T301-AC3-integration",
+          "scenario": "The 하나와 스물 table plays a round to the reveal in a real browser. It needs the web table that T302 builds.",
+          "steps": [
+            "Open a two-seat room and pick the legend bundle.",
+            "Start 하나와 스물.",
+            "Bet through both rounds.",
+            "Submit a marker and an equation.",
+            "Read the reveal."
+          ],
+          "expected": "Hidden cards and markers stay private until the reveal. Every equation and marker is public afterwards, and the pot is paid by the rules of GAMES-26.",
+          "observed": "not run: no screen exists yet. The engine and contract behaviour was checked by deterministic Vitest only.",
+          "evidence": [
+            "packages/engine/test/games/hi-lo.test.ts",
+            "packages/contracts/src/games/hi-lo.test.ts"
+          ],
+          "status": "not-run",
+          "reason": "No web table exists until T302 lands. This unit has no computer-use tool, so the integration check goes to the capable host.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": "Not a new suite: the e2e spec is T302's, and this check adds none."
         }
       ],
       "verificationCommands": [],
