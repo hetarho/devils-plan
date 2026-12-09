@@ -119,7 +119,6 @@
 - 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
-- 261209 suggest GAMES-23: T295 candidates 하나 빼기 (Remove One) and 시간 경매 (Time Auction): rules and praise confirmed in spec/reports/261209-legend-evidence.md → admit as legend entries
 
 ## unlanded
 | id | tag | branch | commit | at |
@@ -128,6 +127,7 @@
 | T295 | legend | gusta-session-start-legend-ed819827 | 7ab15c847181 | 2026-12-09T11:54Z |
 
 ## log
+- 261209 T295 finding applied in GAMES r43 (919ba913)
 - 261209 T295 finding applied in GAMES r43 (c25f4bd8)
 - 261209 T295 finding applied in GAMES r43 (66e92c24)
 - 261209 T295 finding applied in GAMES r43 (eae1752f)
@@ -147,4 +147,3 @@
 - 261209 gusta-update-ssot GAMES r42 (GAMES-2✎ GAMES-14✎ GAMES-23+ GAMES-24+ GAMES-25+ GAMES-26+) DESIGN r14 (DESIGN-16+); gusta-create-task T293-T303 for the legend bundle; ideation legend-more-games opened
 - 261209 fix wall-clock: Wall Go shows the public turn clock to players and spectators (PLAY-12); found in the T248 observe acceptance
 - 261209 gusta-update-ssot GAMES DESIGN start (request: legend bundle of season 1-2 games)
-- 261209 T276 done
