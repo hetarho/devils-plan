@@ -204,6 +204,7 @@
 | T307 | legend | gusta-session-start-legend-ed819827 | 53259b232138 | 2026-12-09T16:57Z |
 
 ## log
+- 261209 spotlay gate 3fba4b7c candidate 5ca471d (spotlay+gradart, legend paused) pnpm test pass, waiting-agent: 8 integration computer-use checks not run, no capable host; not landed
 - 261209 T307 done
 - 261209 T305 done
 - 261209 T302 done
@@ -223,4 +224,3 @@
 - 261209 T327 done
 - 261209 T301 done
 - 261209 T317 done
-- 261209 T316 done
