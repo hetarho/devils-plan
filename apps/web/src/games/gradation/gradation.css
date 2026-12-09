@@ -3,7 +3,7 @@
 .grad {
   --grad-cup: clamp(34px, min(8.4vw, 7.2vh), 64px);
   --grad-gap: clamp(4px, 1vh, 10px);
-  --grad-caption: clamp(58px, 17vw, 96px);
+  --grad-caption: clamp(60px, 21vw, 100px);
   position: relative;
   display: grid;
   gap: var(--grad-gap);
@@ -49,6 +49,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  max-width: 460px;
   padding: 7px 18px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
