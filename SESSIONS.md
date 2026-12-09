@@ -103,6 +103,7 @@
 - 261209 decided ADMIN-8: ADMIN-8 T276: 말 놓기 차례의 선택지도 방문 수 문턱을 쓰나? → 아니다. 탐색은 말 놓기를 하지 않으므로 말 놓기는 expert 배치 값 기준 0.5 이내·최대 3개를 그대로 둔다 (alt: 실험실의 배치 탐색 place=1을 함께 옮겨 방문 수로 고름 — 측정되지 않은 변경)
 - 261209 decided T275: GAMES-14 T275: 옮긴 탐색이 실험실과 같은 수를 둔다는 것을 어떻게 확인하나? → 세션 임시 폴더의 스크립트로 실험실 mcts?work=60000&reuse=0&bk=10의 수를 2인·3인 국면 몇 개에서 한 번 기록해 엔진 테스트의 골든으로 둔다. 제품 테스트는 botlab/을 import하지 않는다 — botlab은 다른 작업 공간이 고치고 있다 (alt: 엔진 테스트가 botlab을 직접 import해 비교)
 - 261209 decided T275: GAMES-14 T275 T276: 한 태스크로 할까 나눌까, 탐색 코드는 어디에 두나? → 둘로 나눈다: T275가 packages/engine/src/games/boundary/(position.ts, search.ts)에 순수 탐색을 옮기고 골든으로 확인, T276이 boundary.ts의 expert·AI 선택지·버전·보정·3턴 읽기 삭제를 맡는다. 이유: 이식 정확도와 제품 동작 변경을 따로 검증 (alt: 한 태스크 | boundary.ts 안에 직접)
+- 261209 decided T271: T271 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 
 ## unlanded
 | id | tag | branch | commit | at |
