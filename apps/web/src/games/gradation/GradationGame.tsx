@@ -23,7 +23,7 @@ import {
   roundPips,
   shadeOf,
   shadesLeft,
-  solveSize,
+  largestFit,
   standOf,
   standOpen,
   widthCaps,
@@ -493,10 +493,9 @@ export function GradationGame({
 
 /**
  * Sizes the table from the stage it is given (T328, DESIGN-7): the layout from the stage's shape, the cup as large as
- * the width allows and the height holds, then the stand cups and cubes take the spare height. The height grows
- * linearly with a size, so two measured drawings solve it; a last check steps down while anything still overflows.
- * Only when the smallest cup still overflows is the table zoomed down as a whole, the way `useStageFit` does, as the
- * last guard (DESIGN-7).
+ * the width allows and the stage holds without scrolling, then the stand cups and cubes take the spare height. Each
+ * trial draws the table as it is shown and asks the stage whether it overflows. Only when the smallest cup still
+ * overflows is the table zoomed down as a whole, the way `useStageFit` does, as the last guard.
  */
 function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   box.style.zoom = '';
@@ -506,7 +505,6 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   if (!width || !room) return;
   const layout = gradationLayout(width, room);
   node.dataset.layout = layout;
-  node.dataset.measure = '';
   const caps = widthCaps(width, layout);
   const floor = Math.min(FIT.minCup[layout], caps.cup);
   const draw = (cup: number, big: number) => {
@@ -514,49 +512,23 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
     node.style.setProperty('--grad-big', `${String(big)}px`);
     node.style.setProperty('--grad-cubes', String(cubeColumns(width, big)));
   };
-  const heightAt = (cup: number, big: number) => {
-    draw(cup, big);
-    return node.offsetHeight;
-  };
-  const top = Math.max(floor + 1, caps.cup);
-  let cup = Math.max(
-    floor,
-    Math.min(
-      caps.cup,
-      solveSize(
-        room,
-        { size: floor, height: heightAt(floor, floor) },
-        { size: top, height: heightAt(top, top) },
-      ),
-    ),
-  );
-  let big = cup;
-  if (caps.big > cup)
-    big = Math.max(
-      cup,
-      Math.min(
-        caps.big,
-        solveSize(
-          room,
-          { size: cup, height: heightAt(cup, cup) },
-          { size: caps.big, height: heightAt(cup, caps.big) },
-        ),
-      ),
-    );
-  draw(cup, big);
   // The rows that hold the cups and cubes are what can grow past the width; decorations may overhang harmlessly.
   const rows = Array.from(node.querySelectorAll<HTMLElement>('.grad-duel, .grad-dock'));
-  const wide = () => Math.max(1, ...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)));
-  for (let step = 0; step < 40 && (node.offsetHeight > room + 1 || wide() > 1.005); step += 1) {
-    if (big > cup) big = Math.max(cup, big - 4);
-    else if (cup > floor) cup = big = cup - 2;
-    else break;
+  const over = () =>
+    Math.max(
+      stage.scrollHeight / room,
+      ...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)),
+    );
+  const fits = (cup: number, big: number) => {
     draw(cup, big);
-  }
-  const over = Math.max(node.offsetHeight / room, wide());
-  delete node.dataset.measure;
-  if (over > 1) {
-    const zoom = Math.max(MIN_ZOOM, Math.floor(100 / over) / 100);
+    return over() <= 1.005;
+  };
+  const cup = largestFit(floor, caps.cup, (size) => fits(size, size));
+  const big = largestFit(cup, Math.max(cup, caps.big), (size) => fits(cup, size));
+  draw(cup, big);
+  const left = over();
+  if (left > 1.005) {
+    const zoom = Math.max(MIN_ZOOM, Math.floor(100 / left) / 100);
     box.style.zoom = String(zoom);
     stage.style.setProperty('--stage-zoom', String(zoom));
   }
@@ -577,15 +549,13 @@ function useTableFit(table: RefObject<HTMLElement | null>, drawing: unknown) {
     const stage = node?.closest<HTMLElement>('#board-stage');
     if (!node || !box || !stage) return;
     let size = '';
-    // The stage's size, and the table growing past it (a taller dock or result line), both call for a new fit.
     const watch = new ResizeObserver(() => {
       const now = `${String(stage.clientWidth)}x${String(stage.clientHeight)}`;
-      if (now === size && node.offsetHeight <= stage.clientHeight + 1) return;
+      if (now === size) return;
       size = now;
       fitTable(node, stage, box);
     });
     watch.observe(stage);
-    watch.observe(node);
     return () => {
       watch.disconnect();
       box.style.zoom = '';

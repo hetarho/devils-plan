@@ -481,18 +481,17 @@ export function widthCaps(width: number, layout: GradationLayout): { cup: number
   return { cup, big: Math.max(cup, big) };
 }
 
-/**
- * The size at which a height that grows linearly with it meets `room`, from two measured points; the larger point
- * when the height does not grow.
- */
-export function solveSize(
-  room: number,
-  low: { size: number; height: number },
-  high: { size: number; height: number },
-): number {
-  const slope = (high.height - low.height) / (high.size - low.size);
-  if (!(slope > 0)) return high.size;
-  return Math.floor(low.size + (room - low.height) / slope);
+/** The largest whole size from `low` to `high` that `fits`, which holds up to some size and fails above it; `low`
+ * when nothing fits. */
+export function largestFit(low: number, high: number, fits: (size: number) => boolean): number {
+  let lo = low;
+  let hi = high;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (fits(mid)) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
 }
 
 /** My ten cubes in one row when the width holds them at `big`, otherwise two rows of five. */

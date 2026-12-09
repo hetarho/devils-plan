@@ -24,12 +24,6 @@
   color: var(--ink);
   touch-action: manipulation;
 }
-/* While the component measures, the table takes only the height its content needs. */
-.grad[data-measure] {
-  align-self: start;
-  min-height: 0;
-  align-content: start;
-}
 
 .grad .sprite {
   --sprite-size: 100%;

@@ -14,7 +14,7 @@ import {
   myCups,
   plates,
   roundLabel,
-  solveSize,
+  largestFit,
   standOf,
   standOpen,
   widthCaps,
@@ -374,9 +374,10 @@ describe('the table fit (T328)', () => {
     expect(cubeColumns(10 * 50 + 35 + FIT.rootPad, 50)).toBe(5);
   });
 
-  it('solves the size where a linear height meets the room', () => {
-    expect(solveSize(600, { size: 40, height: 400 }, { size: 60, height: 500 })).toBe(80);
-    expect(solveSize(450, { size: 40, height: 400 }, { size: 60, height: 500 })).toBe(50);
-    expect(solveSize(450, { size: 40, height: 400 }, { size: 60, height: 400 })).toBe(60);
+  it('finds the largest size that fits', () => {
+    expect(largestFit(44, 88, (size) => size <= 61)).toBe(61);
+    expect(largestFit(44, 88, () => true)).toBe(88);
+    expect(largestFit(44, 88, () => false)).toBe(44);
+    expect(largestFit(36, 36, () => false)).toBe(36);
   });
 });
