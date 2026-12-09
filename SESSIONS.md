@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T17:40Z | 2026-12-09T17:40Z | T337 | gusta-session-start-legend-ed819827 | 4663ad0f9406 | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T17:40Z | 2026-12-09T17:44Z | - | gusta-session-start-legend-ed819827 | 4663ad0f9406 | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -212,8 +212,10 @@
 | T302 | legend | gusta-session-start-legend-ed819827 | 1bf673705326 | 2026-12-09T16:10Z |
 | T305 | legend | gusta-session-start-legend-ed819827 | 3403c246e2ea | 2026-12-09T16:33Z |
 | T307 | legend | gusta-session-start-legend-ed819827 | 53259b232138 | 2026-12-09T16:57Z |
+| T337 | legend | gusta-session-start-legend-ed819827 | 4663ad0f9406 | 2026-12-09T17:44Z |
 
 ## log
+- 261209 T337 done
 - 261209 gusta-update-ssot GAMES r48 (GAMES-28✎ GAMES-26✎ GAMES-23✎) DESIGN r17 (DESIGN-7✎ DESIGN-16✎); gusta-create-task T337-T343 from the host screen observation of e4c28111
 - 261209 spotlay gate 3fba4b7c candidate 5ca471d (spotlay+gradart, legend paused) pnpm test pass, waiting-agent: 8 integration computer-use checks not run, no capable host; not landed
 - 261209 T307 done
@@ -233,4 +235,3 @@
 - 261209 request 4: GAMES r46 (GAMES-23 entry name and round slot, GAMES-26 pot carry and 0-chip rank), DESIGN r16 (DESIGN-16 green pawn); gusta-create-task T330 T331 T332; T329 notes; T302 T305 T307 dep T331 (T302 also T329)
 - 261209 T318 done
 - 261209 T327 done
-- 261209 T301 done
