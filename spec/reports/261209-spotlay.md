@@ -4,6 +4,7 @@
 ## done
 - task T313: completed · claude/sonnet@high (d5cd0de8528f)
 - task T314: continue · codex/gpt-6.1-terra@high (c6d7b78153b9)
+- task T314: completed · codex/gpt-6.1-terra@high (e56d5b14e4aa)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -116,7 +117,7 @@ Agent acceptance — review missing or incorrect criteria.
 
 | id / stage / owner | scenario | steps | expected | observed | evidence | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| T314-in-game / integration / host | Review the layered campsite in the game after T316. | Open a Spot the Difference round using the campsite at phone and desktop sizes; inspect the scene and its changed states. | The scene reads as one natural campsite, with readable changes and correctly rendered layered sprites. | Not run; T316 and the integration candidate are not available in this unit. | spec/tasks/T314.spot-layer-campsite.md<br>.tmp/t314-camping/contact-sheet.png | not-run |
+| T314-in-game / integration / host (required) | Review the layered campsite in the game after T316 is integrated. | Open Spot the Difference on the fixed integration candidate and inspect the campsite at phone and desktop sizes.<br>Play through a scene change and confirm the layered objects render and respond correctly. | The campsite renders as one natural scene, with readable changes and correct layered interaction. | Not run; no integration candidate or computer-use session was available in this unit. | T314 archived as done@261209; task-tier unit tests and typecheck passed. | not-run |
 <!-- gusta:agent-acceptance:end -->
 
 ## next
