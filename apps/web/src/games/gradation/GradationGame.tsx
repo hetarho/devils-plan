@@ -505,7 +505,7 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   if (!width || !room) return;
   const layout = gradationLayout(width, room);
   node.dataset.layout = layout;
-  const caps = widthCaps(width, layout);
+  const caps = widthCaps(width, layout, room);
   const floor = Math.min(FIT.minCup[layout], caps.cup);
   const draw = (cup: number, big: number) => {
     node.style.setProperty('--grad-cup', `${String(cup)}px`);
@@ -549,15 +549,23 @@ function useTableFit(table: RefObject<HTMLElement | null>, drawing: unknown) {
     const stage = node?.closest<HTMLElement>('#board-stage');
     if (!node || !box || !stage) return;
     let size = '';
+    let frame = 0;
+    // The shell may still be settling its own layout when the stage first reports a size, so the fit runs again on
+    // the next frame.
     const watch = new ResizeObserver(() => {
       const now = `${String(stage.clientWidth)}x${String(stage.clientHeight)}`;
       if (now === size) return;
       size = now;
       fitTable(node, stage, box);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        fitTable(node, stage, box);
+      });
     });
     watch.observe(stage);
     return () => {
       watch.disconnect();
+      cancelAnimationFrame(frame);
       box.style.zoom = '';
       stage.style.removeProperty('--stage-zoom');
     };

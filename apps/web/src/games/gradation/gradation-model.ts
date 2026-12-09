@@ -449,6 +449,10 @@ export const FIT = Object.freeze({
   standColumn: 1.25,
   track: 96,
   duelGap: 12,
+  /** A stacked table is about ten cups tall (two screens, the stand, my dock and the fixed rows), so a cup never
+   * takes more than a tenth of the stage's height; the stand cups and cubes at most a quarter more than a cup. */
+  stackCups: 10,
+  bigOverCup: 1.25,
 });
 
 /** The layout for a stage of `width` × `height` px. */
@@ -457,11 +461,15 @@ export function gradationLayout(width: number, height: number): GradationLayout 
 }
 
 /**
- * The largest sizes the stage's width allows: `cup` for the seven cups of a screen, `big` for the stand cups and my
+ * The largest sizes the stage's width (and, stacked, its height) allows: `cup` for the seven cups of a screen, `big` for the stand cups and my
  * cubes. Portrait stacks the screens and docks the cubes in two rows of five; landscape puts both screens and the
  * stand in one row and the ten cubes in one row under them.
  */
-export function widthCaps(width: number, layout: GradationLayout): { cup: number; big: number } {
+export function widthCaps(
+  width: number,
+  layout: GradationLayout,
+  height = Infinity,
+): { cup: number; big: number } {
   const room = width - FIT.rootPad;
   const stand = 2 * FIT.standColumn;
   if (layout === 'landscape') {
@@ -470,9 +478,10 @@ export function widthCaps(width: number, layout: GradationLayout): { cup: number
     const size = Math.floor(Math.min(cup, cubes, FIT.maxCup));
     return { cup: size, big: size };
   }
-  const cup = Math.floor(Math.min((room - FIT.screenRow) / 7, FIT.maxCup));
+  const cup = Math.floor(Math.min((room - FIT.screenRow) / 7, height / FIT.stackCups, FIT.maxCup));
   const big = Math.floor(
     Math.min(
+      cup * FIT.bigOverCup,
       (room - 4 * FIT.cubeGap) / 5,
       (room - 2 * FIT.track - 8) / stand,
       FIT.maxBig,

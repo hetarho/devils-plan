@@ -358,6 +358,9 @@ describe('the table fit (T328)', () => {
     expect(phone.cup).toBeGreaterThanOrEqual(FIT.minCup.portrait);
     expect(phone.big).toBeGreaterThanOrEqual(phone.cup);
     expect(widthCaps(2000, 'portrait')).toEqual({ cup: FIT.maxCup, big: FIT.maxBig });
+    const desk = widthCaps(934, 'portrait', 657);
+    expect(desk.cup).toBe(65);
+    expect(desk.big).toBe(Math.floor(65 * FIT.bigOverCup));
   });
 
   it('fits fourteen cups and the stand in one row in landscape', () => {
