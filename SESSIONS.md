@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T13:36Z | T314 | gusta-session-start-spotlay-355c2532 | 1aed3acb64ac | 5449902dc7a1e349fdc4e5bf |
-| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:32Z | 2026-12-09T13:47Z | T322 | gusta-session-start-gradart-4d1ccd6d | f37b59cb0607 | ab522b7783aec98fbaa02857 |
+| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:32Z | 2026-12-09T13:53Z | - | gusta-session-start-gradart-4d1ccd6d | 80d6e8c33f0c | ab522b7783aec98fbaa02857 |
 | legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T13:48Z | T324 | gusta-session-start-legend-ed819827 | ee760bd7b757 | da429f87aa50b2d824121121 |
 
 ## inbox
@@ -160,8 +160,10 @@
 | T313 | spotlay | gusta-session-start-spotlay-355c2532 | 5d20a26418c5 | 2026-12-09T13:35Z |
 | T320 | gradart | gusta-session-start-gradart-4d1ccd6d | a6b08e5 | 2026-12-09T13:42Z |
 | T321 | gradart | gusta-session-start-gradart-4d1ccd6d | fe52d75928e1 | 2026-12-09T13:47Z |
+| T322 | gradart | gusta-session-start-gradart-4d1ccd6d | 80d6e8c33f0c | 2026-12-09T13:53Z |
 
 ## log
+- 261209 T322 done
 - 261209 T321 done
 - 261209 gusta-update-ssot GAMES r45 (GAMES-14 season 2 expert bar, shared first place, four-seat site rule); gusta-create-task T325
 - 261209 gusta-update-ssot GAMES-14 start (request 3: four-seat classic expert, shared first place)
@@ -181,4 +183,3 @@
 - 261209 T304 done
 - 261209 sketch spot-more-places start: free layered scenes instead of the 4x4 grid
 - 261209 T310 done
-- 261209 T309 done
