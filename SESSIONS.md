@@ -147,6 +147,7 @@
 | T311 | legend | gusta-session-start-legend-ed819827 | 3850cf35c8dc | 2026-12-09T13:17Z |
 
 ## log
+- 261209 gusta-create-task GAMES-10 start
 - 261209 gusta-update-ssot GAMES r44: GAMES-10 spot scenes as layered free things; T238 todo is in its blast radius
 - 261209 T311 done
 - 261209 gusta-update-ssot GAMES start: GAMES-10 spot layered scenes
@@ -166,4 +167,3 @@
 - 261209 T295 finding applied in GAMES r43 (328d71db)
 - 261209 T295 finding applied in GAMES r43 (3419d622)
 - 261209 T295 finding applied in GAMES r43 (ae6c716d)
-- 261209 T295 finding applied in GAMES r43 (36c551f4)
