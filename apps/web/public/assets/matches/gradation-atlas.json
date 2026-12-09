@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "cup-ink-down",
+    "cup-ink-up",
+    "cup-ink-used",
+    "cup-dark-down",
+    "cup-dark-up",
+    "cup-dark-used",
+    "cup-light-down",
+    "cup-light-up",
+    "cup-light-used",
+    "cup-white-down",
+    "cup-white-up",
+    "cup-white-used",
+    "cup-place",
+    "cube",
+    "cube-spent",
+    "stand"
+  ]
+}

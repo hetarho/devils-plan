@@ -1,0 +1,22 @@
+{
+  "cell": 512,
+  "columns": 4,
+  "frames": [
+    "screen-panel",
+    "cup-rail",
+    "seat-plate",
+    "seat-plate-lit",
+    "seat-plate-dim",
+    "lead-token",
+    "streak-mark",
+    "streak-mark-lit",
+    "queue-tag",
+    "duel-plaque",
+    "point-pip",
+    "point-pip-lit",
+    "round-track",
+    "round-pip",
+    "round-pip-lit",
+    "win-ribbon"
+  ]
+}

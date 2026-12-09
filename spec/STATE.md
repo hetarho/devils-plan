@@ -63,12 +63,11 @@
 | T317 | Spot the Difference: the calibration reference remembers things | GAMES | T316 | todo | - |
 | T318 | Spot the Difference: remove the grid scene code | GAMES | T317 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T321 | Gradation art: cups, cubes, screen, stand and seat plates | DESIGN GAMES | - | todo | - |
 | T322 | Gradation picture screen: cups, cubes, screen and stand on the table | DESIGN PLAY GAMES ARCH | T320 T321 | todo | - |
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 
 ## next
-- gusta-implement-task T321
+- gusta-implement-task T322
 - gusta-implement-task T313
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
