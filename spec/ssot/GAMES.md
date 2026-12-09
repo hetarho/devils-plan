@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r39 | Original family games inspired by the previously researched Season 3 catalogue
+> r40 | Original family games inspired by the previously researched Season 3 catalogue
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -122,13 +122,10 @@
 
 - GAMES-16 [o] Every lobby choice starts a dedicated playable match. Play its internal stages in the order defined for the parent match. Remove the earlier question-form substitutes and close any fallback to them. Use live shared boards and private holdings where the source game calls for them. Draw on the documented mechanics while creating original layouts, cards, pieces and other visuals.
   - Test the core action and end of each match with separate players wherever the game is competitive. The supplied rules and the [match action comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-tabletop.md) identify the specific interaction and visibility requirements. Record site adaptations where exact show information is unavailable or a standalone room needs different timing.
-  - Hidden Word scores each hint by one similarity value, so a closer hint never scores lower and only closeness reaches 95%. ← the broadcast fit gives way to orderings that follow closeness
-    - The similarity combines direct and indirect associations through shared concepts. Every signal enters with a non-negative weight, so more evidence on any signal never lowers a score.
-    - A homonym answer scores a hint by its closest sense.
-    - One monotone curve turns the similarity into the percentage, and the exact answer scores 100%. No transition gate, cap, penalty or per-clue correction applies.
-    - The number of hints at 95% or more follows the similarity and differs per answer. No fixed count or minimum applies.
-    - The broadcast scores fit only the signal weights and the curve, never single clues. Evaluate on entire withheld answer groups.
-    - Report three checks: an intuitive ordering set with no flipped pair; Spearman correlation with a Korean human similarity benchmark (WS-353); the broadcast's missed transitions, premature transitions and per-clue error on ordinary and low scores.
+  - Hidden Word scores the association from the entered hint to the secret. Reversing the words can change the score. Every pair shares one non-decreasing conversion to half-point game percentages. An exact match scores 100%; a submitted hint at 95% or higher starts guessing. The display is a game score, not a survey probability.
+    - Combine non-negative word, shared-concept and closest-sense evidence with directional evidence from Korean sentences, descriptions, links and masked-word prediction. A category may evoke a familiar example more strongly than the reverse. No fixed hierarchy bonus, per-pair override, transition gate, cap or per-answer quota applies.
+    - Compile scores, closest hints and bot choices offline from versioned sources. Preparation and play read the same local data. A meaning or retrieval rank alone does not qualify an extra input for a game percentage.
+    - Fit the common scale on grouped broadcast evidence and check game pace on separate bot seeds. Check both directions against human associations, reporting Korean first responses separately from prompted ratings and translated surveys. Keep the intuitive ordering target of no flipped pairs, Korean WS-353 Spearman, missed and premature broadcast transitions, and ordinary and low score errors.
   - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun.
   - See the [Hidden Word episode evidence and room acceptance](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md).
   - These rules follow the dealer's narration in the official subtitles. The [broadcast comparison](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261204-bcast.md) lists the evidence.
@@ -249,10 +246,16 @@
 | 컬러 링크, connect matching endpoints without overlap | place paired colors, challenge an arrangement, then trace noncrossing paths | 14 · 결승 2회전 |
 | 수식 신호등, infer an expression from symbol feedback | compose a private equation and exchange positional signals in a duel | 14 · 결승 3회전 |
 
+- GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
+  - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
+  - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
+  - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
+
 ## flow
 - Open or join a lobby → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r40 261209 GAMES-16✎ closeness and broadcast fitting → entered-hint-to-secret association checked against surveys and play speed. GAMES-22+ at least 2,000 everyday answers with all 30 words of the room’s previous five Hidden Word deals excluded.
 - r39 261208 GAMES-14✎ on three seats the `expert` reading read every rival as playing against the bot and priced every break at 2.5 → each seat plays for its own lead, an `expert` reading prices a break by the share of the board still open, at least 2.5, and a three-seat move stays within 0.3 s.
 - r38 261208 GAMES-14✎ the `expert` three-turn reading drew equal best values at random → takes the move ranked earlier by the one-turn reading.
 - r37 261208 GAMES-14✎ the `expert` bot read its 8 best moves against 4 rival replies (two turns) → three turns: 8 of its own, 5 replies of the next seat, 4 of the following seat, pruned; placement, lower levels and the board reading unchanged.
