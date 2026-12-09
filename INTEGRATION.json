@@ -3523,6 +3523,22 @@
       ],
       "verificationCommands": [],
       "landed": "86aacce0cc651a71aeb3aa1f6e4331ef458a78cd"
+    },
+    "c02eb5f5220cfa0215f79ce0": {
+      "id": "c02eb5f5220cfa0215f79ce0",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "hwdir",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-hwdir-3d22aa9b",
+      "head": "2b9b11ad79fa675f80115d83e1f24c0e1f75a42c",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-09T02:52:46.792Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
