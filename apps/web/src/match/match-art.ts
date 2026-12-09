@@ -149,6 +149,28 @@ export const hiLoArt = (name: HiLoFrame): Icon => ({
   frame: HI_LO[name],
 });
 
+const LONE_NUMBER_ATLAS = '/assets/matches/lone-number-atlas.webp';
+const LONE_NUMBER = frames([
+  'red',
+  'blue',
+  'amber',
+  'green',
+  'purple',
+  'teal',
+  'rose',
+  'neutral',
+  'back',
+  'slot',
+  'marker',
+] as const);
+
+const LONE_NUMBER_SEATS = ['red', 'blue', 'amber', 'green', 'purple', 'teal', 'rose'] as const;
+
+export function loneNumberArt(piece: 'face' | 'back' | 'slot' | 'marker', seat?: number): Icon {
+  const name = piece === 'face' ? (LONE_NUMBER_SEATS[seat ?? -1] ?? 'neutral') : piece;
+  return { atlas: LONE_NUMBER_ATLAS, frame: LONE_NUMBER[name] };
+}
+
 type BoxFractions = readonly [number, number, number, number];
 // Where a flat object lies inside its square cell, as [left, top, right, bottom] fractions, measured on the atlases.
 // A nameplate is stretched to its seat and a small card to its slot from this box, so the empty margin never shows.

@@ -1,0 +1,17 @@
+{
+  "cell": 192,
+  "columns": 4,
+  "frames": [
+    "red",
+    "blue",
+    "amber",
+    "green",
+    "purple",
+    "teal",
+    "rose",
+    "neutral",
+    "back",
+    "slot",
+    "marker"
+  ]
+}

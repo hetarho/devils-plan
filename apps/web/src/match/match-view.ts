@@ -6,7 +6,7 @@ import { assetImage, assetImageValue } from '../themes/assets.ts';
 
 import { FX, animateClass as animate, banner, burst, flash, sound } from '../ui/effects.ts';
 import { arrive } from '../ui/motion.ts';
-import { PROPS, artFor, frameAt, hiLoArt, seatArt } from './match-art.ts';
+import { PROPS, artFor, frameAt, hiLoArt, loneNumberArt, seatArt } from './match-art.ts';
 import type { HiLoFrame, Icon, SeatModel } from './match-art.ts';
 import {
   accepts,
@@ -682,6 +682,193 @@ function hiLoBuilder(
   }
   render();
   return builder;
+}
+
+interface LoneNumberTable {
+  rounds: number;
+  survival: number[];
+  nextSurvival: number | null;
+  seats: {
+    id: string;
+    name: string;
+    points: number;
+    markers: number;
+    used: number[];
+    status: string;
+    out?: [number, number] | null;
+    kept?: number | null;
+    me?: boolean;
+    left?: boolean;
+  }[];
+  me?: {
+    index: number;
+    hand: number[];
+    waiting: number | null;
+    out: [number, number] | null;
+    kept: number | null;
+  };
+  last: { winner: string | null; number: number | null; voided: number[] } | null;
+}
+
+const LONE_NUMBER_SIDES = ['왼쪽', '오른쪽'] as const;
+
+function loneNumberCard(value: number | 'back' | 'slot', seat: number, label?: string) {
+  const face = typeof value === 'number';
+  const card = element('span', undefined, 'lone-number-card');
+  card.dataset.face = face ? 'number' : value;
+  card.append(sprite('lone-number-art', loneNumberArt(face ? 'face' : value, seat)));
+  if (face) card.append(element('span', value, 'lone-number-value'));
+  if (label) {
+    card.setAttribute('role', 'img');
+    card.setAttribute('aria-label', label);
+  }
+  return card;
+}
+
+function loneNumberBoard(model: LoneNumberTable, phase: View['phase']) {
+  const board = element('section', undefined, 'lone-number-board');
+  board.dataset.matchStyle = 'lone-number';
+  board.dataset.matchScore = '';
+  board.setAttribute('aria-label', '외로운 숫자 테이블');
+
+  const ladder = element('div', undefined, 'lone-number-ladder');
+  ladder.setAttribute('role', 'group');
+  ladder.setAttribute('aria-label', '생존 일정');
+  // The final round decides the last three places even on a table with no earlier survival cuts.
+  for (const round of [...model.survival, model.rounds]) {
+    const final = round === model.rounds;
+    const step = element('span', final ? `최종 ${String(round)}R` : `${String(round)}R`);
+    step.setAttribute('aria-label', `${String(round)}라운드 ${final ? '최종 순위' : '생존'}`);
+    if (phase !== 'finished' && round === (model.nextSurvival ?? model.rounds))
+      step.setAttribute('aria-current', 'step');
+    ladder.append(step);
+  }
+
+  const result = phase === 'result' || phase === 'finished' ? model.last : null;
+  const outcome = element('p', undefined, 'lone-number-outcome');
+  if (result) {
+    outcome.textContent = result.winner ? `${String(result.number)} 승리` : '모두 겹쳐 승자 없음';
+    if (result.winner && result.voided.length)
+      outcome.append(` · ${result.voided.join(', ')} 무효`);
+  }
+  const summary = element('div', undefined, 'lone-number-summary');
+  summary.append(element('strong', '생존'), ladder, outcome);
+  board.append(summary);
+
+  const seats = element('div', undefined, 'lone-number-seats');
+  for (const [index, seat] of model.seats.entries()) {
+    const spot = element('section', undefined, 'lone-number-seat');
+    spot.setAttribute('aria-label', seat.name);
+    if (seat.me) spot.dataset.me = '';
+    if (result?.winner === seat.id) spot.dataset.winner = '';
+    const name = element('strong', seat.name, 'lone-number-name');
+    name.title = seat.name;
+    const state = element(
+      'span',
+      [seat.left ? '퇴장' : '', seat.status].filter(Boolean).join(' · '),
+      'lone-number-state',
+    );
+    const stats = element('div', undefined, 'lone-number-stats');
+    const markers = element('span', undefined, 'lone-number-markers');
+    markers.append(
+      sprite('lone-number-art', loneNumberArt('marker')),
+      element('span', `표식 ${String(seat.markers)}`),
+    );
+    stats.append(element('span', `${String(seat.points)}점`), markers, state);
+
+    const cards = element('div', undefined, 'lone-number-seat-cards');
+    const pair = seat.out ?? (seat.me ? model.me?.out : undefined);
+    const slots = element('div', undefined, 'lone-number-slots');
+    for (const [side, label] of LONE_NUMBER_SIDES.entries()) {
+      const value = pair?.[side];
+      const concealed = phase === 'out' && seat.status === '냈어요';
+      const slot = loneNumberCard(
+        value ?? (concealed ? 'back' : 'slot'),
+        index,
+        `${label} 슬롯 · ${String(value ?? (concealed ? '뒷면' : '비어 있음'))}`,
+      );
+      if (value !== undefined && value === (seat.kept ?? (seat.me ? model.me?.kept : null))) {
+        slot.dataset.kept = '';
+        slot.setAttribute('aria-label', `${label} 슬롯 · ${String(value)} 남김`);
+      }
+      slots.append(slot);
+    }
+    const used = element('div', undefined, 'lone-number-used');
+    used.setAttribute('role', 'group');
+    used.setAttribute('aria-label', '쓴 카드');
+    used.append(
+      element('span', '쓴 카드', 'lone-number-used-label'),
+      ...seat.used.map((value) => loneNumberCard(value, index)),
+    );
+    if (!seat.used.length) used.append(element('span', '—'));
+    cards.append(slots, used);
+    spot.append(name, stats, cards);
+    seats.append(spot);
+  }
+  board.append(seats);
+  return board;
+}
+
+function loneNumberDock(
+  me: NonNullable<LoneNumberTable['me']>,
+  groups: readonly Surface[],
+  renderControl: (
+    model: Model,
+    type: 'control',
+    index: number,
+    key: string,
+    group: Surface,
+  ) => HTMLElement,
+) {
+  const dock = element('section', undefined, 'lone-number-dock');
+  const hand = element('div', undefined, 'lone-number-hand');
+  const keep = element('div', undefined, 'lone-number-keep');
+  const handGroup = groups.find(({ style }) => style === 'lone-number-hand');
+  const keepGroup = groups.find(({ style }) => style === 'lone-number-keep');
+  const playable = (group: Surface, model: Model, index: number) => {
+    const value = Number(model.text);
+    const button = renderControl(
+      {
+        ...model,
+        text: '',
+        ariaLabel: group === keepGroup ? `${String(value)} 남기기` : `${String(value)} 카드`,
+      },
+      'control',
+      index,
+      `${group.style ?? ''}-${String(value)}`,
+      group,
+    );
+    button.append(loneNumberCard(value, me.index));
+    return button;
+  };
+
+  const handLabel = element('strong', '내 손패');
+  hand.setAttribute('role', 'group');
+  hand.setAttribute('aria-label', '내 손패');
+  hand.append(
+    ...(handGroup?.controls
+      ? handGroup.controls.map((model, index) => playable(handGroup, model, index))
+      : me.hand
+          .filter((value) => !me.out?.includes(value))
+          .map((value) => loneNumberCard(value, me.index))),
+  );
+  const waiting = element('div', undefined, 'lone-number-waiting');
+  waiting.append(
+    element('strong', '쉬는 카드'),
+    loneNumberCard(
+      me.waiting ?? 'slot',
+      me.index,
+      me.waiting === null ? '없음' : String(me.waiting),
+    ),
+  );
+  if (keepGroup?.controls) {
+    keep.append(
+      element('strong', '남길 카드'),
+      ...keepGroup.controls.map((model, index) => playable(keepGroup, model, index)),
+    );
+  }
+  dock.append(handLabel, hand, waiting, keep);
+  return dock;
 }
 
 export function createMatchView(
@@ -1501,6 +1688,16 @@ export function createMatchView(
     const dockNodes: HTMLElement[] = [];
     const infoNodes: HTMLElement[] = [];
     const racks: HTMLElement[] = [];
+    const groups = (view.groups ?? []) as Surface[];
+    const loneNumber =
+      view.layout === 'lone-number' ? (view.table as LoneNumberTable | undefined) : undefined;
+    if (loneNumber) {
+      if (view.phase === 'out') heading.textContent = '카드 두 장 내기';
+      if (view.phase === 'keep') heading.textContent = '한 장 남기기';
+      if (view.phase === 'result') heading.textContent = '남긴 카드 공개';
+      tableNodes.push(loneNumberBoard(loneNumber, view.phase));
+      if (loneNumber.me) dockNodes.push(loneNumberDock(loneNumber.me, groups, control));
+    }
     const hiLo = view.layout === 'hi-lo' ? (view.table as HiLoTable | undefined) : undefined;
     if (hiLo) {
       const model = hiLo;
@@ -1550,7 +1747,7 @@ export function createMatchView(
         model,
         label: '',
       })),
-      ...((view.groups ?? []) as Surface[]).map((model) => ({
+      ...(loneNumber ? [] : groups).map((model) => ({
         kind: 'group' as const,
         model,
         label: '',
@@ -1810,7 +2007,9 @@ export function createMatchView(
           node,
           order,
           id: entry?.id ?? 'results',
-          keepVisible: entry?.model.keep === true || node.matches('.hi-lo-board, .hi-lo-builder'),
+          keepVisible:
+            entry?.model.keep === true ||
+            node.matches('.hi-lo-board, .hi-lo-builder, .lone-number-board, .lone-number-dock'),
           name:
             label ||
             (record ? '결과' : roster ? '참가자' : entry?.kind === 'board' ? '판' : '더 보기'),
