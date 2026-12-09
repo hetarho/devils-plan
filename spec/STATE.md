@@ -20,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 14 | 14 | - | 0 |
-| GAMES | 42 | 42 | - | 0 |
+| GAMES | 43 | 43 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -49,13 +49,13 @@
 | T293 | Bundle step before the game list: 1·2 레전드 게임 or 데블스 플랜 3 | GAMES PLAY ARCH | - | todo | - |
 | T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
 | T296 | Wall Go season 2 rules as a legend entry | GAMES ARCH | T293 T295 | todo | - |
-| T297 | Nine Men's Morris engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
-| T298 | Nine Men's Morris table: board and piece art, Wall Go look, e2e spec | DESIGN PLAY GAMES ARCH | T297 T294 | todo | - |
-| T299 | Knight's Tour engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
-| T300 | Knight's Tour table: board, knights and closed-square art, e2e spec | DESIGN PLAY GAMES ARCH | T299 T294 | todo | - |
 | T301 | 하나와 스물 engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
-| T302 | 하나와 스물 table: tile and chip art, equation entry, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 | todo | - |
-| T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T297 T299 T301 | todo | - |
+| T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 | todo | - |
+| T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T301 T304 T306 | todo | - |
+| T304 | 외로운 숫자 engine, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
+| T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
+| T306 | 버티는 손 engine, server hold timing, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
+| T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
 
 ## next
 - gusta-implement-task T293

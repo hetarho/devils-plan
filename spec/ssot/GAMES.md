@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r42 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r43 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -105,7 +105,11 @@
   - Also end the board when no pawn can move in any area that rivals still share, because no wall can be built there again. Such an area scores for no one. This ending is a site rule: the broadcast rules do not cover pawns stuck together.
   - In a three-player game, the first survivor sits out the second board. The other two each have two round pawns on fixed squares and place their two square pawns, the leader first and last. The higher finisher from the first board leads. The second board uses no breaking and awards the other survival slot.
   - A two-player game plays the second-board rules once.
-  - The season 2 rules are a variant of this game, started from its legend entry (→!GAMES-23) and never from the season 3 entry: two to four seats on the same board, two pawns each of one kind that move up to two squares, straight or with one turn, and build one wall; no break; placement in order then in reverse order; one board whose areas rank every seat, ties by the largest single area; the stuck-pawn ending above applies. Everything else, the 90-second turn, the time-out move and the bots, is shared with the season 3 rules. ← one engine keeps the two rule sets from drifting
+  - The season 2 rules are a variant of this game, started from its legend entry (→!GAMES-23) and never from the season 3 entry. Two to four seats share one 7×7 board and every pawn is of one kind. The bots are shared with the season 3 rules ← one engine keeps the two rule sets from drifting
+    - Two seats: four pawns each. Two of each seat's pawns start on fixed squares, four squares mirrored about the board's centre and held in `packages/engine/src/games/boundary.ts` ← site choice, the source names no squares; the other two are placed A, B, B, A. No break.
+    - Three seats: two pawns each, all placed in order then in reverse order. Each seat may once a board break one wall beside one of its own pawns and then move in the same turn. Four seats play the three-seat rules ← site rule, the source has no four-seat rules.
+    - A turn moves one pawn zero, one or two squares, a two-square move straight or with one turn and never through a pawn or a wall, then must build one wall on one of the four edges of that pawn's square; the board's edge counts as a wall. A turn lasts 90 seconds; when it runs out no pawn moves and a wall goes on a random open edge of a random own pawn.
+    - The board ends when walls separate every seat's pawns. A seat scores the cells of the areas that hold only its pawns; where pawns of different seats are stuck together with no move left, each counts only the squares its pawns stand on. Ties by the largest single area, then shared.
   - The `expert` bot plays a move-and-wall turn by a tree search over whole turns, each a move with its wall, that stops after a fixed work of 60,000 child evaluations ← measured 261209: against the three-turn reading it replaces, it won 93.0% (87.4–98.6) of 100 two-player games with seats and openings swapped, and 76.0% (68.0–84.0) of 100 against the same search stopped at 30,000 →~GAMES-11
     - It is the lab search `mcts` in `botlab/games/wall/` with `work=60000`, `reuse=0`, `bk=10` and its other defaults. The engine plays the same move as that search in every position.
     - Each node values its children by a one-turn board reading. A two-player value is a win chance from the territory lead; on three playing seats only first place counts, and every seat in the search plays for its own value.
@@ -248,40 +252,50 @@
 | 수식 신호등, infer an expression from symbol feedback | compose a private equation and exchange positional signals in a duel | 14 · 결승 3회전 |
 
 - GAMES-23 [o] The catalogue has two bundles the host chooses before a game. 데블스 플랜 3 holds every game listed under GAMES-5. 1·2 레전드 게임 is a hall of fame: matches of seasons 1 and 2 that viewers and critics praised, each inducted with the reason. →!GAMES-1 →~GAMES-5
-  - Each entry is a site game built on the type of play of its reference match (→=GAMES-1). Its title is the site's own and never a name the broadcast coined; the common name of a traditional game played before the broadcast (Nine Men's Morris, Knight's Tour) may stand. One line under the title gives the season, the episode and the match type, as GAMES-5 does for season 3.
+  - Each entry is a site game built on the type of play of its reference match (→=GAMES-1). Its title is the site's own and never a name the broadcast coined, in Korean or in English; the common name of a traditional game played before the broadcast may stand. Its art, boards, pieces and cards are the site's own and copy no broadcast set, prop or cast member. One line under the title gives the season, the episode and the match type, as GAMES-5 does for season 3.
   - A reference whose later form already plays on the site enters as a variant of that game and gets no new title. →=GAMES-14
   - An entry is chosen on four conditions: its praise is confirmed by a source (a wiki's reception section, an article, a review); two or more seats can play it online under one on-screen rule set to the end, so no match that rests on multi-day alliances, face-to-face negotiation or a physical set; a computer seat can take part (→!GAMES-11 →!GAMES-20); a reference that reuses an engine or screen comes first. A candidate not chosen stays in ideation with the reason.
-  - Evidence before rules (→!ARCH-4): a legend evidence report in `spec/reports/` records for every entry the source of its praise, its episode and match type, and each mechanic below as confirmed by a source, a site rule, or contradicted. A contradicted mechanic is not built another way until this decision is revised; the catalogue entry carries the episode the report confirms.
+  - Evidence before rules (→!ARCH-4): the legend evidence report `spec/reports/261209-legendev.md` records for every entry the source of its praise, its episode and match type, and each mechanic as confirmed by a source, a site rule, or contradicted. A mechanic the report marks contradicted is not built another way until this decision is revised; a mechanic the report leaves open is written as a site rule; the catalogue entry carries the episode the report confirms.
   - Entries, in season and episode order:
     | title | reference | type of play | seats |
     |---|---|---|---|
-    | 하나와 스물 | season 1 · 감옥 매치 수식 하이로우 | build an equation from drawn number tiles, bet chips, declare high or low →=GAMES-26 | 2–6 |
-    | 나인 멘스 모리스 | season 1 · 결승 1회전 | place, move and capture by mills →=GAMES-24 | 2 |
-    | 벽바둑 (시즌 2 규칙) | season 2 · 감옥 매치 벽바둑 | one pawn kind, no break, up to four seats →=GAMES-14 | 2–4 |
-    | 기사의 여행 | season 2 · 기사의 여행 | knights on one shared board, visited squares close, the last knight that can move wins →=GAMES-25 | 2–4 |
+    | 하나와 스물 | 시즌 1 · 10~11화 · 6일차 메인 매치 | build an equation from dealt number and operator cards, bet chips, mark high, low or swing →=GAMES-26 | 2–6 |
+    | 외로운 숫자 | 시즌 2 · 2화 · 1일차 감옥 매치 | put out two cards and keep one; the lowest number nobody else kept wins the round →=GAMES-27 | 3–7 |
+    | 버티는 손 | 시즌 2 · 4화 · 2일차 감옥 매치 | bid from a hidden time budget by holding a button; the last hand to let go takes the auction →=GAMES-28 | 2–6 |
+    | 벽바둑 (시즌 2 규칙) | 시즌 2 · 10화 · 5일차 감옥 매치 | one pawn kind, four pawns each on two seats and two each on more, one wall a turn, one break each on three or more seats →=GAMES-14 | 2–4 |
   - A legend game has no steps; its difficulty is the bot level (→=GAMES-10 →=GAMES-11). A legend game pays no pieces (→=GAMES-6) ← the piece economy follows season 3's reward evidence.
   - In the legend list each entry is an inductee card: a framed cover, the season·episode·match line and one induction line. The bundle step shows one cover per bundle. →!DESIGN-16
 
-- GAMES-24 [o] Nine Men's Morris is played by two seats on the 24-point board of three nested squares joined at their midpoints, nine pieces each. Draw who starts. →!GAMES-23
-  - Placing: in turn, one piece on an empty point. Moving: once a player's nine are placed, one piece along a line to an adjacent empty point. A player down to three pieces moves any piece to any empty point.
-  - A mill is three of one player's pieces on one line. Forming a mill removes one rival piece that is not in a mill; when every rival piece is in a mill, any. Opening a mill and closing it again counts again.
-  - A player loses with two pieces left or with no legal move on their turn. The game is a draw after 50 consecutive moves of the moving phase without a removal, or when one position with the same player to move appears a third time ← site rule, so a table cannot run forever
-  - A turn lasts 60 seconds; when it runs out a legal action is drawn at random, as in Wall Go. The whole board is public; nothing is hidden.
-  - Bots: five levels by search depth and evaluation, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/morris.ts`.
+- GAMES-24 [x] Nine Men's Morris as a legend entry ← no source praises the season 1 final's match and the season 1 reception page calls it low-level play; it fails the first condition of GAMES-23
 
-- GAMES-25 [o] Knight's Tour seats two to four knights on one shared 8×8 board. Draw seat order. →!GAMES-23
-  - Placement: in order, each seat puts its knight on an empty square. Then a turn moves the seat's knight as a chess knight to a square no knight has visited. Every square a knight has stood on is closed for the rest of the game and marked on the board.
-  - A seat whose knight has no legal move on its turn is out and ranks by the order of leaving, last out highest. The last knight able to move wins; one knight left wins at once.
-  - A turn lasts 30 seconds; when it runs out a legal move is drawn at random. The whole board is public.
-  - The 8×8 board, free placement and the closed-square marks are site rules. The knight move and the elimination by having no move are the reference mechanics.
-  - Bots: five levels by lookahead over reachable squares, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/knight.ts`.
+- GAMES-25 [x] Knight's Tour as a legend entry ← the reference was a one-player hidden-stage puzzle with no reception found; a shared-board knight race is a game the broadcast never played
 
-- GAMES-26 [o] 하나와 스물 seats two to six players who build equations and bet on them: an equation declared high is judged by its distance from 20, one declared low by its distance from 1. →!GAMES-23
-  - Each seat starts a match with 20 chips, pays 1 chip into the pot each round, and plays until one seat holds every chip or 10 rounds are played; rank by chips. ← site values
-  - A round: deal each seat two open number tiles and one hidden; a betting round of call, raise or fold; a fourth tile dealt hidden; a second betting round; then each seat still in secretly declares high or low and submits one equation that uses each of its four tiles once with +, −, ×, ÷ and any grouping, read as an exact rational value.
-  - Reveal every equation and declaration. The closest high equation and the closest low equation each take half the pot; when every seat declared the same side its winner takes the whole pot; equal distances share. A seat without a valid equation loses the round.
-  - Tiles are 0 to 9, two of each, reshuffled every round. The tile set, the chip values, the two betting rounds and the 60-second limit on each step with a default of call or fold and the lowest-distance equation are site rules; the targets 20 and 1, the private declaration and the split pot are the reference mechanics.
+- GAMES-26 [o] 하나와 스물 seats two to six players who build equations from dealt cards and bet on them: an equation marked 하이 is judged by its distance from 20, one marked 로우 by its distance from 1. →!GAMES-23
+  - Cards: one deck of 52, reshuffled every round: 44 number cards, 0 to 10 in the four tiers 금, 은, 동 and 흑 worth 금 > 은 > 동 > 흑, one card per number and tier; four 루트 cards; four 곱하기 cards. Each seat also holds its own 더하기, 빼기 and 나누기 card for the whole match.
+  - A round: every seat pays 1 chip; each seat is dealt one hidden card, shown and returned until it is a number card; then two open cards; a first betting round; one more open card; a second betting round.
+    - An open 루트 deals its seat one more number card; the root applies to exactly one number card of the equation. An open 곱하기 makes its seat discard one of its 더하기, 빼기 or 곱하기 cards and deals it one number card; 나누기 is never discarded ← the site's reading of the source. An operator card dealt this way follows the same rule again.
+  - Betting: a seat may check while nobody has bet in that betting round; otherwise it calls, raises or folds. A raise never takes the round's bet above the chip count of the seat with the fewest chips in the round. A betting step lasts 60 seconds; when it runs out the seat checks when it may and folds otherwise ← site rule.
+  - After the second betting round each seat still in secretly sets a marker, 하이, 로우 or 스윙, and submits within 90 seconds one equation that uses every card it holds, each once; 스윙 submits two equations, one per side. A seat without an equation in time loses the round. Operators apply in the usual arithmetic order, 곱하기 and 나누기 before 더하기 and 빼기, with no grouping ← the cards carry no brackets. Values are real numbers; dividing by zero is invalid.
+  - Reveal every equation and marker. The closest 하이 equation and the closest 로우 equation each take half the pot, an odd chip discarded; when every seat chose one side its winner takes the whole pot. A 스윙 seat must win both sides to take the whole pot; a 스윙 that loses either side loses both, and the sides are judged among the other seats ← the site's reading of the source.
+  - Ties: on 하이 the seat whose largest number card is larger wins, on 로우 the seat whose smallest number card is smaller; the same number is split by tier, the higher tier on 하이 and the lower on 로우.
+  - Site rules: two to six seats; 20 chips to start; a seat at 0 chips is out; the match ends when one seat holds every chip or after 10 rounds, ranked by chips.
   - Bots: five levels by how many equations they search and how they bet, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hi-lo.ts`.
+
+- GAMES-27 [o] 외로운 숫자 seats three to seven players who each hold the cards 1 to 8 and win rounds with the lowest number nobody else kept. →!GAMES-23
+  - A round: each seat puts two cards face down, one left and one right; all are revealed together; each seat then secretly keeps one of its two; the kept cards are revealed together. A number kept by two or more seats is void. The lowest remaining number wins: its seat scores that many points and one 승리 표식. A round where every kept number is void has no winner ← site rule.
+  - A kept card leaves the game; the other card waits out the next round and then returns to the hand. After every sixth round every hand is 1 to 8 again.
+  - Survival rounds decide the ranking: at each one the seat with the most points plus one point per 표식 leaves the table with the highest rank still open; the others' points return to 0 and their 표식 stay. Ties by more 표식, then by the more recent round won, then by lot ← site rule. The last three seats play six more rounds and the same total ranks them.
+  - Survival rounds by seat count ← site rule, the broadcast played seven: seven seats 3, 6, 9 and 12 then rounds 13–18; six seats 3, 6 and 9 then 10–15; five seats 3 and 6 then 7–12; four seats 3 then 4–9; three seats play rounds 1–6.
+  - Each step, putting out two cards and keeping one, lasts 30 seconds; when it runs out the choice is drawn at random among the legal ones ← site rule. Hands, waiting cards and the card not kept are private until their reveal; the cards every seat has used are public.
+  - Bots: five levels by how they read the used cards and vary their numbers, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/lone-number.ts`.
+
+- GAMES-28 [o] 버티는 손 seats two to six players who bid time from a hidden budget of 10 minutes each over 19 auctions by holding a button; the last hand to let go wins the auction. →!GAMES-23
+  - An auction: every seat holds its button before the count; a seat not holding when the count starts has passed ← site rule. The server counts 5 seconds; letting go inside them passes and spends nothing. From then on each holding seat's budget drains, recorded in tenths of a second, until it lets go. When the last holding seat lets go the auction stops and that seat takes one 승리 표식. A seat whose budget runs out is let go at that instant.
+  - When the last hands let go on the same tenth of a second nobody takes the 표식. An auction in which nobody bids has no winner and counts as played ← site rule.
+  - The table shows the running time of the auction to the tenth of a second. Nobody's remaining budget is shown, not even to its owner, until the final ranking. After an auction only the winner is announced, never who bid.
+  - The server times every hold from the messages it receives, and a tie is judged on those times; a lost connection or a hidden page lets go at the moment the server notices ← site rule. A computer seat lets go at the moment it chose when the auction began.
+  - After 19 auctions rank by 표식, then by remaining budget; equal shares the rank.
+  - Bots: five levels by how they size their bids and read the winner announcements, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hold-bid.ts`.
 
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
@@ -292,6 +306,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r43 261209 GAMES-23✎ entries 하나와 스물, 나인 멘스 모리스, 벽바둑 (시즌 2 규칙), 기사의 여행 → 하나와 스물, 외로운 숫자, 버티는 손, 벽바둑 (시즌 2 규칙). GAMES-24- GAMES-25- withdrawn. GAMES-26✎ 20 tiles with free operators → 52 tiered cards with operator cards, 하이·로우·스윙, 90-second equation. GAMES-14✎ variant two pawns and no break → four pawns on two seats, two each with one break on three or four. GAMES-27+ 외로운 숫자. GAMES-28+ 버티는 손.
 - r42 261209 GAMES-2✎ picker of two steps → three, a bundle first. GAMES-14✎ season 2 rules added as a variant started from the legend entry. GAMES-23+ two bundles, the 1·2 legend hall of fame with its title rule, selection conditions, evidence report and four entries. GAMES-24+ Nine Men's Morris. GAMES-25+ Knight's Tour. GAMES-26+ 하나와 스물.
 - r41 261209 GAMES-14✎ the `expert` turn read three turns (8, 5 and 4 best), each seat for its own lead on three seats, priced a break by how open the board is and kept a three-seat move within 0.3 s by narrow widths → a deterministic tree search over whole turns stopped at 60,000 child evaluations, a held break worth 10 cells on three seats, about 40 ms a move; `hard` unchanged.
 - r40 261209 GAMES-16✎ closeness and broadcast fitting → entered-hint-to-secret association checked against surveys and play speed. GAMES-22+ at least 2,000 everyday answers with all 30 words of the room’s previous five Hidden Word deals excluded.
