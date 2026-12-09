@@ -16,14 +16,8 @@ import {
 import { SPOT_SCENES } from './spot-scene-data.ts';
 
 export { SPOT_SCENES };
-
-/** A hit is a mark's centre inside a place's box grown by `margin`; a smaller box first grows to `min`. */
-export const SPOT_HIT = Object.freeze({
-  /** Per mille of the picture side. */
-  margin: 15,
-  /** Per mille of the picture side. */
-  min: 60,
-});
+// One hit rule for both dealers.
+export { SPOT_HIT, spotHitBox, spotScoredMarks } from './spot-layer-deal.ts';
 
 /** The picture is addressed in whole per mille, 0 to 999, on both sides. */
 export const SPOT_SIDE = 1000;
@@ -198,47 +192,4 @@ export function drawSpotScene(
       };
     });
   return { scene, window, before, after, changes };
-}
-
-/** A place's box grown to the minimum size, then by the margin: `[x0, y0, x1, y1]` in per mille. */
-export function spotHitBox(box: SpotBox): readonly [number, number, number, number] {
-  const [x, y, w, h] = box;
-  const width = Math.max(w, SPOT_HIT.min);
-  const height = Math.max(h, SPOT_HIT.min);
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  return [
-    cx - width / 2 - SPOT_HIT.margin,
-    cy - height / 2 - SPOT_HIT.margin,
-    cx + width / 2 + SPOT_HIT.margin,
-    cy + height / 2 + SPOT_HIT.margin,
-  ];
-}
-
-/**
- * Which marks score: a mark scores when its centre lies in a place's grown box, one mark scores at most one place and
- * a place scores once, so the marks are matched to places as far as they can be.
- */
-export function spotScoredMarks(boxes: readonly SpotBox[], marks: readonly SpotPoint[]): boolean[] {
-  const grown = boxes.map(spotHitBox);
-  const reach = marks.map((mark) =>
-    grown.flatMap(([x0, y0, x1, y1], place) =>
-      mark.x >= x0 && mark.x <= x1 && mark.y >= y0 && mark.y <= y1 ? [place] : [],
-    ),
-  );
-  const owner: (number | undefined)[] = grown.map(() => undefined);
-  const assign = (mark: number, tried: Set<number>): boolean => {
-    for (const place of reach[mark] ?? []) {
-      if (tried.has(place)) continue;
-      tried.add(place);
-      const holder = owner[place];
-      if (holder === undefined || assign(holder, tried)) {
-        owner[place] = mark;
-        return true;
-      }
-    }
-    return false;
-  };
-  for (const mark of marks.keys()) assign(mark, new Set());
-  return marks.map((_mark, index) => owner.includes(index));
 }
