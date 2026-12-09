@@ -180,19 +180,20 @@ const lab: GameLab<Board, Turn> = {
   levels: {
     // each family from its weakest to its strongest member
     pool: [
-      // the product's five levels as they are
+      // the product's five levels as they are (since engine version 7 its `expert` is the search at work=60000)
       'engine:beginner=engine:beginner',
       'engine:easy=engine:easy',
       'engine:normal=engine:normal',
       'engine:hard=engine:hard',
       'engine:expert=engine:expert',
-      // one search, more or less work a move (deterministic, no memory between moves)
+      // the three-turn reading that was the product's expert before, kept on the scale as a reference
+      'before:expert3=core:expert',
+      // the same search with less work a move (deterministic, no memory between moves)
       'work:w300=mcts?work=300&reuse=0&bk=10',
       'work:w1k=mcts?work=1000&reuse=0&bk=10',
       'work:w3k=mcts?work=3000&reuse=0&bk=10',
       'work:w10k=mcts?work=10000&reuse=0&bk=10',
       'work:w30k=mcts?work=30000&reuse=0&bk=10',
-      'work:w60k=mcts?work=60000&reuse=0&bk=10',
       // the strong search with slips mixed in: a share of its moves come from the cheap one-turn policy
       'slip:s60=weaken?p=0.6&of=mcts?work=30000&reuse=0&bk=10',
       'slip:s40=weaken?p=0.4&of=mcts?work=30000&reuse=0&bk=10',
@@ -203,6 +204,8 @@ const lab: GameLab<Board, Turn> = {
       'algorithm:greedy=greedy',
     ],
     names: ['beginner', 'easy', 'normal', 'hard', 'expert'],
+    // the ladder the product ships: checked as it is, with the pool's widest-stepped ladder reported beside it
+    ladder: ['beginner', 'easy', 'normal', 'hard', 'expert'],
   },
   sets: {
     // the expert's three best turns by its own three-turn value: what the product's AI seat is shown today

@@ -141,7 +141,7 @@ const TEXT = {
     made: (date, games) => `${date} 측정 · 리그 ${games}판 · 좌우를 바꾼 쌍으로 대국`,
     clear: '모든 단계 확인됨', unclear: '확인되지 않은 단계 있음',
     tileVerdict: '난이도 사다리', tileLevels: '레벨', tileWeakest: '가장 좁은 단계', tileGames: '확인 대국', tileSlowest: '가장 오래 걸린 수',
-    weakestNote: (upper, lower) => `${upper} 대 ${lower}`, levelsNote: (count) => `후보 ${count}개 중에서 고름`, gamesNote: '새 오프닝, 단계마다', slowestNote: (name) => `${name}, 벽시계 기준`,
+    weakestNote: (upper, lower) => `${upper} 대 ${lower}`, levelsNote: (count) => `후보 ${count}개 중에서 고름`, givenNote: (count) => `정해진 레벨 그대로 · 후보 ${count}개와 비교`, gamesNote: '새 오프닝, 단계마다', slowestNote: (name) => `${name}, 벽시계 기준`,
     ladder: '난이도 사다리', ladderSub: '각 레벨이 바로 아래 레벨을 이기는 비율과 95% 구간입니다. 구간 전체가 50% 위에 있어야 그 단계가 확인된 것입니다.',
     level: '레벨', player: '선수', family: '만드는 방법', rating: '세기', beats: '아래 레벨 상대', games: '판', table3: '3인 탁자 (본인 / 아래 레벨 각자)', meanMs: '평균 ms', maxMs: '최대 ms', confirmed: '확인', notConfirmed: '미확인',
     demo: '직접 두어 보기', demoSub: '이 페이지 안에서 봇이 실제로 생각해 둡니다. 측정에 쓴 것과 같은 코드입니다.',
@@ -166,7 +166,7 @@ const TEXT = {
     made: (date, games) => `Measured ${date} · ${games} league games · mirrored pairs`,
     clear: 'Every step confirmed', unclear: 'Some steps not confirmed',
     tileVerdict: 'Difficulty ladder', tileLevels: 'Levels', tileWeakest: 'Narrowest step', tileGames: 'Confirmation games', tileSlowest: 'Slowest decision',
-    weakestNote: (upper, lower) => `${upper} against ${lower}`, levelsNote: (count) => `picked from ${count} candidates`, gamesNote: 'fresh openings, per step', slowestNote: (name) => `${name}, wall-clock`,
+    weakestNote: (upper, lower) => `${upper} against ${lower}`, levelsNote: (count) => `picked from ${count} candidates`, givenNote: (count) => `the given levels, beside ${count} candidates`, gamesNote: 'fresh openings, per step', slowestNote: (name) => `${name}, wall-clock`,
     ladder: 'Difficulty ladder', ladderSub: 'How often each level beats the level below it, with the 95% interval. A step is confirmed only when the whole interval lies above 50%.',
     level: 'Level', player: 'Player', family: 'Made by', rating: 'Rating', beats: 'Against the level below', games: 'Games', table3: 'Table of 3 (it / each lower)', meanMs: 'Mean ms', maxMs: 'Max ms', confirmed: 'confirmed', notConfirmed: 'not confirmed',
     demo: 'Play it', demoSub: 'The bots think and move inside this page, with the code that was measured.',
@@ -268,7 +268,7 @@ function header() {
   const narrow = [...L.confirmed].sort((a, b) => a.low - b.low)[0];
   const verdict = el('span', { class: 'status', style: 'font-size:17px' });
   verdict.append(status(L.clear).firstChild, document.createTextNode(L.clear ? T.clear : T.unclear));
-  tile(T.tileVerdict, verdict, T.levelsNote(L.candidates.length));
+  tile(T.tileVerdict, verdict, L.given ? T.givenNote(L.candidates.length) : T.levelsNote(L.candidates.length));
   tile(T.tileLevels, String(L.ladder.length), L.ladder.map((entry) => entry.level).join(' < '));
   if (narrow) tile(T.tileWeakest, pct(narrow.score), `${T.weakestNote(narrow.upper, narrow.lower)} · ${pct(narrow.low)}–${pct(narrow.high)}`);
   tile(T.tileGames, String(L.confirmed.reduce((sum, check) => sum + check.games, 0)), T.gamesNote);
