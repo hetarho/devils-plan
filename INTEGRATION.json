@@ -4141,11 +4141,98 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-gradart-4d1ccd6d",
-      "head": "165c0ab7de2508a1844f350ce22a6b19631b3640",
+      "head": "9219aebdf6a811a03e90cacb8bf1088827c5c8fb",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T13:57:05.524Z",
-      "agentChecks": [],
+      "at": "2026-12-09T13:57:32.392Z",
+      "agentChecks": [
+        {
+          "id": "T321-atlas-art",
+          "scenario": "고정 통합 후보에서 그라데이션 아틀라스의 32개 셀과 엎은 컵의 흑백 구분을 확인한다.",
+          "steps": [
+            "후보의 두 WebP를 열고 각 JSON의 프레임 순서대로 16개 셀씩 확인한다.",
+            "컵 받침대의 원형 홈과 라운드 트랙의 사각 홈이 각각 7개인지 확인한다.",
+            "엎은 컵 네 프레임을 먹빛, 짙은 회색, 밝은 회색, 백색 순서로 흑백 배경 위에 나란히 놓고 비교한다."
+          ],
+          "expected": "32개 셀 모두 지정된 소품과 투명 여백이 있다. 글자, 숫자, 로고, 사람, 방송 세트 소품이 없다. 두 레일의 홈은 각각 7개다. 흑백에서도 네 컵이 어두운 순서대로 구분된다.",
+          "observed": "작업 트리에서 디코딩한 32개 셀과 흑백 컵을 확인했다. 컵 명도는 37.71, 94.17, 159.96, 222.22/255였고, 인접한 컵의 최소 차이는 56.46/255였다. 두 WebP는 각각 260,318바이트와 298,676바이트다.",
+          "evidence": [
+            "spec/tasks/done/T321.gradation-art.md",
+            "작업 커밋 35fe3dde2faa7a94b954f388e2f0cba327102230",
+            "태스크 검사와 타입 검사 통과. 아카이브 이후 spec lint에 새 오류나 경고 없음."
+          ],
+          "status": "not-run",
+          "reason": "단위 세션에서 로컬 이미지 미리보기를 확인했다. 고정 통합 후보의 컴퓨터 사용 검수는 호스트에 인계한다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "기존 Gradation 브라우저 테스트는 플레이 흐름을 확인한다. 이 검수는 아틀라스의 그림과 흑백 구분을 확인한다."
+        },
+        {
+          "id": "T322-layout",
+          "scenario": "Gradation picture screen keeps DESIGN-17 facts on the table without scrolling across viewports and themes",
+          "steps": [
+            "Start a Gradation room at the largest lobby size with a 16-character name",
+            "At 390×844, 390×664, 844×390, 1024×768 and 1280×800 in the default theme and 390×844 and 1280×800 in the terminal theme, go through arranging (tray totalling 30), a played cup, a reveal and a duel result",
+            "Record per viewport what is seen"
+          ],
+          "expected": "Duel pair and 선, round k/7, each duel seat's points, shades left, my tray and total against 30, the stand, every seat's wins, streak and waiting place and the public clock stay visible at a glance; nothing scrolls; image-free theme shows the same layout in CSS and text",
+          "observed": "not observed: this unit has no computer-use tool",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No computer-use tool in this unit; handed to the capable host per the unit contract",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T322-hidden",
+          "scenario": "Hidden information on screen: the rival's cup on the stand shows only its shade until the reveal, and a spectator sees no tray values",
+          "steps": [
+            "As the follower, watch the leader's cup land on the stand before the reveal",
+            "As a spectator, view the table during arranging and play"
+          ],
+          "expected": "The stand shows the leader's name and shade with no number until the reveal; a spectator sees face-down cups and no cube values",
+          "observed": "not observed on screen; the model test (gradation-model.test.ts) covering hiddenCups/standOf/myCups passed",
+          "evidence": [
+            "vibe check --tier task passed: vitest apps/web/src/games/gradation (17 tests with match.test.ts)"
+          ],
+          "status": "not-run",
+          "reason": "No computer-use tool in this unit; on-screen check handed to the capable host",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "gradation-duel-motion",
+          "scenario": "One Gradation duel played to a result shows the table motion and effects without shifting the layout or scrolling",
+          "steps": [
+            "Start a Gradation room or practice duel and drop cubes into cups, then close the screen",
+            "Play a cup onto the stand each round and watch the reveal and the round winner's mark",
+            "Play on to a duel win and to the second win in a row",
+            "Repeat at 390×844 and 1280×800 in the default theme, and at 390×844 in the terminal theme"
+          ],
+          "expected": "A cube drops into its cup, a played cup slides onto the stand, both cups lift only at the reveal, and the round winner is marked. The duel banner reads '<name> 대결 승리' and the match banner reads '<name> 2연승 · 승리' with the victory effect. The terminal theme stays quiet, and nothing shifts the layout or scrolls the page.",
+          "observed": "Not observed: this unit has no computer-use or browser tool.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "This unit had no computer-use or browser tool. The task's agent acceptance is handed to the capable host.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Adds no automated e2e. It is the task's own computer-use acceptance and stands in for no existing e2e coverage."
+        }
+      ],
       "verificationCommands": []
     }
   },
