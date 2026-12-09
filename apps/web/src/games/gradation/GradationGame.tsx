@@ -544,17 +544,16 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
       ),
     );
   draw(cup, big);
-  for (
-    let step = 0;
-    step < 40 && (node.offsetHeight > room + 1 || node.scrollWidth > width + 1);
-    step += 1
-  ) {
+  // The rows that hold the cups and cubes are what can grow past the width; decorations may overhang harmlessly.
+  const rows = Array.from(node.querySelectorAll<HTMLElement>('.grad-duel, .grad-dock'));
+  const wide = () => Math.max(1, ...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)));
+  for (let step = 0; step < 40 && (node.offsetHeight > room + 1 || wide() > 1.005); step += 1) {
     if (big > cup) big = Math.max(cup, big - 4);
     else if (cup > floor) cup = big = cup - 2;
     else break;
     draw(cup, big);
   }
-  const over = Math.max(node.offsetHeight / room, node.scrollWidth / width);
+  const over = Math.max(node.offsetHeight / room, wide());
   delete node.dataset.measure;
   if (over > 1) {
     const zoom = Math.max(MIN_ZOOM, Math.floor(100 / over) / 100);
