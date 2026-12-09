@@ -125,6 +125,7 @@
 - 261209 suggest GAMES-26: T295 fourth tile dealt hidden: source says one hidden card, two open, bet, one more open card, bet → revise
 - 261209 suggest GAMES-26: T295 declare high or low: source says a hidden high, low or swing marker, swing must win both sides with two equations → revise
 - 261209 suggest GAMES-26: T295 equal distances share: source says high tie goes to the largest number card, low tie to the smallest, then card tier → revise
+- 261209 suggest GAMES-26: T295 60-second limit: source says the equation must be finished in 90 seconds or the seat loses → revise
 
 ## unlanded
 | id | tag | branch | commit | at |
