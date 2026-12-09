@@ -115,6 +115,7 @@
 - 261209 decided DESIGN-16: F. themes → image-free themes draw frames, covers, boards and pieces in CSS and text (alt: hide the legend art and show titles only)
 - 261209 decided GAMES-23 GAMES-26: G. site title for the S1 equation high-low match → 하나와 스물 (alt: 수식 저울 | 스무고개 수식 | 타깃 20); Nine Men's Morris and Knight's Tour keep their traditional names; the S2 Wall Go enters as 벽바둑 (시즌 2 규칙) with no new title
 - 261209 decided GAMES-24 GAMES-25 GAMES-26 T295: H. rule details the sources may not state → written as site rules in GAMES-24/25/26 and the GAMES-14 variant (8×8 knight board, free placement, 20 chips, 10 rounds, 50-move and repetition draw, random time-out move); T295 marks each mechanic confirmed, site rule or contradicted before the engines start, a contradiction becomes an inbox suggest for /gusta-sketch (alt: leave every rule open until the report | implement first and audit later)
+- 261209 decided GAMES-23 GAMES-6: pieces for legend games → none, the piece economy follows season 3 reward evidence (alt: one piece to a sole winner | the prison-match reward of the reference season)
 
 ## unlanded
 | id | tag | branch | commit | at |
