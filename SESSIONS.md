@@ -147,6 +147,7 @@
 - 261209 suggest T314: T314 real-data acceptance requires T313 spot-layers.test.ts to replace its empty-list assertion and check open counts; that test is outside T314 touches. Current generated campsite has 23 things with all 0 pairs open, and 12 thing, 4 colour and 7 detail open variant pairs; update the test in an approved scope before closing.
 - 261209 suggest T314: T313 spotLayerImagePath and its validator hard-code /assets/spot/<id>.webp, but T314 requires /assets/spot/layers/camping.webp and retains the old pilot at the former URL. The generated manifest therefore points to the pilot, not the atlas; update the helper, builder defaults and tests in approved scope before closing T314.
 - 261209 decided T326: T326 GAMES-28 ARCH-9: 버티는 손 봇 입찰 기록(bids)이 없는 이전 저장 상태를 어떻게 이어 가나? → act·advance·leave가 상태를 복사할 때 한 번 기록을 되살린다: 자리의 총 지출(진 경매에서 자기가 버틴 시간 + 이긴 경매의 공개 진행 시간)을 진 경매마다 진행 시간 한도로 오래된 순서대로 나눠 넣고, 진행 중인 경매는 그 계획의 입찰을 넣는다. 그러면 추산 잔액이 실제와 같아 기록을 가진 방과 똑같이 이어진다. 총 지출은 봇이 직접 한 일과 공개된 결과뿐이라 새 정보가 없다. ENGINE_VERSION은 1 그대로 (alt: 진 경매마다 진행 시간 전부를 쓴 것으로 가정 — 숨은 값을 안 읽지만 봇이 잔액을 크게 낮춰 보고 남은 경매를 넘김 | 진 경매를 모두 넘김(0)으로 가정 — 잔액을 높게 봐 과입찰 | ENGINE_VERSION을 올려 이전 상태 거부 — 저장된 방이 끝남)
+- 261209 decided T327: 그라데이션 배치 수정(소유자 검수 F1~F8)을 몇 태스크로? → 둘: T327 머리(점수판·명패·받침 이름·음영 글자, F1 F4 F5 F7 F8) 뒤 T328 대결 크기(컵·큐브 크기, 폰 가로 배치, 세로 배분, F2 F3 F6 + F1~F8 전체 probe). 대안: 한 태스크. 이유: 같은 두 파일이지만 60분 단위 안에 probe(2.5분/회)를 여러 번 돌리며 끝내려면 관심사별로 나누는 편이 안전하다.
 
 ## unlanded
 | id | tag | branch | commit | at |
