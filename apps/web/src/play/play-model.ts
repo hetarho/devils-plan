@@ -215,11 +215,17 @@ export interface StandingRow {
   me: boolean;
 }
 
+/** The legend card games whose standing is read on the table while they are played. */
+const TABLE_STANDINGS: ReadonlySet<string> = new Set(['hi-lo', 'lone-number', 'hold-bid']);
+
 /**
  * The seats by score, equal scores sharing a rank (competition ranking). While a match that keeps running points
  * is played, the score is its own points; the room's total is settled only when the match ends (PLAY-10).
  */
 export function standings(view: RoomView): StandingRow[] {
+  // These tables show their own standing (chips, points and 표식, who is still in); a list by score would read
+  // 0 for every seat beside them until the match is settled (GAMES-23).
+  if (view.stage === 'question' && TABLE_STANDINGS.has(view.gameId ?? '')) return [];
   const seated = view.players.filter((player) => player.playing);
   const live = seated.length > 0 && seated.every((player) => player.matchPoints !== undefined);
   const score = (player: PlayerView): number =>

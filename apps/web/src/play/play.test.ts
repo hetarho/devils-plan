@@ -191,6 +191,18 @@ describe('status', () => {
     ]);
     expect(rows.at(-1)).toMatchObject({ name: '나', me: true });
   });
+
+  it('lists no standings while a legend card game is played: its table shows them (GAMES-23)', () => {
+    const view = sampleView();
+    for (const gameId of ['hi-lo', 'lone-number', 'hold-bid'])
+      expect(standings({ ...view, gameId })).toEqual([]);
+    // A season 3 game and 벽바둑 (시즌 2 규칙) keep their list, and so does a card game once it is settled.
+    for (const gameId of ['draw-limit', 'boundary-classic'])
+      expect(standings({ ...view, gameId })).toHaveLength(view.players.length);
+    expect(standings({ ...view, gameId: 'hi-lo', stage: 'finished' })).toHaveLength(
+      view.players.length,
+    );
+  });
 });
 
 describe('private warning', () => {
