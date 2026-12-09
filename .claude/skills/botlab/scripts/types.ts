@@ -164,4 +164,11 @@ export interface GameLab<State = unknown, Turn = unknown> {
   sets?: Record<string, string[]>;
   /** Named hand-written rules for choosers (`choose?by=rule:<name>`), in the ladder's rule syntax. */
   rules?: Record<string, string>;
+  /**
+   * Candidates for difficulty levels (levels.ts): `family:name=spec` entries, each family listed from its weakest
+   * to its strongest member. A family is one way of making a player weaker or stronger (the engine's own levels, a
+   * search budget, mixed-in slips…). `names` are the level names to fill, weakest first. `ladder` names the
+   * candidates of a ladder that is already decided (the levels a product ships), to be checked as it is.
+   */
+  levels?: { pool: string[]; names?: string[]; floor?: string; top?: string; ladder?: string[] };
 }

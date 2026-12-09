@@ -44,7 +44,7 @@ export async function chooser<State, Turn>(
   if (kind === 'model' && (!modelId || !lab.model.prompts[promptName])) throw new Error(`choose: by=model:<model id>:<prompt>, got "${by}"`);
   if (kind === 'model') {
     // a match with a dead key would quietly play the first option every turn
-    const key = await keyStatus();
+    const key = await keyStatus(modelId);
     if (!key.ok) throw new Error(`choose: the model key is not usable (${key.message})`);
   }
   const labels = labelMap(params.labels ?? '');
