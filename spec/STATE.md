@@ -26,11 +26,27 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T271 | Generate the complete scored 2,000-answer game edition | GAMES | T265 T266 T267 | todo | - |
-| T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T271 | todo | - |
-| T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T271 | todo | - |
+| T271 | Generate the first resumable cloze partition for the expanded word edition | GAMES | T265 T266 T267 | todo | - |
+| T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T292 | todo | - |
+| T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
 | T275 | Wall Go: port the measured tree search into the engine | GAMES ARCH | - | todo | - |
 | T276 | Wall Go expert plays the tree search and AI seats get its most visited moves | GAMES ADMIN ARCH | T275 | todo | - |
+| T277 | Generate cloze partition 1 of 13 for the expanded word edition | GAMES | T271 | todo | - |
+| T278 | Generate cloze partition 2 of 13 for the expanded word edition | GAMES | T277 | todo | - |
+| T279 | Generate cloze partition 3 of 13 for the expanded word edition | GAMES | T278 | todo | - |
+| T280 | Generate cloze partition 4 of 13 for the expanded word edition | GAMES | T279 | todo | - |
+| T281 | Generate cloze partition 5 of 13 for the expanded word edition | GAMES | T280 | todo | - |
+| T282 | Generate cloze partition 6 of 13 for the expanded word edition | GAMES | T281 | todo | - |
+| T283 | Generate cloze partition 7 of 13 for the expanded word edition | GAMES | T282 | todo | - |
+| T284 | Generate cloze partition 8 of 13 for the expanded word edition | GAMES | T283 | todo | - |
+| T285 | Generate cloze partition 9 of 13 for the expanded word edition | GAMES | T284 | todo | - |
+| T286 | Generate cloze partition 10 of 13 for the expanded word edition | GAMES | T285 | todo | - |
+| T287 | Generate cloze partition 11 of 13 for the expanded word edition | GAMES | T286 | todo | - |
+| T288 | Generate cloze partition 12 of 13 for the expanded word edition | GAMES | T287 | todo | - |
+| T289 | Assemble and stage the complete expanded word score edition | GAMES | T288 | todo | - |
+| T290 | Audit the complete expanded word score edition | GAMES | T289 | todo | - |
+| T291 | Compare behavior across the expanded word score edition | GAMES | T290 | todo | - |
+| T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
 
 ## next
 - gusta-implement-task T271
