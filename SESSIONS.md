@@ -129,6 +129,7 @@
 - 261209 suggest GAMES-24: T295 draw after 50 moves or third repetition: source says with one side at three pieces and 10 or more blocked turns the side with fewer pieces loses, no draw → revise
 - 261209 suggest GAMES-24: T295 60-second turn: source says 90 seconds → revise
 - 261209 suggest GAMES-23: T295 Nine Mens Morris entry: no praise found and the season 1 reception page criticises the final as low-level play → fails the praise condition, revise the entry list
+- 261209 suggest GAMES-25: T295 knights racing on a shared board: source says a one-player hidden-stage puzzle visiting every square once on 6x6, 7x7 and 8x8 boards, with no reception found → revise or withdraw the entry
 
 ## unlanded
 | id | tag | branch | commit | at |
