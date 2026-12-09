@@ -52,29 +52,30 @@ const op = (seat: number, kind: 'plus' | 'minus' | 'divide'): Card => ({
 const multiply = (index: number): Card => ({ id: `x${String(index)}`, kind: 'multiply' });
 const root = (index: number): Card => ({ id: `r${String(index)}`, kind: 'root' });
 
+/** A 곱하기 card at a deal asks its seat to discard: every such step takes the last card it may discard. */
+function clearDiscards(state: HiLoState, now: number): HiLoState {
+  let current = state;
+  for (let guard = 0; current.phase === 'discard' && guard < 20; guard += 1) {
+    const actor = current.actor ?? 0;
+    const options = seatAt(current, actor).ops.filter((card) => card.kind !== 'divide');
+    current = accept(current, actor, { type: 'discard', card: options.at(-1)?.id ?? '' }, now);
+  }
+  return current;
+}
+
 /** A table of humans whose first round sits at its first betting step with hands nobody is dealt by luck. */
 function started(count: number, seed = 1): HiLoState {
-  let state = engine.create({}, seed, seatsOf(count), 0).state;
-  // a 곱하기 card at the deal asks its seat to discard: take the default so the table reaches its first bet
-  for (let guard = 0; state.phase === 'discard' && guard < 20; guard += 1) {
-    const actor = state.actor ?? 0;
-    const options = seatAt(state, actor).ops.filter((card) => card.kind !== 'divide');
-    state = accept(state, actor, { type: 'discard', card: options.at(-1)?.id ?? '' }, 0);
-  }
-  return state;
+  return clearDiscards(engine.create({}, seed, seatsOf(count), 0).state, 0);
 }
 
 /** Every seat still in checks through the two betting rounds until the equation window opens. */
 function checkToEquations(state: HiLoState, now = 1000): HiLoState {
   let current = state;
   for (let guard = 0; guard < 40 && current.phase !== 'equation'; guard += 1) {
-    if (current.phase === 'discard') {
-      const actor = current.actor ?? 0;
-      const options = seatAt(current, actor).ops.filter((card) => card.kind !== 'divide');
-      current = accept(current, actor, { type: 'discard', card: options.at(-1)?.id ?? '' }, now);
-    } else {
-      current = accept(current, current.actor ?? 0, { type: 'check' }, now);
-    }
+    current =
+      current.phase === 'discard'
+        ? clearDiscards(current, now)
+        : accept(current, current.actor ?? 0, { type: 'check' }, now);
   }
   expect(current.phase).toBe('equation');
   return current;
@@ -871,6 +872,50 @@ describe('hi-lo swing', () => {
     expect(finished.phase).toBe('finished');
     expect(finished.pot).toBe(0);
     expect(finished.seats.map((seat) => seat.chips)).toEqual(state.seats.map((seat) => seat.chips));
+  });
+
+  it('gives a carried pot to the one seat left with chips and ends the match there (GAMES-26 r47)', () => {
+    // three seats: one folds to a 1-chip raise, the other two stake their last 18 chips and miss the equation time
+    let state = started(3);
+    const raiser = state.actor ?? -1;
+    state = accept(state, raiser, { type: 'raise', to: 1 }, 100);
+    const folder = state.actor ?? -1;
+    state = accept(state, folder, { type: 'fold' }, 100);
+    const caller = state.actor ?? -1;
+    state = clearDiscards(accept(state, caller, { type: 'call' }, 100), 100);
+    expect(state).toMatchObject({ phase: 'bet', betting: 2, cap: HI_LO.startChips - 2 });
+    state = accept(state, state.actor ?? -1, { type: 'raise', to: HI_LO.startChips - 2 }, 200);
+    state = accept(state, state.actor ?? -1, { type: 'call' }, 200);
+    expect(state).toMatchObject({ phase: 'equation', pot: 41 });
+    state = engine.advance(state, 200 + HI_LO.equationMs).state;
+    expect(state.last).toMatchObject({ round: 1, pot: 41, carried: 41, whole: null });
+    expect(state.seats.map((seat) => seat.chips)).toEqual(
+      [0, 1, 2].map((index) => (index === folder ? 19 : 0)),
+    );
+    const finished = nextRound(state);
+    expect(finished).toMatchObject({ phase: 'finished', round: 1, pot: 0 });
+    // the folded seat takes the pot no further round could deal, so it holds every chip
+    expect(seatAt(finished, folder).chips).toBe(3 * HI_LO.startChips);
+    expect(finished.ranked[0]).toBe(seatAt(finished, folder).id);
+    expect([raiser, caller].map((index) => seatAt(finished, index).rank)).toEqual([2, 2]);
+    expect(finished.log.at(-1)).toContain('이월 판돈 41칩을 가져감');
+  });
+
+  it('ends the match with the carried pot going to no one when no seat has chips left (GAMES-26 r47)', () => {
+    // two seats stake every chip in the first betting round and both miss the equation time
+    let state = started(2);
+    state = accept(state, state.actor ?? -1, { type: 'raise', to: HI_LO.startChips - 1 }, 100);
+    state = clearDiscards(accept(state, state.actor ?? -1, { type: 'call' }, 100), 100);
+    expect(state).toMatchObject({ phase: 'equation', pot: 2 * HI_LO.startChips });
+    state = engine.advance(state, 100 + HI_LO.equationMs).state;
+    expect(state.last).toMatchObject({ carried: 2 * HI_LO.startChips, whole: null });
+    const finished = nextRound(state);
+    expect(finished).toMatchObject({ phase: 'finished', round: 1, pot: 0 });
+    expect(finished.seats.map((seat) => [seat.chips, seat.out, seat.rank])).toEqual([
+      [0, 1, 1],
+      [0, 1, 1],
+    ]);
+    expect(finished.log.at(-1)).toContain('아무에게도 가지 않음');
   });
 });
 

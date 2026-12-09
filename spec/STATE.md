@@ -66,10 +66,8 @@
 | T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
 | T327 | Gradation table header: score plaque, seat plates and labels that hold their text | DESIGN PLAY ARCH | - | todo | - |
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
-| T333 | Fix review findings of T329 | ARCH | - | doing@261209.legend |
 
 ## next
-- gusta-implement-task T333
 - gusta-implement-task T331 T332 T330
 - gusta-implement-task T303
 - gusta-implement-task T294

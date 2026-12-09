@@ -24,7 +24,7 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 /** Seats a table holds (GAMES-26). */
 export const MIN_SEATS = 2;
@@ -295,7 +295,7 @@ export interface Reveal {
   pot: number;
   /** The seat that took the whole pot by folds or by a winning 스윙, else null. */
   whole: string | null;
-  /** The chips no seat won, carried into the next round's pot; at the match's end they belong to no one. */
+  /** The chips no seat won, carried into the next round's pot; an early end gives them to the one seat left with chips, otherwise the match's end leaves them to no one. */
   carried: number;
   byFold: boolean;
   high: string[];
@@ -958,18 +958,28 @@ function finishRound(game: HiLoState, time: Millis, settlement: Settlement): voi
   touch(game);
 }
 
-const activeCount = (game: HiLoState) =>
-  game.seats.filter((seat) => !seat.left && seat.chips >= HI_LO.ante).length;
-
+/** Ends the match after the last round or when fewer than two seats still playing have chips (GAMES-26 r47). */
 function afterReveal(game: HiLoState, time: Millis): void {
-  if (game.round >= HI_LO.rounds || activeCount(game) <= 1) {
+  if (game.round >= HI_LO.rounds) {
     settleFinal(game);
     return;
   }
-  startRound(game, time);
+  const playing = game.seats.filter((seat) => !seat.left && seat.chips >= HI_LO.ante);
+  if (playing.length > 1) {
+    startRound(game, time);
+    return;
+  }
+  // the one seat left takes a carried pot, as the last seat in a round would; with none left it goes to no one
+  const lone = playing[0];
+  if (lone && game.pot > 0) {
+    game.log.push(`${format(lone)} · 이월 판돈 ${String(game.pot)}칩을 가져감`);
+    lone.chips += game.pot;
+    game.pot = 0;
+  }
+  settleFinal(game);
 }
 
-/** Ranks by chips; seats that ran out earlier rank lower, equal seats share the rank. A carried pot goes to no one. */
+/** Ranks by chips; seats that ran out earlier rank lower, equal seats share the rank. A pot still left goes to no one. */
 function settleFinal(game: HiLoState): void {
   if (game.pot > 0) game.log.push(`남은 판돈 ${String(game.pot)}칩은 아무에게도 가지 않음`);
   game.pot = 0;
@@ -1027,7 +1037,7 @@ function closeEquations(game: HiLoState, time: Millis): void {
     if (!seat.submitted) seat.lost = true;
   }
   touch(game);
-  // a seat without an equation lost its round; with none left the pot goes back to the seats still in
+  // a seat without an equation lost its round; with no winner on either side the pot carries over
   reveal(game, time);
 }
 
