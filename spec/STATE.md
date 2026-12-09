@@ -62,8 +62,10 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 | T327 | Gradation table header: score plaque, seat plates and labels that hold their text | DESIGN PLAY ARCH | - | todo | - |
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
+| T336 | Fix review findings of T303 | ARCH | - | todo |
 
 ## next
+- gusta-implement-task T336
 - gusta-implement-task T294
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
