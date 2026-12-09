@@ -561,22 +561,33 @@ function useTableFit(table: RefObject<HTMLElement | null>, drawing: unknown) {
     if (!node || !box || !stage) return;
     let size = '';
     let frame = 0;
+    let later = 0;
     // The shell may still be settling its own layout when the stage first reports a size, so the fit runs again on
-    // the next frame.
+    // the next frame and once more when the window has stopped changing.
+    const refit = () => {
+      fitTable(node, stage, box);
+      cancelAnimationFrame(frame);
+      clearTimeout(later);
+      frame = requestAnimationFrame(() => {
+        fitTable(node, stage, box);
+      });
+      later = window.setTimeout(() => {
+        fitTable(node, stage, box);
+      }, 200);
+    };
     const watch = new ResizeObserver(() => {
       const now = `${String(stage.clientWidth)}x${String(stage.clientHeight)}`;
       if (now === size) return;
       size = now;
-      fitTable(node, stage, box);
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        fitTable(node, stage, box);
-      });
+      refit();
     });
     watch.observe(stage);
+    window.addEventListener('resize', refit);
     return () => {
       watch.disconnect();
+      window.removeEventListener('resize', refit);
       cancelAnimationFrame(frame);
+      clearTimeout(later);
       box.style.zoom = '';
       stage.style.removeProperty('--stage-zoom');
     };
