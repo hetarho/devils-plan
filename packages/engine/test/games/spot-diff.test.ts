@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import engine, { ENGINE_VERSION, type SpotState } from '../../src/games/spot-diff.ts';
-import { GAME_LEVEL_IDS, levelValues, type GameLevel } from '../../src/levels.ts';
-import { spotInWindow } from '../../src/games/shared/spot-scenes.ts';
+import engine, {
+  ENGINE_VERSION,
+  spotInWindow,
+  spotRequestOf,
+  type SpotState,
+} from '../../src/games/spot-diff.ts';
+import { spotLayerScene, spotScoredMarks } from '../../src/games/shared/spot-layer-deal.ts';
+import {
+  GAME_LEVEL_IDS,
+  levelValues,
+  SPOT_WINDOW_SHARES,
+  type GameLevel,
+} from '../../src/levels.ts';
 import { isRejection, type Millis, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
 import {
@@ -133,7 +143,22 @@ describe('spot-diff steps', () => {
   it('holds the step values of GAMES-10', () => {
     const column = (key: string) =>
       GAME_LEVEL_IDS.map((level) => levelValues('spot-diff', level)[key]);
-    expect(column('window')).toEqual(['3×2', '3×3', '4×3', '4×4', '4×4']);
+    expect(column('window')).toEqual(['¾×½', '¾×¾', '1×¾', '전체', '전체']);
+    // Each label maps to the share the layered dealer takes; the aspects 1.5, 1, 1.33, 1, 1 keep the board sizes.
+    expect(column('window').map((label) => SPOT_WINDOW_SHARES[String(label)])).toEqual([
+      { w: 0.75, h: 0.5 },
+      { w: 0.75, h: 0.75 },
+      { w: 1, h: 0.75 },
+      { w: 1, h: 1 },
+      { w: 1, h: 1 },
+    ]);
+    expect(GAME_LEVEL_IDS.map((level) => spotRequestOf(level).kinds)).toEqual([
+      ['gone'],
+      ['gone'],
+      ['gone', 'thing'],
+      ['gone', 'thing', 'colour'],
+      ['gone', 'thing', 'colour', 'detail'],
+    ]);
     expect(column('changes')).toEqual([3, 4, 5, 5, 5]);
     expect(column('marks')).toEqual([5, 6, 6, 6, 5]);
     expect(column('look')).toEqual([60, 90, 120, 150, 180]);
@@ -144,7 +169,8 @@ describe('spot-diff steps', () => {
         (levelValues('spot-diff', level).changes as number),
     );
     expect(spare).toEqual([2, 2, 1, 1, 0]);
-    expect(ENGINE_VERSION).toBeGreaterThan(1);
+    // T316 moved the game to the layered scene.
+    expect(ENGINE_VERSION).toBe(4);
   });
 
   it.each(GAME_LEVEL_IDS.map((level) => [level] as const))(
@@ -192,7 +218,7 @@ describe('spot-diff marks', () => {
       let at = marking(level);
       const limit = levelValues('spot-diff', level).marks as number;
       const { window } = at.state;
-      const point = { x: window.col * 250 + 10, y: window.row * 250 + 10 };
+      const point = { x: window.x + 10, y: window.y + 10 };
       for (let count = 0; count < limit; count += 1) {
         at = act(at, 0, { type: 'mark', x: point.x + count, y: point.y }, 1);
         expect(viewOf(at).spot.marks).toHaveLength(count + 1);
@@ -206,7 +232,7 @@ describe('spot-diff marks', () => {
   it('removes one X by its place and refuses a place with no X', () => {
     let at = marking('3');
     const { window } = at.state;
-    const base = { x: window.col * 250 + 10, y: window.row * 250 + 10 };
+    const base = { x: window.x + 10, y: window.y + 10 };
     for (const step of [0, 20, 40])
       at = act(at, 0, { type: 'mark', x: base.x + step, y: base.y }, 1);
     at = act(at, 0, { type: 'unmark', index: 1 }, 1);
@@ -236,6 +262,16 @@ describe('spot-diff marks', () => {
     expect(isRejection(engine.act(at.state, 0, { type: 'mark', x: 1000, y: 0 }, 1))).toBe(true);
     at = act(at, 0, { type: 'lock' }, 1);
     expect(isRejection(engine.act(at.state, 0, { type: 'mark', x: 300, y: 300 }, 1))).toBe(true);
+    // The edges of the free window: its first per mille is in, the one past its end is out.
+    const edges = marking('1');
+    const shown = edges.state.window;
+    const tryMark = (x: number, y: number) =>
+      !isRejection(engine.act(edges.state, 0, { type: 'mark', x, y }, 1));
+    expect(tryMark(shown.x, shown.y)).toBe(true);
+    expect(tryMark(shown.x + shown.w - 1, shown.y + shown.h - 1)).toBe(true);
+    if (shown.x + shown.w < 1000) expect(tryMark(shown.x + shown.w, shown.y)).toBe(false);
+    if (shown.y + shown.h < 1000) expect(tryMark(shown.x, shown.y + shown.h)).toBe(false);
+    if (shown.x > 0) expect(tryMark(shown.x - 1, shown.y)).toBe(false);
   });
 
   it('scores a mark on a change and the review shows the places', () => {
@@ -246,7 +282,20 @@ describe('spot-diff marks', () => {
     at = act(at, 0, { type: 'mark', ...centre(first.box) }, 1);
     at = act(at, 0, { type: 'mark', ...centre(first.box) }, 1);
     at = act(at, 0, { type: 'mark', ...centre(second.box) }, 1);
-    at = act(at, 0, { type: 'mark', x: window.col * 250, y: window.row * 250 }, 1);
+    // A stray mark at a corner of the window, far from every change of this seed.
+    const stray = [
+      { x: window.x, y: window.y },
+      { x: window.x + window.w - 1, y: window.y },
+      { x: window.x, y: window.y + window.h - 1 },
+      { x: window.x + window.w - 1, y: window.y + window.h - 1 },
+    ].find(
+      (point) =>
+        spotScoredMarks(
+          at.state.changes.map((change) => change.box),
+          [point],
+        )[0] === false,
+    );
+    at = act(at, 0, { type: 'mark', ...defined(stray) }, 1);
     at = act(act(at, 0, { type: 'lock' }, 2), 1, { type: 'lock' }, 2);
     expect(at.state.phase).toBe('review');
     expect(at.state.seats[0]?.score).toBe(2);
@@ -263,7 +312,7 @@ describe('spot-diff view', () => {
     expect(look.spot.states).toEqual(before);
     expect(look.spot.places).toBeUndefined();
     expect(look.spot.hits).toBeUndefined();
-    expect(look.spot.states).toHaveLength(16);
+    expect(look.spot.states).toHaveLength(defined(spotLayerScene(at.state.sceneId)).things.length);
     expect(look.spot.changes).toBe(5);
     expect(look.spot.limit).toBe(6);
     at = act(act(at, 0, { type: 'ready' }, 0), 1, { type: 'ready' }, 0);

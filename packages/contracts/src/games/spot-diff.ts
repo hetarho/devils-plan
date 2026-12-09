@@ -21,17 +21,17 @@ const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 export const spot = z.object({
   scene: z.string(),
   title: z.string(),
-  /** The atlas of the scene's three states per region. */
+  /** The layered atlas of the scene: its background and every drawn state of its things. */
   image: z.string(),
-  /** The shown part of the picture, in whole regions. */
+  /** The shown part of the picture, `{ x, y, w, h }` in whole per mille of its side. */
   window: z.object({
-    col: z.int().min(0),
-    row: z.int().min(0),
-    cols: z.int().min(1),
-    rows: z.int().min(1),
+    x: z.int().min(0).max(1000),
+    y: z.int().min(0).max(1000),
+    w: z.int().min(1).max(1000),
+    h: z.int().min(1).max(1000),
   }),
-  /** One state, 0 to 2, for each of the 16 regions of the picture on screen; none during the blank. */
-  states: z.array(z.int().min(0).max(2)).length(16).nullable(),
+  /** One state per thing of the scene on screen, 0 gone, 1 the base, 2–3 a variant; none during the blank. */
+  states: z.array(z.int().min(0).max(3)).min(24).max(30).nullable(),
   /** The seat's own X marks. */
   marks: z.array(z.object({ x: permille, y: permille })),
   limit: z.int().min(1),

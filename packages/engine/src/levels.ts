@@ -101,6 +101,18 @@ export const SPOT_KIND_NAMES = Object.freeze({
   detail: '작은 부분',
 });
 
+/**
+ * Spot the Difference: the share of the picture's width and height each label of the `window` row shows (GAMES-10).
+ * The label players see and the share the dealer takes stay together here.
+ */
+export const SPOT_WINDOW_SHARES: Readonly<Record<string, Readonly<{ w: number; h: number }>>> =
+  Object.freeze({
+    '¾×½': Object.freeze({ w: 0.75, h: 0.5 }),
+    '¾×¾': Object.freeze({ w: 0.75, h: 0.75 }),
+    '1×¾': Object.freeze({ w: 1, h: 0.75 }),
+    전체: Object.freeze({ w: 1, h: 1 }),
+  });
+
 /** Count the Rectangles: the side of the square box a step-5 irregular board is cut from (GAMES-10). */
 export const RECT_IRREGULAR_BOX = 7;
 /** Count the Rectangles: the largest count a seat can call, above every rectangle of the biggest board at any step. */
@@ -165,8 +177,8 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   ),
   // GAMES-10: the part of the scene shown, the changes and marks, the look time and the kinds of change.
   'spot-diff': values(
-    // A window of whole regions inside the 4×4 picture, columns × rows.
-    entry('window', '보이는 그림', '', ['3×2', '3×3', '4×3', '4×4', '4×4'], 'up'),
+    // The shown part of the scene, width × height as a share of the picture; SPOT_WINDOW_SHARES reads each label.
+    entry('window', '보이는 그림', '', ['¾×½', '¾×¾', '1×¾', '전체', '전체'], 'up'),
     entry('changes', '바뀐 곳', '곳', [3, 4, 5, 5, 5], 'up'),
     // The marks left over after the changes are found shrink (2, 2, 1, 1, 0), so a step is harder as marks − changes
     // falls; the row shows the absolute count, so the catalogue test checks that spare instead of this row's order.

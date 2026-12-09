@@ -4,7 +4,8 @@ import type { SeatInfo } from '../../src/types.ts';
 import { recordGolden, writeGolden, type GoldenScriptInput } from '../golden-record.ts';
 import { asRecorded } from './replay.ts';
 
-// Records packages/engine/test/golden/spot-diff.json.gz from the current engine (T213). The seat plays one
+// Records packages/engine/test/golden/spot-diff.json.gz from the current engine (T213, re-recorded by T316 for the
+// layered scene). The seat plays one
 // well-placed mark and one stray mark per scene, takes a mark back and places another, then lets the marking time run out.
 // GOLDEN_WRITE=spot-diff pnpm vitest run packages/engine/test/games/spot-diff.record.test.ts
 const id = 'spot-diff';
@@ -34,11 +35,8 @@ function script() {
     const change = game.changes[0];
     if (game.phase === 'mark' && !seat.locked && change) {
       const { window } = game;
-      const stray = (offset: number) => ({
-        x: window.col * 250 + offset,
-        y: window.row * 250 + offset,
-      });
-      const outside = { x: window.col === 0 ? 999 : 0, y: window.row === 0 ? 999 : 0 };
+      const stray = (offset: number) => ({ x: window.x + offset, y: window.y + offset });
+      const outside = { x: window.x === 0 ? 999 : 0, y: window.y === 0 ? 999 : 0 };
       const hit = {
         x: Math.round(change.box[0] + change.box[2] / 2),
         y: Math.round(change.box[1] + change.box[3] / 2),

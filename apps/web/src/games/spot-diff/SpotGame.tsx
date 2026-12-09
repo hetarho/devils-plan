@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import { spotLayerScene } from '@archive/engine';
 import {
   aspectOf,
   controlOf,
   counterText,
-  cropRects,
+  drawList,
   moveCursor,
   NOTICE_FULL,
   placeOnBoard,
@@ -14,8 +15,8 @@ import {
 import type { Fraction, Size, SpotAction, SpotView } from './spot-model.ts';
 import './spot.css';
 
-// Spot the Difference in the play shell (T237, GAMES-10, DESIGN-7, DESIGN-11): the dealt scene as one picture drawn from
-// its atlas into one canvas, the seat's X marks over it, and at the review the changed places circled with each X as a
+// Spot the Difference in the play shell (T237, T316, GAMES-10, DESIGN-7, DESIGN-11): the dealt layered scene composited
+// from its atlas into one canvas, the background and then its things front to back, the seat's X marks over it, and at the review the changed places circled with each X as a
 // hit or a miss. The board is sized once from the shown part's aspect and keeps that size through the look, the blank,
 // the marking and the review; the counter and the action button keep their rows too. The shell draws the frame, the
 // clock and the game information; this gives it the table and the rules.
@@ -88,8 +89,10 @@ export function SpotGame({
     };
   }, []);
 
-  // One canvas for the whole shown part: every region is a crop of its state's layer, edges shared.
+  // One canvas for the whole shown part: the background's window, then each thing in its state, lowest z first. The
+  // layout comes from the scene the view names; the view carries only the states.
   const { states, window: part } = spot;
+  const scene = spotLayerScene(spot.scene);
   useEffect(() => {
     const node = canvas.current;
     const context = node?.getContext('2d');
@@ -98,9 +101,8 @@ export function SpotGame({
     node.width = Math.round(size.width * ratio);
     node.height = Math.round(size.height * ratio);
     context.clearRect(0, 0, node.width, node.height);
-    if (!states) return;
-    const natural = { width: atlas.naturalWidth, height: atlas.naturalHeight };
-    for (const crop of cropRects(part, states, natural, node)) {
+    if (!states || !scene) return;
+    for (const crop of drawList(scene, part, states, node)) {
       context.drawImage(
         atlas,
         crop.sx,
@@ -113,7 +115,7 @@ export function SpotGame({
         crop.dh,
       );
     }
-  }, [atlas, states, part, size.width, size.height]);
+  }, [atlas, scene, states, part, size.width, size.height]);
 
   // A notice belongs to the picture it was shown on.
   useEffect(() => {

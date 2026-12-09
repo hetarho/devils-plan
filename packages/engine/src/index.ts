@@ -28,3 +28,27 @@ export {
   type AiQuestion as WallGoAiQuestion,
   type WallAction as WallGoAction,
 } from './games/boundary.ts';
+// Spot the Difference's layered scenes: the web reads a scene's layout by id and the dealer turns it into a deal (GAMES-10).
+export {
+  dealSpotLayers,
+  SPOT_DEAL,
+  SPOT_LAYER_SCENES,
+  spotLayerScene,
+  type SpotLayerChange,
+  type SpotLayerDeal,
+  type SpotLayerRequest,
+  type SpotLayerWindow,
+} from './games/shared/spot-layer-deal.ts';
+export {
+  SPOT_LAYERS,
+  spotLayerImagePath,
+  spotLayerPairKind,
+  spotLayerPairs,
+  type SpotLayerBox,
+  type SpotLayerFrame,
+  type SpotLayerKind,
+  type SpotLayerPair,
+  type SpotLayerScene,
+  type SpotLayerState,
+  type SpotLayerThing,
+} from './games/shared/spot-layers.ts';
