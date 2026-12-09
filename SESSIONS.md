@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T12:15Z | 2026-12-09T12:50Z | T310 | gusta-session-start-legend-ed819827 | fcf349097f14 | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T12:15Z | 2026-12-09T12:59Z | - | gusta-session-start-legend-ed819827 | fcf349097f14 | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -141,8 +141,10 @@
 | T308 | legend | gusta-session-start-legend-ed819827 | 3049ee772565 | 2026-12-09T12:23Z |
 | T296 | legend | gusta-session-start-legend-ed819827 | 30661df5db10 | 2026-12-09T12:36Z |
 | T309 | legend | gusta-session-start-legend-ed819827 | a7d34da0f502 | 2026-12-09T12:48Z |
+| T310 | legend | gusta-session-start-legend-ed819827 | fcf349097f14 | 2026-12-09T12:59Z |
 
 ## log
+- 261209 T310 done
 - 261209 T309 done
 - 261209 T296 done
 - 261209 T308 done
@@ -162,4 +164,3 @@
 - 261209 T295 finding applied in GAMES r43 (0607c92b)
 - 261209 T295 finding applied in GAMES r43 (b8afeee5)
 - 261209 T295 finding applied in GAMES r43 (0c5a73b8)
-- 261209 gusta-update-ssot GAMES start (legend evidence applied)
