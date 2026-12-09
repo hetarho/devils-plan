@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포인트 오목 난이도 대시보드</title>
+<style>
+  /* Roles, not raw colours: the dark values are chosen steps of the same hues, not an automatic flip. */
+  .viz-root {
+    color-scheme: light;
+    --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+    --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+    --mid: #efefef; --pole-up: #257de0; --pole-down: #ec4647;
+    --good: #0aac23; --serious: #f18a59; --good-ink: #006c10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+      --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+      --mid: #383838; --pole-up: #338ced; --pole-down: #eb6263; --good-ink: #53c556;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+    --mid: #383838; --pole-up: #338ced; --pole-down: #eb6263; --good-ink: #53c556;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 28px 20px 64px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--ink-2); margin: 0 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 26px; font-weight: 650; line-height: 1.25; }
+  .tile .note { color: var(--ink-2); font-size: 13px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .status svg { width: 16px; height: 16px; flex: none; }
+  svg text { fill: var(--ink-2); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg text.strong { fill: var(--ink); font-weight: 600; }
+  svg .gridline { stroke: var(--grid); stroke-width: 1; }
+  svg .baseline { stroke: var(--axis); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--ink-2); font-size: 13px; margin: 6px 0 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th { text-align: left; color: var(--ink-2); font-weight: 500; }
+  th, td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  .scroll { overflow-x: auto; }
+  #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); max-width: 280px; display: none; }
+  #tip b { display: block; font-size: 15px; }
+  #tip span { color: var(--ink-2); display: block; }
+  .mark { cursor: default; }
+  .mark:hover, .mark:focus { filter: brightness(1.15); outline: none; }
+  /* demo */
+  .demo { display: grid; grid-template-columns: minmax(280px, 520px) minmax(240px, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } }
+  #board svg { width: 100%; height: auto; display: block; user-select: none; }
+  #board pre { font: 13px/1.25 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; margin: 0; }
+  #board .cell { fill: var(--surface); }
+  #board .cell.can { cursor: pointer; }
+  #board .cell.can:hover, #board .cell.can:focus { fill: color-mix(in srgb, var(--series-1) 14%, var(--surface)); outline: none; }
+  #board .grid { stroke: var(--grid); stroke-width: 1; pointer-events: none; }
+  #board .frame { fill: none; stroke: var(--axis); stroke-width: 2; pointer-events: none; }
+  #board .rim { fill: var(--ink-2); }
+  #board .hint { fill: var(--ink-2); opacity: 0.55; pointer-events: none; }
+  #board .wall { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+  #board .wall.breakable { stroke: var(--series-8); pointer-events: auto; cursor: pointer; }
+  #board .build { stroke: var(--series-1); stroke-width: 5; stroke-linecap: round; opacity: 0.45; pointer-events: none; }
+  #board .hit { stroke: transparent; stroke-width: 22; stroke-linecap: round; cursor: pointer; }
+  #board .hit:hover, #board .hit:focus { stroke: color-mix(in srgb, var(--series-1) 45%, transparent); outline: none; }
+  #board .pawn { stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+  #board .pawn.picked { stroke: var(--ink); stroke-width: 3; }
+  .controls label { display: block; color: var(--ink-2); font-size: 13px; margin-top: 10px; }
+  .controls select, .controls button, #extra button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 10px; }
+  .controls select { width: 100%; }
+  .controls button, #extra button { cursor: pointer; }
+  .controls button.primary { background: var(--series-1); border-color: var(--series-1); color: #ffffff; font-weight: 600; margin-top: 14px; width: 100%; }
+  #extra { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  #caption { margin: 10px 0 0; min-height: 1.5em; }
+  #seats { list-style: none; padding: 0; margin: 12px 0 0; font-size: 14px; }
+  #seats i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  #log { color: var(--ink-2); font-size: 13px; max-height: 150px; overflow-y: auto; margin-top: 10px; padding-left: 34px; }
+  #tally { margin-top: 10px; font-size: 14px; }
+  .muted { color: var(--ink-2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="lead"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card" id="sec-ladder"><h2></h2><p class="sub"></p><div class="scroll" id="ladder"></div><div class="scroll" id="ladder-table"></div></section>
+  <section class="card" id="sec-demo"><h2></h2><p class="sub"></p>
+    <div class="demo">
+      <div><div id="board"></div><div id="extra"></div><p id="caption"></p></div>
+      <div class="controls">
+        <label for="mode"></label><select id="mode"></select>
+        <div id="seat-controls"></div>
+        <button class="primary" id="start"></button>
+        <ul id="seats"></ul>
+        <div id="tally"></div>
+        <ol id="log"></ol>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="sec-scale"><h2></h2><p class="sub"></p><div class="legend" id="scale-legend"></div><div class="scroll" id="scale"></div>
+    <details><summary></summary><div class="scroll" id="scale-table"></div></details></section>
+  <section class="card" id="sec-families"><h2></h2><p class="sub"></p><div class="scroll" id="families"></div></section>
+  <section class="card" id="sec-matrix"><h2></h2><p class="sub"></p><div class="scroll" id="matrix"></div></section>
+  <section class="card" id="sec-time"><h2></h2><p class="sub"></p><div class="scroll" id="time"></div></section>
+  <section class="card" id="sec-layers" hidden><h2></h2><div class="scroll" id="layers"></div></section>
+  <p class="muted" id="foot"></p>
+</div><div id="tip"></div></div>
+
+<script type="application/json" id="data">{"lang":"ko","title":"포인트 오목 난이도 대시보드","levels":{"game":"link-auction","seats":2,"made":"2026-12-09T04:01:17.563Z","settings":{"pairs":8,"confirmPairs":40,"seed":501,"budgetMs":100,"opening":"book","maxMs":300,"tableRounds":0},"candidates":[{"family":"level","name":"beginner","spec":"core:beginner","rating":-631.4581562675936,"low":-773.4889990551193,"high":-559.3238501970266,"games":192,"meanMs":0.09979295588235573,"cpuMs":0.12770208728652743,"maxMs":5.050536000000022,"faults":0,"eligible":true},{"family":"level","name":"easy","spec":"core:easy","rating":-104.97277394224518,"low":-162.09890662823858,"high":-61.69754479237483,"games":192,"meanMs":0.11520284582541934,"cpuMs":0.1269492409867172,"maxMs":5.161473999999998,"faults":0,"eligible":true},{"family":"level","name":"normal","spec":"core:normal","rating":-39.58755766915223,"low":-82.73209109879542,"high":5.114754559742591,"games":192,"meanMs":0.1029391634438293,"cpuMs":0.10904926335174957,"maxMs":0.5649899999998524,"faults":0,"eligible":true},{"family":"level","name":"hard","spec":"core:hard","rating":184.29954307460054,"low":143.880732578764,"high":235.15064733367205,"games":192,"meanMs":0.09635464624035754,"cpuMs":0.10006364712847841,"maxMs":0.6609690000004775,"faults":0,"eligible":true},{"family":"level","name":"expert","spec":"core:expert","rating":152.5198340058796,"low":115.08243619105214,"high":197.14001391418594,"games":192,"meanMs":0.09420497355093874,"cpuMs":0.09945385481148003,"maxMs":1.2273439999999027,"faults":0,"eligible":true},{"family":"slip","name":"s60","spec":"weaken?p=0.6&how=random&of=champion","rating":-281.4835285587216,"low":-376.6633331480629,"high":-205.65286594401587,"games":192,"meanMs":3.438571861838092,"cpuMs":3.5679933049300074,"maxMs":46.72305699999998,"faults":0,"eligible":true},{"family":"slip","name":"s30","spec":"weaken?p=0.3&how=random&of=champion","rating":81.1476192019081,"low":32.7056679430407,"high":128.58522339293665,"games":192,"meanMs":5.383618192044926,"cpuMs":5.447294289897515,"maxMs":35.900937,"faults":0,"eligible":true},{"family":"slip","name":"s10","spec":"weaken?p=0.1&how=random&of=champion","rating":288.2546179548864,"low":224.31890661770151,"high":352.1484280651822,"games":192,"meanMs":6.3597190154206915,"cpuMs":6.389517275034161,"maxMs":41.36669299999994,"faults":0,"eligible":true},{"family":"algorithm","name":"random","spec":"random","rating":-691.0529308828579,"low":-832.1147406503627,"high":-616.4639078664524,"games":192,"meanMs":0.026188920308498554,"cpuMs":0.02636614028644878,"maxMs":0.5273140000008425,"faults":0,"eligible":true},{"family":"algorithm","name":"greedy","spec":"greedy","rating":-89.67163550105678,"low":-148.85464469764648,"high":-35.00175871546359,"games":192,"meanMs":0.19571001179939648,"cpuMs":0.20435766961651927,"maxMs":1.1723070000007283,"faults":0,"eligible":true},{"family":"algorithm","name":"exploit","spec":"exploit","rating":299.7379457819407,"low":242.91377169248474,"high":368.3440801978162,"games":192,"meanMs":3.5655804470588497,"cpuMs":3.6138169934640527,"maxMs":16.52092300000004,"faults":0,"eligible":true},{"family":"algorithm","name":"mixer","spec":"mixer","rating":416.13351140120596,"low":359.35314093785706,"high":499.8354724730938,"games":192,"meanMs":6.678909570138075,"cpuMs":6.693445372422022,"maxMs":43.97024199999987,"faults":0,"eligible":true},{"family":"algorithm","name":"champion","spec":"champion","rating":416.13351140120596,"low":366.2647423313138,"high":496.6672213151474,"games":192,"meanMs":6.630009080961294,"cpuMs":6.656331003920234,"maxMs":40.866925000000265,"faults":0,"eligible":true}],"matrix":[[{"points":0,"games":0},{"points":0,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":1.5,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":8,"games":16},{"points":0,"games":16},{"points":4,"games":16},{"points":0,"games":16},{"points":0,"games":16}],[{"points":16,"games":16},{"points":0,"games":0},{"points":8,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":12.5,"games":16},{"points":5,"games":16},{"points":1,"games":16},{"points":16,"games":16},{"points":10,"games":16},{"points":0,"games":16},{"points":1,"games":16},{"points":1,"games":16}],[{"points":16,"games":16},{"points":8,"games":16},{"points":0,"games":0},{"points":2.5,"games":16},{"points":2.5,"games":16},{"points":14.5,"games":16},{"points":5.5,"games":16},{"points":4,"games":16},{"points":15.5,"games":16},{"points":11,"games":16},{"points":0,"games":16},{"points":1,"games":16},{"points":1,"games":16}],[{"points":16,"games":16},{"points":16,"games":16},{"points":13.5,"games":16},{"points":0,"games":0},{"points":10.5,"games":16},{"points":15,"games":16},{"points":9,"games":16},{"points":4,"games":16},{"points":16,"games":16},{"points":15,"games":16},{"points":0,"games":16},{"points":4,"games":16},{"points":4,"games":16}],[{"points":16,"games":16},{"points":16,"games":16},{"points":13.5,"games":16},{"points":5.5,"games":16},{"points":0,"games":0},{"points":15,"games":16},{"points":10,"games":16},{"points":4,"games":16},{"points":16,"games":16},{"points":15,"games":16},{"points":0,"games":16},{"points":3,"games":16},{"points":3,"games":16}],[{"points":14.5,"games":16},{"points":3.5,"games":16},{"points":1.5,"games":16},{"points":1,"games":16},{"points":1,"games":16},{"points":0,"games":0},{"points":3,"games":16},{"points":1,"games":16},{"points":15,"games":16},{"points":3,"games":16},{"points":2,"games":16},{"points":0,"games":16},{"points":0,"games":16}],[{"points":16,"games":16},{"points":11,"games":16},{"points":10.5,"games":16},{"points":7,"games":16},{"points":6,"games":16},{"points":13,"games":16},{"points":0,"games":0},{"points":5,"games":16},{"points":16,"games":16},{"points":11,"games":16},{"points":8,"games":16},{"points":0,"games":16},{"points":0,"games":16}],[{"points":16,"games":16},{"points":15,"games":16},{"points":12,"games":16},{"points":12,"games":16},{"points":12,"games":16},{"points":15,"games":16},{"points":11,"games":16},{"points":0,"games":0},{"points":16,"games":16},{"points":12,"games":16},{"points":10,"games":16},{"points":5.5,"games":16},{"points":5.5,"games":16}],[{"points":8,"games":16},{"points":0,"games":16},{"points":0.5,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":1,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":0,"games":0},{"points":0,"games":16},{"points":0,"games":16},{"points":0,"games":16},{"points":0,"games":16}],[{"points":16,"games":16},{"points":6,"games":16},{"points":5,"games":16},{"points":1,"games":16},{"points":1,"games":16},{"points":13,"games":16},{"points":5,"games":16},{"points":4,"games":16},{"points":16,"games":16},{"points":0,"games":0},{"points":0,"games":16},{"points":3,"games":16},{"points":3,"games":16}],[{"points":12,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":14,"games":16},{"points":8,"games":16},{"points":6,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":0,"games":0},{"points":4,"games":16},{"points":4,"games":16}],[{"points":16,"games":16},{"points":15,"games":16},{"points":15,"games":16},{"points":12,"games":16},{"points":13,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":10.5,"games":16},{"points":16,"games":16},{"points":13,"games":16},{"points":12,"games":16},{"points":0,"games":0},{"points":8,"games":16}],[{"points":16,"games":16},{"points":15,"games":16},{"points":15,"games":16},{"points":12,"games":16},{"points":13,"games":16},{"points":16,"games":16},{"points":16,"games":16},{"points":10.5,"games":16},{"points":16,"games":16},{"points":13,"games":16},{"points":12,"games":16},{"points":8,"games":16},{"points":0,"games":0}]],"fit":{"rms":0.09891086335428022,"upsets":[{"a":"beginner","b":"exploit","observed":0.25,"expected":0.004677068760285241,"games":16},{"a":"hard","b":"exploit","observed":0,"expected":0.339725692006378,"games":16},{"a":"expert","b":"exploit","observed":0,"expected":0.2999668811890368,"games":16},{"a":"s30","b":"exploit","observed":0.5,"expected":0.2212654585843919,"games":16}]},"families":[{"family":"level","members":["beginner","easy","normal","hard","expert"],"monotone":false,"span":815.7576993421942,"ladder":["beginner","easy","normal","expert","hard"],"smallestStep":31.779709068720933},{"family":"slip","members":["s60","s30","s10"],"monotone":true,"span":569.738146513608,"ladder":["s60","s30","s10"],"smallestStep":207.10699875297828},{"family":"algorithm","members":["random","greedy","exploit","mixer","champion"],"monotone":true,"span":1107.186442284064,"ladder":[],"smallestStep":0}],"ladder":[{"level":"beginner","name":"random","family":"algorithm","spec":"random","rating":-691.0529308828579},{"level":"easy","name":"s60","family":"slip","spec":"weaken?p=0.6&how=random&of=champion","rating":-281.4835285587216},{"level":"normal","name":"normal","family":"level","spec":"core:normal","rating":-39.58755766915223},{"level":"hard","name":"hard","family":"level","spec":"core:hard","rating":184.29954307460054},{"level":"expert","name":"champion","family":"algorithm","spec":"champion","rating":416.13351140120596}],"confirmed":[{"upper":"s60","lower":"random","score":0.9625,"low":0.9211671577779383,"high":1,"games":80,"clear":true},{"upper":"normal","lower":"s60","score":0.9,"low":0.8372297637084058,"high":0.9627702362915942,"games":80,"clear":true},{"upper":"hard","lower":"normal","score":0.8625,"low":0.7924304832363804,"high":0.9325695167636197,"games":80,"clear":true},{"upper":"champion","lower":"hard","score":0.83125,"low":0.7464021818572232,"high":0.9160978181427769,"games":80,"clear":true}],"dropped":[],"clear":true,"voided":0,"given":null},"summary":null}</script>
+<script type="application/json" id="modules">{"modules":[{"id":"0","code":"// Point Gomoku (engine id link-auction) as a fast core: the rules of packages/engine/src/games/link-auction.ts on\n// flat arrays, for strategies and playouts to think with. The real engine stays the referee (lab.ts).\n//\n// Two seats, called by their colour 0 and 1 (the engine's seat order). One shared 19×19 board, cell = y * 19 + x.\n// A round: the marker (`selector`) marks three empty points in a line (phase TARGET, a `line` turn), then BOTH seats\n// bid coins on each of the three points in secret and at the same time (phase BID, a `bid` turn each). The higher\n// bid takes the point; an equal bid goes to the seat that did NOT mark. A seat with a run of exactly five wins\n// (six or more is not five); when both make five in the same round the one with more such runs wins, else a tie.\n// Coins: bids are at least 1 a point and at most the seat's coins in total; after a round a seat has\n// 10 + floor(unspent / 2). The marker alternates every round.\n//\n// Simultaneous bids in a one-mover-at-a-time core: the core takes the two bids one after the other and keeps the\n// first one SEALED (in a module-private map, not on the board) until the second arrives. So a strategy that is\n// handed a board can never read the rival's bid, and `turn` in the BID phase only says whose bid is asked for now.\n\nexport const SIZE = 19;\nexport const FIELDS = SIZE * SIZE;\nexport const EMPTY = -1;\nexport const TARGET = 0;\nexport const BID = 1;\nexport const DONE = 2;\nexport const ROUND_COINS = 10;\nexport const MINIMUM_BID = 1;\nexport const DX = [1, 0, 1, 1];\nexport const DY = [0, 1, 1, -1];\n\n/** One decision: a `line` (three points in index order) in TARGET, a `bid` (coins per marked point) in BID. */\n                       \n                  \n                 \n \n\n                        \n                                           \n                   \n                                                   \n                  \n                                          \n                   \n                \n                \n                                                               \n                  \n                                                    \n               \n                                                                \n                           \n                 \n \n\n/** Every geometric triple, in the engine's listing order (start cell ascending, axes → ↓ ↘ ↗), each in index order. */\nexport const LINES             = [];\nfor (let start = 0; start \u003c FIELDS; start += 1) {\n  const x = start % SIZE;\n  const y = Math.floor(start / SIZE);\n  for (let axis = 0; axis \u003c 4; axis += 1) {\n    const ex = x + 2 * (DX[axis]          );\n    const ey = y + 2 * (DY[axis]          );\n    if (ex \u003c 0 || ey \u003c 0 || ex >= SIZE || ey >= SIZE) continue;\n    const middle = (y + (DY[axis]          )) * SIZE + x + (DX[axis]          );\n    LINES.push([start, middle, ey * SIZE + ex].sort((a, b) => a - b));\n  }\n}\n\nconst sealed = new WeakMap                            ();\n\nexport function start(selector = 0)        {\n  return { cells: new Int8Array(FIELDS).fill(EMPTY), coins: [ROUND_COINS, ROUND_COINS], selector, phase: TARGET, round: 1, marks: [], turn: selector, winners: null, reason: '' };\n}\n\nexport function clone(board       )        {\n  const copy        = { ...board, cells: board.cells.slice(), coins: board.coins.slice(), marks: board.marks.slice(), winners: board.winners ? board.winners.slice() : null };\n  const hidden = sealed.get(board);\n  if (hidden) sealed.set(copy, hidden.map((bid) => (bid ? bid.slice() : null)));\n  return copy;\n}\n\n/** True while one seat's bid waits sealed for the other's: the seat to move must not (and cannot) see it. */\nexport const waiting = (board       )          => sealed.get(board)?.some((bid) => bid !== null) ?? false;\n\n/**\n * Which colour the core asks first in a BID phase. Both bid on the same knowledge, so the order changes nothing in\n * play; it rotates so that the first bidder (the only bid position an offline study keeps) is the marker in some\n * rounds and the other seat in others, for both colours.\n */\nexport const firstBidder = (board       )         => ((board.round >> 1) & 1 ? board.selector : 1 - board.selector);\n\nexport const emptyLine = (cells           , line                   )          =>\n  cells[line[0]          ] === EMPTY && cells[line[1]          ] === EMPTY && cells[line[2]          ] === EMPTY;\n\nexport function legalLines(cells           )             {\n  const lines             = [];\n  for (const line of LINES) if (emptyLine(cells, line)) lines.push(line);\n  return lines;\n}\n\n/** Every bid of three whole coins, each at least 1, summing to at most `coins`. */\nexport function legalBids(coins        )             {\n  const bids             = [];\n  for (let a = MINIMUM_BID; a \u003c= coins - 2 * MINIMUM_BID; a += 1) {\n    for (let b = MINIMUM_BID; a + b \u003c= coins - MINIMUM_BID; b += 1) {\n      for (let c = MINIMUM_BID; a + b + c \u003c= coins; c += 1) bids.push([a, b, c]);\n    }\n  }\n  return bids;\n}\n\nexport function legalTurns(board       )         {\n  if (board.phase === TARGET) return legalLines(board.cells).map((line) => ({ line }));\n  if (board.phase === BID) return legalBids(board.coins[board.turn]          ).map((bid) => ({ bid }));\n  return [];\n}\n\nexport const key = (turn      )         => (turn.line ? `T${turn.line.join('.')}` : `B${(turn.bid ?? []).join('.')}`);\n\n/** The length of the run of `colour` through `cell` on an axis, and the cell it starts at. */\nfunction run(cells           , cell        , colour        , axis        )                   {\n  const dx = DX[axis]          ;\n  const dy = DY[axis]          ;\n  let x = cell % SIZE;\n  let y = Math.floor(cell / SIZE);\n  while (x - dx >= 0 && x - dx \u003c SIZE && y - dy >= 0 && y - dy \u003c SIZE && cells[(y - dy) * SIZE + x - dx] === colour) {\n    x -= dx;\n    y -= dy;\n  }\n  const first = y * SIZE + x;\n  let length = 0;\n  while (x >= 0 && x \u003c SIZE && y >= 0 && y \u003c SIZE && cells[y * SIZE + x] === colour) {\n    length += 1;\n    x += dx;\n    y += dy;\n  }\n  return [length, first];\n}\n\n/** How many runs of exactly five of `colour` pass through any of `through` (each run counted once). */\nexport function fives(cells           , colour        , through                   )         {\n  const seen = new Set        ();\n  for (const cell of through) {\n    if (cells[cell] !== colour) continue;\n    for (let axis = 0; axis \u003c 4; axis += 1) {\n      const [length, first] = run(cells, cell, colour, axis);\n      if (length === 5) seen.add(first * 4 + axis);\n    }\n  }\n  return seen.size;\n}\n\n/** Who takes each marked point: equal bids go to the seat that did not mark. `bids` is by colour. */\nexport function owners(selector        , bids                                )           {\n  const zero = bids[0]                     ;\n  const one = bids[1]                     ;\n  return [0, 1, 2].map((index) => (zero[index] === one[index] ? 1 - selector : (one[index]          ) > (zero[index]          ) ? 1 : 0));\n}\n\n/** Settles a round in place from both bids (by colour): stones, the end of the game, coins, the next marker. */\nexport function reveal(board       , bids                                )       {\n  const taken = owners(board.selector, bids);\n  for (const [index, cell] of board.marks.entries()) board.cells[cell] = taken[index]          ;\n  const lines = [fives(board.cells, 0, board.marks), fives(board.cells, 1, board.marks)];\n  const most = Math.max(...lines);\n  if (most > 0) {\n    board.winners = [0, 1].filter((colour) => lines[colour] === most);\n    board.reason = board.winners.length === 1 ? 'five' : 'tie';\n    board.phase = DONE;\n    return;\n  }\n  if (!LINES.some((line) => emptyLine(board.cells, line))) {\n    board.winners = [0, 1];\n    board.reason = 'blocked';\n    board.phase = DONE;\n    return;\n  }\n  for (const colour of [0, 1]) {\n    const spent = (bids[colour]                     ).reduce((sum, coin) => sum + coin, 0);\n    board.coins[colour] = ROUND_COINS + Math.floor(((board.coins[colour]          ) - spent) / 2);\n  }\n  board.selector = 1 - board.selector;\n  board.round += 1;\n  board.marks = [];\n  board.phase = TARGET;\n  board.turn = board.selector;\n}\n\n/** Applies a legal turn in place. In BID the first bid is sealed; the second settles the round. */\nexport function play(board       , turn      )       {\n  if (board.phase === TARGET) {\n    if (!turn.line) throw new Error('a line turn is needed in TARGET');\n    board.marks = turn.line.slice();\n    board.phase = BID;\n    board.turn = firstBidder(board);\n    return;\n  }\n  if (board.phase !== BID || !turn.bid) throw new Error('a bid turn is needed in BID');\n  const hidden = sealed.get(board) ?? [null, null];\n  hidden[board.turn] = turn.bid.slice();\n  const other = hidden[1 - board.turn];\n  if (!other) {\n    sealed.set(board, hidden);\n    board.turn = 1 - board.turn;\n    return;\n  }\n  sealed.delete(board);\n  reveal(board, hidden              );\n}\n\n/** 1 for a sole win, 0.5 for a shared result, 0 for a loss. */\nexport const utility = (board       , colour        )         =>\n  board.winners?.includes(colour) ? (board.winners.length === 1 ? 1 : 0.5) : 0;\n\nexport const after = (board       , turn      )        => {\n  const next = clone(board);\n  play(next, turn);\n  return next;\n};\n","deps":[]},{"id":"1","code":"// The engine's built-in bot (all five levels) on the fast core, line for line: `targets`, `decisive`, `bidFor` and\n// `shape` of packages/engine/src/games/link-auction.ts. expert.check.ts compares it with the engine decision by\n// decision. Entrants may call any of this.\n//\n// What the bot does: as marker it sums, over the three points of every legal line, \"my shape there + closeness to\n// the centre − guard × the rival's shape there\" plus a small random weight, and marks the best line. As bidder it\n// rates each point by max(my shape, a win now) + max(rival's shape, its win now), keeps a share of its spare coins\n// by the top rating (20% … 100%), and splits that share over the points in proportion to the ratings.\n// It reads no turn ahead, never looks at the rival's coins, and from `hard` up its bid has no randomness at all.\n                                           \nimport { DX, DY, EMPTY, FIELDS, LINES, MINIMUM_BID, SIZE, emptyLine, fives,                       } from '__BOTLAB_MODULE_0__';\n\nexport const FIVE = 10000;\nconst PATTERNS = [[], [0, 1, 3], [0, 8, 30], [0, 60, 300], [0, 400, 2000]];\n\n                        \n                                                                   \n                \n                                                                            \n                \n                                                                \n                \n                                              \n                \n                                       \n                    \n                                                                                                         \n                 \n \nexport const LEVELS                        = {\n  beginner: { noise: 180, guard: 0, swing: 5, rival: 0.7, scatter: true },\n  easy: { noise: 90, guard: 0, swing: 5, rival: 0.7 },\n  normal: { noise: 10, guard: 0, swing: 2, rival: 0.7 },\n  hard: { noise: 10, guard: 0.5, swing: 0, rival: 1 },\n  expert: { noise: 10, guard: 1, swing: 0, rival: 1 },\n};\n\n/** An integer from min to max inclusive. */\n                                                        \nexport const drawFrom = (random        )       => (min, max) => min + Math.floor(random() * (max - min + 1));\n/** The engine's own generator from a copy of its state: the port then draws what the engine will draw. */\nexport function engineDraw(value        )       {\n  let state = value >>> 0;\n  return (min, max) => {\n    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;\n    return min + Math.floor((state / 4294967296) * (max - min + 1));\n  };\n}\n\n/** A stone's value at an empty point: by axis, the run it would join and its open ends, where five can still fit. */\nexport function shape(cells           , index        , colour        )         {\n  const x = index % SIZE;\n  const y = Math.floor(index / SIZE);\n  let value = 0;\n  for (let axis = 0; axis \u003c 4; axis += 1) {\n    const dx = DX[axis]          ;\n    const dy = DY[axis]          ;\n    let length = 1;\n    let room = 0;\n    let open = 0;\n    for (let sign = 1; sign >= -1; sign -= 2) {\n      let cx = x + sign * dx;\n      let cy = y + sign * dy;\n      while (cx >= 0 && cy >= 0 && cx \u003c SIZE && cy \u003c SIZE && cells[cy * SIZE + cx] === colour) {\n        length += 1;\n        cx += sign * dx;\n        cy += sign * dy;\n      }\n      if (cx >= 0 && cy >= 0 && cx \u003c SIZE && cy \u003c SIZE && cells[cy * SIZE + cx] === EMPTY) open += 1;\n      for (let reach = 0; reach \u003c 4; reach += 1) {\n        if (cx \u003c 0 || cy \u003c 0 || cx >= SIZE || cy >= SIZE) break;\n        const at = cells[cy * SIZE + cx];\n        if (at !== EMPTY && at !== colour) break;\n        room += 1;\n        cx += sign * dx;\n        cy += sign * dy;\n      }\n    }\n    value += length === 5 ? FIVE : length > 5 || length + room \u003c 5 ? 0 : ((PATTERNS[length]            )[open]          );\n  }\n  return value;\n}\n\nexport const centre = (index        )         => -(Math.abs((index % SIZE) - 9) + Math.abs(Math.floor(index / SIZE) - 9)) / 20;\n\n/** The bot's value of every empty point for marking. */\nexport function worths(cells           , colour        , guard        )               {\n  const worth = new Float64Array(FIELDS);\n  for (let cell = 0; cell \u003c FIELDS; cell += 1) {\n    if (cells[cell] !== EMPTY) continue;\n    worth[cell] = shape(cells, cell, colour) + centre(cell) - guard * shape(cells, cell, 1 - colour);\n  }\n  return worth;\n}\n\n/** The line the bot marks: the first of the best by value, each with its own random weight. */\nexport function targetLine(board       , colour        , level       , draw      )           {\n  const worth = worths(board.cells, colour, level.guard);\n  let best = -Infinity;\n  let selected                      ;\n  for (const line of LINES) {\n    if (!emptyLine(board.cells, line)) continue;\n    let value = draw(0, level.noise) / 10;\n    value += worth[line[0]          ]          ;\n    value += worth[line[1]          ]          ;\n    value += worth[line[2]          ]          ;\n    if (value > best) {\n      best = value;\n      selected = line;\n    }\n  }\n  if (!selected) throw new Error('no line to mark');\n  return selected;\n}\n\n/** Per marked point: what it adds when `colour` could finish exactly five by taking it with others (10000 / n²). */\nexport function decisive(board       , colour        )           {\n  const boost = [0, 0, 0];\n  const cells = board.cells;\n  for (let subset = 1; subset \u003c 8; subset += 1) {\n    const chosen = board.marks.filter((_, index) => subset & (1 \u003c\u003c index));\n    for (const cell of chosen) cells[cell] = colour;\n    const wins = fives(cells, colour, chosen) > 0;\n    for (const cell of chosen) cells[cell] = EMPTY;\n    if (!wins) continue;\n    for (const [index, cell] of board.marks.entries()) {\n      if (chosen.includes(cell)) boost[index] = Math.max(boost[index]          , FIVE / chosen.length ** 2);\n    }\n  }\n  return boost;\n}\n\n/** The bot's rating of each marked point for bidding. */\nexport function stakes(board       , colour        , rivalWeight        )           {\n  const attack = decisive(board, colour);\n  const defence = decisive(board, 1 - colour);\n  return board.marks.map(\n    (cell, index) =>\n      Math.max(attack[index]          , shape(board.cells, cell, colour)) +\n      Math.max(defence[index]          , shape(board.cells, cell, 1 - colour)) * rivalWeight,\n  );\n}\n\nexport function bidPlan(board       , colour        , level       , draw      )           {\n  const plan = [MINIMUM_BID, MINIMUM_BID, MINIMUM_BID];\n  const spare = (board.coins[colour]          ) - MINIMUM_BID * 3;\n  if (spare \u003c= 0) return plan;\n  if (level.scatter) {\n    for (let coin = draw(1, Math.min(spare, 6)); coin > 0; coin -= 1) {\n      const index = draw(0, 2);\n      plan[index] = (plan[index]          ) + 1;\n    }\n    return plan;\n  }\n  const rated = stakes(board, colour, level.rival);\n  const top = Math.max(...rated);\n  const share = top >= FIVE / 9 ? 1 : top >= 300 ? 0.75 : top >= 60 ? 0.5 : top >= 8 ? 0.35 : 0.2;\n  const budget = Math.max(0, Math.min(spare, Math.round(spare * share * (level.spend ?? 1)) + (level.swing ? draw(-level.swing, level.swing) : 0)));\n  const weights = rated.map((stake) => (top >= FIVE / 9 && stake \u003c top / 4 ? 0 : stake + 1));\n  const total = weights.reduce((sum, value) => sum + value, 0);\n  let left = budget;\n  for (const [index, value] of weights.entries()) {\n    const coins = Math.floor((budget * value) / total);\n    plan[index] = (plan[index]          ) + coins;\n    left -= coins;\n  }\n  const best = rated.indexOf(top);\n  plan[best] = (plan[best]          ) + left;\n  return plan;\n}\n\n/** The bot's whole decision for the colour to move. */\nexport function botTurn(board       , level       , draw      )       {\n  return board.marks.length === 0 ? { line: targetLine(board, board.turn, level, draw) } : { bid: bidPlan(board, board.turn, level, draw) };\n}\n","deps":[["__BOTLAB_MODULE_0__","0"]]},{"id":"2","code":"// Shared reading tools for strategies (not in the engine): a whole-board value, the eight ways a round's three\n// points can be split, and the value of a bid against a list of rival bids. Entrants may call, copy or ignore these.\nimport { EMPTY, FIELDS, LINES, ROUND_COINS, emptyLine, fives, legalBids,            } from '__BOTLAB_MODULE_0__';\nimport { shape, worths } from '__BOTLAB_MODULE_1__';\n\n/** A won game in shape points. */\nexport const WIN = 1e7;\n\n/** What all empty points together are worth to a colour: the sum of the built-in bot's `shape` over them. */\nexport function potential(cells           , colour        )         {\n  let total = 0;\n  for (let cell = 0; cell \u003c FIELDS; cell += 1) if (cells[cell] === EMPTY) total += shape(cells, cell, colour);\n  return total;\n}\n\n/** Empty points where one stone of the colour finishes exactly five. */\nexport function finishers(cells           , colour        )           {\n  const list           = [];\n  for (let cell = 0; cell \u003c FIELDS; cell += 1) {\n    if (cells[cell] !== EMPTY) continue;\n    cells[cell] = colour;\n    if (fives(cells, colour, [cell]) > 0) list.push(cell);\n    cells[cell] = EMPTY;\n  }\n  return list;\n}\n\n/**\n * The value to `colour` of each split of the three marked points: entry `p` has bit i set when point i goes to\n * `colour`. WIN / −WIN when the split ends the game, 0 for a shared end, else the potential lead after it.\n */\nexport function outcomes(board       , colour        )               {\n  const values = new Float64Array(8);\n  const { cells, marks } = board;\n  for (let split = 0; split \u003c 8; split += 1) {\n    for (let index = 0; index \u003c 3; index += 1) cells[marks[index]          ] = split & (1 \u003c\u003c index) ? colour : 1 - colour;\n    const mine = fives(cells, colour, marks);\n    const theirs = fives(cells, 1 - colour, marks);\n    values[split] = mine > theirs ? WIN : theirs > mine ? -WIN : mine > 0 ? 0 : potential(cells, colour) - potential(cells, 1 - colour);\n  }\n  for (const cell of marks) cells[cell] = EMPTY;\n  return values;\n}\n\n/** The split a pair of bids produces, as an index into `outcomes` (from the side of the bidder of `mine`). */\nexport const splitOf = (mine                   , theirs                   , marker         )         => {\n  let split = 0;\n  for (let index = 0; index \u003c 3; index += 1) {\n    const a = mine[index]          ;\n    const b = theirs[index]          ;\n    if (a > b || (a === b && !marker)) split |= 1 \u003c\u003c index;\n  }\n  return split;\n};\n\nconst total = (bid                   )         => (bid[0]          ) + (bid[1]          ) + (bid[2]          );\nexport const nextCoins = (coins        , bid                   )         => ROUND_COINS + Math.floor((coins - total(bid)) / 2);\n\n/** What a pair of bids is worth to the bidder of `mine`: the split's value plus `coin` shape points per coin of lead next round. */\nexport function payoff(values              , mine                   , theirs                   , marker         , coins        , rivalCoins        , coin        )         {\n  const value = values[splitOf(mine, theirs, marker)]          ;\n  if (value >= WIN || value \u003c= -WIN) return value;\n  return value + coin * (nextCoins(coins, mine) - nextCoins(rivalCoins, theirs));\n}\n\n                        \n                \n                \n \n\n/** Every legal bid of `colour` with its mean payoff against `rivalBids`, best first (ties: the cheaper bid). */\nexport function rateBids(board       , colour        , rivalBids                                , coin        , values = outcomes(board, colour))          {\n  const coins = board.coins[colour]          ;\n  const rivalCoins = board.coins[1 - colour]          ;\n  const marker = board.selector === colour;\n  const rated = legalBids(coins).map((bid) => {\n    let sum = 0;\n    for (const theirs of rivalBids) sum += payoff(values, bid, theirs, marker, coins, rivalCoins, coin);\n    return { bid, value: sum / rivalBids.length };\n  });\n  return rated.sort((a, b) => b.value - a.value || total(a.bid) - total(b.bid));\n}\n\n/** The `count` best lines by the built-in bot's marking value (own shape + centre − guard × rival shape), no noise. */\nexport function shortlist(board       , colour        , count        , guard = 1)             {\n  const worth = worths(board.cells, colour, guard);\n  const scored                                      = [];\n  for (const line of LINES) {\n    if (!emptyLine(board.cells, line)) continue;\n    scored.push({ line, value: (worth[line[0]          ]          ) + (worth[line[1]          ]          ) + (worth[line[2]          ]          ) });\n  }\n  return scored.sort((a, b) => b.value - a.value).slice(0, count).map((entry) => entry.line);\n}\n\n/** The `count` best shortlisted lines by `value(board after marking)`, best first. */\nexport function rateLines(board       , colour        , count        , value                         )                                      {\n  return shortlist(board, colour, count)\n    .map((line) => ({ line, value: value({ ...board, marks: line, phase: 1, turn: colour }) }))\n    .sort((a, b) => b.value - a.value);\n}\n","deps":[["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_1__","1"]]},{"id":"3","code":"// The situation card: what a decision model or an LLM is shown about a Point Gomoku decision, the numbers a rule\n// may branch on, and how one turn is described. Everything is computed by code from what the seat may see.\nimport { BID, DONE, FIELDS, SIZE, EMPTY,                       } from '__BOTLAB_MODULE_0__';\nimport { finishers, nextCoins, potential, splitOf } from '__BOTLAB_MODULE_2__';\nimport { FIVE, LEVELS, bidPlan, shape, stakes,            } from '__BOTLAB_MODULE_1__';\n\nconst COLUMNS = 'ABCDEFGHJKLMNOPQRST';\nexport const cellName = (cell        )         => `${COLUMNS[cell % SIZE] ?? '?'}${String(Math.floor(cell / SIZE) + 1)}`;\n\n                           \n                        \n                                                                          \n                  \n                \n                 \n                \n                     \n                   \n                                                                                                               \n               \n                                                                           \n                    \n                         \n                                                                                                            \n              \n                                                 \n                                                                                             \n                  \n                   \n \n\nconst none = ()         => 0;\nexport function features(board       , seat        )           {\n  const rival = 1 - seat;\n  let stones = 0;\n  for (let cell = 0; cell \u003c FIELDS; cell += 1) if (board.cells[cell] !== EMPTY) stones += 1;\n  const bidding = board.phase === BID;\n  const rated = bidding ? stakes(board, seat, 1) : [0];\n  const top = Math.max(...rated);\n  const mine = bidding ? stakes(board, seat, 0) : [0];\n  const theirs = bidding ? stakes(board, rival, 0) : [0];\n  return {\n    phase: bidding ? 'bid' : 'mark',\n    marker: board.selector === seat,\n    round: board.round,\n    stones,\n    coins: board.coins[seat]          ,\n    rivalCoins: board.coins[rival]          ,\n    coinLead: (board.coins[seat]          ) - (board.coins[rival]          ),\n    lead: Math.round(potential(board.cells, seat) - potential(board.cells, rival)),\n    finishers: finishers(board.cells, seat).length,\n    rivalFinishers: finishers(board.cells, rival).length,\n    top: bidding ? Math.round(top) : none(),\n    stake: !bidding ? 'none' : top >= FIVE / 9 ? 'win' : top >= 300 ? 'high' : top >= 60 ? 'mid' : 'low',\n    canWin: Math.max(...mine) >= FIVE / 9,\n    canLose: Math.max(...theirs) >= FIVE / 9,\n  };\n}\n\nexport const RULES = [\n  'Point Gomoku, two players on a 19×19 board. Each round one player (the marker, alternating) marks three empty points in a line.',\n  'Then both players secretly and simultaneously bid coins on each of the three points (at least 1 each, at most their coins in total).',\n  'The higher bid takes the point; an equal bid gives it to the player who did NOT mark. All bid coins are spent.',\n  'After the round each player holds 10 + half of the coins they did not spend (rounded down).',\n  'A run of exactly five of your stones in a row (any direction) wins; six in a row does not count.',\n].join(' ');\n\n/** The board from the seat's side: Y own stones, R the rival's, 1 2 3 the marked points, · empty. */\nexport function boardText(board       , seat        )         {\n  const rows = [`    ${COLUMNS.split('').join(' ')}`];\n  for (let y = 0; y \u003c SIZE; y += 1) {\n    let row = `${String(y + 1).padStart(2)}  `;\n    for (let x = 0; x \u003c SIZE; x += 1) {\n      const cell = y * SIZE + x;\n      const mark = board.marks.indexOf(cell);\n      row += `${mark >= 0 ? String(mark + 1) : board.cells[cell] === EMPTY ? '.' : board.cells[cell] === seat ? 'Y' : 'R'} `;\n    }\n    rows.push(row.trimEnd());\n  }\n  return rows.join('\\n');\n}\n\nconst word = (value        )         =>\n  value >= FIVE ? 'finishes five' : value >= 2000 ? 'open four' : value >= 400 ? 'four' : value >= 300 ? 'open three' : value >= 60 ? 'three' : value >= 30 ? 'open two' : value >= 8 ? 'two' : 'little';\n\nexport function standingText(board       , seat        )         {\n  const f = features(board, seat);\n  const rival = 1 - seat;\n  const names = (cells          )         => (cells.length ? cells.slice(0, 6).map(cellName).join(' ') : 'none');\n  const lines = [\n    `Round ${String(f.round)}, ${String(f.stones)} stones on the board. You are Y. ${f.marker ? 'You marked this round: equal bids go to the rival.' : 'The rival marked this round: equal bids go to you.'}`,\n    `Coins: you ${String(f.coins)}, rival ${String(f.rivalCoins)}.`,\n    `Points where one more stone finishes five: yours ${names(finishers(board.cells, seat))}; the rival's ${names(finishers(board.cells, rival))}.`,\n    `Shape over the whole board (higher is better for you): ${f.lead >= 0 ? '+' : ''}${String(f.lead)}.`,\n  ];\n  if (board.phase === BID) {\n    const win = stakes(board, seat, 0);\n    const lose = stakes(board, rival, 0);\n    for (const [index, cell] of board.marks.entries()) {\n      const mine = shape(board.cells, cell, seat);\n      const theirs = shape(board.cells, cell, rival);\n      lines.push(\n        `Point ${String(index + 1)} (${cellName(cell)}): for you ${word(mine)} (${String(mine)}), for the rival ${word(theirs)} (${String(theirs)})` +\n          `${(win[index]          ) >= FIVE / 9 ? '; taking it (with the others you need) WINS now' : ''}${(lose[index]          ) >= FIVE / 9 ? '; if the rival takes it (with the others it needs) you LOSE now' : ''}.`,\n      );\n    }\n  }\n  return lines.join('\\n');\n}\n\nexport function turnText(board       , turn      )         {\n  if (turn.line) return `mark ${turn.line.map(cellName).join('-')}`;\n  const bid = turn.bid ?? [];\n  const coins = board.coins[board.turn]          ;\n  return `bid ${bid.join('/')} on points 1/2/3 (${String(bid.reduce((sum, coin) => sum + coin, 0))} of your ${String(coins)} coins)`;\n}\n\nconst EXPERT = LEVELS.expert         ;\n/** What follows a turn, in numbers the code can state without knowing the rival's bid. */\nexport function outcomeText(board       , seat        , turn      )         {\n  const rival = 1 - seat;\n  if (turn.line) {\n    const parts = turn.line.map((cell) => `${cellName(cell)} you ${String(shape(board.cells, cell, seat))} / rival ${String(shape(board.cells, cell, rival))}`);\n    return `worth of the three points by shape: ${parts.join('; ')}. You would be the marker: equal bids go to the rival.`;\n  }\n  if (board.phase === DONE || !turn.bid) return '';\n  const bid = turn.bid;\n  const usual = bidPlan(board, rival, EXPERT, () => 0);\n  const split = splitOf(bid, usual, board.selector === seat);\n  const taken = [0, 1, 2].filter((index) => split & (1 \u003c\u003c index)).map((index) => String(index + 1));\n  return `you would hold ${String(nextCoins(board.coins[seat]          , bid))} coins next round. If the rival bids as the built-in computer does (${usual.join('/')}), you take ${taken.length ? `point${taken.length > 1 ? 's' : ''} ${taken.join(', ')}` : 'no point'}.`;\n}\n","deps":[["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_2__","2"],["__BOTLAB_MODULE_1__","1"]]},{"id":"4","code":"// Point Gomoku for the kit: the fast core with a playout policy, the features a rule may branch on, and the texts\n// a model is shown.\n//\n// Hidden simultaneous bids and the kit's one-mover model: `turn` names one bidder at a time; the first bid is sealed\n// inside the core until the second arrives (core.ts), and `askable` keeps only bid positions where nothing is\n// sealed yet. So every studied bid position is one where the seat to move sees all there is to see, a playout's\n// second bidder cannot read the first bid, and `imagine` is not needed. What this cannot express is in the lab's\n// results/README.md.\n                                                      \nimport { RULES, boardText, features, outcomeText, standingText, turnText } from '__BOTLAB_MODULE_3__';\nimport { BID, DONE, TARGET, clone, key, legalTurns, play, start, utility, waiting,                       } from '__BOTLAB_MODULE_0__';\nimport { LEVELS, botTurn, drawFrom,            } from '__BOTLAB_MODULE_1__';\n\nconst EXPERT = LEVELS.expert         ;\n/** The rounds the referee plays itself under `--opening book` (lab.ts): not positions to study. */\nexport const BOOK_ROUNDS = 2;\n\n/**\n * The playout policy: the built-in expert; with chance noise² a decision strays the way the engine's `easy` level\n * does (random weight on a line's value up to 9 points instead of 1, bid budget swung by up to ±3 coins).\n * Why noise² and not noise: the kit judges with noise 0.25 and samples positions with 0.4, and a bot that strays\n * that often is not this game any more. Measured: the expert with every budget swung ±2 loses 93% to the expert,\n * and its games last 8 rounds instead of 46. At noise² the judge's playouts stray on 6% of decisions.\n */\nexport function policyTurn(board       , random        , noise        )       {\n  const stray = random() \u003c noise * noise;\n  return botTurn(board, stray ? { ...EXPERT, noise: 90, swing: 3 } : EXPERT, drawFrom(random));\n}\n\nexport const pack = (board       )          => ({ ...board, cells: Array.from(board.cells) });\nexport function unpack(data         )        {\n  const raw = data                               ;\n  return { ...raw, cells: Int8Array.from(raw.cells), coins: raw.coins.slice(), marks: raw.marks.slice() };\n}\n\nconst model                         = {\n  // the game has two seats only; colour 0 marks first (colours are symmetric, so nothing is drawn)\n  start: () => start(0),\n  clone,\n  over: (board) => board.phase === DONE,\n  turn: (board) => board.turn,\n  play: (board, turn) => {\n    play(board, turn);\n  },\n  utility,\n  policy: policyTurn,\n  // a mark with a choice, or the first of a round's two bids (the second bidder's position holds a sealed bid:\n  // it cannot be written to a file without the secret, and it is the same decision seen from the other seat)\n  askable: (board) => board.round > BOOK_ROUNDS && (board.phase === TARGET || (board.phase === BID && !waiting(board))),\n  legal: legalTurns,\n  key,\n  turnOf(board, name) {\n    const numbers = name.slice(1).split('.').map(Number);\n    return name.startsWith('T') ? { line: numbers } : { bid: numbers };\n  },\n  pack,\n  unpack,\n  features: (board, seat) => ({ ...features(board, seat) }),\n  card: { rules: RULES, board: boardText, standing: standingText, turn: turnText, outcome: outcomeText },\n  prompts: {\n    // The options are a code player's best, best first; the model may overrule the first only on clear evidence.\n    keep: {\n      guide:\n        \"The options are the strongest found by a program that rates every bid against a model of the rival's likely bids, listed best first: o1 is its choice. Keep o1 unless another option clearly wins the game now or clearly stops the rival from winning now.\",\n      instructions: 'You are Y. Choose the option that gives you the best chance to win the game.',\n      order: 'given',\n    },\n    // No hint which option the code prefers.\n    blind: {\n      guide: 'Each option is one possible decision, followed by what the code can say about its result.',\n      instructions: 'You are Y. Choose the option that gives you the best chance to win the game.',\n      order: 'shuffled',\n    },\n    // Each option is a named bidding style's proposal; the model is asked which style fits the situation.\n    stance: {\n      guide:\n        'Each option is what one bidding style proposes here: cautious keeps coins for later rounds, bold spends them now, balanced is between. Coins you keep are halved, so saving is expensive; but a rival who can finish five next round must be outbid then. Spend when a point decides the game or builds a second threat, save when the three points are worth little to both.',\n      instructions: 'You are Y. Choose the bidding style that gives you the best chance to win the game from this situation.',\n      order: 'shuffled',\n    },\n    // As stance, but the question is about the rival: the bids are secret, so the best bid depends on what the rival expects.\n    read: {\n      guide:\n        \"Each option is what one bidding style proposes here. Bids are secret and simultaneous: a bid is only good against what the rival actually bids. The rival sees the same board and coins as you. Think about which points the rival must fight for, how many coins it can afford to put there, and whether it expects you to bid high or low; then pick the option that beats that bid by the smallest margin, or that gives up a point the rival will overpay for.\",\n      instructions: \"You are Y. Choose the option that does best against the rival's most likely bid.\",\n      order: 'shuffled',\n    },\n  },\n};\nexport default model;\n","deps":[["__BOTLAB_MODULE_3__","3"],["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_1__","1"]]},{"id":"5","code":"// The contract between the game-agnostic kit and one game's lab. A game supplies a `GameLab` (how to play a real\n// match and how to name a player) and a `GameModel` (its rules in a fast form the kit can play out and describe).\n\n/** A seeded random source: a float in [0, 1). */\n                                  \n\nexport function seeded(seed        )         {\n  // mix the seed first: xorshift started from a small number gives a first value near seed × 0.00006, so seeds\n  // 1, 2, 3 (and seed·k + c schemes) would open with almost the same number\n  let value = seed >>> 0;\n  value = Math.imul(value ^ (value >>> 16), 0x85ebca6b);\n  value = Math.imul(value ^ (value >>> 13), 0xc2b2ae35);\n  value = (value ^ (value >>> 16)) >>> 0 || 1;\n  return () => {\n    // xorshift32: fast, and good enough for openings, noise and tie draws\n    value ^= value \u003c\u003c 13;\n    value >>>= 0;\n    value ^= value >>> 17;\n    value ^= value \u003c\u003c 5;\n    value >>>= 0;\n    return value / 4294967296;\n  };\n}\n\n                                \n                                                           \n               \n                                                                                                            \n                   \n                                                       \n                 \n     \n                                                                                                                   \n                                                                                                      \n     \n                                \n \n\n/** One contestant: a full policy from what its seat may see to one legal decision. */\n                                                            \n               \n                                                                     \n \n\n                            \n             \n               \n                                                                                                                  \n                    \n               \n                                                                                                           \n                          \n                   \n \n\n                              \n             \n               \n                    \n               \n                  \n                                                                                              \n                  \n                                                                                                           \n                                   \n                                                                                                    \n                                  \n                                                                                                                 \n                      \n                   \n                  \n                                                                                                             \n                   \n                                                  \n                      \n                                                                                          \n                   \n                 \n \n\n/**\n * A game in the fast form the kit can play out by itself: used to judge turns by playouts, to sample positions, to\n * turn a position into numbers a rule can branch on, and into text a model can read.\n */\n                                                             \n                                                                                                       \n                                              \n                             \n                              \n                          \n                             \n                                       \n                                       \n                                                                                                              \n                                              \n     \n                                                                                                               \n                                                         \n     \n                                                            \n     \n                                                                                                                 \n                                                                                                                   \n                                                                                                  \n     \n                                                              \n     \n                                                                                                                   \n                                                                                                                  \n                                                                 \n     \n                                           \n                                                                                                                   \n                                  \n                                                                                       \n                              \n                                                               \n                          \n                                          \n                                                            \n                              \n                               \n                                                                                                \n                                                                                  \n                                                                                    \n         \n                  \n                                              \n                                                 \n                                           \n                                                             \n                                                            \n                                                                                                     \n                                                           \n    \n                                                  \n                                  \n \n\n/** A copy of the state as a seat may see it: `model.view` when the game has one, else a plain copy. */\nexport const seen =              (model                        , state       , seat        )        =>\n  model.view ? model.view(state, seat) : model.clone(state);\n\n                         \n                                                     \n                \n                             \n                       \n                                                                                                         \n                              \n                                                                                                                        \n                          \n \n\n/** What a game's lab exports as its default. */\n                                                           \n             \n                                                                              \n                                              \n                                                                                                                \n                                                         \n                                \n                                                                                     \n                                  \n                                                                                                      \n                                 \n     \n                                                                                                                  \n                                                                                                                   \n                                                                                                            \n                                                                                                         \n     \n                                                                                                 \n \n","deps":[]},{"id":"6","code":"// Statistics the reports use. Nothing here knows about any game.\n\n/** 95% Wilson score interval for a rate over n trials. */\nexport function wilson(rate        , n        , z = 1.96)                   {\n  if (n === 0) return [0, 1];\n  const center = rate + (z * z) / (2 * n);\n  const spread = z * Math.sqrt((rate * (1 - rate)) / n + (z * z) / (4 * n * n));\n  const scale = 1 + (z * z) / n;\n  return [Math.max(0, (center - spread) / scale), Math.min(1, (center + spread) / scale)];\n}\n\n/** Mean with a normal 95% interval. */\nexport function meanInterval(values                   , z = 1.96)                                                         {\n  const n = values.length;\n  if (n === 0) return { mean: NaN, low: NaN, high: NaN, n };\n  const mean = values.reduce((sum, value) => sum + value, 0) / n;\n  const variance = n > 1 ? values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1) : 0;\n  const spread = z * Math.sqrt(variance / n);\n  return { mean, low: mean - spread, high: mean + spread, n };\n}\n\n/**\n * Paired comparison: each pair is the same opening played once from each side, so its two scores are summed.\n * Returns the mean score of A per game with an interval that respects the pairing.\n */\nexport function pairedScore(pairs                   )                                                         {\n  const { mean, low, high, n } = meanInterval(pairs.map((sum) => sum / 2));\n  return { mean, low: Math.max(0, low), high: Math.min(1, high), n };\n}\n\n/** Elo difference implied by a score rate. */\nexport const elo = (rate        )         =>\n  rate \u003c= 0 ? -Infinity : rate >= 1 ? Infinity : -400 * Math.log10(1 / rate - 1);\n\n/**\n * Bradley–Terry strengths from a table of scores (wins[i][j] = points i took off j, draws as halves),\n * as Elo-like ratings centred on 0. A small prior keeps unbeaten or winless players finite.\n */\nexport function ratings(names                   , wins                                , prior = 0.5)           {\n  const n = names.length;\n  let strength = Array        (n).fill(1);\n  for (let round = 0; round \u003c 400; round += 1) {\n    const next = strength.map((_, i) => {\n      let won = prior;\n      let denom = (prior * 2) / ((strength[i]          ) + 1);\n      for (let j = 0; j \u003c n; j += 1) {\n        if (i === j) continue;\n        const games = (wins[i]?.[j] ?? 0) + (wins[j]?.[i] ?? 0);\n        if (!games) continue;\n        won += wins[i]?.[j] ?? 0;\n        denom += games / ((strength[i]          ) + (strength[j]          ));\n      }\n      return won / denom;\n    });\n    const scale = Math.exp(next.reduce((sum, value) => sum + Math.log(value), 0) / n);\n    strength = next.map((value) => value / scale);\n  }\n  return strength.map((value) => 400 * Math.log10(value));\n}\n\nexport const percent = (value        , digits = 1)         =>\n  Number.isFinite(value) ? `${(value * 100).toFixed(digits)}%` : '—';\n\n/** A markdown table. */\nexport function table(header                   , rows                                           )         {\n  const cells = [header.map(String), ...rows.map((row) => row.map(String))];\n  const width = header.map((_, column) => Math.max(...cells.map((row) => (row[column] ?? '').length)));\n  const line = (row                   )         =>\n    `| ${row.map((cell, column) => cell.padEnd(width[column]          )).join(' | ')} |`;\n  return [line(cells[0]            ), `|${width.map((size) => '-'.repeat(size + 2)).join('|')}|`, ...cells.slice(1).map(line)].join('\\n');\n}\n","deps":[]},{"id":"7","code":"// Monte Carlo judging of turns: play a turn, finish the game many times with the game's cheap noisy policy, and\n// average what the seat ends with. It is the lab's yardstick for \"how good was this turn really\": it depends on no\n// one evaluation function, so it can grade strategies that disagree. It is slow, so it is for offline analysis and\n// not for a strategy's own turn.\nimport { seen,                                            } from '__BOTLAB_MODULE_5__';\n\n/** How noisy playouts are by default: enough that playouts differ, not so much that play stops making sense. */\nexport const NOISE = 0.25;\n\n/** Finishes a copy of the state with the playout policy and returns it. */\nexport function playout             (model                        , state       , random        , noise = NOISE)        {\n  const at = model.clone(state);\n  let guard = 0;\n  while (!model.over(at)) {\n    guard += 1;\n    if (guard > 5000) throw new Error('playout did not end');\n    model.play(at, model.policy(at, random, noise));\n  }\n  return at;\n}\n\n/** Mean utility for `seat` of each turn over `playouts` playouts. */\nexport function judge             (\n  model                        ,\n  state       ,\n  seat        ,\n  turns                 ,\n  playouts        ,\n  random        ,\n  noise = NOISE,\n)           {\n  return turns.map((turn) => {\n    if (model.imagine) {\n      // hidden information: every playout starts from a fresh draw of what the seat cannot see\n      let total = 0;\n      for (let index = 0; index \u003c playouts; index += 1) {\n        const next = model.imagine(state, seat, random);\n        model.play(next, turn);\n        total += model.utility(model.over(next) ? next : playout(model, next, random, noise), seat);\n      }\n      return total / playouts;\n    }\n    const next = model.clone(state);\n    model.play(next, turn);\n    if (model.over(next)) return model.utility(next, seat);\n    let total = 0;\n    for (let index = 0; index \u003c playouts; index += 1) total += model.utility(playout(model, next, random, noise), seat);\n    return total / playouts;\n  });\n}\n\n/**\n * `judge` with a stronger yardstick: playouts are played by a strategy (a strong player on a small time budget)\n * instead of the game's cheap policy, which only supplies the noise (with chance `noise` a turn is the policy's\n * stray turn). Use it when the options being compared are stronger than the cheap policy: playouts cannot credit a\n * turn whose point the players in the playout would not find. Many times slower than `judge`.\n *\n * With `own`, the seat itself keeps playing by `own[i].strategy` after turn `i` (rivals still by `player`, and only\n * rivals stray): the value is then \"commit to this option from here on\", which is the fair way to compare styles or\n * whole strategies: a shared playout player favours the option that plays most like itself.\n */\nexport async function judgeBy             (\n  model                        ,\n  player                       ,\n  budgetMs        ,\n  state       ,\n  seat        ,\n  turns                 ,\n  playouts        ,\n  random        ,\n  noise = NOISE,\n  own                                                                   ,\n)                    {\n  const values           = [];\n  for (const [which, turn] of turns.entries()) {\n    const mine = own?.[which];\n    let total = 0;\n    for (let index = 0; index \u003c playouts; index += 1) {\n      const at = model.imagine ? model.imagine(state, seat, random) : model.clone(state);\n      model.play(at, turn);\n      const memos = new Map                                 ();\n      let guard = 0;\n      while (!model.over(at)) {\n        guard += 1;\n        if (guard > 5000) throw new Error('playout did not end');\n        const mover = model.turn(at);\n        const committed = mine !== undefined && mover === seat;\n        let next      ;\n        if (!committed && random() \u003c noise) next = model.policy(at, random, 1);\n        else {\n          let memo = memos.get(mover);\n          if (!memo) memos.set(mover, (memo = {}));\n          next = committed\n            ? await mine.strategy.decide(seen(model, at, mover), { seat: mover, budgetMs: mine.budgetMs, random, memo })\n            : await player.decide(seen(model, at, mover), { seat: mover, budgetMs, random, memo });\n        }\n        model.play(at, next);\n      }\n      total += model.utility(at, seat);\n    }\n    values.push(total / playouts);\n  }\n  return values;\n}\n","deps":[["__BOTLAB_MODULE_5__","5"]]},{"id":"8","code":"// Hand-written chooser rules, one line of text: \"lead>2:defensive;lead\u003c-2:aggressive;neutral\".\n// Clauses are read in order; the first whose test holds names the option; an entry without a test is the default.\n// A test is \u003cfeature>\u003cop>\u003cvalue> with op one of \u003c > \u003c= >= =. An option is named in full or by the end of its name.\n\n                                               \n\n/** The option name the rule picks among `names`, or undefined when no clause applies or the name is unknown. */\nexport function ruleChoice(features          , names                   , rule        )                     {\n  const named = (name        )                     =>\n    names.find((option) => option === name) ?? names.find((option) => option.endsWith(name));\n  for (const clause of rule.split(';').map((entry) => entry.trim()).filter(Boolean)) {\n    const match = /^(\\w+)\\s*(\u003c=|>=|\u003c|>|=)\\s*(-?[\\w.]+)\\s*:\\s*(.+)$/.exec(clause);\n    if (!match) return named(clause);\n    const [, feature, op, raw, name] = match                                                       ;\n    const value = features[feature];\n    const number = Number(raw);\n    const holds =\n      op === '='\n        ? String(value) === raw\n        : typeof value !== 'number'\n          ? false\n          : op === '\u003c'\n            ? value \u003c number\n            : op === '>'\n              ? value > number\n              : op === '\u003c='\n                ? value \u003c= number\n                : value >= number;\n    if (holds) return named(name);\n  }\n  return undefined;\n}\n","deps":[]},{"id":"9","code":"// A weaker version of any player, for difficulty levels: with probability p it plays something else than the\n// wrapped player's turn. `how=policy` (default) plays the game's cheap playout policy at `noise`: a plausible but\n// shallow turn, the kind of slip a person makes. `how=random` plays any legal turn.\n//   weaken?p=0.3[&how=policy|random][&noise=0.5]&of=\u003cplayer spec>\n// `of=` comes last: everything after it is the wrapped spec, so that spec may carry its own `?` and `&`.\nimport { seen,                               } from '__BOTLAB_MODULE_5__';\n\nexport async function weaken             (\n  model                        ,\n  text        ,\n  resolve                                                  ,\n)                                 {\n  const at = text.indexOf('of=');\n  if (at \u003c 0) throw new Error('weaken: needs of=\u003cplayer spec> as its last parameter');\n  const params = new URLSearchParams(text.slice(0, at));\n  const p = Number(params.get('p') ?? '0.3');\n  const how = params.get('how') ?? 'policy';\n  const noise = Number(params.get('noise') ?? '0.5');\n  if (!(p >= 0 && p \u003c= 1) || !['policy', 'random'].includes(how)) throw new Error(`weaken: p in 0…1 and how=policy|random, got \"${text}\"`);\n  const inner = await resolve(text.slice(at + 3));\n  return {\n    name: `weaken?${text}`,\n    async decide(state, context) {\n      // the wrapped player keeps its own memory under its own key, and is asked only when its turn is used\n      if (context.random() >= p) {\n        const memo = (context.memo.inner ??= {})                           ;\n        return inner.decide(state, { ...context, memo });\n      }\n      if (how === 'random') {\n        const turns = model.legal(state);\n        return turns[Math.floor(context.random() * turns.length)]        ;\n      }\n      return model.policy(seen(model, state, context.seat), context.random, noise);\n    },\n  };\n}\n","deps":[["__BOTLAB_MODULE_5__","5"]]},{"id":"10","code":"// The part of the kit that runs in a browser: what a lab's model, players and view may import when they are loaded\n// into a demo page. Nothing here touches the file system, the network or a process. report.ts loads a lab's\n// `kit.ts` hop file as this module.\nexport * from '__BOTLAB_MODULE_5__';\nexport * from '__BOTLAB_MODULE_6__';\nexport { judge, judgeBy, playout, NOISE } from '__BOTLAB_MODULE_7__';\nexport { ruleChoice } from '__BOTLAB_MODULE_8__';\nexport { weaken } from '__BOTLAB_MODULE_9__';\n","deps":[["__BOTLAB_MODULE_5__","5"],["__BOTLAB_MODULE_6__","6"],["__BOTLAB_MODULE_7__","7"],["__BOTLAB_MODULE_8__","8"],["__BOTLAB_MODULE_9__","9"]]},{"id":"11","code":"// Player specs that need no engine: the ported levels and their variants, strategy files, and wrappers around\n// other specs. lab.ts adds the specs that need the real engine or a model call; a demo page loads this file alone.\nimport { weaken,               } from '__BOTLAB_MODULE_10__';\nimport { legalTurns,                       } from '__BOTLAB_MODULE_0__';\nimport { LEVELS, botTurn, drawFrom,            } from '__BOTLAB_MODULE_1__';\nimport model from '__BOTLAB_MODULE_4__';\n\n                                            \n                                                                                  \n\n                            \n                                                                                                                  \n                                                                          \n                                                                                                        \n                                                    \n \n\nconst randomStrategy                 = {\n  name: 'random',\n  decide(board, { random }) {\n    const turns = legalTurns(board);\n    return turns[Math.floor(random() * turns.length)]        ;\n  },\n};\n\n/**\n * `random`, `core:\u003clevel>[?field=value&…]` (the ported bot; any field of expert.ts `Level` may be overridden),\n * `weaken?p=…&of=\u003cspec>` (the kit's weaken.ts), or `\u003cfile>[?key=value&…]` in strategies/.\n */\nexport async function resolve(spec        , options            = {})                          {\n  const outer = options.outer ?? ((inner        ) => resolve(inner, options));\n  if (spec === 'random') return randomStrategy;\n  if (spec.startsWith('weaken?')) return weaken(model, spec.slice(7), outer);\n  if (spec.startsWith('core:')) {\n    const [name = '', query = ''] = spec.slice(5).split('?');\n    const base = LEVELS[name];\n    if (!base) throw new Error(`unknown level ${name}`);\n    const level        = { ...base };\n    for (const [field, value] of new URLSearchParams(query)) (level                                     )[field] = Number(value);\n    return { name: spec, decide: (board, { random }) => botTurn(board, level, drawFrom(random)) };\n  }\n  const [file, query = ''] = spec.split('?');\n  const load = options.load ?? ((name        ) => import(new URL(`./strategies/${name}.ts`, import.meta.url).href)                              );\n  const module = await load(String(file));\n  const made = typeof module.default === 'function' ? module.default(Object.fromEntries(new URLSearchParams(query))) : module.default;\n  return { ...made, name: spec };\n}\n","deps":[["__BOTLAB_MODULE_10__","10"],["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_1__","1"],["__BOTLAB_MODULE_4__","4"]]},{"id":"12","code":"// Family: game theory. A round's auction is a zero-sum matrix game (my bid × the rival's bid → who takes which\n// point and who keeps how many coins). This entry solves that game approximately by regret matching over a reduced\n// set of bids for both sides and DRAWS its bid from the resulting mixed strategy: it models no particular rival and\n// cannot be predicted bid for bid. As marker it marks, of the `lines` best lines, the one with the best game value.\n// Params: coin (shape points per coin of lead next round, default 40), iters (default 60), lines (default 3),\n// k (play the k-th most likely bid / the k-th best line, for decision tables).\nimport { BID, legalBids,                       } from '__BOTLAB_MODULE_0__';\nimport { outcomes, payoff, rateLines } from '__BOTLAB_MODULE_2__';\n                                                \n\nconst GRID = new Set([1, 2, 3, 4, 6, 8, 10, 12, 14, 15]);\n/** A reduced bid list: every point's bid on a coarse grid, plus every bid that spends all coins on a grid. */\nfunction reduced(coins        )             {\n  return legalBids(coins).filter((bid) => {\n    const onGrid = bid.filter((coin) => GRID.has(coin)).length;\n    const all = (bid[0]          ) + (bid[1]          ) + (bid[2]          ) === coins;\n    return onGrid === 3 || (all && onGrid === 2);\n  });\n}\n\n                        \n                   \n                        \n                \n \n\n/** Regret matching+ on the auction of the marked points, from the side of `colour`. */\nexport function solve(board       , colour        , coin        , iters        )        {\n  const values = outcomes(board, colour);\n  const coins = board.coins[colour]          ;\n  const rivalCoins = board.coins[1 - colour]          ;\n  const marker = board.selector === colour;\n  const mine = reduced(coins);\n  const theirs = reduced(rivalCoins);\n  const n = mine.length;\n  const m = theirs.length;\n  const matrix = new Float64Array(n * m);\n  for (let i = 0; i \u003c n; i += 1) for (let j = 0; j \u003c m; j += 1) matrix[i * m + j] = payoff(values, mine[i]            , theirs[j]            , marker, coins, rivalCoins, coin);\n  const regretP = new Float64Array(n);\n  const regretQ = new Float64Array(m);\n  const sumP = new Float64Array(n);\n  const sumQ = new Float64Array(m);\n  const p = new Float64Array(n).fill(1 / n);\n  const q = new Float64Array(m).fill(1 / m);\n  const u = new Float64Array(n);\n  const v = new Float64Array(m);\n  for (let step = 1; step \u003c= iters; step += 1) {\n    u.fill(0);\n    v.fill(0);\n    for (let i = 0; i \u003c n; i += 1) {\n      const row = i * m;\n      const weight = p[i]          ;\n      let sum = 0;\n      for (let j = 0; j \u003c m; j += 1) {\n        const cell = matrix[row + j]          ;\n        sum += cell * (q[j]          );\n        if (weight > 0) v[j] = (v[j]          ) + cell * weight;\n      }\n      u[i] = sum;\n    }\n    let expected = 0;\n    for (let i = 0; i \u003c n; i += 1) expected += (p[i]          ) * (u[i]          );\n    let totalP = 0;\n    for (let i = 0; i \u003c n; i += 1) {\n      regretP[i] = Math.max(0, (regretP[i]          ) + (u[i]          ) - expected);\n      totalP += regretP[i]          ;\n    }\n    let totalQ = 0;\n    for (let j = 0; j \u003c m; j += 1) {\n      regretQ[j] = Math.max(0, (regretQ[j]          ) + expected - (v[j]          ));\n      totalQ += regretQ[j]          ;\n    }\n    for (let i = 0; i \u003c n; i += 1) {\n      p[i] = totalP > 0 ? (regretP[i]          ) / totalP : 1 / n;\n      sumP[i] = (sumP[i]          ) + step * (p[i]          );\n    }\n    for (let j = 0; j \u003c m; j += 1) {\n      q[j] = totalQ > 0 ? (regretQ[j]          ) / totalQ : 1 / m;\n      sumQ[j] = (sumQ[j]          ) + step * (q[j]          );\n    }\n  }\n  const norm = (iters * (iters + 1)) / 2;\n  let value = 0;\n  for (let i = 0; i \u003c n; i += 1) {\n    sumP[i] = (sumP[i]          ) / norm;\n    for (let j = 0; j \u003c m; j += 1) value += (sumP[i]          ) * (matrix[i * m + j]          ) * ((sumQ[j]          ) / norm);\n  }\n  return { bids: mine, weights: sumP, value };\n}\n\nexport default function mixer(params                        )                 {\n  const coin = Number(params.coin ?? '40');\n  const iters = Number(params.iters ?? '60');\n  const lines = Number(params.lines ?? '3');\n  const k = Number(params.k ?? '1');\n  return {\n    name: 'mixer',\n    decide(board       , { seat, random })       {\n      if (board.phase !== BID) {\n        const rated = rateLines(board, seat, Math.max(lines, k), (next) => solve(next, seat, coin, iters).value);\n        return { line: (rated[Math.min(k, rated.length) - 1]                      ).line };\n      }\n      const mixed = solve(board, seat, coin, iters);\n      if (k > 1) {\n        const order = mixed.bids.map((_, index) => index).sort((a, b) => (mixed.weights[b]          ) - (mixed.weights[a]          ));\n        return { bid: mixed.bids[order[Math.min(k, order.length) - 1]          ]             };\n      }\n      // draw from the mixed strategy, ignoring the thin tail that the short solve has not cleared yet\n      const floor = 0.02;\n      let total = 0;\n      for (const weight of mixed.weights) if (weight >= floor) total += weight;\n      // The draw uses the third number of the random source: the kit's `seeded(n)` starts near n × 0.00006, and\n      // table.ts seeds option w of row i with 131·i + w + 1, so a first number would be almost the same for every\n      // option of a row and would grow with the row. (The lab's own matches hash their seeds; this is for tables.)\n      random();\n      random();\n      let roll = random() * total;\n      for (const [index, weight] of mixed.weights.entries()) {\n        if (weight \u003c floor) continue;\n        roll -= weight;\n        if (roll \u003c= 0) return { bid: mixed.bids[index]             };\n      }\n      const best = mixed.weights.indexOf(Math.max(...mixed.weights));\n      return { bid: mixed.bids[best]             };\n    },\n  };\n}\n","deps":[["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_2__","2"]]},{"id":"13","code":"// The contest's champion, fixed under one name for the chooser stages (results/README.md says how it was chosen).\nexport { default } from '__BOTLAB_MODULE_12__';\n","deps":[["__BOTLAB_MODULE_12__","12"]]},{"id":"14","code":"// Template strategy: no reading ahead. Marks the line with the best \"my shape − the rival's shape\" over its three\n// points. Bids half of its spare coins in proportion to what each point is worth to both sides, and all of them\n// when a marked point can end the game now. Copy this file to start.\nimport { BID,                       } from '__BOTLAB_MODULE_0__';\nimport { shortlist } from '__BOTLAB_MODULE_2__';\nimport { FIVE, stakes } from '__BOTLAB_MODULE_1__';\n                                                \n\nconst strategy                 = {\n  name: 'greedy',\n  decide(board       , { seat })       {\n    if (board.phase !== BID) return { line: shortlist(board, seat, 1)[0]             };\n    const worth = stakes(board, seat, 1);\n    const top = Math.max(...worth);\n    const urgent = top >= FIVE / 9;\n    const spare = (board.coins[seat]          ) - 3;\n    const budget = urgent ? spare : Math.floor(spare / 2);\n    const weights = worth.map((value) => (urgent && value \u003c top / 4 ? 0 : value + 1));\n    const total = weights.reduce((sum, value) => sum + value, 0);\n    return { bid: weights.map((value) => 1 + Math.floor((budget * value) / total)) };\n  },\n};\nexport default strategy;\n","deps":[["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_2__","2"],["__BOTLAB_MODULE_1__","1"]]},{"id":"15","code":"// Family: opponent model. Assumes the rival is the built-in expert, whose bid has no randomness: it computes that\n// bid exactly and answers with the cheapest bid that takes the best split of the three points against it.\n// As marker it reads the same thing one step earlier: of the `lines` best lines, the one whose auction it wins best.\n// Params: coin (shape points a coin of lead next round is worth, default 40), lines (default 6), k (play the k-th\n// best turn instead of the best, for decision tables).\nimport { BID,                       } from '__BOTLAB_MODULE_0__';\nimport { rateBids, rateLines } from '__BOTLAB_MODULE_2__';\nimport { LEVELS, bidPlan,            } from '__BOTLAB_MODULE_1__';\n                                                \n\nconst EXPERT = LEVELS.expert         ;\nconst never = ()         => 0;\n\nexport default function exploit(params                        )                 {\n  const coin = Number(params.coin ?? '40');\n  const lines = Number(params.lines ?? '6');\n  const k = Number(params.k ?? '1');\n  const answer = (board       , seat        ) => rateBids(board, seat, [bidPlan(board, 1 - seat, EXPERT, never)], coin);\n  return {\n    name: 'exploit',\n    decide(board       , { seat })       {\n      if (board.phase === BID) {\n        const rated = answer(board, seat);\n        return { bid: (rated[Math.min(k, rated.length) - 1]                     ).bid };\n      }\n      const rated = rateLines(board, seat, Math.max(lines, k), (next) => (answer(next, seat)[0]                     ).value);\n      return { line: (rated[Math.min(k, rated.length) - 1]                      ).line };\n    },\n  };\n}\n","deps":[["__BOTLAB_MODULE_0__","0"],["__BOTLAB_MODULE_2__","2"],["__BOTLAB_MODULE_1__","1"]]},{"id":"16","code":"import model from '__BOTLAB_MODULE_4__';\nimport { resolve } from '__BOTLAB_MODULE_11__';\nimport { seeded, seen } from '__BOTLAB_MODULE_10__';\nconst view = null;\nimport * as file0 from '__BOTLAB_MODULE_13__';\nimport * as file1 from '__BOTLAB_MODULE_14__';\nimport * as file2 from '__BOTLAB_MODULE_15__';\nimport * as file3 from '__BOTLAB_MODULE_12__';\nconst files = { \"champion\": file0, \"greedy\": file1, \"exploit\": file2, \"mixer\": file3 };\nconst load = (file) => { if (!files[file]) throw new Error(`strategy ${file} is not in this page`); return files[file]; };\nexport const start = null;\nexport { model, view, seeded, seen };\nexport const player = (spec) => resolve(spec, { load });","deps":[["__BOTLAB_MODULE_4__","4"],["__BOTLAB_MODULE_11__","11"],["__BOTLAB_MODULE_10__","10"],["__BOTLAB_MODULE_13__","13"],["__BOTLAB_MODULE_14__","14"],["__BOTLAB_MODULE_15__","15"],["__BOTLAB_MODULE_12__","12"]]}],"entry":"16","playable":["core:beginner","core:easy","core:normal","core:hard","core:expert","weaken?p=0.6&how=random&of=champion","weaken?p=0.3&how=random&of=champion","weaken?p=0.1&how=random&of=champion","random","greedy","exploit","mixer","champion"],"seats":[2],"budgetMs":100,"reason":""}</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const BUNDLE = JSON.parse(document.getElementById('modules').textContent);
+const L = DATA.levels;
+const TEXT = {
+  ko: {
+    title: (game) => `${game} 난이도 대시보드`,
+    made: (date, games) => `${date} 측정 · 리그 ${games}판 · 좌우를 바꾼 쌍으로 대국`,
+    clear: '모든 단계 확인됨', unclear: '확인되지 않은 단계 있음',
+    tileVerdict: '난이도 사다리', tileLevels: '레벨', tileWeakest: '가장 좁은 단계', tileGames: '확인 대국', tileSlowest: '가장 오래 걸린 수',
+    weakestNote: (upper, lower) => `${upper} 대 ${lower}`, levelsNote: (count) => `후보 ${count}개 중에서 고름`, gamesNote: '새 오프닝, 단계마다', slowestNote: (name) => `${name}, 벽시계 기준`,
+    ladder: '난이도 사다리', ladderSub: '각 레벨이 바로 아래 레벨을 이기는 비율과 95% 구간입니다. 구간 전체가 50% 위에 있어야 그 단계가 확인된 것입니다.',
+    level: '레벨', player: '선수', family: '만드는 방법', rating: '세기', beats: '아래 레벨 상대', games: '판', table3: '3인 탁자 (본인 / 아래 레벨 각자)', meanMs: '평균 ms', maxMs: '최대 ms', confirmed: '확인', notConfirmed: '미확인',
+    demo: '직접 두어 보기', demoSub: '이 페이지 안에서 봇이 실제로 생각해 둡니다. 측정에 쓴 것과 같은 코드입니다.',
+    mode: '방식', modePlay: '내가 둔다', modeWatch: '봇끼리 두는 것을 본다', seat: (n) => `자리 ${n}`, me: '나', start: '새 판 시작', seatsLabel: (n) => `${n}인`,
+    over: '끝', won: '이겼습니다', lost: '졌습니다', drawn: '비겼습니다',
+    thinking: (name) => `${name} 생각 중…`, yourTurn: '당신 차례입니다. 보드에서 고르세요.', tally: (w, d, l) => `이번 상대와의 전적: ${w}승 ${d}무 ${l}패`,
+    notHere: '이 페이지에서 둘 수 없음(엔진 전용)', noDemo: '이 게임의 실험실에는 브라우저용 선수 목록(players.ts)이 없어 시연을 넣지 못했습니다.', loadFailed: '시연을 불러오지 못했습니다: ',
+    moved: (seat, text, ms) => `자리 ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(규칙에 없는 수를 내서 아무 수로 대신함)', other: '그 밖의 후보',
+    scale: '모든 후보를 한 눈금에', scaleSub: '리그 결과로 맞춘 세기(Elo 눈금)와 95% 구간입니다. 100 차이는 64%, 200은 76%, 400은 91% 승률입니다. 테두리가 있는 점이 사다리에 뽑힌 선수입니다.',
+    scaleTable: '표로 보기', leagueScore: '리그 점수', faults: '반칙', notOffered: '시간 한계 초과',
+    families: '레벨을 만드는 방법 비교', familiesSub: '방법 하나만으로 사다리를 만들었을 때 가장 좁은 단계가 얼마나 벌어지는지입니다. 넓을수록 레벨이 분명하게 갈립니다.',
+    candidates: '후보', inOrder: '순서대로인가', span: '폭', ownLadder: '그 방법만의 사다리', smallest: '가장 좁은 단계', yes: '예', no: '아니오', winAt: (p) => `승률 ${p}`,
+    matrix: '서로 붙었을 때', matrixSub: '행의 선수가 열의 선수에게 얻은 점수 비율입니다. 파랑은 50% 위, 빨강은 아래입니다.',
+    given: (own, widest, step) => `이 사다리는 이미 정해져 있던 것을 그대로 확인한 것입니다(가장 좁은 단계 ${own}). 같은 후보들에서 단계가 가장 고르게 벌어지는 사다리는 ${widest} (가장 좁은 단계 ${step})입니다.`,
+    fit: (rms) => `선수마다 숫자 하나로 리그 결과를 대진당 ${rms} 오차로 설명합니다.`, upsets: '숫자 하나로 설명되지 않는 대진: ', dropped: '새 오프닝에서 확인되지 않아 바꾼 단계: ',
+    time: '결정당 시간', timeSub: '사다리 레벨의 평균 시간입니다(막대). 가장 오래 걸린 수는 표에 있습니다.',
+    layers: '층별 결과', layer: '층', product: '산출물', result: '결과',
+    foot: 'botlab 툴킷이 만든 페이지입니다. 수치는 이 페이지에 담긴 측정 파일에서 그렸습니다.', against: '상대', score: '점수', expected: '예상',
+  },
+  en: {
+    title: (game) => `${game} difficulty dashboard`,
+    made: (date, games) => `Measured ${date} · ${games} league games · mirrored pairs`,
+    clear: 'Every step confirmed', unclear: 'Some steps not confirmed',
+    tileVerdict: 'Difficulty ladder', tileLevels: 'Levels', tileWeakest: 'Narrowest step', tileGames: 'Confirmation games', tileSlowest: 'Slowest decision',
+    weakestNote: (upper, lower) => `${upper} against ${lower}`, levelsNote: (count) => `picked from ${count} candidates`, gamesNote: 'fresh openings, per step', slowestNote: (name) => `${name}, wall-clock`,
+    ladder: 'Difficulty ladder', ladderSub: 'How often each level beats the level below it, with the 95% interval. A step is confirmed only when the whole interval lies above 50%.',
+    level: 'Level', player: 'Player', family: 'Made by', rating: 'Rating', beats: 'Against the level below', games: 'Games', table3: 'Table of 3 (it / each lower)', meanMs: 'Mean ms', maxMs: 'Max ms', confirmed: 'confirmed', notConfirmed: 'not confirmed',
+    demo: 'Play it', demoSub: 'The bots think and move inside this page, with the code that was measured.',
+    mode: 'Mode', modePlay: 'I play', modeWatch: 'Watch bots play', seat: (n) => `Seat ${n}`, me: 'Me', start: 'New game', seatsLabel: (n) => `${n} seats`,
+    over: 'Game over', won: 'won', lost: 'lost', drawn: 'drawn',
+    thinking: (name) => `${name} is thinking…`, yourTurn: 'Your turn: pick on the board.', tally: (w, d, l) => `Against this opponent: ${w} won, ${d} drawn, ${l} lost`,
+    notHere: 'cannot play in this page (engine only)', noDemo: 'This game\'s lab has no browser player list (players.ts), so no demo is included.', loadFailed: 'The demo failed to load: ',
+    moved: (seat, text, ms) => `Seat ${seat}: ${text}${ms === null ? '' : ` (${ms} ms)`}`, illegal: '(it gave an illegal turn; a legal one was played instead)', other: 'Other candidates',
+    scale: 'Every candidate on one scale', scaleSub: 'Strength fitted to the league (Elo points) with 95% intervals. A gap of 100 is a 64% win rate, 200 is 76%, 400 is 91%. Ringed dots are the ladder.',
+    scaleTable: 'As a table', leagueScore: 'League score', faults: 'Faults', notOffered: 'over the time limit',
+    families: 'Ways of making levels, compared', familiesSub: 'The narrowest step of a ladder built from one way alone. Wider means levels that are easier to tell apart.',
+    candidates: 'Candidates', inOrder: 'In order?', span: 'Span', ownLadder: 'Its own ladder', smallest: 'Narrowest step', yes: 'yes', no: 'no', winAt: (p) => `${p} win rate`,
+    matrix: 'Head to head', matrixSub: 'The share of points the row player took off the column player. Blue is above 50%, red below.',
+    given: (own, widest, step) => `This ladder was given and is checked as it is (narrowest step ${own}). From the same candidates, the most evenly stepped ladder is ${widest} (narrowest step ${step}).`,
+    fit: (rms) => `One number per player explains the league to within ${rms} per pairing.`, upsets: 'Pairings one number does not explain: ', dropped: 'Steps the fresh openings did not confirm, and so replaced: ',
+    time: 'Time per decision', timeSub: 'Mean time of the ladder levels (bars). The slowest decision is in the table.',
+    layers: 'Results by layer', layer: 'Layer', product: 'Deliverable', result: 'Result',
+    foot: 'Made by the botlab toolkit. Every number is drawn from the measurement files embedded in this page.', against: 'against', score: 'score', expected: 'expected',
+  },
+};
+const T = TEXT[DATA.lang] || TEXT.ko;
+const pct = (value, digits = 1) => `${(100 * value).toFixed(digits)}%`;
+const winAt = (gap) => 1 / (1 + 10 ** (-gap / 400));
+const el = (tag, attrs = {}, text) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const svgEl = (tag, attrs = {}, text) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const css = (name) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+
+// ---- one tooltip for every mark: the value leads, the label follows ----
+const tip = document.getElementById('tip');
+function hover(node, lines) {
+  node.classList.add('mark');
+  node.setAttribute('tabindex', '0');
+  const show = (x, y) => {
+    tip.replaceChildren();
+    lines().forEach((line, at) => tip.append(el(at === 0 ? 'b' : 'span', {}, line)));
+    tip.style.display = 'block';
+    const box = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - box.width - 8))}px`;
+    tip.style.top = `${Math.max(8, Math.min(y + 14, innerHeight - box.height - 8))}px`;
+  };
+  node.addEventListener('pointermove', (event) => show(event.clientX, event.clientY));
+  node.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+  node.addEventListener('focus', () => { const box = node.getBoundingClientRect(); show(box.right, box.top); });
+  node.addEventListener('blur', () => (tip.style.display = 'none'));
+}
+function tableOf(header, rows, numeric = []) {
+  const table = el('table');
+  const head = el('tr');
+  header.forEach((text, at) => head.append(el('th', numeric.includes(at) ? { class: 'num' } : {}, text)));
+  table.append(head);
+  for (const row of rows) {
+    const line = el('tr');
+    row.forEach((cell, at) => {
+      const td = el('td', numeric.includes(at) ? { class: 'num' } : {});
+      if (cell instanceof Node) td.append(cell); else td.textContent = String(cell);
+      line.append(td);
+    });
+    table.append(line);
+  }
+  return table;
+}
+function status(ok) {
+  const span = el('span', { class: 'status' });
+  const icon = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+  icon.append(svgEl('circle', { cx: 8, cy: 8, r: 8, fill: ok ? css('--good') : css('--serious') }));
+  icon.append(svgEl('path', ok ? { d: 'M4.5 8.2l2.3 2.3 4.7-5', fill: 'none', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } : { d: 'M8 4v5M8 11.5v.5', fill: 'none', stroke: '#0b0b0b', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  span.append(icon, document.createTextNode(ok ? T.confirmed : T.notConfirmed));
+  return span;
+}
+const families = [...new Set(L.candidates.map((entry) => entry.family))];
+const familyColor = (family) => `var(--series-${Math.min(8, families.indexOf(family) + 1)})`;
+const byName = new Map(L.candidates.map((entry) => [entry.name, entry]));
+const ladderNames = new Map(L.ladder.map((entry) => [entry.name, entry.level]));
+
+function header() {
+  document.title = DATA.title || T.title(L.game);
+  document.getElementById('title').textContent = DATA.title || T.title(L.game);
+  const leagueGames = L.candidates.reduce((sum, entry) => sum + entry.games, 0) / 2;
+  document.getElementById('lead').textContent = [DATA.summary?.lead, T.made(L.made.slice(0, 10), Math.round(leagueGames))].filter(Boolean).join(' — ');
+  const tiles = document.getElementById('tiles');
+  const tile = (label, value, note) => {
+    const box = el('div', { class: 'tile' });
+    box.append(el('div', { class: 'label' }, label));
+    const big = el('div', { class: 'value' });
+    if (value instanceof Node) big.append(value); else big.textContent = value;
+    box.append(big, el('div', { class: 'note' }, note));
+    tiles.append(box);
+  };
+  const narrow = [...L.confirmed].sort((a, b) => a.low - b.low)[0];
+  const verdict = el('span', { class: 'status', style: 'font-size:17px' });
+  verdict.append(status(L.clear).firstChild, document.createTextNode(L.clear ? T.clear : T.unclear));
+  tile(T.tileVerdict, verdict, T.levelsNote(L.candidates.length));
+  tile(T.tileLevels, String(L.ladder.length), L.ladder.map((entry) => entry.level).join(' < '));
+  if (narrow) tile(T.tileWeakest, pct(narrow.score), `${T.weakestNote(narrow.upper, narrow.lower)} · ${pct(narrow.low)}–${pct(narrow.high)}`);
+  tile(T.tileGames, String(L.confirmed.reduce((sum, check) => sum + check.games, 0)), T.gamesNote);
+  const slow = L.ladder.map((entry) => byName.get(entry.name)).sort((a, b) => b.maxMs - a.maxMs)[0];
+  tile(T.tileSlowest, `${slow.maxMs.toFixed(0)} ms`, T.slowestNote(slow.name));
+  for (const fact of DATA.summary?.facts ?? []) tile(fact.label, fact.value, fact.note ?? '');
+}
+
+// ---- the ladder: each step's win rate with its interval, against the 50% line ----
+function ladderChart() {
+  const section = document.getElementById('sec-ladder');
+  section.querySelector('h2').textContent = T.ladder;
+  section.querySelector('.sub').textContent = T.ladderSub;
+  const steps = L.confirmed.map((check, at) => ({ check, upper: L.ladder[at + 1], lower: L.ladder[at] })).reverse();
+  const left = 190, right = 120, row = 44, top = 26, width = 760;
+  const plot = width - left - right;
+  const x = (rate) => left + plot * rate;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + steps.length * row + 26}`, width, role: 'img', 'aria-label': T.ladder, style: 'max-width:100%;height:auto' });
+  for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
+    svg.append(svgEl('line', { class: tick === 0.5 ? 'baseline' : 'gridline', x1: x(tick), x2: x(tick), y1: top - 6, y2: top + steps.length * row }));
+    svg.append(svgEl('text', { x: x(tick), y: top + steps.length * row + 16, 'text-anchor': 'middle' }, `${tick * 100}%`));
+  }
+  steps.forEach(({ check, upper, lower }, at) => {
+    const y = top + at * row + row / 2;
+    svg.append(svgEl('text', { class: 'strong', x: left - 12, y: y - 2, 'text-anchor': 'end' }, `${upper.level}`));
+    svg.append(svgEl('text', { x: left - 12, y: y + 13, 'text-anchor': 'end' }, `${T.against} ${lower.level}`));
+    const group = svgEl('g');
+    group.append(svgEl('rect', { x: left, y: y - row / 2, width: plot, height: row, fill: 'transparent' }));
+    group.append(svgEl('line', { x1: x(check.low), x2: x(check.high), y1: y, y2: y, stroke: css('--series-1'), 'stroke-width': 2, 'stroke-linecap': 'round' }));
+    group.append(svgEl('circle', { cx: x(check.score), cy: y, r: 6, fill: css('--series-1'), stroke: css('--surface'), 'stroke-width': 2 }));
+    hover(group, () => [pct(check.score), `${upper.level} (${upper.name}) ${T.against} ${lower.level} (${lower.name})`, `95%: ${pct(check.low)}–${pct(check.high)} · ${check.games} ${T.games}`]);
+    svg.append(group);
+    svg.append(svgEl('text', { class: 'strong', x: left + plot + 12, y: y + 4 }, pct(check.score)));
+  });
+  document.getElementById('ladder').append(svg);
+  const tables = L.confirmed.some((check) => check.table);
+  const rows = [...L.ladder].reverse().map((entry) => {
+    const at = L.ladder.indexOf(entry);
+    const check = at > 0 ? L.confirmed[at - 1] : null;
+    const data = byName.get(entry.name);
+    return [entry.level, entry.name, entry.family, entry.rating.toFixed(0), check ? `${pct(check.score)} (${pct(check.low)}–${pct(check.high)})` : '—', check ? status(check.clear) : '—', check ? check.games : '—',
+      ...(tables ? [check?.table ? `${pct(check.table.upper)} / ${pct(check.table.lower)}` : '—'] : []), data.meanMs.toFixed(1), data.maxMs.toFixed(0)];
+  });
+  document.getElementById('ladder-table').append(tableOf([T.level, T.player, T.family, T.rating, T.beats, '', T.games, ...(tables ? [T.table3] : []), T.meanMs, T.maxMs], rows, tables ? [3, 6, 8, 9] : [3, 6, 7, 8]));
+  if (L.dropped.length) document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.dropped + L.dropped.join('; ')));
+  if (L.given) {
+    const step = (points) => `${points.toFixed(0)}, ${T.winAt(pct(winAt(points), 0))}`;
+    document.getElementById('ladder-table').append(el('p', { class: 'muted' }, T.given(step(L.given.smallestStep), L.given.widest.join(' < '), step(L.given.widestStep))));
+  }
+}
+
+// ---- every candidate on one scale ----
+function scaleChart() {
+  const section = document.getElementById('sec-scale');
+  section.querySelector('h2').textContent = T.scale;
+  section.querySelector('.sub').textContent = T.scaleSub;
+  section.querySelector('summary').textContent = T.scaleTable;
+  const legend = document.getElementById('scale-legend');
+  for (const family of families) {
+    const item = el('span');
+    item.append(el('i', { style: `background:${familyColor(family)}` }), document.createTextNode(family));
+    legend.append(item);
+  }
+  const sorted = [...L.candidates].sort((a, b) => b.rating - a.rating);
+  const low = Math.min(...sorted.map((entry) => entry.low)), high = Math.max(...sorted.map((entry) => entry.high));
+  const step = high - low > 1600 ? 400 : 200;
+  const from = Math.floor(low / step) * step, to = Math.ceil(high / step) * step;
+  const left = 200, right = 110, row = 26, top = 10, width = 820;
+  const plot = width - left - right;
+  const x = (rating) => left + (plot * (rating - from)) / (to - from);
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + sorted.length * row + 28}`, width, role: 'img', 'aria-label': T.scale, style: 'max-width:100%;height:auto' });
+  for (let tick = from; tick <= to; tick += step) {
+    svg.append(svgEl('line', { class: 'gridline', x1: x(tick), x2: x(tick), y1: top, y2: top + sorted.length * row }));
+    svg.append(svgEl('text', { x: x(tick), y: top + sorted.length * row + 16, 'text-anchor': 'middle' }, String(tick)));
+  }
+  sorted.forEach((entry, at) => {
+    const y = top + at * row + row / 2;
+    const level = ladderNames.get(entry.name);
+    svg.append(svgEl('text', { class: level ? 'strong' : '', x: left - 12, y: y + 4, 'text-anchor': 'end' }, `${entry.name} · ${entry.family}`));
+    const group = svgEl('g');
+    group.append(svgEl('rect', { x: left, y: y - row / 2, width: plot, height: row, fill: 'transparent' }));
+    group.append(svgEl('line', { x1: x(entry.low), x2: x(entry.high), y1: y, y2: y, stroke: familyColor(entry.family), 'stroke-width': 2, 'stroke-linecap': 'round' }));
+    group.append(svgEl('circle', { cx: x(entry.rating), cy: y, r: level ? 7 : 5, fill: familyColor(entry.family), stroke: level ? css('--ink') : css('--surface'), 'stroke-width': 2 }));
+    hover(group, () => [entry.rating.toFixed(0), `${entry.name} · ${entry.family}`, `95%: ${entry.low.toFixed(0)}…${entry.high.toFixed(0)}`, `${T.meanMs} ${entry.meanMs.toFixed(1)} · ${T.maxMs} ${entry.maxMs.toFixed(0)}`]);
+    svg.append(group);
+    if (level) svg.append(svgEl('text', { class: 'strong', x: left + plot + 12, y: y + 4 }, level));
+  });
+  document.getElementById('scale').append(svg);
+  const index = new Map(L.candidates.map((entry, at) => [entry.name, at]));
+  document.getElementById('scale-table').append(tableOf([T.player, T.family, T.rating, '95%', T.leagueScore, T.meanMs, T.maxMs, T.faults, ''],
+    sorted.map((entry) => {
+      const row = L.matrix[index.get(entry.name)];
+      const points = row.reduce((sum, cell) => sum + cell.points, 0), games = row.reduce((sum, cell) => sum + cell.games, 0);
+      return [entry.name, entry.family, entry.rating.toFixed(0), `${entry.low.toFixed(0)}…${entry.high.toFixed(0)}`, pct(points / Math.max(1, games)), entry.meanMs.toFixed(1), entry.maxMs.toFixed(0), entry.faults, entry.eligible ? '' : T.notOffered];
+    }), [2, 3, 4, 5, 6, 7]));
+}
+
+function familiesTable() {
+  const section = document.getElementById('sec-families');
+  section.querySelector('h2').textContent = T.families;
+  section.querySelector('.sub').textContent = T.familiesSub;
+  const rows = [...L.families].sort((a, b) => b.smallestStep - a.smallestStep).map((family) => {
+    const name = el('span');
+    name.append(el('i', { style: `display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${familyColor(family.family)}` }), document.createTextNode(family.family));
+    return [name, family.members.length, family.monotone ? T.yes : T.no, family.span.toFixed(0), family.ladder.join(' < ') || '—', family.ladder.length > 1 ? `${family.smallestStep.toFixed(0)} (${T.winAt(pct(winAt(family.smallestStep), 0))})` : '—'];
+  });
+  document.getElementById('families').append(tableOf([T.family, T.candidates, T.inOrder, T.span, T.ownLadder, T.smallest], rows, [1, 3]));
+  const note = [T.fit(pct(L.fit.rms))];
+  if (L.fit.upsets.length) note.push(T.upsets + L.fit.upsets.map((upset) => `${upset.a} vs ${upset.b} ${pct(upset.observed, 0)} (${T.expected} ${pct(upset.expected, 0)})`).join('; '));
+  document.getElementById('families').append(el('p', { class: 'muted' }, note.join(' ')));
+}
+
+// ---- head to head: polarity around 50%, so two hues and a neutral midpoint ----
+function mix(a, b, t) {
+  const parse = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  const [x, y] = [parse(a), parse(b)];
+  return `rgb(${x.map((value, at) => Math.round(value + (y[at] - value) * t)).join(',')})`;
+}
+function matrixChart() {
+  const section = document.getElementById('sec-matrix');
+  section.querySelector('h2').textContent = T.matrix;
+  section.querySelector('.sub').textContent = T.matrixSub;
+  const order = L.candidates.map((_, at) => at).sort((a, b) => L.candidates[b].rating - L.candidates[a].rating);
+  const size = order.length > 14 ? 30 : 38, left = 150, top = 104, gap = 2;
+  const width = left + order.length * size + 72;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + order.length * size + 8}`, width, role: 'img', 'aria-label': T.matrix, style: 'max-width:100%;height:auto' });
+  const mid = css('--mid'), up = css('--pole-up'), down = css('--pole-down');
+  order.forEach((a, row) => {
+    const name = L.candidates[a].name;
+    svg.append(svgEl('text', { class: ladderNames.has(name) ? 'strong' : '', x: left - 8, y: top + row * size + size / 2 + 4, 'text-anchor': 'end' }, name));
+    const label = svgEl('text', { class: ladderNames.has(name) ? 'strong' : '', x: 0, y: 0, transform: `translate(${left + row * size + size / 2 + 4},${top - 8}) rotate(-50)` }, name);
+    svg.append(label);
+    order.forEach((b, column) => {
+      if (a === b) return;
+      const cell = L.matrix[a][b];
+      if (!cell.games) return;
+      const rate = cell.points / cell.games;
+      const strength = Math.min(1, Math.abs(rate - 0.5) * 2);
+      const rect = svgEl('rect', { x: left + column * size + gap / 2, y: top + row * size + gap / 2, width: size - gap, height: size - gap, rx: 3, fill: mix(mid, rate >= 0.5 ? up : down, strength) });
+      hover(rect, () => [pct(rate, 0), `${name} ${T.against} ${L.candidates[b].name}`, `${cell.games} ${T.games}`]);
+      svg.append(rect);
+      if (size >= 30) {
+        const ink = strength > 0.55 ? '#ffffff' : css('--ink');
+        const text = svgEl('text', { x: left + column * size + size / 2, y: top + row * size + size / 2 + 4, 'text-anchor': 'middle', style: `fill:${ink};font-size:11px;pointer-events:none` }, (100 * rate).toFixed(0));
+        svg.append(text);
+      }
+    });
+  });
+  document.getElementById('matrix').append(svg);
+}
+
+function timeChart() {
+  const section = document.getElementById('sec-time');
+  section.querySelector('h2').textContent = T.time;
+  section.querySelector('.sub').textContent = T.timeSub;
+  const rows = [...L.ladder].reverse().map((entry) => ({ entry, data: byName.get(entry.name) }));
+  const most = Math.max(1, ...rows.map((row) => row.data.meanMs));
+  const left = 190, right = 90, row = 34, top = 8, width = 760, bar = 18;
+  const plot = width - left - right;
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${top + rows.length * row + 8}`, width, role: 'img', 'aria-label': T.time, style: 'max-width:100%;height:auto' });
+  svg.append(svgEl('line', { class: 'baseline', x1: left, x2: left, y1: top, y2: top + rows.length * row }));
+  rows.forEach(({ entry, data }, at) => {
+    const y = top + at * row + row / 2;
+    const length = Math.max(2, (plot * data.meanMs) / most);
+    svg.append(svgEl('text', { class: 'strong', x: left - 12, y: y + 4, 'text-anchor': 'end' }, `${entry.level} · ${entry.name}`));
+    // square at the baseline, rounded at the data end
+    const shape = svgEl('path', { d: `M${left} ${y - bar / 2}h${Math.max(0, length - 4)}a4 4 0 0 1 4 4v${bar - 8}a4 4 0 0 1 -4 4h${-Math.max(0, length - 4)}z`, fill: css('--series-1') });
+    hover(shape, () => [`${data.meanMs.toFixed(1)} ms`, `${entry.level} · ${entry.name}`, `${T.maxMs} ${data.maxMs.toFixed(0)}`]);
+    svg.append(shape);
+    svg.append(svgEl('text', { class: 'strong', x: left + length + 8, y: y + 4 }, `${data.meanMs.toFixed(1)} ms`));
+  });
+  document.getElementById('time').append(svg);
+}
+
+function layersTable() {
+  const layers = DATA.summary?.layers ?? [];
+  if (!layers.length) return;
+  const section = document.getElementById('sec-layers');
+  section.hidden = false;
+  section.querySelector('h2').textContent = T.layers;
+  document.getElementById('layers').append(tableOf([T.layer, T.product, T.result], layers.map((entry) => [entry.layer, entry.product, entry.result])));
+}
+
+// ---- the demo: the lab's own model, players and view, loaded as modules from this page ----
+async function loadLab() {
+  const urls = new Map();
+  for (const module of BUNDLE.modules) {
+    let code = module.code;
+    for (const [token, id] of module.deps) code = code.split(token).join(urls.get(id));
+    urls.set(module.id, URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+  }
+  return import(urls.get(BUNDLE.entry));
+}
+const demo = { lab: null, game: null, tally: new Map() };
+const playable = () => [...L.ladder.map((entry) => ({ label: `${entry.level} — ${entry.name}`, spec: entry.spec, name: entry.name })),
+  ...L.candidates.filter((entry) => !ladderNames.has(entry.name)).map((entry) => ({ label: `${entry.name} (${entry.family})`, spec: entry.spec, name: entry.name }))]
+  .map((entry) => ({ ...entry, ok: BUNDLE.playable.includes(entry.spec) }));
+
+function demoControls() {
+  const section = document.getElementById('sec-demo');
+  section.querySelector('h2').textContent = T.demo;
+  section.querySelector('.sub').textContent = T.demoSub;
+  document.querySelector('label[for=mode]').textContent = T.mode;
+  const mode = document.getElementById('mode');
+  for (const seats of BUNDLE.seats) {
+    mode.append(el('option', { value: `play:${seats}` }, `${T.modePlay} · ${T.seatsLabel(seats)}`));
+    mode.append(el('option', { value: `watch:${seats}` }, `${T.modeWatch} · ${T.seatsLabel(seats)}`));
+  }
+  document.getElementById('start').textContent = T.start;
+  const build = () => {
+    const [kind, count] = mode.value.split(':');
+    const box = document.getElementById('seat-controls');
+    box.replaceChildren();
+    const options = playable();
+    const strongest = options.filter((entry) => entry.ok && ladderNames.has(entry.name)).at(-1) ?? options.find((entry) => entry.ok);
+    for (let seat = 0; seat < Number(count); seat += 1) {
+      const id = `seat-${seat}`;
+      box.append(el('label', { for: id }, T.seat(seat + 1)));
+      const select = el('select', { id });
+      if (kind === 'play') select.append(el('option', { value: '@me' }, T.me));
+      let grouped = false;
+      for (const entry of options) {
+        if (!grouped && !ladderNames.has(entry.name)) { select.append(el('option', { disabled: '' }, `— ${T.other} —`)); grouped = true; }
+        const option = el('option', { value: entry.spec }, entry.ok ? entry.label : `${entry.label} — ${T.notHere}`);
+        if (!entry.ok) option.disabled = true;
+        select.append(option);
+      }
+      select.value = kind === 'play' && seat === 0 ? '@me' : (strongest?.spec ?? '');
+      box.append(select);
+    }
+  };
+  mode.addEventListener('change', build);
+  build();
+  document.getElementById('start').addEventListener('click', () => { start().catch(fail); });
+  document.getElementById('board').addEventListener('click', (event) => pick(event.target.closest('[data-pick]')?.getAttribute('data-pick')));
+  document.getElementById('board').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event.target.getAttribute?.('data-pick')); } });
+  document.getElementById('extra').addEventListener('click', (event) => pick(event.target.getAttribute?.('data-pick')));
+}
+function fail(error) {
+  document.getElementById('caption').textContent = T.loadFailed + (error?.message ?? String(error));
+}
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function start() {
+  const { lab } = demo;
+  const [kind, count] = document.getElementById('mode').value.split(':');
+  const seats = [];
+  for (let seat = 0; seat < Number(count); seat += 1) {
+    const spec = document.getElementById(`seat-${seat}`).value;
+    const base = (Date.now() % 1e9) + seat * 7919;
+    seats.push(spec === '@me' ? { human: true, name: T.me } : { human: false, spec, name: playable().find((entry) => entry.spec === spec)?.label ?? spec, strategy: await lab.player(spec), random: lab.seeded(base), memo: {} });
+  }
+  const opening = lab.seeded(Date.now() % 1e9);
+  // a lab whose demo runs on its product engine starts the game itself, knowing who sits where
+  const state = lab.start ? lab.start(seats.map((seat) => (seat.human ? '@me' : seat.spec)), opening) : lab.model.start(Number(count), opening);
+  const game = { state, seats, watch: kind === 'watch', chosen: [], legal: [], paths: [], log: [], viewer: seats.findIndex((seat) => seat.human) };
+  demo.game = game;
+  document.getElementById('log').replaceChildren();
+  const list = document.getElementById('seats');
+  list.replaceChildren();
+  seats.forEach((seat, at) => {
+    const item = el('li');
+    item.append(el('i', { style: `background:${lab.view?.colors?.[at] ?? `var(--series-${at + 1})`}` }), document.createTextNode(`${T.seat(at + 1)} — ${seat.name}`));
+    list.append(item);
+  });
+  await turn(game);
+}
+function offered(game) {
+  const depth = game.chosen.length;
+  const live = game.paths.filter((path) => game.chosen.every((target, at) => path[at] === target));
+  return [...new Set(live.map((path) => path[depth]).filter((target) => target !== undefined))];
+}
+function render(game, message) {
+  const { lab } = demo;
+  const board = document.getElementById('board');
+  const extra = document.getElementById('extra');
+  extra.replaceChildren();
+  const over = lab.model.over(game.state);
+  const mover = over ? -1 : lab.model.turn(game.state);
+  const mine = !over && game.seats[mover].human;
+  const next = mine ? offered(game) : [];
+  if (lab.view?.draw) {
+    // the lab's own drawing of its own state: markup written by the lab's code, not by a player or a model
+    board.innerHTML = lab.view.draw(game.state, game.viewer, { chosen: game.chosen, next });
+    for (const target of next) {
+      if (board.querySelector(`[data-pick="${CSS.escape(target)}"]`)) continue;
+      extra.append(el('button', { 'data-pick': target }, lab.view.label ? lab.view.label(target) : target));
+    }
+  } else {
+    board.replaceChildren(el('pre', {}, lab.model.card.board(game.state, Math.max(0, game.viewer))));
+    if (mine) game.legal.forEach((option, at) => extra.append(el('button', { 'data-pick': `#${at}` }, lab.model.card.turn(game.state, option))));
+  }
+  const caption = lab.view?.caption ? lab.view.caption(game.state, game.viewer) : over ? ended(game) : lab.model.card.standing(game.state, Math.max(0, mover));
+  document.getElementById('caption').textContent = [caption, message].filter(Boolean).join(' — ');
+}
+// without a view of its own, the end is told from each seat's result
+function ended(game) {
+  const value = (seat) => demo.lab.model.utility(game.state, seat);
+  const word = (score) => (score > 0.5 ? T.won : score < 0.5 ? T.lost : T.drawn);
+  if (game.viewer >= 0) return `${T.over} — ${word(value(game.viewer))}`;
+  return `${T.over} — ${game.seats.map((_, at) => `${T.seat(at + 1)} ${word(value(at))}`).join(' · ')}`;
+}
+function record(game, seat, text, ms, fault) {
+  const item = el('li', {}, T.moved(seat + 1, text, ms === null ? null : ms.toFixed(0)) + (fault ? ` ${T.illegal}` : ''));
+  const log = document.getElementById('log');
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+}
+async function turn(game) {
+  const { lab } = demo;
+  while (demo.game === game) {
+    if (lab.model.over(game.state)) return finish(game);
+    const mover = lab.model.turn(game.state);
+    const seat = game.seats[mover];
+    game.legal = lab.model.legal(game.state);
+    if (seat.human) {
+      game.chosen = [];
+      game.paths = lab.view?.path ? game.legal.map((option) => lab.view.path(game.state, option)) : game.legal.map((_, at) => [`#${at}`]);
+      render(game, T.yourTurn);
+      return;
+    }
+    render(game, T.thinking(seat.name));
+    await pause(game.watch ? 260 : 60);
+    if (demo.game !== game) return;
+    const started = performance.now();
+    const context = { seat: mover, budgetMs: BUNDLE.budgetMs, random: seat.random, memo: seat.memo };
+    if (seat.strategy.move) {
+      // a seat the product engine plays by itself: it moves on the state and says what it did
+      const text = await seat.strategy.move(game.state, context);
+      if (demo.game !== game) return;
+      record(game, mover, text, performance.now() - started, false);
+      continue;
+    }
+    let chosen = await seat.strategy.decide(lab.seen(lab.model, game.state, mover), context);
+    const ms = performance.now() - started;
+    if (demo.game !== game) return;
+    const key = chosen ? lab.model.key(chosen) : '';
+    const legal = game.legal.find((option) => lab.model.key(option) === key);
+    if (!legal) chosen = game.legal[Math.floor(seat.random() * game.legal.length)];
+    record(game, mover, lab.model.card.turn(game.state, legal ?? chosen), ms, !legal);
+    lab.model.play(game.state, legal ?? chosen);
+  }
+}
+function pick(target) {
+  const game = demo.game;
+  const { lab } = demo;
+  if (!game || lab.model.over(game.state) || !game.seats[lab.model.turn(game.state)].human) return;
+  if (!target || !offered(game).includes(target)) {
+    // a click anywhere else lets go of what was picked so far
+    if (game.chosen.length) { game.chosen = []; render(game, T.yourTurn); }
+    return;
+  }
+  game.chosen.push(target);
+  // where only one continuation is left, take it without asking
+  for (let next = offered(game); next.length === 1; next = offered(game)) game.chosen.push(next[0]);
+  const done = game.paths.findIndex((path) => path.length === game.chosen.length && path.every((step, at) => step === game.chosen[at]));
+  if (done < 0) return render(game, T.yourTurn);
+  const mover = lab.model.turn(game.state);
+  record(game, mover, lab.model.card.turn(game.state, game.legal[done]), null, false);
+  lab.model.play(game.state, game.legal[done]);
+  game.chosen = [];
+  turn(game).catch(fail);
+}
+function finish(game) {
+  const { lab } = demo;
+  render(game, '');
+  if (game.viewer < 0 || game.seats.length !== 2) return;
+  const rival = game.seats[1 - game.viewer].name;
+  const value = lab.model.utility(game.state, game.viewer);
+  const tally = demo.tally.get(rival) ?? [0, 0, 0];
+  tally[value > 0.5 ? 0 : value < 0.5 ? 2 : 1] += 1;
+  demo.tally.set(rival, tally);
+  document.getElementById('tally').textContent = `${rival} — ${T.tally(...tally)}`;
+}
+
+header();
+ladderChart();
+scaleChart();
+familiesTable();
+matrixChart();
+timeChart();
+layersTable();
+document.getElementById('foot').textContent = T.foot;
+if (!BUNDLE.modules.length) {
+  document.getElementById('sec-demo').querySelector('h2').textContent = T.demo;
+  document.getElementById('sec-demo').querySelector('.sub').textContent = BUNDLE.reason || T.noDemo;
+  document.querySelector('.demo').hidden = true;
+} else {
+  demoControls();
+  loadLab().then((lab) => { demo.lab = lab; return start(); }).catch(fail);
+}
+</script>
+</body>
+</html>
