@@ -145,6 +145,7 @@
 | T310 | legend | gusta-session-start-legend-ed819827 | fcf349097f14 | 2026-12-09T12:59Z |
 
 ## log
+- 261209 sketch spot-more-places start: free layered scenes instead of the 4x4 grid
 - 261209 T310 done
 - 261209 T309 done
 - 261209 T296 done
@@ -164,4 +165,3 @@
 - 261209 T295 finding applied in GAMES r43 (1e395e29)
 - 261209 T295 finding applied in GAMES r43 (0607c92b)
 - 261209 T295 finding applied in GAMES r43 (b8afeee5)
-- 261209 T295 finding applied in GAMES r43 (0c5a73b8)
