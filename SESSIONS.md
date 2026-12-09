@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T03:57Z | T270 | gusta-session-start-hwdir-3d22aa9b | 3b0a2ad61421 | c02eb5f5220cfa0215f79ce0 |
+| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T03:57Z | - | gusta-session-start-hwdir-3d22aa9b | 3b0a2ad61421 | c02eb5f5220cfa0215f79ce0 |
 | wallmcts | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T03:57Z | 2026-12-09T03:57Z | - | gusta-session-start-wallmcts-2a4899d9 | 9ac4a72d5304 | 113007cccb8cdbf2ad8128f5 |
 
 ## inbox
@@ -109,8 +109,10 @@
 | T266 | hwdir | gusta-session-start-hwdir-3d22aa9b | e3eb3a05bc65 | 2026-12-09T03:39Z |
 | T274 | hwdir | gusta-session-start-hwdir-3d22aa9b | c13ea8331b84 | 2026-12-09T03:47Z |
 | T267 | hwdir | gusta-session-start-hwdir-3d22aa9b | 7465dcad803a | 2026-12-09T03:51Z |
+| T270 | hwdir | gusta-session-start-hwdir-3d22aa9b | 3b0a2ad61421 | 2026-12-09T03:57Z |
 
 ## log
+- 261209 T270 done
 - 261209 T267 done
 - 261209 T274 done
 - 261209 T266 done
@@ -130,4 +132,3 @@
 - 261208 T223 done
 - 261208 GAMES r39 GAMES-14✎ (three-seat own-lead reading, break priced by the open board); ADMIN r6 ADMIN-2✎ ADMIN-3✎ ADMIN-8✎ (Perplexity first, near-best options, one option asks no model) → T260 T261 T262 T263
 - 261208 gusta-update-ssot GAMES ADMIN start (request: wall go max^n, break value, AI question v3)
-- 261208 T220 done
