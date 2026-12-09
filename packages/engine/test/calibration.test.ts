@@ -119,7 +119,8 @@ describe('calibration harness', () => {
   // differs from the legacy four-piece table until GAMES-20 re-measures it; its header alone still matches.
   // T223 re-measured `normal` of every game above at step 3 and retuned the misses; their tables are in the all-game
   // calibration report, not here, because the legacy tables played the older deals.
-  // Wall Go's `expert` row was re-measured at T254 for the three-turn search; its other rows are the legacy table's.
+  // Wall Go's `expert` row was re-measured at T276 for the tree search (10 of 10, as at T254); its other rows are the
+  // legacy table's.
   const ported = [
     ['wall', undefined],
     ['gomoku', undefined],

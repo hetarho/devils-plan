@@ -4,8 +4,8 @@ import engine, {
   aiOptions,
   aiQuestion,
   builtInActions,
-  expertRanking,
 } from '../../src/games/boundary.ts';
+import { searchRoots, type SearchRoot } from '../../src/games/boundary/search.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
@@ -225,30 +225,11 @@ describe('boundary AI seats', () => {
       expect(state.phase).toBe('finished');
       expect(engine.result(state)?.scores).toHaveLength(count);
     }
-    // Two whole matches of three-turn `expert` readings: about 4.4 s alone, past the 5 s default
-    // when the full workspace suite runs beside it.
+    // Two whole matches of `expert` tree searches (60,000 evaluations, about 40 ms a move): about 8 s alone.
   }, 30_000);
 
-  it('ranks the eight options the expert reading starts from, best first', () => {
-    const state = toTurn(6);
-    const ranked = expertRanking(state, defined(state.seats[state.index]));
-    expect(ranked).toHaveLength(8);
-    const values = ranked.map((entry) => entry.value);
-    expect(values).toEqual([...values].sort((a, b) => b - a));
-    const [move, wall] = builtInActions(state) as [{ from: number; to: number }, { edge: string }];
-    const best = defined(values[0]);
-    const chosen = ranked.find(
-      (entry) =>
-        entry.prospect.edge === wall.edge &&
-        entry.prospect.move.from === move.from &&
-        entry.prospect.move.to === move.to,
-    );
-    expect(chosen?.value).toBe(best);
-  });
-
-  // Seed 12 of an all-expert table reaches its first move with three equal best roots (scanned seeds 1–40).
-  const experts = (seed: number): State => {
-    const table = Array.from({ length: 2 }, (_, index) => ({
+  const experts = (seed: number, count = 2): State => {
+    const table = Array.from({ length: count }, (_, index) => ({
       name: `e${String(index)}`,
       bot: true,
       botDifficulty: 'expert' as const,
@@ -257,18 +238,20 @@ describe('boundary AI seats', () => {
     while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
     return state;
   };
+  const asTurn = ({ move, edge }: SearchRoot) => [
+    { action: 'move', ...move },
+    { action: 'wall', edge },
+  ];
 
-  it('plays the first of the equal best roots in the one-turn order (T259)', () => {
-    const state = experts(12);
-    const ranked = expertRanking(state, defined(state.seats[state.index]));
-    const best = defined(ranked[0]);
-    expect(ranked.filter((entry) => entry.value === best.value).length).toBeGreaterThanOrEqual(2);
-    const [move, wall] = builtInActions(state);
-    expect(move).toEqual({ action: 'move', ...best.prospect.move });
-    expect(wall).toEqual({ action: 'wall', edge: best.prospect.edge });
+  it('plays the first root of the tree search on two and three playing seats (GAMES-14, T276)', () => {
+    for (const state of [experts(12), experts(5, 3), toTurn(6)]) {
+      const roots = searchRoots(state, defined(state.seats[state.index]));
+      expect(roots.length).toBeGreaterThan(1);
+      expect(builtInActions(state)).toEqual(asTurn(defined(roots[0])));
+    }
   });
 
-  it('draws nothing from the game RNG on an expert move-and-wall turn (T259)', () => {
+  it('draws nothing from the game RNG on an expert move-and-wall turn and plays the same turn again (T259, T276)', () => {
     const play = (): State => {
       let state = experts(12);
       const turn = state.turn;
@@ -281,114 +264,6 @@ describe('boundary AI seats', () => {
     expect(after.rng).toEqual(before.rng);
     expect(JSON.stringify(play())).toBe(JSON.stringify(after));
   });
-
-  it('reads three playing seats for their own lead and plays the first of its ranking (T260)', () => {
-    const table = Array.from({ length: 3 }, (_, index) => ({
-      name: `e${String(index)}`,
-      bot: true,
-      botDifficulty: 'expert' as const,
-    }));
-    let state = engine.create({}, 5, table, 0).state;
-    while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
-    for (let moves = 0; moves < 6; moves += 1) {
-      const mover = Number(defined(state.seats[state.index]).id.slice(1));
-      const [move, wall] = builtInActions(state);
-      state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
-    }
-    expect(state.phase).toBe('move');
-    expect(state.seats.filter((seat) => !seat.left)).toHaveLength(3);
-    const ranked = expertRanking(state, defined(state.seats[state.index]));
-    expect(ranked).toHaveLength(8);
-    const values = ranked.map((entry) => entry.value);
-    expect(values).toEqual([...values].sort((a, b) => b - a));
-    const best = defined(ranked[0]);
-    const [move, wall] = builtInActions(state);
-    expect(move).toEqual({ action: 'move', ...best.prospect.move });
-    expect(wall).toEqual({ action: 'wall', edge: best.prospect.edge });
-  });
-
-  // The cells of every area that holds one seat's pawns alone, counted from the board's walls and pawns.
-  const sealedCells = (state: State): number => {
-    const walls = new Set(state.walls);
-    const region = Array<number>(49).fill(-1);
-    let sealed = 0;
-    for (let first = 0; first < 49; first += 1) {
-      if ((region[first] ?? -1) >= 0) continue;
-      const cells = [first];
-      region[first] = first;
-      for (const cell of cells) {
-        const [x, y] = [cell % 7, Math.floor(cell / 7)];
-        for (const [dx, dy] of [
-          [1, 0],
-          [0, 1],
-          [-1, 0],
-          [0, -1],
-        ] as const) {
-          if (x + dx < 0 || x + dx > 6 || y + dy < 0 || y + dy > 6) continue;
-          const to = cell + dx + dy * 7;
-          const link =
-            cell < to ? `${String(cell)}:${String(to)}` : `${String(to)}:${String(cell)}`;
-          if (walls.has(link) || (region[to] ?? -1) >= 0) continue;
-          region[to] = first;
-          cells.push(to);
-        }
-      }
-      const owners = new Set(
-        state.pieces.filter((piece) => cells.includes(piece.cell)).map((piece) => piece.id),
-      );
-      if (owners.size === 1) sealed += cells.length;
-    }
-    return sealed;
-  };
-
-  // Seed 1 of an all-expert three-seat table first ranks break roots after 23 turns, with 16 cells sealed
-  // (scanned seeds 1–4: the first break roots came after 23–35 turns).
-  const BREAK_SEED = 1;
-  const BREAK_TURN = 23;
-
-  it('prices a break in the expert reading by how open the board is, and at 2.5 for a lower-level mover (T261)', () => {
-    const table = Array.from({ length: 3 }, (_, index) => ({
-      name: `e${String(index)}`,
-      bot: true,
-      botDifficulty: 'expert' as const,
-    }));
-    let state = engine.create({}, BREAK_SEED, table, 0).state;
-    while (state.phase === 'setup') state = engine.advance(state, state.dueAt ?? 0).state;
-    // The toll is the break's price plus any settled land given up, CUT_COST (100) a cell.
-    const cut = (toll: number, price: number): number => (toll - price) / 100;
-    for (let moves = 0; moves < BREAK_TURN; moves += 1) {
-      const mover = Number(defined(state.seats[state.index]).id.slice(1));
-      const [move, wall] = builtInActions(state);
-      state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
-    }
-    expect(state.phase).toBe('move');
-    expect(state.round).toBe(1);
-    const seat = defined(state.seats[state.index]);
-    const breaks = expertRanking(state, seat).filter((entry) => entry.prospect.move.break);
-    expect(breaks.length).toBeGreaterThan(0);
-    const price = Math.max(2.5, 12 * (1 - sealedCells(state) / 49));
-    expect(price).toBeGreaterThan(2.5);
-    for (const { prospect } of breaks) {
-      expect(cut(prospect.toll, price)).toBeGreaterThanOrEqual(0);
-      expect(cut(prospect.toll, price)).toBeCloseTo(Math.round(cut(prospect.toll, price)), 9);
-    }
-    // The same seat at `hard` breaks at the flat 2.5 inside the expert reading.
-    const hard = {
-      ...state,
-      seats: state.seats.map((other) =>
-        other.id === seat.id ? { ...other, botDifficulty: 'hard' as const } : other,
-      ),
-    };
-    const flat = expertRanking(hard, defined(hard.seats[hard.index])).filter(
-      (entry) => entry.prospect.move.break,
-    );
-    expect(flat.length).toBeGreaterThan(0);
-    for (const { prospect } of flat) {
-      expect(cut(prospect.toll, 2.5)).toBeGreaterThanOrEqual(0);
-      expect(cut(prospect.toll, 2.5)).toBeCloseTo(Math.round(cut(prospect.toll, 2.5)), 9);
-    }
-    // 23 three-seat `expert` turns and two rankings: about 2 s alone.
-  }, 15_000);
 
   const asked = (state: State): NonNullable<ReturnType<typeof aiQuestion>> => {
     const question = aiQuestion(state);
@@ -420,12 +295,7 @@ describe('boundary AI seats', () => {
     }
   });
 
-  it('offers the expert ranking entries within 0.5 of its best, at most three, in its order (ADMIN-8)', () => {
-    const asMoves = (ranked: ReturnType<typeof expertRanking>) =>
-      ranked.map(({ prospect }) => [
-        { action: 'move', ...prospect.move },
-        { action: 'wall', edge: prospect.edge },
-      ]);
+  it('offers the search roots with at least half the top visits, at most three, in its order (ADMIN-8, T276)', () => {
     const lengths: number[] = [];
     // Seeds 6 and 7 deal the two seat draws of a two-seat table; three seats move on from start(1, 3).
     const turns = [toTurn(6), toTurn(7), toTurn(10)];
@@ -436,13 +306,13 @@ describe('boundary AI seats', () => {
     }
     turns.push(three);
     for (const state of turns) {
-      const ranking = expertRanking(state, defined(state.seats[state.index]));
-      const best = defined(ranking[0]).value;
-      const near = ranking.filter((entry) => entry.value >= best - 0.5).slice(0, 3);
+      const roots = searchRoots(state, defined(state.seats[state.index]));
+      const top = defined(roots[0]).visits;
+      const listed = roots.slice(0, 3).filter((root) => root.visits > 0 && root.visits >= top / 2);
       const offered = asked(state).options.map((option) => option.actions);
-      expect(offered).toEqual(asMoves(near));
-      // o1 is always the search's choice.
-      expect(offered[0]).toEqual(asMoves(ranking.slice(0, 1))[0]);
+      expect(offered).toEqual(listed.map(asTurn));
+      // o1 is always the expert bot's move.
+      expect(offered[0]).toEqual(builtInActions(state));
       lengths.push(offered.length);
     }
     // Some seeded turn leaves a single option, which the server plays without asking a model (ADMIN-3).
@@ -455,13 +325,13 @@ describe('boundary AI seats', () => {
     const keep =
       'Keep o1 unless another option clearly wins more: it ends the board with you winning, or seals clearly more cells for you.';
     expect(two).toContain(
-      "reads three turns ahead (your move, the rival's best reply, your next move), listed best first: o1 is the search's choice.",
+      "The options are the strongest found by a search that plays many turns ahead, listed strongest first: o1 is the search's choice.",
     );
     expect(two).toContain(
       'because the rival answers next; the search has already read that answer.',
     );
     expect(three).toContain(
-      "reads three turns ahead (your move, then each rival's best reply in turn), listed best first: o1 is the search's choice.",
+      "The options are the strongest found by a search that plays many turns ahead (your move, then each rival's best reply in turn), listed strongest first: o1 is the search's choice.",
     );
     expect(three).toContain(
       'because the rivals answer next; the search has already read those answers.',
