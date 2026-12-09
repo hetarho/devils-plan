@@ -7,6 +7,7 @@
 - task T314: completed · codex/gpt-6.1-terra@high (e56d5b14e4aa)
 - task T315: completed · claude/sonnet@high (d9c44341606a)
 - task T316: completed · claude/opus@medium (1252ed7211cf)
+- task T317: completed · claude/sonnet@medium (e5d696853329)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -118,6 +119,7 @@
 - 261209 parked T296: T296: review findings remain after 2 fix rounds (P2 packages/engine/src/games/boundary/position.ts:781, P2 packages/engine/src/games/boundary.ts:1215, P2 spec/tasks/done/T310.review-t296.md:21); decide how to proceed
 
 ## checks
+- phase gate 1 a1685208: pass (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
 
