@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { AtlasSprite } from '../../results/AtlasSprite.tsx';
+import { FX, animateClass, banner, burst, flash, sound } from '../../ui/effects.ts';
 import { useStageFit } from '../gem-exchange/stage-fit.ts';
 import {
   FRAME,
@@ -9,6 +10,7 @@ import {
   cubeLabel,
   dockOf,
   facing,
+  gradationEvents,
   hiddenCups,
   lastRound,
   myCups,
@@ -24,6 +26,7 @@ import {
 import type {
   CupModel,
   GradationAction,
+  GradationEvent,
   GradationTable,
   GradationView,
 } from './gradation-model.ts';
@@ -91,6 +94,18 @@ export function GradationGame({
   useEffect(() => {
     setHeld(null);
   }, [game.turn, table.phase]);
+
+  // The table's motion and effects (T323): each event between two successive views plays once on every screen that
+  // sees it. The first view after mount only becomes the baseline, so a reload replays nothing; the effect helpers
+  // keep quiet themes and reduced motion at the end state.
+  const previous = useRef<GradationTable | null>(null);
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = table;
+    const node = root.current;
+    if (!before || !node) return;
+    playEvents(node, gradationEvents(before, table, selfId));
+  }, [table, selfId]);
 
   const send = (action: GradationAction) => {
     void onPlay(game.turn, action);
@@ -181,6 +196,7 @@ export function GradationGame({
       className: 'grad-cup',
       'data-shade': SHADE_KEYS[model.shade],
       'data-state': model.state,
+      'data-cup': model.index,
     };
     if (model.move === 'drop')
       return (
@@ -246,6 +262,7 @@ export function GradationGame({
       <section
         className={`grad-screen grad-screen-${side}`}
         aria-label={own ? '내 가림막' : `${seat.name} 님의 가림막`}
+        data-seat={seat.id}
         {...(table.actor === seat.id ? { 'data-turn': '' } : {})}
       >
         {prop(TABLE_FRAME.screen, 'grad-screen-art')}
@@ -312,6 +329,8 @@ export function GradationGame({
             <figure
               key={shown.id}
               className="grad-stand-cup"
+              data-seat={shown.id}
+              data-side={shown.id === near?.id ? 'near' : 'far'}
               data-shade={SHADE_KEYS[shadeOf(shown.cup)]}
               {...(shown.won ? { 'data-won': '' } : {})}
             >
@@ -461,6 +480,79 @@ export function GradationGame({
 
   const info = <GradationRecords table={table} />;
   return <>{children({ table: tableNode, info })}</>;
+}
+
+const find = (root: HTMLElement, selector: string) => root.querySelector<HTMLElement>(selector);
+const seatSelector = (id: string) => `[data-seat="${CSS.escape(id)}"]`;
+
+/** Plays what changed on the table: CSS motion on the cup or cube, and the site's bursts, banners and sounds. */
+function playEvents(root: HTMLElement, events: readonly GradationEvent[]) {
+  const stand = (id: string) => find(root, `.grad-stand-cup${seatSelector(id)}`);
+  const matchWon = events.some((event) => event.kind === 'match-won');
+  for (const event of events) {
+    switch (event.kind) {
+      case 'cube-in':
+        animateClass(
+          find(root, `.grad-screen-near .grad-cup[data-cup="${String(event.cup)}"]`),
+          'grad-drop',
+        );
+        sound('tap');
+        break;
+      case 'cube-out':
+        animateClass(
+          find(root, `.grad-screen-near .grad-cup[data-cup="${String(event.cup)}"]`),
+          'grad-pop',
+        );
+        break;
+      case 'screen-closed':
+        animateClass(find(root, `.grad-screen${seatSelector(event.id)}`), 'grad-closing');
+        sound('place');
+        break;
+      case 'cup-played':
+        animateClass(stand(event.id), 'grad-slide');
+        sound('place');
+        break;
+      case 'reveal':
+        for (const cup of root.querySelectorAll<HTMLElement>('.grad-stand-cup'))
+          animateClass(cup, 'grad-lift');
+        sound('reveal');
+        break;
+      case 'round-won': {
+        const cup = stand(event.id);
+        animateClass(cup, 'grad-mark');
+        burst(cup, 'sparkle');
+        sound('good');
+        break;
+      }
+      case 'round-drawn':
+        sound('tap');
+        break;
+      case 'duel-won':
+        if (matchWon) break;
+        flash('gold');
+        banner({
+          title: `${event.name} 대결 승리`,
+          icon: FX.laurel,
+          sound: 'win',
+          effect: 'sparkle',
+          hold: 1300,
+        });
+        break;
+      case 'duel-drawn':
+        banner({ title: '대결 비김 · 다시 겨뤄요', tone: 'green', sound: 'tap', hold: 1100 });
+        break;
+      case 'match-won':
+        flash('gold');
+        banner({
+          title: `${event.name} ${String(event.streak)}연승 · 승리`,
+          icon: FX.trophy,
+          sound: 'win',
+          effect: 'crown',
+          hold: 1800,
+        });
+        break;
+    }
+  }
 }
 
 const shadeShort = (shade: number) => ['먹', '짙', '밝', '백'][shade] ?? '';

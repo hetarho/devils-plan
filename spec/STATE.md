@@ -63,11 +63,9 @@
 | T317 | Spot the Difference: the calibration reference remembers things | GAMES | T316 | todo | - |
 | T318 | Spot the Difference: remove the grid scene code | GAMES | T317 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 | T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
 
 ## next
-- gusta-implement-task T323
 - gusta-implement-task T313
 - gusta-implement-task T293 T295
 - gusta-implement-task T271

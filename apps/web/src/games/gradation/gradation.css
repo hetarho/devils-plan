@@ -547,3 +547,110 @@ button.grad-cup {
 :root[data-image-free] .grad-stand-cup[data-shade='white'] > .grad-cup-art {
   background-color: #efefef;
 }
+
+/* Motion (T323): one-shot classes the component toggles through animateClass for each table event. Only transform and
+   opacity move, so the fitted layout never shifts; reduced motion and the quiet themes never add the classes, and the
+   rules below switch them off as well. */
+.grad-drop {
+  animation: grad-drop 0.34s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.grad-pop {
+  animation: grad-pop 0.22s ease-out;
+}
+.grad-closing {
+  animation: grad-closing 0.42s ease-out;
+}
+.grad-slide {
+  animation: grad-slide-far 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.grad-slide[data-side='near'] {
+  animation-name: grad-slide-near;
+}
+.grad-lift {
+  animation: grad-lift 0.7s ease-in-out;
+}
+.grad-mark {
+  animation: grad-mark 0.9s ease-in-out 0.45s;
+}
+
+@keyframes grad-drop {
+  0% {
+    transform: translateY(-55%) scale(0.9);
+    opacity: 0.2;
+  }
+  65% {
+    transform: translateY(6%) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grad-pop {
+  0% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grad-closing {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(3px) scale(0.99);
+    opacity: 0.7;
+  }
+}
+@keyframes grad-slide-near {
+  0% {
+    transform: translateY(90%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes grad-slide-far {
+  0% {
+    transform: translateY(-90%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes grad-lift {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  65% {
+    transform: translateY(-16%) scale(1.08);
+  }
+}
+@keyframes grad-mark {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-6%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.grad-drop, .grad-pop, .grad-closing, .grad-slide, .grad-lift, .grad-mark) {
+    animation: none;
+  }
+}
+:root[data-quiet-theme]
+  :is(.grad-drop, .grad-pop, .grad-closing, .grad-slide, .grad-lift, .grad-mark) {
+  animation: none;
+}

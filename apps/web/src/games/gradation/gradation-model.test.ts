@@ -5,6 +5,7 @@ import {
   cupFrame,
   dockOf,
   facing,
+  gradationEvents,
   hiddenCups,
   lastRound,
   myCups,
@@ -213,6 +214,125 @@ describe('dock and table lines', () => {
       ['대결 중', 'duel', false],
       ['대기 1번', 'waiting', true],
       ['자리 비움', 'away', false],
+    ]);
+  });
+});
+
+describe('gradationEvents', () => {
+  const trayOf = (tray: number[], locked = false) => ({
+    tray,
+    used: [],
+    total: 0,
+    locked,
+    cubes: cubes(tray, !locked),
+  });
+  const firstPlay = { id: 'p0', cup: 0, value: 1 };
+  const secondPlay = { id: 'p1', cup: 3, value: 5 };
+  const playing = (stand: GradationTable['stand'], round = 0) =>
+    table({ phase: 'play-cup', actor: 'p1', round, stand, mine: null });
+  const revealed = table({
+    phase: 'reveal-cups',
+    round: 1,
+    stand: [firstPlay, secondPlay],
+    samples: [{ cups: [firstPlay, secondPlay], winner: 'p1' }],
+    mine: null,
+  });
+
+  it('yields nothing for the first view, the same table twice, a rematch or a jump', () => {
+    expect(gradationEvents(null, table(), 'p0')).toEqual([]);
+    expect(gradationEvents(table(), table(), 'p0')).toEqual([]);
+    expect(gradationEvents(revealed, revealed, 'p0')).toEqual([]);
+    expect(gradationEvents(table({ phase: 'finished' }), table(), 'p0')).toEqual([]);
+    expect(gradationEvents(table({ duel: 3 }), table({ duel: 1 }), 'p0')).toEqual([]);
+    expect(gradationEvents(table({ duel: 1 }), table({ duel: 4 }), 'p0')).toEqual([]);
+  });
+
+  it('a cube dropped into or taken out of my arrangement names its cup', () => {
+    const before = table({ mine: trayOf([1, 4]) });
+    expect(gradationEvents(before, table({ mine: trayOf([1, 3, 4]) }), 'p0')).toEqual([
+      { kind: 'cube-in', id: 'p0', cup: 1, value: 3 },
+    ]);
+    expect(gradationEvents(before, table({ mine: trayOf([1, 4, 9]) }), 'p0')).toEqual([
+      { kind: 'cube-in', id: 'p0', cup: 2, value: 9 },
+    ]);
+    expect(gradationEvents(before, table({ mine: trayOf([4]) }), 'p0')).toEqual([
+      { kind: 'cube-out', id: 'p0', cup: 0, value: 1 },
+    ]);
+    expect(gradationEvents(before, table({ mine: null }), '')).toEqual([]);
+  });
+
+  it('a screen closing is seen on both seats, the second with the first cup play', () => {
+    const closing = table({
+      mine: trayOf([1, 4], true),
+      pair: [
+        { id: 'p0', name: '하나', captures: 0, locked: true, left: [2, 2, 2, 1] },
+        { id: 'p1', name: '둘', captures: 0, locked: false, left: [2, 2, 2, 1] },
+      ],
+    });
+    expect(gradationEvents(table(), closing, 'p0')).toEqual([{ kind: 'screen-closed', id: 'p0' }]);
+    expect(gradationEvents(closing, playing([]), 'p0')).toEqual([
+      { kind: 'screen-closed', id: 'p1' },
+    ]);
+  });
+
+  it('a cup set on the stand slides once, the rival cup without its number', () => {
+    const one = playing([{ id: 'p0', cup: 0, value: null }]);
+    expect(gradationEvents(playing([]), one, 'p1')).toEqual([
+      { kind: 'cup-played', id: 'p0', cup: 0 },
+    ]);
+    expect(gradationEvents(one, one, 'p1')).toEqual([]);
+  });
+
+  it('the second cup lifts both at the reveal and marks the round winner', () => {
+    const one = playing([{ id: 'p0', cup: 0, value: 1 }]);
+    expect(gradationEvents(one, revealed, 'p0')).toEqual([
+      { kind: 'cup-played', id: 'p1', cup: 3 },
+      { kind: 'reveal', round: 1 },
+      { kind: 'round-won', id: 'p1', cup: 3, round: 1 },
+    ]);
+  });
+
+  it('a round with equal cubes is drawn and the next round slides its cups again', () => {
+    const drawn = table({
+      ...revealed,
+      samples: [{ cups: [firstPlay, { ...secondPlay, value: 1 }], winner: null }],
+    });
+    expect(gradationEvents(playing([firstPlay]), drawn, 'p0').map((event) => event.kind)).toEqual([
+      'cup-played',
+      'reveal',
+      'round-drawn',
+    ]);
+    const next = playing([{ id: 'p1', cup: 2, value: null }], 1);
+    expect(gradationEvents(revealed, next, 'p0')).toEqual([
+      { kind: 'cup-played', id: 'p1', cup: 2 },
+    ]);
+  });
+
+  it('a settled duel raises its winner, a drawn one is replayed, two in a row end the match', () => {
+    const last = table({
+      phase: 'reveal-cups',
+      round: 7,
+      stand: [firstPlay, secondPlay],
+      samples: Array.from({ length: 7 }, () => ({ cups: [firstPlay, secondPlay], winner: 'p1' })),
+    });
+    const won = table({
+      duel: 2,
+      log: [{ names: ['하나', '둘'], totals: [2, 5], winner: '둘' }],
+    });
+    expect(gradationEvents(last, won, 'p0')).toEqual([{ kind: 'duel-won', id: 'p1', name: '둘' }]);
+    const tied = table({ duel: 2, log: [{ names: ['하나', '둘'], totals: [3, 3], winner: null }] });
+    expect(gradationEvents(last, tied, 'p0')).toEqual([{ kind: 'duel-drawn' }]);
+    const over = table({
+      phase: 'finished',
+      stand: [firstPlay, secondPlay],
+      round: 7,
+      samples: last.samples,
+      seats: table().seats.map((seat) => (seat.id === 'p1' ? { ...seat, streak: 2 } : seat)),
+      log: [{ names: ['하나', '둘'], totals: [2, 5], winner: '둘' }],
+    });
+    expect(gradationEvents(last, over, 'p0')).toEqual([
+      { kind: 'duel-won', id: 'p1', name: '둘' },
+      { kind: 'match-won', id: 'p1', name: '둘', streak: 2 },
     ]);
   });
 });

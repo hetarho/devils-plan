@@ -331,3 +331,96 @@ export const cubeLabel = (cube: { value: number; left: number }): string =>
 /** The shades a duel seat has left, as the screen lists them under its cups. */
 export const shadesLeft = (left: readonly number[]): { shade: string; count: number }[] =>
   SHADES.map((shade, index) => ({ shade, count: left[index] ?? 0 }));
+
+/** What happened on the table between two views, for the motion and effects of T323 (DESIGN-17). */
+export type GradationEvent =
+  /** A cube of mine dropped into the cup at `cup`; only my own arrangement is ever seen. */
+  | { kind: 'cube-in'; id: string; cup: number; value: number }
+  | { kind: 'cube-out'; id: string; cup: number; value: number }
+  | { kind: 'screen-closed'; id: string }
+  /** A cup slid onto the stand; the rival's carries no number. */
+  | { kind: 'cup-played'; id: string; cup: number }
+  /** Both cups lift: the round just played. */
+  | { kind: 'reveal'; round: number }
+  | { kind: 'round-won'; id: string; cup: number; round: number }
+  | { kind: 'round-drawn'; round: number }
+  | { kind: 'duel-won'; id: string; name: string }
+  | { kind: 'duel-drawn' }
+  | { kind: 'match-won'; id: string; name: string; streak: number };
+
+/** The round a stand belongs to: a revealed stand is the round the table has already counted. */
+const standRound = (table: GradationTable): number =>
+  table.stand.length === 0 ? -1 : table.phase === 'play-cup' ? table.round : table.round - 1;
+
+/** The first place two sorted cube rows differ: the cup a cube came into or left. */
+function changedAt(shorter: readonly number[], longer: readonly number[]): number {
+  const at = longer.findIndex((value, index) => shorter[index] !== value);
+  return at < 0 ? longer.length - 1 : at;
+}
+
+/**
+ * The events between two successive tables, in the order they happened. The first view (no previous table), a
+ * rejoin that skipped more than one step, a rematch and a table that went backwards yield none, so a reload replays
+ * nothing. A rival's cube moves are never in the table, only that its screen closed.
+ */
+export function gradationEvents(
+  previous: GradationTable | null | undefined,
+  next: GradationTable,
+  selfId: string,
+): GradationEvent[] {
+  if (!previous || previous.phase === 'finished') return [];
+  if (next.duel < previous.duel || next.duel > previous.duel + 1) return [];
+  if (next.log.length < previous.log.length || next.log.length > previous.log.length + 1) return [];
+  const events: GradationEvent[] = [];
+  const sameDuel = next.duel === previous.duel;
+
+  if (sameDuel && previous.phase === 'set-cups') {
+    const before = previous.mine?.tray ?? [];
+    const after = next.mine?.tray ?? [];
+    if (selfId && next.mine && Math.abs(after.length - before.length) === 1) {
+      if (after.length > before.length) {
+        const cup = changedAt(before, after);
+        events.push({ kind: 'cube-in', id: selfId, cup, value: after[cup] ?? 0 });
+      } else {
+        const cup = changedAt(after, before);
+        events.push({ kind: 'cube-out', id: selfId, cup, value: before[cup] ?? 0 });
+      }
+    }
+    for (const seat of previous.pair) {
+      const now = next.pair.find((other) => other.id === seat.id);
+      if (!seat.locked && (now?.locked || next.phase !== 'set-cups'))
+        events.push({ kind: 'screen-closed', id: seat.id });
+    }
+  }
+
+  if (sameDuel && next.phase !== 'set-cups') {
+    const seen =
+      previous.phase !== 'set-cups' && standRound(previous) === standRound(next)
+        ? new Set(previous.stand.map((shown) => shown.id))
+        : new Set<string>();
+    for (const shown of next.stand)
+      if (!seen.has(shown.id)) events.push({ kind: 'cup-played', id: shown.id, cup: shown.cup });
+  }
+
+  if (sameDuel && next.samples.length === previous.samples.length + 1) {
+    const round = next.samples.length;
+    const sample = next.samples[round - 1];
+    events.push({ kind: 'reveal', round });
+    const win = sample?.winner
+      ? sample.cups.find((shown) => shown.id === sample.winner)
+      : undefined;
+    if (sample?.winner && win)
+      events.push({ kind: 'round-won', id: sample.winner, cup: win.cup, round });
+    else events.push({ kind: 'round-drawn', round });
+  }
+
+  if (next.log.length === previous.log.length + 1) {
+    const duel = next.log[next.log.length - 1];
+    const seat = next.seats.find((entry) => entry.name === duel?.winner);
+    if (duel?.winner && seat) events.push({ kind: 'duel-won', id: seat.id, name: duel.winner });
+    else events.push({ kind: 'duel-drawn' });
+    if (next.phase === 'finished' && duel?.winner && seat)
+      events.push({ kind: 'match-won', id: seat.id, name: duel.winner, streak: seat.streak });
+  }
+  return events;
+}
