@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T16:02Z | T302 | gusta-session-start-legend-ed819827 | 1bf673705326 | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T16:10Z | - | gusta-session-start-legend-ed819827 | 1bf673705326 | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -203,8 +203,10 @@
 | T303 | legend | gusta-session-start-legend-ed819827 | 952db1019ce3 | 2026-12-09T15:35Z |
 | T336 | legend | gusta-session-start-legend-ed819827 | ea2d250e0d7e | 2026-12-09T15:45Z |
 | T294 | legend | gusta-session-start-legend-ed819827 | 3b950ef151cc | 2026-12-09T15:50Z |
+| T302 | legend | gusta-session-start-legend-ed819827 | 1bf673705326 | 2026-12-09T16:10Z |
 
 ## log
+- 261209 T302 done
 - 261209 T294 done
 - 261209 T336 done
 - 261209 T303 done
@@ -224,4 +226,3 @@
 - 261209 T316 done
 - 261209 gusta-create-task T327 T328 created (owner review F1-F8 of T322/T323, no SSOT change; DESIGN@15 unchanged)
 - 261209 gusta-create-task gradart layout fix (owner review of T322/T323) start
-- 261209 T325 done
