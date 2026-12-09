@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T12:15Z | 2026-12-09T13:19Z | T312 | gusta-session-start-legend-ed819827 | 352a7b3debe2 | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T12:15Z | 2026-12-09T13:22Z | - | gusta-session-start-legend-ed819827 | 352a7b3debe2 | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -145,8 +145,10 @@
 | T310 | legend | gusta-session-start-legend-ed819827 | fcf349097f14 | 2026-12-09T12:59Z |
 | T304 | legend | gusta-session-start-legend-ed819827 | 95cc7c923cb5 | 2026-12-09T13:11Z |
 | T311 | legend | gusta-session-start-legend-ed819827 | 3850cf35c8dc | 2026-12-09T13:17Z |
+| T312 | legend | gusta-session-start-legend-ed819827 | 352a7b3debe2 | 2026-12-09T13:22Z |
 
 ## log
+- 261209 T312 done
 - 261209 gusta-create-task GAMES-10 start
 - 261209 gusta-update-ssot GAMES r44: GAMES-10 spot scenes as layered free things; T238 todo is in its blast radius
 - 261209 T311 done
@@ -166,4 +168,3 @@
 - 261209 T295 finding applied in GAMES r43 (ec501885)
 - 261209 T295 finding applied in GAMES r43 (328d71db)
 - 261209 T295 finding applied in GAMES r43 (3419d622)
-- 261209 T295 finding applied in GAMES r43 (ae6c716d)
