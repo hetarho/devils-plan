@@ -17,7 +17,7 @@ export async function direct<State, Turn>(
   const promptName = params.prompt ?? 'blind';
   const cap = Number(params.cap ?? '60');
   if (!modelId || !lab.model.prompts[promptName]) throw new Error('direct: needs model=<model id> and a known prompt');
-  const key = await keyStatus();
+  const key = await keyStatus(modelId);
   if (!key.ok) throw new Error(`direct: the model key is not usable (${key.message})`);
   const { model } = lab;
   return {
