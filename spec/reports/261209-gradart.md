@@ -114,6 +114,7 @@
 - 261209 parked T296: T296: review findings remain after 2 fix rounds (P2 packages/engine/src/games/boundary/position.ts:781, P2 packages/engine/src/games/boundary.ts:1215, P2 spec/tasks/done/T310.review-t296.md:21); decide how to proceed
 
 ## checks
+- phase gate 1 165c0ab7: pass (-)
 <!-- gusta:agent-acceptance -->
 Agent acceptance — review missing or incorrect criteria.
 
