@@ -64,7 +64,6 @@
 | T318 | Spot the Difference: remove the grid scene code | GAMES | T317 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
-| T327 | Gradation table header: score plaque, seat plates and labels that hold their text | DESIGN PLAY ARCH | - | todo | - |
 | T328 | Gradation duel fills the table: big cups and cubes, a landscape layout, even height | DESIGN PLAY ARCH | T327 | todo | - |
 
 ## next
@@ -72,4 +71,4 @@
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
 - gusta-implement-task T324 T325
-- gusta-implement-task T327 T328
+- gusta-implement-task T328
