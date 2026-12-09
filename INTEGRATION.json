@@ -3894,8 +3894,8 @@
       "branch": "gusta-session-start-spot1209-11a3c825",
       "head": "a8862983278f736d7b78c2ca002452715906b279",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T11:28:29.097Z",
+      "status": "ready",
+      "at": "2026-12-09T11:28:33.496Z",
       "agentChecks": [],
       "verificationCommands": []
     },
