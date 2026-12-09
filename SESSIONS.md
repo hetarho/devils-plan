@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T13:36Z | T314 | gusta-session-start-spotlay-355c2532 | 1aed3acb64ac | 5449902dc7a1e349fdc4e5bf |
-| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:32Z | 2026-12-09T13:54Z | T323 | gusta-session-start-gradart-4d1ccd6d | 165c0ab7de25 | ab522b7783aec98fbaa02857 |
+| gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:32Z | 2026-12-09T13:57Z | - | gusta-session-start-gradart-4d1ccd6d | 165c0ab7de25 | ab522b7783aec98fbaa02857 |
 | legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T13:56Z | - | gusta-session-start-legend-ed819827 | ee760bd7b757 | da429f87aa50b2d824121121 |
 
 ## inbox
@@ -164,8 +164,10 @@
 | T321 | gradart | gusta-session-start-gradart-4d1ccd6d | fe52d75928e1 | 2026-12-09T13:47Z |
 | T322 | gradart | gusta-session-start-gradart-4d1ccd6d | 80d6e8c33f0c | 2026-12-09T13:53Z |
 | T324 | legend | gusta-session-start-legend-ed819827 | ee760bd7b757 | 2026-12-09T13:56Z |
+| T323 | gradart | gusta-session-start-gradart-4d1ccd6d | 165c0ab7de25 | 2026-12-09T13:57Z |
 
 ## log
+- 261209 T323 done
 - 261209 T324 done
 - 261209 T322 done
 - 261209 T321 done
@@ -185,4 +187,3 @@
 - 261209 T311 done
 - 261209 gusta-update-ssot GAMES start: GAMES-10 spot layered scenes
 - 261209 T304 done
-- 261209 sketch spot-more-places start: free layered scenes instead of the 4x4 grid
