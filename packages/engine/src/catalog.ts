@@ -38,6 +38,7 @@ export const BROADCAST_ROUNDS: Readonly<Record<string, number>> = Object.freeze(
   'color-path': 5,
   'branch-choice': 10,
   'lone-number': 18,
+  'hold-bid': 19,
 });
 
 const formats: Readonly<Record<string, string>> = {
@@ -71,6 +72,7 @@ const formats: Readonly<Record<string, string>> = {
   'color-path': '5판 3선승',
   'equation-code': '먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기',
   'lone-number': '생존 라운드 3·6·9·12 · 마지막 세 자리의 6라운드',
+  'hold-bid': '경매 19회 · 자리마다 10분',
 };
 
 export interface Game {
@@ -370,6 +372,19 @@ const legendRows: readonly LegendRow[] = [
     seats: 7,
     minSeats: 3,
     inducted: '규칙이 직관적이고 눈치 싸움이 눈에 보여, 본 매치들과 맞서는 감옥 매치로 꼽혔어요.',
+  },
+  {
+    id: 'hold-bid',
+    season: 2,
+    episode: 4,
+    match: '2일차 감옥 매치',
+    name: '버티는 손',
+    description:
+      '자리마다 숨겨진 10분 가운데 얼마를 걸지 정해, 버튼을 누른 채 가장 오래 버티는 손이 경매를 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted:
+      '규칙이 빠짐없이 갖춰져 있다는 평을 받았고, 시청자들이 꼽은 감옥 매치 가운데 하나예요.',
   },
   {
     id: 'boundary-classic',

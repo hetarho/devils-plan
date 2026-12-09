@@ -94,6 +94,14 @@ const NOT_CAST = '경기에 참가한 사람만 둘 수 있어요.';
 const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
 const AI_ONLY_WALL_GO = 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.';
 
+/**
+ * What a seat does for itself the moment its connection closes or its page is hidden, by game: the action the engine
+ * reads as letting go (GAMES-28). The server applies it at its own clock, never at a time the client names.
+ */
+const ABSENCE_ACTIONS: Readonly<Record<string, unknown>> = Object.freeze({
+  'hold-bid': { type: 'release' },
+});
+
 /** A game's score out of 100 with the reserved piece's bonus, capped at 100 (GAMES-3, GAMES-6). */
 export const gradeValue = (player: Player): number =>
   Math.min(100, Math.round(player.score * 100) + player.pieceBonus);
@@ -543,6 +551,25 @@ export function createMatches(deps: MatchDeps) {
       need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
       returnToLobby(room);
       touch(room);
+    },
+
+    /**
+     * A seat's connection closed or its page was hidden: a game with an absence action acts for the seat at the
+     * server's `now` and the room is published. An action the engine refuses, such as a release with no hold, is dropped.
+     */
+    absent({ room, self }: Seat): void {
+      const { match } = room as MatchRoom;
+      if (!match || room.stage !== 'question') return;
+      const action = ABSENCE_ACTIONS[match.gameId];
+      const seat = match.cast.indexOf(self.id);
+      if (action === undefined || seat < 0) return;
+      const engine = engineOf(match);
+      const now = clock.now();
+      const step = engine.act(match.state, seat, action, now);
+      if (isRejection(step)) return;
+      apply(room, engine, step);
+      touch(room, now);
+      deps.publish(room);
     },
 
     /** A seated player leaves mid-match: the engine settles their seat. Call before `lobby.leave`. */

@@ -45,6 +45,11 @@ export interface HubDeps {
    * removes the seat.
    */
   beforeLeave?: (seat: Seat) => void;
+  /**
+   * A seat's connection closed, or its page was hidden: a game that reads it as letting go acts for the seat at that
+   * moment (GAMES-28), such as `matches.absent(seat)`.
+   */
+  onAbsent?: (seat: Seat) => void;
   /** Checks admin passwords and tokens; without it no connection can become admin. */
   admin?: Admin | undefined;
   /** Stops what a room was running after an admin closed it, with no result (ADMIN-6). */
@@ -88,6 +93,7 @@ export function createHub({
   handlers = {},
   view,
   beforeLeave,
+  onAbsent,
   onClose,
   admin,
   log = console.error,
@@ -197,6 +203,9 @@ export function createHub({
         release(state);
         state.peer.send({ type: 'left', room: seat.room.code });
         publish(seat.room);
+        return;
+      case 'visibility':
+        if (message.state === 'hidden') onAbsent?.(seat);
         return;
       case 'room.seat':
         lobby.setSeat(seat, message);
@@ -318,6 +327,7 @@ export function createHub({
           }
         },
         close() {
+          if (state.seat) onAbsent?.(state.seat);
           release(state);
           connections.delete(state);
         },

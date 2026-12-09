@@ -104,7 +104,11 @@ describe('catalogue', () => {
       heavyId: HEAVY_ID,
     }).toEqual(legacy.ids);
     // 외로운 숫자 plays 18 rounds on a seven-seat table (T304); every other row is recorded
-    expect(plain(BROADCAST_ROUNDS)).toEqual({ ...legacy.broadcastRounds, 'lone-number': 18 });
+    expect(plain(BROADCAST_ROUNDS)).toEqual({
+      ...legacy.broadcastRounds,
+      'lone-number': 18,
+      'hold-bid': 19,
+    });
   });
 
   it('indexes every game by id', () => {
@@ -149,6 +153,7 @@ describe('game levels', () => {
   const NO_STEPS = [
     'boundary-classic',
     'lone-number',
+    'hold-bid',
     'shelf',
     'market',
     'circuit',

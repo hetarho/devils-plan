@@ -278,6 +278,7 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   // a legend entry has no steps: its difficulty is the bot level (GAMES-23)
   'boundary-classic': none,
   'lone-number': none,
+  'hold-bid': none,
   'word-compass': none,
   'link-auction': none,
   'draw-limit': none,

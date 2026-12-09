@@ -151,6 +151,9 @@ function setup(
     version: 'test',
     handlers: matches.handlers(),
     view: (seat) => matches.view(seat),
+    onAbsent: (seat) => {
+      matches.absent(seat);
+    },
   });
   const host = lobby.create({ title: '규칙 방', name: '호스트' }, HOST);
   const room = host.room as MatchRoom;
@@ -163,7 +166,10 @@ function setup(
     };
     send({ type: 'hello', deviceId, version: 'test', ...(resume && { resume }) });
     const views = () => inbox.flatMap((message) => (message.type === 'view' ? [message.view] : []));
-    return { inbox, send, views, last: () => views().at(-1) };
+    const close = () => {
+      connection.close();
+    };
+    return { inbox, send, views, last: () => views().at(-1), close };
   }
 
   const a = connect(HOST, { room: room.code, token: host.token });
@@ -1140,5 +1146,145 @@ describe('legend entry on the Wall Go engine', () => {
     expect(room.stage).toBe('question');
     expect(variantOf(room)).toBeUndefined();
     expect(room.settings.entry).toBe('boundary');
+  });
+});
+
+// 버티는 손 (GAMES-28): the server times every hold and release itself, and a lost connection or a hidden page lets go.
+describe('hold-bid on the server', () => {
+  interface HoldRoom {
+    phase: string;
+    turn: number;
+    seats: { holding: boolean; budgetMs: number; bot: boolean }[];
+    auction: {
+      stage: string;
+      startedAt: number;
+      countEndsAt: number;
+      releases: { seat: number; at: number }[];
+      plans: ({ holdAt: number; releaseAt: number } | null)[];
+    };
+    history: { winner: string | null; tenths: number }[];
+  }
+  let hold: AnyEngine;
+  beforeAll(async () => {
+    hold = await loadEngine('hold-bid');
+  });
+
+  /** A started room: the host is seat 0, the guest seat 1 and a computer seat 2. */
+  function begin() {
+    const table = setup(new Map<string, AnyEngine>([['hold-bid', hold]]));
+    table.a.send({ type: 'room.start', game: 'hold-bid' });
+    const state = () => table.room.match?.state as HoldRoom;
+    const act = (who: 'a' | 'b', type: 'hold' | 'release') => {
+      table[who].send({
+        type: 'game.act',
+        matchId: 'match-1',
+        gameIndex: 0,
+        turn: `${state().phase}/0/${String(state().turn)}`,
+        action: { type },
+      });
+    };
+    return { ...table, state, act, countEnd: state().auction.countEndsAt };
+  }
+
+  it('starts the legend entry through the room with three seats and a 10-minute budget each', () => {
+    const { room, state } = begin();
+    expect(room.stage).toBe('question');
+    expect(state().auction.stage).toBe('gather');
+    expect(state().seats.map((seat) => seat.budgetMs)).toEqual([600_000, 600_000, 600_000]);
+  });
+
+  it('times a release at the server receipt, whatever the client says', () => {
+    const { clock, state, act, a, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    expect(
+      state()
+        .seats.slice(0, 2)
+        .map((seat) => seat.holding),
+    ).toEqual([true, true]);
+    clock.advance(countEnd - clock.now() + 7_340);
+    expect(state().auction.stage).toBe('bid');
+    const receipt = clock.now();
+    a.send({
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: `${state().phase}/0/${String(state().turn)}`,
+      // a time the client names is never read: the action carries none and the contract has no field for it
+      action: { type: 'release', at: 1 },
+    });
+    expect(state().auction.releases.find((entry) => entry.seat === 0)).toEqual({
+      seat: 0,
+      at: receipt,
+    });
+    expect(b.inbox.some((message) => message.type === 'rejected')).toBe(false);
+  });
+
+  it('lets go a seat at the moment its socket closes', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    clock.advance(countEnd - clock.now() + 2_000);
+    const closedAt = clock.now();
+    b.close();
+    expect(state().seats[1]?.holding).toBe(false);
+    expect(state().auction.releases.find((entry) => entry.seat === 1)).toEqual({
+      seat: 1,
+      at: closedAt,
+    });
+  });
+
+  it('lets go a seat at the moment its page is hidden, and ignores a page shown again', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    clock.advance(countEnd - clock.now() + 3_000);
+    b.send({ type: 'visibility', state: 'visible' });
+    expect(state().seats[1]?.holding).toBe(true);
+    const hiddenAt = clock.now();
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state().auction.releases.find((entry) => entry.seat === 1)).toEqual({
+      seat: 1,
+      at: hiddenAt,
+    });
+    // a second hidden message has nothing left to let go of and changes nothing
+    const before = structuredClone(state());
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state()).toEqual(before);
+  });
+
+  it('lets go a seat whose page is hidden inside the free window for nothing', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('b', 'hold');
+    clock.advance(state().auction.startedAt - clock.now() + 1_000);
+    expect(state().auction.stage).toBe('count');
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state().seats[1]?.holding).toBe(false);
+    expect(state().auction.releases).toEqual([]);
+    expect(state().auction.countEndsAt).toBe(countEnd);
+  });
+
+  it('releases a computer seat at the instant its level chose when the auction began', () => {
+    const { clock, state, act } = begin();
+    const plan = state().auction.plans[2];
+    expect(plan).toBeTruthy();
+    if (!plan) return;
+    // a person holds on so the computer's release is not the end of a one-hand auction
+    act('a', 'hold');
+    clock.advance(plan.releaseAt - 1 - clock.now());
+    expect(state().seats[2]?.holding).toBe(true);
+    expect(state().auction.releases).toEqual([]);
+    clock.advance(1);
+    // the room's one timer fired at the chosen instant: the seat let go then, not at a later tick
+    expect(state().auction.releases).toEqual([{ seat: 2, at: plan.releaseAt }]);
+  });
+
+  it('ignores an absence outside a hold-bid match', () => {
+    const { a, b, room } = setup();
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    const before = structuredClone(room.match?.state);
+    b.send({ type: 'visibility', state: 'hidden' });
+    b.close();
+    expect(room.match?.state).toEqual(before);
   });
 });
