@@ -1063,7 +1063,12 @@ describe('legend entry on the Wall Go engine', () => {
 
   it('starts the classic variant for boundary with three seats and plays the season 3 rules without it', () => {
     const { room, a } = setup(engines());
-    a.send({ type: 'room.start', game: 'boundary', matchVariant: 'classic' });
+    a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
     expect(room.stage).toBe('question');
     expect(room.settings.matchVariant).toBe('classic');
     expect(variantOf(room)).toBe('classic');
@@ -1082,13 +1087,23 @@ describe('legend entry on the Wall Go engine', () => {
     four.a.send({ type: 'room.start', game: 'boundary' });
     expect(four.room.stage).toBe('lobby');
     expect(four.a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
-    four.a.send({ type: 'room.start', game: 'boundary', matchVariant: 'classic' });
+    four.a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
     expect(four.room.stage).toBe('question');
     expect(variantOf(four.room)).toBe('classic');
 
     const two = setup(engines());
     two.a.send({ type: 'room.seat', slot: 3, occupied: false });
-    two.a.send({ type: 'room.start', game: 'boundary', matchVariant: 'classic' });
+    two.a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
     expect(two.room.stage).toBe('question');
   });
 
@@ -1098,11 +1113,32 @@ describe('legend entry on the Wall Go engine', () => {
     for (const body of [
       { game: 'gem-exchange', matchVariant: 'classic' },
       { game: 'boundary', matchVariant: 'exile' },
-      { game: 'boundary', matchVariant: 'modern' },
+      { game: 'boundary', matchVariant: 'modern', entry: 'boundary-classic' },
     ]) {
       a.send({ type: 'room.start', ...body });
       expect(a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
       expect(room).toEqual(before);
     }
+  });
+
+  it('starts classic only from the legend entry: the season 3 entry and a bare variant are refused', () => {
+    const { room, a } = setup(engines());
+    const before = structuredClone(room);
+    for (const body of [
+      // the season 3 entry sends no entry id, or its own
+      { game: 'boundary', matchVariant: 'classic' },
+      { game: 'boundary', matchVariant: 'classic', entry: 'boundary' },
+      // the legend entry never starts the season 3 rules
+      { game: 'boundary', entry: 'boundary-classic' },
+      { game: 'boundary', entry: 'gem-exchange' },
+    ]) {
+      a.send({ type: 'room.start', ...body });
+      expect(a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
+      expect(room).toEqual(before);
+    }
+    a.send({ type: 'room.start', game: 'boundary', entry: 'boundary' });
+    expect(room.stage).toBe('question');
+    expect(variantOf(room)).toBeUndefined();
+    expect(room.settings.entry).toBe('boundary');
   });
 });

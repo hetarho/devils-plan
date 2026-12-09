@@ -122,6 +122,7 @@ export function createTournaments(deps: TournamentDeps) {
     room.settings.games = [];
     delete room.settings.game;
     delete room.settings.matchVariant;
+    delete room.settings.entry;
     delete (room.settings as StakedSettings).stakes;
     for (const player of room.players) {
       player.score = 0;

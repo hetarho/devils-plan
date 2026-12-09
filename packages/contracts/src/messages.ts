@@ -54,6 +54,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     game: z.string().optional(),
     difficulty: gameLevelSchema.optional(),
     matchVariant: z.string().optional(),
+    /** The catalogue entry the start came from; a legend variant starts only from its own entry (GAMES-23). */
+    entry: z.string().optional(),
     botDifficulty: botLevelSchema.optional(),
     botAi: aiBotSchema.optional(),
     /** Practice: one choice per computer seat, in the order of their names (GAMES-11, ADMIN-2). */

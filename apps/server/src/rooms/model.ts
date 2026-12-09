@@ -21,6 +21,8 @@ export interface RoomSettings {
   observe?: boolean;
   mode?: RoomMode;
   matchVariant?: string;
+  /** The catalogue entry the game was started from, when the start named one (GAMES-23). */
+  entry?: string;
 }
 
 export interface Player {

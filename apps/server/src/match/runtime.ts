@@ -80,7 +80,7 @@ export interface MatchDeps {
 
 type Start = Pick<
   Extract<ClientMessage, { type: 'room.start' }>,
-  'game' | 'difficulty' | 'matchVariant'
+  'game' | 'difficulty' | 'matchVariant' | 'entry'
 >;
 type Act = Extract<ClientMessage, { type: 'game.act' }>;
 type RoundRef = Extract<ClientMessage, { type: 'room.next' }>;
@@ -88,6 +88,7 @@ type Rejected = Extract<ServerMessage, { type: 'rejected' }>;
 
 const HOST_ONLY = '방장만 진행할 수 있습니다.';
 const NOT_PORTED = '아직 준비 중인 게임이에요.';
+const ENTRY_MISMATCH = '고른 게임 항목에서 시작해 주세요.';
 const NO_MATCH = '진행 중인 경기가 없어요.';
 const NOT_CAST = '경기에 참가한 사람만 둘 수 있어요.';
 const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
@@ -242,7 +243,7 @@ export function createMatches(deps: MatchDeps) {
         : '게임을 하나 골라 주세요.',
     );
     const seats = room.players.length;
-    const { matchVariant } = body;
+    const { matchVariant, entry } = body;
     // A legend entry on this game's engine seats its own field and starts only with its variant (GAMES-23).
     const legend =
       matchVariant === undefined
@@ -265,6 +266,10 @@ export function createMatches(deps: MatchDeps) {
         need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
       }
     }
+    // The start names the catalogue entry it came from: a legend variant starts only from its own entry, so the season
+    // 3 entry's request for it is refused, and a named entry never starts another entry's rules (GAMES-23).
+    need(entry === undefined || entry === field.id, 400, ENTRY_MISMATCH);
+    need(legend === undefined || entry === legend.id, 400, ENTRY_MISMATCH);
     const settings = matchSettings({ difficulty: body.difficulty });
     const next: RoomSettings = {
       ...room.settings,
@@ -275,6 +280,8 @@ export function createMatches(deps: MatchDeps) {
     };
     if (matchVariant === undefined) delete next.matchVariant;
     else next.matchVariant = matchVariant;
+    if (entry === undefined) delete next.entry;
+    else next.entry = entry;
     return next;
   }
 

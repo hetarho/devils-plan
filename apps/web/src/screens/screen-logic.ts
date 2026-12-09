@@ -393,6 +393,8 @@ export function startPayload(
     ...(model.observe && { observe: true }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
     ...(entry?.variant !== undefined && { matchVariant: entry.variant }),
+    // The server starts a legend variant only from the entry that names it.
+    ...(entry?.engine !== undefined && { entry: entry.id }),
   };
 }
 

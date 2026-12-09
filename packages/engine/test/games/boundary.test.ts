@@ -605,6 +605,64 @@ describe('boundary season 2 rules (classic variant, GAMES-14)', () => {
     expect(after.seats.every((who) => who.breaker)).toBe(true);
   });
 
+  it('passes the turn when the time runs out and every own pawn is walled in, breaking nothing', () => {
+    const state = board();
+    const seat = seatNumber(state);
+    const own = state.pieces.filter((piece) => piece.id === `p${String(seat)}`);
+    expect(own).toHaveLength(2);
+    // every side of both own pawns is a wall: no stay is legal, only a break followed by a move
+    const walls = new Set<string>();
+    for (const { cell } of own) {
+      const column = cell % 7;
+      const row = Math.floor(cell / 7);
+      for (const other of [
+        column > 0 ? cell - 1 : -1,
+        column < 6 ? cell + 1 : -1,
+        row > 0 ? cell - 7 : -1,
+        row < 6 ? cell + 7 : -1,
+      ]) {
+        if (other >= 0)
+          walls.add(`${String(Math.min(cell, other))}:${String(Math.max(cell, other))}`);
+      }
+    }
+    const sealed: State = { ...state, walls: [...walls] };
+    const moves = engine.view(sealed, seat).moves;
+    expect(moves.length).toBeGreaterThan(0);
+    expect(moves.every((move) => move.break !== undefined)).toBe(true);
+    const after = engine.advance(sealed, present(sealed.dueAt)).state;
+    expect(after.phase).toBe('move');
+    expect(seatNumber(after)).not.toBe(seat);
+    expect(after.pieces).toEqual(sealed.pieces);
+    expect([...after.walls].sort()).toEqual([...sealed.walls].sort());
+    expect(after.seats.find((who) => who.id === `p${String(seat)}`)?.breaker).toBe(true);
+  });
+
+  it('plays one deterministic expert reading for the move and the AI options on four seats', () => {
+    const ai = (count: number): SeatInfo[] =>
+      Array.from({ length: count }, (_, index) => ({
+        name: `a${String(index)}`,
+        bot: true,
+        ai: true,
+      }));
+    let state = classic(ai(4), 17);
+    while (state.phase === 'setup') state = engine.advance(state, present(state.dueAt)).state;
+    expect(state.phase).toBe('move');
+    expect(aiActor(state)).not.toBeNull();
+    const actions = builtInActions(state);
+    expect(actions).toHaveLength(2);
+    expect(builtInActions(state)).toEqual(actions);
+    // o1 is the expert move, and the list holds at most three options (ADMIN-8)
+    const question = present(aiQuestion(state));
+    expect(question.options.length).toBeGreaterThan(0);
+    expect(question.options.length).toBeLessThanOrEqual(3);
+    expect(present(question.options[0]).actions).toEqual(actions);
+    // the time-out plays that same move and wall and draws nothing from the RNG
+    const played = engine.advance(state, present(state.dueAt)).state;
+    expect(JSON.stringify(played.rng)).toBe(JSON.stringify(state.rng));
+    expect(played.walls.at(-1)).toBe((actions[1] as { edge: string }).edge);
+    expect(engine.advance(state, present(state.dueAt)).state).toEqual(played);
+  });
+
   it('scores stuck mixed areas by the occupied squares only and shares equal areas', () => {
     // a 2×2 pocket in the corner holds two pawns of each seat; none can move, so each seat counts its two squares
     const state = classic(people(2), 3);

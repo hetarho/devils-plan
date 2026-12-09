@@ -40,7 +40,7 @@ export const CLASSIC_FIXED_SQUARES: readonly (readonly (readonly [number, number
     [2, 6],
   ],
 ];
-/** The most playing seats the `expert` tree search reads; a larger classic table plays the `hard` reading. */
+/** The most playing seats the `expert` tree search reads; a larger classic table plays `rootsOf`'s reading. */
 const SEARCH_SEATS = 3;
 const TURN_TIME = 90000;
 const SOLO_TURNS = 8;
@@ -773,18 +773,16 @@ function foresight(game: WallState, seat: WallSeat, option: Prospect, depth: Dep
   return option.value;
 }
 
-// A computer's move and the wall it plans with it. expert plays the first root of the tree search (GAMES-14), which
-// draws nothing from the game RNG; the lower levels pick among their one-turn or two-turn readings.
+// A computer's move and the wall it plans with it. expert plays the first root of `rootsOf` (GAMES-14), which draws
+// nothing from the game RNG; the lower levels pick among their one-turn or two-turn readings.
 function scheme(game: WallState, seat: WallSeat): { move: Move; edge: string } {
   const level = levelOf(game, seat);
-  const searched = level === 'expert' && playingIds(game).length <= SEARCH_SEATS;
-  if (searched) {
-    const { move, edge } = required(searchRoots(game, seat)[0], 'search root');
+  if (level === 'expert') {
+    const { move, edge } = required(rootsOf(game, seat)[0], 'first root');
     return { move, edge };
   }
   let options = prospects(game, seat, new Set(game.walls), game.pieces);
-  // the search reads three seats at most: a four-seat `expert` plays the `hard` reading without a slack
-  const depth = LOOKAHEAD[level === 'expert' ? 'hard' : level];
+  const depth = LOOKAHEAD[level];
   if (depth) {
     options = options.slice(0, depth.candidates);
     for (const option of options) option.value = foresight(game, seat, option, depth);
@@ -842,7 +840,8 @@ function bestWall(game: WallState, seat: WallSeat, options: readonly Border[]): 
   return required(ranked[0], 'first wall').side;
 }
 
-function automated(game: WallState, seat: WallSeat): WallAction {
+// The action a seat plays when its time runs out, or null when the rules leave it nothing to play and the turn passes.
+function automated(game: WallState, seat: WallSeat): WallAction | null {
   if (game.phase === 'setup') {
     if (seat.bot || seat.ai) return placement(game, seat);
     const open = Array.from({ length: TOTAL }, (_, index) => index).filter(
@@ -864,10 +863,13 @@ function automated(game: WallState, seat: WallSeat): WallAction {
     return { action: 'move', ...choice.move };
   }
   const moves = choices(game, seat, new Set(game.walls), game.pieces);
-  // season 2: the time-out plays no move, so a random own pawn stays and a random open wall follows (GAMES-14)
-  const free = moves.filter((move) =>
-    isClassic(game) ? move.from === move.to && !move.break : !move.break,
-  );
+  if (isClassic(game)) {
+    // season 2: the time-out moves no pawn and breaks no wall: a random own pawn with an open side stays and a random
+    // open wall follows (GAMES-14); a seat whose every pawn is walled in has nothing to play and passes the turn
+    const stays = moves.filter((move) => move.from === move.to && !move.break);
+    return stays.length ? { action: 'move', ...pick(game.rng, stays) } : null;
+  }
+  const free = moves.filter((move) => !move.break);
   return { action: 'move', ...pick(game.rng, free.length ? free : moves) };
 }
 
@@ -1063,6 +1065,7 @@ export function builtInActions(game: WallState): WallAction[] {
   const seat = actor(copy);
   seat.ai = true;
   const first = automated(copy, seat);
+  if (first === null) return [];
   return first.action === 'move' ? [first, { action: 'wall', edge: copy.plan }] : [first];
 }
 
@@ -1072,12 +1075,21 @@ export interface AiQuestion {
   options: AiOption[];
 }
 
-// The search's roots; a table of more seats than it reads gets the one-turn reading's best turns in the same shape.
+// The `expert` roots, best first: the search's roots, or, on a table of more seats than the search reads (four
+// classic seats), the `hard` reading with its replies in the same shape, deterministic and without a slack, so the
+// expert move and the AI options still come from one reading and o1 is the move the expert plays (ADMIN-8).
 function rootsOf(game: WallState, seat: WallSeat): SearchRoot[] {
   if (playingIds(game).length <= SEARCH_SEATS) return searchRoots(game, seat);
-  return prospects(game, seat, new Set(game.walls), game.pieces).map(
-    ({ move, edge: wall, value }) => ({ move, edge: wall, visits: 1, mean: value }),
+  const depth = required(LOOKAHEAD.hard, 'hard reading');
+  const options = prospects(game, seat, new Set(game.walls), game.pieces).slice(
+    0,
+    depth.candidates,
   );
+  for (const option of options) option.value = foresight(game, seat, option, depth);
+  // a stable sort keeps the one-turn reading's order between equal values
+  return options
+    .sort((a, b) => b.value - a.value)
+    .map(({ move, edge: wall, value }) => ({ move, edge: wall, visits: 1, mean: value }));
 }
 
 const SHORTLIST = 3;

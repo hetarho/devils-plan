@@ -128,7 +128,7 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
       need(room.settings.mode === 'practice', 409, '연습 방에서만 한 판 더를 할 수 있어요.');
       need(room.hostId === seat.self.id, 403, '방장만 진행할 수 있습니다.');
       need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
-      const { game, matchVariant, botAi, botSeats, observe } = room.settings;
+      const { game, matchVariant, entry, botAi, botSeats, observe } = room.settings;
       practice.backToLobby(seat);
       // An AI choice was an admin's at the first start, so the replay keeps it without asking again.
       practice.start(
@@ -137,6 +137,7 @@ export function createPractice({ lobby, matches }: { lobby: Lobby; matches: Matc
           ...(game !== undefined && { game }),
           difficulty: toGameLevel(difficulty) ?? difficulty,
           ...(matchVariant !== undefined && { matchVariant }),
+          ...(entry !== undefined && { entry }),
           ...(botAi !== undefined && { botAi }),
           ...(botSeats !== undefined && { bots: botSeats }),
           ...(observe && { observe }),

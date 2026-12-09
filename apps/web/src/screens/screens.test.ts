@@ -261,7 +261,12 @@ describe('game picker', () => {
       expect(model).toMatchObject({ game: 'legend-wall', botSeats: 2 });
       expect(
         startPayload(model, choice({ bundle: 'legend', game: 'legend-wall' }), false, view),
-      ).toEqual({ game: 'boundary', bots: ['normal', 'normal'], matchVariant: 'classic' });
+      ).toEqual({
+        game: 'boundary',
+        bots: ['normal', 'normal'],
+        matchVariant: 'classic',
+        entry: 'legend-wall',
+      });
     } finally {
       index.delete(legend.id);
     }
