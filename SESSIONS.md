@@ -162,6 +162,7 @@
 - 261209 decided T302: 스윙 식 편집은 양쪽 식을 탭으로 오가며 각각의 순서를 보존한다. 두 줄 동시 편집보다 작은 화면에서 카드 누를 공간이 넓고, 한쪽으로 바꾼 뒤 돌아와도 각 초안은 유지한다.
 - 261209 suggest T302: GAMES-26 r47의 종료 조건에 맞춰 packages/engine/src/catalog.ts의 하나와 스물 진행 요약을 갱신해야 한다. 현재 한 명이 칩을 모두 가지면 종료로 표시하며 T302 touches 밖이다.
 - 261209 suggest T302: PLAY-8 공통 경고는 재시도 시 사라져야 하지만 PlayRoom의 onPlay는 warning store를 비우지 않는다. T302 범위 밖인 PlayRoom.tsx의 공통 전송에서 처리할 후속 작업이 필요하다.
+- 261209 decided T307: How does the registered custom screen enter the play shell? Add PlayRoom.tsx to T307 touches for its lazy render and existing action and shared-clock wiring, plus the screen-local CSS. Alternative: route through the generic renderer, which cannot implement this custom screen cleanly.
 
 ## unlanded
 | id | tag | branch | commit | at |
