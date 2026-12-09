@@ -509,6 +509,11 @@
     #game .wall-table.wall-over > .wall-tray:has(> .wall-score:nth-of-type(4)) .wall-score-top { display: none; }
   }
 }
+/* A four-seat table that is over on a short stage (a phone with its bars, the results' buttons above the table): the
+   four result rows already carry each seat's colour and name, so the seat tags give their two rows to the board. */
+@container stage (max-height: 480px) {
+  #game .wall-table.wall-over > .wall-roster.wall-four { display: none; }
+}
 .wall-cell.breaking::before { background: #8c3f2f; }
 .wall-kind[aria-pressed="true"] { outline: 2px solid #e5d095; outline-offset: 1px; }
 /* The pawn-kind buttons show my own pawn of that kind and are a thumb tall; the prompt over them closes its lines up so
