@@ -222,6 +222,7 @@
 | T343 | legend | gusta-session-start-legend-ed819827 | ba148fbac983 | 2026-12-09T18:19Z |
 
 ## log
+- 261209 fix e2e hold-bid: the result line stays an empty live region during the bid; fix wall table: four result rows keep one line at 844x390
 - 261209 T343 done
 - 261209 T342 done
 - 261209 T341 done
@@ -241,4 +242,3 @@
 - 261209 T328 done
 - 261209 T330 done
 - 261209 T332 done
-- 261209 T335 done
