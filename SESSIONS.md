@@ -124,6 +124,7 @@
 - 261209 suggest GAMES-26: T295 free use of four operators and grouping: source says operators are cards, each seat holds plus, minus, divide; root and multiply come from the deck with their draw rules → revise
 - 261209 suggest GAMES-26: T295 fourth tile dealt hidden: source says one hidden card, two open, bet, one more open card, bet → revise
 - 261209 suggest GAMES-26: T295 declare high or low: source says a hidden high, low or swing marker, swing must win both sides with two equations → revise
+- 261209 suggest GAMES-26: T295 equal distances share: source says high tie goes to the largest number card, low tie to the smallest, then card tier → revise
 
 ## unlanded
 | id | tag | branch | commit | at |
