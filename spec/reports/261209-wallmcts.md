@@ -3,6 +3,7 @@
 
 ## done
 - planning T275 T276: completed · claude (437d4b1dc4c9)
+- task T275: completed · claude/opus@high (87a8c9655e9a)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -57,6 +58,8 @@
 - 261209 decided ADMIN-8: ADMIN-8 T276: 말 놓기 차례의 선택지도 방문 수 문턱을 쓰나? → 아니다. 탐색은 말 놓기를 하지 않으므로 말 놓기는 expert 배치 값 기준 0.5 이내·최대 3개를 그대로 둔다 (alt: 실험실의 배치 탐색 place=1을 함께 옮겨 방문 수로 고름 — 측정되지 않은 변경)
 - 261209 decided T275: GAMES-14 T275: 옮긴 탐색이 실험실과 같은 수를 둔다는 것을 어떻게 확인하나? → 세션 임시 폴더의 스크립트로 실험실 mcts?work=60000&reuse=0&bk=10의 수를 2인·3인 국면 몇 개에서 한 번 기록해 엔진 테스트의 골든으로 둔다. 제품 테스트는 botlab/을 import하지 않는다 — botlab은 다른 작업 공간이 고치고 있다 (alt: 엔진 테스트가 botlab을 직접 import해 비교)
 - 261209 decided T275: GAMES-14 T275 T276: 한 태스크로 할까 나눌까, 탐색 코드는 어디에 두나? → 둘로 나눈다: T275가 packages/engine/src/games/boundary/(position.ts, search.ts)에 순수 탐색을 옮기고 골든으로 확인, T276이 boundary.ts의 expert·AI 선택지·버전·보정·3턴 읽기 삭제를 맡는다. 이유: 이식 정확도와 제품 동작 변경을 따로 검증 (alt: 한 태스크 | boundary.ts 안에 직접)
+- 261209 decided T271: T271 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
+- 261209 decided T271: T271 masked-word build: how to bound work units? → 13 answer partitions of 116–117 rows (about 35 min each at the measured 17.7 s per answer), preserving resumability under the 60 min unit cap (alt: 3 partitions at about 2.5 h each | one 7.5 h task).
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -73,6 +76,15 @@
 - 261208 parked T238: 추가 장면 제작 전 시범 캠핑장(T212/T237)을 실제 게임에서 확인하고 승인해 주세요.
 
 ## checks
+<!-- gusta:agent-acceptance -->
+Agent acceptance — review missing or incorrect criteria.
+
+| id / stage / owner | scenario | steps | expected | observed | evidence | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T275-lab-parity / unit / implementer (required) | The ported search plays the same move as the lab search mcts?work=60000&reuse=0&bk=10 | Scratch script in /tmp/wallmcts-T275 plays 20 seeded two-seat and 5 three-seat games: the engine expert places pawns and the lab decideMove plays each move<br>At each move position it compares the port's searchRoots entry 0 and its whole root list (visits, mean) with the lab tree's root list | Entry 0 equals the lab move on every position | 1697 of 1697 positions had the same move, wall and break, and 1697 of 1697 had an identical full root list | /tmp/wallmcts-T275/full.log: {positions:1697, sameMove:1697, sameList:1697}<br>packages/engine/test/games/boundary-search.test.ts holds 7 golden cases, 10 tests passing | pass |
+| T275-timing / unit / implementer (required) | How long one search call takes on the dev machine | Scratch time.mts replays all 1697 recorded positions through searchRoots alone and times each call | About 40 ms on average and well under 0.3 s at most | Mean 36.5 ms, max 110 ms (two-seat 33.5/78.7 ms, three-seat 47.6/110 ms) | time.mts output: all n=1697 mean=36.5 max=110 | pass |
+| T275-final-gate / integration / capable host (required) | Full workspace suite on the integration candidate | pnpm test on the shared final candidate | Typecheck, lint, format check and all Vitest projects pass | Not run in this unit |  | not-run |
+<!-- gusta:agent-acceptance:end -->
 
 ## next
 - continue remaining work
