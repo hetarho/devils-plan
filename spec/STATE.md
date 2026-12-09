@@ -11,7 +11,7 @@
 | id | st |
 |---|---|
 | match-records | open@261207 |
-| spot-more-places | open@261208 |
+| spot-more-places | ready@261209 |
 | legend-more-games | open@261209 |
 
 ## ssot
@@ -20,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 14 | 14 | - | 0 |
-| GAMES | 43 | 43 | - | 0 |
+| GAMES | 44 | 43 | GAMES-10✎ | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -60,3 +60,4 @@
 - gusta-implement-task T306
 - gusta-implement-task T294 T301
 - gusta-implement-task T271
+- gusta-create-task GAMES
