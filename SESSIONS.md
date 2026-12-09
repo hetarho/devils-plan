@@ -141,6 +141,7 @@
 | T295 | legend | gusta-session-start-legend-ed819827 | 7ab15c847181 | 2026-12-09T11:54Z |
 
 ## log
+- 261209 gusta-update-ssot GAMES start (legend evidence applied)
 - 261209 T295 done
 - 261209 plan-push b3a76e8: GAMES r42, DESIGN r14, T293-T303 on main
 - 261209 gusta-update-ssot GAMES r42 (GAMES-2✎ GAMES-14✎ GAMES-23+ GAMES-24+ GAMES-25+ GAMES-26+) DESIGN r14 (DESIGN-16+); gusta-create-task T293-T303 for the legend bundle; ideation legend-more-games opened
@@ -160,4 +161,3 @@
 - 261209 T264 done
 - 261209 sketch hidden-word-variety complete: GAMES r40; T264-T273; checked ten briefs
 - 261209 ideation hidden-word-variety converted
-- 261209 gusta-create-task GAMES start
