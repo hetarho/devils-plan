@@ -186,6 +186,7 @@
 | T318 | spotlay | gusta-session-start-spotlay-355c2532 | 9bdc14681699 | 2026-12-09T14:25Z |
 
 ## log
+- 261209 request 4: GAMES r46 (GAMES-23 entry name and round slot, GAMES-26 pot carry and 0-chip rank), DESIGN r16 (DESIGN-16 green pawn); gusta-create-task T330 T331 T332; T329 notes; T302 T305 T307 dep T331 (T302 also T329)
 - 261209 T318 done
 - 261209 T327 done
 - 261209 T301 done
@@ -205,4 +206,3 @@
 - 261209 gusta-update-ssot GAMES-14 start (request 3: four-seat classic expert, shared first place)
 - 261209 T320 done
 - 261209 DESIGN r15 (DESIGN-16✎ DESIGN-17+) tasked T320-T323: Gradation picture table data, art, screen, motion
-- 261209 T313 done
