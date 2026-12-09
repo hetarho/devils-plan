@@ -3890,7 +3890,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2480226
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "2000e750bcf28fc168c644632e22557bf7a00fde",
     "cohort": [
@@ -4272,14 +4272,226 @@
     "at": "2026-12-09T06:17:47.057Z",
     "deadline": "2026-12-09T07:17:35.858Z",
     "candidate": "531e0ca70091855b8515b06412ccc92532ae7f27",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 232804,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "531e0ca70091855b8515b06412ccc92532ae7f27",
+        "tree": "30ff797b0b527f038d0f324d0f22340615ef3409",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-fb5117ab-811d-48f5-90ee-b8a90e2dd1aa.log",
+        "tail": [
+          "",
+          " Test Files  2 failed | 117 passed | 13 skipped (132)",
+          "      Tests  3 failed | 1329 passed | 17 skipped (1349)",
+          "   Start at  15:19:32",
+          "   Duration  140.64s (tests 83%, import 14%, transform 3%)",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [
+          "× deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds 5298ms",
+          "× deals every shape within 50 ms at the 95th percentile over 200 seeds 5085ms",
+          "× writes the room and its history in one row and reads both back from PostgreSQL 8186ms",
+          "FAIL  |server| apps/server/src/modes/word-history.test.ts > Hidden Word history across restores (ARCH-9) > writes the room and its history in one row and reads both back from PostgreSQL",
+          "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds",
+          "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals every shape within 50 ms at the 95th percentile over 200 seeds"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T265-integration-build-and-klue",
+        "scenario": "build.py --directional end to end from raw inputs, and a new secret scored with the KLUE model forward",
+        "steps": [
+          "Run build.py with the raw fastText, dictionary, corpus and e5 inputs plus --directional, --cloze-cache and --cloze-model",
+          "Score one added secret with the KLUE model and compare its row with a cached one"
+        ],
+        "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
+        "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T269-integration-final",
+        "scenario": "Full `pnpm test` and the browser e2e CI result on the integrated candidate.",
+        "steps": [
+          "The host runs `pnpm test` once on the final candidate",
+          "The host reads the E2E workflow result for the pushed commit"
+        ],
+        "expected": "Both pass with no regression from the room history.",
+        "observed": "Not run in this unit.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Builds, integration and full suites belong to the shared final gate.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T274-gate-rerun",
+        "scenario": "The phase 1 gate's two failed tests (db.test.ts migrations, fence-steps.test.ts step-5 bot order) pass in the full pnpm test on the integration candidate",
+        "steps": [
+          "Run pnpm test once on the final integration candidate that contains commit c4e3604a",
+          "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
+        ],
+        "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
+        "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
+        ],
+        "status": "not-run",
+        "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T267-image-build",
+        "scenario": "Container image build carries dist/word-data",
+        "steps": [
+          "docker build -f deploy/next/api.Dockerfile ."
+        ],
+        "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
+        "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T275-final-gate",
+        "scenario": "Full workspace suite on the integration candidate",
+        "steps": [
+          "pnpm test on the shared final candidate"
+        ],
+        "expected": "Typecheck, lint, format check and all Vitest projects pass",
+        "observed": "Not run in this unit",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "The batch suite belongs to the shared final gate",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "capable host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T276-full-gate",
+        "scenario": "The whole workspace suite and CI e2e accept the new Wall Go expert search and the AI shortlist",
+        "steps": [
+          "Run pnpm test on the final integration candidate",
+          "Read the E2E workflow result for the pushed commit"
+        ],
+        "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
+        "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+        "evidence": [
+          "spec/tasks/done/T276.wall-expert-search.md result verified line"
+        ],
+        "status": "not-run",
+        "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "531e0ca70091855b8515b06412ccc92532ae7f27",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 232804,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "2000e750bcf28fc168c644632e22557bf7a00fde",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "531e0ca70091855b8515b06412ccc92532ae7f27",
+            "tree": "30ff797b0b527f038d0f324d0f22340615ef3409",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-fb5117ab-811d-48f5-90ee-b8a90e2dd1aa.log",
+            "tail": [
+              "",
+              " Test Files  2 failed | 117 passed | 13 skipped (132)",
+              "      Tests  3 failed | 1329 passed | 17 skipped (1349)",
+              "   Start at  15:19:32",
+              "   Duration  140.64s (tests 83%, import 14%, transform 3%)",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [
+              "× deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds 5298ms",
+              "× deals every shape within 50 ms at the 95th percentile over 200 seeds 5085ms",
+              "× writes the room and its history in one row and reads both back from PostgreSQL 8186ms",
+              "FAIL  |server| apps/server/src/modes/word-history.test.ts > Hidden Word history across restores (ARCH-9) > writes the room and its history in one row and reads both back from PostgreSQL",
+              "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals one handedness at step 2 and both at steps 3 to 5 over 200 seeds",
+              "FAIL  |engine| packages/engine/test/games/vault.test.ts > vault key shapes by step > deals every shape within 50 ms at the 95th percentile over 200 seeds"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-09T06:21:54.447Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-e825f5cb-5903-4ce0-b901-44a1a6bb1199",
     "branch": "integration/e825f5cb-5903-4ce0-b901-44a1a6bb1199",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
