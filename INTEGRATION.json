@@ -3911,10 +3911,11 @@
       "branch": "gusta-session-start-legend-ed819827",
       "head": "04ce51cc212658d3439a37ffbdf6093524286f21",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T11:32:20.179Z",
+      "status": "paused",
+      "at": "2026-12-09T11:32:22.999Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
