@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T03:39Z | T274 | gusta-session-start-hwdir-3d22aa9b | c13ea8331b84 | c02eb5f5220cfa0215f79ce0 |
+| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-09T02:53Z | 2026-12-09T03:47Z | - | gusta-session-start-hwdir-3d22aa9b | c13ea8331b84 | c02eb5f5220cfa0215f79ce0 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -106,8 +106,10 @@
 | T268 | hwdir | gusta-session-start-hwdir-3d22aa9b | 498cde7a2ab1 | 2026-12-09T03:22Z |
 | T269 | hwdir | gusta-session-start-hwdir-3d22aa9b | b662bb300b1d | 2026-12-09T03:28Z |
 | T266 | hwdir | gusta-session-start-hwdir-3d22aa9b | e3eb3a05bc65 | 2026-12-09T03:39Z |
+| T274 | hwdir | gusta-session-start-hwdir-3d22aa9b | c13ea8331b84 | 2026-12-09T03:47Z |
 
 ## log
+- 261209 T274 done
 - 261209 T266 done
 - 261209 T269 done
 - 261209 T268 done
@@ -127,4 +129,3 @@
 - 261208 gusta-update-ssot GAMES ADMIN start (request: wall go max^n, break value, AI question v3)
 - 261208 T220 done
 - 261208 T219 done
-- 261208 T206 done
