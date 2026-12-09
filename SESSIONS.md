@@ -112,6 +112,7 @@
 - 261209 decided GAMES-2 GAMES-23: B. where the bundle choice sits → first picker step in lobby and practice, before the game list; tournament series stay season 3 (alt: a filter on the list | a bundle tab in the lobby)
 - 261209 decided DESIGN-16: C. hall of fame presentation → inductee cards (generated frame, season·episode·match line, one induction line in site fonts) and one cover per bundle, drawn by Codex ImageGen with no lettering (alt: a plain list with a season badge | a trophy-shelf 3D scene)
 - 261209 decided GAMES-23 T303: D. steps and bot levels for legend games → no game steps, difficulty by the five bot levels, normal tuned per GAMES-20 in T303 (alt: five steps for Hi-Lo tile counts | no calibration before launch)
+- 261209 decided DESIGN-16: F. themes → image-free themes draw frames, covers, boards and pieces in CSS and text (alt: hide the legend art and show titles only)
 
 ## unlanded
 | id | tag | branch | commit | at |
