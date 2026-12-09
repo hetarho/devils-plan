@@ -1,7 +1,6 @@
 // Spot the Difference dealer for layered scenes (GAMES-10): from a scene, the step's window share, change count and
 // allowed kinds it deals a window, an original, an altered scene and the changed places. It also holds the hit rule
-// both dealers share. Pure over the RNG state; nothing here touches an image. The grid dealer in spot-scenes.ts stays
-// until the layered scene replaces it.
+// the game uses. Pure over the RNG state; nothing here touches an image.
 
 import { int, pick, shuffle, type RngState } from '../../rng.ts';
 import { required } from './required.ts';

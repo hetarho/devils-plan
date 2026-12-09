@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { levelValues, type GameLevel } from '../../levels.ts';
+import { levelValues, SPOT_KIND_NAMES, type GameLevel } from '../../levels.ts';
 import { createRng } from '../../rng.ts';
 import { required } from './required.ts';
 import {
@@ -10,8 +10,7 @@ import {
   spotLayerScene,
   type SpotLayerRequest,
 } from './spot-layer-deal.ts';
-import { spotLayerPairKind, type SpotLayerPair } from './spot-layers.ts';
-import { spotKindsOf, spotPairOf } from './spot-scenes.ts';
+import { spotLayerPairKind, type SpotLayerKind, type SpotLayerPair } from './spot-layers.ts';
 
 // The window shares the steps will get from T316: ¾×½, ¾×¾, 1×¾, 1×1, 1×1.
 const STEPS: readonly (readonly [
@@ -25,6 +24,20 @@ const STEPS: readonly (readonly [
   ['4', { w: 1, h: 1 }, 'colour'],
   ['5', { w: 1, h: 1 }, 'detail'],
 ];
+
+/** The kinds of change the step's `kinds` row allows, read the same way the game reads it (spotRequestOf). */
+function spotKindsOf(level: string): (SpotLayerKind | 'gone')[] {
+  const names = String(levelValues('spot-diff', level).kinds).split('·');
+  const kinds = (Object.entries(SPOT_KIND_NAMES) as [SpotLayerKind | 'gone', string][]).flatMap(
+    ([kind, name]) => (names.includes(name) ? [kind] : []),
+  );
+  if (kinds.length !== names.length) throw new Error(`bad spot kinds ${names.join('·')}`);
+  return kinds;
+}
+
+/** The pair of two states in the order the layered manifest keys them. */
+const spotPairOf = (a: number, b: number) =>
+  `${String(Math.min(a, b))}-${String(Math.max(a, b))}` as SpotLayerPair;
 
 const campsite = required(spotLayerScene('camping'), 'campsite');
 
@@ -59,7 +72,7 @@ describe('layered spot dealer', () => {
         const scale = 1000 / campsite.size;
         for (const change of changes) {
           const thing = required(campsite.things[change.thing], 'thing');
-          const pair = spotPairOf(change.from, change.to) as unknown as SpotLayerPair;
+          const pair = spotPairOf(change.from, change.to);
           expect(thing.open[pair]).toBe(true);
           expect(request.kinds).toContain(change.kind);
           expect(change.kind).toBe(spotLayerPairKind(thing, pair));

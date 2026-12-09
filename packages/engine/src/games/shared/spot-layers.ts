@@ -1,8 +1,7 @@
 // Spot the Difference layered scene format (GAMES-10): a background with 24 to 30 freely placed, overlapping things,
 // each drawn in one to three states. The numbers a scene is built and checked by, the manifest type the dealer and the
 // screen read, and the check that a manifest keeps to them. The art tool in `packages/engine/art` writes the manifest
-// in spot-layer-data.ts; nothing here touches an image. It stands beside the grid format in spot-art.ts and imports
-// nothing from it, so that file can be deleted whole.
+// in spot-layer-data.ts; nothing here touches an image.
 
 /** The one place for the numbers a layered scene is drawn and checked by. */
 export const SPOT_LAYERS = {
