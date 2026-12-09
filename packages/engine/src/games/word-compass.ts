@@ -181,7 +181,12 @@ export interface WordCompassOptions {
   rounds?: number | undefined;
   /** Spare piece balances by seat index; a seat without one cannot pay for a second answer. */
   pieces?: readonly number[] | undefined;
+  /** Private: answer words of the room's previous deals. They are never dealt and never appear in a view. */
+  exclude?: readonly string[] | undefined;
 }
+
+const ENVELOPES = 6;
+const ENVELOPE_SIZE = 5;
 
 export interface WordCompassView {
   layout: string;
@@ -957,8 +962,15 @@ function create(
       base.seats.map((seat, index) => [seat.id, options.pieces?.[index] ?? 0]),
     ),
   };
-  const pool = shuffle(game.rng, data().answerWords);
-  game.envelopes = Array.from({ length: 6 }, (_, index) => pool.slice(index * 5, index * 5 + 5));
+  const barred = new Set(options.exclude);
+  const eligible = data().answerWords.filter((word) => !barred.has(word));
+  if (eligible.length < ENVELOPES * ENVELOPE_SIZE) {
+    throw new RangeError('not enough unused words for six envelopes');
+  }
+  const pool = shuffle(game.rng, eligible);
+  game.envelopes = Array.from({ length: ENVELOPES }, (_, index) =>
+    pool.slice(index * ENVELOPE_SIZE, (index + 1) * ENVELOPE_SIZE),
+  );
   game.order = shuffle(
     game.rng,
     game.seats.map((seat) => seat.id),

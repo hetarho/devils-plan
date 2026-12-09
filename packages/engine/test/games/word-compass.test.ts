@@ -154,4 +154,43 @@ describe('word-compass golden records', () => {
       engine.points(state).map((points) => `${String(points)}점`),
     );
   });
+
+  describe('envelope deal with a room history', () => {
+    const seats = [0, 1, 2].map((index) => ({ name: `s${String(index)}`, bot: false }));
+    const deal = (exclude?: string[], seed = 7) =>
+      engine.create(exclude ? { exclude } : {}, seed, seats, 0).state;
+
+    it('is reproducible, unique and clear of the excluded words', () => {
+      const first = deal();
+      expect(deal().envelopes).toEqual(first.envelopes);
+      const barred = first.envelopes.flat();
+      const next = deal(barred);
+      expect(deal(barred).envelopes).toEqual(next.envelopes);
+      const words = next.envelopes.flat();
+      expect(next.envelopes.every((envelope) => new Set(envelope).size === 5)).toBe(true);
+      expect(new Set(words).size).toBe(30);
+      expect(words.some((word) => barred.includes(word))).toBe(false);
+    });
+
+    it('keeps the history and unclaimed envelopes out of every view', () => {
+      const barred = deal().envelopes.flat();
+      const state = deal(barred);
+      for (const viewer of [0, 1, 2, 'spectator' as const]) {
+        const shown = JSON.stringify(engine.view(state, viewer));
+        expect(shown).not.toContain(JSON.stringify(state.envelopes[0]));
+        expect(JSON.stringify(state)).not.toContain('exclude');
+      }
+    });
+
+    it('refuses to deal when fewer than 30 words remain', () => {
+      const table = JSON.parse(
+        gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
+      ) as WordTable;
+      const all = Object.keys(table.answers);
+      expect(() => engine.create({ exclude: all.slice(29) }, 7, seats, 0)).toThrow();
+      expect(
+        engine.create({ exclude: all.slice(30) }, 7, seats, 0).state.envelopes.flat(),
+      ).toHaveLength(30);
+    });
+  });
 });
