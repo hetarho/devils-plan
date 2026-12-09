@@ -121,6 +121,7 @@
 | T275 | wallmcts | gusta-session-start-wallmcts-2a4899d9 | 633b062920a0 | 2026-12-09T04:14Z |
 
 ## log
+- 261209 gusta-create-task T271 split into resumable partitions and dependent audits T277-T292
 - 261209 T275 done
 - 261209 gusta-update-ssot GAMES-14 r41 ADMIN-8 r7; gusta-create-task T275 T276 (request wallmcts)
 - 261209 T270 done
@@ -140,4 +141,3 @@
 - 261208 T262 done
 - 261208 T261 done
 - 261208 T260 done
-- 261208 T223 done
