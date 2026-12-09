@@ -118,6 +118,7 @@
 - 261209 decided GAMES-23 GAMES-6: pieces for legend games → none, the piece economy follows season 3 reward evidence (alt: one piece to a sole winner | the prison-match reward of the reference season)
 - 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
+- 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
 
 ## unlanded
 | id | tag | branch | commit | at |
