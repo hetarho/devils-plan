@@ -106,6 +106,7 @@
 - 261209 decided T271: T271 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261209 decided T271: T271 masked-word build: how to bound work units? → 13 answer partitions of 116–117 rows (about 35 min each at the measured 17.7 s per answer), preserving resumability under the 60 min unit cap (alt: 3 partitions at about 2.5 h each | one 7.5 h task).
 - 261209 decided T276: T276: the expert search lists one option on the first two move turns of every two-seat seed scanned (1-30), so the server AI-seat tests (seed 7) never got a move-turn request → add apps/server/src/match/match.test.ts to T276 touches and play those tests on (500 ms steps) to the first asked move turn, timing from that turn and expecting the next turn's request only when it asks (alt: inject a multi-option source in every such test, which stops testing the engine shortlist | park T276)
+- 261209 suggest ARCH-3: move task check `pnpm exec vitest run packages/engine/test/games/boundary.test.ts packages/engine/test/golden.test.ts packages/engine/test/calibration.test.ts apps/server/src/match apps/server/src/ws/ws.test.ts` to the final gate (ARCH batch): it averaged 76s over 2 runs
 
 ## unlanded
 | id | tag | branch | commit | at |
