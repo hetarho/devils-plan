@@ -3909,10 +3909,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-legend-ed819827",
-      "head": "42d2d7ae513a1d36972f9e5b854c6d9b3f1ec7b2",
+      "head": "4560c81d0707a294c529ddfa953aad1385195af0",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T17:07:58.293Z",
+      "at": "2026-12-09T17:12:00.207Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
@@ -4177,6 +4177,262 @@
           "owner": "capable host",
           "candidate": null,
           "duplicationReason": "Not a new suite: the e2e spec is T302's, and this check adds none."
+        },
+        {
+          "id": "T329-engine-review-fixes",
+          "scenario": "하나와 스물 engine: a raise is answered from the seat after the raiser; a pot no seat won carries into the next round and goes to no one at the match end; 0-chip seats rank as GAMES-26 r46 says; the catalogue origin reads 10~11화",
+          "steps": [
+            "vibe check --tier task --diff-base ce9232b833fc --task T329 -- pnpm exec vitest run packages/engine/test/games/hi-lo.test.ts packages/engine/src/catalog.test.ts",
+            "vibe check --tier task --diff-base ce9232b833fc --task T329 -- pnpm run --if-present typecheck"
+          ],
+          "expected": "Raise order [2,3,0] then 3,0,1 after a re-raise; carried 6 and next pot 6 + 2 antes when all seats miss the time or every 스윙 fails; last-round carry leaves pot 0 and chips unchanged; ranks 1,2,3,4,4; origin '시즌 1 · 10~11화 · 6일차 메인 매치'; typecheck clean",
+          "observed": "57 tests passed in the two files (4 new tests, 2 changed expectations); tsc -b exited 0",
+          "evidence": [
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-10a65a99-d810-4708-bfc3-4fed7bb6894b.log",
+            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2a31efb3-5932-4699-af0c-0c615c35bb80.log"
+          ],
+          "status": "pass",
+          "reason": "deterministic engine unit tests cover every finding",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "unit",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T329-final-gate",
+          "scenario": "Full workspace suite (lint, format, every Vitest project) on the shared integration candidate",
+          "steps": [
+            "pnpm test on the final integration candidate"
+          ],
+          "expected": "pnpm test passes with the T329 engine changes",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "batch/integration checks belong to the shared final gate after live sessions are ready; no web screen shows the carried pot yet (T302)",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T331-AC4",
+          "scenario": "Casual bot rooms of 벽바둑 (시즌 2 규칙) name the legend entry in the heading and line, show 한 판 in the round slot, and the results' 한 판 더 summary names the entry.",
+          "steps": [
+            "Start casual rooms with bots of 벽바둑 (시즌 2 규칙) at 2, 3 and 4 seats, one with a 16-character name",
+            "Check the heading row at 390×844, 390×664, 844×390, 1024×768 and 1280×800",
+            "Finish the board and read the 한 판 더 summary"
+          ],
+          "expected": "The heading reads 벽바둑 (시즌 2 규칙), the line reads 시즌 2 · 10화 · 5일차 감옥 매치, the round slot reads 한 판, the heading row does not clip, and the summary names the entry.",
+          "observed": "Not run: this unit has no browser tools.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "This is an integration-stage check owned by the capable host, so it was not run here and was not replaced by an e2e spec.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T335-batch-gate",
+          "scenario": "Phase 1 batch gate: `pnpm test` (typecheck, lint, format check, Vitest projects) passes on the integration candidate that includes the T335 lint fix",
+          "steps": [
+            "On the final integration candidate, run `pnpm test` at the repository root"
+          ],
+          "expected": "typecheck, lint, format:check and test:workspace all exit 0, with no lint error at apps/server/src/match/match.test.ts:962",
+          "observed": "Not run by this unit. The task-tier check on tree 5a46cdc2 passed typecheck, full `pnpm run lint`, `pnpm run format:check` and `vitest run apps/server/src/match/match.test.ts` (43/43).",
+          "evidence": [
+            "vibe check --tier task log check-7f6a2847: ok true, exit 0",
+            "eslint on HEAD 6f69ded1 before the fix: 962:42 non-nullable-type-assertion-style (1 error)",
+            "commit dec41f31"
+          ],
+          "status": "not-run",
+          "reason": "The full suite belongs to the shared final batch gate that the host runs on the integration candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T332-AC4",
+          "scenario": "벽바둑 (시즌 2 규칙) casual rooms with bots at 2, 3 and 4 seats, one 16-character name, shown at five viewport sizes. The break is called 벽 깨기 and the 844×390 four-seat controls fit inside the frame.",
+          "steps": [
+            "Open casual rooms of 벽바둑 (시즌 2 규칙) with bots at two, three and four seats, one name of 16 characters.",
+            "At 390×844, 390×664, 844×390, 1024×768 and 1280×800, play through placement, a move with the break offered, a break, the stay move and the settled board.",
+            "At 844×390 with four seats, record the boxes of the prompt and both buttons and the frame's inner bottom.",
+            "Check that the board's size and position, and page scrolling, are unchanged."
+          ],
+          "expected": "The seat note, edge label, button and prompt say 벽 깨기. At 844×390 with four seats the four seat rows, the whole prompt and both buttons lie inside the frame's inner box, and each button is at least 44px tall. The board does not move or resize, and nothing scrolls.",
+          "observed": "Not run. This unit has no browser, so the layout was not measured. Only the unit test and typecheck ran.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The stage is integration and the owner is the capable host. This unit has no computer-use tool, so no pass is recorded.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": "Replaces no e2e spec."
+        },
+        {
+          "id": "T330-wall-green-pawns",
+          "scenario": "벽바둑 (시즌 2 규칙) 4인 자유방에서 말과 좌석 표시 확인",
+          "steps": [
+            "16자 이름으로 입장하고 봇 3명을 추가해 벽바둑 (시즌 2 규칙)을 시작한다.",
+            "390×844, 390×664, 844×390, 1024×768, 1280×800에서 말을 놓을 때부터 진행 중과 영역 확정 화면까지 판과 좌석 표시를 확인한다.",
+            "터미널 테마로 바꾸고 네 번째 자리의 말과 좌석 표시가 녹색 CSS 몸통으로 표시되는지 확인한다."
+          ],
+          "expected": "판과 좌석 표시에서 네 자리의 말 색이 구별된다. 네 번째 자리는 녹색 네모 말과 둥근 말을 쓰며, 터미널 테마에서도 녹색 몸통으로 표시된다.",
+          "observed": "통합 후보에서 화면을 관찰하지 않았다.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "통합 단계 검사로, 확정된 후보에서 호스트가 관찰한다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T303-unit-calibration",
+          "scenario": "Legend-game `normal` bots measured against scripted reference players, at 400 matches on verification seed 1000",
+          "steps": [
+            "Run pnpm calibrate hi-lo, lone-number, hold-bid, wall-classic and wall-classic-3 at --matches 400 --seed 1000",
+            "Run vibe check --tier task with the typecheck and the calibration, hi-lo, lone-number and hold-bid vitest files"
+          ],
+          "expected": "normal within 45–55% for each game and the five levels in order",
+          "observed": "Hi-Lo normal 50.1%, Lone Number 51.9%, Hold Bid 49.8%, all inside the band, with levels in order. Wall Go classic normal is outside it: 40.9% on 2 seats and 55.9% on 3 seats, left unchanged. Typecheck and 117 vitest tests passed.",
+          "evidence": [
+            "spec/reports/261209-legcal.md",
+            "packages/engine/calibration/reference-legend.ts"
+          ],
+          "status": "pass",
+          "reason": "Hi-Lo, Lone Number and Hold Bid pass. Wall Go classic fails its target and is recorded in the report and an inbox suggest, as the exit criterion allows.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "unit",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T303-integration-final-gate",
+          "scenario": "Full build, pnpm test and e2e on the integrated candidate",
+          "steps": [
+            "Run the shared final gate on the integration candidate"
+          ],
+          "expected": "All suites pass",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Builds, integration and full suites belong to the shared final gate. This unit has no integration candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T294-picker-art",
+          "scenario": "Open the game picker from a lobby with a 16-character host name and inspect the bundle selector and legend list across all three themes.",
+          "steps": [
+            "At 390×844, 390×664, 844×390, 1024×768, and 1280×800, open the picker from a lobby with a 16-character host name.",
+            "In the default theme, inspect both bundle covers and open 1·2 레전드 게임. Inspect 하나와 스물, 외로운 숫자, 버티는 손, and 벽바둑 (시즌 2 규칙).",
+            "Repeat in the terminal and editor themes. Clear the network log before entering the picker and check for cover and frame requests while opening both steps."
+          ],
+          "expected": "The default theme shows both generated covers with live titles and four framed legend cards with readable season, episode, match, and induction text. The terminal and editor themes keep the same layout and text with CSS borders and tiles and make no requests for picker artwork. All controls and text remain reachable at every viewport.",
+          "observed": "Browser observation and network inspection are pending.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Computer-use tools were unavailable in this unit.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T302-table-layout-and-private-draft",
+          "scenario": "여섯 자리와 16자 이름으로 하나와 스물의 화면 배치, 공개 정보, 비공개 수식 편집을 확인합니다.",
+          "steps": [
+            "통합 후보에서 여섯 자리 방을 열고 390×844, 390×664, 844×390, 1024×768, 1280×800에서 베팅과 수식 입력 화면을 확인합니다. 터미널 테마에서도 반복합니다.",
+            "참가자와 관전 화면에서 판돈, 자리별 칩, 목표 20과 1, 베팅 한도, 차례와 공개 시계를 확인합니다.",
+            "루트를 숫자 바로 앞에 놓고 스윙의 하이와 로우를 번갈아 편집합니다. 카드 순서가 잘못된 식을 제출한 뒤 제출자와 상대 화면을 비교합니다."
+          ],
+          "expected": "요청한 크기와 테마에서 스크롤 없이 테이블 정보와 조작부를 사용할 수 있습니다. 루트는 바로 뒤 숫자 한 장에 적용되고, 스윙의 두 식은 각각 유지됩니다. 거절 사유는 제출자에게만 표시되고 카드 순서는 유지됩니다.",
+          "observed": "",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "이 단위에는 컴퓨터 사용 도구가 없습니다. 호스트가 확정된 통합 후보에서 확인합니다.",
+          "replaces": [
+            "T302-AC2-viewport-and-private-draft-e2e"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T305-table-layout",
+          "scenario": "7인 외로운 숫자 테이블의 두 장 내기, 한 장 남기기, 공개와 다음 라운드",
+          "steps": [
+            "고정된 통합 후보에서 16자 이름을 포함한 7인 방을 만들고 외로운 숫자를 시작한다.",
+            "390×844, 390×664, 844×390, 1024×768, 1280×800에서 기본 테마와 터미널 테마를 확인한다.",
+            "두 장을 내고 한 장을 남긴 뒤 공개를 확인한다. 다음 라운드에서 내 손패와 쉬는 카드를 확인한다.",
+            "각 크기에서 현재 단계, 공개 시계, 라운드와 다음 생존 라운드, 모든 자리의 쓴 카드·점수·표식이 보이며 스크롤 없이 조작할 수 있는지 확인한다."
+          ],
+          "expected": "두 단계에서 공개 시계와 각 자리의 선택 상태를 읽을 수 있다. 모든 자리의 두 슬롯, 쓴 카드, 점수와 표식이 보인다. 내 손패와 쉬는 카드는 내 화면에서 확인할 수 있다. 두 테마 모두 이름과 조작부가 한 화면에 들어오고 플레이 중 스크롤이 생기지 않는다.",
+          "observed": "",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "이 단위에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정된 통합 후보에서 검수합니다.",
+          "replaces": [
+            "T305 viewport and theme Playwright coverage"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T307-table-interaction",
+          "scenario": "Play 버티는 손 with six seats and a 16-character player name in both the illustrated and terminal themes.",
+          "steps": [
+            "At 390×844, 390×664, 844×390, 1024×768, and 1280×800, inspect the public clock, elapsed board, seat names, victory markers, and hold button in both themes.",
+            "Press and release the hold button with a pointer and with Space. Include a pointer release outside the button.",
+            "During separate holds, cancel the pointer, move focus away, and hide the page. Inspect the outgoing release and visibility messages against the input events.",
+            "Keep at least two seats holding past the count. Verify that the elapsed board advances in tenths, the auction result names only its winner, and remaining budgets first appear in the final ranking."
+          ],
+          "expected": "The table fits without scrolling, the public clock reads at a glance, and both themes preserve the same game information. Hold and release send within one frame. Pointer cancellation and blur release the hold, and hiding the page also sends the hidden visibility message. The auction announces only the winner and keeps budgets private until the final ranking.",
+          "observed": "No browser interaction was observed in this unit.",
+          "evidence": [
+            "Task commit 42d2d7ae513a1d36972f9e5b854c6d9b3f1ec7b2. T307 is archived as done@261209, its STATE row is absent, and spec lint reported zero errors.",
+            "Typecheck, 27 focused unit tests, scoped formatting, ESLint after a type declaration fix, and atlas validation passed. Playwright discovered one scenario each in Chromium and WebKit. Browser execution is deferred to CI.",
+            "The task scope records the required PlayRoom wiring. In the CI scenario, the second player lifts after the count because the server settles immediately when only one hand remains at the boundary."
+          ],
+          "status": "not-run",
+          "reason": "This unit has no computer-use tool. The host must observe the fixed integration candidate.",
+          "replaces": [
+            "hold-bid-viewport-theme-e2e",
+            "hold-bid-input-cancellation-e2e"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "The single CI browser scenario checks that both seats receive the same outcome. The agent check covers viewport fit, theme behavior, input timing, cancellation, and privacy."
         }
       ],
       "verificationCommands": [],
