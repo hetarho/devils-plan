@@ -4271,10 +4271,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-gradart-4d1ccd6d",
-      "head": "c93eef966128c10726f510058599329d31b576a4",
+      "head": "4ca106c63eabac00600da35e8cbddf328db4bfc1",
       "land": "main",
       "status": "working",
-      "at": "2026-12-09T14:43:59.504Z",
+      "at": "2026-12-09T15:04:55.368Z",
       "agentChecks": [
         {
           "id": "T321-atlas-art",
@@ -4361,6 +4361,133 @@
           "owner": "host",
           "candidate": null,
           "duplicationReason": "Adds no automated e2e. It is the task's own computer-use acceptance and stands in for no existing e2e coverage."
+        },
+        {
+          "id": "T327-F1-F8-plaque",
+          "scenario": "The duel-plaque picture sits only behind the score line, fits its box, is never clipped, and the score stays on one line with ellipsised names at 390 width",
+          "steps": [
+            "Run the scratch probe kit (zz-look.spec.ts) in Chromium with a 16-char Korean and a 16-char Latin name",
+            "Read metrics.json plaque/plaqueArt boxes and clipped list at 390×844, 390×664, 844×390, 1024×768, 1280×800"
+          ],
+          "expected": "plaque art box equals the score line box plus frame margin, no clipped gradation element, data-match-score on one line",
+          "observed": "plaque art equals the score box at every size (258×38 at 390, 331×27 at 844×390, 460×38 at 1024/1280); clipped empty; spill empty; names ellipsised at 390",
+          "evidence": [
+            "scratchpad shots/metrics.json (scratch-only, not committed)",
+            "scratchpad shots/f-reveal-default-host-390x844.png",
+            "scratchpad shots/f-reveal-default-host-844x390.png"
+          ],
+          "status": "pass",
+          "reason": "observed by the implementing session at task stage with the probe kit",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementing session",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T327-F4-plates",
+          "scenario": "Each seat plate is sized to its text and holds name and status line inside the picture at five viewports",
+          "steps": [
+            "Run the probe with 16-char Korean and Latin names",
+            "Read plates boxes and name/line widths per viewport"
+          ],
+          "expected": "plate box contains one-line name with ellipsis and the status line",
+          "observed": "plates 205×43 / 146×43 / 114×43 at 390, 1024, 1280 and 147×31 / 105×31 / 82×31 at 844×390; name and line inside the plate box",
+          "evidence": [
+            "scratchpad shots/metrics.json (scratch-only)",
+            "scratchpad shots/e-other-sees-stand-default-host-1280x800.png"
+          ],
+          "status": "pass",
+          "reason": "observed by the implementing session at task stage",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementing session",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T327-F5-F7-labels",
+          "scenario": "Stand captions are one line with ellipsis under their own cup; shade labels and shades-left row are at least 12px at 390 and 14px at 1024+",
+          "steps": [
+            "Run the probe and read captions boxes, shadeFont and leftFont per viewport"
+          ],
+          "expected": "captions single-line ellipsis without overlap; shade and shades-left font 12px at 390, 14px at 1024 and up",
+          "observed": "captions 40-100px wide with ellipsis, no overlap; shade 12px (390, 844) and 14px (1024, 1280); shades-left 12px and 14px",
+          "evidence": [
+            "scratchpad shots/metrics.json (scratch-only)",
+            "scratchpad shots/f-reveal-default-host-390x844.png"
+          ],
+          "status": "pass",
+          "reason": "observed by the implementing session at task stage",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementing session",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T327-integration-observation",
+          "scenario": "Final observation of the Gradation table header on the integration candidate",
+          "steps": [
+            "Open a Gradation duel on the integrated build at 390×844, 844×390, 1024×768 and 1280×800 in the default and terminal themes"
+          ],
+          "expected": "plaque, plates, captions and labels as accepted above, page never scrolls",
+          "observed": "not run in this unit: no integration candidate observed",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "integration stage belongs to the capable host",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": "-"
+        },
+        {
+          "id": "T328-fit-probe",
+          "scenario": "Gradation duel fills the table at five viewports through a whole duel (F2, F3, F6, whole-review sizes), default theme plus terminal theme, with a 16-character Korean host, a 16-character Latin guest and a computer seat",
+          "steps": [
+            "Commit the work, unpack it with git archive into the session scratch and link node_modules (T327 probe kit)",
+            "Run zz-look.spec.ts (Chromium) with an added size readout: arranging, tray of 30, waiting setup, my turn, the rival's view of the stand, reveal, waiting play, next duel, terminal theme",
+            "Read metrics.json (pageScroll*, scrollers, clipped, small, spill, sizes) and open the 390×844, 390×664, 844×390, 1280×800 and terminal 390×844 PNGs"
+          ],
+          "expected": "No page scroll; scrollers and clipped empty; small only the shell's 게임 정보; my cups ≥64px at 1280×800; duel group ≥85% of the limiting dimension at 1024 and 1280; pressed controls ≥44px at 390 widths and ≥36px at 844×390; 844×390 laid out sideways with no board-stage scroll; bottom band ≤15% at 390×844",
+          "observed": "Run 14 on 0aa81f80 (the final commit 4854e0d0 differs only in a doc comment): 37 measurements clean, no zoom. 390×844: cup 45, cube 56, drop 70×56, 96% width, band 5-8%. 390×664: 45, 56, 70×56, band 2-4%. 844×390 landscape: 42, 42, 53×42, 98% width, no scroll. 1024×768: 56, 70, 88×70, 98% width. 1280×800: 65, 81, 101×81, 98% width. Terminal 390×844 47/58, 1280×800 68/85. Not measured: waiting phases at 390×844. Close button label wraps one syllable per line at 390 widths.",
+          "evidence": [
+            "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots14/metrics.json",
+            "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots14/b-tray30-default-host-390x664.png",
+            "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-gradart-4d1ccd6d/af835ff7-211d-4c5a-b49b-28461441e0b9/scratchpad/shots0/metrics.json"
+          ],
+          "status": "pass",
+          "reason": "task-stage probe by the implementing session",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "implementing session",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T328-final-observation",
+          "scenario": "Final observation of the gradation table fit (F1-F8 closed) on the integration candidate",
+          "steps": [
+            "On the integration candidate, play one gradation duel through arranging, my turn, the rival's stand view, reveal and the next duel at 390×844 (including the waiting phases), 390×664, 844×390, 1024×768 and 1280×800",
+            "Check no page or inner scroll, nothing clipped, pressed controls at their floors, the sideways layout at 844×390, and the terminal theme"
+          ],
+          "expected": "The T328 acceptance holds on the integration candidate",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "integration-stage observation belongs to the capable host on the fixed candidate",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
         }
       ],
       "verificationCommands": [],
