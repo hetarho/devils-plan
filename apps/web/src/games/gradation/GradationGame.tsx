@@ -510,7 +510,9 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   const draw = (cup: number, big: number) => {
     node.style.setProperty('--grad-cup', `${String(cup)}px`);
     node.style.setProperty('--grad-big', `${String(big)}px`);
-    node.style.setProperty('--grad-cubes', String(cubeColumns(width, big)));
+    const columns = cubeColumns(width, big);
+    node.style.setProperty('--grad-cubes', String(columns));
+    node.dataset.cubes = String(columns);
   };
   // The rows that hold the cups and cubes are what can grow past the width; decorations may overhang harmlessly.
   const rows = Array.from(node.querySelectorAll<HTMLElement>('.grad-duel, .grad-dock'));

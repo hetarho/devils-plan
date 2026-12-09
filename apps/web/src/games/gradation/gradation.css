@@ -609,11 +609,14 @@ button.grad-cup {
 .grad[data-layout='landscape'] .grad-stand {
   min-width: 0;
 }
+/* Two rows of five cubes leave room beside them for the close button; one row of ten puts it underneath. */
+.grad[data-cubes='5'] .grad-dock:has(.grad-cubes),
 .grad[data-layout='landscape'] .grad-dock:has(.grad-cubes) {
   grid-template-columns: auto auto;
   align-items: center;
   column-gap: 10px;
 }
+.grad[data-cubes='5'] .grad-dock .grad-prompt,
 .grad[data-layout='landscape'] .grad-dock .grad-prompt {
   grid-column: 1 / -1;
 }
