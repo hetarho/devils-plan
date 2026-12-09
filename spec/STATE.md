@@ -48,7 +48,6 @@
 | T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
 | T293 | Bundle step before the game list: 1·2 레전드 게임 or 데블스 플랜 3 | GAMES PLAY ARCH | - | todo | - |
 | T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
-| T295 | Legend evidence report: praise, episode and mechanics of the four entries | GAMES ARCH | - | todo | - |
 | T296 | Wall Go season 2 rules as a legend entry | GAMES ARCH | T293 T295 | todo | - |
 | T297 | Nine Men's Morris engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
 | T298 | Nine Men's Morris table: board and piece art, Wall Go look, e2e spec | DESIGN PLAY GAMES ARCH | T297 T294 | todo | - |
@@ -59,5 +58,5 @@
 | T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T297 T299 T301 | todo | - |
 
 ## next
-- gusta-implement-task T293 T295
+- gusta-implement-task T293
 - gusta-implement-task T271
