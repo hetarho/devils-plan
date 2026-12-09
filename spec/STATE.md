@@ -46,7 +46,6 @@
 | T291 | Compare behavior across the expanded word score edition | GAMES | T290 | todo | - |
 | T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
 | T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
-| T301 | 하나와 스물 engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
 | T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 | todo | - |
 | T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T301 T304 T306 | todo | - |
 | T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 | todo | - |
@@ -64,7 +63,8 @@
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
 
 ## next
-- gusta-implement-task T294 T301
+- gusta-implement-task T303
+- gusta-implement-task T294
 - gusta-implement-task T271
 - gusta-implement-task T320 T321
 - gusta-implement-task T313
