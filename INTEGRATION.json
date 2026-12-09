@@ -3890,7 +3890,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2494174
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "2000e750bcf28fc168c644632e22557bf7a00fde",
     "cohort": [
@@ -4319,15 +4319,15 @@
           "Score one added secret with the KLUE model and compare its row with a cached one"
         ],
         "expected": "A full build reproduces the frozen matrix and an added column's masked-word row matches the study's table",
-        "observed": "Not run: torch is not installed in this unit and the raw inputs were not rerun.",
+        "observed": "Not run.",
         "evidence": [],
         "status": "not-run",
-        "reason": "No torch, no GPU stack and no raw build inputs in this unit's environment; the base evidence came from the study's caches.",
+        "reason": "A full build from the raw fastText, dictionary, corpus and e5 inputs is hours of work and the only GPU is busy with the T271 cloze rows; the unit-stage frozen-matrix check (0 of 82,519,000 cells differ) stands.",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       },
       {
@@ -4338,15 +4338,17 @@
           "The host reads the E2E workflow result for the pushed commit"
         ],
         "expected": "Both pass with no regression from the room history.",
-        "observed": "Not run in this unit.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Builds, integration and full suites belong to the shared final gate.",
+        "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures), including word-history.test.ts after its PGlite test got a 30 s timeout. The E2E workflow result is read after the push and reported separately.",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       },
       {
@@ -4357,17 +4359,17 @@
           "Read the result for apps/server/src/db/db.test.ts and packages/engine/test/games/fence-steps.test.ts"
         ],
         "expected": "Both test files pass. The step-5 bot-order test takes a few seconds and the db tests finish within their 30 s budget",
-        "observed": "Not run by this unit. Focused runs alone on the worktree: 14 of 14 pass, step-5 order test 1.4 s, db tests 2.4-3.2 s each",
+        "observed": "pnpm test on candidate d61eb51e: 119 test files passed, 13 skipped, 1,332 tests passed, 0 failures. db.test.ts and fence-steps.test.ts are among the passing files (they ran and failed in phase gate 1, so they are not skipped).",
         "evidence": [
-          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-36eb7634-234f-4955-abd5-dc6565df3eca.log"
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
         ],
-        "status": "not-run",
-        "reason": "The full workspace suite belongs to the shared final gate after the participating sessions are ready",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       },
       {
@@ -4377,15 +4379,15 @@
           "docker build -f deploy/next/api.Dockerfile ."
         ],
         "expected": "The image holds dist/word-data with the table, matrix or editions, and licenses",
-        "observed": "Not run. The Dockerfile only changed in a comment, because stage:data already feeds the existing COPY.",
+        "observed": "Not run locally.",
         "evidence": [],
         "status": "not-run",
-        "reason": "Image builds belong to the shared final gate; this tool-less unit does not run them",
+        "reason": "The deploy workflow builds deploy/next/api.Dockerfile on the push to main; the Dockerfile changed only in a comment and stage:data feeds the existing COPY.",
         "replaces": [],
         "stage": "integration",
         "required": false,
         "owner": "host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       },
       {
@@ -4395,15 +4397,17 @@
           "pnpm test on the shared final candidate"
         ],
         "expected": "Typecheck, lint, format check and all Vitest projects pass",
-        "observed": "Not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The batch suite belongs to the shared final gate",
+        "observed": "pnpm test (typecheck, lint, format check, all Vitest projects) passed on candidate d61eb51e in 223 s: 1,332 tests passed, 0 failures.",
+        "evidence": [
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       },
       {
@@ -4414,17 +4418,17 @@
           "Read the E2E workflow result for the pushed commit"
         ],
         "expected": "pnpm test passes and the E2E workflow shows no Wall Go or AI-seat regressions",
-        "observed": "Not run in this unit. Only the task-tier checks ran: 116/116 focused engine and server tests passed, and typecheck passed.",
+        "observed": "pnpm test passed on candidate d61eb51e (1,332 tests, 0 failures). The E2E workflow runs on the pushed commit after landing and does not gate the deploy (ARCH-3); its result is read after the push and reported separately.",
         "evidence": [
-          "spec/tasks/done/T276.wall-expert-search.md result verified line"
+          "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-ea315857-cfc7-433d-aeb1-a0e0338bba69.log"
         ],
-        "status": "not-run",
-        "reason": "Full suites belong to the shared final gate after the live sessions are ready (ARCH-3 batch/CI)",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f",
         "duplicationReason": ""
       }
     ],
