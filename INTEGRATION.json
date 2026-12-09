@@ -3551,8 +3551,8 @@
       "branch": "gusta-session-start-wallmcts-2a4899d9",
       "head": "32d360f1bbfc80945b843dd08de260d27d4d0908",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T04:27:58.797Z",
+      "status": "ready",
+      "at": "2026-12-09T04:28:02.761Z",
       "agentChecks": [
         {
           "id": "T275-lab-parity",
