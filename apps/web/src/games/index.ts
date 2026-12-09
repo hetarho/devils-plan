@@ -17,6 +17,7 @@ export const CUSTOM_SCREENS = Object.freeze([
   'symmetric',
   'spot-diff',
   'garden',
+  'gradation',
 ] as const);
 export type CustomScreen = (typeof CUSTOM_SCREENS)[number];
 
