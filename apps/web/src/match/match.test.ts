@@ -1,9 +1,9 @@
-import { GAMES } from '@archive/engine';
+import { GAMES, loadEngine } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { CUSTOM_SCREENS, SCREENS, screenFor } from '../games/index.ts';
 import { HIT, PROPS, artFor, crop, frameAt } from './match-art.ts';
 import { accepts, informative, looks, relocated } from './match-model.ts';
-import type { Look } from './match-model.ts';
+import type { Look, Model } from './match-model.ts';
 
 // The pure decisions of the ported match renderer (T166): which picture a move gets (DESIGN-11), which pieces
 // moved between two drawings, which board is only consulted, and which screen each catalogue game uses.
@@ -72,6 +72,21 @@ describe('match model', () => {
     expect(informative({ label: '순위', cells: [{ action: { type: 'pick' } }] })).toBe(false);
     expect(informative({ label: '기록', keep: true, cells: [] })).toBe(false);
     expect(informative({ label: '판', role: 'info', cells: [] })).toBe(true);
+  });
+
+  it('submits a 외로운 숫자 pair as the renderer does: the held card dropped on a second card', async () => {
+    // T311: the generic screen has no multi-pick; a pair is a drag that ends on a drop, merged into one payload.
+    const engine = await loadEngine('lone-number');
+    const seats = [1, 2, 3].map((n) => ({ name: `자리${String(n)}`, bot: false }));
+    const { state } = engine.create({}, 4, seats, 0);
+    const view = engine.view(state, 0) as { groups: { controls: Model[] }[] };
+    const cards = view.groups[0]?.controls ?? [];
+    expect(cards).toHaveLength(8);
+    const [held, target] = cards;
+    expect(held?.drag && accepts(target, held.drag)).toBe(true);
+    const payload = { ...held?.drag, ...target?.drop };
+    const result = engine.act(state, 0, payload, 0);
+    expect('reason' in result).toBe(false);
   });
 
   it('takes a drop only from the places it names', () => {

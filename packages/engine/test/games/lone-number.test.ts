@@ -475,6 +475,54 @@ describe('lone-number hidden information', () => {
   });
 });
 
+describe('lone-number screen', () => {
+  interface Handle {
+    drag?: Record<string, unknown>;
+    drop?: Record<string, unknown>;
+    action?: unknown;
+  }
+  const groupsOf = (state: LoneState, seat: number) =>
+    (engine.view(state, seat) as { groups: { label: string; controls: Handle[] }[] }).groups;
+
+  it('puts out two cards as a drag from one hand card dropped on another, the way the generic screen submits a pair', () => {
+    const state = start(3, 4);
+    const [hand] = groupsOf(state, 0);
+    expect(hand?.label).toBe('내 손패');
+    expect(hand?.controls).toHaveLength(8);
+    // every card can start the pair and complete it, and nothing waits on a handle the screen does not know
+    for (const card of hand?.controls ?? []) {
+      expect(card.drag).toMatchObject({ type: 'putOut' });
+      expect(card.drop).toBeDefined();
+      expect(card.action).toBeUndefined();
+    }
+    const [first, second] = hand?.controls ?? [];
+    const pair = { ...first?.drag, ...second?.drop } as LoneAction;
+    expect(pair).toEqual({ type: 'putOut', left: 1, right: 2 });
+    const next = accept(state, 0, pair);
+    expect(seatAt(next, 0).out).toEqual([1, 2]);
+    expect(groupsOf(next, 0)).toEqual([]);
+    // the card dropped on itself is no pair
+    expect(refusal(state, 0, { ...first?.drag, ...first?.drop })).toBe(
+      '서로 다른 카드 두 장을 골라 주세요.',
+    );
+  });
+
+  it('keeps one of the two put-out cards with a plain action', () => {
+    let state = start(3, 4);
+    state = accept(state, 0, { type: 'putOut', left: 3, right: 6 });
+    state = accept(state, 1, { type: 'putOut', left: 1, right: 2 });
+    state = accept(state, 2, { type: 'putOut', left: 4, right: 5 });
+    const [keep] = groupsOf(state, 0);
+    expect(keep?.label).toBe('남길 카드');
+    expect(keep?.controls.map((card) => card.action)).toEqual([
+      { type: 'keep', card: 3 },
+      { type: 'keep', card: 6 },
+    ]);
+    const next = accept(state, 0, keep?.controls[1]?.action as LoneAction);
+    expect(seatAt(next, 0).kept).toBe(6);
+  });
+});
+
 describe('lone-number bots', () => {
   it.each([3, 7])('finishes an all-bot table of %i at beginner and at expert', (count) => {
     for (const level of ['beginner', 'expert'] as const) {

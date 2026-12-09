@@ -578,12 +578,18 @@ function view(game: LoneState, viewer: Viewer): LoneView {
   }));
   const groups: Record<string, unknown>[] = [];
   if (mine && game.phase === 'out' && !mine.out) {
+    // The generic screen submits a pair as a drag that ends on a drop: the first card pressed is held as `left`
+    // and the second card it is dropped on completes `putOut` with `right` (the same card only releases the hold).
     groups.push({
       label: '내 손패',
       style: 'lone-number-hand',
       keep: true,
-      pick: { type: 'putOut', count: 2 },
-      controls: mine.hand.map((card) => ({ text: String(card), label: String(card), card })),
+      controls: mine.hand.map((card) => ({
+        text: String(card),
+        label: String(card),
+        drag: { type: 'putOut', left: card },
+        drop: { right: card },
+      })),
     });
   } else if (mine && game.phase === 'keep' && mine.kept === null && mine.out) {
     groups.push({
@@ -619,7 +625,7 @@ function view(game: LoneState, viewer: Viewer): LoneView {
     dueAt: game.phase === 'finished' ? undefined : game.dueAt,
     help:
       game.phase === 'out'
-        ? '손패에서 두 장을 골라 뒷면으로 내세요. 모두 내면 한꺼번에 공개돼요.'
+        ? '손패에서 카드 한 장을 누르고 다른 한 장을 누르면 두 장이 뒷면으로 나가요. 모두 내면 한꺼번에 공개돼요.'
         : game.phase === 'keep'
           ? '낸 두 장 가운데 한 장만 남기세요. 겹친 숫자는 무효이고, 남은 가장 낮은 숫자가 이겨요.'
           : '남긴 카드는 쓴 카드가 되고, 나머지 한 장은 한 라운드 쉬었다가 돌아와요.',
