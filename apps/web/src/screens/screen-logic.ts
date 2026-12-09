@@ -8,6 +8,7 @@ import type {
 } from '@archive/contracts';
 import {
   BOT_LEVELS,
+  BUNDLES,
   DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
   LEVEL_LABELS,
@@ -223,6 +224,8 @@ export function pieceSummary(view: RoomView, self: PlayerView | undefined, bonus
 // ---- the game picker -------------------------------------------------------------------------
 
 export interface PickerChoice {
+  /** The bundle chosen in the first step (GAMES-23); '' until chosen. */
+  bundle: string;
   game: string;
   difficulty: string;
   matchVariant: string;
@@ -248,6 +251,8 @@ export interface PickerModel {
   practice: boolean;
   count: number;
   participants: number | null;
+  /** The chosen bundle id, '' until chosen. */
+  bundle: string;
   /** The chosen game id, '' once a table change makes it unavailable. */
   game: string;
   variantEnabled: boolean;
@@ -268,14 +273,16 @@ export interface PickerModel {
 
 export function pickerModel(
   view: RoomView,
-  choice: Pick<PickerChoice, 'game' | 'matchVariant' | 'observe'>,
+  choice: Pick<PickerChoice, 'bundle' | 'game' | 'matchVariant' | 'observe'>,
   admin = false,
 ): PickerModel {
   const practice = view.mode === 'practice';
   const count = pickerCount(view, practice);
   const participants = practice ? null : count;
   const chosen = GAME_BY_ID.get(choice.game);
-  const game = chosen && gameAvailable(chosen, participants) ? chosen : undefined;
+  // A game outside the chosen bundle is not chosen (GAMES-2).
+  const game =
+    chosen?.bundle === choice.bundle && gameAvailable(chosen, participants) ? chosen : undefined;
   const variantEnabled = game?.id === RECT_SUM_ID;
   const exileEnabled = practice || (count >= 2 && count <= 3);
   const variant = variantEnabled && exileEnabled ? choice.matchVariant : '';
@@ -288,6 +295,7 @@ export function pickerModel(
     practice,
     count,
     participants,
+    bundle: BUNDLES.some(({ id }) => id === choice.bundle) ? choice.bundle : '',
     game: game?.id ?? '',
     variantEnabled,
     exileEnabled,
@@ -341,8 +349,10 @@ export function startPayload(
   view: Pick<RoomView, 'settings'>,
 ) {
   const bots = pickerBots(view, choice, admin, model);
+  const entry = GAME_BY_ID.get(model.game);
   return {
-    game: model.game,
+    // A legend entry built on another game's engine starts that engine, with its variant (GAMES-23).
+    game: entry?.engine ?? model.game,
     // A game without steps sends no step (GAMES-21).
     ...(hasSteps(model.game) && {
       difficulty: toGameLevel(choice.difficulty) ?? DEFAULT_GAME_LEVEL,
@@ -350,6 +360,7 @@ export function startPayload(
     ...(model.botSeats > 0 && { bots }),
     ...(model.observe && { observe: true }),
     ...(model.variantEnabled && model.variant !== '' && { matchVariant: model.variant }),
+    ...(entry?.variant !== undefined && { matchVariant: entry.variant }),
   };
 }
 

@@ -3,6 +3,7 @@ import legacy from '../test/fixtures/catalog.json' with { type: 'json' };
 import { BOT_LEVEL_IDS, BOT_LEVELS } from './bots.ts';
 import {
   BROADCAST_ROUNDS,
+  BUNDLES,
   GAME_BY_ID,
   GAMES,
   GOMOKU_ID,
@@ -10,6 +11,7 @@ import {
   ROULETTE_ID,
   WALL_ID,
   gameOrigin,
+  gamesOf,
   practiceSeatCount,
   seatLimit,
 } from './catalog.ts';
@@ -39,7 +41,40 @@ const game = (id: string) => {
 
 describe('catalogue', () => {
   it('keeps every entry, order, seat limit, format and multiplayer-only flag', () => {
-    expect(plain(GAMES)).toEqual(legacy.games);
+    // The bundle and season fields are new (GAMES-23); the recorded fields stay as they were.
+    const added = new Set(['bundle', 'season', 'engine', 'variant', 'inducted']);
+    const recorded = plain(GAMES).map((entry) =>
+      Object.fromEntries(Object.entries(entry).filter(([key]) => !added.has(key))),
+    );
+    expect(recorded).toEqual(legacy.games);
+  });
+
+  it('puts every current game in 데블스 플랜 3 and leaves the legend list ready', () => {
+    expect(GAMES.every((entry) => entry.bundle === 'season3' && entry.season === 3)).toBe(true);
+    expect(gamesOf('season3')).toEqual(GAMES.filter((entry) => entry.bundle === 'season3'));
+    expect(gamesOf('season3').map((entry) => entry.id)).toEqual(
+      legacy.games.map((entry) => entry.id),
+    );
+    expect(gamesOf('legend').every((entry) => entry.bundle === 'legend')).toBe(true);
+  });
+
+  it('lists the two bundles in picker order with title, intro and cover', () => {
+    expect(BUNDLES.map(({ id, title }) => [id, title])).toEqual([
+      ['legend', '1·2 레전드 게임'],
+      ['season3', '데블스 플랜 3'],
+    ]);
+    for (const bundle of BUNDLES) {
+      expect(bundle.intro).not.toBe('');
+      expect(bundle.cover).toBe(`/assets/covers/bundle-${bundle.id}.webp`);
+    }
+  });
+
+  it('reads a legend origin with its season and leaves a season 3 origin as it was', () => {
+    const entry = game('shelf');
+    expect(gameOrigin(entry)).toBe('2화 · 감옥 매치');
+    expect(
+      gameOrigin({ ...entry, bundle: 'legend', season: 1, episode: 10, match: '6일차 메인 매치' }),
+    ).toBe('시즌 1 · 10화 · 6일차 메인 매치');
   });
 
   it('keeps the id constants and regulation rounds', () => {

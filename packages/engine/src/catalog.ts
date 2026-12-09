@@ -80,7 +80,42 @@ export interface Game {
   readonly cover: string;
   readonly minSeats: number;
   readonly format: string;
+  /** The bundle the picker lists the game under (GAMES-23). */
+  readonly bundle: BundleId;
+  /** The season of the reference match; every season 3 row says 3. */
+  readonly season: 1 | 2 | 3;
+  /** The engine that plays a legend entry built on another game's engine; absent where the entry's id is the engine. */
+  readonly engine?: string;
+  /** The variant of that engine the entry starts, sent as `matchVariant`. */
+  readonly variant?: string;
+  /** The induction line of a legend entry: why the match is in the hall of fame. */
+  readonly inducted?: string;
 }
+
+export type BundleId = 'season3' | 'legend';
+
+export interface Bundle {
+  readonly id: BundleId;
+  readonly title: string;
+  readonly intro: string;
+  readonly cover: string;
+}
+
+/** The bundles in picker order (GAMES-23). */
+export const BUNDLES: readonly Bundle[] = Object.freeze([
+  Object.freeze({
+    id: 'legend',
+    title: '1·2 레전드 게임',
+    intro: '시즌 1과 2에서 시청자와 평론가가 칭찬한 매치를 사이트의 규칙으로 즐겨요.',
+    cover: '/assets/covers/bundle-legend.webp',
+  }),
+  Object.freeze({
+    id: 'season3',
+    title: '데블스 플랜 3',
+    intro: '시즌 3의 매치를 방송에 나온 순서대로 즐겨요.',
+    cover: '/assets/covers/bundle-season3.webp',
+  }),
+]);
 
 type GameRow = readonly [string, number, string, string, string, number];
 
@@ -303,8 +338,26 @@ const rows: readonly GameRow[] = [
   ],
 ];
 
-export const GAMES: readonly Game[] = Object.freeze(
-  rows.map(([id, episode, match, name, description, seats]) =>
+/** A legend entry: a match of season 1 or 2, inducted with its reason (GAMES-23). */
+interface LegendRow {
+  readonly id: string;
+  readonly season: 1 | 2;
+  readonly episode: number;
+  readonly match: string;
+  readonly name: string;
+  readonly description: string;
+  readonly seats: number;
+  readonly minSeats: number;
+  readonly inducted: string;
+  readonly engine?: string;
+  readonly variant?: string;
+}
+
+// The legend entries are added by the tasks that build their engines, in season and episode order.
+const legendRows: readonly LegendRow[] = [];
+
+const season3Games: readonly Game[] = rows.map(
+  ([id, episode, match, name, description, seats]): Game =>
     Object.freeze({
       id,
       episode,
@@ -315,9 +368,26 @@ export const GAMES: readonly Game[] = Object.freeze(
       cover: id === 'cube-count' ? '/assets/cube-cover.webp' : `/assets/covers/${id}.webp`,
       minSeats: multiplayerOnly.has(id) ? 2 : 1,
       format: formats[id] ?? '',
+      bundle: 'season3',
+      season: 3,
     }),
-  ),
 );
+
+const legendGames: readonly Game[] = legendRows.map((row): Game =>
+  Object.freeze({
+    ...row,
+    cover: `/assets/covers/${row.id}.webp`,
+    format: formats[row.id] ?? '',
+    bundle: 'legend',
+  }),
+);
+
+export const GAMES: readonly Game[] = Object.freeze([...season3Games, ...legendGames]);
+
+/** The games of one bundle in catalogue order. */
+export function gamesOf(bundle: BundleId): readonly Game[] {
+  return GAMES.filter((game) => game.bundle === bundle);
+}
 
 export const GAME_BY_ID: ReadonlyMap<string, Game> = new Map(GAMES.map((game) => [game.id, game]));
 
@@ -354,5 +424,6 @@ export function seatLimit(games: readonly string[]): number {
 }
 
 export function gameOrigin(game: Game): string {
-  return `${String(game.episode)}화 · ${game.match}`;
+  const origin = `${String(game.episode)}화 · ${game.match}`;
+  return game.bundle === 'legend' ? `시즌 ${String(game.season)} · ${origin}` : origin;
 }

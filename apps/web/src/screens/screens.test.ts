@@ -1,4 +1,5 @@
 import { AI_BOTS } from '@archive/contracts';
+import type { Game } from '@archive/engine';
 import { GAME_BY_ID, GAMES, GAME_LEVEL_IDS, LEVEL_LABELS, levelRows } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { lobbyView } from '../net/fake-server.ts';
@@ -30,6 +31,7 @@ import { groupRows } from './LevelSummary.tsx';
 // The entry, room list, lobby and picker decisions (T164), over small plain-data views.
 
 const choice = (patch: Partial<PickerChoice> = {}): PickerChoice => ({
+  bundle: 'season3',
   game: '',
   difficulty: '3',
   matchVariant: '',
@@ -198,6 +200,48 @@ describe('game picker', () => {
     expect(
       startPayload(exile, choice({ game: 'rect-sum', matchVariant: 'exile' }), false, view),
     ).toMatchObject({ matchVariant: 'exile', bots: ['normal'] });
+  });
+
+  it('chooses a game only inside the chosen bundle and starts a legend entry by its engine (GAMES-23)', () => {
+    const view = withBots('practice', 1, 1);
+    // A season 3 game outside the chosen bundle, or with no bundle chosen yet, is not chosen.
+    expect(pickerModel(view, choice({ bundle: 'legend', game: 'shelf' }))).toMatchObject({
+      bundle: 'legend',
+      game: '',
+    });
+    expect(pickerModel(view, choice({ bundle: '', game: 'shelf' }))).toMatchObject({
+      bundle: '',
+      game: '',
+    });
+    const season3 = pickerModel(view, choice({ game: 'shelf' }));
+    expect(season3).toMatchObject({ bundle: 'season3', game: 'shelf' });
+    expect(startPayload(season3, choice({ game: 'shelf' }), false, view)).toEqual({
+      game: 'shelf',
+      bots: ['normal', 'normal', 'normal'],
+    });
+    // A legend entry on another game's engine sends that engine as the game and its variant.
+    const wall = GAME_BY_ID.get('boundary');
+    if (!wall) throw new Error('boundary is a catalogue game');
+    const legend = {
+      ...wall,
+      id: 'legend-wall',
+      bundle: 'legend' as const,
+      season: 2 as const,
+      engine: 'boundary',
+      variant: 'classic',
+    };
+    // No legend row is catalogued yet, so the entry stands in the shared index for this test only.
+    const index = GAME_BY_ID as Map<string, Game>;
+    index.set(legend.id, legend);
+    try {
+      const model = pickerModel(view, choice({ bundle: 'legend', game: 'legend-wall' }));
+      expect(model).toMatchObject({ game: 'legend-wall', botSeats: 2 });
+      expect(
+        startPayload(model, choice({ bundle: 'legend', game: 'legend-wall' }), false, view),
+      ).toEqual({ game: 'boundary', bots: ['normal', 'normal'], matchVariant: 'classic' });
+    } finally {
+      index.delete(legend.id);
+    }
   });
 
   it('counts only people in practice, and everyone in a lobby', () => {

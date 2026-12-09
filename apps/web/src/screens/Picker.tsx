@@ -3,12 +3,13 @@ import type { RoomView } from '@archive/contracts';
 import { AI_BOTS } from '@archive/contracts';
 import {
   BOT_LEVELS,
+  BUNDLES,
   DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
   GAME_LEVEL_IDS,
-  GAMES,
   LEVEL_LABELS,
   gameOrigin,
+  gamesOf,
   hasSteps,
 } from '@archive/engine';
 import type { Game } from '@archive/engine';
@@ -31,9 +32,18 @@ import { useScreenEntry } from './useScreenEntry.ts';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
 
+type Step = 'bundles' | 'games' | 'setup';
+const STEPS: readonly Step[] = ['bundles', 'games', 'setup'];
+const HEADINGS: Readonly<Record<Step, string>> = {
+  bundles: 'picker-heading',
+  games: 'games-heading',
+  setup: 'setup-heading',
+};
+
 /**
- * The game picker of a lobby and of practice in two steps (GAMES-2): every game first, then the chosen game
- * with its game and bot levels, its progression, the values the level sets and the start (GAMES-4, GAMES-21).
+ * The game picker of a lobby and of practice in three steps (GAMES-2): the bundle first (GAMES-23), then
+ * every game of it, then the chosen game with its game and bot levels, its progression, the values the level
+ * sets and the start (GAMES-4, GAMES-21).
  */
 export function Picker({
   view,
@@ -49,12 +59,13 @@ export function Picker({
   onNotice: (message: string | null) => void;
 }) {
   const [choice, setChoice] = useState<PickerChoice>({
+    bundle: '',
     game: '',
     difficulty: DEFAULT_GAME_LEVEL,
     matchVariant: '',
     bots: [],
   });
-  const [step, setStep] = useState<'games' | 'setup'>('games');
+  const [step, setStep] = useState<Step>('bundles');
   useScreenEntry('picker-heading');
   const memory = useRef<LevelMemory | undefined>(undefined);
   const model = pickerModel(view, choice, admin);
@@ -69,33 +80,44 @@ export function Picker({
   memory.current = levels;
   // A game the table no longer allows, after someone leaves or joins, returns the host to the list.
   const game = step === 'setup' ? GAME_BY_ID.get(model.game) : undefined;
+  const bundle = BUNDLES.find(({ id }) => id === model.bundle);
+  const shown: Step =
+    game !== undefined ? 'setup' : step !== 'bundles' && bundle ? 'games' : 'bundles';
 
-  // Each step opens at its top with its heading focused; going back focuses the game chosen before.
+  // Each step opens at its top. Going on focuses the new step's heading; going back focuses the card chosen
+  // before, so the host lands where they left.
   const moved = useRef(false);
-  const setup = game !== undefined;
+  const before = useRef<Step>(shown);
   useEffect(() => {
-    if (!moved.current) return;
-    if (setup) {
-      window.scrollTo(0, 0);
-      document.getElementById('setup-heading')?.focus({ preventScroll: true });
-      return;
-    }
-    const card = document.querySelector<HTMLElement>(`.game-choice[data-game="${choice.game}"]`);
+    const from = before.current;
+    before.current = shown;
+    if (!moved.current || from === shown) return;
+    const forward = STEPS.indexOf(shown) > STEPS.indexOf(from);
+    const card = forward
+      ? null
+      : document.querySelector<HTMLElement>(
+          shown === 'games'
+            ? `.game-choice[data-game="${choice.game}"]`
+            : `.game-choice[data-bundle="${choice.bundle}"]`,
+        );
+    if (forward) window.scrollTo(0, 0);
     if (card) {
       card.focus({ preventScroll: true });
       card.scrollIntoView({ block: 'center' });
-    } else document.getElementById('picker-heading')?.focus();
+    } else {
+      document.getElementById(HEADINGS[shown])?.focus({ preventScroll: true });
+    }
     // Only a change of step moves the focus, never a change of setting.
-  }, [setup]);
+  }, [shown]);
   useEffect(() => {
-    if (step === 'setup' && !setup) setStep('games');
-  }, [step, setup]);
-  const go = (next: 'games' | 'setup') => {
+    if (step !== shown) setStep(shown);
+  }, [step, shown]);
+  const go = (next: Step) => {
     moved.current = true;
     setStep(next);
   };
 
-  if (!game) {
+  if (shown === 'bundles') {
     return (
       <section className="screen catalogue-screen" aria-labelledby="picker-heading">
         <button type="button" className="muted-button" id="close-picker" onClick={onBack}>
@@ -111,8 +133,58 @@ export function Picker({
             </p>
           </div>
         </header>
+        <div id="bundle-catalogue" className="game-catalogue" role="group" aria-label="묶음 선택">
+          {BUNDLES.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              className="frame game-choice bundle-choice"
+              data-bundle={entry.id}
+              aria-label={entry.title}
+              aria-describedby={`bundle-intro-${entry.id}`}
+              aria-current={choice.bundle === entry.id || undefined}
+              onClick={() => {
+                setChoice({ ...choice, bundle: entry.id });
+                go('games');
+              }}
+            >
+              <span>
+                <strong className="display-text">{entry.title}</strong>
+                <small id={`bundle-intro-${entry.id}`}>{entry.intro}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (!game) {
+    const listed = bundle ? gamesOf(bundle.id) : [];
+    return (
+      <section className="screen catalogue-screen" aria-labelledby="games-heading">
+        <button
+          type="button"
+          className="muted-button"
+          id="games-back"
+          onClick={() => {
+            go('bundles');
+          }}
+        >
+          ← 묶음 고르기
+        </button>
+        <header className="screen-heading">
+          <div>
+            <h1 id="games-heading" tabIndex={-1}>
+              {bundle?.title ?? model.heading}
+            </h1>
+            <p className="subtle intro" id="games-intro">
+              {bundle?.intro}
+            </p>
+          </div>
+        </header>
         <div id="game-catalogue" className="game-catalogue" role="group" aria-label="게임 선택">
-          {GAMES.map((entry) => (
+          {listed.map((entry) => (
             <GameChoice
               key={entry.id}
               game={entry}
@@ -125,6 +197,7 @@ export function Picker({
             />
           ))}
         </div>
+        {listed.length === 0 && <p className="subtle">아직 이 묶음에 올라온 게임이 없어요.</p>}
       </section>
     );
   }

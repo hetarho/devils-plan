@@ -46,7 +46,6 @@
 | T290 | Audit the complete expanded word score edition | GAMES | T289 | todo | - |
 | T291 | Compare behavior across the expanded word score edition | GAMES | T290 | todo | - |
 | T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
-| T293 | Bundle step before the game list: 1·2 레전드 게임 or 데블스 플랜 3 | GAMES PLAY ARCH | - | todo | - |
 | T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
 | T296 | Wall Go season 2 rules as a legend entry | GAMES ARCH | T293 T295 | todo | - |
 | T301 | 하나와 스물 engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
@@ -58,5 +57,5 @@
 | T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 | todo | - |
 
 ## next
-- gusta-implement-task T293
+- gusta-implement-task T294 T296 T301
 - gusta-implement-task T271

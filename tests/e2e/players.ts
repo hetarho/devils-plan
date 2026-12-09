@@ -66,10 +66,22 @@ export async function addBot(page: Page) {
   await expect(page.getByRole('button', { name: /번 자리 봇 빼기$/ })).toHaveCount(1);
 }
 
-/** The host picks a game by its catalogue name, which opens its settings, and starts it (GAMES-2). */
-export async function startGame(page: Page, game: string) {
+/** The two bundles of the picker's first step by their titles (GAMES-23). */
+export const BUNDLE_TITLES = { season3: '데블스 플랜 3', legend: '1·2 레전드 게임' } as const;
+
+/**
+ * The host picks a bundle (데블스 플랜 3 unless `bundle` says otherwise) and a game by its catalogue name,
+ * which opens its settings, and starts it (GAMES-2).
+ */
+export async function startGame(
+  page: Page,
+  game: string,
+  options: { bundle?: keyof typeof BUNDLE_TITLES } = {},
+) {
   await page.locator('#start-game').click();
   await expect(page.locator('#picker-heading')).toBeVisible();
+  await page.getByRole('button', { name: BUNDLE_TITLES[options.bundle ?? 'season3'] }).click();
+  await expect(page.locator('#games-heading')).toBeVisible();
   await page.getByRole('button', { name: game, exact: true }).click();
   await expect(page.locator('#setup-heading')).toHaveText(game);
   await page.getByRole('button', { name: '선택한 게임 시작' }).click();
@@ -101,7 +113,7 @@ export async function playSpotToResults(page: Page) {
 export async function startRoomGame(
   browser: Browser,
   game: string,
-  options: { label: string; bots?: number },
+  options: { label: string; bots?: number; bundle?: keyof typeof BUNDLE_TITLES },
 ): Promise<{ host: Player; guest: Player; title: string; code: string }> {
   const [host, guest] = await openPlayers(browser, [
     `${options.label}방장`,
@@ -116,7 +128,7 @@ export async function startRoomGame(
     code = await openCasualRoom(host.page, title);
     await joinRoom(guest.page, title);
     for (let bot = 0; bot < (options.bots ?? 0); bot += 1) await addBot(host.page);
-    await startGame(host.page, game);
+    await startGame(host.page, game, options.bundle ? { bundle: options.bundle } : {});
   } catch (error) {
     await closePlayers([host, guest]);
     throw error;
