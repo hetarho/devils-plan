@@ -50,7 +50,11 @@ const record = (value: unknown): Record<string, unknown> | null =>
 
 /** The public turn of the game's own payload (`activeId`, `dueAt`), when it has one. */
 export function publicTurn(view: RoomView): PublicTurn | null {
-  const table = record(view.roulette) ?? record(view.heavy) ?? record(record(view.match)?.table);
+  const table =
+    record(view.roulette) ??
+    record(view.heavy) ??
+    record(view.wall) ??
+    record(record(view.match)?.table);
   if (!table) return null;
   const { activeId, dueAt } = table;
   return {

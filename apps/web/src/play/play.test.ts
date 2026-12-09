@@ -31,6 +31,15 @@ describe('clock', () => {
     expect(clockModel(spectator).publicTurn).toBe(true);
   });
 
+  it('reads the Wall Go turn from its own payload', () => {
+    const view = { ...sampleView(), match: undefined, playing: false, selfId: 'p9' };
+    const wall = { ...view, wall: { activeId: 'p2', dueAt: 1_000_000 + 41_000 } };
+    expect(publicTurn(wall)).toEqual({ activeId: 'p2', dueAt: 1_041_000 });
+    expect(clockModel(wall)).toMatchObject({ remaining: 41_000, publicTurn: true });
+    const settling = { ...view, wall: { activeId: null, dueAt: null } };
+    expect(clockModel(settling)).toMatchObject({ remaining: undefined, reserve: true });
+  });
+
   it('shows my retry lock to me as a lock, not as a public turn', () => {
     const view = { ...sampleView(), lockedUntil: 1_000_000 + 9_000 };
     expect(clockModel(view)).toMatchObject({ remaining: 9_000, locked: true, publicTurn: false });
