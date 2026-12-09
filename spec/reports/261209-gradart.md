@@ -8,6 +8,7 @@
 - task T322: completed · claude/opus@medium (cfd1a966e449)
 - task T323: completed · claude/sonnet@high (f8a99d4491b6)
 - planning T327 T328: completed · claude (7b420cdf4af2)
+- task T327: completed · claude/sonnet@high (81bb6c527347)
 
 ## decided
 - 261208 decided PLAY-13 ARCH-8 T197 T199: How does the server tell a same-tab reconnect from another tab while it still holds the old connection? → a random tab ID in sessionStorage sent with hello, kept only across a reload (navigation type reload) so duplicated or restored tabs get a new one; same device and tab ID takes the seat over, the displaced connection gets seatHeld and renews its tab ID (alt: server pings the old holder and hands over after no pong within a few seconds, no contract change but slower and wrong when an abandoned socket still answers | BroadcastChannel check between tabs in the browser)
@@ -98,6 +99,7 @@
 - 261209 decided T327: 그라데이션 배치 수정(소유자 검수 F1~F8)을 몇 태스크로? → 둘: T327 머리(점수판·명패·받침 이름·음영 글자, F1 F4 F5 F7 F8) 뒤 T328 대결 크기(컵·큐브 크기, 폰 가로 배치, 세로 배분, F2 F3 F6 + F1~F8 전체 probe). 대안: 한 태스크. 이유: 같은 두 파일이지만 60분 단위 안에 probe(2.5분/회)를 여러 번 돌리며 끝내려면 관심사별로 나누는 편이 안전하다.
 - 261209 decided T327: 그라데이션 배치 수정에 새 그림(가로 테이블 판·큰 명패)을 그릴까? → 그리지 않는다: 기존 gradation-table-atlas의 duel-plaque·seat-plate*를 글자 상자에 맞춰(셀 안 물체 경계를 상자에 맞추는 background 크기·위치) 쓴다. 대안: Codex ImageGen으로 가로로 긴 판·명패 추가(T321 방식). 이유: F1·F4는 그림이 아니라 크기 지정 문제이고, 새 atlas는 시간·검수가 더 든다. 늘린 그림이 어색하면 /gusta-sketch로 그림 추가를 정한다.
 - 261209 decided T327: 요청이 숫자로 정하지 않은 기준 → 음영 글자·남은 컵 줄은 390폭 12px 이상·1024폭 이상 14px 이상(상아색/먹색+받침이나 그림자), 대결 묶음은 1280×800·1024×768에서 테이블 영역의 제한 축 85% 이상, 390×844 대기·공개 화면 아래 빈 띠는 테이블 높이 15% 이하, 독 큐브는 390폭에서 5×2 두 줄로 44px 확보, 폰 가로는 data-layout=landscape(가림막 좌우·받침 가운데). 대안: 더 느슨/엄격한 숫자, 큐브 한 줄 가로 스크롤(DESIGN-7 위반이라 제외). 이유: 소유자가 준 44/36/64px 기준과 F6·F7 서술을 재현 가능한 숫자로 옮김.
+- 261209 decided GAMES-26 T301: 하나와 스물 gaps the source leaves open → 연산 카드(더하기·빼기·나누기)는 라운드마다 자리에 돌아오고 곱하기는 덱으로 돌아감; 루트·곱하기로 받는 추가 숫자 카드는 공개; 곱하기를 받은 자리가 버릴 카드를 직접 고르고 시간이 다 되면 받은 곱하기를 버림; 하이·로우 모두 비면(전원 실격·스윙 전부 실패) 판돈을 남은 자리에 균등 환급; 동점 분배의 나머지 칩은 버림 (alt: 연산 카드 영구 소모 | 추가 숫자 비공개 | 시간 초과 시 더하기 버림)
 
 ## parked
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -123,6 +125,16 @@
 - shared integration: unregistered-sessions (-); full verification is not repeated automatically.
 - time: 25m — planning 7m/1, implementation 17m/4 (model 16m, task checks 1m), gate 0m, CI 0m, host 1m, phase gates 2m/1 (beside units); slowest T320 T321 T322 T323 7m; input 14.6M tokens, cache read 97%
 - task checks: 6 runs, 1m
+<!-- gusta:agent-acceptance -->
+Agent acceptance — review missing or incorrect criteria.
+
+| id / stage / owner | scenario | steps | expected | observed | evidence | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T327-F1-F8-plaque / unit / implementing session (required) | The duel-plaque picture sits only behind the score line, fits its box, is never clipped, and the score stays on one line with ellipsised names at 390 width | Run the scratch probe kit (zz-look.spec.ts) in Chromium with a 16-char Korean and a 16-char Latin name<br>Read metrics.json plaque/plaqueArt boxes and clipped list at 390×844, 390×664, 844×390, 1024×768, 1280×800 | plaque art box equals the score line box plus frame margin, no clipped gradation element, data-match-score on one line | plaque art equals the score box at every size (258×38 at 390, 331×27 at 844×390, 460×38 at 1024/1280); clipped empty; spill empty; names ellipsised at 390 | scratchpad shots/metrics.json (scratch-only, not committed)<br>scratchpad shots/f-reveal-default-host-390x844.png<br>scratchpad shots/f-reveal-default-host-844x390.png<br>duplication - | pass |
+| T327-F4-plates / unit / implementing session (required) | Each seat plate is sized to its text and holds name and status line inside the picture at five viewports | Run the probe with 16-char Korean and Latin names<br>Read plates boxes and name/line widths per viewport | plate box contains one-line name with ellipsis and the status line | plates 205×43 / 146×43 / 114×43 at 390, 1024, 1280 and 147×31 / 105×31 / 82×31 at 844×390; name and line inside the plate box | scratchpad shots/metrics.json (scratch-only)<br>scratchpad shots/e-other-sees-stand-default-host-1280x800.png<br>duplication - | pass |
+| T327-F5-F7-labels / unit / implementing session (required) | Stand captions are one line with ellipsis under their own cup; shade labels and shades-left row are at least 12px at 390 and 14px at 1024+ | Run the probe and read captions boxes, shadeFont and leftFont per viewport | captions single-line ellipsis without overlap; shade and shades-left font 12px at 390, 14px at 1024 and up | captions 40-100px wide with ellipsis, no overlap; shade 12px (390, 844) and 14px (1024, 1280); shades-left 12px and 14px | scratchpad shots/metrics.json (scratch-only)<br>scratchpad shots/f-reveal-default-host-390x844.png<br>duplication - | pass |
+| T327-integration-observation / integration / capable host (required) | Final observation of the Gradation table header on the integration candidate | Open a Gradation duel on the integrated build at 390×844, 844×390, 1024×768 and 1280×800 in the default and terminal themes | plaque, plates, captions and labels as accepted above, page never scrolls | not run in this unit: no integration candidate observed | duplication - | not-run |
+<!-- gusta:agent-acceptance:end -->
 
 ## next
 - loop stopped: integration-waiting
