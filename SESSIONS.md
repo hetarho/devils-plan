@@ -127,6 +127,7 @@
 - 261209 suggest GAMES-26: T295 equal distances share: source says high tie goes to the largest number card, low tie to the smallest, then card tier → revise
 - 261209 suggest GAMES-26: T295 60-second limit: source says the equation must be finished in 90 seconds or the seat loses → revise
 - 261209 suggest GAMES-24: T295 draw after 50 moves or third repetition: source says with one side at three pieces and 10 or more blocked turns the side with fewer pieces loses, no draw → revise
+- 261209 suggest GAMES-24: T295 60-second turn: source says 90 seconds → revise
 
 ## unlanded
 | id | tag | branch | commit | at |
