@@ -4193,8 +4193,8 @@
       "branch": "gusta-session-start-spotlay-355c2532",
       "head": "9eef4e74c72bd7bf56aae3ea03c3619a3ef0ff26",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-09T14:26:14.167Z",
+      "status": "ready",
+      "at": "2026-12-09T14:26:19.689Z",
       "agentChecks": [
         {
           "id": "T314-in-game",
