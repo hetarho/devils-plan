@@ -1,5 +1,5 @@
 # IDEATION spot-more-places
-> st:ready@261209 | stage:1 | Spot the Difference: a natural scene of freely placed, overlapping objects instead of a 4×4 grid, so a player can neither see a grid nor learn a picture's 16 places
+> st:converted@261209 | stage:1 | Spot the Difference: a natural scene of freely placed, overlapping objects instead of a 4×4 grid, so a player can neither see a grid nor learn a picture's 16 places
 
 ## vision
 - Problem: with one changing place per region, a player who has seen a picture several times knows the 16 places that can ever change and checks only those.
@@ -23,8 +23,8 @@
 - v1: the campsite redrawn as the pilot, then nine more scenes; the look, blank, marking and review flow stay as they are.
 
 ## domains
-- [o] GAMES: GAMES-10 Spot the Difference scene structure (grid → layered things), shown part and the overlap rule
-- [o] DESIGN: DESIGN-11 unchanged; the drawing style stays the pilot's
+- [o] GAMES: GAMES-10 Spot the Difference scene structure (grid replaced by layered things), shown part and the overlap rule →GAMES
+- [o] DESIGN: DESIGN-11 unchanged; the drawing style stays the pilot's →DESIGN
 
 ## open
 - -
