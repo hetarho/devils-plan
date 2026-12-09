@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r45 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r46 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -271,6 +271,8 @@
     | 버티는 손 | 시즌 2 · 4화 · 2일차 감옥 매치 | bid from a hidden time budget by holding a button; the last hand to let go takes the auction →=GAMES-28 | 2–6 |
     | 벽바둑 (시즌 2 규칙) | 시즌 2 · 10화 · 5일차 감옥 매치 | one pawn kind, four pawns each on two seats and two each on more, one wall a turn, one break each on three or more seats →=GAMES-14 | 2–4 |
   - A legend game has no steps; its difficulty is the bot level (→=GAMES-10 →=GAMES-11). A legend game pays no pieces (→=GAMES-6) ← the piece economy follows season 3's reward evidence.
+  - During play, in the game information and on the results, a legend game is named by the entry it was started from, with that entry's season·episode·match line, never by the game whose engine it uses. Season 3 games are named as before.
+  - The round slot of the status strip shows a legend game's own progress: 벽바둑 (시즌 2 규칙) one board (한 판), 하나와 스물 its round of 10, 외로운 숫자 its round of the rounds its seat count plays, 버티는 손 its auction of 19. Season 3 games keep their round slot ← site choice: the shared lobby count of 3 rounds does not fit these games.
   - In the legend list each entry is an inductee card: a framed cover, the season·episode·match line and one induction line. The bundle step shows one cover per bundle. →!DESIGN-16
 
 - GAMES-24 [x] Nine Men's Morris as a legend entry ← no source praises the season 1 final's match and the season 1 reception page calls it low-level play; it fails the first condition of GAMES-23
@@ -284,8 +286,10 @@
   - Betting: a seat may check while nobody has bet in that betting round; otherwise it calls, raises or folds. A raise never takes the round's bet above the chip count of the seat with the fewest chips in the round. A betting step lasts 60 seconds; when it runs out the seat checks when it may and folds otherwise ← site rule.
   - After the second betting round each seat still in secretly sets a marker, 하이, 로우 or 스윙, and submits within 90 seconds one equation that uses every card it holds, each once; 스윙 submits two equations, one per side. A seat without an equation in time loses the round. Operators apply in the usual arithmetic order, 곱하기 and 나누기 before 더하기 and 빼기, with no grouping ← the cards carry no brackets. Values are real numbers; dividing by zero is invalid.
   - Reveal every equation and marker. The closest 하이 equation and the closest 로우 equation each take half the pot, an odd chip discarded; when every seat chose one side its winner takes the whole pot. A 스윙 seat must win both sides to take the whole pot; a 스윙 that loses either side loses both, and the sides are judged among the other seats ← the site's reading of the source.
+    - When only one side has a winning seat, that seat takes the whole pot. When no seat wins either side, because every seat missed its equation time or failed its 스윙, the pot goes back to no seat and carries into the next round's pot; a pot left when the match ends belongs to no one ← site rule: missing the time loses the round, so no losing seat gets its chips back.
   - Ties: on 하이 the seat whose largest number card is larger wins, on 로우 the seat whose smallest number card is smaller; the same number is split by tier, the higher tier on 하이 and the lower on 로우.
   - Site rules: two to six seats; 20 chips to start; a seat at 0 chips is out; the match ends when one seat holds every chip or after 10 rounds, ranked by chips.
+    - Seats out at 0 chips rank below every seat with chips; a seat that went out in a later round ranks above one that went out earlier, and seats out in the same round share the rank ← site rule, so seats that go out early are not all tied last.
   - Bots: five levels by how many equations they search and how they bet, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hi-lo.ts`.
 
 - GAMES-27 [o] 외로운 숫자 seats three to seven players who each hold the cards 1 to 8 and win rounds with the lowest number nobody else kept. →!GAMES-23
@@ -313,6 +317,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r46 261209 GAMES-23✎ a legend game in play, game information and results: named by its engine's game → by its entry with the entry's line; round slot: the shared lobby count → the game's own progress. GAMES-26✎ a pot no seat wins: undecided → carries into the next round, no one's at the end; seats out at 0 chips: ranked by chips → below seats with chips, a later exit above an earlier one.
 - r45 261209 GAMES-14✎ `expert` plays the lab search's move in every position → only on the season 3 rules, the same move for the same position on season 2 tables; a tied finished board on three or four seats gave 1 to the earliest seat → 0.5 to each tied winner, the season 3 three-seat first board unchanged. Four seats use the three-seat search and constants, a site rule.
 - r44 261209 GAMES-10✎ Spot the Difference: 4×4 regions in three states → 24–30 free, overlapping things in two or three states; shown part: whole regions → a window of the same share placed anywhere.
 - r43 261209 GAMES-23✎ entries 하나와 스물, 나인 멘스 모리스, 벽바둑 (시즌 2 규칙), 기사의 여행 → 하나와 스물, 외로운 숫자, 버티는 손, 벽바둑 (시즌 2 규칙). GAMES-24- GAMES-25- withdrawn. GAMES-26✎ 20 tiles with free operators → 52 tiered cards with operator cards, 하이·로우·스윙, 90-second equation. GAMES-14✎ variant two pawns and no break → four pawns on two seats, two each with one break on three or four. GAMES-27+ 외로운 숫자. GAMES-28+ 버티는 손.
