@@ -71,18 +71,29 @@ interface WordIndex {
   answerColumns: Map<string, number>;
 }
 
-let loaded: WordIndex | undefined;
+/** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
+export const LEGACY_WORD_EDITION = 'legacy-500';
 
-/** Hands the engine its word data; the server calls it once at boot, a test before its first match. */
-export function setWordData(data: WordData): void {
+// Each loaded edition is kept beside the others by id; a match names its edition once, at its deal, and every later
+// read goes through that id. Nothing here is "the active edition", so matches of two editions can run side by side.
+const editions = new Map<string, WordIndex>();
+
+/**
+ * Hands the engine one edition of its word data; the server calls it once per edition at boot, a test before its first
+ * match. Without an id it is the original edition. Loading an id again replaces that edition only.
+ */
+export function setWordData(data: WordData, edition: string = LEGACY_WORD_EDITION): void {
   const answerWords = Object.keys(data.answers);
-  loaded = {
+  editions.set(edition, {
     data,
     wordIndex: new Map(data.words.map((word, index) => [word, index])),
     answerWords,
     answerColumns: new Map(answerWords.map((word, column) => [word, column])),
-  };
+  });
 }
+
+/** Whether the edition's data is loaded, so a caller can refuse a start or a restore naming one that is not. */
+export const hasWordEdition = (edition: string): boolean => editions.has(edition);
 
 /** Word data over the whole score matrix, one row per vocabulary word and one byte per answer, in answer order. */
 export const wordDataFrom = (table: WordTable, scores: Uint8Array): WordData => {
@@ -90,9 +101,16 @@ export const wordDataFrom = (table: WordTable, scores: Uint8Array): WordData => 
   return { ...table, byte: (hint, column) => scores[hint * width + column] ?? 0 };
 };
 
-const data = (): WordIndex => {
-  if (!loaded) throw new Error('word-compass needs setWordData before its first match');
-  return loaded;
+/** The edition a match plays with: its own pin, or the original for a game saved before the pin existed. */
+export const editionOf = (game: { edition?: string | undefined }): string =>
+  game.edition ?? LEGACY_WORD_EDITION;
+
+// An edition that is not loaded is refused, never replaced by another: the scores would no longer be the match's own.
+const data = (game: { edition?: string | undefined }): WordIndex => {
+  const edition = editionOf(game);
+  const found = editions.get(edition);
+  if (!found) throw new Error(`Hidden Word score edition ${edition} is not loaded`);
+  return found;
 };
 
 // ---- state --------------------------------------------------------------------------------------------------------
@@ -142,6 +160,8 @@ export interface WordResult {
 }
 
 export interface WordCompassState extends PrivateGame {
+  /** The score edition this match was dealt with; a state without it is a version-4 game on the original edition. */
+  edition?: string;
   seats: WordSeat[];
   result?: WordResult;
   /** Six envelopes of five nouns each. */
@@ -183,6 +203,8 @@ export interface WordCompassOptions {
   pieces?: readonly number[] | undefined;
   /** Private: answer words of the room's previous deals. They are never dealt and never appear in a view. */
   exclude?: readonly string[] | undefined;
+  /** The score edition to deal from; the original edition until the default moves. */
+  edition?: string | undefined;
 }
 
 const ENVELOPES = 6;
@@ -252,8 +274,8 @@ function draw<T>(game: WordCompassState, values: readonly T[]): T | undefined {
 }
 
 /** The similarity of a hint to the hidden word, 0–100 in half points. */
-function similarity(secret: string, hint: string): number {
-  const { data: source, wordIndex, answerColumns } = data();
+function similarity(game: WordCompassState, secret: string, hint: string): number {
+  const { data: source, wordIndex, answerColumns } = data(game);
   return (
     source.byte(
       required(wordIndex.get(hint), 'hint word'),
@@ -352,9 +374,9 @@ function nextSpeaker(game: WordCompassState, now: Millis): void {
 // The prep terminal: a private look at how close any noun is to each word in the seat's own envelope.
 function probeWord(game: WordCompassState, seat: WordSeat, word: string): boolean {
   if (!KOREAN_WORD.test(word)) return false;
-  const known = data().wordIndex.has(word);
+  const known = data(game).wordIndex.has(word);
   const own = required(game.envelopes[required(seat.envelope, 'envelope')], 'envelope words');
-  const scores = known ? own.map((answer) => similarity(answer, word)) : null;
+  const scores = known ? own.map((answer) => similarity(game, answer, word)) : null;
   seat.probes = [...(seat.probes ?? []).filter((row) => row.word !== word), { word, scores }].slice(
     -PROBE_LIMIT,
   );
@@ -432,11 +454,11 @@ function chooseWord(game: WordCompassState, seat: WordSeat, word: string, now: M
 }
 
 const nearest = (game: WordCompassState): readonly number[] =>
-  required(data().data.answers[required(game.secret, 'secret')], 'answer').nearest;
+  required(data(game).data.answers[required(game.secret, 'secret')], 'answer').nearest;
 
 function unusedNeighbors(game: WordCompassState): string[] {
   const used = new Set(game.hints.map((hint) => hint.word));
-  const { words } = data().data;
+  const { words } = data(game).data;
   return nearest(game)
     .map((index) => required(words[index], 'word'))
     .filter((word) => !used.has(word));
@@ -444,7 +466,7 @@ function unusedNeighbors(game: WordCompassState): string[] {
 
 function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefined {
   const secret = required(game.secret, 'secret');
-  const { data: source, answerWords } = data();
+  const { data: source, answerWords } = data(game);
   const used = new Set(game.hints.map((hint) => hint.word));
   const entry = required(source.answers[secret], 'answer');
   const shortlist = entry.botHints ?? entry.nearest;
@@ -454,7 +476,9 @@ function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefi
   const level = botLevel(speaker, game.botDifficulty);
   const stageHints = game.hints.filter((hint) => hint.stage === game.stage).length;
   const opening = stageHints < OPENING_HINTS[level] - (game.stage - 1);
-  const preferred = candidates.filter((word) => similarity(secret, word) < THRESHOLD === opening);
+  const preferred = candidates.filter(
+    (word) => similarity(game, secret, word) < THRESHOLD === opening,
+  );
   const pool = preferred.length ? preferred : candidates;
   if (opening || !game.hints.length || pool.length < 2) return draw(game, pool.slice(0, 3));
 
@@ -463,16 +487,16 @@ function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefi
     (answer) =>
       !used.has(answer) &&
       game.hints.every(
-        ({ word, score }) => Math.abs(similarity(answer, word) - score) <= CLUE_SCORE_WINDOW,
+        ({ word, score }) => Math.abs(similarity(game, answer, word) - score) <= CLUE_SCORE_WINDOW,
       ),
   );
   const ranked = pool
     .slice(0, 6)
     .map((word, index) => {
-      const score = similarity(secret, word);
+      const score = similarity(game, secret, word);
       const remaining = contenders.filter(
         (answer) =>
-          answer !== word && Math.abs(similarity(answer, word) - score) <= CLUE_SCORE_WINDOW,
+          answer !== word && Math.abs(similarity(game, answer, word) - score) <= CLUE_SCORE_WINDOW,
       ).length;
       return { word, cost: remaining + (index * contenders.length) / 15 };
     })
@@ -481,7 +505,7 @@ function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefi
 }
 
 function addHint(game: WordCompassState, word: string, automatic = false): number {
-  const score = similarity(required(game.secret, 'secret'), word);
+  const score = similarity(game, required(game.secret, 'secret'), word);
   game.hints.push({ word, score, stage: game.stage, automatic });
   return score;
 }
@@ -495,7 +519,7 @@ function hintError(game: WordCompassState, word: string): string | undefined {
   if (!KOREAN_WORD.test(word)) return '한글 단어 하나를 입력해 주세요.';
   if (word === game.secret) return '비밀 단어와 다른 단어를 입력해 주세요.';
   if (game.hints.some((hint) => hint.word === word)) return '이미 공개한 힌트예요.';
-  if (!data().wordIndex.has(word))
+  if (!data(game).wordIndex.has(word))
     return '이 단어의 유사도 데이터가 없어요. 다른 단어를 입력해 주세요.';
   return undefined;
 }
@@ -642,12 +666,12 @@ function playBotGuess(game: WordCompassState, seat: WordSeat, now: Millis): void
     seat.word,
     seat.firstWord,
   ]);
-  const candidates = data()
+  const candidates = data(game)
     .answerWords.filter((word) => !ruledOut.has(word))
     .map((word) => ({
       word,
       error: game.hints.reduce(
-        (total, hint) => total + Math.abs(similarity(word, hint.word) - hint.score),
+        (total, hint) => total + Math.abs(similarity(game, word, hint.word) - hint.score),
         0,
       ),
     }))
@@ -945,6 +969,7 @@ function create(
     phase: base.phase,
     round: 1,
     turn: base.turn,
+    edition: options.edition ?? LEGACY_WORD_EDITION,
     envelopes: [],
     order: [],
     speaker: null,
@@ -963,7 +988,7 @@ function create(
     ),
   };
   const barred = new Set(options.exclude);
-  const eligible = data().answerWords.filter((word) => !barred.has(word));
+  const eligible = data(game).answerWords.filter((word) => !barred.has(word));
   if (eligible.length < ENVELOPES * ENVELOPE_SIZE) {
     throw new RangeError('not enough unused words for six envelopes');
   }

@@ -1,8 +1,16 @@
-import { closeSync, fstatSync, openSync, readFileSync, readSync } from 'node:fs';
+import {
+  closeSync,
+  existsSync,
+  fstatSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  readSync,
+} from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import type { WordData, WordTable } from '@archive/engine';
+import { LEGACY_WORD_EDITION, type WordData, type WordTable } from '@archive/engine';
 
 // The Hidden Word association data (GAMES-16), read here at the server boundary and handed to the engine
 // (ARCH-7). The gzip table is parsed once; the score matrix stays on disk, one byte per vocabulary word
@@ -266,4 +274,54 @@ export function openWordData(dir: string, options: OpenWordDataOptions = {}): Wo
       for (const file of files) closeSync(file);
     },
   };
+}
+
+export const EDITIONS_DIR = 'editions';
+
+export interface WordEditions {
+  /** Every loaded edition's data by id: the original under `LEGACY_WORD_EDITION`, then each folder of `editions/`. */
+  editions: Map<string, WordData>;
+  close(): void;
+}
+
+/**
+ * Opens the original edition in `dir` and every complete edition folder in `dir/editions/<id>/`, all side by side,
+ * each with its own table and bounded row cache. A folder without a manifest is an unfinished write and is ignored;
+ * one whose manifest names another edition than its folder fails the boot with every file closed. A match pins the
+ * edition it was dealt with (ARCH-7), so nothing here is "the" current edition.
+ */
+export function openWordEditions(dir: string, options: OpenWordDataOptions = {}): WordEditions {
+  const readers: WordDataReader[] = [];
+  const editions = new Map<string, WordData>();
+  const close = () => {
+    for (const reader of readers.splice(0)) reader.close();
+  };
+  try {
+    const original = openWordData(dir, options);
+    readers.push(original);
+    editions.set(original.edition ?? LEGACY_WORD_EDITION, original.data);
+    const root = join(dir, EDITIONS_DIR);
+    const folders = existsSync(root)
+      ? readdirSync(root, { withFileTypes: true })
+          .filter(
+            (entry) => entry.isDirectory() && existsSync(join(root, entry.name, MANIFEST_FILE)),
+          )
+          .map((entry) => entry.name)
+          .sort()
+      : [];
+    for (const folder of folders) {
+      const reader = openWordData(join(root, folder), options);
+      readers.push(reader);
+      if (reader.edition !== folder || editions.has(folder)) {
+        throw new Error(
+          `Hidden Word edition folder ${folder} holds edition ${String(reader.edition)}`,
+        );
+      }
+      editions.set(folder, reader.data);
+    }
+  } catch (error) {
+    close();
+    throw error;
+  }
+  return { editions, close };
 }

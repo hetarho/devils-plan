@@ -10,7 +10,14 @@ export * from './pieces.ts';
 export * from './levels.ts';
 export * from './tournament.ts';
 // Hidden Word reads its association data from the caller (ARCH-7): the server registers it at boot.
-export { setWordData, wordDataFrom, type WordData, type WordTable } from './games/word-compass.ts';
+export {
+  hasWordEdition,
+  LEGACY_WORD_EDITION,
+  setWordData,
+  wordDataFrom,
+  type WordData,
+  type WordTable,
+} from './games/word-compass.ts';
 // Wall Go's AI seats: the server asks for the legal options, the question with its shortlist and the built-in move (ADMIN-3, ADMIN-8, ARCH-14).
 export {
   aiActor as wallGoAiActor,

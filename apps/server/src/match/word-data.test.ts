@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -14,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { isRejection, loadEngine, setWordData } from '@archive/engine';
+import { isRejection, LEGACY_WORD_EDITION, loadEngine, setWordData } from '@archive/engine';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ASSOCIATION_FILE,
@@ -22,6 +23,7 @@ import {
   ROW_CACHE,
   SCORES_FILE,
   openWordData,
+  openWordEditions,
 } from './word-data.ts';
 
 // A small fixture: 36 answers (the engine deals six envelopes of five), 200 vocabulary words, so the row
@@ -320,5 +322,51 @@ describe('Hidden Word with registered data', () => {
     const restored = JSON.parse(JSON.stringify(probed.state)) as unknown;
     expect(texts(engine.view(restored, 0))).toEqual(live);
     reader.close();
+  });
+});
+
+describe('openWordEditions', () => {
+  /** The original data folder with a sharded edition copied under editions/<id>/. */
+  function withEdition(id: string, folderName = id, salt = 5): string {
+    const dir = fixture();
+    const edition = sharded([60, 140], id, salt);
+    const target = join(dir, 'editions', folderName);
+    mkdirSync(target, { recursive: true });
+    for (const name of readdirSync(edition)) renameSync(join(edition, name), join(target, name));
+    return dir;
+  }
+
+  it('opens the original and each edition folder side by side, each with its own scores', () => {
+    const dir = withEdition('e2');
+    mkdirSync(join(dir, 'editions', '.partial'), { recursive: true });
+    const open = openWordEditions(dir);
+    try {
+      expect([...open.editions.keys()]).toEqual([LEGACY_WORD_EDITION, 'e2']);
+      const legacy = open.editions.get(LEGACY_WORD_EDITION);
+      const next = open.editions.get('e2');
+      for (const [hint, column] of [
+        [0, 0],
+        [150, 7],
+        [199, 35],
+      ] as const) {
+        expect(legacy?.byte(hint, column)).toBe(score(hint, column));
+        expect(next?.byte(hint, column)).toBe((score(hint, column) + 5) % 201);
+      }
+    } finally {
+      open.close();
+    }
+  });
+
+  it('opens only the original when no edition folder exists', () => {
+    const open = openWordEditions(fixture());
+    expect([...open.editions.keys()]).toEqual([LEGACY_WORD_EDITION]);
+    open.close();
+  });
+
+  it('refuses a folder holding another edition and leaves no file open', () => {
+    const dir = withEdition('e2', 'e3');
+    const before = openFiles();
+    expect(() => openWordEditions(dir)).toThrow(/e3 holds edition e2/);
+    expect(openFiles()).toBe(before);
   });
 });

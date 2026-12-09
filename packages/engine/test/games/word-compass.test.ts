@@ -1,8 +1,7 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
 import { beforeAll, describe, expect, it } from 'vitest';
-import engine, { setWordData, wordDataFrom, type WordTable } from '../../src/games/word-compass.ts';
+import engine from '../../src/games/word-compass.ts';
+import { registerWordEdition } from '../../calibration/word-data.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
@@ -15,14 +14,10 @@ import {
   stateAt,
 } from './replay.ts';
 
-// The association data is the server's: apps/server/word-data.
-const dataDir = new URL('../../../../apps/server/word-data/', import.meta.url);
+// The association data is the server's: apps/server/word-data, read by the shared calibration reader.
 
 beforeAll(() => {
-  const table = JSON.parse(
-    gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
-  ) as WordTable;
-  setWordData(wordDataFrom(table, readFileSync(new URL('scores.bin', dataDir))));
+  registerWordEdition();
 });
 
 const records = goldenRecords('word-compass');
@@ -183,9 +178,7 @@ describe('word-compass golden records', () => {
     });
 
     it('refuses to deal when fewer than 30 words remain', () => {
-      const table = JSON.parse(
-        gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
-      ) as WordTable;
+      const { table } = registerWordEdition();
       const all = Object.keys(table.answers);
       expect(() => engine.create({ exclude: all.slice(29) }, 7, seats, 0)).toThrow();
       expect(

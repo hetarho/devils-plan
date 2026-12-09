@@ -22,7 +22,7 @@
 //   (`도전하지 않기`) after 2 s and, if it ever has to name coins, names its own counts.
 //
 // Hidden Word rules (`createWordReference`), from the seat view of `word-compass`:
-// - Public data: the match's own word list and similarity data (`association.json.gz` and `scores.bin`, the possible
+// - Public data: the match's own word list and similarity data (the edition's `association.json.gz` and score matrix, the possible
 //   hidden words and, for each, its nearest clue words in order) and the match's clue score. It never reads the bots'
 //   hint shortlist (`botHints`) or their guess ranking.
 // - Envelope and hidden word: a random open envelope, then a random word among the offered choices. It does not use the
@@ -35,14 +35,8 @@
 //   the one whose clue scores best match the shown scores (least total difference). About 15% of guesses are a random
 //   word from the same remaining candidates. It never spends a piece for a second answer. 20–60 s.
 
-import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
-import {
-  setWordData,
-  wordDataFrom,
-  type WordData,
-  type WordTable,
-} from '../src/games/word-compass.ts';
+import type { WordData, WordTable } from '../src/games/word-compass.ts';
+import { registerWordEdition } from './word-data.ts';
 import { required } from '../src/games/shared/required.ts';
 import type { Millis } from '../src/types.ts';
 import type { Plan, Reference } from './harness.ts';
@@ -217,24 +211,14 @@ export function createPiggyReference(_seat: number, seed: number): Reference {
 
 // ---- Hidden Word ----------------------------------------------------------------------------------------------------
 
-// The association data is the server's: apps/server/word-data.
-const dataDir = new URL('../../../apps/server/word-data/', import.meta.url);
-let words: { table: WordTable; data: WordData } | undefined;
-
 /**
- * Loads the match's word data once and hands it to the engine (`setWordData`). The Hidden Word adapter calls it
- * before the first match; the reference reads the same data for the public similarity of two words.
+ * Loads a match's word data once and hands it to the engine (`setWordData`). The Hidden Word adapter calls it
+ * before the first match; the reference reads the same data for the public similarity of two words. The edition
+ * is the match's own, the original one by default, and an edition that is not there is refused (calibration/word-data.ts).
  */
-export function loadWordData(): { table: WordTable; data: WordData } {
-  if (!words) {
-    const table = JSON.parse(
-      gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
-    ) as WordTable;
-    const data = wordDataFrom(table, readFileSync(new URL('scores.bin', dataDir)));
-    setWordData(data);
-    words = { table, data };
-  }
-  return words;
+export function loadWordData(edition?: string): { table: WordTable; data: WordData } {
+  const { table, data } = registerWordEdition(edition);
+  return { table, data };
 }
 
 const koreanWord = /^[가-힣]{1,15}$/;
@@ -245,14 +229,14 @@ const indirectClues = 2;
 export function createWordReference(
   seat: number,
   seed: number,
-  context?: { name?: string },
+  context?: { name?: string; edition?: string },
 ): Reference {
   // Answer rows name their seat by its table name; the harness passes it in, else the seat id stands in.
   const id = context?.name ?? seatId(seat);
   const random = randomSource(seed);
   const when = scheduler(random);
   const ownWords = new Set<string>();
-  const { table, data } = loadWordData();
+  const { table, data } = loadWordData(context?.edition);
   const possible = Object.keys(table.answers);
   const columns = new Map(possible.map((word, column) => [word, column]));
   const wordIndex = new Map(table.words.map((word, index) => [word, index]));

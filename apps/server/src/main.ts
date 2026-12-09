@@ -6,7 +6,7 @@ import { serve } from '@hono/node-server';
 import { DEFAULT_ADMIN_PASSWORD_HASH } from './admin.ts';
 import { connectDatabase, pgStore } from './db/index.ts';
 import { missingKeyClient } from './match/decisions.ts';
-import { loadEngines, openWordData, systemClock } from './match/index.ts';
+import { loadEngines, openWordEditions, systemClock } from './match/index.ts';
 import { openRouterDecisions } from './match/openrouter.ts';
 import { composeServer } from './modes/index.ts';
 import { cryptoIds, memoryStore } from './rooms/index.ts';
@@ -36,8 +36,10 @@ const wordDataDir =
   process.env.WORD_DATA_DIR ?? fileURLToPath(new URL('./word-data/', import.meta.url));
 
 // Hidden Word's data is registered before any room is served or restored (ARCH-9).
-const wordData = openWordData(wordDataDir);
-setWordData(wordData.data);
+// Every edition is registered under its own id and each match keeps the one it was dealt with, so old and new games
+// run side by side and a restored game finds its own scores.
+const wordData = openWordEditions(wordDataDir);
+for (const [edition, data] of wordData.editions) setWordData(data, edition);
 
 const clock = systemClock();
 const engines = await loadEngines();

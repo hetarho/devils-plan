@@ -2,13 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import {
-  isRejection,
-  loadEngine,
-  setWordData,
-  wordDataFrom,
-  type WordTable,
-} from '@archive/engine';
+import { isRejection, loadEngine } from '@archive/engine';
+import { registerWordEdition } from '@archive/engine/word-data';
 import { type ControlGroup as ViewGroup, matchViewSchema } from '../match-view.ts';
 import * as wordCompass from './word-compass.ts';
 
@@ -44,11 +39,7 @@ describe('word-compass views', () => {
     // The app drops a whole room view that fails roomViewSchema, whose `match` is the shared schema. The recorded
     // matches hold no pieces; with one, a guesser gets the second-answer group without a label, and on the site
     // that guesser's screen froze from the guesses on and a reload never got past reconnecting.
-    const dataDir = new URL('../../../../apps/server/word-data/', import.meta.url);
-    const table = JSON.parse(
-      gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
-    ) as WordTable;
-    setWordData(wordDataFrom(table, readFileSync(new URL('scores.bin', dataDir))));
+    registerWordEdition();
     const engine = await loadEngine('word-compass');
     const seats = [
       { name: '1', bot: false },

@@ -1,13 +1,7 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
 import { beforeAll, describe, it } from 'vitest';
-import engine, {
-  setWordData,
-  wordDataFrom,
-  type WordCompassState,
-  type WordTable,
-} from '../../src/games/word-compass.ts';
+import engine, { type WordCompassState } from '../../src/games/word-compass.ts';
+import { registerWordEdition } from '../../calibration/word-data.ts';
 import type { SeatInfo } from '../../src/types.ts';
 import { recordGolden, writeGolden, type GoldenScriptInput } from '../golden-record.ts';
 import { asRecorded } from './replay.ts';
@@ -20,13 +14,9 @@ import { asRecorded } from './replay.ts';
 // GOLDEN_WRITE=word-compass pnpm vitest run packages/engine/test/games/word-compass.record.test.ts
 const id = 'word-compass';
 const seed = 20261207;
-const dataDir = new URL('../../../../apps/server/word-data/', import.meta.url);
 
 beforeAll(() => {
-  const table = JSON.parse(
-    gunzipSync(readFileSync(new URL('association.json.gz', dataDir))).toString('utf8'),
-  ) as WordTable;
-  setWordData(wordDataFrom(table, readFileSync(new URL('scores.bin', dataDir))));
+  registerWordEdition();
 });
 
 const table = (bots: number, botDifficulty: 'easy' | 'hard'): SeatInfo[] => [
