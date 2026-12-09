@@ -3,6 +3,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
+import { holdBidOf } from '../games/hold-bid/hold-bid-model.ts';
 import { aiLabelsOf, seatOf, wallOf } from '../games/boundary/wall-model.ts';
 import { aiLabel } from '../screens/screen-logic.ts';
 import type { WallAction } from '../games/boundary/wall-model.ts';
@@ -45,6 +46,10 @@ const ObservationGame = lazy(() =>
 // Wall Go's screen likewise comes down only with its own game.
 const WallGame = lazy(() =>
   import('../games/boundary/WallGame.tsx').then((module) => ({ default: module.WallGame })),
+);
+
+const HoldBidGame = lazy(() =>
+  import('../games/hold-bid/HoldBidGame.tsx').then((module) => ({ default: module.HoldBidGame })),
 );
 
 // Point Gomoku's screen too.
@@ -269,12 +274,20 @@ export function PlayRoom({
     [session, gameIndex, matchId, garden?.turn],
   );
 
-  // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
-  const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
-  const status = statusModel(view, tableScore);
-  const finalResult = status.finished ? resultModel(view) : undefined;
   const match = view.match;
   const screen = view.gameId ? screenFor(view.gameId, match) : undefined;
+  const holdBid =
+    screen?.kind === 'custom' && screen.id === 'hold-bid' ? holdBidOf(match) : undefined;
+  const liveHoldBid = holdBid && holdBid.table.stage !== 'finished';
+  // A live table that shows the match score keeps it; the room's score then has its own labelled place (PLAY-10).
+  const tableScore = useTableScore(view.stage !== 'finished' && view.playing);
+  const status = statusModel(view, tableScore || Boolean(liveHoldBid && view.playing));
+  const clock = clockModel(view);
+  if (liveHoldBid) {
+    clock.publicTurn = clock.remaining !== undefined;
+    status.question = '';
+  }
+  const finalResult = status.finished ? resultModel(view) : undefined;
   const observation =
     screen?.kind === 'custom' && (screen.id === 'cube-count' || screen.id === 'flag-memory');
   const wall = screen?.kind === 'custom' && screen.id === 'boundary' ? wallOf(view) : undefined;
@@ -304,6 +317,7 @@ export function PlayRoom({
     ) : status.finished ||
       observation ||
       wall ||
+      holdBid ||
       gomoku ||
       gem ||
       auction ||
@@ -328,7 +342,7 @@ export function PlayRoom({
   const shell = (parts?: ScreenParts): ReactNode => (
     <PlayShell
       status={status}
-      clock={clockModel(view)}
+      clock={clock}
       epoch={view}
       standings={standings(view)}
       {...(finalResult
@@ -370,6 +384,18 @@ export function PlayRoom({
           >
             {shell}
           </WallGame>
+        </Suspense>
+      ) : holdBid ? (
+        <Suspense fallback={shell()}>
+          <HoldBidGame
+            key={`${view.code}/${String(matchId)}/${String(gameIndex)}`}
+            game={holdBid}
+            serverTime={view.serverTime}
+            onPlay={onPlay}
+            send={session.send}
+          >
+            {shell}
+          </HoldBidGame>
         </Suspense>
       ) : gomoku ? (
         <Suspense fallback={shell()}>

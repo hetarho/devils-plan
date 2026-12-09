@@ -11,6 +11,7 @@ export const CUSTOM_SCREENS = Object.freeze([
   'shelf',
   'circuit',
   'boundary',
+  'hold-bid',
   'link-auction',
   'gem-exchange',
   'auction-mosaic',
