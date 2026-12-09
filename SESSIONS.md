@@ -132,6 +132,7 @@
 - 261209 suggest GAMES-25: T295 knights racing on a shared board: source says a one-player hidden-stage puzzle visiting every square once on 6x6, 7x7 and 8x8 boards, with no reception found → revise or withdraw the entry
 - 261209 suggest GAMES-14: T295 season 2 variant, two pawns each: source says two seats play four pawns each, two on fixed squares and two placed A, B, B, A; three seats place two each → revise
 - 261209 suggest GAMES-14: T295 season 2 variant, no break: source says in a three-seat game each seat may break one wall once; none with two seats → revise
+- 261209 suggest GAMES-23: T295 candidates 하나 빼기 (Remove One) and 시간 경매 (Time Auction): rules and praise confirmed in spec/reports/261209-legend-evidence.md → admit as legend entries
 
 ## unlanded
 | id | tag | branch | commit | at |
