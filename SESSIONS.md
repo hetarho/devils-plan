@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | gradart | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:13Z | 2026-12-09T14:44Z | T328 | gusta-session-start-gradart-4d1ccd6d | c93eef966128 | ab522b7783aec98fbaa02857 |
-| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T14:58Z | T330 | gusta-session-start-legend-ed819827 | 76e2c577f8dc | da429f87aa50b2d824121121 |
+| legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T14:37Z | 2026-12-09T15:01Z | - | gusta-session-start-legend-ed819827 | 76e2c577f8dc | da429f87aa50b2d824121121 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -194,8 +194,10 @@
 | T331 | legend | gusta-session-start-legend-ed819827 | 236875ab9269 | 2026-12-09T14:53Z |
 | T335 | legend | gusta-session-start-legend-ed819827 | 6f69ded15e2d | 2026-12-09T14:56Z |
 | T332 | legend | gusta-session-start-legend-ed819827 | 3141c3932321 | 2026-12-09T14:58Z |
+| T330 | legend | gusta-session-start-legend-ed819827 | 76e2c577f8dc | 2026-12-09T15:01Z |
 
 ## log
+- 261209 T330 done
 - 261209 T332 done
 - 261209 T335 done
 - 261209 T331 done
@@ -215,4 +217,3 @@
 - 261209 T326 done
 - 261209 T314 done
 - 261209 T323 done
-- 261209 T324 done
