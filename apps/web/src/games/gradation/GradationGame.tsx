@@ -453,11 +453,15 @@ export function GradationGame({
     <section ref={root} className="grad" data-phase={table.phase}>
       <header className="grad-head">
         <span className="grad-plaque">
-          {prop(TABLE_FRAME.plaque, 'grad-plaque-art')}
-          <b className="display-text">{`${String(table.duel)}번째 대결`}</b>
+          <b className="grad-plaque-label display-text">{`${String(table.duel)}번째 대결`}</b>
           {table.pair.length === 2 && (
-            <span data-match-score="">
-              {`${table.pair[0]?.name ?? ''} ${String(table.pair[0]?.captures ?? 0)} : ${String(table.pair[1]?.captures ?? 0)} ${table.pair[1]?.name ?? ''}`}
+            <span className="grad-plaque-score" data-match-score="">
+              {prop(TABLE_FRAME.plaque, 'grad-plaque-art')}
+              <span className="grad-name grad-plaque-left">{table.pair[0]?.name ?? ''}</span>{' '}
+              <span className="grad-plaque-points">
+                {`${String(table.pair[0]?.captures ?? 0)} : ${String(table.pair[1]?.captures ?? 0)}`}
+              </span>{' '}
+              <span className="grad-name grad-plaque-right">{table.pair[1]?.name ?? ''}</span>
             </span>
           )}
         </span>
