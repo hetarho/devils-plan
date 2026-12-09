@@ -148,6 +148,7 @@
 | T312 | legend | gusta-session-start-legend-ed819827 | 352a7b3debe2 | 2026-12-09T13:22Z |
 
 ## log
+- 261209 sketch spot-more-places done: stages 1 and 4, GAMES r44, T313-T319
 - 261209 ideation spot-more-places converted
 - 261209 gusta-create-task GAMES-10 r44: T313-T319 layered spot scenes, T238 reworked (dep T314 T318)
 - 261209 T312 done
@@ -167,4 +168,3 @@
 - 261209 T295 finding applied in GAMES r43 (c25f4bd8)
 - 261209 T295 finding applied in GAMES r43 (66e92c24)
 - 261209 T295 finding applied in GAMES r43 (eae1752f)
-- 261209 T295 finding applied in GAMES r43 (ec501885)
