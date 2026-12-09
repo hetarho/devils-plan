@@ -3894,10 +3894,11 @@
       "branch": "gusta-session-start-spot1209-11a3c825",
       "head": "a8862983278f736d7b78c2ca002452715906b279",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-09T11:29:26.919Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "a8862983278f736d7b78c2ca002452715906b279"
     },
     "da429f87aa50b2d824121121": {
       "id": "da429f87aa50b2d824121121",
@@ -3916,161 +3917,162 @@
       "verificationCommands": []
     }
   },
-  "gate": {
-    "token": "45f59456-9da7-47e1-88f6-3d05ed2d9051",
-    "owner": "spot1209",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 44562
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
-    "cohort": [
-      {
-        "id": "48ec4fdbdf7a71254d3dc21e",
-        "tag": "spot1209",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-spot1209-11a3c825",
-        "head": "a8862983278f736d7b78c2ca002452715906b279",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "da429f87aa50b2d824121121",
-        "tag": "legend",
-        "branch": "gusta-session-start-legend-ed819827",
-        "host": "ihaelam-ui-MacBookPro",
-        "status": "working",
-        "reason": "solo"
-      }
-    ],
-    "at": "2026-12-09T11:29:31.634Z",
-    "deadline": "2026-12-09T12:29:19.923Z",
-    "candidate": "a8862983278f736d7b78c2ca002452715906b279",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 86082,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "a8862983278f736d7b78c2ca002452715906b279",
-        "tree": "4c61d459a9eebe17d40e868a56b997d40898ed74",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-cf89cbe8-0c44-4dab-ba8f-b8f60feb2c37.log",
-        "tail": [
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "(node:51498) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "",
-          " Test Files  119 passed | 13 skipped (132)",
-          "      Tests  1333 passed | 17 skipped (1350)",
-          "   Start at  20:30:19",
-          "   Duration  50.92s (tests 81%, import 16%, transform 3%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "a8862983278f736d7b78c2ca002452715906b279",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 86082,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "a8862983278f736d7b78c2ca002452715906b279",
-            "tree": "4c61d459a9eebe17d40e868a56b997d40898ed74",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-cf89cbe8-0c44-4dab-ba8f-b8f60feb2c37.log",
-            "tail": [
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "(node:51498) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "",
-              " Test Files  119 passed | 13 skipped (132)",
-              "      Tests  1333 passed | 17 skipped (1350)",
-              "   Start at  20:30:19",
-              "   Duration  50.92s (tests 81%, import 16%, transform 3%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-09T11:31:11.381Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-45f59456-9da7-47e1-88f6-3d05ed2d9051",
-    "branch": "integration/45f59456-9da7-47e1-88f6-3d05ed2d9051",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "45f59456-9da7-47e1-88f6-3d05ed2d9051",
+      "owner": "spot1209",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 44562
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
+      "cohort": [
+        {
+          "id": "48ec4fdbdf7a71254d3dc21e",
+          "tag": "spot1209",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-spot1209-11a3c825",
+          "head": "a8862983278f736d7b78c2ca002452715906b279",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "da429f87aa50b2d824121121",
+          "tag": "legend",
+          "branch": "gusta-session-start-legend-ed819827",
+          "host": "ihaelam-ui-MacBookPro",
+          "status": "working",
+          "reason": "solo"
+        }
+      ],
+      "at": "2026-12-09T11:31:15.945Z",
+      "deadline": "2026-12-09T12:29:19.923Z",
+      "candidate": "a8862983278f736d7b78c2ca002452715906b279",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 86082,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "a8862983278f736d7b78c2ca002452715906b279",
+          "tree": "4c61d459a9eebe17d40e868a56b997d40898ed74",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-cf89cbe8-0c44-4dab-ba8f-b8f60feb2c37.log",
+          "tail": [
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "(node:51498) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "",
+            " Test Files  119 passed | 13 skipped (132)",
+            "      Tests  1333 passed | 17 skipped (1350)",
+            "   Start at  20:30:19",
+            "   Duration  50.92s (tests 81%, import 16%, transform 3%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "a8862983278f736d7b78c2ca002452715906b279",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 86082,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "86eb1290d739a9e7925c66f5972c6faa9506bdfb",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "a8862983278f736d7b78c2ca002452715906b279",
+              "tree": "4c61d459a9eebe17d40e868a56b997d40898ed74",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-cf89cbe8-0c44-4dab-ba8f-b8f60feb2c37.log",
+              "tail": [
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "(node:51498) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "",
+                " Test Files  119 passed | 13 skipped (132)",
+                "      Tests  1333 passed | 17 skipped (1350)",
+                "   Start at  20:30:19",
+                "   Duration  50.92s (tests 81%, import 16%, transform 3%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-09T11:31:11.381Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-45f59456-9da7-47e1-88f6-3d05ed2d9051",
+      "branch": "integration/45f59456-9da7-47e1-88f6-3d05ed2d9051",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "e825f5cb-5903-4ce0-b901-44a1a6bb1199",
       "owner": "hwdir",
@@ -12162,240 +12164,6 @@
       ],
       "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-dd148834-4537-413c-8c3a-8265721191b4",
       "branch": "integration/dd148834-4537-413c-8c3a-8265721191b4",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "eea29020-a63a-46d4-aac3-af4f3deb1210",
-      "owner": "cifix",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 28076
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
-      "cohort": [
-        {
-          "id": "a1601a4e584f5a3addfd5dcb",
-          "tag": "cifix",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-cifix-7549beca",
-          "head": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-          "agentChecks": [],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "3815886abf701e68d409e53e",
-          "tag": "rbld",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-rbld-0936426d",
-          "status": "paused",
-          "at": "2026-12-07T11:06:28.113Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "7814afffb68b03a316e6dc22",
-          "tag": "start",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-start-34c41dc5",
-          "status": "paused",
-          "at": "2026-12-07T13:15:19.876Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "1fbc4a04a7d592cc38dc5547",
-          "tag": "night",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-night-7c249206",
-          "status": "paused",
-          "at": "2026-12-07T16:39:48.297Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "c09e87292053e9fd693c9deb",
-          "tag": "dawn",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-dawn-9c14c8bc",
-          "status": "paused",
-          "at": "2026-12-07T17:40:58.180Z",
-          "reason": "session-ended"
-        },
-        {
-          "tag": "gate",
-          "branch": "gusta-session-start-gate-5e3914ec",
-          "host": "ihaelam-ui-MacBookPro",
-          "status": "no matching participant",
-          "reason": "solo"
-        }
-      ],
-      "at": "2026-12-07T20:19:51.875Z",
-      "deadline": "2026-12-07T21:53:49.735Z",
-      "candidate": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-      "checks": [
-        {
-          "command": "pnpm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 80932,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-          "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-e42476bc-dee1-4573-ad6a-5019f5a4d984.log",
-          "tail": [
-            "",
-            " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
-            "",
-            "",
-            " Test Files  94 passed (94)",
-            "      Tests  873 passed | 4 skipped (877)",
-            "   Start at  05:10:49",
-            "   Duration  44.20s (tests 84%, transform 8%, import 8%)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        },
-        {
-          "command": "pnpm run --if-present e2e",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 491203,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-          "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-c603c786-4657-4d35-b998-4090971af28f.log",
-          "tail": [
-            "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.7s)",
-            "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.5s)",
-            "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
-            "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (836ms)",
-            "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
-            "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
-            "",
-            "  35 passed (8.2m)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [],
-      "rounds": [
-        {
-          "candidate": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 80932,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-              "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-e42476bc-dee1-4573-ad6a-5019f5a4d984.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  05:10:49",
-                "   Duration  44.20s (tests 84%, transform 8%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 491203,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "8ec0d779bc7602959e11e6a44f925738d4d443ec",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "78fe6b4b8d7b732663d0dec70615f547e47541f3",
-              "tree": "87978ccec16bd03ddf68ceabf357ec25f0c63367",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-c603c786-4657-4d35-b998-4090971af28f.log",
-              "tail": [
-                "  ✓  30 [chromium] › tests/e2e/games/symmetric.spec.ts:13:1 › pieces move by drag and keys, turn by the dock, benches stay private and an early buzz passes nobody (3.7s)",
-                "  ✓  31 [chromium] › tests/e2e/games/vault.spec.ts:8:1 › the room is searched step by step until the key hole opens for both residents (2.5s)",
-                "  ✓  32 [chromium] › tests/e2e/games/word-compass.spec.ts:7:1 › each seat hides its own word, the other never sees it and the presenter hint reaches both (2.5s)",
-                "  ✓  33 [chromium] › tests/e2e/resume.spec.ts:7:1 › a reopened page resumes the seat and a second open page enters anew (836ms)",
-                "  ✓  34 [chromium] › tests/e2e/room-flow.spec.ts:17:1 › two players share a lobby, the host adds a bot and opens the picker (2.1s)",
-                "  ✓  35 [chromium] › tests/e2e/room-flow.spec.ts:46:1 › the picked game plays to its results and both return to the lobby (1.2m)",
-                "",
-                "  35 passed (8.2m)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-07T20:19:47.497Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-eea29020-a63a-46d4-aac3-af4f3deb1210",
-      "branch": "integration/eea29020-a63a-46d4-aac3-af4f3deb1210",
       "version": {
         "skipped": "off"
       },
