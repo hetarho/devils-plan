@@ -272,6 +272,38 @@ def build_broadcast_lookup(signals, articles, glosses, definitions, categories, 
     return score_answers(model, broadcast, bot_clues, read_reviewed_clues(signals.indices))
 
 
+def build_directional_lookup(signals, articles, glosses, definitions, categories, compounds, args):
+    """Directional scores: the frozen profile, the five channels and the presenters' hints, one path per secret."""
+    import directional
+    from bot_clues import BotClues
+    from broadcast import BroadcastEvidence
+
+    broadcast = BroadcastEvidence(signals, articles, glosses, definitions)
+    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
+    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
+        raise ValueError("Envelope answers must be unique supported nouns")
+    import sources
+
+    model = directional.load_model()
+    spec = sources.manifest()
+    sources.verify_inputs(args.directional, spec)
+    if signals.words != sources.vocabulary(spec):
+        raise SystemExit("the directional graphs and evidence follow the reference vocabulary, which this build does not match")
+    directional.verify_inputs(model, args.directional, args.cloze_cache)
+    channels = directional.Channels(args.directional, cloze=directional.ClozeSource(
+        args.cloze_cache, args.cloze_model, signals.words))
+    reviewed = read_reviewed_clues(signals.indices)
+    _, nearest = rank_lookup(len(signals.words) - 1)
+    answers, scores = directional.build_columns(
+        model, ANSWERS, signals.indices, broadcast.for_answer, channels.rows,
+        lambda answer, encoded, evidence: bot_clues.for_answer(answer, encoded, evidence, reviewed.get(answer, [])),
+        len(nearest), progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True))
+    close = np.count_nonzero(scores >= 190, axis=0) - 1
+    print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
+          f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
+    return signals.words, answers, scores
+
+
 def write_lookup(words, answers, scores, out=DATA_DIR):
     # Store each hint's scores together so checking it against every answer reads one row.
     out = Path(out)
@@ -291,6 +323,10 @@ def main(argv=None):
     parser.add_argument("--gloss-model", help="Quantized multilingual-e5-small ONNX model")
     parser.add_argument("--gloss-tokenizer", help="Matching multilingual-e5-small tokenizer JSON")
     parser.add_argument("--benchmark", help="Korean WS-353 CSV with word 1, word 2 and kor_score columns")
+    parser.add_argument("--directional", metavar="DIR",
+                        help="prepared inputs (evidence shards, graphs/*.npz): score from the entered hint to the secret")
+    parser.add_argument("--cloze-cache", metavar="DIR", help="masked-word table of the original secrets")
+    parser.add_argument("--cloze-model", metavar="DIR", help="local KLUE RoBERTa files for added secrets")
     parser.add_argument("--out", default=str(DATA_DIR), help="folder for scores.bin and association.json.gz")
     args = parser.parse_args(argv)
     full = (args.dictionary, args.corpus, args.gloss_model, args.gloss_tokenizer)
@@ -319,6 +355,10 @@ def main(argv=None):
     articles = ArticleAssociations(article_terms(args.corpus, signals.words), signals, definitions)
     glosses = GlossNeighbors(definitions, signals.indices,
                              encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer))
+    if args.directional:
+        write_lookup(*build_directional_lookup(signals, articles, glosses, definitions, categories, compounds, args),
+                     args.out)
+        return
     checks = (orderings, ordering_total, benchmark, benchmark_total)
     write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds,
                                          examples, checks), args.out)

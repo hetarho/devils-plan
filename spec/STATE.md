@@ -26,7 +26,6 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T212 T237 | todo | - |
-| T265 | Score the entered hint toward the secret using one common curve | GAMES | T264 | todo | - |
 | T266 | Curate at least 2,000 distinct everyday envelope answers | GAMES | T235 | todo | - |
 | T267 | Store and read versioned score rows in bounded local files | GAMES ARCH | T235 | todo | - |
 | T268 | Deal six private envelopes while excluding previous room words | GAMES ARCH | T235 | todo | - |
@@ -37,4 +36,5 @@
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T271 | todo | - |
 
 ## next
-- gusta-implement-task T265 T266 T267
+- gusta-implement-task T268
+- gusta-implement-task T266 T267

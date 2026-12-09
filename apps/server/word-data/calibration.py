@@ -50,3 +50,16 @@ def half_point_scores(ranks, last_rank, curve=BASELINE_CURVE):
     half_points = [199, 190, 2 * at_600, 2 * at_5000, 2 * at_40000, 0]
     values = np.interp(np.log(ranks), np.log(edges), half_points)
     return np.floor(values + 0.5).astype(np.uint8)
+
+
+# Directional regression observations (GAMES-16): the entered hint first, the secret second. They are read
+# from generated cells and never looked up, overridden or fitted.
+DIRECTIONAL_IN_POOL = (("프랑스", "파리", 95.0), ("빵", "우유", 95.0), ("의자", "책상", 95.0))
+# 프랑스 is not in the 500-answer pool; its column comes from the same path as any added answer.
+DIRECTIONAL_ADDED = (("파리", "프랑스", 96.0),)
+
+
+def check_directional_cells(percent, cells=DIRECTIONAL_IN_POOL + DIRECTIONAL_ADDED):
+    """`percent(hint, secret)` reads a generated cell. Returns the cells that differ from the observation."""
+    return [(hint, secret, want, percent(hint, secret)) for hint, secret, want in cells
+            if percent(hint, secret) != want]
