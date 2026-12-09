@@ -1,5 +1,5 @@
 # REPORT 261209-spotlay
-> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:29:24.608Z | to:- | push:main
+> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-12-09T13:29:24.608Z | to:2026-12-09T14:26:10.640Z | push:main
 
 ## done
 - task T313: completed · claude/sonnet@high (d5cd0de8528f)
@@ -131,6 +131,9 @@ Agent acceptance — review missing or incorrect criteria.
 | T316-frames / unit / implementer (required) | Spot the Difference room game on the layered campsite: board layout through look, blank, mark and review at three viewports | E2E_PORT=4771 pnpm exec playwright test tests/e2e/games/spot-diff.spec.ts --project=chromium<br>At 390x664, 768x1024 and 1280x800 in each of observe, curtain, mark and review: read the board box once it is stable, check page and inner scroll, check the action button is in view, take a screenshot<br>At review, check the five .spot-place circles sit inside the board | The board box is the same in all four phases at each size, nothing scrolls, the action button is in view, the campsite reads as one scene with overlapping things, and the review circles sit on the changed things | Passed in 17 s. Each size kept one board box (for example 338x253.5 at 390x664). Nothing scrolled. Five circles were inside the board. Screenshots show the composited campsite with overlapping things and circles on the changed things. | /private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-spotlay-355c2532/22cdee6a-9abc-4df3-8089-9910fc0d974b/scratchpad/frames/spot-review-1280x800.png<br>/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-devils-plan-ee4ddfed-start-spotlay-355c2532/22cdee6a-9abc-4df3-8089-9910fc0d974b/scratchpad/frames/spot-observe-390x664.png | pass |
 | T316-look / integration / capable host (required) | Computer-use look at the layered campsite on the integration candidate | Open a Spot the Difference practice or room game on the integration candidate and look at the campsite through look, blank, mark and review on a phone size and a desktop size | The campsite reads as one scene with overlapping things, review circles sit on changed things, and the board stays put | Not run in this unit |  | not-run |
 <!-- gusta:agent-acceptance:end -->
+- time: 57m — implementation 55m/7 (model 53m, task checks 2m), gate 0m, CI 0m, host 1m, phase gates 1m/1 (beside units); slowest T314 25m; input 20.3M tokens, cache read 97%
+- task checks: 8 runs, 2m
 
 ## next
-- continue remaining work
+- loop stopped: scope-done
+- verification: 0 rounds, 0 failed; pending repair: -; code pushed: false
