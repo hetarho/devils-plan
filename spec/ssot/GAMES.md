@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r44 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r45 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -115,9 +115,12 @@
     - A turn moves one pawn zero, one or two squares, a two-square move straight or with one turn and never through a pawn or a wall, then must build one wall on one of the four edges of that pawn's square; the board's edge counts as a wall. A turn lasts 90 seconds; when it runs out no pawn moves and a wall goes on a random open edge of a random own pawn.
     - The board ends when walls separate every seat's pawns. A seat scores the cells of the areas that hold only its pawns; where pawns of different seats are stuck together with no move left, each counts only the squares its pawns stand on. Ties by the largest single area, then shared.
   - The `expert` bot plays a move-and-wall turn by a tree search over whole turns, each a move with its wall, that stops after a fixed work of 60,000 child evaluations ← measured 261209: against the three-turn reading it replaces, it won 93.0% (87.4–98.6) of 100 two-player games with seats and openings swapped, and 76.0% (68.0–84.0) of 100 against the same search stopped at 30,000 →~GAMES-11
-    - It is the lab search `mcts` in `botlab/games/wall/` with `work=60000`, `reuse=0`, `bk=10` and its other defaults. The engine plays the same move as that search in every position.
-    - Each node values its children by a one-turn board reading. A two-player value is a win chance from the territory lead; on three playing seats only first place counts, and every seat in the search plays for its own value.
+    - It is the lab search `mcts` in `botlab/games/wall/` with `work=60000`, `reuse=0`, `bk=10` and its other defaults. On the season 3 rules, which the lab plays on two and three seats, the engine plays the same move as that search in every position.
+    - The lab has no season 2 rules, so on every season 2 table the engine is held only to giving the same legal move for the same position.
+    - Each node values its children by a one-turn board reading. A two-player value is a win chance from the territory lead; on three or four playing seats only first place counts, and every seat in the search plays for its own value.
+    - A finished board is valued as the game scores it: 1 for a lone winner, 0.5 for each of several tied winners and 0 for the rest. On the season 3 three-seat first board, placement order settles the last tie, as the game picks its first survivor.
     - On three playing seats a seat that still holds its break counts it as 10 cells of value ← measured 261209, 3-player, beside two three-turn seats, 90 games: it survived the first board in 98.9% and took first place there in 60.0% (49.7–69.5)
+    - Four seats, a season 2 table only, use the three-seat search and constants: 60,000 child evaluations, each seat for its own value, a held break worth 10 cells ← site rule: the four-seat rules are the site's own and no lab search reads four seats, so the strength there is not measured
     - Nothing carries over between turns and nothing is drawn at random, so the same position gives the same move on any machine. Equal visits go to the higher mean value, then to the earlier move in the one-turn reading's order.
     - One search serves a turn: the wall step plays the wall chosen with the move.
     - A move takes about 40 ms on average and under 0.3 s at most ← measured 261209: 38 ms on average and 104–139 ms at most, against about 100 ms and 128–215 ms for the three-turn reading through the engine. The server computes it in line with every room.
@@ -310,6 +313,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r45 261209 GAMES-14✎ `expert` plays the lab search's move in every position → only on the season 3 rules, the same move for the same position on season 2 tables; a tied finished board on three or four seats gave 1 to the earliest seat → 0.5 to each tied winner, the season 3 three-seat first board unchanged. Four seats use the three-seat search and constants, a site rule.
 - r44 261209 GAMES-10✎ Spot the Difference: 4×4 regions in three states → 24–30 free, overlapping things in two or three states; shown part: whole regions → a window of the same share placed anywhere.
 - r43 261209 GAMES-23✎ entries 하나와 스물, 나인 멘스 모리스, 벽바둑 (시즌 2 규칙), 기사의 여행 → 하나와 스물, 외로운 숫자, 버티는 손, 벽바둑 (시즌 2 규칙). GAMES-24- GAMES-25- withdrawn. GAMES-26✎ 20 tiles with free operators → 52 tiered cards with operator cards, 하이·로우·스윙, 90-second equation. GAMES-14✎ variant two pawns and no break → four pawns on two seats, two each with one break on three or four. GAMES-27+ 외로운 숫자. GAMES-28+ 버티는 손.
 - r42 261209 GAMES-2✎ picker of two steps → three, a bundle first. GAMES-14✎ season 2 rules added as a variant started from the legend entry. GAMES-23+ two bundles, the 1·2 legend hall of fame with its title rule, selection conditions, evidence report and four entries. GAMES-24+ Nine Men's Morris. GAMES-25+ Knight's Tour. GAMES-26+ 하나와 스물.
