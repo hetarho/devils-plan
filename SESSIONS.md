@@ -122,6 +122,7 @@
 - 261209 decided GAMES-23 GAMES-27 T304: Title of the season 2 day 1 prison match entry (broadcast 하나 빼기 / Remove One, both barred by GAMES-23) → 외로운 숫자, engine id lone-number: names the lowest-unique-number mechanic; alt: 둘 중 하나 (describes the two-cards-out step only) | 홀로 낮은 수 (awkward Korean)
 - 261209 decided GAMES-23 GAMES-28 T306: Title of the season 2 day 2 prison match entry (broadcast 시간 경매 / Time Auction, both barred) → 버티는 손, engine id hold-bid: names the hold-the-button bidding; alt: 십 분의 경매 (keeps the broadcast word 경매) | 손 떼기 (names the losing act, not the game)
 - 261209 decided GAMES-26 T301: 하나와 스물 operator order the source does not state → usual arithmetic order, 곱하기·나누기 before 더하기·빼기, no grouping, because the cards carry no brackets; alt: strict left-to-right (simpler, but not arithmetic) | free grouping (the old r42 rule, no bracket cards exist)
+- 261209 decided GAMES-26 T301: 하나와 스물 cards a seat may discard on an open 곱하기 → one of 더하기, 빼기, 곱하기; 나누기 is never discarded (the evidence report reading of the source, spec/reports/261209-legendev.md section 1); alt: any one operator card including 나누기. A failed 스윙 (loses either side) loses both sides and the sides are judged among the other seats; alt: the seat that beat the swing takes the whole pot (the source line is ambiguous)
 
 ## unlanded
 | id | tag | branch | commit | at |
