@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r13 | Shared tokens, decorative assets, and game presentation
+> r14 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -66,7 +66,14 @@
 - DESIGN-15 [o] Use a command prompt palette in the terminal theme. Draw the page, panels, fields, and ordinary controls on black with white or neutral gray text. Use pale green for the primary action.
   - Keep the game information and the cues that distinguish a piece or a move. →!DESIGN-14
 
+- DESIGN-16 [o] The legend bundle and its games take the look of the Wall Go table: a dark neutral table, sand-coloured boards, matte pieces in seat colours, warm light on the borders. →=DESIGN-9 →~DESIGN-5 →!GAMES-23
+  - The bundle step shows two covers, one per bundle. The legend list shows inductee cards: a framed cover, the season·episode·match line and one induction line, both set in the site fonts over the picture. The frame, the covers and each legend game's board, pieces, tiles and chips are generated pictures with no lettering inside the art. →=DESIGN-11 →~GAMES-4
+  - Season 3 screens keep their current look.
+  - Image-free themes draw the frames, covers, boards and pieces in CSS and text. →!DESIGN-14
+  - A legend game plays in the play shell with the public turn clock and keeps its board at one size while it is played. →!DESIGN-7 →!PLAY-12 →~DESIGN-9
+
 ## chg
+- r14 261209 DESIGN-16+ the legend bundle, inductee cards and legend tables in the Wall Go look, generated art without lettering, CSS in image-free themes; season 3 screens unchanged.
 - r13 261208 DESIGN-15+ Set the terminal palette to black and neutral text with a pale green primary action.
 - r12 261208 DESIGN-11✎ DESIGN-13✎ DESIGN-14+ Reduced decorative artwork → a catalog setting for all image assets, with CSS and text in the terminal and editor.
 - r11 261208 DESIGN-7✎ DESIGN-12+ DESIGN-13+ Sound switch alone → compact theme and sound controls during narrow play. Add persistent terminal and code editor presentations.
