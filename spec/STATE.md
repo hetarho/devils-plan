@@ -19,7 +19,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
 | DESIGN | 15 | 15 | - | 0 |
-| GAMES | 44 | 44 | - | 0 |
+| GAMES | 45 | 45 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -67,9 +67,11 @@
 | T321 | Gradation art: cups, cubes, screen, stand and seat plates | DESIGN GAMES | - | todo | - |
 | T322 | Gradation picture screen: cups, cubes, screen and stand on the table | DESIGN PLAY GAMES ARCH | T320 T321 | todo | - |
 | T323 | Gradation motion: cube drop, cup slide, lift at the reveal, duel and match wins | DESIGN GAMES ARCH | T322 | todo | - |
+| T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
 
 ## next
 - gusta-implement-task T320 T321
 - gusta-implement-task T313
 - gusta-implement-task T293 T295
 - gusta-implement-task T271
+- gusta-implement-task T324 T325
