@@ -124,6 +124,31 @@ export const HIT = frames([
 ] as const);
 type HitFrame = keyof typeof HIT;
 
+// The blank faces, chips and markers of 하나와 스물 in the order of hi-lo-atlas.json.
+const HI_LO_ATLAS = '/assets/matches/hi-lo-atlas.webp';
+const HI_LO = frames([
+  'gold',
+  'silver',
+  'bronze',
+  'black',
+  'root',
+  'multiply',
+  'plus',
+  'minus',
+  'divide',
+  'back',
+  'chip',
+  'pot',
+  'high',
+  'low',
+  'swing',
+] as const);
+export type HiLoFrame = keyof typeof HI_LO;
+export const hiLoArt = (name: HiLoFrame): Icon => ({
+  atlas: HI_LO_ATLAS,
+  frame: HI_LO[name],
+});
+
 type BoxFractions = readonly [number, number, number, number];
 // Where a flat object lies inside its square cell, as [left, top, right, bottom] fractions, measured on the atlases.
 // A nameplate is stretched to its seat and a small card to its slot from this box, so the empty margin never shows.

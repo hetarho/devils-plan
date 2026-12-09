@@ -1,0 +1,21 @@
+{
+  "cell": 192,
+  "columns": 4,
+  "frames": [
+    "gold",
+    "silver",
+    "bronze",
+    "black",
+    "root",
+    "multiply",
+    "plus",
+    "minus",
+    "divide",
+    "back",
+    "chip",
+    "pot",
+    "high",
+    "low",
+    "swing"
+  ]
+}

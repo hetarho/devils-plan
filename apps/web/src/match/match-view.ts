@@ -6,8 +6,8 @@ import { assetImage, assetImageValue } from '../themes/assets.ts';
 
 import { FX, animateClass as animate, banner, burst, flash, sound } from '../ui/effects.ts';
 import { arrive } from '../ui/motion.ts';
-import { PROPS, artFor, frameAt, seatArt } from './match-art.ts';
-import type { Icon, SeatModel } from './match-art.ts';
+import { PROPS, artFor, frameAt, hiLoArt, seatArt } from './match-art.ts';
+import type { HiLoFrame, Icon, SeatModel } from './match-art.ts';
 import {
   accepts,
   columnsOf,
@@ -396,6 +396,294 @@ interface Drag {
   over?: HTMLElement | undefined;
 }
 
+type HiLoSide = 'high' | 'low';
+type HiLoMarker = HiLoSide | 'swing';
+const HI_LO_MARKERS = { high: '하이', low: '로우', swing: '스윙' } as const;
+const HI_LO_TIERS = { gold: '금', silver: '은', bronze: '동', black: '흑' } as const;
+const HI_LO_OPERATORS = {
+  root: ['√', '루트'],
+  multiply: ['×', '곱하기'],
+  plus: ['+', '더하기'],
+  minus: ['−', '빼기'],
+  divide: ['÷', '나누기'],
+} as const;
+type HiLoCard =
+  | { id: string; kind: 'number'; tier: keyof typeof HI_LO_TIERS; value: number }
+  | { id: string; kind: keyof typeof HI_LO_OPERATORS };
+
+// The hi-lo payload inside the room's match view. Only the viewer's own hand is used to build a draft.
+interface HiLoTable {
+  round: number;
+  betting: number;
+  pot: number;
+  bet: number;
+  cap: number;
+  actor: number | null;
+  seats: {
+    id: string;
+    name: string;
+    chips: number;
+    put: number;
+    open: HiLoCard[];
+    ops: HiLoCard[];
+    hidden: HiLoCard | null;
+    hasHidden: boolean;
+    folded: boolean;
+    left: boolean;
+    dealt: boolean;
+    me: boolean;
+    submitted: boolean;
+  }[];
+  me?: { index: number; hand: HiLoCard[]; submitted: boolean };
+  last: {
+    pot: number;
+    carried: number;
+    seats: {
+      id: string;
+      outcome: 'folded' | 'played' | 'timeout';
+      marker: HiLoMarker | null;
+      equations: { side: HiLoSide; text: string; value: number }[];
+      award: number;
+    }[];
+  } | null;
+}
+
+function hiLoCard(card: HiLoCard | null) {
+  const [frame, face, label] = !card
+    ? (['back', '', '비공개 카드'] as const)
+    : card.kind === 'number'
+      ? ([
+          card.tier,
+          String(card.value),
+          HI_LO_TIERS[card.tier] + ' ' + String(card.value),
+        ] as const)
+      : ([card.kind, ...HI_LO_OPERATORS[card.kind]] as const);
+  const tile = element('span', undefined, 'hi-lo-card');
+  tile.dataset.face = frame;
+  tile.dataset.kind = card?.kind ?? 'back';
+  if (card?.kind === 'number') tile.dataset.value = String(card.value);
+  tile.setAttribute('role', 'img');
+  tile.setAttribute('aria-label', label);
+  tile.append(sprite('hi-lo-art', hiLoArt(frame)), element('span', face, 'hi-lo-face'));
+  return tile;
+}
+
+function hiLoChips(label: string, count: number, frame: HiLoFrame = 'chip') {
+  const item = element('span', undefined, 'hi-lo-chips');
+  const countText = String(count) + '칩';
+  item.append(
+    sprite('hi-lo-art', hiLoArt(frame)),
+    element('span', label ? label + ' ' + countText : countText),
+  );
+  return item;
+}
+
+function hiLoBoard(model: HiLoTable, phase: string) {
+  const board = element('section', undefined, 'hi-lo-board');
+  board.dataset.matchStyle = 'hi-lo';
+  board.dataset.matchScore = '';
+  const actor = model.actor === null ? undefined : model.seats[model.actor];
+  const me = model.seats.find((seat) => seat.me);
+  const facts = element('div', undefined, 'hi-lo-facts');
+  facts.append(
+    hiLoChips('판돈', phase === 'reveal' ? (model.last?.pot ?? model.pot) : model.pot, 'pot'),
+    ...(me ? [hiLoChips('내 칩', me.chips)] : []),
+    element('span', '하이 20 · 로우 1'),
+    element('span', '베팅 한도 ' + String(model.cap) + '칩'),
+  );
+  const step = element('div', undefined, 'hi-lo-step');
+  if (actor) {
+    step.append(
+      element('strong', actor.name, 'hi-lo-name'),
+      element(
+        'span',
+        phase === 'discard' ? '버릴 카드 선택' : '베팅 차례 · ' + String(model.bet) + '칩',
+      ),
+    );
+  } else if (phase === 'equation') {
+    step.textContent = '참가자 모두 식 제출';
+  } else if (phase === 'reveal' && model.last?.carried) {
+    step.textContent = '이월 판돈 ' + String(model.last.carried) + '칩';
+  }
+  const seats = element('div', undefined, 'hi-lo-seats');
+  seats.setAttribute('aria-label', '참가자');
+  for (const seat of model.seats) {
+    const spot = element('section', undefined, 'hi-lo-seat');
+    spot.toggleAttribute('data-active', seat === actor);
+    const summary = element('div', undefined, 'hi-lo-seat-summary');
+    const name = element('strong', seat.name, 'hi-lo-name');
+    name.title = seat.name;
+    summary.append(name, hiLoChips('', seat.chips));
+    const note = seat.left
+      ? '나감'
+      : seat.folded
+        ? '폴드'
+        : !seat.dealt
+          ? '탈락'
+          : phase === 'equation' && seat.submitted
+            ? '제출 완료'
+            : phase === 'bet' && seat.put > 0
+              ? '베팅 ' + String(seat.put) + '칩'
+              : '';
+    if (note) summary.append(element('span', note, 'hi-lo-seat-note'));
+    const cards = element('div', undefined, 'hi-lo-seat-cards');
+    if (seat.hidden || seat.hasHidden) cards.append(hiLoCard(seat.hidden));
+    cards.append(...seat.open.map(hiLoCard), ...seat.ops.map(hiLoCard));
+    spot.append(summary, cards);
+
+    const revealed = model.last?.seats.find(({ id }) => seat.id === id);
+    if (revealed) {
+      const marker = revealed.marker ? HI_LO_MARKERS[revealed.marker] : '';
+      const outcome = revealed.award
+        ? '+' + String(revealed.award) + '칩'
+        : revealed.outcome === 'timeout'
+          ? '미제출'
+          : '';
+      if (marker || outcome)
+        spot.append(element('p', [marker, outcome].filter(Boolean).join(' · '), 'hi-lo-award'));
+      for (const equation of revealed.equations) {
+        const value = Number(equation.value.toPrecision(6));
+        const side = revealed.marker === 'swing' ? HI_LO_MARKERS[equation.side] + ' ' : '';
+        spot.append(element('p', side + equation.text + ' = ' + String(value), 'hi-lo-equation'));
+      }
+    }
+    seats.append(spot);
+  }
+  board.append(facts, step, seats);
+  return board;
+}
+
+interface HiLoDraft {
+  round: number;
+  seat: number;
+  marker: HiLoMarker | null;
+  side: HiLoSide;
+  orders: Record<HiLoSide, string[]>;
+}
+
+function hiLoBuilder(
+  draft: HiLoDraft,
+  hand: readonly HiLoCard[],
+  submit: (button: HTMLButtonElement, action: Payload) => void,
+  remember: (key: string, node: HTMLElement) => void,
+) {
+  const builder = element('section', undefined, 'hi-lo-builder');
+  builder.setAttribute('aria-label', '수식 만들기');
+  function render(focusKey?: string) {
+    const focus = new Map<string, HTMLElement>();
+    function button(label: string, key: string, click: (node: HTMLButtonElement) => void) {
+      const node = element('button', label);
+      node.type = 'button';
+      node.dataset.matchKey = key;
+      focus.set(key, node);
+      remember(key, node);
+      node.addEventListener('click', () => {
+        click(node);
+      });
+      return node;
+    }
+    const markers = element('div', undefined, 'hi-lo-markers');
+    for (const marker of ['high', 'low', 'swing'] as const) {
+      const key = 'hi-lo-' + marker;
+      const node = button(HI_LO_MARKERS[marker], key, () => {
+        draft.marker = marker;
+        if (marker !== 'swing') draft.side = marker;
+        render(key);
+      });
+      node.className = 'hi-lo-marker';
+      node.setAttribute('aria-pressed', String(draft.marker === marker));
+      node.prepend(sprite('hi-lo-art', hiLoArt(marker)));
+      markers.append(node);
+    }
+    const ordered = draft.orders[draft.side];
+    const slots = element('div', undefined, 'hi-lo-card-grid');
+    slots.setAttribute('role', 'group');
+    slots.setAttribute('aria-label', '카드 순서');
+    const available = element('div', undefined, 'hi-lo-card-grid');
+    available.setAttribute('role', 'group');
+    available.setAttribute('aria-label', '내 카드');
+    const empty = () => element('span', undefined, 'hi-lo-slot');
+    const cardButton = (card: HiLoCard, key: string, label: string, action: () => void) => {
+      const node = button('', key, action);
+      const face = hiLoCard(card);
+      node.className = 'hi-lo-card-button';
+      node.setAttribute('aria-label', (face.getAttribute('aria-label') ?? '') + ' ' + label);
+      face.setAttribute('aria-hidden', 'true');
+      node.append(face);
+      return node;
+    };
+    for (const [index, card] of hand.entries()) {
+      const placed = hand.find(({ id }) => id === ordered[index]);
+      slots.append(
+        placed
+          ? cardButton(placed, 'hi-lo-placed-' + placed.id, '되돌리기', () => {
+              ordered.splice(index, 1);
+              render('hi-lo-hand-' + placed.id);
+            })
+          : empty(),
+      );
+      available.append(
+        ordered.includes(card.id)
+          ? empty()
+          : cardButton(card, 'hi-lo-hand-' + card.id, '놓기', () => {
+              ordered.push(card.id);
+              const next = hand
+                .slice(index + 1)
+                .concat(hand.slice(0, index))
+                .find(({ id }) => !ordered.includes(id));
+              render(next ? 'hi-lo-hand-' + next.id : 'hi-lo-placed-' + card.id);
+            }),
+      );
+    }
+    const commands = element('div', undefined, 'hi-lo-commands');
+    if (draft.marker === 'swing') {
+      for (const side of ['high', 'low'] as const) {
+        const key = 'hi-lo-side-' + side;
+        const tab = button(
+          HI_LO_MARKERS[side] +
+            ' 식 ' +
+            String(draft.orders[side].length) +
+            '/' +
+            String(hand.length),
+          key,
+          () => {
+            draft.side = side;
+            render(key);
+          },
+        );
+        tab.setAttribute('aria-pressed', String(draft.side === side));
+        commands.append(tab);
+      }
+    } else
+      commands.append(
+        element('span', '카드 ' + String(ordered.length) + ' / ' + String(hand.length)),
+      );
+    const ready = (side: HiLoSide) => draft.orders[side].length === hand.length;
+    const send = button('식 제출', 'hi-lo-submit', (node) => {
+      if (!draft.marker) return;
+      const action: Payload =
+        draft.marker === 'swing'
+          ? {
+              type: 'submit',
+              marker: draft.marker,
+              high: [...draft.orders.high],
+              low: [...draft.orders.low],
+            }
+          : { type: 'submit', marker: draft.marker, cards: [...draft.orders[draft.marker]] };
+      submit(node, action);
+    });
+    send.className = 'primary';
+    send.disabled =
+      !draft.marker ||
+      !(draft.marker === 'swing' ? ready('high') && ready('low') : ready(draft.marker));
+    commands.append(send);
+    builder.replaceChildren(markers, slots, available, commands);
+    if (focusKey) focus.get(focusKey)?.focus({ preventScroll: true });
+  }
+  render();
+  return builder;
+}
+
 export function createMatchView(
   target: HTMLElement,
   onPlay: OnPlay,
@@ -436,6 +724,7 @@ export function createMatchView(
   // Beside the table the status panel shows standings and records; in any narrower window they wait in its sheet.
   const wide = matchMedia('(min-width: 1180px) and (min-height: 600px)');
   let lastUpdate: [View, string | undefined, number | undefined] | undefined;
+  let hiLoDraft: HiLoDraft | undefined;
   const redeal = () => {
     if (lastUpdate) {
       const args = lastUpdate;
@@ -780,8 +1069,9 @@ export function createMatchView(
     arrange(new Set());
     const width = panel.clientWidth;
     const height = panel.clientHeight;
-    const either = !table.hidden && !dock.hidden && width >= 520;
-    let best = settle(either && width >= height * 1.25);
+    const hiLo = panel.dataset.matchLayout === 'hi-lo';
+    const either = !table.hidden && (!dock.hidden || hiLo) && width >= 520;
+    let best = settle(either && (hiLo || width >= height * 1.25));
     if (either && (best.level || best.away.size || best.density)) {
       // The other arrangement wins when less runs over, less is put away or the faces are roomier; with all that
       // equal, only a clearly larger board is worth leaving the natural one.
@@ -1211,6 +1501,46 @@ export function createMatchView(
     const dockNodes: HTMLElement[] = [];
     const infoNodes: HTMLElement[] = [];
     const racks: HTMLElement[] = [];
+    const hiLo = view.layout === 'hi-lo' ? (view.table as HiLoTable | undefined) : undefined;
+    if (hiLo) {
+      const model = hiLo;
+      const phase = view.phase;
+      heading.textContent =
+        phase === 'bet'
+          ? '베팅 ' + String(model.betting)
+          : phase === 'discard'
+            ? '카드 버리기'
+            : phase === 'equation'
+              ? '식 만들기'
+              : phase === 'reveal'
+                ? '공개'
+                : '하나와 스물 결과';
+      help.append(' 이긴 자리가 없으면 판돈은 다음 라운드로 넘어가요.');
+      help.append(' 루트는 적용할 숫자 바로 앞에 놓으세요.');
+      tableNodes.push(hiLoBoard(model, phase));
+      const me = model.me;
+      if (phase === 'equation' && me && !me.submitted) {
+        if (hiLoDraft?.round !== model.round || hiLoDraft.seat !== me.index) {
+          hiLoDraft = {
+            round: model.round,
+            seat: me.index,
+            marker: null,
+            side: 'high',
+            orders: { high: [], low: [] },
+          };
+        }
+        dockNodes.push(
+          hiLoBuilder(
+            hiLoDraft,
+            me.hand,
+            (trigger, action) => {
+              void send(trigger, action);
+            },
+            (key, node) => keyed.set(key, node),
+          ),
+        );
+      } else hiLoDraft = undefined;
+    }
     // A surface is the same one as before when it kept its label, the name its label starts with, or its place
     // among those that were renamed.
     const spare = [...surfaceIds];
@@ -1322,9 +1652,27 @@ export function createMatchView(
       if (group.label) row.append(element('h3', group.label, 'match-caption'));
       const list = element('div', undefined, 'match-control-list');
       list.append(
-        ...models.map((model, offset) =>
-          control(model, 'control', offset, `${String(surface.id)}-${String(offset)}`, group),
-        ),
+        ...models.map((model, offset) => {
+          const button = control(
+            model,
+            'control',
+            offset,
+            `${String(surface.id)}-${String(offset)}`,
+            group,
+          );
+          if (group.style === 'hi-lo-discard') {
+            const card = hiLo?.me?.hand.find(({ id }) => id === model.action?.card);
+            if (card) {
+              const face = hiLoCard(card);
+              const name = face.getAttribute('aria-label') ?? '';
+              button.setAttribute('aria-label', name + ' 버리기');
+              face.setAttribute('aria-hidden', 'true');
+              button.querySelector('.match-token-label')?.replaceChildren('버리기');
+              button.prepend(face);
+            }
+          }
+          return button;
+        }),
       );
       row.append(list);
       if (models.some((model) => model.drag)) {
@@ -1462,7 +1810,7 @@ export function createMatchView(
           node,
           order,
           id: entry?.id ?? 'results',
-          keepVisible: entry?.model.keep === true,
+          keepVisible: entry?.model.keep === true || node.matches('.hi-lo-board, .hi-lo-builder'),
           name:
             label ||
             (record ? '결과' : roster ? '참가자' : entry?.kind === 'board' ? '판' : '더 보기'),

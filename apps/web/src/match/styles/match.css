@@ -1662,3 +1662,178 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 
 /* Secret Code reads a typed code in either case (GAMES-10); it shows in capitals like the cards. */
 .match-panel[data-match-layout="code"] .match-entry input { text-transform: uppercase; }
+
+/* 하나와 스물. Table facts and public cards stay on the table while the private draft sits in the dock. */
+#game .match-panel[data-match-layout="hi-lo"] {
+  --hi-lo-edge: #c2a07165;
+  --hi-lo-surface: #26221d;
+  --hi-lo-text: #f1e7d5;
+  --hi-lo-accent: #ffd482;
+  --hi-lo-touch-height: 44px;
+  --dock-column: clamp(252px, 44cqw, 450px);
+  background: radial-gradient(ellipse at 50% 35%, #39312a, #1c1a19 80%);
+  color: var(--hi-lo-text);
+  gap: 6px;
+  padding: clamp(6px, 1.3vw, 14px);
+}
+
+#game [data-match-layout="hi-lo"] .match-help:not([hidden]) { display: none; }
+#game [data-match-layout="hi-lo"] .match-help:not([hidden]) + .match-help-toggle {
+  display: inline-flex;
+  grid-area: 1 / 2;
+  min-height: 28px;
+}
+#game [data-match-layout="hi-lo"] .match-table { align-content: start; }
+#game [data-match-layout="hi-lo"] .match-dock { align-content: start; justify-content: start; }
+
+.hi-lo-board, .hi-lo-builder { width: 100%; min-width: 0; display: grid; gap: 6px; }
+.hi-lo-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid var(--hi-lo-edge);
+  border-radius: 7px;
+  background: var(--hi-lo-surface);
+  font-size: clamp(12px, 1.6vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hi-lo-chips { display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
+.hi-lo-art { display: inline-block; flex: none; background-repeat: no-repeat; }
+.hi-lo-chips .hi-lo-art { width: 17px; height: 17px; }
+.hi-lo-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hi-lo-seats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+@container (min-width: 480px) {
+  .hi-lo-seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.hi-lo-seat {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 5px;
+  background: var(--hi-lo-surface);
+  border: 1px solid var(--hi-lo-edge);
+  border-radius: 5px;
+}
+.hi-lo-seat[data-active] { border-color: var(--hi-lo-accent); box-shadow: inset 0 0 0 1px var(--hi-lo-accent); }
+.hi-lo-seat-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 5px;
+  line-height: 1.2;
+  font-size: 12px;
+}
+.hi-lo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hi-lo-seat-summary .hi-lo-name { flex: 1 1 100%; }
+.hi-lo-seat-summary .hi-lo-chips { font-variant-numeric: tabular-nums; }
+.hi-lo-seat-note { flex: 0 0 auto; }
+.hi-lo-seat-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 19px;
+}
+.hi-lo-award, .hi-lo-equation { margin: 0; font-size: 12px; line-height: 1.2; }
+.hi-lo-award { color: var(--hi-lo-accent); font-weight: 700; }
+.hi-lo-equation { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.hi-lo-card {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 19px;
+  color: #271c12;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.hi-lo-card .hi-lo-art { position: absolute; inset: -6% -18%; }
+.hi-lo-face { z-index: 0; }
+.hi-lo-card-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+.hi-lo-card-grid > * { min-width: 0; height: var(--hi-lo-touch-height); }
+.hi-lo-card-button {
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--hi-lo-edge);
+  background: var(--hi-lo-surface);
+  padding: 0;
+}
+.hi-lo-card-button .hi-lo-card { width: 72%; max-width: 30px; height: 82%; font-size: 18px; }
+.hi-lo-slot { border: 1px dashed var(--hi-lo-edge); border-radius: 5px; }
+.hi-lo-markers, .hi-lo-commands { display: flex; gap: 4px; align-items: center; }
+.hi-lo-marker {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 35px;
+  background: var(--hi-lo-surface);
+  border: 1px solid var(--hi-lo-edge);
+  border-radius: 5px;
+  color: #291a0d;
+  font-weight: 800;
+}
+.hi-lo-marker .hi-lo-art { position: absolute; z-index: -1; inset: -24% -5%; }
+.hi-lo-commands { font-size: 12px; }
+.hi-lo-commands button { min-height: 34px; padding: 2px 6px; white-space: nowrap; }
+.hi-lo-commands .primary { margin-inline-start: auto; }
+.hi-lo-builder button:is([aria-pressed="true"], :focus-visible) {
+  outline: 2px solid var(--hi-lo-accent);
+  outline-offset: -2px;
+}
+#game [data-match-layout="hi-lo"] .match-control { padding: 4px 7px; font-size: 13px; }
+#game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .match-control { flex-direction: row; gap: 5px; }
+#game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .hi-lo-card { flex: none; }
+
+#game .match-panel[data-match-layout="hi-lo"][data-density="2"] {
+  --hi-lo-touch-height: 34px;
+  padding: 4px 6px;
+  gap: 4px;
+}
+[data-match-layout="hi-lo"][data-density="2"] :is(.hi-lo-board, .hi-lo-builder, .hi-lo-seats) { gap: 4px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat { padding: 2px 4px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-marker { min-height: 30px; }
+
+:root[data-image-free] #game .match-panel[data-match-layout="hi-lo"] {
+  --hi-lo-edge: var(--plain-line);
+  --hi-lo-surface: var(--plain-panel);
+  --hi-lo-text: var(--ink);
+  --hi-lo-accent: var(--ink);
+  background: var(--hi-lo-surface);
+}
+:root[data-image-free] .hi-lo-card {
+  color: var(--hi-lo-text);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+:root[data-image-free] .hi-lo-card[data-face="gold"] { border-style: double; border-width: 3px; }
+:root[data-image-free] .hi-lo-card[data-face="bronze"] { border-style: dashed; }
+:root[data-image-free] .hi-lo-card[data-face="black"] { border-style: dotted; }
+:root[data-image-free] .hi-lo-card[data-face="back"]::before { content: "◇"; }
+:root[data-image-free] .hi-lo-art { display: none; }
+:root[data-image-free] .hi-lo-marker { color: var(--hi-lo-text); }
