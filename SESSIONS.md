@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T14:01Z | T314 | gusta-session-start-spotlay-355c2532 | b4d59f464c4e | 5449902dc7a1e349fdc4e5bf |
+| spotlay | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:29Z | 2026-12-09T14:04Z | - | gusta-session-start-spotlay-355c2532 | b4d59f464c4e | 5449902dc7a1e349fdc4e5bf |
 | legend | ihaelam-ui-MacBookPro | autopilot | 2026-12-09T13:47Z | 2026-12-09T14:00Z | T326 | gusta-session-start-legend-ed819827 | b461bc30df2d | da429f87aa50b2d824121121 |
 
 ## inbox
@@ -166,8 +166,10 @@
 | T322 | gradart | gusta-session-start-gradart-4d1ccd6d | 80d6e8c33f0c | 2026-12-09T13:53Z |
 | T324 | legend | gusta-session-start-legend-ed819827 | ee760bd7b757 | 2026-12-09T13:56Z |
 | T323 | gradart | gusta-session-start-gradart-4d1ccd6d | 165c0ab7de25 | 2026-12-09T13:57Z |
+| T314 | spotlay | gusta-session-start-spotlay-355c2532 | b4d59f464c4e | 2026-12-09T14:04Z |
 
 ## log
+- 261209 T314 done
 - 261209 T323 done
 - 261209 T324 done
 - 261209 T322 done
@@ -187,4 +189,3 @@
 - 261209 gusta-update-ssot GAMES r44: GAMES-10 spot scenes as layered free things; T238 todo is in its blast radius
 - 261209 T311 done
 - 261209 gusta-update-ssot GAMES start: GAMES-10 spot layered scenes
-- 261209 T304 done
