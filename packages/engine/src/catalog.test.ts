@@ -108,6 +108,7 @@ describe('catalogue', () => {
       ...legacy.broadcastRounds,
       'lone-number': 18,
       'hold-bid': 19,
+      'hi-lo': 10,
     });
   });
 
@@ -154,6 +155,7 @@ describe('game levels', () => {
     'boundary-classic',
     'lone-number',
     'hold-bid',
+    'hi-lo',
     'shelf',
     'market',
     'circuit',

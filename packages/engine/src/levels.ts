@@ -279,6 +279,7 @@ export const GAME_LEVELS: Readonly<Record<string, LevelTableEntry>> = Object.fre
   'boundary-classic': none,
   'lone-number': none,
   'hold-bid': none,
+  'hi-lo': none,
   'word-compass': none,
   'link-auction': none,
   'draw-limit': none,

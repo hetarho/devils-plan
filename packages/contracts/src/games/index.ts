@@ -28,6 +28,7 @@ import * as colorPath from './color-path.ts';
 import * as equationCode from './equation-code.ts';
 import * as loneNumber from './lone-number.ts';
 import * as holdBid from './hold-bid.ts';
+import * as hiLo from './hi-lo.ts';
 
 // The game-specific view payload of every catalogue game, keyed by catalogue id. Each engine port
 // replaces its own stub so the room view checks that game's payload.
@@ -61,4 +62,5 @@ export const GAME_VIEWS: Readonly<Record<string, z.ZodType>> = Object.freeze({
   'equation-code': equationCode.view,
   'lone-number': loneNumber.view,
   'hold-bid': holdBid.view,
+  'hi-lo': hiLo.view,
 });

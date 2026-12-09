@@ -39,6 +39,7 @@ export const BROADCAST_ROUNDS: Readonly<Record<string, number>> = Object.freeze(
   'branch-choice': 10,
   'lone-number': 18,
   'hold-bid': 19,
+  'hi-lo': 10,
 });
 
 const formats: Readonly<Record<string, string>> = {
@@ -73,6 +74,7 @@ const formats: Readonly<Record<string, string>> = {
   'equation-code': '먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기',
   'lone-number': '생존 라운드 3·6·9·12 · 마지막 세 자리의 6라운드',
   'hold-bid': '경매 19회 · 자리마다 10분',
+  'hi-lo': '10라운드 · 한 명이 칩을 모두 가지면 종료',
 };
 
 export interface Game {
@@ -361,6 +363,18 @@ interface LegendRow {
 
 // The legend entries are added by the tasks that build their engines, in season and episode order.
 const legendRows: readonly LegendRow[] = [
+  {
+    id: 'hi-lo',
+    season: 1,
+    episode: 10,
+    match: '6일차 메인 매치',
+    name: '하나와 스물',
+    description:
+      '숫자·연산 카드로 식을 만들고 칩을 걸어요. 하이는 20에, 로우는 1에 가까운 식이 판돈을 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted: '게임의 완성도와 준결승다운 승부는 인정받았다는 평을 받은 메인 매치예요.',
+  },
   {
     id: 'lone-number',
     season: 2,
