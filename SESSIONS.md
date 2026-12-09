@@ -160,6 +160,7 @@
 - 261209 suggest GAMES-14: T303: Wall Go season 2 (classic) normal is outside 45-55% on verification seed 1000 (2 seats 40.9%, 3 seats 55.9%; spec/reports/261209-legendcal.md); boundary.ts is outside T303 touches. Plan a follow-up with touches on boundary.ts to tune normal per seat count (2 seats up, 3 seats down).
 - 261209 decided T294: How should the picker show an inductee before its individual cover ships? → use the Wall Go cover already in the catalogue for the classic variant, and the illustrated legend shelf if a new game cover cannot load (alt: blank card or add the separate game covers early). This keeps the picker readable and lets T302, T305 and T307 supply their own art.
 - 261209 decided T302: 스윙 식 편집은 양쪽 식을 탭으로 오가며 각각의 순서를 보존한다. 두 줄 동시 편집보다 작은 화면에서 카드 누를 공간이 넓고, 한쪽으로 바꾼 뒤 돌아와도 각 초안은 유지한다.
+- 261209 suggest T302: GAMES-26 r47의 종료 조건에 맞춰 packages/engine/src/catalog.ts의 하나와 스물 진행 요약을 갱신해야 한다. 현재 한 명이 칩을 모두 가지면 종료로 표시하며 T302 touches 밖이다.
 
 ## unlanded
 | id | tag | branch | commit | at |
