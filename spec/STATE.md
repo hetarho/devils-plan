@@ -12,6 +12,7 @@
 |---|---|
 | match-records | open@261207 |
 | spot-more-places | open@261208 |
+| hidden-word-variety | ready@261209 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
