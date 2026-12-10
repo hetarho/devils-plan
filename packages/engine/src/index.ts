@@ -11,6 +11,7 @@ export * from './levels.ts';
 export * from './tournament.ts';
 // Hidden Word reads its association data from the caller (ARCH-7): the server registers it at boot.
 export {
+  dealableAnswers,
   hasWordEdition,
   CURRENT_WORD_EDITION,
   LEGACY_WORD_EDITION,

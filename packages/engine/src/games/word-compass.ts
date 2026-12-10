@@ -25,8 +25,8 @@ import type { ViewBoard, ViewCell } from './memory-hands.ts';
 // beside the label; the label text, the field's accessible name, stays whole.
 // 4: the association data scores each hint by one similarity and one monotone curve (GAMES-16), so the same seed and
 // inputs give other hints, scores and bot choices.
-// 5: new games deal from the 2,012-answer edition with directional scores (GAMES-16, GAMES-22): other hints, scores,
-// envelopes and bot choices for the same seed. A game without an edition field is still a version-4 game and plays on
+// 5: new games deal from the 2,012-answer edition with directional scores (GAMES-16, GAMES-22), and only its answers
+// with five or more other words at 95% (691 of them): other hints, scores, envelopes and bot choices for the same seed. A game without an edition field is still a version-4 game and plays on
 // the original 500-answer table.
 export const ENGINE_VERSION = 5;
 
@@ -72,6 +72,8 @@ interface WordIndex {
   wordIndex: Map<string, number>;
   answerWords: string[];
   answerColumns: Map<string, number>;
+  /** The answers a new game may deal, worked out at the first deal on the edition. */
+  dealable?: readonly string[];
 }
 
 /** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
@@ -97,6 +99,35 @@ export function setWordData(data: WordData, edition: string = LEGACY_WORD_EDITIO
     answerColumns: new Map(answerWords.map((word, column) => [word, column])),
   });
 }
+
+// A new game on an edition after the original deals only answers with at least this many other vocabulary words at
+// THRESHOLD or more, so a presenter has clues that start the guessing (GAMES-22, owner 261210). The original table
+// keeps its whole bank, so the version-4 records still replay.
+const DEALABLE_WORDS = 5;
+
+function dealableWords(edition: string, index: WordIndex): readonly string[] {
+  if (edition === LEGACY_WORD_EDITION) return index.answerWords;
+  // `nearest` runs from the closest word down, so it is read only until the first word under the threshold.
+  index.dealable ??= index.answerWords.filter((answer, column) => {
+    const own = index.wordIndex.get(answer);
+    let count = 0;
+    for (const hint of required(index.data.answers[answer], 'answer').nearest) {
+      if (hint === own) continue;
+      if (index.data.byte(hint, column) < THRESHOLD * 2) return false;
+      count += 1;
+      if (count >= DEALABLE_WORDS) return true;
+    }
+    return false;
+  });
+  return index.dealable;
+}
+
+/** The answers a new game on the loaded edition may deal (GAMES-22). */
+export const dealableAnswers = (edition: string): readonly string[] => {
+  const found = editions.get(edition);
+  if (!found) throw new Error(`Hidden Word score edition ${edition} is not loaded`);
+  return dealableWords(edition, found);
+};
 
 /** Whether the edition's data is loaded, so a caller can refuse a start or a restore naming one that is not. */
 export const hasWordEdition = (edition: string): boolean => editions.has(edition);
@@ -994,7 +1025,7 @@ function create(
     ),
   };
   const barred = new Set(options.exclude);
-  const eligible = data(game).answerWords.filter((word) => !barred.has(word));
+  const eligible = dealableWords(editionOf(game), data(game)).filter((word) => !barred.has(word));
   if (eligible.length < ENVELOPES * ENVELOPE_SIZE) {
     throw new RangeError('not enough unused words for six envelopes');
   }
