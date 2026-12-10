@@ -25,7 +25,10 @@ import type { ViewBoard, ViewCell } from './memory-hands.ts';
 // beside the label; the label text, the field's accessible name, stays whole.
 // 4: the association data scores each hint by one similarity and one monotone curve (GAMES-16), so the same seed and
 // inputs give other hints, scores and bot choices.
-export const ENGINE_VERSION = 4;
+// 5: new games deal from the 2,012-answer edition with directional scores (GAMES-16, GAMES-22): other hints, scores,
+// envelopes and bot choices for the same seed. A game without an edition field is still a version-4 game and plays on
+// the original 500-answer table.
+export const ENGINE_VERSION = 5;
 
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 const THRESHOLD = 95;
@@ -73,6 +76,9 @@ interface WordIndex {
 
 /** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
 export const LEGACY_WORD_EDITION = 'legacy-500';
+
+/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272). */
+export const CURRENT_WORD_EDITION = 'expanded-2012-v1';
 
 // Each loaded edition is kept beside the others by id; a match names its edition once, at its deal, and every later
 // read goes through that id. Nothing here is "the active edition", so matches of two editions can run side by side.
@@ -203,7 +209,7 @@ export interface WordCompassOptions {
   pieces?: readonly number[] | undefined;
   /** Private: answer words of the room's previous deals. They are never dealt and never appear in a view. */
   exclude?: readonly string[] | undefined;
-  /** The score edition to deal from; the original edition until the default moves. */
+  /** The score edition to deal from; the original edition unless the caller names one (the server names `CURRENT_WORD_EDITION`). */
   edition?: string | undefined;
 }
 

@@ -1,0 +1,391 @@
+{
+ "baseline": {
+  "answers": 500,
+  "rows": 165038,
+  "first-response adult": {
+   "n": 36,
+   "clusters": 9,
+   "ties": 2,
+   "agreement": 0.5833333333333334,
+   "interval95": [
+    0.3333333333333333,
+    0.7674418604651163
+   ]
+  },
+  "first-response child (park)": {
+   "n": 27,
+   "clusters": 10,
+   "ties": 2,
+   "agreement": 0.7037037037037037,
+   "interval95": [
+    0.5,
+    0.875
+   ]
+  },
+  "first-response child (school 1992)": {
+   "n": 54,
+   "clusters": 18,
+   "ties": 11,
+   "agreement": 0.6018518518518519,
+   "interval95": [
+    0.475,
+    0.7340425531914894
+   ]
+  },
+  "prompted ratings": {
+   "n": 53,
+   "clusters": 2,
+   "ties": 5,
+   "agreement": 0.5,
+   "interval95": [
+    0.5,
+    0.5
+   ]
+  },
+  "translated reciprocal": {
+   "n": 12,
+   "clusters": 10,
+   "ties": 4,
+   "agreement": 0.3333333333333333,
+   "interval95": [
+    0.09090909090909091,
+    0.6071428571428571
+   ]
+  },
+  "orderings": {
+   "scoreable": 64,
+   "reversed": 5,
+   "ties": 3
+  },
+  "ws353": {
+   "pairs": 57,
+   "spearman": 0.6185638225521475
+  },
+  "broadcast holdout": {
+   "clues": 6,
+   "of": 20,
+   "high": 4,
+   "high_reached": 1,
+   "ordinary": 2,
+   "early_triggers": 0,
+   "mae": 6.75,
+   "ordinary_mae": 8.0,
+   "low": 0,
+   "low_mae": null
+  }
+ },
+ "directional": {
+  "answers": 500,
+  "rows": 165038,
+  "first-response adult": {
+   "n": 36,
+   "clusters": 9,
+   "ties": 4,
+   "agreement": 0.6944444444444444,
+   "interval95": [
+    0.44114705882352945,
+    0.8658536585365854
+   ]
+  },
+  "first-response child (park)": {
+   "n": 27,
+   "clusters": 10,
+   "ties": 2,
+   "agreement": 0.8148148148148148,
+   "interval95": [
+    0.6,
+    0.9629629629629629
+   ]
+  },
+  "first-response child (school 1992)": {
+   "n": 54,
+   "clusters": 18,
+   "ties": 8,
+   "agreement": 0.6851851851851852,
+   "interval95": [
+    0.576271186440678,
+    0.8
+   ]
+  },
+  "prompted ratings": {
+   "n": 53,
+   "clusters": 2,
+   "ties": 2,
+   "agreement": 0.660377358490566,
+   "interval95": [
+    0.6060606060606061,
+    0.75
+   ]
+  },
+  "translated reciprocal": {
+   "n": 12,
+   "clusters": 10,
+   "ties": 5,
+   "agreement": 0.7083333333333334,
+   "interval95": [
+    0.5454545454545454,
+    0.875
+   ]
+  },
+  "orderings": {
+   "scoreable": 64,
+   "reversed": 0,
+   "ties": 3
+  },
+  "ws353": {
+   "pairs": 57,
+   "spearman": 0.6389828883137484
+  },
+  "broadcast holdout": {
+   "clues": 6,
+   "of": 20,
+   "high": 4,
+   "high_reached": 1,
+   "ordinary": 2,
+   "early_triggers": 0,
+   "mae": 9.333333333333334,
+   "ordinary_mae": 18.25,
+   "low": 0,
+   "low_mae": null
+  }
+ },
+ "selected500": {
+  "answers": 500,
+  "rows": 165038,
+  "first-response adult": {
+   "n": 36,
+   "clusters": 9,
+   "ties": 5,
+   "agreement": 0.7083333333333334,
+   "interval95": [
+    0.48148148148148145,
+    0.8690476190476191
+   ]
+  },
+  "first-response child (park)": {
+   "n": 27,
+   "clusters": 10,
+   "ties": 2,
+   "agreement": 0.8148148148148148,
+   "interval95": [
+    0.6,
+    0.9629629629629629
+   ]
+  },
+  "first-response child (school 1992)": {
+   "n": 54,
+   "clusters": 18,
+   "ties": 8,
+   "agreement": 0.7037037037037037,
+   "interval95": [
+    0.5980338874680307,
+    0.8125
+   ]
+  },
+  "prompted ratings": {
+   "n": 53,
+   "clusters": 2,
+   "ties": 3,
+   "agreement": 0.6320754716981132,
+   "interval95": [
+    0.6060606060606061,
+    0.675
+   ]
+  },
+  "translated reciprocal": {
+   "n": 12,
+   "clusters": 10,
+   "ties": 6,
+   "agreement": 0.6666666666666666,
+   "interval95": [
+    0.5,
+    0.8333333333333334
+   ]
+  },
+  "orderings": {
+   "scoreable": 64,
+   "reversed": 0,
+   "ties": 2
+  },
+  "ws353": {
+   "pairs": 57,
+   "spearman": 0.6425430071498981
+  },
+  "broadcast holdout": {
+   "clues": 6,
+   "of": 20,
+   "high": 4,
+   "high_reached": 1,
+   "ordinary": 2,
+   "early_triggers": 0,
+   "mae": 8.75,
+   "ordinary_mae": 14.0,
+   "low": 0,
+   "low_mae": null
+  }
+ },
+ "selected": {
+  "answers": 2012,
+  "rows": 165038,
+  "first-response adult": {
+   "n": 168,
+   "clusters": 14,
+   "ties": 12,
+   "agreement": 0.6666666666666666,
+   "interval95": [
+    0.5895953757225434,
+    0.767017332769666
+   ]
+  },
+  "first-response child (park)": {
+   "n": 166,
+   "clusters": 14,
+   "ties": 6,
+   "agreement": 0.8554216867469879,
+   "interval95": [
+    0.7877886676627257,
+    0.9258064516129032
+   ]
+  },
+  "first-response child (school 1992)": {
+   "n": 103,
+   "clusters": 28,
+   "ties": 11,
+   "agreement": 0.6747572815533981,
+   "interval95": [
+    0.5756290306820402,
+    0.7685989152892562
+   ]
+  },
+  "prompted ratings": {
+   "n": 99,
+   "clusters": 4,
+   "ties": 5,
+   "agreement": 0.6919191919191919,
+   "interval95": [
+    0.628,
+    0.7875
+   ]
+  },
+  "translated reciprocal": {
+   "n": 29,
+   "clusters": 23,
+   "ties": 9,
+   "agreement": 0.7068965517241379,
+   "interval95": [
+    0.5769230769230769,
+    0.82
+   ]
+  },
+  "orderings": {
+   "scoreable": 67,
+   "reversed": 0,
+   "ties": 2
+  },
+  "ws353": {
+   "pairs": 135,
+   "spearman": 0.7372409417653333
+  },
+  "broadcast holdout": {
+   "clues": 10,
+   "of": 20,
+   "high": 5,
+   "high_reached": 1,
+   "ordinary": 5,
+   "early_triggers": 0,
+   "mae": 10.24,
+   "ordinary_mae": 13.580000000000002,
+   "low": 0,
+   "low_mae": null
+  }
+ },
+ "got-worse": {
+  "directional vs baseline: first-response adult": {
+   "shared": 36,
+   "worse": [],
+   "better": 7
+  },
+  "directional vs baseline: first-response child (park)": {
+   "shared": 27,
+   "worse": [],
+   "better": 5
+  },
+  "directional vs baseline: first-response child (school 1992)": {
+   "shared": 54,
+   "worse": [
+    "('악기', '바이올린', '피아노', -10.499999999999998)",
+    "('악기', '소리', '탬버린', -16.2)",
+    "('채소', '당근', '배추', -15.100000000000001)"
+   ],
+   "better": 11
+  },
+  "directional vs baseline: prompted ratings": {
+   "shared": 53,
+   "worse": [],
+   "better": 11
+  },
+  "directional vs baseline: translated reciprocal": {
+   "shared": 12,
+   "worse": [],
+   "better": 6
+  },
+  "selected500 vs baseline: first-response adult": {
+   "shared": 36,
+   "worse": [],
+   "better": 8
+  },
+  "selected500 vs baseline: first-response child (park)": {
+   "shared": 27,
+   "worse": [],
+   "better": 5
+  },
+  "selected500 vs baseline: first-response child (school 1992)": {
+   "shared": 54,
+   "worse": [
+    "('악기', '바이올린', '피아노', -10.499999999999998)",
+    "('악기', '소리', '탬버린', -16.2)",
+    "('채소', '당근', '배추', -15.100000000000001)"
+   ],
+   "better": 13
+  },
+  "selected500 vs baseline: prompted ratings": {
+   "shared": 53,
+   "worse": [],
+   "better": 10
+  },
+  "selected500 vs baseline: translated reciprocal": {
+   "shared": 12,
+   "worse": [],
+   "better": 5
+  },
+  "selected vs baseline: first-response adult": {
+   "shared": 36,
+   "worse": [],
+   "better": 8
+  },
+  "selected vs baseline: first-response child (park)": {
+   "shared": 27,
+   "worse": [],
+   "better": 5
+  },
+  "selected vs baseline: first-response child (school 1992)": {
+   "shared": 54,
+   "worse": [
+    "('악기', '바이올린', '피아노', -10.499999999999998)",
+    "('악기', '소리', '탬버린', -16.2)",
+    "('채소', '당근', '배추', -15.100000000000001)"
+   ],
+   "better": 13
+  },
+  "selected vs baseline: prompted ratings": {
+   "shared": 53,
+   "worse": [],
+   "better": 10
+  },
+  "selected vs baseline: translated reciprocal": {
+   "shared": 12,
+   "worse": [],
+   "better": 5
+  }
+ }
+}

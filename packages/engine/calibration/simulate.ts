@@ -16,7 +16,12 @@ import { createRng, shuffle } from '../src/rng.ts';
 import { range } from '../src/toolkit.ts';
 import type { Millis, SeatInfo } from '../src/types.ts';
 import { createGomokuReference } from './reference-gomoku.ts';
-import { createPiggyReference, createWordReference, loadWordData } from './reference-bluff-word.ts';
+import {
+  createPiggyReference,
+  createWordReference,
+  loadWordData,
+  wordEditionFromEnv,
+} from './reference-bluff-word.ts';
 import { createCodeReference, createCardMemoryReference } from './reference-cards-memory.ts';
 import { createGemReference, createHitReference } from './reference-cards-trade.ts';
 import { createEitherReference } from './reference-either.ts';
@@ -206,8 +211,9 @@ export const adapters: Record<string, Adapter> = {
     reference: createWordReference,
     // The engine reads the association data handed in once, before its first match.
     options: (seats) => {
-      loadWordData();
-      return withPieces(seats);
+      const edition = wordEditionFromEnv();
+      loadWordData(edition);
+      return { ...withPieces(seats), ...(edition !== undefined && { edition }) };
     },
     tick: 1000,
   },
