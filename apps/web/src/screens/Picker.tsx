@@ -11,8 +11,8 @@ import {
   gameOrigin,
   gamesOf,
   hasSteps,
-} from '@archive/engine';
-import type { Game } from '@archive/engine';
+} from '@archive/engine/display';
+import type { Game } from '@archive/engine/display';
 import { useEffect, useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { LevelSummary } from './LevelSummary.tsx';

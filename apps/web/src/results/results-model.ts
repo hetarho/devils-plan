@@ -5,8 +5,8 @@ import {
   GAME_LEVEL_IDS,
   LEVEL_LABELS,
   toGameLevel,
-} from '@archive/engine';
-import type { GameLevel } from '@archive/engine';
+} from '@archive/engine/display';
+import type { GameLevel } from '@archive/engine/display';
 import { aiLabel, seatName } from '../screens/screen-logic.ts';
 
 // What the final result sheet and its actions show of a finished game, as plain data (PLAY-9, PLAY-10,

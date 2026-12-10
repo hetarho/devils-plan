@@ -1,6 +1,6 @@
 import type { RoomView } from '@archive/contracts';
-import { DEFAULT_GAME_LEVEL, hasSteps } from '@archive/engine';
-import type { GameLevel } from '@archive/engine';
+import { DEFAULT_GAME_LEVEL, hasSteps } from '@archive/engine/display';
+import type { GameLevel } from '@archive/engine/display';
 import { useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { LevelSummary } from '../screens/LevelSummary.tsx';

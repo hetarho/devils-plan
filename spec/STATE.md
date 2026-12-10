@@ -32,7 +32,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T354 | Engine: a display-only entry point for the web and contracts, checked by lint | ARCH | - | todo | - |
 | T358 | Web screen entries: make the placeholder and identity contract explicit | ARCH | - | todo | web-screens-2 |
 | T359 | Web: screen entries import small selector modules, so game models leave the first download | ARCH | T358 | todo | web-screens-2 |
 | T360 | Engine tests: golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자 | ARCH | - | todo | - |
@@ -41,7 +40,8 @@
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 10 | 9 | 1 | 0 | 0 | 1 | 2026-12-10T19:49:53.358Z | [history](work/cohesion.json) |
+| cohesion | 6 | 14 | 10 | 4 | 0 | 0 | 0 | 2026-12-10T19:52:23.987Z | [history](work/cohesion.json) |
 
 ## next
+- inspect work board for remaining tasks
 - inspect work board for remaining tasks (self-improve cohesion work group: T354, T358–T361)

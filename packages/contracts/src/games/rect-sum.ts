@@ -1,4 +1,4 @@
-import { RECT_ANSWER_LIMIT } from '@archive/engine';
+import { RECT_ANSWER_LIMIT } from '@archive/engine/display';
 import { z } from 'zod';
 import { matchViewSchema } from '../match-view.ts';
 

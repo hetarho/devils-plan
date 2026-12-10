@@ -7,7 +7,7 @@ import {
   gameOrigin,
   hasSteps,
   toGameLevel,
-} from '@archive/engine';
+} from '@archive/engine/display';
 import { gameLevelLabel } from '../screens/screen-logic.ts';
 
 // What the play shell shows of a room view, as plain data (DESIGN-7, PLAY-12): the heading row, the status

@@ -17,7 +17,7 @@ import {
   toGameLevel,
   type BotLevel,
   type Game,
-} from '@archive/engine';
+} from '@archive/engine/display';
 import { AI_BOTS, AI_GAMES, isAiBot } from '@archive/contracts';
 import { FX } from '../ui/effects.ts';
 

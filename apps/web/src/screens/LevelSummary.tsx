@@ -1,5 +1,5 @@
-import { GAMES, GAME_BY_ID, levelRows } from '@archive/engine';
-import type { LevelChange, LevelRow } from '@archive/engine';
+import { GAMES, GAME_BY_ID, levelRows } from '@archive/engine/display';
+import type { LevelChange, LevelRow } from '@archive/engine/display';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Sheet } from '../ui/Sheet.tsx';
 import { gameLevelLabel } from './screen-logic.ts';

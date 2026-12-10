@@ -1,6 +1,6 @@
 import type { RoomView } from '@archive/contracts';
-import { GAME_BY_ID } from '@archive/engine';
-import type { LogEntry, StageKind, TournamentStage, TournamentView } from '@archive/engine';
+import { GAME_BY_ID } from '@archive/engine/display';
+import type { LogEntry, StageKind, TournamentStage, TournamentView } from '@archive/engine/display';
 import { FX } from '../ui/effects.ts';
 
 // The tournament board as plain data (PLAY-7): day, stage stakes, zones, the last result and the log, with the

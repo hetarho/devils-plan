@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./display": "./src/display.ts",
     "./word-data": "./calibration/word-data.ts"
   }
 }

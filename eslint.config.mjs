@@ -22,13 +22,28 @@ const deepRelativeOut = {
   group: ['../../../../*'],
   message: 'ARCH-6: reach other workspace packages by package name only.',
 };
-const boundary = (files, names, relative = relativeOut) => ({
+const boundary = (
+  files,
+  names,
+  relative = relativeOut,
+  restrictEngineRoot = false,
+  allowTypeImports = false,
+) => ({
   files,
   rules: {
     'no-restricted-imports': [
       'error',
       {
         patterns: [...forbid(...names)['no-restricted-imports'][1].patterns, relative],
+        ...(restrictEngineRoot && {
+          paths: [
+            {
+              name: '@archive/engine',
+              message: 'ARCH-6: use @archive/engine/display for display helpers.',
+              allowTypeImports,
+            },
+          ],
+        }),
       },
     ],
   },
@@ -60,4 +75,25 @@ export default tseslint.config(
   boundary(['apps/web/src/**/*.{ts,tsx}'], ['@archive/server']),
   // A game's screen folder sits one level deeper (src/games/<id>), so only a path leaving the package is barred there.
   boundary(['apps/web/src/games/**/*.{ts,tsx}'], ['@archive/server'], deepRelativeOut),
+  {
+    ...boundary(['apps/web/src/**/*.{ts,tsx}'], ['@archive/server'], relativeOut, true),
+    ignores: ['**/*.test.{ts,tsx}', 'apps/web/src/games/**/*.{ts,tsx}'],
+  },
+  {
+    ...boundary(['apps/web/src/games/**/*.{ts,tsx}'], ['@archive/server'], deepRelativeOut, true),
+    // T238/T319 retain SpotGame's root import until its scene data is split.
+    ignores: [
+      '**/*.test.{ts,tsx}',
+      'apps/web/src/games/spot-diff/SpotGame.tsx',
+      'apps/web/src/games/spot-diff/spot-model.ts',
+    ],
+  },
+  // The out-of-scope spot model uses a type from that same scene data, erased at build time.
+  boundary(
+    ['apps/web/src/games/spot-diff/spot-model.ts'],
+    ['@archive/server'],
+    deepRelativeOut,
+    true,
+    true,
+  ),
 );
