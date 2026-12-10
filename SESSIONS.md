@@ -182,8 +182,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T365 | work | gusta-session-self-improve-cohesion-de776593 | d1163d1ccdc3 | 2026-12-10T21:11Z |
+| T364 | work | gusta-session-self-improve-cohesion-de776593 | 5451a58b5a87 | 2026-12-10T21:14Z |
 
 ## log
+- 261210 T364 integrated
 - 261210 T365 integrated
 - 261210 T363 integrated
 - 261210 T362 integrated
@@ -203,4 +205,3 @@
 - 261210 rest 261210: the study env /tmp/hidden-word-research/study/.models/bin/python has torch 2.6.0+cu124 (CUDA on) and transformers 4.57.6; inputs/kure, inputs/cloze and work/kure-words.npy exist. T273 runs with it, no install or download
 - 261210 T272 done
 - 261210 T292 done
-- 261210 T291 done
