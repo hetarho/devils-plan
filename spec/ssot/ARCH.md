@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r12 | Runtime, serving, game source review, and verification
+> r13 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -39,6 +39,8 @@
   - one connection holds a seat at a time: a `hello` with the holder's device and tab ID takes the seat over and the earlier connection receives `seatHeld`; any other tab ID receives `seatHeld` while the holder stays connected →!PLAY-13
   - liveness: the app sends `ping` at a fixed interval and at once when the tab is shown again or the network comes back; the server answers `pong`, also before `hello`; with no server message within the reply window the app drops that socket, ignores its late messages and reconnects →!PLAY-15 ← browsers cannot see the server's protocol pings, and a half-open socket stays open without views
   - a request that fails outside the room rules is logged and refused to its sender; it never ends the process ← one room's fault would otherwise drop every room's connections
+  - a room whose own step fails outside the room rules — its timer, its restore at boot, or building a view, the view sent again after a refused request included — is logged and removed without a result, and everyone in it hears `closed` with the reason `fault` and returns to the room list with `게임을 이어갈 수 없어 방을 닫았어요`. The process, the boot and every other room go on ← a stored game whose score edition is gone, or an engine fault, would otherwise stop the boot or freeze its players (owner 261210)
+  - the web app that fails to draw the room screen leaves that room and returns to the room list with `화면을 그리지 못해 방에서 나왔어요`; any other screen that fails shows `화면을 그리지 못했어요` with a reload button, never a blank page
   - the server sends its build version on connect; a web build with another version reloads at its next screen change →!PLAY-14
   - limits: at most 200 rooms; IDs of 1–16 characters; a room is removed 12 hours after its last change
 - ARCH-9 [o] Rooms, and later records, persist in PostgreSQL ← a relational base for records and ratings later
@@ -68,6 +70,7 @@
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r13 261210 ARCH-8✎ a failing request is refused and the process goes on → also a room whose timer, boot restore or view fails closes alone with `closed` reason `fault` and the app returns to the room list; a room screen that fails to draw leaves its room, any other screen offers a reload.
 - r12 261210 ARCH-3✎ CI on every push and pull request → on every push to `main` and every pull request; other branch pushes run no workflow.
 - r11 261208 ARCH-14✎ the decision API only, engines expose legal options and the built-in move → the decision API and chat completions behind one injected client, engines also expose the AI question, option texts and shortlist; tests may inject `fetch`, still never a real API.
 - r10 261208 ARCH-14+ server-only secrets (admin password hash, admin token secret, OpenRouter key), admin token in `hello`, decision API only behind an injected server client; tests use a fake.

@@ -20,10 +20,17 @@ export interface SessionDeps {
 
 export type Session = ReturnType<typeof createSession>;
 
+/** The room closed because its game could not go on (ARCH-8). */
+export const ROOM_FAULT = '게임을 이어갈 수 없어 방을 닫았어요.';
+/** The room screen failed to draw, so this app left the room (ARCH-8). */
+export const DRAW_FAULT = '화면을 그리지 못해 방에서 나왔어요.';
+
 export function createSession({ store, identity, version, socket, fetch }: SessionDeps) {
   const http: FetchLike = fetch ?? ((input, init) => globalThis.fetch(input, init));
   /** The seat this connection's `hello` asked to resume, so a refusal forgets that one. */
   let resuming: string | null = null;
+  /** The room this app left after its screen failed to draw: its late views are ignored (ARCH-8). */
+  let abandoned: string | null = null;
 
   const hello = (): ClientMessage => {
     const resume = identity.resume();
@@ -55,26 +62,33 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
         app.setNotice(null);
         return;
       case 'view':
+        if (message.view.code === abandoned) return;
         resuming = null;
         app.receiveView(message.view);
         return;
       case 'seated':
+        abandoned = null;
         identity.seated(message);
         return;
       case 'left':
+        if (message.room === abandoned) abandoned = null;
         identity.forget(message.room);
         app.clearRoom('rooms');
         return;
-      case 'closed':
+      case 'closed': {
         identity.forget(message.room);
-        if (app.view?.code === message.room) {
+        const fault = message.reason === 'fault';
+        // A failed room also reaches a tab still waiting for its first view of it (ARCH-8).
+        if (app.view?.code === message.room || (fault && resuming === message.room)) {
+          if (resuming === message.room) resuming = null;
           app.clearRoom('rooms');
-          app.setNotice('관리자가 방을 닫았어요.');
+          app.setNotice(fault ? ROOM_FAULT : '관리자가 방을 닫았어요.');
         } else {
-          app.setNotice('방을 닫았어요.');
+          app.setNotice(fault ? ROOM_FAULT : '방을 닫았어요.');
         }
         app.roomsChanged();
         return;
+      }
       case 'seatHeld':
         resuming = null;
         identity.release();
@@ -156,5 +170,21 @@ export function createSession({ store, identity, version, socket, fetch }: Sessi
     /** An admin closes a listed room (ADMIN-6); the server refuses anyone else. */
     closeRoom: (room: string) => connection.send({ type: 'admin.closeRoom', room }),
     leave: () => connection.send({ type: 'room.leave' }),
+    /**
+     * The room screen failed to draw (ARCH-8): this seat leaves the room and the app returns to the room list
+     * with a notice. Views of that room that were already on their way no longer bring the screen back.
+     */
+    abandon: () => {
+      const app = store.getState();
+      const room = app.view?.code ?? resuming ?? identity.resume()?.room ?? null;
+      if (room !== null) {
+        abandoned = room;
+        identity.forget(room);
+      }
+      resuming = null;
+      connection.send({ type: 'room.leave' });
+      app.clearRoom('rooms');
+      app.setNotice(DRAW_FAULT);
+    },
   };
 }

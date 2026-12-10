@@ -1,10 +1,10 @@
 import type { RoomView, ServerMessage } from '@archive/contracts';
 import { type AnyEngine, GAME_IDS, type GameEngine, loadEngine } from '@archive/engine';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NOTICE_NO_KEY } from '../match/ai-turns.ts';
 import { type FakeDecisionClient, fakeDecisionClient } from '../match/decisions.ts';
 import { manualTimerClock } from '../match/testing.ts';
-import { memoryStore } from '../rooms/index.ts';
+import { type Store, memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { createAdmin } from '../admin.ts';
 import { type ModeRoom, composeServer } from './index.ts';
@@ -46,6 +46,16 @@ const next = (state: Sim) => ({
 const leaves: { seat: number; players: number }[] = [];
 let playersNow = () => 0;
 
+/** Steps of the fake engine that throw, as a broken game or a removed score table would (ARCH-8). */
+const faults = { act: false, advance: false, view: false };
+afterEach(() => {
+  Object.assign(faults, { act: false, advance: false, view: false });
+  vi.restoreAllMocks();
+});
+const broken = (step: keyof typeof faults) => {
+  if (faults[step]) throw new Error(`fake ${step} fault`);
+};
+
 const fake: GameEngine<Sim, { type: string }, object, unknown> = {
   id: 'fake',
   version: 1,
@@ -60,10 +70,12 @@ const fake: GameEngine<Sim, { type: string }, object, unknown> = {
     });
   },
   act(state, seat, action) {
+    broken('act');
     if (action.type !== 'done' || state.acted[seat]) return { reason: '이미 마쳤어요.' };
     return next(settled({ ...state, acted: state.acted.map((value, i) => value || i === seat) }));
   },
   advance(state, now) {
+    broken('advance');
     if (state.result || now < state.botAt) return next(state);
     return next(
       settled({ ...state, acted: state.acted.map((value, i) => value || state.bots[i] === true) }),
@@ -73,7 +85,10 @@ const fake: GameEngine<Sim, { type: string }, object, unknown> = {
     leaves.push({ seat, players: playersNow() });
     return next(settled({ ...state, acted: state.acted.map((value, i) => value || i === seat) }));
   },
-  view: (state) => ({ phase: state.result ? 'finished' : 'play' }),
+  view: (state) => {
+    broken('view');
+    return { phase: state.result ? 'finished' : 'play' };
+  },
 };
 
 // Wall Go is the one game that takes an AI seat, so its real engine stands where the fake does for the rest.
@@ -92,13 +107,13 @@ const TURN_LIMIT_MS = 90_000;
 const START = 1_800_000_000_000;
 const device = (n: number) => `device-${String(n).padStart(10, '0')}`;
 
-function setup(decisions?: FakeDecisionClient) {
+function setup(decisions?: FakeDecisionClient, store: Store = memoryStore()) {
   const clock = manualTimerClock(START);
   let seeds = 11;
   let matchIds = 0;
   const server = composeServer({
     clock,
-    store: memoryStore(),
+    store,
     ids: sequenceIds(),
     version: 'test',
     ...(decisions && { decisions }),
@@ -133,15 +148,23 @@ function setup(decisions?: FakeDecisionClient) {
     const last = (): RoomView | undefined =>
       inbox.flatMap((message) => (message.type === 'view' ? [message.view] : [])).at(-1);
     const error = () => inbox.filter((message) => message.type === 'error').at(-1);
-    return { inbox, send, last, error };
+    const close = () => {
+      connection.close();
+    };
+    return { inbox, send, last, error, close };
   }
 
-  function open(body: object, admin = false) {
-    const host = server.lobby.create({ title: '모드 방', name: '호스트', ...body }, device(1));
+  function open(body: object, admin = false, hostDevice = device(1)) {
+    const host = server.lobby.create({ title: '모드 방', name: '호스트', ...body }, hostDevice);
     const room = host.room as ModeRoom;
     playersNow = () => room.players.length;
-    const a = connect(device(1), { room: room.code, token: host.token }, admin);
-    return { room, a, join: (n: number, name: string) => join(room, n, name) };
+    const a = connect(hostDevice, { room: room.code, token: host.token }, admin);
+    return {
+      room,
+      a,
+      token: host.token,
+      join: (n: number, name: string) => join(room, n, name),
+    };
   }
 
   function join(room: ModeRoom, n: number, name: string) {
@@ -152,7 +175,7 @@ function setup(decisions?: FakeDecisionClient) {
 
   // The fake state has no phase, round or turn, so the match turn key is the empty one (PLAY-8).
   const act = { gameIndex: 0, turn: '/0/0', action: { type: 'done' } };
-  return { clock, server, open, act };
+  return { clock, server, open, act, connect };
 }
 
 describe('practice AI seats (ADMIN-2)', () => {
@@ -806,6 +829,104 @@ describe('the composed server', () => {
     expect(b.inbox.slice(heard)).toEqual([{ type: 'closed', room: room.code }]);
     expect(server.store.get(room.code)).toBeUndefined();
     expect(room.stage).toBe('question');
+  });
+
+  it('closes a room whose timer step fails, alone, and everyone in it hears why (ARCH-8)', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { clock, server, open } = setup();
+    const broke = open({ mode: 'casual' });
+    const guest = broke.join(2, '손님');
+    broke.a.send({ type: 'room.seat', slot: 3, occupied: true });
+    broke.a.send({ type: 'room.start', game: 'gem-exchange' });
+    clock.advance(BOT_MS / 2);
+    const other = open({ mode: 'casual' }, false, device(5));
+    other.a.send({ type: 'room.seat', slot: 2, occupied: true });
+    other.a.send({ type: 'room.start', game: 'gem-exchange' });
+    const heard = guest.inbox.length;
+
+    faults.advance = true;
+    clock.advance(BOT_MS / 2);
+    const closed = { type: 'closed', room: broke.room.code, reason: 'fault' };
+    expect(guest.inbox.slice(heard)).toEqual([closed]);
+    expect(broke.a.inbox.at(-1)).toEqual(closed);
+    expect(server.store.get(broke.room.code)).toBeUndefined();
+    expect(server.timers.dueAt(broke.room.code)).toBeNull();
+    expect(errors).toHaveBeenCalledWith(
+      'room failed',
+      { room: broke.room.code },
+      expect.any(Error),
+    );
+
+    // The other room's own step comes later and plays on: its computer acts.
+    faults.advance = false;
+    clock.advance(BOT_MS / 2);
+    expect(server.store.get(other.room.code)?.stage).toBe('question');
+    expect((other.room.match?.state as Sim | undefined)?.acted).toEqual([false, true]);
+    expect(other.a.inbox.at(-1)?.type).toBe('view');
+  });
+
+  it('closes a room whose view cannot be built, after a move or on a resume (ARCH-8)', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { server, open, act, connect } = setup();
+    const first = open({ mode: 'casual' });
+    const guest = first.join(2, '손님');
+    first.a.send({ type: 'room.start', game: 'gem-exchange' });
+    faults.view = true;
+    first.a.send({ type: 'game.act', ...act });
+    const closed = { type: 'closed', room: first.room.code, reason: 'fault' };
+    expect(first.a.inbox.at(-1)).toEqual(closed);
+    expect(guest.inbox.at(-1)).toEqual(closed);
+    expect(server.store.get(first.room.code)).toBeUndefined();
+
+    faults.view = false;
+    const second = open({ mode: 'casual' }, false, device(5));
+    second.join(6, '손님');
+    second.a.send({ type: 'room.start', game: 'gem-exchange' });
+    second.a.close();
+    faults.view = true;
+    const back = connect(device(5), { room: second.room.code, token: second.token });
+    expect(back.inbox.map((message) => message.type)).toEqual(['welcome', 'closed']);
+    expect(server.store.get(second.room.code)).toBeUndefined();
+  });
+
+  it('refuses a move that fails outside the rules and keeps a room it can still show (ARCH-8)', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { open, act } = setup();
+    const { room, a, join } = open({ mode: 'casual' });
+    const b = join(2, '손님');
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    faults.act = true;
+    const heard = b.inbox.length;
+    a.send({ type: 'game.act', ...act });
+    expect(a.error()).toMatchObject({ request: 'game.act' });
+    expect(b.inbox.slice(heard).map((message) => message.type)).toEqual(['view']);
+    expect(room.stage).toBe('question');
+    faults.act = false;
+    a.send({ type: 'game.act', ...act });
+    b.send({ type: 'game.act', ...act });
+    expect(room.stage).toBe('finished');
+  });
+
+  it('boots past a stored room that cannot resume and keeps every other room running (ARCH-8, ARCH-9)', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const store = memoryStore();
+    const before = setup(undefined, store);
+    const lost = before.open({ mode: 'casual' });
+    lost.a.send({ type: 'room.seat', slot: 2, occupied: true });
+    lost.a.send({ type: 'room.start', game: 'gem-exchange' });
+    const kept = before.open({ mode: 'casual' }, false, device(5));
+    kept.a.send({ type: 'room.seat', slot: 2, occupied: true });
+    kept.a.send({ type: 'room.start', game: 'gem-exchange' });
+    // A game whose engine, or whose score edition, the new build no longer has.
+    if (lost.room.match) lost.room.match.gameId = 'removed-game';
+    store.set(lost.room);
+
+    const after = setup(undefined, store);
+    expect(after.server.store.get(lost.room.code)).toBeUndefined();
+    expect(after.server.timers.dueAt(kept.room.code)).toBe(START + BOT_MS);
+    after.clock.advance(BOT_MS);
+    const restored = after.server.store.get(kept.room.code) as ModeRoom | undefined;
+    expect((restored?.match?.state as Sim | undefined)?.acted).toEqual([false, true]);
   });
 
   it('plays a match end to end through the composed hub with the room timer', () => {

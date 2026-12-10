@@ -9,8 +9,9 @@ import { createModes } from './modes.ts';
 
 // The running server's parts wired together: one room timer set, the store that clears a removed
 // room's timer, the HTTP app, the match runtime with the room modes, and the hub that carries their
-// requests. Rooms already in the store, read back at boot, get their timers back. main.ts supplies
-// the real clock, store, IDs and engines; tests supply fakes.
+// requests. Rooms already in the store, read back at boot, get their timers back. A room whose timer
+// step or restore fails closes alone through the hub (ARCH-8). main.ts supplies the real clock, store,
+// IDs and engines; tests supply fakes.
 
 export interface ServerDeps {
   clock: TimerClock;
@@ -33,11 +34,15 @@ export interface ServerDeps {
 
 export function composeServer(deps: ServerDeps) {
   const { clock, engines } = deps;
-  const timers = createRoomTimers(clock);
-  const store = clearingStore(deps.store, timers);
-  const { app, lobby } = createApp({ clock, store, ids: deps.ids, version: deps.version });
   // The match runtime and the hub publish through each other: a timer-driven change reaches every viewer.
   const joined: { hub?: Hub } = {};
+  const timers = createRoomTimers(clock, (code, error) => {
+    const room = store.get(code);
+    if (room && joined.hub) joined.hub.fail(room, error);
+    else console.error('room timer failed', { room: code }, error);
+  });
+  const store = clearingStore(deps.store, timers);
+  const { app, lobby } = createApp({ clock, store, ids: deps.ids, version: deps.version });
   const publish = (room: Room) => {
     joined.hub?.publish(room);
   };
@@ -73,9 +78,21 @@ export function composeServer(deps: ServerDeps) {
     onClose: (room) => {
       matches.remove(room.code);
     },
+    // A failed room stops the same way and leaves the store, practice rooms included (ARCH-8).
+    onFault: (room) => {
+      matches.remove(room.code);
+      store.delete(room.code);
+    },
   });
   joined.hub = hub;
-  // Rooms the store read back at boot keep running from where they were (ARCH-9, PLAY-14).
-  for (const room of store.rooms()) modes.resume(room);
+  // Rooms the store read back at boot keep running from where they were (ARCH-9, PLAY-14); one that cannot
+  // resume, such as a game whose score edition was removed, closes alone and the boot goes on (ARCH-8).
+  for (const room of store.rooms()) {
+    try {
+      modes.resume(room);
+    } catch (error) {
+      hub.fail(room, error);
+    }
+  }
   return { app, hub, lobby, matches, modes, store, timers };
 }

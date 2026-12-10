@@ -2,7 +2,8 @@ import type { Store } from '../rooms/index.ts';
 import type { Timer, TimerClock } from './clock.ts';
 
 // One timer per room at its next deadline (ARCH-8): bots and countdowns advance from it, never from
-// client requests.
+// client requests. A step that throws is handed to `onFault` with its room code, so one room's fault never
+// reaches the process (ARCH-8).
 
 export interface RoomTimers {
   /** Sets the room's one timer to `at`, replacing any other; null clears it. */
@@ -14,7 +15,12 @@ export interface RoomTimers {
   size(): number;
 }
 
-export function createRoomTimers(clock: TimerClock): RoomTimers {
+export function createRoomTimers(
+  clock: TimerClock,
+  onFault: (code: string, error: unknown) => void = (code, error) => {
+    console.error('room timer failed', { room: code }, error);
+  },
+): RoomTimers {
   const pending = new Map<string, { at: number; timer: Timer }>();
 
   function clear(code: string): void {
@@ -32,7 +38,11 @@ export function createRoomTimers(clock: TimerClock): RoomTimers {
         at,
         timer: clock.setTimer(at, () => {
           if (pending.get(code) === entry) pending.delete(code);
-          fire();
+          try {
+            fire();
+          } catch (error) {
+            onFault(code, error);
+          }
         }),
       };
       pending.set(code, entry);

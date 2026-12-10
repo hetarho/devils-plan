@@ -116,8 +116,11 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   message('seated', { room: roomCodeSchema, token: seatTokenSchema }),
   /** Sent after `room.leave`: the resume ends and the app returns to the room list. */
   message('left', { room: roomCodeSchema }),
-  /** A room an admin closed (ADMIN-6): the seat ends and the app returns to the room list. */
-  message('closed', { room: roomCodeSchema }),
+  /**
+   * A room that closed for good: the seat ends and the app returns to the room list. An admin closed it
+   * (ADMIN-6), or with `reason: 'fault'` the room's own step failed and its game could not go on (ARCH-8).
+   */
+  message('closed', { room: roomCodeSchema, reason: z.enum(['fault']).optional() }),
   /** A refused gameplay action, sent only to its author (PLAY-8). */
   message('rejected', {
     request: z.string(),

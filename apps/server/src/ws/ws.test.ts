@@ -267,13 +267,15 @@ describe('WebSocket views', () => {
     await phone.drain();
 
     phone.send({ type: 'game.draft', gameIndex: 0, round: 0, value: 1 });
-    expect(await phone.drain()).toEqual([
-      {
-        type: 'error',
-        message: '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
-        request: 'game.draft',
-      },
-    ]);
+    const failed = await phone.drain();
+    expect(failed[0]).toEqual({
+      type: 'error',
+      message: '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+      request: 'game.draft',
+    });
+    // The room is shown once more; it can still be shown, so it stays open (ARCH-8).
+    expect(failed.slice(1).map((message) => message.type)).toEqual(['view']);
+    expect(views(await laptop.drain())).toHaveLength(1);
     expect(log).toHaveBeenCalledOnce();
     expect(log).toHaveBeenCalledWith(
       'request failed',

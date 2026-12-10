@@ -22,7 +22,7 @@ import {
   seatKey,
 } from './identity.ts';
 import type { FetchLike } from './rooms-api.ts';
-import { createSession } from './session.ts';
+import { DRAW_FAULT, ROOM_FAULT, createSession } from './session.ts';
 import { reconnectDelay } from './socket.ts';
 import { RELOAD_STAMP_KEY, createReloader } from './version.ts';
 
@@ -465,6 +465,48 @@ describe('room creation over HTTP', () => {
       notice: '방을 닫았어요.',
       roomsStamp: 2,
     });
+  });
+
+  it('returns to the room list when its room fails, seated or still resuming it (ARCH-8)', () => {
+    const { server, store, client, local } = setup();
+    server.last.accept();
+    client.join(ROOM, '호스트');
+    server.last.push({ type: 'seated', room: ROOM, token: TOKEN });
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    server.last.push({ type: 'closed', room: ROOM, reason: 'fault' });
+    expect(store.getState()).toMatchObject({ screen: 'rooms', view: null, notice: ROOM_FAULT });
+    expect(local.getItem(seatKey(ROOM))).toBeNull();
+
+    // A reload that resumes a failed room has no view of it yet and still leaves the room screen.
+    const saved = new MemoryStorage({ [LAST_ROOM_KEY]: ROOM, [seatKey(ROOM)]: TOKEN });
+    const resumed = setup({ local: saved });
+    expect(resumed.store.getState().screen).toBe('room');
+    resumed.server.last.accept();
+    resumed.server.last.push({ type: 'welcome', version: VERSION, deviceId: DEVICE });
+    resumed.server.last.push({ type: 'closed', room: ROOM, reason: 'fault' });
+    expect(resumed.store.getState()).toMatchObject({ screen: 'rooms', notice: ROOM_FAULT });
+    expect(saved.getItem(seatKey(ROOM))).toBeNull();
+  });
+
+  it('leaves a room whose screen failed to draw and ignores its late views (ARCH-8)', () => {
+    const { server, store, client, local } = setup();
+    server.last.accept();
+    client.join(ROOM, '호스트');
+    server.last.push({ type: 'seated', room: ROOM, token: TOKEN });
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    client.abandon();
+    expect(server.last.sent.at(-1)).toEqual({ type: 'room.leave' });
+    expect(store.getState()).toMatchObject({ screen: 'rooms', view: null, notice: DRAW_FAULT });
+    expect(local.getItem(seatKey(ROOM))).toBeNull();
+    // A view already on its way does not bring the room screen back; the server's `left` ends it.
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    expect(store.getState()).toMatchObject({ screen: 'rooms', view: null });
+    server.last.push({ type: 'left', room: ROOM });
+    // Joining the room again shows it as usual.
+    client.join(ROOM, '호스트');
+    server.last.push({ type: 'seated', room: ROOM, token: TOKEN });
+    server.last.push({ type: 'view', view: lobbyView(ROOM, ['호스트']) });
+    expect(store.getState().screen).toBe('room');
   });
 
   it('sends admin.closeRoom with the room code (ADMIN-6)', () => {

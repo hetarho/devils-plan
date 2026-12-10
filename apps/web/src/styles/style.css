@@ -219,6 +219,7 @@ legend { margin-bottom: var(--space-2); }
 .occupancy, .room-status { font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
 .room-status.open { color: var(--ink-success); }
 .empty-list { color: var(--ink-muted); text-align: center; padding: var(--space-7) var(--space-3); font-size: 14px; }
+.screen-fault { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-7) var(--space-3); color: var(--ink-muted); font-size: 14px; }
 .invite { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font-size: 13px; }
 .invite strong { overflow-wrap: anywhere; }
 .invite button { flex: none; }

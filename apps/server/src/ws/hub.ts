@@ -9,7 +9,9 @@ import { type Lobby, type Room, RoomError, type Seat, need } from '../rooms/inde
 
 // The connections of every open app and what they hold: the device, at most one seat, and the
 // room that seat is in. Every room change goes through `publish`, which sends each connected viewer
-// of the room its whole view (ARCH-8). The socket transport stays in server.ts.
+// of the room its whole view (ARCH-8). A room whose own step fails outside the room rules, such as a
+// view that cannot be built, closes through `fail`: everyone in it returns to the room list (ARCH-8).
+// The socket transport stays in server.ts.
 
 /** The socket side of one connection. */
 export interface Peer {
@@ -54,6 +56,11 @@ export interface HubDeps {
   admin?: Admin | undefined;
   /** Stops what a room was running after an admin closed it, with no result (ADMIN-6). */
   onClose?: (room: Room) => void;
+  /**
+   * Stops what a failed room was running and removes it, with no result (ARCH-8), before everyone in it hears
+   * `closed`: such as clearing its timer and AI turn and deleting it from the store.
+   */
+  onFault?: (room: Room) => void;
   /** Where an unexpected request failure is logged; defaults to `console.error`. */
   log?: (...args: unknown[]) => void;
 }
@@ -95,6 +102,7 @@ export function createHub({
   beforeLeave,
   onAbsent,
   onClose,
+  onFault,
   admin,
   log = console.error,
 }: HubDeps) {
@@ -117,17 +125,54 @@ export function createHub({
     state.seat = null;
   }
 
-  /** Sends every connection seated in the room its own whole view, once (ARCH-8). */
+  /**
+   * Sends every connection seated in the room its own whole view, once (ARCH-8). The views are all built
+   * before any is sent; a room whose view cannot be built closes instead.
+   */
   function publish(room: Room): void {
-    for (const state of connections) {
-      const { seat } = state;
-      if (seat?.room.code !== room.code) continue;
-      if (!room.players.includes(seat.self)) {
-        release(state);
-        continue;
+    const views: [State, RoomView][] = [];
+    try {
+      for (const state of connections) {
+        const { seat } = state;
+        if (seat?.room.code !== room.code) continue;
+        if (!room.players.includes(seat.self)) {
+          release(state);
+          continue;
+        }
+        views.push([state, viewOf(seat)]);
       }
-      state.peer.send({ type: 'view', view: viewOf(seat) });
+    } catch (error) {
+      fail(room, error);
+      return;
     }
+    for (const [state, view] of views) state.peer.send({ type: 'view', view });
+  }
+
+  /** Ends every seat held in the room: each connection lets go and hears `message`. Returns who heard it. */
+  function announceClosed(room: Room, message: ServerMessage): Set<State> {
+    const told = new Set<State>();
+    for (const other of connections) {
+      if (other.seat?.room.code !== room.code) continue;
+      release(other);
+      other.peer.send(message);
+      told.add(other);
+    }
+    return told;
+  }
+
+  /**
+   * A room whose own step failed outside the room rules — its timer, its restore at boot, or a view — cannot go
+   * on: it is logged and removed without a result, and everyone in it returns to the room list (ARCH-8). The
+   * process and every other room keep running.
+   */
+  function fail(room: Room, error: unknown): void {
+    log('room failed', { room: room.code }, error);
+    try {
+      onFault?.(room);
+    } catch (cleanup) {
+      log('room cleanup failed', { room: room.code }, cleanup);
+    }
+    announceClosed(room, { type: 'closed', room: room.code, reason: 'fault' });
   }
 
   function hello(state: State, message: Extract<ClientMessage, { type: 'hello' }>): void {
@@ -159,7 +204,14 @@ export function createHub({
       holder.peer.send({ type: 'seatHeld', room: seat.room.code });
     }
     hold(state, seat);
-    state.peer.send({ type: 'view', view: viewOf(seat) });
+    let view: RoomView;
+    try {
+      view = viewOf(seat);
+    } catch (error) {
+      fail(seat.room, error);
+      return;
+    }
+    state.peer.send({ type: 'view', view });
   }
 
   async function adminLogin(
@@ -181,14 +233,7 @@ export function createHub({
     const room = lobby.close(code);
     onClose?.(room);
     const closed: ServerMessage = { type: 'closed', room: room.code };
-    let notified = false;
-    for (const other of connections) {
-      if (other.seat?.room.code !== room.code) continue;
-      release(other);
-      other.peer.send(closed);
-      if (other === state) notified = true;
-    }
-    if (!notified) state.peer.send(closed);
+    if (!announceClosed(room, closed).has(state)) state.peer.send(closed);
     log('room closed by admin', { room: room.code });
   }
 
@@ -268,10 +313,14 @@ export function createHub({
     }
     log('request failed', { request, room: state.seat?.room.code ?? null }, error);
     state.peer.send({ type: 'error', message: FAILED, request });
+    // The room is shown once more: a room that cannot be shown after the failure cannot go on and closes (ARCH-8).
+    const room = state.seat?.room;
+    if (room) publish(room);
   }
 
   return {
     publish,
+    fail,
 
     /** Sends `notice` to the room's admin connections only; every other connection hears nothing (ADMIN-4). */
     notifyAdmins(room: Room, text: string): void {
