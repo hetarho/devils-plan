@@ -7,7 +7,7 @@ export function gemOf(view: RoomView): GemView | undefined {
   const match = view.match;
   const table = match?.table as GemTable | undefined;
   if (!match || !table || !Array.isArray(table.seats)) return undefined;
-  return match as unknown as GemView;
+  return match as GemView;
 }
 
 /** My seat at the table (see seatIdOf). */

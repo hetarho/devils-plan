@@ -1,5 +1,6 @@
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { gemOf, seatOf } from './select.ts';
+import type { GemExchangeTable, GemExchangeView } from '@archive/contracts';
 
 // What Gem Black Market's screen decides from the table a seat is sent, as plain data (GAMES-16, DESIGN-7): the
 // exchange order of a round, the cards I saw and whether they went stale, who leads next, how a seat scored and the
@@ -10,87 +11,25 @@ export const KINDS = ['다이아', '금', '은', '동', '폭탄'] as const;
 /** The buyer trays of the market; the fourth place is the bin. */
 export const BUYERS = 3;
 
-export interface GemCard {
-  kind: number;
-  value: number;
-}
-export interface Sighting {
-  seat?: string;
-  position?: number;
-  kind: number;
-  value: number;
-  step: number;
-  how: string;
-}
+export type GemTable = GemExchangeTable;
+export type GemCard = NonNullable<GemTable['market'][number]['card']>;
+export type Sighting = NonNullable<GemTable['me']>['seen'][number];
 /** A sighting with the number of exchanges the record held when it was made, and whether the place changed since. */
 export interface Pin extends Sighting {
   after: number;
   stale: boolean;
 }
-export interface GemMe {
-  pieces: number;
-  canBid: boolean;
-  card: GemCard | null;
-  isTurn: boolean;
-  canMarket: boolean;
-  canInspect: boolean;
-  confirmed: boolean;
-  buddy: string | null;
-  notes: string[];
-  seen: Sighting[];
-}
-export interface GemSeat {
-  id: string;
-  name: string;
-  order: number;
-  points: number;
-  pieces: number;
-  lead: boolean;
-  left: boolean;
-  bidder: boolean;
-  sealed: boolean;
-  card: GemCard | null;
-  earn: number | null;
-  bonus: number;
-  piece: boolean;
-}
-export interface HistoryEntry {
-  text: string;
-  pass: number;
-  actor: string;
-  target?: string;
-  position?: number;
-}
-export interface FinalRow {
-  id: string;
-  source: string;
-  total: number;
-  left: boolean;
-  points: number;
-  sourcePoints: number;
-}
-export interface GemTable {
-  round: number;
-  limit: number;
-  pass: number;
-  auction: number;
-  turnOf: string | null;
-  me: GemMe | null;
-  market: { card: GemCard | null }[];
-  seats: GemSeat[];
-  history: HistoryEntry[];
-  deck: number[][] | null;
-  finals: FinalRow[] | null;
-}
-export type GemPhase = 'bid' | 'trade' | 'round-end' | 'finished';
+export type GemMe = NonNullable<GemTable['me']>;
+export type GemSeat = GemTable['seats'][number];
+export type HistoryEntry = GemTable['history'][number];
+export type FinalRow = NonNullable<GemTable['finals']>[number];
+export type GemPhase = GemExchangeView['phase'];
 /** The match view of the game: the contract's turn key and phase around the picture table. */
-export interface GemView {
-  title: string;
-  phase: GemPhase;
+export type GemView = Pick<GemExchangeView, 'title' | 'phase' | 'table'> & {
+  /** Web-only: the match turn key of the loose match view, not in the game payload. */
   turn: string;
   help?: string | string[];
-  table: GemTable;
-}
+};
 
 /** What a seat sends: a sealed bid, a peek, an exchange with a seat or a market place, or the round confirmation. */
 export type GemAction =

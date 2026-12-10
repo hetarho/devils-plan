@@ -70,6 +70,8 @@ const table = z.object({
   ),
 });
 
+export type Table = z.infer<typeof table>;
+
 /** The table a seat sees: the seats and duel, the colours left, its own cups, the stand and the past rounds. */
 export const view = z.object({
   table: table.optional(),
