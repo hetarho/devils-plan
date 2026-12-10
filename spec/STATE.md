@@ -37,7 +37,7 @@
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 15 | 15 | 0 | 0 | 0 | 0 | 2026-12-10T20:30:28.679Z | [history](work/cohesion.json) |
+| cohesion | 6 | 16 | 15 | 1 | 0 | 0 | 1 | 2026-12-10T20:40:00.584Z | [history](work/cohesion.json) |
 
 ## next
 - no runnable task: resolve blocked, parked or deps
