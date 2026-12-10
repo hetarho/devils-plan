@@ -167,7 +167,6 @@
 - 261210 decided T271: hwdir resume 261210: scope the loop to the Hidden Word chain (T271 T277-T292 T272 T273) with --tasks, unit cap 2h (--timeout-ms 7200000) because T271 units timed out at 60 min on 261209 and the T289 full-edition assembly is long CPU work; other STATE rows belong to the live legend/spotlay/gradart sessions (alt: no scope and the 1h default)
 - 261210 decided T289: T289 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261210 suggest ARCH-12: T272: with the 2,012-answer edition loaded beside the original, a node process that only opened and registered both editions measured 161-169 MB RSS (heap 49 MB) in this checkout; deploy/next/compose.yml caps api at mem_limit 192m (swap 256m), so the switch leaves about 25 MB headroom for rooms and the pg client. Check api memory after the first rollout, or raise the cap before it.
-- 261210 parked T273: T273 ranks step needs torch+transformers and the KURE/KLUE weights; this host has an RTX 2080 Ti but no torch and no cached models, and unit rules bar global installs and downloads. Owner: provision a venv with torch/transformers and the models, run evaluate_new_hints.py ranks then report, then finish T273.
 - 261210 decided T238: rest 261210: T238 T273 T319 were skipped by the loop as stale (bases GAMES@41-44 DESIGN@14). Checked the chg since: GAMES r45-r50 touch GAMES-14/16/22/23/26/28, DESIGN r15-r17 touch DESIGN-7/16/17, none of GAMES-1/10/20/21 or DESIGN-11; T273's GAMES-16/22 change is covered by its v2 note. Bases raised to GAMES@50 DESIGN@17 (alt: re-sketch the three tasks)
 
 ## unlanded
@@ -229,6 +228,7 @@
 | T272 | hwdir | gusta-session-start-hwdir-3d22aa9b | bfc07aa1b40e | 2026-12-10T05:26Z |
 
 ## log
+- 261210 rest 261210: the study env /tmp/hidden-word-research/study/.models/bin/python has torch 2.6.0+cu124 (CUDA on) and transformers 4.57.6; inputs/kure, inputs/cloze and work/kure-words.npy exist. T273 runs with it, no install or download
 - 261210 T272 done
 - 261210 T292 done
 - 261210 T291 done
@@ -248,4 +248,3 @@
 - 261210 T277 done
 - 261210 T271 done
 - 261210 T271 unparked 261210 at the owner request to continue: all 1,512 cloze rows finished in /tmp/t271/cloze at 20:13 KST 261209 and the loop now runs with a 2 h unit cap
-- 261209 fix e2e hold-bid: the result line stays an empty live region during the bid; fix wall table: four result rows keep one line at 844x390
