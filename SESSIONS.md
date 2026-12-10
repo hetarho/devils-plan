@@ -181,21 +181,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T353 | work | gusta-session-self-improve-cohesion-de776593 | 9aff94a56abc | 2026-12-10T18:45Z |
-| T356 | work | gusta-session-self-improve-cohesion-de776593 | 50ac9326f0fd | 2026-12-10T18:46Z |
-| T357 | work | gusta-session-self-improve-cohesion-de776593 | cd36c839f71b | 2026-12-10T18:50Z |
-| T349 | work | gusta-session-self-improve-cohesion-de776593 | fac8221b458c | 2026-12-10T19:34Z |
-| T355 | work | gusta-session-self-improve-cohesion-de776593 | 81194236c199 | 2026-12-10T19:36Z |
-| T352 | work | gusta-session-self-improve-cohesion-de776593 | 7ee3f455e20c | 2026-12-10T19:41Z |
-| T348 | work | gusta-session-self-improve-cohesion-de776593 | 256052d4511a | 2026-12-10T19:45Z |
-| T350 | work | gusta-session-self-improve-cohesion-de776593 | 5f991e69df37 | 2026-12-10T19:49Z |
-| T351 | work | gusta-session-self-improve-cohesion-de776593 | 5f991e69df37 | 2026-12-10T19:49Z |
-| T354 | work | gusta-session-self-improve-cohesion-de776593 | fe5aef3719c1 | 2026-12-10T19:53Z |
-| T358 | work | gusta-session-self-improve-cohesion-de776593 | 18e8978ad2d4 | 2026-12-10T20:01Z |
-| T359 | work | gusta-session-self-improve-cohesion-de776593 | 18e8978ad2d4 | 2026-12-10T20:01Z |
-| T360 | work | gusta-session-self-improve-cohesion-de776593 | 2690d970be60 | 2026-12-10T20:06Z |
-| T361 | work | gusta-session-self-improve-cohesion-de776593 | e31ba1d6a7dc | 2026-12-10T20:11Z |
-| T362 | work | gusta-session-self-improve-cohesion-de776593 | c0ced15ef071 | 2026-12-10T20:29Z |
 
 ## log
 - 261210 T362 integrated
