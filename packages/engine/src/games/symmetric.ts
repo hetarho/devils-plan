@@ -30,13 +30,13 @@ import {
   placedOutline,
   type PlacedPiece,
   type Pose,
-} from './shared/symmetry-rules.ts';
+} from './symmetric/symmetry-rules.ts';
 import {
   EASIER_GREEN_SETS,
   SYMMETRY_SETS,
   THREE_PIECE_SETS,
   type SymmetrySet,
-} from './shared/symmetry-sets.ts';
+} from './symmetric/symmetry-sets.ts';
 
 export const ENGINE_VERSION = 2;
 

@@ -87,7 +87,6 @@ export interface EquationOptions {
   rounds?: number | undefined;
 }
 
-
 export interface EquationView {
   title: string;
   phase: string;

@@ -66,7 +66,6 @@ export type HiLoPhase = 'bet' | 'discard' | 'equation' | 'reveal' | 'finished';
 const TARGET: Record<Side, number> = { high: HI_LO.highTarget, low: HI_LO.lowTarget };
 const OPERATORS: readonly string[] = ['plus', 'minus', 'multiply', 'divide'];
 
-
 // ── cards and equations ──────────────────────────────────────────────────────────────────────────────────────
 
 /** The 52-card deck: numbers 0–10 in four tiers, four 루트 and four 곱하기 (GAMES-26). */

@@ -130,7 +130,6 @@ export interface VaultState {
 export type VaultOptions = RaceOptions;
 export type VaultView = Record<string, unknown>;
 
-
 /**
  * Deals the twelve key pieces into a square hole. Without `flip` no piece is turned over, so a one-sided shape
  * keeps one handedness; with it the hole needs both handednesses at least once.

@@ -126,7 +126,6 @@ export const LONE_LEVELS = levelTable<{ temperature: number; readsReveal: boolea
 
 const botWait = levelTable({ beginner: 3800, easy: 2800, normal: 1800, hard: 1200, expert: 800 });
 
-
 const fullHand = (): number[] => range(CARD_COUNT).map((index) => index + 1);
 const isCard = (value: unknown): value is number =>
   Number.isInteger(value) && (value as number) >= 1 && (value as number) <= CARD_COUNT;

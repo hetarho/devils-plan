@@ -50,7 +50,6 @@ const slopesOf = (size: number): [number, number][] =>
       .filter(([a, b]) => a !== b && (a + b) % size !== 0),
   );
 
-
 // A 5×5 or 7×7 square stays magic when wrapped around, so the board is slid until 1 sits on its fixed square. The
 // 3×3 is one of the two Lo Shu arrangements.
 function pattern(rng: RngState, size: number): number[] {

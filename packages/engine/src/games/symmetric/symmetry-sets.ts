@@ -2,7 +2,7 @@
 // games/matches/symmetry-sets.mjs (ARCH-7); the three-piece sets and the easier four-piece greens were added beside
 // them. Every set and outline is this site's own.
 
-import { required } from './required.ts';
+import { required } from '../shared/required.ts';
 
 /** A set has one of `pieces` piece counts; each colour and count has `variants` sets. */
 export const SET_RULES = { pieces: [3, 4], variants: 3, pointed: 60, minWidth: 46 } as const;

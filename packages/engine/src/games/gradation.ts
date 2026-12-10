@@ -91,7 +91,6 @@ export interface GradationOptions {
   rounds?: number | undefined;
 }
 
-
 /** The picture table of the gradation screen: the facts of the boards as numbers and ids, no hidden cube value. */
 export interface GradationTable {
   phase: string;

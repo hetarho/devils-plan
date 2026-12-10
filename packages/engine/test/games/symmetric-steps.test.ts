@@ -5,7 +5,7 @@ import {
   EASIER_GREEN_SETS,
   SYMMETRY_SETS,
   THREE_PIECE_SETS,
-} from '../../src/games/shared/symmetry-sets.ts';
+} from '../../src/games/symmetric/symmetry-sets.ts';
 import { isRejection } from '../../src/types.ts';
 import { defined } from './replay.ts';
 

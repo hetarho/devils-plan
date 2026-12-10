@@ -165,7 +165,6 @@ export const HOLD_LEVELS = levelTable<HoldLevel>({
 /** How soon after the auction opens a computer presses, by level: it is in time but not instant. */
 const pressWait = levelTable({ beginner: 2600, easy: 2100, normal: 1500, hard: 1000, expert: 600 });
 
-
 const format = (seat: HoldSeat) => `${seat.name}${seat.bot ? ' (봇)' : ''}`;
 const tenthOf = (auction: Auction, time: Millis) =>
   Math.floor((time - auction.countEndsAt) / HOLD_BID.tenthMs);
