@@ -10,7 +10,7 @@
 // fourth seat of a classic table (T310) is read the same way with one more flood fill and value slot.
 // A turn is packed in one int: from | to << 6 | (break + 1) << 12 | wall << 19.
 // Cell sets are bitboards: cells 0..27 (rows 1-4) in `lo`, cells 28..48 (rows 5-7) in `hi`.
-import type { WallState } from '../boundary.ts';
+import type { WallState } from './board.ts';
 
 const SIZE = 7;
 export const TOTAL = 49;
