@@ -3,6 +3,7 @@ import legacy from '../test/fixtures/catalog.json' with { type: 'json' };
 import { BOT_LEVEL_IDS, BOT_LEVELS } from './bots.ts';
 import {
   BROADCAST_ROUNDS,
+  BUNDLES,
   GAME_BY_ID,
   GAMES,
   GOMOKU_ID,
@@ -10,6 +11,7 @@ import {
   ROULETTE_ID,
   WALL_ID,
   gameOrigin,
+  gamesOf,
   practiceSeatCount,
   seatLimit,
 } from './catalog.ts';
@@ -39,7 +41,62 @@ const game = (id: string) => {
 
 describe('catalogue', () => {
   it('keeps every entry, order, seat limit, format and multiplayer-only flag', () => {
-    expect(plain(GAMES)).toEqual(legacy.games);
+    // The bundle and season fields are new (GAMES-23); the recorded fields stay as they were.
+    const added = new Set(['bundle', 'season', 'engine', 'variant', 'inducted']);
+    const recorded = plain(gamesOf('season3')).map((entry) =>
+      Object.fromEntries(Object.entries(entry).filter(([key]) => !added.has(key))),
+    );
+    expect(recorded).toEqual(legacy.games);
+  });
+
+  it('puts every recorded game in 데블스 플랜 3 and lists the legend entries after them', () => {
+    expect(gamesOf('season3').every((entry) => entry.season === 3)).toBe(true);
+    expect(gamesOf('season3')).toEqual(GAMES.filter((entry) => entry.bundle === 'season3'));
+    expect(gamesOf('season3').map((entry) => entry.id)).toEqual(
+      legacy.games.map((entry) => entry.id),
+    );
+    expect(gamesOf('legend').every((entry) => entry.bundle === 'legend')).toBe(true);
+  });
+
+  it('lists the season 2 Wall Go rules as a legend entry on the boundary engine (GAMES-23, T296)', () => {
+    const entry = game('boundary-classic');
+    expect(entry).toMatchObject({
+      bundle: 'legend',
+      season: 2,
+      episode: 10,
+      match: '5일차 감옥 매치',
+      name: '벽바둑 (시즌 2 규칙)',
+      seats: 4,
+      minSeats: 2,
+      engine: 'boundary',
+      variant: 'classic',
+    });
+    expect(entry.inducted).not.toBe('');
+    expect(gameOrigin(entry)).toBe('시즌 2 · 10화 · 5일차 감옥 매치');
+    expect(practiceSeatCount(game('boundary'), 'classic')).toBe(4);
+    expect(practiceSeatCount(game('boundary'))).toBe(3);
+  });
+
+  it('lists the two bundles in picker order with title, intro and cover', () => {
+    expect(BUNDLES.map(({ id, title }) => [id, title])).toEqual([
+      ['legend', '1·2 레전드 게임'],
+      ['season3', '데블스 플랜 3'],
+    ]);
+    for (const bundle of BUNDLES) {
+      expect(bundle.intro).not.toBe('');
+      expect(bundle.cover).toBe(`/assets/covers/bundle-${bundle.id}.webp`);
+    }
+  });
+
+  it('reads a legend origin with its season and leaves a season 3 origin as it was', () => {
+    const entry = game('shelf');
+    expect(gameOrigin(entry)).toBe('2화 · 감옥 매치');
+    expect(
+      gameOrigin({ ...entry, bundle: 'legend', season: 1, episode: 10, match: '6일차 메인 매치' }),
+    ).toBe('시즌 1 · 10화 · 6일차 메인 매치');
+    // a match that ran over two episodes shows the range (T329)
+    expect(gameOrigin(game('hi-lo'))).toBe('시즌 1 · 10~11화 · 6일차 메인 매치');
+    expect(game('boundary-classic').lastEpisode).toBeUndefined();
   });
 
   it('keeps the id constants and regulation rounds', () => {
@@ -49,11 +106,21 @@ describe('catalogue', () => {
       wallId: WALL_ID,
       heavyId: HEAVY_ID,
     }).toEqual(legacy.ids);
-    expect(plain(BROADCAST_ROUNDS)).toEqual(legacy.broadcastRounds);
+    // 외로운 숫자 plays 18 rounds on a seven-seat table (T304); every other row is recorded
+    expect(plain(BROADCAST_ROUNDS)).toEqual({
+      ...legacy.broadcastRounds,
+      'lone-number': 18,
+      'hold-bid': 19,
+      'hi-lo': 10,
+    });
   });
 
   it('indexes every game by id', () => {
-    expect([...GAME_BY_ID.keys()]).toEqual(legacy.games.map((entry) => entry.id));
+    // The legend entries are indexed after the recorded games.
+    expect([...GAME_BY_ID.keys()].filter((id) => game(id).bundle === 'season3')).toEqual(
+      legacy.games.map((entry) => entry.id),
+    );
+    expect(GAME_BY_ID.size).toBe(GAMES.length);
   });
 
   it('keeps practice seat counts, seat limits and origins', () => {
@@ -88,6 +155,10 @@ describe('pieces and bot levels', () => {
 
 describe('game levels', () => {
   const NO_STEPS = [
+    'boundary-classic',
+    'lone-number',
+    'hold-bid',
+    'hi-lo',
     'shelf',
     'market',
     'circuit',
@@ -135,7 +206,7 @@ describe('game levels', () => {
   });
 
   it('keeps every value each rule plays with at step 3, and the earlier values at the other steps', () => {
-    for (const entry of GAMES) {
+    for (const entry of GAMES.filter((row) => row.bundle === 'season3')) {
       const recorded = legacy.levelValues[entry.id as keyof typeof legacy.levelValues];
       for (const level of GAME_LEVEL_IDS) {
         expect(levelValues(entry.id, level)).toEqual(recorded[level]);

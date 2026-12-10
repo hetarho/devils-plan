@@ -37,6 +37,9 @@ export const BROADCAST_ROUNDS: Readonly<Record<string, number>> = Object.freeze(
   'card-program': 3,
   'color-path': 5,
   'branch-choice': 10,
+  'lone-number': 18,
+  'hold-bid': 19,
+  'hi-lo': 10,
 });
 
 const formats: Readonly<Record<string, string>> = {
@@ -58,6 +61,8 @@ const formats: Readonly<Record<string, string>> = {
   'auction-mosaic': '도형 선택과 입찰 7라운드',
   symmetric: '색 조각 세트 완성 1회 · 단계에 따라 한 색에서 세 색까지',
   boundary: '3명: 3인전 뒤 남은 두 명의 1대1 · 2명: 1대1 한 판',
+  'boundary-classic':
+    '한 판 · 판이 갈라지면 넓이 순위 · 2명은 말 4개, 3~4명은 말 2개와 벽 깨기 한 번',
   'word-compass': '출제자 전원이 한 번씩 출제하는 2라운드',
   'flag-memory': '3라운드 · 최하위 동점이면 추가 경기',
   'equation-tower': '누군가 7점에 도달할 때까지 · 최하위 동점이면 연장전',
@@ -67,11 +72,16 @@ const formats: Readonly<Record<string, string>> = {
   'card-program': '3판 2선승',
   'color-path': '5판 3선승',
   'equation-code': '먼저 수식을 맞히면 종료 · 동시에 맞히면 재경기',
+  'lone-number': '생존 라운드 3·6·9·12 · 마지막 세 자리의 6라운드',
+  'hold-bid': '경매 19회 · 자리마다 10분',
+  'hi-lo': '10라운드 · 한 명이 칩을 모두 가지면 종료',
 };
 
 export interface Game {
   readonly id: string;
   readonly episode: number;
+  /** The last episode of a reference match that runs over several, as 10~11화; absent for one episode. */
+  readonly lastEpisode?: number;
   readonly match: string;
   readonly name: string;
   readonly description: string;
@@ -80,7 +90,42 @@ export interface Game {
   readonly cover: string;
   readonly minSeats: number;
   readonly format: string;
+  /** The bundle the picker lists the game under (GAMES-23). */
+  readonly bundle: BundleId;
+  /** The season of the reference match; every season 3 row says 3. */
+  readonly season: 1 | 2 | 3;
+  /** The engine that plays a legend entry built on another game's engine; absent where the entry's id is the engine. */
+  readonly engine?: string;
+  /** The variant of that engine the entry starts, sent as `matchVariant`. */
+  readonly variant?: string;
+  /** The induction line of a legend entry: why the match is in the hall of fame. */
+  readonly inducted?: string;
 }
+
+export type BundleId = 'season3' | 'legend';
+
+export interface Bundle {
+  readonly id: BundleId;
+  readonly title: string;
+  readonly intro: string;
+  readonly cover: string;
+}
+
+/** The bundles in picker order (GAMES-23). */
+export const BUNDLES: readonly Bundle[] = Object.freeze([
+  Object.freeze({
+    id: 'legend',
+    title: '1·2 레전드 게임',
+    intro: '시즌 1과 2에서 시청자와 평론가가 칭찬한 매치를 사이트의 규칙으로 즐겨요.',
+    cover: '/assets/covers/bundle-legend.webp',
+  }),
+  Object.freeze({
+    id: 'season3',
+    title: '데블스 플랜 3',
+    intro: '시즌 3의 매치를 방송에 나온 순서대로 즐겨요.',
+    cover: '/assets/covers/bundle-season3.webp',
+  }),
+]);
 
 type GameRow = readonly [string, number, string, string, string, number];
 
@@ -303,8 +348,81 @@ const rows: readonly GameRow[] = [
   ],
 ];
 
-export const GAMES: readonly Game[] = Object.freeze(
-  rows.map(([id, episode, match, name, description, seats]) =>
+/** A legend entry: a match of season 1 or 2, inducted with its reason (GAMES-23). */
+interface LegendRow {
+  readonly id: string;
+  readonly season: 1 | 2;
+  readonly episode: number;
+  readonly lastEpisode?: number;
+  readonly match: string;
+  readonly name: string;
+  readonly description: string;
+  readonly seats: number;
+  readonly minSeats: number;
+  readonly inducted: string;
+  readonly engine?: string;
+  readonly variant?: string;
+}
+
+// The legend entries are added by the tasks that build their engines, in season and episode order.
+const legendRows: readonly LegendRow[] = [
+  {
+    id: 'hi-lo',
+    season: 1,
+    episode: 10,
+    lastEpisode: 11,
+    match: '6일차 메인 매치',
+    name: '하나와 스물',
+    description:
+      '숫자·연산 카드로 식을 만들고 칩을 걸어요. 하이는 20에, 로우는 1에 가까운 식이 판돈을 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted: '게임의 완성도와 준결승다운 승부는 인정받았다는 평을 받은 메인 매치예요.',
+  },
+  {
+    id: 'lone-number',
+    season: 2,
+    episode: 2,
+    match: '1일차 감옥 매치',
+    name: '외로운 숫자',
+    description:
+      '카드 두 장을 내고 한 장만 남겨, 아무도 남기지 않은 가장 낮은 숫자로 라운드를 이겨요.',
+    seats: 7,
+    minSeats: 3,
+    inducted: '규칙이 직관적이고 눈치 싸움이 눈에 보여, 본 매치들과 맞서는 감옥 매치로 꼽혔어요.',
+  },
+  {
+    id: 'hold-bid',
+    season: 2,
+    episode: 4,
+    match: '2일차 감옥 매치',
+    name: '버티는 손',
+    description:
+      '자리마다 숨겨진 10분 가운데 얼마를 걸지 정해, 버튼을 누른 채 가장 오래 버티는 손이 경매를 가져가요.',
+    seats: 6,
+    minSeats: 2,
+    inducted:
+      '규칙이 빠짐없이 갖춰져 있다는 평을 받았고, 시청자들이 꼽은 감옥 매치 가운데 하나예요.',
+  },
+  {
+    id: 'boundary-classic',
+    season: 2,
+    episode: 10,
+    match: '5일차 감옥 매치',
+    name: '벽바둑 (시즌 2 규칙)',
+    description:
+      '말을 0~2칸 옮기고 벽을 하나 세워 판을 가릅니다. 2명은 말 네 개, 3~4명은 말 두 개와 벽 깨기 한 번으로 겨뤄요.',
+    seats: 4,
+    minSeats: 2,
+    inducted:
+      '말 하나, 벽 하나뿐인 규칙으로 끝까지 읽게 하는 완결된 추상 전략 게임이라는 평을 받았어요.',
+    engine: WALL_ID,
+    variant: 'classic',
+  },
+];
+
+const season3Games: readonly Game[] = rows.map(
+  ([id, episode, match, name, description, seats]): Game =>
     Object.freeze({
       id,
       episode,
@@ -315,9 +433,26 @@ export const GAMES: readonly Game[] = Object.freeze(
       cover: id === 'cube-count' ? '/assets/cube-cover.webp' : `/assets/covers/${id}.webp`,
       minSeats: multiplayerOnly.has(id) ? 2 : 1,
       format: formats[id] ?? '',
+      bundle: 'season3',
+      season: 3,
     }),
-  ),
 );
+
+const legendGames: readonly Game[] = legendRows.map((row): Game =>
+  Object.freeze({
+    ...row,
+    cover: `/assets/covers/${row.id}.webp`,
+    format: formats[row.id] ?? '',
+    bundle: 'legend',
+  }),
+);
+
+export const GAMES: readonly Game[] = Object.freeze([...season3Games, ...legendGames]);
+
+/** The games of one bundle in catalogue order. */
+export function gamesOf(bundle: BundleId): readonly Game[] {
+  return GAMES.filter((game) => game.bundle === bundle);
+}
 
 export const GAME_BY_ID: ReadonlyMap<string, Game> = new Map(GAMES.map((game) => [game.id, game]));
 
@@ -337,6 +472,9 @@ const soloPracticeGames = new Set([
 /** How many seats a practice room fills: solo games one, the exile variant two, the rest up to four. */
 export function practiceSeatCount(game: Game, variant?: string): number {
   if (variant === 'exile') return 2;
+  // a legend entry on this engine seats its own field
+  const entry = GAMES.find((row) => row.engine === game.id && row.variant === variant);
+  if (entry) return Math.min(entry.seats, Math.max(entry.minSeats, 4));
   if (soloPracticeGames.has(game.id)) return game.minSeats;
   return Math.min(game.seats, Math.max(game.minSeats, 4));
 }
@@ -353,6 +491,12 @@ export function seatLimit(games: readonly string[]): number {
   );
 }
 
+/** The origin line under a title: the episode or episode range and the match, with the season for a legend entry. */
 export function gameOrigin(game: Game): string {
-  return `${String(game.episode)}화 · ${game.match}`;
+  const episodes =
+    game.lastEpisode === undefined
+      ? String(game.episode)
+      : `${String(game.episode)}~${String(game.lastEpisode)}`;
+  const origin = `${episodes}화 · ${game.match}`;
+  return game.bundle === 'legend' ? `시즌 ${String(game.season)} · ${origin}` : origin;
 }

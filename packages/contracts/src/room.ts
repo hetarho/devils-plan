@@ -96,6 +96,8 @@ export const roomSettingsSchema = z.looseObject({
   observe: z.boolean().optional(),
   mode: roomModeSchema.optional(),
   matchVariant: z.string().optional(),
+  /** The catalogue entry the game was started from, when the start named one (GAMES-23). */
+  entry: z.string().optional(),
   stakes: z.unknown().optional(),
 });
 export type RoomSettings = z.infer<typeof roomSettingsSchema>;

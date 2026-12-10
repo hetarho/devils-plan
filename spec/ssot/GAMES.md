@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r47 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r48 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -272,6 +272,7 @@
     | 벽바둑 (시즌 2 규칙) | 시즌 2 · 10화 · 5일차 감옥 매치 | one pawn kind, four pawns each on two seats and two each on more, one wall a turn, one break each on three or more seats →=GAMES-14 | 2–4 |
   - A legend game has no steps; its difficulty is the bot level (→=GAMES-10 →=GAMES-11). A legend game pays no pieces (→=GAMES-6) ← the piece economy follows season 3's reward evidence.
   - During play, in the game information and on the results, a legend game is named by the entry it was started from, with that entry's season·episode·match line, never by the game whose engine it uses. Season 3 games are named as before.
+  - During play the standings of 하나와 스물, 외로운 숫자 and 버티는 손 are read on their table, whose seats show chips, places, points and 표식; the status panel and the game information list no other ranking for them ← site choice: the table already carries each game's ranking facts, and a second list could contradict it or show a hidden budget.
   - The round slot of the status strip shows a legend game's own progress: 벽바둑 (시즌 2 규칙) one board (한 판), 하나와 스물 its round of 10, 외로운 숫자 its round of the rounds its seat count plays, 버티는 손 its auction of 19. Season 3 games keep their round slot ← site choice: the shared lobby count of 3 rounds does not fit these games.
   - In the legend list each entry is an inductee card: a framed cover, the season·episode·match line and one induction line. The bundle step shows one cover per bundle. →!DESIGN-16
 
@@ -292,6 +293,7 @@
     - When the match ends that way before the 10th round, a carried pot goes to the one seat still playing with chips, as a round's last seat in takes the pot. After the 10th round, or with no seat still playing with chips, it belongs to no one ← site rule: no round is dealt to fewer than two seats, and the seat that stays in takes what the next round would give it.
     - Seats out at 0 chips rank below every seat with chips; a seat that went out in a later round ranks above one that went out earlier, and seats out in the same round share the rank ← site rule, so seats that go out early are not all tied last.
   - Bots: five levels by how many equations they search and how they bet, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hi-lo.ts`.
+    - A computer raises at most once in a betting round and otherwise checks, calls or folds; its raise in the first betting round is a small share of the cap ← site choice: a card is still to come, and computers that raise again and again empty the table in a round or two.
 
 - GAMES-27 [o] 외로운 숫자 seats three to seven players who each hold the cards 1 to 8 and win rounds with the lowest number nobody else kept. →!GAMES-23
   - A round: each seat puts two cards face down, one left and one right; all are revealed together; each seat then secretly keeps one of its two; the kept cards are revealed together. A number kept by two or more seats is void. The lowest remaining number wins: its seat scores that many points and one 승리 표식. A round where every kept number is void has no winner ← site rule.
@@ -303,11 +305,12 @@
 
 - GAMES-28 [o] 버티는 손 seats two to six players who bid time from a hidden budget of 10 minutes each over 19 auctions by holding a button; the last hand to let go wins the auction. →!GAMES-23
   - An auction: every seat holds its button before the count; a seat not holding when the count starts has passed ← site rule. The server counts 5 seconds; letting go inside them passes and spends nothing. From then on each holding seat's budget drains, recorded in tenths of a second, until it lets go. When the last holding seat lets go the auction stops and that seat takes one 승리 표식. A seat whose budget runs out is let go at that instant.
+    - The last holding seat spends too: the running time goes on while any hand holds, and a seat left alone on its button, whether the others let go during the bid or passed in the count, keeps spending until it lets go or runs out. The auction never stops while a hand still holds, and the winner pays its own hold, never another seat's ← the source: the board stops when the hand that held to the end lets go, and that hand does not know it is alone.
   - When the last hands let go on the same tenth of a second nobody takes the 표식. An auction in which nobody bids has no winner and counts as played ← site rule.
   - The table shows the running time of the auction to the tenth of a second. Nobody's remaining budget is shown, not even to its owner, until the final ranking. After an auction only the winner is announced, never who bid.
   - The server times every hold from the messages it receives, and a tie is judged on those times; a lost connection or a hidden page lets go at the moment the server notices ← site rule. A computer seat lets go at the moment it chose when the auction began.
   - After 19 auctions rank by 표식, then by remaining budget; equal shares the rank.
-  - Bots: five levels by how they size their bids and read the winner announcements, `normal` tuned to GAMES-20; the level constants live in `packages/engine/src/games/hold-bid.ts`.
+  - Bots: five levels by how they size their bids and read the winner announcements, `normal` tuned to GAMES-20; a bid is sized as the time the computer itself will spend, under the rule above. The level constants live in `packages/engine/src/games/hold-bid.ts`.
 
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
@@ -318,6 +321,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r48 261209 GAMES-28✎ the sole hand left wins at once and pays the last release → the last hand spends until it lets go and pays its own hold. GAMES-26✎ bots raise without limit → once a betting round, small in the first. GAMES-23✎ legend card game standings: room score → on the table only.
 - r47 261209 GAMES-26✎ the match ends when one seat holds every chip → when fewer than two seats still playing have chips; a carried pot at such an end before the 10th round: no one's → the one seat left with chips, no one's when none is left.
 - r46 261209 GAMES-23✎ a legend game in play, game information and results: named by its engine's game → by its entry with the entry's line; round slot: the shared lobby count → the game's own progress. GAMES-26✎ a pot no seat wins: undecided → carries into the next round, no one's at the end; seats out at 0 chips: ranked by chips → below seats with chips, a later exit above an earlier one.
 - r45 261209 GAMES-14✎ `expert` plays the lab search's move in every position → only on the season 3 rules, the same move for the same position on season 2 tables; a tied finished board on three or four seats gave 1 to the earliest seat → 0.5 to each tied winner, the season 3 three-seat first board unchanged. Four seats use the three-seat search and constants, a site rule.

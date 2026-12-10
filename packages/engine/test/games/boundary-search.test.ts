@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import engine, { type Kind, type WallState } from '../../src/games/boundary.ts';
+import { advance, fromState, playingIds, resultValues } from '../../src/games/boundary/position.ts';
 import { searchRoots, type SearchRoot } from '../../src/games/boundary/search.ts';
 import type { SeatInfo } from '../../src/types.ts';
 
@@ -366,6 +367,35 @@ describe('Wall Go expert search', () => {
     expect(roots.reduce((sum, root) => sum + root.visits, 0)).toBeGreaterThan(0);
   });
 
+  it('searches a four-seat classic table too: visited roots, break turns included, best first (T310)', () => {
+    let game = engine.create(
+      { variant: 'classic', botDifficulty: 'expert' },
+      17,
+      infos(4),
+      0,
+    ).state;
+    // the computers place and play one round, so walls stand beside pawns and break turns exist
+    for (let step = 0; game.phase !== 'move' || game.walls.length < 4; step += 1) {
+      if (step > 40) throw new Error('the first round did not end');
+      game = engine.advance(game, game.dueAt ?? 0).state;
+    }
+    expect(game.phase).toBe('move');
+    const seat = game.seats[game.index];
+    if (!seat) throw new Error('no seat in turn');
+    const roots = searchRoots(game, seat);
+    // the roots come from the tree search, not a one-turn list with every visit count at 1
+    expect(roots.length).toBeGreaterThan(3);
+    expect(roots.reduce((sum, root) => sum + root.visits, 0)).toBeGreaterThan(100);
+    const [top] = roots;
+    if (!top) throw new Error('no root');
+    expect(top.visits).toBeGreaterThan(1);
+    expect(roots.some((root) => root.move.break !== undefined)).toBe(true);
+    expect(searchRoots(game, seat)).toEqual(roots);
+    // the move the search plays is legal on the real board
+    const moved = engine.act(game, Number(seat.id.slice(1)), { action: 'move', ...top.move }, 0);
+    expect('reason' in moved).toBe(false);
+  });
+
   it('is deterministic and stateless, leaving the state and its RNG unchanged', () => {
     const random = vi.spyOn(Math, 'random');
     const now = vi.spyOn(Date, 'now');
@@ -389,5 +419,60 @@ describe('Wall Go expert search', () => {
     } finally {
       vi.restoreAllMocks();
     }
+  });
+});
+
+// A finished board's value (GAMES-14, T325): each seat holds a band of columns, a vertical wall closes the band and
+// two pawns stand in it, so `advance` ends the board and `resultValues` reads the areas the game scores.
+describe('Wall Go expert search: the value of a finished board', () => {
+  /** `bands[i]` is the last column of seat i's band; the columns after the last band are empty. */
+  function values(variant: 'classic' | undefined, bands: number[]): number[] {
+    const base = engine.create(
+      { ...(variant && { variant }), botDifficulty: 'expert' },
+      3,
+      infos(bands.length),
+      0,
+    ).state;
+    const walls: string[] = [];
+    const pieces: WallState['pieces'] = [];
+    let first = 0;
+    bands.forEach((last, i) => {
+      const seat = base.seats[i];
+      if (!seat) throw new Error('no seat');
+      for (let row = 0; row < 7; row += 1) {
+        if (last < 6) walls.push(`${String(row * 7 + last)}:${String(row * 7 + last + 1)}`);
+      }
+      for (const row of [0, 6]) {
+        pieces.push({ id: seat.id, kind: 'circle', cell: row * 7 + first, color: seat.color });
+      }
+      first = last + 1;
+    });
+    const game: WallState = { ...base, walls, pieces, phase: 'move', moved: null, index: 0 };
+    const p = fromState(game, playingIds(game));
+    expect(advance(p, 0)).toBe(-1);
+    const out = new Float64Array(4);
+    resultValues(p, out);
+    return Array.from(out.subarray(0, bands.length));
+  }
+
+  it('gives every tied winner of a season 2 board of three or four seats 0.5 and the rest 0', () => {
+    expect(values('classic', [1, 3, 5])).toEqual([0.5, 0.5, 0.5]);
+    expect(values('classic', [1, 3, 5, 6])).toEqual([0.5, 0.5, 0.5, 0]);
+    expect(values('classic', [2, 5, 6])).toEqual([0.5, 0.5, 0]);
+    expect(values('classic', [0, 2, 3, 5])).toEqual([0, 0.5, 0, 0.5]);
+  });
+
+  it('keeps a lone winner at 1 and a two-seat tie at 0.5 each', () => {
+    expect(values('classic', [2, 4, 5])).toEqual([1, 0, 0]);
+    expect(values('classic', [3, 4, 5, 6])).toEqual([1, 0, 0, 0]);
+    expect(values('classic', [1, 5])).toEqual([0, 1]);
+    expect(values('classic', [2, 5])).toEqual([0.5, 0.5]);
+  });
+
+  it('lets placement order settle a season 3 three-seat first board', () => {
+    const order = engine.create({ botDifficulty: 'expert' }, 3, infos(3), 0).state;
+    const earliest = order.seats.findIndex((seat) => seat.id === order.setup[0]);
+    const expected = [0, 1, 2].map((seat) => (seat === earliest ? 1 : 0));
+    expect(values(undefined, [1, 3, 5])).toEqual(expected);
   });
 });

@@ -5,14 +5,19 @@ import { burst, sound } from '../../ui/effects.ts';
 import { arrive, carry, drop, gap, still, travel } from '../../ui/motion.ts';
 import type { Carry } from '../../ui/motion.ts';
 import {
+  CLASSIC_RULES,
   RECAP_MS,
   RULES,
   areasRecord,
   breakAction,
   breakSide,
+  breakable,
+  canBreak,
   changes,
+  classicMoves,
   corner,
   edgePlace,
+  isClassic,
   isClosed,
   kindName,
   label,
@@ -99,6 +104,9 @@ export function WallGame({
   const [choices, setChoices] = useState<Move[]>();
   const [kind, setKind] = useState<Kind | undefined>(wall.setupKinds[0]);
   const [lifted, setLifted] = useState<number>();
+  // Season 2 (T296): the break is a choice of its own. `breaking` shows the walls beside my pawns, `broken` is the one chosen.
+  const [breaking, setBreaking] = useState(false);
+  const [broken, setBroken] = useState<string>();
   const [rubble, setRubble] = useState<{ id: number; edge: string }[]>([]);
 
   const grid = useRef<HTMLDivElement>(null);
@@ -136,6 +144,8 @@ export function WallGame({
       setChoices(undefined);
       setKind(next.setupKinds[0]);
       setLifted(undefined);
+      setBreaking(false);
+      setBroken(undefined);
       sending.current = false;
     };
     // The first round's last wall is never on screen otherwise: the board is laid out again for the one-on-one at once.
@@ -254,6 +264,9 @@ export function WallGame({
     if (cue) sound(cue);
   }, [board, view]);
 
+  const classic = isClassic(view);
+  // The moves a press may play: on the season 2 rules those without a break, or with the chosen wall broken.
+  const playMoves = classic ? classicMoves(view.moves, broken) : view.moves;
   const myPawns = new Set(
     view.pieces.filter((piece) => piece.id === selfId).map((piece) => piece.cell),
   );
@@ -272,14 +285,18 @@ export function WallGame({
   // Answers true when the press made a move.
   const clickCell = (cell: number) => {
     if (!myTurn || sending.current) return false;
-    const result = press(view, selfId, selected, cell, kind);
+    const result = press({ ...view, moves: playMoves }, selfId, selected, cell, kind);
     if (result.kind === 'select') {
       setSelected(result.cell);
       setChoices(undefined);
     } else if (result.kind === 'choose') {
       setChoices(result.options);
     } else if (result.kind === 'send') {
-      return send(result.action);
+      return send(
+        result.action.action === 'move' && broken
+          ? { ...result.action, break: broken }
+          : result.action,
+      );
     }
     return false;
   };
@@ -332,7 +349,7 @@ export function WallGame({
     };
   };
 
-  const routes = view.moves.filter((move) => move.from === selected);
+  const routes = playMoves.filter((move) => move.from === selected);
   const possible = new Set(routes.map((move) => move.to));
   const open = new Set(routes.filter((move) => !move.break).map((move) => move.to));
   const lands = closed ? territories(view) : [];
@@ -372,9 +389,11 @@ export function WallGame({
       if (view.setupKinds.length < 2) {
         lines.push(
           <p key="say">
-            {view.duel
-              ? '둥근 말 두 개는 정해진 칸에서 시작해요. 네모 말을 놓을 빈칸을 누르세요.'
-              : `남은 ${kindName(view.setupKinds[0] ?? 'square')}을 놓을 빈칸을 누르세요.`}
+            {classic
+              ? '말을 놓을 빈칸을 누르세요.'
+              : view.duel
+                ? '둥근 말 두 개는 정해진 칸에서 시작해요. 네모 말을 놓을 빈칸을 누르세요.'
+                : `남은 ${kindName(view.setupKinds[0] ?? 'square')}을 놓을 빈칸을 누르세요.`}
           </p>,
         );
       } else {
@@ -409,6 +428,54 @@ export function WallGame({
           방금 옮긴 말 옆에 표시된 변을 눌러 벽을 세우세요. 시간이 지나면 아무 변에나 세워져요.
         </p>,
       );
+    } else if (classic) {
+      lines.push(
+        <p key="say">
+          {broken
+            ? '벽을 골랐어요. 이제 말을 옮길 칸을 누르세요.'
+            : breaking
+              ? '판에서 깜빡이는 벽 하나를 눌러 깰 벽을 고르세요.'
+              : '말을 고른 뒤 0~2칸 떨어진 칸을 누르세요. 제자리도 돼요.'}
+        </p>,
+      );
+      if (
+        selected !== undefined &&
+        playMoves.some((m) => m.from === selected && m.to === selected)
+      ) {
+        lines.push(
+          <button
+            key="stay"
+            type="button"
+            className="frame secondary wall-stay"
+            onClick={() => {
+              send({
+                action: 'move',
+                from: selected,
+                to: selected,
+                ...(broken ? { break: broken } : {}),
+              });
+            }}
+          >
+            제자리에서 벽 세우기
+          </button>,
+        );
+      }
+      if (canBreak(view, selfId) && breakable(view.moves).length) {
+        lines.push(
+          <button
+            key="break"
+            type="button"
+            className="frame secondary wall-kind"
+            aria-pressed={breaking || broken !== undefined}
+            onClick={() => {
+              setBreaking(!(breaking || broken !== undefined));
+              setBroken(undefined);
+            }}
+          >
+            벽 깨기 1회
+          </button>,
+        );
+      }
     } else if (choices?.length) {
       lines.push(
         <p key="say">
@@ -446,7 +513,9 @@ export function WallGame({
           </>
         )}
       </p>
-      <div className={`wall-roster ${rosterFlow(view)}`.trim()}>
+      <div
+        className={`wall-roster ${rosterFlow(view)}${tags.length > 3 ? ' wall-four' : ''}`.trim()}
+      >
         {tags.map((seat) => (
           <span
             key={seat.id}
@@ -538,6 +607,25 @@ export function WallGame({
                 }}
               />
             ))}
+            {breaking &&
+              !broken &&
+              breakable(view.moves).map((edge) => (
+                <button
+                  key={`break/${edge}`}
+                  type="button"
+                  className={`wall-edge wall-break wall-away-after${edgePlace(edge, view.size).vertical ? ' vertical' : ''}`}
+                  style={rail(edge, view.size)}
+                  aria-label={`${edge
+                    .split(':')
+                    .map((cell) => label(Number(cell), view.size))
+                    .join(' · ')} 사이 벽 깨기`}
+                  onClick={() => {
+                    setBroken(edge);
+                    setBreaking(false);
+                    setSelected(undefined);
+                  }}
+                />
+              ))}
             {choices?.map((move) => {
               const edge = move.break ?? '';
               const cells = edge.split(':').map((cell) => label(Number(cell), view.size));
@@ -578,7 +666,7 @@ export function WallGame({
       </p>
       <details className="wall-rules">
         <summary>규칙 보기</summary>
-        {RULES.map((rule) => (
+        {(classic ? CLASSIC_RULES : RULES).map((rule) => (
           <p key={rule}>{rule}</p>
         ))}
       </details>

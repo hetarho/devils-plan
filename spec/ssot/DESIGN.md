@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r16 | Shared tokens, decorative assets, and game presentation
+> r17 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -16,6 +16,7 @@
 - DESIGN-6 [o] Use color-coded shape stamps on the primary cards in Secret Code and distinct printed suits, patterned backs and placement markers in Memory Poker. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
 - DESIGN-7 [o] A game screen is one screen: it fills the viewport like a game and is played without scrolling. The page never scrolls, and a screen never has two scrolling areas. Every game uses this one play shell.
   - The title, origin and settings share one compact row above the table. On a small screen the site bar gives way and its compact theme and sound controls stay at the end of that row.
+    - Neither the title nor the origin line is cut: where they do not fit side by side, the origin line sits whole on a second line under the title, in smaller type.
   - The screen holds the table and my move: what everyone looks at and what I can press now. The table scales to the room it gets. My move is docked beside it on a wide stage and under it on a tall one.
   - Everything else is put away and opened on request: rules, standings, records, and boards or cards that are only there to consult. They open in a sheet, from the bottom edge on a narrow screen and over the table on a wide one. An open sheet is the only thing that scrolls.
   - A fact that a decision on the table rests on belongs to the table: a limit, a running total, a cost, the values in play, whose turn it is and the order, and the outcome of a round. It is shown where the move is made, at a size that reads at a glance. It is never put away, left inside a caption or shown only in the sheet.
@@ -67,10 +68,14 @@
   - Keep the game information and the cues that distinguish a piece or a move. →!DESIGN-14
 
 - DESIGN-16 [o] The legend bundle and its games take the look of the Wall Go table: a dark neutral table, sand-coloured boards, matte pieces in seat colours, warm light on the borders. →=DESIGN-9 →~DESIGN-5 →!GAMES-23
-  - The bundle step shows two covers, one per bundle. The legend list shows inductee cards: a framed cover, the season·episode·match line and one induction line, both set in the site fonts over the picture. The frame, the covers and each legend game's board, pieces, tiles and chips are generated pictures with no lettering inside the art. →=DESIGN-11 →~GAMES-4
+  - The bundle step shows two covers, one per bundle. The legend list shows inductee cards: a framed cover, the season·episode·match line and one induction line, both set in the site fonts over the picture, on a shade that keeps every caption line clear over the brightest part of its cover at every size. The frame, the covers and each legend game's board, pieces, tiles and chips are generated pictures with no lettering inside the art. →=DESIGN-11 →~GAMES-4
   - Season 3 screens do not take this look.
   - Image-free themes draw the frames, covers, boards and pieces in CSS and text. →!DESIGN-14
   - A legend game plays in the play shell with the public turn clock and keeps its board at one size while it is played. →!DESIGN-7 →!PLAY-12 →~DESIGN-9
+    - Its seat tags and strips keep one size and place from the first round to the final result: a value that comes later, a submitted mark, an equation, a used card or an outcome, takes room kept for it or fits inside the tag.
+    - My own seat and a round's winning seat are marked by more than a thin line, and a result line names the winning seat.
+    - A card shows its value whole at a size that reads at a glance, and a tier by a written mark as well as colour ← a thin frame colour alone is missed.
+    - Every control on a legend table is at least 44 px on each side ← a finger press.
   - On the season 2 Wall Go table each of the four seat colours has its own pawn picture: the fourth a matte green pawn drawn with the texture, light and view of the other three, never another picture in its place. Season 3 tables keep their pictures.
 
 - DESIGN-17 [o] Gradation plays on a picture table of its own on the default charcoal table with warm light on the borders: each seat's screen with its seven cups, the number cubes, the duel stand, the seat plates and the duel score are generated pictures in the site's own design, not the broadcast set, with no lettering inside the art. →!DESIGN-2 →=DESIGN-11 →!DESIGN-7 →!GAMES-16 →=GAMES-17
@@ -84,6 +89,7 @@
   - The moves the server accepts and their outcomes do not change.
 
 ## chg
+- r17 261209 DESIGN-7✎ the heading row: no rule for an origin line that does not fit → title and origin never cut, the origin on a second line under the title. DESIGN-16✎ legend tables: seat tags and strips keep one size, my seat and the winner marked, the winner named, card values whole and tiers written, controls 44 px; inductee captions on a shade that keeps them clear.
 - r16 261209 DESIGN-16✎ the fourth seat colour of the season 2 Wall Go table: no pawn picture of its own → a matte green pawn picture like the other three.
 - r15 261209 DESIGN-16✎ DESIGN-17+ Season 3 screens keep their current look → do not take the legend look. Gradation gets a picture table: shaded cups, number cubes, screens, stand and seat plates as generated art, animated moves, CSS in image-free themes.
 - r14 261209 DESIGN-16+ the legend bundle, inductee cards and legend tables in the Wall Go look, generated art without lettering, CSS in image-free themes; season 3 screens unchanged.

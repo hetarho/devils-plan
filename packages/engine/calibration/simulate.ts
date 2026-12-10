@@ -37,6 +37,12 @@ import { createJanggiReference, createLinkReference } from './reference-arena-du
 import { createPieceReference, createSymmetryReference } from './reference-pieces.ts';
 import { createHeavyReference } from './reference-heavy.ts';
 import { createRectReference, createSpotReference } from './reference-arena-races.ts';
+import {
+  createClassicWallReference,
+  createHiLoReference,
+  createHoldReference,
+  createLoneReference,
+} from './reference-legend.ts';
 import { createRouletteReference } from './reference-roulette.ts';
 import { createWallReference } from './reference-wall.ts';
 import { runRegistry, runStages, type Adapter, type Reference, type Scores } from './harness.ts';
@@ -310,6 +316,44 @@ export const adapters: Record<string, Adapter> = {
     reference: createWallReference,
     measure: 'duel',
     players: alternateLead,
+  },
+  // The legend games (T303): relative rank at a table of N, the bot among scripted reference seats.
+  'hi-lo': {
+    game: 'hi-lo',
+    seats: 4,
+    reference: createHiLoReference,
+    tick: Infinity,
+    header: { replay: 'table engine', measure: 'rank by chips' },
+  },
+  'lone-number': {
+    game: 'lone-number',
+    seats: 5,
+    reference: createLoneReference,
+    tick: Infinity,
+    header: { replay: 'table engine', measure: 'rank by the survival order' },
+  },
+  'hold-bid': {
+    game: 'hold-bid',
+    seats: 4,
+    reference: createHoldReference,
+    tick: Infinity,
+    header: { replay: 'table engine', measure: 'rank by 표식 and remaining budget' },
+  },
+  // Wall Go season 2 rules: two seats are a duel, three seats a table.
+  'wall-classic': {
+    game: 'boundary',
+    seats: 2,
+    reference: createClassicWallReference,
+    options: () => ({ variant: 'classic' }),
+    measure: 'duel',
+    players: alternateLead,
+  },
+  'wall-classic-3': {
+    game: 'boundary',
+    seats: 3,
+    reference: createClassicWallReference,
+    options: () => ({ variant: 'classic' }),
+    header: { replay: 'table engine', measure: 'rank by the area ranking' },
   },
   gomoku: {
     game: 'link-auction',

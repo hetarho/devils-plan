@@ -119,6 +119,7 @@ function setup(
   engines?: ReadonlyMap<string, AnyEngine>,
   decisions?: DecisionClient,
   aiOptions?: AiTurnDeps['options'],
+  aiBuiltIn?: AiTurnDeps['builtIn'],
 ) {
   const clock = manualTimerClock(START);
   const timers = createRoomTimers(clock);
@@ -145,12 +146,16 @@ function setup(
     },
     ...(decisions && { decisions }),
     ...(aiOptions && { aiOptions }),
+    ...(aiBuiltIn && { aiBuiltIn }),
   });
   const hub = createHub({
     lobby,
     version: 'test',
     handlers: matches.handlers(),
     view: (seat) => matches.view(seat),
+    onAbsent: (seat) => {
+      matches.absent(seat);
+    },
   });
   const host = lobby.create({ title: '규칙 방', name: '호스트' }, HOST);
   const room = host.room as MatchRoom;
@@ -163,7 +168,10 @@ function setup(
     };
     send({ type: 'hello', deviceId, version: 'test', ...(resume && { resume }) });
     const views = () => inbox.flatMap((message) => (message.type === 'view' ? [message.view] : []));
-    return { inbox, send, views, last: () => views().at(-1) };
+    const close = () => {
+      connection.close();
+    };
+    return { inbox, send, views, last: () => views().at(-1), close };
   }
 
   const a = connect(HOST, { room: room.code, token: host.token });
@@ -932,6 +940,80 @@ describe('AI seats', () => {
     expectFallbackInTwoSteps(ready, NOTICE_FAILED);
   });
 
+  it.each([
+    ['a failed answer', 'failed'],
+    ['the timeout', 'timeout'],
+  ] as const)(
+    "plays the question's o1 on a four-seat classic table after %s without searching again (ADMIN-4, ADMIN-8, ADMIN-9)",
+    async (_name, how) => {
+      let builtInCalls = 0;
+      let expert: readonly unknown[] | undefined;
+      let moves = 0;
+      let at = 0;
+      let before: Wall | undefined;
+      const ref: { room?: MatchRoom; clock?: { now: () => number } } = {};
+      const client = fakeDecisionClient((request) => {
+        if (request.options.some((option) => option.text.startsWith('place ')))
+          return rank({ [request.options[0]?.id ?? '']: 1 });
+        moves += 1;
+        if (moves > 1) return never();
+        // The turn that asks lists several options; its first is the `expert` move with its wall.
+        expect(request.options.length).toBeGreaterThan(1);
+        if (!ref.room) throw new Error('no room yet');
+        before = structuredClone(stateOf(ref.room));
+        expert = questionOf(before).options[0]?.actions;
+        at = ref.clock?.now() ?? 0;
+        return how === 'failed' ? ({ ok: false, reason: 'failed' } as const) : never();
+      });
+      const ready = setup(
+        new Map<string, AnyEngine>([
+          ['gem-exchange', pileEngine],
+          ['boundary', wall],
+        ]),
+        client,
+        undefined,
+        (state) => {
+          builtInCalls += 1;
+          return wallGoBuiltInActions(state);
+        },
+      );
+      ref.room = ready.room;
+      ref.clock = ready.clock;
+      ready.a.send({ type: 'room.seat', slot: 4, occupied: true });
+      ready.room.players.forEach((player, index) => {
+        player.bot = true;
+        player.botAi = AI_BOTS[index]?.id ?? 'ai-jev';
+      });
+      ready.a.send({
+        type: 'room.start',
+        game: 'boundary',
+        matchVariant: 'classic',
+        entry: 'boundary-classic',
+      });
+      expect(ready.room.stage).toBe('question');
+      expect(stateOf(ready.room).seats).toHaveLength(4);
+      await untilAsked(ready.clock, () => moves > 0);
+      if (!before || !expert) throw new Error('no asked move turn');
+      const seat = wallGoAiActor(before);
+      if (seat === null) throw new Error('no AI seat');
+      if (how === 'timeout') {
+        ready.clock.advance(AI_CONFIG.timeoutMs);
+        at += AI_CONFIG.timeoutMs;
+      } else await flush();
+      const [move, built] = expert;
+      const moved = after(before, seat, [move], at) as Wall;
+      expect(ready.room.match?.state).toEqual(moved);
+      expect(ready.notices).toEqual([{ room: ready.room.code, text: NOTICE_FAILED }]);
+      ready.clock.advance(AI_CONFIG.wallDelayMs - 1);
+      expect(ready.room.match?.state).toEqual(moved);
+      ready.clock.advance(1);
+      expect(ready.room.match?.state).toEqual(
+        after(moved, seat, [built], at + AI_CONFIG.wallDelayMs),
+      );
+      expect(builtInCalls).toBe(0);
+    },
+  );
+
   it('keeps the phase order: one placement, or one move then one wall', () => {
     const at = (...kinds: string[]) => kinds.map((action) => ({ action }));
     expect(inPhaseOrder('setup', at('setup'))).toBe(true);
@@ -1044,5 +1126,261 @@ describe('AI seats', () => {
         { id: 'b', probability: 0.7 },
       ])?.id,
     ).toBe('a');
+  });
+});
+
+// The season 2 Wall Go rules start from their legend entry only (GAMES-23, GAMES-14, T296).
+describe('legend entry on the Wall Go engine', () => {
+  let wall: AnyEngine;
+  beforeAll(async () => {
+    wall = await loadEngine('boundary');
+  });
+  const engines = () =>
+    new Map<string, AnyEngine>([
+      ['gem-exchange', pileEngine],
+      ['boundary', wall],
+    ]);
+  const variantOf = (room: MatchRoom): unknown =>
+    (room.match?.state as { variant?: string }).variant;
+
+  it('starts the classic variant for boundary with three seats and plays the season 3 rules without it', () => {
+    const { room, a } = setup(engines());
+    a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
+    expect(room.stage).toBe('question');
+    expect(room.settings.matchVariant).toBe('classic');
+    expect(variantOf(room)).toBe('classic');
+    expect(JSON.stringify(a.last())).toContain('"variant":"classic"');
+
+    const plain = setup(engines());
+    plain.a.send({ type: 'room.start', game: 'boundary' });
+    expect(plain.room.stage).toBe('question');
+    expect(variantOf(plain.room)).toBeUndefined();
+  });
+
+  it('seats two to four for the legend entry while the season 3 entry stays at three', () => {
+    const four = setup(engines());
+    four.a.send({ type: 'room.seat', slot: 4, occupied: true });
+    expect(four.room.players).toHaveLength(4);
+    four.a.send({ type: 'room.start', game: 'boundary' });
+    expect(four.room.stage).toBe('lobby');
+    expect(four.a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
+    four.a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
+    expect(four.room.stage).toBe('question');
+    expect(variantOf(four.room)).toBe('classic');
+
+    const two = setup(engines());
+    two.a.send({ type: 'room.seat', slot: 3, occupied: false });
+    two.a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
+    expect(two.room.stage).toBe('question');
+  });
+
+  it('refuses classic for any other game and any other variant name, leaving the room as it was', () => {
+    const { room, a } = setup(engines());
+    const before = structuredClone(room);
+    for (const body of [
+      { game: 'gem-exchange', matchVariant: 'classic' },
+      { game: 'boundary', matchVariant: 'exile' },
+      { game: 'boundary', matchVariant: 'modern', entry: 'boundary-classic' },
+    ]) {
+      a.send({ type: 'room.start', ...body });
+      expect(a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
+      expect(room).toEqual(before);
+    }
+  });
+
+  it('starts classic only from the legend entry: the season 3 entry and a bare variant are refused', () => {
+    const { room, a } = setup(engines());
+    const before = structuredClone(room);
+    for (const body of [
+      // the season 3 entry sends no entry id, or its own
+      { game: 'boundary', matchVariant: 'classic' },
+      { game: 'boundary', matchVariant: 'classic', entry: 'boundary' },
+      // the legend entry never starts the season 3 rules
+      { game: 'boundary', entry: 'boundary-classic' },
+      { game: 'boundary', entry: 'gem-exchange' },
+    ]) {
+      a.send({ type: 'room.start', ...body });
+      expect(a.inbox.at(-1)).toMatchObject({ type: 'error', request: 'room.start' });
+      expect(room).toEqual(before);
+    }
+    a.send({ type: 'room.start', game: 'boundary', entry: 'boundary' });
+    expect(room.stage).toBe('question');
+    expect(variantOf(room)).toBeUndefined();
+    expect(room.settings.entry).toBe('boundary');
+  });
+});
+
+// 버티는 손 (GAMES-28): the server times every hold and release itself, and a lost connection or a hidden page lets go.
+describe('hold-bid on the server', () => {
+  interface HoldRoom {
+    phase: string;
+    turn: number;
+    seats: { holding: boolean; budgetMs: number; bot: boolean }[];
+    auction: {
+      stage: string;
+      startedAt: number;
+      countEndsAt: number;
+      releases: { seat: number; at: number }[];
+      plans: ({ holdAt: number; releaseAt: number } | null)[];
+    };
+    history: { winner: string | null; tenths: number }[];
+  }
+  let hold: AnyEngine;
+  beforeAll(async () => {
+    hold = await loadEngine('hold-bid');
+  });
+
+  /** A started room: the host is seat 0, the guest seat 1 and a computer seat 2. */
+  function begin() {
+    const table = setup(new Map<string, AnyEngine>([['hold-bid', hold]]));
+    table.a.send({ type: 'room.start', game: 'hold-bid' });
+    const state = () => table.room.match?.state as HoldRoom;
+    const act = (who: 'a' | 'b', type: 'hold' | 'release') => {
+      table[who].send({
+        type: 'game.act',
+        matchId: 'match-1',
+        gameIndex: 0,
+        turn: `${state().phase}/0/${String(state().turn)}`,
+        action: { type },
+      });
+    };
+    return { ...table, state, act, countEnd: state().auction.countEndsAt };
+  }
+
+  it('starts the legend entry through the room with three seats and a 10-minute budget each', () => {
+    const { room, state } = begin();
+    expect(room.stage).toBe('question');
+    expect(state().auction.stage).toBe('gather');
+    expect(state().seats.map((seat) => seat.budgetMs)).toEqual([600_000, 600_000, 600_000]);
+  });
+
+  it('times a release at the server receipt, whatever the client says', () => {
+    const { clock, state, act, a, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    expect(
+      state()
+        .seats.slice(0, 2)
+        .map((seat) => seat.holding),
+    ).toEqual([true, true]);
+    clock.advance(countEnd - clock.now() + 7_340);
+    expect(state().auction.stage).toBe('bid');
+    const receipt = clock.now();
+    a.send({
+      type: 'game.act',
+      matchId: 'match-1',
+      gameIndex: 0,
+      turn: `${state().phase}/0/${String(state().turn)}`,
+      // a time the client names is never read: the action carries none and the contract has no field for it
+      action: { type: 'release', at: 1 },
+    });
+    expect(state().auction.releases.find((entry) => entry.seat === 0)).toEqual({
+      seat: 0,
+      at: receipt,
+    });
+    expect(b.inbox.some((message) => message.type === 'rejected')).toBe(false);
+  });
+
+  it('lets go a seat at the moment its socket closes', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    clock.advance(countEnd - clock.now() + 2_000);
+    const closedAt = clock.now();
+    b.close();
+    expect(state().seats[1]?.holding).toBe(false);
+    expect(state().auction.releases.find((entry) => entry.seat === 1)).toEqual({
+      seat: 1,
+      at: closedAt,
+    });
+  });
+
+  it('lets go a seat at the moment its page is hidden, and ignores a page shown again', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('a', 'hold');
+    act('b', 'hold');
+    clock.advance(countEnd - clock.now() + 3_000);
+    b.send({ type: 'visibility', state: 'visible' });
+    expect(state().seats[1]?.holding).toBe(true);
+    const hiddenAt = clock.now();
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state().auction.releases.find((entry) => entry.seat === 1)).toEqual({
+      seat: 1,
+      at: hiddenAt,
+    });
+    // a second hidden message has nothing left to let go of and changes nothing
+    const before = structuredClone(state());
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state()).toEqual(before);
+  });
+
+  it('lets go a seat whose page is hidden inside the free window for nothing', () => {
+    const { clock, state, act, b, countEnd } = begin();
+    act('b', 'hold');
+    clock.advance(state().auction.startedAt - clock.now() + 1_000);
+    expect(state().auction.stage).toBe('count');
+    b.send({ type: 'visibility', state: 'hidden' });
+    expect(state().seats[1]?.holding).toBe(false);
+    expect(state().auction.releases).toEqual([]);
+    expect(state().auction.countEndsAt).toBe(countEnd);
+  });
+
+  it('releases a computer seat at the instant its level chose when the auction began', () => {
+    const { clock, state, act } = begin();
+    const plan = state().auction.plans[2];
+    expect(plan).toBeTruthy();
+    if (!plan) return;
+    // a person holds on, so the computer's release leaves a hand and the auction goes on
+    act('a', 'hold');
+    clock.advance(plan.releaseAt - 1 - clock.now());
+    expect(state().seats[2]?.holding).toBe(true);
+    expect(state().auction.releases).toEqual([]);
+    clock.advance(1);
+    // the room's one timer fired at the chosen instant: the seat let go then, not at a later tick
+    expect(state().auction.releases).toEqual([{ seat: 2, at: plan.releaseAt }]);
+  });
+
+  it('keeps the auction running for the last hand until it lets go, and charges it its own hold', () => {
+    const { clock, state, act, countEnd } = begin();
+    const plan = state().auction.plans[2];
+    if (!plan) throw new Error('the computer seat passed');
+    act('a', 'hold');
+    // well after the computer has let go the person is the sole hand, and nothing is decided
+    clock.advance(plan.releaseAt + 3_000 - clock.now());
+    expect(state().phase).toBe('auction');
+    expect(state().auction.stage).toBe('bid');
+    expect(state().history).toEqual([]);
+    const letGoAt = clock.now();
+    act('a', 'release');
+    expect(state().phase).toBe('auction');
+    clock.advance(200);
+    expect(state().phase).toBe('result');
+    const tenths = Math.floor((letGoAt - countEnd) / 100);
+    expect(state().history).toEqual([{ auction: 1, winner: 'p0', tenths }]);
+    expect(state().seats[0]?.budgetMs).toBe(600_000 - tenths * 100);
+  });
+
+  it('ignores an absence outside a hold-bid match', () => {
+    const { a, b, room } = setup();
+    a.send({ type: 'room.start', game: 'gem-exchange' });
+    const before = structuredClone(room.match?.state);
+    b.send({ type: 'visibility', state: 'hidden' });
+    b.close();
+    expect(room.match?.state).toEqual(before);
   });
 });

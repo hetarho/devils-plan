@@ -3,12 +3,13 @@ import type { RoomView } from '@archive/contracts';
 import { AI_BOTS } from '@archive/contracts';
 import {
   BOT_LEVELS,
+  BUNDLES,
   DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
   GAME_LEVEL_IDS,
-  GAMES,
   LEVEL_LABELS,
   gameOrigin,
+  gamesOf,
   hasSteps,
 } from '@archive/engine';
 import type { Game } from '@archive/engine';
@@ -18,22 +19,27 @@ import { LevelSummary } from './LevelSummary.tsx';
 import {
   AI_GROUP_LABEL,
   EXILE_VARIANT,
+  PICKER_HEADINGS,
   aiOffered,
   botSeatName,
   gameAvailable,
   nextLevelMemory,
   pickerBots,
   pickerModel,
+  pickerStepEntry,
+  shownPickerStep,
   startPayload,
 } from './screen-logic.ts';
-import type { LevelMemory, PickerChoice } from './screen-logic.ts';
+import type { LevelMemory, PickerChoice, PickerStep } from './screen-logic.ts';
 import { useScreenEntry } from './useScreenEntry.ts';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
+const LEGEND_COVER = BUNDLES.find(({ id }) => id === 'legend')?.cover;
 
 /**
- * The game picker of a lobby and of practice in two steps (GAMES-2): every game first, then the chosen game
- * with its game and bot levels, its progression, the values the level sets and the start (GAMES-4, GAMES-21).
+ * The game picker of a lobby and of practice in three steps (GAMES-2): the bundle first (GAMES-23), then
+ * every game of it, then the chosen game with its game and bot levels, its progression, the values the level
+ * sets and the start (GAMES-4, GAMES-21).
  */
 export function Picker({
   view,
@@ -49,13 +55,14 @@ export function Picker({
   onNotice: (message: string | null) => void;
 }) {
   const [choice, setChoice] = useState<PickerChoice>({
+    bundle: '',
     game: '',
     difficulty: DEFAULT_GAME_LEVEL,
     matchVariant: '',
     bots: [],
   });
-  const [step, setStep] = useState<'games' | 'setup'>('games');
-  useScreenEntry('picker-heading');
+  const [step, setStep] = useState<PickerStep>('bundles');
+  useScreenEntry(PICKER_HEADINGS.bundles);
   const memory = useRef<LevelMemory | undefined>(undefined);
   const model = pickerModel(view, choice, admin);
   const bots = pickerBots(view, choice, admin, model);
@@ -69,33 +76,30 @@ export function Picker({
   memory.current = levels;
   // A game the table no longer allows, after someone leaves or joins, returns the host to the list.
   const game = step === 'setup' ? GAME_BY_ID.get(model.game) : undefined;
+  const bundle = BUNDLES.find(({ id }) => id === model.bundle);
+  const shown = shownPickerStep(step, game !== undefined, bundle !== undefined);
 
-  // Each step opens at its top with its heading focused; going back focuses the game chosen before.
+  // Each step opens at its top with its heading focused, going on and going back alike (T293 acceptance);
+  // the card chosen before keeps its aria-current mark instead of the focus.
   const moved = useRef(false);
-  const setup = game !== undefined;
+  const before = useRef<PickerStep>(shown);
   useEffect(() => {
-    if (!moved.current) return;
-    if (setup) {
-      window.scrollTo(0, 0);
-      document.getElementById('setup-heading')?.focus({ preventScroll: true });
-      return;
-    }
-    const card = document.querySelector<HTMLElement>(`.game-choice[data-game="${choice.game}"]`);
-    if (card) {
-      card.focus({ preventScroll: true });
-      card.scrollIntoView({ block: 'center' });
-    } else document.getElementById('picker-heading')?.focus();
+    const heading = pickerStepEntry(before.current, shown);
+    before.current = shown;
+    if (!moved.current || heading === null) return;
+    window.scrollTo(0, 0);
+    document.getElementById(heading)?.focus({ preventScroll: true });
     // Only a change of step moves the focus, never a change of setting.
-  }, [setup]);
+  }, [shown]);
   useEffect(() => {
-    if (step === 'setup' && !setup) setStep('games');
-  }, [step, setup]);
-  const go = (next: 'games' | 'setup') => {
+    if (step !== shown) setStep(shown);
+  }, [step, shown]);
+  const go = (next: PickerStep) => {
     moved.current = true;
     setStep(next);
   };
 
-  if (!game) {
+  if (shown === 'bundles') {
     return (
       <section className="screen catalogue-screen" aria-labelledby="picker-heading">
         <button type="button" className="muted-button" id="close-picker" onClick={onBack}>
@@ -111,8 +115,71 @@ export function Picker({
             </p>
           </div>
         </header>
-        <div id="game-catalogue" className="game-catalogue" role="group" aria-label="게임 선택">
-          {GAMES.map((entry) => (
+        <div
+          id="bundle-catalogue"
+          className="game-catalogue illustrated-catalogue"
+          role="group"
+          aria-label="묶음 선택"
+        >
+          {BUNDLES.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              className="frame game-choice bundle-choice"
+              data-bundle={entry.id}
+              aria-label={entry.title}
+              aria-describedby={`bundle-intro-${entry.id}`}
+              aria-current={choice.bundle === entry.id || undefined}
+              onClick={() => {
+                setChoice({ ...choice, bundle: entry.id });
+                go('games');
+              }}
+            >
+              <ThemeImage className="choice-cover" alt="" src={entry.cover} />
+              <span className="choice-caption">
+                <strong className="display-text">{entry.title}</strong>
+                <small id={`bundle-intro-${entry.id}`}>{entry.intro}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (!game) {
+    const listed = bundle ? gamesOf(bundle.id) : [];
+    return (
+      <section className="screen catalogue-screen" aria-labelledby="games-heading">
+        <button
+          type="button"
+          className="muted-button"
+          id="games-back"
+          onClick={() => {
+            go('bundles');
+          }}
+        >
+          ← 묶음 고르기
+        </button>
+        <header className="screen-heading">
+          <div>
+            <h1 id="games-heading" tabIndex={-1}>
+              {bundle?.title ?? model.heading}
+            </h1>
+            <p className="subtle intro" id="games-intro">
+              {bundle?.intro}
+            </p>
+          </div>
+        </header>
+        <div
+          id="game-catalogue"
+          className={
+            bundle?.id === 'legend' ? 'game-catalogue illustrated-catalogue' : 'game-catalogue'
+          }
+          role="group"
+          aria-label="게임 선택"
+        >
+          {listed.map((entry) => (
             <GameChoice
               key={entry.id}
               game={entry}
@@ -125,6 +192,7 @@ export function Picker({
             />
           ))}
         </div>
+        {listed.length === 0 && <p className="subtle">아직 이 묶음에 올라온 게임이 없어요.</p>}
       </section>
     );
   }
@@ -153,7 +221,7 @@ export function Picker({
         }}
       >
         <div className="picker-game">
-          <ThemeImage className="game-art" alt="" src={game.cover} />
+          <GameCover game={game} className="game-art" />
           <div>
             <p className="picker-kicker">{model.heading}</p>
             <h1 id="setup-heading" className="display-text" tabIndex={-1}>
@@ -295,23 +363,27 @@ function GameChoice({
 }) {
   const origin = `origin-${game.id}`;
   const description = `description-${game.id}`;
+  const induction = game.inducted ? `induction-${game.id}` : undefined;
+  const inductee = game.bundle === 'legend';
+  const className = `frame game-choice${inductee ? ' inductee-choice' : ''}${available ? '' : ' unavailable'}`;
   return (
     <button
       type="button"
-      className={available ? 'frame game-choice' : 'frame game-choice unavailable'}
+      className={className}
       data-game={game.id}
       aria-label={game.name}
-      aria-describedby={`${origin} ${description}`}
+      aria-describedby={[origin, induction, description].filter(Boolean).join(' ')}
       aria-current={chosen || undefined}
       disabled={!available}
       onClick={onChoose}
     >
-      <ThemeImage className="game-art" alt="" loading="lazy" src={game.cover} />
-      <span>
+      <GameCover game={game} className={inductee ? 'choice-cover' : 'game-art'} lazy />
+      <span className={inductee ? 'choice-caption' : undefined}>
         <strong className="display-text">{game.name}</strong>
         <small className="game-origin" id={origin}>
           {gameOrigin(game)}
         </small>
+        {induction && <small id={induction}>{game.inducted}</small>}
         <small id={description}>{game.description}</small>
         <small>
           {game.minSeats === game.seats
@@ -320,5 +392,25 @@ function GameChoice({
         </small>
       </span>
     </button>
+  );
+}
+
+function GameCover({ game, className, lazy }: { game: Game; className: string; lazy?: boolean }) {
+  const engineCover = game.engine ? GAME_BY_ID.get(game.engine)?.cover : undefined;
+  const fallback = game.bundle === 'legend' ? LEGEND_COVER : undefined;
+  return (
+    <ThemeImage
+      className={className}
+      alt=""
+      loading={lazy ? 'lazy' : undefined}
+      src={engineCover ?? game.cover}
+      onError={
+        fallback
+          ? ({ currentTarget }) => {
+              if (currentTarget.getAttribute('src') !== fallback) currentTarget.src = fallback;
+            }
+          : undefined
+      }
+    />
   );
 }

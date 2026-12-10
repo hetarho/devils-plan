@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 11 | 11 | - | 0 |
-| DESIGN | 16 | 16 | - | 0 |
-| GAMES | 47 | 47 | - | 0 |
+| DESIGN | 17 | 17 | - | 0 |
+| GAMES | 48 | 48 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## tasks
@@ -27,27 +27,7 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
-| T293 | Bundle step before the game list: 1·2 레전드 게임 or 데블스 플랜 3 | GAMES PLAY ARCH | - | todo | - |
-| T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
-| T295 | Legend evidence report: praise, episode and mechanics of the four entries | GAMES ARCH | - | todo | - |
-| T296 | Wall Go season 2 rules as a legend entry | GAMES ARCH | T293 T295 | todo | - |
-| T301 | 하나와 스물 engine, bots and catalogue entry | GAMES ARCH | T293 T295 | todo | - |
-| T302 | 하나와 스물 table: card and chip art, equation builder, e2e spec | DESIGN PLAY GAMES ARCH | T301 T294 T331 T329 | todo | - |
-| T303 | Calibrate the `normal` bots of the legend games | GAMES | T296 T301 T304 T306 | todo | - |
-| T304 | 외로운 숫자 engine, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
-| T305 | 외로운 숫자 table: card art, two-slot play and keep step, e2e spec | DESIGN PLAY GAMES ARCH | T304 T294 T331 | todo | - |
-| T306 | 버티는 손 engine, server hold timing, bots and catalogue entry | GAMES ARCH | T293 | todo | - |
-| T307 | 버티는 손 table: hold button, elapsed board and 표식 art, e2e spec | DESIGN PLAY GAMES ARCH | T306 T294 T331 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T325 | Wall Go season 2 search: shared first place and fallback reuse | GAMES ADMIN ARCH | - | todo | - |
-| T329 | Fix review findings of T301 | ARCH | - | todo | - |
-| T330 | Season 2 Wall Go art: the fourth seat's green pawns | DESIGN | - | todo | - |
-| T331 | Legend games in the play shell: the entry's name and line, and the game's own progress | GAMES PLAY | - | todo | - |
-| T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
 
 ## next
 - gusta-implement-task T273
-- gusta-implement-task T293 T295
-- gusta-implement-task T324 T325
-- gusta-implement-task T329
-- gusta-implement-task T331 T332 T330

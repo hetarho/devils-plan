@@ -3,6 +3,7 @@ import {
   BROADCAST_ROUNDS,
   DEFAULT_GAME_LEVEL,
   GAME_BY_ID,
+  GAMES,
   GAME_LEVEL_IDS,
   type GameLevel,
   PIECE_BONUS,
@@ -69,6 +70,8 @@ export interface MatchDeps {
   notifyAdmins?(room: Room, text: string): void;
   /** The options an AI seat picks from; the engine's legal options by default (a test seam, ADMIN-4). */
   aiOptions?: AiTurnDeps['options'];
+  /** Test seam: the built-in `expert` move of an AI turn's fallback. */
+  aiBuiltIn?: AiTurnDeps['builtIn'];
   timers?: RoomTimers;
   /**
    * Deals Hidden Word without the words of the room's previous five deals (GAMES-22). main.ts turns it on with the
@@ -81,7 +84,7 @@ export interface MatchDeps {
 
 type Start = Pick<
   Extract<ClientMessage, { type: 'room.start' }>,
-  'game' | 'difficulty' | 'matchVariant'
+  'game' | 'difficulty' | 'matchVariant' | 'entry'
 >;
 type Act = Extract<ClientMessage, { type: 'game.act' }>;
 type RoundRef = Extract<ClientMessage, { type: 'room.next' }>;
@@ -89,10 +92,19 @@ type Rejected = Extract<ServerMessage, { type: 'rejected' }>;
 
 const HOST_ONLY = '방장만 진행할 수 있습니다.';
 const NOT_PORTED = '아직 준비 중인 게임이에요.';
+const ENTRY_MISMATCH = '고른 게임 항목에서 시작해 주세요.';
 const NO_MATCH = '진행 중인 경기가 없어요.';
 const NOT_CAST = '경기에 참가한 사람만 둘 수 있어요.';
 const STALE = '이미 지난 차례예요. 새 화면을 확인해 주세요.';
 const AI_ONLY_WALL_GO = 'AI 좌석은 벽바둑에서만 쓸 수 있어요. 좌석 난이도를 바꿔 주세요.';
+
+/**
+ * What a seat does for itself the moment its connection closes or its page is hidden, by game: the action the engine
+ * reads as letting go (GAMES-28). The server applies it at its own clock, never at a time the client names.
+ */
+const ABSENCE_ACTIONS: Readonly<Record<string, unknown>> = Object.freeze({
+  'hold-bid': { type: 'release' },
+});
 
 /** A game's score out of 100 with the reserved piece's bonus, capped at 100 (GAMES-3, GAMES-6). */
 export const gradeValue = (player: Player): number =>
@@ -230,6 +242,7 @@ export function createMatches(deps: MatchDeps) {
     },
     act: playActions,
     ...(deps.aiOptions && { options: deps.aiOptions }),
+    ...(deps.aiBuiltIn && { builtIn: deps.aiBuiltIn }),
   });
 
   /** The legacy `openLobbyMatch` minus practice seats (T160): the settings for the host's choice. */
@@ -243,17 +256,33 @@ export function createMatches(deps: MatchDeps) {
         : '게임을 하나 골라 주세요.',
     );
     const seats = room.players.length;
-    need(seats <= game.seats, 409, `이 게임에는 최대 ${String(game.seats)}명이 참가할 수 있어요.`);
-    need(seats >= game.minSeats, 409, `이 게임에는 ${String(game.minSeats)}명 이상이 필요해요.`);
-    const { matchVariant } = body;
+    const { matchVariant, entry } = body;
+    // A legend entry on this game's engine seats its own field and starts only with its variant (GAMES-23).
+    const legend =
+      matchVariant === undefined
+        ? undefined
+        : GAMES.find((entry) => entry.engine === game.id && entry.variant === matchVariant);
+    const field = legend ?? game;
+    need(
+      seats <= field.seats,
+      409,
+      `이 게임에는 최대 ${String(field.seats)}명이 참가할 수 있어요.`,
+    );
+    need(seats >= field.minSeats, 409, `이 게임에는 ${String(field.minSeats)}명 이상이 필요해요.`);
     if (matchVariant !== undefined) {
       need(
-        game.id === 'rect-sum' && matchVariant === 'exile',
+        legend !== undefined || (game.id === 'rect-sum' && matchVariant === 'exile'),
         400,
         '게임 진행 방식을 확인해 주세요.',
       );
-      need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
+      if (legend === undefined) {
+        need(seats >= 2 && seats <= 3, 409, '네모 세기 유배지 매치에는 2~3명이 필요해요.');
+      }
     }
+    // The start names the catalogue entry it came from: a legend variant starts only from its own entry, so the season
+    // 3 entry's request for it is refused, and a named entry never starts another entry's rules (GAMES-23).
+    need(entry === undefined || entry === field.id, 400, ENTRY_MISMATCH);
+    need(legend === undefined || entry === legend.id, 400, ENTRY_MISMATCH);
     const settings = matchSettings({ difficulty: body.difficulty });
     const next: RoomSettings = {
       ...room.settings,
@@ -264,6 +293,8 @@ export function createMatches(deps: MatchDeps) {
     };
     if (matchVariant === undefined) delete next.matchVariant;
     else next.matchVariant = matchVariant;
+    if (entry === undefined) delete next.entry;
+    else next.entry = entry;
     return next;
   }
 
@@ -526,6 +557,25 @@ export function createMatches(deps: MatchDeps) {
       need(room.stage === 'finished', 409, '게임을 끝낸 후 다시 시작할 수 있습니다.');
       returnToLobby(room);
       touch(room);
+    },
+
+    /**
+     * A seat's connection closed or its page was hidden: a game with an absence action acts for the seat at the
+     * server's `now` and the room is published. An action the engine refuses, such as a release with no hold, is dropped.
+     */
+    absent({ room, self }: Seat): void {
+      const { match } = room as MatchRoom;
+      if (!match || room.stage !== 'question') return;
+      const action = ABSENCE_ACTIONS[match.gameId];
+      const seat = match.cast.indexOf(self.id);
+      if (action === undefined || seat < 0) return;
+      const engine = engineOf(match);
+      const now = clock.now();
+      const step = engine.act(match.state, seat, action, now);
+      if (isRejection(step)) return;
+      apply(room, engine, step);
+      touch(room, now);
+      deps.publish(room);
     },
 
     /** A seated player leaves mid-match: the engine settles their seat. Call before `lobby.leave`. */

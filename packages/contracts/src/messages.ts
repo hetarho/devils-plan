@@ -50,10 +50,14 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   message('room.leave', {}),
   /** App-level liveness check, answered with `pong`, also before `hello` (PLAY-15). */
   message('ping', {}),
+  /** The page was hidden or shown again; a hidden page lets go of a held button at that moment (GAMES-28). */
+  message('visibility', { state: z.enum(['visible', 'hidden']) }),
   message('room.start', {
     game: z.string().optional(),
     difficulty: gameLevelSchema.optional(),
     matchVariant: z.string().optional(),
+    /** The catalogue entry the start came from; a legend variant starts only from its own entry (GAMES-23). */
+    entry: z.string().optional(),
     botDifficulty: botLevelSchema.optional(),
     botAi: aiBotSchema.optional(),
     /** Practice: one choice per computer seat, in the order of their names (GAMES-11, ADMIN-2). */

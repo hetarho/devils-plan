@@ -32,6 +32,8 @@ describe('admin and AI message contracts', () => {
     expect(client({ type: 'admin.login', password: '' })).toBe(false);
     expect(client({ type: 'admin.login', password: 'x'.repeat(129) })).toBe(false);
     expect(client({ type: 'admin.logout' })).toBe(true);
+    expect(client({ type: 'visibility', state: 'hidden' })).toBe(true);
+    expect(client({ type: 'visibility', state: 'gone' })).toBe(false);
     expect(client({ type: 'room.botLevel', slot: 2, difficulty: 'ai-jev' })).toBe(true);
     expect(client({ type: 'room.botLevel', difficulty: 'expert' })).toBe(true);
     expect(client({ type: 'room.botLevel', difficulty: 'ai-nope' })).toBe(false);

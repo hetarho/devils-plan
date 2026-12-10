@@ -111,12 +111,38 @@ export interface LevelInfo {
   variant?: string;
 }
 
+/** The game the room plays as the viewer names it: a legend entry the start came from, else the engine's game (GAMES-23). */
+export function playedGame(view: RoomView) {
+  const entry = view.settings.entry === undefined ? undefined : GAME_BY_ID.get(view.settings.entry);
+  if (entry?.bundle === 'legend') return entry;
+  return view.gameId === undefined ? undefined : GAME_BY_ID.get(view.gameId);
+}
+
+/** A legend game's own progress for the round slot; empty before its match payload arrives (GAMES-23). */
+function legendRound(view: RoomView, id: string): string {
+  const table = record(view.match?.table);
+  const num = (key: string): number | undefined => {
+    const value = table?.[key];
+    return typeof value === 'number' ? value : undefined;
+  };
+  if (id === 'boundary-classic') return '한 판';
+  if (id === 'hold-bid') {
+    const n = num('auction');
+    return n && n > 0 ? `경매 ${String(n)} / ${String(num('auctions') ?? 19)}` : '';
+  }
+  const n = num('round');
+  const total = id === 'hi-lo' ? (num('rounds') ?? 10) : num('rounds');
+  return n && n > 0 && total !== undefined ? `${String(n)}라운드 / ${String(total)}` : '';
+}
+
 export function playerOf(view: RoomView): PlayerView | undefined {
   return view.players.find((player) => player.id === view.selfId);
 }
 
 function roundLabel(view: RoomView, finished: boolean): string {
   if (finished) return `게임 ${String(view.settings.games.length)}개 완료`;
+  const played = playedGame(view);
+  if (played?.bundle === 'legend') return legendRound(view, played.id);
   if (view.flagTiebreak) return '만국기 동점 결정전';
   if (view.gameId === 'cube-count') return '큐브 세기';
   if (view.gameId === ROULETTE_ID) {
@@ -151,7 +177,7 @@ function scoreLabel(view: RoomView, finished: boolean): string {
 /** The text of the heading row and the status strip. `tableShowsScore`: a live table already shows the match score (PLAY-10). */
 export function statusModel(view: RoomView, tableShowsScore = false): StatusModel {
   const finished = view.stage === 'finished';
-  const game = view.gameId === undefined ? undefined : GAME_BY_ID.get(view.gameId);
+  const game = playedGame(view);
   const me = playerOf(view);
   const level = view.gameDifficulty ?? view.settings.difficulty;
   const steps = view.gameId === undefined || hasSteps(view.gameId);
@@ -189,11 +215,17 @@ export interface StandingRow {
   me: boolean;
 }
 
+/** The legend card games whose standing is read on the table while they are played. */
+const TABLE_STANDINGS: ReadonlySet<string> = new Set(['hi-lo', 'lone-number', 'hold-bid']);
+
 /**
  * The seats by score, equal scores sharing a rank (competition ranking). While a match that keeps running points
  * is played, the score is its own points; the room's total is settled only when the match ends (PLAY-10).
  */
 export function standings(view: RoomView): StandingRow[] {
+  // These tables show their own standing (chips, points and 표식, who is still in); a list by score would read
+  // 0 for every seat beside them until the match is settled (GAMES-23).
+  if (view.stage === 'question' && TABLE_STANDINGS.has(view.gameId ?? '')) return [];
   const seated = view.players.filter((player) => player.playing);
   const live = seated.length > 0 && seated.every((player) => player.matchPoints !== undefined);
   const score = (player: PlayerView): number =>

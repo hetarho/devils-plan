@@ -1,9 +1,18 @@
-import { GAMES } from '@archive/engine';
+import { GAMES, loadEngine } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import { CUSTOM_SCREENS, SCREENS, screenFor } from '../games/index.ts';
 import { HIT, PROPS, artFor, crop, frameAt } from './match-art.ts';
-import { accepts, informative, looks, relocated } from './match-model.ts';
-import type { Look } from './match-model.ts';
+import {
+  accepts,
+  hiLoCap,
+  hiLoHandColumns,
+  hiLoLeftover,
+  informative,
+  loneNumberHeading,
+  looks,
+  relocated,
+} from './match-model.ts';
+import type { Look, Model, Surface } from './match-model.ts';
 
 // The pure decisions of the ported match renderer (T166): which picture a move gets (DESIGN-11), which pieces
 // moved between two drawings, which board is only consulted, and which screen each catalogue game uses.
@@ -72,6 +81,67 @@ describe('match model', () => {
     expect(informative({ label: '순위', cells: [{ action: { type: 'pick' } }] })).toBe(false);
     expect(informative({ label: '기록', keep: true, cells: [] })).toBe(false);
     expect(informative({ label: '판', role: 'info', cells: [] })).toBe(true);
+  });
+
+  it('submits a 외로운 숫자 pair as the renderer does: the held card dropped on a second card', async () => {
+    // T311: the generic screen has no multi-pick; a pair is a drag that ends on a drop, merged into one payload.
+    const engine = await loadEngine('lone-number');
+    const seats = [1, 2, 3].map((n) => ({ name: `자리${String(n)}`, bot: false }));
+    const { state } = engine.create({}, 4, seats, 0);
+    const view = engine.view(state, 0) as { groups: { controls: Model[] }[] };
+    const cards = view.groups[0]?.controls ?? [];
+    expect(cards).toHaveLength(8);
+    const [held, target] = cards;
+    expect(held?.drag && accepts(target, held.drag)).toBe(true);
+    const payload = { ...held?.drag, ...target?.drop };
+    const result = engine.act(state, 0, payload, 0);
+    expect('reason' in result).toBe(false);
+  });
+
+  it('heads 외로운 숫자 with a step only for the seat that can still make it', async () => {
+    // T340: a seat that has put its pair out and anyone watching read that the table waits, not "카드 두 장 내기".
+    const engine = await loadEngine('lone-number');
+    const seats = [1, 2, 3].map((n) => ({ name: `자리${String(n)}`, bot: false }));
+    const { state } = engine.create({}, 4, seats, 0);
+    const read = (from: unknown, viewer: number | 'spectator') =>
+      engine.view(from, viewer) as { phase: string; groups: Surface[] };
+    const heading = (from: unknown, viewer: number | 'spectator') => {
+      const view = read(from, viewer);
+      return loneNumberHeading(view.phase, view.groups);
+    };
+    expect(heading(state, 0)).toBe('카드 두 장 내기');
+    expect(heading(state, 'spectator')).toBe('모두 낼 때까지 기다리는 중');
+    const [held, target] = read(state, 0).groups[0]?.controls ?? [];
+    const put = engine.act(state, 0, { ...held?.drag, ...target?.drop }, 0);
+    if ('reason' in put) throw new Error(put.reason);
+    expect(heading(put.state, 0)).toBe('모두 낼 때까지 기다리는 중');
+    expect(heading(put.state, 1)).toBe('카드 두 장 내기');
+    expect(loneNumberHeading('keep', [{ style: 'lone-number-keep', controls: [{}] }])).toBe(
+      '한 장 남기기',
+    );
+    expect(loneNumberHeading('keep', [])).toBe('모두 남길 때까지 기다리는 중');
+    expect(loneNumberHeading('finished', [])).toBeUndefined();
+  });
+
+  it('writes 하나와 스물 facts as the table shows them (T341)', () => {
+    // the cap only while a betting round is open; its place is kept at discard, equation and reveal
+    expect(hiLoCap('bet', 17)).toEqual({ shown: true, text: '베팅 한도 17칩' });
+    for (const phase of ['discard', 'equation', 'reveal', 'finished'])
+      expect(hiLoCap(phase, 0)).toEqual({ shown: false, text: '베팅 한도 —' });
+    // a hand of seven to ten cards: one row, or two even rows
+    expect(hiLoHandColumns(7)).toEqual({ one: 7, two: 4 });
+    expect(hiLoHandColumns(10)).toEqual({ one: 10, two: 5 });
+    // a pot no seat won is carried only while a round follows (GAMES-26)
+    const name = (id: string) => (id === 'p2' ? '둘째' : undefined);
+    expect(hiLoLeftover({ carried: 0 }, name)).toBeNull();
+    expect(hiLoLeftover({ carried: 6, final: false }, name)).toEqual({ text: '이월 판돈 6칩' });
+    expect(hiLoLeftover({ carried: 41, final: true, heir: 'p2' }, name)).toEqual({
+      name: '둘째',
+      text: '남은 판돈 41칩',
+    });
+    expect(hiLoLeftover({ carried: 38, final: true, heir: null }, name)).toEqual({
+      text: '남은 판돈 38칩 주인 없음',
+    });
   });
 
   it('takes a drop only from the places it names', () => {

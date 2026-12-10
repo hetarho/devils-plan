@@ -211,6 +211,33 @@ describe('practice AI seats (ADMIN-2)', () => {
     // past the 5 s default when the full workspace suite runs beside it.
   }, 30_000);
 
+  it('restores the legend entry for 한 판 더 in a classic room saved without one (PLAY-9, GAMES-23)', async () => {
+    const { clock, open } = setup();
+    const { room, a } = open({ mode: 'practice' });
+    const playOut = async () => {
+      for (let turn = 0; turn < 400 && room.stage === 'question'; turn += 1) {
+        await flush();
+        clock.advance(TURN_LIMIT_MS);
+      }
+    };
+    a.send({
+      type: 'room.start',
+      game: 'boundary',
+      matchVariant: 'classic',
+      entry: 'boundary-classic',
+    });
+    expect(room.stage).toBe('question');
+    expect(room.settings.entry).toBe('boundary-classic');
+    await playOut();
+    expect(room.stage).toBe('finished');
+    // A room started before T309 kept only the game and variant.
+    delete room.settings.entry;
+    a.send({ type: 'room.replay', difficulty: 'normal' });
+    expect(a.error()).toBeUndefined();
+    expect(room.stage).toBe('question');
+    expect(room.settings).toMatchObject({ matchVariant: 'classic', entry: 'boundary-classic' });
+  }, 30_000);
+
   it('seats each computer with its own choice from bots, in the order of their names (GAMES-11)', async () => {
     const { clock, open } = setup();
     const { room, a } = open({ mode: 'practice' }, true);

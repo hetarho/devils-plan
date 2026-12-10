@@ -269,6 +269,7 @@
 
 :root {
   --boards-atlas: var(--theme-asset-image, url("/assets/matches/boards-atlas.webp"));
+  --wall-green-art: var(--theme-asset-image, url("/assets/matches/wall-green-pawns.webp"));
   --wall-table-surface: radial-gradient(ellipse at 50% 28%, #484b42, #30342c 67%, #1e241f);
   --wall-board-light: #c4b694;
   --wall-board-dark: #b7aa88;
@@ -305,28 +306,25 @@
 .wall-cell.own-piece { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* A pawn in the air passes over its neighbours and the walls. */
 .wall-cell.wall-lifted { z-index: 4; }
-/* A pawn is a picture from the boards atlas (the colour by `wall-color-N`, the shape by `circle` or `square`). The picture
-   fills 86% of its frame, so the span is 71% of the cell for a pawn of 61%. The old colour lies under it, inside the
-   picture, until the atlas has loaded; no box or ring is drawn around it. */
+/* Pawn art fills about 86% of its frame, so a 71% frame gives a pawn about 61% of the cell.
+   The CSS body sits under the picture and also serves image-free themes. */
 .wall-pawn {
   width: 71%; height: 71%;
-  background: var(--boards-atlas) var(--pawn-art) / 400% 400% no-repeat, linear-gradient(var(--pawn), var(--pawn)) center / 78% 78% no-repeat;
+  background: var(--wall-pawn-image, var(--boards-atlas)) var(--square-art) / var(--wall-pawn-size, 400% 400%) no-repeat, linear-gradient(var(--pawn), var(--pawn)) center / 78% 78% no-repeat;
   filter: drop-shadow(0 3px 2px #362c2180);
   transition: translate .14s, scale .14s, filter .14s;
 }
-.wall-pawn.circle { background-image: var(--boards-atlas), radial-gradient(circle closest-side, var(--pawn) 98%, #0000); }
-.wall-pawn.wall-color-0 { --pawn-art: 0 33.333%; }
-.wall-pawn.wall-color-0.circle { --pawn-art: 33.333% 33.333%; }
-.wall-pawn.wall-color-1 { --pawn-art: 66.667% 33.333%; }
-.wall-pawn.wall-color-1.circle { --pawn-art: 100% 33.333%; }
-.wall-pawn.wall-color-2 { --pawn-art: 0 66.667%; }
-.wall-pawn.wall-color-2.circle { --pawn-art: 33.333% 66.667%; }
+.wall-pawn.circle {
+  background-image: var(--wall-pawn-image, var(--boards-atlas)), radial-gradient(circle closest-side, var(--pawn) 98%, #0000);
+  background-position: var(--circle-art), center;
+}
 @media (hover: hover) { .wall-cell.own-piece:hover .wall-pawn { translate: 0 -7%; filter: drop-shadow(0 7px 4px #362c2180); } }
 .wall-pawn.motion-carried { scale: 1.16; cursor: grabbing; transition: scale .12s, filter .12s; filter: drop-shadow(0 12px 7px #2a221980); }
 @keyframes wall-dot { from { scale: 0; } }
 .wall-color-0 { --pawn: var(--wall-piece-blue); --pawn-shadow: var(--wall-piece-blue-shadow); }
 .wall-color-1 { --pawn: #c2a05b; --pawn-shadow: #99723d; }
 .wall-color-2 { --pawn: var(--wall-piece-red); --pawn-shadow: var(--wall-piece-red-shadow); }
+.wall-color-3 { --pawn: #6f9a74; --pawn-shadow: #4d7352; }
 /* The layer measures the board, so a wall's press area can be sized against its squares (1cqw is 1% of the board). */
 .wall-layer { position: absolute; inset: 0; pointer-events: none; container-type: size; }
 /* Walls are pictures from the walls atlas, lying across their cell from left to right: a built wall (`wall-segment`,
@@ -424,13 +422,20 @@
 }
 .wall-seat.active { border-color: #e5d095; background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
 .wall-seat { position: relative; }
-/* The seat's mark is its two pawns from the boards atlas, the round one behind the square one, and carries its place in
+/* The seat's mark is its two pawns, the round one behind the square one, and carries its place in
    the order of play over the square pawn; the survivor watching the one-on-one carries none. The pictures overhang the
    16px box so the pawns are drawn at about 16.5px without making the line taller. The tag's padding and gaps are 3px so
    the name keeps at least the room it had beside the old 10px colour square. */
 .wall-color-0 { --square-art: 0 33.333%; --circle-art: 33.333% 33.333%; }
 .wall-color-1 { --square-art: 66.667% 33.333%; --circle-art: 100% 33.333%; }
 .wall-color-2 { --square-art: 0 66.667%; --circle-art: 33.333% 66.667%; }
+/* The fourth seat of the season 2 rules uses a separate two-frame strip. */
+.wall-color-3 {
+  --wall-pawn-image: var(--wall-green-art);
+  --wall-pawn-size: 200% 100%;
+  --square-art: 0 0;
+  --circle-art: 100% 0;
+}
 .wall-seat i, .wall-score i {
   position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
   font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
@@ -438,7 +443,8 @@
 .wall-seat i { grid-area: mark; }
 :is(.wall-seat, .wall-score) i::before, :is(.wall-seat, .wall-score) i::after {
   content: ""; position: absolute; z-index: -1; top: -1.5px; width: 19px; height: 19px;
-  background: var(--boards-atlas) var(--circle-art) / 400% 400% no-repeat; filter: drop-shadow(0 1px 1px #000a);
+  background: var(--wall-pawn-image, var(--boards-atlas)) var(--circle-art) / var(--wall-pawn-size, 400% 400%) no-repeat;
+  filter: drop-shadow(0 1px 1px #000a);
 }
 :is(.wall-seat, .wall-score) i::before { left: 4.5px; }
 :is(.wall-seat, .wall-score) i::after { left: -1.5px; background-position: var(--square-art); }
@@ -488,10 +494,25 @@
 /* On a phone held sideways the final result takes the seats' room: each row already carries the colour and the name, and
    the three rows do not fit under the seats once the shell's row above the table has taken its height. */
 @media (max-height: 520px) {
+  /* Four seats beside the board on a phone held sideways: two columns of two-line tags take two rows of height, so the
+     prompt and both buttons under them stay inside the frame. The board keeps its size and place. */
+  @container seats (max-width: 261px) {
+    .wall-roster.wall-four { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 6px; }
+    .wall-roster.wall-four .wall-seat { grid-column: auto; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; }
+    .wall-roster.wall-four .wall-seat small { min-height: 15.4px; text-align: start; }
+  }
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table.wall-over > .wall-roster { display: none; }
     #game .wall-table.wall-over > .wall-tray { grid-row: seats-start / tray-end; }
+    /* Four result rows fill that height: a long name gives way on its one line instead of wrapping to three. */
+    #game .wall-table.wall-over > .wall-tray:has(> .wall-score:nth-of-type(4)) .wall-score { flex-wrap: nowrap; }
+    #game .wall-table.wall-over > .wall-tray:has(> .wall-score:nth-of-type(4)) .wall-score-top { display: none; }
   }
+}
+/* A four-seat table that is over on a short stage (a phone with its bars, the results' buttons above the table): the
+   four result rows already carry each seat's colour and name, so the seat tags give their two rows to the board. */
+@container stage (max-height: 480px) {
+  #game .wall-table.wall-over > .wall-roster.wall-four { display: none; }
 }
 .wall-cell.breaking::before { background: #8c3f2f; }
 .wall-kind[aria-pressed="true"] { outline: 2px solid #e5d095; outline-offset: 1px; }
@@ -499,7 +520,12 @@
    the tray keeps its height. */
 #game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 14px 0 8px; }
 #game .wall-table .wall-tray:has(.wall-kind) p { line-height: 18px; }
-.wall-kind-pawn { flex: none; width: 30px; height: 30px; background: var(--boards-atlas) var(--square-art) / 400% 400% no-repeat; filter: drop-shadow(0 2px 2px #0009); }
+#game .wall-table .wall-tray .wall-stay { min-height: 44px; }
+.wall-kind-pawn {
+  flex: none; width: 30px; height: 30px;
+  background: var(--wall-pawn-image, var(--boards-atlas)) var(--square-art) / var(--wall-pawn-size, 400% 400%) no-repeat;
+  filter: drop-shadow(0 2px 2px #0009);
+}
 .wall-kind-pawn.circle { background-position: var(--circle-art); }
 .wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }
 .wall-rules { margin-top: 14px; color: #cfc6b2; font-size: 12px; }

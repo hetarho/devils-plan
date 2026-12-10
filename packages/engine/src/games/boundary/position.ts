@@ -6,7 +6,8 @@
 //
 // Cells are 0..48 (cell = y * 7 + x). Directions are 0 east, 1 south, 2 west, 3 north. An edge between two cells has
 // the id of the lower cell for an east side and 49 + the lower cell for a south side. Seats are positions 0..seats-1
-// among the seats still playing on this board, in the room's seat order.
+// among the seats still playing on this board, in the room's seat order; the lab read two and three seats, and the
+// fourth seat of a classic table (T310) is read the same way with one more flood fill and value slot.
 // A turn is packed in one int: from | to << 6 | (break + 1) << 12 | wall << 19.
 // Cell sets are bitboards: cells 0..27 (rows 1-4) in `lo`, cells 28..48 (rows 5-7) in `hi`.
 import type { WallState } from '../boundary.ts';
@@ -17,6 +18,8 @@ const EDGES = 98;
 const SQUARE = 0;
 const CIRCLE = 1;
 const MAX_PAWNS = 8;
+/** Seats a board may hold: the four-seat classic table is the largest (GAMES-14). */
+export const MAX_SEATS = 4;
 const LO = 0x0fffffff;
 const HI = 0x1fffff;
 
@@ -76,6 +79,8 @@ export interface Pos {
   turn: number;
   /** Walls standing. */
   nw: number;
+  /** The season 2 rules (GAMES-14): moves of 0 to 2 squares, a break beside an own pawn, mixed stuck areas count occupied squares. */
+  classic: boolean;
 }
 
 export function newPos(): Pos {
@@ -86,12 +91,13 @@ export function newPos(): Pos {
     owner: new Int8Array(MAX_PAWNS),
     kind: new Int8Array(MAX_PAWNS),
     at: new Int8Array(TOTAL).fill(-1),
-    brk: new Uint8Array(3),
-    lead: new Int8Array(3),
+    brk: new Uint8Array(MAX_SEATS),
+    lead: new Int8Array(MAX_SEATS),
     np: 0,
     seats: 2,
     turn: 0,
     nw: 0,
+    classic: false,
   };
 }
 
@@ -140,7 +146,8 @@ export function fromState(game: WallState, ids: readonly string[]): Pos {
     p.at[piece.cell] = i;
   });
   p.seats = ids.length;
-  for (let s = 0; s < 3; s += 1) {
+  p.classic = game.variant === 'classic';
+  for (let s = 0; s < MAX_SEATS; s += 1) {
     const id = ids[s];
     p.brk[s] = id !== undefined && game.seats.find((seat) => seat.id === id)?.breaker ? 1 : 0;
     p.lead[s] = id === undefined ? s : game.setup.indexOf(id);
@@ -162,6 +169,7 @@ export function copyPos(src: Pos, dst: Pos): void {
   dst.seats = src.seats;
   dst.turn = src.turn;
   dst.nw = src.nw;
+  dst.classic = src.classic;
 }
 
 export const turnFrom = (t: number): number => t & 63;
@@ -190,8 +198,66 @@ function addWalls(
   return count;
 }
 
+/** Turns a classic seat may have at most; a board never offers more, the cap only guards the buffer. */
+const CLASSIC_TURNS = 1000;
+
+/**
+ * Every classic turn of the seat (GAMES-14 season 2 rules): an optional break of a wall beside an own pawn (once a
+ * board), then a move of 0, 1 or 2 squares (two straight or with one turn, never through a pawn or a wall), then a
+ * wall on an open edge of the destination square. Pawn kinds do not matter.
+ */
+function genClassic(p: Pos, seat: number, out: Int32Array): number {
+  const { walls, at } = p;
+  const breaks: number[] = [-1];
+  if (p.brk[seat] === 1) {
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== seat) continue;
+      for (let d = 0; d < 4; d += 1) {
+        const e = EDGE[(p.cell[i] as number) * 4 + d] as number;
+        if (e >= 0 && walls[e] === 1 && !breaks.includes(e)) breaks.push(e);
+      }
+    }
+  }
+  let n = 0;
+  for (const brk of breaks) {
+    if (brk >= 0) walls[brk] = 0;
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== seat) continue;
+      const from = p.cell[i] as number;
+      n = addWalls(walls, from, from, brk, out, n);
+      let seenLo = 0;
+      let seenHi = 0;
+      for (let d = 0; d < 4; d += 1) {
+        const mid = NEIGHBOR[from * 4 + d] as number;
+        if (mid < 0 || (at[mid] as number) >= 0 || walls[EDGE[from * 4 + d] as number] === 1) {
+          continue;
+        }
+        n = addWalls(walls, from, mid, brk, out, n);
+        for (let k = 0; k < 3; k += 1) {
+          const d1 = (d + k + 3) & 3; // turn one way, straight on, turn the other way
+          const to = NEIGHBOR[mid * 4 + d1] as number;
+          if (to < 0 || (at[to] as number) >= 0 || walls[EDGE[mid * 4 + d1] as number] === 1) {
+            continue;
+          }
+          if (to < 28) {
+            if ((seenLo & (1 << to)) !== 0) continue;
+            seenLo |= 1 << to;
+          } else {
+            if ((seenHi & (1 << (to - 28))) !== 0) continue;
+            seenHi |= 1 << (to - 28);
+          }
+          n = addWalls(walls, from, to, brk, out, n);
+        }
+      }
+    }
+    if (brk >= 0) walls[brk] = 1;
+  }
+  return Math.min(n, CLASSIC_TURNS);
+}
+
 /** Every turn (move and wall) of the seat, written to `out`; returns the count. */
 export function genTurns(p: Pos, seat: number, out: Int32Array): number {
+  if (p.classic) return genClassic(p, seat, out);
   const { walls, at } = p;
   const canBreak = p.brk[seat] === 1;
   let n = 0;
@@ -295,11 +361,11 @@ const popcount = (v: number): number => {
 // search call to the next.
 
 /** Cells each seat reaches first or ties for, lo/hi per seat. */
-const RCH = new Int32Array(6);
+const RCH = new Int32Array(MAX_SEATS * 2);
 /** Pawn cells of each seat, lo/hi per seat. */
-const PAWN = new Int32Array(6);
+const PAWN = new Int32Array(MAX_SEATS * 2);
 /** Cells each seat reaches strictly first by walking distance (walls respected, pawns ignored), set by `scan`. */
-export const CNT = new Int32Array(3);
+export const CNT = new Int32Array(MAX_SEATS);
 
 /** Fills RCH, PAWN and CNT. */
 function scan(p: Pos): void {
@@ -318,6 +384,8 @@ function scan(p: Pos): void {
   let f1h = 0;
   let f2l = 0;
   let f2h = 0;
+  let f3l = 0;
+  let f3h = 0;
   for (let i = 0; i < p.np; i += 1) {
     const c = p.cell[i] as number;
     const s = p.owner[i] as number;
@@ -325,12 +393,14 @@ function scan(p: Pos): void {
       const b = 1 << c;
       if (s === 0) f0l |= b;
       else if (s === 1) f1l |= b;
-      else f2l |= b;
+      else if (s === 2) f2l |= b;
+      else f3l |= b;
     } else {
       const b = 1 << (c - 28);
       if (s === 0) f0h |= b;
       else if (s === 1) f1h |= b;
-      else f2h |= b;
+      else if (s === 2) f2h |= b;
+      else f3h |= b;
     }
   }
   PAWN[0] = f0l;
@@ -339,21 +409,28 @@ function scan(p: Pos): void {
   PAWN[3] = f1h;
   PAWN[4] = f2l;
   PAWN[5] = f2h;
-  let vl = f0l | f1l | f2l;
-  let vh = f0h | f1h | f2h;
+  PAWN[6] = f3l;
+  PAWN[7] = f3h;
+  let vl = f0l | f1l | f2l | f3l;
+  let vh = f0h | f1h | f2h | f3h;
   let o0l = f0l;
   let o0h = f0h;
   let o1l = f1l;
   let o1h = f1h;
   let o2l = f2l;
   let o2h = f2h;
+  let o3l = f3l;
+  let o3h = f3h;
   let r0l = f0l;
   let r0h = f0h;
   let r1l = f1l;
   let r1h = f1h;
   let r2l = f2l;
   let r2h = f2h;
-  const three = p.seats === 3;
+  let r3l = f3l;
+  let r3h = f3h;
+  const three = p.seats >= 3;
+  const four = p.seats === 4;
   for (;;) {
     let n0l =
       ((f0l & EL) << 1) |
@@ -401,27 +478,51 @@ function scan(p: Pos): void {
       n2l &= ~vl;
       n2h &= ~vh;
     }
-    if ((n0l | n0h | n1l | n1h | n2l | n2h) === 0) break;
-    o0l |= n0l & ~n1l & ~n2l;
-    o0h |= n0h & ~n1h & ~n2h;
-    o1l |= n1l & ~n0l & ~n2l;
-    o1h |= n1h & ~n0h & ~n2h;
-    o2l |= n2l & ~n0l & ~n1l;
-    o2h |= n2h & ~n0h & ~n1h;
-    vl |= n0l | n1l | n2l;
-    vh |= n0h | n1h | n2h;
+    let n3l = 0;
+    let n3h = 0;
+    if (four) {
+      n3l =
+        ((f3l & EL) << 1) |
+        ((f3l & WL) >>> 1) |
+        (((f3l & SL) << 7) & LO) |
+        ((f3l & NL) >>> 7) |
+        ((f3h & NH & 0x7f) << 21);
+      n3h =
+        ((f3h & EH) << 1) |
+        ((f3h & WH) >>> 1) |
+        ((f3l & SL) >>> 21) |
+        ((f3h & SH) << 7) |
+        ((f3h & NH) >>> 7);
+      n3l &= ~vl;
+      n3h &= ~vh;
+    }
+    if ((n0l | n0h | n1l | n1h | n2l | n2h | n3l | n3h) === 0) break;
+    o0l |= n0l & ~n1l & ~n2l & ~n3l;
+    o0h |= n0h & ~n1h & ~n2h & ~n3h;
+    o1l |= n1l & ~n0l & ~n2l & ~n3l;
+    o1h |= n1h & ~n0h & ~n2h & ~n3h;
+    o2l |= n2l & ~n0l & ~n1l & ~n3l;
+    o2h |= n2h & ~n0h & ~n1h & ~n3h;
+    o3l |= n3l & ~n0l & ~n1l & ~n2l;
+    o3h |= n3h & ~n0h & ~n1h & ~n2h;
+    vl |= n0l | n1l | n2l | n3l;
+    vh |= n0h | n1h | n2h | n3h;
     r0l |= n0l;
     r0h |= n0h;
     r1l |= n1l;
     r1h |= n1h;
     r2l |= n2l;
     r2h |= n2h;
+    r3l |= n3l;
+    r3h |= n3h;
     f0l = n0l;
     f0h = n0h;
     f1l = n1l;
     f1h = n1h;
     f2l = n2l;
     f2h = n2h;
+    f3l = n3l;
+    f3h = n3h;
   }
   RCH[0] = r0l;
   RCH[1] = r0h;
@@ -429,9 +530,12 @@ function scan(p: Pos): void {
   RCH[3] = r1h;
   RCH[4] = r2l;
   RCH[5] = r2h;
+  RCH[6] = r3l;
+  RCH[7] = r3h;
   CNT[0] = popcount(o0l) + popcount(o0h);
   CNT[1] = popcount(o1l) + popcount(o1h);
   CNT[2] = three ? popcount(o2l) + popcount(o2h) : 0;
+  CNT[3] = four ? popcount(o3l) + popcount(o3h) : 0;
 }
 
 // Regions for the final count.
@@ -439,10 +543,12 @@ const REG = new Int8Array(TOTAL);
 const RSIZE = new Int8Array(TOTAL);
 const RMASK = new Uint8Array(TOTAL);
 const QUEUE = new Int8Array(TOTAL);
+/** Pawns of each seat standing in each area, classic boards only. */
+const OCCUPIED = new Int8Array(TOTAL * MAX_SEATS);
 
 /** Final points and largest area per seat, set by `advance` when the board ends. */
-const POINTS = new Int32Array(3);
-const BIGGEST = new Int32Array(3);
+const POINTS = new Int32Array(MAX_SEATS);
+const BIGGEST = new Int32Array(MAX_SEATS);
 
 function settle(p: Pos): void {
   const walls = p.walls;
@@ -480,10 +586,28 @@ function settle(p: Pos): void {
   for (let r = 0; r < count; r += 1) {
     const m = RMASK[r] as number;
     if (m === 0 || (m & (m - 1)) !== 0) continue;
-    const s = m === 1 ? 0 : m === 2 ? 1 : 2;
+    const s = m === 1 ? 0 : m === 2 ? 1 : m === 4 ? 2 : 3;
     const size = RSIZE[r] as number;
     POINTS[s] = (POINTS[s] as number) + size;
     if (size > (BIGGEST[s] as number)) BIGGEST[s] = size;
+  }
+  if (!p.classic) return;
+  // classic: pawns of several seats stuck in one area count only the squares they stand on
+  OCCUPIED.fill(0);
+  for (let i = 0; i < p.np; i += 1) {
+    const r = REG[p.cell[i] as number] as number;
+    const m = RMASK[r] as number;
+    if ((m & (m - 1)) !== 0) {
+      const at = r * MAX_SEATS + (p.owner[i] as number);
+      OCCUPIED[at] = (OCCUPIED[at] as number) + 1;
+    }
+  }
+  for (let r = 0; r < count; r += 1) {
+    for (let s = 0; s < p.seats; s += 1) {
+      const held = OCCUPIED[r * MAX_SEATS + s] as number;
+      POINTS[s] = (POINTS[s] as number) + held;
+      if (held > (BIGGEST[s] as number)) BIGGEST[s] = held;
+    }
   }
 }
 
@@ -518,8 +642,10 @@ for (let c = 0; c < TOTAL; c += 1) {
 /** Cells from which a pawn could step to an empty neighbour: lo/hi over open sides, then lo/hi over any side. */
 const MOB = new Int32Array(4);
 function mobility(p: Pos, needAny: boolean): void {
-  const el = ~((PAWN[0] as number) | (PAWN[2] as number) | (PAWN[4] as number)) & LO;
-  const eh = ~((PAWN[1] as number) | (PAWN[3] as number) | (PAWN[5] as number)) & HI;
+  const el =
+    ~((PAWN[0] as number) | (PAWN[2] as number) | (PAWN[4] as number) | (PAWN[6] as number)) & LO;
+  const eh =
+    ~((PAWN[1] as number) | (PAWN[3] as number) | (PAWN[5] as number) | (PAWN[7] as number)) & HI;
   const eastL = el >>> 1;
   const eastH = eh >>> 1;
   const westL = (el << 1) & LO;
@@ -556,6 +682,17 @@ function mobility(p: Pos, needAny: boolean): void {
 
 /** Whether the seat has a move (needs a fresh `scan` and `mobility`). */
 function seatMobile(p: Pos, s: number): boolean {
+  // a classic seat may stay put: any own pawn with a side to wall (or a wall to break) has a turn
+  if (p.classic) {
+    for (let i = 0; i < p.np; i += 1) {
+      if (p.owner[i] !== s) continue;
+      for (let d = 0; d < 4; d += 1) {
+        const e = EDGE[(p.cell[i] as number) * 4 + d] as number;
+        if (e >= 0 && (p.walls[e] === 0 || p.brk[s] === 1)) return true;
+      }
+    }
+    return false;
+  }
   const k = p.brk[s] === 1 ? 2 : 0;
   return (
     (((PAWN[s * 2] as number) & (MOB[k] as number)) |
@@ -575,7 +712,7 @@ function contested(p: Pos): boolean {
   step(o, r0l, r0h);
   let cl = (r0l & r1l) | (xl & r1l);
   let ch = (r0h & r1h) | (xh & r1h);
-  if (p.seats === 3) {
+  if (p.seats >= 3) {
     const r2l = RCH[4] as number;
     const r2h = RCH[5] as number;
     cl |= (r0l & r2l) | (r1l & r2l) | (xl & r2l);
@@ -583,6 +720,18 @@ function contested(p: Pos): boolean {
     step(o, r1l, r1h);
     cl |= xl & r2l;
     ch |= xh & r2h;
+    if (p.seats === 4) {
+      const r3l = RCH[6] as number;
+      const r3h = RCH[7] as number;
+      cl |= (r0l & r3l) | (r1l & r3l) | (r2l & r3l) | (xl & r3l);
+      ch |= (r0h & r3h) | (r1h & r3h) | (r2h & r3h) | (xh & r3h);
+      step(o, r0l, r0h);
+      cl |= xl & r3l;
+      ch |= xh & r3h;
+      step(o, r2l, r2h);
+      cl |= xl & r3l;
+      ch |= xh & r3h;
+    }
   }
   if ((cl | ch) === 0) return false;
   let ml = 0;
@@ -610,7 +759,7 @@ function contested(p: Pos): boolean {
  */
 export function advance(p: Pos, mover: number): number {
   scan(p);
-  mobility(p, p.brk[0] === 1 || p.brk[1] === 1 || p.brk[2] === 1);
+  mobility(p, p.brk[0] === 1 || p.brk[1] === 1 || p.brk[2] === 1 || p.brk[3] === 1);
   if (contested(p)) {
     for (let next = 1; next <= p.seats; next += 1) {
       const s = (mover + next) % p.seats;
@@ -627,9 +776,26 @@ export function advance(p: Pos, mover: number): number {
 
 /**
  * The value per seat of the board the last `advance` ended: 1 for the winner by cells, then largest area, then
- * placement order; a two-seat tie in cells and largest area is 0.5 each.
+ * placement order; a two-seat tie in cells and largest area is 0.5 each. On a season 2 table of three or four seats
+ * every seat tied for first in cells and largest area gets 0.5, as the game shares the win (GAMES-14).
  */
 export function resultValues(p: Pos, out: Float64Array): void {
+  if (p.classic && p.seats >= 3) {
+    let top = 0;
+    for (let s = 1; s < p.seats; s += 1) {
+      const ps = POINTS[s] as number;
+      const pb = POINTS[top] as number;
+      if (ps > pb || (ps === pb && (BIGGEST[s] as number) > (BIGGEST[top] as number))) top = s;
+    }
+    let winners = 0;
+    for (let s = 0; s < p.seats; s += 1) {
+      const tied = POINTS[s] === POINTS[top] && BIGGEST[s] === BIGGEST[top];
+      out[s] = tied ? 1 : 0;
+      if (tied) winners += 1;
+    }
+    if (winners > 1) for (let s = 0; s < p.seats; s += 1) if (out[s] === 1) out[s] = 0.5;
+    return;
+  }
   let best = 0;
   for (let s = 1; s < p.seats; s += 1) {
     const ps = POINTS[s] as number;
