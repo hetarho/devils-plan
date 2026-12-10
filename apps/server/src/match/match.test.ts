@@ -448,6 +448,26 @@ describe('AI seats', () => {
     ranking: Object.entries(ids).map(([id, probability]) => ({ id, probability })),
   });
   const stateOf = (room: MatchRoom) => room.match?.state as Wall;
+  /**
+   * Plays the table on until `asked` holds: a move turn whose question holds one option plays without a request, its
+   * wall a step later (ADMIN-3, ADMIN-9), and the expert search lists one option on the opening turns (GAMES-14, T276).
+   */
+  /** 1 when the move turn now open asks its model, 0 when its question holds one option and plays without asking. */
+  const asksNow = (room: MatchRoom): number => {
+    const state = stateOf(room);
+    return state.phase === 'move' &&
+      wallGoAiActor(state) !== null &&
+      questionOf(state).options.length > 1
+      ? 1
+      : 0;
+  };
+  async function untilAsked(clock: { advance: (ms: number) => void }, asked: () => boolean) {
+    await flush();
+    for (let step = 0; step < 40 && !asked(); step += 1) {
+      clock.advance(AI_CONFIG.wallDelayMs);
+      await flush();
+    }
+  }
   /** The engine's question for the seat in turn: what an AI seat is sent (ADMIN-8). */
   const questionOf = (state: Wall) => {
     const question = wallGoAiQuestion(state);
@@ -575,7 +595,7 @@ describe('AI seats', () => {
     // Both seats ask a chat model.
     for (const player of ready.room.players) player.botAi = 'ai-qwen';
     ready.a.send({ type: 'room.start', game: 'boundary' });
-    await flush();
+    await untilAsked(ready.clock, () => moveTurn !== undefined);
     if (!moveTurn) throw new Error('no AI move turn');
     expect(client.requests[0]).toMatchObject({ api: 'chat', model: 'qwen/qwen4-35b-a3b' });
     const { before } = moveTurn;
@@ -750,19 +770,21 @@ describe('AI seats', () => {
     });
     const ready = table(client, 2, aiOptions);
     ready.a.send({ type: 'room.start', game: 'boundary' });
-    await flush();
+    await untilAsked(ready.clock, () => moves.length > 0);
     const first = structuredClone(stateOf(ready.room));
     const seat = wallGoAiActor(first);
     if (first.phase !== 'move' || seat === null) throw new Error('no AI move turn');
+    // when the asked turn opened: the turns before it played without asking
+    const at = ready.clock.now();
     const release = async () => {
       open();
       await flush();
     };
-    return { ...ready, client, moves, first, seat, release };
+    return { ...ready, client, moves, first, seat, release, at };
   }
 
   it("plays a turn option's move, then its held wall a step later, from one request (ADMIN-9)", async () => {
-    const { clock, room, a, first, seat, moves, published, notices, release } = await moveTable(
+    const { clock, room, a, first, seat, moves, published, notices, release, at } = await moveTable(
       (request) => rank({ [plain(request.options)?.id ?? 'nope']: 1 }),
     );
     const option = plain(questionOf(first).options);
@@ -786,14 +808,16 @@ describe('AI seats', () => {
     expect(room.match?.state).toEqual(moved);
     expect(moves).toHaveLength(1);
     clock.advance(1);
-    const walled = after(moved, seat, [built], START + AI_CONFIG.wallDelayMs) as Wall;
+    const walled = after(moved, seat, [built], at + AI_CONFIG.wallDelayMs) as Wall;
     expect(room.match?.state).toEqual(walled);
     expect(walled.walls).toHaveLength(first.walls.length + 1);
     expect(published).toHaveLength(before + 2);
     expect(a.last()?.wall).toMatchObject({ walls: walled.walls });
-    // The wall step asked nothing: the only later request is the next seat's own move turn.
-    expect(moves).toHaveLength(2);
-    expect(moves[1]?.options.every((entry) => entry.text.startsWith('move '))).toBe(true);
+    // The wall step asked nothing: the only later request is the next seat's own move turn, when it asks.
+    expect(moves).toHaveLength(1 + asksNow(room));
+    expect(
+      moves.slice(1).every((turn) => turn.options.every((entry) => entry.text.startsWith('move '))),
+    ).toBe(true);
     expect(notices).toEqual([]);
   });
 
@@ -849,7 +873,7 @@ describe('AI seats', () => {
   function expectFallbackInTwoSteps(
     ready: Awaited<ReturnType<typeof moveTable>>,
     text: string,
-    now = START,
+    now = ready.at,
   ) {
     const { clock, room, first, seat, moves, published, notices } = ready;
     const [move, built] = wallGoBuiltInActions(first);
@@ -866,7 +890,7 @@ describe('AI seats', () => {
     );
     expect(published).toHaveLength(before + 1);
     expect(notices).toHaveLength(1);
-    expect(moves).toHaveLength(2);
+    expect(moves).toHaveLength(1 + asksNow(room));
   }
 
   it.each([
@@ -883,14 +907,15 @@ describe('AI seats', () => {
     await ready.release();
     expect(ready.room.match?.state).toEqual(ready.first);
     ready.clock.advance(AI_CONFIG.timeoutMs);
-    expectFallbackInTwoSteps(ready, NOTICE_FAILED, START + AI_CONFIG.timeoutMs);
+    expectFallbackInTwoSteps(ready, NOTICE_FAILED, ready.at + AI_CONFIG.timeoutMs);
   });
 
   it('plays none of an option out of the phase order and falls back in two steps (ADMIN-4)', async () => {
-    // A wall before its move: the engine never lists one, so the option source offers it.
+    // A wall before its move: the engine never lists one, so the option source offers it on every asked move turn
+    // (a one-option turn plays without asking, ADMIN-3).
     const wallFirst: AiTurnDeps['options'] = (state) =>
-      questionOf(state).options.map((option) =>
-        state.phase === 'move'
+      questionOf(state).options.map((option, _, options) =>
+        state.phase === 'move' && options.length > 1
           ? {
               ...option,
               text: `wall first: ${option.text}`,
@@ -985,10 +1010,12 @@ describe('AI seats', () => {
     expect(room.match?.state).toEqual(moved);
     clock.advance(1);
     expect(room.match?.state).toEqual(
-      after(moved, seat, wallGoBuiltInActions(moved), START + AI_CONFIG.wallDelayMs),
+      after(moved, seat, wallGoBuiltInActions(moved), ready.at + AI_CONFIG.wallDelayMs),
     );
-    expect(moves).toHaveLength(2);
-    expect(moves[1]?.options.every((entry) => entry.text.startsWith('move '))).toBe(true);
+    expect(moves).toHaveLength(1 + asksNow(room));
+    expect(
+      moves.slice(1).every((turn) => turn.options.every((entry) => entry.text.startsWith('move '))),
+    ).toBe(true);
     expect(notices).toEqual([]);
   });
 
