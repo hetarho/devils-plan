@@ -1,5 +1,5 @@
 # ARCH Local game prototype
-> r11 | Runtime, serving, game source review, and verification
+> r12 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -9,7 +9,7 @@
   - task, before each done commit: `pnpm run --if-present typecheck`
   - Run the focused tests that cover the changed behavior and the task's acceptance. For new Playwright specs, check discovery at the task stage and leave browser execution to CI.
   - batch, once on the final integration candidate before code push: `pnpm test`. Until launch no session runs the e2e scripts locally: push to main, then read the E2E workflow's result for that commit and fix what it reports ← a local browser run held each push for many minutes (owner 261208)
-  - CI, on every push and pull request that changes code: `pnpm test` gates the deploy; `pnpm run --if-present e2e:ci` runs in its own workflow and does not gate the deploy until launch ← a deploy waited about 30 minutes on the browser suite
+  - CI, on every push to `main` and every pull request that changes code: `pnpm test` gates the deploy; `pnpm run --if-present e2e:ci` runs in its own workflow and does not gate the deploy until launch ← a deploy waited about 30 minutes on the browser suite. Pushes of other branches (session branches kept as backups) run no workflow; the integration gate runs `pnpm test` on its candidate before landing ← every session-branch push ran the test job and both browser suites (owner 261210)
 - ARCH-4 [o] For every game derived from a reference, record verification evidence before implementing its rules.
   - Record the episode and time or a direct rules reference alongside each core mechanic. Mark which facts were observed in the footage, stated in the rules or subtitles, supplied by the owner, or established for this site.
   - Review footage for motion, visibility and timing when text sources leave those details unclear. Keep unresolved mechanics open. Request clarification before choosing an unresolved rule that changes play or the outcome, while continuing the independently confirmed work.
@@ -68,6 +68,7 @@
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r12 261210 ARCH-3✎ CI on every push and pull request → on every push to `main` and every pull request; other branch pushes run no workflow.
 - r11 261208 ARCH-14✎ the decision API only, engines expose legal options and the built-in move → the decision API and chat completions behind one injected client, engines also expose the AI question, option texts and shortlist; tests may inject `fetch`, still never a real API.
 - r10 261208 ARCH-14+ server-only secrets (admin password hash, admin token secret, OpenRouter key), admin token in `hello`, decision API only behind an injected server client; tests use a fake.
 - r9 261208 ARCH-8✎ device ID key `brain-games-id`→`brain-games-device`; any held seat → `seatHeld` became same device and tab ID takes the seat over; added a tab ID in `hello`, app-level `ping`/`pong` liveness, and a failing request no longer ends the process.

@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r48 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r49 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -322,6 +322,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r49 261210 GAMES-22✎ new games dealt from every answer of the edition → only from answers with at least five other words at 95% or more (691 of `expanded-2012-v1`'s 2,012); the original table keeps its whole bank.
 - r48 261209 GAMES-28✎ the sole hand left wins at once and pays the last release → the last hand spends until it lets go and pays its own hold. GAMES-26✎ bots raise without limit → once a betting round, small in the first. GAMES-23✎ legend card game standings: room score → on the table only.
 - r47 261209 GAMES-26✎ the match ends when one seat holds every chip → when fewer than two seats still playing have chips; a carried pot at such an end before the 10th round: no one's → the one seat left with chips, no one's when none is left.
 - r46 261209 GAMES-23✎ a legend game in play, game information and results: named by its engine's game → by its entry with the entry's line; round slot: the shared lobby count → the game's own progress. GAMES-26✎ a pot no seat wins: undecided → carries into the next round, no one's at the end; seats out at 0 chips: ranked by chips → below seats with chips, a later exit above an earlier one.
