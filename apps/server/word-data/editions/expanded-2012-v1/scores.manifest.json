@@ -1,0 +1,48 @@
+{
+ "format": "hidden-word-scores",
+ "version": 1,
+ "edition": "expanded-2012-v1",
+ "rows": 165038,
+ "width": 2012,
+ "bytes": 332056456,
+ "vocabulary": "05016faf306c84c5200eeecb8aa7f89220a554621d239192e8c4a77bdab90aee",
+ "answers": "681264c045503956da0f90b691af564b2a01341d664165daf8fc2d97988aae71",
+ "table": "93e3f515dac7bcf465353cf71291ca477536c144f02a70b5197ae9ead110b2e4",
+ "shards": [
+  {
+   "first": 0,
+   "rows": 33354,
+   "path": "scores-0000.bin",
+   "bytes": 67108248,
+   "sha256": "3fada216a62898c4c8b33b786384c61878024195edd7fb38fef03593dd776632"
+  },
+  {
+   "first": 33354,
+   "rows": 33354,
+   "path": "scores-0001.bin",
+   "bytes": 67108248,
+   "sha256": "f9ebfafd9d1caa43a142e009caf4dddb995d4010657ec4241220bad36addb300"
+  },
+  {
+   "first": 66708,
+   "rows": 33354,
+   "path": "scores-0002.bin",
+   "bytes": 67108248,
+   "sha256": "08d2e21299537140624a28125146d206035beebbb3f8003a15734bf4a32ba487"
+  },
+  {
+   "first": 100062,
+   "rows": 33354,
+   "path": "scores-0003.bin",
+   "bytes": 67108248,
+   "sha256": "f1bf88c1e7adffe0eff8b5e1db9de64c843b6d9f02df9a7d0dfaeb52de2dce5f"
+  },
+  {
+   "first": 133416,
+   "rows": 31622,
+   "path": "scores-0004.bin",
+   "bytes": 63623464,
+   "sha256": "618e7fc1d78de6519b828b77eb4753006ed644a7e40135dbef04330e31e7121a"
+  }
+ ]
+}

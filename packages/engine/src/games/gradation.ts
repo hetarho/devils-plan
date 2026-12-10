@@ -97,11 +97,49 @@ export interface ViewBoard {
   keep?: boolean;
 }
 
+/** The picture table of the gradation screen: the facts of the boards as numbers and ids, no hidden cube value. */
+export interface GradationTable {
+  phase: string;
+  /** The duel in play, from 1. */
+  duel: number;
+  /** Rounds of the duel already closed, 0 to CUP_ROUNDS. */
+  round: number;
+  rounds: number;
+  limit: number;
+  goal: number;
+  leading: string | null;
+  actor: string | null;
+  /** The two duel seats; `left` counts the cups still unused in each of the four shades, darkest first. */
+  pair: { id: string; name: string; captures: number; locked: boolean; left: number[] }[];
+  /** Every seat; `waiting` is its place in the waiting order, 0 for the next to duel. */
+  seats: {
+    id: string;
+    name: string;
+    points: number;
+    streak: number;
+    left: boolean;
+    waiting: number | null;
+  }[];
+  /** The viewer's own cups; null for a spectator and for a seat outside the duel. */
+  mine: {
+    tray: number[];
+    used: number[];
+    total: number;
+    locked: boolean;
+    cubes: { value: number; left: number; add: boolean }[];
+  } | null;
+  /** The cups on the stand; a value only when the stand board shows that number to the viewer. */
+  stand: { id: string; cup: number; value: number | null }[];
+  samples: { cups: { id: string; cup: number; value: number }[]; winner: string | null }[];
+  log: { names: string[]; totals: number[]; winner: string | null }[];
+}
+
 export interface GradationView {
   title: string;
   phase: string;
   dueAt?: number | undefined;
   help: string;
+  table?: GradationTable;
   boards: ViewBoard[];
   groups: { label: string; controls: Control[] }[];
 }
@@ -483,7 +521,68 @@ function view(game: GradationState, id: string | undefined): GradationView {
       detail: duel.winner ? `${duel.winner} 승` : '동점 · 재대결',
     })),
   );
+  const table: GradationTable = {
+    phase: game.phase,
+    duel: game.round,
+    round: game.samples.length,
+    rounds: CUP_ROUNDS,
+    limit: CUP_TOTAL,
+    goal: STREAK_GOAL,
+    leading: game.leading || null,
+    actor: game.phase === 'play-cup' ? game.actor : null,
+    pair: game.duel.map((playerId) => ({
+      id: playerId,
+      name: seatName(game, playerId),
+      captures: entryOf(game, playerId).captures,
+      locked: entryOf(game, playerId).locked,
+      left: range(4).map(
+        (tone) =>
+          range(7).filter(
+            (index) => shadeOf(index) === tone && !entryOf(game, playerId).used.includes(index),
+          ).length,
+      ),
+    })),
+    seats: game.seats.map((seat) => {
+      const place = game.queue.filter((queued) => seatFor(game, queued)).indexOf(seat.id);
+      return {
+        id: seat.id,
+        name: seat.name,
+        points: seat.points,
+        streak: seat.streak,
+        left: Boolean(seat.left),
+        waiting: seat.left || game.duel.includes(seat.id) || place < 0 ? null : place,
+      };
+    }),
+    mine: mine
+      ? {
+          tray: [...mine.tray],
+          used: [...mine.used],
+          total: sum(mine.tray),
+          locked: mine.locked,
+          cubes: range(10).map((value) => ({
+            value,
+            left: 2 - copies(mine.tray, value),
+            add: arrange && canAdd(mine.tray, value),
+          })),
+        }
+      : null,
+    stand: game.shown.map((cup) => ({
+      id: cup.id,
+      cup: cup.index,
+      value: reveal || id === cup.id ? cup.value : null,
+    })),
+    samples: game.samples.map((sample) => ({
+      cups: sample.play.map((cup) => ({ id: cup.id, cup: cup.index, value: cup.value })),
+      winner: sample.winner,
+    })),
+    log: game.log.map((duel) => ({
+      names: [...duel.names],
+      totals: [...duel.totals],
+      winner: duel.winner,
+    })),
+  };
   return {
+    table,
     title:
       game.phase === 'finished'
         ? '그라데이션 결과'

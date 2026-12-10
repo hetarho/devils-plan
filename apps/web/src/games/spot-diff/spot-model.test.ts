@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import type { SpotLayerScene } from '@archive/engine';
 import {
   aspectOf,
   controlOf,
   counterText,
-  cropRects,
+  drawList,
   markNear,
   moveCursor,
   placeOnBoard,
@@ -13,45 +14,105 @@ import {
 } from './spot-model.ts';
 import type { SpotView, Window } from './spot-model.ts';
 
-// The decisions of Spot the Difference's screen (T237): the atlas crop that draws the shown part, where a tap lands on
-// the picture, which X a tap takes off, the cursor's 5% steps and the changed places on the board, from small windows.
+// The decisions of Spot the Difference's screen (T237, T316): the draw list that composites the shown part of a layered
+// scene, where a tap lands on the picture, which X a tap takes off, the cursor's 5% steps and the changed places on the
+// board, from small windows and a small scene.
 
-const atlas = { width: 1280, height: 3840 };
-const window3x2: Window = { col: 1, row: 2, cols: 3, rows: 2 };
-const states = Array.from({ length: 16 }, (_, index) => index % 3);
+// The window ¾ wide and ½ high, starting at 250‰ across and 500‰ down.
+const window3x2: Window = { x: 250, y: 500, w: 750, h: 500 };
 
-describe('cropRects', () => {
-  it('crops each region from its own state layer of the atlas', () => {
-    const crops = cropRects(window3x2, states, atlas, { width: 600, height: 400 });
-    expect(crops).toHaveLength(6);
-    // The first region is column 1, row 2 of the picture: region 9, state 0; layers are 1280 tall.
-    expect(crops[0]).toMatchObject({ sx: 320, sy: 640, sw: 320, sh: 320 });
-    // Region 10 is in state 1, which starts one layer down.
-    expect(crops[1]).toMatchObject({ sx: 640, sy: 1280 + 640 });
-    // Region 13 (row 3, column 1) is in state 1.
-    expect(crops[3]).toMatchObject({ sx: 320, sy: 1280 + 960 });
+/** A 1000 px scene, so a picture pixel is one per mille: three things given out of z order. */
+const state = (frame: [number, number, number, number], at: [number, number]) => ({ frame, at });
+const scene: SpotLayerScene = {
+  id: 'tiny',
+  title: '작은 마당',
+  image: '/assets/spot/layers/tiny.webp',
+  size: 1000,
+  background: [0, 0, 1000, 1000],
+  things: [
+    {
+      thing: 'front',
+      z: 30,
+      states: [state([0, 1000, 100, 50], [600, 700]), state([100, 1000, 100, 50], [600, 700])],
+      kinds: ['colour'],
+      places: {},
+      open: {},
+    },
+    {
+      thing: 'back',
+      z: 10,
+      states: [state([200, 1000, 80, 80], [300, 550]), state([280, 1000, 80, 80], [300, 550])],
+      kinds: ['thing'],
+      places: {},
+      open: {},
+    },
+    {
+      thing: 'edge',
+      z: 20,
+      states: [state([400, 1000, 200, 100], [150, 900]), state([600, 1000, 200, 100], [150, 900])],
+      kinds: ['detail'],
+      places: {},
+      open: {},
+    },
+  ],
+};
+
+describe('drawList', () => {
+  const canvas = { width: 1500, height: 1000 };
+
+  it('crops the background to the window and fills the canvas with it', () => {
+    const [background] = drawList(scene, window3x2, [1, 1, 1], canvas);
+    expect(background).toEqual({
+      sx: 250,
+      sy: 500,
+      sw: 750,
+      sh: 500,
+      dx: 0,
+      dy: 0,
+      dw: 1500,
+      dh: 1000,
+    });
   });
 
-  it('shares every edge, so no seam or hairline shows between regions', () => {
-    // A size that does not divide evenly by the columns.
-    const canvas = { width: 601, height: 403 };
-    const crops = cropRects({ col: 0, row: 0, cols: 4, rows: 3 }, states, atlas, canvas);
-    for (const crop of crops) {
-      const right = crops.find((other) => other.dy === crop.dy && other.dx === crop.dx + crop.dw);
-      const below = crops.find((other) => other.dx === crop.dx && other.dy === crop.dy + crop.dh);
-      if (crop.dx + crop.dw < canvas.width) expect(right).toBeDefined();
-      if (crop.dy + crop.dh < canvas.height) expect(below).toBeDefined();
-    }
-    const area = crops.reduce((sum, crop) => sum + crop.dw * crop.dh, 0);
-    expect(area).toBe(canvas.width * canvas.height);
-    expect(Math.max(...crops.map((crop) => crop.dx + crop.dw))).toBe(canvas.width);
-    expect(Math.max(...crops.map((crop) => crop.dy + crop.dh))).toBe(canvas.height);
+  it('draws every thing not gone in its state, lowest z first, offset by the window and scaled', () => {
+    const crops = drawList(scene, window3x2, [2, 1, 1], canvas);
+    expect(crops).toHaveLength(4);
+    // back (z 10) in state 1, then edge (z 20), then front (z 30) in state 2.
+    expect(crops.slice(1).map((crop) => crop.sx)).toEqual([200, 400, 100]);
+    // back sits at (300, 550): 50‰ and 50‰ into the window, two canvas pixels a per mille.
+    expect(crops[1]).toEqual({
+      sx: 200,
+      sy: 1000,
+      sw: 80,
+      sh: 80,
+      dx: 100,
+      dy: 100,
+      dw: 160,
+      dh: 160,
+    });
+    // edge starts left of the window and is drawn whole; the canvas clips it.
+    expect(crops[2]).toMatchObject({ dx: -200, dy: 800, dw: 400, dh: 200 });
+  });
+
+  it('leaves out a gone thing and keeps the others in order', () => {
+    const crops = drawList(scene, window3x2, [0, 2, 1], canvas);
+    expect(crops.slice(1).map((crop) => crop.sx)).toEqual([280, 400]);
+  });
+
+  it('scales a picture of another size by its pixels per per mille', () => {
+    const big = { ...scene, size: 2000, background: [0, 0, 2000, 2000] as const };
+    const [background, back] = drawList(big, { x: 0, y: 0, w: 1000, h: 1000 }, [0, 1, 0], {
+      width: 500,
+      height: 500,
+    });
+    expect(background).toMatchObject({ sw: 2000, sh: 2000, dw: 500, dh: 500 });
+    expect(back).toMatchObject({ dx: 75, dy: 137.5, dw: 20, dh: 20 });
   });
 });
 
 describe('tapToPermille', () => {
   it('converts a tap to per mille of the full picture', () => {
-    // The window starts at column 1 (250‰) and spans 3 regions (750‰) over 300 px.
+    // The window starts at 250‰ and spans 750‰ over 300 px.
     expect(tapToPermille(window3x2, 150, 100, { width: 300, height: 200 })).toEqual({
       x: 250 + 375,
       y: 500 + 250,
@@ -64,6 +125,13 @@ describe('tapToPermille', () => {
       x: 999,
       y: 999,
     });
+  });
+
+  it('keeps a tap inside a window that stops short of the picture’s edges', () => {
+    const inner: Window = { x: 100, y: 200, w: 750, h: 500 };
+    const board = { width: 300, height: 200 };
+    expect(tapToPermille(inner, 0, 0, board)).toEqual({ x: 100, y: 200 });
+    expect(tapToPermille(inner, 300, 200, board)).toEqual({ x: 849, y: 699 });
   });
 
   it('round-trips through the board fraction', () => {
@@ -125,8 +193,10 @@ describe('moveCursor', () => {
 
 describe('the board and the words', () => {
   it('fixes the aspect from the shown part', () => {
-    expect(aspectOf({ col: 0, row: 0, cols: 3, rows: 2 })).toBe(1.5);
-    expect(aspectOf({ col: 1, row: 1, cols: 4, rows: 4 })).toBe(1);
+    expect(aspectOf({ x: 0, y: 0, w: 750, h: 500 })).toBe(1.5);
+    expect(aspectOf({ x: 100, y: 0, w: 750, h: 750 })).toBe(1);
+    expect(aspectOf({ x: 0, y: 250, w: 1000, h: 750 })).toBeCloseTo(1.333, 3);
+    expect(aspectOf({ x: 0, y: 0, w: 1000, h: 1000 })).toBe(1);
   });
 
   it('places a changed place on the board as shares of its sides', () => {
