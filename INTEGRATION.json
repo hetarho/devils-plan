@@ -4924,6 +4924,22 @@
       "verificationCommands": [],
       "reason": "session-ended",
       "landed": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f"
+    },
+    "3ce169d4d731ee6c381f2545": {
+      "id": "3ce169d4d731ee6c381f2545",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "rest",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-rest-d41d6b19",
+      "head": "c630064ddb40f20fb63249be4131522d47901514",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-10T09:01:01.948Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
