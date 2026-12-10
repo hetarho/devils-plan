@@ -19,7 +19,6 @@ import {
 import { required } from './shared/required.ts';
 import type { ViewBoard, ViewCell } from './memory-hands.ts';
 import {
-  CURRENT_WORD_EDITION,
   LEGACY_WORD_EDITION,
   data,
   dealableWords,
