@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T21:12:40.073Z",
-  "sourceCommit": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+  "snapshotAt": "2026-12-10T21:14:17.427Z",
+  "sourceCommit": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -13,8 +13,8 @@
       "maxPending": 8
     },
     "ready": {
-      "commit": "b6abcefdc685e395cfbab12492ef780a51326752",
-      "at": "2026-12-10T20:47:16.586Z",
+      "commit": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
+      "at": "2026-12-10T21:14:12.408Z",
       "verified": false,
       "owner": {
         "tag": "cohesion",
@@ -429,6 +429,77 @@
           "observed": "Identical: normal 57.5% against a 50.0% target, 1/N wins share 25.0%",
           "evidence": [
             "diff of the before and after output files in the scratchpad"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T364-contract-view-types",
+          "scenario": "The web models derive from the contract view types and runtime is unchanged",
+          "steps": [
+            "pnpm run --if-present typecheck",
+            "pnpm exec vitest run --project web --project contracts",
+            "pnpm exec eslint apps packages",
+            "pnpm run format:check"
+          ],
+          "expected": "All four pass with no runtime change in the touched web files or in contracts",
+          "observed": "All four passed; vitest 54 files and 400 tests. The diff touches only type annotations, the select.ts casts and type-only exports.",
+          "evidence": [
+            "spec/tasks/T364.contract-view-types-more.md result",
+            "git diff"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T365-ac1",
+          "scenario": "Hidden Word views and shared types live in word-compass/view.ts and model.ts with one-way imports",
+          "steps": [
+            "Move the views section, view-only helpers and shared types out of word-compass.ts",
+            "grep that no file under word-compass/ imports ../word-compass.ts",
+            "Run typecheck"
+          ],
+          "expected": "Typecheck passes, imports run one way, word-compass.ts re-exports its former names",
+          "observed": "Typecheck passes and no file under word-compass/ imports ../word-compass.ts. word-compass.ts is 614 lines, model.ts 140, view.ts 407.",
+          "evidence": [
+            "pnpm run --if-present typecheck passed",
+            "grep of packages/engine/src/games/word-compass/*.ts for 'word-compass.ts' returned nothing"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T365-ac2",
+          "scenario": "Unchanged tests, lint, format and typecheck pass with no ENGINE_VERSION change",
+          "steps": [
+            "Run the five engine vitest files and the contracts word-compass test",
+            "Run eslint on packages/engine",
+            "Run format:check and typecheck"
+          ],
+          "expected": "All pass",
+          "observed": "Engine vitest: 4 files passed, 1 skipped, 40 tests passed. Contracts: 3 tests passed. eslint, format:check and typecheck clean.",
+          "evidence": [
+            "vitest engine project output",
+            "vitest contracts project output",
+            "eslint, format:check and typecheck exit 0"
           ],
           "status": "pass",
           "reason": "",
@@ -957,7 +1028,7 @@
       "T364",
       "T365"
     ],
-    "runner": {
+    "lastRun": {
       "id": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
       "adapter": "builtin",
       "providers": {
@@ -980,42 +1051,10 @@
         }
       ],
       "startedAt": "2026-12-10T21:12:16.038Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "47f117b1-8d5f-469c-b16f-a318e596dea6",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-10T21:06:41.961Z",
-      "stoppedAt": "2026-12-10T21:11:12.935Z",
-      "dispatched": 3,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "e348734e-e680-4157-972f-ae1f38074d51",
-          "role": "worker",
-          "error": "T364: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
-        }
-      ],
+      "stoppedAt": "2026-12-10T21:14:15.746Z",
+      "dispatched": 1,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -2859,6 +2898,9 @@
       "submittedBase": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
       "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
       "submittedAt": "2026-12-10T21:12:11.482Z",
+      "integratedCommit": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
+      "integratedAt": "2026-12-10T21:14:06.600Z",
+      "cleanedAt": "2026-12-10T21:14:15.722Z",
       "risk": null,
       "agentChecks": [
         {
@@ -2931,6 +2973,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T21:11:44.625Z",
           "finishedAt": "2026-12-10T21:12:11.327Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T21:12:42.248Z",
+          "finishedAt": "2026-12-10T21:14:06.285Z"
         }
       ]
     },
@@ -21465,6 +21514,618 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 861,
+      "at": "2026-12-10T21:14:06.375Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T21:12:42.248Z",
+            "finishedAt": "2026-12-10T21:14:06.285Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 862,
+      "at": "2026-12-10T21:14:06.600Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
+        "integratedAt": "2026-12-10T21:14:06.600Z"
+      }
+    },
+    {
+      "sequence": 863,
+      "at": "2026-12-10T21:14:12.425Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
+          "at": "2026-12-10T21:14:12.408Z",
+          "verified": false,
+          "owner": {
+            "tag": "cohesion",
+            "branch": "gusta-session-self-improve-cohesion-de776593"
+          },
+          "checks": [
+            "pnpm test"
+          ],
+          "agentChecks": [
+            {
+              "id": "T348-probe",
+              "scenario": "Full 8-seat expert market match with a fixed seed: every seat's view JSON at every step is identical before and after the change, and view time is recorded.",
+              "steps": [
+                "Play a full 8-seat expert market match through create/advance/view with a fixed seed, before and after the change",
+                "Compare the JSON of every seat's view at every step",
+                "Record view time before and after"
+              ],
+              "expected": "Identical view JSON at every step; view time clearly lower after.",
+              "observed": "Seeds 1, 7 and 42: states and all 675 seat and spectator views were JSON-identical (sameViews=true). View time was 465.9 ms before and 36.4 ms after.",
+              "evidence": [
+                "scratch probe, run against d18a9bc7 market.ts and the change"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T348-tests",
+              "scenario": "Focused engine and contracts tests plus typecheck, format check and lint pass unchanged.",
+              "steps": [
+                "pnpm exec vitest run --project engine packages/engine/test/games/market.test.ts packages/engine/test/golden.test.ts",
+                "pnpm exec vitest run --project contracts packages/contracts/src/games/market.test.ts",
+                "pnpm run --if-present typecheck",
+                "pnpm run format:check",
+                "pnpm run lint"
+              ],
+              "expected": "All pass.",
+              "observed": "Engine: 14 tests passed. Contracts: 3 tests passed. Typecheck, format:check and lint all passed.",
+              "evidence": [
+                "vitest, tsc, prettier and eslint output"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T355-task",
+              "scenario": "코드 이동과 변경 범위의 검증",
+              "steps": [
+                "이동한 본문을 원본과 비교하고 역방향 import를 확인한다.",
+                "웹 Vitest, ESLint, typecheck 및 spec lint를 실행한다."
+              ],
+              "expected": "동작 코드가 유지되고 태스크 범위 검사가 통과한다.",
+              "observed": "기존 본문 비교와 웹 Vitest 결과를 유지했다. 수정에서는 세 파일의 끝 빈 줄만 제거했으며 typecheck, format:check 및 lint가 통과했다.",
+              "evidence": [
+                "기존 검사 로그: check-258b80b7-def5-4d4c-8324-6b12bcc65660.log, check-889f5559-0d43-434a-a41e-a611ef98f486.log",
+                "수정 검사 로그: check-eb5aafed-b3c0-4e55-8ab2-7f2a8bd170d2.log",
+                "spec/tasks/T355.match-view-game-boards.md"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": false,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T355-final-gate",
+              "scenario": "공유 통합 및 브라우저 검증",
+              "steps": [
+                "호스트가 최종 통합 후보에서 pnpm test를 실행한다.",
+                "push 후 E2E CI에서 세 게임의 Chromium 및 WebKit 결과를 확인한다."
+              ],
+              "expected": "통합 후보와 지원 브라우저 검증이 통과한다.",
+              "observed": "이전 통합 후보는 서식 검사에 실패했다. 해당 서식을 수정했고 새 최종 관문과 CI 검증을 호스트에 인계했다.",
+              "evidence": [
+                "spec/tasks/T355.match-view-game-boards.md 결과 제한"
+              ],
+              "status": "not-run",
+              "reason": "수정 후 공유 통합과 브라우저 실행은 호스트와 push 후 CI의 소관이다.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T349-ac1-structure",
+              "scenario": "boundary.ts keeps the view, the engine object and a re-export of every earlier export; code lives in board, bot, rules and ai-seat with one-way imports",
+              "steps": [
+                "Compare exports against git show HEAD:packages/engine/src/games/boundary.ts",
+                "grep boundary/ for imports of ../boundary",
+                "Run pnpm run --if-present typecheck"
+              ],
+              "expected": "All earlier names are still exported, no boundary/ file imports ../boundary.ts, and typecheck passes",
+              "observed": "All earlier exports are re-exported, grep found no upward imports, and typecheck passed again after the Prettier fix",
+              "evidence": [
+                "pnpm run --if-present typecheck: clean",
+                "grep '\\.\\./boundary' packages/engine/src/games/boundary: no matches"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T349-ac2-tests",
+              "scenario": "Unchanged tests, lint, format and typecheck pass after the move",
+              "steps": [
+                "vitest engine golden, boundary and boundary-search tests",
+                "vitest contracts boundary test",
+                "pnpm run lint and pnpm run format:check",
+                "typecheck"
+              ],
+              "expected": "All pass and ENGINE_VERSION is unchanged",
+              "observed": "67 engine tests passed again after Prettier. The earlier contracts run passed 3 tests. lint, format:check and typecheck are clean. ENGINE_VERSION is still 10.",
+              "evidence": [
+                "vitest engine: 3 files, 67 tests passed",
+                "pnpm run format:check: all matched files use Prettier code style",
+                "pnpm run lint: no errors"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T349-ac3-simulate",
+              "scenario": "Calibration simulation output is unchanged by the split",
+              "steps": [
+                "Run simulate.ts wall --matches 20 --seed 1 --levels normal before and after",
+                "Run simulate.ts wall-classic with the same arguments before and after",
+                "Compare the outputs byte for byte"
+              ],
+              "expected": "Outputs are identical",
+              "observed": "Both outputs were byte-identical before and after the split (wall sha256 cb3490c2c7b82da3…, wall-classic sha256 7589809269092347…). The Prettier fix only changed whitespace, so the simulation was not rerun.",
+              "evidence": [
+                "cmp wall.before.txt wall.after.txt: same",
+                "cmp classic.before.txt classic.after.txt: same"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T356-unit-art",
+              "scenario": "Art chosen per control and cell is unchanged after the move",
+              "steps": [
+                "pnpm exec vitest run --project web",
+                "pnpm exec eslint apps/web/src",
+                "pnpm run --if-present typecheck"
+              ],
+              "expected": "All pass unchanged",
+              "observed": "22 files and 277 tests passed; eslint and typecheck clean",
+              "evidence": [
+                "vitest web project",
+                "eslint",
+                "tsc -b"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T353-entries-table",
+              "scenario": "Every CUSTOM_SCREENS id has an entry and a Garden stage in Either Or resolves to the Garden entry",
+              "steps": [
+                "Run pnpm exec vitest run --project web, which includes apps/web/src/games/screens.test.ts"
+              ],
+              "expected": "All CUSTOM_SCREENS ids have an entry in SCREEN_ENTRIES, and screenFor('either-or', {garden}) resolves to the Garden entry",
+              "observed": "2 tests in screens.test.ts pass; the web project passes with 23 files and 279 tests",
+              "evidence": [
+                "pnpm exec vitest run --project web",
+                "pnpm run --if-present typecheck",
+                "pnpm exec eslint apps/web/src"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T353-lazy-chunks",
+              "scenario": "Each own-screen game still builds as its own lazy chunk",
+              "steps": [
+                "Run pnpm --filter @archive/web build before the change and after it",
+                "Compare the dist/assets chunk names for the game screens"
+              ],
+              "expected": "The same set of per-game chunk names before and after",
+              "observed": "The same 17 chunk names before and after, with only the hashes different",
+              "evidence": [
+                "pnpm --filter @archive/web build"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T353-browser-play",
+              "scenario": "Each own-screen game still plays in the browser with unchanged message bodies",
+              "steps": [
+                "Open a room for each own-screen game",
+                "Play one action in each"
+              ],
+              "expected": "Screens, placeholders and sent messages behave as before",
+              "observed": "Not run: no browser tooling in this unit. The existing Playwright specs run in the E2E workflow after the push (ARCH-3).",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Browser execution is left to the E2E workflow after the push; no computer-use tool is available in this unit.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T357-AC1",
+              "scenario": "Sweep refuses bad patterns, outside-repo, untracked and dirty files, runs each value, prints a line per value and restores the file",
+              "steps": [
+                "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+                "pnpm calibrate:sweep hold-bid --file <absolute path outside the repo> --match 'X = (\\d)' --values 2"
+              ],
+              "expected": "One line per value with the result rows and seconds, then 'restored <file>', file unchanged; an outside-repo file is refused and untouched",
+              "observed": "The 4_000 line printed (normal 46.7%, 0.2s) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to hold-bid.ts. The outside-repo file was refused with the clean-tracked-file message and kept its content.",
+              "evidence": [
+                "pnpm calibrate:sweep output recorded in spec/tasks/T357.calibration-sweep.md result"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T357-AC2",
+              "scenario": "Sweep logic covered on temporary files: substitution, refusal on zero or two matches, restore after a failing real child, refusal of outside-repo, untracked and dirty files",
+              "steps": [
+                "pnpm exec vitest run --project engine packages/engine/test/calibration-sweep.test.ts"
+              ],
+              "expected": "All tests pass",
+              "observed": "10 passed",
+              "evidence": [
+                "packages/engine/test/calibration-sweep.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T357-AC3",
+              "scenario": "Sweep at the knob's current value equals plain simulate output and leaves the tree clean",
+              "steps": [
+                "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+                "node packages/engine/calibration/simulate.ts hold-bid --matches 20 --seed 11 --levels normal",
+                "git status --porcelain"
+              ],
+              "expected": "Identical figures; no change to hold-bid.ts",
+              "observed": "Both gave normal 46.7% 50.0% 31.6– 61.8% 17.5% 25.0%; hold-bid.ts unchanged",
+              "evidence": [
+                "spec/tasks/T357.calibration-sweep.md result"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T357-AC4",
+              "scenario": "simulate.ts output unchanged; eslint and typecheck pass",
+              "steps": [
+                "pnpm exec eslint packages/engine",
+                "pnpm run --if-present typecheck"
+              ],
+              "expected": "Both pass",
+              "observed": "Both pass",
+              "evidence": [
+                "eslint and tsc -b exit 0"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T354-server-integration",
+              "scenario": "변경된 엔진 진입점과 계약을 서버 통합 테스트에서 확인한다.",
+              "steps": [
+                "고정된 통합 후보에서 pnpm exec vitest run --project server를 실행한다."
+              ],
+              "expected": "서버 통합 테스트가 통과한다.",
+              "observed": "작업 트리에서 웹·계약·서버 프로젝트 580개 테스트가 통과했다. 고정된 통합 후보에서는 관찰하지 않았다.",
+              "evidence": [
+                "vibe check --tier task: 66개 테스트 파일, 580개 테스트 통과",
+                "spec/tasks/T354.engine-display-entry.md의 verified 기록"
+              ],
+              "status": "not-run",
+              "reason": "고정된 통합 후보에 대한 검사는 호스트가 수행한다.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T361-ac1",
+              "scenario": "hi-lo.ts split into cards/model/bot/view with one-way imports and unchanged re-exports",
+              "steps": [
+                "grep import lines under packages/engine/src/games/hi-lo/",
+                "run typecheck and eslint packages/engine"
+              ],
+              "expected": "No file under hi-lo/ imports ../hi-lo.ts; imports run cards ← model ← bot, model ← view; typecheck and eslint pass",
+              "observed": "Imports run in that one direction and nothing imports ../hi-lo.ts; typecheck, eslint and format:check passed in vibe check --tier task",
+              "evidence": [
+                "vibe check --tier task log check-7ff30283-201e-4790-86f0-34459bd1359f.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T361-ac2",
+              "scenario": "Unchanged tests pass with no ENGINE_VERSION change",
+              "steps": [
+                "vitest engine hi-lo.test.ts and hi-lo.record.test.ts",
+                "vitest contracts hi-lo.test.ts"
+              ],
+              "expected": "All pass; ENGINE_VERSION remains 4",
+              "observed": "All passed; ENGINE_VERSION is still 4",
+              "evidence": [
+                "vibe check --tier task log check-7ff30283-201e-4790-86f0-34459bd1359f.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T361-ac3",
+              "scenario": "Simulation output identical before and after the split",
+              "steps": [
+                "run simulate.ts hi-lo --matches 20 --seed 1 --levels normal before the edits",
+                "run the same command after the edits and diff"
+              ],
+              "expected": "Same results apart from timing",
+              "observed": "Identical: normal 57.5% against a 50.0% target, 1/N wins share 25.0%",
+              "evidence": [
+                "diff of the before and after output files in the scratchpad"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T364-contract-view-types",
+              "scenario": "The web models derive from the contract view types and runtime is unchanged",
+              "steps": [
+                "pnpm run --if-present typecheck",
+                "pnpm exec vitest run --project web --project contracts",
+                "pnpm exec eslint apps packages",
+                "pnpm run format:check"
+              ],
+              "expected": "All four pass with no runtime change in the touched web files or in contracts",
+              "observed": "All four passed; vitest 54 files and 400 tests. The diff touches only type annotations, the select.ts casts and type-only exports.",
+              "evidence": [
+                "spec/tasks/T364.contract-view-types-more.md result",
+                "git diff"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T365-ac1",
+              "scenario": "Hidden Word views and shared types live in word-compass/view.ts and model.ts with one-way imports",
+              "steps": [
+                "Move the views section, view-only helpers and shared types out of word-compass.ts",
+                "grep that no file under word-compass/ imports ../word-compass.ts",
+                "Run typecheck"
+              ],
+              "expected": "Typecheck passes, imports run one way, word-compass.ts re-exports its former names",
+              "observed": "Typecheck passes and no file under word-compass/ imports ../word-compass.ts. word-compass.ts is 614 lines, model.ts 140, view.ts 407.",
+              "evidence": [
+                "pnpm run --if-present typecheck passed",
+                "grep of packages/engine/src/games/word-compass/*.ts for 'word-compass.ts' returned nothing"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T365-ac2",
+              "scenario": "Unchanged tests, lint, format and typecheck pass with no ENGINE_VERSION change",
+              "steps": [
+                "Run the five engine vitest files and the contracts word-compass test",
+                "Run eslint on packages/engine",
+                "Run format:check and typecheck"
+              ],
+              "expected": "All pass",
+              "observed": "Engine vitest: 4 files passed, 1 skipped, 40 tests passed. Contracts: 3 tests passed. eslint, format:check and typecheck clean.",
+              "evidence": [
+                "vitest engine project output",
+                "vitest contracts project output",
+                "eslint, format:check and typecheck exit 0"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 864,
+      "at": "2026-12-10T21:14:12.531Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 865,
+      "at": "2026-12-10T21:14:15.722Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T21:14:15.722Z"
+      }
+    },
+    {
+      "sequence": 866,
+      "at": "2026-12-10T21:14:15.746Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T21:12:16.038Z",
+          "stoppedAt": "2026-12-10T21:14:15.746Z",
+          "dispatched": 1,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
