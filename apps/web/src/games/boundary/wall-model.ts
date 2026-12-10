@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { aiLabelsOf, seatOf, wallOf } from './select.ts';
 
 // What Wall Go's screen decides from the board a seat is sent, as plain data (GAMES-14, DESIGN-9): the order the
 // pawns are placed in, the lands tinted when a round closes, the turn line, the seat tags and the result rows.
@@ -61,30 +62,6 @@ export interface WallView {
   variant?: 'classic';
 }
 
-export const wallOf = (view: RoomView): WallView | undefined => view.wall as WallView | undefined;
-
-/**
- * My seat in the board: the engine names its seats by their place at the table, not by the room's player IDs, and a
- * name is unique in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, wall: WallView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && wall.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
-/** The AI label of each wall seat whose room player holds an AI choice, keyed by wall seat id (ADMIN-2). */
-export function aiLabelsOf(
-  view: RoomView,
-  wall: WallView,
-  label: (value: string | null | undefined) => string,
-): Map<string, string> {
-  const labels = new Map<string, string>();
-  for (const player of view.players) {
-    const text = label(player.botAi);
-    const seat = text ? wall.seats.find((entry) => entry.name === player.name) : undefined;
-    if (seat) labels.set(seat.id, text);
-  }
-  return labels;
-}
 /** The board while the first round's areas are on show, before the one-on-one is drawn. */
 export type Shown = Omit<WallView, 'phase'> & { phase: WallView['phase'] | 'recap' };
 

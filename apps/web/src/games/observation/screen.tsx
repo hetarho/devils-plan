@@ -7,8 +7,8 @@ const ObservationGame = lazy(() =>
 );
 
 /** Cube Count and Flags share this screen; a finished game shows the shell's result instead. */
-export const observationScreen: ScreenEntry = ({ view, send, shell }) =>
-  view.stage === 'finished' ? undefined : (
+export const observationScreen: ScreenEntry = ({ view, finished, send, shell }) =>
+  finished ? undefined : (
     <ObservationGame view={view} send={send}>
       {shell}
     </ObservationGame>

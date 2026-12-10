@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T19:52:23.987Z",
-  "sourceCommit": "b37ce68739d1066779f293a531cef9b0b03f7d46",
+  "snapshotAt": "2026-12-10T20:00:03.624Z",
+  "sourceCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -449,35 +449,19 @@
   },
   "summary": {
     "total": 14,
-    "completed": 10,
-    "remaining": 4,
+    "completed": 12,
+    "remaining": 2,
     "running": 0,
-    "review": 0,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T358",
-      "title": "Web screen entries: make the placeholder and identity contract explicit",
-      "dep": [],
-      "lane": "web-screens-2",
-      "status": "todo"
-    },
-    {
-      "id": "T359",
-      "title": "Web: screen entries import small selector modules, so game models leave the first download",
-      "dep": [
-        "T358"
-      ],
-      "lane": "web-screens-2",
-      "status": "todo"
-    },
     {
       "id": "T360",
       "title": "Engine tests: golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자",
       "dep": [],
-      "status": "todo"
+      "status": "reviewing"
     },
     {
       "id": "T361",
@@ -1164,6 +1148,8 @@
       "submittedBase": "a36b094fe56cc0fed756a3bbb66128b65d82909e",
       "submissionId": "ddd92958-b0dc-4b11-b75d-ad757cbddc3c",
       "submittedAt": "2026-12-10T19:51:41.153Z",
+      "integratedCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+      "integratedAt": "2026-12-10T19:53:50.731Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1239,6 +1225,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T19:51:15.335Z",
           "finishedAt": "2026-12-10T19:51:41.005Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T19:52:26.357Z",
+          "finishedAt": "2026-12-10T19:53:50.467Z"
         }
       ]
     },
@@ -1706,6 +1699,150 @@
           "command": "pnpm test",
           "startedAt": "2026-12-10T18:48:50.161Z",
           "finishedAt": "2026-12-10T18:50:15.082Z"
+        }
+      ]
+    },
+    {
+      "id": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "group": "cohesion",
+      "taskId": "T360",
+      "tasks": [
+        "T360"
+      ],
+      "lane": null,
+      "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-1",
+      "contributors": [
+        "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-1"
+      ],
+      "status": "reviewing",
+      "reason": null,
+      "createdAt": "2026-12-10T19:53:53.173Z",
+      "startCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+      "verifiedCommit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+      "submittedBase": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+      "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
+      "submittedAt": "2026-12-10T19:56:07.179Z",
+      "risk": null,
+      "dispatch": {
+        "id": "0ec9b0b5-df84-48cf-9b03-a5751cc3e5ad",
+        "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "haiku",
+        "status": "running",
+        "startedAt": "2026-12-10T19:56:09.800Z"
+      },
+      "review": {
+        "id": "803295fe-6502-4fee-a76f-77f7cdf4afa9",
+        "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-1",
+        "status": "reviewing",
+        "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+        "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+        "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
+        "createdAt": "2026-12-10T19:56:07.653Z"
+      },
+      "steps": [
+        {
+          "taskId": "T360",
+          "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+          "at": "2026-12-10T19:56:07.165Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+              "startedAt": "2026-12-10T19:55:40.082Z",
+              "finishedAt": "2026-12-10T19:56:07.041Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+          "startedAt": "2026-12-10T19:55:40.082Z",
+          "finishedAt": "2026-12-10T19:56:07.041Z"
+        }
+      ]
+    },
+    {
+      "id": "62082603-d492-4bbe-8487-e36b61258045",
+      "group": "cohesion",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "lane": "web-screens-2",
+      "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-2",
+      "contributors": [
+        "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-2"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-10T19:53:57.807Z",
+      "startCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+      "verifiedCommit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+      "submittedBase": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+      "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
+      "submittedAt": "2026-12-10T19:57:36.624Z",
+      "risk": null,
+      "dispatch": {
+        "id": "81666c6d-5ead-455b-a603-f3b8cc54c4b0",
+        "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+        "role": "reviewer",
+        "slot": 2,
+        "provider": "codex",
+        "model": "gpt-6-luna",
+        "status": "finished",
+        "startedAt": "2026-12-10T19:57:39.560Z",
+        "finishedAt": "2026-12-10T20:00:01.113Z",
+        "error": null,
+        "summary": "T358 and T359 meet acceptance at 57da5eee. The worker result records 279 focused web tests passing and the main chunk shrinking from 204,428 to 186,626 gzip bytes; the board records typecheck, format, and lint passing. The final gate remains with the coordinator host."
+      },
+      "review": {
+        "id": "08c28e89-61cd-4960-adfe-c2f798d54c11",
+        "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-2",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T358 and T359 meet acceptance at 57da5eee. The worker result records 279 focused web tests passing and the main chunk shrinking from 204,428 to 186,626 gzip bytes; the board records typecheck, format, and lint passing. The final gate remains with the coordinator host.",
+        "findings": [],
+        "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+        "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+        "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
+        "createdAt": "2026-12-10T19:57:37.179Z",
+        "finishedAt": "2026-12-10T20:00:01.099Z"
+      },
+      "steps": [
+        {
+          "taskId": "T358",
+          "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+          "at": "2026-12-10T19:57:36.606Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+              "startedAt": "2026-12-10T19:57:11.941Z",
+              "finishedAt": "2026-12-10T19:57:36.487Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T359",
+          "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+          "at": "2026-12-10T19:57:36.606Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+              "startedAt": "2026-12-10T19:57:11.941Z",
+              "finishedAt": "2026-12-10T19:57:36.487Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+          "startedAt": "2026-12-10T19:57:11.941Z",
+          "finishedAt": "2026-12-10T19:57:36.487Z"
         }
       ]
     }
@@ -11495,6 +11632,684 @@
       "group": "cohesion",
       "attemptId": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
       "taskId": "T354",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 639,
+      "at": "2026-12-10T19:53:50.544Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
+      "taskId": "T354",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T19:52:26.357Z",
+            "finishedAt": "2026-12-10T19:53:50.467Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 640,
+      "at": "2026-12-10T19:53:50.731Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
+      "taskId": "T354",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+        "integratedAt": "2026-12-10T19:53:50.731Z"
+      }
+    },
+    {
+      "sequence": 641,
+      "at": "2026-12-10T19:53:53.173Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "1134b084-dccb-4813-b482-1f3090763b1f",
+        "group": "cohesion",
+        "taskId": "T360",
+        "tasks": [
+          "T360"
+        ],
+        "lane": null,
+        "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-1",
+        "contributors": [
+          "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-10T19:53:53.173Z",
+        "startCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4"
+      }
+    },
+    {
+      "sequence": 642,
+      "at": "2026-12-10T19:53:56.810Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 643,
+      "at": "2026-12-10T19:53:57.516Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "40393455-2322-45e0-a4ff-65bab1d6a3cd",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T19:53:57.516Z"
+        }
+      }
+    },
+    {
+      "sequence": 644,
+      "at": "2026-12-10T19:53:57.710Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "40393455-2322-45e0-a4ff-65bab1d6a3cd",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T19:53:57.516Z"
+        }
+      }
+    },
+    {
+      "sequence": 645,
+      "at": "2026-12-10T19:53:57.807Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "62082603-d492-4bbe-8487-e36b61258045",
+        "group": "cohesion",
+        "taskId": "T358",
+        "tasks": [
+          "T358",
+          "T359"
+        ],
+        "lane": "web-screens-2",
+        "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-2",
+        "contributors": [
+          "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-2"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-10T19:53:57.807Z",
+        "startCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4"
+      }
+    },
+    {
+      "sequence": 646,
+      "at": "2026-12-10T19:54:01.475Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 647,
+      "at": "2026-12-10T19:54:01.866Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "18e2959c-56ce-4eca-9dc7-58ab680995d3",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-10T19:54:01.866Z"
+        }
+      }
+    },
+    {
+      "sequence": 648,
+      "at": "2026-12-10T19:54:02.059Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "18e2959c-56ce-4eca-9dc7-58ab680995d3",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-10T19:54:01.866Z"
+        }
+      }
+    },
+    {
+      "sequence": 649,
+      "at": "2026-12-10T19:55:39.690Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 650,
+      "at": "2026-12-10T19:55:39.941Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 651,
+      "at": "2026-12-10T19:55:39.969Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 652,
+      "at": "2026-12-10T19:56:07.179Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+        "submittedBase": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+        "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
+        "submittedAt": "2026-12-10T19:56:07.179Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T360",
+            "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+            "at": "2026-12-10T19:56:07.165Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T19:55:40.082Z",
+                "finishedAt": "2026-12-10T19:56:07.041Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T19:55:40.082Z",
+            "finishedAt": "2026-12-10T19:56:07.041Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 653,
+      "at": "2026-12-10T19:56:07.197Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "40393455-2322-45e0-a4ff-65bab1d6a3cd",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:53:57.516Z",
+          "finishedAt": "2026-12-10T19:56:07.197Z",
+          "error": null,
+          "summary": "T360 완료: 세 게임의 골든 기록기와 재생 테스트를 추가했습니다. 각 기록은 3인 easy 및 4인 hard 구성에서 결과까지 진행합니다. 집중 테스트 102개, 타입 검사, 포맷 검사, 수정 후 린트 및 spec lint가 통과했습니다. 전체 스위트와 통합 검증은 호스트의 최종 게이트에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 654,
+      "at": "2026-12-10T19:56:07.653Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "803295fe-6502-4fee-a76f-77f7cdf4afa9",
+          "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-1",
+          "status": "reviewing",
+          "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+          "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+          "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
+          "createdAt": "2026-12-10T19:56:07.653Z"
+        }
+      }
+    },
+    {
+      "sequence": 655,
+      "at": "2026-12-10T19:56:09.800Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0ec9b0b5-df84-48cf-9b03-a5751cc3e5ad",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "starting",
+          "startedAt": "2026-12-10T19:56:09.800Z"
+        }
+      }
+    },
+    {
+      "sequence": 656,
+      "at": "2026-12-10T19:56:09.817Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0ec9b0b5-df84-48cf-9b03-a5751cc3e5ad",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "running",
+          "startedAt": "2026-12-10T19:56:09.800Z"
+        }
+      }
+    },
+    {
+      "sequence": 657,
+      "at": "2026-12-10T19:57:11.544Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 658,
+      "at": "2026-12-10T19:57:11.802Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 659,
+      "at": "2026-12-10T19:57:11.828Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T358",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 660,
+      "at": "2026-12-10T19:57:36.624Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T359",
+        "status": "ready",
+        "verifiedCommit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+        "submittedBase": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+        "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
+        "submittedAt": "2026-12-10T19:57:36.624Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T358",
+            "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+            "at": "2026-12-10T19:57:36.606Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T19:57:11.941Z",
+                "finishedAt": "2026-12-10T19:57:36.487Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T359",
+            "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+            "at": "2026-12-10T19:57:36.606Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T19:57:11.941Z",
+                "finishedAt": "2026-12-10T19:57:36.487Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T19:57:11.941Z",
+            "finishedAt": "2026-12-10T19:57:36.487Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 661,
+      "at": "2026-12-10T19:57:36.642Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "18e2959c-56ce-4eca-9dc7-58ab680995d3",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:54:01.866Z",
+          "finishedAt": "2026-12-10T19:57:36.642Z",
+          "error": null,
+          "summary": "T358 and T359 are implemented and checked, and nothing is committed. The web vitest project (279 tests), `eslint apps/web/src`, `format:check` and `typecheck` all pass. I did not run `vibe check --tier task`, so no cached task-tier pass was recorded.\n\n**T358**\n- PlayRoom.tsx now builds `matchTable`, `placeholder`, `endActions` and `render` (the old `shell` body) before it calls the entry.\n- `render` reads `status` (:94), `clock` (:95), `finalResult` (:100), `matchTable` (:105), `placeholder` (:117), `endActions` (:122), `warnings`, `connection`, `info` and `session`. All are declared above the entry call at :163. The placeholder rule moved into `render(parts, withPlaceholder)`, so what players see is unchanged.\n- The `ScreenContext` comment now says `act` and `onPlay` are stable. It names the Wall Go (boundary), Gomoku (link-auction), Shelf, Circuit and Garden entries as passing a per-render arrow that only their local `send` closures use.\n- `ScreenContext` has a new `finished` flag, filled from `status.finished`. The observation entry reads it instead of `view.stage === 'finished'`.\n\n**T359**\n- The ten own-screen games with a model-based selector (auction-mosaic, boundary, circuit, garden, gem-exchange, gradation, hold-bid, link-auction, shelf, symmetric) each have a `select.ts`. It imports only types from its model, and the model re-exports it, so tests and components keep their imports. The observation entry has no model selector to move.\n- The identical `seatOf` bodies now share `games/seat-select.ts` (`seatIdOf`). `gardenOf` keeps its own body because it also requires the player to be playing.\n- Bundle, measured with `vite build` into a scratch dir:\n  - Main `index-*.js` gzip fell from 204,428 B to 186,626 B (-17.8 kB); raw 642,491 B to 595,766 B.\n  - `영역 정산` is in the main chunk before (1 hit) and gone after (0 hits). It now sits in the WallGame lazy chunk.\n  - The build has 69 JS chunks before and after, and each own-screen game, including Spot the Difference, is still its own lazy chunk.\n- No game was left in its model for being too heavy.\n\n**Outside T359's touches:** PlayRoom.tsx's `holdBidOf` import now points at `hold-bid/select.ts`. Without that change the hold-bid model would stay in the main chunk. PlayRoom.tsx is in T358's touches, same lane.\n\nBoth task files have their acceptance ticked `[v]` and a result block written, with `- at:` left as \"pending host commit\". No agent checks apply to either task."
+        }
+      }
+    },
+    {
+      "sequence": 662,
+      "at": "2026-12-10T19:57:37.180Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "08c28e89-61cd-4960-adfe-c2f798d54c11",
+          "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-2",
+          "status": "reviewing",
+          "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+          "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+          "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
+          "createdAt": "2026-12-10T19:57:37.179Z"
+        }
+      }
+    },
+    {
+      "sequence": 663,
+      "at": "2026-12-10T19:57:39.560Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "81666c6d-5ead-455b-a603-f3b8cc54c4b0",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 2,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-12-10T19:57:39.560Z"
+        }
+      }
+    },
+    {
+      "sequence": 664,
+      "at": "2026-12-10T19:57:39.575Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "81666c6d-5ead-455b-a603-f3b8cc54c4b0",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 2,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-12-10T19:57:39.560Z"
+        }
+      }
+    },
+    {
+      "sequence": 665,
+      "at": "2026-12-10T20:00:01.100Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "08c28e89-61cd-4960-adfe-c2f798d54c11",
+          "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-2",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T358 and T359 meet acceptance at 57da5eee. The worker result records 279 focused web tests passing and the main chunk shrinking from 204,428 to 186,626 gzip bytes; the board records typecheck, format, and lint passing. The final gate remains with the coordinator host.",
+          "findings": [],
+          "commit": "57da5eee77e734c6b479fe06a4e4acfe998da7d2",
+          "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+          "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
+          "createdAt": "2026-12-10T19:57:37.179Z",
+          "finishedAt": "2026-12-10T20:00:01.099Z"
+        }
+      }
+    },
+    {
+      "sequence": 666,
+      "at": "2026-12-10T20:00:01.113Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "81666c6d-5ead-455b-a603-f3b8cc54c4b0",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 2,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:57:39.560Z",
+          "finishedAt": "2026-12-10T20:00:01.113Z",
+          "error": null,
+          "summary": "T358 and T359 meet acceptance at 57da5eee. The worker result records 279 focused web tests passing and the main chunk shrinking from 204,428 to 186,626 gzip bytes; the board records typecheck, format, and lint passing. The final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 667,
+      "at": "2026-12-10T20:00:01.148Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

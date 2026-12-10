@@ -1,5 +1,8 @@
 import type { MatchView } from '@archive/contracts';
 
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { holdBidOf } from './select.ts';
+
 /** The fields the hold-bid screen reads from the validated match payload. */
 export interface HoldBidView extends Pick<MatchView, 'turn' | 'groups'> {
   layout: 'hold-bid';
@@ -27,12 +30,6 @@ export const HOLD_BID_FRAMES = [
 
 type Frame = (typeof HOLD_BID_FRAMES)[number];
 export const holdBidFrame = (name: Frame) => HOLD_BID_FRAMES.indexOf(name);
-
-export function holdBidOf(match: MatchView | undefined): HoldBidView | undefined {
-  return match?.layout === 'hold-bid' && match.table
-    ? (match as unknown as HoldBidView)
-    : undefined;
-}
 
 export function mayHold(game: HoldBidView): boolean {
   return (

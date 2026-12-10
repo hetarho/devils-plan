@@ -3,7 +3,7 @@ import { Suspense, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { createCubeBoard } from '../games/cube-count/cube-board.ts';
 import { screenFor } from '../games/index.ts';
-import { holdBidOf } from '../games/hold-bid/hold-bid-model.ts';
+import { holdBidOf } from '../games/hold-bid/select.ts';
 import { SCREEN_ENTRIES } from '../games/screens.tsx';
 import type { GameAction, ScreenParts } from '../games/screens.tsx';
 import { MatchTable } from '../match/MatchTable.tsx';
@@ -99,9 +99,9 @@ export function PlayRoom({
   }
   const finalResult = status.finished ? resultModel(view) : undefined;
   // A game with a screen of its own is drawn by its entry; the generic match renderer takes the rest.
+  // Everything `render` reads is declared above the entry call, so an entry may call `shell` at once.
   const entry = screen?.kind === 'custom' ? SCREEN_ENTRIES[screen.id] : undefined;
-  const own = entry?.({ view, send: session.send, act, onPlay, shell });
-  const table =
+  const matchTable =
     match && view.gameId && screen?.kind === 'match' ? (
       <MatchTable
         key={`${view.code}/${String(matchId)}/${String(gameIndex)}`}
@@ -113,11 +113,12 @@ export function PlayRoom({
         info={info}
         createCube={createCubeBoard}
       />
-    ) : status.finished || own ? undefined : (
-      <p className="empty-list" role="status">
-        이 게임 화면은 이어지는 작업에서 옮겨 와요.
-      </p>
-    );
+    ) : undefined;
+  const placeholder = (
+    <p className="empty-list" role="status">
+      이 게임 화면은 이어지는 작업에서 옮겨 와요.
+    </p>
+  );
   const endActions = status.finished ? (
     <EndActionsPanel
       view={view}
@@ -127,7 +128,9 @@ export function PlayRoom({
       }}
     />
   ) : undefined;
-  function shell(parts?: ScreenParts): ReactNode {
+  /** `withPlaceholder` is true only when no entry drew anything and the game is still running. */
+  const render = (parts: ScreenParts | undefined, withPlaceholder: boolean): ReactNode => {
+    const table = matchTable ?? (withPlaceholder && !status.finished ? placeholder : undefined);
     return (
       <PlayShell
         status={status}
@@ -155,10 +158,16 @@ export function PlayRoom({
         }
       />
     );
-  }
+  };
+  const shell = (parts?: ScreenParts): ReactNode => render(parts, false);
+  const own = entry?.({ view, finished: status.finished, send: session.send, act, onPlay, shell });
   return (
     <PlayWarnings.Provider value={warnings}>
-      {own ? <Suspense fallback={shell()}>{own}</Suspense> : shell()}
+      {own ? (
+        <Suspense fallback={render(undefined, false)}>{own}</Suspense>
+      ) : (
+        render(undefined, true)
+      )}
     </PlayWarnings.Provider>
   );
 }

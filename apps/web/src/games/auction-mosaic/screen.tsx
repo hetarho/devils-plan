@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { auctionOf, seatOf } from './auction-model.ts';
+import { auctionOf, seatOf } from './select.ts';
 
 // Auction Bingo's screen too.
 const AuctionGame = lazy(() =>

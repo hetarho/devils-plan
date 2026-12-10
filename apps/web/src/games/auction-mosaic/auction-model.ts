@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { auctionOf, seatOf } from './select.ts';
 
 // What Auction Bingo's screen decides from the table a seat is sent, as plain data (GAMES-16, DESIGN-7): which squares
 // of a card sit on a finished line, the coins of a stack, the words on a lot, a seat and a phase. Ported from the
@@ -81,25 +82,6 @@ export type AuctionAction =
   | { type: 'bid' }
   | { type: 'redeem' }
   | { type: 'pass' };
-
-/** The game's table as the room view carries it, or undefined when the view holds another game's. */
-export function auctionOf(view: RoomView): AuctionView | undefined {
-  const match = view.match;
-  const table = match?.table as AuctionTable | undefined;
-  if (!match || !table || !Array.isArray(table.card) || !Array.isArray(table.record)) {
-    return undefined;
-  }
-  return match as unknown as AuctionView;
-}
-
-/**
- * My seat at the table: the engine names its seats by their place at the table, not by the room's player IDs, and a
- * name is unique in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, game: AuctionView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && game.table.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
 
 export const PHASE: Record<AuctionPhase, string> = {
   tag: '이름표 넣기',

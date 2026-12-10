@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { gardenOf } from './select.ts';
 
 // What Garden's screen decides from the park a seat is sent, as plain data (GAMES-12, DESIGN-7): the park and the tile
 // silhouettes, whether a tile or an installation fits, the points a placement would earn, and the words of the tray.
@@ -335,18 +336,6 @@ export type GardenMove =
   | { action: 'share-offer'; points: number }
   | { action: 'share-accept' }
   | { action: 'share-even' };
-
-/** The park and the room turn the move is sent under, or undefined when the view holds no Garden stage. */
-export function gardenOf(view: RoomView): { park: Park; turn: string; selfId: string } | undefined {
-  const match = view.match;
-  const park = match?.garden as Park | undefined;
-  if (!match || !park || !Array.isArray(park.seats) || !Array.isArray(park.placements)) {
-    return undefined;
-  }
-  const player = view.players.find((entry) => entry.id === view.selfId && entry.playing);
-  const selfId = (player && park.seats.find((seat) => seat.name === player.name)?.id) ?? '';
-  return { park, turn: match.turn, selfId };
-}
 
 /** Choices 6-8 are made by everyone at once on their own screen. */
 export const TOGETHER: ReadonlySet<string> = new Set([

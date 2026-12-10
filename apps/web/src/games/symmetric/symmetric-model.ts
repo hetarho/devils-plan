@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { symmetricOf } from './select.ts';
 
 // What Symmetry Puzzle's screen decides from the bench a seat is sent, as plain data (GAMES-19, DESIGN-8): the pose a
 // piece is held to on the bench, the snap aid that settles a released piece edge to edge or corner to corner, and what
@@ -76,15 +77,6 @@ export const INSTRUCTIONS =
 export const HINT_PICK = '조각을 선택하세요';
 export const HINT_WORK = '조각을 끌어 옮기고 둥근 손잡이로 돌리세요.';
 export const WAITING = '참가자들이 대칭 퍼즐을 조립하고 있어요.';
-
-/** The game's view as the room view carries it, or undefined when the view holds another game's. */
-export function symmetricOf(view: RoomView): SymmetricView | undefined {
-  const match = view.match;
-  const bench = match?.bench as Bench | undefined;
-  const boards = match?.boards;
-  if (!match || !Array.isArray(boards) || (bench && !Array.isArray(bench.pieces))) return undefined;
-  return match as unknown as SymmetricView;
-}
 
 export const helpText = (view: SymmetricView): string =>
   Array.isArray(view.help) ? view.help.join(' ') : (view.help ?? '');

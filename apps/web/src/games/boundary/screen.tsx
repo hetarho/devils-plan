@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
 import { aiLabel } from '../../screens/screen-logic.ts';
-import { aiLabelsOf, seatOf, wallOf } from './wall-model.ts';
+import { aiLabelsOf, seatOf, wallOf } from './select.ts';
 
 // Wall Go's screen comes down only with its own game.
 const WallGame = lazy(() =>

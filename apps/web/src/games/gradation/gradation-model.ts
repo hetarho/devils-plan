@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { gradationOf, seatOf } from './select.ts';
 
 // What Gradation's screen decides from the table a seat is sent, as plain data (T322, DESIGN-17, DESIGN-7): which
 // picture each cup takes, what the stand shows, what the dock offers in each phase and the accessible names. The room
@@ -60,24 +61,6 @@ export type GradationAction =
   | { type: 'remove'; index: number }
   | { type: 'lock' }
   | { type: 'cup'; index: number; slot: 'table' };
-
-/** The game's table as the room view carries it, or undefined when the view holds another game's. */
-export function gradationOf(view: RoomView): GradationView | undefined {
-  const match = view.match;
-  const table = match?.table as GradationTable | undefined;
-  if (!match || !table || !Array.isArray(table.pair) || !Array.isArray(table.stand))
-    return undefined;
-  return match as unknown as GradationView;
-}
-
-/**
- * My seat at the table: the engine names its seats by their place, not by the room's player IDs, and a name is unique
- * in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, game: GradationView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && game.table.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
 
 export const shadeOf = (cup: number): number => Math.min(cup, CUPS - 1 - cup);
 export const shadeName = (cup: number): string => SHADES[shadeOf(cup)] ?? '';
