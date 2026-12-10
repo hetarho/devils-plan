@@ -236,7 +236,6 @@ function scheme(game: WallState, seat: WallSeat): { move: Move; edge: string } {
   return pick(game.rng, level === 'easy' ? near.slice(0, Math.ceil(options.length / 2)) : near);
 }
 
-
 // The `expert` placement value of a pawn on an open cell: the cells its seat reaches first minus the largest rival's,
 // less a tenth of its distance from the centre (GAMES-14, ADMIN-8).
 export function placementValue(game: WallState, seat: WallSeat, cell: number): number {

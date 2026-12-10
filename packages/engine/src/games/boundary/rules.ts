@@ -139,7 +139,12 @@ function advanceSetup(game: WallState, now: Millis): void {
 }
 
 /** Plays one move; returns true, or a refusal reason (an empty one for the generic refusal). */
-export function play(game: WallState, id: string, move: WallAction | null, now: Millis): true | string {
+export function play(
+  game: WallState,
+  id: string,
+  move: WallAction | null,
+  now: Millis,
+): true | string {
   if (game.phase === 'finished' || !move || typeof move !== 'object') return '';
   const seat = actor(game);
   if (seat.id !== id || seat.left) return '내 차례가 되면 말을 움직일 수 있어요.';
@@ -195,7 +200,6 @@ export function play(game: WallState, id: string, move: WallAction | null, now: 
   }
   return '';
 }
-
 
 export function advanceBoard(game: WallState, now: Millis): void {
   while (game.dueAt !== null && now >= game.dueAt) {
@@ -274,4 +278,3 @@ export function create(
   schedule(game, now);
   return game;
 }
-

@@ -292,7 +292,12 @@ export function classicChoices(seat: WallSeat, walls: WallSet, pieces: readonly 
   return moves;
 }
 
-export function choices(game: WallState, seat: WallSeat, walls: WallSet, pieces: readonly Pawn[]): Move[] {
+export function choices(
+  game: WallState,
+  seat: WallSeat,
+  walls: WallSet,
+  pieces: readonly Pawn[],
+): Move[] {
   if (isClassic(game)) return classicChoices(seat, walls, pieces);
   const occupied = new Set(pieces.map((piece) => piece.cell));
   const paths = new Map<string, Move>();
@@ -406,7 +411,6 @@ export function territory(game: WallState, walls: WallSet, pieces: readonly Pawn
 
 export const territoryNow = (game: WallState): TerritoryMap =>
   territory(game, new Set(game.walls), game.pieces);
-
 
 export const playingIds = (game: WallState): string[] =>
   game.seats.filter((other) => playing(game, other)).map((other) => other.id);
