@@ -39,5 +39,5 @@
 | cohesion | 6 | 15 | 15 | 0 | 0 | 0 | 0 | 2026-12-10T20:29:59.944Z | [history](work/cohesion.json) |
 
 ## next
-- inspect work board for remaining tasks
-- inspect work board for remaining tasks (self-improve cohesion work group: T354, T358–T361)
+- no runnable task: resolve blocked, parked or deps
+- review/cohesion-261211 F12 is the next behaviour-preserving cohesion candidate; F14 and F15 wait for the owner
