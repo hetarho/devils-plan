@@ -43,7 +43,7 @@
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 10 | 3 | 7 | 0 | 2 | 5 | 2026-12-10T18:48:48.152Z | [history](work/cohesion.json) |
+| cohesion | 6 | 10 | 3 | 7 | 0 | 2 | 5 | 2026-12-10T18:50:29.608Z | [history](work/cohesion.json) |
 
 ## next
 - inspect work board for remaining tasks

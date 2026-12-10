@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T18:48:48.152Z",
-  "sourceCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+  "snapshotAt": "2026-12-10T18:50:29.608Z",
+  "sourceCommit": "cd36c839f71b49003590546c05a78650cb505eed",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -354,7 +354,7 @@
       "T356",
       "T357"
     ],
-    "runner": {
+    "lastRun": {
       "id": "69b81386-ebfd-40b0-80ae-29515a156a0b",
       "adapter": "builtin",
       "providers": {
@@ -377,6 +377,45 @@
         }
       ],
       "startedAt": "2026-12-10T18:39:09.951Z",
+      "stoppedAt": "2026-12-10T18:50:27.992Z",
+      "dispatched": 16,
+      "outcome": "needs-attention",
+      "failures": [
+        {
+          "attempt": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+          "role": "worker",
+          "error": "T348: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        },
+        {
+          "attempt": "bfae9f09-4437-4db2-b900-f7c5fae5a8a2",
+          "role": "worker",
+          "error": "T352: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        },
+        {
+          "attempt": "8e49598e-e593-437c-8f67-38950b44902a",
+          "role": "worker",
+          "error": "T350: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        },
+        {
+          "attempt": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
+          "role": "worker",
+          "error": "T354의 display 진입점과 런타임 import 전환을 구현했습니다. 메인 번들은 722.55 kB / gzip 237.21 kB에서 643.52 kB / gzip 207.24 kB로 줄었고, 지정된 경고와 문자열이 사라졌습니다. 태스크 검사와 spec lint는 통과했습니다. 다만 범위 밖인 spot-diff/spot-model.ts에 타입 전용 루트 import가 남아 있어 해당 파일에 한해 lint 예외를 두었습니다. 따라서 모든 비테스트 파일에서 루트 import를 금지하는 acceptance는 미충족입니다. 결과와 한계를 태스크 파일에 기록했습니다."
+        },
+        {
+          "attempt": "7598372a-81da-4620-9fc2-869dd008e99f",
+          "submissionId": "ecf5bce9-d6a0-4534-af79-694b7a6de302",
+          "commit": "aa0801949489482a4f25d0991e33577a7bde7fd9",
+          "role": "integration",
+          "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
+        },
+        {
+          "attempt": "eab283c6-f28f-49bd-934e-b04c47eb86f1",
+          "submissionId": "f3ce165c-aae4-43e7-a350-4f40b5346a62",
+          "commit": "3c194774d93554dca13cd4d3cc33beaef5e94ec9",
+          "role": "integration",
+          "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
+        }
+      ],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -736,6 +775,7 @@
       "submittedAt": "2026-12-10T18:43:24.776Z",
       "integratedCommit": "9aff94a56abc40fd926c53371f094f2c91fa9cbe",
       "integratedAt": "2026-12-10T18:45:20.962Z",
+      "cleanedAt": "2026-12-10T18:50:21.547Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1028,6 +1068,7 @@
       "submittedAt": "2026-12-10T18:42:18.862Z",
       "integratedCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
       "integratedAt": "2026-12-10T18:46:53.442Z",
+      "cleanedAt": "2026-12-10T18:50:24.656Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1131,6 +1172,9 @@
       "submittedBase": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
       "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
       "submittedAt": "2026-12-10T18:48:24.254Z",
+      "integratedCommit": "cd36c839f71b49003590546c05a78650cb505eed",
+      "integratedAt": "2026-12-10T18:50:15.361Z",
+      "cleanedAt": "2026-12-10T18:50:27.978Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1291,6 +1335,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-10T18:48:23.718Z",
           "finishedAt": "2026-12-10T18:48:24.117Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T18:48:50.161Z",
+          "finishedAt": "2026-12-10T18:50:15.082Z"
         }
       ]
     }
@@ -5890,6 +5941,197 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 486,
+      "at": "2026-12-10T18:50:15.162Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T18:48:50.161Z",
+            "finishedAt": "2026-12-10T18:50:15.082Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 487,
+      "at": "2026-12-10T18:50:15.361Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cd36c839f71b49003590546c05a78650cb505eed",
+        "integratedAt": "2026-12-10T18:50:15.361Z"
+      }
+    },
+    {
+      "sequence": 488,
+      "at": "2026-12-10T18:50:18.492Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "69770570-dce3-416e-b18a-c6b86c1ca2b8",
+      "taskId": "T353",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 489,
+      "at": "2026-12-10T18:50:21.547Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "69770570-dce3-416e-b18a-c6b86c1ca2b8",
+      "taskId": "T353",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T18:50:21.547Z"
+      }
+    },
+    {
+      "sequence": 490,
+      "at": "2026-12-10T18:50:21.576Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 491,
+      "at": "2026-12-10T18:50:24.657Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T18:50:24.656Z"
+      }
+    },
+    {
+      "sequence": 492,
+      "at": "2026-12-10T18:50:24.681Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 493,
+      "at": "2026-12-10T18:50:27.978Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T18:50:27.978Z"
+      }
+    },
+    {
+      "sequence": 494,
+      "at": "2026-12-10T18:50:27.992Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T18:39:09.951Z",
+          "stoppedAt": "2026-12-10T18:50:27.992Z",
+          "dispatched": 16,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+              "role": "worker",
+              "error": "T348: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            },
+            {
+              "attempt": "bfae9f09-4437-4db2-b900-f7c5fae5a8a2",
+              "role": "worker",
+              "error": "T352: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            },
+            {
+              "attempt": "8e49598e-e593-437c-8f67-38950b44902a",
+              "role": "worker",
+              "error": "T350: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            },
+            {
+              "attempt": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
+              "role": "worker",
+              "error": "T354의 display 진입점과 런타임 import 전환을 구현했습니다. 메인 번들은 722.55 kB / gzip 237.21 kB에서 643.52 kB / gzip 207.24 kB로 줄었고, 지정된 경고와 문자열이 사라졌습니다. 태스크 검사와 spec lint는 통과했습니다. 다만 범위 밖인 spot-diff/spot-model.ts에 타입 전용 루트 import가 남아 있어 해당 파일에 한해 lint 예외를 두었습니다. 따라서 모든 비테스트 파일에서 루트 import를 금지하는 acceptance는 미충족입니다. 결과와 한계를 태스크 파일에 기록했습니다."
+            },
+            {
+              "attempt": "7598372a-81da-4620-9fc2-869dd008e99f",
+              "submissionId": "ecf5bce9-d6a0-4534-af79-694b7a6de302",
+              "commit": "aa0801949489482a4f25d0991e33577a7bde7fd9",
+              "role": "integration",
+              "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
+            },
+            {
+              "attempt": "eab283c6-f28f-49bd-934e-b04c47eb86f1",
+              "submissionId": "f3ce165c-aae4-43e7-a350-4f40b5346a62",
+              "commit": "3c194774d93554dca13cd4d3cc33beaef5e94ec9",
+              "role": "integration",
+              "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
