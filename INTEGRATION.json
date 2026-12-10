@@ -3535,8 +3535,8 @@
       "branch": "gusta-session-start-hwdir-3d22aa9b",
       "head": "c630064ddb40f20fb63249be4131522d47901514",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-10T08:45:56.320Z",
+      "status": "landed",
+      "at": "2026-12-10T08:46:07.406Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
@@ -3824,7 +3824,7 @@
       ],
       "verificationCommands": [],
       "reason": "agent-checks-not-run",
-      "landed": "2a45a264cbaab69c6042a1af7647dbf406159138",
+      "landed": "c630064ddb40f20fb63249be4131522d47901514",
       "hold": {
         "token": "ae44dc47-8c48-4b86-b2de-4ce3902d639e",
         "checks": [
@@ -3833,9 +3833,9 @@
         "at": "2026-12-10T06:34:26.626Z"
       },
       "reconciled": {
-        "at": "2026-12-10T06:34:26.626Z",
+        "at": "2026-12-10T08:46:07.406Z",
         "from": "paused",
-        "reason": "head d7cdc22e landed on main 25c53cab by owner's direct push (261210)",
+        "reason": "T347 a6705500 and T346 c630064d pushed to main by the owner's push-first rule (261210); pnpm test passed on both, CI read after",
         "verified": false
       }
     },
