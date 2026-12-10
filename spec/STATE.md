@@ -26,8 +26,7 @@
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
-| T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 
 ## next
-- gusta-implement-task T273
+- no runnable task: resolve blocked, parked or deps
