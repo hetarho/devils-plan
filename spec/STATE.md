@@ -42,6 +42,10 @@
 | T355 | Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts | ARCH | - | todo | - |
 | T356 | Match art: move per-game art rules out of match-art.ts into the games' folders | ARCH | - | todo | - |
 | T357 | Calibration: measure several values of one knob in a single command | ARCH | - | todo | - |
+| T358 | Web screen entries: make the placeholder and identity contract explicit | ARCH | - | todo | web-screens-2 |
+| T359 | Web: screen entries import small selector modules, so game models leave the first download | ARCH | T358 | todo | web-screens-2 |
+| T360 | Engine tests: golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자 | ARCH | - | todo | - |
+| T361 | 하나와 스물 engine: split cards, bots and the view out of hi-lo.ts | ARCH | T360 | todo | - |
 
 ## next
-- gusta-implement-task T348 (self-improve cohesion work group: T348–T357)
+- inspect work board for remaining tasks (self-improve cohesion work group: T354, T358–T361)
