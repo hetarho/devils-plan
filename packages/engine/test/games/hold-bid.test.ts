@@ -16,6 +16,18 @@ import { loadEngine } from '../../src/registry.ts';
 import { createRng } from '../../src/rng.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 
+import { expectGolden } from '../golden.ts';
+import { asRecorded, goldenRecords, recordName } from './replay.ts';
+
+describe('hold-bid golden records', () => {
+  it.each(goldenRecords('hold-bid').map((record) => [recordName(record), record] as const))(
+    'reproduces %s',
+    (_name, record) => {
+      expectGolden(asRecorded(engine), record);
+    },
+  );
+});
+
 const { gatherMs, countMs, budgetMs, tenthMs, resultMs, auctions } = HOLD_BID;
 /** Where the count begins and ends in the first auction, which opens at time 0. */
 const COUNT_AT = gatherMs;

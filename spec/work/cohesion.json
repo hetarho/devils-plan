@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T20:00:03.624Z",
-  "sourceCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+  "snapshotAt": "2026-12-10T20:04:49.054Z",
+  "sourceCommit": "18e8978ad2d44bc74b5c6a89391aa5af6105b0a5",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -449,20 +449,14 @@
   },
   "summary": {
     "total": 14,
-    "completed": 12,
-    "remaining": 2,
+    "completed": 13,
+    "remaining": 1,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T360",
-      "title": "Engine tests: golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T361",
       "title": "하나와 스물 engine: split cards, bots and the view out of hi-lo.ts",
@@ -1714,7 +1708,7 @@
       "contributors": [
         "ef9455f2-c4c3-4680-8fcb-db89fd010034/worker-1"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-10T19:53:53.173Z",
       "startCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
@@ -1730,17 +1724,35 @@
         "slot": 1,
         "provider": "claude",
         "model": "haiku",
-        "status": "running",
-        "startedAt": "2026-12-10T19:56:09.800Z"
+        "status": "finished",
+        "startedAt": "2026-12-10T19:56:09.800Z",
+        "finishedAt": "2026-12-10T20:04:46.499Z",
+        "error": null,
+        "summary": "Approved. T360 at 7f658cde, checked against base fe5aef37 and ARCH-7/ARCH-11: the diff is the 3 record tests, 3 golden fixtures, 3 replay blocks in the game test files, and the T360 result text. Nothing under packages/engine/src changed and no ENGINE_VERSION moved. Each recorder follows the golden-record.ts recipe. It plays two shapes (3 seats with easy bots, 4 seats with hard bots) through create, act and advance only. It is skipped unless GOLDEN_WRITE=<id>. Each replay is the `goldenRecords(id)` + `expectGolden(asRecorded(engine), record)` block in boundary.test.ts's form. My own checks, all in memory with nothing written to the repo: (1) I re-ran each committed recorder with writeGolden swapped for a capture. All three give JSON and gzip bytes identical to the committed fixtures, so the later lint-fix edits did not make the recorders stale. (2) I replayed all six records against the engines. They reproduce in 5–38 ms each, so there is no timeout risk, and a record with another seed is rejected. (3) Every record ends in `finished` with a result in the same shape as the older fixtures. (4) Fixture sizes of 27,007, 17,509 and 10,233 bytes sit inside the existing range of 1.9–188 KB. (5) `prettier --check` on the six changed TS files passes (run with the main checkout's prettier). (6) `git status --porcelain` stayed clean throughout. Not run by me: vitest, tsc and eslint, because this review worktree has no node_modules. I rely on the worker's evidence for typecheck, lint and 102 passing tests, and leave `pnpm test` to the host gate. The worker could not show 'git status clean after a normal run' while its edits were uncommitted. Statically, nothing writes without GOLDEN_WRITE, so please check `git status --porcelain` once after the host's `pnpm test`. The two findings below are optional P3 and do not block."
       },
       "review": {
         "id": "803295fe-6502-4fee-a76f-77f7cdf4afa9",
         "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-1",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Approved. T360 at 7f658cde, checked against base fe5aef37 and ARCH-7/ARCH-11: the diff is the 3 record tests, 3 golden fixtures, 3 replay blocks in the game test files, and the T360 result text. Nothing under packages/engine/src changed and no ENGINE_VERSION moved. Each recorder follows the golden-record.ts recipe. It plays two shapes (3 seats with easy bots, 4 seats with hard bots) through create, act and advance only. It is skipped unless GOLDEN_WRITE=<id>. Each replay is the `goldenRecords(id)` + `expectGolden(asRecorded(engine), record)` block in boundary.test.ts's form. My own checks, all in memory with nothing written to the repo: (1) I re-ran each committed recorder with writeGolden swapped for a capture. All three give JSON and gzip bytes identical to the committed fixtures, so the later lint-fix edits did not make the recorders stale. (2) I replayed all six records against the engines. They reproduce in 5–38 ms each, so there is no timeout risk, and a record with another seed is rejected. (3) Every record ends in `finished` with a result in the same shape as the older fixtures. (4) Fixture sizes of 27,007, 17,509 and 10,233 bytes sit inside the existing range of 1.9–188 KB. (5) `prettier --check` on the six changed TS files passes (run with the main checkout's prettier). (6) `git status --porcelain` stayed clean throughout. Not run by me: vitest, tsc and eslint, because this review worktree has no node_modules. I rely on the worker's evidence for typecheck, lint and 102 passing tests, and leave `pnpm test` to the host gate. The worker could not show 'git status clean after a normal run' while its edits were uncommitted. Statically, nothing writes without GOLDEN_WRITE, so please check `git status --porcelain` once after the host's `pnpm test`. The two findings below are optional P3 and do not block.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/test/games/hi-lo.record.test.ts:1",
+            "message": "Same in hold-bid.record.test.ts and lone-number.record.test.ts. 13 of the 14 older recorders open with a short comment: fixture path, task, what seat 0 plays, and the `GOLDEN_WRITE=<id> pnpm vitest run …` command. These three have none. Seat 0's plan is not obvious from the code. hold-bid: seat 0 presses once and never lets go, so it spends its whole budget in auction 1 and auctions 2–19 are computers only. lone-number: seat 0 puts out 1 and 2 in round 1 only. hi-lo: seat 0 only checks or calls. A two-line header would let the next re-record keep the same shape."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/test/games/hold-bid.record.test.ts:32",
+            "message": "Coverage note, optional. Replaying the fixtures under V8 coverage shows the golden replay never reaches the human `release` act (hold-bid.ts:551-560), the human `keep` act (lone-number.ts:438-444 via lone-number.record.test.ts:32) or any human rejection after the probe. For hi-lo it never reaches a bot fold (hi-lo.ts:542), a swing submit (hi-lo.ts:559-561), fold settlement (hi-lo.ts:765-776) or a human raise, fold, discard or submit. Unit tests already cover these (hold-bid.test.ts release cases; hi-lo.test.ts fold, raise and swing tests), and the acceptance asks only for two shapes through public actions, so this does not block T360. It matters for T361, which moves botBet and botSubmit into hi-lo/bot.ts. T361's byte-identity evidence for those branches then rests on the unit tests and its simulate.ts comparison, not on this replay. One extra scripted action each, plus a re-record, would make the replay pin them."
+          }
+        ],
         "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
         "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
         "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
-        "createdAt": "2026-12-10T19:56:07.653Z"
+        "createdAt": "2026-12-10T19:56:07.653Z",
+        "finishedAt": "2026-12-10T20:04:46.484Z"
       },
       "steps": [
         {
@@ -1785,6 +1797,8 @@
       "submittedBase": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
       "submissionId": "2c874c45-45d1-4b1c-9523-7a18704d96de",
       "submittedAt": "2026-12-10T19:57:36.624Z",
+      "integratedCommit": "18e8978ad2d44bc74b5c6a89391aa5af6105b0a5",
+      "integratedAt": "2026-12-10T20:01:32.236Z",
       "risk": null,
       "dispatch": {
         "id": "81666c6d-5ead-455b-a603-f3b8cc54c4b0",
@@ -1843,6 +1857,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T19:57:11.941Z",
           "finishedAt": "2026-12-10T19:57:36.487Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T20:00:05.736Z",
+          "finishedAt": "2026-12-10T20:01:31.958Z"
         }
       ]
     }
@@ -12310,6 +12331,123 @@
         "T358",
         "T359"
       ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 668,
+      "at": "2026-12-10T20:01:32.042Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T20:00:05.736Z",
+            "finishedAt": "2026-12-10T20:01:31.958Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 669,
+      "at": "2026-12-10T20:01:32.236Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "62082603-d492-4bbe-8487-e36b61258045",
+      "taskId": "T359",
+      "tasks": [
+        "T358",
+        "T359"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "18e8978ad2d44bc74b5c6a89391aa5af6105b0a5",
+        "integratedAt": "2026-12-10T20:01:32.236Z"
+      }
+    },
+    {
+      "sequence": 670,
+      "at": "2026-12-10T20:04:46.484Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "803295fe-6502-4fee-a76f-77f7cdf4afa9",
+          "owner": "ef9455f2-c4c3-4680-8fcb-db89fd010034/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Approved. T360 at 7f658cde, checked against base fe5aef37 and ARCH-7/ARCH-11: the diff is the 3 record tests, 3 golden fixtures, 3 replay blocks in the game test files, and the T360 result text. Nothing under packages/engine/src changed and no ENGINE_VERSION moved. Each recorder follows the golden-record.ts recipe. It plays two shapes (3 seats with easy bots, 4 seats with hard bots) through create, act and advance only. It is skipped unless GOLDEN_WRITE=<id>. Each replay is the `goldenRecords(id)` + `expectGolden(asRecorded(engine), record)` block in boundary.test.ts's form. My own checks, all in memory with nothing written to the repo: (1) I re-ran each committed recorder with writeGolden swapped for a capture. All three give JSON and gzip bytes identical to the committed fixtures, so the later lint-fix edits did not make the recorders stale. (2) I replayed all six records against the engines. They reproduce in 5–38 ms each, so there is no timeout risk, and a record with another seed is rejected. (3) Every record ends in `finished` with a result in the same shape as the older fixtures. (4) Fixture sizes of 27,007, 17,509 and 10,233 bytes sit inside the existing range of 1.9–188 KB. (5) `prettier --check` on the six changed TS files passes (run with the main checkout's prettier). (6) `git status --porcelain` stayed clean throughout. Not run by me: vitest, tsc and eslint, because this review worktree has no node_modules. I rely on the worker's evidence for typecheck, lint and 102 passing tests, and leave `pnpm test` to the host gate. The worker could not show 'git status clean after a normal run' while its edits were uncommitted. Statically, nothing writes without GOLDEN_WRITE, so please check `git status --porcelain` once after the host's `pnpm test`. The two findings below are optional P3 and do not block.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/test/games/hi-lo.record.test.ts:1",
+              "message": "Same in hold-bid.record.test.ts and lone-number.record.test.ts. 13 of the 14 older recorders open with a short comment: fixture path, task, what seat 0 plays, and the `GOLDEN_WRITE=<id> pnpm vitest run …` command. These three have none. Seat 0's plan is not obvious from the code. hold-bid: seat 0 presses once and never lets go, so it spends its whole budget in auction 1 and auctions 2–19 are computers only. lone-number: seat 0 puts out 1 and 2 in round 1 only. hi-lo: seat 0 only checks or calls. A two-line header would let the next re-record keep the same shape."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/test/games/hold-bid.record.test.ts:32",
+              "message": "Coverage note, optional. Replaying the fixtures under V8 coverage shows the golden replay never reaches the human `release` act (hold-bid.ts:551-560), the human `keep` act (lone-number.ts:438-444 via lone-number.record.test.ts:32) or any human rejection after the probe. For hi-lo it never reaches a bot fold (hi-lo.ts:542), a swing submit (hi-lo.ts:559-561), fold settlement (hi-lo.ts:765-776) or a human raise, fold, discard or submit. Unit tests already cover these (hold-bid.test.ts release cases; hi-lo.test.ts fold, raise and swing tests), and the acceptance asks only for two shapes through public actions, so this does not block T360. It matters for T361, which moves botBet and botSubmit into hi-lo/bot.ts. T361's byte-identity evidence for those branches then rests on the unit tests and its simulate.ts comparison, not on this replay. One extra scripted action each, plus a re-record, would make the replay pin them."
+            }
+          ],
+          "commit": "7f658cde5d721a52884a947ed013fe676864bbd3",
+          "baseCommit": "fe5aef3719c183fc2771e4a4d898c49d1b2021a4",
+          "submissionId": "0808f416-fa45-4686-a95e-785716832f97",
+          "createdAt": "2026-12-10T19:56:07.653Z",
+          "finishedAt": "2026-12-10T20:04:46.484Z"
+        }
+      }
+    },
+    {
+      "sequence": 671,
+      "at": "2026-12-10T20:04:46.499Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "0ec9b0b5-df84-48cf-9b03-a5751cc3e5ad",
+          "runner": "ef9455f2-c4c3-4680-8fcb-db89fd010034",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:56:09.800Z",
+          "finishedAt": "2026-12-10T20:04:46.499Z",
+          "error": null,
+          "summary": "Approved. T360 at 7f658cde, checked against base fe5aef37 and ARCH-7/ARCH-11: the diff is the 3 record tests, 3 golden fixtures, 3 replay blocks in the game test files, and the T360 result text. Nothing under packages/engine/src changed and no ENGINE_VERSION moved. Each recorder follows the golden-record.ts recipe. It plays two shapes (3 seats with easy bots, 4 seats with hard bots) through create, act and advance only. It is skipped unless GOLDEN_WRITE=<id>. Each replay is the `goldenRecords(id)` + `expectGolden(asRecorded(engine), record)` block in boundary.test.ts's form. My own checks, all in memory with nothing written to the repo: (1) I re-ran each committed recorder with writeGolden swapped for a capture. All three give JSON and gzip bytes identical to the committed fixtures, so the later lint-fix edits did not make the recorders stale. (2) I replayed all six records against the engines. They reproduce in 5–38 ms each, so there is no timeout risk, and a record with another seed is rejected. (3) Every record ends in `finished` with a result in the same shape as the older fixtures. (4) Fixture sizes of 27,007, 17,509 and 10,233 bytes sit inside the existing range of 1.9–188 KB. (5) `prettier --check` on the six changed TS files passes (run with the main checkout's prettier). (6) `git status --porcelain` stayed clean throughout. Not run by me: vitest, tsc and eslint, because this review worktree has no node_modules. I rely on the worker's evidence for typecheck, lint and 102 passing tests, and leave `pnpm test` to the host gate. The worker could not show 'git status clean after a normal run' while its edits were uncommitted. Statically, nothing writes without GOLDEN_WRITE, so please check `git status --porcelain` once after the host's `pnpm test`. The two findings below are optional P3 and do not block."
+        }
+      }
+    },
+    {
+      "sequence": 672,
+      "at": "2026-12-10T20:04:46.533Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "1134b084-dccb-4813-b482-1f3090763b1f",
+      "taskId": "T360",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -17,6 +17,18 @@ import { GAME_LEVELS } from '../../src/levels.ts';
 import { loadEngine } from '../../src/registry.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 
+import { expectGolden } from '../golden.ts';
+import { asRecorded, goldenRecords, recordName } from './replay.ts';
+
+describe('hi-lo golden records', () => {
+  it.each(goldenRecords('hi-lo').map((record) => [recordName(record), record] as const))(
+    'reproduces %s',
+    (_name, record) => {
+      expectGolden(asRecorded(engine), record);
+    },
+  );
+});
+
 const seatsOf = (count: number, level?: BotLevel): SeatInfo[] =>
   Array.from({ length: count }, (_, index) => ({
     name: `자리${String(index + 1)}`,
