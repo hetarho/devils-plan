@@ -4936,11 +4936,11 @@
       "branch": "gusta-session-start-rest-d41d6b19",
       "head": "c935d2daef756cbadda06fdd9cc940e80085248d",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-10T09:01:44.300Z",
+      "status": "paused",
+      "at": "2026-12-10T09:01:46.928Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "needs-sketch"
+      "reason": "session-ended"
     }
   },
   "gate": null,
