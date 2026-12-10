@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { holdBidOf } from './hold-bid-model.ts';
+import { holdBidOf } from './select.ts';
 
 const HoldBidGame = lazy(() =>
   import('./HoldBidGame.tsx').then((module) => ({ default: module.HoldBidGame })),

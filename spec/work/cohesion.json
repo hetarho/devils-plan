@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T20:24:24.897Z",
-  "sourceCommit": "977985d482c55e857e5bb6fb53f418eee30bc1d6",
+  "snapshotAt": "2026-12-10T20:28:18.004Z",
+  "sourceCommit": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -883,6 +883,32 @@
       "T361",
       "T362"
     ],
+    "runner": {
+      "id": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-10T20:24:42.107Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "c37de6ef-c22f-4e93-b304-549cf29c40af",
       "adapter": "builtin",
@@ -922,21 +948,14 @@
   },
   "summary": {
     "total": 15,
-    "completed": 14,
-    "remaining": 1,
+    "completed": 15,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T362",
-      "title": "Engine import boundary: close the lint gaps the T354/T359 review found",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
@@ -2508,27 +2527,67 @@
         "T362"
       ],
       "lane": null,
-      "owner": "c37de6ef-c22f-4e93-b304-549cf29c40af/worker-1",
+      "owner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/worker-1",
       "contributors": [
-        "c37de6ef-c22f-4e93-b304-549cf29c40af/worker-1"
+        "c37de6ef-c22f-4e93-b304-549cf29c40af/worker-1",
+        "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/worker-1"
       ],
-      "status": "blocked",
-      "reason": "T362: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-10T20:23:07.580Z",
       "startCommit": "977985d482c55e857e5bb6fb53f418eee30bc1d6",
+      "verifiedCommit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+      "submittedBase": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
+      "submissionId": "0bfd3416-dbec-44fd-a3f5-37c9eb1d4101",
+      "submittedAt": "2026-12-10T20:25:51.940Z",
+      "risk": null,
       "dispatch": {
-        "id": "922cc1da-74ee-4be1-ab21-c6673c02e53e",
-        "runner": "c37de6ef-c22f-4e93-b304-549cf29c40af",
-        "role": "worker",
+        "id": "231d5e0b-c8a5-4df4-a82d-314db2f30e01",
+        "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "sonnet",
+        "provider": "codex",
+        "model": "gpt-6-luna",
         "status": "finished",
-        "startedAt": "2026-12-10T20:23:11.430Z",
-        "finishedAt": "2026-12-10T20:24:22.470Z",
-        "error": "T362: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
-        "summary": "Both new lint restrictions fire, and the screen and test changes are in. I did not edit the T362 task file, so the acceptance boxes and result block are unchecked and the host should fill them in.\n\n- **Contracts rule:** in `eslint.config.mjs`, non-test files in `packages/contracts/src` now forbid runtime imports of `@archive/engine`. Type-only imports stay allowed.\n- **Web rule:** in non-test files under `apps/web/src`, any `@archive/engine/*` subpath other than `display` is forbidden. The `SpotGame.tsx` and `spot-model.ts` exceptions are unchanged.\n- **Hold-bid screen:** `apps/web/src/games/hold-bid/screen.tsx` imports `holdBidOf` from `./select.ts`.\n- **Contracts test:** `packages/contracts/src/index.test.ts` asserts `CONTRACTS_ENGINE` equals the engine's `ENGINE_PACKAGE`. `index.ts` is untouched.\n\nProbe outputs, each run with `pnpm exec eslint --stdin --stdin-filename <real path>`:\n\n| Probe | File | Output |\n|---|---|---|\n| runtime `import { x } from '@archive/engine'` | `packages/contracts/src/index.ts` | `'@archive/engine' import is restricted from being used. ARCH-6: use @archive/engine/display for display helpers  no-restricted-imports` |\n| `import type { x } from '@archive/engine'` | `packages/contracts/src/index.ts` | no restriction reported |\n| `import { x } from '@archive/engine/word-data'` | `apps/web/src/main.tsx` | `'@archive/engine/word-data' import is restricted from being used by a pattern. ARCH-6: the web app imports only @archive/engine/display from the engine  no-restricted-imports` |\n| `import { x } from '@archive/engine/display'` | `apps/web/src/main.tsx` | no restriction reported |\n\nMy first probes used made-up filenames (`probe.ts`), which ESLint's project service rejects, so I reran them on real files.\n\nTask-tier checks:\n- **`vitest run --project web --project contracts`:** 54 files, 400 tests, all passed.\n- **`pnpm run format:check`:** passed.\n- **`pnpm run --if-present typecheck`:** passed.\n- **`pnpm exec eslint apps packages`:** I did not capture its output. My only look at it was a `tail -8` that printed nothing, so run it once more to confirm.\n- **`vibe check --tier task`:** not run. I ran the individual commands directly.\n\nI did not run `pnpm test`; that is left to the shared final gate."
-      }
+        "startedAt": "2026-12-10T20:25:54.248Z",
+        "finishedAt": "2026-12-10T20:28:15.494Z",
+        "error": null,
+        "summary": "T362 commit f68479a matches ARCH-6, preserves the existing SpotGame and spot-model imports, and updates hold-bid to use select.ts. The worker recorded the required lint probes and focused checks; no code defects found. The coordinator retains the final gate."
+      },
+      "review": {
+        "id": "b9323bd1-78fa-4271-91cd-bc08ea4d2c50",
+        "owner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T362 commit f68479a matches ARCH-6, preserves the existing SpotGame and spot-model imports, and updates hold-bid to use select.ts. The worker recorded the required lint probes and focused checks; no code defects found. The coordinator retains the final gate.",
+        "findings": [],
+        "commit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+        "baseCommit": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
+        "submissionId": "0bfd3416-dbec-44fd-a3f5-37c9eb1d4101",
+        "createdAt": "2026-12-10T20:25:52.515Z",
+        "finishedAt": "2026-12-10T20:28:15.479Z"
+      },
+      "steps": [
+        {
+          "taskId": "T362",
+          "commit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+          "at": "2026-12-10T20:25:51.925Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+              "startedAt": "2026-12-10T20:25:27.138Z",
+              "finishedAt": "2026-12-10T20:25:51.806Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+          "startedAt": "2026-12-10T20:25:27.138Z",
+          "finishedAt": "2026-12-10T20:25:51.806Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -14857,6 +14916,350 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 714,
+      "at": "2026-12-10T20:24:41.718Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 715,
+      "at": "2026-12-10T20:24:42.120Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T20:24:42.107Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 716,
+      "at": "2026-12-10T20:24:42.147Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/worker-1",
+        "contributors": [
+          "c37de6ef-c22f-4e93-b304-549cf29c40af/worker-1",
+          "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 717,
+      "at": "2026-12-10T20:24:42.389Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "43bc4988-6865-4ff9-a4b9-191714194eac",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:24:42.389Z"
+        }
+      }
+    },
+    {
+      "sequence": 718,
+      "at": "2026-12-10T20:24:42.624Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "43bc4988-6865-4ff9-a4b9-191714194eac",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-10T20:24:42.389Z"
+        }
+      }
+    },
+    {
+      "sequence": 719,
+      "at": "2026-12-10T20:25:26.756Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 720,
+      "at": "2026-12-10T20:25:26.996Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 721,
+      "at": "2026-12-10T20:25:27.023Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 722,
+      "at": "2026-12-10T20:25:51.940Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+        "submittedBase": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
+        "submissionId": "0bfd3416-dbec-44fd-a3f5-37c9eb1d4101",
+        "submittedAt": "2026-12-10T20:25:51.940Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T362",
+            "commit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+            "at": "2026-12-10T20:25:51.925Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T20:25:27.138Z",
+                "finishedAt": "2026-12-10T20:25:51.806Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T20:25:27.138Z",
+            "finishedAt": "2026-12-10T20:25:51.806Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 723,
+      "at": "2026-12-10T20:25:51.956Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "43bc4988-6865-4ff9-a4b9-191714194eac",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:24:42.389Z",
+          "finishedAt": "2026-12-10T20:25:51.956Z",
+          "error": null,
+          "summary": "All three acceptance lines in spec/tasks/T362.engine-boundary-guard.md are marked [v] and the result block is filled in. Everything I ran passed.\n\n- **Both new lint restrictions fire.** The eslint stdin probes on real file paths show `@archive/engine` blocked at runtime in contracts and `@archive/engine/word-data` blocked in web. A type-only contracts import and `@archive/engine/display` report nothing. The two outputs are pasted in the result.\n- **Checks run:**\n  - `pnpm exec eslint apps packages` printed nothing; I did not capture its exit code.\n  - `vitest run --project web --project contracts`: 54 files, 400 tests, all passed.\n  - `pnpm run format:check` and `pnpm run --if-present typecheck` passed.\n- **Not run:** `pnpm test` and `vibe check --tier task` are left to the shared final gate; the result's limits line says so.\n\nThe result's `at` is HEAD `b93e869684af33c95dc78992b4562e6c6cc43e64`. Per your note, I did not redo the code edits; the only new edit is the task file."
+        }
+      }
+    },
+    {
+      "sequence": 724,
+      "at": "2026-12-10T20:25:52.515Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b9323bd1-78fa-4271-91cd-bc08ea4d2c50",
+          "owner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/reviewer-1",
+          "status": "reviewing",
+          "commit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+          "baseCommit": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
+          "submissionId": "0bfd3416-dbec-44fd-a3f5-37c9eb1d4101",
+          "createdAt": "2026-12-10T20:25:52.515Z"
+        }
+      }
+    },
+    {
+      "sequence": 725,
+      "at": "2026-12-10T20:25:54.248Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "231d5e0b-c8a5-4df4-a82d-314db2f30e01",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:25:54.248Z"
+        }
+      }
+    },
+    {
+      "sequence": 726,
+      "at": "2026-12-10T20:25:54.264Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "231d5e0b-c8a5-4df4-a82d-314db2f30e01",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-12-10T20:25:54.248Z"
+        }
+      }
+    },
+    {
+      "sequence": 727,
+      "at": "2026-12-10T20:28:15.479Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b9323bd1-78fa-4271-91cd-bc08ea4d2c50",
+          "owner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T362 commit f68479a matches ARCH-6, preserves the existing SpotGame and spot-model imports, and updates hold-bid to use select.ts. The worker recorded the required lint probes and focused checks; no code defects found. The coordinator retains the final gate.",
+          "findings": [],
+          "commit": "f68479a682b6613c9b3c9ad4749462d7f4a11414",
+          "baseCommit": "03c0e1f34780963f7ab09039dca83dd91a2091e5",
+          "submissionId": "0bfd3416-dbec-44fd-a3f5-37c9eb1d4101",
+          "createdAt": "2026-12-10T20:25:52.515Z",
+          "finishedAt": "2026-12-10T20:28:15.479Z"
+        }
+      }
+    },
+    {
+      "sequence": 728,
+      "at": "2026-12-10T20:28:15.494Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "231d5e0b-c8a5-4df4-a82d-314db2f30e01",
+          "runner": "3c1c9860-b48b-45aa-9de4-b4ea5d40a272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:25:54.248Z",
+          "finishedAt": "2026-12-10T20:28:15.494Z",
+          "error": null,
+          "summary": "T362 commit f68479a matches ARCH-6, preserves the existing SpotGame and spot-model imports, and updates hold-bid to use select.ts. The worker recorded the required lint probes and focused checks; no code defects found. The coordinator retains the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 729,
+      "at": "2026-12-10T20:28:15.529Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "6d67c5a2-6103-4058-9ce8-2996beba7888",
+      "taskId": "T362",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
