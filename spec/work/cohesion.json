@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T18:45:26.268Z",
-  "sourceCommit": "9aff94a56abc40fd926c53371f094f2c91fa9cbe",
+  "snapshotAt": "2026-12-10T18:48:48.152Z",
+  "sourceCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -257,12 +257,13 @@
       },
       {
         "id": "T357-AC1",
-        "scenario": "Sweep refuses bad patterns and dirty files, runs each value, prints a line per value and restores the file",
+        "scenario": "Sweep refuses bad patterns, outside-repo, untracked and dirty files, runs each value, prints a line per value and restores the file",
         "steps": [
-          "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000,3_000 --matches 20 --seed 11 --levels normal"
+          "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+          "pnpm calibrate:sweep hold-bid --file <absolute path outside the repo> --match 'X = (\\d)' --values 2"
         ],
-        "expected": "One line per value with the result rows and seconds; 'restored <file>' printed; file unchanged",
-        "observed": "Two lines printed (4_000 and 3_000, normal 46.7%, 0.2s each) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to the file",
+        "expected": "One line per value with the result rows and seconds, then 'restored <file>', file unchanged; an outside-repo file is refused and untouched",
+        "observed": "The 4_000 line printed (normal 46.7%, 0.2s) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to hold-bid.ts. The outside-repo file was refused with the clean-tracked-file message and kept its content.",
         "evidence": [
           "pnpm calibrate:sweep output recorded in spec/tasks/T357.calibration-sweep.md result"
         ],
@@ -277,12 +278,12 @@
       },
       {
         "id": "T357-AC2",
-        "scenario": "Sweep logic covered on a temporary file: substitution, refusal on zero or two matches, restore after a failing child",
+        "scenario": "Sweep logic covered on temporary files: substitution, refusal on zero or two matches, restore after a failing real child, refusal of outside-repo, untracked and dirty files",
         "steps": [
           "pnpm exec vitest run --project engine packages/engine/test/calibration-sweep.test.ts"
         ],
         "expected": "All tests pass",
-        "observed": "7 passed",
+        "observed": "10 passed",
         "evidence": [
           "packages/engine/test/calibration-sweep.test.ts"
         ],
@@ -382,10 +383,10 @@
   },
   "summary": {
     "total": 10,
-    "completed": 2,
-    "remaining": 8,
+    "completed": 3,
+    "remaining": 7,
     "running": 0,
-    "review": 3,
+    "review": 2,
     "blocked": 5,
     "unassigned": 0
   },
@@ -433,12 +434,6 @@
       "title": "Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts",
       "dep": [],
       "status": "approved"
-    },
-    {
-      "id": "T357",
-      "title": "Calibration: measure several values of one knob in a single command",
-      "dep": [],
-      "status": "ready"
     }
   ],
   "attempts": [
@@ -1031,6 +1026,8 @@
       "submittedBase": "d18a9bc734ca13690a816e99681b50a9a939c449",
       "submissionId": "5a854c78-22f5-4343-b898-cc43a82e77c9",
       "submittedAt": "2026-12-10T18:42:18.862Z",
+      "integratedCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+      "integratedAt": "2026-12-10T18:46:53.442Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1104,6 +1101,13 @@
           "startedAt": "2026-12-10T18:42:18.280Z",
           "finishedAt": "2026-12-10T18:42:18.705Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T18:45:28.600Z",
+          "finishedAt": "2026-12-10T18:46:53.130Z"
+        }
       ]
     },
     {
@@ -1114,28 +1118,30 @@
         "T357"
       ],
       "lane": null,
-      "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-3",
+      "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-1",
       "contributors": [
-        "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-3"
+        "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-3",
+        "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-1"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-10T18:40:23.733Z",
       "startCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
-      "verifiedCommit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
-      "submittedBase": "d18a9bc734ca13690a816e99681b50a9a939c449",
-      "submissionId": "d1bbfc62-b48a-483e-85a9-b019521f4f64",
-      "submittedAt": "2026-12-10T18:43:25.825Z",
+      "verifiedCommit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+      "submittedBase": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+      "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
+      "submittedAt": "2026-12-10T18:48:24.254Z",
       "risk": null,
       "agentChecks": [
         {
           "id": "T357-AC1",
-          "scenario": "Sweep refuses bad patterns and dirty files, runs each value, prints a line per value and restores the file",
+          "scenario": "Sweep refuses bad patterns, outside-repo, untracked and dirty files, runs each value, prints a line per value and restores the file",
           "steps": [
-            "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000,3_000 --matches 20 --seed 11 --levels normal"
+            "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+            "pnpm calibrate:sweep hold-bid --file <absolute path outside the repo> --match 'X = (\\d)' --values 2"
           ],
-          "expected": "One line per value with the result rows and seconds; 'restored <file>' printed; file unchanged",
-          "observed": "Two lines printed (4_000 and 3_000, normal 46.7%, 0.2s each) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to the file",
+          "expected": "One line per value with the result rows and seconds, then 'restored <file>', file unchanged; an outside-repo file is refused and untouched",
+          "observed": "The 4_000 line printed (normal 46.7%, 0.2s) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to hold-bid.ts. The outside-repo file was refused with the clean-tracked-file message and kept its content.",
           "evidence": [
             "pnpm calibrate:sweep output recorded in spec/tasks/T357.calibration-sweep.md result"
           ],
@@ -1150,12 +1156,12 @@
         },
         {
           "id": "T357-AC2",
-          "scenario": "Sweep logic covered on a temporary file: substitution, refusal on zero or two matches, restore after a failing child",
+          "scenario": "Sweep logic covered on temporary files: substitution, refusal on zero or two matches, restore after a failing real child, refusal of outside-repo, untracked and dirty files",
           "steps": [
             "pnpm exec vitest run --project engine packages/engine/test/calibration-sweep.test.ts"
           ],
           "expected": "All tests pass",
-          "observed": "7 passed",
+          "observed": "10 passed",
           "evidence": [
             "packages/engine/test/calibration-sweep.test.ts"
           ],
@@ -1213,28 +1219,69 @@
         }
       ],
       "dispatch": {
-        "id": "b8139a62-02b2-48cc-be01-ad0152be4cf4",
+        "id": "06117f5f-2cb3-43ca-9fc5-996ea7ae0a15",
         "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
-        "role": "worker",
-        "slot": 3,
-        "provider": "claude",
-        "model": "sonnet",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-10T18:40:28.695Z",
-        "finishedAt": "2026-12-10T18:43:25.840Z",
+        "startedAt": "2026-12-10T18:48:27.113Z",
+        "finishedAt": "2026-12-10T18:48:45.791Z",
         "error": null,
-        "summary": "Added `pnpm calibrate:sweep` in packages/engine/calibration/sweep.ts, with a `calibrate:sweep` script beside `calibrate` in the root package.json. It refuses a pattern that does not match exactly once or lacks a single capture group. It also refuses a target file with uncommitted changes. For each value it rewrites the capture, runs simulate.ts in a child process, and prints the value, simulate's result rows and the seconds taken. A failing child prints a FAILED line, the sweep goes on, and it exits 1 after restoring. The original bytes are restored through `finally` plus SIGINT and SIGTERM handlers, and it prints that it did. simulate.ts gained only a header usage line. Checks: the 7 vitest cases in packages/engine/test/calibration-sweep.test.ts pass; eslint, typecheck and the prettier check are clean. Sweeping hold-bid `gatherMs` at its current value `4_000` with `--matches 20 --seed 11 --levels normal` gave `normal 46.7% 50.0% 31.6– 61.8% 17.5% 25.0%`, the same figures as `node packages/engine/calibration/simulate.ts` with the same flags. `git status --porcelain` showed no change to hold-bid.ts afterwards. Both outputs are recorded in the task result. Limits: the SIGINT/SIGTERM restore path is written but not exercised by a test, values cannot contain commas, and `pnpm test` is left to the shared final gate."
+        "summary": "T357의 고정 커밋 01302cbe를 baseCommit, acceptance, 관련 SSOT 및 작업자 검증 근거와 대조했습니다. 이전에 요청한 저장소 밖 파일 거부와 실제 파일·실패 자식 프로세스를 이용한 복원 검증이 반영되었습니다. 최종 전체 검수는 coordinator host에 맡깁니다."
       },
+      "review": {
+        "id": "2b6623f9-94e0-4520-9eb5-e0ea7bce37fb",
+        "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T357의 고정 커밋 01302cbe를 baseCommit, acceptance, 관련 SSOT 및 작업자 검증 근거와 대조했습니다. 이전에 요청한 저장소 밖 파일 거부와 실제 파일·실패 자식 프로세스를 이용한 복원 검증이 반영되었습니다. 최종 전체 검수는 coordinator host에 맡깁니다.",
+        "findings": [],
+        "commit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+        "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+        "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
+        "createdAt": "2026-12-10T18:48:24.845Z",
+        "finishedAt": "2026-12-10T18:48:45.778Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "170244b1-9d7f-4d94-903c-4381d4ba6aa4",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T357의 고정 커밋을 baseCommit, acceptance, SSOT 및 작업자 검증 근거와 대조했습니다. 파일 보호 검사와 실패 시 복원 검증에 수정이 필요합니다. 최종 전체 검수는 coordinator host에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "packages/engine/calibration/sweep.ts:119",
+              "message": "T357: 저장소 밖의 절대 경로를 지정하면 git status가 오류 코드 128과 빈 stdout을 반환하지만, 이 코드는 stdout만 확인해 깨끗한 파일로 판단하고 해당 파일을 수정합니다. 저장소 경로인지 확인하고 git 명령이 실패하면 sweep을 거부해야 합니다."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/engine/test/calibration-sweep.test.ts:15",
+              "message": "T357: acceptance는 임시 파일에서 치환, 일치 개수 거부, 자식 프로세스 실패 후 복원을 검증하도록 요구하지만, 테스트는 메모리 버퍼와 가짜 자식 결과만 사용합니다. 작업자 증거의 실제 파일 실행은 성공 경로뿐이므로 임시 파일과 실패하는 자식 실행을 통해 원본 바이트가 복원되는지 검증해야 합니다."
+            }
+          ],
+          "commit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
+          "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+          "submissionId": "d1bbfc62-b48a-483e-85a9-b019521f4f64",
+          "createdAt": "2026-12-10T18:46:56.327Z",
+          "finishedAt": "2026-12-10T18:47:18.758Z",
+          "invalidatedAt": "2026-12-10T18:47:18.799Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
       "steps": [
         {
           "taskId": "T357",
-          "commit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
-          "at": "2026-12-10T18:43:25.802Z",
+          "commit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+          "at": "2026-12-10T18:48:24.242Z",
           "verification": [
             {
               "command": "pnpm run --if-present typecheck",
-              "startedAt": "2026-12-10T18:43:25.256Z",
-              "finishedAt": "2026-12-10T18:43:25.665Z"
+              "startedAt": "2026-12-10T18:48:23.718Z",
+              "finishedAt": "2026-12-10T18:48:24.117Z"
             }
           ]
         }
@@ -1242,8 +1289,8 @@
       "verification": [
         {
           "command": "pnpm run --if-present typecheck",
-          "startedAt": "2026-12-10T18:43:25.256Z",
-          "finishedAt": "2026-12-10T18:43:25.665Z"
+          "startedAt": "2026-12-10T18:48:23.718Z",
+          "finishedAt": "2026-12-10T18:48:24.117Z"
         }
       ]
     }
@@ -4915,6 +4962,930 @@
       "group": "cohesion",
       "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
       "taskId": "T356",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 463,
+      "at": "2026-12-10T18:46:53.260Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T18:45:28.600Z",
+            "finishedAt": "2026-12-10T18:46:53.130Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 464,
+      "at": "2026-12-10T18:46:53.442Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+        "integratedAt": "2026-12-10T18:46:53.442Z"
+      }
+    },
+    {
+      "sequence": 465,
+      "at": "2026-12-10T18:46:56.327Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "170244b1-9d7f-4d94-903c-4381d4ba6aa4",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+          "status": "reviewing",
+          "commit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
+          "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+          "submissionId": "d1bbfc62-b48a-483e-85a9-b019521f4f64",
+          "createdAt": "2026-12-10T18:46:56.327Z"
+        }
+      }
+    },
+    {
+      "sequence": 466,
+      "at": "2026-12-10T18:46:58.050Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9857822b-b215-4368-b833-2a52d06d4b78",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T18:46:58.050Z"
+        }
+      }
+    },
+    {
+      "sequence": 467,
+      "at": "2026-12-10T18:46:58.064Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9857822b-b215-4368-b833-2a52d06d4b78",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T18:46:58.050Z"
+        }
+      }
+    },
+    {
+      "sequence": 468,
+      "at": "2026-12-10T18:47:18.758Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T357의 고정 커밋을 baseCommit, acceptance, SSOT 및 작업자 검증 근거와 대조했습니다. 파일 보호 검사와 실패 시 복원 검증에 수정이 필요합니다. 최종 전체 검수는 coordinator host에 남깁니다.",
+        "review": {
+          "id": "170244b1-9d7f-4d94-903c-4381d4ba6aa4",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T357의 고정 커밋을 baseCommit, acceptance, SSOT 및 작업자 검증 근거와 대조했습니다. 파일 보호 검사와 실패 시 복원 검증에 수정이 필요합니다. 최종 전체 검수는 coordinator host에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "packages/engine/calibration/sweep.ts:119",
+              "message": "T357: 저장소 밖의 절대 경로를 지정하면 git status가 오류 코드 128과 빈 stdout을 반환하지만, 이 코드는 stdout만 확인해 깨끗한 파일로 판단하고 해당 파일을 수정합니다. 저장소 경로인지 확인하고 git 명령이 실패하면 sweep을 거부해야 합니다."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/engine/test/calibration-sweep.test.ts:15",
+              "message": "T357: acceptance는 임시 파일에서 치환, 일치 개수 거부, 자식 프로세스 실패 후 복원을 검증하도록 요구하지만, 테스트는 메모리 버퍼와 가짜 자식 결과만 사용합니다. 작업자 증거의 실제 파일 실행은 성공 경로뿐이므로 임시 파일과 실패하는 자식 실행을 통해 원본 바이트가 복원되는지 검증해야 합니다."
+            }
+          ],
+          "commit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
+          "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+          "submissionId": "d1bbfc62-b48a-483e-85a9-b019521f4f64",
+          "createdAt": "2026-12-10T18:46:56.327Z",
+          "finishedAt": "2026-12-10T18:47:18.758Z"
+        }
+      }
+    },
+    {
+      "sequence": 469,
+      "at": "2026-12-10T18:47:18.772Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "9857822b-b215-4368-b833-2a52d06d4b78",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T18:46:58.050Z",
+          "finishedAt": "2026-12-10T18:47:18.772Z",
+          "error": null,
+          "summary": "T357의 고정 커밋을 baseCommit, acceptance, SSOT 및 작업자 검증 근거와 대조했습니다. 파일 보호 검사와 실패 시 복원 검증에 수정이 필요합니다. 최종 전체 검수는 coordinator host에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 470,
+      "at": "2026-12-10T18:47:18.799Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-1",
+        "contributors": [
+          "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-3",
+          "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-1"
+        ],
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "170244b1-9d7f-4d94-903c-4381d4ba6aa4",
+            "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T357의 고정 커밋을 baseCommit, acceptance, SSOT 및 작업자 검증 근거와 대조했습니다. 파일 보호 검사와 실패 시 복원 검증에 수정이 필요합니다. 최종 전체 검수는 coordinator host에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "packages/engine/calibration/sweep.ts:119",
+                "message": "T357: 저장소 밖의 절대 경로를 지정하면 git status가 오류 코드 128과 빈 stdout을 반환하지만, 이 코드는 stdout만 확인해 깨끗한 파일로 판단하고 해당 파일을 수정합니다. 저장소 경로인지 확인하고 git 명령이 실패하면 sweep을 거부해야 합니다."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/engine/test/calibration-sweep.test.ts:15",
+                "message": "T357: acceptance는 임시 파일에서 치환, 일치 개수 거부, 자식 프로세스 실패 후 복원을 검증하도록 요구하지만, 테스트는 메모리 버퍼와 가짜 자식 결과만 사용합니다. 작업자 증거의 실제 파일 실행은 성공 경로뿐이므로 임시 파일과 실패하는 자식 실행을 통해 원본 바이트가 복원되는지 검증해야 합니다."
+              }
+            ],
+            "commit": "86b2c21c8b3b11cd6ae83b22e1e8b324afc5e05a",
+            "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+            "submissionId": "d1bbfc62-b48a-483e-85a9-b019521f4f64",
+            "createdAt": "2026-12-10T18:46:56.327Z",
+            "finishedAt": "2026-12-10T18:47:18.758Z",
+            "invalidatedAt": "2026-12-10T18:47:18.799Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 471,
+      "at": "2026-12-10T18:47:18.846Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b788961-68ca-43de-a0fe-60946f44d4e2",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-10T18:47:18.846Z"
+        }
+      }
+    },
+    {
+      "sequence": 472,
+      "at": "2026-12-10T18:47:19.036Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b788961-68ca-43de-a0fe-60946f44d4e2",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-10T18:47:18.846Z"
+        }
+      }
+    },
+    {
+      "sequence": 473,
+      "at": "2026-12-10T18:48:23.279Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T348-probe",
+            "scenario": "Full 8-seat expert market match with a fixed seed: every seat's view JSON at every step is identical before and after the change, and view time is recorded.",
+            "steps": [
+              "Play a full 8-seat expert market match through create/advance/view with a fixed seed, before and after the change",
+              "Compare the JSON of every seat's view at every step",
+              "Record view time before and after"
+            ],
+            "expected": "Identical view JSON at every step; view time clearly lower after.",
+            "observed": "Not run in this session. The change was applied and the focused tests passed, but the scratch probe was not written.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Probe skipped; the scout's numbers (sameViews=true, 126.9 ms to 10.3 ms) are the only evidence so far.",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T348-tests",
+            "scenario": "Focused engine and contracts tests plus typecheck pass unchanged.",
+            "steps": [
+              "pnpm exec vitest run --project engine packages/engine/test/games/market.test.ts packages/engine/test/golden.test.ts",
+              "pnpm exec vitest run --project contracts packages/contracts/src/games/market.test.ts",
+              "pnpm run --if-present typecheck"
+            ],
+            "expected": "All pass.",
+            "observed": "Engine: 2 files and 14 tests passed. Contracts: 1 file and 3 tests passed. Typecheck (tsc -b) completed without errors.",
+            "evidence": [
+              "vitest output",
+              "tsc -b output"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T355-task",
+            "scenario": "코드 이동과 변경 범위의 검증",
+            "steps": [
+              "이동한 본문을 원본과 비교하고 역방향 import를 확인한다.",
+              "웹 Vitest, ESLint, typecheck 및 spec lint를 실행한다."
+            ],
+            "expected": "동작 코드가 유지되고 태스크 범위 검사가 통과한다.",
+            "observed": "본문 비교와 모든 검사가 통과했다. 최초 ESLint의 import 오류 두 건은 수정 후 재검사에 통과했다. Spec lint는 관련 없는 검토 후보 다섯 건을 보고했다.",
+            "evidence": [
+              "vibe check task 로그: check-258b80b7-def5-4d4c-8324-6b12bcc65660.log, check-889f5559-0d43-434a-a41e-a611ef98f486.log",
+              "spec/tasks/T355.match-view-game-boards.md"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": false,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T355-final-gate",
+            "scenario": "공유 통합 및 브라우저 검증",
+            "steps": [
+              "호스트가 최종 통합 후보에서 pnpm test를 실행한다.",
+              "push 후 E2E CI에서 세 게임의 Chromium 및 WebKit 결과를 확인한다."
+            ],
+            "expected": "통합 후보와 지원 브라우저 검증이 통과한다.",
+            "observed": "공유 최종 관문과 CI에 인계했다.",
+            "evidence": [
+              "spec/tasks/T355.match-view-game-boards.md 결과 제한"
+            ],
+            "status": "not-run",
+            "reason": "공유 통합과 브라우저 실행은 호스트와 push 후 CI의 소관이다.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T349-ac1-structure",
+            "scenario": "boundary.ts keeps the view, the engine object and a re-export of every earlier export; code lives in board, bot, rules and ai-seat with one-way imports",
+            "steps": [
+              "Compare exports against git show HEAD:packages/engine/src/games/boundary.ts",
+              "grep boundary/ for imports of ../boundary",
+              "Run pnpm run --if-present typecheck"
+            ],
+            "expected": "All earlier names are still exported, no boundary/ file imports ../boundary.ts, and typecheck passes",
+            "observed": "All earlier exports are re-exported, grep found no upward imports, and typecheck passed",
+            "evidence": [
+              "pnpm run --if-present typecheck: clean",
+              "grep '\\.\\./boundary' packages/engine/src/games/boundary: no matches"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T349-ac2-tests",
+            "scenario": "Unchanged tests, lint and typecheck pass after the move",
+            "steps": [
+              "vitest engine golden, boundary and boundary-search tests",
+              "vitest contracts boundary test",
+              "eslint boundary.ts and boundary/",
+              "typecheck"
+            ],
+            "expected": "All pass and ENGINE_VERSION is unchanged",
+            "observed": "67 engine tests and 3 contracts tests passed, eslint clean, typecheck clean, ENGINE_VERSION still 10",
+            "evidence": [
+              "vitest engine: 3 files, 67 tests passed",
+              "vitest contracts: 1 file, 3 tests passed"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T349-ac3-simulate",
+            "scenario": "Calibration simulation output is unchanged by the split",
+            "steps": [
+              "Run simulate.ts wall --matches 20 --seed 1 --levels normal before and after",
+              "Run simulate.ts wall-classic with the same arguments before and after",
+              "Compare the outputs byte for byte"
+            ],
+            "expected": "Outputs are identical",
+            "observed": "Both outputs are byte-identical before and after. wall sha256 cb3490c2c7b82da3…, wall-classic sha256 7589809269092347…",
+            "evidence": [
+              "cmp wall.before.txt wall.after.txt: same",
+              "cmp classic.before.txt classic.after.txt: same"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T356-unit-art",
+            "scenario": "Art chosen per control and cell is unchanged after the move",
+            "steps": [
+              "pnpm exec vitest run --project web",
+              "pnpm exec eslint apps/web/src",
+              "pnpm run --if-present typecheck"
+            ],
+            "expected": "All pass unchanged",
+            "observed": "22 files and 277 tests passed; eslint and typecheck clean",
+            "evidence": [
+              "vitest web project",
+              "eslint",
+              "tsc -b"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T353-entries-table",
+            "scenario": "Every CUSTOM_SCREENS id has an entry and a Garden stage in Either Or resolves to the Garden entry",
+            "steps": [
+              "Run pnpm exec vitest run --project web, which includes apps/web/src/games/screens.test.ts"
+            ],
+            "expected": "All CUSTOM_SCREENS ids have an entry in SCREEN_ENTRIES, and screenFor('either-or', {garden}) resolves to the Garden entry",
+            "observed": "2 tests in screens.test.ts pass; the web project passes with 23 files and 279 tests",
+            "evidence": [
+              "pnpm exec vitest run --project web",
+              "pnpm run --if-present typecheck",
+              "pnpm exec eslint apps/web/src"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T353-lazy-chunks",
+            "scenario": "Each own-screen game still builds as its own lazy chunk",
+            "steps": [
+              "Run pnpm --filter @archive/web build before the change and after it",
+              "Compare the dist/assets chunk names for the game screens"
+            ],
+            "expected": "The same set of per-game chunk names before and after",
+            "observed": "The same 17 chunk names before and after, with only the hashes different",
+            "evidence": [
+              "pnpm --filter @archive/web build"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T353-browser-play",
+            "scenario": "Each own-screen game still plays in the browser with unchanged message bodies",
+            "steps": [
+              "Open a room for each own-screen game",
+              "Play one action in each"
+            ],
+            "expected": "Screens, placeholders and sent messages behave as before",
+            "observed": "Not run: no browser tooling in this unit. The existing Playwright specs run in the E2E workflow after the push (ARCH-3).",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Browser execution is left to the E2E workflow after the push; no computer-use tool is available in this unit.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC1",
+            "scenario": "Sweep refuses bad patterns, outside-repo, untracked and dirty files, runs each value, prints a line per value and restores the file",
+            "steps": [
+              "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+              "pnpm calibrate:sweep hold-bid --file <absolute path outside the repo> --match 'X = (\\d)' --values 2"
+            ],
+            "expected": "One line per value with the result rows and seconds, then 'restored <file>', file unchanged; an outside-repo file is refused and untouched",
+            "observed": "The 4_000 line printed (normal 46.7%, 0.2s) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to hold-bid.ts. The outside-repo file was refused with the clean-tracked-file message and kept its content.",
+            "evidence": [
+              "pnpm calibrate:sweep output recorded in spec/tasks/T357.calibration-sweep.md result"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC2",
+            "scenario": "Sweep logic covered on temporary files: substitution, refusal on zero or two matches, restore after a failing real child, refusal of outside-repo, untracked and dirty files",
+            "steps": [
+              "pnpm exec vitest run --project engine packages/engine/test/calibration-sweep.test.ts"
+            ],
+            "expected": "All tests pass",
+            "observed": "10 passed",
+            "evidence": [
+              "packages/engine/test/calibration-sweep.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC3",
+            "scenario": "Sweep at the knob's current value equals plain simulate output and leaves the tree clean",
+            "steps": [
+              "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+              "node packages/engine/calibration/simulate.ts hold-bid --matches 20 --seed 11 --levels normal",
+              "git status --porcelain"
+            ],
+            "expected": "Identical figures; no change to hold-bid.ts",
+            "observed": "Both gave normal 46.7% 50.0% 31.6– 61.8% 17.5% 25.0%; hold-bid.ts unchanged",
+            "evidence": [
+              "spec/tasks/T357.calibration-sweep.md result"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC4",
+            "scenario": "simulate.ts output unchanged; eslint and typecheck pass",
+            "steps": [
+              "pnpm exec eslint packages/engine",
+              "pnpm run --if-present typecheck"
+            ],
+            "expected": "Both pass",
+            "observed": "Both pass",
+            "evidence": [
+              "eslint and tsc -b exit 0"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 474,
+      "at": "2026-12-10T18:48:23.279Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T357-AC1",
+            "scenario": "Sweep refuses bad patterns, outside-repo, untracked and dirty files, runs each value, prints a line per value and restores the file",
+            "steps": [
+              "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+              "pnpm calibrate:sweep hold-bid --file <absolute path outside the repo> --match 'X = (\\d)' --values 2"
+            ],
+            "expected": "One line per value with the result rows and seconds, then 'restored <file>', file unchanged; an outside-repo file is refused and untouched",
+            "observed": "The 4_000 line printed (normal 46.7%, 0.2s) followed by 'restored packages/engine/src/games/hold-bid.ts'; git status showed no change to hold-bid.ts. The outside-repo file was refused with the clean-tracked-file message and kept its content.",
+            "evidence": [
+              "pnpm calibrate:sweep output recorded in spec/tasks/T357.calibration-sweep.md result"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC2",
+            "scenario": "Sweep logic covered on temporary files: substitution, refusal on zero or two matches, restore after a failing real child, refusal of outside-repo, untracked and dirty files",
+            "steps": [
+              "pnpm exec vitest run --project engine packages/engine/test/calibration-sweep.test.ts"
+            ],
+            "expected": "All tests pass",
+            "observed": "10 passed",
+            "evidence": [
+              "packages/engine/test/calibration-sweep.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC3",
+            "scenario": "Sweep at the knob's current value equals plain simulate output and leaves the tree clean",
+            "steps": [
+              "pnpm calibrate:sweep hold-bid --file packages/engine/src/games/hold-bid.ts --match 'gatherMs: ([0-9_]+),' --values 4_000 --matches 20 --seed 11 --levels normal",
+              "node packages/engine/calibration/simulate.ts hold-bid --matches 20 --seed 11 --levels normal",
+              "git status --porcelain"
+            ],
+            "expected": "Identical figures; no change to hold-bid.ts",
+            "observed": "Both gave normal 46.7% 50.0% 31.6– 61.8% 17.5% 25.0%; hold-bid.ts unchanged",
+            "evidence": [
+              "spec/tasks/T357.calibration-sweep.md result"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T357-AC4",
+            "scenario": "simulate.ts output unchanged; eslint and typecheck pass",
+            "steps": [
+              "pnpm exec eslint packages/engine",
+              "pnpm run --if-present typecheck"
+            ],
+            "expected": "Both pass",
+            "observed": "Both pass",
+            "evidence": [
+              "eslint and tsc -b exit 0"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 475,
+      "at": "2026-12-10T18:48:23.306Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 476,
+      "at": "2026-12-10T18:48:23.573Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 477,
+      "at": "2026-12-10T18:48:23.598Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 478,
+      "at": "2026-12-10T18:48:24.254Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+        "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
+        "submittedAt": "2026-12-10T18:48:24.254Z",
+        "steps": [
+          {
+            "taskId": "T357",
+            "commit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+            "at": "2026-12-10T18:48:24.242Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-10T18:48:23.718Z",
+                "finishedAt": "2026-12-10T18:48:24.117Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-10T18:48:23.718Z",
+            "finishedAt": "2026-12-10T18:48:24.117Z"
+          }
+        ],
+        "verifiedCommit": "01302cbe7b2f0670df80be70b61d6648675ad3f3"
+      }
+    },
+    {
+      "sequence": 479,
+      "at": "2026-12-10T18:48:24.271Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "7b788961-68ca-43de-a0fe-60946f44d4e2",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T18:47:18.846Z",
+          "finishedAt": "2026-12-10T18:48:24.271Z",
+          "error": null,
+          "summary": "Both reviewer P2 findings are fixed in packages/engine/calibration/sweep.ts and packages/engine/test/calibration-sweep.test.ts, and the task result is updated. (1) The clean-file check is now `isTrackedAndClean`. It requires the file to be tracked (`git ls-files --error-unmatch`) and `git status --porcelain` to exit 0 with empty output. A path outside the repository (git exit 128), an untracked file or a changed file is refused before anything is written. I ran the real CLI on an absolute path outside the repo: it refused and left the file as it was. (2) The new temp-file tests use a temporary git repo, a real child process and real file bytes. In them the failing child (exit 3) reads the substituted value from disk and the original bytes come back after the sweep. They also cover refusal on zero and two matches against the real file, and refusal of an outside-repo path, an untracked file and a changed file. Checks: the engine test file passes (10 tests), eslint on packages/engine, typecheck and prettier are clean. The real hold-bid sweep at the current value still matches plain simulate (normal 46.7%), and hold-bid.ts is unchanged afterwards. I ran these commands directly and did not run `vibe check --tier task`. Not covered: the SIGINT/SIGTERM restore path has no test, and `pnpm test` is left to the shared final gate."
+        }
+      }
+    },
+    {
+      "sequence": 480,
+      "at": "2026-12-10T18:48:24.845Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2b6623f9-94e0-4520-9eb5-e0ea7bce37fb",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+          "status": "reviewing",
+          "commit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+          "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+          "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
+          "createdAt": "2026-12-10T18:48:24.845Z"
+        }
+      }
+    },
+    {
+      "sequence": 481,
+      "at": "2026-12-10T18:48:27.113Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "06117f5f-2cb3-43ca-9fc5-996ea7ae0a15",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T18:48:27.113Z"
+        }
+      }
+    },
+    {
+      "sequence": 482,
+      "at": "2026-12-10T18:48:27.129Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "06117f5f-2cb3-43ca-9fc5-996ea7ae0a15",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T18:48:27.113Z"
+        }
+      }
+    },
+    {
+      "sequence": 483,
+      "at": "2026-12-10T18:48:45.778Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2b6623f9-94e0-4520-9eb5-e0ea7bce37fb",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T357의 고정 커밋 01302cbe를 baseCommit, acceptance, 관련 SSOT 및 작업자 검증 근거와 대조했습니다. 이전에 요청한 저장소 밖 파일 거부와 실제 파일·실패 자식 프로세스를 이용한 복원 검증이 반영되었습니다. 최종 전체 검수는 coordinator host에 맡깁니다.",
+          "findings": [],
+          "commit": "01302cbe7b2f0670df80be70b61d6648675ad3f3",
+          "baseCommit": "50ac9326f0fd619bc2cc6b0c09acf599ba811ac7",
+          "submissionId": "cbd41e73-3a7d-486e-8b78-8652a7f9ff5d",
+          "createdAt": "2026-12-10T18:48:24.845Z",
+          "finishedAt": "2026-12-10T18:48:45.778Z"
+        }
+      }
+    },
+    {
+      "sequence": 484,
+      "at": "2026-12-10T18:48:45.791Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "06117f5f-2cb3-43ca-9fc5-996ea7ae0a15",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T18:48:27.113Z",
+          "finishedAt": "2026-12-10T18:48:45.791Z",
+          "error": null,
+          "summary": "T357의 고정 커밋 01302cbe를 baseCommit, acceptance, 관련 SSOT 및 작업자 검증 근거와 대조했습니다. 이전에 요청한 저장소 밖 파일 거부와 실제 파일·실패 자식 프로세스를 이용한 복원 검증이 반영되었습니다. 최종 전체 검수는 coordinator host에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 485,
+      "at": "2026-12-10T18:48:45.821Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "ad99433d-e7fd-487b-b040-ce59cdd3919f",
+      "taskId": "T357",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
