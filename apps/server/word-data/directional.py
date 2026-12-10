@@ -107,18 +107,23 @@ def column(model, base, channels, index):
     return encoded, sim
 
 
-def build_columns(model, answers, indices, evidence_for, channels_for, bot_hints, nearest_count, progress=None):
+def build_columns(model, answers, indices, evidence_for, channels_for, bot_hints, nearest_count, progress=None,
+                  keep=None):
     """Score every secret through the one path, whether it came from the original pool or was added.
 
     `evidence_for(answer)` gives the nine base signals' evidence and `channels_for(answer, index)` the
     five directional rows. `bot_hints(answer, encoded, evidence)` ranks the computer presenters' hints
-    from the finished scores. Returns the per-answer lookup and the hints × answers byte matrix."""
+    from the finished scores. `keep(column, similarity)`, when given, receives each column's similarity before
+    encoding (the answer's own row at -inf), so a later change of the display scale can be measured without
+    scoring again. Returns the per-answer lookup and the hints × answers byte matrix."""
     matrix = np.empty((len(indices), len(answers)), np.uint8)
     lookup = {}
     for column_number, answer in enumerate(answers):
         index = indices[answer]
         evidence = evidence_for(answer)
         encoded, sim = column(model, base_similarity(model, evidence), channels_for(answer, index), index)
+        if keep:
+            keep(column_number, sim)
         near = np.argsort(-sim, kind="stable")[:nearest_count]
         hints = bot_hints(answer, encoded, evidence)
         if np.any(np.diff(sim[near]) > 0) or index in near or index in hints:

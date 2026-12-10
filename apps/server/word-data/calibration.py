@@ -53,8 +53,9 @@ def half_point_scores(ranks, last_rank, curve=BASELINE_CURVE):
 
 
 # Directional regression observations (GAMES-16): the entered hint first, the secret second. They are read
-# from generated cells and never looked up, overridden or fitted.
-DIRECTIONAL_IN_POOL = (("프랑스", "파리", 95.0), ("빵", "우유", 95.0), ("의자", "책상", 95.0))
+# from generated cells and never looked up, overridden or fitted. 빵 → 우유 reads 95.5 since T346 re-spaced the
+# display scale above 94% (95.0 on `expanded-2012-v1`).
+DIRECTIONAL_IN_POOL = (("프랑스", "파리", 95.0), ("빵", "우유", 95.5), ("의자", "책상", 95.0))
 # 프랑스 is not in the 500-answer pool; its column comes from the same path as any added answer.
 DIRECTIONAL_ADDED = (("파리", "프랑스", 96.0),)
 

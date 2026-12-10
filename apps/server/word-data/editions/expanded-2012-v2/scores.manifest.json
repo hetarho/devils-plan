@@ -1,48 +1,48 @@
 {
  "format": "hidden-word-scores",
  "version": 1,
- "edition": "expanded-2012-v1",
+ "edition": "expanded-2012-v2",
  "rows": 165038,
  "width": 2012,
  "bytes": 332056456,
  "vocabulary": "05016faf306c84c5200eeecb8aa7f89220a554621d239192e8c4a77bdab90aee",
  "answers": "681264c045503956da0f90b691af564b2a01341d664165daf8fc2d97988aae71",
- "table": "93e3f515dac7bcf465353cf71291ca477536c144f02a70b5197ae9ead110b2e4",
+ "table": "b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760",
  "shards": [
   {
    "first": 0,
    "rows": 33354,
    "path": "scores-0000.bin",
    "bytes": 67108248,
-   "sha256": "3fada216a62898c4c8b33b786384c61878024195edd7fb38fef03593dd776632"
+   "sha256": "8d7befa672676b4ebad20919a2e913037e3afe7f2071c9f311ae000db3fb7fcc"
   },
   {
    "first": 33354,
    "rows": 33354,
    "path": "scores-0001.bin",
    "bytes": 67108248,
-   "sha256": "f9ebfafd9d1caa43a142e009caf4dddb995d4010657ec4241220bad36addb300"
+   "sha256": "529ee6ea6d63279472ec6208eb90310ab2d366937d181f89b616bbfe4c1383b3"
   },
   {
    "first": 66708,
    "rows": 33354,
    "path": "scores-0002.bin",
    "bytes": 67108248,
-   "sha256": "08d2e21299537140624a28125146d206035beebbb3f8003a15734bf4a32ba487"
+   "sha256": "06a14f950a614038353990c11bb060d97e74f1b1de303185fb45373ad46576a1"
   },
   {
    "first": 100062,
    "rows": 33354,
    "path": "scores-0003.bin",
    "bytes": 67108248,
-   "sha256": "f1bf88c1e7adffe0eff8b5e1db9de64c843b6d9f02df9a7d0dfaeb52de2dce5f"
+   "sha256": "02d8e7c016831e4c3e67fc7582e0b78b13c5e6dccd3d866b5d9da20b406b1358"
   },
   {
    "first": 133416,
    "rows": 31622,
    "path": "scores-0004.bin",
    "bytes": 63623464,
-   "sha256": "618e7fc1d78de6519b828b77eb4753006ed644a7e40135dbef04330e31e7121a"
+   "sha256": "754120dc1dc90b1be94bc1be15b5a5b34015912a0e58510bf61aae9688746488"
   }
  ]
 }

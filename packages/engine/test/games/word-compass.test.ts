@@ -202,8 +202,8 @@ describe('word-compass golden records', () => {
       () => {
         const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
         const dealable = new Set(dealableAnswers(CURRENT_WORD_EDITION));
-        // 691 of 2,012: the count a scan of every score row gave on 261210.
-        expect(dealable.size).toBe(691);
+        // 972 of 2,012 in `expanded-2012-v2`: the count a scan of every score row gave on 261210 (691 in v1).
+        expect(dealable.size).toBe(972);
         const rows = new Map(table.words.map((word, row) => [word, row]));
         Object.keys(table.answers).forEach((answer, column) => {
           const own = rows.get(answer);

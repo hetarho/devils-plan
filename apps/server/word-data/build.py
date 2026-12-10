@@ -334,10 +334,17 @@ def build_directional_lookup(signals, articles, glosses, definitions, categories
         args.cloze_cache, args.cloze_model, signals.words))
     reviewed = read_reviewed_clues(signals.indices)
     _, nearest = rank_lookup(len(signals.words) - 1)
+    kept = None
+    if args.similarity_out:
+        kept = np.lib.format.open_memmap(args.similarity_out, mode="w+", dtype=np.float32,
+                                         shape=(len(signals.words), len(ANSWERS)))
     answers, scores = directional.build_columns(
         model, ANSWERS, signals.indices, broadcast.for_answer, channels.rows,
         lambda answer, encoded, evidence: bot_clues.for_answer(answer, encoded, evidence, reviewed.get(answer, [])),
-        len(nearest), progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True))
+        len(nearest), progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True),
+        keep=None if kept is None else lambda column, sim: kept.__setitem__((slice(None), column), sim))
+    if kept is not None:
+        kept.flush()
     close = np.count_nonzero(scores >= 190, axis=0) - 1
     print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
           f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
@@ -500,6 +507,7 @@ def main(argv=None):
     parser.add_argument("--cloze-model", metavar="DIR", help="local KLUE RoBERTa files for added secrets")
     parser.add_argument("--study-scores", help="pinned study scores.bin for the original 500 answers")
     parser.add_argument("--study-association", help="pinned study association table for answer-name mapping")
+    parser.add_argument("--similarity-out", help="optional .npy for the hints × answers similarity before encoding")
     parser.add_argument("--out", default=str(DATA_DIR), help="folder for scores.bin and association.json.gz")
     args = parser.parse_args(argv)
     full = (args.dictionary, args.corpus, args.gloss_model, args.gloss_tokenizer)
@@ -531,11 +539,12 @@ def main(argv=None):
     glosses = GlossNeighbors(definitions, signals.indices,
                              encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer))
     if args.directional:
-        if not args.study_scores:
-            parser.error("directional editions require the pinned --study-scores and --study-association")
+        # Without the pinned study table every answer, the original 500 included, is scored by this build through
+        # the one path (owner 261210: a complete answer sheet on the current display scale).
         words, answers, scores = build_directional_lookup(
             signals, articles, glosses, definitions, categories, compounds, args)
-        merge_study_columns(words, answers, scores, args.study_scores, args.study_association)
+        if args.study_scores:
+            merge_study_columns(words, answers, scores, args.study_scores, args.study_association)
         write_lookup(words, answers, scores, args.out)
         return
     checks = (orderings, ordering_total, benchmark, benchmark_total)

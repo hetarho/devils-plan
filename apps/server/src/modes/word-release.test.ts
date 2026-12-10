@@ -17,7 +17,7 @@ import { sequenceIds } from '../rooms/testing.ts';
 import { type ModeRoom, composeServer } from './index.ts';
 
 // T272: the edition that new Hidden Word games are dealt from, read through the shipped reader (the committed
-// `editions/expanded-2012-v1` shards, not a fixture), played by two seats through the room's own messages: prep, the
+// `editions/expanded-2012-v2` shards, not a fixture), played by two seats through the room's own messages: prep, the
 // 95% transition or the automatic clue, the guess and the scoring, from a new game and from one restored mid-way.
 
 /** The fields of the match state the test reads; the engine's state type is not part of its public exports. */
@@ -275,7 +275,7 @@ describe(
       expect(room.stage).toBe('question');
       const start = room.match?.state as WordState;
       expect(start.edition).toBe(CURRENT_WORD_EDITION);
-      expect(room.match?.version).toBe(5);
+      expect(room.match?.version).toBe(6);
 
       const trace = play({ room, clock: made.clock }, [first, second], [false, false]);
       expect(room.stage).not.toBe('question');

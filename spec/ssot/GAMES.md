@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r49 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r50 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -137,6 +137,7 @@
   - Hidden Word scores the association from the entered hint to the secret. Reversing the words can change the score. Every pair shares one non-decreasing conversion to half-point game percentages. An exact match scores 100%; a submitted hint at 95% or higher starts guessing. The display is a game score, not a survey probability.
     - Combine non-negative word, shared-concept and closest-sense evidence with directional evidence from Korean sentences, descriptions, links and masked-word prediction. A category may evoke a familiar example more strongly than the reverse. No fixed hierarchy bonus, per-pair override, transition gate, cap or per-answer quota applies.
     - Compile scores, closest hints and bot choices offline from versioned sources. Preparation and play read the same local data. A meaning or retrieval rank alone does not qualify an extra input for a game percentage.
+    - Above 94% the scale's steps continue the spacing below it and widen evenly up to the unchanged 98% point, so close words spread over 94–98% instead of stopping at one wide step. Every answer of an edition, the original 500 included, is scored through this one path; below 94% no score moves. ← most near-synonyms sat at 94%, and the owner asked to raise them through the scale's coefficients rather than a flat point (owner 261210)
     - Fit the common scale on grouped broadcast evidence and check game pace on separate bot seeds. Check both directions against human associations, reporting Korean first responses separately from prompted ratings and translated surveys. Keep the intuitive ordering target of no flipped pairs, Korean WS-353 Spearman, missed and premature broadcast transitions, and ordinary and low score errors.
   - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun.
   - See the [Hidden Word episode evidence and room acceptance](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md).
@@ -314,7 +315,7 @@
 
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
-  - A new game deals only the answers of its score edition that have at least five other words at 95% or more, so a presenter can reach the guessing stage with an ordinary clue: 691 of the 2,012 answers of `expanded-2012-v1`. The edition keeps all its answers for restored games, research and the minimum above; the original 500-answer table keeps dealing its whole bank. ← 469 answers had no 95% word and presenters fell back to the automatic clue in 23% of stages (owner 261210)
+  - A new game deals only the answers of its score edition that have at least five other words at 95% or more, so a presenter can reach the guessing stage with an ordinary clue: 972 of the 2,012 answers of `expanded-2012-v2` (691 of `expanded-2012-v1`). The edition keeps all its answers for restored games, research and the minimum above; the original 500-answer table keeps dealing its whole bank. A replaced edition is removed with its games: a stored game of it closes as a failed room (→~ARCH-8) ← owner 261210: games in progress may be dropped ← 469 answers had no 95% word and presenters fell back to the automatic clue in 23% of stages (owner 261210)
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
   - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
 
@@ -322,6 +323,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r50 261210 GAMES-16✎ one wide display step above 94% → even steps widening to the same 98% point, every answer scored through one path. GAMES-22✎ 691 dealable answers of `expanded-2012-v1` → 972 of `expanded-2012-v2`; v1 is removed and its stored games close.
 - r49 261210 GAMES-22✎ new games dealt from every answer of the edition → only from answers with at least five other words at 95% or more (691 of `expanded-2012-v1`'s 2,012); the original table keeps its whole bank.
 - r48 261209 GAMES-28✎ the sole hand left wins at once and pays the last release → the last hand spends until it lets go and pays its own hold. GAMES-26✎ bots raise without limit → once a betting round, small in the first. GAMES-23✎ legend card game standings: room score → on the table only.
 - r47 261209 GAMES-26✎ the match ends when one seat holds every chip → when fewer than two seats still playing have chips; a carried pot at such an end before the 10th round: no one's → the one seat left with chips, no one's when none is left.
