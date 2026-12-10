@@ -4936,162 +4936,164 @@
       "branch": "gusta-session-start-rest-d41d6b19",
       "head": "740f88644eb96a1843dbcbb2e908cee6121723e8",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-10T09:25:31.566Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "needs-sketch"
+      "reason": "needs-sketch",
+      "landed": "740f88644eb96a1843dbcbb2e908cee6121723e8"
     }
   },
-  "gate": {
-    "token": "c9c80eff-ed76-4ecb-92ca-4db69980b735",
-    "owner": "rest",
-    "ownerId": "3ce169d4d731ee6c381f2545",
-    "agentExpiry": "exclude",
-    "via": "merge",
-    "executor": {
-      "host": "hq-dev1-pve2-vm2",
-      "pid": 3889571
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
-    "cohort": [
-      {
-        "id": "3ce169d4d731ee6c381f2545",
-        "tag": "rest",
-        "host": "hq-dev1-pve2-vm2",
-        "device": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-rest-d41d6b19",
-        "head": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-10T09:25:36.330Z",
-    "deadline": "2026-12-10T17:04:11.112Z",
-    "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 221880,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-        "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
-          "",
-          "",
-          " Test Files  128 passed | 13 skipped (141)",
-          "      Tests  1554 passed | 17 skipped (1571)",
-          "   Start at  18:27:21",
-          "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 221880,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-            "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
-            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
-              "",
-              "",
-              " Test Files  128 passed | 13 skipped (141)",
-              "      Tests  1554 passed | 17 skipped (1571)",
-              "   Start at  18:27:21",
-              "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-10T09:29:34.637Z"
-      }
-    ],
-    "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
-    "branch": "integration/c9c80eff-ed76-4ecb-92ca-4db69980b735",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "c9c80eff-ed76-4ecb-92ca-4db69980b735",
+      "owner": "rest",
+      "ownerId": "3ce169d4d731ee6c381f2545",
+      "agentExpiry": "exclude",
+      "via": "merge",
+      "executor": {
+        "host": "hq-dev1-pve2-vm2",
+        "pid": 3889571
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+      "cohort": [
+        {
+          "id": "3ce169d4d731ee6c381f2545",
+          "tag": "rest",
+          "host": "hq-dev1-pve2-vm2",
+          "device": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-rest-d41d6b19",
+          "head": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-10T09:29:39.349Z",
+      "deadline": "2026-12-10T17:04:11.112Z",
+      "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 221880,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+          "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
+          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
+            "",
+            "",
+            " Test Files  128 passed | 13 skipped (141)",
+            "      Tests  1554 passed | 17 skipped (1571)",
+            "   Start at  18:27:21",
+            "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 221880,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+              "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
+              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
+                "",
+                "",
+                " Test Files  128 passed | 13 skipped (141)",
+                "      Tests  1554 passed | 17 skipped (1571)",
+                "   Start at  18:27:21",
+                "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-10T09:29:34.637Z"
+        }
+      ],
+      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
+      "branch": "integration/c9c80eff-ed76-4ecb-92ca-4db69980b735",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "ae44dc47-8c48-4b86-b2de-4ce3902d639e",
       "owner": "hwdir",
@@ -15020,308 +15022,6 @@
       "ciCommands": [],
       "from": "failed",
       "reason": "candidate prepare was cancelled when the loop supervisor exited with the previous session; not a check failure"
-    },
-    {
-      "token": "8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-      "owner": "e2e",
-      "via": "merge",
-      "executor": {
-        "host": "hq-dev1-pve2-vm2",
-        "pid": 2563038
-      },
-      "phase": "abandoned",
-      "land": "main",
-      "base": "024f9cd331deecd8280db73e9b9623090446c65f",
-      "cohort": [
-        {
-          "id": "32f7aa0bf9840a30c55c5f7c",
-          "tag": "e2e",
-          "host": "hq-dev1-pve2-vm2",
-          "device": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-e2e-a01d3667",
-          "head": "bb1882c6943a4240f76deae800385fe9c4625415",
-          "agentChecks": [
-            {
-              "id": "T191-legacy-removed",
-              "scenario": "The legacy site code, Worker and image files are gone and the workspace no longer refers to them.",
-              "steps": [
-                "Check the inbox for the owner's confirmation of the switched site",
-                "Delete the legacy files and workflow jobs",
-                "Run typecheck, the tests that read the moved Hidden Word data, format check and lint",
-                "Search code, config and workflows for the removed paths"
-              ],
-              "expected": "The owner confirmation is in the inbox, the removed paths no longer exist, no code or config refers to them, and the task-tier checks pass.",
-              "observed": "The inbox holds the 261208 owner confirmation. The legacy files are removed and Hidden Word data now lives in apps/server/word-data. Typecheck, the word-compass, server word-data and web shell tests, format check and lint passed. The search finds only 'ported from' comments. The workflow YAML parses.",
-              "evidence": [
-                "vibe check --tier task logs: typecheck, vitest and lint ok",
-                "spec lint ok"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "agent",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T191-full-gate",
-              "scenario": "The full pnpm test, the builds, the api and static image builds and the e2e run pass after the removal.",
-              "steps": [
-                "Run pnpm test on the final integration candidate",
-                "Run pnpm run e2e",
-                "Build deploy/next/api.Dockerfile and static.Dockerfile"
-              ],
-              "expected": "All pass on the candidate.",
-              "observed": "Not run in this unit.",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Builds, integration and full suites belong to the shared final gate; the Docker image builds need a capable host.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "3815886abf701e68d409e53e",
-          "tag": "rbld",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-rbld-0936426d",
-          "status": "paused",
-          "at": "2026-12-07T11:06:28.113Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "7814afffb68b03a316e6dc22",
-          "tag": "start",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-start-34c41dc5",
-          "status": "paused",
-          "at": "2026-12-07T13:15:19.876Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "1fbc4a04a7d592cc38dc5547",
-          "tag": "night",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-night-7c249206",
-          "status": "paused",
-          "at": "2026-12-07T16:39:48.297Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "c09e87292053e9fd693c9deb",
-          "tag": "dawn",
-          "host": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-dawn-9c14c8bc",
-          "status": "paused",
-          "at": "2026-12-07T17:40:58.180Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "5bee39c799be37fdc27e8a05",
-          "tag": "cut",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-cut-07cd3b14",
-          "status": "paused",
-          "at": "2026-12-08T01:15:26.232Z",
-          "reason": "session-ended"
-        }
-      ],
-      "at": "2026-12-08T01:25:51.202Z",
-      "deadline": "2026-12-08T09:15:57.398Z",
-      "candidate": "bb1882c6943a4240f76deae800385fe9c4625415",
-      "checks": [
-        {
-          "command": "pnpm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 184198,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
-          "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
-          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-c6eecb44-3686-40e0-9b7e-ee8699bc2343.log",
-          "tail": [
-            "",
-            " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-            "",
-            "",
-            " Test Files  94 passed (94)",
-            "      Tests  873 passed | 4 skipped (877)",
-            "   Start at  10:23:00",
-            "   Duration  107.55s (tests 82%, transform 10%, import 8%)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        },
-        {
-          "command": "pnpm run --if-present e2e",
-          "schemaVersion": 1,
-          "ok": false,
-          "exitCode": 1,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 1360,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
-          "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
-          "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3941d1f3-5baa-4475-bf99-a4011f3aaec6.log",
-          "tail": [
-            "",
-            "> archive-room@ e2e /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-            "> playwright test --project=chromium",
-            "",
-            "Error: http://127.0.0.1:4310/api/health is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.",
-            "",
-            " ELIFECYCLE  Command failed with exit code 1."
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [
-        {
-          "id": "T191-full-gate",
-          "scenario": "The full pnpm test, the builds, the api and static image builds and the e2e run pass after the removal.",
-          "steps": [
-            "Run pnpm test on the final integration candidate",
-            "Run pnpm run e2e",
-            "Build deploy/next/api.Dockerfile and static.Dockerfile"
-          ],
-          "expected": "All pass on the candidate.",
-          "observed": "Not run in this unit.",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "Builds, integration and full suites belong to the shared final gate; the Docker image builds need a capable host.",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "host",
-          "candidate": null,
-          "duplicationReason": ""
-        }
-      ],
-      "rounds": [
-        {
-          "candidate": "bb1882c6943a4240f76deae800385fe9c4625415",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 184198,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
-              "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
-              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-c6eecb44-3686-40e0-9b7e-ee8699bc2343.log",
-              "tail": [
-                "",
-                " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-                "",
-                "",
-                " Test Files  94 passed (94)",
-                "      Tests  873 passed | 4 skipped (877)",
-                "   Start at  10:23:00",
-                "   Duration  107.55s (tests 82%, transform 10%, import 8%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            },
-            {
-              "command": "pnpm run --if-present e2e",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 1360,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "024f9cd331deecd8280db73e9b9623090446c65f",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "bb1882c6943a4240f76deae800385fe9c4625415",
-              "tree": "2cb48c15beedfebda7277fd63bfdd97fa21fe68f",
-              "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-3941d1f3-5baa-4475-bf99-a4011f3aaec6.log",
-              "tail": [
-                "",
-                "> archive-room@ e2e /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-                "> playwright test --project=chromium",
-                "",
-                "Error: http://127.0.0.1:4310/api/health is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.",
-                "",
-                " ELIFECYCLE  Command failed with exit code 1."
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-08T01:24:51.897Z"
-        }
-      ],
-      "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-      "branch": "integration/8a16cbbb-b7ec-415b-b142-3898faadbf4a",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": [],
-      "from": "failed",
-      "reason": "owner prefers direct push; T191 pushed to main as 322e1e1"
     }
   ],
   "lastPlanning": {
