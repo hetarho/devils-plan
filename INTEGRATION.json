@@ -4952,10 +4952,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-self-improve-cohesion-de776593",
-      "head": "f5532c17f820e80d6c4faa70d2c56b30178b67a1",
+      "head": "5451a58b5a87832dc2b0b5b9dd2311b0d9c5b69a",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-10T20:47:42.432Z",
+      "status": "working",
+      "at": "2026-12-10T21:14:10.752Z",
       "agentChecks": [
         {
           "id": "T348-probe",
@@ -5362,6 +5362,77 @@
           "observed": "Identical: normal 57.5% against a 50.0% target, 1/N wins share 25.0%",
           "evidence": [
             "diff of the before and after output files in the scratchpad"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T364-contract-view-types",
+          "scenario": "The web models derive from the contract view types and runtime is unchanged",
+          "steps": [
+            "pnpm run --if-present typecheck",
+            "pnpm exec vitest run --project web --project contracts",
+            "pnpm exec eslint apps packages",
+            "pnpm run format:check"
+          ],
+          "expected": "All four pass with no runtime change in the touched web files or in contracts",
+          "observed": "All four passed; vitest 54 files and 400 tests. The diff touches only type annotations, the select.ts casts and type-only exports.",
+          "evidence": [
+            "spec/tasks/T364.contract-view-types-more.md result",
+            "git diff"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T365-ac1",
+          "scenario": "Hidden Word views and shared types live in word-compass/view.ts and model.ts with one-way imports",
+          "steps": [
+            "Move the views section, view-only helpers and shared types out of word-compass.ts",
+            "grep that no file under word-compass/ imports ../word-compass.ts",
+            "Run typecheck"
+          ],
+          "expected": "Typecheck passes, imports run one way, word-compass.ts re-exports its former names",
+          "observed": "Typecheck passes and no file under word-compass/ imports ../word-compass.ts. word-compass.ts is 614 lines, model.ts 140, view.ts 407.",
+          "evidence": [
+            "pnpm run --if-present typecheck passed",
+            "grep of packages/engine/src/games/word-compass/*.ts for 'word-compass.ts' returned nothing"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T365-ac2",
+          "scenario": "Unchanged tests, lint, format and typecheck pass with no ENGINE_VERSION change",
+          "steps": [
+            "Run the five engine vitest files and the contracts word-compass test",
+            "Run eslint on packages/engine",
+            "Run format:check and typecheck"
+          ],
+          "expected": "All pass",
+          "observed": "Engine vitest: 4 files passed, 1 skipped, 40 tests passed. Contracts: 3 tests passed. eslint, format:check and typecheck clean.",
+          "evidence": [
+            "vitest engine project output",
+            "vitest contracts project output",
+            "eslint, format:check and typecheck exit 0"
           ],
           "status": "pass",
           "reason": "",
