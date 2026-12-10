@@ -4953,7 +4953,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3889571
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
     "cohort": [
@@ -5001,14 +5001,95 @@
     "at": "2026-12-10T09:25:36.330Z",
     "deadline": "2026-12-10T17:04:11.112Z",
     "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 221880,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+        "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
+          "",
+          "",
+          " Test Files  128 passed | 13 skipped (141)",
+          "      Tests  1554 passed | 17 skipped (1571)",
+          "   Start at  18:27:21",
+          "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 221880,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+            "tree": "703bb4e92c07369ddcc300088c003125e94b5592",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-41e1d010-ddc8-4a76-b732-f81d82a2ea14.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
+              "",
+              "",
+              " Test Files  128 passed | 13 skipped (141)",
+              "      Tests  1554 passed | 17 skipped (1571)",
+              "   Start at  18:27:21",
+              "   Duration  131.57s (tests 86%, import 12%, transform 2%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-10T09:29:34.637Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c9c80eff-ed76-4ecb-92ca-4db69980b735",
     "branch": "integration/c9c80eff-ed76-4ecb-92ca-4db69980b735",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
