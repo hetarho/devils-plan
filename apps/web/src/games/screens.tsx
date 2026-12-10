@@ -27,9 +27,15 @@ export interface GameAction {
   [field: string]: unknown;
 }
 
-/** What PlayRoom hands every entry. `act` and `onPlay` keep one identity while the room's game stays the same. */
+/**
+ * What PlayRoom hands every entry. `act` and `onPlay` keep one identity while the room's game stays the same.
+ * That holds only for what the entry passes on as it is: the Wall Go (boundary), Gomoku (link-auction), Shelf,
+ * Circuit and Garden entries pass a per-render arrow to their game, and only its local `send` closures use it.
+ */
 export interface ScreenContext {
   view: RoomView;
+  /** The room's status says the game is over (`status.finished`). */
+  finished: boolean;
   send: Session['send'];
   /** Sends one `game.act` for this room's game and match; each entry shapes its own action body. */
   act: (turn: string, action: GameAction) => unknown;

@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { heavyOf, seatOf } from './select.ts';
 
 // What Heavy 13's screen decides from the table a seat is sent, as plain data (GAMES-15, DESIGN-7): which stand a
 // rock may go to, the pieces each seat's slot draws, the order the slots are read in, and the lines of the table.
@@ -76,18 +77,6 @@ export type HeavyAction =
   | { action: 'select'; weight: number; tint: number }
   | { action: 'pass' }
   | { action: 'place'; stack: number };
-
-export const heavyOf = (view: RoomView): HeavyView | undefined =>
-  view.heavy as HeavyView | undefined;
-
-/**
- * My seat at the table: the engine names its seats by their place, not by the room's player IDs, and a name is
- * unique in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, heavy: HeavyView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && heavy.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
 
 /** The key an action echoes so a late one is refused without replaying (PLAY-8): `<phase>/<round>/<turn>`. */
 export const turnKey = (heavy: Pick<HeavyView, 'phase' | 'round' | 'turn'>) =>

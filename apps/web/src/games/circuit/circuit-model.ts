@@ -1,5 +1,7 @@
 import { assetImage } from '../../themes/assets.ts';
-import type { RoomView } from '@archive/contracts';
+
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { circuitOf, seatOf } from './select.ts';
 
 // What Russian Roulette's screen decides from the table a seat is sent, as plain data (GAMES-9, DESIGN-7): what this
 // viewer has learned about each tile, where each seat and tile sits on the ring, what a press sends and the lines
@@ -83,15 +85,6 @@ export interface CircuitAction {
   tool: string;
   tile?: number;
   amount?: number;
-}
-
-export const circuitOf = (view: RoomView): CircuitView | undefined =>
-  view.roulette as CircuitView | undefined;
-
-/** My seat at the table: a name is unique in a room, so the seat that carries my name is mine. */
-export function seatOf(view: RoomView, circuit: CircuitView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && circuit.seats.find((seat) => seat.name === me.name)?.id) ?? '';
 }
 
 /**

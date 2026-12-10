@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { heavyOf, seatOf } from './shelf-model.ts';
+import { heavyOf, seatOf } from './select.ts';
 
 // Heavy 13's screen too.
 const ShelfGame = lazy(() =>

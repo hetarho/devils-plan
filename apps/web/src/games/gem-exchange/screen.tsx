@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { gemOf, seatOf } from './gem-model.ts';
+import { gemOf, seatOf } from './select.ts';
 
 // Gem Black Market's screen too.
 const GemGame = lazy(() => import('./GemGame.tsx').then((module) => ({ default: module.GemGame })));

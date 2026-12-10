@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { gemOf, seatOf } from './select.ts';
 
 // What Gem Black Market's screen decides from the table a seat is sent, as plain data (GAMES-16, DESIGN-7): the
 // exchange order of a round, the cards I saw and whether they went stale, who leads next, how a seat scored and the
@@ -98,23 +99,6 @@ export type GemAction =
   | { type: 'inspect'; position: number }
   | { type: 'trade-seat'; target: string }
   | { type: 'trade-market'; position: number };
-
-/** The game's table as the room view carries it, or undefined when the view holds another game's. */
-export function gemOf(view: RoomView): GemView | undefined {
-  const match = view.match;
-  const table = match?.table as GemTable | undefined;
-  if (!match || !table || !Array.isArray(table.seats)) return undefined;
-  return match as unknown as GemView;
-}
-
-/**
- * My seat at the table: the engine names its seats by their place at the table, not by the room's player IDs, and a
- * name is unique in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, game: GemView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && game.table.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
 
 export const minus = (value: number | string) => String(value).replace('-', '−');
 

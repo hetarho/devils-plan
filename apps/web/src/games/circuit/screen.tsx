@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { circuitOf, seatOf } from './circuit-model.ts';
+import { circuitOf, seatOf } from './select.ts';
 
 // Russian Roulette's screen too.
 const CircuitGame = lazy(() =>

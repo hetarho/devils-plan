@@ -1,4 +1,5 @@
-import type { RoomView } from '@archive/contracts';
+// The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
+export { gomokuOf, seatOf } from './select.ts';
 
 // What Point Gomoku's screen decides from the board a seat is sent, as plain data (GAMES-13, DESIGN-7): the points a
 // press marks, the chips each marked point carries, the stand of the seat tags and the lines of the message. Ported
@@ -45,18 +46,6 @@ export interface GomokuView {
 /** What a seat sends: mark three points by the ends of their line, or put chips on the marked points. */
 export type GomokuAction =
   { action: 'target'; start: number; end: number } | { action: 'bid'; coins: number[] };
-
-export const gomokuOf = (view: RoomView): GomokuView | undefined =>
-  view.gomoku as GomokuView | undefined;
-
-/**
- * My seat in the board: the engine names its seats by their place at the table, not by the room's player IDs, and a
- * name is unique in a room, so the seat that carries my name is mine. A viewer without a seat gets an empty ID.
- */
-export function seatOf(view: RoomView, gomoku: GomokuView): string {
-  const me = view.players.find((player) => player.id === view.selfId);
-  return (me && gomoku.seats.find((seat) => seat.name === me.name)?.id) ?? '';
-}
 
 /** The key an action echoes so a late one is refused without replaying (PLAY-8): `<phase>/<round>/<turn>`. */
 export const turnKey = (view: Pick<GomokuView, 'phase' | 'round' | 'turn'>) =>

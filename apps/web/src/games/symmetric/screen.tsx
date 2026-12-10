@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { symmetricOf } from './symmetric-model.ts';
+import { symmetricOf } from './select.ts';
 
 // Symmetry Puzzle's screen too.
 const SymmetricGame = lazy(() =>

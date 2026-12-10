@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { gomokuOf, seatOf } from './gomoku-model.ts';
+import { gomokuOf, seatOf } from './select.ts';
 
 // Point Gomoku's screen too.
 const GomokuGame = lazy(() =>

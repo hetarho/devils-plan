@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { gardenOf } from './garden-model.ts';
+import { gardenOf } from './select.ts';
 
 // Garden's screen: the stage Either Or hands over after selection five.
 const GardenGame = lazy(() =>

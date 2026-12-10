@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ScreenEntry } from '../screens.tsx';
-import { gradationOf, seatOf } from './gradation-model.ts';
+import { gradationOf, seatOf } from './select.ts';
 
 // Gradation's screen too.
 const GradationGame = lazy(() =>
