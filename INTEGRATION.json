@@ -4846,7 +4846,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 34770
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "69efcf6454c996fe582c50c267a9521d0bc24bff",
     "cohort": [
@@ -5238,17 +5238,20 @@
           "Play through a scene change and confirm the layered objects render and respond correctly."
         ],
         "expected": "The campsite renders as one natural scene, with readable changes and correct layered interaction.",
-        "observed": "Not run; no integration candidate or computer-use session was available in this unit.",
+        "observed": "On candidate 5ca471db (Linux host, headless Chromium) tests/e2e/games/spot-diff.spec.ts passed: a two-seat room played the campsite through look, blank, mark and review at 390x664, 768x1024 and 1280x800. Looked at the frames: the campsite is one composited scene (tent, people, cooler, basket, crate and mug overlap naturally in front of the lake and trees); after the blank the altered picture shows the five changes readably (canoe gone from the lake, a lantern by the cooler, the bucket became a watering can, the fire ring lit, the kettle gone); a tap put an X on the host's picture only and a second tap took it back. Remark, not a failure: at 390x664 the 4:3 picture leaves wide empty bands above and below it.",
         "evidence": [
-          "T314 archived as done@261209; task-tier unit tests and typecheck passed."
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-observe-1280x800.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-mark-390x664.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-review-1280x800.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-e2e.log"
         ],
-        "status": "not-run",
-        "reason": "Requires the capable host and the shared integration candidate.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": ""
       },
       {
@@ -5258,15 +5261,20 @@
           "Open a Spot the Difference practice or room game on the integration candidate and look at the campsite through look, blank, mark and review on a phone size and a desktop size"
         ],
         "expected": "The campsite reads as one scene with overlapping things, review circles sit on changed things, and the board stays put",
-        "observed": "Not run in this unit",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Integration-stage computer-use look; this unit has no computer-use tool and no integration candidate",
+        "observed": "Same run on candidate 5ca471db: the campsite reads as one scene with overlapping things at phone (390x664) and desktop (768x1024, 1280x800) sizes through look, blank, mark and review; the five review circles sit on the changed things (lake where the canoe was, lantern, watering can, lit fire, the spot the kettle left); the spec's board-box check held the same box in every phase at each size with no page or inner scroll and the action button in view.",
+        "evidence": [
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-review-390x664.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-review-1280x800.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-out/games-spot-diff-look-wait--30252-ces-privately-and-lock-them-chromium/spot-curtain-768x1024.png",
+          "/tmp/claude-2378/s/129572899844/scratchpad/spot-e2e.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "capable host",
-        "candidate": null,
+        "candidate": "5ca471dba0ed533beb0e7729cc4c596e30d6b46f",
         "duplicationReason": ""
       },
       {
