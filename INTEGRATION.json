@@ -3535,8 +3535,8 @@
       "branch": "gusta-session-start-hwdir-3d22aa9b",
       "head": "ecb8d4bdce0c5871f01a228b040cffd746c9e656",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-10T05:32:15.758Z",
+      "status": "paused",
+      "at": "2026-12-10T05:32:18.450Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
@@ -3823,7 +3823,7 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "scope-blocked",
+      "reason": "session-ended",
       "landed": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f"
     },
     "113007cccb8cdbf2ad8128f5": {
