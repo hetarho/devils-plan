@@ -28,7 +28,6 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T292 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
-| T286 | Generate cloze partition 10 of 13 for the expanded word edition | GAMES | T285 | todo | - |
 | T287 | Generate cloze partition 11 of 13 for the expanded word edition | GAMES | T286 | todo | - |
 | T288 | Generate cloze partition 12 of 13 for the expanded word edition | GAMES | T287 | todo | - |
 | T289 | Assemble and stage the complete expanded word score edition | GAMES | T288 | todo | - |
@@ -66,7 +65,7 @@
 | T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
 
 ## next
-- gusta-implement-task T286
+- gusta-implement-task T287
 - gusta-implement-task T320 T321
 - gusta-implement-task T313
 - gusta-implement-task T293 T295
