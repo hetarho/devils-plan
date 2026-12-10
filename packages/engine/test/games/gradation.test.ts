@@ -10,30 +10,33 @@ import {
   recordName,
   roundTripping,
   stateAt,
+  withoutView,
 } from './replay.ts';
 
 const records = goldenRecords('gradation');
+// The records were made before the view carried `table`; its own test checks it.
+const recorded = withoutView(asRecorded(engine), ['table']);
 type State = Parameters<typeof engine.act>[0];
 
 describe('gradation golden records', () => {
   it.each(records.map((record) => [recordName(record), record] as const))(
     'reproduces %s',
     (_name, record) => {
-      expectGolden(asRecorded(engine), record);
+      expectGolden(recorded, record);
     },
   );
 
   it.each(records.map((record) => [recordName(record), record] as const))(
     'reproduces %s with the state round-tripped through JSON',
     (_name, record) => {
-      expectGolden(roundTripping(asRecorded(engine)), record);
+      expectGolden(roundTripping(recorded), record);
     },
   );
 
   it('does not reproduce a record from another seed', () => {
     const record = defined(records[0]);
     expect(() => {
-      expectGolden(asRecorded(engine), { ...record, seed: record.seed + 1 });
+      expectGolden(recorded, { ...record, seed: record.seed + 1 });
     }).toThrow();
   });
 

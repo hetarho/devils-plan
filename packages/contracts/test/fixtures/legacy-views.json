@@ -4971,14 +4971,9 @@
           "spot": {
             "scene": "camping",
             "title": "캠핑장",
-            "image": "/assets/spot/camping.webp",
-            "window": {
-              "col": 0,
-              "row": 1,
-              "cols": 3,
-              "rows": 2
-            },
-            "states": [2, 0, 1, 0, 1, 1, 0, 2, 0, 2, 2, 0, 1, 0, 0, 2],
+            "image": "/assets/spot/layers/camping.webp",
+            "window": { "x": 0, "y": 153, "w": 1000, "h": 750 },
+            "states": [1, 2, 2, 1, 1, 2, 2, 1, 2, 0, 1, 2, 1, 2, 2, 1, 0, 1, 2, 2, 1, 2, 2, 1],
             "marks": [],
             "limit": 6,
             "changes": 5
@@ -5080,14 +5075,9 @@
           "spot": {
             "scene": "camping",
             "title": "캠핑장",
-            "image": "/assets/spot/camping.webp",
-            "window": {
-              "col": 0,
-              "row": 1,
-              "cols": 3,
-              "rows": 2
-            },
-            "states": [2, 0, 1, 0, 1, 1, 0, 2, 0, 2, 2, 0, 1, 0, 0, 2],
+            "image": "/assets/spot/layers/camping.webp",
+            "window": { "x": 0, "y": 153, "w": 1000, "h": 750 },
+            "states": [1, 2, 2, 1, 1, 2, 2, 1, 2, 0, 1, 2, 1, 2, 2, 1, 0, 1, 2, 2, 1, 2, 2, 1],
             "marks": [],
             "limit": 6,
             "changes": 5
@@ -5188,23 +5178,18 @@
           "spot": {
             "scene": "camping",
             "title": "캠핑장",
-            "image": "/assets/spot/camping.webp",
-            "window": {
-              "col": 0,
-              "row": 1,
-              "cols": 3,
-              "rows": 2
-            },
-            "states": [2, 0, 1, 0, 1, 1, 0, 2, 0, 2, 2, 0, 1, 0, 0, 2],
+            "image": "/assets/spot/layers/camping.webp",
+            "window": { "x": 0, "y": 153, "w": 1000, "h": 750 },
+            "states": [1, 2, 2, 0, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 2, 1],
             "marks": [
               {
-                "x": 120,
-                "y": 430
+                "x": 324,
+                "y": 357
               }
             ],
             "limit": 6,
             "changes": 5,
-            "places": [[96, 103, 62, 108]],
+            "places": [[282, 268, 84, 178]],
             "hits": [true]
           },
           "groups": [],

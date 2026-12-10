@@ -37,6 +37,27 @@ describe('arena match views', () => {
     );
   });
 
+  it('carries Spot the Difference’s free window and one state per thing of the layered scene', async () => {
+    const views = (await phasesOf('spot-diff', 3)).map((view) => spotDiff.view.parse(view));
+    const shown = views.filter((view) => view.spot.states !== null);
+    expect(shown.length).toBeGreaterThan(0);
+    for (const { spot } of views) {
+      expect(Object.keys(spot.window).sort()).toEqual(['h', 'w', 'x', 'y']);
+      expect(spot.window.x + spot.window.w).toBeLessThanOrEqual(1000);
+      expect(spot.window.y + spot.window.h).toBeLessThanOrEqual(1000);
+      expect(spot.image).toBe(`/assets/spot/layers/${spot.scene}.webp`);
+    }
+    expect(views.some((view) => view.spot.states === null)).toBe(true);
+    const [first] = shown;
+    const grid = {
+      ...first,
+      spot: { ...first?.spot, window: { col: 0, row: 0, cols: 3, rows: 2 } },
+    };
+    expect(spotDiff.view.safeParse(grid).success).toBe(false);
+    const regions = { ...first, spot: { ...first?.spot, states: Array<number>(16).fill(1) } };
+    expect(spotDiff.view.safeParse(regions).success).toBe(false);
+  });
+
   it('accept the moves a seat sends and refuse malformed ones', () => {
     expect(rectSum.action.safeParse({ type: 'join', team: 'solo' }).success).toBe(true);
     expect(rectSum.action.safeParse({ type: 'say', value: null }).success).toBe(true);

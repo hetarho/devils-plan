@@ -1,0 +1,847 @@
+/* Gradation's picture table (T322, DESIGN-17): two screens facing across the stand, plates on the edge, my dock below. */
+
+/* The table fills its stage (T328): the component measures the stage and sets --grad-cup (a screen's seven cups) and
+   --grad-big (the stand cups and my cubes) and data-layout; the spare height spreads evenly between the rows. */
+#game #variant-board:has(> .grad) {
+  height: 100%;
+  padding: 0;
+}
+
+.grad {
+  --grad-cup: 44px;
+  --grad-big: var(--grad-cup);
+  --grad-gap: clamp(4px, 1vh, 10px);
+  --grad-caption: max(60px, calc(var(--grad-big) * 1.25));
+  position: relative;
+  display: grid;
+  align-content: space-evenly;
+  gap: var(--grad-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 6px 8px;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.grad .sprite {
+  --sprite-size: 100%;
+  width: 100%;
+}
+
+.grad-head {
+  display: flex;
+  justify-content: center;
+}
+
+/* The duel plaque (T327): the brass picture sits behind the score line only. Its object fills the score box exactly:
+   the atlas is sized so the object's opaque bounds in its 512 cell (x 29-484, y 136-375 of cell 1,2) map onto the box. */
+.grad-plaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.95rem;
+}
+
+.grad-plaque-label {
+  flex: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+}
+
+.grad-plaque-score {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 460px;
+  padding: 7px 18px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+  isolation: isolate;
+}
+
+.grad .sprite.grad-plaque-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  background-size: 450.1% 856.9%;
+  background-position: 33.96% 64.12% !important;
+}
+
+.grad-plaque-left {
+  text-align: right;
+}
+.grad-plaque-points {
+  white-space: nowrap;
+}
+
+.grad-name {
+  max-width: 16ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.grad-plaque .grad-name {
+  max-width: none;
+}
+
+/* The plates stay on one row; a long name ellipsises inside its plate first. */
+.grad-plates {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 0;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A seat plate is as wide as its text and holds the name and the status line inside the picture (T327). The atlas is
+   sized per state so the plate object's opaque bounds in its cell map onto the box. */
+.grad-plate {
+  position: relative;
+  display: grid;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  justify-items: center;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+  isolation: isolate;
+}
+.grad-plate > .grad-name {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.grad .sprite.grad-plate-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background-size: 461.3% 1211.8%;
+  background-position: 66.02% 9.1% !important;
+}
+.grad-plate[data-state='duel'] .sprite.grad-plate-art {
+  background-size: 466.5% 1226.3%;
+  background-position: 97.7% 9.2% !important;
+}
+.grad-plate[data-state='away'] .sprite.grad-plate-art {
+  background-size: 469.7% 1219%;
+  background-position: 2.42% 36.44% !important;
+}
+.grad-plate[data-self] b {
+  color: var(--gold, #e9c46a);
+}
+.grad-plate[data-state='away'] {
+  opacity: 0.55;
+}
+.grad-plate-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.grad-plate-line > small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grad-streak {
+  display: inline-flex;
+  gap: 1px;
+}
+.grad-streak > span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+}
+
+.grad-duel {
+  display: grid;
+  justify-items: center;
+  gap: var(--grad-gap);
+}
+
+.grad-screen {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 4px 4px 6px;
+  border-radius: 10px;
+  isolation: isolate;
+}
+
+.grad-screen-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.7;
+}
+.grad-screen .sprite.grad-screen-art {
+  width: 100%;
+  aspect-ratio: auto;
+  background-size: 400% 400%;
+}
+.grad-screen[data-turn] {
+  box-shadow:
+    0 0 0 2px var(--gold, #e9c46a),
+    0 0 18px #e9c46a55;
+}
+
+.grad-screen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 10px;
+  font-size: 0.85rem;
+}
+
+.grad-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.grad-state {
+  opacity: 0.85;
+}
+.grad-lead {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.grad-lead .sprite {
+  width: 20px;
+  height: 20px;
+}
+.grad-lead i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold, #e9c46a);
+}
+
+.grad-cups {
+  display: grid;
+  grid-template-columns: repeat(7, var(--grad-cup));
+  gap: 3px;
+}
+
+.grad-cup,
+.grad-stand-cup,
+.grad-stand-drop,
+.grad-cube {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.grad-cup {
+  width: var(--grad-cup);
+  aspect-ratio: 1;
+}
+button.grad-cup {
+  cursor: pointer;
+}
+.grad-cup > *,
+.grad-stand-cup > .sprite,
+.grad-stand-drop > *,
+.grad-cube > * {
+  grid-area: 1 / 1;
+}
+
+.grad-cup-value {
+  font-size: calc(var(--grad-cup) * 0.42);
+}
+.grad-stand-cup .grad-cup-value,
+.grad-cube b {
+  font-size: calc(var(--grad-big) * 0.42);
+}
+.grad-cup-value,
+.grad-cube b {
+  line-height: 1;
+  color: #fff8e8;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 6px #000c;
+}
+
+.grad-cup[data-shade='light'] .grad-cup-value,
+.grad-cup[data-shade='white'] .grad-cup-value {
+  color: #201a14;
+  text-shadow: 0 0 4px #fff8;
+}
+
+.grad-cup-shade {
+  align-self: end;
+  justify-self: end;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1.1;
+  color: #fff8e8;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #000c;
+}
+.grad-cup[data-shade='light'] .grad-cup-shade,
+.grad-cup[data-shade='white'] .grad-cup-shade {
+  color: #201a14;
+  text-shadow: 0 0 4px #fffc;
+}
+
+.grad-cup[data-state='used'] {
+  opacity: 0.55;
+}
+.grad-cup[aria-pressed='true'],
+.grad-cube[aria-pressed='true'] {
+  outline: 2px solid var(--gold, #e9c46a);
+  outline-offset: 1px;
+  border-radius: 8px;
+  transform: translateY(-3px);
+}
+.grad-cup[data-ready],
+.grad-stand-drop[data-ready] {
+  outline: 2px dashed var(--gold, #e9c46a);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.grad-left {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+}
+.grad-left li {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #0007;
+}
+
+.grad-left i {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 4px;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+}
+.grad-left [data-shade='ink'] i {
+  background: #111;
+}
+.grad-left [data-shade='dark'] i {
+  background: #4a4a4a;
+}
+.grad-left [data-shade='light'] i {
+  background: #a8a8a8;
+}
+.grad-left [data-shade='white'] i {
+  background: #f4f1ea;
+}
+
+.grad-middle {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--grad-gap);
+}
+
+.grad-track {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  isolation: isolate;
+}
+.grad-track-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.5;
+}
+.grad-track .sprite.grad-track-art {
+  aspect-ratio: auto;
+}
+.grad-round {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.grad-pips {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grad-pips li {
+  width: 14px;
+  height: 14px;
+}
+.grad-pips li[data-state='draw'] {
+  opacity: 0.5;
+}
+
+.grad-stand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: calc(var(--grad-big) * 2.6);
+  isolation: isolate;
+}
+.grad-stand-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.8;
+}
+.grad-stand .sprite.grad-stand-art {
+  aspect-ratio: auto;
+}
+.grad-stand-cups {
+  display: flex;
+  gap: 6px;
+  min-height: calc(var(--grad-big) * 1.4);
+  align-items: end;
+}
+.grad-stand-cup {
+  margin: 0;
+  width: var(--grad-caption);
+  min-width: 0;
+}
+.grad-stand-cup .grad-cup-art,
+.grad-stand-drop .grad-cup-art {
+  width: var(--grad-big);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+.grad-stand-cup figcaption {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff8e8;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #000c;
+}
+.grad-stand-cup figcaption .grad-name {
+  max-width: 100%;
+}
+.grad-stand-cup[data-won] {
+  filter: drop-shadow(0 0 8px #e9c46a);
+}
+.grad-stand-drop {
+  width: var(--grad-caption);
+  min-width: 0;
+  cursor: pointer;
+}
+.grad-stand-drop span {
+  align-self: end;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+}
+
+.grad-result {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.grad-dock {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding-top: 2px;
+  border-top: 1px solid #ffffff1a;
+}
+
+.grad-prompt {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.grad-dock-line {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+/* Ten cubes: two rows of five, or one row of ten where the width holds them (--grad-cubes, set with the sizes). */
+.grad-cubes {
+  display: grid;
+  grid-template-columns: repeat(var(--grad-cubes, 5), var(--grad-big));
+  gap: 4px;
+}
+.grad[data-layout='landscape'] .grad-cubes {
+  grid-template-columns: repeat(10, var(--grad-big));
+}
+.grad-cube {
+  width: var(--grad-big);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.grad-cube:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.grad-cube small {
+  align-self: end;
+  justify-self: end;
+  font-size: 0.6rem;
+  padding: 0 3px;
+}
+.grad-lock {
+  min-height: 36px;
+}
+
+.grad-ghost {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: var(--grad-cup);
+  aspect-ratio: 1;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+.grad-ghost > * {
+  grid-area: 1 / 1;
+}
+.grad-ghost b {
+  color: #fff8e8;
+  text-shadow: 0 1px 2px #000;
+}
+
+.grad-records ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+@media (min-width: 1024px) {
+  .grad-cup-shade,
+  .grad-left,
+  .grad-stand-cup figcaption,
+  .grad-stand-drop span {
+    font-size: 14px;
+  }
+}
+
+/* A short, wide stage (data-layout landscape, chosen in gradation-model.ts): the two screens left and right with the
+   stand and the round track between them, my dock under the row. */
+.grad[data-layout='landscape'] {
+  --grad-caption: max(52px, calc(var(--grad-big) * 1.25));
+  padding: 4px 8px;
+}
+.grad[data-layout='landscape'] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.grad[data-layout='landscape'] .grad-plaque-score {
+  max-width: 300px;
+}
+.grad[data-layout='landscape'] > :is(.grad-duel, .grad-dock) {
+  grid-column: 1 / -1;
+}
+.grad[data-layout='landscape'] .grad-stand-cups {
+  min-height: calc(var(--grad-big) * 1.1);
+}
+.grad[data-layout='landscape'] .grad-stand-cup figcaption {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.grad[data-layout='landscape'] .grad-duel {
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+}
+.grad[data-layout='landscape'] .grad-middle {
+  width: auto;
+  grid-template-columns: auto;
+  justify-items: center;
+}
+.grad[data-layout='landscape'] .grad-stand {
+  min-width: 0;
+}
+/* Two rows of five cubes leave room beside them for the close button; one row of ten puts it underneath. */
+.grad[data-cubes='5'] .grad-dock:has(.grad-cubes),
+.grad[data-layout='landscape'] .grad-dock:has(.grad-cubes) {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.grad[data-cubes='5'] .grad-dock .grad-prompt,
+.grad[data-layout='landscape'] .grad-dock .grad-prompt {
+  grid-column: 1 / -1;
+}
+.grad[data-layout='landscape'] .grad-dock:not(:has(.grad-cubes)) {
+  grid-auto-flow: column;
+  justify-content: center;
+  column-gap: 12px;
+}
+
+/* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
+:root[data-image-free]
+  .grad
+  :is(.grad-screen-art, .grad-plate-art, .grad-plaque-art, .grad-track-art, .grad-stand-art) {
+  display: none;
+}
+
+/* Without the picture the ivory-on-art text turns back to the theme's ink on the plain surface. */
+:root[data-image-free]
+  .grad
+  :is(
+    .grad-plaque-label,
+    .grad-plaque-score,
+    .grad-plate,
+    .grad-left,
+    .grad-left li,
+    .grad-stand-cup figcaption,
+    .grad-stand-drop span
+  ) {
+  color: var(--ink);
+  text-shadow: none;
+}
+:root[data-image-free] .grad .grad-left li {
+  background: none;
+}
+:root[data-image-free] .grad .grad-cup-shade {
+  text-shadow: none;
+}
+:root[data-image-free] .grad .grad-plaque-score {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+  background: var(--plain-panel);
+}
+
+:root[data-image-free] .grad-screen,
+:root[data-image-free] .grad-plate,
+:root[data-image-free] .grad-stand {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+  background: var(--plain-panel);
+}
+
+:root[data-image-free] .grad-cup,
+:root[data-image-free] .grad-stand-cup > .grad-cup-art,
+:root[data-image-free] .grad-cube,
+:root[data-image-free] .grad-stand-drop {
+  border: 1px solid var(--plain-line);
+  border-radius: 3px;
+}
+
+:root[data-image-free] .grad-cup[data-shade='ink'] {
+  background: #111;
+}
+:root[data-image-free] .grad-cup[data-shade='dark'] {
+  background: #4d4d4d;
+}
+:root[data-image-free] .grad-cup[data-shade='light'] {
+  background: #a6a6a6;
+}
+:root[data-image-free] .grad-cup[data-shade='white'] {
+  background: #efefef;
+}
+:root[data-image-free] .grad-cup[data-state='place'] {
+  background: transparent;
+  border-style: dashed;
+}
+:root[data-image-free] .grad-cup[data-state='down']::after {
+  content: '?';
+  grid-area: 1 / 1;
+  opacity: 0.7;
+}
+:root[data-image-free] .grad-cup-shade {
+  opacity: 1;
+  font-weight: 700;
+}
+:root[data-image-free] .grad-cup[data-shade='light'] .grad-cup-shade,
+:root[data-image-free] .grad-cup[data-shade='white'] .grad-cup-shade {
+  color: #111;
+}
+:root[data-image-free] .grad-cube {
+  background: var(--plain-panel);
+}
+:root[data-image-free] .grad-cube b,
+:root[data-image-free] .grad-cup-value {
+  text-shadow: none;
+}
+:root[data-image-free] .grad-pips li {
+  border: 1px solid var(--plain-line);
+  border-radius: 50%;
+}
+:root[data-image-free] .grad-pips li:is([data-state='won'], [data-state='now']) {
+  background: var(--ink);
+}
+:root[data-image-free] .grad-streak > span {
+  border: 1px solid var(--plain-line);
+}
+:root[data-image-free] .grad-streak > span[data-lit] {
+  background: var(--ink);
+}
+
+:root[data-image-free] .grad-stand-cup[data-shade='ink'] > .grad-cup-art {
+  background-color: #111;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='dark'] > .grad-cup-art {
+  background-color: #4d4d4d;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='light'] > .grad-cup-art {
+  background-color: #a6a6a6;
+}
+:root[data-image-free] .grad-stand-cup[data-shade='white'] > .grad-cup-art {
+  background-color: #efefef;
+}
+
+/* Motion (T323): one-shot classes the component toggles through animateClass for each table event. Only transform and
+   opacity move, so the fitted layout never shifts; reduced motion and the quiet themes never add the classes, and the
+   rules below switch them off as well. */
+.grad-drop {
+  animation: grad-drop 0.34s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.grad-pop {
+  animation: grad-pop 0.22s ease-out;
+}
+.grad-closing {
+  animation: grad-closing 0.42s ease-out;
+}
+.grad-slide {
+  animation: grad-slide-far 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.grad-slide[data-side='near'] {
+  animation-name: grad-slide-near;
+}
+.grad-lift {
+  animation: grad-lift 0.7s ease-in-out;
+}
+.grad-mark {
+  animation: grad-mark 0.9s ease-in-out 0.45s;
+}
+
+@keyframes grad-drop {
+  0% {
+    transform: translateY(-55%) scale(0.9);
+    opacity: 0.2;
+  }
+  65% {
+    transform: translateY(6%) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grad-pop {
+  0% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grad-closing {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(3px) scale(0.99);
+    opacity: 0.7;
+  }
+}
+@keyframes grad-slide-near {
+  0% {
+    transform: translateY(90%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes grad-slide-far {
+  0% {
+    transform: translateY(-90%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes grad-lift {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  65% {
+    transform: translateY(-16%) scale(1.08);
+  }
+}
+@keyframes grad-mark {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-6%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.grad-drop, .grad-pop, .grad-closing, .grad-slide, .grad-lift, .grad-mark) {
+    animation: none;
+  }
+}
+:root[data-quiet-theme]
+  :is(.grad-drop, .grad-pop, .grad-closing, .grad-slide, .grad-lift, .grad-mark) {
+  animation: none;
+}

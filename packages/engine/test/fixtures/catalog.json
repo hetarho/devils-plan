@@ -711,35 +711,35 @@
     },
     "spot-diff": {
       "1": {
-        "window": "3×2",
+        "window": "¾×½",
         "changes": 3,
         "marks": 5,
         "look": 60,
         "kinds": "사라짐"
       },
       "2": {
-        "window": "3×3",
+        "window": "¾×¾",
         "changes": 4,
         "marks": 6,
         "look": 90,
         "kinds": "사라짐"
       },
       "3": {
-        "window": "4×3",
+        "window": "1×¾",
         "changes": 5,
         "marks": 6,
         "look": 120,
         "kinds": "사라짐·다른 물건"
       },
       "4": {
-        "window": "4×4",
+        "window": "전체",
         "changes": 5,
         "marks": 6,
         "look": 150,
         "kinds": "사라짐·다른 물건·색"
       },
       "5": {
-        "window": "4×4",
+        "window": "전체",
         "changes": 5,
         "marks": 5,
         "look": 180,
@@ -3702,7 +3702,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "3×2"
+              "text": "¾×½"
             },
             {
               "key": "changes",
@@ -3732,7 +3732,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "3×2"
+              "text": "¾×½"
             },
             {
               "key": "changes",
@@ -3762,7 +3762,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "3×2",
+              "text": "¾×½",
               "change": "changed"
             },
             {
@@ -3797,7 +3797,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "3×2",
+              "text": "¾×½",
               "change": "changed"
             },
             {
@@ -3833,7 +3833,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×3"
+              "text": "1×¾"
             },
             {
               "key": "changes",
@@ -3863,7 +3863,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×3",
+              "text": "1×¾",
               "change": "changed"
             },
             {
@@ -3898,7 +3898,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×3"
+              "text": "1×¾"
             },
             {
               "key": "changes",
@@ -3928,7 +3928,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×3",
+              "text": "1×¾",
               "change": "changed"
             },
             {
@@ -3964,7 +3964,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×4"
+              "text": "전체"
             },
             {
               "key": "changes",
@@ -3994,7 +3994,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×4",
+              "text": "전체",
               "change": "changed"
             },
             {
@@ -4028,7 +4028,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×4",
+              "text": "전체",
               "change": "changed"
             },
             {
@@ -4062,7 +4062,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "4×4"
+              "text": "전체"
             },
             {
               "key": "changes",
@@ -4094,7 +4094,7 @@
             {
               "key": "window",
               "label": "보이는 그림",
-              "text": "3×2 / 3×3 / 4×3 / 4×4"
+              "text": "¾×½ / ¾×¾ / 1×¾ / 전체"
             },
             {
               "key": "changes",

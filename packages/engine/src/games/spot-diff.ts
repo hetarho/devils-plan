@@ -3,8 +3,14 @@
 // replayed, by the tied seats.
 
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
-import { DEFAULT_GAME_LEVEL, levelValues, type GameLevel } from '../levels.ts';
-import { createRng, int, type RngState } from '../rng.ts';
+import {
+  DEFAULT_GAME_LEVEL,
+  levelValues,
+  SPOT_KIND_NAMES,
+  SPOT_WINDOW_SHARES,
+  type GameLevel,
+} from '../levels.ts';
+import { createRng, int, pick, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
 import {
   cloneState,
@@ -15,19 +21,29 @@ import {
   type LegacyResult,
 } from './shared/match.ts';
 import {
-  drawSpotScene,
-  SPOT_SCENES,
-  SPOT_SIDE,
-  spotInWindow,
+  dealSpotLayers,
+  SPOT_LAYER_SCENES,
+  spotLayerScene,
   spotScoredMarks,
-  spotWindowBounds,
-  type SpotChange,
-  type SpotDeck,
-  type SpotPoint,
-  type SpotWindow,
-} from './shared/spot-scenes.ts';
+  type SpotLayerChange,
+  type SpotLayerRequest,
+  type SpotLayerWindow,
+  type SpotMark,
+} from './shared/spot-layer-deal.ts';
+import type { SpotLayerKind, SpotLayerScene } from './shared/spot-layers.ts';
 
-export const ENGINE_VERSION = 3;
+export const ENGINE_VERSION = 4;
+
+/** The picture is addressed in whole per mille, 0 to 999, on both sides. */
+export const SPOT_SIDE = 1000;
+
+export type SpotPoint = SpotMark;
+
+/** Which scenes were dealt and the last one, so a deck of one or two still changes the picture. */
+export interface SpotDeck {
+  seen: string[];
+  last?: string | undefined;
+}
 
 export type SpotPhase = 'observe' | 'curtain' | 'mark' | 'review' | 'finished';
 
@@ -65,11 +81,12 @@ export interface SpotState {
   /** Seat ids replaying a tie on the elimination line. */
   tieSeats?: string[];
   sceneId: string;
-  window: SpotWindow;
-  /** One state per region of the picture, before and after the change. */
+  /** The shown part of the picture, `{ x, y, w, h }` in per mille. */
+  window: SpotLayerWindow;
+  /** One state per thing of the scene, 0 gone to 3, before and after the change. */
   before: number[];
   after: number[];
-  changes: SpotChange[];
+  changes: SpotLayerChange[];
   dueAt?: number;
   result?: LegacyResult;
 }
@@ -107,7 +124,7 @@ const playing = (game: SpotState, seat: SpotSeat) =>
 /** The phase as it is now; a move applied in a loop may have changed it. */
 const phaseOf = (game: SpotState): SpotPhase => game.phase;
 const sceneOf = (game: SpotState) => {
-  const scene = SPOT_SCENES.find((entry) => entry.id === game.sceneId);
+  const scene = spotLayerScene(game.sceneId);
   if (!scene) throw new Error(`unknown spot scene ${game.sceneId}`);
   return scene;
 };
@@ -115,6 +132,49 @@ const stepValues = (game: SpotState) => levelValues('spot-diff', game.difficulty
 const markLimit = (game: SpotState) => stepValues(game).marks as number;
 /** The scored places of the dealt change, as boxes. */
 const placesOf = (game: SpotState) => game.changes.map((change) => change.box);
+
+/** The window's extent in whole per mille: `[x0, y0, x1, y1]`, both ends included. */
+export function spotWindowBounds(
+  window: SpotLayerWindow,
+): readonly [number, number, number, number] {
+  return [window.x, window.y, window.x + window.w - 1, window.y + window.h - 1];
+}
+
+export function spotInWindow(window: SpotLayerWindow, point: SpotPoint): boolean {
+  const [x0, y0, x1, y1] = spotWindowBounds(window);
+  return point.x >= x0 && point.x <= x1 && point.y >= y0 && point.y <= y1;
+}
+
+/** What the step asks of a deal: the window's share, the changes and the kinds of change, read from the level row. */
+export function spotRequestOf(level: string): SpotLayerRequest {
+  const values = levelValues('spot-diff', level);
+  const share = SPOT_WINDOW_SHARES[String(values.window)];
+  if (!share) throw new Error(`bad spot window ${String(values.window)}`);
+  const names = String(values.kinds).split('·');
+  const kinds = (Object.entries(SPOT_KIND_NAMES) as [SpotLayerKind | 'gone', string][]).flatMap(
+    ([kind, name]) => (names.includes(name) ? [kind] : []),
+  );
+  if (kinds.length !== names.length) throw new Error(`bad spot kinds ${names.join('·')}`);
+  return { share, changes: values.changes as number, kinds };
+}
+
+function chooseScene(
+  deck: SpotDeck,
+  rng: RngState,
+  scenes: readonly SpotLayerScene[],
+): SpotLayerScene {
+  let open = scenes.filter((scene) => !deck.seen.includes(scene.id));
+  if (open.length === 0) {
+    // Fewer scenes than rounds: show one again with a fresh deal, but not the one just shown while another exists.
+    deck.seen.length = 0;
+    open = scenes.filter((scene) => scene.id !== deck.last);
+    if (open.length === 0) open = [...scenes];
+  }
+  const scene = pick(rng, open);
+  deck.seen.push(scene.id);
+  deck.last = scene.id;
+  return scene;
+}
 
 function compare(a: SpotSeat, b: SpotSeat): number {
   if (Boolean(a.left) !== Boolean(b.left)) return a.left ? 1 : -1;
@@ -130,10 +190,11 @@ function newScene(game: SpotState, now: Millis): void {
   game.round += 1;
   game.turn += 1;
   game.phase = 'observe';
-  const { scene, window, before, after, changes } = drawSpotScene(
-    game.spotDeck,
+  const scene = chooseScene(game.spotDeck, game.rng, SPOT_LAYER_SCENES);
+  const { window, before, after, changes } = dealSpotLayers(
+    scene,
+    spotRequestOf(game.difficulty),
     game.rng,
-    game.difficulty,
   );
   Object.assign(game, { sceneId: scene.id, window, before, after, changes });
   const look = (stepValues(game).look as number) * 1000;
@@ -349,7 +410,7 @@ function create(
       : { seen: [] },
     cut: 0,
     sceneId: '',
-    window: { col: 0, row: 0, cols: 0, rows: 0 },
+    window: { x: 0, y: 0, w: 0, h: 0 },
     before: [],
     after: [],
     changes: [],
@@ -378,7 +439,8 @@ function view(game: SpotState, viewer: Viewer): SpotView {
     title: scene.title,
     image: scene.image,
     window: game.window,
-    // The picture on screen only: the original while it is looked at, the altered one afterwards, none in the blank.
+    // The picture on screen only: one state per thing of the original while it is looked at, of the altered scene
+    // afterwards, none in the blank. The screen reads the layout from the scene by its id.
     states: game.phase === 'curtain' ? null : observe ? game.before : game.after,
     marks,
     limit,

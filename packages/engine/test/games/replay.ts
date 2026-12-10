@@ -71,3 +71,17 @@ export function stateAt(engine: AnyEngine, record: GoldenRecord, last: number): 
   }
   return state;
 }
+
+/**
+ * The engine whose views lack the listed keys, for a golden record made before the view gained them. Only the
+ * comparison drops them; the keys themselves are checked by their own tests.
+ */
+export function withoutView(engine: AnyEngine, keys: readonly string[]): AnyEngine {
+  return {
+    ...engine,
+    view: (state, viewer) => {
+      const view = engine.view(state, viewer) as Record<string, unknown>;
+      return Object.fromEntries(Object.entries(view).filter(([key]) => !keys.includes(key)));
+    },
+  };
+}

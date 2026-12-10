@@ -1,27 +1,26 @@
 import type { RoomView } from '@archive/contracts';
+import type { SpotLayerScene } from '@archive/engine';
 
-// What Spot the Difference's screen decides from the view a seat is sent, as plain data (T237, GAMES-10, DESIGN-7): the
-// crop of the atlas that draws the shown part, where a tap or a key lands on the picture, which X a tap takes off and
-// where the changed places lie on the board. The picture is addressed in whole per mille of its side
-// (packages/engine/src/games/shared/spot-scenes.ts); the room view checks the payload at the socket
+// What Spot the Difference's screen decides from the view a seat is sent, as plain data (T237, T316, GAMES-10, DESIGN-7):
+// the draw list that composites the shown part of a layered scene from its atlas, where a tap or a key lands on the
+// picture, which X a tap takes off and where the changed places lie on the board. The picture is addressed in whole per
+// mille of its side (packages/engine/src/games/spot-diff.ts); the scene's layout comes from the engine by its id
+// (packages/engine/src/games/shared/spot-layer-data.ts) and the room view checks the payload at the socket
 // (packages/contracts/src/games/spot-diff.ts).
 
-/** The picture is cut into GRID × GRID regions, each drawn in STATES layers stacked top to bottom in the atlas. */
-export const GRID = 4;
-export const STATES = 3;
-/** The picture's side in per mille, and one region's. */
+/** The picture's side in per mille. */
 export const SIDE = 1000;
-export const REGION = SIDE / GRID;
 /** The cursor's step on the board, as a share of its side (DESIGN-7 keyboard play). */
 export const CURSOR_STEP = 0.05;
 /** An X is taken off by a tap within this many pixels of its centre. */
 export const MARK_REACH = 22;
 
+/** The shown part of the picture, in whole per mille of its side. */
 export interface Window {
-  col: number;
-  row: number;
-  cols: number;
-  rows: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 export interface Mark {
   x: number;
@@ -32,6 +31,7 @@ export interface Fraction {
   fx: number;
   fy: number;
 }
+/** One `drawImage` call: a box of the atlas in its pixels onto a box of the canvas in its pixels. */
 export interface Crop {
   sx: number;
   sy: number;
@@ -61,10 +61,10 @@ export interface SpotControl {
 export interface SpotPicture {
   scene: string;
   title: string;
-  /** The atlas of the scene's three states per region. */
+  /** The layered atlas of the scene: its background and every drawn state of its things. */
   image: string;
   window: Window;
-  /** One state per region of the picture on screen; none during the blank. */
+  /** One state per thing of the scene on screen, 0 gone; none during the blank. */
   states: number[] | null;
   marks: Mark[];
   limit: number;
@@ -95,38 +95,58 @@ export function spotOf(view: RoomView): SpotView | undefined {
   return match as SpotView;
 }
 
-/** The board's width over its height: the shown part's regions. Fixed for a match, so the board never resizes. */
-export const aspectOf = (window: Window): number => window.cols / window.rows;
+/** The board's width over its height: the shown part's. Fixed for a match, so the board never resizes. */
+export const aspectOf = (window: Window): number => window.w / window.h;
 
-/** The crops that draw the shown part from the atlas into a canvas, one per region, edges shared (no seam). */
-export function cropRects(
+/**
+ * The calls that composite the shown part into a canvas: the background cropped to the window, then every thing not
+ * gone in its state, lowest `z` first, from its atlas frame at its place, offset by the window and scaled to the canvas.
+ * A thing that reaches past the window is drawn whole; the canvas clips it.
+ */
+export function drawList(
+  scene: SpotLayerScene,
   window: Window,
   states: readonly number[],
-  atlas: Size,
   canvas: Size,
 ): Crop[] {
-  const regionW = atlas.width / GRID;
-  const layerH = atlas.height / STATES;
-  const regionH = layerH / GRID;
-  const crops: Crop[] = [];
-  for (let row = 0; row < window.rows; row += 1) {
-    for (let col = 0; col < window.cols; col += 1) {
-      const region = (window.row + row) * GRID + window.col + col;
-      const state = states[region] ?? 0;
-      // Every edge is rounded once, so a region ends exactly where the next one starts.
-      const dx = Math.round((col * canvas.width) / window.cols);
-      const dy = Math.round((row * canvas.height) / window.rows);
-      crops.push({
-        sx: (window.col + col) * regionW,
-        sy: state * layerH + (window.row + row) * regionH,
-        sw: regionW,
-        sh: regionH,
-        dx,
-        dy,
-        dw: Math.round(((col + 1) * canvas.width) / window.cols) - dx,
-        dh: Math.round(((row + 1) * canvas.height) / window.rows) - dy,
-      });
-    }
+  // Picture pixels per per mille, and canvas pixels per picture pixel.
+  const unit = scene.size / SIDE;
+  const scaleX = canvas.width / (window.w * unit);
+  const scaleY = canvas.height / (window.h * unit);
+  const left = window.x * unit;
+  const top = window.y * unit;
+  const [bx, by] = scene.background;
+  const crops: Crop[] = [
+    {
+      sx: bx + left,
+      sy: by + top,
+      sw: window.w * unit,
+      sh: window.h * unit,
+      dx: 0,
+      dy: 0,
+      dw: canvas.width,
+      dh: canvas.height,
+    },
+  ];
+  const drawn = scene.things
+    .map((thing, index) => ({ thing, state: states[index] ?? 0 }))
+    .filter(({ state }) => state > 0)
+    .sort((a, b) => a.thing.z - b.thing.z);
+  for (const { thing, state } of drawn) {
+    const sprite = thing.states[state - 1];
+    if (!sprite) continue;
+    const [sx, sy, sw, sh] = sprite.frame;
+    const [ax, ay] = sprite.at;
+    crops.push({
+      sx,
+      sy,
+      sw,
+      sh,
+      dx: (ax - left) * scaleX,
+      dy: (ay - top) * scaleY,
+      dw: sw * scaleX,
+      dh: sh * scaleY,
+    });
   }
   return crops;
 }
@@ -135,11 +155,11 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 
 /** A place on the board, as shares of its sides, in whole per mille of the full picture, inside the shown part. */
 export function toPermille(window: Window, { fx, fy }: Fraction): Mark {
-  const x = window.col * REGION + clamp(fx, 0, 1) * window.cols * REGION;
-  const y = window.row * REGION + clamp(fy, 0, 1) * window.rows * REGION;
+  const x = window.x + clamp(fx, 0, 1) * window.w;
+  const y = window.y + clamp(fy, 0, 1) * window.h;
   return {
-    x: clamp(Math.floor(x), window.col * REGION, (window.col + window.cols) * REGION - 1),
-    y: clamp(Math.floor(y), window.row * REGION, (window.row + window.rows) * REGION - 1),
+    x: clamp(Math.floor(x), window.x, window.x + window.w - 1),
+    y: clamp(Math.floor(y), window.y, window.y + window.h - 1),
   };
 }
 
@@ -149,8 +169,8 @@ export const tapToPermille = (window: Window, tapX: number, tapY: number, board:
 
 /** A point of the full picture as shares of the board's sides; outside the shown part it falls outside 0 to 1. */
 export const toFraction = (window: Window, point: Mark): Fraction => ({
-  fx: (point.x - window.col * REGION) / (window.cols * REGION),
-  fy: (point.y - window.row * REGION) / (window.rows * REGION),
+  fx: (point.x - window.x) / window.w,
+  fy: (point.y - window.y) / window.h,
 });
 
 /** The index of the X nearest to a tap within the reach, or -1 for a tap on bare picture. */
@@ -217,10 +237,10 @@ export function placeOnBoard(
 ): { left: number; top: number; width: number; height: number } {
   const [x, y, w, h] = box;
   return {
-    left: (x - window.col * REGION) / (window.cols * REGION),
-    top: (y - window.row * REGION) / (window.rows * REGION),
-    width: w / (window.cols * REGION),
-    height: h / (window.rows * REGION),
+    left: (x - window.x) / window.w,
+    top: (y - window.y) / window.h,
+    width: w / window.w,
+    height: h / window.h,
   };
 }
 

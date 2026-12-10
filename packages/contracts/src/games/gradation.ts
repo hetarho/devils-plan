@@ -16,8 +16,63 @@ export type Action = z.infer<typeof action>;
 
 const phase = z.enum(['set-cups', 'play-cup', 'reveal-cups', 'finished']);
 
+/** The picture table of the gradation screen: the same facts as the boards, as numbers and ids. */
+const table = z.object({
+  phase,
+  duel: z.int(),
+  round: z.int(),
+  rounds: z.int(),
+  limit: z.int(),
+  goal: z.int(),
+  leading: z.string().nullable(),
+  actor: z.string().nullable(),
+  pair: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      captures: z.int(),
+      locked: z.boolean(),
+      left: z.array(z.int()),
+    }),
+  ),
+  seats: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      points: z.int(),
+      streak: z.int(),
+      left: z.boolean(),
+      waiting: z.int().nullable(),
+    }),
+  ),
+  mine: z
+    .object({
+      tray: z.array(z.int()),
+      used: z.array(z.int()),
+      total: z.int(),
+      locked: z.boolean(),
+      cubes: z.array(z.object({ value: z.int(), left: z.int(), add: z.boolean() })),
+    })
+    .nullable(),
+  stand: z.array(z.object({ id: z.string(), cup: z.int(), value: z.int().nullable() })),
+  samples: z.array(
+    z.object({
+      cups: z.array(z.object({ id: z.string(), cup: z.int(), value: z.int() })),
+      winner: z.string().nullable(),
+    }),
+  ),
+  log: z.array(
+    z.object({
+      names: z.array(z.string()),
+      totals: z.array(z.int()),
+      winner: z.string().nullable(),
+    }),
+  ),
+});
+
 /** The table a seat sees: the seats and duel, the colours left, its own cups, the stand and the past rounds. */
 export const view = z.object({
+  table: table.optional(),
   title: z.string(),
   phase,
   dueAt: z.number().optional(),
