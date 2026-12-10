@@ -32,12 +32,11 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T361 | 하나와 스물 engine: split cards, bots and the view out of hi-lo.ts | ARCH | T360 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 14 | 13 | 1 | 0 | 0 | 0 | 2026-12-10T20:04:49.054Z | [history](work/cohesion.json) |
+| cohesion | 6 | 14 | 14 | 0 | 0 | 0 | 0 | 2026-12-10T20:09:51.006Z | [history](work/cohesion.json) |
 
 ## next
 - inspect work board for remaining tasks

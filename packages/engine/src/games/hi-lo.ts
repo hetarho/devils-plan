@@ -13,17 +13,63 @@
 //   reveal   everything is public and the pot is paid
 
 import { at } from './shared/required.ts';
-import { botLevel, levelTable, type BotLevel } from '../bots.ts';
-import { createRng, int, shuffle, type RngState } from '../rng.ts';
-import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
+import { botLevel } from '../bots.ts';
+import { createRng, int, shuffle } from '../rng.ts';
+import type { GameEngine, Millis, SeatInfo, Step } from '../types.ts';
+import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
+import { THINK_MS, botBet, botDiscard, botSubmit } from './hi-lo/bot.ts';
 import {
-  cloneState,
-  nextAfter,
-  resultBySeat,
-  seatId,
-  UNAVAILABLE,
-  type LegacyResult,
-} from './shared/match.ts';
+  HI_LO,
+  buildDeck,
+  cardKey,
+  distanceOf,
+  equationText,
+  evaluate,
+  operatorCards,
+  topOf,
+  type Card,
+  type Contender,
+  type Equation,
+  type Side,
+} from './hi-lo/cards.ts';
+import {
+  discardable,
+  format,
+  heldOf,
+  type HiLoAction,
+  type HiLoOptions,
+  type HiLoSeat,
+  type HiLoState,
+  type HiLoView,
+  type Reveal,
+  type RevealSeat,
+} from './hi-lo/model.ts';
+import { view } from './hi-lo/view.ts';
+
+// Everything this file exported before the split keeps its name here, so importers need not change.
+export {
+  HI_LO,
+  TIERS,
+  buildDeck,
+  allEquations,
+  cardKey,
+  equationText,
+  evaluate,
+} from './hi-lo/cards.ts';
+export type { Card, Equation, OperatorKind, Side, Tier } from './hi-lo/cards.ts';
+export { HI_LO_LEVELS, bestOf } from './hi-lo/bot.ts';
+export type { HiLoLevel } from './hi-lo/bot.ts';
+export type {
+  HiLoAction,
+  HiLoOptions,
+  HiLoPhase,
+  HiLoSeat,
+  HiLoState,
+  HiLoView,
+  Marker,
+  Reveal,
+  RevealSeat,
+} from './hi-lo/model.ts';
 
 export const ENGINE_VERSION = 4;
 
@@ -31,555 +77,13 @@ export const ENGINE_VERSION = 4;
 export const MIN_SEATS = 2;
 export const MAX_SEATS = 6;
 
-/** The match's numbers: chips, rounds, targets and the three clocks. */
-export const HI_LO = Object.freeze({
-  startChips: 20,
-  rounds: 10,
-  ante: 1,
-  /** A betting or discard step. */
-  stepMs: 60_000,
-  /** The window to submit a marker and equations. */
-  equationMs: 90_000,
-  /** How long a round's reveal stays on the table before the next round is dealt. */
-  revealMs: 10_000,
-  highTarget: 20,
-  lowTarget: 1,
-  /** Distances this close count as equal before the card-and-tier tie-break. */
-  epsilon: 1e-9,
-});
-
-export type Tier = 'black' | 'bronze' | 'silver' | 'gold';
-/** Lowest first: 흑 < 동 < 은 < 금. */
-export const TIERS: readonly Tier[] = ['black', 'bronze', 'silver', 'gold'];
-const tierRank = (tier: Tier) => TIERS.indexOf(tier);
-
-export type OperatorKind = 'plus' | 'minus' | 'multiply' | 'divide';
-export type Card =
-  | { id: string; kind: 'number'; value: number; tier: Tier }
-  | { id: string; kind: 'root' }
-  | { id: string; kind: OperatorKind };
-
-export type Marker = 'high' | 'low' | 'swing';
-export type Side = 'high' | 'low';
-export type HiLoPhase = 'bet' | 'discard' | 'equation' | 'reveal' | 'finished';
-
-const TARGET: Record<Side, number> = { high: HI_LO.highTarget, low: HI_LO.lowTarget };
-const OPERATORS: readonly string[] = ['plus', 'minus', 'multiply', 'divide'];
-
-// ── cards and equations ──────────────────────────────────────────────────────────────────────────────────────
-
-/** The 52-card deck: numbers 0–10 in four tiers, four 루트 and four 곱하기 (GAMES-26). */
-export function buildDeck(): Card[] {
-  const deck: Card[] = [];
-  for (let value = 0; value <= 10; value += 1) {
-    TIERS.forEach((tier, rank) => {
-      deck.push({ id: `n${String(value)}-${String(rank)}`, kind: 'number', value, tier });
-    });
-  }
-  for (let index = 1; index <= 4; index += 1) {
-    deck.push({ id: `r${String(index)}`, kind: 'root' });
-    deck.push({ id: `x${String(index)}`, kind: 'multiply' });
-  }
-  return deck;
-}
-
-/** A seat's own 더하기, 빼기 and 나누기 cards. */
-const operatorCards = (index: number): Card[] =>
-  (['plus', 'minus', 'divide'] as const).map((kind) => ({ id: `p${String(index)}-${kind}`, kind }));
-
-/**
- * The value of a sequence of card ids' cards: operands and operators alternate, a root sits directly before the number
- * it covers, 곱하기 and 나누기 bind before 더하기 and 빼기 and nothing groups. Null where the sequence is not an
- * equation or divides by zero.
- */
-export function evaluate(tokens: readonly Card[]): number | null {
-  let index = 0;
-  const operand = (): number | null => {
-    let root = false;
-    let card = tokens[index];
-    if (card?.kind === 'root') {
-      root = true;
-      index += 1;
-      card = tokens[index];
-    }
-    if (card?.kind !== 'number') return null;
-    index += 1;
-    return root ? Math.sqrt(card.value) : card.value;
-  };
-  const head = operand();
-  if (head === null) return null;
-  let sum = 0;
-  let sign = 1;
-  let term = head;
-  while (index < tokens.length) {
-    const op = tokens[index];
-    index += 1;
-    if (!op || !OPERATORS.includes(op.kind)) return null;
-    const value = operand();
-    if (value === null) return null;
-    if (op.kind === 'multiply') term *= value;
-    else if (op.kind === 'divide') {
-      if (value === 0) return null;
-      term /= value;
-    } else {
-      sum += sign * term;
-      sign = op.kind === 'plus' ? 1 : -1;
-      term = value;
-    }
-  }
-  const result = sum + sign * term;
-  return Number.isFinite(result) ? result : null;
-}
-
-const SYMBOL: Record<string, string> = {
-  plus: '+',
-  minus: '−',
-  multiply: '×',
-  divide: '÷',
-  root: '√',
-};
-
-/** An equation as text: `√9 + 4 × 2`. */
-export const equationText = (tokens: readonly Card[]): string =>
-  tokens.map((card) => (card.kind === 'number' ? String(card.value) : SYMBOL[card.kind])).join(' ');
-
-const heldOf = (seat: HiLoSeat): Card[] => [
-  ...(seat.hidden ? [seat.hidden] : []),
-  ...seat.open,
-  ...seat.ops,
-];
-
-function orderedSelections<T>(items: readonly T[], size: number): T[][] {
-  if (size === 0) return [[]];
-  const out: T[][] = [];
-  items.forEach((item, index) => {
-    const rest = [...items.slice(0, index), ...items.slice(index + 1)];
-    for (const tail of orderedSelections(rest, size - 1)) out.push([item, ...tail]);
-  });
-  return out;
-}
-
-export interface Equation {
-  tokens: Card[];
-  value: number;
-}
-
-/**
- * Every equation the cards form. With `useAll` each card is used once; otherwise any ordered part of them, the
- * numbers and as many operators as fit, which is what a seat can still reach before its last card is dealt.
- */
-export function allEquations(cards: readonly Card[], useAll: boolean): Equation[] {
-  const numbers = cards.filter((card) => card.kind === 'number');
-  const roots = cards.filter((card) => card.kind === 'root');
-  const ops = cards.filter((card) => OPERATORS.includes(card.kind));
-  if (useAll && (ops.length !== numbers.length - 1 || roots.length > numbers.length)) return [];
-  const size = useAll ? numbers.length : Math.min(numbers.length, ops.length + 1);
-  if (size === 0) return [];
-  const out: Equation[] = [];
-  for (const picked of orderedSelections(numbers, size)) {
-    for (const between of orderedSelections(ops, size - 1)) {
-      for (let mask = 0; mask < 1 << size; mask += 1) {
-        let covered = 0;
-        for (let bit = 0; bit < size; bit += 1) covered += (mask >> bit) & 1;
-        if (useAll ? covered !== roots.length : covered > roots.length) continue;
-        const tokens: Card[] = [];
-        let used = 0;
-        picked.forEach((number, position) => {
-          if ((mask >> position) & 1) tokens.push(at(roots, used++));
-          tokens.push(number);
-          const op = between[position];
-          if (op) tokens.push(op);
-        });
-        const value = evaluate(tokens);
-        if (value !== null) out.push({ tokens, value });
-      }
-    }
-  }
-  return out;
-}
-
-const distanceOf = (side: Side, value: number) => Math.abs(value - TARGET[side]);
-
-/**
- * The tie-break key of a seat's cards on a side, larger is better: the largest number card on 하이 and the smallest on
- * 로우, then the higher tier on 하이 and the lower tier on 로우.
- */
-export function cardKey(cards: readonly Card[], side: Side): [number, number] {
-  const numbers = cards.flatMap((card) => (card.kind === 'number' ? [card] : []));
-  if (!numbers.length) return [0, 0];
-  const values = numbers.map((card) => card.value);
-  const extreme = side === 'high' ? Math.max(...values) : Math.min(...values);
-  const ranks = numbers.filter((card) => card.value === extreme).map((card) => tierRank(card.tier));
-  return side === 'high' ? [extreme, Math.max(...ranks)] : [-extreme, -Math.min(...ranks)];
-}
-
-interface Contender {
-  seat: number;
-  side: Side;
-  distance: number;
-  key: [number, number];
-  swing: boolean;
-}
-
-/** Negative when `a` beats `b`: the closer distance, then the card key. */
-function compare(a: Contender, b: Contender): number {
-  if (Math.abs(a.distance - b.distance) > HI_LO.epsilon) return a.distance < b.distance ? -1 : 1;
-  if (a.key[0] !== b.key[0]) return a.key[0] > b.key[0] ? -1 : 1;
-  if (a.key[1] !== b.key[1]) return a.key[1] > b.key[1] ? -1 : 1;
-  return 0;
-}
-
-/** The contenders nobody beats: one, or several that tie all the way. */
-function topOf(pool: readonly Contender[]): Contender[] {
-  let best: Contender[] = [];
-  for (const entry of pool) {
-    const head = best[0];
-    const order = head ? compare(entry, head) : -1;
-    if (order < 0) best = [entry];
-    else if (order === 0) best.push(entry);
-  }
-  return best;
-}
-
-// ── state ────────────────────────────────────────────────────────────────────────────────────────────────────
-
-export interface HiLoSeat {
-  id: string;
-  name: string;
-  bot: boolean;
-  botDifficulty?: BotLevel | undefined;
-  chips: number;
-  /** In the round being played: paid the ante. */
-  dealt: boolean;
-  folded: boolean;
-  /** Chips put in the current betting round. */
-  put: number;
-  /** Raised in the current betting round: a computer raises at most once a round (GAMES-26 r48). */
-  raised: boolean;
-  hidden: Card | null;
-  /** Open cards, public. */
-  open: Card[];
-  /** The seat's operator cards, public. */
-  ops: Card[];
-  submitted: boolean;
-  /** Left without an equation in time, or no equation could be formed. */
-  lost: boolean;
-  marker?: Marker | undefined;
-  /** The submitted equations, one per side, as card sequences. */
-  equations: { side: Side; tokens: Card[]; value: number }[];
-  /** When a computer seat acts next. */
-  botAt?: number | undefined;
-  /** The round in which the seat's chips reached 0. */
-  out?: number | undefined;
-  left?: boolean | undefined;
-  rank?: number | undefined;
-}
-
-/** What the table sees of one seat once the round is revealed. */
-export interface RevealSeat {
-  id: string;
-  outcome: 'folded' | 'timeout' | 'played';
-  marker: Marker | null;
-  hidden: Card | null;
-  open: Card[];
-  ops: Card[];
-  equations: { side: Side; text: string; value: number; distance: number }[];
-  award: number;
-}
-
-export interface Reveal {
-  round: number;
-  pot: number;
-  /** The seat that took the whole pot by folds or by a winning 스윙, else null. */
-  whole: string | null;
-  /** The chips no seat won, carried into the next round's pot; an early end gives them to the one seat left with chips, otherwise the match's end leaves them to no one. */
-  carried: number;
-  /** No round follows this one: the last round was played, or fewer than two seats still have chips. */
-  final: boolean;
-  /** The one seat left with chips that takes the pot no seat won when no round follows; null when no one does. */
-  heir: string | null;
-  byFold: boolean;
-  high: string[];
-  low: string[];
-  seats: RevealSeat[];
-}
-
-export interface HiLoState {
-  rng: RngState;
-  botDifficulty?: BotLevel | undefined;
-  phase: HiLoPhase;
-  round: number;
-  turn: number;
-  seats: HiLoSeat[];
-  deck: Card[];
-  pot: number;
-  /** Which betting round: 1 before the last open card, 2 after it. */
-  betting: 1 | 2;
-  bet: number;
-  /** The most a bet may reach this betting round: the fewest chips among the seats still in. */
-  cap: number;
-  /** Seat indexes still to answer in this betting round, in order; the first is the actor. */
-  pending: number[];
-  /** Seat indexes still to get an open card in the current deal pass. */
-  dealing: number[];
-  /** The seat that must discard or bet. */
-  actor: number | null;
-  dueAt?: number | undefined;
-  last: Reveal | null;
-  ranked: string[];
-  log: string[];
-  result?: LegacyResult;
-}
-
-export interface HiLoOptions {
-  botDifficulty?: BotLevel;
-}
-
-export type HiLoView = Record<string, unknown>;
-
-/**
- * `check`, `call`, `fold`, `raise` (to a total bet), `discard` (a card id when a 곱하기 card was dealt) and `submit`:
- * a marker with one equation as an ordered list of the seat's card ids, or two for 스윙.
- */
-export type HiLoAction =
-  | { type: 'check' }
-  | { type: 'call' }
-  | { type: 'fold' }
-  | { type: 'raise'; to: number }
-  | { type: 'discard'; card: string }
-  | { type: 'submit'; marker: 'high' | 'low'; cards: string[] }
-  | { type: 'submit'; marker: 'swing'; high: string[]; low: string[] };
-
-// ── bots ─────────────────────────────────────────────────────────────────────────────────────────────────────
-
-/**
- * How a computer plays (GAMES-11, GAMES-26). `search` is how many equations it tries per side, `side` whether it
- * picks its side at random or by the closer distance, `swing` the distance both sides must be within for 스윙,
- * `raise` and `call` the strengths at which it raises and stops folding, `openShare` the most of the cap its
- * first-betting-round raise takes the bet to, `raiseShare` the share of the room left it raises by in the second
- * round (a computer raises at most once a betting round, GAMES-26 r48), `noise` the spread on its strength and
- * `readOpen` whether it reads rivals' open cards and folds against a visibly stronger side. `normal` is tuned by T303
- * against GAMES-20.
- */
-export interface HiLoLevel {
-  search: number;
-  side: 'random' | 'best';
-  swing: number;
-  raise: number;
-  call: number;
-  openShare: number;
-  raiseShare: number;
-  noise: number;
-  readOpen: boolean;
-}
-
-export const HI_LO_LEVELS = levelTable<HiLoLevel>({
-  beginner: {
-    search: 4,
-    side: 'random',
-    swing: 0,
-    raise: 2,
-    call: 0,
-    openShare: 0.1,
-    raiseShare: 0.2,
-    noise: 0.5,
-    readOpen: false,
-  },
-  easy: {
-    search: 8,
-    side: 'random',
-    swing: 0,
-    raise: 0.85,
-    call: 0,
-    openShare: 0.15,
-    raiseShare: 0.3,
-    noise: 0.35,
-    readOpen: false,
-  },
-  normal: {
-    search: 40,
-    side: 'best',
-    swing: 0.35,
-    raise: 0.7,
-    call: 0.2,
-    openShare: 0.2,
-    raiseShare: 0.4,
-    noise: 0.35,
-    readOpen: false,
-  },
-  hard: {
-    search: 600,
-    side: 'best',
-    swing: 0.4,
-    raise: 0.6,
-    call: 0.25,
-    openShare: 0.25,
-    raiseShare: 0.5,
-    noise: 0.15,
-    readOpen: false,
-  },
-  expert: {
-    search: Infinity,
-    side: 'best',
-    swing: 0.5,
-    raise: 0.55,
-    call: 0.3,
-    openShare: 0.3,
-    raiseShare: 0.6,
-    noise: 0.05,
-    readOpen: true,
-  },
-});
-
-/** How soon a computer acts after its step opens, by level. */
-const THINK_MS = levelTable({ beginner: 2400, easy: 1900, normal: 1400, hard: 1000, expert: 700 });
-/** The scale a distance is turned into a 0–1 strength by: exp(−distance / scale). */
-const STRENGTH_SCALE = 2.5;
-/** How much closer a rival's open cards must already be before an `expert` calls it visibly stronger. */
-const VISIBLE_MARGIN = 0.5;
-
-/** The best of `tries` sampled equations on a side, or of all of them when `tries` covers the list. */
-export function bestOf(
-  rng: RngState,
-  list: readonly Equation[],
-  side: Side,
-  tries: number,
-): (Equation & { distance: number }) | null {
-  if (!list.length) return null;
-  let best: (Equation & { distance: number }) | null = null;
-  const consider = (equation: Equation) => {
-    const distance = distanceOf(side, equation.value);
-    if (!best || distance < best.distance - HI_LO.epsilon) best = { ...equation, distance };
-  };
-  if (tries >= list.length) list.forEach(consider);
-  else
-    for (let count = 0; count < tries; count += 1) consider(at(list, int(rng, 0, list.length - 1)));
-  return best;
-}
-
-const levelOf = (game: HiLoState, seat: HiLoSeat) =>
-  HI_LO_LEVELS[botLevel(seat, game.botDifficulty)];
-
-/** The closest distance the cards can still reach on either side. */
-function reach(rng: RngState, cards: readonly Card[], tries: number) {
-  const list = allEquations(cards, false);
-  return {
-    high: bestOf(rng, list, 'high', tries)?.distance ?? Infinity,
-    low: bestOf(rng, list, 'low', tries)?.distance ?? Infinity,
-  };
-}
-
-/** A computer's discard when a 곱하기 card arrives: keep what reaches closest. */
-function botDiscard(game: HiLoState, index: number): string {
-  const seat = at(game.seats, index);
-  const options = discardable(seat);
-  const level = levelOf(game, seat);
-  if (level.search < 100) return at(options, int(game.rng, 0, options.length - 1)).id;
-  let best = at(options, options.length - 1);
-  let bestReach = Infinity;
-  for (const option of [...options].reverse()) {
-    const left = [...heldOf(seat)].filter((card) => card.id !== option.id);
-    const { high, low } = reach(game.rng, left, level.search);
-    const closest = Math.min(high, low);
-    if (closest < bestReach - HI_LO.epsilon) {
-      bestReach = closest;
-      best = option;
-    }
-  }
-  return best.id;
-}
-
-/** What a computer seat does at a betting step, from its own cards and what the table shows. */
-function botBet(game: HiLoState, index: number): HiLoAction {
-  const seat = at(game.seats, index);
-  const level = levelOf(game, seat);
-  const { high, low } = reach(game.rng, heldOf(seat), level.search);
-  const side: Side =
-    level.side === 'random'
-      ? int(game.rng, 0, 1) === 0
-        ? 'high'
-        : 'low'
-      : high <= low
-        ? 'high'
-        : 'low';
-  const distance = side === 'high' ? high : low;
-  const draw = int(game.rng, 0, 999_999) / 1_000_000;
-  const strength = Math.min(
-    1,
-    Math.max(0, Math.exp(-distance / STRENGTH_SCALE) * (1 + level.noise * (draw * 2 - 1))),
-  );
-  const facing = game.bet > seat.put;
-  const room = game.cap - game.bet;
-  let behind = false;
-  if (level.readOpen) {
-    for (const [rival, other] of game.seats.entries()) {
-      if (rival === index || !other.dealt || other.folded) continue;
-      const seen = reach(game.rng, [...other.open, ...other.ops], Infinity);
-      if ((side === 'high' ? seen.high : seen.low) + VISIBLE_MARGIN < distance) behind = true;
-    }
-  }
-  // at most one raise a betting round; later it checks, calls or folds
-  const mayRaise = !seat.raised && strength >= level.raise && room >= 1;
-  // the first round's raise stays under a small share of the cap; the second round's is a share of the room left
-  const raiseTo = (): number | null => {
-    if (game.betting === 1) {
-      const ceiling = Math.min(game.cap, Math.max(1, Math.floor(game.cap * level.openShare)));
-      if (ceiling <= game.bet) return null;
-      return Math.min(ceiling, game.bet + Math.max(1, Math.round((ceiling - game.bet) * strength)));
-    }
-    return Math.min(
-      game.cap,
-      game.bet + Math.max(1, Math.round(room * level.raiseShare * strength)),
-    );
-  };
-  if (!facing) {
-    if (!behind && mayRaise) {
-      const to = raiseTo();
-      if (to !== null) return { type: 'raise', to };
-    }
-    return { type: 'check' };
-  }
-  if (behind || (level.call > 0 && strength < level.call)) return { type: 'fold' };
-  if (mayRaise) {
-    const to = raiseTo();
-    if (to !== null) return { type: 'raise', to };
-  }
-  return { type: 'call' };
-}
-
-/** What a computer submits: the side it judges closer, or both sides when both are within its swing distance. */
-function botSubmit(game: HiLoState, index: number): HiLoAction | null {
-  const seat = at(game.seats, index);
-  const level = levelOf(game, seat);
-  const list = allEquations(heldOf(seat), true);
-  const high = bestOf(game.rng, list, 'high', level.search);
-  const low = bestOf(game.rng, list, 'low', level.search);
-  if (!high || !low) return null;
-  const ids = (equation: Equation) => equation.tokens.map((card) => card.id);
-  if (level.swing > 0 && high.distance <= level.swing && low.distance <= level.swing) {
-    return { type: 'submit', marker: 'swing', high: ids(high), low: ids(low) };
-  }
-  const pickHigh =
-    level.side === 'random'
-      ? int(game.rng, 0, 1) === 0
-      : high.distance <= low.distance + HI_LO.epsilon;
-  return pickHigh
-    ? { type: 'submit', marker: 'high', cards: ids(high) }
-    : { type: 'submit', marker: 'low', cards: ids(low) };
-}
-
 // ── the round ────────────────────────────────────────────────────────────────────────────────────────────────
 
-const format = (seat: HiLoSeat) => `${seat.name}${seat.bot ? ' (봇)' : ''}`;
 const touch = (game: HiLoState) => {
   game.turn += 1;
 };
 const live = (game: HiLoState): number[] =>
   game.seats.flatMap((seat, index) => (seat.dealt && !seat.folded ? [index] : []));
-const discardable = (seat: HiLoSeat): Card[] =>
-  seat.ops.filter(
-    (card) => card.kind === 'plus' || card.kind === 'minus' || card.kind === 'multiply',
-  );
 
 /** A computer seat acts after its think time; a person has none. */
 function arm(game: HiLoState, index: number, time: Millis): void {
@@ -1281,124 +785,6 @@ function depart(game: HiLoState, index: number, now: Millis): void {
   ) {
     reveal(game, now);
   }
-}
-
-// ── the view ─────────────────────────────────────────────────────────────────────────────────────────────────
-
-const control = (label: string, action: Record<string, unknown>) => ({ label, action });
-
-/**
- * A seat's hidden card, marker and equations stay with their owner until the reveal; a folded seat's never appear. The
- * open cards and operator cards are public (GAMES-26).
- */
-function view(game: HiLoState, viewer: Viewer): HiLoView {
-  const me = viewer === 'spectator' ? undefined : game.seats[viewer];
-  const done = game.phase === 'finished';
-  const mine = me && me.dealt && !me.folded && !me.left && !done ? me : undefined;
-  const actingNow = mine && game.actor === viewer;
-  const groups: Record<string, unknown>[] = [];
-  let toCall = 0;
-  if (mine && actingNow && game.phase === 'bet') {
-    toCall = Math.max(0, game.bet - mine.put);
-    const controls: Record<string, unknown>[] = [];
-    if (toCall === 0) controls.push(control('체크', { type: 'check' }));
-    else {
-      controls.push(control(`콜 ${String(toCall)}`, { type: 'call' }));
-      controls.push(control('폴드', { type: 'fold' }));
-    }
-    const lowest = game.bet + 1;
-    if (lowest <= game.cap) {
-      controls.push(control(`${String(lowest)}칩으로 레이즈`, { type: 'raise', to: lowest }));
-      if (game.cap > lowest)
-        controls.push(control(`${String(game.cap)}칩으로 레이즈`, { type: 'raise', to: game.cap }));
-    }
-    groups.push({ label: '베팅', style: 'hi-lo-bet', keep: true, controls });
-  }
-  if (mine && actingNow && game.phase === 'discard') {
-    groups.push({
-      label: '버릴 카드',
-      style: 'hi-lo-discard',
-      keep: true,
-      controls: discardable(mine).map((card) =>
-        control(`${SYMBOL[card.kind] ?? ''} 버리기`, { type: 'discard', card: card.id }),
-      ),
-    });
-  }
-  const showAll = game.phase === 'reveal' || done;
-  const last = game.last;
-  const title = done
-    ? '하나와 스물 결과'
-    : `${String(game.round)}라운드 · ${
-        game.phase === 'bet'
-          ? `베팅 ${String(game.betting)}`
-          : game.phase === 'discard'
-            ? '카드 버리기'
-            : game.phase === 'equation'
-              ? '식 만들기'
-              : '공개'
-      }`;
-  return {
-    layout: 'hi-lo',
-    title,
-    phase: game.phase,
-    dueAt: done ? undefined : game.dueAt,
-    help: '하이는 20에, 로우는 1에 가까운 식이 이겨요. 카드를 모두 한 번씩 써서 식을 만들고, 곱하기·나누기를 먼저 계산해요. 베팅이 끝나면 하이·로우·스윙 중 하나를 몰래 고르고 90초 안에 식을 내요. 스윙은 두 쪽에서 모두 이겨야 판돈을 모두 가져요. 루트는 적용할 숫자 바로 앞에 놓으세요. 이긴 자리가 없으면 판돈은 다음 라운드로 넘어가요.',
-    groups,
-    results: game.log.slice(-3),
-    table: {
-      round: game.round,
-      rounds: HI_LO.rounds,
-      betting: game.betting,
-      pot: game.pot,
-      bet: game.bet,
-      cap: game.cap,
-      actor: game.actor,
-      seats: game.seats.map((seat, index) => {
-        const revealed = last?.seats.find((entry) => entry.id === seat.id);
-        const own = seat === me;
-        return {
-          id: seat.id,
-          name: format(seat),
-          bot: seat.bot,
-          chips: seat.chips,
-          put: seat.put,
-          dealt: seat.dealt,
-          folded: seat.folded,
-          left: seat.left,
-          submitted: seat.dealt && !seat.folded && seat.submitted,
-          open: seat.dealt ? seat.open : [],
-          ops: seat.dealt ? seat.ops : [],
-          // the hidden card shows to its owner, and to everyone at the reveal for a seat that stayed in
-          hidden:
-            own && seat.dealt && !done ? seat.hidden : showAll ? (revealed?.hidden ?? null) : null,
-          hasHidden: seat.dealt && !seat.folded && seat.hidden !== null,
-          marker: showAll ? (revealed?.marker ?? null) : own ? (seat.marker ?? null) : null,
-          rank: done ? seat.rank : undefined,
-          me: own,
-          index,
-        };
-      }),
-      me: mine && {
-        index: viewer,
-        hidden: mine.hidden,
-        hand: heldOf(mine),
-        toCall,
-        canCheck: game.phase === 'bet' && actingNow === true && toCall === 0,
-        minRaise: game.bet + 1,
-        maxRaise: game.cap,
-        discarding: game.phase === 'discard' && actingNow === true,
-        submitted: mine.submitted,
-        marker: mine.marker ?? null,
-        equations: mine.equations.map((equation) => ({
-          side: equation.side,
-          text: equationText(equation.tokens),
-          value: equation.value,
-        })),
-      },
-      last: showAll ? last : null,
-      ranked: done ? game.ranked : [],
-    },
-  };
 }
 
 /** A working copy of a stored state (ARCH-7); every call changes the copy only. */
