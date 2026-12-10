@@ -173,6 +173,7 @@
 - 261210 decided T289: T289 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261210 suggest ARCH-12: T272: with the 2,012-answer edition loaded beside the original, a node process that only opened and registered both editions measured 161-169 MB RSS (heap 49 MB) in this checkout; deploy/next/compose.yml caps api at mem_limit 192m (swap 256m), so the switch leaves about 25 MB headroom for rooms and the pg client. Check api memory after the first rollout, or raise the cap before it.
 - 261210 decided T238: rest 261210: T238 T273 T319 were skipped by the loop as stale (bases GAMES@41-44 DESIGN@14). Checked the chg since: GAMES r45-r50 touch GAMES-14/16/22/23/26/28, DESIGN r15-r17 touch DESIGN-7/16/17, none of GAMES-1/10/20/21 or DESIGN-11; T273's GAMES-16/22 change is covered by its v2 note. Bases raised to GAMES@50 DESIGN@17 (alt: re-sketch the three tasks)
+- 261210 decided review/cohesion-261211 T348 T357: self-improve cohesion (owner's direct call 261211, 4h budget, code quality/cohesion/extensibility/performance/token use): which scout findings to adopt → F1-F10 as T348-T357, behaviour-preserving moves and additions with fast checks and one-commit rollback; wide touches in T349-T354 are mechanical per-file edits (alt: fewer, larger tasks | only engine or only web)
 
 ## unlanded
 | id | tag | branch | commit | at |
