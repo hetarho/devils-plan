@@ -156,3 +156,28 @@ Prior 500 answers against the selected reference (study table `scores.bin` 523d1
 Added 1,512 answers: each has exactly one 100% on its own row, so exact input starts guessing. Among non-exact words, 1,106 have a 95% or higher word (median best 95.5%) and 406 have none. In those 406 the hint limit of ten ends the hints and `nearest[0]`, the closest word, is added automatically at its own score (79.5% to 94.5%, never above 94.5%) and guessing starts; `editions/expanded-2012-v1-no95.tsv` lists each with its best non-exact score, that automatic hint, the best bot shortlist word and the scores of its decisive clues. Distribution of the best score for these 406: 79.5–84.5% 10, 85–89.5% 61, 90–94.5% 335 (197 of them at 94% or more). Of the 500 prior answers 63 also have no non-exact 95% word, as in the reference.
 
 Clues (`reviewed-clues.tsv`, opening and decisive words): the best decisive clue reaches 95% for 314 of the 1,512 answers (median best 90.0%), the best opening clue for 405 (median 92.0%, for example 김치, 설렁탕, 잡채). Bot fallback: the shortlist holds a 95% word for 1,093 of the 1,512 answers; for 13 more a 95% word exists in the column but not in the shortlist. Where nothing reaches 95%, bot hints run to the limit and the automatic closest word follows. Worked examples: 김치 배추 96.5, 고춧가루 95, 반찬 96; 필통 연필 95, 지우개 94.5, 지퍼 87.5; 마라톤 육상 96, 대회 92.5, 거리 83.5; 미용실 머리 91.5, 파마 92, 샴푸 89.
+
+## Reproduction and interruption recovery of the expanded build (T292)
+
+Measured 261210 on one RTX 2080 Ti, 12 CPU threads, 31 GB RAM, with the same `build.py` and inputs as T271's partition 12/13 (116 answers, indexes 512–1,499 step 13 from 500+12). The Python of the run was the study environment with torch 2.6.0+cu124 and transformers 4.57.6 (Python 3.11; T271's manifest records 3.10, and the rows still came out byte-identical).
+
+Inputs and edition: `answers.txt` SHA-256 d393f714…6329ab (2,012 answers); model folder `klue/roberta-base@02f94ba5…` as in `source.json` of the study inputs; study tables scores.bin 523d13a6… and association.json.gz 99dd7c99…; edition `expanded-2012-v1`, manifest SHA-256 98cce97c…ec9d8, 165,038 × 2,012, five shards, 336,378,251 bytes on disk (321 MiB). The repeat did not rebuild the edition: it re-derives one partition and compares it with the rows the edition was built from.
+
+Repeat: `build.py cloze --model <study inputs/cloze> --out /tmp/t292/repeat --part 12/13`, run twice into one new output folder.
+
+| step | result |
+|---|---|
+| run 1, stopped by `timeout -s INT` after 300 s | 14 rows finished, no `.partial` file left, peak RSS 1.46 GB |
+| `cloze-assemble` on that folder | refused: `row 500 (김치) is not computed yet; rerun build.py cloze`; it writes no `cloze-cache.manifest.json`, so the scoring build has nothing to accept |
+| run 2, same command | printed 102 rows, none of the 14 done rows; 32 min 47 s, peak RSS 1.52 GB; about 19 s per answer including a model load |
+| result | 116 of 116 rows byte-identical (SHA-256 of every `.npy`) to T271's rows in `/tmp/t271/cloze/rows`; the 14 first-run rows have the same hashes before and after the resume; folder of 116 rows is 76,596,576 bytes; hash of the sorted files joined 47de8a5d…fb44 |
+
+Peak memory is the process's resident set (CPU side, `/usr/bin/time -v`); GPU memory was not recorded. Whole build cost stays as measured in T289: the 13 partitions 7,632 s of GPU time for the first part, directional columns 4,816 s.
+
+Local reader on `expanded-2012-v1` (`openWordData`, one Node process, 200,000 random byte reads, seed fixed; the page cache was not dropped because that needs privileges, so "cold" means a fresh process, not a cold disk): open with checksums 1,156 ms, 275 MB RSS; open without checksums 175 ms, 215 MB RSS. The first 2,000 reads took 5.5 ms and the same 2,000 again 4.1 ms; 200,000 random reads 377 ms (about 1.9 µs each). These ran while the GPU job used the machine.
+
+A partial build cannot be read as a release:
+- Rows are written to `<index>.partial` and renamed to `<index>.npy`, so a stopped run leaves only whole rows; assembling needs all 1,512 and all 13 partition manifests.
+- A folder under `editions/` with shards but no `scores.manifest.json` is ignored by `openWordEditions` (fixture: half a shard, no manifest; only `legacy-500` opens).
+- A folder with a manifest but a truncated shard refuses to open: `shard scores-0004.bin is 1000 bytes, expected 63623464`.
+- `score_shards.py selftest` still passes: the writer builds in a temporary folder and renames it, and refuses an existing edition path.

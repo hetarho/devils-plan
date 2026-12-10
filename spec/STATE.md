@@ -28,7 +28,6 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T272 | Verify both human association and room variety before enabling the edition | GAMES ARCH | T269 T270 T292 | todo | - |
 | T273 | Evaluate the 20,000 extra hint rankings against the enlarged answer bank | GAMES | T265 T292 | todo | - |
-| T292 | Reproduce the expanded word build and verify interruption recovery | GAMES | T291 | todo | - |
 | T293 | Bundle step before the game list: 1·2 레전드 게임 or 데블스 플랜 3 | GAMES PLAY ARCH | - | todo | - |
 | T294 | Hall of fame art: bundle covers and the inductee card frame | DESIGN GAMES | T293 | todo | - |
 | T295 | Legend evidence report: praise, episode and mechanics of the four entries | GAMES ARCH | - | todo | - |
@@ -48,7 +47,7 @@
 | T332 | Season 2 Wall Go table: one word for the break, and the four-seat controls inside the frame at 844×390 | GAMES DESIGN | - | todo | - |
 
 ## next
-- gusta-implement-task T292
+- gusta-implement-task T272 T273
 - gusta-implement-task T293 T295
 - gusta-implement-task T324 T325
 - gusta-implement-task T329
