@@ -4954,8 +4954,8 @@
       "branch": "gusta-session-self-improve-cohesion-de776593",
       "head": "9f74d732431735d810ba989b0704746ee4250a44",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-10T21:55:01.880Z",
+      "status": "working",
+      "at": "2026-12-10T21:55:12.554Z",
       "agentChecks": [
         {
           "id": "T348-probe",
