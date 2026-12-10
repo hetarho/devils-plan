@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T21:11:14.627Z",
-  "sourceCommit": "d1163d1ccdc38e5a7f75dbea6834827e0ec864f9",
+  "snapshotAt": "2026-12-10T21:12:40.073Z",
+  "sourceCommit": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -957,6 +957,32 @@
       "T364",
       "T365"
     ],
+    "runner": {
+      "id": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-10T21:12:16.038Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "47f117b1-8d5f-469c-b16f-a318e596dea6",
       "adapter": "builtin",
@@ -996,21 +1022,14 @@
   },
   "summary": {
     "total": 18,
-    "completed": 17,
-    "remaining": 1,
+    "completed": 18,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T364",
-      "title": "Web models: use the contract view types for Symmetric, Hold-bid and Auction Mosaic",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
@@ -2832,10 +2851,15 @@
       "contributors": [
         "47f117b1-8d5f-469c-b16f-a318e596dea6/worker-1"
       ],
-      "status": "blocked",
-      "reason": "T364: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-10T21:06:42.105Z",
       "startCommit": "0acd4104d325896c0003fd4c13311cc561afb641",
+      "verifiedCommit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+      "submittedBase": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+      "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
+      "submittedAt": "2026-12-10T21:12:11.482Z",
+      "risk": null,
       "agentChecks": [
         {
           "id": "T364-contract-view-types",
@@ -2863,18 +2887,52 @@
         }
       ],
       "dispatch": {
-        "id": "57e63a46-b976-4a3f-86b2-639c8b9f0840",
-        "runner": "47f117b1-8d5f-469c-b16f-a318e596dea6",
-        "role": "worker",
+        "id": "86136727-ff1c-4820-a49e-15910d0cc0cd",
+        "runner": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "sonnet",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-10T21:06:46.541Z",
-        "finishedAt": "2026-12-10T21:08:47.379Z",
-        "error": "T364: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
-        "summary": "The Symmetric, Hold-bid and Auction Mosaic web models now derive from the contract view types, and the `as unknown as` casts in their three select.ts files are plain narrowings. The task-tier checks passed: typecheck, `vitest run --project web --project contracts` (54 files, 400 tests), eslint (no output) and format:check. The full `pnpm test` is left to the shared final gate. contracts gained only type-only exports (`SymmetricView`, `SymmetricBench`, `HoldBidView`, `AuctionMosaicView`, `AuctionMosaicTable`); the schemas and runtime are unchanged. The field-by-field differences, each with its schema line, are in the task file's result limits (the old web type is kept where the schema is narrower, wider, or differs in optionality). All three acceptance lines are marked [v] and the result lines are filled in. The runner still has to commit."
-      }
+        "startedAt": "2026-12-10T21:12:18.809Z",
+        "finishedAt": "2026-12-10T21:12:37.536Z",
+        "error": null,
+        "summary": "T364의 고정 커밋을 기준 커밋, acceptance 및 관련 SSOT와 대조했습니다. 타입 변경은 기존 웹 모델과 런타임 동작을 유지하며, 작업자의 테스트 근거를 확인했습니다. 전체 검증은 coordinator host의 최종 게이트에 맡깁니다."
+      },
+      "review": {
+        "id": "aec89cf5-3d72-4be1-bbae-52ea3fe65e84",
+        "owner": "b064f73c-df6c-40a9-8db3-fb7141e215b8/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T364의 고정 커밋을 기준 커밋, acceptance 및 관련 SSOT와 대조했습니다. 타입 변경은 기존 웹 모델과 런타임 동작을 유지하며, 작업자의 테스트 근거를 확인했습니다. 전체 검증은 coordinator host의 최종 게이트에 맡깁니다.",
+        "findings": [],
+        "commit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+        "baseCommit": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+        "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
+        "createdAt": "2026-12-10T21:12:16.648Z",
+        "finishedAt": "2026-12-10T21:12:37.517Z"
+      },
+      "steps": [
+        {
+          "taskId": "T364",
+          "commit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+          "at": "2026-12-10T21:12:11.464Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+              "startedAt": "2026-12-10T21:11:44.625Z",
+              "finishedAt": "2026-12-10T21:12:11.327Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+          "startedAt": "2026-12-10T21:11:44.625Z",
+          "finishedAt": "2026-12-10T21:12:11.327Z"
+        }
+      ]
     },
     {
       "id": "78da55fa-59e3-43d8-8cc6-28a1e78fbcd1",
@@ -21175,6 +21233,238 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 851,
+      "at": "2026-12-10T21:11:39.040Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 852,
+      "at": "2026-12-10T21:11:44.486Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 853,
+      "at": "2026-12-10T21:12:11.482Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+        "submittedBase": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+        "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
+        "submittedAt": "2026-12-10T21:12:11.482Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T364",
+            "commit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+            "at": "2026-12-10T21:12:11.464Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T21:11:44.625Z",
+                "finishedAt": "2026-12-10T21:12:11.327Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T21:11:44.625Z",
+            "finishedAt": "2026-12-10T21:12:11.327Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 854,
+      "at": "2026-12-10T21:12:16.051Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T21:12:16.038Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 855,
+      "at": "2026-12-10T21:12:16.648Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "aec89cf5-3d72-4be1-bbae-52ea3fe65e84",
+          "owner": "b064f73c-df6c-40a9-8db3-fb7141e215b8/reviewer-1",
+          "status": "reviewing",
+          "commit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+          "baseCommit": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+          "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
+          "createdAt": "2026-12-10T21:12:16.648Z"
+        }
+      }
+    },
+    {
+      "sequence": 856,
+      "at": "2026-12-10T21:12:18.809Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "86136727-ff1c-4820-a49e-15910d0cc0cd",
+          "runner": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T21:12:18.809Z"
+        }
+      }
+    },
+    {
+      "sequence": 857,
+      "at": "2026-12-10T21:12:18.830Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "86136727-ff1c-4820-a49e-15910d0cc0cd",
+          "runner": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T21:12:18.809Z"
+        }
+      }
+    },
+    {
+      "sequence": 858,
+      "at": "2026-12-10T21:12:37.517Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "aec89cf5-3d72-4be1-bbae-52ea3fe65e84",
+          "owner": "b064f73c-df6c-40a9-8db3-fb7141e215b8/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T364의 고정 커밋을 기준 커밋, acceptance 및 관련 SSOT와 대조했습니다. 타입 변경은 기존 웹 모델과 런타임 동작을 유지하며, 작업자의 테스트 근거를 확인했습니다. 전체 검증은 coordinator host의 최종 게이트에 맡깁니다.",
+          "findings": [],
+          "commit": "4fafede845a218604d46a8b3dd3d9cee1647e288",
+          "baseCommit": "7b259ed46c4e5dda2fcf910cf5e5f5bf08f0f1cc",
+          "submissionId": "cce3c38b-e8d4-4178-95a3-b0b5ba6eb1ca",
+          "createdAt": "2026-12-10T21:12:16.648Z",
+          "finishedAt": "2026-12-10T21:12:37.517Z"
+        }
+      }
+    },
+    {
+      "sequence": 859,
+      "at": "2026-12-10T21:12:37.536Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "86136727-ff1c-4820-a49e-15910d0cc0cd",
+          "runner": "b064f73c-df6c-40a9-8db3-fb7141e215b8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T21:12:18.809Z",
+          "finishedAt": "2026-12-10T21:12:37.536Z",
+          "error": null,
+          "summary": "T364의 고정 커밋을 기준 커밋, acceptance 및 관련 SSOT와 대조했습니다. 타입 변경은 기존 웹 모델과 런타임 동작을 유지하며, 작업자의 테스트 근거를 확인했습니다. 전체 검증은 coordinator host의 최종 게이트에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 860,
+      "at": "2026-12-10T21:12:37.574Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "e348734e-e680-4157-972f-ae1f38074d51",
+      "taskId": "T364",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

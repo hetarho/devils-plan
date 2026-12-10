@@ -1,18 +1,16 @@
-import type { MatchView } from '@archive/contracts';
+import type { HoldBidView as ContractHoldBidView, MatchView } from '@archive/contracts';
 
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { holdBidOf } from './select.ts';
 
 /** The fields the hold-bid screen reads from the validated match payload. */
-export interface HoldBidView extends Pick<MatchView, 'turn' | 'groups'> {
-  layout: 'hold-bid';
-  help: string;
-  table: {
-    stage: 'gather' | 'count' | 'bid' | 'result' | 'finished';
-    countEndsAt?: number;
-    seats: { id: string; name: string; markers: number }[];
-    me?: { index: number };
-    last: { winner: string | null; tenths: number } | null;
+type ContractTable = ContractHoldBidView['table'];
+export interface HoldBidView
+  extends Pick<MatchView, 'turn' | 'groups'>, Pick<ContractHoldBidView, 'layout' | 'help'> {
+  table: Pick<ContractTable, 'stage' | 'countEndsAt'> & {
+    seats: Pick<ContractTable['seats'][number], 'id' | 'name' | 'markers'>[];
+    me?: Pick<NonNullable<ContractTable['me']>, 'index'>;
+    last: Pick<NonNullable<ContractTable['last']>, 'winner' | 'tenths'> | null;
   };
 }
 

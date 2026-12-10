@@ -8,3 +8,9 @@ export { GAME_VIEWS } from './games/index.ts';
 export type { View as WallGoView } from './games/boundary.ts';
 export type { View as GemExchangeView, Table as GemExchangeTable } from './games/gem-exchange.ts';
 export type { View as GradationView, Table as GradationTable } from './games/gradation.ts';
+export type { View as SymmetricView, Bench as SymmetricBench } from './games/symmetric.ts';
+export type { View as HoldBidView } from './games/hold-bid.ts';
+export type {
+  View as AuctionMosaicView,
+  Table as AuctionMosaicTable,
+} from './games/auction-mosaic.ts';

@@ -1,3 +1,5 @@
+import type { AuctionMosaicTable, AuctionMosaicView } from '@archive/contracts';
+
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { auctionOf, seatOf } from './select.ts';
 
@@ -14,65 +16,19 @@ export const COIN_VALUES = [10, 5, 3, 2, 1] as const;
 /** A stack of coins never draws more than this many pictures. */
 export const STACK_MAX = 6;
 
-export type AuctionPhase = 'tag' | 'auction' | 'announce' | 'finished';
+export type AuctionPhase = AuctionMosaicView['phase'];
 
-export interface AuctionCoin {
-  id: number;
-  value: number;
-  loaded: boolean;
-}
-export interface AuctionMe {
-  shape: number | null;
-  bid: number | null;
-  dropped: boolean;
-  canTag: boolean;
-  bidding: boolean;
-  coins: AuctionCoin[];
-  pieces: number;
-}
-export interface AuctionFinal {
-  mask: number;
-  lines: number;
-  cells: number;
-  place: number;
-  stock: number[];
-  coins: number;
-}
-export interface AuctionSeat {
-  id: string;
-  name: string;
-  shape: number | null;
-  tagged: boolean;
-  sealed: boolean;
-  dropped: boolean;
-  left: boolean;
-  final: AuctionFinal | null;
-}
-export interface Lot {
-  count: number;
-  names: string[];
-  cost: number | null;
-  secret: boolean;
-}
-export interface RecordEntry {
-  mine: { shape: number; bid: number } | null;
-  lots: Lot[];
-}
-export interface AuctionTable {
-  round: number;
-  limit: number;
-  card: number[];
-  me: AuctionMe | null;
-  seats: AuctionSeat[];
-  record: RecordEntry[];
-}
+export type AuctionTable = AuctionMosaicTable;
+export type AuctionMe = NonNullable<AuctionTable['me']>;
+export type AuctionCoin = AuctionMe['coins'][number];
+export type AuctionSeat = AuctionTable['seats'][number];
+export type AuctionFinal = NonNullable<AuctionSeat['final']>;
+export type RecordEntry = AuctionTable['record'][number];
+export type Lot = RecordEntry['lots'][number];
 /** The match view of the game: the contract's turn key and phase around the picture table. */
-export interface AuctionView {
-  title: string;
-  phase: AuctionPhase;
+export interface AuctionView extends Pick<AuctionMosaicView, 'title' | 'phase' | 'table'> {
   turn: string;
   help?: string | string[];
-  table: AuctionTable;
 }
 
 /** What a seat sends: name a shape, move a coin into or out of the bid tray, seal the bid, buy a coin, or give up. */

@@ -9,7 +9,7 @@ export function auctionOf(view: RoomView): AuctionView | undefined {
   if (!match || !table || !Array.isArray(table.card) || !Array.isArray(table.record)) {
     return undefined;
   }
-  return match as unknown as AuctionView;
+  return match as AuctionView;
 }
 
 /** My seat at the table (see seatIdOf). */
