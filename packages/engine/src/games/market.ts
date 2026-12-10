@@ -194,7 +194,8 @@ export interface MarketView {
   help: string;
 }
 
-const text = (value: number): string => value.toLocaleString('ko-KR');
+const koNumber = new Intl.NumberFormat('ko-KR');
+const text = (value: number): string => koNumber.format(value);
 const won = (value: number): string => text(value) + '원';
 const manwon = (value: number): string => text(value / 10000) + '만 원';
 // The short figure of the fact line on a short phone: 150만, 1천만.
