@@ -46,6 +46,7 @@
 | T359 | Web: screen entries import small selector modules, so game models leave the first download | ARCH | T358 | todo | web-screens-2 |
 | T360 | Engine tests: golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자 | ARCH | - | todo | - |
 | T361 | 하나와 스물 engine: split cards, bots and the view out of hi-lo.ts | ARCH | T360 | todo | - |
+| T362 | Engine import boundary: close the lint gaps the T354/T359 review found | ARCH | - | todo | - |
 
 ## next
 - inspect work board for remaining tasks (self-improve cohesion work group: T354, T358–T361)
