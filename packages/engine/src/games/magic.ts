@@ -3,6 +3,7 @@
 // within the step's limit; the 1 is fixed at the top centre. The moment every row, column and diagonal sum is equal
 // the test is passed and a reward is chosen. Other seats only hear how it ended.
 
+import { at } from './shared/required.ts';
 import { botLevel } from '../bots.ts';
 import { levelValues } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
@@ -49,11 +50,6 @@ const slopesOf = (size: number): [number, number][] =>
       .filter(([a, b]) => a !== b && (a + b) % size !== 0),
   );
 
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 
 // A 5×5 or 7×7 square stays magic when wrapped around, so the board is slid until 1 sits on its fixed square. The
 // 3×3 is one of the two Lo Shu arrangements.

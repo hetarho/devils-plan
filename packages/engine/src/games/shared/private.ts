@@ -3,6 +3,16 @@
 import { botLevel, levelTable, scheduleBots } from '../../bots.ts';
 import { createRng, type RngState } from '../../rng.ts';
 
+/** A cell of a board as the view sends it. */
+export type ViewCell = Record<string, unknown>;
+export interface ViewBoard {
+  label: string;
+  columns: number;
+  cells: ViewCell[];
+  style?: string | undefined;
+  keep?: boolean;
+}
+
 export interface PrivateSeat {
   id: string;
   name: string;

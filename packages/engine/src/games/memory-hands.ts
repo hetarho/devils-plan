@@ -23,6 +23,9 @@ import {
 } from './shared/private.ts';
 import { cloneState, nextAfter, resultBySeat, seatId, UNAVAILABLE } from './shared/match.ts';
 import { required } from './shared/required.ts';
+import type { ViewBoard, ViewCell } from './shared/private.ts';
+
+export type { ViewBoard, ViewCell } from './shared/private.ts';
 
 export const ENGINE_VERSION = 3;
 
@@ -59,15 +62,6 @@ const printedRank = (rank: number): string =>
   ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' })[rank] ?? String(rank);
 const face = ({ suit, rank }: PokerCard): string => `${suit} ${printedRank(rank)}`;
 
-/** A cell of a board as the view sends it. */
-export type ViewCell = Record<string, unknown>;
-export interface ViewBoard {
-  label: string;
-  columns: number;
-  cells: ViewCell[];
-  style?: string | undefined;
-  keep?: boolean;
-}
 export interface MemoryHandsView {
   title: string;
   phase: string;

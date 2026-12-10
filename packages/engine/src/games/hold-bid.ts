@@ -15,6 +15,7 @@
 // A computer's bid is the time it will itself spend, because it holds until its chosen instant whatever the others do
 // (HOLD_LEVELS). The levels that read the public record (`rivalCeilings`) charge a rival only for the auctions it won.
 
+import { at } from './shared/required.ts';
 import { botLevel, levelTable, type BotLevel } from '../bots.ts';
 import { createRng, int, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -164,11 +165,6 @@ export const HOLD_LEVELS = levelTable<HoldLevel>({
 /** How soon after the auction opens a computer presses, by level: it is in time but not instant. */
 const pressWait = levelTable({ beginner: 2600, easy: 2100, normal: 1500, hard: 1000, expert: 600 });
 
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 
 const format = (seat: HoldSeat) => `${seat.name}${seat.bot ? ' (봇)' : ''}`;
 const tenthOf = (auction: Auction, time: Millis) =>

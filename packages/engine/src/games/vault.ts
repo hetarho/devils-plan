@@ -2,6 +2,7 @@
 // The residents search the room, fit twelve identical key pieces into the hole behind the wallpaper, and one of them
 // goes down to take the prize tokens. What happens below stays with the challenger; the others hear how it ended.
 
+import { at } from './shared/required.ts';
 import { botLevel } from '../bots.ts';
 import { levelValues } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
@@ -129,11 +130,6 @@ export interface VaultState {
 export type VaultOptions = RaceOptions;
 export type VaultView = Record<string, unknown>;
 
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 
 /**
  * Deals the twelve key pieces into a square hole. Without `flip` no piece is turned over, so a one-sided shape
