@@ -40,6 +40,8 @@ const bench = z.object({
   locked: z.boolean(),
 });
 
+export type Bench = z.infer<typeof bench>;
+
 /** The rules, the finish order of the race and, for a seat, its bench. */
 export const view = z.object({
   title: z.string(),

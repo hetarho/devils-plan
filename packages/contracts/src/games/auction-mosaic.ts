@@ -100,6 +100,8 @@ const table = z.object({
   ),
 });
 
+export type Table = z.infer<typeof table>;
+
 /** The table a seat sees: the public card, its own coins and bid (never the others'), the posted prices and the final standing. */
 export const view = z.object({
   title: z.string(),

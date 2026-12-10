@@ -7,5 +7,5 @@ export function symmetricOf(view: RoomView): SymmetricView | undefined {
   const bench = match?.bench as Bench | undefined;
   const boards = match?.boards;
   if (!match || !Array.isArray(boards) || (bench && !Array.isArray(bench.pieces))) return undefined;
-  return match as unknown as SymmetricView;
+  return match as SymmetricView;
 }

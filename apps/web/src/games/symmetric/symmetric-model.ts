@@ -1,3 +1,5 @@
+import type { SymmetricBench, SymmetricView as ContractSymmetricView } from '@archive/contracts';
+
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { symmetricOf } from './select.ts';
 
@@ -35,29 +37,21 @@ export interface SnapMark {
 export interface Placed extends Pose {
   mark?: SnapMark;
 }
-export interface BenchPiece extends Pose {
-  piece: number;
+type ContractBench = SymmetricBench;
+/** The contract's piece, its outline kept as the screen reads it: readonly points. */
+export interface BenchPiece extends Omit<ContractBench['pieces'][number], 'outline'> {
   outline: Pt[];
 }
-export interface BenchSet {
-  label: string;
-  tone: string;
-}
-export interface Bench {
-  width: number;
-  height: number;
-  sets: BenchSet[];
-  set: number;
+export type BenchSet = ContractBench['sets'][number];
+export interface Bench extends Omit<ContractBench, 'pieces'> {
   pieces: BenchPiece[];
-  locked: boolean;
 }
 export interface SymmetricBoard {
   label: string;
   cells: { text: string; detail?: string | null }[];
 }
 /** The match view of the game: the contract's turn key and phase around the seat's bench. */
-export interface SymmetricView {
-  title: string;
+export interface SymmetricView extends Pick<ContractSymmetricView, 'title'> {
   phase: string;
   turn: string;
   help?: string | string[];
