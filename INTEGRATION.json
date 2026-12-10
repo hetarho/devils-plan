@@ -3535,8 +3535,8 @@
       "branch": "gusta-session-start-hwdir-3d22aa9b",
       "head": "4326e176c9242da4c1947c58b02bff78338b1d28",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-10T05:32:02.169Z",
+      "status": "ready",
+      "at": "2026-12-10T05:32:06.512Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
