@@ -172,6 +172,7 @@
 - 261210 decided T271: hwdir resume 261210: scope the loop to the Hidden Word chain (T271 T277-T292 T272 T273) with --tasks, unit cap 2h (--timeout-ms 7200000) because T271 units timed out at 60 min on 261209 and the T289 full-edition assembly is long CPU work; other STATE rows belong to the live legend/spotlay/gradart sessions (alt: no scope and the 1h default)
 - 261210 decided T289: T289 runs on codex/gpt-6-luna@max instead of claude/sonnet@medium: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261210 suggest ARCH-12: T272: with the 2,012-answer edition loaded beside the original, a node process that only opened and registered both editions measured 161-169 MB RSS (heap 49 MB) in this checkout; deploy/next/compose.yml caps api at mem_limit 192m (swap 256m), so the switch leaves about 25 MB headroom for rooms and the pg client. Check api memory after the first rollout, or raise the cap before it.
+- 261210 parked T273: T273 ranks step needs torch+transformers and the KURE/KLUE weights; this host has an RTX 2080 Ti but no torch and no cached models, and unit rules bar global installs and downloads. Owner: provision a venv with torch/transformers and the models, run evaluate_new_hints.py ranks then report, then finish T273.
 
 ## unlanded
 | id | tag | branch | commit | at |
