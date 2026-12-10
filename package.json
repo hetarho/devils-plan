@@ -10,6 +10,7 @@
     "setup": "pnpm install --frozen-lockfile --offline",
     "dev": "pnpm --filter @archive/server dev & pnpm --filter @archive/web dev",
     "calibrate": "node packages/engine/calibration/simulate.ts",
+    "calibrate:sweep": "node packages/engine/calibration/sweep.ts",
     "test": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:workspace",
     "typecheck": "tsc -b",
     "lint": "eslint packages apps vitest.config.ts eslint.config.mjs --no-warn-ignored",
