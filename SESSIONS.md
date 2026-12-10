@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-10T00:11Z | 2026-12-10T00:12Z | T277 | gusta-session-start-hwdir-3d22aa9b | 07905d3dc516 | c02eb5f5220cfa0215f79ce0 |
+| hwdir | hq-dev1-pve2-vm2 | autopilot | 2026-12-10T00:11Z | 2026-12-10T00:12Z | - | gusta-session-start-hwdir-3d22aa9b | 07905d3dc516 | c02eb5f5220cfa0215f79ce0 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -223,8 +223,10 @@
 | T342 | legend | gusta-session-start-legend-ed819827 | a9f57d396517 | 2026-12-09T18:19Z |
 | T343 | legend | gusta-session-start-legend-ed819827 | ba148fbac983 | 2026-12-09T18:19Z |
 | T271 | hwdir | gusta-session-start-hwdir-3d22aa9b | 43f5963262d9 | 2026-12-10T00:12Z |
+| T277 | hwdir | gusta-session-start-hwdir-3d22aa9b | 07905d3dc516 | 2026-12-10T00:12Z |
 
 ## log
+- 261210 T277 done
 - 261210 T271 done
 - 261210 T271 unparked 261210 at the owner request to continue: all 1,512 cloze rows finished in /tmp/t271/cloze at 20:13 KST 261209 and the loop now runs with a 2 h unit cap
 - 261209 fix e2e hold-bid: the result line stays an empty live region during the bid; fix wall table: four result rows keep one line at 844x390
@@ -244,4 +246,3 @@
 - 261209 T294 done
 - 261209 T336 done
 - 261209 T303 done
-- 261209 T328 done
