@@ -3536,7 +3536,7 @@
       "head": "d7cdc22eeee7ec1ef9ad6e882c7fb2d583764d08",
       "land": "main",
       "status": "ready",
-      "at": "2026-12-10T05:33:06.139Z",
+      "at": "2026-12-10T05:33:09.485Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
