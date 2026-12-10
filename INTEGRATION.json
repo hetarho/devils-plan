@@ -4934,10 +4934,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-rest-d41d6b19",
-      "head": "c935d2daef756cbadda06fdd9cc940e80085248d",
+      "head": "fa1d18b3edeb3b44f8deec58670fa5c2e4a87d1c",
       "land": "main",
-      "status": "withdrawn",
-      "at": "2026-12-10T09:01:49.745Z",
+      "status": "working",
+      "at": "2026-12-10T09:04:21.327Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "needs-sketch"
