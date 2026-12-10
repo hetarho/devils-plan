@@ -1,3 +1,4 @@
+import { ENGINE_PACKAGE } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import {
   AI_BOTS,
@@ -14,7 +15,7 @@ import {
 describe('contracts package', () => {
   it('exports its entry point and reaches the engine package', () => {
     expect(CONTRACTS_PACKAGE).toBe('contracts');
-    expect(CONTRACTS_ENGINE).toBe('engine');
+    expect(CONTRACTS_ENGINE).toBe(ENGINE_PACKAGE);
   });
 });
 
