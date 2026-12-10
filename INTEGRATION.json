@@ -4943,7 +4943,68 @@
       "reason": "needs-sketch"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "c9c80eff-ed76-4ecb-92ca-4db69980b735",
+    "owner": "rest",
+    "ownerId": "3ce169d4d731ee6c381f2545",
+    "agentExpiry": "exclude",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 3889571
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "26ea1000cdc98c345a7b0e656f6f4c48e0288737",
+    "cohort": [
+      {
+        "id": "3ce169d4d731ee6c381f2545",
+        "tag": "rest",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rest-d41d6b19",
+        "head": "740f88644eb96a1843dbcbb2e908cee6121723e8",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-10T09:25:36.330Z",
+    "deadline": "2026-12-10T17:04:11.112Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "ae44dc47-8c48-4b86-b2de-4ce3902d639e",
