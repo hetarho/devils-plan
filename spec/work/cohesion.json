@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T21:09:39.531Z",
-  "sourceCommit": "0acd4104d325896c0003fd4c13311cc561afb641",
+  "snapshotAt": "2026-12-10T21:11:14.627Z",
+  "sourceCommit": "d1163d1ccdc38e5a7f75dbea6834827e0ec864f9",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -957,7 +957,7 @@
       "T364",
       "T365"
     ],
-    "runner": {
+    "lastRun": {
       "id": "47f117b1-8d5f-469c-b16f-a318e596dea6",
       "adapter": "builtin",
       "providers": {
@@ -980,36 +980,16 @@
         }
       ],
       "startedAt": "2026-12-10T21:06:41.961Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
+      "stoppedAt": "2026-12-10T21:11:12.935Z",
+      "dispatched": 3,
+      "outcome": "needs-attention",
+      "failures": [
         {
-          "provider": "route",
-          "model": null,
-          "version": null
+          "attempt": "e348734e-e680-4157-972f-ae1f38074d51",
+          "role": "worker",
+          "error": "T364: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
         }
       ],
-      "startedAt": "2026-12-10T20:40:28.859Z",
-      "stoppedAt": "2026-12-10T20:46:44.371Z",
-      "dispatched": 4,
-      "outcome": "completed",
-      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -2916,6 +2896,9 @@
       "submittedBase": "0acd4104d325896c0003fd4c13311cc561afb641",
       "submissionId": "0ec3c744-e91f-48a5-89fe-c54bd5a5701d",
       "submittedAt": "2026-12-10T21:09:15.705Z",
+      "integratedCommit": "d1163d1ccdc38e5a7f75dbea6834827e0ec864f9",
+      "integratedAt": "2026-12-10T21:11:06.826Z",
+      "cleanedAt": "2026-12-10T21:11:12.914Z",
       "risk": null,
       "agentChecks": [
         {
@@ -3011,6 +2994,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T21:08:50.818Z",
           "finishedAt": "2026-12-10T21:09:15.569Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T21:09:41.587Z",
+          "finishedAt": "2026-12-10T21:11:06.543Z"
         }
       ]
     }
@@ -21077,6 +21067,114 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 846,
+      "at": "2026-12-10T21:11:06.632Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "78da55fa-59e3-43d8-8cc6-28a1e78fbcd1",
+      "taskId": "T365",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T21:09:41.587Z",
+            "finishedAt": "2026-12-10T21:11:06.543Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 847,
+      "at": "2026-12-10T21:11:06.826Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "78da55fa-59e3-43d8-8cc6-28a1e78fbcd1",
+      "taskId": "T365",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d1163d1ccdc38e5a7f75dbea6834827e0ec864f9",
+        "integratedAt": "2026-12-10T21:11:06.826Z"
+      }
+    },
+    {
+      "sequence": 848,
+      "at": "2026-12-10T21:11:09.867Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "78da55fa-59e3-43d8-8cc6-28a1e78fbcd1",
+      "taskId": "T365",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 849,
+      "at": "2026-12-10T21:11:12.914Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "78da55fa-59e3-43d8-8cc6-28a1e78fbcd1",
+      "taskId": "T365",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T21:11:12.914Z"
+      }
+    },
+    {
+      "sequence": 850,
+      "at": "2026-12-10T21:11:12.935Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "47f117b1-8d5f-469c-b16f-a318e596dea6",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T21:06:41.961Z",
+          "stoppedAt": "2026-12-10T21:11:12.935Z",
+          "dispatched": 3,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "e348734e-e680-4157-972f-ae1f38074d51",
+              "role": "worker",
+              "error": "T364: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
