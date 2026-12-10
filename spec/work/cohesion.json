@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T19:48:13.090Z",
-  "sourceCommit": "256052d4511a6e2b498cd820d58556cd166a89cb",
+  "snapshotAt": "2026-12-10T19:49:53.358Z",
+  "sourceCommit": "5f991e69df37459d5b43d6cf5d9d08f005f756b0",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -379,7 +379,7 @@
       "T356",
       "T357"
     ],
-    "runner": {
+    "lastRun": {
       "id": "f4b1ac4d-1b94-4c81-91f3-1f39853d4643",
       "adapter": "builtin",
       "providers": {
@@ -402,50 +402,14 @@
         }
       ],
       "startedAt": "2026-12-10T19:37:22.667Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "6dd153a4-17c8-4810-891e-0f3d538d287c",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-10T19:31:00.201Z",
-      "stoppedAt": "2026-12-10T19:36:32.759Z",
-      "dispatched": 4,
+      "stoppedAt": "2026-12-10T19:49:51.739Z",
+      "dispatched": 7,
       "outcome": "needs-attention",
       "failures": [
         {
-          "attempt": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+          "attempt": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
           "role": "worker",
-          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
-        },
-        {
-          "attempt": "8e49598e-e593-437c-8f67-38950b44902a",
-          "role": "worker",
-          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
-        },
-        {
-          "attempt": "bfae9f09-4437-4db2-b900-f7c5fae5a8a2",
-          "role": "worker",
-          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+          "error": "T354: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
         }
       ],
       "autopilot": true,
@@ -494,6 +458,7 @@
       "submittedAt": "2026-12-10T19:42:38.716Z",
       "integratedCommit": "256052d4511a6e2b498cd820d58556cd166a89cb",
       "integratedAt": "2026-12-10T19:45:45.110Z",
+      "cleanedAt": "2026-12-10T19:49:45.043Z",
       "risk": null,
       "agentChecks": [
         {
@@ -810,6 +775,9 @@
       "submittedBase": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
       "submissionId": "a81b90ba-856e-43ff-b0c4-0069450e3f71",
       "submittedAt": "2026-12-10T19:41:44.428Z",
+      "integratedCommit": "5f991e69df37459d5b43d6cf5d9d08f005f756b0",
+      "integratedAt": "2026-12-10T19:49:38.997Z",
+      "cleanedAt": "2026-12-10T19:49:48.312Z",
       "risk": null,
       "dispatch": {
         "id": "b4aed184-9af4-49f1-9ac1-c617d3754998",
@@ -880,6 +848,13 @@
           "startedAt": "2026-12-10T19:41:18.481Z",
           "finishedAt": "2026-12-10T19:41:44.269Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T19:48:15.110Z",
+          "finishedAt": "2026-12-10T19:49:38.708Z"
+        }
       ]
     },
     {
@@ -906,6 +881,7 @@
       "submittedAt": "2026-12-10T19:39:20.761Z",
       "integratedCommit": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
       "integratedAt": "2026-12-10T19:41:15.812Z",
+      "cleanedAt": "2026-12-10T19:49:51.724Z",
       "risk": null,
       "dispatch": {
         "id": "faf359e5-dd99-4505-a820-63835abace51",
@@ -10467,6 +10443,184 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 611,
+      "at": "2026-12-10T19:49:38.796Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T19:48:15.110Z",
+            "finishedAt": "2026-12-10T19:49:38.708Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 612,
+      "at": "2026-12-10T19:49:38.997Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5f991e69df37459d5b43d6cf5d9d08f005f756b0",
+        "integratedAt": "2026-12-10T19:49:38.997Z"
+      }
+    },
+    {
+      "sequence": 613,
+      "at": "2026-12-10T19:49:41.999Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+      "taskId": "T348",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 614,
+      "at": "2026-12-10T19:49:45.043Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+      "taskId": "T348",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T19:49:45.043Z"
+      }
+    },
+    {
+      "sequence": 615,
+      "at": "2026-12-10T19:49:45.070Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 616,
+      "at": "2026-12-10T19:49:48.312Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T19:49:48.312Z"
+      }
+    },
+    {
+      "sequence": 617,
+      "at": "2026-12-10T19:49:48.340Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "bfae9f09-4437-4db2-b900-f7c5fae5a8a2",
+      "taskId": "T352",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 618,
+      "at": "2026-12-10T19:49:51.724Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "bfae9f09-4437-4db2-b900-f7c5fae5a8a2",
+      "taskId": "T352",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-10T19:49:51.724Z"
+      }
+    },
+    {
+      "sequence": 619,
+      "at": "2026-12-10T19:49:51.739Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "f4b1ac4d-1b94-4c81-91f3-1f39853d4643",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T19:37:22.667Z",
+          "stoppedAt": "2026-12-10T19:49:51.739Z",
+          "dispatched": 7,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "a91c39ad-607a-4ab5-9a8e-4fd71c0cd2d4",
+              "role": "worker",
+              "error": "T354: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
