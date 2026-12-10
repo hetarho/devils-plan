@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rest | hq-dev1-pve2-vm2 | autopilot | 2026-12-10T09:04Z | 2026-12-10T09:04Z | T273 | gusta-session-start-rest-d41d6b19 | 1b73288d9bc2 | 3ce169d4d731ee6c381f2545 |
+| rest | hq-dev1-pve2-vm2 | autopilot | 2026-12-10T09:04Z | 2026-12-10T09:16Z | - | gusta-session-start-rest-d41d6b19 | 1b73288d9bc2 | 3ce169d4d731ee6c381f2545 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -231,8 +231,10 @@
 | T291 | hwdir | gusta-session-start-hwdir-3d22aa9b | 663e6e3c063b | 2026-12-10T04:19Z |
 | T292 | hwdir | gusta-session-start-hwdir-3d22aa9b | 31906845df46 | 2026-12-10T04:59Z |
 | T272 | hwdir | gusta-session-start-hwdir-3d22aa9b | bfc07aa1b40e | 2026-12-10T05:26Z |
+| T273 | rest | gusta-session-start-rest-d41d6b19 | 1b73288d9bc2 | 2026-12-10T09:16Z |
 
 ## log
+- 261210 T273 done
 - 261210 rest 261210: the study env /tmp/hidden-word-research/study/.models/bin/python has torch 2.6.0+cu124 (CUDA on) and transformers 4.57.6; inputs/kure, inputs/cloze and work/kure-words.npy exist. T273 runs with it, no install or download
 - 261210 T272 done
 - 261210 T292 done
@@ -252,4 +254,3 @@
 - 261210 T278 done
 - 261210 T277 done
 - 261210 T271 done
-- 261210 T271 unparked 261210 at the owner request to continue: all 1,512 cloze rows finished in /tmp/t271/cloze at 20:13 KST 261209 and the loop now runs with a 2 h unit cap
