@@ -122,6 +122,8 @@ const table = z.object({
     .nullable(),
 });
 
+export type Table = z.infer<typeof table>;
+
 /** The table a seat sees: the market, the seats' public cards, its own card and notebook, and the final standing. */
 export const view = z.object({
   table,

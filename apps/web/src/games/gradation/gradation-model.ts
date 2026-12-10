@@ -1,5 +1,9 @@
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { gradationOf, seatOf } from './select.ts';
+import type {
+  GradationTable as ContractTable,
+  GradationView as ContractView,
+} from '@archive/contracts';
 
 // What Gradation's screen decides from the table a seat is sent, as plain data (T322, DESIGN-17, DESIGN-7): which
 // picture each cup takes, what the stand shows, what the dock offers in each phase and the accessible names. The room
@@ -13,47 +17,17 @@ export const SHADE_KEYS = ['ink', 'dark', 'light', 'white'] as const;
 export const CUPS = 7;
 export const VALUES = 10;
 
-export type GradationPhase = 'set-cups' | 'play-cup' | 'reveal-cups' | 'finished';
-
-export interface GradationTable {
-  phase: GradationPhase;
-  duel: number;
-  round: number;
-  rounds: number;
-  limit: number;
-  goal: number;
-  leading: string | null;
-  actor: string | null;
-  pair: { id: string; name: string; captures: number; locked: boolean; left: number[] }[];
-  seats: {
-    id: string;
-    name: string;
-    points: number;
-    streak: number;
-    left: boolean;
-    waiting: number | null;
-  }[];
-  mine: {
-    tray: number[];
-    used: number[];
-    total: number;
-    locked: boolean;
-    cubes: { value: number; left: number; add: boolean }[];
-  } | null;
-  stand: { id: string; cup: number; value: number | null }[];
-  samples: { cups: { id: string; cup: number; value: number }[]; winner: string | null }[];
-  log: { names: string[]; totals: number[]; winner: string | null }[];
-}
+export type GradationTable = ContractTable;
+export type GradationPhase = GradationTable['phase'];
 
 /** The match view of the game: the contract's turn key and phase around the picture table. */
-export interface GradationView {
-  title: string;
-  phase: GradationPhase;
+export type GradationView = Pick<ContractView, 'title' | 'phase' | 'dueAt'> & {
+  /** Web-only: the match turn key of the loose match view, not in the game payload. */
   turn: string;
-  dueAt?: number;
+  /** Web-only optionality: gradation.ts `help: z.string()` is required in the schema. */
   help?: string;
   table: GradationTable;
-}
+};
 
 /** What a seat sends: exactly the payloads the generic renderer sent from the boards and controls. */
 export type GradationAction =

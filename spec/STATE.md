@@ -32,13 +32,12 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T363 | Web models: use the contract view types for Wall Go, Gem Black Market and Gradation | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 16 | 15 | 1 | 0 | 0 | 1 | 2026-12-10T20:40:00.584Z | [history](work/cohesion.json) |
+| cohesion | 6 | 16 | 16 | 0 | 0 | 0 | 0 | 2026-12-10T20:45:08.095Z | [history](work/cohesion.json) |
 
 ## next
-- no runnable task: resolve blocked, parked or deps
+- inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner

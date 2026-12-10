@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T20:40:00.584Z",
-  "sourceCommit": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
+  "snapshotAt": "2026-12-10T20:45:08.095Z",
+  "sourceCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -884,6 +884,32 @@
       "T362",
       "T363"
     ],
+    "runner": {
+      "id": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-10T20:40:28.859Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc",
       "adapter": "builtin",
@@ -922,21 +948,14 @@
   },
   "summary": {
     "total": 16,
-    "completed": 15,
-    "remaining": 1,
+    "completed": 16,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T363",
-      "title": "Web models: use the contract view types for Wall Go, Gem Black Market and Gradation",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
@@ -2588,30 +2607,45 @@
         "T363"
       ],
       "lane": null,
-      "owner": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/worker-1",
+      "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/worker-1",
       "contributors": [
-        "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/worker-1"
+        "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/worker-1",
+        "492a0702-56dc-48b8-a341-4a1f980f1cf0/worker-1"
       ],
-      "status": "blocked",
-      "reason": "worker retry limit; inspect review findings",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-10T20:34:20.022Z",
       "startCommit": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
-      "submittedBase": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
-      "submissionId": "9db1c9ca-88ff-4140-8871-46dfff091d55",
-      "submittedAt": "2026-12-10T20:39:42.591Z",
+      "verifiedCommit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+      "submittedBase": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+      "submissionId": "1ccba96e-1ef8-4a7f-ab76-80c250e33457",
+      "submittedAt": "2026-12-10T20:44:43.144Z",
       "risk": null,
       "dispatch": {
-        "id": "c291112c-ea63-4e2e-88a5-090e3acd5a84",
-        "runner": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc",
+        "id": "d02174c2-37f0-4f07-9655-e35e915ad131",
+        "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
         "role": "reviewer",
         "slot": 1,
         "provider": "codex",
         "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-10T20:39:45.618Z",
-        "finishedAt": "2026-12-10T20:39:58.087Z",
+        "startedAt": "2026-12-10T20:44:46.009Z",
+        "finishedAt": "2026-12-10T20:45:05.660Z",
         "error": null,
-        "summary": "T363의 고정 커밋 b6918e3은 이전 WallView.size 수정 요청을 반영하고 런타임 동작을 유지합니다. 다만 WallView.round의 기존 웹 타입이 넓어져 acceptance를 충족하지 못합니다. 최종 검증은 coordinator host에 맡깁니다."
+        "summary": "T363의 고정 커밋 36bd04a는 이전 리뷰에서 지적한 GradationView.table 차이를 기록했습니다. 변경은 타입과 결과 기록에 한정되며, 작업자가 기록한 검증 근거를 확인했습니다. 최종 검증은 coordinator host에 맡깁니다."
+      },
+      "review": {
+        "id": "9367cb95-4fad-4a25-8122-f54bef2af0b7",
+        "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T363의 고정 커밋 36bd04a는 이전 리뷰에서 지적한 GradationView.table 차이를 기록했습니다. 변경은 타입과 결과 기록에 한정되며, 작업자가 기록한 검증 근거를 확인했습니다. 최종 검증은 coordinator host에 맡깁니다.",
+        "findings": [],
+        "commit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+        "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+        "submissionId": "1ccba96e-1ef8-4a7f-ab76-80c250e33457",
+        "createdAt": "2026-12-10T20:44:43.725Z",
+        "finishedAt": "2026-12-10T20:45:05.643Z"
       },
       "reviewHistory": [
         {
@@ -2676,18 +2710,39 @@
           "finishedAt": "2026-12-10T20:39:58.070Z",
           "invalidatedAt": "2026-12-10T20:39:58.118Z",
           "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "1a6a4227-1138-4fe0-8808-1d4f6c308f06",
+          "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T363의 고정 커밋 bff18e7은 이전 WallView.round 수정 요청을 반영했고 런타임 변경은 보이지 않습니다. 작업자가 기록한 검사도 확인했지만, 스키마와 웹 타입의 차이 한 건이 필수 결과 기록에서 빠졌습니다. 최종 검증은 coordinator host에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "spec/tasks/T363.contract-view-types-pilot.md:33",
+              "message": "T363: GradationView.table은 웹에서 필수이지만 packages/contracts/src/games/gradation.ts의 view 스키마에서는 table.optional()입니다. 구현은 기존 웹 타입을 유지하지만 result limits에 이 차이가 없어, 스키마와 다른 미러 필드를 각각 기록하라는 acceptance를 충족하지 못합니다. 해당 스키마 위치와 필수 여부의 차이를 limits에 추가해 주세요."
+            }
+          ],
+          "commit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b",
+          "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+          "submissionId": "e34b8636-f96c-4fc6-87af-8350c2e8bcbf",
+          "createdAt": "2026-12-10T20:43:12.396Z",
+          "finishedAt": "2026-12-10T20:43:34.086Z",
+          "invalidatedAt": "2026-12-10T20:43:34.135Z",
+          "invalidationReason": "correction assigned"
         }
       ],
       "steps": [
         {
           "taskId": "T363",
-          "commit": "b6918e3944e4adc9acc6cd2da907d31e13964a24",
-          "at": "2026-12-10T20:39:42.574Z",
+          "commit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+          "at": "2026-12-10T20:44:43.129Z",
           "verification": [
             {
               "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
-              "startedAt": "2026-12-10T20:39:17.853Z",
-              "finishedAt": "2026-12-10T20:39:42.454Z"
+              "startedAt": "2026-12-10T20:44:18.086Z",
+              "finishedAt": "2026-12-10T20:44:42.997Z"
             }
           ]
         }
@@ -2695,8 +2750,8 @@
       "verification": [
         {
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
-          "startedAt": "2026-12-10T20:39:17.853Z",
-          "finishedAt": "2026-12-10T20:39:42.454Z"
+          "startedAt": "2026-12-10T20:44:18.086Z",
+          "finishedAt": "2026-12-10T20:44:42.997Z"
         }
       ]
     }
@@ -17503,6 +17558,720 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 782,
+      "at": "2026-12-10T20:40:28.556Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 783,
+      "at": "2026-12-10T20:40:28.871Z",
+      "type": "group",
+      "group": "cohesion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-10T20:40:28.859Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 784,
+      "at": "2026-12-10T20:40:28.899Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/worker-1",
+        "contributors": [
+          "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/worker-1",
+          "492a0702-56dc-48b8-a341-4a1f980f1cf0/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 785,
+      "at": "2026-12-10T20:40:29.147Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b1c74e8e-a91e-40b9-9a8a-f9e3cfb8fda8",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:40:29.147Z"
+        }
+      }
+    },
+    {
+      "sequence": 786,
+      "at": "2026-12-10T20:40:29.365Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b1c74e8e-a91e-40b9-9a8a-f9e3cfb8fda8",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-10T20:40:29.147Z"
+        }
+      }
+    },
+    {
+      "sequence": 787,
+      "at": "2026-12-10T20:42:46.680Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 788,
+      "at": "2026-12-10T20:42:46.918Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 789,
+      "at": "2026-12-10T20:42:46.948Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 790,
+      "at": "2026-12-10T20:43:11.812Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+        "submissionId": "e34b8636-f96c-4fc6-87af-8350c2e8bcbf",
+        "submittedAt": "2026-12-10T20:43:11.812Z",
+        "steps": [
+          {
+            "taskId": "T363",
+            "commit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b",
+            "at": "2026-12-10T20:43:11.797Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T20:42:47.063Z",
+                "finishedAt": "2026-12-10T20:43:11.673Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T20:42:47.063Z",
+            "finishedAt": "2026-12-10T20:43:11.673Z"
+          }
+        ],
+        "verifiedCommit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b"
+      }
+    },
+    {
+      "sequence": 791,
+      "at": "2026-12-10T20:43:11.830Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "b1c74e8e-a91e-40b9-9a8a-f9e3cfb8fda8",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:40:29.147Z",
+          "finishedAt": "2026-12-10T20:43:11.830Z",
+          "error": null,
+          "summary": "I compared every field of the old web types (at `d513b3b9`) with the new ones for all three games and found three remaining differences, all in Wall Go. All three now keep the old web type. The vitest run for the web and contracts projects (54 files, 400 tests), eslint, format check and typecheck all pass, and so does `vibe check --tier task`.\n\nThe comparison was a scratch type check outside the repo, run per key. It covered nested fields in `WallView`, `Seat`, `Pawn`, `Standing`, `Move`, `Kind`, `Shown` and `GemView`. It also covered `GemTable` and its inner types (`GemMe`, `GemSeat`, `GemCard`, `Sighting`, `Pin`, `HistoryEntry`, `FinalRow`, `GemPhase`), plus `GradationView`, `GradationTable` and `GradationPhase`. The Gem and Gradation types matched except for the web-only fields already kept in the earlier rounds.\n\nThe Wall Go differences, now fixed in `wall-model.ts`:\n- **`round`:** the contract infers `number` from `z.int().min(1).max(2)`, so `WallView` keeps `round: 1 | 2`.\n- **`seats`:** the contract adds an optional `botDifficulty` that the web type never had, so `Seat` omits it. This was the only difference I had not been told about; I removed it rather than leave the web type wider.\n- **`size`:** already kept as `number` from the previous round.\n\n`WallView` is now `Omit<WallGoView, 'size' | 'round' | 'seats'>` plus those three fields. The other inner types derive from `WallGoView`. No function body changed.\n\n`spec/tasks/T363.contract-view-types-pilot.md` has acceptance `[v]` and a result that lists every kept web type with its schema line. These are:\n- `WallView.size`, `WallView.round` and the missing `Seat.botDifficulty`;\n- `GemView.turn` and `GradationView.turn`;\n- `GradationView.help?`;\n- `GemView.help?` as `string | string[]`."
+        }
+      }
+    },
+    {
+      "sequence": 792,
+      "at": "2026-12-10T20:43:12.397Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1a6a4227-1138-4fe0-8808-1d4f6c308f06",
+          "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+          "status": "reviewing",
+          "commit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b",
+          "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+          "submissionId": "e34b8636-f96c-4fc6-87af-8350c2e8bcbf",
+          "createdAt": "2026-12-10T20:43:12.396Z"
+        }
+      }
+    },
+    {
+      "sequence": 793,
+      "at": "2026-12-10T20:43:14.280Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "ab1847a2-e196-4bfb-9071-7199bc88384a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:43:14.280Z"
+        }
+      }
+    },
+    {
+      "sequence": 794,
+      "at": "2026-12-10T20:43:14.299Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "ab1847a2-e196-4bfb-9071-7199bc88384a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T20:43:14.280Z"
+        }
+      }
+    },
+    {
+      "sequence": 795,
+      "at": "2026-12-10T20:43:34.086Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T363의 고정 커밋 bff18e7은 이전 WallView.round 수정 요청을 반영했고 런타임 변경은 보이지 않습니다. 작업자가 기록한 검사도 확인했지만, 스키마와 웹 타입의 차이 한 건이 필수 결과 기록에서 빠졌습니다. 최종 검증은 coordinator host에 맡깁니다.",
+        "review": {
+          "id": "1a6a4227-1138-4fe0-8808-1d4f6c308f06",
+          "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T363의 고정 커밋 bff18e7은 이전 WallView.round 수정 요청을 반영했고 런타임 변경은 보이지 않습니다. 작업자가 기록한 검사도 확인했지만, 스키마와 웹 타입의 차이 한 건이 필수 결과 기록에서 빠졌습니다. 최종 검증은 coordinator host에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "spec/tasks/T363.contract-view-types-pilot.md:33",
+              "message": "T363: GradationView.table은 웹에서 필수이지만 packages/contracts/src/games/gradation.ts의 view 스키마에서는 table.optional()입니다. 구현은 기존 웹 타입을 유지하지만 result limits에 이 차이가 없어, 스키마와 다른 미러 필드를 각각 기록하라는 acceptance를 충족하지 못합니다. 해당 스키마 위치와 필수 여부의 차이를 limits에 추가해 주세요."
+            }
+          ],
+          "commit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b",
+          "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+          "submissionId": "e34b8636-f96c-4fc6-87af-8350c2e8bcbf",
+          "createdAt": "2026-12-10T20:43:12.396Z",
+          "finishedAt": "2026-12-10T20:43:34.086Z"
+        }
+      }
+    },
+    {
+      "sequence": 796,
+      "at": "2026-12-10T20:43:34.102Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "ab1847a2-e196-4bfb-9071-7199bc88384a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:43:14.280Z",
+          "finishedAt": "2026-12-10T20:43:34.102Z",
+          "error": null,
+          "summary": "T363의 고정 커밋 bff18e7은 이전 WallView.round 수정 요청을 반영했고 런타임 변경은 보이지 않습니다. 작업자가 기록한 검사도 확인했지만, 스키마와 웹 타입의 차이 한 건이 필수 결과 기록에서 빠졌습니다. 최종 검증은 coordinator host에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 797,
+      "at": "2026-12-10T20:43:34.135Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "5dc3ec80-8af6-4b84-bf88-4c1194ed5fa2",
+            "owner": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T363 commit 41e9885 preserves runtime behavior and the worker recorded passing checks, but one web type change does not satisfy the acceptance criteria. The coordinator retains the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/games/gradation/gradation-model.ts:24",
+                "message": "T363: GradationView previously allowed help to be absent, but picking it from the contract makes it required. This breaks callers that construct the previously valid web view without help, and the difference is absent from result limits. Preserve the web field as help?: string and document the difference from packages/contracts/src/games/gradation.ts:81, as required by the acceptance criteria."
+              }
+            ],
+            "commit": "41e9885326e807bd0fc2bbc09ad01da248d57891",
+            "baseCommit": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
+            "submissionId": "49141a02-8e0f-4895-ac31-17abea3840e9",
+            "createdAt": "2026-12-10T20:36:54.853Z",
+            "finishedAt": "2026-12-10T20:37:13.505Z",
+            "invalidatedAt": "2026-12-10T20:37:13.554Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "042cdede-e26a-4391-984b-e87e786725a2",
+            "owner": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T363의 고정 커밋 ba51aa7은 이전 Gradation help 수정 요청을 반영했고 런타임 동작은 변경하지 않았습니다. 다만 WallView의 기존 타입을 좁혀 acceptance를 충족하지 못합니다. 최종 검증은 coordinator host에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/games/boundary/wall-model.ts:10",
+                "message": "T363: 기존 WallView.size는 number였지만 WallGoView를 그대로 별칭으로 사용하면서 7 리터럴로 좁아졌습니다. 따라서 size가 number 타입인 기존 호출자는 값이 실제로 7이어도 타입 검사에 실패할 수 있습니다. acceptance에서 스키마와 다른 필드는 기존 웹 타입을 유지하도록 요구하므로, 계약에서 나머지 필드를 파생하면서 size: number를 보존하고 해당 스키마 차이를 result limits에 남겨 주세요."
+              }
+            ],
+            "commit": "ba51aa7538f6718fa26859fa39a5bfdea030c578",
+            "baseCommit": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
+            "submissionId": "08897ba8-91ae-4b4d-9cd5-3e6936ab0ee6",
+            "createdAt": "2026-12-10T20:38:17.994Z",
+            "finishedAt": "2026-12-10T20:38:38.021Z",
+            "invalidatedAt": "2026-12-10T20:38:38.068Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "c9438ef6-7380-419b-9328-98dba47a203b",
+            "owner": "8ce6569d-9cb7-4bb3-8ea9-aa934e4c48dc/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T363의 고정 커밋 b6918e3은 이전 WallView.size 수정 요청을 반영하고 런타임 동작을 유지합니다. 다만 WallView.round의 기존 웹 타입이 넓어져 acceptance를 충족하지 못합니다. 최종 검증은 coordinator host에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/games/boundary/wall-model.ts:10",
+                "message": "T363: 기존 WallView.round는 1 | 2였지만, 계약 스키마의 z.int().min(1).max(2)는 TypeScript에서 number로 추론됩니다. 따라서 변경 후에는 round가 3인 값도 WallView로 타입 검사를 통과하며, 기존 호출자가 1 | 2로 기대하던 타입 계약도 깨집니다. acceptance에 따라 계약에서 나머지 필드를 파생하면서 round: 1 | 2를 보존하고, boundary.ts의 round 스키마와의 차이를 result limits에 기록해 주세요."
+              }
+            ],
+            "commit": "b6918e3944e4adc9acc6cd2da907d31e13964a24",
+            "baseCommit": "4dd886a22b63e21c4f9bc78a9d63649f1e1b47a6",
+            "submissionId": "9db1c9ca-88ff-4140-8871-46dfff091d55",
+            "createdAt": "2026-12-10T20:39:43.161Z",
+            "finishedAt": "2026-12-10T20:39:58.070Z",
+            "invalidatedAt": "2026-12-10T20:39:58.118Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "1a6a4227-1138-4fe0-8808-1d4f6c308f06",
+            "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T363의 고정 커밋 bff18e7은 이전 WallView.round 수정 요청을 반영했고 런타임 변경은 보이지 않습니다. 작업자가 기록한 검사도 확인했지만, 스키마와 웹 타입의 차이 한 건이 필수 결과 기록에서 빠졌습니다. 최종 검증은 coordinator host에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "spec/tasks/T363.contract-view-types-pilot.md:33",
+                "message": "T363: GradationView.table은 웹에서 필수이지만 packages/contracts/src/games/gradation.ts의 view 스키마에서는 table.optional()입니다. 구현은 기존 웹 타입을 유지하지만 result limits에 이 차이가 없어, 스키마와 다른 미러 필드를 각각 기록하라는 acceptance를 충족하지 못합니다. 해당 스키마 위치와 필수 여부의 차이를 limits에 추가해 주세요."
+              }
+            ],
+            "commit": "bff18e7d1b65b788d673cf28f83f1ad921221f2b",
+            "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+            "submissionId": "e34b8636-f96c-4fc6-87af-8350c2e8bcbf",
+            "createdAt": "2026-12-10T20:43:12.396Z",
+            "finishedAt": "2026-12-10T20:43:34.086Z",
+            "invalidatedAt": "2026-12-10T20:43:34.135Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 798,
+      "at": "2026-12-10T20:43:34.188Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a37d7b64-ba9b-48ac-8664-95d72840eb1a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:43:34.188Z"
+        }
+      }
+    },
+    {
+      "sequence": 799,
+      "at": "2026-12-10T20:43:34.380Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a37d7b64-ba9b-48ac-8664-95d72840eb1a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-10T20:43:34.188Z"
+        }
+      }
+    },
+    {
+      "sequence": 800,
+      "at": "2026-12-10T20:44:17.680Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 801,
+      "at": "2026-12-10T20:44:17.924Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 802,
+      "at": "2026-12-10T20:44:17.951Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 803,
+      "at": "2026-12-10T20:44:43.144Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "1ccba96e-1ef8-4a7f-ab76-80c250e33457",
+        "submittedAt": "2026-12-10T20:44:43.144Z",
+        "steps": [
+          {
+            "taskId": "T363",
+            "commit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+            "at": "2026-12-10T20:44:43.129Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+                "startedAt": "2026-12-10T20:44:18.086Z",
+                "finishedAt": "2026-12-10T20:44:42.997Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
+            "startedAt": "2026-12-10T20:44:18.086Z",
+            "finishedAt": "2026-12-10T20:44:42.997Z"
+          }
+        ],
+        "verifiedCommit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca"
+      }
+    },
+    {
+      "sequence": 804,
+      "at": "2026-12-10T20:44:43.163Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "a37d7b64-ba9b-48ac-8664-95d72840eb1a",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:43:34.188Z",
+          "finishedAt": "2026-12-10T20:44:43.163Z",
+          "error": null,
+          "summary": "I added the missing `GradationView.table` difference to the result limits in `spec/tasks/T363.contract-view-types-pilot.md`. No code changed this round, and `vibe check --tier task` still passes (typecheck, format check, lint).\n\nThe web type keeps `table` required, while `packages/contracts/src/games/gradation.ts:77` declares `table: table.optional()`. The limits now list that as item (7). I also added contract line numbers to the other listed differences, which are `boundary.ts:35`, `:38` and `:48`, `gradation.ts:81` and `gem-exchange.ts:135`."
+        }
+      }
+    },
+    {
+      "sequence": 805,
+      "at": "2026-12-10T20:44:43.725Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9367cb95-4fad-4a25-8122-f54bef2af0b7",
+          "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+          "status": "reviewing",
+          "commit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+          "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+          "submissionId": "1ccba96e-1ef8-4a7f-ab76-80c250e33457",
+          "createdAt": "2026-12-10T20:44:43.725Z"
+        }
+      }
+    },
+    {
+      "sequence": 806,
+      "at": "2026-12-10T20:44:46.009Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d02174c2-37f0-4f07-9655-e35e915ad131",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-10T20:44:46.009Z"
+        }
+      }
+    },
+    {
+      "sequence": 807,
+      "at": "2026-12-10T20:44:46.030Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d02174c2-37f0-4f07-9655-e35e915ad131",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-10T20:44:46.009Z"
+        }
+      }
+    },
+    {
+      "sequence": 808,
+      "at": "2026-12-10T20:45:05.643Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9367cb95-4fad-4a25-8122-f54bef2af0b7",
+          "owner": "492a0702-56dc-48b8-a341-4a1f980f1cf0/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T363의 고정 커밋 36bd04a는 이전 리뷰에서 지적한 GradationView.table 차이를 기록했습니다. 변경은 타입과 결과 기록에 한정되며, 작업자가 기록한 검증 근거를 확인했습니다. 최종 검증은 coordinator host에 맡깁니다.",
+          "findings": [],
+          "commit": "36bd04a1a4610ecd468780183fbfef1d3b2376ca",
+          "baseCommit": "a13ae87004892c0ffdeefd8d5c10f2a33d73fc01",
+          "submissionId": "1ccba96e-1ef8-4a7f-ab76-80c250e33457",
+          "createdAt": "2026-12-10T20:44:43.725Z",
+          "finishedAt": "2026-12-10T20:45:05.643Z"
+        }
+      }
+    },
+    {
+      "sequence": 809,
+      "at": "2026-12-10T20:45:05.660Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "d02174c2-37f0-4f07-9655-e35e915ad131",
+          "runner": "492a0702-56dc-48b8-a341-4a1f980f1cf0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-10T20:44:46.009Z",
+          "finishedAt": "2026-12-10T20:45:05.660Z",
+          "error": null,
+          "summary": "T363의 고정 커밋 36bd04a는 이전 리뷰에서 지적한 GradationView.table 차이를 기록했습니다. 변경은 타입과 결과 기록에 한정되며, 작업자가 기록한 검증 근거를 확인했습니다. 최종 검증은 coordinator host에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 810,
+      "at": "2026-12-10T20:45:05.697Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "cf899a4f-2206-4019-b7c3-eb7875c58500",
+      "taskId": "T363",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

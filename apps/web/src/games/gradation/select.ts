@@ -8,7 +8,7 @@ export function gradationOf(view: RoomView): GradationView | undefined {
   const table = match?.table as GradationTable | undefined;
   if (!match || !table || !Array.isArray(table.pair) || !Array.isArray(table.stand))
     return undefined;
-  return match as unknown as GradationView;
+  return match as GradationView;
 }
 
 /** My seat at the table (see seatIdOf). */

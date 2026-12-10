@@ -1,66 +1,27 @@
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { aiLabelsOf, seatOf, wallOf } from './select.ts';
+import type { WallGoView } from '@archive/contracts';
 
 // What Wall Go's screen decides from the board a seat is sent, as plain data (GAMES-14, DESIGN-9): the order the
 // pawns are placed in, the lands tinted when a round closes, the turn line, the seat tags and the result rows.
 // Ported from the legacy wall-view.js; the wording is the legacy wording. The room view checks this payload at
 // the socket (packages/contracts/src/games/boundary.ts); this is the shape the screen reads.
 
-export type Kind = 'square' | 'circle';
-export interface Pawn {
-  id: string;
-  color: number;
-  kind: Kind;
-  cell: number;
-}
-export interface Seat {
-  id: string;
-  name: string;
-  color: number;
-  bot: boolean;
-  breaker: boolean;
-  left: boolean;
-}
-export interface Standing {
-  id: string;
-  points: number;
-  biggest: number;
-  left?: boolean;
-}
-export interface Move {
-  from: number;
-  to: number;
-  break?: string;
-}
-export interface WallView {
+/**
+ * The contract view, with the web's own types kept for the fields the schema types differently (boundary.ts):
+ * `size` (`z.literal(7)`), `round` (`z.int().min(1).max(2)`, a plain number) and each seat without its optional
+ * `botDifficulty` (`botLevel.optional()`), which this screen never read.
+ */
+export type WallView = Omit<WallGoView, 'size' | 'round' | 'seats'> & {
   size: number;
-  turn: number;
-  phase: 'setup' | 'move' | 'wall' | 'finished';
   round: 1 | 2;
-  duel: boolean;
-  survivor?: string;
-  activeId: string | null;
   seats: Seat[];
-  pieces: Pawn[];
-  walls: string[];
-  dueAt: number | null;
-  setupKind: Kind | null;
-  setupKinds: Kind[];
-  moves: Move[];
-  borders: { from: number; to: number; edge: string }[];
-  moved: number | null;
-  skipped: string[];
-  standings: Standing[] | null;
-  closing: { walls: string[]; pieces: Pawn[] } | null;
-  result: {
-    winners: string[];
-    ranking: string[];
-    scores: Standing[];
-    pieces: Record<string, number>;
-  } | null;
-  /** `classic` on the season 2 rules (GAMES-14); absent on the season 3 rules. */
-  variant?: 'classic';
-}
+};
+export type Kind = WallGoView['setupKinds'][number];
+export type Pawn = WallGoView['pieces'][number];
+export type Seat = Omit<WallGoView['seats'][number], 'botDifficulty'>;
+export type Standing = NonNullable<WallGoView['standings']>[number];
+export type Move = WallGoView['moves'][number];
 
 /** The board while the first round's areas are on show, before the one-on-one is drawn. */
 export type Shown = Omit<WallView, 'phase'> & { phase: WallView['phase'] | 'recap' };
