@@ -5458,7 +5458,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 95401
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "0acd4104d325896c0003fd4c13311cc561afb641",
     "cohort": [
@@ -6012,14 +6012,157 @@
     "at": "2026-12-10T21:16:33.512Z",
     "deadline": "2026-12-10T22:16:22.654Z",
     "candidate": "18971850068c5f49202c19c8e147c29889225084",
-    "checks": [],
-    "agentChecks": [],
-    "rounds": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 86114,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "0acd4104d325896c0003fd4c13311cc561afb641",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "18971850068c5f49202c19c8e147c29889225084",
+        "tree": "ec9f0c9dfd4922d790b73a4f21d918cd70c6015e",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-10733c2b-d290-4058-9cd5-742e02c08d1b.log",
+        "tail": [
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "(node:97017) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "",
+          " Test Files  130 passed | 16 skipped (146)",
+          "      Tests  1572 passed | 20 skipped (1592)",
+          "   Start at  06:17:21",
+          "   Duration  50.51s (tests 83%, import 14%, transform 3%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
+    "agentChecks": [
+      {
+        "id": "T355-final-gate",
+        "scenario": "공유 통합 및 브라우저 검증",
+        "steps": [
+          "호스트가 최종 통합 후보에서 pnpm test를 실행한다.",
+          "push 후 E2E CI에서 세 게임의 Chromium 및 WebKit 결과를 확인한다."
+        ],
+        "expected": "통합 후보와 지원 브라우저 검증이 통과한다.",
+        "observed": "이전 통합 후보는 서식 검사에 실패했다. 해당 서식을 수정했고 새 최종 관문과 CI 검증을 호스트에 인계했다.",
+        "evidence": [
+          "spec/tasks/T355.match-view-game-boards.md 결과 제한"
+        ],
+        "status": "not-run",
+        "reason": "수정 후 공유 통합과 브라우저 실행은 호스트와 push 후 CI의 소관이다.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T353-browser-play",
+        "scenario": "Each own-screen game still plays in the browser with unchanged message bodies",
+        "steps": [
+          "Open a room for each own-screen game",
+          "Play one action in each"
+        ],
+        "expected": "Screens, placeholders and sent messages behave as before",
+        "observed": "Not run: no browser tooling in this unit. The existing Playwright specs run in the E2E workflow after the push (ARCH-3).",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "Browser execution is left to the E2E workflow after the push; no computer-use tool is available in this unit.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T354-server-integration",
+        "scenario": "변경된 엔진 진입점과 계약을 서버 통합 테스트에서 확인한다.",
+        "steps": [
+          "고정된 통합 후보에서 pnpm exec vitest run --project server를 실행한다."
+        ],
+        "expected": "서버 통합 테스트가 통과한다.",
+        "observed": "작업 트리에서 웹·계약·서버 프로젝트 580개 테스트가 통과했다. 고정된 통합 후보에서는 관찰하지 않았다.",
+        "evidence": [
+          "vibe check --tier task: 66개 테스트 파일, 580개 테스트 통과",
+          "spec/tasks/T354.engine-display-entry.md의 verified 기록"
+        ],
+        "status": "not-run",
+        "reason": "고정된 통합 후보에 대한 검사는 호스트가 수행한다.",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
+    "rounds": [
+      {
+        "candidate": "18971850068c5f49202c19c8e147c29889225084",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 86114,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "0acd4104d325896c0003fd4c13311cc561afb641",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "18971850068c5f49202c19c8e147c29889225084",
+            "tree": "ec9f0c9dfd4922d790b73a4f21d918cd70c6015e",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-10733c2b-d290-4058-9cd5-742e02c08d1b.log",
+            "tail": [
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "(node:97017) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "",
+              " Test Files  130 passed | 16 skipped (146)",
+              "      Tests  1572 passed | 20 skipped (1592)",
+              "   Start at  06:17:21",
+              "   Duration  50.51s (tests 83%, import 14%, transform 3%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-10T21:18:12.864Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-090ffd28-5282-44e0-8093-9749e4a03eee",
     "branch": "integration/090ffd28-5282-44e0-8093-9749e4a03eee",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
