@@ -37,14 +37,15 @@ function edition(
   };
 }
 
-// The original never reaches 95%, so its hints run to the automatic clue; the expanded one scores the first
-// neighbor at 96%, so its hints end in the guess stage at once.
+// The original never reaches 95%, so its hints run to the automatic clue; the expanded one scores the first five
+// neighbors at 96%, so its hints end in the guess stage at once and every answer may be dealt (five words at 95%,
+// GAMES-22).
 const original = edition(ORIGINAL, (hint, column) => (hint * 13 + column * 7) % 150);
-const expanded = edition(EXPANDED, (hint, column) =>
-  hint === VOCABULARY.indexOf(EXPANDED[column] ?? '') + 1
-    ? 192
-    : (hint * 5 + column * 11 + 3) % 150,
-);
+const expanded = edition(EXPANDED, (hint, column) => {
+  const after =
+    (hint - VOCABULARY.indexOf(EXPANDED[column] ?? '') + VOCABULARY.length) % VOCABULARY.length;
+  return after >= 1 && after <= 5 ? 192 : (hint * 5 + column * 11 + 3) % 150;
+});
 
 const seats = [0, 1, 2].map((index) => ({ name: `bot${String(index)}`, bot: true }));
 const roundTrip = (state: WordCompassState) =>
