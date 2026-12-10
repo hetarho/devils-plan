@@ -22,7 +22,13 @@ const deepRelativeOut = {
   group: ['../../../../*'],
   message: 'ARCH-6: reach other workspace packages by package name only.',
 };
-const boundary = (files, names, relative = relativeOut, restrictEngineRoot = false, allowTypeImports = false) => ({
+const boundary = (
+  files,
+  names,
+  relative = relativeOut,
+  restrictEngineRoot = false,
+  allowTypeImports = false,
+) => ({
   files,
   rules: {
     'no-restricted-imports': [
@@ -83,5 +89,11 @@ export default tseslint.config(
     ],
   },
   // The out-of-scope spot model uses a type from that same scene data, erased at build time.
-  boundary(['apps/web/src/games/spot-diff/spot-model.ts'], ['@archive/server'], deepRelativeOut, true, true),
+  boundary(
+    ['apps/web/src/games/spot-diff/spot-model.ts'],
+    ['@archive/server'],
+    deepRelativeOut,
+    true,
+    true,
+  ),
 );
