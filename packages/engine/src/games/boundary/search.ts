@@ -14,7 +14,7 @@
 //
 // The search is pure: each call builds its own tree and work counter, nothing carries over between calls and nothing
 // is drawn at random (ARCH-7).
-import type { Move, WallSeat, WallState } from '../boundary.ts';
+import type { Move, WallSeat, WallState } from './board.ts';
 import {
   CNT,
   MAX_SEATS,
