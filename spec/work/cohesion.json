@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T19:33:16.122Z",
-  "sourceCommit": "42019c3c40b95b868ddfc11a1ab03e3c0c5c42c5",
+  "snapshotAt": "2026-12-10T19:34:50.851Z",
+  "sourceCommit": "fac8221b458ccee2d95db4ad6d28e04a7fdee2d7",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -450,10 +450,10 @@
   },
   "summary": {
     "total": 10,
-    "completed": 4,
-    "remaining": 6,
+    "completed": 5,
+    "remaining": 5,
     "running": 2,
-    "review": 1,
+    "review": 0,
     "blocked": 3,
     "unassigned": 0
   },
@@ -489,12 +489,6 @@
       "title": "Engine: a display-only entry point for the web and contracts, checked by lint",
       "dep": [],
       "status": "doing"
-    },
-    {
-      "id": "T355",
-      "title": "Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts",
-      "dep": [],
-      "status": "reviewing"
     }
   ],
   "attempts": [
@@ -595,6 +589,8 @@
       "submittedBase": "42019c3c40b95b868ddfc11a1ab03e3c0c5c42c5",
       "submissionId": "15130b37-8dec-4f9a-b8c2-c8ed834d0241",
       "submittedAt": "2026-12-10T19:32:45.945Z",
+      "integratedCommit": "fac8221b458ccee2d95db4ad6d28e04a7fdee2d7",
+      "integratedAt": "2026-12-10T19:34:45.304Z",
       "risk": null,
       "agentChecks": [
         {
@@ -750,6 +746,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T19:32:20.715Z",
           "finishedAt": "2026-12-10T19:32:45.803Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T19:33:18.167Z",
+          "finishedAt": "2026-12-10T19:34:45.042Z"
         }
       ]
     },
@@ -1001,7 +1004,7 @@
         "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-1",
         "6dd153a4-17c8-4810-891e-0f3d538d287c/worker-2"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-10T18:39:39.630Z",
       "startCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
@@ -1063,17 +1066,24 @@
         "slot": 1,
         "provider": "claude",
         "model": "sonnet",
-        "status": "running",
-        "startedAt": "2026-12-10T19:32:48.373Z"
+        "status": "finished",
+        "startedAt": "2026-12-10T19:32:48.373Z",
+        "finishedAt": "2026-12-10T19:34:48.146Z",
+        "error": null,
+        "summary": "Approved T355 at 999cf7f2. The three game blocks and the DOM helpers moved out of match-view.ts (2231 → 1506 lines) with only import lines and `export` keywords changed. I compared every line of the old match-view.ts against the union of the new files, ignoring `export`. The only differences are import statements. dom.ts and the three moved files don't import match-view.ts. The earlier integration failure was Prettier on a trailing blank line in each of the three moved game files. That is fixed: those files now end with a single newline, and `prettier --check` (run with the main checkout's binary) passes on all five touched files. I did not run vitest, eslint or typecheck; I relied on the worker's recorded task-tier results for those. The full `pnpm test` and the browser specs are left to the host gate and E2E CI."
       },
       "review": {
         "id": "499e0a7a-be0b-4dcd-9a17-9ba3d4d0d989",
         "owner": "6dd153a4-17c8-4810-891e-0f3d538d287c/reviewer-1",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Approved T355 at 999cf7f2. The three game blocks and the DOM helpers moved out of match-view.ts (2231 → 1506 lines) with only import lines and `export` keywords changed. I compared every line of the old match-view.ts against the union of the new files, ignoring `export`. The only differences are import statements. dom.ts and the three moved files don't import match-view.ts. The earlier integration failure was Prettier on a trailing blank line in each of the three moved game files. That is fixed: those files now end with a single newline, and `prettier --check` (run with the main checkout's binary) passes on all five touched files. I did not run vitest, eslint or typecheck; I relied on the worker's recorded task-tier results for those. The full `pnpm test` and the browser specs are left to the host gate and E2E CI.",
+        "findings": [],
         "commit": "999cf7f23c99f053cf3119e0673f4f9c58651877",
         "baseCommit": "42019c3c40b95b868ddfc11a1ab03e3c0c5c42c5",
         "submissionId": "a284d23f-6909-433c-ac90-0996b75530c0",
-        "createdAt": "2026-12-10T19:32:46.515Z"
+        "createdAt": "2026-12-10T19:32:46.515Z",
+        "finishedAt": "2026-12-10T19:34:48.130Z"
       },
       "reviewHistory": [
         {
@@ -7945,6 +7955,104 @@
       "group": "cohesion",
       "attemptId": "eab283c6-f28f-49bd-934e-b04c47eb86f1",
       "taskId": "T349",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 537,
+      "at": "2026-12-10T19:34:45.118Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "eab283c6-f28f-49bd-934e-b04c47eb86f1",
+      "taskId": "T349",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T19:33:18.167Z",
+            "finishedAt": "2026-12-10T19:34:45.042Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 538,
+      "at": "2026-12-10T19:34:45.304Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "eab283c6-f28f-49bd-934e-b04c47eb86f1",
+      "taskId": "T349",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "fac8221b458ccee2d95db4ad6d28e04a7fdee2d7",
+        "integratedAt": "2026-12-10T19:34:45.304Z"
+      }
+    },
+    {
+      "sequence": 539,
+      "at": "2026-12-10T19:34:48.130Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "7598372a-81da-4620-9fc2-869dd008e99f",
+      "taskId": "T355",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "499e0a7a-be0b-4dcd-9a17-9ba3d4d0d989",
+          "owner": "6dd153a4-17c8-4810-891e-0f3d538d287c/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Approved T355 at 999cf7f2. The three game blocks and the DOM helpers moved out of match-view.ts (2231 → 1506 lines) with only import lines and `export` keywords changed. I compared every line of the old match-view.ts against the union of the new files, ignoring `export`. The only differences are import statements. dom.ts and the three moved files don't import match-view.ts. The earlier integration failure was Prettier on a trailing blank line in each of the three moved game files. That is fixed: those files now end with a single newline, and `prettier --check` (run with the main checkout's binary) passes on all five touched files. I did not run vitest, eslint or typecheck; I relied on the worker's recorded task-tier results for those. The full `pnpm test` and the browser specs are left to the host gate and E2E CI.",
+          "findings": [],
+          "commit": "999cf7f23c99f053cf3119e0673f4f9c58651877",
+          "baseCommit": "42019c3c40b95b868ddfc11a1ab03e3c0c5c42c5",
+          "submissionId": "a284d23f-6909-433c-ac90-0996b75530c0",
+          "createdAt": "2026-12-10T19:32:46.515Z",
+          "finishedAt": "2026-12-10T19:34:48.130Z"
+        }
+      }
+    },
+    {
+      "sequence": 540,
+      "at": "2026-12-10T19:34:48.146Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "7598372a-81da-4620-9fc2-869dd008e99f",
+      "taskId": "T355",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "ac3ee9a2-9ced-4e17-b520-d597a5a044de",
+          "runner": "6dd153a4-17c8-4810-891e-0f3d538d287c",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:32:48.373Z",
+          "finishedAt": "2026-12-10T19:34:48.146Z",
+          "error": null,
+          "summary": "Approved T355 at 999cf7f2. The three game blocks and the DOM helpers moved out of match-view.ts (2231 → 1506 lines) with only import lines and `export` keywords changed. I compared every line of the old match-view.ts against the union of the new files, ignoring `export`. The only differences are import statements. dom.ts and the three moved files don't import match-view.ts. The earlier integration failure was Prettier on a trailing blank line in each of the three moved game files. That is fixed: those files now end with a single newline, and `prettier --check` (run with the main checkout's binary) passes on all five touched files. I did not run vitest, eslint or typecheck; I relied on the worker's recorded task-tier results for those. The full `pnpm test` and the browser specs are left to the host gate and E2E CI."
+        }
+      }
+    },
+    {
+      "sequence": 541,
+      "at": "2026-12-10T19:34:48.178Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "7598372a-81da-4620-9fc2-869dd008e99f",
+      "taskId": "T355",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

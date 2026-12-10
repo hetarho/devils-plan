@@ -37,12 +37,11 @@
 | T351 | Engine shared/: move the symmetry and fence-puzzle modules into their games' folders | ARCH | - | todo | engine-shared |
 | T352 | Hidden Word engine: move the word-data edition registry out of the rules file | ARCH | - | todo | - |
 | T354 | Engine: a display-only entry point for the web and contracts, checked by lint | ARCH | - | todo | - |
-| T355 | Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 10 | 4 | 6 | 2 | 1 | 3 | 2026-12-10T19:33:16.122Z | [history](work/cohesion.json) |
+| cohesion | 6 | 10 | 5 | 5 | 2 | 0 | 3 | 2026-12-10T19:34:50.851Z | [history](work/cohesion.json) |
 
 ## next
 - inspect work board for remaining tasks
