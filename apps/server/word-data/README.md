@@ -14,9 +14,9 @@ editions/<id>/scores-0000.bin …     raw rows [first, first + rows), no header,
 editions/<id>/scores.manifest.json  written last; no manifest, no edition
 ```
 
-A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33,554 rows at width 2,000) and so is far from the repository host's 100 MiB limit. The manifest records the format and version, the edition id, the rows, width and total bytes, SHA-256 digests of the vocabulary order, the answer order and the table file, and per shard its first row, row count, file name, byte size and SHA-256. The writer fills a temporary sibling folder, writes the manifest last and renames the folder into place; an existing edition is never replaced.
+A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33,354 rows at the current width of 2,012) and so is far from the repository host's 100 MiB limit. The manifest records the format and version, the edition id, the rows, width and total bytes, SHA-256 digests of the vocabulary order, the answer order and the table file, and per shard its first row, row count, file name, byte size and SHA-256. The writer fills a temporary sibling folder, writes the manifest last and renames the folder into place; an existing edition is never replaced.
 
-**Expected size for 165,038 × 2,000:** 330,076,000 raw bytes in 5 shards, four of 67,108,000 bytes (33,554 rows) and one of 30,822 rows, 61,644,000 bytes, plus the 1–2 MB table. `score_shards.py size` prints it.
+**Expected size for 165,038 × 2,012:** 332,056,456 raw bytes in 5 shards, four of 67,108,248 bytes (33,354 rows) and one of 31,622 rows, 63,623,464 bytes, plus the 1–2 MB table. Run `score_shards.py size --rows 165038 --width 2012` for the figure.
 
 ```sh
 python3 apps/server/word-data/score_shards.py shard --data <folder with scores.bin> --out apps/server/word-data/editions/<id> --edition <id>
@@ -132,13 +132,17 @@ Review: every 17th word of each category was read for familiarity and a natural 
 
 ## Building the 2,012-answer edition in partitions
 
+The assembler checks the three study-table digests against directional-model.json, each added row's vocabulary width, float32 type and finite values, and all 13 partition checksum manifests. It writes cloze-cache.manifest.json with the answer and base-table digests, model revision, graph and study pins, partition-manifest digests and assembled-file digests. The scoring build checks that provenance and the cache shape before using it.
+
+T289's immutable release identifier is expanded-2012-v1. Its source identifiers are the ordered 2,012-answer list (answers.txt, SHA-256 d393f71449c5176354907be1f7012bdf5eeeafb75099def47f35b149166329ab), the pinned klue/roberta-base@02f94ba5e3fcb7e2a58a390b8639b0fac974a8da cloze model, the four graph digests, the original study score-table digests (scores.bin SHA-256 523d13a64a8bcb728c8dccb7c8767559ee4b74ae7777395e4790b451e0497d2c; association.json.gz SHA-256 99dd7c9965fb66bc2bf5677d4c03a00d0ab972363dd76a5630e129cee2c450f5), and the 13 partition manifests recorded in the assembled cache manifest. The builder checks both study-table digests and restores the original 500 score columns by answer name; it computes the other 1,512 columns from their own cloze rows. The release manifest records the final table, answer order and every shard digest. T272 owns release selection; this task does not switch the default.
+
 The masked-word channel needs one KLUE RoBERTa row per added secret (165,038 hints). It is the long step: measured 261209 on one RTX 2080 Ti, 17.7 s per answer across three processes, with no throughput gain from sharing the GPU. Split the 1,512 added answers into 13 resumable partitions: parts 0–3 contain 117 rows each and parts 4–12 contain 116, or about 34–35 minutes per part at that measured rate. Run every part with the same pinned model, input set and shared output directory. `build.py cloze` writes one finished file per answer, so rerunning a part keeps completed per-answer rows and skips them; `--part k/13` selects one partition.
 
 ```sh
 python3 apps/server/word-data/build.py cloze --model <pinned klue-roberta folder> --out <shared work>/cloze --part 0/13   # use the same --model and --out for parts 1/13 through 12/13; rerun a part to resume
 python3 apps/server/word-data/build.py cloze-assemble --study <study work folder> --rows <shared work>/cloze --out <work>/cloze-cache
-python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <work>/cloze-cache --out <work>/scores
-python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/<id> --edition <id>
+python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <work>/cloze-cache --study-scores <study matrix>/scores.bin --study-association <study matrix>/association.json.gz --out <work>/scores
+python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/expanded-2012-v1 --edition expanded-2012-v1
 ```
 
 `cloze-assemble` stops when any added row is missing. The original 500 rows come from the study's pinned table by answer name.

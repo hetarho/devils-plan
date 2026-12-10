@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -20,6 +21,8 @@ ANSWERS = [word for group in ANSWER_GROUPS for word in group]
 KOREAN_WORD = re.compile(r"[가-힣]{1,15}\Z")
 # One pool answer in ten, with the broadcast answers, fixes the global signal transforms and curve knots.
 SAMPLE_STEP = 10
+# The first 500 answers are the frozen study table; later answers need their own cloze rows.
+BASE_ANSWER_COUNT = 500
 # Column checks of the acceptance: each row lists words of one answer that must score in this order, closest first.
 COLUMN_ORDERS = (("파리", ("프랑스", "영국", "이탈리아")), ("파리", ("런던", "영국")))
 
@@ -124,8 +127,8 @@ def read_reviewed_clues(indices):
     with (DATA_DIR / "reviewed-clues.tsv").open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source, delimiter="\t"):
             answer = row["answer"]
-            clues = row["opening"].split() + row["decisive"].split()
-            if (answer not in ANSWERS or answer in reviewed or answer in clues or len(set(clues)) != len(clues)):
+            clues = list(dict.fromkeys(row["opening"].split() + row["decisive"].split()))  # a word in both columns counts once
+            if answer not in ANSWERS or answer in reviewed or answer in clues:
                 raise ValueError(f"Invalid reviewed clues for {answer}")
             reviewed[answer] = [indices[word] for word in clues]
     return reviewed
@@ -272,6 +275,43 @@ def build_broadcast_lookup(signals, articles, glosses, definitions, categories, 
     return score_answers(model, broadcast, bot_clues, read_reviewed_clues(signals.indices))
 
 
+def verify_cloze_cache(directional, model, inputs, cache, words):
+    """Verify the pinned source rows and outputs of an assembled expanded cloze cache."""
+    cache = Path(cache) if cache else None
+    if cache and len(ANSWERS) > BASE_ANSWER_COUNT:
+        manifest_path = cache / "cloze-cache.manifest.json"
+        if not manifest_path.is_file():
+            raise SystemExit("입력 지문 불일치: expanded cloze cache has no assembly manifest")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        expected_answers = directional.sha256(DATA_DIR / "answers.txt")
+        if (manifest.get("format") != "hidden-word-cloze-cache" or manifest.get("version") != 1
+                or manifest.get("answers") != expected_answers
+                or manifest.get("association") != directional.sha256(DATA_DIR / "association.json.gz")
+                or manifest.get("model") != model["inputs"]["model"]
+                or manifest.get("graphs") != model["inputs"]["graphs"]
+                or manifest.get("study") != model["inputs"]["cloze"]):
+            raise SystemExit("입력 지문 불일치: expanded cloze cache provenance differs from the pinned build")
+        partitions = manifest.get("partitions", [])
+        if ([part.get("part") for part in partitions] != [f"{index}/13" for index in range(13)]
+                or any(len(part.get("sha256", "")) != 64 for part in partitions)):
+            raise SystemExit("입력 지문 불일치: expanded cloze cache does not name all 13 partitions")
+        directional.verify_inputs(model, inputs, None)
+        expected_names = json.loads((cache / "cloze-answers.json").read_text(encoding="utf-8"))
+        files = manifest.get("files", {})
+        for name in ("cloze-answers.json", "cloze-lp.npy", "cloze-neutral.npy"):
+            path = cache / name
+            if not path.is_file() or files.get(name) != directional.sha256(path):
+                raise SystemExit(f"입력 지문 불일치: expanded cloze cache {name} differs from its manifest")
+        if expected_names != ANSWERS:
+            raise SystemExit("입력 지문 불일치: expanded cloze answer order differs from answers.txt")
+        table = np.load(cache / "cloze-lp.npy", mmap_mode="r")
+        neutral = np.load(cache / "cloze-neutral.npy", mmap_mode="r")
+        if table.shape != (len(ANSWERS), len(words)) or neutral.shape != (len(ANSWERS),):
+            raise SystemExit("입력 지문 불일치: expanded cloze cache has the wrong shape")
+        return
+    directional.verify_inputs(model, inputs, cache)
+
+
 def build_directional_lookup(signals, articles, glosses, definitions, categories, compounds, args):
     """Directional scores: the frozen profile, the five channels and the presenters' hints, one path per secret."""
     import directional
@@ -289,7 +329,7 @@ def build_directional_lookup(signals, articles, glosses, definitions, categories
     sources.verify_inputs(args.directional, spec)
     if signals.words != sources.vocabulary(spec):
         raise SystemExit("the directional graphs and evidence follow the reference vocabulary, which this build does not match")
-    directional.verify_inputs(model, args.directional, args.cloze_cache)
+    verify_cloze_cache(directional, model, args.directional, args.cloze_cache, signals.words)
     channels = directional.Channels(args.directional, cloze=directional.ClozeSource(
         args.cloze_cache, args.cloze_model, signals.words))
     reviewed = read_reviewed_clues(signals.indices)
@@ -302,6 +342,33 @@ def build_directional_lookup(signals, articles, glosses, definitions, categories
     print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
           f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
     return signals.words, answers, scores
+
+
+def merge_study_columns(words, answers, scores, study_scores_path, study_association_path):
+    """Restore the 500 original score columns from the pinned study table by answer name."""
+    expected = json.loads((DATA_DIR / "directional-model.json").read_text(encoding="utf-8"))
+    pins = expected["inputs"]["referenceMatrix"]
+    paths = {"scores.bin": Path(study_scores_path), "association.json.gz": Path(study_association_path)}
+    for name, path in paths.items():
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != pins[name]:
+            raise SystemExit(f"입력 지문 불일치: pinned study {name}")
+    with gzip.open(paths["association.json.gz"], "rt", encoding="utf-8") as stream:
+        study = json.load(stream)
+    study_answers = list(study["answers"])
+    if study["words"] != words or len(study_answers) != BASE_ANSWER_COUNT:
+        raise SystemExit("pinned study table does not match the score vocabulary or original answer count")
+    if scores.shape != (len(words), len(answers)):
+        raise SystemExit("expanded score table has an unexpected shape")
+    source_columns = {answer: index for index, answer in enumerate(study_answers)}
+    output_columns = {answer: index for index, answer in enumerate(answers)}
+    if not set(ANSWERS[:BASE_ANSWER_COUNT]).issubset(source_columns):
+        raise SystemExit("pinned study table lacks an original answer")
+    source = np.memmap(paths["scores.bin"], dtype=np.uint8, mode="r",
+                       shape=(len(words), BASE_ANSWER_COUNT))
+    for answer in ANSWERS[:BASE_ANSWER_COUNT]:
+        scores[:, output_columns[answer]] = source[:, source_columns[answer]]
+    return scores
 
 
 def write_lookup(words, answers, scores, out=DATA_DIR):
@@ -352,13 +419,29 @@ def cloze_assemble(argv):
     parser.add_argument("--rows", required=True, help="the cloze --out folder")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
+    import directional
+
     study = Path(args.study)
-    names = {w: k for k, w in enumerate(json.loads((study / "cloze-answers.json").read_text(encoding="utf-8")))}
+    model = directional.load_model()
+    study_pins = model["inputs"]["cloze"]
+    for name, digest in study_pins.items():
+        path = study / name
+        if not path.is_file() or directional.sha256(path) != digest:
+            raise SystemExit(f"입력 지문 불일치: study {name}")
+    source_answers = json.loads((study / "cloze-answers.json").read_text(encoding="utf-8"))
+    names = {word: index for index, word in enumerate(source_answers)}
     table = np.load(study / "cloze-lp.npy", mmap_mode="r")
     neutral = np.load(study / "cloze-neutral.npy", mmap_mode="r")
-    first = 500
-    if not set(ANSWERS[:first]).issubset(names):
+    first = BASE_ANSWER_COUNT
+    if (len(names) != len(source_answers) or table.ndim != 2 or table.shape[0] != len(source_answers)
+            or neutral.shape != (len(source_answers),)):
+        raise SystemExit("the pinned study cloze table has duplicate answers or invalid dimensions")
+    if len(ANSWERS) <= first or len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS[:first]).issubset(names):
         raise SystemExit("the study's table lacks some of the original 500 secrets")
+    for answer in ANSWERS[:first]:
+        row = table[names[answer]]
+        if not np.isfinite(row).all() or not np.isfinite(neutral[names[answer]]):
+            raise SystemExit(f"the pinned study cloze row for {answer} has non-finite values")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     lp = np.lib.format.open_memmap(out / "cloze-lp.npy", "w+", np.float32, (len(ANSWERS), table.shape[1]))
@@ -370,10 +453,29 @@ def cloze_assemble(argv):
         path = Path(args.rows) / "rows" / f"{index:04d}.npy"
         if not path.exists():
             raise SystemExit(f"row {index} ({ANSWERS[index]}) is not computed yet; rerun build.py cloze")
-        lp[index] = np.load(path)
+        row = np.load(path)
+        if row.shape != (table.shape[1],) or row.dtype != np.float32 or not np.isfinite(row).all():
+            raise SystemExit(f"row {index} ({ANSWERS[index]}) has the wrong shape, dtype or non-finite values")
+        lp[index] = row
     lp.flush()
     np.save(out / "cloze-neutral.npy", zero)
     (out / "cloze-answers.json").write_text(json.dumps(ANSWERS, ensure_ascii=False), encoding="utf-8")
+    partition_manifests = []
+    for part in range(13):
+        path = Path(args.rows) / f"partition-{part}-13.manifest.json"
+        if not path.is_file():
+            raise SystemExit(f"cloze partition {part}/13 has no checksum manifest")
+        partition_manifests.append({"part": f"{part}/13", "sha256": directional.sha256(path)})
+    output_files = {name: directional.sha256(out / name)
+                    for name in ("cloze-answers.json", "cloze-lp.npy", "cloze-neutral.npy")}
+    manifest = {
+        "format": "hidden-word-cloze-cache", "version": 1,
+        "answers": directional.sha256(DATA_DIR / "answers.txt"),
+        "association": directional.sha256(DATA_DIR / "association.json.gz"),
+        "model": model["inputs"]["model"], "graphs": model["inputs"]["graphs"],
+        "study": study_pins, "partitions": partition_manifests, "files": output_files,
+    }
+    (out / "cloze-cache.manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
@@ -396,11 +498,15 @@ def main(argv=None):
                         help="prepared inputs (evidence shards, graphs/*.npz): score from the entered hint to the secret")
     parser.add_argument("--cloze-cache", metavar="DIR", help="masked-word table of the original secrets")
     parser.add_argument("--cloze-model", metavar="DIR", help="local KLUE RoBERTa files for added secrets")
+    parser.add_argument("--study-scores", help="pinned study scores.bin for the original 500 answers")
+    parser.add_argument("--study-association", help="pinned study association table for answer-name mapping")
     parser.add_argument("--out", default=str(DATA_DIR), help="folder for scores.bin and association.json.gz")
     args = parser.parse_args(argv)
     full = (args.dictionary, args.corpus, args.gloss_model, args.gloss_tokenizer)
     if any(full) and not all(full):
         parser.error("--dictionary, --corpus, --gloss-model and --gloss-tokenizer go together")
+    if bool(args.study_scores) != bool(args.study_association):
+        parser.error("--study-scores and --study-association go together")
     self_check()
     nouns, compounds = read_nouns(args.nouns)
     vectors = read_vectors(args.vectors, nouns)
@@ -425,8 +531,12 @@ def main(argv=None):
     glosses = GlossNeighbors(definitions, signals.indices,
                              encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer))
     if args.directional:
-        write_lookup(*build_directional_lookup(signals, articles, glosses, definitions, categories, compounds, args),
-                     args.out)
+        if not args.study_scores:
+            parser.error("directional editions require the pinned --study-scores and --study-association")
+        words, answers, scores = build_directional_lookup(
+            signals, articles, glosses, definitions, categories, compounds, args)
+        merge_study_columns(words, answers, scores, args.study_scores, args.study_association)
+        write_lookup(words, answers, scores, args.out)
         return
     checks = (orderings, ordering_total, benchmark, benchmark_total)
     write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds,
