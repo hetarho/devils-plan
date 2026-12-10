@@ -1,6 +1,10 @@
 /// <reference types="node" />
 import { beforeAll, describe, expect, it } from 'vitest';
-import engine, { CURRENT_WORD_EDITION, LEGACY_WORD_EDITION } from '../../src/games/word-compass.ts';
+import engine, {
+  CURRENT_WORD_EDITION,
+  dealableAnswers,
+  LEGACY_WORD_EDITION,
+} from '../../src/games/word-compass.ts';
 import { registerWordEdition } from '../../calibration/word-data.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
@@ -185,6 +189,42 @@ describe('word-compass golden records', () => {
       expect(
         engine.create({ exclude: all.slice(30) }, 7, seats, 0).state.envelopes.flat(),
       ).toHaveLength(30);
+    });
+  });
+
+  // Owner 261210 (GAMES-22): the current edition deals only answers with five or more other words at 95%.
+  describe('the current edition deals only answers with five words at 95%', () => {
+    const seats = [0, 1, 2].map((index) => ({ name: `s${String(index)}`, bot: false }));
+
+    it(
+      'counts five other words at 95% or more for every dealable answer and none of the rest',
+      { timeout: 30_000 },
+      () => {
+        const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
+        const dealable = new Set(dealableAnswers(CURRENT_WORD_EDITION));
+        // 691 of 2,012: the count a scan of every score row gave on 261210.
+        expect(dealable.size).toBe(691);
+        const rows = new Map(table.words.map((word, row) => [word, row]));
+        Object.keys(table.answers).forEach((answer, column) => {
+          const own = rows.get(answer);
+          // `nearest` runs from the closest word down; its first six hold the answer itself at most once.
+          const high = defined(table.answers[answer])
+            .nearest.slice(0, 6)
+            .filter((hint) => hint !== own && data.byte(hint, column) >= 190).length;
+          expect([answer, high >= 5]).toEqual([answer, dealable.has(answer)]);
+        });
+      },
+    );
+
+    it('deals every envelope word from them over many seeds, the original table from its whole bank', () => {
+      const dealable = new Set(dealableAnswers(CURRENT_WORD_EDITION));
+      for (let seed = 1; seed <= 200; seed += 1) {
+        const words = engine
+          .create({ edition: CURRENT_WORD_EDITION }, seed, seats, 0)
+          .state.envelopes.flat();
+        expect(words.filter((word) => !dealable.has(word))).toEqual([]);
+      }
+      expect(dealableAnswers(LEGACY_WORD_EDITION)).toHaveLength(500);
     });
   });
 });

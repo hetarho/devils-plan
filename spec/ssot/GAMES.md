@@ -314,6 +314,7 @@
 
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-16
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
+  - A new game deals only the answers of its score edition that have at least five other words at 95% or more, so a presenter can reach the guessing stage with an ordinary clue: 691 of the 2,012 answers of `expanded-2012-v1`. The edition keeps all its answers for restored games, research and the minimum above; the original 500-answer table keeps dealing its whole bank. ← 469 answers had no 95% word and presenters fell back to the automatic clue in 23% of stages (owner 261210)
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
   - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
 

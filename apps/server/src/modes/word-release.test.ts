@@ -117,13 +117,21 @@ const highIn = (data: WordData, secret: string) =>
 
 interface Trace {
   actions: string[];
-  /** The phase right after each presenter hint, with its score. */
-  hints: { phase: string; score: number; secret: string; table: number }[];
+  /** The phase right after each presenter hint, with the score of the last hint shown and whether it was the automatic clue. */
+  hints: {
+    phase: string;
+    score: number;
+    automatic: boolean;
+    given: number;
+    secret: string;
+    table: number;
+  }[];
 }
 
 /**
- * Plays the open match to its end through `game.act`. `automatic` marks the seats whose word has no hint at 95%, so
- * their hints run to the automatic clue; the other seats pick a word that has one. Stops at `stopAt` calls to let a
+ * Plays the open match to its end through `game.act`. `automatic` marks the seats that give only hints under 95%,
+ * from the far end of their word's nearest list, so their stages run to the automatic clue: since the owner's filter of
+ * 261210 every dealt word has five hints at 95% (GAMES-22). The other seats give the closest hints. Stops at `stopAt` calls to let a
  * test restore the room midway.
  */
 function play(
@@ -173,15 +181,20 @@ function play(
     } else if (state.phase === 'hints') {
       const secret = state.secret ?? '';
       const used = new Set(state.hints.map((hint) => hint.word));
-      const hint = (data.answers[secret]?.nearest ?? [])
-        .map((index) => data.words[index] ?? '')
-        .find((word) => word !== secret && !used.has(word));
       const speaker = seatIndex(state.speaker);
+      const nearest = (data.answers[secret]?.nearest ?? []).map((index) => data.words[index] ?? '');
+      const pool = automatic[speaker]
+        ? nearest.reverse().filter((word) => percentIn(data, word, secret) < 95)
+        : nearest;
+      const hint = pool.find((word) => word !== secret && !used.has(word));
       send(speaker, { type: 'hint', value: hint });
       const after = room.match?.state as WordState;
       trace.hints.push({
         phase: after.phase,
         score: after.hints.at(-1)?.score ?? -1,
+        automatic: after.hints.at(-1)?.automatic ?? false,
+        // The score of the hint the presenter typed, which the automatic clue may follow.
+        given: after.hints.findLast((entry) => !entry.automatic)?.score ?? -1,
         secret,
         // What the table the match was dealt with says for this hint.
         table: percentIn(data, hint ?? '', secret),
@@ -291,8 +304,12 @@ describe(
       const end = room.match?.state as WordState;
       expect(end.phase).toBe('finished');
       expect(trace.hints.some((hint) => hint.phase === 'guesses')).toBe(true);
+      // Every typed hint stays under 95%, so each stage ends on the tenth hint with the closest word shown
+      // automatically; that word has 95% or more, as every dealt answer has five such words (GAMES-22, 261210).
+      for (const hint of trace.hints) expect(hint.given).toBeLessThan(95);
       for (const hint of trace.hints.filter((entry) => entry.phase === 'guesses')) {
-        expect(hint.score).toBeLessThan(95);
+        expect(hint.automatic).toBe(true);
+        expect(hint.score).toBeGreaterThanOrEqual(95);
       }
       expect(end.seats.every((seat) => seat.points > 0)).toBe(true);
     });
