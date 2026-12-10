@@ -3533,10 +3533,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-hwdir-3d22aa9b",
-      "head": "89416d9d71be7fd39d0dc143d04bca175f2d4cb6",
+      "head": "21a91fd28b578e0549d8eb178f7250c4cbef3f4b",
       "land": "main",
       "status": "working",
-      "at": "2026-12-10T00:14:48.130Z",
+      "at": "2026-12-10T00:15:01.251Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
