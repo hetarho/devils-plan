@@ -1,6 +1,11 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
+## active
+| tag | host | mode | since | at | doing | branch | commit | session |
+|---|---|---|---|---|---|---|---|---|
+| cohesion | ihaelam-ui-MacBookPro | autopilot | 2026-12-10T18:38Z | 2026-12-10T18:38Z | - | gusta-session-self-improve-cohesion-de776593 | d18a9bc734ca | 2f82e242ea22cf58c6eb9406 |
+
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
 - 261205 parked review/picture-props-261205: F9: pictures for the vault room objects and for each player's cards on the HIT, STAY table need either Korean label matching on the client or new per-card cells in the view the server sends. The owner chooses; the second changes the server view and its tests
