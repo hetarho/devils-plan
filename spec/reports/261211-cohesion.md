@@ -46,7 +46,7 @@
   - web first download (main plus preloaded chunks) 263.96 → 224.24 kB gzip (−39.7 kB); main chunk 237.21 → 189.28 kB gzip; Wall Go/Hidden Word engines and all model modules out of the main chunk; 0 `INEFFECTIVE_DYNAMIC_IMPORT` warnings (deep review build at 71b0d957)
   - line counts an agent reads for one game: boundary.ts 1,299 → 143, hi-lo.ts 1,439 → 825, word-compass.ts 1,204 → 614, match-view.ts 2,231 → 1,506, PlayRoom.tsx 496 → 173, match-art.ts 440 → 252, engine shared/ (non-test) 4,069 → 2,415
   - `pnpm calibrate:sweep` printed the same figures as simulate for the current hold-bid value and left `git status` clean (T357)
-- recorded token use of this group (`.git/gusta/v1/observe.jsonl`, 35 runs for T348–T361; later runs in the same file): 27.5M processed input, workers 18.3M and reviewers 9.2M; worker runs 0.8–2.1M each, against a 3.5M median for the 123 earlier unit and worker runs. The tasks differ, so this is context, not a controlled comparison
+- recorded token use of this group (`.git/gusta/v1/observe.jsonl`): 35 runs for T348–T361 used 27.5M processed input, workers 18.3M and reviewers 9.2M. All 52 runs for T348–T365 used 38.5M, workers 28.0M and reviewers 10.6M, and 5 runs have no figure. T363 alone took five worker rounds, 6.3M. For T348–T361, worker runs 0.8–2.1M each, against a 3.5M median for the 123 earlier unit and worker runs. The tasks differ, so this is context, not a controlled comparison
 - independent review: the runner's reviewers took 18–27 s on most units, and one ran nothing because its checkout had no node_modules. The coordinator ran two deep native reviews:
   - T353: approved; 13 screens equivalent, same chunks, 4 P3 → T358
   - T354/T358/T359: approved; tsc, web/contracts Vitest and eslint pass; bundle measured; 3 P3 → T362
@@ -57,11 +57,13 @@
 - E2E on d513b3b9 (run 48641255115): chromium success; webkit cancelled by the next push
 - joint gate (landing 2): `pnpm test` passed on f5532c17 in 84 s; CI/CD 48644354879 success (test, build, rollout); E2E 48644355190 success (chromium, webkit)
 - agent acceptance: not applicable (no screen or rule change; no computer-use criterion in any task)
-- joint gate (landing 3, T364/T365 and this report): PENDING
+- joint gate (landing 3, T364/T365 and this report): `pnpm test` passed on 18971850 in 86 s; landed and pushed to main
+- CI/CD on 18971850 (run 48649826364): success (test, build, rollout)
+- E2E on 18971850 (run 48649826381): chromium success; webkit 37/39 at first. spot-diff (`data-phase` stayed `observe`) and circuit (click on 공개 확인 timed out at 3 s) failed. Neither touches this landing's files (three web models, contracts, word-compass). spot-diff also failed on webkit in 4 E2E runs on 12-10 before this session. The failed-job rerun (attempt 2) passed 39/39 on webkit, so both are flaky, not regressions
 - the runner's reviews of T363–T365 again took 18 s each. T364 changes types only (typecheck covers it), and T365 is code motion under the Hidden Word golden replay
 
 ## next
-- check the E2E workflow and the deploy run for the landed commit; screens touched by T353/T355/T359: own-screen games, 하나와 스물, 외로운 숫자, Draw Limit
-- F12 (contract view types in the web models) is the next behaviour-preserving candidate; F14/F15 wait for the owner
+- the webkit E2E for spot-diff fails often (5 of the last 8 completed runs). A task to stabilise its phase wait is the next candidate (inbox suggest)
+- F12 is done except observation-model.ts. Whether the contract schema or the web types are right for the 18 drifting fields is the owner's call; F14/F15 also wait for the owner
 - `pnpm calibrate:sweep` is new: the next calibration task (T319) can measure whether it cuts the edit-and-run turns
-- does any acceptance criterion in T348–T362 miss a scenario you care about, or expect the wrong thing?
+- does any acceptance criterion in T348–T365 miss a scenario you care about, or expect the wrong thing?
