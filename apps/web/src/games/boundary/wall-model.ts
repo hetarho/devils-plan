@@ -7,7 +7,8 @@ import type { WallGoView } from '@archive/contracts';
 // Ported from the legacy wall-view.js; the wording is the legacy wording. The room view checks this payload at
 // the socket (packages/contracts/src/games/boundary.ts); this is the shape the screen reads.
 
-export type WallView = WallGoView;
+/** The contract view with `size` kept a number: boundary.ts `size: z.literal(7)` is narrower than the web reads. */
+export type WallView = Omit<WallGoView, 'size'> & { size: number };
 export type Kind = WallView['setupKinds'][number];
 export type Pawn = WallView['pieces'][number];
 export type Seat = WallView['seats'][number];
