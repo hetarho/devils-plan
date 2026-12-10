@@ -37,11 +37,16 @@
 | T350 | Engine shared/: one home for the board view types and the `at` helper | ARCH | - | todo | engine-shared |
 | T351 | Engine shared/: move the symmetry and fence-puzzle modules into their games' folders | ARCH | - | todo | engine-shared |
 | T352 | Hidden Word engine: move the word-data edition registry out of the rules file | ARCH | - | todo | - |
-| T353 | Web: each own-screen game registers one screen entry, and PlayRoom stays generic | ARCH | - | todo | - |
 | T354 | Engine: a display-only entry point for the web and contracts, checked by lint | ARCH | - | todo | - |
 | T355 | Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts | ARCH | - | todo | - |
 | T356 | Match art: move per-game art rules out of match-art.ts into the games' folders | ARCH | - | todo | - |
 | T357 | Calibration: measure several values of one knob in a single command | ARCH | - | todo | - |
 
+## work
+| id | workers | total | done | remaining | running | review | blocked | updated | history |
+|---|---|---|---|---|---|---|---|---|---|
+| cohesion | 6 | 10 | 1 | 9 | 0 | 4 | 5 | 2026-12-10T18:43:51.505Z | [history](work/cohesion.json) |
+
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T348 (self-improve cohesion work group: T348–T357)
