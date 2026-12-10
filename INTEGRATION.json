@@ -3967,8 +3967,8 @@
       "branch": "gusta-session-start-legend-ed819827",
       "head": "21de204200e1bba8508a207793499672429ba29a",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-10T06:34:26.626Z",
+      "status": "landed",
+      "at": "2026-12-10T06:34:36.201Z",
       "agentChecks": [
         {
           "id": "T295-report-sections",
@@ -4603,6 +4603,13 @@
           "T343-captions"
         ],
         "at": "2026-12-10T06:34:26.626Z"
+      },
+      "landed": "2a45a264cbaab69c6042a1af7647dbf406159138",
+      "reconciled": {
+        "at": "2026-12-10T06:34:36.201Z",
+        "from": "paused",
+        "reason": "head 21de2042 landed on main 25c53cab by owner's direct push (261210)",
+        "verified": false
       }
     },
     "5449902dc7a1e349fdc4e5bf": {
