@@ -146,3 +146,13 @@ python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out a
 ```
 
 `cloze-assemble` stops when any added row is missing. The original 500 rows come from the study's pinned table by answer name.
+
+## Behavior of the expanded edition (T291)
+
+Measured 261210 through the shipped reader (`openWordEditions`) on `expanded-2012-v1`, with no score floor or per-answer exception added.
+
+Prior 500 answers against the selected reference (study table `scores.bin` 523d13a6…, `association.json.gz` 99dd7c9…): all 82,519,000 cells are equal, as are the 55 broadcast clue cells and the 70 reviewed-clue cells of those answers. The word list is equal and the answers are the same 500 in the same order. The `nearest` lists equal for 497 answers; for 호수, 불가사리 and 오르간 only the order of equal-score words from rank 452, 274 and 536 on differs, and the scores of every position are equal. `botHints` differ for 68 answers because the bot shortlist is rebuilt with the larger answer set; the scores of every word are unchanged.
+
+Added 1,512 answers: each has exactly one 100% on its own row, so exact input starts guessing. Among non-exact words, 1,106 have a 95% or higher word (median best 95.5%) and 406 have none. In those 406 the hint limit of ten ends the hints and `nearest[0]`, the closest word, is added automatically at its own score (79.5% to 94.5%, never above 94.5%) and guessing starts; `editions/expanded-2012-v1-no95.tsv` lists each with its best non-exact score, that automatic hint, the best bot shortlist word and the scores of its decisive clues. Distribution of the best score for these 406: 79.5–84.5% 10, 85–89.5% 61, 90–94.5% 335 (197 of them at 94% or more). Of the 500 prior answers 63 also have no non-exact 95% word, as in the reference.
+
+Clues (`reviewed-clues.tsv`, opening and decisive words): the best decisive clue reaches 95% for 314 of the 1,512 answers (median best 90.0%), the best opening clue for 405 (median 92.0%, for example 김치, 설렁탕, 잡채). Bot fallback: the shortlist holds a 95% word for 1,093 of the 1,512 answers; for 13 more a 95% word exists in the column but not in the shortlist. Where nothing reaches 95%, bot hints run to the limit and the automatic closest word follows. Worked examples: 김치 배추 96.5, 고춧가루 95, 반찬 96; 필통 연필 95, 지우개 94.5, 지퍼 87.5; 마라톤 육상 96, 대회 92.5, 거리 83.5; 미용실 머리 91.5, 파마 92, 샴푸 89.
