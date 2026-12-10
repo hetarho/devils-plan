@@ -1,0 +1,58 @@
+# REPORT 261211-cohesion
+> mode:autopilot | host:ihaelam-ui-MacBookPro | from:2026-12-10T18:20:13Z | to:- | push:main
+
+## done
+- review/cohesion-261211: 3 read-only scouts (engine, web/server, recorded token cost) on base 740f886; F1–F11, F13, F20, F21 adopted, F12/F14/F15 left [?], F16–F19 rejected
+- task T348: completed · claude/sonnet@medium (256052d4) — market view numbers through one cached `Intl.NumberFormat('ko-KR')`
+- task T349: completed · claude/sonnet@high (fac8221b) — Wall Go engine split into boundary/{board,bot,rules,ai-seat}.ts; boundary.ts 1,299 → 143 lines
+- lane engine-shared T350 T351: completed · codex/gpt-6.1-terra@medium (5f991e69) — `ViewBoard`/`ViewCell` and `at` defined once; symmetry and fence-puzzle modules moved into their games' folders
+- task T352: completed · codex/gpt-6.1-terra@high (7ee3f455) — Hidden Word word-data edition registry in word-compass/words.ts
+- task T353: completed · claude/sonnet@high (9aff94a5) — one `screen.tsx` entry per own-screen game; PlayRoom.tsx 496 → 173 lines
+- task T354: completed · codex/gpt-6.1-terra@high (fe5aef37) — `@archive/engine/display` entry for the web and contracts, lint-enforced
+- task T355: completed · codex/gpt-6.1-terra@high (81194236) — 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts (2,231 → 1,506 lines)
+- task T356: completed · claude/sonnet@medium (50ac9326) — per-game art rules out of match-art.ts (440 → 252 lines)
+- task T357: completed · claude/sonnet@high (cd36c839) — `pnpm calibrate:sweep` measures several values of one knob per command and restores the file
+- lane web-screens-2 T358 T359: completed · claude/sonnet@medium, claude/sonnet@high (18e8978a) — screen-entry contract hardened; per-game selectors in select.ts so game models leave the first download
+- task T360: completed · codex/gpt-6.1-terra@medium (2690d970) — golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자
+- task T361: completed · claude/sonnet@high (e31ba1d6) — hi-lo.ts split into hi-lo/{cards,model,bot,view}.ts (1,439 → 825 lines) under T360's golden replay
+- task T362: completed · claude/sonnet@medium (c0ced15e) — lint forbids the engine root in contracts and engine subpaths other than display in the web; hold-bid screen imports its selector module
+
+## decided
+- 261210 decided review/cohesion-261211 T348 T357: which scout findings to adopt → F1–F10 as T348–T357. They are behaviour-preserving moves and additions with fast checks and a one-commit rollback (alt: fewer, larger tasks | only engine or only web) — the owner's direct invocation delegated bounded local adoption; wide touches in T349–T354 are mechanical per-file edits
+- 261210 decided T354: a type-only engine-root import in spot-diff/spot-model.ts was outside the touches → allow a second file-level lint exception beside SpotGame.tsx (alt: widen touches | drop the lint rule) — type-only, no bundle cost, spot-diff belongs to T238/T319
+- second wave (F11, F13, F20) and T362 (F21): the first wave integrated within the budget. F13 only adds the golden fixtures ARCH-11 already requires of every game; F20 and F21 come from the independent deep reviews of T353 and of T354/T358/T359
+- execution: the headless runner (`work run --autopilot`) did implementation and review so that GUSTA records each run's tokens. The coordinator added deep native reviews where the runner's reviews were too short (see checks)
+
+## parked
+- review/cohesion-261211 F14: a committed layout probe on a running stack. T328 spent 32 turns, about 6.5M processed input, on per-run rebuild probes. This would reverse T327's scratch-only choice; the owner decides (gusta-improve candidate)
+- review/cohesion-261211 F15: task briefs of the costliest units are 87–107k characters against the 40k budget, 28–38% of each unit's input:
+  - GAMES-23 and GAMES-16 pull 20–30k of GAMES decisions into layout tasks by canonical links
+  - ARCH-14 brings in about 11k of ADMIN
+  - DESIGN is always included in engine-only tasks
+  - the inbox (166 lines) adds 16–31k
+
+  The doc structure is the owner's call (gusta-doc-review, gusta-improve, or cfg `always` per domain)
+- review/cohesion-261211 F12: web models re-declare contract view types behind `as unknown as` casts; deferred because it overlapped T354/T359 files (a next-run candidate, no owner decision needed)
+
+## checks
+- per unit, on each merged candidate: `pnpm test` (typecheck, lint, format check, Vitest engine/contracts/server/web including golden replays) passed before every integration. Two first integrations (T349, T355) failed `format:check` and were fixed and re-reviewed. After that the group's task-stage check became `pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint`
+- measured effects:
+  - market views 465.9 ms → 36.4 ms per match, with all 675 seat and spectator views JSON-identical across seeds 1, 7 and 42 (T348 probe)
+  - web first download (main plus preloaded chunks) 263.96 → 224.24 kB gzip (−39.7 kB); main chunk 237.21 → 189.28 kB gzip; Wall Go/Hidden Word engines and all model modules out of the main chunk; 0 `INEFFECTIVE_DYNAMIC_IMPORT` warnings (deep review build at 71b0d957)
+  - line counts an agent reads for one game: boundary.ts 1,299 → 143, hi-lo.ts 1,439 → 825, match-view.ts 2,231 → 1,506, PlayRoom.tsx 496 → 173, match-art.ts 440 → 252, engine shared/ (non-test) 4,069 → 2,415
+  - `pnpm calibrate:sweep` printed the same figures as simulate for the current hold-bid value and left `git status` clean (T357)
+- recorded token use of this group (`.git/gusta/v1/observe.jsonl`, 35 runs for T348–T361): 27.5M processed input, workers 18.3M and reviewers 9.2M; worker runs 0.8–2.1M each, against a 3.5M median for the 123 earlier unit and worker runs. The tasks differ, so this is context, not a controlled comparison
+- independent review: the runner's reviewers took 18–27 s on most units, and one ran nothing because its checkout had no node_modules. The coordinator ran two deep native reviews:
+  - T353: approved; 13 screens equivalent, same chunks, 4 P3 → T358
+  - T354/T358/T359: approved; tsc, web/contracts Vitest and eslint pass; bundle measured; 3 P3 → T362
+
+  Engine refactors rely on the golden replays inside `pnpm test`
+- E2E: ARCH-3 leaves the Playwright suite to the E2E workflow after the push; see next
+- agent acceptance: not applicable (no screen or rule change; no computer-use criterion in any task)
+- final gate: PENDING
+
+## next
+- check the E2E workflow and the deploy run for the landed commit; screens touched by T353/T355/T359: own-screen games, 하나와 스물, 외로운 숫자, Draw Limit
+- F12 (contract view types in the web models) is the next behaviour-preserving candidate; F14/F15 wait for the owner
+- `pnpm calibrate:sweep` is new: the next calibration task (T319) can measure whether it cuts the edit-and-run turns
+- does any acceptance criterion in T348–T362 miss a scenario you care about, or expect the wrong thing?
