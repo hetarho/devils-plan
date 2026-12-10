@@ -181,8 +181,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T365 | work | gusta-session-self-improve-cohesion-de776593 | d1163d1ccdc3 | 2026-12-10T21:11Z |
 
 ## log
+- 261210 T365 integrated
 - 261210 T363 integrated
 - 261210 T362 integrated
 - 261210 T361 integrated
@@ -202,4 +204,3 @@
 - 261210 T272 done
 - 261210 T292 done
 - 261210 T291 done
-- 261210 T290 done
