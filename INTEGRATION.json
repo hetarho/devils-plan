@@ -4936,8 +4936,8 @@
       "branch": "gusta-session-start-rest-d41d6b19",
       "head": "740f88644eb96a1843dbcbb2e908cee6121723e8",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-10T09:25:27.222Z",
+      "status": "ready",
+      "at": "2026-12-10T09:25:31.566Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "needs-sketch"
