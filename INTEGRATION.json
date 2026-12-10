@@ -5386,7 +5386,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 56502
     },
-    "phase": "preparing",
+    "phase": "checking",
     "land": "main",
     "base": "5e9313b0c0d89f7062c938a7bd095b7a4947db94",
     "cohort": [
@@ -5868,10 +5868,15 @@
     ],
     "at": "2026-12-10T20:31:12.513Z",
     "deadline": "2026-12-10T21:31:01.481Z",
-    "candidate": null,
+    "candidate": "d513b3b9bcb590b1e2f1ff5cdf95563969605fe5",
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-2f5b4519-6c38-4797-8b62-462faa9914f1",
+    "branch": "integration/2f5b4519-6c38-4797-8b62-462faa9914f1",
+    "version": {
+      "skipped": "off"
+    }
   },
   "history": [
     {
