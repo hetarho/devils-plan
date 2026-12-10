@@ -2,7 +2,7 @@
 > mode:autopilot | host:ihaelam-ui-MacBookPro | from:2026-12-10T18:20:13Z | to:- | push:main
 
 ## done
-- review/cohesion-261211: 3 read-only scouts (engine, web/server, recorded token cost) on base 740f886; F1–F11, F13, F20, F21 adopted, F12/F14/F15 left [?], F16–F19 rejected
+- review/cohesion-261211: 3 read-only scouts (engine, web/server, recorded token cost) on base 740f886; F1–F13, F20, F21 adopted, F14/F15 left [?] for the owner, F16–F19 rejected
 - task T348: completed · claude/sonnet@medium (256052d4) — market view numbers through one cached `Intl.NumberFormat('ko-KR')`
 - task T349: completed · claude/sonnet@high (fac8221b) — Wall Go engine split into boundary/{board,bot,rules,ai-seat}.ts; boundary.ts 1,299 → 143 lines
 - lane engine-shared T350 T351: completed · codex/gpt-6.1-terra@medium (5f991e69) — `ViewBoard`/`ViewCell` and `at` defined once; symmetry and fence-puzzle modules moved into their games' folders
@@ -16,11 +16,13 @@
 - task T360: completed · codex/gpt-6.1-terra@medium (2690d970) — golden replays for 하나와 스물, 홀드 비드 and 외로운 숫자
 - task T361: completed · claude/sonnet@high (e31ba1d6) — hi-lo.ts split into hi-lo/{cards,model,bot,view}.ts (1,439 → 825 lines) under T360's golden replay
 - task T362: completed · claude/sonnet@medium (c0ced15e) — lint forbids the engine root in contracts and engine subpaths other than display in the web; hold-bid screen imports its selector module
+- landing 1: T348–T362 landed and pushed as d513b3b9 through the joint gate (05:32 KST)
+- task T363: completed · claude/sonnet@high (a5ba5e52) — Wall Go, Gem Black Market and Gradation web models derive their view types from contracts (163 mirrored lines removed). It took 4 worker rounds: each review found one more field where the contract and the web type differ, and the last round compared every field
 
 ## decided
 - 261210 decided review/cohesion-261211 T348 T357: which scout findings to adopt → F1–F10 as T348–T357. They are behaviour-preserving moves and additions with fast checks and a one-commit rollback (alt: fewer, larger tasks | only engine or only web) — the owner's direct invocation delegated bounded local adoption; wide touches in T349–T354 are mechanical per-file edits
 - 261210 decided T354: a type-only engine-root import in spot-diff/spot-model.ts was outside the touches → allow a second file-level lint exception beside SpotGame.tsx (alt: widen touches | drop the lint rule) — type-only, no bundle cost, spot-diff belongs to T238/T319
-- second wave (F11, F13, F20) and T362 (F21): the first wave integrated within the budget. F13 only adds the golden fixtures ARCH-11 already requires of every game; F20 and F21 come from the independent deep reviews of T353 and of T354/T358/T359
+- second and third waves (F11, F13, F20, then T362 for F21 and T363 for F12): the first wave integrated well inside the budget. F13 only adds the golden fixtures ARCH-11 already requires of every game; F20 and F21 come from the independent deep reviews of T353 and of T354/T358/T359
 - execution: the headless runner (`work run --autopilot`) did implementation and review so that GUSTA records each run's tokens. The coordinator added deep native reviews where the runner's reviews were too short (see checks)
 
 ## parked
@@ -32,7 +34,7 @@
   - the inbox (166 lines) adds 16–31k
 
   The doc structure is the owner's call (gusta-doc-review, gusta-improve, or cfg `always` per domain)
-- review/cohesion-261211 F12: web models re-declare contract view types behind `as unknown as` casts; deferred because it overlapped T354/T359 files (a next-run candidate, no owner decision needed)
+- T363 limits: the contract schema and the web type disagree on 7+ fields of the three pilot views. Examples: Gradation `help` is required in the schema and optional on the web; Wall Go `size` is `z.literal(7)`, and `round` infers `number` against the web's `1 | 2`; `turn` comes from the loose match view, not the game schema. The web kept its types. Which side is right is a contract question for the owner. The other own-screen games still cast with `as unknown as` (symmetric, hold-bid, auction-mosaic, observation)
 
 ## checks
 - per unit, on each merged candidate: `pnpm test` (typecheck, lint, format check, Vitest engine/contracts/server/web including golden replays) passed before every integration. Two first integrations (T349, T355) failed `format:check` and were fixed and re-reviewed. After that the group's task-stage check became `pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint`
@@ -47,9 +49,11 @@
   - T354/T358/T359: approved; tsc, web/contracts Vitest and eslint pass; bundle measured; 3 P3 → T362
 
   Engine refactors rely on the golden replays inside `pnpm test`
-- E2E: ARCH-3 leaves the Playwright suite to the E2E workflow after the push; see next
+- joint gate (landing 1): `pnpm test` passed on candidate d513b3b9 in 91 s; landed and pushed to main. Three integration-stage agent checks (T353 browser play, T354 server project, T355 final gate) were handed off as not-run: the server project ran inside the gate's `pnpm test`, and browser play is the E2E workflow's
+- CI/CD on d513b3b9 (run 48641255098): success, deploy included
+- E2E on d513b3b9 (run 48641255115): PENDING
 - agent acceptance: not applicable (no screen or rule change; no computer-use criterion in any task)
-- final gate: PENDING
+- joint gate (landing 2, T363 and this report): PENDING
 
 ## next
 - check the E2E workflow and the deploy run for the landed commit; screens touched by T353/T355/T359: own-screen games, 하나와 스물, 외로운 숫자, Draw Limit
