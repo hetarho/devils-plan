@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { beforeAll, describe, expect, it } from 'vitest';
-import engine from '../../src/games/word-compass.ts';
+import engine, { CURRENT_WORD_EDITION, LEGACY_WORD_EDITION } from '../../src/games/word-compass.ts';
 import { registerWordEdition } from '../../calibration/word-data.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
@@ -18,25 +18,26 @@ import {
 
 beforeAll(() => {
   registerWordEdition();
+  registerWordEdition(CURRENT_WORD_EDITION);
 });
 
 const records = goldenRecords('word-compass');
+// The fixture holds each shape twice, first on the original table and then on the current edition (T272).
+const editionOf = (record: (typeof records)[number]): string =>
+  (record.options as { edition?: string }).edition ?? LEGACY_WORD_EDITION;
+const named = records.map(
+  (record) => [`${recordName(record)} on ${editionOf(record)}`, record] as const,
+);
 type State = Parameters<typeof engine.act>[0];
 
 describe('word-compass golden records', () => {
-  it.each(records.map((record) => [recordName(record), record] as const))(
-    'reproduces %s',
-    (_name, record) => {
-      expectGolden(asRecorded(engine), record);
-    },
-  );
+  it.each(named)('reproduces %s', (_name, record) => {
+    expectGolden(asRecorded(engine), record);
+  });
 
-  it.each(records.map((record) => [recordName(record), record] as const))(
-    'reproduces %s with the state round-tripped through JSON',
-    (_name, record) => {
-      expectGolden(roundTripping(asRecorded(engine)), record);
-    },
-  );
+  it.each(named)('reproduces %s with the state round-tripped through JSON', (_name, record) => {
+    expectGolden(roundTripping(asRecorded(engine)), record);
+  });
 
   it('does not reproduce a record from another seed', () => {
     const record = defined(records[0]);

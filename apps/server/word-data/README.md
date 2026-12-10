@@ -1,6 +1,6 @@
 # Hidden Word association data
 
-The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` still hold only the original 500 answer columns; the added answers get their columns when the matrix is rebuilt and stored as shards (see Score shards). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v1` holds all 2,012 columns and is the default for new games since T272 (see Score shards and the release checks at the end). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -181,3 +181,111 @@ A partial build cannot be read as a release:
 - A folder under `editions/` with shards but no `scores.manifest.json` is ignored by `openWordEditions` (fixture: half a shard, no manifest; only `legacy-500` opens).
 - A folder with a manifest but a truncated shard refuses to open: `shard scores-0004.bin is 1000 bytes, expected 63623464`.
 - `score_shards.py selftest` still passes: the writer builds in a temporary folder and renames it, and refuses an existing edition path.
+
+## Release checks of the expanded edition (T272)
+
+Measured 261210 on `expanded-2012-v1` through the shipped files, against the three 500-answer tables of the research branch `research/hidden-word-20261209` at `60f0f56f`: `baseline` is the committed `scores.bin` (SHA-256 68a74695…), `directional` is `models/direction` (5f7fe3c1…, the directional channels on the earlier curve), and `selected` is the table the expanded edition's first 500 columns equal (`models/difficulty`, 523d13a6…). `evaluate_direction.py compare` found 0 differing cells among the 82,519,000 cells those columns share with `models/difficulty`, so the reference rows are unchanged. No weight, curve or answer was changed or tuned in this task, and the hold-out sets were scored once with the rules written in `evaluate_direction.py`.
+
+```sh
+R=<research worktree>/research/hidden-word
+python3 apps/server/word-data/evaluate_direction.py report --observed $R/data/observed-associations.sqlite \
+  --holdout apps/server/word-data/broadcast-holdout.tsv --ws353 ws353.csv \
+  --table baseline=apps/server/word-data --table directional=$R/models/direction \
+  --table selected500=apps/server/word-data/editions/expanded-2012-v1@500 --table selected=apps/server/word-data/editions/expanded-2012-v1
+python3 apps/server/word-data/evaluate_direction.py variety --table baseline=… --table directional=… --table selected500=…@500 --table selected=…
+python3 apps/server/word-data/evaluate_direction.py compare --reference $R/models/difficulty --table apps/server/word-data/editions/expanded-2012-v1
+WORD_EDITION=expanded-2012-v1 node packages/engine/calibration/simulate.ts word-compass --matches 400 --seed 1000
+WORD_EDITION=expanded-2012-v1 node packages/engine/calibration/word-hints.ts --matches 400 --seed 5000 --levels beginner,easy,normal,hard,expert --seats 4
+```
+
+The raw outputs are `editions/expanded-2012-v1-heldout.json` and `editions/expanded-2012-v1-variety.json`.
+
+### Held-out human association
+
+A table can only answer the pairs whose secret is one of its answer columns, so each column below is scored on the pairs its own columns can read; `selected500` is the expanded edition read as its original bank and is the like-for-like column against the other two. `selected` adds the 1,512 new answers and so scores more pairs; its figures are not comparable with the 500-answer columns. Agreement is the share of the pairs ordered as the people ordered them, a tie counting half, with a 95% cluster-bootstrap interval; the clusters are cues (words for the ratings), so a few clusters make the interval a rough guide.
+
+| held-out set (pair rule in `evaluate_direction.py`) | baseline | directional | selected500 | selected (2,012) |
+| --- | --- | --- | --- | --- |
+| Korean adult first responses, 대학생 152 (Park 2008) | 58.3% [33–77] n=36, 2 ties | 69.4% [44–87] n=36, 4 ties | 70.8% [48–87] n=36, 5 ties | 66.7% [59–77] n=168, 12 ties |
+| Korean child first responses, 초등 4–6학년 175 (Park 2008) | 70.4% [50–88] n=27, 2 ties | 81.5% [60–96] n=27, 2 ties | 81.5% [60–96] n=27, 2 ties | 85.5% [79–93] n=166, 6 ties |
+| Korean child first responses, 초등 2·4·6학년 340 (1992) | 60.2% [48–73] n=54, 11 ties | 68.5% [58–80] n=54, 8 ties | 70.4% [60–81] n=54, 8 ties | 67.5% [58–77] n=103, 11 ties |
+| Korean prompted ratings, 1–10 (2019), 2–4 words | 50.0% n=53, 5 ties | 66.0% [61–75] n=53, 2 ties | 63.2% [61–68] n=53, 3 ties | 69.2% [63–79] n=99, 5 ties |
+| translated reciprocal pairs (USF in Korean) | 33.3% [9–61] n=12, 4 ties | 70.8% [55–88] n=12, 5 ties | 66.7% [50–83] n=12, 6 ties | 70.7% [58–82] n=29, 9 ties |
+| ordering reversals of the 80 written pairs (target 0) | 5 of 64 scoreable, 3 ties | 0 of 64, 3 ties | 0 of 64, 2 ties | 0 of 67, 2 ties |
+| Korean WS-353 Spearman (translation not committed) | 0.619 on 57 pairs | 0.639 on 57 | 0.643 on 57 | 0.737 on 135 |
+| broadcast hold-out: high clues reaching 95 / early triggers on ordinary clues | 1 of 4 / 0 of 2 | 1 of 4 / 0 of 2 | 1 of 4 / 0 of 2 | 1 of 5 / 0 of 5 |
+| broadcast hold-out MAE, all / ordinary clues, in points | 6.75 / 8.00 (6 clues) | 9.33 / 18.25 | 8.75 / 14.00 | 10.24 / 13.58 (10 clues) |
+
+Only 6 of the 20 hold-out clues have an answer among the first 500 columns and 10 of 20 among the 2,012; no hold-out clue has a low (below 60%) reading on a readable answer, so the low-score error cannot be reported from the shipped columns. The research run that computes any pair outside the answer columns (frozen channels, 18 scoreable hold-out clues) gave the full figures for the selected table against the baseline:
+
+| research path, all pairs (pair features, not table cells) | baseline | selected |
+| --- | --- | --- |
+| broadcast hold-out, 18 clues: MAE; high clues reached; early triggers | 11.94; 2 of 8; 0 | 9.72; 2 of 8; 0 |
+| Park adult first responses, 482 comparisons, 16 cues, 21 ties | – | 67.7% (+1.1 points [−1.2, +4.0] against the baseline) |
+| Park child first responses, 477 comparisons, 17 cues, 12 ties | – | 75.7% (+4.8 points [+2.7, +6.8]) |
+| USF test pairs, 80 reciprocal pairs | 46.9% (21 ties) | 68.1% (17 ties; +21.3 [+10.2, +32.1]) |
+| Korean school 1992 reciprocal pairs, 25 | 54.0% (7 ties) | 54.0% (3 ties; ±0 [−22.4, +25.0]) |
+| SWOW English reciprocal pairs, 245 | 49.4% (60 ties) | 67.1% (47 ties) |
+| Korean prompted ratings, 407 comparisons, 15 clusters | 65.0% | 69.8% (+4.8 [+1.9, +7.8]) |
+
+Source: `measurements/difficulty/evaluation.json` and `human-display.json` of the research branch; the research path has no ordinary and low error split for the selected table.
+
+Cases that got worse (not tuned):
+- The three comparisons the selected table orders against the 1992 children, which the baseline had right: 악기 → 바이올린 over 피아노, 악기 → 소리 over 탬버린, and 채소 → 당근 over 배추. The directional-only table gets the same three wrong. Nothing else among the 182 shared first-response, rating and reciprocal comparisons got worse; 41 got better.
+- The broadcast MAE on the 6 clues both 500-answer tables can read rises from 6.75 to 8.75 (ordinary clues 8.00 to 14.00): 영화관 → 데이트 92.5 (baseline 77.5, selected 73.0) and 영화관 → 티켓 96.5 (83.0, 84.0) stay low, 서점 → 수필 80.0 reads 81.0 on the baseline and 71.5 on the selected table. The 95% hit on 도로 → 자동차 and 도로 → 버스 stays missed (92.5, 92.0). The 18-clue research figure improves, so the readable subset and the full set disagree; the subset is small.
+- Early triggers on the broadcast hold-out stay at 0, but high clues reached stay at 1 of 4: the selected table does not read broadcast 95% clues at 95%, it raises the 95-point counts elsewhere (below).
+- 프랑스 → 파리 reads 95.0 and 파리 → 프랑스 96.0; 도장 → 유도 (hold-out 95.5) reads 85.5.
+
+### 95% counts, lost and gained clues, fallback and hints per stage
+
+Words other than the answer that score 95% or more, per answer column (`variety`):
+
+| table | answers | per answer: min, 25%, median, 75%, 90%, max | mean | answers with none (hints run to the automatic closest word) |
+| --- | ---: | --- | ---: | ---: |
+| baseline | 500 | 0, 1, 2, 4, 9, 56 | 3.7 | 59 |
+| directional | 500 | 0, 4, 9, 19, 34, 129 | 14.8 | 24 |
+| selected500 | 500 | 0, 1.75, 4, 9, 15, 74 | 6.8 | 63 |
+| selected (expanded bank) | 2,012 | 0, 1, 3, 6, 13, 92 | 5.2 | 469 (406 of the 1,512 added, 63 of the 500 prior) |
+
+Against the baseline on the 500 shared answers, the selected table gains 1,836 hint-and-answer cells at 95% in 364 answers and loses 304 cells in 214 answers; the directional-only table gains 5,618 in 455 answers and loses 81 in 72. Of the 1,524 reviewed clue rows (`reviewed-clues.tsv`, 12 of them for original answers), the selected table reads at least one decisive clue at 95% for 315 answers; the baseline holds only the 12 original rows and none reaches 95%.
+
+Hints a computer presenter gives in one stage until a hint of 95% ends it (transition) or the tenth hint shows the closest word (fallback), from `calibration/word-hints.ts`: 400 all-computer four-seat matches per cell at step 3, seeds 1 and 5000 (the same seeds for every table), mean hints per stage with a 95% bootstrap interval over matches. hard and expert use the same hint parameters, so they read the same.
+
+Seed 1:
+
+| level | baseline (original bank) | directional-only (original bank) | selected (original bank) | selected (expanded bank) |
+| beginner | 5.69 [5.58–5.80], 95% 69%, fallback 31% | 4.04 [3.96–4.12], 95% 89%, fallback 11% | 5.16 [5.06–5.27], 95% 75%, fallback 25% | 6.04 [5.92–6.17], 95% 64%, fallback 36% |
+| easy | 4.87 [4.75–5.00], 95% 71%, fallback 29% | 3.12 [3.03–3.20], 95% 90%, fallback 10% | 4.37 [4.25–4.49], 95% 77%, fallback 23% | 5.38 [5.24–5.52], 95% 65%, fallback 35% |
+| normal | 3.10 [3.00–3.21], 95% 88%, fallback 12% | 2.50 [2.43–2.57], 95% 94%, fallback 6% | 3.25 [3.15–3.36], 95% 86%, fallback 14% | 4.10 [3.97–4.24], 95% 77%, fallback 23% |
+| hard | 2.52 [2.41–2.63], 95% 85%, fallback 15% | 1.52 [1.45–1.59], 95% 95%, fallback 5% | 2.43 [2.33–2.53], 95% 86%, fallback 14% | 3.44 [3.31–3.58], 95% 76%, fallback 24% |
+| expert | 2.52 [2.41–2.63], 95% 85%, fallback 15% | 1.52 [1.45–1.59], 95% 95%, fallback 5% | 2.43 [2.33–2.53], 95% 86%, fallback 14% | 3.44 [3.31–3.58], 95% 76%, fallback 24% |
+
+Seed 5000:
+
+| level | baseline (original bank) | directional-only (original bank) | selected (original bank) | selected (expanded bank) |
+| beginner | 5.67 [5.56–5.78], 95% 70%, fallback 30% | 3.95 [3.87–4.03], 95% 90%, fallback 10% | 5.10 [4.99–5.21], 95% 76%, fallback 24% | 6.12 [6.00–6.25], 95% 63%, fallback 37% |
+| easy | 4.91 [4.79–5.03], 95% 71%, fallback 29% | 3.09 [3.01–3.18], 95% 90%, fallback 10% | 4.25 [4.12–4.39], 95% 78%, fallback 22% | 5.40 [5.26–5.54], 95% 65%, fallback 35% |
+| normal | 3.06 [2.96–3.16], 95% 88%, fallback 12% | 2.43 [2.36–2.49], 95% 95%, fallback 5% | 3.11 [3.01–3.22], 95% 88%, fallback 12% | 4.10 [3.97–4.23], 95% 77%, fallback 23% |
+| hard | 2.61 [2.50–2.71], 95% 84%, fallback 16% | 1.53 [1.47–1.60], 95% 95%, fallback 5% | 2.35 [2.24–2.46], 95% 87%, fallback 13% | 3.42 [3.29–3.56], 95% 76%, fallback 24% |
+| expert | 2.61 [2.50–2.71], 95% 84%, fallback 16% | 1.53 [1.47–1.60], 95% 95%, fallback 5% | 2.35 [2.24–2.46], 95% 87%, fallback 13% | 3.42 [3.29–3.56], 95% 76%, fallback 24% |
+
+Normal presenters: on the original bank the selected table gives 3.25 [3.15–3.36] and 3.11 [3.01–3.22] hints per stage on the two seeds against 3.10 and 3.06 for the baseline, so the figure does not fall as the research check (3.08 to 2.95) reported; the intervals overlap and the research check used another loop. On the expanded bank normal presenters take 4.10 [3.97–4.24] hints and reach the fallback in 23% of stages, against 12% on the baseline, because 469 of the 2,012 answers have no word at 95%. That rise is the unresolved quality miss of this edition: nothing was tuned or special-cased for it, and the 406 added answers are listed in `editions/expanded-2012-v1-no95.tsv`.
+
+### Bot levels (GAMES-20 harness)
+
+`WORD_EDITION=<id> node packages/engine/calibration/simulate.ts word-compass --matches 400 --seed <s>` plays the existing reference players against one computer at each level, four seats, step 3. Seed 1 is the first look and seed 1000 the independent verification; the rate is the average relative rank, tied places shared, target 50%.
+
+| level | original table, seed 1 | original table, seed 1000 | expanded edition, seed 1 | expanded edition, seed 1000 |
+| --- | --- | --- | --- | --- |
+| beginner | 0.0% [0.0–0.1] | 0.1% [0.0–0.3] | 0.0% [0.0–0.0] | 0.0% [0.0–0.1] |
+| easy | 0.5% [0.1–0.9] | 0.3% [0.0–0.6] | 0.1% [0.0–0.2] | 0.4% [0.1–0.7] |
+| normal | 49.0% [45.6–52.4] | 52.0% [48.8–55.3] | 54.0% [50.7–57.3] | 50.2% [46.9–53.6] |
+| hard | 87.5% [86.0–88.9] | 88.5% [87.1–89.8] | 88.9% [87.6–90.2] | 87.8% [86.5–89.2] |
+| expert | 87.5% [86.0–88.9] | 88.5% [87.1–89.8] | 88.9% [87.6–90.2] | 87.8% [86.5–89.2] |
+
+400 matches per level and seed, 95% Wilson interval. `normal` is inside 45–55% in all four runs (49.0, 52.0, 54.0 and 50.2), and the independent seed puts the expanded edition at 50.2% [46.9–53.6], so no bot parameter was touched. `beginner` and `easy` win almost no matches against the reference player on either table, as before; `hard` and `expert` are the same level for Hidden Word (88.9% and 87.8% against 87.5% and 88.5% on the original table), so the order of adjacent levels holds with equality at the top, as it did on the original table. The reference player is the harness's scripted one, which guesses over every possible hidden word of the edition's own table; against the expanded edition it chooses among 2,012 words instead of 500. No human match data exists, so these are simulated estimates only. The run on seed 1 was the first look and nothing was tuned between the seeds.
+
+
+### Rollout
+
+New games are dealt from `expanded-2012-v1` and from the room's last five deals' exclusion: `main.ts` passes `wordEdition: CURRENT_WORD_EDITION` and `excludeWordDeals`, the server does not start when that edition is not in `word-data`, and a game saved without an edition field still plays the original table. The word-compass engine version is 5 and the golden fixture holds the four earlier shapes on the original table (byte-equal to the version-4 records) followed by the same four on the current edition, with seat 0 giving a real 95% hint and a real guess. `src/modes/word-release.test.ts` plays two seats through the room's messages on the committed shards: six starts in one room and in a second room share no word within a room (180 words each, the seventh start avoids deals two to six), a new game reaches the guess stage on a 95% hint, one runs to the automatic closest word, a game restored after its prep plays on to the same scores as the uninterrupted one, and a version-4 snapshot restored under the new default keeps the original table while the room's next game uses the new edition.

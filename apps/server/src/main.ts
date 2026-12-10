@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { setWordData } from '@archive/engine';
+import { CURRENT_WORD_EDITION, setWordData } from '@archive/engine';
 import { serve } from '@hono/node-server';
 import { DEFAULT_ADMIN_PASSWORD_HASH } from './admin.ts';
 import { connectDatabase, pgStore } from './db/index.ts';
@@ -40,6 +40,11 @@ const wordDataDir =
 // run side by side and a restored game finds its own scores.
 const wordData = openWordEditions(wordDataDir);
 for (const [edition, data] of wordData.editions) setWordData(data, edition);
+// New games deal from the current edition and skip the room's last five deals (GAMES-16, GAMES-22). The server does
+// not start without that edition: a missing one is never replaced by the original table.
+if (!wordData.editions.has(CURRENT_WORD_EDITION)) {
+  throw new Error(`Hidden Word score edition ${CURRENT_WORD_EDITION} is not in ${wordDataDir}`);
+}
 
 const clock = systemClock();
 const engines = await loadEngines();
@@ -56,6 +61,8 @@ const { app, hub } = composeServer({
   matchId: randomUUID,
   admin: { passwordHash: adminPasswordHash, tokenSecret: adminTokenSecret },
   decisions,
+  excludeWordDeals: true,
+  wordEdition: CURRENT_WORD_EDITION,
 });
 
 const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {

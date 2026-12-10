@@ -71,10 +71,12 @@ export interface MatchDeps {
   aiOptions?: AiTurnDeps['options'];
   timers?: RoomTimers;
   /**
-   * Deals Hidden Word without the words of the room's previous five deals (GAMES-22). Off until the new edition is
-   * switched on for new games; the room remembers its deals either way.
+   * Deals Hidden Word without the words of the room's previous five deals (GAMES-22). main.ts turns it on with the
+   * current edition; the room remembers its deals either way, so a test or tool that leaves it off still records them.
    */
   excludeWordDeals?: boolean;
+  /** The score edition a new Hidden Word match is dealt from; without it new matches play the original table (GAMES-16). */
+  wordEdition?: string;
 }
 
 type Start = Pick<
@@ -300,6 +302,7 @@ export function createMatches(deps: MatchDeps) {
       pieces,
       ...(settings.matchVariant !== undefined && { matchVariant: settings.matchVariant }),
       ...(deps.excludeWordDeals && gameId === WORD_GAME && { exclude: wordDealsOf(room).flat() }),
+      ...(deps.wordEdition !== undefined && gameId === WORD_GAME && { edition: deps.wordEdition }),
     };
     const step = engine.create(options, seed, seats, now);
     // The history changes with the accepted deal and nothing else: a refused start threw above (GAMES-22).

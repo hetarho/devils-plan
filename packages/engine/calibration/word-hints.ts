@@ -1,0 +1,185 @@
+// How many hints a Hidden Word stage takes and how it ends, for computer presenters on one score edition (GAMES-16,
+// GAMES-20, T272). Every seat is a computer of the given level, so the figures come from the engine's own bot
+// presenters and guessers with no reference player; the all-bot table is the only place a stage's hint count can be
+// read without a person's timing.
+//
+//   WORD_EDITION=<id> node packages/engine/calibration/word-hints.ts [--matches 200] [--seed 1] [--levels normal] [--seats 3]
+//     [--dir <folder with scores.bin and association.json.gz>] [--bank original]
+//
+// `--dir` plays another 500-answer table (the directional-only study table) under its own edition id. `--bank original`
+// keeps the envelopes to the first 500 answers of the edition, so a 2,012-answer edition is read on the original bank.
+//
+// A stage ends when a hint scores 95% or more (the transition), or at the hint limit when the closest word is shown
+// automatically (the fallback). Matches differ by seed only; the same seeds run on every edition so the comparison
+// pairs the matches. The interval is a 95% percentile bootstrap over matches (10,000 draws, fixed seed).
+
+import { pathToFileURL } from 'node:url';
+import { realpathSync } from 'node:fs';
+import engine, {
+  type WordCompassOptions,
+  type WordCompassState,
+} from '../src/games/word-compass.ts';
+import type { SeatInfo } from '../src/types.ts';
+import { type BotLevel, BOT_LEVEL_IDS, isBotLevel } from '../src/bots.ts';
+import { createRng, int } from '../src/rng.ts';
+import { LEGACY_WORD_EDITION } from '../src/games/word-compass.ts';
+import { setWordData } from '../src/games/word-compass.ts';
+import { type LoadedWordEdition, readWordEdition, registerWordEdition } from './word-data.ts';
+import { wordEditionFromEnv } from './reference-bluff-word.ts';
+
+export interface StageSummary {
+  stages: number;
+  meanHints: number;
+  interval95: [number, number];
+  /** Shares of stages that ended on a hint of 95% or more, and on the automatic closest word. */
+  transition: number;
+  fallback: number;
+}
+
+export interface HintReport {
+  edition: string;
+  level: string;
+  matches: number;
+  seats: number;
+  overall: StageSummary;
+  byStage: Record<string, StageSummary>;
+}
+
+const STEP_CAP = 20_000;
+
+/** Plays one all-computer match and returns the closed stages as `[stage, hints, endedBy]`. */
+export function playStages(
+  seed: number,
+  level: BotLevel,
+  seats: number,
+  edition: string | undefined,
+  exclude: readonly string[] = [],
+): [number, number, 'transition' | 'fallback'][] {
+  const players: SeatInfo[] = Array.from({ length: seats }, (_, index) => ({
+    name: `bot${String(index)}`,
+    bot: true,
+    botDifficulty: level,
+  }));
+  const options: WordCompassOptions & { botDifficulty: string } = {
+    difficulty: '3',
+    botDifficulty: level,
+    ...(edition !== undefined && { edition }),
+    ...(exclude.length > 0 && { exclude }),
+  };
+  let { state, deadline } = engine.create(options, seed, players, 0);
+  let now = 0;
+  const closed: [number, number, 'transition' | 'fallback'][] = [];
+  for (let step = 0; step < STEP_CAP && state.phase !== 'finished'; step += 1) {
+    now = deadline ?? now + 1000;
+    const before = state.phase;
+    ({ state, deadline } = engine.advance(state, now));
+    const game: WordCompassState = state;
+    if (before === 'hints' && game.phase === 'guesses') {
+      const stageHints = game.hints.filter((hint) => hint.stage === game.stage);
+      const last = stageHints.at(-1);
+      closed.push([game.stage, stageHints.length, last?.automatic ? 'fallback' : 'transition']);
+    }
+  }
+  if (state.phase !== 'finished') throw new Error(`match ${String(seed)} did not finish`);
+  return closed;
+}
+
+interface Row {
+  stage: number;
+  hints: number;
+  end: 'transition' | 'fallback';
+  match: number;
+}
+
+function summarize(rows: Row[], matches: number): StageSummary {
+  const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+  const byMatch = Array.from({ length: matches }, (_, match) =>
+    rows.filter((row) => row.match === match).map((row) => row.hints),
+  );
+  const rng = createRng(20261210);
+  const draws = Array.from({ length: 10_000 }, () => {
+    const picked = Array.from({ length: matches }, () => byMatch[int(rng, 0, matches - 1)] ?? []);
+    return mean(picked.flat());
+  }).sort((a, b) => a - b);
+  return {
+    stages: rows.length,
+    meanHints: mean(rows.map((row) => row.hints)),
+    interval95: [draws[250] ?? NaN, draws[9749] ?? NaN],
+    transition: rows.filter((row) => row.end === 'transition').length / rows.length,
+    fallback: rows.filter((row) => row.end === 'fallback').length / rows.length,
+  };
+}
+
+export function hintReport(
+  edition: string | undefined,
+  level: BotLevel,
+  matches: number,
+  seed: number,
+  seats: number,
+  { dir, bank }: { dir?: string | undefined; bank?: string | undefined } = {},
+): HintReport {
+  let id = edition;
+  let loaded: LoadedWordEdition;
+  if (dir !== undefined) {
+    id = `table:${dir}`;
+    loaded = readWordEdition(LEGACY_WORD_EDITION, { dir });
+    setWordData(loaded.data, id);
+  } else loaded = registerWordEdition(edition);
+  const answers = Object.keys(loaded.table.answers);
+  const exclude = bank === 'original' ? answers.slice(500) : [];
+  const rows: Row[] = [];
+  for (let match = 0; match < matches; match += 1) {
+    for (const [stage, hints, end] of playStages(seed + match, level, seats, id, exclude)) {
+      rows.push({ stage, hints, end, match });
+    }
+  }
+  const byStage: Record<string, StageSummary> = {};
+  for (const stage of [...new Set(rows.map((row) => row.stage))].sort()) {
+    byStage[String(stage)] = summarize(
+      rows.filter((row) => row.stage === stage),
+      matches,
+    );
+  }
+  return {
+    edition: `${id ?? 'legacy-500'}${bank === 'original' ? ' (original 500-answer bank)' : ''}`,
+    level,
+    matches,
+    seats,
+    overall: summarize(rows, matches),
+    byStage,
+  };
+}
+
+const given = (value: string | undefined): string | undefined =>
+  value === undefined || value === '' ? undefined : value;
+
+const entry = process.argv[1];
+if (entry && import.meta.url === pathToFileURL(realpathSync(entry)).href) {
+  const flags: Record<string, string> = {
+    matches: '200',
+    seed: '1',
+    levels: 'normal',
+    seats: '3',
+    dir: '',
+    bank: '',
+  };
+  const argv = process.argv.slice(2);
+  for (let index = 0; index < argv.length; index += 2) {
+    const name = (argv[index] ?? '').replace(/^--/, '');
+    if (!(name in flags)) throw new Error(`unknown option ${argv[index] ?? ''}`);
+    flags[name] = argv[index + 1] ?? '';
+  }
+  const levels = (flags.levels ?? '').split(',');
+  if (!levels.every(isBotLevel)) throw new Error(`levels are ${BOT_LEVEL_IDS.join(', ')}`);
+  const reports = levels.map((level) =>
+    hintReport(
+      wordEditionFromEnv(),
+      level,
+      Number(flags.matches),
+      Number(flags.seed),
+      Number(flags.seats),
+      { dir: given(flags.dir), bank: given(flags.bank) },
+    ),
+  );
+  console.log(JSON.stringify(reports, null, 1));
+}

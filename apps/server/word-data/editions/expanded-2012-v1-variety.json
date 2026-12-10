@@ -1,0 +1,103 @@
+{
+ "baseline": {
+  "answers": 500,
+  "per_secret_95_quantiles_min_q25_median_q75_q90_max": [
+   0.0,
+   1.0,
+   2.0,
+   4.0,
+   9.0,
+   56.0
+  ],
+  "mean_per_secret": 3.712,
+  "secrets_without_95 (hints run to the automatic closest word)": 59,
+  "reviewed_clues": {
+   "answers": 12,
+   "opening": 0,
+   "decisive": 0,
+   "no_decisive_95": 12,
+   "no_bot_95": 60
+  }
+ },
+ "directional": {
+  "answers": 500,
+  "per_secret_95_quantiles_min_q25_median_q75_q90_max": [
+   0.0,
+   4.0,
+   9.0,
+   19.0,
+   34.0,
+   129.0
+  ],
+  "mean_per_secret": 14.786,
+  "secrets_without_95 (hints run to the automatic closest word)": 24,
+  "reviewed_clues": {
+   "answers": 12,
+   "opening": 0,
+   "decisive": 4,
+   "no_decisive_95": 10,
+   "no_bot_95": 26
+  },
+  "against baseline": {
+   "shared_secrets": 500,
+   "qualifying_cells_gained": 5618,
+   "qualifying_cells_lost": 81,
+   "secrets_with_a_gain": 455,
+   "secrets_with_a_loss": 72
+  }
+ },
+ "selected500": {
+  "answers": 500,
+  "per_secret_95_quantiles_min_q25_median_q75_q90_max": [
+   0.0,
+   1.75,
+   4.0,
+   9.0,
+   15.0,
+   74.0
+  ],
+  "mean_per_secret": 6.776,
+  "secrets_without_95 (hints run to the automatic closest word)": 63,
+  "reviewed_clues": {
+   "answers": 12,
+   "opening": 0,
+   "decisive": 2,
+   "no_decisive_95": 11,
+   "no_bot_95": 66
+  },
+  "against baseline": {
+   "shared_secrets": 500,
+   "qualifying_cells_gained": 1836,
+   "qualifying_cells_lost": 304,
+   "secrets_with_a_gain": 364,
+   "secrets_with_a_loss": 214
+  }
+ },
+ "selected": {
+  "answers": 2012,
+  "per_secret_95_quantiles_min_q25_median_q75_q90_max": [
+   0.0,
+   1.0,
+   3.0,
+   6.0,
+   13.0,
+   92.0
+  ],
+  "mean_per_secret": 5.192842942345925,
+  "secrets_without_95 (hints run to the automatic closest word)": 469,
+  "reviewed_clues": {
+   "answers": 1524,
+   "opening": 494,
+   "decisive": 375,
+   "no_decisive_95": 1209,
+   "no_bot_95": 485
+  },
+  "against baseline": {
+   "shared_secrets": 500,
+   "qualifying_cells_gained": 1836,
+   "qualifying_cells_lost": 304,
+   "secrets_with_a_gain": 364,
+   "secrets_with_a_loss": 214
+  }
+ }
+}

@@ -212,11 +212,18 @@ export function createPiggyReference(_seat: number, seed: number): Reference {
 // ---- Hidden Word ----------------------------------------------------------------------------------------------------
 
 /**
+ * The edition a calibration run plays: `WORD_EDITION=<id>` names one (T272), and without it the original 500-answer
+ * table stays the baseline of every recorded figure.
+ */
+export const wordEditionFromEnv = (): string | undefined =>
+  process.env.WORD_EDITION === '' ? undefined : process.env.WORD_EDITION;
+
+/**
  * Loads a match's word data once and hands it to the engine (`setWordData`). The Hidden Word adapter calls it
  * before the first match; the reference reads the same data for the public similarity of two words. The edition
  * is the match's own, the original one by default, and an edition that is not there is refused (calibration/word-data.ts).
  */
-export function loadWordData(edition?: string): { table: WordTable; data: WordData } {
+export function loadWordData(edition = wordEditionFromEnv()): { table: WordTable; data: WordData } {
   const { table, data } = registerWordEdition(edition);
   return { table, data };
 }
