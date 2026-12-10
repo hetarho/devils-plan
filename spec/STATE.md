@@ -32,16 +32,12 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T348 | Mystery Market: format view numbers with one cached Korean number formatter | ARCH | - | todo | - |
-| T350 | Engine shared/: one home for the board view types and the `at` helper | ARCH | - | todo | engine-shared |
-| T351 | Engine shared/: move the symmetry and fence-puzzle modules into their games' folders | ARCH | - | todo | engine-shared |
-| T352 | Hidden Word engine: move the word-data edition registry out of the rules file | ARCH | - | todo | - |
 | T354 | Engine: a display-only entry point for the web and contracts, checked by lint | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| cohesion | 6 | 10 | 5 | 5 | 1 | 0 | 4 | 2026-12-10T19:36:34.378Z | [history](work/cohesion.json) |
+| cohesion | 6 | 10 | 9 | 1 | 0 | 0 | 1 | 2026-12-10T19:49:53.358Z | [history](work/cohesion.json) |
 
 ## next
 - inspect work board for remaining tasks

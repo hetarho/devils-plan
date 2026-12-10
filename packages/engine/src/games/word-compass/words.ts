@@ -1,0 +1,115 @@
+import { required } from '../shared/required.ts';
+
+export const THRESHOLD = 95;
+
+// ---- the word data ------------------------------------------------------------------------------------------------
+
+/** The parsed association file: the noun vocabulary and, per envelope word, its closest hints and a bot shortlist. */
+export interface WordTable {
+  words: readonly string[];
+  answers: Readonly<Record<string, { nearest: readonly number[]; botHints?: readonly number[] }>>;
+}
+
+/** A word table with its score rows: `byte(hint, column)` is the half-point similarity of vocabulary word `hint`. */
+export interface WordData extends WordTable {
+  /** Half-percent steps, 0–200, of vocabulary word `hint` against the answer in column `column` of `answers`. */
+  byte(hint: number, column: number): number;
+}
+
+interface WordIndex {
+  data: WordData;
+  wordIndex: Map<string, number>;
+  answerWords: string[];
+  answerColumns: Map<string, number>;
+  /** The answers a new game may deal, worked out at the first deal on the edition. */
+  dealable?: readonly string[];
+}
+
+/** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
+export const LEGACY_WORD_EDITION = 'legacy-500';
+
+/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272). */
+export const CURRENT_WORD_EDITION = 'expanded-2012-v2';
+
+// Each loaded edition is kept beside the others by id; a match names its edition once, at its deal, and every later
+// read goes through that id. Nothing here is "the active edition", so matches of two editions can run side by side.
+const editions = new Map<string, WordIndex>();
+
+/**
+ * Hands the engine one edition of its word data; the server calls it once per edition at boot, a test before its first
+ * match. Without an id it is the original edition. Loading an id again replaces that edition only.
+ */
+export function setWordData(data: WordData, edition: string = LEGACY_WORD_EDITION): void {
+  const answerWords = Object.keys(data.answers);
+  editions.set(edition, {
+    data,
+    wordIndex: new Map(data.words.map((word, index) => [word, index])),
+    answerWords,
+    answerColumns: new Map(answerWords.map((word, column) => [word, column])),
+  });
+}
+
+// A new game on an edition after the original deals only answers with at least this many other vocabulary words at
+// THRESHOLD or more, so a presenter has clues that start the guessing (GAMES-22, owner 261210). The original table
+// keeps its whole bank, so the version-4 records still replay.
+const DEALABLE_WORDS = 5;
+
+export function dealableWords(edition: string, index: WordIndex): readonly string[] {
+  if (edition === LEGACY_WORD_EDITION) return index.answerWords;
+  // `nearest` runs from the closest word down, so it is read only until the first word under the threshold.
+  index.dealable ??= index.answerWords.filter((answer, column) => {
+    const own = index.wordIndex.get(answer);
+    let count = 0;
+    for (const hint of required(index.data.answers[answer], 'answer').nearest) {
+      if (hint === own) continue;
+      if (index.data.byte(hint, column) < THRESHOLD * 2) return false;
+      count += 1;
+      if (count >= DEALABLE_WORDS) return true;
+    }
+    return false;
+  });
+  return index.dealable;
+}
+
+/** The answers a new game on the loaded edition may deal (GAMES-22). */
+export const dealableAnswers = (edition: string): readonly string[] => {
+  const found = editions.get(edition);
+  if (!found) throw new Error(`Hidden Word score edition ${edition} is not loaded`);
+  return dealableWords(edition, found);
+};
+
+/** Whether the edition's data is loaded, so a caller can refuse a start or a restore naming one that is not. */
+export const hasWordEdition = (edition: string): boolean => editions.has(edition);
+
+/** Word data over the whole score matrix, one row per vocabulary word and one byte per answer, in answer order. */
+export const wordDataFrom = (table: WordTable, scores: Uint8Array): WordData => {
+  const width = Object.keys(table.answers).length;
+  return { ...table, byte: (hint, column) => scores[hint * width + column] ?? 0 };
+};
+
+/** The edition a match plays with: its own pin, or the original for a game saved before the pin existed. */
+export const editionOf = (game: { edition?: string | undefined }): string =>
+  game.edition ?? LEGACY_WORD_EDITION;
+
+// An edition that is not loaded is refused, never replaced by another: the scores would no longer be the match's own.
+export const data = (game: { edition?: string | undefined }): WordIndex => {
+  const edition = editionOf(game);
+  const found = editions.get(edition);
+  if (!found) throw new Error(`Hidden Word score edition ${edition} is not loaded`);
+  return found;
+};
+
+/** The similarity of a hint to the hidden word, 0–100 in half points. */
+export function similarity(
+  game: { edition?: string | undefined },
+  secret: string,
+  hint: string,
+): number {
+  const { data: source, wordIndex, answerColumns } = data(game);
+  return (
+    source.byte(
+      required(wordIndex.get(hint), 'hint word'),
+      required(answerColumns.get(secret), 'answer word'),
+    ) / 2
+  );
+}

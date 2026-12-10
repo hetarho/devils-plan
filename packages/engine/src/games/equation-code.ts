@@ -24,6 +24,9 @@ import {
   type RankedSeat,
 } from './shared/private.ts';
 import { required } from './shared/required.ts';
+import type { ViewBoard, ViewCell } from './shared/private.ts';
+
+export type { ViewBoard, ViewCell } from './shared/private.ts';
 
 export const ENGINE_VERSION = 3;
 
@@ -82,15 +85,6 @@ export interface EquationOptions {
   difficulty?: string | undefined;
   botDifficulty?: string | undefined;
   rounds?: number | undefined;
-}
-
-export type ViewCell = Record<string, unknown>;
-export interface ViewBoard {
-  label: string;
-  columns: number;
-  cells: ViewCell[];
-  style?: string | undefined;
-  keep?: boolean;
 }
 
 export interface EquationView {

@@ -5,6 +5,7 @@
 // the shortest route and the colours on offer come from the level table (GAMES-10), 7×7, six cells and fourteen
 // colours at step 5.
 
+import { at } from './shared/required.ts';
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
 import { levelValues, type GameLevel } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
@@ -168,11 +169,6 @@ const action = (label: string, type: string, data: Record<string, unknown> = {})
   action: { type, ...data },
 });
 const format = (seat: LinkSeat) => `${seat.name}${seat.bot ? ' (봇)' : ''}`;
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 const last = <T>(values: readonly T[]): T => at(values, values.length - 1);
 const isIndex = (index: unknown, length: number): index is number =>
   Number.isInteger(index) && (index as number) >= 0 && (index as number) < length;

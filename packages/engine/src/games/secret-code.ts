@@ -24,7 +24,7 @@ import {
   type PrivateSeat,
 } from './shared/private.ts';
 import { required } from './shared/required.ts';
-import type { ViewBoard, ViewCell } from './memory-hands.ts';
+import type { ViewBoard, ViewCell } from './shared/private.ts';
 
 export const ENGINE_VERSION = 4;
 

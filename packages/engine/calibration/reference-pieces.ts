@@ -40,7 +40,7 @@ import {
   type PlacedPiece,
   type Pose,
   type Pt,
-} from '../src/games/shared/symmetry-rules.ts';
+} from '../src/games/symmetric/symmetry-rules.ts';
 import type { Millis } from '../src/types.ts';
 import type { Plan, Reference } from './harness.ts';
 import { randomSource, type Random } from './random.ts';
