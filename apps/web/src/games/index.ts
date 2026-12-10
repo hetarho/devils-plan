@@ -1,4 +1,4 @@
-import { GAMES } from '@archive/engine';
+import { GAMES } from '@archive/engine/display';
 
 // Which screen draws each catalogue game. Every game the server drives with boards, cells and controls uses the
 // generic match renderer; the games with a screen of their own get a stub here until their screen task replaces

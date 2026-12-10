@@ -6,7 +6,7 @@ import {
   HEAVY_ID,
   ROULETTE_ID,
   WALL_ID,
-} from '@archive/engine';
+} from '@archive/engine/display';
 import { z } from 'zod';
 import { GAME_VIEWS } from './games/index.ts';
 import { matchViewSchema } from './match-view.ts';

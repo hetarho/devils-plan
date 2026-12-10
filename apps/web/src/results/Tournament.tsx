@@ -1,6 +1,6 @@
 import { ThemeImage } from '../themes/ThemeImage.tsx';
 import type { RoomView } from '@archive/contracts';
-import { GAME_BY_ID } from '@archive/engine';
+import { GAME_BY_ID } from '@archive/engine/display';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Session } from '../net/session.ts';
@@ -27,7 +27,7 @@ import {
   zones,
 } from './tournament-model.ts';
 import type { Announcement, TourGame } from './tournament-model.ts';
-import type { LogEntry, TournamentStage } from '@archive/engine';
+import type { LogEntry, TournamentStage } from '@archive/engine/display';
 
 // The tournament board between two matches (stage "interlude", PLAY-7): the day, the next stage and its stakes,
 // the last result, who stands in which house, and the log. Ported from the legacy tournament-view.js.

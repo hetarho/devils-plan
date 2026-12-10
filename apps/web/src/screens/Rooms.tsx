@@ -1,5 +1,5 @@
 import type { RoomMode, RoomSummary } from '@archive/contracts';
-import { STARTING_PIECES } from '@archive/engine';
+import { STARTING_PIECES } from '@archive/engine/display';
 import { useEffect, useRef, useState } from 'react';
 import { NET_CONFIG } from '../net/config.ts';
 import { RoomRequestError } from '../net/rooms-api.ts';

@@ -1,7 +1,7 @@
 import { AI_BOTS } from '@archive/contracts';
 import type { AiBot, RoomView } from '@archive/contracts';
-import { BOT_LEVELS, PIECE_BONUS } from '@archive/engine';
-import type { BotLevel } from '@archive/engine';
+import { BOT_LEVELS, PIECE_BONUS } from '@archive/engine/display';
+import type { BotLevel } from '@archive/engine/display';
 import { useState } from 'react';
 import type { Session } from '../net/session.ts';
 import {

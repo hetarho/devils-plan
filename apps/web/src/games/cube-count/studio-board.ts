@@ -18,7 +18,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { DIFFICULTIES } from '@archive/engine';
+import { DIFFICULTIES } from '@archive/engine/display';
 import type { CubeBoard } from '../../match/match-view.ts';
 import { ROTATION_MS, columnsOf, extentOf } from './cube-geometry.ts';
 import type { Board } from './cube-geometry.ts';
