@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T18:43:51.505Z",
-  "sourceCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
+  "snapshotAt": "2026-12-10T18:45:26.268Z",
+  "sourceCommit": "9aff94a56abc40fd926c53371f094f2c91fa9cbe",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -382,10 +382,10 @@
   },
   "summary": {
     "total": 10,
-    "completed": 1,
-    "remaining": 9,
+    "completed": 2,
+    "remaining": 8,
     "running": 0,
-    "review": 4,
+    "review": 3,
     "blocked": 5,
     "unassigned": 0
   },
@@ -433,12 +433,6 @@
       "title": "Match renderer: move the 하나와 스물, 외로운 숫자 and Draw Limit code out of match-view.ts",
       "dep": [],
       "status": "approved"
-    },
-    {
-      "id": "T356",
-      "title": "Match art: move per-game art rules out of match-art.ts into the games' folders",
-      "dep": [],
-      "status": "reviewing"
     },
     {
       "id": "T357",
@@ -745,6 +739,8 @@
       "submittedBase": "d18a9bc734ca13690a816e99681b50a9a939c449",
       "submissionId": "ae7a4e74-98e8-4a42-8bdc-fd0bdd87670c",
       "submittedAt": "2026-12-10T18:43:24.776Z",
+      "integratedCommit": "9aff94a56abc40fd926c53371f094f2c91fa9cbe",
+      "integratedAt": "2026-12-10T18:45:20.962Z",
       "risk": null,
       "agentChecks": [
         {
@@ -855,6 +851,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-10T18:43:24.236Z",
           "finishedAt": "2026-12-10T18:43:24.637Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T18:43:53.625Z",
+          "finishedAt": "2026-12-10T18:45:20.701Z"
         }
       ]
     },
@@ -1020,7 +1023,7 @@
       "contributors": [
         "69b81386-ebfd-40b0-80ae-29515a156a0b/worker-4"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-10T18:40:15.513Z",
       "startCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
@@ -1062,17 +1065,24 @@
         "slot": 2,
         "provider": "codex",
         "model": "gpt-6-luna",
-        "status": "running",
-        "startedAt": "2026-12-10T18:42:24.129Z"
+        "status": "finished",
+        "startedAt": "2026-12-10T18:42:24.129Z",
+        "finishedAt": "2026-12-10T18:45:24.298Z",
+        "error": null,
+        "summary": "코드 대조 결과 게임별 제어·셀 아트 규칙과 공통 envelope/buzz 및 word-compass 처리가 유지됩니다. worker 기록에는 web Vitest 277개, ESLint, typecheck 통과가 남아 있으며, 최종 통합 gate는 coordinator host에 맡깁니다."
       },
       "review": {
         "id": "2cb1b57f-1595-4b9c-a142-e2877deaef4e",
         "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-2",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "코드 대조 결과 게임별 제어·셀 아트 규칙과 공통 envelope/buzz 및 word-compass 처리가 유지됩니다. worker 기록에는 web Vitest 277개, ESLint, typecheck 통과가 남아 있으며, 최종 통합 gate는 coordinator host에 맡깁니다.",
+        "findings": [],
         "commit": "70d336f47a45a9a248146834fe13bf18573d3093",
         "baseCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
         "submissionId": "5a854c78-22f5-4343-b898-cc43a82e77c9",
-        "createdAt": "2026-12-10T18:42:21.742Z"
+        "createdAt": "2026-12-10T18:42:21.742Z",
+        "finishedAt": "2026-12-10T18:45:24.285Z"
       },
       "steps": [
         {
@@ -4807,6 +4817,104 @@
       "group": "cohesion",
       "attemptId": "69770570-dce3-416e-b18a-c6b86c1ca2b8",
       "taskId": "T353",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 458,
+      "at": "2026-12-10T18:45:20.779Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "69770570-dce3-416e-b18a-c6b86c1ca2b8",
+      "taskId": "T353",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T18:43:53.625Z",
+            "finishedAt": "2026-12-10T18:45:20.701Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 459,
+      "at": "2026-12-10T18:45:20.962Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "69770570-dce3-416e-b18a-c6b86c1ca2b8",
+      "taskId": "T353",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9aff94a56abc40fd926c53371f094f2c91fa9cbe",
+        "integratedAt": "2026-12-10T18:45:20.962Z"
+      }
+    },
+    {
+      "sequence": 460,
+      "at": "2026-12-10T18:45:24.285Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2cb1b57f-1595-4b9c-a142-e2877deaef4e",
+          "owner": "69b81386-ebfd-40b0-80ae-29515a156a0b/reviewer-2",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "코드 대조 결과 게임별 제어·셀 아트 규칙과 공통 envelope/buzz 및 word-compass 처리가 유지됩니다. worker 기록에는 web Vitest 277개, ESLint, typecheck 통과가 남아 있으며, 최종 통합 gate는 coordinator host에 맡깁니다.",
+          "findings": [],
+          "commit": "70d336f47a45a9a248146834fe13bf18573d3093",
+          "baseCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
+          "submissionId": "5a854c78-22f5-4343-b898-cc43a82e77c9",
+          "createdAt": "2026-12-10T18:42:21.742Z",
+          "finishedAt": "2026-12-10T18:45:24.285Z"
+        }
+      }
+    },
+    {
+      "sequence": 461,
+      "at": "2026-12-10T18:45:24.298Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "8eb3530e-83cf-4f4a-8205-c560ef84668d",
+          "runner": "69b81386-ebfd-40b0-80ae-29515a156a0b",
+          "role": "reviewer",
+          "slot": 2,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-12-10T18:42:24.129Z",
+          "finishedAt": "2026-12-10T18:45:24.298Z",
+          "error": null,
+          "summary": "코드 대조 결과 게임별 제어·셀 아트 규칙과 공통 envelope/buzz 및 word-compass 처리가 유지됩니다. worker 기록에는 web Vitest 277개, ESLint, typecheck 통과가 남아 있으며, 최종 통합 gate는 coordinator host에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 462,
+      "at": "2026-12-10T18:45:24.330Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "c75d3a9b-1151-4249-805f-20ffe5a4a9f7",
+      "taskId": "T356",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
