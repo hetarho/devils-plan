@@ -21,9 +21,11 @@ export type GradationTable = ContractTable;
 export type GradationPhase = GradationTable['phase'];
 
 /** The match view of the game: the contract's turn key and phase around the picture table. */
-export type GradationView = Pick<ContractView, 'title' | 'phase' | 'dueAt' | 'help'> & {
+export type GradationView = Pick<ContractView, 'title' | 'phase' | 'dueAt'> & {
   /** Web-only: the match turn key of the loose match view, not in the game payload. */
   turn: string;
+  /** Web-only optionality: gradation.ts `help: z.string()` is required in the schema. */
+  help?: string;
   table: GradationTable;
 };
 
