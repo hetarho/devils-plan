@@ -191,4 +191,3 @@ export function loneNumberDock(
   dock.append(handLabel, hand, waiting, keep);
   return dock;
 }
-
