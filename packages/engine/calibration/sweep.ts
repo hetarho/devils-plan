@@ -87,7 +87,9 @@ export const sweep = async (options: SweepOptions, io: SweepIo): Promise<boolean
   // Fail on a bad pattern before anything is written.
   substitute(text, options.match, options.values[0] ?? '');
   if (!io.isClean(options.file)) {
-    throw new Error(`${options.file} has uncommitted changes; commit or discard them first`);
+    throw new Error(
+      `${options.file} is untracked, outside the repository or has uncommitted changes; only a clean tracked file can be swept`,
+    );
   }
   let ok = true;
   try {
@@ -111,32 +113,47 @@ export const sweep = async (options: SweepOptions, io: SweepIo): Promise<boolean
   return ok;
 };
 
-const realIo = (onChild: (child: ChildProcess | null) => void): SweepIo => ({
+/** True only for a file git tracks, inside the repository at `cwd`, with no uncommitted change. A git failure, such as
+ *  a path outside the repository, or an untracked file counts as not clean, so the sweep refuses it. */
+export const isTrackedAndClean = (file: string, cwd = process.cwd()): boolean => {
+  const git = (...args: string[]) => spawnSync('git', args, { cwd, encoding: 'utf8' });
+  const tracked = git('ls-files', '--error-unmatch', '--', file);
+  if (tracked.status !== 0) return false;
+  const status = git('status', '--porcelain', '--', file);
+  return status.status === 0 && status.stdout.trim() === '';
+};
+
+/** Run `node <script> <args>` in a child process and collect its output. */
+export const runNode = (
+  script: string,
+  args: string[],
+  onChild: (child: ChildProcess | null) => void = () => undefined,
+): Promise<RunResult> =>
+  new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+    onChild(child);
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk: Buffer) => (stdout += chunk.toString()));
+    child.stderr.on('data', (chunk: Buffer) => (stderr += chunk.toString()));
+    child.on('error', reject);
+    child.on('close', (code) => {
+      onChild(null);
+      resolve({ code, stdout, stderr });
+    });
+  });
+
+/** The sweep's file access, clock and output, with the file and the child process left to the caller. */
+export const fileIo = (
+  run: SweepIo['run'],
+  isClean: SweepIo['isClean'] = (file) => isTrackedAndClean(file),
+): SweepIo => ({
   read: (file) => readFileSync(file),
   write: (file, data) => {
     writeFileSync(file, data);
   },
-  isClean: (file) =>
-    spawnSync('git', ['status', '--porcelain', '--', file], { encoding: 'utf8' }).stdout.trim() ===
-    '',
-  run: (args) =>
-    new Promise((resolve, reject) => {
-      const child = spawn(
-        process.execPath,
-        [fileURLToPath(new URL('./simulate.ts', import.meta.url)), ...args],
-        { stdio: ['ignore', 'pipe', 'pipe'] },
-      );
-      onChild(child);
-      let stdout = '';
-      let stderr = '';
-      child.stdout.on('data', (chunk: Buffer) => (stdout += chunk.toString()));
-      child.stderr.on('data', (chunk: Buffer) => (stderr += chunk.toString()));
-      child.on('error', reject);
-      child.on('close', (code) => {
-        onChild(null);
-        resolve({ code, stdout, stderr });
-      });
-    }),
+  isClean,
+  run,
   now: () => performance.now(),
   log: (line) => {
     console.log(line);
@@ -146,7 +163,8 @@ const realIo = (onChild: (child: ChildProcess | null) => void): SweepIo => ({
 const main = async (argv: string[]) => {
   const options = parseSweepArgs(argv);
   let child: ChildProcess | null = null;
-  const io = realIo((next) => (child = next));
+  const simulate = fileURLToPath(new URL('./simulate.ts', import.meta.url));
+  const io = fileIo((args) => runNode(simulate, args, (next) => (child = next)));
   const original = io.read(options.file);
   const stop = (signal: NodeJS.Signals, code: number) =>
     process.once(signal, () => {

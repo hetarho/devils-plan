@@ -1,7 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
 import {
+  fileIo,
+  isTrackedAndClean,
   parseSweepArgs,
   resultRows,
+  runNode,
   substitute,
   sweep,
   type RunResult,
@@ -85,7 +92,7 @@ describe('calibration sweep', () => {
 
   it('refuses a dirty file and a bad pattern without writing', async () => {
     const dirty = fakeIo([], false);
-    await expect(sweep(options(['30']), dirty.io)).rejects.toThrow('uncommitted');
+    await expect(sweep(options(['30']), dirty.io)).rejects.toThrow('clean tracked file');
     expect(dirty.seen).toEqual([]);
     const bad = fakeIo([]);
     await expect(sweep({ ...options(['30']), match: 'NOPE (\\d+)' }, bad.io)).rejects.toThrow();
@@ -116,5 +123,91 @@ describe('calibration sweep', () => {
       'beginner 1%',
       'normal 2%',
     ]);
+  });
+});
+
+// The same logic on real temporary files, with a real child process and a real git repository.
+describe('calibration sweep on temporary files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'sweep-'));
+  afterAll(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+  const repo = join(root, 'repo');
+  const outside = join(root, 'outside');
+  mkdirSync(repo);
+  mkdirSync(outside);
+  const git = (...args: string[]) =>
+    execFileSync(
+      'git',
+      ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args],
+      {
+        cwd: repo,
+        stdio: 'ignore',
+      },
+    );
+  const target = join(repo, 'knob.ts');
+  const child = join(repo, 'child.mjs');
+  const bytes = Buffer.from(SOURCE);
+  writeFileSync(target, bytes);
+  // The child reports what the target holds while it runs, then fails.
+  writeFileSync(
+    child,
+    `import { readFileSync } from 'node:fs';
+console.error(readFileSync(${JSON.stringify(target)}, 'utf8').match(/LIMIT = (\\d+)/)[1]);
+process.exit(3);`,
+  );
+  git('init', '-q');
+  git('add', 'knob.ts');
+  git('commit', '-q', '-m', 'init');
+  const clean = (file: string) => isTrackedAndClean(file, repo);
+  const sweepOptions = (file: string, values: string[]) => ({
+    file,
+    match: MATCH,
+    values,
+    simulateArgs: [],
+  });
+
+  it('writes each value on disk, survives a failing child and restores the original bytes', async () => {
+    const lines: string[] = [];
+    const io = {
+      ...fileIo((args) => runNode(child, args), clean),
+      log: (line: string) => lines.push(line),
+    };
+    expect(await sweep(sweepOptions(target, ['55', '70']), io)).toBe(false);
+    expect(lines[0]).toMatch(/^55 {2}FAILED exit 3 55 /);
+    expect(lines[1]).toMatch(/^70 {2}FAILED exit 3 70 /);
+    expect(lines[2]).toBe(`restored ${target}`);
+    expect(readFileSync(target).equals(bytes)).toBe(true);
+  });
+
+  it('refuses zero and two matches on the real file without touching it', async () => {
+    const io = fileIo((args) => runNode(child, args), clean);
+    await expect(
+      sweep({ ...sweepOptions(target, ['1']), match: 'NOPE (\\d+)' }, io),
+    ).rejects.toThrow('0 times');
+    await expect(
+      sweep({ ...sweepOptions(target, ['1']), match: 'const \\w = (\\d+)' }, io),
+    ).rejects.toThrow('2 times');
+    expect(readFileSync(target).equals(bytes)).toBe(true);
+  });
+
+  it('refuses a path outside the repository, an untracked file and a changed file', async () => {
+    const io = fileIo((args) => runNode(child, args), clean);
+    const stray = join(outside, 'stray.ts');
+    writeFileSync(stray, SOURCE);
+    expect(clean(stray)).toBe(false);
+    await expect(sweep(sweepOptions(stray, ['55']), io)).rejects.toThrow('clean tracked file');
+    expect(readFileSync(stray, 'utf8')).toBe(SOURCE);
+
+    const untracked = join(repo, 'untracked.ts');
+    writeFileSync(untracked, SOURCE);
+    expect(clean(untracked)).toBe(false);
+
+    writeFileSync(target, SOURCE + '// edit\n');
+    expect(clean(target)).toBe(false);
+    await expect(sweep(sweepOptions(target, ['55']), io)).rejects.toThrow('clean tracked file');
+    expect(readFileSync(target, 'utf8')).toBe(SOURCE + '// edit\n');
+    writeFileSync(target, bytes);
+    expect(clean(target)).toBe(true);
   });
 });
