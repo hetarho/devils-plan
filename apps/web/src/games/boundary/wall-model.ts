@@ -7,13 +7,21 @@ import type { WallGoView } from '@archive/contracts';
 // Ported from the legacy wall-view.js; the wording is the legacy wording. The room view checks this payload at
 // the socket (packages/contracts/src/games/boundary.ts); this is the shape the screen reads.
 
-/** The contract view with `size` kept a number: boundary.ts `size: z.literal(7)` is narrower than the web reads. */
-export type WallView = Omit<WallGoView, 'size'> & { size: number };
-export type Kind = WallView['setupKinds'][number];
-export type Pawn = WallView['pieces'][number];
-export type Seat = WallView['seats'][number];
-export type Standing = NonNullable<WallView['standings']>[number];
-export type Move = WallView['moves'][number];
+/**
+ * The contract view, with the web's own types kept for the fields the schema types differently (boundary.ts):
+ * `size` (`z.literal(7)`), `round` (`z.int().min(1).max(2)`, a plain number) and each seat without its optional
+ * `botDifficulty` (`botLevel.optional()`), which this screen never read.
+ */
+export type WallView = Omit<WallGoView, 'size' | 'round' | 'seats'> & {
+  size: number;
+  round: 1 | 2;
+  seats: Seat[];
+};
+export type Kind = WallGoView['setupKinds'][number];
+export type Pawn = WallGoView['pieces'][number];
+export type Seat = Omit<WallGoView['seats'][number], 'botDifficulty'>;
+export type Standing = NonNullable<WallGoView['standings']>[number];
+export type Move = WallGoView['moves'][number];
 
 /** The board while the first round's areas are on show, before the one-on-one is drawn. */
 export type Shown = Omit<WallView, 'phase'> & { phase: WallView['phase'] | 'recap' };
