@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../test/fixtures/shared/symmetry-sets.json' with { type: 'json' };
-import { required } from './required.ts';
+import { required } from '../shared/required.ts';
 import { BENCH, judge, placedOutline, type PlacedPiece, type Pt } from './symmetry-rules.ts';
 import {
   EASIER_GREEN_SETS,

@@ -20,7 +20,7 @@ import {
   type RaceOptions,
   type RaceSeat,
 } from './shared/race.ts';
-import { dealFence, type Clue } from './shared/fence-puzzle.ts';
+import { dealFence, type Clue } from './loop-fence/fence-puzzle.ts';
 
 export type { Clue };
 

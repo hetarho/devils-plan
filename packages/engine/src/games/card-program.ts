@@ -3,6 +3,7 @@
 // face-up card on top of their order. Bringing the big piece into the rival camp or taking the rival's big
 // piece wins a round; two round wins end the match.
 
+import { at } from './shared/required.ts';
 import { atLeast, botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
 import type { GameLevel } from '../levels.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
@@ -185,11 +186,6 @@ const action = (label: string, type: string, data: Record<string, unknown> = {})
   action: { type, ...data },
 });
 const format = (seat: JanggiSeat) => `${seat.name}${seat.bot ? ' (봇)' : ''}`;
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 const isIndex = (index: unknown, length: number): index is number =>
   Number.isInteger(index) && (index as number) >= 0 && (index as number) < length;
 const rowCol = (cell: number) =>

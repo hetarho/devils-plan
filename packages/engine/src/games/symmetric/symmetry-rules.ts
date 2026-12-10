@@ -2,7 +2,7 @@
 // independent of screen size; area limits are fractions and angles are degrees. The browser's snap aid is not part
 // of the engine and is ported with the web app.
 
-import { required } from './required.ts';
+import { required } from '../shared/required.ts';
 
 export const BENCH = { width: 480, height: 390 } as const;
 export const SYMMETRY_LIMITS = {

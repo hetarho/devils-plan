@@ -12,6 +12,7 @@
 //   equation each seat still in secretly marks 하이, 로우 or 스윙 and submits its equation within 90 seconds
 //   reveal   everything is public and the pot is paid
 
+import { at } from './shared/required.ts';
 import { botLevel, levelTable, type BotLevel } from '../bots.ts';
 import { createRng, int, shuffle, type RngState } from '../rng.ts';
 import type { GameEngine, Millis, SeatInfo, Step, Viewer } from '../types.ts';
@@ -64,12 +65,6 @@ export type HiLoPhase = 'bet' | 'discard' | 'equation' | 'reveal' | 'finished';
 
 const TARGET: Record<Side, number> = { high: HI_LO.highTarget, low: HI_LO.lowTarget };
 const OPERATORS: readonly string[] = ['plus', 'minus', 'multiply', 'divide'];
-
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 
 // ── cards and equations ──────────────────────────────────────────────────────────────────────────────────────
 

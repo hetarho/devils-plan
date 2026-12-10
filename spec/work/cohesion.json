@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-10T19:44:16.751Z",
-  "sourceCommit": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
+  "snapshotAt": "2026-12-10T19:48:13.090Z",
+  "sourceCommit": "256052d4511a6e2b498cd820d58556cd166a89cb",
   "group": {
     "id": "cohesion",
     "branch": "gusta-session-self-improve-cohesion-de776593",
@@ -454,28 +454,14 @@
   },
   "summary": {
     "total": 10,
-    "completed": 7,
-    "remaining": 3,
+    "completed": 9,
+    "remaining": 1,
     "running": 0,
-    "review": 2,
+    "review": 0,
     "blocked": 1,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T350",
-      "title": "Engine shared/: one home for the board view types and the `at` helper",
-      "dep": [],
-      "lane": "engine-shared",
-      "status": "reviewing"
-    },
-    {
-      "id": "T351",
-      "title": "Engine shared/: move the symmetry and fence-puzzle modules into their games' folders",
-      "dep": [],
-      "lane": "engine-shared",
-      "status": "reviewing"
-    },
     {
       "id": "T354",
       "title": "Engine: a display-only entry point for the web and contracts, checked by lint",
@@ -506,6 +492,8 @@
       "submittedBase": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
       "submissionId": "c87af0d2-63ab-4303-9df4-2ffce5ef2ba3",
       "submittedAt": "2026-12-10T19:42:38.716Z",
+      "integratedCommit": "256052d4511a6e2b498cd820d58556cd166a89cb",
+      "integratedAt": "2026-12-10T19:45:45.110Z",
       "risk": null,
       "agentChecks": [
         {
@@ -600,6 +588,13 @@
           "command": "pnpm run --if-present typecheck && pnpm run format:check && pnpm run lint",
           "startedAt": "2026-12-10T19:42:13.246Z",
           "finishedAt": "2026-12-10T19:42:38.575Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm test",
+          "startedAt": "2026-12-10T19:44:18.702Z",
+          "finishedAt": "2026-12-10T19:45:44.839Z"
         }
       ]
     },
@@ -807,7 +802,7 @@
         "6dd153a4-17c8-4810-891e-0f3d538d287c/worker-1",
         "f4b1ac4d-1b94-4c81-91f3-1f39853d4643/worker-2"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-10T18:39:19.947Z",
       "startCommit": "d18a9bc734ca13690a816e99681b50a9a939c449",
@@ -823,17 +818,35 @@
         "slot": 1,
         "provider": "claude",
         "model": "haiku",
-        "status": "running",
-        "startedAt": "2026-12-10T19:41:47.164Z"
+        "status": "finished",
+        "startedAt": "2026-12-10T19:41:47.164Z",
+        "finishedAt": "2026-12-10T19:48:10.525Z",
+        "error": null,
+        "summary": "T350 and T351 meet their acceptance and the ARCH-7/ARCH-11 constraints. No P1 or P2 findings; two optional P3 clean-ups. The repo-wide grep shows nothing outside the files I list imports the old paths or the view types.\n\n- **T350:** `ViewBoard`/`ViewCell` are defined once, in `shared/private.ts`. The three old definitions were field-for-field identical. `memory-hands.ts` still re-exports them, so `word-compass.ts` is unchanged, and `coin-trace.ts` and `secret-code.ts` now import from `./shared/private.ts`.\n- **T350 `at` helper:** the seven `at` helpers (card-program, color-path, hi-lo, lone-number, hold-bid, magic, vault) were byte-identical, and I checked md5 equality against the new `at` in `shared/required.ts`. It still throws `RangeError('no entry N')`. `market.ts` and the different-bodied `at` in `symmetry-rules.ts` are untouched.\n- **T351:**\n  - `symmetry-rules`, `symmetry-sets` and its test moved to `games/symmetric/`; `fence-puzzle` and its test moved to `games/loop-fence/`.\n  - They show as renames with 99–100% similarity, and the in-file relative imports (`../shared/required.ts`, `../../rng.ts`, the `../../../test/fixtures` JSON path) still resolve.\n  - Every importer is updated: `symmetric.ts`, `loop-fence.ts`, `calibration/reference-pieces.ts`, `fence-steps.test.ts` (including its `vi.mock` path) and `symmetric-steps.test.ts`.\n  - After the move the repo-wide grep shows only new paths, plus history comments and docs.\n- **Rules unchanged:** no `ENGINE_VERSION` line changed, and the change is type-only moves plus an identical helper.\n- **Merge:** the lane forked at `14d6d380`; the base only adds T352 (word-compass), which does not overlap these files.\n- **My checks:** I ran a strict-flag `tsc --noEmit` over the engine's non-test sources, and it reported no errors. `prettier --check` passes on all 24 changed source and test files, and `git diff --check` is clean. I did not typecheck the changed test files or `calibration/reference-pieces.ts` (no node_modules in this worktree); I verified their new import paths by hand.\n- **Worker evidence accepted, not re-run:** engine Vitest 847 passed with 17 skipped, contracts 121 passed, and ESLint, format and typecheck passed. The skips are the pre-existing `GOLDEN_WRITE`-gated record writers. The final `pnpm test` gate stays with the host."
       },
       "review": {
         "id": "4e615807-c290-4aaf-a21c-bcb5be054ef0",
         "owner": "f4b1ac4d-1b94-4c81-91f3-1f39853d4643/reviewer-1",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T350 and T351 meet their acceptance and the ARCH-7/ARCH-11 constraints. No P1 or P2 findings; two optional P3 clean-ups. The repo-wide grep shows nothing outside the files I list imports the old paths or the view types.\n\n- **T350:** `ViewBoard`/`ViewCell` are defined once, in `shared/private.ts`. The three old definitions were field-for-field identical. `memory-hands.ts` still re-exports them, so `word-compass.ts` is unchanged, and `coin-trace.ts` and `secret-code.ts` now import from `./shared/private.ts`.\n- **T350 `at` helper:** the seven `at` helpers (card-program, color-path, hi-lo, lone-number, hold-bid, magic, vault) were byte-identical, and I checked md5 equality against the new `at` in `shared/required.ts`. It still throws `RangeError('no entry N')`. `market.ts` and the different-bodied `at` in `symmetry-rules.ts` are untouched.\n- **T351:**\n  - `symmetry-rules`, `symmetry-sets` and its test moved to `games/symmetric/`; `fence-puzzle` and its test moved to `games/loop-fence/`.\n  - They show as renames with 99–100% similarity, and the in-file relative imports (`../shared/required.ts`, `../../rng.ts`, the `../../../test/fixtures` JSON path) still resolve.\n  - Every importer is updated: `symmetric.ts`, `loop-fence.ts`, `calibration/reference-pieces.ts`, `fence-steps.test.ts` (including its `vi.mock` path) and `symmetric-steps.test.ts`.\n  - After the move the repo-wide grep shows only new paths, plus history comments and docs.\n- **Rules unchanged:** no `ENGINE_VERSION` line changed, and the change is type-only moves plus an identical helper.\n- **Merge:** the lane forked at `14d6d380`; the base only adds T352 (word-compass), which does not overlap these files.\n- **My checks:** I ran a strict-flag `tsc --noEmit` over the engine's non-test sources, and it reported no errors. `prettier --check` passes on all 24 changed source and test files, and `git diff --check` is clean. I did not typecheck the changed test files or `calibration/reference-pieces.ts` (no node_modules in this worktree); I verified their new import paths by hand.\n- **Worker evidence accepted, not re-run:** engine Vitest 847 passed with 17 skipped, contracts 121 passed, and ESLint, format and typecheck passed. The skips are the pre-existing `GOLDEN_WRITE`-gated record writers. The final `pnpm test` gate stays with the host.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/games/equation-code.ts:29, packages/engine/src/games/gradation.ts:29",
+            "message": "T350: both files now re-export `ViewBoard`/`ViewCell` from `./shared/private.ts`, but nothing imports those names from `equation-code.ts` or `gradation.ts`. The acceptance keeps the export only 'if anything outside the file imports them'. Drop these two `export type { … }` lines. Keep the one in `memory-hands.ts:28`, which `word-compass.ts:20` still needs. Optionally repoint `word-compass.ts` to `./shared/private.ts` in a later task, so `memory-hands` can drop its re-export too."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/games/equation-code.ts:27 (also gradation.ts:27, memory-hands.ts:26, coin-trace.ts:21, secret-code.ts:27; `at` import at card-program.ts:6 and the six other files)",
+            "message": "T350, optional tidy-up. The five view-type files now have a second `import type { ViewBoard, ViewCell } from './shared/private.ts'` beside the existing `./shared/private.ts` import block, so the types could be merged into that block as `type ViewBoard, type ViewCell`. The seven new `import { at } from './shared/required.ts'` lines sit above the `../` imports, while these files put their `./shared/…` imports after them. Both are cosmetic and no lint rule fails."
+          }
+        ],
         "commit": "191ace85dbd340d93c01e1031f66fcece5509589",
         "baseCommit": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
         "submissionId": "a81b90ba-856e-43ff-b0c4-0069450e3f71",
-        "createdAt": "2026-12-10T19:41:44.925Z"
+        "createdAt": "2026-12-10T19:41:44.925Z",
+        "finishedAt": "2026-12-10T19:48:10.511Z"
       },
       "steps": [
         {
@@ -10329,6 +10342,127 @@
       "group": "cohesion",
       "attemptId": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
       "taskId": "T348",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 606,
+      "at": "2026-12-10T19:45:44.919Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+      "taskId": "T348",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm test",
+            "startedAt": "2026-12-10T19:44:18.702Z",
+            "finishedAt": "2026-12-10T19:45:44.839Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 607,
+      "at": "2026-12-10T19:45:45.110Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "61f6d1ca-57cf-45fe-b0c7-d5dacfff4050",
+      "taskId": "T348",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "256052d4511a6e2b498cd820d58556cd166a89cb",
+        "integratedAt": "2026-12-10T19:45:45.110Z"
+      }
+    },
+    {
+      "sequence": 608,
+      "at": "2026-12-10T19:48:10.511Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "4e615807-c290-4aaf-a21c-bcb5be054ef0",
+          "owner": "f4b1ac4d-1b94-4c81-91f3-1f39853d4643/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T350 and T351 meet their acceptance and the ARCH-7/ARCH-11 constraints. No P1 or P2 findings; two optional P3 clean-ups. The repo-wide grep shows nothing outside the files I list imports the old paths or the view types.\n\n- **T350:** `ViewBoard`/`ViewCell` are defined once, in `shared/private.ts`. The three old definitions were field-for-field identical. `memory-hands.ts` still re-exports them, so `word-compass.ts` is unchanged, and `coin-trace.ts` and `secret-code.ts` now import from `./shared/private.ts`.\n- **T350 `at` helper:** the seven `at` helpers (card-program, color-path, hi-lo, lone-number, hold-bid, magic, vault) were byte-identical, and I checked md5 equality against the new `at` in `shared/required.ts`. It still throws `RangeError('no entry N')`. `market.ts` and the different-bodied `at` in `symmetry-rules.ts` are untouched.\n- **T351:**\n  - `symmetry-rules`, `symmetry-sets` and its test moved to `games/symmetric/`; `fence-puzzle` and its test moved to `games/loop-fence/`.\n  - They show as renames with 99–100% similarity, and the in-file relative imports (`../shared/required.ts`, `../../rng.ts`, the `../../../test/fixtures` JSON path) still resolve.\n  - Every importer is updated: `symmetric.ts`, `loop-fence.ts`, `calibration/reference-pieces.ts`, `fence-steps.test.ts` (including its `vi.mock` path) and `symmetric-steps.test.ts`.\n  - After the move the repo-wide grep shows only new paths, plus history comments and docs.\n- **Rules unchanged:** no `ENGINE_VERSION` line changed, and the change is type-only moves plus an identical helper.\n- **Merge:** the lane forked at `14d6d380`; the base only adds T352 (word-compass), which does not overlap these files.\n- **My checks:** I ran a strict-flag `tsc --noEmit` over the engine's non-test sources, and it reported no errors. `prettier --check` passes on all 24 changed source and test files, and `git diff --check` is clean. I did not typecheck the changed test files or `calibration/reference-pieces.ts` (no node_modules in this worktree); I verified their new import paths by hand.\n- **Worker evidence accepted, not re-run:** engine Vitest 847 passed with 17 skipped, contracts 121 passed, and ESLint, format and typecheck passed. The skips are the pre-existing `GOLDEN_WRITE`-gated record writers. The final `pnpm test` gate stays with the host.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/games/equation-code.ts:29, packages/engine/src/games/gradation.ts:29",
+              "message": "T350: both files now re-export `ViewBoard`/`ViewCell` from `./shared/private.ts`, but nothing imports those names from `equation-code.ts` or `gradation.ts`. The acceptance keeps the export only 'if anything outside the file imports them'. Drop these two `export type { … }` lines. Keep the one in `memory-hands.ts:28`, which `word-compass.ts:20` still needs. Optionally repoint `word-compass.ts` to `./shared/private.ts` in a later task, so `memory-hands` can drop its re-export too."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/games/equation-code.ts:27 (also gradation.ts:27, memory-hands.ts:26, coin-trace.ts:21, secret-code.ts:27; `at` import at card-program.ts:6 and the six other files)",
+              "message": "T350, optional tidy-up. The five view-type files now have a second `import type { ViewBoard, ViewCell } from './shared/private.ts'` beside the existing `./shared/private.ts` import block, so the types could be merged into that block as `type ViewBoard, type ViewCell`. The seven new `import { at } from './shared/required.ts'` lines sit above the `../` imports, while these files put their `./shared/…` imports after them. Both are cosmetic and no lint rule fails."
+            }
+          ],
+          "commit": "191ace85dbd340d93c01e1031f66fcece5509589",
+          "baseCommit": "7ee3f455e20c176e668ad78799e18249ae29fbf6",
+          "submissionId": "a81b90ba-856e-43ff-b0c4-0069450e3f71",
+          "createdAt": "2026-12-10T19:41:44.925Z",
+          "finishedAt": "2026-12-10T19:48:10.511Z"
+        }
+      }
+    },
+    {
+      "sequence": 609,
+      "at": "2026-12-10T19:48:10.525Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "b4aed184-9af4-49f1-9ac1-c617d3754998",
+          "runner": "f4b1ac4d-1b94-4c81-91f3-1f39853d4643",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "finished",
+          "startedAt": "2026-12-10T19:41:47.164Z",
+          "finishedAt": "2026-12-10T19:48:10.525Z",
+          "error": null,
+          "summary": "T350 and T351 meet their acceptance and the ARCH-7/ARCH-11 constraints. No P1 or P2 findings; two optional P3 clean-ups. The repo-wide grep shows nothing outside the files I list imports the old paths or the view types.\n\n- **T350:** `ViewBoard`/`ViewCell` are defined once, in `shared/private.ts`. The three old definitions were field-for-field identical. `memory-hands.ts` still re-exports them, so `word-compass.ts` is unchanged, and `coin-trace.ts` and `secret-code.ts` now import from `./shared/private.ts`.\n- **T350 `at` helper:** the seven `at` helpers (card-program, color-path, hi-lo, lone-number, hold-bid, magic, vault) were byte-identical, and I checked md5 equality against the new `at` in `shared/required.ts`. It still throws `RangeError('no entry N')`. `market.ts` and the different-bodied `at` in `symmetry-rules.ts` are untouched.\n- **T351:**\n  - `symmetry-rules`, `symmetry-sets` and its test moved to `games/symmetric/`; `fence-puzzle` and its test moved to `games/loop-fence/`.\n  - They show as renames with 99–100% similarity, and the in-file relative imports (`../shared/required.ts`, `../../rng.ts`, the `../../../test/fixtures` JSON path) still resolve.\n  - Every importer is updated: `symmetric.ts`, `loop-fence.ts`, `calibration/reference-pieces.ts`, `fence-steps.test.ts` (including its `vi.mock` path) and `symmetric-steps.test.ts`.\n  - After the move the repo-wide grep shows only new paths, plus history comments and docs.\n- **Rules unchanged:** no `ENGINE_VERSION` line changed, and the change is type-only moves plus an identical helper.\n- **Merge:** the lane forked at `14d6d380`; the base only adds T352 (word-compass), which does not overlap these files.\n- **My checks:** I ran a strict-flag `tsc --noEmit` over the engine's non-test sources, and it reported no errors. `prettier --check` passes on all 24 changed source and test files, and `git diff --check` is clean. I did not typecheck the changed test files or `calibration/reference-pieces.ts` (no node_modules in this worktree); I verified their new import paths by hand.\n- **Worker evidence accepted, not re-run:** engine Vitest 847 passed with 17 skipped, contracts 121 passed, and ESLint, format and typecheck passed. The skips are the pre-existing `GOLDEN_WRITE`-gated record writers. The final `pnpm test` gate stays with the host."
+        }
+      }
+    },
+    {
+      "sequence": 610,
+      "at": "2026-12-10T19:48:10.559Z",
+      "type": "attempt",
+      "group": "cohesion",
+      "attemptId": "8e49598e-e593-437c-8f67-38950b44902a",
+      "taskId": "T351",
+      "tasks": [
+        "T350",
+        "T351"
+      ],
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

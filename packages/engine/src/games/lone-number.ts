@@ -2,6 +2,7 @@
 // them and win a round with the lowest number nobody else kept. A site game built on the type of play of the
 // season 2 day 1 prison match; the rules and the site rules it adds are in spec/ssot/GAMES.md (GAMES-27).
 
+import { at } from './shared/required.ts';
 import { botDueAt, botLevel, levelTable, scheduleBots, type BotLevel } from '../bots.ts';
 import { createRng, int, pick, shuffle, type RngState } from '../rng.ts';
 import { range } from '../toolkit.ts';
@@ -124,12 +125,6 @@ export const LONE_LEVELS = levelTable<{ temperature: number; readsReveal: boolea
 });
 
 const botWait = levelTable({ beginner: 3800, easy: 2800, normal: 1800, hard: 1200, expert: 800 });
-
-const at = <T>(values: readonly T[], index: number): T => {
-  const value = values[index];
-  if (value === undefined) throw new RangeError(`no entry ${String(index)}`);
-  return value;
-};
 
 const fullHand = (): number[] => range(CARD_COUNT).map((index) => index + 1);
 const isCard = (value: unknown): value is number =>
