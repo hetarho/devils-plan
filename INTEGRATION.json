@@ -3533,10 +3533,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-hwdir-3d22aa9b",
-      "head": "d1ea6f0545d2e7bb9528d2c6e5e34a237087454b",
+      "head": "4326e176c9242da4c1947c58b02bff78338b1d28",
       "land": "main",
       "status": "working",
-      "at": "2026-12-10T05:31:32.567Z",
+      "at": "2026-12-10T05:32:02.169Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
@@ -3777,6 +3777,49 @@
           "owner": "implementer",
           "candidate": null,
           "duplicationReason": ""
+        },
+        {
+          "id": "T289-host-integration",
+          "scenario": "Load expanded-2012-v1 through the server on the fixed integration candidate.",
+          "steps": [
+            "Start word-data loading with the staged edition path and exercise score reads across the answer columns."
+          ],
+          "expected": "The server loads the edition and reads its score shards successfully.",
+          "observed": "Not run; integration is deferred to the host's shared final gate.",
+          "evidence": [
+            "apps/server/word-data/editions/expanded-2012-v1/scores.manifest.json"
+          ],
+          "status": "not-run",
+          "reason": "Host-owned integration check; this unit did not observe an integration candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T272-integration-hidden-word-two-tabs",
+          "scenario": "Two browser tabs play a new Hidden Word game on the shipped server, which now deals from expanded-2012-v1",
+          "steps": [
+            "Open two tabs in one room and start Hidden Word",
+            "Both seats pick an envelope and a word",
+            "The presenter enters a hint that scores 95% or more and the other seat guesses",
+            "Reload one tab mid-game and finish the match"
+          ],
+          "expected": "The stage moves to guessing on a 95% hint, the typed guess is scored, the reloaded tab returns to the same seat, and no hidden word shows before the reveal",
+          "observed": "Not run: this unit has no browser or computer-use tool. The same flow was covered only through the server's WebSocket messages in word-release.test.ts.",
+          "evidence": [
+            "apps/server/src/modes/word-release.test.ts"
+          ],
+          "status": "not-run",
+          "reason": "The unit has no browser tool, and local browser suites are not run until launch (ARCH-3); the CI e2e workflow and the capable host test the fixed candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Adds no automated e2e suite. It is a single manual-style acceptance of the new default edition that the room-level Vitest cannot see on screen."
         }
       ],
       "verificationCommands": [],
