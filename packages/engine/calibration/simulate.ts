@@ -3,6 +3,7 @@
 // workspace engines. Ported from games/calibration/simulate.mjs.
 // Usage: pnpm calibrate <game> [--matches 400] [--seed 1] [--levels beginner,normal] [--seats N] [--variant V]
 //   [--step 1–5, default 3]
+// Several values of one bot constant in one command: pnpm calibrate:sweep (calibration/sweep.ts).
 // Not part of `pnpm test`; a full run takes minutes. The output depends only on the arguments.
 //
 // One adapter per game names its engine, table size, create options and the reference player (ported by T186–T189).
