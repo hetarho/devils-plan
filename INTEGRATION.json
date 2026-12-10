@@ -3535,8 +3535,8 @@
       "branch": "gusta-session-start-hwdir-3d22aa9b",
       "head": "89fbf902b10b55e6a37cf21ddb41a2b0dfdf170a",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-10T00:10:09.284Z",
+      "status": "withdrawn",
+      "at": "2026-12-10T00:10:11.918Z",
       "agentChecks": [
         {
           "id": "T265-unit-directional-scoring",
@@ -3780,7 +3780,7 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended",
+      "reason": "scope-blocked",
       "landed": "d61eb51e0fd5bc9af8d70d1f7b372e753285e31f"
     },
     "113007cccb8cdbf2ad8128f5": {
