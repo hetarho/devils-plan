@@ -205,8 +205,10 @@
 | T378 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fff53f7b7516 | 2026-12-12T07:21Z |
 | T379 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 2e6481a84516 | 2026-12-12T07:23Z |
 | T380 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fbe9299cdb47 | 2026-12-12T07:25Z |
+| T381 | work | gusta-session-self-improve-beta1212-82fbfdf7 | dcd4035c5b8d | 2026-12-12T07:26Z |
 
 ## log
+- 261212 T381 integrated
 - 261212 T380 integrated
 - 261212 Approval for combined size verification: same entry-261212 pinned Node gzip script and Vite version string for 11c4e30d and final web source, preserve original emitted font bytes separately. No timing claims.
 - 261212 T379 5517380f approved, integrated 2e6481a8. T380 ab043017 submitted. /root/visualaudit auditreview assigned T380 T381. T382 performance 2d1d3a63.
@@ -226,4 +228,3 @@
 - 261212 Visual design audit scout /root/visualaudit assigned at 23f4bc2e. T374 5214ea05 submitted for uxreview.
 - 261212 T373 repeat and distinct error regression passed on d3546e99, independent uxreview 8ac67ed8 approved. T372 default face verified. T374 ciworker 69ed63b8, T375 performance 4f1c067a.
 - 261212 T373 integrated
-- 261212 T373 d9b239bf P2 uxreview 47c860c3: repeat failure after cleared notice. Correction by ciworker, independent re-review pending. T374/375 planned entry F2/F3, T375 performance 4f1c067a assigned.
