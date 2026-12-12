@@ -2,6 +2,7 @@
    CSS stays the look of the site (ARCH-10). The theme below reads the design-system variables. */
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+@import '../../public/assets/design/hahmlet-display.css';
 @import './design-system.css';
 @import './style.css';
 @import './modes.css';

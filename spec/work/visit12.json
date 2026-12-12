@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T09:23:46.903Z",
+  "sourceCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+  "group": {
+    "id": "visit12",
+    "branch": "gusta-session-self-improve-visit12-9f59f7df",
+    "status": "active",
+    "createdAt": "2026-12-12T09:20:12.451Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T390",
+      "T391",
+      "T392"
+    ]
+  },
+  "summary": {
+    "total": 3,
+    "completed": 1,
+    "remaining": 2,
+    "running": 2,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T391",
+      "title": "Keep the bot toggle focused across seat updates",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T392",
+      "title": "Distinguish same-title room actions with their codes",
+      "dep": [],
+      "status": "doing"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "3520a4ad-98ac-472d-a638-473a91958316",
+      "group": "visit12",
+      "taskId": "T390",
+      "tasks": [
+        "T390"
+      ],
+      "lane": null,
+      "owner": "visit-font",
+      "contributors": [
+        "visit-font"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:20:12.768Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+      "submittedBase": "1a861a39dd463ee4eb01536090676c522db96443",
+      "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+      "submittedAt": "2026-12-12T09:23:01.551Z",
+      "risk": null,
+      "review": {
+        "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+        "owner": "visit-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T390. Matched the pinned checkout to the saved Vite builds, checked the dev CSS transform and dev CSS module, and reran the artifact checks. The initial HTML goes from two stylesheet links to one. Exactly one normal 650 swap face resolves at the existing local URL in each environment. The WOFF2 and license are unchanged, the public CSS resolves independently, and the normalized script graph, theme overrides, output file count and existing warning match. Shell and UI test logs and submission typecheck are green.",
+        "findings": [],
+        "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+        "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+        "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+        "createdAt": "2026-12-12T09:23:03.667Z",
+        "finishedAt": "2026-12-12T09:23:37.481Z"
+      },
+      "steps": [
+        {
+          "taskId": "T390",
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "at": "2026-12-12T09:23:01.530Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:22:50.938Z",
+              "finishedAt": "2026-12-12T09:23:01.395Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:22:50.938Z",
+          "finishedAt": "2026-12-12T09:23:01.395Z"
+        }
+      ]
+    },
+    {
+      "id": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "group": "visit12",
+      "taskId": "T391",
+      "tasks": [
+        "T391"
+      ],
+      "lane": null,
+      "owner": "visit-seat",
+      "contributors": [
+        "visit-seat"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T09:20:17.142Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+    },
+    {
+      "id": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "group": "visit12",
+      "taskId": "T392",
+      "tasks": [
+        "T392"
+      ],
+      "lane": null,
+      "owner": "visit-room",
+      "contributors": [
+        "visit-room"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T09:23:14.665Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1155,
+      "at": "2026-12-12T09:20:12.497Z",
+      "type": "group",
+      "group": "visit12",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "visit12",
+        "branch": "gusta-session-self-improve-visit12-9f59f7df",
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:12.451Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T390",
+          "T391",
+          "T392"
+        ]
+      }
+    },
+    {
+      "sequence": 1156,
+      "at": "2026-12-12T09:20:12.555Z",
+      "type": "group",
+      "group": "visit12",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1157,
+      "at": "2026-12-12T09:20:12.768Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3520a4ad-98ac-472d-a638-473a91958316",
+        "group": "visit12",
+        "taskId": "T390",
+        "tasks": [
+          "T390"
+        ],
+        "lane": null,
+        "owner": "visit-font",
+        "contributors": [
+          "visit-font"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:12.768Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1158,
+      "at": "2026-12-12T09:20:16.867Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1159,
+      "at": "2026-12-12T09:20:17.143Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+        "group": "visit12",
+        "taskId": "T391",
+        "tasks": [
+          "T391"
+        ],
+        "lane": null,
+        "owner": "visit-seat",
+        "contributors": [
+          "visit-seat"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:17.142Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1160,
+      "at": "2026-12-12T09:20:21.121Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1161,
+      "at": "2026-12-12T09:22:50.778Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1162,
+      "at": "2026-12-12T09:23:01.551Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+        "submittedBase": "1a861a39dd463ee4eb01536090676c522db96443",
+        "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+        "submittedAt": "2026-12-12T09:23:01.551Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T390",
+            "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+            "at": "2026-12-12T09:23:01.530Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:22:50.938Z",
+                "finishedAt": "2026-12-12T09:23:01.395Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:22:50.938Z",
+            "finishedAt": "2026-12-12T09:23:01.395Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1163,
+      "at": "2026-12-12T09:23:03.667Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+          "owner": "visit-review",
+          "status": "reviewing",
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+          "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+          "createdAt": "2026-12-12T09:23:03.667Z"
+        }
+      }
+    },
+    {
+      "sequence": 1164,
+      "at": "2026-12-12T09:23:14.665Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+        "group": "visit12",
+        "taskId": "T392",
+        "tasks": [
+          "T392"
+        ],
+        "lane": null,
+        "owner": "visit-room",
+        "contributors": [
+          "visit-room"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:23:14.665Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1165,
+      "at": "2026-12-12T09:23:18.902Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1166,
+      "at": "2026-12-12T09:23:37.481Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+          "owner": "visit-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T390. Matched the pinned checkout to the saved Vite builds, checked the dev CSS transform and dev CSS module, and reran the artifact checks. The initial HTML goes from two stylesheet links to one. Exactly one normal 650 swap face resolves at the existing local URL in each environment. The WOFF2 and license are unchanged, the public CSS resolves independently, and the normalized script graph, theme overrides, output file count and existing warning match. Shell and UI test logs and submission typecheck are green.",
+          "findings": [],
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+          "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+          "createdAt": "2026-12-12T09:23:03.667Z",
+          "finishedAt": "2026-12-12T09:23:37.481Z"
+        }
+      }
+    },
+    {
+      "sequence": 1167,
+      "at": "2026-12-12T09:23:44.096Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

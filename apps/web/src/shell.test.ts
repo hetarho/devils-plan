@@ -17,23 +17,31 @@ const sources = import.meta.glob<string>(['./**/*.{ts,tsx}', '!./**/*.test.ts'],
 });
 
 describe('web shell assets', () => {
-  it('serves the manifest, its icons, the head icons and the Hahmlet font', () => {
+  const linked = [...indexHtml.matchAll(/(?:href|src)="(\/[^"]+)"/g)]
+    .map((match) => match[1])
+    .filter((path) => path !== undefined && !path.startsWith('/src/'));
+
+  it('serves the manifest, its icons and the head icons', () => {
     const manifest = JSON.parse(manifestText) as { display: string; icons: { src: string }[] };
     expect(manifest.display).toBe('browser');
-    const linked = [...indexHtml.matchAll(/(?:href|src)="(\/[^"]+)"/g)]
-      .map((match) => match[1])
-      .filter((path) => path !== undefined && !path.startsWith('/src/'));
     for (const path of [...manifest.icons.map((icon) => icon.src), ...linked]) {
       expect(publicFiles).toContain(path);
     }
+  });
 
+  it('imports the public Hahmlet face through the entry stylesheet without a separate link', () => {
     const fontSheet = '/assets/design/hahmlet-display.css';
-    expect(linked).toContain(fontSheet);
-    const sheet = new URL(`../public${fontSheet}`, import.meta.url);
-    const css = readFileSync(sheet, 'utf8');
-    const font = /url\(["']?([^"')]+\.woff2)["']?\)/.exec(css)?.[1];
-    if (!font) throw new Error('Expected a local Hahmlet WOFF2 URL');
-    expect(readFileSync(new URL(font, sheet)).toString('ascii', 0, 4)).toBe('wOF2');
+    const font = '/assets/design/hahmlet-display.woff2';
+    const entryCss = readFileSync(new URL('./styles/index.css', import.meta.url), 'utf8');
+    expect(sources['./main.tsx']).toContain('./styles/index.css');
+    expect(entryCss).toContain(`@import '../../public${fontSheet}'`);
+    expect(linked).not.toContain(fontSheet);
+    expect(linked).not.toContain(font);
+    expect(publicFiles).toContain(fontSheet);
+    const css = readFileSync(new URL(`../public${fontSheet}`, import.meta.url), 'utf8');
+    expect(css).toContain(`url("${font}")`);
+    const bytes = readFileSync(new URL(`../public${font}`, import.meta.url));
+    expect(bytes.toString('ascii', 0, 4)).toBe('wOF2');
     expect(publicFiles).toContain('/assets/design/Hahmlet-OFL.txt');
   });
 
