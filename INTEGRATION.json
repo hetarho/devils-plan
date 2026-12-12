@@ -5518,13 +5518,14 @@
       "branch": "gusta-session-self-improve-phase12-af8b8def",
       "head": "6ca221dfa95180f2534c276381d8b0064aa16eda",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-12T09:15:46.079Z",
+      "status": "paused",
+      "at": "2026-12-12T09:15:48.722Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm test"
       ],
-      "landed": "e767f8f4e18020ca1882d965c69b2d88bc4722b5"
+      "landed": "e767f8f4e18020ca1882d965c69b2d88bc4722b5",
+      "reason": "session-ended"
     }
   },
   "gate": null,
