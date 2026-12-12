@@ -670,10 +670,25 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-coins { gap: 1px; min-height: 37px; }
   #game .auc .auc-tray-bed { padding: 3px 12px; }
   #game .auc .auc-pouch { --sprite-size: 30px; }
-  /* Many loaded coins overlap on the tray instead of starting a second row. */
+  /* At nine coins the amount can use two lines beside them, within the height of the tray. */
+  #game .auc .auc-tray:has(.auc-coin:nth-child(9)) { grid-template-columns: minmax(0, max-content) minmax(220px, 1fr); }
+  /* Keep the first coin whole and share the remaining space between steps, keeping each picture at 36px. */
   #game .auc .auc-tray-bed .auc-coins { flex-wrap: nowrap; }
-  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(7)) > .auc-coin + .auc-coin { margin-left: -10px; }
-  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(9)) > .auc-coin + .auc-coin { margin-left: -16px; }
+  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(6)) {
+    display: grid; grid-auto-flow: column; grid-template-columns: 36px; grid-auto-columns: minmax(0, 36px); justify-items: end;
+    /* Borrow from the 12px inset to keep the centers at least 20px apart. */
+    margin-inline: clamp(-12px, (100% - var(--coin-span, 176px)) / 2, 0px);
+  }
+  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(7)) { grid-auto-columns: minmax(0, 26px); }
+  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(9)) { grid-auto-columns: minmax(0, 20px); }
+  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(10)) { --coin-span: 216px; }
+  /* A second row of exchanged coins fits between the rule and the seal. The two 36px faces
+     start 24px apart, using 14px above and 9px below the original 37px row. */
+  #game .auc .auc-tray-bed .auc-coins:has(> :nth-child(11)) {
+    grid-auto-flow: row; grid-template-columns: 36px repeat(9, minmax(0, 20px)); margin-block: -14px -9px;
+  }
+  #game .auc .auc-tray-bed .auc-coin:nth-child(n + 11) { margin-top: -13px; }
+  :root[data-image-free] #game .auc .auc-tray-bed .auc-coin .sprite { font-size: 16px; }
   #game .auc .auc-actions > .auc-plaque { display: grid; min-width: 0; padding: 3px 6px 3px 0; }
   /* Giving up has two lines inside a thick frame: they sit closer so the button stays the height of the others and the
      table keeps its zoom when I am out of coins. */

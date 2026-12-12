@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T12:59:41.207Z",
-  "sourceCommit": "d7ce18168f69f2866e463054fcdb4f02012c31c3",
+  "snapshotAt": "2026-12-12T13:25:12.811Z",
+  "sourceCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -50,23 +50,14 @@
   },
   "summary": {
     "total": 12,
-    "completed": 11,
-    "remaining": 1,
+    "completed": 12,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T404",
-      "title": "Fit the last coin on the illustrated Auction Bingo tray",
-      "dep": [
-        "T401"
-      ],
-      "status": "todo"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
@@ -673,6 +664,8 @@
       "submittedBase": "2cde93fb14f8118624da62ecacf44c319b127004",
       "submissionId": "a1f387f4-e4e6-4b85-b310-1a72e8de54b3",
       "submittedAt": "2026-12-12T12:56:24.682Z",
+      "integratedCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+      "integratedAt": "2026-12-12T12:59:44.002Z",
       "risk": null,
       "review": {
         "id": "fe798f89-2f77-4bf0-b1be-aa611fe37889",
@@ -706,6 +699,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T12:56:24.046Z",
           "finishedAt": "2026-12-12T12:56:24.519Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T12:59:43.635Z",
+          "finishedAt": "2026-12-12T12:59:43.650Z"
         }
       ]
     },
@@ -771,6 +771,85 @@
           "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
           "startedAt": "2026-12-12T12:57:31.323Z",
           "finishedAt": "2026-12-12T12:57:31.339Z"
+        }
+      ]
+    },
+    {
+      "id": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "group": "walltone",
+      "taskId": "T404",
+      "tasks": [
+        "T404"
+      ],
+      "lane": null,
+      "owner": "auction",
+      "contributors": [
+        "auction"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T12:59:50.771Z",
+      "startCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+      "verifiedCommit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+      "submittedBase": "742c3face521302f8cb85e4d954ba7272f25648d",
+      "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
+      "submittedAt": "2026-12-12T13:23:30.852Z",
+      "risk": null,
+      "review": {
+        "id": "a1fa0d77-afe8-4a9c-a110-d6775c9460f4",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T404 b9fd2ed1에서 기존 P2를 해소했습니다. 두 엔진에서 기본 648건과 교환 180건씩의 격리 자료를 대조했습니다. 좁은 입찰함의 기본 동전 10개는 한 줄을 유지합니다. 11~20개일 때 두 줄을 기존 높이에 담아 판 배율, 규칙, 좌석 위치가 기존과 같고 봉인 버튼 차이는 최대 0.02px입니다. 390×664 기본 테마에서 배율 1, 봉인 y525.47, 좌석 y578.47입니다. 각 엔진에서 교환 동전 2,790개 모두 중앙 입력과 액면을 확인했습니다. 이미지 없는 두 테마의 개별 동전, 기본 입찰·봉인·규칙 표시, 29개 테스트와 타입 검사도 확인했습니다. 기존 1180×740 기본 테마 11개 상태의 세로 스크롤은 남습니다. 20개 초과는 검증 범위 밖입니다.",
+        "findings": [],
+        "commit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+        "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+        "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
+        "createdAt": "2026-12-12T13:23:43.064Z",
+        "finishedAt": "2026-12-12T13:24:51.969Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "dccbb9af-2474-4fc8-a28f-10332a5a72cc",
+          "owner": "artreview",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T404 e37aef80의 시작 동전 10개와 이미지 없는 테마에서 정확한 액면 표시, 규칙 행, 동전 입력과 봉인 동작은 확인했습니다. 피스 교환으로 11번째 동전을 올리면 추가 행이 기존 99px 높이를 넘겨, 이전에 11개가 모두 들어가던 화면에서도 테이블과 봉인 버튼이 이동합니다. 기존 대비 새 이동이 있어 수정이 필요합니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T404 apps/web/src/play/styles/play.css:685–687",
+              "message": "390×664 기본 테마의 첫 경매에서 피스 1개를 교환하고 11개를 모두 올린 상태를 비교하세요. /tmp/walltone-T404.ekLIDq/redeem-origin-ch/report.json과 exchange-ch/report.json의 390-664-default-redeem1에서 기존 11개 모두 중앙 입력이 가능했고 잘림도 없었습니다. 새 규칙은 무조건 두 번째 행을 만들어 배율 1→0.97, 봉인 버튼 y525.47→541.89, 좌석 y578.47→593.28로 바뀝니다. 344×740에서는 입찰함 높이가 99→125px로 늘어 버튼과 좌석이 26px 이동합니다. 이는 play.css:609–612의 고정 높이와 신규 턴 이동을 막는 AC에 어긋납니다. 기존 한 줄이 맞으면 유지하고, 두 줄이 필요할 때도 여백과 배치를 조절해 기존 공간 안에서 값과 중앙 입력을 보존하세요. 10개→11개→다시 10개→봉인 전환을 두 브라우저에서 비교해 배율, 버튼·좌석, 규칙과 동전 가시성을 확인하고 12·14·20개도 점검하세요."
+            }
+          ],
+          "commit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+          "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+          "submissionId": "ba9fe9f0-2d16-4104-a15a-1d21e1fc27fa",
+          "createdAt": "2026-12-12T13:15:18.625Z",
+          "finishedAt": "2026-12-12T13:17:29.765Z",
+          "invalidatedAt": "2026-12-12T13:17:40.612Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T404",
+          "commit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+          "at": "2026-12-12T13:23:30.828Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T13:23:30.220Z",
+              "finishedAt": "2026-12-12T13:23:30.687Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T13:23:30.220Z",
+          "finishedAt": "2026-12-12T13:23:30.687Z"
         }
       ]
     }
@@ -2985,6 +3064,337 @@
       "group": "walltone",
       "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
       "taskId": "T401",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1302,
+      "at": "2026-12-12T12:59:43.747Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T12:59:43.635Z",
+            "finishedAt": "2026-12-12T12:59:43.650Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1303,
+      "at": "2026-12-12T12:59:44.002Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+        "integratedAt": "2026-12-12T12:59:44.002Z"
+      }
+    },
+    {
+      "sequence": 1304,
+      "at": "2026-12-12T12:59:50.771Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "265bcb15-a115-4b60-be96-9345f0734cd7",
+        "group": "walltone",
+        "taskId": "T404",
+        "tasks": [
+          "T404"
+        ],
+        "lane": null,
+        "owner": "auction",
+        "contributors": [
+          "auction"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T12:59:50.771Z",
+        "startCommit": "742c3face521302f8cb85e4d954ba7272f25648d"
+      }
+    },
+    {
+      "sequence": 1305,
+      "at": "2026-12-12T12:59:54.840Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1306,
+      "at": "2026-12-12T13:15:05.909Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1307,
+      "at": "2026-12-12T13:15:06.696Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+        "submittedBase": "742c3face521302f8cb85e4d954ba7272f25648d",
+        "submissionId": "ba9fe9f0-2d16-4104-a15a-1d21e1fc27fa",
+        "submittedAt": "2026-12-12T13:15:06.696Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T404",
+            "commit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+            "at": "2026-12-12T13:15:06.673Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T13:15:06.058Z",
+                "finishedAt": "2026-12-12T13:15:06.524Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T13:15:06.058Z",
+            "finishedAt": "2026-12-12T13:15:06.524Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1308,
+      "at": "2026-12-12T13:15:18.625Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "dccbb9af-2474-4fc8-a28f-10332a5a72cc",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+          "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+          "submissionId": "ba9fe9f0-2d16-4104-a15a-1d21e1fc27fa",
+          "createdAt": "2026-12-12T13:15:18.625Z"
+        }
+      }
+    },
+    {
+      "sequence": 1309,
+      "at": "2026-12-12T13:17:29.765Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T404 e37aef80의 시작 동전 10개와 이미지 없는 테마에서 정확한 액면 표시, 규칙 행, 동전 입력과 봉인 동작은 확인했습니다. 피스 교환으로 11번째 동전을 올리면 추가 행이 기존 99px 높이를 넘겨, 이전에 11개가 모두 들어가던 화면에서도 테이블과 봉인 버튼이 이동합니다. 기존 대비 새 이동이 있어 수정이 필요합니다.",
+        "review": {
+          "id": "dccbb9af-2474-4fc8-a28f-10332a5a72cc",
+          "owner": "artreview",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T404 e37aef80의 시작 동전 10개와 이미지 없는 테마에서 정확한 액면 표시, 규칙 행, 동전 입력과 봉인 동작은 확인했습니다. 피스 교환으로 11번째 동전을 올리면 추가 행이 기존 99px 높이를 넘겨, 이전에 11개가 모두 들어가던 화면에서도 테이블과 봉인 버튼이 이동합니다. 기존 대비 새 이동이 있어 수정이 필요합니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T404 apps/web/src/play/styles/play.css:685–687",
+              "message": "390×664 기본 테마의 첫 경매에서 피스 1개를 교환하고 11개를 모두 올린 상태를 비교하세요. /tmp/walltone-T404.ekLIDq/redeem-origin-ch/report.json과 exchange-ch/report.json의 390-664-default-redeem1에서 기존 11개 모두 중앙 입력이 가능했고 잘림도 없었습니다. 새 규칙은 무조건 두 번째 행을 만들어 배율 1→0.97, 봉인 버튼 y525.47→541.89, 좌석 y578.47→593.28로 바뀝니다. 344×740에서는 입찰함 높이가 99→125px로 늘어 버튼과 좌석이 26px 이동합니다. 이는 play.css:609–612의 고정 높이와 신규 턴 이동을 막는 AC에 어긋납니다. 기존 한 줄이 맞으면 유지하고, 두 줄이 필요할 때도 여백과 배치를 조절해 기존 공간 안에서 값과 중앙 입력을 보존하세요. 10개→11개→다시 10개→봉인 전환을 두 브라우저에서 비교해 배율, 버튼·좌석, 규칙과 동전 가시성을 확인하고 12·14·20개도 점검하세요."
+            }
+          ],
+          "commit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+          "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+          "submissionId": "ba9fe9f0-2d16-4104-a15a-1d21e1fc27fa",
+          "createdAt": "2026-12-12T13:15:18.625Z",
+          "finishedAt": "2026-12-12T13:17:29.765Z"
+        }
+      }
+    },
+    {
+      "sequence": 1310,
+      "at": "2026-12-12T13:17:40.612Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "dccbb9af-2474-4fc8-a28f-10332a5a72cc",
+            "owner": "artreview",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T404 e37aef80의 시작 동전 10개와 이미지 없는 테마에서 정확한 액면 표시, 규칙 행, 동전 입력과 봉인 동작은 확인했습니다. 피스 교환으로 11번째 동전을 올리면 추가 행이 기존 99px 높이를 넘겨, 이전에 11개가 모두 들어가던 화면에서도 테이블과 봉인 버튼이 이동합니다. 기존 대비 새 이동이 있어 수정이 필요합니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T404 apps/web/src/play/styles/play.css:685–687",
+                "message": "390×664 기본 테마의 첫 경매에서 피스 1개를 교환하고 11개를 모두 올린 상태를 비교하세요. /tmp/walltone-T404.ekLIDq/redeem-origin-ch/report.json과 exchange-ch/report.json의 390-664-default-redeem1에서 기존 11개 모두 중앙 입력이 가능했고 잘림도 없었습니다. 새 규칙은 무조건 두 번째 행을 만들어 배율 1→0.97, 봉인 버튼 y525.47→541.89, 좌석 y578.47→593.28로 바뀝니다. 344×740에서는 입찰함 높이가 99→125px로 늘어 버튼과 좌석이 26px 이동합니다. 이는 play.css:609–612의 고정 높이와 신규 턴 이동을 막는 AC에 어긋납니다. 기존 한 줄이 맞으면 유지하고, 두 줄이 필요할 때도 여백과 배치를 조절해 기존 공간 안에서 값과 중앙 입력을 보존하세요. 10개→11개→다시 10개→봉인 전환을 두 브라우저에서 비교해 배율, 버튼·좌석, 규칙과 동전 가시성을 확인하고 12·14·20개도 점검하세요."
+              }
+            ],
+            "commit": "e37aef804df8e7c450d6c3e88056bba812071acc",
+            "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+            "submissionId": "ba9fe9f0-2d16-4104-a15a-1d21e1fc27fa",
+            "createdAt": "2026-12-12T13:15:18.625Z",
+            "finishedAt": "2026-12-12T13:17:29.765Z",
+            "invalidatedAt": "2026-12-12T13:17:40.612Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1311,
+      "at": "2026-12-12T13:23:30.069Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1312,
+      "at": "2026-12-12T13:23:30.852Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
+        "submittedAt": "2026-12-12T13:23:30.852Z",
+        "steps": [
+          {
+            "taskId": "T404",
+            "commit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+            "at": "2026-12-12T13:23:30.828Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T13:23:30.220Z",
+                "finishedAt": "2026-12-12T13:23:30.687Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T13:23:30.220Z",
+            "finishedAt": "2026-12-12T13:23:30.687Z"
+          }
+        ],
+        "verifiedCommit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee"
+      }
+    },
+    {
+      "sequence": 1313,
+      "at": "2026-12-12T13:23:43.064Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "a1fa0d77-afe8-4a9c-a110-d6775c9460f4",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+          "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+          "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
+          "createdAt": "2026-12-12T13:23:43.064Z"
+        }
+      }
+    },
+    {
+      "sequence": 1314,
+      "at": "2026-12-12T13:24:51.969Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "a1fa0d77-afe8-4a9c-a110-d6775c9460f4",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T404 b9fd2ed1에서 기존 P2를 해소했습니다. 두 엔진에서 기본 648건과 교환 180건씩의 격리 자료를 대조했습니다. 좁은 입찰함의 기본 동전 10개는 한 줄을 유지합니다. 11~20개일 때 두 줄을 기존 높이에 담아 판 배율, 규칙, 좌석 위치가 기존과 같고 봉인 버튼 차이는 최대 0.02px입니다. 390×664 기본 테마에서 배율 1, 봉인 y525.47, 좌석 y578.47입니다. 각 엔진에서 교환 동전 2,790개 모두 중앙 입력과 액면을 확인했습니다. 이미지 없는 두 테마의 개별 동전, 기본 입찰·봉인·규칙 표시, 29개 테스트와 타입 검사도 확인했습니다. 기존 1180×740 기본 테마 11개 상태의 세로 스크롤은 남습니다. 20개 초과는 검증 범위 밖입니다.",
+          "findings": [],
+          "commit": "b9fd2ed1795b1f1d147aa1304b01b559f2a7fcee",
+          "baseCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+          "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
+          "createdAt": "2026-12-12T13:23:43.064Z",
+          "finishedAt": "2026-12-12T13:24:51.969Z"
+        }
+      }
+    },
+    {
+      "sequence": 1315,
+      "at": "2026-12-12T13:25:08.876Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

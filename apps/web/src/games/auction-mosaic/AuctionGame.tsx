@@ -86,6 +86,9 @@ const sprite = (frame: number, className?: string) => (
 const prop = (frame: number, className?: string) => (
   <AtlasSprite url={TABLE_ATLAS} frame={frame} {...(className ? { className } : {})} />
 );
+const coinFace = (value: number) => (
+  <AtlasSprite url={ATLAS} frame={COIN[value] ?? 9} fallback={String(value)} />
+);
 
 /** Lays one object of the second sheet over a whole element, its edges on the element's edges. */
 function wear(frame: number): CSSProperties {
@@ -473,11 +476,11 @@ export function AuctionGame({
                       send({ type: 'coin', coin: coin.id }, 'coin');
                     }}
                   >
-                    {sprite(COIN[coin.value] ?? 9)}
+                    {coinFace(coin.value)}
                   </button>
                 ) : (
                   <span key={coin.id} className="auc-coin" data-coin={coin.id}>
-                    {sprite(COIN[coin.value] ?? 9)}
+                    {coinFace(coin.value)}
                   </span>
                 ),
               )}
@@ -505,7 +508,7 @@ export function AuctionGame({
                       send({ type: 'coin', coin: coin.id }, 'tap');
                     }}
                   >
-                    {sprite(COIN[coin.value] ?? 9)}
+                    {coinFace(coin.value)}
                   </button>
                 ))}
                 {hint && <span className="auc-hint">{hint}</span>}
