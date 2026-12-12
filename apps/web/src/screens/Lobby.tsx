@@ -220,16 +220,41 @@ function Seat({
   onSent: Send;
 }) {
   const { slot, player } = seat;
+  const add = player === null;
+  // The seat can change while Space or a pointer is held on this same button.
+  const addOnPress = useRef<boolean | null>(null);
+  const addOnRelease = useRef<boolean | null>(null);
+  const release = () => {
+    // A canceled press must not consume a later independent click.
+    addOnRelease.current = addOnPress.current;
+    addOnPress.current = null;
+  };
   const toggle = (
     <button
       type="button"
       className="frame secondary seat-button"
-      aria-label={`${String(slot)}번 자리 ${player ? '봇 빼기' : '봇 추가'}`}
+      aria-label={`${String(slot)}번 자리 ${add ? '봇 추가' : '봇 빼기'}`}
+      onPointerDown={(event) => {
+        if (event.button === 0) addOnPress.current = add;
+      }}
+      onPointerUp={(event) => {
+        if (event.button === 0) release();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' && event.repeat) event.preventDefault();
+        if (event.key === ' ' && !event.repeat) addOnPress.current = add;
+      }}
+      onKeyUp={(event) => {
+        if (event.key === ' ') release();
+      }}
       onClick={() => {
-        onSent(session.send({ type: 'room.seat', slot, occupied: !player }));
+        const intended = addOnRelease.current;
+        addOnRelease.current = null;
+        if (intended !== null && intended !== add) return;
+        onSent(session.send({ type: 'room.seat', slot, occupied: add }));
       }}
     >
-      {player ? '빼기' : '＋ 봇 추가'}
+      {add ? '＋ 봇 추가' : '빼기'}
     </button>
   );
   return (
@@ -238,47 +263,48 @@ function Seat({
       <span className="seat-name">{player ? seatName(player, view.selfId) : '빈자리'}</span>
       {seat.host && <span className="subtle">방장</span>}
       {player?.bot && !host && <span className="subtle">{seat.levelLabel}</span>}
-      {host && !player && toggle}
-      {host && player?.bot && (
+      {host && (add || player.bot) && (
         <div className="seat-bot-actions">
-          <select
-            className="seat-difficulty"
-            data-slot={slot}
-            aria-label={`${String(slot)}번 자리 봇 난이도`}
-            value={seat.ai ?? seat.level ?? ''}
-            onChange={(event) => {
-              onSent(
-                session.send({
-                  type: 'room.botLevel',
-                  slot,
-                  difficulty:
-                    event.target.value === '' ? null : (event.target.value as BotLevel | AiBot),
-                }),
-              );
-            }}
-          >
-            <option value="">{`기본 · ${botDefaultLabel(view)}`}</option>
-            {BOT_LEVELS.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-            {admin ? (
-              <optgroup label={AI_GROUP_LABEL}>
-                {AI_BOTS.map(({ id, label }) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </optgroup>
-            ) : (
-              seat.ai && (
-                <option value={seat.ai} disabled>
-                  {seat.levelLabel}
+          {player && (
+            <select
+              className="seat-difficulty"
+              data-slot={slot}
+              aria-label={`${String(slot)}번 자리 봇 난이도`}
+              value={seat.ai ?? seat.level ?? ''}
+              onChange={(event) => {
+                onSent(
+                  session.send({
+                    type: 'room.botLevel',
+                    slot,
+                    difficulty:
+                      event.target.value === '' ? null : (event.target.value as BotLevel | AiBot),
+                  }),
+                );
+              }}
+            >
+              <option value="">{`기본 · ${botDefaultLabel(view)}`}</option>
+              {BOT_LEVELS.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
                 </option>
-              )
-            )}
-          </select>
+              ))}
+              {admin ? (
+                <optgroup label={AI_GROUP_LABEL}>
+                  {AI_BOTS.map(({ id, label }) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : (
+                seat.ai && (
+                  <option value={seat.ai} disabled>
+                    {seat.levelLabel}
+                  </option>
+                )
+              )}
+            </select>
+          )}
           {toggle}
         </div>
       )}
