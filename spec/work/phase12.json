@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T08:55:36.923Z",
+  "sourceCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+  "group": {
+    "id": "phase12",
+    "branch": "gusta-session-self-improve-phase12-af8b8def",
+    "status": "active",
+    "createdAt": "2026-12-12T08:50:18.030Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T389"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "group": "phase12",
+      "taskId": "T389",
+      "tasks": [
+        "T389"
+      ],
+      "lane": null,
+      "owner": "phase-frames",
+      "contributors": [
+        "phase-frames"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:50:18.388Z",
+      "startCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+      "verifiedCommit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+      "submittedBase": "15df7a6878b2395da926f951950e5d8f8db1535a",
+      "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
+      "submittedAt": "2026-12-12T08:54:37.851Z",
+      "risk": null,
+      "review": {
+        "id": "815399b1-0c3c-49e7-ab88-3bffdbbf1076",
+        "owner": "phase-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T389 at 07f6c31b approved. The diff touches only the spot spec and task record. Both original room players, exact bounds, stability and scroll reads, full button visibility, interaction, timeout and cleanup are preserved. Verified the pinned source against the recorded matrix and all eight pre/post phase gate sequences. Independently called the capture and review helpers with in-memory pages. All 12 native PNG call paths and three size baselines matched over four phases. Host owns 390×664 and 1280×800, guest 768×1024. Both seats reject wrong mark counts and a fifth centre 0.01 px beyond the board. Discovery lists both engines. No server or timer changes. Real PNG generation and the 4.5 s phase timing remain for CI.",
+        "findings": [],
+        "commit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+        "baseCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+        "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
+        "createdAt": "2026-12-12T08:54:39.976Z",
+        "finishedAt": "2026-12-12T08:55:24.293Z"
+      },
+      "steps": [
+        {
+          "taskId": "T389",
+          "commit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+          "at": "2026-12-12T08:54:37.825Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T08:54:28.211Z",
+              "finishedAt": "2026-12-12T08:54:37.680Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T08:54:28.211Z",
+          "finishedAt": "2026-12-12T08:54:37.680Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1141,
+      "at": "2026-12-12T08:50:18.077Z",
+      "type": "group",
+      "group": "phase12",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "phase12",
+        "branch": "gusta-session-self-improve-phase12-af8b8def",
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:50:18.030Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T389"
+        ]
+      }
+    },
+    {
+      "sequence": 1142,
+      "at": "2026-12-12T08:50:18.172Z",
+      "type": "group",
+      "group": "phase12",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1143,
+      "at": "2026-12-12T08:50:18.389Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+        "group": "phase12",
+        "taskId": "T389",
+        "tasks": [
+          "T389"
+        ],
+        "lane": null,
+        "owner": "phase-frames",
+        "contributors": [
+          "phase-frames"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:50:18.388Z",
+        "startCommit": "15df7a6878b2395da926f951950e5d8f8db1535a"
+      }
+    },
+    {
+      "sequence": 1144,
+      "at": "2026-12-12T08:50:22.843Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1145,
+      "at": "2026-12-12T08:54:28.072Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1146,
+      "at": "2026-12-12T08:54:37.851Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+        "submittedBase": "15df7a6878b2395da926f951950e5d8f8db1535a",
+        "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
+        "submittedAt": "2026-12-12T08:54:37.851Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T389",
+            "commit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+            "at": "2026-12-12T08:54:37.825Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T08:54:28.211Z",
+                "finishedAt": "2026-12-12T08:54:37.680Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T08:54:28.211Z",
+            "finishedAt": "2026-12-12T08:54:37.680Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1147,
+      "at": "2026-12-12T08:54:39.976Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "815399b1-0c3c-49e7-ab88-3bffdbbf1076",
+          "owner": "phase-review",
+          "status": "reviewing",
+          "commit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+          "baseCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+          "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
+          "createdAt": "2026-12-12T08:54:39.976Z"
+        }
+      }
+    },
+    {
+      "sequence": 1148,
+      "at": "2026-12-12T08:55:24.293Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "815399b1-0c3c-49e7-ab88-3bffdbbf1076",
+          "owner": "phase-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T389 at 07f6c31b approved. The diff touches only the spot spec and task record. Both original room players, exact bounds, stability and scroll reads, full button visibility, interaction, timeout and cleanup are preserved. Verified the pinned source against the recorded matrix and all eight pre/post phase gate sequences. Independently called the capture and review helpers with in-memory pages. All 12 native PNG call paths and three size baselines matched over four phases. Host owns 390×664 and 1280×800, guest 768×1024. Both seats reject wrong mark counts and a fifth centre 0.01 px beyond the board. Discovery lists both engines. No server or timer changes. Real PNG generation and the 4.5 s phase timing remain for CI.",
+          "findings": [],
+          "commit": "07f6c31bbb6ed630a2d87ed139b7deef33097ecd",
+          "baseCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+          "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
+          "createdAt": "2026-12-12T08:54:39.976Z",
+          "finishedAt": "2026-12-12T08:55:24.293Z"
+        }
+      }
+    },
+    {
+      "sequence": 1149,
+      "at": "2026-12-12T08:55:34.080Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
