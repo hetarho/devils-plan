@@ -197,6 +197,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 Catalog clarification for r18. The reference is 벽바둑 2 (Wall Go 2), distinct from the season 2 classic variant. Both use the same board and pawn materials.
 - 261212 DESIGN r18 DESIGN-6 and DESIGN-16. The owner requested season 2 Wall Go art across all games including CSS-only objects. Current T238 references unchanged DESIGN-11. No changes to scene data or game rules.
 - 261212 gusta-update-ssot DESIGN start. Wall Go 2 play surfaces and picture props for all games per owner.
 - 261212 T390–392 landed ca773a6a. pnpm test 1586 pass 20 skipped. Direct GH deploy and E2E 39+39 pass. Live headers, references and assets match, stable URLs retained. Continue bounded observation until 23:00 KST.
@@ -216,4 +217,3 @@
 - 261212 New findings from live response headers. /root/performance read-only scout for initial and repeat visit request costs. /root/visualaudit inspect keyboard and reading order in non-game navigation. Fixed 6ca221df. Keep no-op if weak.
 - 261212 T389 e767f8f4 landed. 1585 passed, 20 skipped. CI/CD 48955163567 successful. E2E 48955163600 39/39 Chromium and 39/39 WebKit including spot-diff. No further changes pending.
 - 261212 T389 approved /root/ux 815399b1, integrated a1653126. Report and candidate ready. Validation preserved, no product code changes.
-- 261212 T389 integrated
