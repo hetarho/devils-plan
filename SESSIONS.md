@@ -184,8 +184,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T366 | work | gusta-session-self-improve-beta1212-82fbfdf7 | ab0a96ee91d6 | 2026-12-12T06:56Z |
+| T367 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 267cc7f7e6fc | 2026-12-12T06:59Z |
 
 ## log
+- 261212 T367 integrated
 - 261212 T366 uxreview fc6b24aa approved e05d9c4a, integrated ab0a96ee. T367 ciworker f0018d93, T368 performance 063b6461 and independent uxreview assigned.
 - 261212 T366 integrated
 - 261212 gusta-create-task review/beta-261212 start. F1–F7 verified. No gameplay policy changes.
@@ -205,4 +207,3 @@
 - 261210 T350 T351 integrated
 - 261210 T348 integrated
 - 261210 T352 integrated
-- 261210 T355 integrated
