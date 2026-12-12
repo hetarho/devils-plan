@@ -1,0 +1,73 @@
+/* One continuous layer of cloth under the public table. Wall Go keeps its own reference surface.
+   Scope the material to illustrated play so delayed game styles and live theme switches agree. */
+:root[data-theme]:not([data-image-free]) #game:not(:has(.wall-table)) {
+  .board-stage, .match-cube {
+    background:
+      linear-gradient(#080d0960, #080d0960),
+      var(--charcoal-texture) center / 410px,
+      var(--wall-table-surface);
+    background-blend-mode: normal, screen, normal;
+    box-shadow: inset 0 0 0 1px #e5d09545, inset 0 0 24px #0d110c85;
+  }
+
+  /* Remove only the opaque table backdrops. The objects, picture boards and clue canvases
+     keep their own colours and art, including the diagrams inside other games. */
+  .board-stage :is(
+    .match-panel:not(.match-put-away), .sym-table, .spot-table, .gomoku-table, .heavy-table,
+    .roulette-table, .auc, .gem, .hold-bid-table
+  ) {
+    background: transparent;
+  }
+
+  /* The dock is a darker strip of the same cloth. Its height and hit targets are measured
+     by each game, so the finish uses no extra border or padding. */
+  :is(.match-dock, .grad-dock, .roulette-tools, .gem-mine, .gem-bid) {
+    background-image: linear-gradient(155deg, #1016114d, #0d110e80);
+    border-radius: 7px;
+  }
+
+  /* A tray can reserve the height of a later step. Fade into any unused room. */
+  .match-panel[data-arrange="side"] .match-dock,
+  .match-panel[data-match-layout="hi-lo"] .match-dock {
+    background-image: linear-gradient(#0d110e48, transparent);
+  }
+
+  /* The compact auction desk uses display: contents, so paint its trays individually. */
+  :is(.heavy-tray, .gomoku-tray, .auc-purse, .auc-tray) {
+    --tray-shade: #0d120e4f;
+    background-color: var(--tray-shade);
+    box-shadow: 0 0 0 3px var(--tray-shade);
+    border-radius: 4px;
+  }
+
+  .answer-panel {
+    background-image: linear-gradient(160deg, #383c305c, #10151078), var(--charcoal-texture);
+  }
+
+  .play-info .players > [data-me] {
+    background-image: linear-gradient(95deg, #e5d0952e, #e5d09509);
+    box-shadow: inset 3px 0 var(--wall-highlight);
+  }
+
+  :is(.gem-seat[data-turn], .hi-lo-seat[data-active]:not([data-winner]), .garden-order .is-current) {
+    border-color: var(--wall-highlight);
+    background-image: linear-gradient(#e5d0951c, #e5d0951c);
+  }
+
+  /* The shade tag straddles the light cup and the dark table. Keep the ink on a light ground. */
+  .grad-cup:is([data-shade="light"], [data-shade="white"]) .grad-cup-shade {
+    background-color: #f2e9d9eb;
+    border-radius: 3px;
+  }
+
+  /* Dark intersections stay clear against sand. Keep the board inside its original footprint. */
+  .gomoku-grid {
+    --gomoku-line: color-mix(in srgb, var(--wall-board-line) 55%, #392b1d);
+    background:
+      linear-gradient(145deg, var(--wall-board-light), var(--wall-board-dark)),
+      var(--charcoal-texture) center / 410px;
+    background-blend-mode: screen;
+    box-shadow: inset 0 0 0 2px var(--wall-board-line), inset 0 0 16px #5e4d3580,
+      0 5px #554739, 0 10px 16px #0e100dba;
+  }
+}
