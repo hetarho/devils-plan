@@ -325,6 +325,7 @@ export function createMatchView(
   let holding: { node: HTMLElement; payload: Payload } | undefined;
   let drag: Drag | undefined;
   let pendingView: View | undefined;
+  let clickTimer: ReturnType<typeof setTimeout> | undefined;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
   let working = false;
   let suppressSource: HTMLElement | undefined;
@@ -917,10 +918,16 @@ export function createMatchView(
       }
     }
   });
+  function clearPending() {
+    clearTimeout(clickTimer);
+    clickTimer = undefined;
+    pendingView = undefined;
+  }
+
   function flush() {
     if (!pendingView) return;
     const next = pendingView;
-    pendingView = undefined;
+    clearPending();
     ownRedraw(() => {
       update(next);
     });
@@ -956,7 +963,9 @@ export function createMatchView(
         if (model) activate(source, model);
         suppressSource = source;
       }
-      flush();
+      // Replacing the button here loses the native click or its touch suppression.
+      // The next task also runs when the browser omits the click.
+      if (pendingView) clickTimer ??= setTimeout(flush, 0);
       return;
     }
     const destination = dropAt(event, source, payload);
@@ -1023,6 +1032,7 @@ export function createMatchView(
     }
     const content = JSON.stringify(view);
     if (content === lastContent) {
+      clearPending();
       clearTimeout(retryTimer);
       return;
     }
@@ -1046,11 +1056,11 @@ export function createMatchView(
     const matchTurn = view.turn === current?.turn;
     const sameEntry = matchTurn && JSON.stringify(view.entry) === JSON.stringify(current?.entry);
     const oldHolding = matchTurn ? holding : undefined;
-    if (drag && matchTurn) {
+    if ((drag || clickTimer !== undefined) && matchTurn) {
       pendingView = view;
       return;
     }
-    pendingView = undefined;
+    clearPending();
     release();
     const previousControls = controls;
     controls = new WeakMap();
@@ -1489,6 +1499,7 @@ export function createMatchView(
   return {
     update,
     destroy() {
+      clearPending();
       clearTimeout(retryTimer);
       release();
       land();
