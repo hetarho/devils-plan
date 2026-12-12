@@ -1,6 +1,7 @@
-# Browser e2e (ARCH-3, ARCH-11), apart from CI/CD until launch: a slow or red run never holds a
-# deploy back. Every code push to main and every pull request runs Playwright on Chromium and on WebKit, which
-# stands in for Safari (ARCH-2), as two parallel jobs. A newer push cancels the older run.
+# Browser e2e (ARCH-3, ARCH-11) runs separately from CI/CD until launch.
+# Pull requests and pushes to main run Playwright in parallel on Chromium and WebKit,
+# which stands in for Safari (ARCH-2). Skip pushes limited to documentation and tooling.
+# A newer push cancels the older run.
 name: E2E
 
 on:
@@ -11,6 +12,10 @@ on:
     paths-ignore:
       - 'spec/**'
       - '**/*.md'
+      - '.claude/**'
+      - '.codex/**'
+      - '.gusta-lock.json'
+      - 'botlab/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
