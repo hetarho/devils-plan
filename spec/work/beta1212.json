@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:01:32.200Z",
-  "sourceCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+  "snapshotAt": "2026-12-12T07:03:34.449Z",
+  "sourceCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -27,31 +27,25 @@
   },
   "summary": {
     "total": 8,
-    "completed": 4,
-    "remaining": 4,
-    "running": 2,
-    "review": 0,
+    "completed": 5,
+    "remaining": 3,
+    "running": 1,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T369",
-      "title": "Preserve the flat garden canvas between same-size previews",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T371",
       "title": "Use the listed room admission rule for invitations",
       "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T372",
       "title": "Explain unavailable games with text and accessible descriptions",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T373",
@@ -278,6 +272,8 @@
       "submittedBase": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
       "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
       "submittedAt": "2026-12-12T07:00:54.471Z",
+      "integratedCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+      "integratedAt": "2026-12-12T07:01:41.205Z",
       "risk": null,
       "review": {
         "id": "e4500e6e-a463-485e-8d0f-28fe2b94b539",
@@ -312,6 +308,13 @@
           "startedAt": "2026-12-12T07:00:52.946Z",
           "finishedAt": "2026-12-12T07:00:54.175Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:01:40.078Z",
+          "finishedAt": "2026-12-12T07:01:40.112Z"
+        }
       ]
     },
     {
@@ -326,9 +329,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T06:59:58.899Z",
-      "startCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08"
+      "startCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+      "verifiedCommit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+      "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+      "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
+      "submittedAt": "2026-12-12T07:02:44.111Z",
+      "risk": null,
+      "review": {
+        "id": "5e7af3e0-4a00-4d6a-b205-60b7881d8230",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T369 at a3c1c029 approved. Independent instrumented canvas run on 19b26d39 and submission reproduced 200 to 0 same-size dimension writes, 400 to 200 client size reads, and 100 draws with 12800 unchanged operations. Including a removed preview, two axis changes and DPR changes, all 13562 operations and 103 independent picks matched. Confirmed absolute scale and backing clear, cleanup, and no WebGL changes. No FPS inferred.",
+        "findings": [],
+        "commit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+        "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+        "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
+        "createdAt": "2026-12-12T07:02:46.440Z",
+        "finishedAt": "2026-12-12T07:03:18.861Z"
+      },
+      "steps": [
+        {
+          "taskId": "T369",
+          "commit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+          "at": "2026-12-12T07:02:44.080Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:02:38.706Z",
+              "finishedAt": "2026-12-12T07:02:43.892Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:02:38.706Z",
+          "finishedAt": "2026-12-12T07:02:43.892Z"
+        }
+      ]
     },
     {
       "id": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
@@ -342,9 +385,61 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T07:01:00.960Z",
-      "startCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66"
+      "startCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+      "verifiedCommit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+      "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+      "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
+      "submittedAt": "2026-12-12T07:02:39.336Z",
+      "risk": null,
+      "review": {
+        "id": "9950f450-d316-402d-b011-18ea47da06b5",
+        "owner": "uxreview",
+        "status": "reviewing",
+        "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+        "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+        "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
+        "createdAt": "2026-12-12T07:03:29.927Z"
+      },
+      "steps": [
+        {
+          "taskId": "T371",
+          "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+          "at": "2026-12-12T07:02:39.313Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:02:38.296Z",
+              "finishedAt": "2026-12-12T07:02:39.101Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:02:38.296Z",
+          "finishedAt": "2026-12-12T07:02:39.101Z"
+        }
+      ]
+    },
+    {
+      "id": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "group": "beta1212",
+      "taskId": "T372",
+      "tasks": [
+        "T372"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:02:44.959Z",
+      "startCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7"
     }
   ],
   "history": [
@@ -1193,6 +1288,268 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 911,
+      "at": "2026-12-12T07:01:40.475Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:01:40.078Z",
+            "finishedAt": "2026-12-12T07:01:40.112Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 912,
+      "at": "2026-12-12T07:01:41.205Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+        "integratedAt": "2026-12-12T07:01:41.205Z"
+      }
+    },
+    {
+      "sequence": 913,
+      "at": "2026-12-12T07:02:38.010Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 914,
+      "at": "2026-12-12T07:02:38.440Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 915,
+      "at": "2026-12-12T07:02:39.336Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+        "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+        "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
+        "submittedAt": "2026-12-12T07:02:39.336Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T371",
+            "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+            "at": "2026-12-12T07:02:39.313Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:02:38.296Z",
+                "finishedAt": "2026-12-12T07:02:39.101Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:02:38.296Z",
+            "finishedAt": "2026-12-12T07:02:39.101Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 916,
+      "at": "2026-12-12T07:02:44.111Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+        "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+        "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
+        "submittedAt": "2026-12-12T07:02:44.111Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T369",
+            "commit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+            "at": "2026-12-12T07:02:44.080Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:02:38.706Z",
+                "finishedAt": "2026-12-12T07:02:43.892Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:02:38.706Z",
+            "finishedAt": "2026-12-12T07:02:43.892Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 917,
+      "at": "2026-12-12T07:02:44.959Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+        "group": "beta1212",
+        "taskId": "T372",
+        "tasks": [
+          "T372"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:02:44.959Z",
+        "startCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7"
+      }
+    },
+    {
+      "sequence": 918,
+      "at": "2026-12-12T07:02:46.440Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5e7af3e0-4a00-4d6a-b205-60b7881d8230",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+          "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+          "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
+          "createdAt": "2026-12-12T07:02:46.440Z"
+        }
+      }
+    },
+    {
+      "sequence": 919,
+      "at": "2026-12-12T07:02:51.268Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 920,
+      "at": "2026-12-12T07:03:18.861Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "5e7af3e0-4a00-4d6a-b205-60b7881d8230",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T369 at a3c1c029 approved. Independent instrumented canvas run on 19b26d39 and submission reproduced 200 to 0 same-size dimension writes, 400 to 200 client size reads, and 100 draws with 12800 unchanged operations. Including a removed preview, two axis changes and DPR changes, all 13562 operations and 103 independent picks matched. Confirmed absolute scale and backing clear, cleanup, and no WebGL changes. No FPS inferred.",
+          "findings": [],
+          "commit": "a3c1c029c10e3bee2e1ab048cea5c6f90b671bc4",
+          "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+          "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
+          "createdAt": "2026-12-12T07:02:46.440Z",
+          "finishedAt": "2026-12-12T07:03:18.861Z"
+        }
+      }
+    },
+    {
+      "sequence": 921,
+      "at": "2026-12-12T07:03:29.852Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 922,
+      "at": "2026-12-12T07:03:29.927Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9950f450-d316-402d-b011-18ea47da06b5",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+          "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+          "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
+          "createdAt": "2026-12-12T07:03:29.927Z"
+        }
       }
     }
   ]

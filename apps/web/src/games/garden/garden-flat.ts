@@ -21,8 +21,7 @@ export function createGardenFlat(canvas: HTMLCanvasElement): ParkRenderer {
   let left = 0;
   let top = 0;
 
-  function scale() {
-    const { clientWidth, clientHeight } = canvas;
+  function scale(clientWidth: number, clientHeight: number) {
     cellSize = Math.min(clientWidth / (PARK_WIDTH + 1.7), clientHeight / (PARK_HEIGHT + 1.6));
     left = (clientWidth - PARK_WIDTH * cellSize) / 2;
     top = (clientHeight - PARK_HEIGHT * cellSize) / 2;
@@ -65,11 +64,17 @@ export function createGardenFlat(canvas: HTMLCanvasElement): ParkRenderer {
 
   function draw() {
     if (!ctx) return;
-    scale();
+    const { clientWidth, clientHeight } = canvas;
+    scale(clientWidth, clientHeight);
     const pixelRatio = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(canvas.clientWidth * pixelRatio);
-    canvas.height = Math.round(canvas.clientHeight * pixelRatio);
-    ctx.scale(pixelRatio, pixelRatio);
+    const width = Math.round(clientWidth * pixelRatio);
+    const height = Math.round(clientHeight * pixelRatio);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    // A preview can extend past the board. Clear every backing pixel before drawing in CSS pixels.
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, width, height);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.fillStyle = '#513b2a';
     ctx.fillRect(left - 6, top - 6, PARK_WIDTH * cellSize + 12, PARK_HEIGHT * cellSize + 12);
     for (let y = 0; y < PARK_HEIGHT; y += 1) {
