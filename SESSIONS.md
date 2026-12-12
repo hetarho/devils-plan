@@ -9,7 +9,6 @@
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
 - 261205 parked review/picture-props-261205: F9: pictures for the vault room objects and for each player's cards on the HIT, STAY table need either Korean label matching on the client or new per-card cells in the view the server sends. The owner chooses; the second changes the server view and its tests
-- 261205 parked review/picture-props-261205 DESIGN-6: F11: Memory Poker and Secret Code card faces are drawn in CSS and DESIGN-6 fixes how they look. Drawing them from an atlas needs the owner to revise DESIGN-6 first
 - 261205 suggest review/picture-props-261205: F8 and F10 were not started: Gradation cups and cubes, Equation Tower blocks, God's Trial tiles and Equation Code lamps need one more atlas (about 45 minutes with review); the garden tree and manholes already have frames 11-13 in boards-atlas and need what game.feature holds per manhole checked first (about 30 minutes)
 - 261205 parked review/safari-screens-261205: Real Safari could not be driven: turn on Allow remote automation in Safari Settings > Developer to let sessions check real Safari; iPhone-only items (focus zoom, held drag, double tap) await a device check after landing
 - 261205 parked -: F16 stays open: the :has() re-evaluation dependence could not be measured on an older Safari engine because older Playwright WebKit builds do not install on this macOS; needs a device or simulator on iOS 16 or 17 from the owner.
@@ -115,7 +114,6 @@
 - 261209 decided GAMES-23 GAMES-26: G. site title for the S1 equation high-low match → 하나와 스물 (alt: 수식 저울 | 스무고개 수식 | 타깃 20); Nine Men's Morris and Knight's Tour keep their traditional names; the S2 Wall Go enters as 벽바둑 (시즌 2 규칙) with no new title
 - 261209 decided GAMES-24 GAMES-25 GAMES-26 T295: H. rule details the sources may not state → written as site rules in GAMES-24/25/26 and the GAMES-14 variant (8×8 knight board, free placement, 20 chips, 10 rounds, 50-move and repetition draw, random time-out move); T295 marks each mechanic confirmed, site rule or contradicted before the engines start, a contradiction becomes an inbox suggest for /gusta-sketch (alt: leave every rule open until the report | implement first and audit later)
 - 261209 decided GAMES-23 GAMES-6: pieces for legend games → none, the piece economy follows season 3 reward evidence (alt: one piece to a sole winner | the prison-match reward of the reference season)
-- 261209 parked DESIGN-16: E. restyling the existing season 3 game screens to the Wall Go look is a large change the request did not ask for; the owner decides whether to plan it
 - 261209 parked GAMES-23 PLAY-7: mixing legend games into tournament series and a prize pool for legend matches are not planned; the owner decides
 - 261209 parked T295: T295 needs live web reading (namu wiki, subtitlecat/subtitlely, puzzlthink, quoridorgame) and AC 2 forbids writing from memory; two units had no fetch/search/browser tool and curl/wget are barred. Run T295 in a host with a web fetch tool; T296 T297 T299 T301 T303 wait on its episode numbers.
 - 261209 decided GAMES-23 GAMES-27 T304: Title of the season 2 day 1 prison match entry (broadcast 하나 빼기 / Remove One, both barred by GAMES-23) → 외로운 숫자, engine id lone-number: names the lowest-unique-number mechanic; alt: 둘 중 하나 (describes the two-cards-out step only) | 홀로 낮은 수 (awkward Korean)
@@ -197,6 +195,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 The owner requested Wall Go 2 styling and replacing CSS-only art across all games. DESIGN-16 and DESIGN-6 r18 cover these two prior planning questions.
 - 261212 Catalog clarification for r18. The reference is 벽바둑 2 (Wall Go 2), distinct from the season 2 classic variant. Both use the same board and pawn materials.
 - 261212 DESIGN r18 DESIGN-6 and DESIGN-16. The owner requested season 2 Wall Go art across all games including CSS-only objects. Current T238 references unchanged DESIGN-11. No changes to scene data or game rules.
 - 261212 gusta-update-ssot DESIGN start. Wall Go 2 play surfaces and picture props for all games per owner.
@@ -216,4 +215,3 @@
 - 261212 /root/visualaudit returned keyboard focus and accessible room-code ambiguity. Verified slot identity and conditional controls, unique codes and duplicate room titles under 6ca221df. No product copy or permissions change.
 - 261212 New findings from live response headers. /root/performance read-only scout for initial and repeat visit request costs. /root/visualaudit inspect keyboard and reading order in non-game navigation. Fixed 6ca221df. Keep no-op if weak.
 - 261212 T389 e767f8f4 landed. 1585 passed, 20 skipped. CI/CD 48955163567 successful. E2E 48955163600 39/39 Chromium and 39/39 WebKit including spot-diff. No further changes pending.
-- 261212 T389 approved /root/ux 815399b1, integrated a1653126. Report and candidate ready. Validation preserved, no product code changes.
