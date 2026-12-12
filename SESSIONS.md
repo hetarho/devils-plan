@@ -195,9 +195,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T390 | work | gusta-session-self-improve-visit12-9f59f7df | b81d706b67d0 | 2026-12-12T09:23Z |
-| T392 | work | gusta-session-self-improve-visit12-9f59f7df | dd0f08d16dcd | 2026-12-12T09:26Z |
-| T391 | work | gusta-session-self-improve-visit12-9f59f7df | 5dac3bbfe107 | 2026-12-12T09:35Z |
 
 ## log
 - 261212 Fresh review e70bb2f9 approved d39ab4ce. T391 integrated 5dac3bbf. All approved units in visit12. Entry CSS 2 to 1 and stable public font retained.
