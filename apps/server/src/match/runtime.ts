@@ -107,8 +107,10 @@ const ABSENCE_ACTIONS: Readonly<Record<string, unknown>> = Object.freeze({
 });
 
 /** A game's score out of 100 with the reserved piece's bonus, capped at 100 (GAMES-3, GAMES-6). */
-export const gradeValue = (player: Player): number =>
-  Math.min(100, Math.round(player.score * 100) + player.pieceBonus);
+const gradeWithBonus = ({ score, pieceBonus }: Pick<Player, 'score' | 'pieceBonus'>): number =>
+  Math.min(100, Math.round(score * 100) + pieceBonus);
+
+export const gradeValue = (player: Player): number => gradeWithBonus(player);
 
 /** One field of an engine state, read defensively: state types differ per game. */
 const field = (state: unknown, key: string): unknown =>
@@ -174,7 +176,8 @@ function quizView(whole: Json, players: readonly PlayerView[], cast: readonly st
   return {
     ...own,
     players: players.map((player) => {
-      const seat = seats.find((entry) => entry.slot === cast.indexOf(player.id) + 1);
+      const slot = cast.indexOf(player.id) + 1;
+      const seat = seats.find((entry) => entry.slot === slot);
       if (!seat) return player;
       const { submitted, solveRank, flagHits, flagRoundHits, flagTieHits } = seat;
       return {
@@ -614,14 +617,14 @@ export function createMatches(deps: MatchDeps) {
       const live =
         room.stage === 'question' ? pointsOf(engine, match.state, match.cast.length) : null;
       const players = base.players.map((view) => {
-        const player = room.players.find((entry) => entry.id === view.id);
-        const gameScores = player ? [...player.gameScores, gradeValue(player)] : view.gameScores;
-        const points = live?.[match.cast.indexOf(view.id)];
+        const index = match.cast.indexOf(view.id);
+        const points = live?.[index];
+        const grade = gradeWithBonus(view);
         return {
           ...view,
-          playing: match.cast.includes(view.id),
-          gameScores,
-          totalScore: gameScores.reduce((sum, score) => sum + score, 0),
+          playing: index >= 0,
+          gameScores: [...view.gameScores, grade],
+          totalScore: view.totalScore + grade,
           ...(points !== undefined && { matchPoints: points }),
         };
       });

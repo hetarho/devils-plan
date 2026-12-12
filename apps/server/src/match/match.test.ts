@@ -407,7 +407,7 @@ describe('match runtime', () => {
 
   it('plays a quiz game through its own requests: the round fields sit at the room root, the puzzle alone under `puzzle`', async () => {
     const cube = await loadEngine('cube-count');
-    const { room, matches, host, a } = setup(new Map([['cube-count', cube]]));
+    const { room, matches, host, a, b } = setup(new Map([['cube-count', cube]]));
     a.send({ type: 'room.start', game: 'cube-count' });
     const first = matches.view({ room, self: host.self });
     expect(roomViewSchema.safeParse(first).success).toBe(true);
@@ -427,6 +427,15 @@ describe('match runtime', () => {
     a.send({ type: 'game.answer', ...round, round: 5, value: sample });
     expect(a.inbox.at(-1)).toMatchObject({ type: 'rejected', request: 'game.answer' });
     expect(room.match?.state).toEqual(before);
+
+    // Once the host leaves, the first remaining row still answers for the second quiz slot.
+    matches.leave(host);
+    a.send({ type: 'room.leave' });
+    b.send({ type: 'game.answer', ...round, value: sample });
+    expect(b.last()?.players).toMatchObject([
+      { slot: 2, submitted: true, solveRank: 1 },
+      { slot: 3, submitted: false, solveRank: null },
+    ]);
   });
 });
 
