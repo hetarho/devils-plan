@@ -2,7 +2,7 @@ import { AI_BOTS } from '@archive/contracts';
 import type { AiBot, RoomView } from '@archive/contracts';
 import { BOT_LEVELS, PIECE_BONUS } from '@archive/engine/display';
 import type { BotLevel } from '@archive/engine/display';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import {
   AI_GROUP_LABEL,
@@ -39,22 +39,9 @@ export function Lobby({
   const texts = lobbyTexts(view);
   const self = view.players.find((player) => player.id === view.selfId);
   const pieces = pieceSummary(view, self, PIECE_BONUS);
-  const [copied, setCopied] = useState<string | null>(null);
-  const [link, setLink] = useState<string | null>(null);
   useScreenEntry('lobby-heading');
   const sent: Send = (ok) => {
     onNotice(ok ? null : NOT_CONNECTED);
-  };
-
-  const copy = async () => {
-    const url = inviteLink(window.location.href, view.code);
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(view.code);
-      setLink(null);
-    } catch {
-      setLink(url);
-    }
   };
 
   return (
@@ -78,33 +65,7 @@ export function Lobby({
         </div>
       </header>
       <div className="frame panel form-panel">
-        <div className="frame room-code">
-          <div>
-            <span className="subtle">방 코드</span>
-            <strong id="lobby-code">{view.code}</strong>
-          </div>
-          <button
-            type="button"
-            className="frame secondary"
-            id="copy-room"
-            onClick={() => void copy()}
-          >
-            {copied === view.code ? '링크 복사 완료' : '초대 링크'}
-          </button>
-        </div>
-        {link !== null && (
-          <input
-            id="invite-link"
-            type="url"
-            aria-label="초대 링크"
-            readOnly
-            value={link}
-            autoFocus
-            onFocus={(event) => {
-              event.currentTarget.select();
-            }}
-          />
-        )}
+        <RoomInvite key={view.code} code={view.code} />
         <h2 id="players-heading">{texts.playersHeading}</h2>
         <ul id="lobby-players" className="players lobby-seats">
           {seatModels(view).map((seat) => (
@@ -187,6 +148,59 @@ export function Lobby({
         </p>
       </div>
     </section>
+  );
+}
+
+type CopyFeedback = 'copied' | { url: string; attempt: number };
+
+function RoomInvite({ code }: { code: string }) {
+  // Only the latest attempt can show feedback. Each fallback remounts the input to select its URL.
+  const latest = useRef(0);
+  const [feedback, setFeedback] = useState<CopyFeedback | null>(null);
+
+  const copy = async () => {
+    const attempt = ++latest.current;
+    setFeedback(null);
+    const url = inviteLink(window.location.href, code);
+    try {
+      await navigator.clipboard.writeText(url);
+      if (attempt === latest.current) setFeedback('copied');
+    } catch {
+      if (attempt === latest.current) setFeedback({ url, attempt });
+    }
+  };
+
+  return (
+    <>
+      <div className="frame room-code">
+        <div>
+          <span className="subtle">방 코드</span>
+          <strong id="lobby-code">{code}</strong>
+        </div>
+        <button
+          type="button"
+          className="frame secondary"
+          id="copy-room"
+          onClick={() => void copy()}
+        >
+          {feedback === 'copied' ? '링크 복사 완료' : '초대 링크'}
+        </button>
+      </div>
+      {feedback && feedback !== 'copied' && (
+        <input
+          key={feedback.attempt}
+          id="invite-link"
+          type="url"
+          aria-label="초대 링크"
+          readOnly
+          value={feedback.url}
+          autoFocus
+          onFocus={(event) => {
+            event.currentTarget.select();
+          }}
+        />
+      )}
+    </>
   );
 }
 

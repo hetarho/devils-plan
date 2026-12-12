@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:21:19.427Z",
-  "sourceCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+  "snapshotAt": "2026-12-12T07:21:48.558Z",
+  "sourceCommit": "508acffba6da7d1f00828c0cce5b56eb503d5e54",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -36,20 +36,14 @@
   },
   "summary": {
     "total": 17,
-    "completed": 12,
-    "remaining": 5,
+    "completed": 13,
+    "remaining": 4,
     "running": 2,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T378",
-      "title": "Keep lobby copy feedback consistent with the latest attempt",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T379",
       "title": "Use the full height of the picker details control",
@@ -844,6 +838,8 @@
       "submittedBase": "afcf3fc4d990a4cc31615c00578322f1b4239a45",
       "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
       "submittedAt": "2026-12-12T07:20:33.456Z",
+      "integratedCommit": "508acffba6da7d1f00828c0cce5b56eb503d5e54",
+      "integratedAt": "2026-12-12T07:21:22.854Z",
       "risk": null,
       "review": {
         "id": "ea5c1862-4651-4dda-8469-ef9b772cdd4a",
@@ -878,6 +874,13 @@
           "startedAt": "2026-12-12T07:20:30.481Z",
           "finishedAt": "2026-12-12T07:20:33.254Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:21:22.392Z",
+          "finishedAt": "2026-12-12T07:21:22.412Z"
+        }
       ]
     },
     {
@@ -892,7 +895,7 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:18:44.881Z",
       "startCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
@@ -904,11 +907,15 @@
       "review": {
         "id": "62e94c22-1ebe-46c9-b990-27ff6abe538c",
         "owner": "uxreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T378 at 40acb316 approved. Rechecked baseline conflict and all 32 fake-clipboard snapshots, including both reversed promise orders, missing clipboard, room changes and returning to a prior room. The keyed component and local attempt number correctly isolate outcomes, with the same direct URL write from the click, four focused read-only selections and unchanged room actions.",
+        "findings": [],
         "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
         "baseCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
         "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
-        "createdAt": "2026-12-12T07:21:16.322Z"
+        "createdAt": "2026-12-12T07:21:16.322Z",
+        "finishedAt": "2026-12-12T07:21:39.655Z"
       },
       "steps": [
         {
@@ -3673,6 +3680,79 @@
       "group": "beta1212",
       "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
       "taskId": "T377",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 997,
+      "at": "2026-12-12T07:21:22.586Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:21:22.392Z",
+            "finishedAt": "2026-12-12T07:21:22.412Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 998,
+      "at": "2026-12-12T07:21:22.854Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "508acffba6da7d1f00828c0cce5b56eb503d5e54",
+        "integratedAt": "2026-12-12T07:21:22.854Z"
+      }
+    },
+    {
+      "sequence": 999,
+      "at": "2026-12-12T07:21:39.655Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "62e94c22-1ebe-46c9-b990-27ff6abe538c",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T378 at 40acb316 approved. Rechecked baseline conflict and all 32 fake-clipboard snapshots, including both reversed promise orders, missing clipboard, room changes and returning to a prior room. The keyed component and local attempt number correctly isolate outcomes, with the same direct URL write from the click, four focused read-only selections and unchanged room actions.",
+          "findings": [],
+          "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+          "baseCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+          "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
+          "createdAt": "2026-12-12T07:21:16.322Z",
+          "finishedAt": "2026-12-12T07:21:39.655Z"
+        }
+      }
+    },
+    {
+      "sequence": 1000,
+      "at": "2026-12-12T07:21:45.945Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
