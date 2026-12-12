@@ -87,11 +87,15 @@ export function createLobby({ clock, store, ids }: LobbyDeps) {
     store.set(room);
   }
 
+  function removeIfIdle(room: Room, now: number): boolean {
+    const expired = now - room.updated > ROOM_LIMITS.idleMs;
+    if (expired) store.delete(room.code);
+    return expired;
+  }
+
   /** Removes every room unchanged for longer than `ROOM_LIMITS.idleMs` (ARCH-8). */
   function sweep(now = clock.now()): void {
-    for (const room of store.rooms()) {
-      if (now - room.updated > ROOM_LIMITS.idleMs) store.delete(room.code);
-    }
+    for (const room of store.rooms()) removeIfIdle(room, now);
   }
 
   function seated(room: Room, self: Player, now: number): Seated {
@@ -110,12 +114,13 @@ export function createLobby({ clock, store, ids }: LobbyDeps) {
 
     /** Open rooms, newest first; practice rooms stay off the list (PLAY-7). */
     list(): RoomSummary[] {
-      sweep();
-      return store
-        .rooms()
-        .reverse()
-        .filter((room) => room.settings.mode !== 'practice')
-        .map(roomSummary);
+      const now = clock.now();
+      const summaries: RoomSummary[] = [];
+      for (const room of store.rooms()) {
+        if (removeIfIdle(room, now) || room.settings.mode === 'practice') continue;
+        summaries.push(roomSummary(room));
+      }
+      return summaries.reverse();
     },
 
     /** Opens a room with its creator as host, seated on the given device. */
