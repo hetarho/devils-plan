@@ -4,6 +4,8 @@
 
 import type { Model, Surface } from './match-model.ts';
 import { frames } from './frames.ts';
+import { branchChoiceControl } from '../games/branch-choice/branch-choice-art.ts';
+import { vaultCell } from '../games/vault/vault-art.ts';
 import { coinTraceCell, coinTraceControl } from '../games/coin-trace/coin-trace-art.ts';
 import { drawLimitCell, drawLimitControl } from '../games/draw-limit/draw-limit-art.ts';
 import { marketCell, marketControl } from '../games/market/market-art.ts';
@@ -40,11 +42,20 @@ export interface Art {
   frame: number;
   prop: string;
   overlay: boolean;
+  /** A small picture inside the original control, retaining its tone and hit box. */
+  inset?: 'cell' | 'label' | 'detail';
   /** The frame shown while pressed or hovered. */
   lit?: number;
   /** A short sign drawn on the picture itself (the number on an envelope's seal). */
   mark?: string;
 }
+
+export const insetArt = (
+  atlas: string,
+  frame: number,
+  prop: string,
+  inset: NonNullable<Art['inset']>,
+): Art => ({ atlas, frame, prop, inset, overlay: false });
 
 /** Where one frame of a 4×4 sheet sits, as a CSS background position for a sheet drawn at 400% of its element. */
 export const frameAt = (frame: number) =>
@@ -221,9 +232,10 @@ export function artFor(
   surface: 'cell' | 'control',
   model: Model | undefined,
   parent: Surface | undefined,
+  phase?: string,
 ): Art | undefined {
   if (!model) return undefined;
-  if (surface === 'cell') return cellArt(gameId, model, parent);
+  if (surface === 'cell') return cellArt(gameId, model, parent, phase);
   const type = actionType(model);
   const index = num(model.action?.index);
   // The envelope's number sits on its wax seal; the full label stays under the picture.
@@ -234,6 +246,7 @@ export function artFor(
     };
   if (type === 'choose' && gameId === 'word-compass') return prop('word-slip', true);
   if (type === 'buzz') return prop('buzzer', false, 'buzzer-lit');
+  if (gameId === 'branch-choice') return branchChoiceControl(model, phase);
   if (gameId === 'draw-limit') return drawLimitControl(type, model, parent);
   if (gameId === 'coin-trace') return coinTraceControl(type, model, parent);
   if (gameId === 'market') return marketControl(type, model);
@@ -243,7 +256,13 @@ export function artFor(
 }
 
 // Places on a board. Each game's rules live in its own folder; the rules are keyed by game id, so none shadows another.
-function cellArt(gameId: string, model: Model, parent: Surface | undefined): Art | undefined {
+function cellArt(
+  gameId: string,
+  model: Model,
+  parent: Surface | undefined,
+  phase?: string,
+): Art | undefined {
+  if (gameId === 'vault') return vaultCell(model, parent, phase);
   if (gameId === 'market') return marketCell(model, parent);
   if (gameId === 'draw-limit') return drawLimitCell(model, parent);
   if (gameId === 'coin-trace') return coinTraceCell(model, parent);
