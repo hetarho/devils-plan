@@ -202,6 +202,7 @@
 | T397 | work | gusta-session-self-improve-walltone-279e251a | 4709c4c22ed2 | 2026-12-12T11:26Z |
 
 ## log
+- 261212 T397 af68edb7 reviewed by /root/artreview 15166dc0, integrated 4709c4c2. All 6 tasks reviewed. Final fixed fixture and visual sweep started.
 - 261212 T397 integrated
 - 261212 T395 3bb1068b reviewed by /root/artreview e819e918, integrated 563e4d82. Last assignment T397 4bbedc78 to /root/actions. Table scout verified reachability on small phones, no further changes required.
 - 261212 T395 integrated
@@ -221,4 +222,3 @@
 - 261212 gusta-create-task DESIGN review/walltone-261212 start
 - 261212 The owner requested Wall Go 2 styling and replacing CSS-only art across all games. DESIGN-16 and DESIGN-6 r18 cover these two prior planning questions.
 - 261212 Catalog clarification for r18. The reference is 벽바둑 2 (Wall Go 2), distinct from the season 2 classic variant. Both use the same board and pawn materials.
-- 261212 DESIGN r18 DESIGN-6 and DESIGN-16. The owner requested season 2 Wall Go art across all games including CSS-only objects. Current T238 references unchanged DESIGN-11. No changes to scene data or game rules.
