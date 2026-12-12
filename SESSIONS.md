@@ -195,6 +195,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-create-task DESIGN review/walltone-261212 start
 - 261212 The owner requested Wall Go 2 styling and replacing CSS-only art across all games. DESIGN-16 and DESIGN-6 r18 cover these two prior planning questions.
 - 261212 Catalog clarification for r18. The reference is 벽바둑 2 (Wall Go 2), distinct from the season 2 classic variant. Both use the same board and pawn materials.
 - 261212 DESIGN r18 DESIGN-6 and DESIGN-16. The owner requested season 2 Wall Go art across all games including CSS-only objects. Current T238 references unchanged DESIGN-11. No changes to scene data or game rules.
@@ -214,4 +215,3 @@
 - 261212 gusta-create-task review/return-261212 start. Verified public font response headers, shell contract, lobby slot remount and row descriptions. Scope 3 reversible UX improvements with before evidence.
 - 261212 /root/visualaudit returned keyboard focus and accessible room-code ambiguity. Verified slot identity and conditional controls, unique codes and duplicate room titles under 6ca221df. No product copy or permissions change.
 - 261212 New findings from live response headers. /root/performance read-only scout for initial and repeat visit request costs. /root/visualaudit inspect keyboard and reading order in non-game navigation. Fixed 6ca221df. Keep no-op if weak.
-- 261212 T389 e767f8f4 landed. 1585 passed, 20 skipped. CI/CD 48955163567 successful. E2E 48955163600 39/39 Chromium and 39/39 WebKit including spot-diff. No further changes pending.
