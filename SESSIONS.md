@@ -198,8 +198,10 @@
 | T393 | work | gusta-session-self-improve-walltone-279e251a | 0679f04c2c3c | 2026-12-12T10:40Z |
 | T394 | work | gusta-session-self-improve-walltone-279e251a | d57e6d63a10c | 2026-12-12T10:46Z |
 | T398 | work | gusta-session-self-improve-walltone-279e251a | 6336f32a268f | 2026-12-12T10:47Z |
+| T395 | work | gusta-session-self-improve-walltone-279e251a | 563e4d82003a | 2026-12-12T11:04Z |
 
 ## log
+- 261212 T395 integrated
 - 261212 T398 2444c403 reviewed by /root/artreview 2634788e. 844×390 numbers now 10px on blue and red pieces, 6px on narrow green ones. Existing geometry and all 96 inputs retained.
 - 261212 T398 integrated
 - 261212 T393 integrated 0679f04c. T394 by /root/cards e5497b1f reviewed by /root/artreview aaf4df6c and integrated d57e6d63. T395 3e9c2642 assigned to /root/puzzle.
@@ -219,4 +221,3 @@
 - 261212 DESIGN r18 DESIGN-6 and DESIGN-16. The owner requested season 2 Wall Go art across all games including CSS-only objects. Current T238 references unchanged DESIGN-11. No changes to scene data or game rules.
 - 261212 gusta-update-ssot DESIGN start. Wall Go 2 play surfaces and picture props for all games per owner.
 - 261212 T390–392 landed ca773a6a. pnpm test 1586 pass 20 skipped. Direct GH deploy and E2E 39+39 pass. Live headers, references and assets match, stable URLs retained. Continue bounded observation until 23:00 KST.
-- 261212 Fresh review e70bb2f9 approved d39ab4ce. T391 integrated 5dac3bbf. All approved units in visit12. Entry CSS 2 to 1 and stable public font retained.
