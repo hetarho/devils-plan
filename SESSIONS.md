@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T399 c58fb12c assigned to /root/entry in the extended walltone group, preserving history and all original assertions. Scope limited to reduced motion CSS, plus first-frame checks on a phone and desktop.
 - 261212 T399 approved from first-drag F1 on 249ecb0d for the 23:00 game UI request. Keep F2 existing private drag assertions and timing.
 - 261212 gusta-create-task review/first-drag-261212 start. Chromium first-press trace confirmed. Investigate reduced-motion width and flex transitions, preserve full drag and privacy checks.
 - 261212 249ecb0d passed the batch and deployed. Chromium CI 48969273735 failed tests/e2e/games/card-program.spec.ts:48, a first private drag. /root/trace and /root/cards assigned read-only follow-up. Keep the live workflow and test coverage.
@@ -215,4 +216,3 @@
 - 261212 Second review of existing artwork: draw-limit hands already use masked face data and props front/back pictures. Hi-lo wager buttons name actions, the table already illustrates its cards and chips. Keep action text and compact targets without extra badges.
 - 261212 walltone dispatched T396 af942fe8 to /root/vaultart and T393 78b5f13c to /root/tables. Additional read-only coverage pass by /root/props_scout on retained artwork.
 - 261212 gusta-create-task DESIGN r18 and review/walltone-261212 F1–F6 converted to T393–T398, with all 31 titles mapped. Task context for T393 and T394 is dominated by inherited decision links. Review the cited sections.
-- 261212 T238 todo freshness only. DESIGN-11 unchanged, r18 keeps all scene artwork and hidden differences. No scope, approval or implementation change.
