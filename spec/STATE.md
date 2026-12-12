@@ -37,13 +37,12 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T382 | Keep the lobby difficulty focus outline visible | ARCH | T379 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
-| beta1212 | 2 | 17 | 16 | 1 | 1 | 0 | 0 | 2026-12-12T07:25:57.523Z | [history](work/beta1212.json) |
+| beta1212 | 2 | 17 | 17 | 0 | 0 | 0 | 0 | 2026-12-12T07:28:26.397Z | [history](work/beta1212.json) |
 
 ## next
 - inspect work board for remaining tasks

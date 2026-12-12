@@ -504,6 +504,7 @@ legend { margin-bottom: var(--space-2); }
 .lobby-seats .seat-name:last-child { white-space: normal; }
 .lobby-seats .seat-button { min-height: 32px; padding: 3px 8px; font-size: 12px; white-space: nowrap; }
 #bot-difficulty-field { display: grid; gap: 5px; }
+#bot-difficulty-field + #start-game { margin-block-start: var(--space-2); }
 @media (max-width: 480px) {
   .lobby-seats li { gap: 5px; padding-inline: 6px; }
   .lobby-seats .seat-button { padding-inline: 5px; }

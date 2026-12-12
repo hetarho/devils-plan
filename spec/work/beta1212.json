@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:25:57.523Z",
-  "sourceCommit": "fbe9299cdb47b6c57c19f8ea5c961dface482957",
+  "snapshotAt": "2026-12-12T07:28:26.397Z",
+  "sourceCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -36,23 +36,14 @@
   },
   "summary": {
     "total": 17,
-    "completed": 16,
-    "remaining": 1,
-    "running": 1,
+    "completed": 17,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T382",
-      "title": "Keep the lobby difficulty focus outline visible",
-      "dep": [
-        "T379"
-      ],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
@@ -1078,6 +1069,8 @@
       "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
       "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
       "submittedAt": "2026-12-12T07:24:30.473Z",
+      "integratedCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+      "integratedAt": "2026-12-12T07:26:01.805Z",
       "risk": null,
       "review": {
         "id": "63ce01a4-15d9-4002-b51e-4e24d465364a",
@@ -1112,6 +1105,13 @@
           "startedAt": "2026-12-12T07:24:29.672Z",
           "finishedAt": "2026-12-12T07:24:30.265Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:26:01.159Z",
+          "finishedAt": "2026-12-12T07:26:01.182Z"
+        }
       ]
     },
     {
@@ -1126,9 +1126,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:24:06.371Z",
-      "startCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99"
+      "startCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+      "verifiedCommit": "d2753495c56b762a00006bf8fdc581413701c231",
+      "submittedBase": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+      "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
+      "submittedAt": "2026-12-12T07:27:40.287Z",
+      "risk": null,
+      "review": {
+        "id": "b5b133c9-8c0f-4abc-a9a9-abdbcf212b1d",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T382 at d2753495 approved. The only product diff is one token-based margin for an adjacent host-only pair. The tested baseline 2e6481a8 matches the claimed base for web source. Compared all 54 isolated Chromium and WebKit fixture pairs at 320, 390 and 1280 across three themes. Host gaps rose from 0 to 8 px in all 36, restoring five of five sampled lower-edge points, with both focus outlines clear. Checked the WebKit 320 screenshot pair. Control dimensions, surrounding fields, forward and reverse navigation (Option+Tab on WebKit), bot selection and start callbacks held. All 18 guest records matched and long lists remained reachable. The focused log shows 26 passes. No app E2E or full suite run during review.",
+        "findings": [],
+        "commit": "d2753495c56b762a00006bf8fdc581413701c231",
+        "baseCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+        "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
+        "createdAt": "2026-12-12T07:27:40.436Z",
+        "finishedAt": "2026-12-12T07:28:15.141Z"
+      },
+      "steps": [
+        {
+          "taskId": "T382",
+          "commit": "d2753495c56b762a00006bf8fdc581413701c231",
+          "at": "2026-12-12T07:27:40.265Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:27:37.490Z",
+              "finishedAt": "2026-12-12T07:27:40.106Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:27:37.490Z",
+          "finishedAt": "2026-12-12T07:27:40.106Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -4434,6 +4474,154 @@
       "group": "beta1212",
       "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
       "taskId": "T381",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1026,
+      "at": "2026-12-12T07:26:01.419Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:26:01.159Z",
+            "finishedAt": "2026-12-12T07:26:01.182Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1027,
+      "at": "2026-12-12T07:26:01.805Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+        "integratedAt": "2026-12-12T07:26:01.805Z"
+      }
+    },
+    {
+      "sequence": 1028,
+      "at": "2026-12-12T07:27:37.284Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1029,
+      "at": "2026-12-12T07:27:40.287Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d2753495c56b762a00006bf8fdc581413701c231",
+        "submittedBase": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+        "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
+        "submittedAt": "2026-12-12T07:27:40.287Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T382",
+            "commit": "d2753495c56b762a00006bf8fdc581413701c231",
+            "at": "2026-12-12T07:27:40.265Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:27:37.490Z",
+                "finishedAt": "2026-12-12T07:27:40.106Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:27:37.490Z",
+            "finishedAt": "2026-12-12T07:27:40.106Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1030,
+      "at": "2026-12-12T07:27:40.436Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b5b133c9-8c0f-4abc-a9a9-abdbcf212b1d",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "d2753495c56b762a00006bf8fdc581413701c231",
+          "baseCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+          "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
+          "createdAt": "2026-12-12T07:27:40.436Z"
+        }
+      }
+    },
+    {
+      "sequence": 1031,
+      "at": "2026-12-12T07:28:15.142Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b5b133c9-8c0f-4abc-a9a9-abdbcf212b1d",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T382 at d2753495 approved. The only product diff is one token-based margin for an adjacent host-only pair. The tested baseline 2e6481a8 matches the claimed base for web source. Compared all 54 isolated Chromium and WebKit fixture pairs at 320, 390 and 1280 across three themes. Host gaps rose from 0 to 8 px in all 36, restoring five of five sampled lower-edge points, with both focus outlines clear. Checked the WebKit 320 screenshot pair. Control dimensions, surrounding fields, forward and reverse navigation (Option+Tab on WebKit), bot selection and start callbacks held. All 18 guest records matched and long lists remained reachable. The focused log shows 26 passes. No app E2E or full suite run during review.",
+          "findings": [],
+          "commit": "d2753495c56b762a00006bf8fdc581413701c231",
+          "baseCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+          "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
+          "createdAt": "2026-12-12T07:27:40.436Z",
+          "finishedAt": "2026-12-12T07:28:15.141Z"
+        }
+      }
+    },
+    {
+      "sequence": 1032,
+      "at": "2026-12-12T07:28:21.900Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
