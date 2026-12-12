@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T12:57:28.552Z",
-  "sourceCommit": "2cde93fb14f8118624da62ecacf44c319b127004",
+  "snapshotAt": "2026-12-12T12:59:41.207Z",
+  "sourceCommit": "d7ce18168f69f2866e463054fcdb4f02012c31c3",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -50,22 +50,14 @@
   },
   "summary": {
     "total": 12,
-    "completed": 10,
-    "remaining": 2,
+    "completed": 11,
+    "remaining": 1,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T401",
-      "title": "Fit the Auction Bingo bid rule beside the coin tray",
-      "dep": [
-        "T393"
-      ],
-      "status": "reviewing"
-    },
     {
       "id": "T404",
       "title": "Fit the last coin on the illustrated Auction Bingo tray",
@@ -673,7 +665,7 @@
       "contributors": [
         "auction"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T12:46:20.241Z",
       "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
@@ -685,11 +677,15 @@
       "review": {
         "id": "fe798f89-2f77-4bf0-b1be-aa611fe37889",
         "owner": "artreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T401 5fda0975의 규칙 행 수정 범위를 승인합니다. 두 브라우저의 각 216건을 독립 대조했습니다. 문구가 있는 189건에서 85건이던 잘림이 사라지고, 70건은 한 줄 유지, 119건은 단어 사이에서 줄바꿈했습니다. 폰트·테이블 배율, 1,782개 동전과 1,188개 버튼의 위치, 입력 162건이 기존과 일치합니다. 지갑의 아래 여백만 최대 7px 변했고 새 가림은 없습니다. 29개 테스트와 타입 검사를 확인했습니다. 전체 동전의 시각적 노출은 아직 미충족입니다. 344px 전 테마와 360px 기본의 가득 찬 입찰함 마지막 동전 잘림, 편집기·터미널에서 개별 액면이 보이지 않는 문제는 제출 전후 동일합니다. T404에서 두 문제를 수정하고 실제 화면과 규칙 행을 함께 재검증해야 합니다.",
+        "findings": [],
         "commit": "5fda0975135a73a466235a852bce056c5f32818f",
         "baseCommit": "2cde93fb14f8118624da62ecacf44c319b127004",
         "submissionId": "a1f387f4-e4e6-4b85-b310-1a72e8de54b3",
-        "createdAt": "2026-12-12T12:57:14.346Z"
+        "createdAt": "2026-12-12T12:57:14.346Z",
+        "finishedAt": "2026-12-12T12:59:23.656Z"
       },
       "steps": [
         {
@@ -733,6 +729,8 @@
       "submittedBase": "2cde93fb14f8118624da62ecacf44c319b127004",
       "submissionId": "ef43a066-ea9e-4ad9-bbbe-1f0249b49608",
       "submittedAt": "2026-12-12T12:55:49.996Z",
+      "integratedCommit": "d5a16fc620eb3f18c57a1ad7e86eeb7c652e1e49",
+      "integratedAt": "2026-12-12T12:57:31.751Z",
       "risk": null,
       "review": {
         "id": "c437806c-c606-4846-a853-d8f803882c18",
@@ -766,6 +764,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T12:55:49.388Z",
           "finishedAt": "2026-12-12T12:55:49.836Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T12:57:31.323Z",
+          "finishedAt": "2026-12-12T12:57:31.339Z"
         }
       ]
     }
@@ -2907,6 +2912,79 @@
       "group": "walltone",
       "attemptId": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
       "taskId": "T403",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1298,
+      "at": "2026-12-12T12:57:31.528Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+      "taskId": "T403",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T12:57:31.323Z",
+            "finishedAt": "2026-12-12T12:57:31.339Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1299,
+      "at": "2026-12-12T12:57:31.751Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+      "taskId": "T403",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d5a16fc620eb3f18c57a1ad7e86eeb7c652e1e49",
+        "integratedAt": "2026-12-12T12:57:31.751Z"
+      }
+    },
+    {
+      "sequence": 1300,
+      "at": "2026-12-12T12:59:23.656Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "fe798f89-2f77-4bf0-b1be-aa611fe37889",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T401 5fda0975의 규칙 행 수정 범위를 승인합니다. 두 브라우저의 각 216건을 독립 대조했습니다. 문구가 있는 189건에서 85건이던 잘림이 사라지고, 70건은 한 줄 유지, 119건은 단어 사이에서 줄바꿈했습니다. 폰트·테이블 배율, 1,782개 동전과 1,188개 버튼의 위치, 입력 162건이 기존과 일치합니다. 지갑의 아래 여백만 최대 7px 변했고 새 가림은 없습니다. 29개 테스트와 타입 검사를 확인했습니다. 전체 동전의 시각적 노출은 아직 미충족입니다. 344px 전 테마와 360px 기본의 가득 찬 입찰함 마지막 동전 잘림, 편집기·터미널에서 개별 액면이 보이지 않는 문제는 제출 전후 동일합니다. T404에서 두 문제를 수정하고 실제 화면과 규칙 행을 함께 재검증해야 합니다.",
+          "findings": [],
+          "commit": "5fda0975135a73a466235a852bce056c5f32818f",
+          "baseCommit": "2cde93fb14f8118624da62ecacf44c319b127004",
+          "submissionId": "a1f387f4-e4e6-4b85-b310-1a72e8de54b3",
+          "createdAt": "2026-12-12T12:57:14.346Z",
+          "finishedAt": "2026-12-12T12:59:23.656Z"
+        }
+      }
+    },
+    {
+      "sequence": 1301,
+      "at": "2026-12-12T12:59:38.370Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

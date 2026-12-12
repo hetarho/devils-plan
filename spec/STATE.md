@@ -47,7 +47,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T401 | Fit the Auction Bingo bid rule beside the coin tray | ARCH | T393 | todo | - |
 | T404 | Fit the last coin on the illustrated Auction Bingo tray | ARCH | T401 | todo | - |
 
 ## work
@@ -58,7 +57,7 @@
 | touch12 | 2 | 4 | 4 | 0 | 0 | 0 | 0 | 2026-12-12T08:23:44.080Z | [history](work/touch12.json) |
 | phase12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-12T08:55:57.956Z | [history](work/phase12.json) |
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
-| walltone | 2 | 12 | 10 | 2 | 0 | 1 | 0 | 2026-12-12T12:57:28.552Z | [history](work/walltone.json) |
+| walltone | 2 | 12 | 11 | 1 | 0 | 0 | 0 | 2026-12-12T12:59:41.207Z | [history](work/walltone.json) |
 
 ## next
 - inspect work board for remaining tasks
