@@ -199,6 +199,7 @@
 | T392 | work | gusta-session-self-improve-visit12-9f59f7df | dd0f08d16dcd | 2026-12-12T09:26Z |
 
 ## log
+- 261212 T392 approved by /root/ux integrated dd0f08d1. T391 stable node reproduced stale Space and pointer release. Require preserving original activation intent without stale canceled presses.
 - 261212 T392 integrated
 - 261212 T390 approved by /root/quality and integrated b81d706b. T392 submitted e4440caf. Independent /root/ux visit-room-review checks T392.
 - 261212 T390 integrated
@@ -218,4 +219,3 @@
 - 261212 T388 approved by /root/ux, integrated f37201eb. Four independently approved units complete, lint and diff clear. Preparing candidate.
 - 261212 T388 integrated
 - 261212 T388 submitted f50c218c, awaiting independent review. Gallery now 20 images and 10 anchors verified offline at 5 viewport sizes in two engines.
-- 261212 Independent reviewer /root/ux touch-seat-review for T388 154ba47d.
