@@ -193,8 +193,10 @@
 | T369 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 7d14a56f5f5c | 2026-12-12T07:03Z |
 | T371 | work | gusta-session-self-improve-beta1212-82fbfdf7 | e219a5c07b32 | 2026-12-12T07:04Z |
 | T372 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 4a518514a289 | 2026-12-12T07:06Z |
+| T373 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 23f4bc2e9ddf | 2026-12-12T07:10Z |
 
 ## log
+- 261212 T373 integrated
 - 261212 T373 d9b239bf P2 uxreview 47c860c3: repeat failure after cleared notice. Correction by ciworker, independent re-review pending. T374/375 planned entry F2/F3, T375 performance 4f1c067a assigned.
 - 261212 gusta-create-task review/entry-261212 start. Measured 225136 gzip JS bytes including outgoing schema and gesture features. Decline F1, authorize F2 and F3 subject to a paired size and behavior check.
 - 261212 T372 integrated 4a518514 by queue. Entry F1–F3: approve baseline measurement only by /root/performance in isolated detached build checkout 4a518514. No room lazy import.
@@ -214,4 +216,3 @@
 - 261212 Read-only scouts /root/performance, /root/ux complete (3 and 4 proposals). T366 assigned ciworker 562465bd, independent review uxreview. Begin review/beta-261212.
 - 261212 ARCH r14, T366 planned for deployment and E2E workflow paths only.
 - 261212 gusta-create-task ARCH r14 start. Product support and CI-only E2E clarify existing scope. T366 implements the push filter delta.
-- 261212 ARCH-2/3/11 and cross-reference in ARCH-12. User approved beta, existing browsers and CI rule. T366 reserved.
