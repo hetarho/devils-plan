@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
-/** As the legacy `showScreen`: each screen opens at its top with its heading focused. */
+/** Scroll and focus before paint so the heading cannot steal focus from an early edit. */
 export function useScreenEntry(headingId: string): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     document.getElementById(headingId)?.focus({ preventScroll: true });
   }, [headingId]);

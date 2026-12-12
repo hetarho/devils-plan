@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:28:26.397Z",
-  "sourceCommit": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
+  "snapshotAt": "2026-12-12T07:35:00.488Z",
+  "sourceCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -31,19 +31,28 @@
       "T379",
       "T380",
       "T381",
-      "T382"
+      "T382",
+      "T383",
+      "T384"
     ]
   },
   "summary": {
-    "total": 17,
-    "completed": 17,
-    "remaining": 0,
-    "running": 0,
+    "total": 19,
+    "completed": 18,
+    "remaining": 1,
+    "running": 1,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "T383",
+      "title": "Preserve native card clicks across a same-turn redraw",
+      "dep": [],
+      "status": "doing"
+    }
+  ],
   "attempts": [
     {
       "id": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
@@ -1134,6 +1143,8 @@
       "submittedBase": "dcd4035c5b8d6055aa6cde1ee7b59f3e1121853f",
       "submissionId": "1d4b338e-334f-4a62-ba89-4049696b4e80",
       "submittedAt": "2026-12-12T07:27:40.287Z",
+      "integratedCommit": "65154d8c4ab59c189e2bd11d3e003f8f3e213a66",
+      "integratedAt": "2026-12-12T07:28:30.829Z",
       "risk": null,
       "review": {
         "id": "b5b133c9-8c0f-4abc-a9a9-abdbcf212b1d",
@@ -1167,6 +1178,85 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T07:27:37.490Z",
           "finishedAt": "2026-12-12T07:27:40.106Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:28:30.186Z",
+          "finishedAt": "2026-12-12T07:28:30.213Z"
+        }
+      ]
+    },
+    {
+      "id": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "group": "beta1212",
+      "taskId": "T383",
+      "tasks": [
+        "T383"
+      ],
+      "lane": null,
+      "owner": "performance",
+      "contributors": [
+        "performance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:29:57.549Z",
+      "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12"
+    },
+    {
+      "id": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "group": "beta1212",
+      "taskId": "T384",
+      "tasks": [
+        "T384"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T07:30:01.991Z",
+      "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+      "verifiedCommit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+      "submittedBase": "0426980d6449f6726f44f17696f3c68791eb0c12",
+      "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
+      "submittedAt": "2026-12-12T07:34:00.256Z",
+      "risk": null,
+      "review": {
+        "id": "1bdd41df-a7a0-4a84-954f-075e12ddfc0b",
+        "owner": "auditreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T384 62b4f7fb. Focus moves to the layout phase while preserving the heading dependency and preventScroll behavior. Verified seven heading transitions on both isolated browser traces. Early input in WebKit changes from empty to the intended four characters with the correct count. Chromium preserves the same value. All 16 existing helper call sites use the same selector and click with a stronger value assertion. No suite scope changed. The past CI cause remains unconfirmed.",
+        "findings": [],
+        "commit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+        "baseCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+        "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
+        "createdAt": "2026-12-12T07:34:04.568Z",
+        "finishedAt": "2026-12-12T07:34:46.766Z"
+      },
+      "steps": [
+        {
+          "taskId": "T384",
+          "commit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+          "at": "2026-12-12T07:34:00.234Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:33:59.630Z",
+              "finishedAt": "2026-12-12T07:34:00.088Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:33:59.630Z",
+          "finishedAt": "2026-12-12T07:34:00.088Z"
         }
       ]
     }
@@ -4622,6 +4712,263 @@
       "group": "beta1212",
       "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
       "taskId": "T382",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1033,
+      "at": "2026-12-12T07:28:30.375Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:28:30.186Z",
+            "finishedAt": "2026-12-12T07:28:30.213Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1034,
+      "at": "2026-12-12T07:28:30.829Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "65154d8c4ab59c189e2bd11d3e003f8f3e213a66",
+        "integratedAt": "2026-12-12T07:28:30.829Z"
+      }
+    },
+    {
+      "sequence": 1035,
+      "at": "2026-12-12T07:29:54.373Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373",
+          "T374",
+          "T375",
+          "T376",
+          "T377",
+          "T378",
+          "T379",
+          "T380",
+          "T381",
+          "T382",
+          "T383",
+          "T384"
+        ]
+      }
+    },
+    {
+      "sequence": 1036,
+      "at": "2026-12-12T07:29:57.549Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "92e3f223-662b-4f8b-a38a-42257e663341",
+        "group": "beta1212",
+        "taskId": "T383",
+        "tasks": [
+          "T383"
+        ],
+        "lane": null,
+        "owner": "performance",
+        "contributors": [
+          "performance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:29:57.549Z",
+        "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12"
+      }
+    },
+    {
+      "sequence": 1037,
+      "at": "2026-12-12T07:30:01.706Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1038,
+      "at": "2026-12-12T07:30:01.991Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+        "group": "beta1212",
+        "taskId": "T384",
+        "tasks": [
+          "T384"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:30:01.991Z",
+        "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12"
+      }
+    },
+    {
+      "sequence": 1039,
+      "at": "2026-12-12T07:30:06.192Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1040,
+      "at": "2026-12-12T07:33:59.485Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1041,
+      "at": "2026-12-12T07:34:00.256Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+        "submittedBase": "0426980d6449f6726f44f17696f3c68791eb0c12",
+        "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
+        "submittedAt": "2026-12-12T07:34:00.256Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T384",
+            "commit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+            "at": "2026-12-12T07:34:00.234Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:33:59.630Z",
+                "finishedAt": "2026-12-12T07:34:00.088Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:33:59.630Z",
+            "finishedAt": "2026-12-12T07:34:00.088Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1042,
+      "at": "2026-12-12T07:34:04.568Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1bdd41df-a7a0-4a84-954f-075e12ddfc0b",
+          "owner": "auditreview",
+          "status": "reviewing",
+          "commit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+          "baseCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+          "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
+          "createdAt": "2026-12-12T07:34:04.568Z"
+        }
+      }
+    },
+    {
+      "sequence": 1043,
+      "at": "2026-12-12T07:34:46.766Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1bdd41df-a7a0-4a84-954f-075e12ddfc0b",
+          "owner": "auditreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T384 62b4f7fb. Focus moves to the layout phase while preserving the heading dependency and preventScroll behavior. Verified seven heading transitions on both isolated browser traces. Early input in WebKit changes from empty to the intended four characters with the correct count. Chromium preserves the same value. All 16 existing helper call sites use the same selector and click with a stronger value assertion. No suite scope changed. The past CI cause remains unconfirmed.",
+          "findings": [],
+          "commit": "62b4f7fb099058a9b7a0b19e0205f83ada85ce35",
+          "baseCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+          "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
+          "createdAt": "2026-12-12T07:34:04.568Z",
+          "finishedAt": "2026-12-12T07:34:46.766Z"
+        }
+      }
+    },
+    {
+      "sequence": 1044,
+      "at": "2026-12-12T07:34:57.712Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
