@@ -195,6 +195,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T386 /root/performance submitted 13eca599. T387 /root/visualaudit touch-trial cdbc32ed assigned. Added approved T388 dependent on T385 via configure, spec 355cb364.
 - 261212 gusta-create-task review/ai-seat-261212 start. Rechecked baseline-admin.json at e1542f91: 52/84 cases have no name width, all 12 admin cases at 541px overflow page. Reserve T388 gated on T385.
 - 261212 T385 reproduction found a distinct AI optgroup defect at width 541 in the real admin lobby. Requested separate proposal and baseline evidence. No expansion to T385.
 - 261212 /root/ux touch-review independent reviewer T385 and T386 using pinned review-claim. Initial T386 evidence reproduced hidden drawing and idle resize writes.
@@ -214,4 +215,3 @@
 - 261212 T381 integrated
 - 261212 T380 integrated
 - 261212 Approval for combined size verification: same entry-261212 pinned Node gzip script and Vite version string for 11c4e30d and final web source, preserve original emitted font bytes separately. No timing claims.
-- 261212 T379 5517380f approved, integrated 2e6481a8. T380 ab043017 submitted. /root/visualaudit auditreview assigned T380 T381. T382 performance 2d1d3a63.
