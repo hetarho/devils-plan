@@ -194,8 +194,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T386 | work | gusta-session-self-improve-touch12-02f46bca | b4b7eac0b075 | 2026-12-12T08:13Z |
+| T385 | work | gusta-session-self-improve-touch12-02f46bca | ef0ef2282c17 | 2026-12-12T08:16Z |
 
 ## log
+- 261212 T385 integrated
 - 261212 T386 independently approved by /root/ux and integrated b4b7eac0. T387 submitted 12af347f. Assigned /root/quality touch-trial-review to T387.
 - 261212 T386 integrated
 - 261212 T386 /root/performance submitted 13eca599. T387 /root/visualaudit touch-trial cdbc32ed assigned. Added approved T388 dependent on T385 via configure, spec 355cb364.
@@ -215,4 +217,3 @@
 - 261212 T382 approved b5b133c9 integrated 65154d8c. Verified /root/quality WebKit traces from 48943605803. gusta-create-task review/webkit-261212 start.
 - 261212 T382 integrated
 - 261212 T380 cce63c77 integrated fbe9299c. T381 review 63ce01a4 approved. /root/quality assigned baseline WebKit failure scout for run 48943605803.
-- 261212 T381 integrated
