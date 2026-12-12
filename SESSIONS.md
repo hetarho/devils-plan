@@ -184,6 +184,7 @@
 - 261212 decided review/controls-261212: Verified interface issues F1–F4 → scoped compact row tracks and field contrast, copy outcome, picker details target, contingent on reproduction at task stage (alt: global grid or palette changes). Preserve layout and actions elsewhere.
 - 261212 decided review/room-cost-261212: Direct performance delegation → F1 F2 bounded per-view and per-poll lookups with exact output equality (alt: cross-request cache with invalidation risk). T380 T381 only.
 - 261212 parked review/room-cost-261212 ARCH-8: F3: unexpected error in a disconnected seat action may bypass cleanup. Confirm whether to close only the affected room without results under ARCH-8 or keep current policy.
+- 261212 decided review/lobby-focus-261212: T377 measurements show no gap on all 18 host layouts → T382 adds spacing only between the bot setting and start (alt: change the global focus outline).
 
 ## unlanded
 | id | tag | branch | commit | at |
