@@ -194,7 +194,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T389 | work | gusta-session-self-improve-phase12-af8b8def | a1653126a57d | 2026-12-12T08:55Z |
 
 ## log
 - 261212 T389 approved /root/ux 815399b1, integrated a1653126. Report and candidate ready. Validation preserved, no product code changes.
