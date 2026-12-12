@@ -179,6 +179,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-update-ssot ARCH start. Local beta1212 scouts /root/performance and /root/ux assigned web efficiency and UI at 11c4e30d.
 - 261210 T364 integrated
 - 261210 T365 integrated
 - 261210 T363 integrated
@@ -198,4 +199,3 @@
 - 261210 T273 done
 - 261210 rest 261210: the study env /tmp/hidden-word-research/study/.models/bin/python has torch 2.6.0+cu124 (CUDA on) and transformers 4.57.6; inputs/kure, inputs/cloze and work/kure-words.npy exist. T273 runs with it, no install or download
 - 261210 T272 done
-- 261210 T292 done
