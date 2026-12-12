@@ -196,6 +196,7 @@
 | T373 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 23f4bc2e9ddf | 2026-12-12T07:10Z |
 
 ## log
+- 261212 Visual design audit scout /root/visualaudit assigned at 23f4bc2e. T374 5214ea05 submitted for uxreview.
 - 261212 T373 repeat and distinct error regression passed on d3546e99, independent uxreview 8ac67ed8 approved. T372 default face verified. T374 ciworker 69ed63b8, T375 performance 4f1c067a.
 - 261212 T373 integrated
 - 261212 T373 d9b239bf P2 uxreview 47c860c3: repeat failure after cleared notice. Correction by ciworker, independent re-review pending. T374/375 planned entry F2/F3, T375 performance 4f1c067a assigned.
@@ -215,4 +216,3 @@
 - 261212 T366 integrated
 - 261212 gusta-create-task review/beta-261212 start. F1–F7 verified. No gameplay policy changes.
 - 261212 Read-only scouts /root/performance, /root/ux complete (3 and 4 proposals). T366 assigned ciworker 562465bd, independent review uxreview. Begin review/beta-261212.
-- 261212 ARCH r14, T366 planned for deployment and E2E workflow paths only.
