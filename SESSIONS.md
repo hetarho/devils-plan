@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 New findings from live response headers. /root/performance read-only scout for initial and repeat visit request costs. /root/visualaudit inspect keyboard and reading order in non-game navigation. Fixed 6ca221df. Keep no-op if weak.
 - 261212 T389 e767f8f4 landed. 1585 passed, 20 skipped. CI/CD 48955163567 successful. E2E 48955163600 39/39 Chromium and 39/39 WebKit including spot-diff. No further changes pending.
 - 261212 T389 approved /root/ux 815399b1, integrated a1653126. Report and candidate ready. Validation preserved, no product code changes.
 - 261212 T389 integrated
@@ -215,4 +216,3 @@
 - 261212 T385 9ad0044a approved by /root/ux. Width 541 admin AI issue independently confirmed. Trial space T387 with /root/quality.
 - 261212 T385 integrated
 - 261212 T386 independently approved by /root/ux and integrated b4b7eac0. T387 submitted 12af347f. Assigned /root/quality touch-trial-review to T387.
-- 261212 T386 integrated
