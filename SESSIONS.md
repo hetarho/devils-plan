@@ -188,6 +188,7 @@
 - 261212 decided review/ai-seat-261212: 관리자 옵션으로 실제 버튼이 화면 밖으로 밀리고 이름 칸 폭이 0이 되므로 23시까지의 UI 개선 위임으로 T385 뒤에 T388을 채택 → 기존 좁은 좌석 배치를 우선 재사용 (alt: 글자 축소와 메뉴 자르기 배제)
 - 261212 decided review/phase-261212: 원격 WebKit 결과 검사에 5.89초가 걸려 4.5초를 초과 → 검증과 PNG 품질을 유지하고 기존 두 실제 참가자가 세 화면을 함께 확인하도록 T389 채택 (alt: 해상도 축소, 시계 고정과 네트워크 변경 배제)
 - 261212 decided review/return-261212: 23시까지의 개선 위임으로 제목 글꼴 스타일의 별도 확인 요청과 키보드 초점·동명 방 구분을 실측 조건으로 채택 → 기존 공개 자원과 권한, 요청 및 표시 문구 보존 (alt: 캐시 정책 변경과 별도 자동 초점 이동 배제)
+- 261212 decided DESIGN-16 DESIGN-6 review/walltone-261212: Wall Go 2 across games through 23:00 KST per owner → accept F1–F6 for illustrated play only. Reuse existing card and pawn art, draw missing puzzle and vault objects, preserve game signals, actions and image-free modes. Alternative of changing rules or view contracts is out of scope.
 
 ## unlanded
 | id | tag | branch | commit | at |
