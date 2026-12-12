@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T13:25:12.811Z",
-  "sourceCommit": "742c3face521302f8cb85e4d954ba7272f25648d",
+  "snapshotAt": "2026-12-12T13:25:26.921Z",
+  "sourceCommit": "81833a470540be47b78aff077f63e5c94291b683",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -13,8 +13,8 @@
       "maxPending": 8
     },
     "ready": {
-      "commit": "358be3e93aa37011566163863e30273060ca2e08",
-      "at": "2026-12-12T12:01:32.952Z",
+      "commit": "81833a470540be47b78aff077f63e5c94291b683",
+      "at": "2026-12-12T13:25:24.770Z",
       "verified": false,
       "owner": {
         "tag": "walltone",
@@ -794,6 +794,8 @@
       "submittedBase": "742c3face521302f8cb85e4d954ba7272f25648d",
       "submissionId": "aa5abc28-d39c-452a-9d57-ece8593ce5a2",
       "submittedAt": "2026-12-12T13:23:30.852Z",
+      "integratedCommit": "81833a470540be47b78aff077f63e5c94291b683",
+      "integratedAt": "2026-12-12T13:25:16.062Z",
       "risk": null,
       "review": {
         "id": "a1fa0d77-afe8-4a9c-a110-d6775c9460f4",
@@ -850,6 +852,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T13:23:30.220Z",
           "finishedAt": "2026-12-12T13:23:30.687Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T13:25:15.635Z",
+          "finishedAt": "2026-12-12T13:25:15.651Z"
         }
       ]
     }
@@ -3399,6 +3408,63 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1316,
+      "at": "2026-12-12T13:25:15.752Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T13:25:15.635Z",
+            "finishedAt": "2026-12-12T13:25:15.651Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1317,
+      "at": "2026-12-12T13:25:16.062Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "265bcb15-a115-4b60-be96-9345f0734cd7",
+      "taskId": "T404",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "81833a470540be47b78aff077f63e5c94291b683",
+        "integratedAt": "2026-12-12T13:25:16.062Z"
+      }
+    },
+    {
+      "sequence": 1318,
+      "at": "2026-12-12T13:25:24.784Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "81833a470540be47b78aff077f63e5c94291b683",
+          "at": "2026-12-12T13:25:24.770Z",
+          "verified": false,
+          "owner": {
+            "tag": "walltone",
+            "branch": "gusta-session-self-improve-walltone-279e251a"
+          },
+          "checks": [
+            "pnpm test"
+          ],
+          "agentChecks": []
+        }
       }
     }
   ]
