@@ -185,6 +185,7 @@
 - 261212 decided review/room-cost-261212: Direct performance delegation → F1 F2 bounded per-view and per-poll lookups with exact output equality (alt: cross-request cache with invalidation risk). T380 T381 only.
 - 261212 parked review/room-cost-261212 ARCH-8: F3: unexpected error in a disconnected seat action may bypass cleanup. Confirm whether to close only the affected room without results under ARCH-8 or keep current policy.
 - 261212 decided review/lobby-focus-261212: T377 measurements show no gap on all 18 host layouts → T382 adds spacing only between the bot setting and start (alt: change the global focus outline).
+- 261212 decided review/webkit-261212: Existing run 48943605803 failed in two WebKit paths → F1 F2 reproduce in isolated components and preserve the full CI assertions (alt: increase timeouts or retries, rejected). No gameplay, user input rules or E2E scope changes.
 
 ## unlanded
 | id | tag | branch | commit | at |
