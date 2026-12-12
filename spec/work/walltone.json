@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:31:04.120Z",
-  "sourceCommit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
+  "snapshotAt": "2026-12-12T12:01:13.210Z",
+  "sourceCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -39,12 +39,13 @@
       "T395",
       "T396",
       "T397",
-      "T398"
+      "T398",
+      "T399"
     ]
   },
   "summary": {
-    "total": 6,
-    "completed": 6,
+    "total": 7,
+    "completed": 7,
     "remaining": 0,
     "running": 0,
     "review": 0,
@@ -440,6 +441,62 @@
           "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
           "startedAt": "2026-12-12T11:26:26.463Z",
           "finishedAt": "2026-12-12T11:26:26.479Z"
+        }
+      ]
+    },
+    {
+      "id": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "group": "walltone",
+      "taskId": "T399",
+      "tasks": [
+        "T399"
+      ],
+      "lane": null,
+      "owner": "entry",
+      "contributors": [
+        "entry"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T11:54:46.858Z",
+      "startCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+      "verifiedCommit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+      "submittedBase": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+      "submissionId": "c9fba84c-8dd9-4873-8a8a-51e98f440546",
+      "submittedAt": "2026-12-12T12:00:08.058Z",
+      "risk": null,
+      "review": {
+        "id": "08e93d8b-8c95-452a-80ea-b0b662eaf415",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T399 changes only reduced-motion CSS and its task record. Independently checked the mutation-time hand and destination coordinates against settled positions in all 12 reduced-motion cases, confirmed the elimination of the transient compact shell, and recomputed one exact action per placement or exchange for all 24 cases. The separate two-pixel pointer hover effect is expected. Entry cleanup events remain, regular motion and E2E coverage are unchanged, and there are no transition-end dependencies. All four CI tests were discovered. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+        "baseCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+        "submissionId": "c9fba84c-8dd9-4873-8a8a-51e98f440546",
+        "createdAt": "2026-12-12T12:00:08.337Z",
+        "finishedAt": "2026-12-12T12:00:59.646Z"
+      },
+      "steps": [
+        {
+          "taskId": "T399",
+          "commit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+          "at": "2026-12-12T12:00:08.035Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T12:00:07.407Z",
+              "finishedAt": "2026-12-12T12:00:07.890Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T12:00:07.407Z",
+          "finishedAt": "2026-12-12T12:00:07.890Z"
         }
       ]
     }
@@ -1634,6 +1691,178 @@
           "verified": false,
           "scope": null
         }
+      }
+    },
+    {
+      "sequence": 1253,
+      "at": "2026-12-12T11:54:41.956Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T393",
+          "T394",
+          "T395",
+          "T396",
+          "T397",
+          "T398",
+          "T399"
+        ]
+      }
+    },
+    {
+      "sequence": 1254,
+      "at": "2026-12-12T11:54:46.858Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+        "group": "walltone",
+        "taskId": "T399",
+        "tasks": [
+          "T399"
+        ],
+        "lane": null,
+        "owner": "entry",
+        "contributors": [
+          "entry"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T11:54:46.858Z",
+        "startCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1"
+      }
+    },
+    {
+      "sequence": 1255,
+      "at": "2026-12-12T11:54:52.994Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1256,
+      "at": "2026-12-12T12:00:07.244Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1257,
+      "at": "2026-12-12T12:00:08.058Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+        "submittedBase": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+        "submissionId": "c9fba84c-8dd9-4873-8a8a-51e98f440546",
+        "submittedAt": "2026-12-12T12:00:08.058Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T399",
+            "commit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+            "at": "2026-12-12T12:00:08.035Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T12:00:07.407Z",
+                "finishedAt": "2026-12-12T12:00:07.890Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T12:00:07.407Z",
+            "finishedAt": "2026-12-12T12:00:07.890Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1258,
+      "at": "2026-12-12T12:00:08.337Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "08e93d8b-8c95-452a-80ea-b0b662eaf415",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+          "baseCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+          "submissionId": "c9fba84c-8dd9-4873-8a8a-51e98f440546",
+          "createdAt": "2026-12-12T12:00:08.337Z"
+        }
+      }
+    },
+    {
+      "sequence": 1259,
+      "at": "2026-12-12T12:00:59.646Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "08e93d8b-8c95-452a-80ea-b0b662eaf415",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T399 changes only reduced-motion CSS and its task record. Independently checked the mutation-time hand and destination coordinates against settled positions in all 12 reduced-motion cases, confirmed the elimination of the transient compact shell, and recomputed one exact action per placement or exchange for all 24 cases. The separate two-pixel pointer hover effect is expected. Entry cleanup events remain, regular motion and E2E coverage are unchanged, and there are no transition-end dependencies. All four CI tests were discovered. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "14e12c125bf4e5b1c2740af5d4c3600a0b7657ef",
+          "baseCommit": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+          "submissionId": "c9fba84c-8dd9-4873-8a8a-51e98f440546",
+          "createdAt": "2026-12-12T12:00:08.337Z",
+          "finishedAt": "2026-12-12T12:00:59.646Z"
+        }
+      }
+    },
+    {
+      "sequence": 1260,
+      "at": "2026-12-12T12:01:10.512Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c58fb12c-dd3a-46bd-aa27-3f24a64c687b",
+      "taskId": "T399",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

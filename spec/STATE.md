@@ -44,7 +44,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T399 | Keep reduced-motion game entry stable from the first drag | ARCH | T394 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -54,8 +53,8 @@
 | touch12 | 2 | 4 | 4 | 0 | 0 | 0 | 0 | 2026-12-12T08:23:44.080Z | [history](work/touch12.json) |
 | phase12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-12T08:55:57.956Z | [history](work/phase12.json) |
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
-| walltone | 2 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-12-12T11:31:04.120Z | [history](work/walltone.json) |
+| walltone | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-12-12T12:01:13.210Z | [history](work/walltone.json) |
 
 ## next
-- gusta-implement-task T399
+- inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
