@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:17:52.176Z",
-  "sourceCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8",
+  "snapshotAt": "2026-12-12T08:23:11.254Z",
+  "sourceCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
   "group": {
     "id": "touch12",
     "branch": "gusta-session-self-improve-touch12-02f46bca",
@@ -23,23 +23,14 @@
   },
   "summary": {
     "total": 4,
-    "completed": 3,
-    "remaining": 1,
-    "running": 1,
+    "completed": 4,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T388",
-      "title": "Keep AI choices and remove controls inside the lobby seat",
-      "dep": [
-        "T385"
-      ],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "59815c85-354c-43fb-a889-3adcf1c7dc29",
@@ -191,6 +182,8 @@
       "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
       "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
       "submittedAt": "2026-12-12T08:15:33.093Z",
+      "integratedCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+      "integratedAt": "2026-12-12T08:17:55.222Z",
       "risk": null,
       "review": {
         "id": "bfb573e4-84f3-4938-9b79-f6fb99105e7c",
@@ -225,6 +218,13 @@
           "startedAt": "2026-12-12T08:15:32.415Z",
           "finishedAt": "2026-12-12T08:15:32.910Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T08:17:54.851Z",
+          "finishedAt": "2026-12-12T08:17:54.865Z"
+        }
       ]
     },
     {
@@ -239,9 +239,49 @@
       "contributors": [
         "touch-seat"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T08:16:47.071Z",
-      "startCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8"
+      "startCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8",
+      "verifiedCommit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+      "submittedBase": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+      "submissionId": "c4e5d914-461c-4879-aa21-09e183b2e349",
+      "submittedAt": "2026-12-12T08:22:19.064Z",
+      "risk": null,
+      "review": {
+        "id": "02bae08a-c4f9-4bc5-afff-623987c607bb",
+        "owner": "touch-seat-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T388 at f50c218c approved. The intervening image-free trial styles do not target the lobby. Only lobby CSS changed, with native options and actions preserved. Independently compared 432 paired component records. Page overflow, seat overflow, zero-width names and missed hits fell from 42, 82, 132 and 22 to zero. Verified 378 menu/button pairs, 270 admin menus with all five AI choices, 54 retained disabled choices and 162 participant views without controls. All 108 ordinary layouts and 54 extra level comparisons matched. All 72 keyboard sequences preserved the callbacks. Inspected the 541 px WebKit admin and 320 px retained/participant screenshots. Worker logs report typecheck and 26 focused tests passed. No E2E or full suite during review.",
+        "findings": [],
+        "commit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+        "baseCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+        "submissionId": "c4e5d914-461c-4879-aa21-09e183b2e349",
+        "createdAt": "2026-12-12T08:22:22.083Z",
+        "finishedAt": "2026-12-12T08:23:00.832Z"
+      },
+      "steps": [
+        {
+          "taskId": "T388",
+          "commit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+          "at": "2026-12-12T08:22:19.042Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T08:22:18.433Z",
+              "finishedAt": "2026-12-12T08:22:18.892Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T08:22:18.433Z",
+          "finishedAt": "2026-12-12T08:22:18.892Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -858,6 +898,154 @@
       "group": "touch12",
       "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
       "taskId": "T387",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1123,
+      "at": "2026-12-12T08:17:54.964Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T08:17:54.851Z",
+            "finishedAt": "2026-12-12T08:17:54.865Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1124,
+      "at": "2026-12-12T08:17:55.222Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+        "integratedAt": "2026-12-12T08:17:55.222Z"
+      }
+    },
+    {
+      "sequence": 1125,
+      "at": "2026-12-12T08:22:18.289Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1126,
+      "at": "2026-12-12T08:22:19.064Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+        "submittedBase": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+        "submissionId": "c4e5d914-461c-4879-aa21-09e183b2e349",
+        "submittedAt": "2026-12-12T08:22:19.064Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T388",
+            "commit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+            "at": "2026-12-12T08:22:19.042Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T08:22:18.433Z",
+                "finishedAt": "2026-12-12T08:22:18.892Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T08:22:18.433Z",
+            "finishedAt": "2026-12-12T08:22:18.892Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1127,
+      "at": "2026-12-12T08:22:22.083Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "02bae08a-c4f9-4bc5-afff-623987c607bb",
+          "owner": "touch-seat-review",
+          "status": "reviewing",
+          "commit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+          "baseCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+          "submissionId": "c4e5d914-461c-4879-aa21-09e183b2e349",
+          "createdAt": "2026-12-12T08:22:22.083Z"
+        }
+      }
+    },
+    {
+      "sequence": 1128,
+      "at": "2026-12-12T08:23:00.832Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "02bae08a-c4f9-4bc5-afff-623987c607bb",
+          "owner": "touch-seat-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T388 at f50c218c approved. The intervening image-free trial styles do not target the lobby. Only lobby CSS changed, with native options and actions preserved. Independently compared 432 paired component records. Page overflow, seat overflow, zero-width names and missed hits fell from 42, 82, 132 and 22 to zero. Verified 378 menu/button pairs, 270 admin menus with all five AI choices, 54 retained disabled choices and 162 participant views without controls. All 108 ordinary layouts and 54 extra level comparisons matched. All 72 keyboard sequences preserved the callbacks. Inspected the 541 px WebKit admin and 320 px retained/participant screenshots. Worker logs report typecheck and 26 focused tests passed. No E2E or full suite during review.",
+          "findings": [],
+          "commit": "f50c218ca9c53056017df823dbcb560d4acbaa05",
+          "baseCommit": "a3845d372ce801f55afe34f3706a8dcc94d2cc5f",
+          "submissionId": "c4e5d914-461c-4879-aa21-09e183b2e349",
+          "createdAt": "2026-12-12T08:22:22.083Z",
+          "finishedAt": "2026-12-12T08:23:00.832Z"
+        }
+      }
+    },
+    {
+      "sequence": 1129,
+      "at": "2026-12-12T08:23:08.231Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
