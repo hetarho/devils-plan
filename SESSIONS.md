@@ -191,25 +191,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T366 | work | gusta-session-self-improve-beta1212-82fbfdf7 | ab0a96ee91d6 | 2026-12-12T06:56Z |
-| T367 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 267cc7f7e6fc | 2026-12-12T06:59Z |
-| T368 | work | gusta-session-self-improve-beta1212-82fbfdf7 | a394bdcacff5 | 2026-12-12T07:00Z |
-| T370 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 19b26d39b17e | 2026-12-12T07:01Z |
-| T369 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 7d14a56f5f5c | 2026-12-12T07:03Z |
-| T371 | work | gusta-session-self-improve-beta1212-82fbfdf7 | e219a5c07b32 | 2026-12-12T07:04Z |
-| T372 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 4a518514a289 | 2026-12-12T07:06Z |
-| T373 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 23f4bc2e9ddf | 2026-12-12T07:10Z |
-| T375 | work | gusta-session-self-improve-beta1212-82fbfdf7 | c4b82a15df38 | 2026-12-12T07:14Z |
-| T374 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 57a4dd1b3724 | 2026-12-12T07:15Z |
-| T376 | work | gusta-session-self-improve-beta1212-82fbfdf7 | afcf3fc4d990 | 2026-12-12T07:19Z |
-| T377 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 508acffba6da | 2026-12-12T07:21Z |
-| T378 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fff53f7b7516 | 2026-12-12T07:21Z |
-| T379 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 2e6481a84516 | 2026-12-12T07:23Z |
-| T380 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fbe9299cdb47 | 2026-12-12T07:25Z |
-| T381 | work | gusta-session-self-improve-beta1212-82fbfdf7 | dcd4035c5b8d | 2026-12-12T07:26Z |
-| T382 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 65154d8c4ab5 | 2026-12-12T07:28Z |
-| T384 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fe33293ad1e2 | 2026-12-12T07:35Z |
-| T383 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 999a614ceb7b | 2026-12-12T07:38Z |
 
 ## log
 - 261212 T383 2a035650 approved and integrated 999a614c. 19 independently reviewed units. No spec lint issues. Measuring the joint web build against 11c4e30d.
