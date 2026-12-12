@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:10:53.101Z",
-  "sourceCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+  "snapshotAt": "2026-12-12T07:14:46.134Z",
+  "sourceCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -29,10 +29,10 @@
   },
   "summary": {
     "total": 10,
-    "completed": 8,
-    "remaining": 2,
-    "running": 2,
-    "review": 0,
+    "completed": 9,
+    "remaining": 1,
+    "running": 0,
+    "review": 1,
     "blocked": 0,
     "unassigned": 0
   },
@@ -41,13 +41,7 @@
       "id": "T374",
       "title": "Omit unused outgoing message validation from the web entry",
       "dep": [],
-      "status": "doing"
-    },
-    {
-      "id": "T375",
-      "title": "Limit the sheet to the synchronous animation features it uses",
-      "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     }
   ],
   "attempts": [
@@ -532,6 +526,8 @@
       "submittedBase": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
       "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
       "submittedAt": "2026-12-12T07:10:19.190Z",
+      "integratedCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+      "integratedAt": "2026-12-12T07:10:56.840Z",
       "risk": null,
       "review": {
         "id": "8ac67ed8-e74c-4a8a-956b-39f500a01e22",
@@ -589,6 +585,13 @@
           "startedAt": "2026-12-12T07:10:18.498Z",
           "finishedAt": "2026-12-12T07:10:19.005Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:10:56.413Z",
+          "finishedAt": "2026-12-12T07:10:56.431Z"
+        }
       ]
     },
     {
@@ -603,9 +606,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:09:36.999Z",
-      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
+      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+      "verifiedCommit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+      "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+      "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
+      "submittedAt": "2026-12-12T07:13:49.353Z",
+      "risk": null,
+      "review": {
+        "id": "86f25aaa-3c1b-4cbf-88f4-ff89a711b7cc",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T375 at 7333ee14 approved. Verified 72a69592 as actual parent of the code change with unchanged product baseline vs 4a518514. Recomputed 225136 to 218172 initial gzip bytes, 10 to 2 initial JS requests and 45 to 43 lazy entries, with no increase on the remaining entries and all seven CSS files identical. Checked all eight Chromium and WebKit fixture records for rise, ease, reduced motion, portal, title, focus and dismissal. No change to dialog state or callback wiring.",
+        "findings": [],
+        "commit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+        "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+        "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
+        "createdAt": "2026-12-12T07:13:51.063Z",
+        "finishedAt": "2026-12-12T07:14:37.333Z"
+      },
+      "steps": [
+        {
+          "taskId": "T375",
+          "commit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+          "at": "2026-12-12T07:13:49.326Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:13:42.146Z",
+              "finishedAt": "2026-12-12T07:13:48.965Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:13:42.146Z",
+          "finishedAt": "2026-12-12T07:13:48.965Z"
+        }
+      ]
     },
     {
       "id": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
@@ -619,9 +662,45 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T07:10:25.017Z",
-      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
+      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+      "verifiedCommit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+      "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+      "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
+      "submittedAt": "2026-12-12T07:12:31.885Z",
+      "risk": null,
+      "review": {
+        "id": "d3a7a5a5-767f-4c9c-9125-ea19661cd7d8",
+        "owner": "uxreview",
+        "status": "reviewing",
+        "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+        "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+        "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
+        "createdAt": "2026-12-12T07:14:43.603Z"
+      },
+      "steps": [
+        {
+          "taskId": "T374",
+          "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+          "at": "2026-12-12T07:12:31.840Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:12:30.861Z",
+              "finishedAt": "2026-12-12T07:12:31.524Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:12:30.861Z",
+          "finishedAt": "2026-12-12T07:12:31.524Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -2387,6 +2466,229 @@
       "group": "beta1212",
       "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
       "taskId": "T373",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 953,
+      "at": "2026-12-12T07:10:56.555Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:10:56.413Z",
+            "finishedAt": "2026-12-12T07:10:56.431Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 954,
+      "at": "2026-12-12T07:10:56.840Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+        "integratedAt": "2026-12-12T07:10:56.840Z"
+      }
+    },
+    {
+      "sequence": 955,
+      "at": "2026-12-12T07:12:30.496Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 956,
+      "at": "2026-12-12T07:12:31.885Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+        "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+        "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
+        "submittedAt": "2026-12-12T07:12:31.885Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T374",
+            "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+            "at": "2026-12-12T07:12:31.840Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:12:30.861Z",
+                "finishedAt": "2026-12-12T07:12:31.524Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:12:30.861Z",
+            "finishedAt": "2026-12-12T07:12:31.524Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 957,
+      "at": "2026-12-12T07:13:41.850Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 958,
+      "at": "2026-12-12T07:13:49.353Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+        "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+        "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
+        "submittedAt": "2026-12-12T07:13:49.353Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T375",
+            "commit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+            "at": "2026-12-12T07:13:49.326Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:13:42.146Z",
+                "finishedAt": "2026-12-12T07:13:48.965Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:13:42.146Z",
+            "finishedAt": "2026-12-12T07:13:48.965Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 959,
+      "at": "2026-12-12T07:13:51.063Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "86f25aaa-3c1b-4cbf-88f4-ff89a711b7cc",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+          "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+          "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
+          "createdAt": "2026-12-12T07:13:51.063Z"
+        }
+      }
+    },
+    {
+      "sequence": 960,
+      "at": "2026-12-12T07:14:37.333Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "86f25aaa-3c1b-4cbf-88f4-ff89a711b7cc",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T375 at 7333ee14 approved. Verified 72a69592 as actual parent of the code change with unchanged product baseline vs 4a518514. Recomputed 225136 to 218172 initial gzip bytes, 10 to 2 initial JS requests and 45 to 43 lazy entries, with no increase on the remaining entries and all seven CSS files identical. Checked all eight Chromium and WebKit fixture records for rise, ease, reduced motion, portal, title, focus and dismissal. No change to dialog state or callback wiring.",
+          "findings": [],
+          "commit": "7333ee1496e30ed105dc89ed2e3e5d4e356bd04b",
+          "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+          "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
+          "createdAt": "2026-12-12T07:13:51.063Z",
+          "finishedAt": "2026-12-12T07:14:37.333Z"
+        }
+      }
+    },
+    {
+      "sequence": 961,
+      "at": "2026-12-12T07:14:43.603Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d3a7a5a5-767f-4c9c-9125-ea19661cd7d8",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+          "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+          "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
+          "createdAt": "2026-12-12T07:14:43.603Z"
+        }
+      }
+    },
+    {
+      "sequence": 962,
+      "at": "2026-12-12T07:14:43.661Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
