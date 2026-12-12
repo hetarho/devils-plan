@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:21:48.558Z",
-  "sourceCommit": "508acffba6da7d1f00828c0cce5b56eb503d5e54",
+  "snapshotAt": "2026-12-12T07:23:48.438Z",
+  "sourceCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -36,22 +36,14 @@
   },
   "summary": {
     "total": 17,
-    "completed": 13,
-    "remaining": 4,
+    "completed": 14,
+    "remaining": 3,
     "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T379",
-      "title": "Use the full height of the picker details control",
-      "dep": [
-        "T376"
-      ],
-      "status": "doing"
-    },
     {
       "id": "T380",
       "title": "Avoid repeated participant lookups while building a match view",
@@ -62,7 +54,7 @@
       "id": "T381",
       "title": "Build room summaries from a single store snapshot",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T382",
@@ -903,6 +895,8 @@
       "submittedBase": "dbe8305ce9545cc17b688cd5d9928b574f757754",
       "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
       "submittedAt": "2026-12-12T07:20:37.274Z",
+      "integratedCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+      "integratedAt": "2026-12-12T07:21:53.387Z",
       "risk": null,
       "review": {
         "id": "62e94c22-1ebe-46c9-b990-27ff6abe538c",
@@ -937,6 +931,13 @@
           "startedAt": "2026-12-12T07:20:36.505Z",
           "finishedAt": "2026-12-12T07:20:37.060Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:21:52.645Z",
+          "finishedAt": "2026-12-12T07:21:52.678Z"
+        }
       ]
     },
     {
@@ -951,9 +952,49 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:20:44.304Z",
-      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+      "verifiedCommit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+      "submittedBase": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+      "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
+      "submittedAt": "2026-12-12T07:22:27.726Z",
+      "risk": null,
+      "review": {
+        "id": "5517380f-9020-4b53-9201-318d5769f3e2",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T379 at e1a1215c approved. The scoped picker stretch rule is the only product change. Compared all 36 isolated before/after records at 320, 390 and 844 across three themes. The nine visible buttons rose from 19.5 to 39 px high and the hit at 80% row depth succeeded in all nine, with click and Enter opening details, close and Escape dismissing them. Hidden picker buttons still do not receive hits. Summary, text lines, sticky actions and target widths did not move. All 18 other records were identical. No local E2E.",
+        "findings": [],
+        "commit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+        "baseCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+        "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
+        "createdAt": "2026-12-12T07:22:32.393Z",
+        "finishedAt": "2026-12-12T07:23:38.840Z"
+      },
+      "steps": [
+        {
+          "taskId": "T379",
+          "commit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+          "at": "2026-12-12T07:22:27.705Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:22:27.064Z",
+              "finishedAt": "2026-12-12T07:22:27.538Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:22:27.064Z",
+          "finishedAt": "2026-12-12T07:22:27.538Z"
+        }
+      ]
     },
     {
       "id": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
@@ -970,6 +1011,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T07:20:55.651Z",
       "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+    },
+    {
+      "id": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "group": "beta1212",
+      "taskId": "T381",
+      "tasks": [
+        "T381"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:22:33.804Z",
+      "startCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5"
     }
   ],
   "history": [
@@ -3753,6 +3810,193 @@
       "group": "beta1212",
       "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
       "taskId": "T378",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1001,
+      "at": "2026-12-12T07:21:53.024Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:21:52.645Z",
+            "finishedAt": "2026-12-12T07:21:52.678Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1002,
+      "at": "2026-12-12T07:21:53.387Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+        "integratedAt": "2026-12-12T07:21:53.387Z"
+      }
+    },
+    {
+      "sequence": 1003,
+      "at": "2026-12-12T07:22:26.872Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1004,
+      "at": "2026-12-12T07:22:27.726Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+        "submittedBase": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+        "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
+        "submittedAt": "2026-12-12T07:22:27.726Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T379",
+            "commit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+            "at": "2026-12-12T07:22:27.705Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:22:27.064Z",
+                "finishedAt": "2026-12-12T07:22:27.538Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:22:27.064Z",
+            "finishedAt": "2026-12-12T07:22:27.538Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1005,
+      "at": "2026-12-12T07:22:32.393Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5517380f-9020-4b53-9201-318d5769f3e2",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+          "baseCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+          "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
+          "createdAt": "2026-12-12T07:22:32.393Z"
+        }
+      }
+    },
+    {
+      "sequence": 1006,
+      "at": "2026-12-12T07:22:33.804Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+        "group": "beta1212",
+        "taskId": "T381",
+        "tasks": [
+          "T381"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:22:33.804Z",
+        "startCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5"
+      }
+    },
+    {
+      "sequence": 1007,
+      "at": "2026-12-12T07:22:40.206Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1008,
+      "at": "2026-12-12T07:23:38.840Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "5517380f-9020-4b53-9201-318d5769f3e2",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T379 at e1a1215c approved. The scoped picker stretch rule is the only product change. Compared all 36 isolated before/after records at 320, 390 and 844 across three themes. The nine visible buttons rose from 19.5 to 39 px high and the hit at 80% row depth succeeded in all nine, with click and Enter opening details, close and Escape dismissing them. Hidden picker buttons still do not receive hits. Summary, text lines, sticky actions and target widths did not move. All 18 other records were identical. No local E2E.",
+          "findings": [],
+          "commit": "e1a1215cc91980ab0811f391a519a06fe600f39d",
+          "baseCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+          "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
+          "createdAt": "2026-12-12T07:22:32.393Z",
+          "finishedAt": "2026-12-12T07:23:38.840Z"
+        }
+      }
+    },
+    {
+      "sequence": 1009,
+      "at": "2026-12-12T07:23:45.492Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -37,7 +37,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T379 | Use the full height of the picker details control | ARCH | T376 | todo | - |
 | T380 | Avoid repeated participant lookups while building a match view | ARCH | - | todo | - |
 | T381 | Build room summaries from a single store snapshot | ARCH | - | todo | - |
 | T382 | Keep the lobby difficulty focus outline visible | ARCH | T379 | todo | - |
@@ -46,7 +45,7 @@
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
-| beta1212 | 2 | 17 | 13 | 4 | 2 | 0 | 0 | 2026-12-12T07:21:48.558Z | [history](work/beta1212.json) |
+| beta1212 | 2 | 17 | 14 | 3 | 2 | 0 | 0 | 2026-12-12T07:23:48.438Z | [history](work/beta1212.json) |
 
 ## next
 - inspect work board for remaining tasks
