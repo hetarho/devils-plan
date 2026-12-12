@@ -204,6 +204,7 @@
 | T401 | work | gusta-session-self-improve-walltone-279e251a | 742c3face521 | 2026-12-12T12:59Z |
 
 ## log
+- 261212 T404 review dccbb9af requested correction on e37aef80 for the existing seat and seal positions at 11 coins. Keep the same CSS and own-coin scope. Reserve eight more minutes of the 23:00 delegation for correction and compare 11, 12, 14, 20 against the original.
 - 261212 T401 integrated
 - 261212 T403 integrated
 - 261212 gusta-create-task review/tray-261212 start
@@ -223,4 +224,3 @@
 - 261212 T395 3bb1068b reviewed by /root/artreview e819e918, integrated 563e4d82. Last assignment T397 4bbedc78 to /root/actions. Table scout verified reachability on small phones, no further changes required.
 - 261212 T395 integrated
 - 261212 T398 2444c403 reviewed by /root/artreview 2634788e. 844×390 numbers now 10px on blue and red pieces, 6px on narrow green ones. Existing geometry and all 96 inputs retained.
-- 261212 T398 integrated
