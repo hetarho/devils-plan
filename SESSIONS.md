@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T238 todo freshness only. DESIGN-11 unchanged, r18 keeps all scene artwork and hidden differences. No scope, approval or implementation change.
 - 261212 Read-only scouts /root/table_scout and /root/props_scout completed at 2b795a0c. Reviewed evidence for six findings in review/walltone-261212. T238 needs only the DESIGN base refreshed after checking unchanged scene policy.
 - 261212 gusta-create-task DESIGN review/walltone-261212 start
 - 261212 The owner requested Wall Go 2 styling and replacing CSS-only art across all games. DESIGN-16 and DESIGN-6 r18 cover these two prior planning questions.
@@ -215,4 +216,3 @@
 - 261212 T390 submitted 981c26a6. /root/visualaudit visit-room 522cb8ac assigned T392 isolated real rows and described-by accessibility proof.
 - 261212 gusta-create-task done 1a861a39. /root/performance visit-font T390 3520a4ad, /root/ciworker visit-seat T391 d6ed5fe6. Independent /root/quality visit-review.
 - 261212 gusta-create-task review/return-261212 start. Verified public font response headers, shell contract, lobby slot remount and row descriptions. Scope 3 reversible UX improvements with before evidence.
-- 261212 /root/visualaudit returned keyboard focus and accessible room-code ambiguity. Verified slot identity and conditional controls, unique codes and duplicate room titles under 6ca221df. No product copy or permissions change.
