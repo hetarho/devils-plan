@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T10:31:23.442Z",
+  "sourceCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+  "group": {
+    "id": "walltone",
+    "branch": "gusta-session-self-improve-walltone-279e251a",
+    "status": "active",
+    "createdAt": "2026-12-12T10:26:53.694Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T393",
+      "T394",
+      "T395",
+      "T396",
+      "T397",
+      "T398"
+    ]
+  },
+  "summary": {
+    "total": 6,
+    "completed": 1,
+    "remaining": 5,
+    "running": 2,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 3
+  },
+  "tasks": [
+    {
+      "id": "T393",
+      "title": "Carry Wall Go 2 materials across the play shell",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T394",
+      "title": "Give Janggi, Memory Poker and Secret Code picture pieces and card stock",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T395",
+      "title": "Illustrate paper, pieces, fences and equation tiles",
+      "dep": [
+        "T394"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T397",
+      "title": "Connect room objects and ballot choices to their playable states",
+      "dep": [
+        "T396",
+        "T395"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T398",
+      "title": "Give the cut puzzle pieces and buzzer real materials",
+      "dep": [],
+      "status": "todo"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "group": "walltone",
+      "taskId": "T396",
+      "tasks": [
+        "T396"
+      ],
+      "lane": null,
+      "owner": "vaultart",
+      "contributors": [
+        "vaultart"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:26:54.034Z",
+      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+      "verifiedCommit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+      "submittedBase": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+      "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
+      "submittedAt": "2026-12-12T10:30:25.678Z",
+      "risk": null,
+      "review": {
+        "id": "206c4333-423f-4657-98db-24b8cd4db8f2",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T396 is limited to the two approved assets and task evidence. Verified the submitted asset tree matches the tested one. Independent CoreGraphics decoding confirmed 1280×1280 alpha WebP, 367542 bytes, all 16 distinct labeled frames with 15–16 px minimum transparent margins. The names and art agree, the plain wall and vanity disclose no clues, and the outlet, seal and bell states remain visually distinct. Runtime mapping belongs to T397.",
+        "findings": [],
+        "commit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+        "baseCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+        "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
+        "createdAt": "2026-12-12T10:30:26.706Z",
+        "finishedAt": "2026-12-12T10:31:13.713Z"
+      },
+      "steps": [
+        {
+          "taskId": "T396",
+          "commit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+          "at": "2026-12-12T10:30:25.652Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T10:30:24.790Z",
+              "finishedAt": "2026-12-12T10:30:25.412Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T10:30:24.790Z",
+          "finishedAt": "2026-12-12T10:30:25.412Z"
+        }
+      ]
+    },
+    {
+      "id": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "group": "walltone",
+      "taskId": "T393",
+      "tasks": [
+        "T393"
+      ],
+      "lane": null,
+      "owner": "tables",
+      "contributors": [
+        "tables"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T10:26:58.429Z",
+      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+    },
+    {
+      "id": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "group": "walltone",
+      "taskId": "T394",
+      "tasks": [
+        "T394"
+      ],
+      "lane": null,
+      "owner": "cards",
+      "contributors": [
+        "cards"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T10:30:36.707Z",
+      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1196,
+      "at": "2026-12-12T10:26:53.741Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "walltone",
+        "branch": "gusta-session-self-improve-walltone-279e251a",
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:26:53.694Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T393",
+          "T394",
+          "T395",
+          "T396",
+          "T397",
+          "T398"
+        ]
+      }
+    },
+    {
+      "sequence": 1197,
+      "at": "2026-12-12T10:26:53.803Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1198,
+      "at": "2026-12-12T10:26:54.034Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+        "group": "walltone",
+        "taskId": "T396",
+        "tasks": [
+          "T396"
+        ],
+        "lane": null,
+        "owner": "vaultart",
+        "contributors": [
+          "vaultart"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:26:54.034Z",
+        "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+      }
+    },
+    {
+      "sequence": 1199,
+      "at": "2026-12-12T10:26:58.219Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1200,
+      "at": "2026-12-12T10:26:58.429Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "78b5f13c-2d00-493f-ba29-c7528992d937",
+        "group": "walltone",
+        "taskId": "T393",
+        "tasks": [
+          "T393"
+        ],
+        "lane": null,
+        "owner": "tables",
+        "contributors": [
+          "tables"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:26:58.429Z",
+        "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+      }
+    },
+    {
+      "sequence": 1201,
+      "at": "2026-12-12T10:27:02.185Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1202,
+      "at": "2026-12-12T10:30:24.586Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1203,
+      "at": "2026-12-12T10:30:25.678Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+        "submittedBase": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+        "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
+        "submittedAt": "2026-12-12T10:30:25.678Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T396",
+            "commit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+            "at": "2026-12-12T10:30:25.652Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T10:30:24.790Z",
+                "finishedAt": "2026-12-12T10:30:25.412Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T10:30:24.790Z",
+            "finishedAt": "2026-12-12T10:30:25.412Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1204,
+      "at": "2026-12-12T10:30:26.706Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "206c4333-423f-4657-98db-24b8cd4db8f2",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+          "baseCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+          "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
+          "createdAt": "2026-12-12T10:30:26.706Z"
+        }
+      }
+    },
+    {
+      "sequence": 1205,
+      "at": "2026-12-12T10:30:36.707Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+        "group": "walltone",
+        "taskId": "T394",
+        "tasks": [
+          "T394"
+        ],
+        "lane": null,
+        "owner": "cards",
+        "contributors": [
+          "cards"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:30:36.707Z",
+        "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+      }
+    },
+    {
+      "sequence": 1206,
+      "at": "2026-12-12T10:30:43.059Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1207,
+      "at": "2026-12-12T10:31:13.713Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "206c4333-423f-4657-98db-24b8cd4db8f2",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T396 is limited to the two approved assets and task evidence. Verified the submitted asset tree matches the tested one. Independent CoreGraphics decoding confirmed 1280×1280 alpha WebP, 367542 bytes, all 16 distinct labeled frames with 15–16 px minimum transparent margins. The names and art agree, the plain wall and vanity disclose no clues, and the outlet, seal and bell states remain visually distinct. Runtime mapping belongs to T397.",
+          "findings": [],
+          "commit": "0ecb4096f829b935af768e21c66c2f9bb2a2e6d0",
+          "baseCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+          "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
+          "createdAt": "2026-12-12T10:30:26.706Z",
+          "finishedAt": "2026-12-12T10:31:13.713Z"
+        }
+      }
+    },
+    {
+      "sequence": 1208,
+      "at": "2026-12-12T10:31:20.496Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

@@ -46,7 +46,6 @@
 | T393 | Carry Wall Go 2 materials across the play shell | DESIGN | - | todo | - |
 | T394 | Give Janggi, Memory Poker and Secret Code picture pieces and card stock | DESIGN | - | todo | - |
 | T395 | Illustrate paper, pieces, fences and equation tiles | ARCH | T394 | todo | - |
-| T396 | Draw the vault room and reveal states as original picture assets | ARCH | - | todo | - |
 | T397 | Connect room objects and ballot choices to their playable states | ARCH | T396 T395 | todo | - |
 | T398 | Give the cut puzzle pieces and buzzer real materials | ARCH | - | todo | - |
 
@@ -58,7 +57,9 @@
 | touch12 | 2 | 4 | 4 | 0 | 0 | 0 | 0 | 2026-12-12T08:23:44.080Z | [history](work/touch12.json) |
 | phase12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-12T08:55:57.956Z | [history](work/phase12.json) |
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
+| walltone | 2 | 6 | 1 | 5 | 2 | 0 | 0 | 2026-12-12T10:31:23.442Z | [history](work/walltone.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T393
 - review/cohesion-261211 F14 and F15 wait for the owner
