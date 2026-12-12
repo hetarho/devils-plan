@@ -14758,8 +14758,8 @@
   ],
   "lastPlanning": {
     "land": "main",
-    "base": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
-    "candidate": "ecac294bf59bbfaecb192c59ed1caf0d50e14c03",
-    "at": "2026-12-12T12:51:37.862Z"
+    "base": "ecac294bf59bbfaecb192c59ed1caf0d50e14c03",
+    "candidate": "ed92717aa0ea62133ecad4a5a1b51d029fa702d8",
+    "at": "2026-12-12T12:59:32.451Z"
   }
 }
