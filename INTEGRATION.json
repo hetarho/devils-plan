@@ -5558,14 +5558,20 @@
       "branch": "gusta-session-self-improve-walltone-279e251a",
       "head": "2d70192795e926079c4419811efbd04b4813e576",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-12T13:48:35.864Z",
+      "status": "landed",
+      "at": "2026-12-12T13:48:55.212Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm test"
       ],
-      "landed": "362782c628ad3b328e680f70729eedde4fe3fa38",
-      "reason": "session-ended"
+      "landed": "2d70192795e926079c4419811efbd04b4813e576",
+      "reason": "session-ended",
+      "reconciled": {
+        "at": "2026-12-12T13:48:55.212Z",
+        "from": "paused",
+        "reason": "The verified product candidate 362782c6 was deployed through the gate. The only later change, report 2d701927, already reached main through plan-push.",
+        "verified": false
+      }
     }
   },
   "gate": null,
