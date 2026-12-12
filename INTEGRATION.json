@@ -5478,13 +5478,14 @@
       "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
       "head": "64ad35b612e1baa18542837d62d529f1de947565",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-12T07:58:48.615Z",
+      "status": "paused",
+      "at": "2026-12-12T07:58:51.593Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm test"
       ],
-      "landed": "ec19a474e47c4ecb43d52d05777708c11db1284b"
+      "landed": "ec19a474e47c4ecb43d52d05777708c11db1284b",
+      "reason": "session-ended"
     }
   },
   "gate": null,
