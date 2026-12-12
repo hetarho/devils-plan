@@ -29,6 +29,7 @@
 | beta-261212 | converted@261212 |
 | entry-261212 | converted@261212 |
 | controls-261212 | converted@261212 |
+| room-cost-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -49,6 +50,8 @@
 | T377 | Give editable workspace fields a visible boundary | ARCH | - | todo | - |
 | T378 | Keep lobby copy feedback consistent with the latest attempt | ARCH | - | todo | - |
 | T379 | Use the full height of the picker details control | ARCH | T376 | todo | - |
+| T380 | Avoid repeated participant lookups while building a match view | ARCH | - | todo | - |
+| T381 | Build room summaries from a single store snapshot | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
