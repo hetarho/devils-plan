@@ -229,9 +229,8 @@
     gap: 3px;
   }
 }
-/* A short, wide bench has room for the dock beside it once two lines of
-   feedback, three 40px rows and their gaps fit. A buzz keeps the buttons still. */
-@container stage (min-width: 480px) and (175px <= height <= 360px) and (min-aspect-ratio: 2/1) {
+/* Keep two lines of feedback above the side dock so a buzz cannot move the buttons. */
+@container stage (min-width: 448px) and (140px <= height <= 360px) and (min-aspect-ratio: 2/1) {
   #game .sym-panel:has(.sym-table:not([hidden])) {
     grid-template:
       'table head' 36px
@@ -266,5 +265,41 @@
   }
   .sym-turns button {
     line-height: 1.2;
+  }
+
+  /* Below the three-row fit, put the turns and buzzer on the same row. */
+  @container stage (width < 480px) or (height < 175px) {
+    #game .sym-panel:has(.sym-table:not([hidden])) {
+      grid-template-columns: minmax(0, 1fr) 288px;
+      padding-inline: 4px;
+      column-gap: 4px;
+    }
+    /* Limit the table height to its width to keep the landscape orientation. */
+    .sym-table {
+      align-self: center;
+      aspect-ratio: 1;
+      width: 100%;
+      max-height: 100%;
+    }
+    #game .sym-dock {
+      grid-template-columns: minmax(0, 1fr) 126px;
+      grid-auto-rows: 44px;
+      padding-inline: 2px;
+    }
+    .sym-colors {
+      grid-column: 1 / -1;
+    }
+    #game .sym-dock > :is(.sym-turns, .sym-buzzer) {
+      min-width: 0;
+    }
+    .sym-button {
+      padding-inline: 4px;
+    }
+    .sym-turns {
+      gap: 3px;
+    }
+    .sym-selection {
+      word-break: keep-all;
+    }
   }
 }
