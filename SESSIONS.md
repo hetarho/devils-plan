@@ -197,6 +197,7 @@
 | T399 | work | gusta-session-self-improve-walltone-279e251a | 358be3e93aa3 | 2026-12-12T12:01Z |
 
 ## log
+- 261212 T399 14e12c12 submitted by /root/entry and approved by /root/artreview 08e93d8b. Immediate drags and exchanges 21 of 24 to 24 of 24. No E2E changes.
 - 261212 T399 integrated
 - 261212 T399 c58fb12c assigned to /root/entry in the extended walltone group, preserving history and all original assertions. Scope limited to reduced motion CSS, plus first-frame checks on a phone and desktop.
 - 261212 T399 approved from first-drag F1 on 249ecb0d for the 23:00 game UI request. Keep F2 existing private drag assertions and timing.
@@ -216,4 +217,3 @@
 - 261212 T396 integrated
 - 261212 T396 0ecb4096 submitted by /root/vaultart for independent /root/artreview. T394 c63ab0d2 dispatched to /root/cards. Initial 31-game seeded comparison prepared by /root/tables.
 - 261212 Second review of existing artwork: draw-limit hands already use masked face data and props front/back pictures. Hi-lo wager buttons name actions, the table already illustrates its cards and chips. Keep action text and compact targets without extra badges.
-- 261212 walltone dispatched T396 af942fe8 to /root/vaultart and T393 78b5f13c to /root/tables. Additional read-only coverage pass by /root/props_scout on retained artwork.
