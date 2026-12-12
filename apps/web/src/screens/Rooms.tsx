@@ -1,6 +1,6 @@
 import type { RoomMode, RoomSummary } from '@archive/contracts';
 import { STARTING_PIECES } from '@archive/engine/display';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { NET_CONFIG } from '../net/config.ts';
 import { RoomRequestError } from '../net/rooms-api.ts';
 import type { Session } from '../net/session.ts';
@@ -15,10 +15,11 @@ import {
   inviteFromSearch,
   closeRoomPrompt,
   inviteState,
+  refreshedRoomList,
   roomRowClose,
   roomRowState,
 } from './screen-logic.ts';
-import type { ModeCard } from './screen-logic.ts';
+import type { ModeCard, RoomList } from './screen-logic.ts';
 import { Sprite } from './Sprite.tsx';
 import { useScreenEntry } from './useScreenEntry.ts';
 
@@ -27,7 +28,8 @@ const NOT_CONNECTED = '서버에 연결할 수 없어요. 다시 시도해 주�
 
 /** Refreshes the room list over HTTP every `roomListPollMs` while the screen is mounted. */
 function useRoomList(session: Session, stamp: number, onError: (message: string | null) => void) {
-  const [items, setItems] = useState<RoomSummary[]>([]);
+  const [list, setList] = useState<RoomList>('loading');
+  const reportError = useEffectEvent(onError);
   useEffect(() => {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -35,20 +37,22 @@ function useRoomList(session: Session, stamp: number, onError: (message: string 
       try {
         const next = await session.rooms();
         if (stopped) return;
-        setItems((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
-        onError(null);
+        setList((current) => refreshedRoomList(current, next));
+        reportError(null);
       } catch (error) {
-        if (!stopped && error instanceof RoomRequestError) onError(error.message);
+        if (stopped) return;
+        setList((current) => refreshedRoomList(current, null));
+        if (error instanceof RoomRequestError) reportError(error.message);
       }
-      if (!stopped) timer = setTimeout(() => void poll(), NET_CONFIG.roomListPollMs);
+      timer = setTimeout(() => void poll(), NET_CONFIG.roomListPollMs);
     };
     void poll();
     return () => {
       stopped = true;
       clearTimeout(timer);
     };
-  }, [session, stamp, onError]);
-  return items;
+  }, [session, stamp]);
+  return list;
 }
 
 /** The mode cards, the invited room and the open rooms; a casual or tournament card opens the room form. */
@@ -66,15 +70,11 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
   const admin = useApp(store, (state) => state.admin);
   const stamp = useApp(store, (state) => state.roomsStamp);
   const [closing, setClosing] = useState<RoomSummary | null>(null);
-  const items = useRoomList(session, stamp, (message) => {
+  const list = useRoomList(session, stamp, (message) => {
     // A failed refresh says so once, and a good one clears only that notice.
-    if (message !== null) {
-      listError.current = message;
-      setNotice(message);
-    } else if (listError.current !== null) {
-      if (store.getState().notice === listError.current) setNotice(null);
-      listError.current = null;
-    }
+    if (message === listError.current) return;
+    if (message !== null || store.getState().notice === listError.current) setNotice(message);
+    listError.current = message;
   });
 
   const attempt = async (operation: () => Promise<void> | boolean) => {
@@ -131,6 +131,7 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
       );
   }
 
+  const items = Array.isArray(list) ? list : [];
   const invited = invite === null ? null : inviteState(items, invite);
   return (
     <section className="screen" aria-labelledby="rooms-heading">
@@ -193,7 +194,13 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
         </div>
         <div id="room-list">
           {items.length === 0 ? (
-            <p className="empty-list">아직 열린 방이 없어요.</p>
+            <p className="empty-list" role="status">
+              {list === 'loading'
+                ? '방 목록을 불러오고 있어요.'
+                : list === 'retrying'
+                  ? '방 목록을 다시 불러오고 있어요.'
+                  : '아직 열린 방이 없어요.'}
+            </p>
           ) : (
             items.map((item) => (
               <RoomRow
