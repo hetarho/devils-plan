@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-create-task review/return-261212 start. Verified public font response headers, shell contract, lobby slot remount and row descriptions. Scope 3 reversible UX improvements with before evidence.
 - 261212 /root/visualaudit returned keyboard focus and accessible room-code ambiguity. Verified slot identity and conditional controls, unique codes and duplicate room titles under 6ca221df. No product copy or permissions change.
 - 261212 New findings from live response headers. /root/performance read-only scout for initial and repeat visit request costs. /root/visualaudit inspect keyboard and reading order in non-game navigation. Fixed 6ca221df. Keep no-op if weak.
 - 261212 T389 e767f8f4 landed. 1585 passed, 20 skipped. CI/CD 48955163567 successful. E2E 48955163600 39/39 Chromium and 39/39 WebKit including spot-diff. No further changes pending.
@@ -215,4 +216,3 @@
 - 261212 Read-only /root/selectscout follow-up on T385 screenshot at ef0ef228. Check real AI name distinguishability in the separate practice picker. No changes authorized.
 - 261212 T385 integrated ef0ef228. /root/ciworker touch-seat 154ba47d assigned T388 after verified dependency.
 - 261212 T385 9ad0044a approved by /root/ux. Width 541 admin AI issue independently confirmed. Trial space T387 with /root/quality.
-- 261212 T385 integrated
