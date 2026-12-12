@@ -198,6 +198,7 @@
 | T387 | work | gusta-session-self-improve-touch12-02f46bca | a3845d372ce8 | 2026-12-12T08:17Z |
 
 ## log
+- 261212 T388 submitted f50c218c, awaiting independent review. Gallery now 20 images and 10 anchors verified offline at 5 viewport sizes in two engines.
 - 261212 Independent reviewer /root/ux touch-seat-review for T388 154ba47d.
 - 261212 T387 independently approved by /root/quality and integrated a3845d37. /root/selectscout reports distinct production labels and preserved native keyboard controls in practice picker. No new proposal.
 - 261212 T387 integrated
@@ -217,4 +218,3 @@
 - 261212 beta1212 done T366–384, landed/pushed ec19a474. pnpm test 1581 pass 20 skipped. CI/CD 48948335658, E2E 48948335666 both green. Report 64ad35b6.
 - 261212 T383 2a035650 approved and integrated 999a614c. 19 independently reviewed units. No spec lint issues. Measuring the joint web build against 11c4e30d.
 - 261212 T383 integrated
-- 261212 T384 approved by auditreview 1bdd41df, integrated fe33293a. Generated local comparison gallery with 12 verified fixture screenshots. T383 under test.
