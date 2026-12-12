@@ -492,6 +492,7 @@ legend { margin-bottom: var(--space-2); }
 .lobby-seats li.vacant { border: 1px dashed #534a3b; background: #171512; }
 .lobby-seats .seat-number { color: var(--ink-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .lobby-seats .seat-name { overflow-wrap: anywhere; }
+.lobby-seats .seat-name:last-child { white-space: normal; }
 .lobby-seats .seat-button { min-height: 32px; padding: 3px 8px; font-size: 12px; white-space: nowrap; }
 #bot-difficulty-field { display: grid; gap: 5px; }
 @media (max-width: 480px) {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:00:39.004Z",
-  "sourceCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+  "snapshotAt": "2026-12-12T07:01:32.200Z",
+  "sourceCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -27,12 +27,12 @@
   },
   "summary": {
     "total": 8,
-    "completed": 3,
-    "remaining": 5,
+    "completed": 4,
+    "remaining": 4,
     "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
     {
@@ -42,16 +42,10 @@
       "status": "doing"
     },
     {
-      "id": "T370",
-      "title": "Keep long lobby names inside their seats",
-      "dep": [],
-      "status": "doing"
-    },
-    {
       "id": "T371",
       "title": "Use the listed room admission rule for invitations",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T372",
@@ -219,6 +213,8 @@
       "submittedBase": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
       "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
       "submittedAt": "2026-12-12T06:59:52.646Z",
+      "integratedCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+      "integratedAt": "2026-12-12T07:00:45.668Z",
       "risk": null,
       "review": {
         "id": "9bfa4bb0-6d30-45e4-aa63-14e7477139ca",
@@ -253,6 +249,13 @@
           "startedAt": "2026-12-12T06:59:47.977Z",
           "finishedAt": "2026-12-12T06:59:52.409Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:00:45.031Z",
+          "finishedAt": "2026-12-12T07:00:45.052Z"
+        }
       ]
     },
     {
@@ -267,9 +270,49 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T06:58:50.881Z",
-      "startCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a"
+      "startCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a",
+      "verifiedCommit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+      "submittedBase": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+      "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
+      "submittedAt": "2026-12-12T07:00:54.471Z",
+      "risk": null,
+      "review": {
+        "id": "e4500e6e-a463-485e-8d0f-28fe2b94b539",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T370 at a79a0b46 approved. Confirmed the one CSS rule overrides only lobby names that are the last child. Checked the original and updated fixture screenshots, six geometry samples, and markup. At 320 and 390 px the self name spill changed from 127 and 92 px to zero, regular name spill from 101 and 66 px to zero, and 1280 px stayed clear. Seat order, columns, scores and bot controls remained intact. Evidence covers isolated Chromium layouts.",
+        "findings": [],
+        "commit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+        "baseCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+        "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
+        "createdAt": "2026-12-12T07:00:59.632Z",
+        "finishedAt": "2026-12-12T07:01:18.071Z"
+      },
+      "steps": [
+        {
+          "taskId": "T370",
+          "commit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+          "at": "2026-12-12T07:00:54.409Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:00:52.946Z",
+              "finishedAt": "2026-12-12T07:00:54.175Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:00:52.946Z",
+          "finishedAt": "2026-12-12T07:00:54.175Z"
+        }
+      ]
     },
     {
       "id": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
@@ -286,6 +329,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T06:59:58.899Z",
       "startCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08"
+    },
+    {
+      "id": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "group": "beta1212",
+      "taskId": "T371",
+      "tasks": [
+        "T371"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:01:00.960Z",
+      "startCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66"
     }
   ],
   "history": [
@@ -943,6 +1002,193 @@
       "group": "beta1212",
       "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
       "taskId": "T368",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 902,
+      "at": "2026-12-12T07:00:45.255Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:00:45.031Z",
+            "finishedAt": "2026-12-12T07:00:45.052Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 903,
+      "at": "2026-12-12T07:00:45.668Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+        "integratedAt": "2026-12-12T07:00:45.668Z"
+      }
+    },
+    {
+      "sequence": 904,
+      "at": "2026-12-12T07:00:52.689Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 905,
+      "at": "2026-12-12T07:00:54.471Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+        "submittedBase": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+        "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
+        "submittedAt": "2026-12-12T07:00:54.471Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T370",
+            "commit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+            "at": "2026-12-12T07:00:54.409Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:00:52.946Z",
+                "finishedAt": "2026-12-12T07:00:54.175Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:00:52.946Z",
+            "finishedAt": "2026-12-12T07:00:54.175Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 906,
+      "at": "2026-12-12T07:00:59.632Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e4500e6e-a463-485e-8d0f-28fe2b94b539",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+          "baseCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+          "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
+          "createdAt": "2026-12-12T07:00:59.632Z"
+        }
+      }
+    },
+    {
+      "sequence": 907,
+      "at": "2026-12-12T07:01:00.960Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+        "group": "beta1212",
+        "taskId": "T371",
+        "tasks": [
+          "T371"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:01:00.960Z",
+        "startCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66"
+      }
+    },
+    {
+      "sequence": 908,
+      "at": "2026-12-12T07:01:08.801Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 909,
+      "at": "2026-12-12T07:01:18.072Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e4500e6e-a463-485e-8d0f-28fe2b94b539",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T370 at a79a0b46 approved. Confirmed the one CSS rule overrides only lobby names that are the last child. Checked the original and updated fixture screenshots, six geometry samples, and markup. At 320 and 390 px the self name spill changed from 127 and 92 px to zero, regular name spill from 101 and 66 px to zero, and 1280 px stayed clear. Seat order, columns, scores and bot controls remained intact. Evidence covers isolated Chromium layouts.",
+          "findings": [],
+          "commit": "a79a0b466bcab1503548cdcb2a787b17c21d2731",
+          "baseCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
+          "submissionId": "cf8c9f76-87b5-4e63-aa38-3734af374fca",
+          "createdAt": "2026-12-12T07:00:59.632Z",
+          "finishedAt": "2026-12-12T07:01:18.071Z"
+        }
+      }
+    },
+    {
+      "sequence": 910,
+      "at": "2026-12-12T07:01:24.821Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
+      "taskId": "T370",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
