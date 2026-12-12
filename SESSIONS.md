@@ -199,6 +199,7 @@
 | T392 | work | gusta-session-self-improve-visit12-9f59f7df | dd0f08d16dcd | 2026-12-12T09:26Z |
 
 ## log
+- 261212 Independent fresh reviewer /root/ux visit-recheck for new T391 submission only.
 - 261212 T391 d090dc1c P2 changes_requested 5ab8fb83 by /root/quality. Space held through focus-away, seat update and focus-back can suppress a fresh activation. /root/ciworker to resume d6ed5fe6 and submit for fresh review.
 - 261212 T392 approved by /root/ux integrated dd0f08d1. T391 stable node reproduced stale Space and pointer release. Require preserving original activation intent without stale canceled presses.
 - 261212 T392 integrated
@@ -218,4 +219,3 @@
 - 261212 Investigate current WebKit 48952261521 spot-diff.spec.ts:149 in isolation. Read-only /root/motionaudit trace timeline and /root/quality phase test design. No changes to T238/T319 scene content or bots, timing, verification scope or product.
 - 261212 Landed 81f9d5fa. CI/CD green. Chromium 39, WebKit 38, 1 inspect review timing (48952261521). Follow in dedicated session.
 - 261212 T388 approved by /root/ux, integrated f37201eb. Four independently approved units complete, lint and diff clear. Preparing candidate.
-- 261212 T388 integrated
