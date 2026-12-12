@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T09:26:42.680Z",
-  "sourceCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+  "snapshotAt": "2026-12-12T09:35:26.356Z",
+  "sourceCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
   "group": {
     "id": "visit12",
     "branch": "gusta-session-self-improve-visit12-9f59f7df",
@@ -22,21 +22,14 @@
   },
   "summary": {
     "total": 3,
-    "completed": 2,
-    "remaining": 1,
-    "running": 1,
+    "completed": 3,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T391",
-      "title": "Keep the bot toggle focused across seat updates",
-      "dep": [],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "3520a4ad-98ac-472d-a638-473a91958316",
@@ -115,9 +108,72 @@
       "contributors": [
         "visit-seat"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T09:20:17.142Z",
-      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+      "submittedBase": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+      "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+      "submittedAt": "2026-12-12T09:33:53.081Z",
+      "risk": null,
+      "review": {
+        "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+        "owner": "visit-recheck",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T391 at d39ab4ce approved. The P2 from 5ab8fb83 is fixed. The Space keyup guard limits the release intent to a still-active button and preserves native activation. Rechecked all four earlier Chromium failures against 16 corrected return sequences. An independent isolated component run in both engines, in both seat directions, with and without a repeat after returning focus, produced zero stale requests and one correct Enter or direct click in all 16 cases. Twelve additional mixed-input sequences did not reverse a seat update. Compared all 432 layout records, eight focus recoveries, 126 interaction and 16 held-key cases. No change to access, slot identity, menus or request payloads. The tested tree only differs by task metadata. No app E2E or full suite during review.",
+        "findings": [],
+        "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+        "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+        "createdAt": "2026-12-12T09:33:55.587Z",
+        "finishedAt": "2026-12-12T09:35:15.323Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+              "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+            }
+          ],
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z",
+          "finishedAt": "2026-12-12T09:31:13.081Z",
+          "invalidatedAt": "2026-12-12T09:31:39.102Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T391",
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "at": "2026-12-12T09:33:53.057Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:33:52.387Z",
+              "finishedAt": "2026-12-12T09:33:52.897Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:33:52.387Z",
+          "finishedAt": "2026-12-12T09:33:52.897Z"
+        }
+      ]
     },
     {
       "id": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
@@ -139,6 +195,8 @@
       "submittedBase": "b81d706b67d0238d6df22867dd93334368b2cf45",
       "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
       "submittedAt": "2026-12-12T09:25:32.295Z",
+      "integratedCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+      "integratedAt": "2026-12-12T09:26:48.718Z",
       "risk": null,
       "review": {
         "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
@@ -172,6 +230,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T09:25:31.611Z",
           "finishedAt": "2026-12-12T09:25:32.094Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T09:26:47.819Z",
+          "finishedAt": "2026-12-12T09:26:47.863Z"
         }
       ]
     }
@@ -587,6 +652,298 @@
       "group": "visit12",
       "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
       "taskId": "T392",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1175,
+      "at": "2026-12-12T09:26:48.064Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T09:26:47.819Z",
+            "finishedAt": "2026-12-12T09:26:47.863Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1176,
+      "at": "2026-12-12T09:26:48.718Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "integratedAt": "2026-12-12T09:26:48.718Z"
+      }
+    },
+    {
+      "sequence": 1177,
+      "at": "2026-12-12T09:30:19.072Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1178,
+      "at": "2026-12-12T09:30:20.106Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+        "submittedBase": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+        "submittedAt": "2026-12-12T09:30:20.106Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T391",
+            "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+            "at": "2026-12-12T09:30:20.082Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:30:19.292Z",
+                "finishedAt": "2026-12-12T09:30:19.916Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:30:19.292Z",
+            "finishedAt": "2026-12-12T09:30:19.916Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1179,
+      "at": "2026-12-12T09:30:21.258Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "reviewing",
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z"
+        }
+      }
+    },
+    {
+      "sequence": 1180,
+      "at": "2026-12-12T09:31:13.081Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+        "review": {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+              "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+            }
+          ],
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z",
+          "finishedAt": "2026-12-12T09:31:13.081Z"
+        }
+      }
+    },
+    {
+      "sequence": 1181,
+      "at": "2026-12-12T09:31:39.102Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+            "owner": "visit-review",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+                "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+              }
+            ],
+            "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+            "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+            "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+            "createdAt": "2026-12-12T09:30:21.258Z",
+            "finishedAt": "2026-12-12T09:31:13.081Z",
+            "invalidatedAt": "2026-12-12T09:31:39.102Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1182,
+      "at": "2026-12-12T09:33:52.233Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1183,
+      "at": "2026-12-12T09:33:53.081Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+        "submittedAt": "2026-12-12T09:33:53.081Z",
+        "steps": [
+          {
+            "taskId": "T391",
+            "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+            "at": "2026-12-12T09:33:53.057Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:33:52.387Z",
+                "finishedAt": "2026-12-12T09:33:52.897Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:33:52.387Z",
+            "finishedAt": "2026-12-12T09:33:52.897Z"
+          }
+        ],
+        "verifiedCommit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5"
+      }
+    },
+    {
+      "sequence": 1184,
+      "at": "2026-12-12T09:33:55.587Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+          "owner": "visit-recheck",
+          "status": "reviewing",
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+          "createdAt": "2026-12-12T09:33:55.587Z"
+        }
+      }
+    },
+    {
+      "sequence": 1185,
+      "at": "2026-12-12T09:35:15.323Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+          "owner": "visit-recheck",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T391 at d39ab4ce approved. The P2 from 5ab8fb83 is fixed. The Space keyup guard limits the release intent to a still-active button and preserves native activation. Rechecked all four earlier Chromium failures against 16 corrected return sequences. An independent isolated component run in both engines, in both seat directions, with and without a repeat after returning focus, produced zero stale requests and one correct Enter or direct click in all 16 cases. Twelve additional mixed-input sequences did not reverse a seat update. Compared all 432 layout records, eight focus recoveries, 126 interaction and 16 held-key cases. No change to access, slot identity, menus or request payloads. The tested tree only differs by task metadata. No app E2E or full suite during review.",
+          "findings": [],
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+          "createdAt": "2026-12-12T09:33:55.587Z",
+          "finishedAt": "2026-12-12T09:35:15.323Z"
+        }
+      }
+    },
+    {
+      "sequence": 1186,
+      "at": "2026-12-12T09:35:22.912Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
