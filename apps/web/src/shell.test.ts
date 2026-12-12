@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import indexHtml from '../index.html?raw';
 import manifestText from '../public/site.webmanifest?raw';
@@ -24,7 +26,14 @@ describe('web shell assets', () => {
     for (const path of [...manifest.icons.map((icon) => icon.src), ...linked]) {
       expect(publicFiles).toContain(path);
     }
-    expect(linked).toContain('/assets/design/hahmlet-display.css');
+
+    const fontSheet = '/assets/design/hahmlet-display.css';
+    expect(linked).toContain(fontSheet);
+    const sheet = new URL(`../public${fontSheet}`, import.meta.url);
+    const css = readFileSync(sheet, 'utf8');
+    const font = /url\(["']?([^"')]+\.woff2)["']?\)/.exec(css)?.[1];
+    if (!font) throw new Error('Expected a local Hahmlet WOFF2 URL');
+    expect(readFileSync(new URL(font, sheet)).toString('ascii', 0, 4)).toBe('wOF2');
     expect(publicFiles).toContain('/assets/design/Hahmlet-OFL.txt');
   });
 
