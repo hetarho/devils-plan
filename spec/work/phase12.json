@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:55:36.923Z",
-  "sourceCommit": "15df7a6878b2395da926f951950e5d8f8db1535a",
+  "snapshotAt": "2026-12-12T08:55:57.956Z",
+  "sourceCommit": "98d3952889e7e35c9eff7eff57b1051af9572f4b",
   "group": {
     "id": "phase12",
     "branch": "gusta-session-self-improve-phase12-af8b8def",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "98d3952889e7e35c9eff7eff57b1051af9572f4b",
+      "at": "2026-12-12T08:55:56.205Z",
+      "verified": false,
+      "owner": {
+        "tag": "phase12",
+        "branch": "gusta-session-self-improve-phase12-af8b8def"
+      },
+      "checks": [
+        "pnpm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -49,6 +68,8 @@
       "submittedBase": "15df7a6878b2395da926f951950e5d8f8db1535a",
       "submissionId": "a7475040-f972-41e9-808a-45ca124ff946",
       "submittedAt": "2026-12-12T08:54:37.851Z",
+      "integratedCommit": "a1653126a57dddbf73b5d3c3c5be5cfd7e6ebc6e",
+      "integratedAt": "2026-12-12T08:55:39.971Z",
       "risk": null,
       "review": {
         "id": "815399b1-0c3c-49e7-ab88-3bffdbbf1076",
@@ -82,6 +103,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T08:54:28.211Z",
           "finishedAt": "2026-12-12T08:54:37.680Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T08:55:39.550Z",
+          "finishedAt": "2026-12-12T08:55:39.566Z"
         }
       ]
     }
@@ -273,6 +301,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1150,
+      "at": "2026-12-12T08:55:39.670Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T08:55:39.550Z",
+            "finishedAt": "2026-12-12T08:55:39.566Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1151,
+      "at": "2026-12-12T08:55:39.971Z",
+      "type": "attempt",
+      "group": "phase12",
+      "attemptId": "2cd4a14f-4d44-4ea1-b473-6791ce980eea",
+      "taskId": "T389",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a1653126a57dddbf73b5d3c3c5be5cfd7e6ebc6e",
+        "integratedAt": "2026-12-12T08:55:39.971Z"
+      }
+    },
+    {
+      "sequence": 1152,
+      "at": "2026-12-12T08:55:56.218Z",
+      "type": "group",
+      "group": "phase12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "98d3952889e7e35c9eff7eff57b1051af9572f4b",
+          "at": "2026-12-12T08:55:56.205Z",
+          "verified": false,
+          "owner": {
+            "tag": "phase12",
+            "branch": "gusta-session-self-improve-phase12-af8b8def"
+          },
+          "checks": [
+            "pnpm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
