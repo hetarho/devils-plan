@@ -209,8 +209,10 @@
 | T381 | work | gusta-session-self-improve-beta1212-82fbfdf7 | dcd4035c5b8d | 2026-12-12T07:26Z |
 | T382 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 65154d8c4ab5 | 2026-12-12T07:28Z |
 | T384 | work | gusta-session-self-improve-beta1212-82fbfdf7 | fe33293ad1e2 | 2026-12-12T07:35Z |
+| T383 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 999a614ceb7b | 2026-12-12T07:38Z |
 
 ## log
+- 261212 T383 integrated
 - 261212 T384 approved by auditreview 1bdd41df, integrated fe33293a. Generated local comparison gallery with 12 verified fixture screenshots. T383 under test.
 - 261212 T384 integrated
 - 261212 T384 62b4f7fb submitted. T383 baseline reproduced in an isolated match renderer on both engines. Browser CI remains required.
@@ -230,4 +232,3 @@
 - 261212 gusta-create-task review/lobby-focus-261212 start. /root/performance fixture evidence T377 all 18 host scenarios lack clearance.
 - 261212 T376 approval ea97cb4f b8807d05. T378 assigned ciworker e0eda5df. Server findings F1 F2 approved T380 T381, F3 parked pending owner, inbox 82f0cd6b.
 - 261212 T376 integrated
-- 261212 T375 approved 86f25aaa integrated c4b82a15. T374 approved d3a7a5a5 integrated 57a4dd1b. ciworker T376 a9a04b7d, performance T377 80552a2d, uxreview. /root/quality finished 3 proposals. gusta-create-task review/room-cost-261212 start.
