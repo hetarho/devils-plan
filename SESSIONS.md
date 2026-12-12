@@ -193,12 +193,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T396 | work | gusta-session-self-improve-walltone-279e251a | 8b2dba757f6c | 2026-12-12T10:31Z |
-| T393 | work | gusta-session-self-improve-walltone-279e251a | 0679f04c2c3c | 2026-12-12T10:40Z |
-| T394 | work | gusta-session-self-improve-walltone-279e251a | d57e6d63a10c | 2026-12-12T10:46Z |
-| T398 | work | gusta-session-self-improve-walltone-279e251a | 6336f32a268f | 2026-12-12T10:47Z |
-| T395 | work | gusta-session-self-improve-walltone-279e251a | 563e4d82003a | 2026-12-12T11:04Z |
-| T397 | work | gusta-session-self-improve-walltone-279e251a | 4709c4c22ed2 | 2026-12-12T11:26Z |
 
 ## log
 - 261212 The picture-props F9 choice is no longer needed. T397 uses visible action and board fields with a neutral stone texture on ambiguous results. HIT, STAY already uses the public per-card model for masked or shown cards. No Korean label parsing or protocol change.
