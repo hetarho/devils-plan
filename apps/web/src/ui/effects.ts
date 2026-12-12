@@ -31,8 +31,10 @@ const SOUND_VOLUME = 0.55;
 
 let quietPresentation = false;
 let imageEffects = true;
-const calm = () =>
-  quietPresentation || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reducedMotion: MediaQueryList | undefined;
+const motionPreference = () =>
+  (reducedMotion ??= window.matchMedia('(prefers-reduced-motion: reduce)'));
+const calm = () => quietPresentation || motionPreference().matches;
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;
 
@@ -85,36 +87,47 @@ let canvasRatio = 0;
 let context: CanvasRenderingContext2D | null = null;
 let atlas: HTMLImageElement | undefined;
 let atlasReady = false;
-let running = false;
+let frameId: number | undefined;
 let last = 0;
 const particles: Particle[] = [];
 
+function stopParticles() {
+  if (frameId === undefined) return;
+  cancelAnimationFrame(frameId);
+  frameId = undefined;
+  particles.length = 0;
+  if (canvas) context?.clearRect(0, 0, canvas.width / canvasRatio, canvas.height / canvasRatio);
+}
+
+function resizeCanvas() {
+  if (!canvas || !particles.length) return;
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  const width = Math.round(window.innerWidth * ratio);
+  const height = Math.round(window.innerHeight * ratio);
+  // A phone toolbar resize can leave the backing size unchanged. Avoid clearing it then.
+  if (canvas.width === width && canvas.height === height && ratio === canvasRatio) return;
+  canvasRatio = ratio;
+  canvas.width = width;
+  canvas.height = height;
+  context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
 function stage() {
   if (canvas) return;
-  const made = document.createElement('canvas');
-  canvas = made;
-  made.className = 'fx-canvas';
-  made.setAttribute('aria-hidden', 'true');
-  document.body.append(made);
-  context = made.getContext('2d');
+  canvas = document.createElement('canvas');
+  canvas.className = 'fx-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.append(canvas);
+  context = canvas.getContext('2d');
   atlas = new Image();
   atlas.onload = () => {
     atlasReady = true;
   };
   atlas.src = FX_ATLAS;
-  const resize = () => {
-    const ratio = Math.min(2, window.devicePixelRatio || 1);
-    const width = Math.round(window.innerWidth * ratio);
-    const height = Math.round(window.innerHeight * ratio);
-    // Setting the size clears and reallocates the canvas; a resize that keeps it (as a phone toolbar can) does nothing.
-    if (made.width === width && made.height === height && ratio === canvasRatio) return;
-    canvasRatio = ratio;
-    made.width = width;
-    made.height = height;
-    context?.setTransform(ratio, 0, 0, ratio, 0, 0);
-  };
-  window.addEventListener('resize', resize);
-  resize();
+  window.addEventListener('resize', resizeCanvas);
+  motionPreference().addEventListener('change', (event) => {
+    if (event.matches) stopParticles();
+  });
 }
 
 function frame(now: number) {
@@ -162,12 +175,10 @@ function frame(now: number) {
     );
     context.restore();
   }
-  if (particles.length) requestAnimationFrame(frame);
-  else running = false;
+  frameId = particles.length ? requestAnimationFrame(frame) : undefined;
 }
 
 function emit(options: Partial<Particle>) {
-  stage();
   particles.push({
     x: 0,
     y: 0,
@@ -193,10 +204,11 @@ function emit(options: Partial<Particle>) {
     ...options,
   });
   if (particles.length > 520) particles.splice(0, particles.length - 520);
-  if (!running) {
-    running = true;
+  if (frameId === undefined) {
+    stage();
+    resizeCanvas();
     last = performance.now();
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
 }
 
@@ -556,6 +568,7 @@ export const soundOn = () => !muted;
 export function setQuietPresentation(quiet: boolean, images: boolean) {
   quietPresentation = quiet;
   imageEffects = images;
+  if (quiet || !images) stopParticles();
   if (master) master.gain.value = quiet ? 0 : SOUND_VOLUME;
 }
 

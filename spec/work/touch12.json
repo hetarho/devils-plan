@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T08:13:06.281Z",
+  "sourceCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+  "group": {
+    "id": "touch12",
+    "branch": "gusta-session-self-improve-touch12-02f46bca",
+    "status": "active",
+    "createdAt": "2026-12-12T08:07:04.956Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T385",
+      "T386",
+      "T387",
+      "T388"
+    ]
+  },
+  "summary": {
+    "total": 4,
+    "completed": 1,
+    "remaining": 3,
+    "running": 2,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 1
+  },
+  "tasks": [
+    {
+      "id": "T385",
+      "title": "Restore intended hit areas for WebKit setup selects",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T387",
+      "title": "Reclaim the hidden trial icon column in plain themes",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T388",
+      "title": "Keep AI choices and remove controls inside the lobby seat",
+      "dep": [
+        "T385"
+      ],
+      "status": "todo"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "group": "touch12",
+      "taskId": "T385",
+      "tasks": [
+        "T385"
+      ],
+      "lane": null,
+      "owner": "touch-selects",
+      "contributors": [
+        "touch-selects"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T08:07:05.267Z",
+      "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a"
+    },
+    {
+      "id": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "group": "touch12",
+      "taskId": "T386",
+      "tasks": [
+        "T386"
+      ],
+      "lane": null,
+      "owner": "touch-particles",
+      "contributors": [
+        "touch-particles"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:07:11.217Z",
+      "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a",
+      "verifiedCommit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+      "submittedBase": "355cb364a999209d56508697ccf9a2317f8145b0",
+      "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
+      "submittedAt": "2026-12-12T08:12:08.563Z",
+      "risk": null,
+      "review": {
+        "id": "125ee342-331f-4c9f-8158-baebc5ada66f",
+        "owner": "touch-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T386 at 13eca599 approved. Verified exact baseline and worker source, before/reference equality, six paired workloads and 90 unchanged adjacent events. Image-off, quiet and reduced motion each went from 20 draws and four frames to zero with immediate clear. Idle resize writes went from 40 to zero and normal tap and rain operation hashes matched. An independent in-memory check at this commit covered overlapping suppression, cancellation of ID 0, no idle resize, current dimensions on resume, DPR cap, five fresh draws and one media query. The focused worker log records 12 passes. No app E2E or full suite.",
+        "findings": [],
+        "commit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+        "baseCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+        "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
+        "createdAt": "2026-12-12T08:12:10.624Z",
+        "finishedAt": "2026-12-12T08:12:56.271Z"
+      },
+      "steps": [
+        {
+          "taskId": "T386",
+          "commit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+          "at": "2026-12-12T08:12:08.538Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T08:12:04.974Z",
+              "finishedAt": "2026-12-12T08:12:08.361Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T08:12:04.974Z",
+          "finishedAt": "2026-12-12T08:12:08.361Z"
+        }
+      ]
+    },
+    {
+      "id": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "group": "touch12",
+      "taskId": "T387",
+      "tasks": [
+        "T387"
+      ],
+      "lane": null,
+      "owner": "touch-trial",
+      "contributors": [
+        "touch-trial"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T08:12:17.407Z",
+      "startCommit": "355cb364a999209d56508697ccf9a2317f8145b0"
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1093,
+      "at": "2026-12-12T08:07:05.002Z",
+      "type": "group",
+      "group": "touch12",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "touch12",
+        "branch": "gusta-session-self-improve-touch12-02f46bca",
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:07:04.956Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T385",
+          "T386",
+          "T387"
+        ]
+      }
+    },
+    {
+      "sequence": 1094,
+      "at": "2026-12-12T08:07:05.060Z",
+      "type": "group",
+      "group": "touch12",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1095,
+      "at": "2026-12-12T08:07:05.267Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+        "group": "touch12",
+        "taskId": "T385",
+        "tasks": [
+          "T385"
+        ],
+        "lane": null,
+        "owner": "touch-selects",
+        "contributors": [
+          "touch-selects"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:07:05.267Z",
+        "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a"
+      }
+    },
+    {
+      "sequence": 1096,
+      "at": "2026-12-12T08:07:10.880Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1097,
+      "at": "2026-12-12T08:07:11.218Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+        "group": "touch12",
+        "taskId": "T386",
+        "tasks": [
+          "T386"
+        ],
+        "lane": null,
+        "owner": "touch-particles",
+        "contributors": [
+          "touch-particles"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:07:11.217Z",
+        "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a"
+      }
+    },
+    {
+      "sequence": 1098,
+      "at": "2026-12-12T08:07:16.963Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1099,
+      "at": "2026-12-12T08:11:28.572Z",
+      "type": "group",
+      "group": "touch12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T385",
+          "T386",
+          "T387",
+          "T388"
+        ]
+      }
+    },
+    {
+      "sequence": 1100,
+      "at": "2026-12-12T08:12:04.818Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1101,
+      "at": "2026-12-12T08:12:08.563Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+        "submittedBase": "355cb364a999209d56508697ccf9a2317f8145b0",
+        "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
+        "submittedAt": "2026-12-12T08:12:08.563Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T386",
+            "commit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+            "at": "2026-12-12T08:12:08.538Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T08:12:04.974Z",
+                "finishedAt": "2026-12-12T08:12:08.361Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T08:12:04.974Z",
+            "finishedAt": "2026-12-12T08:12:08.361Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1102,
+      "at": "2026-12-12T08:12:10.624Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "125ee342-331f-4c9f-8158-baebc5ada66f",
+          "owner": "touch-review",
+          "status": "reviewing",
+          "commit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+          "baseCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+          "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
+          "createdAt": "2026-12-12T08:12:10.624Z"
+        }
+      }
+    },
+    {
+      "sequence": 1103,
+      "at": "2026-12-12T08:12:17.407Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+        "group": "touch12",
+        "taskId": "T387",
+        "tasks": [
+          "T387"
+        ],
+        "lane": null,
+        "owner": "touch-trial",
+        "contributors": [
+          "touch-trial"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:12:17.407Z",
+        "startCommit": "355cb364a999209d56508697ccf9a2317f8145b0"
+      }
+    },
+    {
+      "sequence": 1104,
+      "at": "2026-12-12T08:12:24.339Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1105,
+      "at": "2026-12-12T08:12:56.272Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "125ee342-331f-4c9f-8158-baebc5ada66f",
+          "owner": "touch-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T386 at 13eca599 approved. Verified exact baseline and worker source, before/reference equality, six paired workloads and 90 unchanged adjacent events. Image-off, quiet and reduced motion each went from 20 draws and four frames to zero with immediate clear. Idle resize writes went from 40 to zero and normal tap and rain operation hashes matched. An independent in-memory check at this commit covered overlapping suppression, cancellation of ID 0, no idle resize, current dimensions on resume, DPR cap, five fresh draws and one media query. The focused worker log records 12 passes. No app E2E or full suite.",
+          "findings": [],
+          "commit": "13eca59922c5ff72a6d5eb97ac479340e6270e2a",
+          "baseCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+          "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
+          "createdAt": "2026-12-12T08:12:10.624Z",
+          "finishedAt": "2026-12-12T08:12:56.271Z"
+        }
+      }
+    },
+    {
+      "sequence": 1106,
+      "at": "2026-12-12T08:13:03.793Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
