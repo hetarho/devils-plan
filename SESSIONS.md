@@ -195,8 +195,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T386 | work | gusta-session-self-improve-touch12-02f46bca | b4b7eac0b075 | 2026-12-12T08:13Z |
 | T385 | work | gusta-session-self-improve-touch12-02f46bca | ef0ef2282c17 | 2026-12-12T08:16Z |
+| T387 | work | gusta-session-self-improve-touch12-02f46bca | a3845d372ce8 | 2026-12-12T08:17Z |
 
 ## log
+- 261212 T387 integrated
 - 261212 Read-only /root/selectscout follow-up on T385 screenshot at ef0ef228. Check real AI name distinguishability in the separate practice picker. No changes authorized.
 - 261212 T385 integrated ef0ef228. /root/ciworker touch-seat 154ba47d assigned T388 after verified dependency.
 - 261212 T385 9ad0044a approved by /root/ux. Width 541 admin AI issue independently confirmed. Trial space T387 with /root/quality.
@@ -216,4 +218,3 @@
 - 261212 T384 approved by auditreview 1bdd41df, integrated fe33293a. Generated local comparison gallery with 12 verified fixture screenshots. T383 under test.
 - 261212 T384 integrated
 - 261212 T384 62b4f7fb submitted. T383 baseline reproduced in an isolated match renderer on both engines. Browser CI remains required.
-- 261212 T383 performance 92e3f223, T384 ciworker 5a02eea0, auditreview independent verification. CI failure traces archived in local runtime for this session.
