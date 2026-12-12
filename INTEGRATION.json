@@ -5558,13 +5558,14 @@
       "branch": "gusta-session-self-improve-walltone-279e251a",
       "head": "2d70192795e926079c4419811efbd04b4813e576",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-12T13:48:33.332Z",
+      "status": "paused",
+      "at": "2026-12-12T13:48:35.864Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm test"
       ],
-      "landed": "362782c628ad3b328e680f70729eedde4fe3fa38"
+      "landed": "362782c628ad3b328e680f70729eedde4fe3fa38",
+      "reason": "session-ended"
     }
   },
   "gate": null,
