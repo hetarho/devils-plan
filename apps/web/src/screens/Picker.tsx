@@ -184,6 +184,7 @@ export function Picker({
               key={entry.id}
               game={entry}
               available={gameAvailable(entry, model.participants)}
+              count={model.count}
               chosen={choice.game === entry.id}
               onChoose={() => {
                 setChoice({ ...choice, game: entry.id });
@@ -353,14 +354,17 @@ export function Picker({
 function GameChoice({
   game,
   available,
+  count,
   chosen,
   onChoose,
 }: {
   game: Game;
   available: boolean;
+  count: number;
   chosen: boolean;
   onChoose: () => void;
 }) {
+  const seats = `seats-${game.id}`;
   const origin = `origin-${game.id}`;
   const description = `description-${game.id}`;
   const induction = game.inducted ? `induction-${game.id}` : undefined;
@@ -372,7 +376,7 @@ function GameChoice({
       className={className}
       data-game={game.id}
       aria-label={game.name}
-      aria-describedby={[origin, induction, description].filter(Boolean).join(' ')}
+      aria-describedby={[origin, induction, description, seats].filter(Boolean).join(' ')}
       aria-current={chosen || undefined}
       disabled={!available}
       onClick={onChoose}
@@ -385,10 +389,14 @@ function GameChoice({
         </small>
         {induction && <small id={induction}>{game.inducted}</small>}
         <small id={description}>{game.description}</small>
-        <small>
+        <small id={seats}>
           {game.minSeats === game.seats
             ? `${String(game.seats)}명`
             : `${String(game.minSeats)}~${String(game.seats)}명`}
+          {!available &&
+            (count < game.minSeats
+              ? ` · ${String(game.minSeats - count)}명 더 필요`
+              : ` · ${String(count - game.seats)}명 초과`)}
         </small>
       </span>
     </button>

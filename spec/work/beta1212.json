@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:04:02.830Z",
-  "sourceCommit": "7d14a56f5f5c951149e5c0ced6dad32131ce0c1d",
+  "snapshotAt": "2026-12-12T07:06:30.447Z",
+  "sourceCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -27,27 +27,21 @@
   },
   "summary": {
     "total": 8,
-    "completed": 6,
-    "remaining": 2,
+    "completed": 7,
+    "remaining": 1,
     "running": 1,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T372",
-      "title": "Explain unavailable games with text and accessible descriptions",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T373",
       "title": "Separate pending and empty room lists and stabilize polling",
       "dep": [
         "T371"
       ],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -396,6 +390,8 @@
       "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
       "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
       "submittedAt": "2026-12-12T07:02:39.336Z",
+      "integratedCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+      "integratedAt": "2026-12-12T07:04:06.249Z",
       "risk": null,
       "review": {
         "id": "9950f450-d316-402d-b011-18ea47da06b5",
@@ -430,6 +426,13 @@
           "startedAt": "2026-12-12T07:02:38.296Z",
           "finishedAt": "2026-12-12T07:02:39.101Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:04:05.811Z",
+          "finishedAt": "2026-12-12T07:04:05.828Z"
+        }
       ]
     },
     {
@@ -444,9 +447,71 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:02:44.959Z",
-      "startCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7"
+      "startCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+      "verifiedCommit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+      "submittedBase": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+      "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
+      "submittedAt": "2026-12-12T07:05:25.535Z",
+      "risk": null,
+      "review": {
+        "id": "094ff67d-bd7e-48d1-a325-aaa97f19d545",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T372 at d3dfc4f1 approved. Independently checked all 48 static layout summaries against the catalogue and baseline. Across 744 cards, 606 enabled and 138 blocked states matched with no reported missing description targets, duplicates or clipped text. Actual narrow screenshots show the missing and excess seat messages. Existing game availability, image loading, disabled cover treatment and selection semantics remain unchanged.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T372 temporary geometry.mjs:39",
+            "message": "The isolated fixture inlines the new font sheet under the fixture root. Its relative WOFF2 URL therefore resolves outside /assets, which the mock route refuses. The altered seat caption uses system text and the production site still links its sheet correctly. If reusing this temporary fixture, point the font base to /assets/design/ to measure actual Hahmlet headings too."
+          }
+        ],
+        "commit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+        "baseCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+        "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
+        "createdAt": "2026-12-12T07:05:28.556Z",
+        "finishedAt": "2026-12-12T07:06:06.986Z"
+      },
+      "steps": [
+        {
+          "taskId": "T372",
+          "commit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+          "at": "2026-12-12T07:05:25.484Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:05:22.981Z",
+              "finishedAt": "2026-12-12T07:05:25.178Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:05:22.981Z",
+          "finishedAt": "2026-12-12T07:05:25.178Z"
+        }
+      ]
+    },
+    {
+      "id": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "group": "beta1212",
+      "taskId": "T373",
+      "tasks": [
+        "T373"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:05:32.736Z",
+      "startCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966"
     }
   ],
   "history": [
@@ -1626,6 +1691,199 @@
       "group": "beta1212",
       "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
       "taskId": "T371",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 927,
+      "at": "2026-12-12T07:04:05.957Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:04:05.811Z",
+            "finishedAt": "2026-12-12T07:04:05.828Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 928,
+      "at": "2026-12-12T07:04:06.249Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+        "integratedAt": "2026-12-12T07:04:06.249Z"
+      }
+    },
+    {
+      "sequence": 929,
+      "at": "2026-12-12T07:05:22.613Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 930,
+      "at": "2026-12-12T07:05:25.535Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+        "submittedBase": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+        "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
+        "submittedAt": "2026-12-12T07:05:25.535Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T372",
+            "commit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+            "at": "2026-12-12T07:05:25.484Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:05:22.981Z",
+                "finishedAt": "2026-12-12T07:05:25.178Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:05:22.981Z",
+            "finishedAt": "2026-12-12T07:05:25.178Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 931,
+      "at": "2026-12-12T07:05:28.556Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "094ff67d-bd7e-48d1-a325-aaa97f19d545",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+          "baseCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+          "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
+          "createdAt": "2026-12-12T07:05:28.556Z"
+        }
+      }
+    },
+    {
+      "sequence": 932,
+      "at": "2026-12-12T07:05:32.736Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+        "group": "beta1212",
+        "taskId": "T373",
+        "tasks": [
+          "T373"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:05:32.736Z",
+        "startCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966"
+      }
+    },
+    {
+      "sequence": 933,
+      "at": "2026-12-12T07:05:44.242Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 934,
+      "at": "2026-12-12T07:06:06.991Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "094ff67d-bd7e-48d1-a325-aaa97f19d545",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T372 at d3dfc4f1 approved. Independently checked all 48 static layout summaries against the catalogue and baseline. Across 744 cards, 606 enabled and 138 blocked states matched with no reported missing description targets, duplicates or clipped text. Actual narrow screenshots show the missing and excess seat messages. Existing game availability, image loading, disabled cover treatment and selection semantics remain unchanged.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T372 temporary geometry.mjs:39",
+              "message": "The isolated fixture inlines the new font sheet under the fixture root. Its relative WOFF2 URL therefore resolves outside /assets, which the mock route refuses. The altered seat caption uses system text and the production site still links its sheet correctly. If reusing this temporary fixture, point the font base to /assets/design/ to measure actual Hahmlet headings too."
+            }
+          ],
+          "commit": "d3dfc4f126f7fd6e57e5b30223fbbdd6d087e89f",
+          "baseCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+          "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
+          "createdAt": "2026-12-12T07:05:28.556Z",
+          "finishedAt": "2026-12-12T07:06:06.986Z"
+        }
+      }
+    },
+    {
+      "sequence": 935,
+      "at": "2026-12-12T07:06:21.771Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
