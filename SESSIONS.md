@@ -203,6 +203,7 @@
 | T376 | work | gusta-session-self-improve-beta1212-82fbfdf7 | afcf3fc4d990 | 2026-12-12T07:19Z |
 
 ## log
+- 261212 uxreview T377 ea5c1862 approved, T378 40acb316 in review. T379 ciworker 63cdb9ec, T380 quality f665b555. Independent review assigned for T378 and T379.
 - 261212 gusta-create-task review/lobby-focus-261212 start. /root/performance fixture evidence T377 all 18 host scenarios lack clearance.
 - 261212 T376 approval ea97cb4f b8807d05. T378 assigned ciworker e0eda5df. Server findings F1 F2 approved T380 T381, F3 parked pending owner, inbox 82f0cd6b.
 - 261212 T376 integrated
@@ -222,4 +223,3 @@
 - 261212 T371 integrated
 - 261212 T369 uxreview 5e7af3e0 approved a3c1c029 integrated 7d14a56f. T371 ciworker ab40126f in review, T372 ciworker 6a0d4536 assigned. /root/performance read-only import graph scout at 19b26d39 after T367 build warning.
 - 261212 T369 integrated
-- 261212 T368 review 9bfa4bb0 approved integrated a394bdca. T370 review e4500e6e approved integrated 19b26d39. T371 ciworker 441f2233 assigned, baseline failure reproduced.
