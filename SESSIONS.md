@@ -208,6 +208,7 @@
 | T381 | work | gusta-session-self-improve-beta1212-82fbfdf7 | dcd4035c5b8d | 2026-12-12T07:26Z |
 
 ## log
+- 261212 T380 cce63c77 integrated fbe9299c. T381 review 63ce01a4 approved. /root/quality assigned baseline WebKit failure scout for run 48943605803.
 - 261212 T381 integrated
 - 261212 T380 integrated
 - 261212 Approval for combined size verification: same entry-261212 pinned Node gzip script and Vite version string for 11c4e30d and final web source, preserve original emitted font bytes separately. No timing claims.
@@ -227,4 +228,3 @@
 - 261212 T375 7333ee14 submitted. Assigned server efficiency and code scout /root/quality at 23f4bc2e (read-only).
 - 261212 Visual design audit scout /root/visualaudit assigned at 23f4bc2e. T374 5214ea05 submitted for uxreview.
 - 261212 T373 repeat and distinct error regression passed on d3546e99, independent uxreview 8ac67ed8 approved. T372 default face verified. T374 ciworker 69ed63b8, T375 performance 4f1c067a.
-- 261212 T373 integrated
