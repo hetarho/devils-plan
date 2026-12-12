@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:14:46.134Z",
-  "sourceCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+  "snapshotAt": "2026-12-12T07:15:34.731Z",
+  "sourceCommit": "77f905000f55c76692860ab985cfd89a08e7cb17",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -24,24 +24,48 @@
       "T372",
       "T373",
       "T374",
-      "T375"
+      "T375",
+      "T376",
+      "T377",
+      "T378",
+      "T379"
     ]
   },
   "summary": {
-    "total": 10,
-    "completed": 9,
-    "remaining": 1,
+    "total": 14,
+    "completed": 10,
+    "remaining": 4,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 0
+    "unassigned": 4
   },
   "tasks": [
     {
-      "id": "T374",
-      "title": "Omit unused outgoing message validation from the web entry",
+      "id": "T376",
+      "title": "Fit full occupancy and status in compact room rows",
       "dep": [],
-      "status": "reviewing"
+      "status": "todo"
+    },
+    {
+      "id": "T377",
+      "title": "Give editable workspace fields a visible boundary",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T378",
+      "title": "Keep lobby copy feedback consistent with the latest attempt",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T379",
+      "title": "Use the full height of the picker details control",
+      "dep": [
+        "T376"
+      ],
+      "status": "todo"
     }
   ],
   "attempts": [
@@ -614,6 +638,8 @@
       "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
       "submissionId": "249efc21-6a74-428b-8e3d-adda4e456286",
       "submittedAt": "2026-12-12T07:13:49.353Z",
+      "integratedCommit": "c4b82a15df380a8f2920b03357288b69b446ac51",
+      "integratedAt": "2026-12-12T07:14:49.549Z",
       "risk": null,
       "review": {
         "id": "86f25aaa-3c1b-4cbf-88f4-ff89a711b7cc",
@@ -648,6 +674,13 @@
           "startedAt": "2026-12-12T07:13:42.146Z",
           "finishedAt": "2026-12-12T07:13:48.965Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:14:49.134Z",
+          "finishedAt": "2026-12-12T07:14:49.150Z"
+        }
       ]
     },
     {
@@ -662,7 +695,7 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:10:25.017Z",
       "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
@@ -674,11 +707,15 @@
       "review": {
         "id": "d3a7a5a5-767f-4c9c-9125-ea19661cd7d8",
         "owner": "uxreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T374 at 5214ea05 approved. Verified the initializer is local, called once and contains only new schema construction without effects on shared bindings. All 20 variants, the incoming union and both parsing call sites remain intact. Checked matching pinned source hashes, identical 17260-byte declarations and recorded 660-case data and error comparison. Recomputed 1258 raw and 279 gzip bytes saved with the same 10 initial JS requests and identical CSS. Outgoing hello union, round pair and visibility construction disappeared in emitted JS while incoming welcome validation remains. One local factory and annotation are proportionate.",
+        "findings": [],
         "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
         "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
         "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
-        "createdAt": "2026-12-12T07:14:43.603Z"
+        "createdAt": "2026-12-12T07:14:43.603Z",
+        "finishedAt": "2026-12-12T07:15:10.929Z"
       },
       "steps": [
         {
@@ -2689,6 +2726,105 @@
       "group": "beta1212",
       "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
       "taskId": "T375",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 963,
+      "at": "2026-12-12T07:14:49.259Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:14:49.134Z",
+            "finishedAt": "2026-12-12T07:14:49.150Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 964,
+      "at": "2026-12-12T07:14:49.549Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "c4b82a15df380a8f2920b03357288b69b446ac51",
+        "integratedAt": "2026-12-12T07:14:49.549Z"
+      }
+    },
+    {
+      "sequence": 965,
+      "at": "2026-12-12T07:15:10.929Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d3a7a5a5-767f-4c9c-9125-ea19661cd7d8",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T374 at 5214ea05 approved. Verified the initializer is local, called once and contains only new schema construction without effects on shared bindings. All 20 variants, the incoming union and both parsing call sites remain intact. Checked matching pinned source hashes, identical 17260-byte declarations and recorded 660-case data and error comparison. Recomputed 1258 raw and 279 gzip bytes saved with the same 10 initial JS requests and identical CSS. Outgoing hello union, round pair and visibility construction disappeared in emitted JS while incoming welcome validation remains. One local factory and annotation are proportionate.",
+          "findings": [],
+          "commit": "5214ea05bc19c58f6553cbad391eee423f82ed9e",
+          "baseCommit": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
+          "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
+          "createdAt": "2026-12-12T07:14:43.603Z",
+          "finishedAt": "2026-12-12T07:15:10.929Z"
+        }
+      }
+    },
+    {
+      "sequence": 966,
+      "at": "2026-12-12T07:15:30.823Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373",
+          "T374",
+          "T375",
+          "T376",
+          "T377",
+          "T378",
+          "T379"
+        ]
+      }
+    },
+    {
+      "sequence": 967,
+      "at": "2026-12-12T07:15:31.185Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -35,7 +35,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T374 | Omit unused outgoing message validation from the web entry | ARCH | - | todo | - |
 | T376 | Fit full occupancy and status in compact room rows | ARCH | - | todo | - |
 | T377 | Give editable workspace fields a visible boundary | ARCH | - | todo | - |
 | T378 | Keep lobby copy feedback consistent with the latest attempt | ARCH | - | todo | - |
@@ -45,7 +44,7 @@
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
-| beta1212 | 2 | 10 | 9 | 1 | 0 | 1 | 0 | 2026-12-12T07:14:46.134Z | [history](work/beta1212.json) |
+| beta1212 | 2 | 14 | 10 | 4 | 0 | 0 | 0 | 2026-12-12T07:15:34.731Z | [history](work/beta1212.json) |
 
 ## next
 - inspect work board for remaining tasks
