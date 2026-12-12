@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:23:48.438Z",
-  "sourceCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+  "snapshotAt": "2026-12-12T07:25:15.184Z",
+  "sourceCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -36,25 +36,19 @@
   },
   "summary": {
     "total": 17,
-    "completed": 14,
-    "remaining": 3,
-    "running": 2,
-    "review": 0,
+    "completed": 15,
+    "remaining": 2,
+    "running": 1,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T380",
-      "title": "Avoid repeated participant lookups while building a match view",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T381",
       "title": "Build room summaries from a single store snapshot",
       "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T382",
@@ -62,7 +56,7 @@
       "dep": [
         "T379"
       ],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -960,6 +954,8 @@
       "submittedBase": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
       "submissionId": "1c94ba51-aeb7-4762-abf9-6ac338dc64dd",
       "submittedAt": "2026-12-12T07:22:27.726Z",
+      "integratedCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+      "integratedAt": "2026-12-12T07:23:51.552Z",
       "risk": null,
       "review": {
         "id": "5517380f-9020-4b53-9201-318d5769f3e2",
@@ -994,6 +990,13 @@
           "startedAt": "2026-12-12T07:22:27.064Z",
           "finishedAt": "2026-12-12T07:22:27.538Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:23:51.132Z",
+          "finishedAt": "2026-12-12T07:23:51.148Z"
+        }
       ]
     },
     {
@@ -1008,9 +1011,49 @@
       "contributors": [
         "quality"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:20:55.651Z",
-      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+      "verifiedCommit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+      "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+      "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
+      "submittedAt": "2026-12-12T07:24:00.036Z",
+      "risk": null,
+      "review": {
+        "id": "cce63c77-3dc0-44b2-9d45-325b047e3495",
+        "owner": "auditreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T380 ab043017 preserves the per-seat view, inherited score order, private fields and grading. Independently compared 232 paired serialized quiz mappings from the pinned sources across 1, 3, 5 and 16 seats, reordered cast, departures, spectators and live or finished points. Verified quiz indexOf 136 to 16 and live player searches 16 to zero. The 44 focused tests and task typecheck are recorded. No persistent state or additional coupling.",
+        "findings": [],
+        "commit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+        "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+        "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
+        "createdAt": "2026-12-12T07:24:16.668Z",
+        "finishedAt": "2026-12-12T07:25:05.059Z"
+      },
+      "steps": [
+        {
+          "taskId": "T380",
+          "commit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+          "at": "2026-12-12T07:24:00.013Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:23:55.648Z",
+              "finishedAt": "2026-12-12T07:23:59.869Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:23:55.648Z",
+          "finishedAt": "2026-12-12T07:23:59.869Z"
+        }
+      ]
     },
     {
       "id": "4ad729c1-6ede-4a24-aedc-3537a2332010",
@@ -1024,9 +1067,61 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T07:22:33.804Z",
-      "startCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5"
+      "startCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
+      "verifiedCommit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+      "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+      "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
+      "submittedAt": "2026-12-12T07:24:30.473Z",
+      "risk": null,
+      "review": {
+        "id": "63ce01a4-15d9-4002-b51e-4e24d465364a",
+        "owner": "auditreview",
+        "status": "reviewing",
+        "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+        "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+        "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
+        "createdAt": "2026-12-12T07:25:11.797Z"
+      },
+      "steps": [
+        {
+          "taskId": "T381",
+          "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+          "at": "2026-12-12T07:24:30.451Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:24:29.672Z",
+              "finishedAt": "2026-12-12T07:24:30.265Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:24:29.672Z",
+          "finishedAt": "2026-12-12T07:24:30.265Z"
+        }
+      ]
+    },
+    {
+      "id": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "group": "beta1212",
+      "taskId": "T382",
+      "tasks": [
+        "T382"
+      ],
+      "lane": null,
+      "owner": "performance",
+      "contributors": [
+        "performance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:24:06.371Z",
+      "startCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99"
     }
   ],
   "history": [
@@ -3997,6 +4092,268 @@
       "group": "beta1212",
       "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
       "taskId": "T379",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1010,
+      "at": "2026-12-12T07:23:51.255Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:23:51.132Z",
+            "finishedAt": "2026-12-12T07:23:51.148Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1011,
+      "at": "2026-12-12T07:23:51.552Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+        "integratedAt": "2026-12-12T07:23:51.552Z"
+      }
+    },
+    {
+      "sequence": 1012,
+      "at": "2026-12-12T07:23:55.483Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1013,
+      "at": "2026-12-12T07:24:00.036Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+        "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+        "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
+        "submittedAt": "2026-12-12T07:24:00.036Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T380",
+            "commit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+            "at": "2026-12-12T07:24:00.013Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:23:55.648Z",
+                "finishedAt": "2026-12-12T07:23:59.869Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:23:55.648Z",
+            "finishedAt": "2026-12-12T07:23:59.869Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1014,
+      "at": "2026-12-12T07:24:06.371Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+        "group": "beta1212",
+        "taskId": "T382",
+        "tasks": [
+          "T382"
+        ],
+        "lane": null,
+        "owner": "performance",
+        "contributors": [
+          "performance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:24:06.371Z",
+        "startCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99"
+      }
+    },
+    {
+      "sequence": 1015,
+      "at": "2026-12-12T07:24:11.478Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "2d1d3a63-f52d-42d8-8a8f-4f9c5d0b5446",
+      "taskId": "T382",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1016,
+      "at": "2026-12-12T07:24:16.668Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cce63c77-3dc0-44b2-9d45-325b047e3495",
+          "owner": "auditreview",
+          "status": "reviewing",
+          "commit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+          "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+          "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
+          "createdAt": "2026-12-12T07:24:16.668Z"
+        }
+      }
+    },
+    {
+      "sequence": 1017,
+      "at": "2026-12-12T07:24:29.508Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1018,
+      "at": "2026-12-12T07:24:30.473Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+        "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+        "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
+        "submittedAt": "2026-12-12T07:24:30.473Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T381",
+            "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+            "at": "2026-12-12T07:24:30.451Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:24:29.672Z",
+                "finishedAt": "2026-12-12T07:24:30.265Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:24:29.672Z",
+            "finishedAt": "2026-12-12T07:24:30.265Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1019,
+      "at": "2026-12-12T07:25:05.059Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "cce63c77-3dc0-44b2-9d45-325b047e3495",
+          "owner": "auditreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T380 ab043017 preserves the per-seat view, inherited score order, private fields and grading. Independently compared 232 paired serialized quiz mappings from the pinned sources across 1, 3, 5 and 16 seats, reordered cast, departures, spectators and live or finished points. Verified quiz indexOf 136 to 16 and live player searches 16 to zero. The 44 focused tests and task typecheck are recorded. No persistent state or additional coupling.",
+          "findings": [],
+          "commit": "ab0430176162ffdf1d43b7f0871b0ccdd4eb3ee7",
+          "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+          "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
+          "createdAt": "2026-12-12T07:24:16.668Z",
+          "finishedAt": "2026-12-12T07:25:05.059Z"
+        }
+      }
+    },
+    {
+      "sequence": 1020,
+      "at": "2026-12-12T07:25:11.797Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "63ce01a4-15d9-4002-b51e-4e24d465364a",
+          "owner": "auditreview",
+          "status": "reviewing",
+          "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+          "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+          "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
+          "createdAt": "2026-12-12T07:25:11.797Z"
+        }
+      }
+    },
+    {
+      "sequence": 1021,
+      "at": "2026-12-12T07:25:11.866Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
