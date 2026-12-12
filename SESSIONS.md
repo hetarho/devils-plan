@@ -197,8 +197,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T390 | work | gusta-session-self-improve-visit12-9f59f7df | b81d706b67d0 | 2026-12-12T09:23Z |
 | T392 | work | gusta-session-self-improve-visit12-9f59f7df | dd0f08d16dcd | 2026-12-12T09:26Z |
+| T391 | work | gusta-session-self-improve-visit12-9f59f7df | 5dac3bbfe107 | 2026-12-12T09:35Z |
 
 ## log
+- 261212 T391 integrated
 - 261212 T391 P2 fixed and resubmitted d39ab4ce. 16 return cases across seats and browsers, retested other geometry and input scenarios.
 - 261212 Independent fresh reviewer /root/ux visit-recheck for new T391 submission only.
 - 261212 T391 d090dc1c P2 changes_requested 5ab8fb83 by /root/quality. Space held through focus-away, seat update and focus-back can suppress a fresh activation. /root/ciworker to resume d6ed5fe6 and submit for fresh review.
@@ -218,4 +220,3 @@
 - 261212 Spec 15df7a68. /root/performance phase-frames 2cd4a14f implements T389. Independent /root/ux phase-review. No local E2E. Pure fixture or static check, --list only.
 - 261212 gusta-create-task review/phase-261212 start. Verified remote trace times and 2x PNGs and T316 scope. Prepare T389 for two real seats with full checks.
 - 261212 Investigate current WebKit 48952261521 spot-diff.spec.ts:149 in isolation. Read-only /root/motionaudit trace timeline and /root/quality phase test design. No changes to T238/T319 scene content or bots, timing, verification scope or product.
-- 261212 Landed 81f9d5fa. CI/CD green. Chromium 39, WebKit 38, 1 inspect review timing (48952261521). Follow in dedicated session.
