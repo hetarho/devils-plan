@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T389 submitted 07f6c31b. Isolated call schedule checked in both completion orders, 12 PNG names unchanged, both targeted CI tests discovered.
 - 261212 Spec 15df7a68. /root/performance phase-frames 2cd4a14f implements T389. Independent /root/ux phase-review. No local E2E. Pure fixture or static check, --list only.
 - 261212 gusta-create-task review/phase-261212 start. Verified remote trace times and 2x PNGs and T316 scope. Prepare T389 for two real seats with full checks.
 - 261212 Investigate current WebKit 48952261521 spot-diff.spec.ts:149 in isolation. Read-only /root/motionaudit trace timeline and /root/quality phase test design. No changes to T238/T319 scene content or bots, timing, verification scope or product.
@@ -215,4 +216,3 @@
 - 261212 T386 /root/performance submitted 13eca599. T387 /root/visualaudit touch-trial cdbc32ed assigned. Added approved T388 dependent on T385 via configure, spec 355cb364.
 - 261212 gusta-create-task review/ai-seat-261212 start. Rechecked baseline-admin.json at e1542f91: 52/84 cases have no name width, all 12 admin cases at 541px overflow page. Reserve T388 gated on T385.
 - 261212 T385 reproduction found a distinct AI optgroup defect at width 541 in the real admin lobby. Requested separate proposal and baseline evidence. No expansion to T385.
-- 261212 /root/ux touch-review independent reviewer T385 and T386 using pinned review-claim. Initial T386 evidence reproduced hidden drawing and idle resize writes.
