@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:13:06.281Z",
-  "sourceCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+  "snapshotAt": "2026-12-12T08:16:35.689Z",
+  "sourceCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
   "group": {
     "id": "touch12",
     "branch": "gusta-session-self-improve-touch12-02f46bca",
@@ -23,25 +23,19 @@
   },
   "summary": {
     "total": 4,
-    "completed": 1,
-    "remaining": 3,
-    "running": 2,
-    "review": 0,
+    "completed": 2,
+    "remaining": 2,
+    "running": 0,
+    "review": 1,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
     {
-      "id": "T385",
-      "title": "Restore intended hit areas for WebKit setup selects",
-      "dep": [],
-      "status": "doing"
-    },
-    {
       "id": "T387",
       "title": "Reclaim the hidden trial icon column in plain themes",
       "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T388",
@@ -65,9 +59,49 @@
       "contributors": [
         "touch-selects"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T08:07:05.267Z",
-      "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a"
+      "startCommit": "e1542f91eb6c5ee5da6d24e1b58454dcd252a44a",
+      "verifiedCommit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+      "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+      "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
+      "submittedAt": "2026-12-12T08:15:43.994Z",
+      "risk": null,
+      "review": {
+        "id": "2297f660-73d6-4c16-8093-5c90eabd1070",
+        "owner": "touch-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T385 at 9ad0044a approved. The typechecked tree differs only in task metadata. Compared 216 isolated render pairs, 126 additional lobby pairs, 66 focus and choice records and 126 landscape tab stops. All 198 WebKit standard-zoom selects reached 32 or 44 px with native appearance. All 72 standard Chromium layouts, 108 disabled controls and 864 unrelated controls matched. Sticky overlap at focus dropped from 30 cases to zero. Checked enlarged text, arrows and focus screenshots. The unchanged 541 px admin AI overflow predates this height adjustment and warrants separate follow-up. Worker logs show 34 focused tests and typecheck passed. No app E2E or full suite.",
+        "findings": [],
+        "commit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+        "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+        "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
+        "createdAt": "2026-12-12T08:15:48.812Z",
+        "finishedAt": "2026-12-12T08:16:31.025Z"
+      },
+      "steps": [
+        {
+          "taskId": "T385",
+          "commit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+          "at": "2026-12-12T08:15:43.972Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T08:15:43.237Z",
+              "finishedAt": "2026-12-12T08:15:43.793Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T08:15:43.237Z",
+          "finishedAt": "2026-12-12T08:15:43.793Z"
+        }
+      ]
     },
     {
       "id": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
@@ -89,6 +123,8 @@
       "submittedBase": "355cb364a999209d56508697ccf9a2317f8145b0",
       "submissionId": "c2aab26e-c334-45dd-8697-d004764477e9",
       "submittedAt": "2026-12-12T08:12:08.563Z",
+      "integratedCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+      "integratedAt": "2026-12-12T08:13:09.171Z",
       "risk": null,
       "review": {
         "id": "125ee342-331f-4c9f-8158-baebc5ada66f",
@@ -123,6 +159,13 @@
           "startedAt": "2026-12-12T08:12:04.974Z",
           "finishedAt": "2026-12-12T08:12:08.361Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T08:13:08.796Z",
+          "finishedAt": "2026-12-12T08:13:08.811Z"
+        }
       ]
     },
     {
@@ -137,9 +180,45 @@
       "contributors": [
         "touch-trial"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T08:12:17.407Z",
-      "startCommit": "355cb364a999209d56508697ccf9a2317f8145b0"
+      "startCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
+      "verifiedCommit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+      "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+      "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
+      "submittedAt": "2026-12-12T08:15:33.093Z",
+      "risk": null,
+      "review": {
+        "id": "bfb573e4-84f3-4938-9b79-f6fb99105e7c",
+        "owner": "touch-trial-review",
+        "status": "reviewing",
+        "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+        "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+        "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
+        "createdAt": "2026-12-12T08:16:32.799Z"
+      },
+      "steps": [
+        {
+          "taskId": "T387",
+          "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+          "at": "2026-12-12T08:15:33.069Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T08:15:32.415Z",
+              "finishedAt": "2026-12-12T08:15:32.910Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T08:15:32.415Z",
+          "finishedAt": "2026-12-12T08:15:32.910Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -421,6 +500,229 @@
       "group": "touch12",
       "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
       "taskId": "T386",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1107,
+      "at": "2026-12-12T08:13:08.915Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T08:13:08.796Z",
+            "finishedAt": "2026-12-12T08:13:08.811Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1108,
+      "at": "2026-12-12T08:13:09.171Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "e60f8bb4-a8e7-4023-a364-1e80132554c1",
+      "taskId": "T386",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+        "integratedAt": "2026-12-12T08:13:09.171Z"
+      }
+    },
+    {
+      "sequence": 1109,
+      "at": "2026-12-12T08:15:32.228Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1110,
+      "at": "2026-12-12T08:15:33.093Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+        "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+        "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
+        "submittedAt": "2026-12-12T08:15:33.093Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T387",
+            "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+            "at": "2026-12-12T08:15:33.069Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T08:15:32.415Z",
+                "finishedAt": "2026-12-12T08:15:32.910Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T08:15:32.415Z",
+            "finishedAt": "2026-12-12T08:15:32.910Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1111,
+      "at": "2026-12-12T08:15:43.064Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1112,
+      "at": "2026-12-12T08:15:43.994Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+        "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+        "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
+        "submittedAt": "2026-12-12T08:15:43.994Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T385",
+            "commit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+            "at": "2026-12-12T08:15:43.972Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T08:15:43.237Z",
+                "finishedAt": "2026-12-12T08:15:43.793Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T08:15:43.237Z",
+            "finishedAt": "2026-12-12T08:15:43.793Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1113,
+      "at": "2026-12-12T08:15:48.812Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2297f660-73d6-4c16-8093-5c90eabd1070",
+          "owner": "touch-review",
+          "status": "reviewing",
+          "commit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+          "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+          "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
+          "createdAt": "2026-12-12T08:15:48.812Z"
+        }
+      }
+    },
+    {
+      "sequence": 1114,
+      "at": "2026-12-12T08:16:31.026Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2297f660-73d6-4c16-8093-5c90eabd1070",
+          "owner": "touch-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T385 at 9ad0044a approved. The typechecked tree differs only in task metadata. Compared 216 isolated render pairs, 126 additional lobby pairs, 66 focus and choice records and 126 landscape tab stops. All 198 WebKit standard-zoom selects reached 32 or 44 px with native appearance. All 72 standard Chromium layouts, 108 disabled controls and 864 unrelated controls matched. Sticky overlap at focus dropped from 30 cases to zero. Checked enlarged text, arrows and focus screenshots. The unchanged 541 px admin AI overflow predates this height adjustment and warrants separate follow-up. Worker logs show 34 focused tests and typecheck passed. No app E2E or full suite.",
+          "findings": [],
+          "commit": "9ad0044a9cdf6138f91549d7d019fffac0e41f03",
+          "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+          "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
+          "createdAt": "2026-12-12T08:15:48.812Z",
+          "finishedAt": "2026-12-12T08:16:31.025Z"
+        }
+      }
+    },
+    {
+      "sequence": 1115,
+      "at": "2026-12-12T08:16:32.800Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "bfb573e4-84f3-4938-9b79-f6fb99105e7c",
+          "owner": "touch-trial-review",
+          "status": "reviewing",
+          "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+          "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+          "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
+          "createdAt": "2026-12-12T08:16:32.799Z"
+        }
+      }
+    },
+    {
+      "sequence": 1116,
+      "at": "2026-12-12T08:16:32.875Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

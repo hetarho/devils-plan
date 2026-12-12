@@ -186,6 +186,8 @@ legend { margin-bottom: var(--space-2); }
 .picker-setup .level-summary { --level-lines: 2; }
 .picker-setup .level-more { align-self: stretch; }
 .picker-setup > .primary { position: sticky; bottom: var(--space-3); z-index: 2; justify-self: end; min-width: 180px; margin: 0; box-shadow: 0 8px 20px #000c; }
+/* Leave the sticky start button and the focus ring clear when tabbing through the menus. */
+.picker-setup select:enabled { scroll-margin-block-end: calc(var(--target-size) + var(--space-3) + var(--space-2)); }
 @media (max-width: 680px) { .picker-setup > .primary { justify-self: stretch; } }
 /* A short wide window, such as a phone held sideways, puts the game on the left and its settings and start on the
    right, so the settings stay in view with the start. */
@@ -858,6 +860,9 @@ legend { margin-bottom: var(--space-2); }
   padding: 3px 5px;
   font-size: 12px;
 }
+/* WebKit ignores min-height on native menus. Keep room for enlarged text. */
+#bot-difficulty:enabled, .picker-setup select:enabled { block-size: max(var(--target-size), 2.5em); }
+.lobby-seats .seat-difficulty:enabled { block-size: max(32px, 2.5em); }
 @media (max-width: 540px) {
   .lobby-seats .seat-bot-actions { display: contents; }
   .lobby-seats .seat-difficulty { grid-column: 1 / -1; grid-row: 2; width: 100%; }
