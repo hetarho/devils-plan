@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:40:44.626Z",
-  "sourceCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+  "snapshotAt": "2026-12-12T10:46:13.340Z",
+  "sourceCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -25,20 +25,14 @@
   },
   "summary": {
     "total": 6,
-    "completed": 2,
-    "remaining": 4,
-    "running": 2,
+    "completed": 3,
+    "remaining": 3,
+    "running": 1,
     "review": 0,
     "blocked": 0,
     "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T394",
-      "title": "Give Janggi, Memory Poker and Secret Code picture pieces and card stock",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T395",
       "title": "Illustrate paper, pieces, fences and equation tiles",
@@ -149,6 +143,8 @@
       "submittedBase": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
       "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
       "submittedAt": "2026-12-12T10:38:50.776Z",
+      "integratedCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+      "integratedAt": "2026-12-12T10:40:47.528Z",
       "risk": null,
       "review": {
         "id": "86381b6c-3012-4b06-a5c6-2e39683a113e",
@@ -183,6 +179,13 @@
           "startedAt": "2026-12-12T10:38:50.147Z",
           "finishedAt": "2026-12-12T10:38:50.620Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T10:40:47.131Z",
+          "finishedAt": "2026-12-12T10:40:47.149Z"
+        }
       ]
     },
     {
@@ -197,9 +200,49 @@
       "contributors": [
         "cards"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T10:30:36.707Z",
-      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+      "verifiedCommit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+      "submittedBase": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+      "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
+      "submittedAt": "2026-12-12T10:45:12.991Z",
+      "risk": null,
+      "review": {
+        "id": "aaf4df6c-ac03-446f-87ef-1a6165924bb8",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T394 uses the expected board and props crops in the illustrated theme and leaves the image gate in effect on live theme changes. Verified the checked code tree and reviewed the compact, wide, nested poker, rearrangement and capture evidence. The movement diagrams, home marks, suits, five stamps, character labels and legal and capture states remain distinct. The two-browser fixtures preserve controls and remove observed text and marker intersections. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+        "baseCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+        "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
+        "createdAt": "2026-12-12T10:45:13.256Z",
+        "finishedAt": "2026-12-12T10:46:02.920Z"
+      },
+      "steps": [
+        {
+          "taskId": "T394",
+          "commit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+          "at": "2026-12-12T10:45:12.969Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T10:45:12.357Z",
+              "finishedAt": "2026-12-12T10:45:12.828Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T10:45:12.357Z",
+          "finishedAt": "2026-12-12T10:45:12.828Z"
+        }
+      ]
     },
     {
       "id": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
@@ -671,6 +714,154 @@
       "group": "walltone",
       "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
       "taskId": "T393",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1218,
+      "at": "2026-12-12T10:40:47.247Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T10:40:47.131Z",
+            "finishedAt": "2026-12-12T10:40:47.149Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1219,
+      "at": "2026-12-12T10:40:47.528Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+        "integratedAt": "2026-12-12T10:40:47.528Z"
+      }
+    },
+    {
+      "sequence": 1220,
+      "at": "2026-12-12T10:45:12.202Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1221,
+      "at": "2026-12-12T10:45:12.991Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+        "submittedBase": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+        "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
+        "submittedAt": "2026-12-12T10:45:12.991Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T394",
+            "commit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+            "at": "2026-12-12T10:45:12.969Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T10:45:12.357Z",
+                "finishedAt": "2026-12-12T10:45:12.828Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T10:45:12.357Z",
+            "finishedAt": "2026-12-12T10:45:12.828Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1222,
+      "at": "2026-12-12T10:45:13.256Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "aaf4df6c-ac03-446f-87ef-1a6165924bb8",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+          "baseCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+          "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
+          "createdAt": "2026-12-12T10:45:13.256Z"
+        }
+      }
+    },
+    {
+      "sequence": 1223,
+      "at": "2026-12-12T10:46:02.920Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "aaf4df6c-ac03-446f-87ef-1a6165924bb8",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T394 uses the expected board and props crops in the illustrated theme and leaves the image gate in effect on live theme changes. Verified the checked code tree and reviewed the compact, wide, nested poker, rearrangement and capture evidence. The movement diagrams, home marks, suits, five stamps, character labels and legal and capture states remain distinct. The two-browser fixtures preserve controls and remove observed text and marker intersections. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "e5497b1fc026f7adac374d6d3c0a9ab30f610aa4",
+          "baseCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+          "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
+          "createdAt": "2026-12-12T10:45:13.256Z",
+          "finishedAt": "2026-12-12T10:46:02.920Z"
+        }
+      }
+    },
+    {
+      "sequence": 1224,
+      "at": "2026-12-12T10:46:10.718Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
