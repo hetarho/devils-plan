@@ -179,6 +179,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 ARCH r14, T366 planned for deployment and E2E workflow paths only.
 - 261212 gusta-create-task ARCH r14 start. Product support and CI-only E2E clarify existing scope. T366 implements the push filter delta.
 - 261212 ARCH-2/3/11 and cross-reference in ARCH-12. User approved beta, existing browsers and CI rule. T366 reserved.
 - 261212 gusta-update-ssot ARCH start. Local beta1212 scouts /root/performance and /root/ux assigned web efficiency and UI at 11c4e30d.
@@ -198,4 +199,3 @@
 - 261210 T357 integrated
 - 261210 T356 integrated
 - 261210 T353 integrated
-- 261210 T273 done
