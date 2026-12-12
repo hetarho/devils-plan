@@ -195,6 +195,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-create-task review/first-drag-261212 start. Chromium first-press trace confirmed. Investigate reduced-motion width and flex transitions, preserve full drag and privacy checks.
 - 261212 249ecb0d passed the batch and deployed. Chromium CI 48969273735 failed tests/e2e/games/card-program.spec.ts:48, a first private drag. /root/trace and /root/cards assigned read-only follow-up. Keep the live workflow and test coverage.
 - 261212 The picture-props F9 choice is no longer needed. T397 uses visible action and board fields with a neutral stone texture on ambiguous results. HIT, STAY already uses the public per-card model for masked or shown cards. No Korean label parsing or protocol change.
 - 261212 T397 af68edb7 reviewed by /root/artreview 15166dc0, integrated 4709c4c2. All 6 tasks reviewed. Final fixed fixture and visual sweep started.
@@ -214,4 +215,3 @@
 - 261212 gusta-create-task DESIGN r18 and review/walltone-261212 F1–F6 converted to T393–T398, with all 31 titles mapped. Task context for T393 and T394 is dominated by inherited decision links. Review the cited sections.
 - 261212 T238 todo freshness only. DESIGN-11 unchanged, r18 keeps all scene artwork and hidden differences. No scope, approval or implementation change.
 - 261212 Read-only scouts /root/table_scout and /root/props_scout completed at 2b795a0c. Reviewed evidence for six findings in review/walltone-261212. T238 needs only the DESIGN base refreshed after checking unchanged scene policy.
-- 261212 gusta-create-task DESIGN review/walltone-261212 start
