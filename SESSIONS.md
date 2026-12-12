@@ -188,6 +188,7 @@
 - 261212 decided review/phase-261212: 원격 WebKit 결과 검사에 5.89초가 걸려 4.5초를 초과 → 검증과 PNG 품질을 유지하고 기존 두 실제 참가자가 세 화면을 함께 확인하도록 T389 채택 (alt: 해상도 축소, 시계 고정과 네트워크 변경 배제)
 - 261212 decided review/return-261212: 23시까지의 개선 위임으로 제목 글꼴 스타일의 별도 확인 요청과 키보드 초점·동명 방 구분을 실측 조건으로 채택 → 기존 공개 자원과 권한, 요청 및 표시 문구 보존 (alt: 캐시 정책 변경과 별도 자동 초점 이동 배제)
 - 261212 decided DESIGN-16 DESIGN-6 review/walltone-261212: Wall Go 2 across games through 23:00 KST per owner → accept F1–F6 for illustrated play only. Reuse existing card and pawn art, draw missing puzzle and vault objects, preserve game signals, actions and image-free modes. Alternative of changing rules or view contracts is out of scope.
+- 261212 decided review/first-drag-261212: Chromium 48969273735 first drag → fix the reproduced reduced-motion entry reflow at its stylesheet source, F1. Decline F2 waiting in the test as a workaround. Preserve the original checks, interaction and ordinary motion.
 
 ## unlanded
 | id | tag | branch | commit | at |
