@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T396 0ecb4096 submitted by /root/vaultart for independent /root/artreview. T394 c63ab0d2 dispatched to /root/cards. Initial 31-game seeded comparison prepared by /root/tables.
 - 261212 Second review of existing artwork: draw-limit hands already use masked face data and props front/back pictures. Hi-lo wager buttons name actions, the table already illustrates its cards and chips. Keep action text and compact targets without extra badges.
 - 261212 walltone dispatched T396 af942fe8 to /root/vaultart and T393 78b5f13c to /root/tables. Additional read-only coverage pass by /root/props_scout on retained artwork.
 - 261212 gusta-create-task DESIGN r18 and review/walltone-261212 F1–F6 converted to T393–T398, with all 31 titles mapped. Task context for T393 and T394 is dominated by inherited decision links. Review the cited sections.
@@ -215,4 +216,3 @@
 - 261212 T392 approved by /root/ux integrated dd0f08d1. T391 stable node reproduced stale Space and pointer release. Require preserving original activation intent without stale canceled presses.
 - 261212 T392 integrated
 - 261212 T390 approved by /root/quality and integrated b81d706b. T392 submitted e4440caf. Independent /root/ux visit-room-review checks T392.
-- 261212 T390 integrated
