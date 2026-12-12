@@ -182,6 +182,9 @@ button.match-cell:active:not(:disabled), button.match-control:active:not(:disabl
 .spectator-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e9b56c; animation: fx-urgent .8s ease-in-out infinite alternate; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* Even a tiny positive transition animates shell width and flex-grow for a frame on game entry. */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+  /* Keep animationend cleanup while making the first card and its slot immediately reachable. */
+  .screen, .match-enter { animation-duration: 0s !important; animation-delay: 0s !important; }
   .fx-canvas { display: none; }
 }
