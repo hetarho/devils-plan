@@ -190,6 +190,7 @@
 | T369 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 7d14a56f5f5c | 2026-12-12T07:03Z |
 
 ## log
+- 261212 T369 uxreview 5e7af3e0 approved a3c1c029 integrated 7d14a56f. T371 ciworker ab40126f in review, T372 ciworker 6a0d4536 assigned. /root/performance read-only import graph scout at 19b26d39 after T367 build warning.
 - 261212 T369 integrated
 - 261212 T368 review 9bfa4bb0 approved integrated a394bdca. T370 review e4500e6e approved integrated 19b26d39. T371 ciworker 441f2233 assigned, baseline failure reproduced.
 - 261212 T370 integrated
@@ -209,4 +210,3 @@
 - 261210 T363 integrated
 - 261210 T362 integrated
 - 261210 T361 integrated
-- 261210 T360 integrated
