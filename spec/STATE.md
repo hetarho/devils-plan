@@ -31,6 +31,7 @@
 | controls-261212 | converted@261212 |
 | room-cost-261212 | converted@261212 |
 | lobby-focus-261212 | converted@261212 |
+| webkit-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -54,6 +55,8 @@
 | T380 | Avoid repeated participant lookups while building a match view | ARCH | - | todo | - |
 | T381 | Build room summaries from a single store snapshot | ARCH | - | todo | - |
 | T382 | Keep the lobby difficulty focus outline visible | ARCH | T379 | todo | - |
+| T383 | Preserve native card clicks across a same-turn redraw | ARCH | - | todo | - |
+| T384 | Synchronize initial screen focus with the first editable frame | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
