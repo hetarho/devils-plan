@@ -5479,9 +5479,11 @@
       "head": "28ad0dd62daca34c84a3005d765513eb4c15079d",
       "land": "main",
       "status": "working",
-      "at": "2026-12-12T07:38:57.330Z",
+      "at": "2026-12-12T07:39:07.200Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "pnpm test"
+      ]
     }
   },
   "gate": null,
