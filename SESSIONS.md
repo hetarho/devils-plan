@@ -182,6 +182,7 @@
 - 261212 decided review/entry-261212: Initial-load proposals → approve only an isolated build and measurement at 4a518514 until emitted chunks prove avoidable work (alt: act on the size warning alone). No lazy room boundary, as import failure might abandon a seat.
 - 261212 decided review/entry-261212: Measured 4a518514 entry includes unused outgoing schema and gestures → adopt F2 and F3 only with per-unit reduction, no extra requests and unchanged validation and UI (alt: lazy room split rejected to preserve seat recovery).
 - 261212 decided review/controls-261212: Verified interface issues F1–F4 → scoped compact row tracks and field contrast, copy outcome, picker details target, contingent on reproduction at task stage (alt: global grid or palette changes). Preserve layout and actions elsewhere.
+- 261212 decided review/room-cost-261212: Direct performance delegation → F1 F2 bounded per-view and per-poll lookups with exact output equality (alt: cross-request cache with invalidation risk). T380 T381 only.
 
 ## unlanded
 | id | tag | branch | commit | at |
