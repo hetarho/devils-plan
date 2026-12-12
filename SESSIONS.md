@@ -184,6 +184,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-create-task review/beta-261212 start. F1–F7 verified. No gameplay policy changes.
 - 261212 Read-only scouts /root/performance, /root/ux complete (3 and 4 proposals). T366 assigned ciworker 562465bd, independent review uxreview. Begin review/beta-261212.
 - 261212 ARCH r14, T366 planned for deployment and E2E workflow paths only.
 - 261212 gusta-create-task ARCH r14 start. Product support and CI-only E2E clarify existing scope. T366 implements the push filter delta.
@@ -203,4 +204,3 @@
 - 261210 T355 integrated
 - 261210 T349 integrated
 - 261210 T357 integrated
-- 261210 T356 integrated
