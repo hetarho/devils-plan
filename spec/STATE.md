@@ -40,6 +40,7 @@
 | first-drag-261212 | converted@261212 |
 | small-art-261212 | converted@261212 |
 | low-bench-261212 | converted@261212 |
+| tray-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -50,6 +51,7 @@
 | T401 | Fit the Auction Bingo bid rule beside the coin tray | ARCH | T393 | todo | - |
 | T402 | Give the Symmetry Puzzle bench the height of a short landscape table | ARCH | T398 | todo | - |
 | T403 | Keep the paper puzzle visible on very low landscape screens | ARCH | T402 | todo | - |
+| T404 | Fit the last coin on the illustrated Auction Bingo tray | ARCH | T401 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
