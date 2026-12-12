@@ -245,7 +245,10 @@ function Seat({
         if (event.key === ' ' && !event.repeat) addOnPress.current = add;
       }}
       onKeyUp={(event) => {
-        if (event.key === ' ') release();
+        if (event.key !== ' ') return;
+        // After tabbing away and back, only a still-active button clicks on Space release.
+        if (event.currentTarget.matches(':active')) release();
+        else addOnPress.current = null;
       }}
       onClick={() => {
         const intended = addOnRelease.current;
