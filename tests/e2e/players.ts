@@ -27,7 +27,9 @@ export async function closePlayers(players: Player[]) {
 
 /** Types the player ID and moves on to the room list. */
 export async function enter(page: Page, name: string) {
-  await page.locator('#player-name').fill(name);
+  const input = page.locator('#player-name');
+  await input.fill(name);
+  await expect(input).toHaveValue(name);
   await page.getByRole('button', { name: '방 목록으로' }).click();
   await expect(page.locator('#rooms-heading')).toBeVisible();
 }
