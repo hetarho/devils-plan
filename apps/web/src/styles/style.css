@@ -445,9 +445,17 @@ legend { margin-bottom: var(--space-2); }
   .form-panel, .compact .form-panel, .answer-panel { padding: var(--space-4); }
   .screen-heading { align-items: center; gap: var(--space-3); }
   .screen-heading .subtle { font-size: 13px; }
-  .table-heading, .room-row { grid-template-columns: minmax(0,1fr) 46px 51px 49px; gap: var(--space-1); padding-inline: var(--space-2); }
+  /* In the workspace themes the fixed-width digits and spaces in “16 / 16명” need more room. */
+  :root[data-workspace-theme] .room-table { --occupancy-extra: var(--space-3); }
+  .table-heading, .room-row {
+    grid-template-columns: minmax(0,1fr) calc(46px + var(--occupancy-extra, 0px)) 51px 49px;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
   /* Admin rows stack 인원 over 상태 so the title keeps the non-admin width and the row its height. */
-  .room-table.admin .table-heading, .room-row.admin { grid-template-columns: minmax(0,1fr) 51px 49px 46px; }
+  .room-table.admin .table-heading, .room-row.admin {
+    grid-template-columns: minmax(0,1fr) calc(51px + var(--occupancy-extra, 0px)) 49px 46px;
+  }
   .room-table.admin .table-heading > :nth-child(3) { display: none; }
   .room-row.admin { grid-template-rows: auto auto; row-gap: 2px; }
   .room-row.admin .room-title { grid-column: 1; grid-row: 1 / 3; }

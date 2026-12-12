@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:15:34.731Z",
-  "sourceCommit": "77f905000f55c76692860ab985cfd89a08e7cb17",
+  "snapshotAt": "2026-12-12T07:19:17.548Z",
+  "sourceCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -28,36 +28,32 @@
       "T376",
       "T377",
       "T378",
-      "T379"
+      "T379",
+      "T380",
+      "T381"
     ]
   },
   "summary": {
-    "total": 14,
-    "completed": 10,
-    "remaining": 4,
-    "running": 0,
+    "total": 16,
+    "completed": 11,
+    "remaining": 5,
+    "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 3
   },
   "tasks": [
-    {
-      "id": "T376",
-      "title": "Fit full occupancy and status in compact room rows",
-      "dep": [],
-      "status": "todo"
-    },
     {
       "id": "T377",
       "title": "Give editable workspace fields a visible boundary",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T378",
       "title": "Keep lobby copy feedback consistent with the latest attempt",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T379",
@@ -65,6 +61,18 @@
       "dep": [
         "T376"
       ],
+      "status": "todo"
+    },
+    {
+      "id": "T380",
+      "title": "Avoid repeated participant lookups while building a match view",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T381",
+      "title": "Build room summaries from a single store snapshot",
+      "dep": [],
       "status": "todo"
     }
   ],
@@ -703,6 +711,8 @@
       "submittedBase": "23f4bc2e9ddf2aa307cb69ab228bbb221610fd83",
       "submissionId": "4aff1d8e-ea90-4dfe-a647-8c9bae24615f",
       "submittedAt": "2026-12-12T07:12:31.885Z",
+      "integratedCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5",
+      "integratedAt": "2026-12-12T07:15:39.453Z",
       "risk": null,
       "review": {
         "id": "d3a7a5a5-767f-4c9c-9125-ea19661cd7d8",
@@ -737,7 +747,102 @@
           "startedAt": "2026-12-12T07:12:30.861Z",
           "finishedAt": "2026-12-12T07:12:31.524Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:15:38.835Z",
+          "finishedAt": "2026-12-12T07:15:38.858Z"
+        }
       ]
+    },
+    {
+      "id": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "group": "beta1212",
+      "taskId": "T376",
+      "tasks": [
+        "T376"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T07:15:42.507Z",
+      "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5",
+      "verifiedCommit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+      "submittedBase": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+      "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
+      "submittedAt": "2026-12-12T07:18:37.665Z",
+      "risk": null,
+      "review": {
+        "id": "ea97cb4f-c3e9-442d-8376-278941793d6a",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T376 at b8807d05 approved. Independently checked the 48 before and after Chromium row records, React fixture and sample screenshots. Occupancy overflow fell from 24 rows to zero, minimum gap −5.73 to 6.27 px. Default theme and 681 px geometry were identical to the baseline. Header tracks, stacked admin cells, code, font sizes and action widths remained intact. Only compact workspace occupancy takes 12 px from the wrapping title.",
+        "findings": [],
+        "commit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+        "baseCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+        "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
+        "createdAt": "2026-12-12T07:18:42.509Z",
+        "finishedAt": "2026-12-12T07:19:08.382Z"
+      },
+      "steps": [
+        {
+          "taskId": "T376",
+          "commit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+          "at": "2026-12-12T07:18:37.634Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:18:36.946Z",
+              "finishedAt": "2026-12-12T07:18:37.462Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:18:36.946Z",
+          "finishedAt": "2026-12-12T07:18:37.462Z"
+        }
+      ]
+    },
+    {
+      "id": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "group": "beta1212",
+      "taskId": "T377",
+      "tasks": [
+        "T377"
+      ],
+      "lane": null,
+      "owner": "performance",
+      "contributors": [
+        "performance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:15:47.991Z",
+      "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5"
+    },
+    {
+      "id": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "group": "beta1212",
+      "taskId": "T378",
+      "tasks": [
+        "T378"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:18:44.881Z",
+      "startCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad"
     }
   ],
   "history": [
@@ -2825,6 +2930,299 @@
       "group": "beta1212",
       "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
       "taskId": "T374",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 968,
+      "at": "2026-12-12T07:15:39.040Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:15:38.835Z",
+            "finishedAt": "2026-12-12T07:15:38.858Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 969,
+      "at": "2026-12-12T07:15:39.453Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5",
+        "integratedAt": "2026-12-12T07:15:39.453Z"
+      }
+    },
+    {
+      "sequence": 970,
+      "at": "2026-12-12T07:15:42.507Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+        "group": "beta1212",
+        "taskId": "T376",
+        "tasks": [
+          "T376"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:15:42.507Z",
+        "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5"
+      }
+    },
+    {
+      "sequence": 971,
+      "at": "2026-12-12T07:15:47.652Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 972,
+      "at": "2026-12-12T07:15:47.991Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+        "group": "beta1212",
+        "taskId": "T377",
+        "tasks": [
+          "T377"
+        ],
+        "lane": null,
+        "owner": "performance",
+        "contributors": [
+          "performance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:15:47.991Z",
+        "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5"
+      }
+    },
+    {
+      "sequence": 973,
+      "at": "2026-12-12T07:15:53.106Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 974,
+      "at": "2026-12-12T07:17:20.664Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373",
+          "T374",
+          "T375",
+          "T376",
+          "T377",
+          "T378",
+          "T379",
+          "T380",
+          "T381"
+        ]
+      }
+    },
+    {
+      "sequence": 975,
+      "at": "2026-12-12T07:18:36.775Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 976,
+      "at": "2026-12-12T07:18:37.665Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+        "submittedBase": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+        "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
+        "submittedAt": "2026-12-12T07:18:37.665Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T376",
+            "commit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+            "at": "2026-12-12T07:18:37.634Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:18:36.946Z",
+                "finishedAt": "2026-12-12T07:18:37.462Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:18:36.946Z",
+            "finishedAt": "2026-12-12T07:18:37.462Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 977,
+      "at": "2026-12-12T07:18:42.509Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ea97cb4f-c3e9-442d-8376-278941793d6a",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+          "baseCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+          "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
+          "createdAt": "2026-12-12T07:18:42.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 978,
+      "at": "2026-12-12T07:18:44.881Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+        "group": "beta1212",
+        "taskId": "T378",
+        "tasks": [
+          "T378"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:18:44.881Z",
+        "startCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad"
+      }
+    },
+    {
+      "sequence": 979,
+      "at": "2026-12-12T07:18:50.687Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 980,
+      "at": "2026-12-12T07:19:08.382Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ea97cb4f-c3e9-442d-8376-278941793d6a",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T376 at b8807d05 approved. Independently checked the 48 before and after Chromium row records, React fixture and sample screenshots. Occupancy overflow fell from 24 rows to zero, minimum gap −5.73 to 6.27 px. Default theme and 681 px geometry were identical to the baseline. Header tracks, stacked admin cells, code, font sizes and action widths remained intact. Only compact workspace occupancy takes 12 px from the wrapping title.",
+          "findings": [],
+          "commit": "b8807d05d04f64e2dcfc847ad2b4b822d33daf14",
+          "baseCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+          "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
+          "createdAt": "2026-12-12T07:18:42.509Z",
+          "finishedAt": "2026-12-12T07:19:08.382Z"
+        }
+      }
+    },
+    {
+      "sequence": 981,
+      "at": "2026-12-12T07:19:14.576Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
