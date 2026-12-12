@@ -61,6 +61,14 @@
   --frame-width: var(--frame-small);
 }
 
+/* Keep active fields clearer than panel edges while leaving the accent for focus. */
+:root[data-workspace-theme]
+  [data-screen]
+  .form-panel
+  :is(input:not([type='checkbox'], [type='radio']), select):enabled {
+  border-color: color-mix(in srgb, var(--workspace-border) 60%, var(--workspace-muted));
+}
+
 :root[data-workspace-theme] :is(.topbar, .topbar .theme-picker select) {
   border-color: var(--workspace-border);
   background: var(--workspace-field);

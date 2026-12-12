@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:19:17.548Z",
-  "sourceCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+  "snapshotAt": "2026-12-12T07:21:19.427Z",
+  "sourceCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -30,30 +30,25 @@
       "T378",
       "T379",
       "T380",
-      "T381"
+      "T381",
+      "T382"
     ]
   },
   "summary": {
-    "total": 16,
-    "completed": 11,
+    "total": 17,
+    "completed": 12,
     "remaining": 5,
     "running": 2,
-    "review": 0,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T377",
-      "title": "Give editable workspace fields a visible boundary",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T378",
       "title": "Keep lobby copy feedback consistent with the latest attempt",
       "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T379",
@@ -61,18 +56,26 @@
       "dep": [
         "T376"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T380",
       "title": "Avoid repeated participant lookups while building a match view",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T381",
       "title": "Build room summaries from a single store snapshot",
       "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T382",
+      "title": "Keep the lobby difficulty focus outline visible",
+      "dep": [
+        "T379"
+      ],
       "status": "todo"
     }
   ],
@@ -776,6 +779,8 @@
       "submittedBase": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
       "submissionId": "159c3144-c8c2-4d52-a068-9950dc970058",
       "submittedAt": "2026-12-12T07:18:37.665Z",
+      "integratedCommit": "afcf3fc4d990a4cc31615c00578322f1b4239a45",
+      "integratedAt": "2026-12-12T07:19:22.165Z",
       "risk": null,
       "review": {
         "id": "ea97cb4f-c3e9-442d-8376-278941793d6a",
@@ -810,6 +815,13 @@
           "startedAt": "2026-12-12T07:18:36.946Z",
           "finishedAt": "2026-12-12T07:18:37.462Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:19:21.526Z",
+          "finishedAt": "2026-12-12T07:19:21.543Z"
+        }
       ]
     },
     {
@@ -824,9 +836,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:15:47.991Z",
-      "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5"
+      "startCommit": "57a4dd1b3724d18ef8382872052424f13a4929e5",
+      "verifiedCommit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+      "submittedBase": "afcf3fc4d990a4cc31615c00578322f1b4239a45",
+      "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
+      "submittedAt": "2026-12-12T07:20:33.456Z",
+      "risk": null,
+      "review": {
+        "id": "ea5c1862-4651-4dda-8469-ef9b772cdd4a",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T377 at fc661bdc approved. Independently recomputed contrast against the sampled inner and outer colors for 132 workspace controls in Chromium and WebKit. All improved from below 3:1 to a minimum 3.507:1. Dimensions and focus styling stayed the same, and 444 comparison samples were unchanged. Verified the narrow selector and sample screenshots. The touching lobby button and lower focus edge predate this submission, as disclosed.",
+        "findings": [],
+        "commit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+        "baseCommit": "dbe8305ce9545cc17b688cd5d9928b574f757754",
+        "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
+        "createdAt": "2026-12-12T07:20:37.538Z",
+        "finishedAt": "2026-12-12T07:21:03.911Z"
+      },
+      "steps": [
+        {
+          "taskId": "T377",
+          "commit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+          "at": "2026-12-12T07:20:33.435Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:20:30.481Z",
+              "finishedAt": "2026-12-12T07:20:33.254Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:20:30.481Z",
+          "finishedAt": "2026-12-12T07:20:33.254Z"
+        }
+      ]
     },
     {
       "id": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
@@ -840,9 +892,77 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T07:18:44.881Z",
-      "startCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad"
+      "startCommit": "65bcee57b0a7a55617e7c84b04ef4d0c9ede58ad",
+      "verifiedCommit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+      "submittedBase": "dbe8305ce9545cc17b688cd5d9928b574f757754",
+      "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
+      "submittedAt": "2026-12-12T07:20:37.274Z",
+      "risk": null,
+      "review": {
+        "id": "62e94c22-1ebe-46c9-b990-27ff6abe538c",
+        "owner": "uxreview",
+        "status": "reviewing",
+        "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+        "baseCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+        "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
+        "createdAt": "2026-12-12T07:21:16.322Z"
+      },
+      "steps": [
+        {
+          "taskId": "T378",
+          "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+          "at": "2026-12-12T07:20:37.247Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:20:36.505Z",
+              "finishedAt": "2026-12-12T07:20:37.060Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:20:36.505Z",
+          "finishedAt": "2026-12-12T07:20:37.060Z"
+        }
+      ]
+    },
+    {
+      "id": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "group": "beta1212",
+      "taskId": "T379",
+      "tasks": [
+        "T379"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:20:44.304Z",
+      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+    },
+    {
+      "id": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "group": "beta1212",
+      "taskId": "T380",
+      "tasks": [
+        "T380"
+      ],
+      "lane": null,
+      "owner": "quality",
+      "contributors": [
+        "quality"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:20:55.651Z",
+      "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
     }
   ],
   "history": [
@@ -3223,6 +3343,336 @@
       "group": "beta1212",
       "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
       "taskId": "T376",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 982,
+      "at": "2026-12-12T07:19:21.738Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:19:21.526Z",
+            "finishedAt": "2026-12-12T07:19:21.543Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 983,
+      "at": "2026-12-12T07:19:22.165Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "a9a04b7d-9660-4ad0-9b03-10b3e12c97cc",
+      "taskId": "T376",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "afcf3fc4d990a4cc31615c00578322f1b4239a45",
+        "integratedAt": "2026-12-12T07:19:22.165Z"
+      }
+    },
+    {
+      "sequence": 984,
+      "at": "2026-12-12T07:20:30.303Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 985,
+      "at": "2026-12-12T07:20:33.456Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+        "submittedBase": "afcf3fc4d990a4cc31615c00578322f1b4239a45",
+        "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
+        "submittedAt": "2026-12-12T07:20:33.456Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T377",
+            "commit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+            "at": "2026-12-12T07:20:33.435Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:20:30.481Z",
+                "finishedAt": "2026-12-12T07:20:33.254Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:20:30.481Z",
+            "finishedAt": "2026-12-12T07:20:33.254Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 986,
+      "at": "2026-12-12T07:20:36.281Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 987,
+      "at": "2026-12-12T07:20:37.274Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+        "submittedBase": "dbe8305ce9545cc17b688cd5d9928b574f757754",
+        "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
+        "submittedAt": "2026-12-12T07:20:37.274Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T378",
+            "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+            "at": "2026-12-12T07:20:37.247Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:20:36.505Z",
+                "finishedAt": "2026-12-12T07:20:37.060Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:20:36.505Z",
+            "finishedAt": "2026-12-12T07:20:37.060Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 988,
+      "at": "2026-12-12T07:20:37.538Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ea5c1862-4651-4dda-8469-ef9b772cdd4a",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+          "baseCommit": "dbe8305ce9545cc17b688cd5d9928b574f757754",
+          "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
+          "createdAt": "2026-12-12T07:20:37.538Z"
+        }
+      }
+    },
+    {
+      "sequence": 989,
+      "at": "2026-12-12T07:20:39.176Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373",
+          "T374",
+          "T375",
+          "T376",
+          "T377",
+          "T378",
+          "T379",
+          "T380",
+          "T381",
+          "T382"
+        ]
+      }
+    },
+    {
+      "sequence": 990,
+      "at": "2026-12-12T07:20:44.304Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+        "group": "beta1212",
+        "taskId": "T379",
+        "tasks": [
+          "T379"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:20:44.304Z",
+        "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+      }
+    },
+    {
+      "sequence": 991,
+      "at": "2026-12-12T07:20:48.609Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "63cdb9ec-0f2d-4838-ae49-66d243e5d3cd",
+      "taskId": "T379",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 992,
+      "at": "2026-12-12T07:20:55.651Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+        "group": "beta1212",
+        "taskId": "T380",
+        "tasks": [
+          "T380"
+        ],
+        "lane": null,
+        "owner": "quality",
+        "contributors": [
+          "quality"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:20:55.651Z",
+        "startCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05"
+      }
+    },
+    {
+      "sequence": 993,
+      "at": "2026-12-12T07:20:59.930Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 994,
+      "at": "2026-12-12T07:21:03.911Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ea5c1862-4651-4dda-8469-ef9b772cdd4a",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T377 at fc661bdc approved. Independently recomputed contrast against the sampled inner and outer colors for 132 workspace controls in Chromium and WebKit. All improved from below 3:1 to a minimum 3.507:1. Dimensions and focus styling stayed the same, and 444 comparison samples were unchanged. Verified the narrow selector and sample screenshots. The touching lobby button and lower focus edge predate this submission, as disclosed.",
+          "findings": [],
+          "commit": "fc661bdc2f64bcae29f7ddb94a17bdde5c127d32",
+          "baseCommit": "dbe8305ce9545cc17b688cd5d9928b574f757754",
+          "submissionId": "8ae8ff98-a2c0-4ddc-ba62-cb3839ca15a8",
+          "createdAt": "2026-12-12T07:20:37.538Z",
+          "finishedAt": "2026-12-12T07:21:03.911Z"
+        }
+      }
+    },
+    {
+      "sequence": 995,
+      "at": "2026-12-12T07:21:16.322Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e0eda5df-4726-4930-8603-e44a1c0c0d01",
+      "taskId": "T378",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "62e94c22-1ebe-46c9-b990-27ff6abe538c",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "40acb316667af5804cd9eacfa74bac486cd8c9ee",
+          "baseCommit": "cba47bc3bddfde0e0272926ca7f8cf37d7cd4d05",
+          "submissionId": "bda3a68a-1706-4886-975f-95ed2a22e52d",
+          "createdAt": "2026-12-12T07:21:16.322Z"
+        }
+      }
+    },
+    {
+      "sequence": 996,
+      "at": "2026-12-12T07:21:16.380Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "80552a2d-2133-49b8-8e93-f6fa8583044a",
+      "taskId": "T377",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
