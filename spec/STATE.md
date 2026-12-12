@@ -38,12 +38,16 @@
 | return-261212 | converted@261212 |
 | walltone-261212 | converted@261212 |
 | first-drag-261212 | converted@261212 |
+| small-art-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T400 | Keep all six illustrated Hidden Word envelopes in reach | ARCH | T394 | todo | - |
+| T401 | Fit the Auction Bingo bid rule beside the coin tray | ARCH | T393 | todo | - |
+| T402 | Give the Symmetry Puzzle bench the height of a short landscape table | ARCH | T398 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -56,5 +60,5 @@
 | walltone | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-12-12T12:01:35.055Z | [history](work/walltone.json) |
 
 ## next
-- inspect work board for remaining tasks
+- gusta-implement-task T400
 - review/cohesion-261211 F14 and F15 wait for the owner
