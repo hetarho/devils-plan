@@ -5567,7 +5567,124 @@
       "landed": "249ecb0da8912d26bbedccac0cdd1ecaf7c27273"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "832a581f-1962-47cb-8adf-aca61415f25b",
+    "owner": "walltone",
+    "ownerId": "b8eba771ed1f95ba177c7ef6",
+    "agentExpiry": "exclude",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 38473
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "a50ce546e1b91b2bf68f5869dc4683fd025fe4d1",
+    "cohort": [
+      {
+        "id": "b8eba771ed1f95ba177c7ef6",
+        "tag": "walltone",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-walltone-279e251a",
+        "head": "cbc3287122de3b2fa18b920b6ab0eb31b1546d90",
+        "agentChecks": [],
+        "verificationCommands": [
+          "pnpm test"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "3ce169d4d731ee6c381f2545",
+        "tag": "rest",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rest-d41d6b19",
+        "status": "paused",
+        "at": "2026-12-10T09:41:15.184Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2f82e242ea22cf58c6eb9406",
+        "tag": "cohesion",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-cohesion-de776593",
+        "status": "working",
+        "at": "2026-12-10T21:55:12.554Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "f87a936c9c8d751176341b93",
+        "tag": "beta1212",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+        "status": "paused",
+        "at": "2026-12-12T07:58:51.593Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "472c517ac55390df6350ec93",
+        "tag": "touch12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-touch12-02f46bca",
+        "status": "paused",
+        "at": "2026-12-12T08:47:05.379Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "369c9055c53edab4b905b3ce",
+        "tag": "phase12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-phase12-af8b8def",
+        "status": "paused",
+        "at": "2026-12-12T09:15:48.722Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "aa63c9843a70abf08901b034",
+        "tag": "visit12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-visit12-9f59f7df",
+        "status": "paused",
+        "at": "2026-12-12T09:57:18.278Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-12-12T12:07:10.065Z",
+    "deadline": "2026-12-12T13:06:59.070Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "54ef266c-ce7c-4f44-a136-31078a810b82",
