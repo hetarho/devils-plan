@@ -1,0 +1,105 @@
+/* All labels, numbers and cues stay in the DOM. Positions follow puzzle-atlas.json.
+   In the terminal and editor the underlying shapes and colours draw the same objects. */
+:root[data-theme]:not([data-image-free]) {
+  --puzzle-sheet: var(--theme-asset-image, url("/assets/tabletop/puzzle-atlas.webp"));
+  --puzzle-ivory: var(--puzzle-sheet) 0 0 / 400% 400% no-repeat;
+  --puzzle-slate: var(--puzzle-sheet) 33.333% 0 / 400% 400% no-repeat;
+  --puzzle-blue: var(--puzzle-sheet) 66.667% 0 / 400% 400% no-repeat;
+  --puzzle-brass: var(--puzzle-sheet) 100% 0 / 400% 400% no-repeat;
+  --puzzle-tile: var(--puzzle-sheet) 0 33.333% / 400% 400% no-repeat;
+  --puzzle-socket: var(--puzzle-sheet) 33.333% 33.333% / 400% 400% no-repeat;
+  --puzzle-leather: var(--puzzle-sheet) 66.667% 33.333% / 400% 400% no-repeat;
+  --puzzle-jade: var(--puzzle-sheet) 100% 33.333% / 400% 400% no-repeat;
+  --puzzle-paper: var(--puzzle-sheet) 0 66.667% / 400% 400% no-repeat;
+  --puzzle-cutout: var(--puzzle-sheet) 33.333% 66.667% / 400% 400% no-repeat;
+  --puzzle-sand: var(--puzzle-sheet) 66.667% 66.667% / 400% 400% no-repeat;
+  --puzzle-stud: var(--puzzle-sheet) 100% 66.667% / 400% 400% no-repeat;
+  --puzzle-rail: var(--puzzle-sheet) 0 100% / 400% 400% no-repeat;
+  --puzzle-plinth: var(--puzzle-sheet) 33.333% 100% / 400% 400% no-repeat;
+  --puzzle-disc: var(--puzzle-sheet) 66.667% 100% / 400% 400% no-repeat;
+  --puzzle-slot: var(--puzzle-sheet) 100% 100% / 400% 400% no-repeat;
+
+  /* Empty paper counts as zero. A cutout does not belong to the board. */
+  [data-match-style="paper"] .match-grid { background: var(--puzzle-plinth), #725437; }
+  [data-match-style="paper"] .match-cell { background: var(--puzzle-paper), #edd5b0; }
+  [data-match-style="paper"] .match-cell.match-tone-hole { background: var(--puzzle-cutout), #342219; }
+
+  /* Fence posts cover the joints. The rail lengths, extended ::after press areas and
+     dashed unfilled edges are shared with the plain board. */
+  [data-match-style="fence"] .match-grid {
+    background: var(--puzzle-sand), var(--wall-board-light);
+    background-blend-mode: luminosity;
+  }
+  .match-drag-ghost.match-tone-fence-dot {
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+    box-shadow: none;
+  }
+  .match-drag-ghost.match-tone-fence-dot::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .match-tone-fence-dot::before { background: var(--puzzle-stud), #392c1d; }
+  [data-match-style="fence"] :is(.match-tone-fence-h-on, .match-tone-fence-v-on)::before {
+    background: var(--puzzle-rail), #335845;
+  }
+
+  [data-puzzle="socket"] { background: var(--puzzle-socket), #172019; }
+  [data-puzzle="slot"] { background: var(--puzzle-slot), #292b28; }
+  [data-puzzle="number"].match-tone-amber, [data-match-style="eq-line"] .match-tone-amber {
+    background: var(--puzzle-brass), #c9a15f;
+    color: #261808;
+  }
+  [data-puzzle="number"].match-tone-ivory, [data-puzzle="tower"].match-tone-ivory {
+    background: var(--puzzle-ivory), #eadaba;
+  }
+  [data-puzzle="tower"].match-tone-stone { background: var(--puzzle-slate), #3a3733; }
+  [data-puzzle="tower"].match-tone-amber { background: var(--puzzle-plinth), #664127; }
+  [data-puzzle="tower"].match-tone-mint, [data-match-style="eq-line"] .match-tone-mint {
+    background: var(--puzzle-jade), #34583f;
+    border-color: #a2d4ac;
+  }
+
+  [data-puzzle="symbol"] { background: var(--puzzle-blue), #314a61; }
+  [data-match-style="eq-line"] .match-tone-paper { background: var(--puzzle-leather), #885f3b; }
+  [data-match-style="eq-line"] .match-tone-paper:has(.match-token-label) {
+    background: var(--puzzle-ivory), #eadaba;
+  }
+
+  /* The neutral surface grain keeps the colours of fitted pieces, link letters and
+     equation feedback. It sits below the ink even when a piece moves. */
+  [data-puzzle="block"], [data-puzzle="peg"], [data-puzzle="route"],
+  .match-control:has(> .match-shape), .match-shape i, [data-match-style="eq-line"] .match-tone-red {
+    isolation: isolate;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: var(--puzzle-tile);
+      mix-blend-mode: hard-light;
+    }
+  }
+  .match-shape i { position: relative; }
+  /* Round the picture only. The square beneath it remains a full hit target. */
+  [data-puzzle="peg"].match-cell {
+    background-image: radial-gradient(circle closest-side, transparent 95%, #202620 100%);
+    border-color: #202620;
+  }
+  [data-puzzle="peg"].match-tone-paper { background-color: #eadaba; }
+  [data-puzzle="peg"].match-cell::before { background: var(--puzzle-disc); }
+  [data-puzzle="route"]::before { mix-blend-mode: soft-light; }
+
+  /* The printed values fill the centre of a tile clear of its bevel. */
+  .match-cell:is([data-puzzle="number"], [data-puzzle="peg"], [data-puzzle="route"], [data-puzzle="block"]) > .match-token-label,
+  [data-match-style="paper"] .match-cell > .match-token-label {
+    font-size: 1.3em;
+    line-height: 1;
+  }
+}

@@ -56,6 +56,23 @@ export interface MatchViewHandle {
   destroy(): void;
 }
 
+// Several games share the mosaic layout. Put the material on the object itself so a drag
+// ghost keeps it when it moves out of the board and into document.body.
+function puzzleTile(gameId: string, model: Model, style: Surface['style']) {
+  if (model.tone === 'mosaic-void') return;
+  if (style === 'tower-board') return 'tower';
+  if (gameId === 'equation-code' && model.tone === 'blue') return 'symbol';
+  if (style !== 'mosaic' && !model.drag && model.action?.type !== 'trace-color') return;
+  if (model.tone === 'mosaic-recess') return 'socket';
+  if (gameId === 'magic') return 'number';
+  if (gameId === 'color-path') {
+    if (!model.tone) return 'slot';
+    // Lowercase letters are paths. Uppercase letters are endpoints, including the fixed X and Y.
+    return typeof model.text === 'string' && /^[a-z]$/.test(model.text) ? 'route' : 'peg';
+  }
+  if (style === 'mosaic' && (gameId === 'piece-fit' || gameId === 'vault')) return 'block';
+}
+
 function appendShape(parent: HTMLElement, cells: Model['shape']) {
   if (!cells?.length) return;
   const xs = cells.map(([x]) => x);
@@ -807,6 +824,8 @@ export function createMatchView(
         .filter(Boolean)
         .join(' '),
     );
+    const tile = !served && !art && puzzleTile(gameId, model, parent.style);
+    if (tile) node.dataset.puzzle = tile;
     if (model.home) node.dataset.home = token(model.home);
     if (type === 'cell' && token(model.role)) node.dataset.role = token(model.role);
     node.dataset.matchKey = identity;

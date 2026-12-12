@@ -1,3 +1,5 @@
+@import './board-art.css';
+
 #variant-board:has(.match-panel) { padding: 0; }
 .match-panel {
   --match-green: #171e19;
