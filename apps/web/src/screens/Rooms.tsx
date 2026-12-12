@@ -71,9 +71,13 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
   const stamp = useApp(store, (state) => state.roomsStamp);
   const [closing, setClosing] = useState<RoomSummary | null>(null);
   const list = useRoomList(session, stamp, (message) => {
-    // A failed refresh says so once, and a good one clears only that notice.
-    if (message === listError.current) return;
-    if (message !== null || store.getState().notice === listError.current) setNotice(message);
+    // Refreshes can fill a cleared notice or replace their own error. Leave other notices alone.
+    const { notice } = store.getState();
+    if (notice !== null && notice !== listError.current) {
+      listError.current = null;
+      return;
+    }
+    if (notice !== message) setNotice(message);
     listError.current = message;
   });
 
