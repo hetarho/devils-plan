@@ -19,6 +19,7 @@ import {
   pickerModel,
   pickerStepEntry,
   pieceSummary,
+  refreshedRoomList,
   roomRowClose,
   closeRoomPrompt,
   roomRowState,
@@ -54,6 +55,20 @@ const withBots = (mode: 'casual' | 'practice', humans: number, bots: number) => 
 };
 
 describe('room list', () => {
+  it('distinguishes a failed first poll from an empty room list and keeps the last good result', () => {
+    const retry = refreshedRoomList('loading', null);
+    expect(retry).toBe('retrying');
+    const empty = refreshedRoomList(retry, []);
+    expect(empty).toEqual([]);
+    expect(refreshedRoomList(empty, null)).toEqual([]);
+    const rooms = [
+      { code: '123456', title: '우리 방', stage: 'lobby' as const, players: 2, capacity: 4 },
+    ];
+    const populated = refreshedRoomList(empty, rooms);
+    expect(refreshedRoomList(populated, null)).toEqual(rooms);
+    expect(refreshedRoomList(populated, [])).toEqual([]);
+  });
+
   it('opens only a waiting room with a free seat', () => {
     expect(roomRowState({ stage: 'lobby', players: 2, capacity: 4 })).toEqual({
       open: true,

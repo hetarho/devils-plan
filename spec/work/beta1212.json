@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:06:30.447Z",
-  "sourceCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+  "snapshotAt": "2026-12-12T07:10:53.101Z",
+  "sourceCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -22,25 +22,31 @@
       "T370",
       "T371",
       "T372",
-      "T373"
+      "T373",
+      "T374",
+      "T375"
     ]
   },
   "summary": {
-    "total": 8,
-    "completed": 7,
-    "remaining": 1,
-    "running": 1,
+    "total": 10,
+    "completed": 8,
+    "remaining": 2,
+    "running": 2,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
     {
-      "id": "T373",
-      "title": "Separate pending and empty room lists and stabilize polling",
-      "dep": [
-        "T371"
-      ],
+      "id": "T374",
+      "title": "Omit unused outgoing message validation from the web entry",
+      "dep": [],
+      "status": "doing"
+    },
+    {
+      "id": "T375",
+      "title": "Limit the sheet to the synchronous animation features it uses",
+      "dep": [],
       "status": "doing"
     }
   ],
@@ -455,6 +461,8 @@
       "submittedBase": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
       "submissionId": "350b5b7d-c3de-46de-8bd6-0913011fdc81",
       "submittedAt": "2026-12-12T07:05:25.535Z",
+      "integratedCommit": "4a518514a289398d2864088e74cf0d779832719a",
+      "integratedAt": "2026-12-12T07:06:37.858Z",
       "risk": null,
       "review": {
         "id": "094ff67d-bd7e-48d1-a325-aaa97f19d545",
@@ -495,6 +503,13 @@
           "startedAt": "2026-12-12T07:05:22.981Z",
           "finishedAt": "2026-12-12T07:05:25.178Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:06:37.108Z",
+          "finishedAt": "2026-12-12T07:06:37.134Z"
+        }
       ]
     },
     {
@@ -509,9 +524,104 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:05:32.736Z",
-      "startCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966"
+      "startCommit": "e219a5c07b321bba2dc09d3ab1e2109c3de3b966",
+      "verifiedCommit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+      "submittedBase": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+      "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
+      "submittedAt": "2026-12-12T07:10:19.190Z",
+      "risk": null,
+      "review": {
+        "id": "8ac67ed8-e74c-4a8a-956b-39f500a01e22",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T373 resubmission d3546e99 approved against 72a69592. Replayed the clear-then-fail sequence on both revisions. d9b239bf dropped the warning, d3546e99 restores it and clears it on recovery. Repeated and different poll failures and subsequent success preserved an unrelated message. Checked the renewed mount, five incidental renders, 1200 ms scheduling, roomsStamp, invitation, stale response and cleanup traces.",
+        "findings": [],
+        "commit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+        "baseCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+        "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
+        "createdAt": "2026-12-12T07:10:22.133Z",
+        "finishedAt": "2026-12-12T07:10:44.155Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "47c860c3-90aa-4cd5-8f38-51159384f613",
+          "owner": "uxreview",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T373 at d9b239bf has one error-notice regression. Confirmed the submitted before, after, stale, cancel traces for count, 1200 ms timing, cleanup, empty state, full and reopened invitation and admin action. Independently compared the two refresh callbacks after navigating away and back while offline.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T373 apps/web/src/screens/Rooms.tsx:75,126,157",
+              "message": "After a successful list, fail a refresh, open a room creation form and return without creating it. Both buttons clear the notice but listError.current still contains the failure. All subsequent identical failures return at line 75, so the last stale list (possibly empty or a disabled full invite) looks current indefinitely. Replaying the exact callbacks against this sequence leaves the prior 4a518514 notice visible on the next failure and d9b239bf null. Restore the notice on the next failed refresh when no notice is displayed, while keeping repeated failures from overwriting unrelated active notices. Verify the clear-then-fail case as well as recovery in the isolated fixture."
+            }
+          ],
+          "commit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+          "baseCommit": "4a518514a289398d2864088e74cf0d779832719a",
+          "submissionId": "c671dfa5-6541-4d20-9456-4efa3dcab05b",
+          "createdAt": "2026-12-12T07:08:25.929Z",
+          "finishedAt": "2026-12-12T07:09:00.129Z",
+          "invalidatedAt": "2026-12-12T07:09:24.232Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T373",
+          "commit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+          "at": "2026-12-12T07:10:19.167Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:10:18.498Z",
+              "finishedAt": "2026-12-12T07:10:19.005Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:10:18.498Z",
+          "finishedAt": "2026-12-12T07:10:19.005Z"
+        }
+      ]
+    },
+    {
+      "id": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "group": "beta1212",
+      "taskId": "T375",
+      "tasks": [
+        "T375"
+      ],
+      "lane": null,
+      "owner": "performance",
+      "contributors": [
+        "performance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:09:36.999Z",
+      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
+    },
+    {
+      "id": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "group": "beta1212",
+      "taskId": "T374",
+      "tasks": [
+        "T374"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:10:25.017Z",
+      "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
     }
   ],
   "history": [
@@ -1884,6 +1994,399 @@
       "group": "beta1212",
       "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
       "taskId": "T372",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 936,
+      "at": "2026-12-12T07:06:37.447Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:06:37.108Z",
+            "finishedAt": "2026-12-12T07:06:37.134Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 937,
+      "at": "2026-12-12T07:06:37.858Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "6a0d4536-7714-4fb5-bd4a-e2c8ace04880",
+      "taskId": "T372",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4a518514a289398d2864088e74cf0d779832719a",
+        "integratedAt": "2026-12-12T07:06:37.858Z"
+      }
+    },
+    {
+      "sequence": 938,
+      "at": "2026-12-12T07:08:23.166Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 939,
+      "at": "2026-12-12T07:08:23.989Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+        "submittedBase": "4a518514a289398d2864088e74cf0d779832719a",
+        "submissionId": "c671dfa5-6541-4d20-9456-4efa3dcab05b",
+        "submittedAt": "2026-12-12T07:08:23.989Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T373",
+            "commit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+            "at": "2026-12-12T07:08:23.967Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:08:23.320Z",
+                "finishedAt": "2026-12-12T07:08:23.804Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:08:23.320Z",
+            "finishedAt": "2026-12-12T07:08:23.804Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 940,
+      "at": "2026-12-12T07:08:25.929Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "47c860c3-90aa-4cd5-8f38-51159384f613",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+          "baseCommit": "4a518514a289398d2864088e74cf0d779832719a",
+          "submissionId": "c671dfa5-6541-4d20-9456-4efa3dcab05b",
+          "createdAt": "2026-12-12T07:08:25.929Z"
+        }
+      }
+    },
+    {
+      "sequence": 941,
+      "at": "2026-12-12T07:09:00.129Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T373 at d9b239bf has one error-notice regression. Confirmed the submitted before, after, stale, cancel traces for count, 1200 ms timing, cleanup, empty state, full and reopened invitation and admin action. Independently compared the two refresh callbacks after navigating away and back while offline.",
+        "review": {
+          "id": "47c860c3-90aa-4cd5-8f38-51159384f613",
+          "owner": "uxreview",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T373 at d9b239bf has one error-notice regression. Confirmed the submitted before, after, stale, cancel traces for count, 1200 ms timing, cleanup, empty state, full and reopened invitation and admin action. Independently compared the two refresh callbacks after navigating away and back while offline.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T373 apps/web/src/screens/Rooms.tsx:75,126,157",
+              "message": "After a successful list, fail a refresh, open a room creation form and return without creating it. Both buttons clear the notice but listError.current still contains the failure. All subsequent identical failures return at line 75, so the last stale list (possibly empty or a disabled full invite) looks current indefinitely. Replaying the exact callbacks against this sequence leaves the prior 4a518514 notice visible on the next failure and d9b239bf null. Restore the notice on the next failed refresh when no notice is displayed, while keeping repeated failures from overwriting unrelated active notices. Verify the clear-then-fail case as well as recovery in the isolated fixture."
+            }
+          ],
+          "commit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+          "baseCommit": "4a518514a289398d2864088e74cf0d779832719a",
+          "submissionId": "c671dfa5-6541-4d20-9456-4efa3dcab05b",
+          "createdAt": "2026-12-12T07:08:25.929Z",
+          "finishedAt": "2026-12-12T07:09:00.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 942,
+      "at": "2026-12-12T07:09:24.232Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "47c860c3-90aa-4cd5-8f38-51159384f613",
+            "owner": "uxreview",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T373 at d9b239bf has one error-notice regression. Confirmed the submitted before, after, stale, cancel traces for count, 1200 ms timing, cleanup, empty state, full and reopened invitation and admin action. Independently compared the two refresh callbacks after navigating away and back while offline.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T373 apps/web/src/screens/Rooms.tsx:75,126,157",
+                "message": "After a successful list, fail a refresh, open a room creation form and return without creating it. Both buttons clear the notice but listError.current still contains the failure. All subsequent identical failures return at line 75, so the last stale list (possibly empty or a disabled full invite) looks current indefinitely. Replaying the exact callbacks against this sequence leaves the prior 4a518514 notice visible on the next failure and d9b239bf null. Restore the notice on the next failed refresh when no notice is displayed, while keeping repeated failures from overwriting unrelated active notices. Verify the clear-then-fail case as well as recovery in the isolated fixture."
+              }
+            ],
+            "commit": "d9b239bf9b694b4035c6bec88803c5006906858d",
+            "baseCommit": "4a518514a289398d2864088e74cf0d779832719a",
+            "submissionId": "c671dfa5-6541-4d20-9456-4efa3dcab05b",
+            "createdAt": "2026-12-12T07:08:25.929Z",
+            "finishedAt": "2026-12-12T07:09:00.129Z",
+            "invalidatedAt": "2026-12-12T07:09:24.232Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 943,
+      "at": "2026-12-12T07:09:36.662Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373",
+          "T374",
+          "T375"
+        ]
+      }
+    },
+    {
+      "sequence": 944,
+      "at": "2026-12-12T07:09:36.999Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4f1c067a-09d5-4974-8611-2b408f757704",
+        "group": "beta1212",
+        "taskId": "T375",
+        "tasks": [
+          "T375"
+        ],
+        "lane": null,
+        "owner": "performance",
+        "contributors": [
+          "performance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:09:36.999Z",
+        "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
+      }
+    },
+    {
+      "sequence": 945,
+      "at": "2026-12-12T07:09:44.188Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4f1c067a-09d5-4974-8611-2b408f757704",
+      "taskId": "T375",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 946,
+      "at": "2026-12-12T07:10:18.334Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 947,
+      "at": "2026-12-12T07:10:19.190Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+        "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
+        "submittedAt": "2026-12-12T07:10:19.190Z",
+        "steps": [
+          {
+            "taskId": "T373",
+            "commit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+            "at": "2026-12-12T07:10:19.167Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:10:18.498Z",
+                "finishedAt": "2026-12-12T07:10:19.005Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:10:18.498Z",
+            "finishedAt": "2026-12-12T07:10:19.005Z"
+          }
+        ],
+        "verifiedCommit": "d3546e99b311cbad3b68ace7b559661a676695ff"
+      }
+    },
+    {
+      "sequence": 948,
+      "at": "2026-12-12T07:10:22.133Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "8ac67ed8-e74c-4a8a-956b-39f500a01e22",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+          "baseCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+          "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
+          "createdAt": "2026-12-12T07:10:22.133Z"
+        }
+      }
+    },
+    {
+      "sequence": 949,
+      "at": "2026-12-12T07:10:25.017Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+        "group": "beta1212",
+        "taskId": "T374",
+        "tasks": [
+          "T374"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:10:25.017Z",
+        "startCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6"
+      }
+    },
+    {
+      "sequence": 950,
+      "at": "2026-12-12T07:10:29.921Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "69ed63b8-be6a-47b2-8449-a6419bc9968e",
+      "taskId": "T374",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 951,
+      "at": "2026-12-12T07:10:44.155Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "8ac67ed8-e74c-4a8a-956b-39f500a01e22",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T373 resubmission d3546e99 approved against 72a69592. Replayed the clear-then-fail sequence on both revisions. d9b239bf dropped the warning, d3546e99 restores it and clears it on recovery. Repeated and different poll failures and subsequent success preserved an unrelated message. Checked the renewed mount, five incidental renders, 1200 ms scheduling, roomsStamp, invitation, stale response and cleanup traces.",
+          "findings": [],
+          "commit": "d3546e99b311cbad3b68ace7b559661a676695ff",
+          "baseCommit": "72a69592dcab6f80b1c5a1177491540caa34ecc6",
+          "submissionId": "2b8ee09b-62d3-47bd-9021-70e9d467afc2",
+          "createdAt": "2026-12-12T07:10:22.133Z",
+          "finishedAt": "2026-12-12T07:10:44.155Z"
+        }
+      }
+    },
+    {
+      "sequence": 952,
+      "at": "2026-12-12T07:10:50.199Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "e98f7c1d-e2dc-4518-a0cd-ce6311ecf049",
+      "taskId": "T373",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -80,6 +80,14 @@ export function inviteLink(origin: string, code: string): string {
   return url.toString();
 }
 
+export type RoomList = 'loading' | 'retrying' | RoomSummary[];
+
+/** A failed poll keeps the last successful list, even when it was empty. */
+export function refreshedRoomList(current: RoomList, next: RoomSummary[] | null): RoomList {
+  if (next === null) return current === 'loading' ? 'retrying' : current;
+  return JSON.stringify(current) === JSON.stringify(next) ? current : next;
+}
+
 export interface RoomRowState {
   open: boolean;
   state: string;
