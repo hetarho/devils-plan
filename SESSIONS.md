@@ -198,11 +198,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T402 | work | gusta-session-self-improve-walltone-279e251a | 73e242f83434 | 2026-12-12T12:49Z |
-| T400 | work | gusta-session-self-improve-walltone-279e251a | 10b168559f2d | 2026-12-12T12:50Z |
-| T403 | work | gusta-session-self-improve-walltone-279e251a | d5a16fc620eb | 2026-12-12T12:57Z |
-| T401 | work | gusta-session-self-improve-walltone-279e251a | 742c3face521 | 2026-12-12T12:59Z |
-| T404 | work | gusta-session-self-improve-walltone-279e251a | 81833a470540 | 2026-12-12T13:25Z |
 
 ## log
 - 261212 T404 integrated
