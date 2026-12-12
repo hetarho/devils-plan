@@ -27,6 +27,7 @@
 |---|---|
 | cohesion-261211 | converted@261211 |
 | beta-261212 | converted@261212 |
+| entry-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -41,6 +42,8 @@
 | T371 | Use the listed room admission rule for invitations | ARCH | - | todo | - |
 | T372 | Explain unavailable games with text and accessible descriptions | ARCH | - | todo | - |
 | T373 | Separate pending and empty room lists and stabilize polling | ARCH | T371 | todo | - |
+| T374 | Omit unused outgoing message validation from the web entry | ARCH | - | todo | - |
+| T375 | Limit the sheet to the synchronous animation features it uses | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
