@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T12:01:35.055Z",
-  "sourceCommit": "358be3e93aa37011566163863e30273060ca2e08",
+  "snapshotAt": "2026-12-12T12:49:12.302Z",
+  "sourceCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -40,19 +40,48 @@
       "T396",
       "T397",
       "T398",
-      "T399"
+      "T399",
+      "T400",
+      "T401",
+      "T402",
+      "T403"
     ]
   },
   "summary": {
-    "total": 7,
-    "completed": 7,
-    "remaining": 0,
-    "running": 0,
-    "review": 0,
+    "total": 11,
+    "completed": 8,
+    "remaining": 3,
+    "running": 1,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 0
+    "unassigned": 1
   },
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "T400",
+      "title": "Keep all six illustrated Hidden Word envelopes in reach",
+      "dep": [
+        "T394"
+      ],
+      "status": "reviewing"
+    },
+    {
+      "id": "T401",
+      "title": "Fit the Auction Bingo bid rule beside the coin tray",
+      "dep": [
+        "T393"
+      ],
+      "status": "doing"
+    },
+    {
+      "id": "T403",
+      "title": "Keep the paper puzzle visible on very low landscape screens",
+      "dep": [
+        "T402"
+      ],
+      "status": "todo"
+    }
+  ],
   "attempts": [
     {
       "id": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
@@ -508,6 +537,130 @@
           "finishedAt": "2026-12-12T12:01:15.951Z"
         }
       ]
+    },
+    {
+      "id": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "group": "walltone",
+      "taskId": "T402",
+      "tasks": [
+        "T402"
+      ],
+      "lane": null,
+      "owner": "bench",
+      "contributors": [
+        "bench"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T12:36:18.591Z",
+      "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+      "verifiedCommit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+      "submittedBase": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+      "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
+      "submittedAt": "2026-12-12T12:46:07.558Z",
+      "risk": null,
+      "review": {
+        "id": "82a5c731-191a-4a14-a13a-29c4cdd30403",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T402 94dd53a3의 CSS와 검증 트리가 일치합니다. Chromium과 WebKit 격리 자료를 각각 147건씩 독립 대조해 844×390에서 작업대 281.84×228.98px, 초록 숫자 10.6px, 세로·데스크톱·숨김 상태 유지, 판정 기하와 조작부 가림 및 긴 안내 전환 시 위치 변동 없음을 확인했습니다. 29개 테스트, 타입 검사, 드래그·그립·키보드·버저 기록과 무이미지 테마도 확인했습니다. 498×292 기본 테마의 작업대 높이 0은 변경 전후 동일한 기존 한계입니다.",
+        "findings": [],
+        "commit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+        "baseCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+        "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
+        "createdAt": "2026-12-12T12:46:25.359Z",
+        "finishedAt": "2026-12-12T12:48:28.292Z"
+      },
+      "steps": [
+        {
+          "taskId": "T402",
+          "commit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+          "at": "2026-12-12T12:46:07.535Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T12:46:06.927Z",
+              "finishedAt": "2026-12-12T12:46:07.393Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T12:46:06.927Z",
+          "finishedAt": "2026-12-12T12:46:07.393Z"
+        }
+      ]
+    },
+    {
+      "id": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "group": "walltone",
+      "taskId": "T400",
+      "tasks": [
+        "T400"
+      ],
+      "lane": null,
+      "owner": "envelope",
+      "contributors": [
+        "envelope"
+      ],
+      "status": "reviewing",
+      "reason": null,
+      "createdAt": "2026-12-12T12:36:24.307Z",
+      "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+      "verifiedCommit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+      "submittedBase": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+      "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
+      "submittedAt": "2026-12-12T12:46:52.041Z",
+      "risk": null,
+      "review": {
+        "id": "0997ddf3-f945-41fc-8189-021e1909d4a4",
+        "owner": "artreview",
+        "status": "reviewing",
+        "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+        "baseCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
+        "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
+        "createdAt": "2026-12-12T12:48:53.669Z"
+      },
+      "steps": [
+        {
+          "taskId": "T400",
+          "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+          "at": "2026-12-12T12:46:52.019Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T12:46:51.297Z",
+              "finishedAt": "2026-12-12T12:46:51.865Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T12:46:51.297Z",
+          "finishedAt": "2026-12-12T12:46:51.865Z"
+        }
+      ]
+    },
+    {
+      "id": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "group": "walltone",
+      "taskId": "T401",
+      "tasks": [
+        "T401"
+      ],
+      "lane": null,
+      "owner": "auction",
+      "contributors": [
+        "auction"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T12:46:20.241Z",
+      "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e"
     }
   ],
   "history": [
@@ -1929,6 +2082,369 @@
           ],
           "agentChecks": []
         }
+      }
+    },
+    {
+      "sequence": 1264,
+      "at": "2026-12-12T12:36:18.346Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T393",
+          "T394",
+          "T395",
+          "T396",
+          "T397",
+          "T398",
+          "T399",
+          "T400",
+          "T401",
+          "T402"
+        ]
+      }
+    },
+    {
+      "sequence": 1265,
+      "at": "2026-12-12T12:36:18.592Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+        "group": "walltone",
+        "taskId": "T402",
+        "tasks": [
+          "T402"
+        ],
+        "lane": null,
+        "owner": "bench",
+        "contributors": [
+          "bench"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T12:36:18.591Z",
+        "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e"
+      }
+    },
+    {
+      "sequence": 1266,
+      "at": "2026-12-12T12:36:24.013Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1267,
+      "at": "2026-12-12T12:36:24.307Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+        "group": "walltone",
+        "taskId": "T400",
+        "tasks": [
+          "T400"
+        ],
+        "lane": null,
+        "owner": "envelope",
+        "contributors": [
+          "envelope"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T12:36:24.307Z",
+        "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e"
+      }
+    },
+    {
+      "sequence": 1268,
+      "at": "2026-12-12T12:36:29.401Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1269,
+      "at": "2026-12-12T12:45:37.760Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1270,
+      "at": "2026-12-12T12:46:06.783Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1271,
+      "at": "2026-12-12T12:46:07.559Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+        "submittedBase": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+        "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
+        "submittedAt": "2026-12-12T12:46:07.558Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T402",
+            "commit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+            "at": "2026-12-12T12:46:07.535Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T12:46:06.927Z",
+                "finishedAt": "2026-12-12T12:46:07.393Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T12:46:06.927Z",
+            "finishedAt": "2026-12-12T12:46:07.393Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1272,
+      "at": "2026-12-12T12:46:20.242Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+        "group": "walltone",
+        "taskId": "T401",
+        "tasks": [
+          "T401"
+        ],
+        "lane": null,
+        "owner": "auction",
+        "contributors": [
+          "auction"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T12:46:20.241Z",
+        "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e"
+      }
+    },
+    {
+      "sequence": 1273,
+      "at": "2026-12-12T12:46:25.180Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "a485c94d-2217-414d-8f33-4f37ffa4b399",
+      "taskId": "T401",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1274,
+      "at": "2026-12-12T12:46:25.359Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "82a5c731-191a-4a14-a13a-29c4cdd30403",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+          "baseCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+          "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
+          "createdAt": "2026-12-12T12:46:25.359Z"
+        }
+      }
+    },
+    {
+      "sequence": 1275,
+      "at": "2026-12-12T12:46:51.155Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1276,
+      "at": "2026-12-12T12:46:52.041Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+        "submittedBase": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+        "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
+        "submittedAt": "2026-12-12T12:46:52.041Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T400",
+            "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+            "at": "2026-12-12T12:46:52.019Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T12:46:51.297Z",
+                "finishedAt": "2026-12-12T12:46:51.865Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T12:46:51.297Z",
+            "finishedAt": "2026-12-12T12:46:51.865Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1277,
+      "at": "2026-12-12T12:48:28.292Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "82a5c731-191a-4a14-a13a-29c4cdd30403",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T402 94dd53a3의 CSS와 검증 트리가 일치합니다. Chromium과 WebKit 격리 자료를 각각 147건씩 독립 대조해 844×390에서 작업대 281.84×228.98px, 초록 숫자 10.6px, 세로·데스크톱·숨김 상태 유지, 판정 기하와 조작부 가림 및 긴 안내 전환 시 위치 변동 없음을 확인했습니다. 29개 테스트, 타입 검사, 드래그·그립·키보드·버저 기록과 무이미지 테마도 확인했습니다. 498×292 기본 테마의 작업대 높이 0은 변경 전후 동일한 기존 한계입니다.",
+          "findings": [],
+          "commit": "94dd53a3c6098969e1a75e30e45c6387865f31e5",
+          "baseCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
+          "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
+          "createdAt": "2026-12-12T12:46:25.359Z",
+          "finishedAt": "2026-12-12T12:48:28.292Z"
+        }
+      }
+    },
+    {
+      "sequence": 1278,
+      "at": "2026-12-12T12:48:53.370Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T393",
+          "T394",
+          "T395",
+          "T396",
+          "T397",
+          "T398",
+          "T399",
+          "T400",
+          "T401",
+          "T402",
+          "T403"
+        ]
+      }
+    },
+    {
+      "sequence": 1279,
+      "at": "2026-12-12T12:48:53.669Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "0997ddf3-f945-41fc-8189-021e1909d4a4",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+          "baseCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
+          "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
+          "createdAt": "2026-12-12T12:48:53.669Z"
+        }
+      }
+    },
+    {
+      "sequence": 1280,
+      "at": "2026-12-12T12:49:09.102Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

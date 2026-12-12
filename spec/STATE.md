@@ -48,7 +48,6 @@
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T400 | Keep all six illustrated Hidden Word envelopes in reach | ARCH | T394 | todo | - |
 | T401 | Fit the Auction Bingo bid rule beside the coin tray | ARCH | T393 | todo | - |
-| T402 | Give the Symmetry Puzzle bench the height of a short landscape table | ARCH | T398 | todo | - |
 | T403 | Keep the paper puzzle visible on very low landscape screens | ARCH | T402 | todo | - |
 
 ## work
@@ -59,8 +58,9 @@
 | touch12 | 2 | 4 | 4 | 0 | 0 | 0 | 0 | 2026-12-12T08:23:44.080Z | [history](work/touch12.json) |
 | phase12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-12T08:55:57.956Z | [history](work/phase12.json) |
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
-| walltone | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-12-12T12:01:35.055Z | [history](work/walltone.json) |
+| walltone | 2 | 11 | 8 | 3 | 1 | 1 | 0 | 2026-12-12T12:49:12.302Z | [history](work/walltone.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T400
 - review/cohesion-261211 F14 and F15 wait for the owner

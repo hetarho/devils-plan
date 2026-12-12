@@ -229,3 +229,42 @@
     gap: 3px;
   }
 }
+/* A short, wide bench has room for the dock beside it once two lines of
+   feedback, three 40px rows and their gaps fit. A buzz keeps the buttons still. */
+@container stage (min-width: 480px) and (175px <= height <= 360px) and (min-aspect-ratio: 2/1) {
+  #game .sym-panel:has(.sym-table:not([hidden])) {
+    grid-template:
+      'table head' 36px
+      'table dock' minmax(0, 1fr) / minmax(0, 1fr) clamp(252px, 38cqw, 320px);
+    padding: 4px 8px;
+    gap: 2px 8px;
+  }
+  .sym-panel:has(.sym-table:not([hidden])) .sym-feedback {
+    text-align: center;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  #game .sym-dock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(40px, 44px);
+    align-items: stretch;
+    align-content: space-evenly;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .sym-button {
+    min-height: 40px;
+    height: 100%;
+  }
+  .sym-colors .sym-button {
+    flex: 1;
+    justify-content: center;
+  }
+  .sym-turns {
+    justify-content: space-between;
+  }
+  .sym-turns button {
+    line-height: 1.2;
+  }
+}
