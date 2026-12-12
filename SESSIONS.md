@@ -197,6 +197,7 @@
 | T389 | work | gusta-session-self-improve-phase12-af8b8def | a1653126a57d | 2026-12-12T08:55Z |
 
 ## log
+- 261212 T389 approved /root/ux 815399b1, integrated a1653126. Report and candidate ready. Validation preserved, no product code changes.
 - 261212 T389 integrated
 - 261212 T389 submitted 07f6c31b. Isolated call schedule checked in both completion orders, 12 PNG names unchanged, both targeted CI tests discovered.
 - 261212 Spec 15df7a68. /root/performance phase-frames 2cd4a14f implements T389. Independent /root/ux phase-review. No local E2E. Pure fixture or static check, --list only.
@@ -216,4 +217,3 @@
 - 261212 T386 independently approved by /root/ux and integrated b4b7eac0. T387 submitted 12af347f. Assigned /root/quality touch-trial-review to T387.
 - 261212 T386 integrated
 - 261212 T386 /root/performance submitted 13eca599. T387 /root/visualaudit touch-trial cdbc32ed assigned. Added approved T388 dependent on T385 via configure, spec 355cb364.
-- 261212 gusta-create-task review/ai-seat-261212 start. Rechecked baseline-admin.json at e1542f91: 52/84 cases have no name width, all 12 admin cases at 541px overflow page. Reserve T388 gated on T385.
