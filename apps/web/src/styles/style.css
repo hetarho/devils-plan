@@ -184,6 +184,7 @@ legend { margin-bottom: var(--space-2); }
 #setup-heading { margin: var(--space-1) 0 0; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; }
 .picker-setup .settings-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; }
 .picker-setup .level-summary { --level-lines: 2; }
+.picker-setup .level-more { align-self: stretch; }
 .picker-setup > .primary { position: sticky; bottom: var(--space-3); z-index: 2; justify-self: end; min-width: 180px; margin: 0; box-shadow: 0 8px 20px #000c; }
 @media (max-width: 680px) { .picker-setup > .primary { justify-self: stretch; } }
 /* A short wide window, such as a phone held sideways, puts the game on the left and its settings and start on the
