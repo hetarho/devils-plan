@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:35:00.488Z",
-  "sourceCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+  "snapshotAt": "2026-12-12T07:38:20.551Z",
+  "sourceCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -38,21 +38,14 @@
   },
   "summary": {
     "total": 19,
-    "completed": 18,
-    "remaining": 1,
-    "running": 1,
+    "completed": 19,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T383",
-      "title": "Preserve native card clicks across a same-turn redraw",
-      "dep": [],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
@@ -1200,9 +1193,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:29:57.549Z",
-      "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12"
+      "startCommit": "0426980d6449f6726f44f17696f3c68791eb0c12",
+      "verifiedCommit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+      "submittedBase": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+      "submissionId": "3d76feae-e574-4a9e-bc94-0015c36584f1",
+      "submittedAt": "2026-12-12T07:37:26.762Z",
+      "risk": null,
+      "review": {
+        "id": "2a035650-96b0-4437-aba2-1623bfac371b",
+        "owner": "auditreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T383 a86b6df6. Verified pinned renderer hash, baseline and candidate event recordings from 28 cases in each browser and 40 further mouse/touch sequences. Identical press/update/release detached the button before the native click on baseline. New handling keeps it connected, sends a single accepted action and paints the latest state. No stale send on a changed turn, blocked click, missed drop, cancellation or teardown. Keyboard focus, tap suppression, retry and threshold are preserved. No E2E or test changes. Original CI sequence still requires remote confirmation.",
+        "findings": [],
+        "commit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+        "baseCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+        "submissionId": "3d76feae-e574-4a9e-bc94-0015c36584f1",
+        "createdAt": "2026-12-12T07:37:26.881Z",
+        "finishedAt": "2026-12-12T07:38:10.371Z"
+      },
+      "steps": [
+        {
+          "taskId": "T383",
+          "commit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+          "at": "2026-12-12T07:37:26.741Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T07:37:24.087Z",
+              "finishedAt": "2026-12-12T07:37:26.577Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T07:37:24.087Z",
+          "finishedAt": "2026-12-12T07:37:26.577Z"
+        }
+      ]
     },
     {
       "id": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
@@ -1224,6 +1257,8 @@
       "submittedBase": "0426980d6449f6726f44f17696f3c68791eb0c12",
       "submissionId": "5c0c58f4-513e-4d42-9b45-8728691226e5",
       "submittedAt": "2026-12-12T07:34:00.256Z",
+      "integratedCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+      "integratedAt": "2026-12-12T07:35:03.473Z",
       "risk": null,
       "review": {
         "id": "1bdd41df-a7a0-4a84-954f-075e12ddfc0b",
@@ -1257,6 +1292,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T07:33:59.630Z",
           "finishedAt": "2026-12-12T07:34:00.088Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:35:03.083Z",
+          "finishedAt": "2026-12-12T07:35:03.100Z"
         }
       ]
     }
@@ -4969,6 +5011,154 @@
       "group": "beta1212",
       "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
       "taskId": "T384",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1045,
+      "at": "2026-12-12T07:35:03.215Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:35:03.083Z",
+            "finishedAt": "2026-12-12T07:35:03.100Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1046,
+      "at": "2026-12-12T07:35:03.473Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "5a02eea0-a759-4312-afc0-e2708bd5bf64",
+      "taskId": "T384",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+        "integratedAt": "2026-12-12T07:35:03.473Z"
+      }
+    },
+    {
+      "sequence": 1047,
+      "at": "2026-12-12T07:37:23.930Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1048,
+      "at": "2026-12-12T07:37:26.762Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+        "submittedBase": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+        "submissionId": "3d76feae-e574-4a9e-bc94-0015c36584f1",
+        "submittedAt": "2026-12-12T07:37:26.762Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T383",
+            "commit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+            "at": "2026-12-12T07:37:26.741Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T07:37:24.087Z",
+                "finishedAt": "2026-12-12T07:37:26.577Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T07:37:24.087Z",
+            "finishedAt": "2026-12-12T07:37:26.577Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1049,
+      "at": "2026-12-12T07:37:26.881Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2a035650-96b0-4437-aba2-1623bfac371b",
+          "owner": "auditreview",
+          "status": "reviewing",
+          "commit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+          "baseCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+          "submissionId": "3d76feae-e574-4a9e-bc94-0015c36584f1",
+          "createdAt": "2026-12-12T07:37:26.881Z"
+        }
+      }
+    },
+    {
+      "sequence": 1050,
+      "at": "2026-12-12T07:38:10.372Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2a035650-96b0-4437-aba2-1623bfac371b",
+          "owner": "auditreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T383 a86b6df6. Verified pinned renderer hash, baseline and candidate event recordings from 28 cases in each browser and 40 further mouse/touch sequences. Identical press/update/release detached the button before the native click on baseline. New handling keeps it connected, sends a single accepted action and paints the latest state. No stale send on a changed turn, blocked click, missed drop, cancellation or teardown. Keyboard focus, tap suppression, retry and threshold are preserved. No E2E or test changes. Original CI sequence still requires remote confirmation.",
+          "findings": [],
+          "commit": "a86b6df6b3d6080c0d27454f9a3f1fe11eb767ca",
+          "baseCommit": "fe33293ad1e2a4ac17ff4750cf07f6fe2ec792db",
+          "submissionId": "3d76feae-e574-4a9e-bc94-0015c36584f1",
+          "createdAt": "2026-12-12T07:37:26.881Z",
+          "finishedAt": "2026-12-12T07:38:10.371Z"
+        }
+      }
+    },
+    {
+      "sequence": 1051,
+      "at": "2026-12-12T07:38:17.798Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "92e3f223-662b-4f8b-a38a-42257e663341",
+      "taskId": "T383",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -38,13 +38,12 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T383 | Preserve native card clicks across a same-turn redraw | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
-| beta1212 | 2 | 19 | 18 | 1 | 1 | 0 | 0 | 2026-12-12T07:35:00.488Z | [history](work/beta1212.json) |
+| beta1212 | 2 | 19 | 19 | 0 | 0 | 0 | 0 | 2026-12-12T07:38:20.551Z | [history](work/beta1212.json) |
 
 ## next
 - inspect work board for remaining tasks
