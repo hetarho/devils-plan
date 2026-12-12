@@ -193,10 +193,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T386 | work | gusta-session-self-improve-touch12-02f46bca | b4b7eac0b075 | 2026-12-12T08:13Z |
-| T385 | work | gusta-session-self-improve-touch12-02f46bca | ef0ef2282c17 | 2026-12-12T08:16Z |
-| T387 | work | gusta-session-self-improve-touch12-02f46bca | a3845d372ce8 | 2026-12-12T08:17Z |
-| T388 | work | gusta-session-self-improve-touch12-02f46bca | f37201eb720f | 2026-12-12T08:23Z |
 
 ## log
 - 261212 T388 approved by /root/ux, integrated f37201eb. Four independently approved units complete, lint and diff clear. Preparing candidate.
