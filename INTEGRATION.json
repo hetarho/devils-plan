@@ -5577,7 +5577,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 48968
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "ed92717aa0ea62133ecad4a5a1b51d029fa702d8",
     "cohort": [
@@ -5681,14 +5681,95 @@
     "at": "2026-12-12T13:25:55.050Z",
     "deadline": "2026-12-12T14:25:44.618Z",
     "candidate": "362782c628ad3b328e680f70729eedde4fe3fa38",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 110093,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "ed92717aa0ea62133ecad4a5a1b51d029fa702d8",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "362782c628ad3b328e680f70729eedde4fe3fa38",
+        "tree": "a9a2d714cdfa4023c5ce651e4bfa2cc56219f51a",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-b1c36347-9654-420f-9ed3-8235f2cc52ae.log",
+        "tail": [
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "(node:62298) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "",
+          " Test Files  133 passed | 16 skipped (149)",
+          "      Tests  1588 passed | 20 skipped (1608)",
+          "   Start at  22:26:52",
+          "   Duration  65.60s (tests 84%, import 13%, transform 2%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "362782c628ad3b328e680f70729eedde4fe3fa38",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 110093,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "ed92717aa0ea62133ecad4a5a1b51d029fa702d8",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "362782c628ad3b328e680f70729eedde4fe3fa38",
+            "tree": "a9a2d714cdfa4023c5ce651e4bfa2cc56219f51a",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-b1c36347-9654-420f-9ed3-8235f2cc52ae.log",
+            "tail": [
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "(node:62298) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "",
+              " Test Files  133 passed | 16 skipped (149)",
+              "      Tests  1588 passed | 20 skipped (1608)",
+              "   Start at  22:26:52",
+              "   Duration  65.60s (tests 84%, import 13%, transform 2%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-12T13:27:59.567Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-9cf272e7-2b15-4513-a8bd-8a313a38a2de",
     "branch": "integration/9cf272e7-2b15-4513-a8bd-8a313a38a2de",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
