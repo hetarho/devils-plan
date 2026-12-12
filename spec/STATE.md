@@ -30,6 +30,7 @@
 | entry-261212 | converted@261212 |
 | controls-261212 | converted@261212 |
 | room-cost-261212 | converted@261212 |
+| lobby-focus-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -52,6 +53,7 @@
 | T379 | Use the full height of the picker details control | ARCH | T376 | todo | - |
 | T380 | Avoid repeated participant lookups while building a match view | ARCH | - | todo | - |
 | T381 | Build room summaries from a single store snapshot | ARCH | - | todo | - |
+| T382 | Keep the lobby difficulty focus outline visible | ARCH | T379 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
