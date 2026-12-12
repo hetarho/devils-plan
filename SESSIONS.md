@@ -194,6 +194,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 gusta-create-task done e1542f91. touch12 workers /root/ciworker touch-selects T385 59815c85, /root/performance touch-particles T386 e60f8bb4. Native submit only, independent review all.
 - 261212 gusta-create-task review/touch-261212 start. Verified /root/selectscout and /root/motionaudit evidence at 64ad35b. T385–T387 reserved.
 - 261212 Follow-up within the 23:00 KST local delegation. Deployed WebKit comparison revealed native select heights 20–29px. Read-only scouts /root/selectscout and /root/motionaudit assigned at 64ad35b6.
 - 261212 beta1212 done T366–384, landed/pushed ec19a474. pnpm test 1581 pass 20 skipped. CI/CD 48948335658, E2E 48948335666 both green. Report 64ad35b6.
@@ -213,4 +214,3 @@
 - 261212 T379 integrated
 - 261212 T377 integrated 508acffb, T378 62e94c22 integrated fff53f7b, T379 submitted e1a1215c, T381 ciworker 4ad729c1 assigned.
 - 261212 T378 integrated
-- 261212 T377 integrated
