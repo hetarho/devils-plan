@@ -28,6 +28,7 @@
 | cohesion-261211 | converted@261211 |
 | beta-261212 | converted@261212 |
 | entry-261212 | converted@261212 |
+| controls-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -35,6 +36,10 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T374 | Omit unused outgoing message validation from the web entry | ARCH | - | todo | - |
+| T376 | Fit full occupancy and status in compact room rows | ARCH | - | todo | - |
+| T377 | Give editable workspace fields a visible boundary | ARCH | - | todo | - |
+| T378 | Keep lobby copy feedback consistent with the latest attempt | ARCH | - | todo | - |
+| T379 | Use the full height of the picker details control | ARCH | T376 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
