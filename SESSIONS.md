@@ -196,8 +196,10 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T390 | work | gusta-session-self-improve-visit12-9f59f7df | b81d706b67d0 | 2026-12-12T09:23Z |
+| T392 | work | gusta-session-self-improve-visit12-9f59f7df | dd0f08d16dcd | 2026-12-12T09:26Z |
 
 ## log
+- 261212 T392 integrated
 - 261212 T390 approved by /root/quality and integrated b81d706b. T392 submitted e4440caf. Independent /root/ux visit-room-review checks T392.
 - 261212 T390 integrated
 - 261212 T390 submitted 981c26a6. /root/visualaudit visit-room 522cb8ac assigned T392 isolated real rows and described-by accessibility proof.
@@ -217,4 +219,3 @@
 - 261212 T388 integrated
 - 261212 T388 submitted f50c218c, awaiting independent review. Gallery now 20 images and 10 anchors verified offline at 5 viewport sizes in two engines.
 - 261212 Independent reviewer /root/ux touch-seat-review for T388 154ba47d.
-- 261212 T387 independently approved by /root/quality and integrated a3845d37. /root/selectscout reports distinct production labels and preserved native keyboard controls in practice picker. No new proposal.
