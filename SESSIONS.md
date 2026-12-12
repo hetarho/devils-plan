@@ -210,6 +210,7 @@
 | T382 | work | gusta-session-self-improve-beta1212-82fbfdf7 | 65154d8c4ab5 | 2026-12-12T07:28Z |
 
 ## log
+- 261212 T384 62b4f7fb submitted. T383 baseline reproduced in an isolated match renderer on both engines. Browser CI remains required.
 - 261212 T383 performance 92e3f223, T384 ciworker 5a02eea0, auditreview independent verification. CI failure traces archived in local runtime for this session.
 - 261212 T382 approved b5b133c9 integrated 65154d8c. Verified /root/quality WebKit traces from 48943605803. gusta-create-task review/webkit-261212 start.
 - 261212 T382 integrated
@@ -229,4 +230,3 @@
 - 261212 T375 approved 86f25aaa integrated c4b82a15. T374 approved d3a7a5a5 integrated 57a4dd1b. ciworker T376 a9a04b7d, performance T377 80552a2d, uxreview. /root/quality finished 3 proposals. gusta-create-task review/room-cost-261212 start.
 - 261212 T374 integrated
 - 261212 T375 integrated
-- 261212 gusta-create-task review/controls-261212 start. /root/visualaudit returned four findings at 23f4bc2e. Verify mobile geometry and contrast before any style edit.
