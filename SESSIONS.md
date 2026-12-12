@@ -183,6 +183,7 @@
 - 261212 decided review/entry-261212: Measured 4a518514 entry includes unused outgoing schema and gestures → adopt F2 and F3 only with per-unit reduction, no extra requests and unchanged validation and UI (alt: lazy room split rejected to preserve seat recovery).
 - 261212 decided review/controls-261212: Verified interface issues F1–F4 → scoped compact row tracks and field contrast, copy outcome, picker details target, contingent on reproduction at task stage (alt: global grid or palette changes). Preserve layout and actions elsewhere.
 - 261212 decided review/room-cost-261212: Direct performance delegation → F1 F2 bounded per-view and per-poll lookups with exact output equality (alt: cross-request cache with invalidation risk). T380 T381 only.
+- 261212 parked review/room-cost-261212 ARCH-8: F3: unexpected error in a disconnected seat action may bypass cleanup. Confirm whether to close only the affected room without results under ARCH-8 or keep current policy.
 
 ## unlanded
 | id | tag | branch | commit | at |
