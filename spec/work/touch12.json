@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:16:35.689Z",
-  "sourceCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+  "snapshotAt": "2026-12-12T08:17:52.176Z",
+  "sourceCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8",
   "group": {
     "id": "touch12",
     "branch": "gusta-session-self-improve-touch12-02f46bca",
@@ -23,27 +23,21 @@
   },
   "summary": {
     "total": 4,
-    "completed": 2,
-    "remaining": 2,
-    "running": 0,
-    "review": 1,
+    "completed": 3,
+    "remaining": 1,
+    "running": 1,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T387",
-      "title": "Reclaim the hidden trial icon column in plain themes",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T388",
       "title": "Keep AI choices and remove controls inside the lobby seat",
       "dep": [
         "T385"
       ],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -67,6 +61,8 @@
       "submittedBase": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
       "submissionId": "ce1aad44-eef2-47d7-964c-1b5c36047cdd",
       "submittedAt": "2026-12-12T08:15:43.994Z",
+      "integratedCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8",
+      "integratedAt": "2026-12-12T08:16:40.711Z",
       "risk": null,
       "review": {
         "id": "2297f660-73d6-4c16-8093-5c90eabd1070",
@@ -100,6 +96,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T08:15:43.237Z",
           "finishedAt": "2026-12-12T08:15:43.793Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T08:16:40.160Z",
+          "finishedAt": "2026-12-12T08:16:40.183Z"
         }
       ]
     },
@@ -180,7 +183,7 @@
       "contributors": [
         "touch-trial"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T08:12:17.407Z",
       "startCommit": "355cb364a999209d56508697ccf9a2317f8145b0",
@@ -192,11 +195,15 @@
       "review": {
         "id": "bfb573e4-84f3-4938-9b79-f6fb99105e7c",
         "owner": "touch-trial-review",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T387 is confined to decorative trial styling in image-free themes. Verified both CSS and probe hashes and checked all 24 before/after pairs against logs. Both engines gain 64 px at all three viewport widths in terminal and editor without icon boxes, running icon animation, overflow or button overlap. Default appearance is restored. The isolated mock session validates the action and visibility condition. The verified submission includes typecheck.",
+        "findings": [],
         "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
         "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
         "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
-        "createdAt": "2026-12-12T08:16:32.799Z"
+        "createdAt": "2026-12-12T08:16:32.799Z",
+        "finishedAt": "2026-12-12T08:17:40.226Z"
       },
       "steps": [
         {
@@ -219,6 +226,22 @@
           "finishedAt": "2026-12-12T08:15:32.910Z"
         }
       ]
+    },
+    {
+      "id": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "group": "touch12",
+      "taskId": "T388",
+      "tasks": [
+        "T388"
+      ],
+      "lane": null,
+      "owner": "touch-seat",
+      "contributors": [
+        "touch-seat"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T08:16:47.071Z",
+      "startCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8"
     }
   ],
   "history": [
@@ -723,6 +746,118 @@
       "group": "touch12",
       "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
       "taskId": "T385",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1117,
+      "at": "2026-12-12T08:16:40.346Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T08:16:40.160Z",
+            "finishedAt": "2026-12-12T08:16:40.183Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1118,
+      "at": "2026-12-12T08:16:40.711Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "59815c85-354c-43fb-a889-3adcf1c7dc29",
+      "taskId": "T385",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8",
+        "integratedAt": "2026-12-12T08:16:40.711Z"
+      }
+    },
+    {
+      "sequence": 1119,
+      "at": "2026-12-12T08:16:47.071Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+        "group": "touch12",
+        "taskId": "T388",
+        "tasks": [
+          "T388"
+        ],
+        "lane": null,
+        "owner": "touch-seat",
+        "contributors": [
+          "touch-seat"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:16:47.071Z",
+        "startCommit": "ef0ef2282c17f8d47cbf416eebfd58c53bce6ed8"
+      }
+    },
+    {
+      "sequence": 1120,
+      "at": "2026-12-12T08:16:53.354Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "154ba47d-11ad-438e-a8e4-17f98c5e7923",
+      "taskId": "T388",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1121,
+      "at": "2026-12-12T08:17:40.226Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "bfb573e4-84f3-4938-9b79-f6fb99105e7c",
+          "owner": "touch-trial-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T387 is confined to decorative trial styling in image-free themes. Verified both CSS and probe hashes and checked all 24 before/after pairs against logs. Both engines gain 64 px at all three viewport widths in terminal and editor without icon boxes, running icon animation, overflow or button overlap. Default appearance is restored. The isolated mock session validates the action and visibility condition. The verified submission includes typecheck.",
+          "findings": [],
+          "commit": "12af347f58ed3f10db0f08f0eacd0503a8a8670f",
+          "baseCommit": "b4b7eac0b075167a676fd2a6e86c99d28b265aeb",
+          "submissionId": "9bc7ec26-89a6-4c63-9b00-b4bc9403caee",
+          "createdAt": "2026-12-12T08:16:32.799Z",
+          "finishedAt": "2026-12-12T08:17:40.226Z"
+        }
+      }
+    },
+    {
+      "sequence": 1122,
+      "at": "2026-12-12T08:17:49.197Z",
+      "type": "attempt",
+      "group": "touch12",
+      "attemptId": "cdbc32ed-c0d6-4327-838c-ed0520a63a7c",
+      "taskId": "T387",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

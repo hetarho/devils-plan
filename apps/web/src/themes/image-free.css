@@ -10,11 +10,19 @@
 }
 
 :root[data-image-free]
-  :is(.mode-card .sprite, .mode-note .sprite, .tour-emblem, .tour-trophy, .tour-kind-icon) {
+  :is(
+    .mode-card .sprite,
+    .mode-note .sprite,
+    .tour-emblem,
+    .tour-trophy,
+    .tour-kind-icon,
+    .tour-trial-icon
+  ) {
   display: none;
 }
 
-:root[data-image-free] :is(.picker-game, .mode-card, .tour-stage:has(.tour-stage-body)) {
+:root[data-image-free]
+  :is(.picker-game, .mode-card, .tour-stage:has(.tour-stage-body), .tour-trial) {
   grid-template-columns: minmax(0, 1fr);
 }
 

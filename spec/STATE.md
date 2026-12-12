@@ -40,7 +40,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T387 | Reclaim the hidden trial icon column in plain themes | ARCH | - | todo | - |
 | T388 | Keep AI choices and remove controls inside the lobby seat | ARCH | T385 | todo | - |
 
 ## work
@@ -48,7 +47,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
 | beta1212 | 2 | 19 | 19 | 0 | 0 | 0 | 0 | 2026-12-12T07:39:11.864Z | [history](work/beta1212.json) |
-| touch12 | 2 | 4 | 2 | 2 | 0 | 1 | 0 | 2026-12-12T08:16:35.689Z | [history](work/touch12.json) |
+| touch12 | 2 | 4 | 3 | 1 | 1 | 0 | 0 | 2026-12-12T08:17:52.176Z | [history](work/touch12.json) |
 
 ## next
 - inspect work board for remaining tasks
