@@ -272,13 +272,16 @@ function RoomRow({
   onClose: (item: RoomSummary) => void;
 }) {
   const { open, state } = roomRowState(item);
+  const codeId = `room-code-${item.code}`;
   const mode = item.mode ? MODE_BY_ID.get(item.mode) : undefined;
   return (
     <div className={admin ? 'room-row admin' : 'room-row'}>
       <span className="room-title">
         {item.title}
         {mode && <span className="room-mode">{mode.name}</span>}
-        <span className="row-code">{item.code}</span>
+        <span id={codeId} className="row-code">
+          {item.code}
+        </span>
       </span>
       <span className="occupancy">{`${String(item.players)} / ${String(item.capacity)}명`}</span>
       <span className={open ? 'room-status open' : 'room-status'}>{state}</span>
@@ -288,6 +291,7 @@ function RoomRow({
         data-join={item.code}
         disabled={!open || busy}
         aria-label={`${item.title} 입장`}
+        aria-describedby={codeId}
         onClick={() => void onJoin(item.code)}
       >
         입장
@@ -298,6 +302,7 @@ function RoomRow({
           className="frame secondary close-room-button"
           data-close={item.code}
           aria-label={`${item.title} 강제 종료`}
+          aria-describedby={codeId}
           onClick={() => {
             onClose(item);
           }}
