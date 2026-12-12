@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:25:15.184Z",
-  "sourceCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+  "snapshotAt": "2026-12-12T07:25:57.523Z",
+  "sourceCommit": "fbe9299cdb47b6c57c19f8ea5c961dface482957",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -36,20 +36,14 @@
   },
   "summary": {
     "total": 17,
-    "completed": 15,
-    "remaining": 2,
+    "completed": 16,
+    "remaining": 1,
     "running": 1,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T381",
-      "title": "Build room summaries from a single store snapshot",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T382",
       "title": "Keep the lobby difficulty focus outline visible",
@@ -1019,6 +1013,8 @@
       "submittedBase": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
       "submissionId": "7c575f2e-b633-4047-b71d-3fce15a5e488",
       "submittedAt": "2026-12-12T07:24:00.036Z",
+      "integratedCommit": "fbe9299cdb47b6c57c19f8ea5c961dface482957",
+      "integratedAt": "2026-12-12T07:25:19.438Z",
       "risk": null,
       "review": {
         "id": "cce63c77-3dc0-44b2-9d45-325b047e3495",
@@ -1053,6 +1049,13 @@
           "startedAt": "2026-12-12T07:23:55.648Z",
           "finishedAt": "2026-12-12T07:23:59.869Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:25:18.623Z",
+          "finishedAt": "2026-12-12T07:25:18.653Z"
+        }
       ]
     },
     {
@@ -1067,7 +1070,7 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:22:33.804Z",
       "startCommit": "fff53f7b75161f5e4e2b16f1cbc9c353ae2f02b5",
@@ -1079,11 +1082,15 @@
       "review": {
         "id": "63ce01a4-15d9-4002-b51e-4e24d465364a",
         "owner": "auditreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T381 5cfd0e4f. Verified both pinned lobby source hashes against the paired fixture and checked all 300 byte-identical output pairs for newest-first order and no practice rows or private fields. The store captures once per list with one clock read and common idle logic. Exactly 12 hours remains, +1 ms expires in original order, preserving timer and persistent-store deletion. Existing affected tests and typecheck recorded. No contract or coupling issue.",
+        "findings": [],
         "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
         "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
         "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
-        "createdAt": "2026-12-12T07:25:11.797Z"
+        "createdAt": "2026-12-12T07:25:11.797Z",
+        "finishedAt": "2026-12-12T07:25:44.311Z"
       },
       "steps": [
         {
@@ -4354,6 +4361,79 @@
       "group": "beta1212",
       "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
       "taskId": "T380",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1022,
+      "at": "2026-12-12T07:25:18.888Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:25:18.623Z",
+            "finishedAt": "2026-12-12T07:25:18.653Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1023,
+      "at": "2026-12-12T07:25:19.438Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f665b555-e4e9-4a15-ab7a-ce7e58e65e70",
+      "taskId": "T380",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "fbe9299cdb47b6c57c19f8ea5c961dface482957",
+        "integratedAt": "2026-12-12T07:25:19.438Z"
+      }
+    },
+    {
+      "sequence": 1024,
+      "at": "2026-12-12T07:25:44.312Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "63ce01a4-15d9-4002-b51e-4e24d465364a",
+          "owner": "auditreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T381 5cfd0e4f. Verified both pinned lobby source hashes against the paired fixture and checked all 300 byte-identical output pairs for newest-first order and no practice rows or private fields. The store captures once per list with one clock read and common idle logic. Exactly 12 hours remains, +1 ms expires in original order, preserving timer and persistent-store deletion. Existing affected tests and typecheck recorded. No contract or coupling issue.",
+          "findings": [],
+          "commit": "5cfd0e4f18b3146666e28899e80d524473dec0ef",
+          "baseCommit": "2e6481a8451682763e03fdfecdb7eb7821f11d99",
+          "submissionId": "a43e0c13-ba92-4b78-8200-7cdb7b210c2b",
+          "createdAt": "2026-12-12T07:25:11.797Z",
+          "finishedAt": "2026-12-12T07:25:44.311Z"
+        }
+      }
+    },
+    {
+      "sequence": 1025,
+      "at": "2026-12-12T07:25:55.094Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "4ad729c1-6ede-4a24-aedc-3537a2332010",
+      "taskId": "T381",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

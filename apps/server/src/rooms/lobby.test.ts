@@ -281,15 +281,18 @@ describe('room lifetime', () => {
   it('removes a room 12 hours after its last change', () => {
     const { lobby, clock, store } = setup();
     const quiet = lobby.create({ title: '조용', name: '호스트' }, PHONE);
+    const practice = lobby.create({ title: '연습', name: '나', mode: 'practice' }, LAPTOP);
     const busy = lobby.create({ title: '바쁨', name: '호스트' }, PHONE);
     clock.advance(ROOM_LIMITS.idleMs - 1000);
     lobby.setSeat(busy, { slot: 2, occupied: true });
     clock.advance(1000);
     // Exactly 12 hours idle stays, as the legacy server removes only past the lifetime.
     expect(lobby.list().map((room) => room.title)).toEqual(['바쁨', '조용']);
+    expect(store.get(practice.room.code)).toBeDefined();
     clock.advance(1);
     expect(lobby.list().map((room) => room.title)).toEqual(['바쁨']);
     expect(store.get(quiet.room.code)).toBeUndefined();
+    expect(store.get(practice.room.code)).toBeUndefined();
     expect(refusal(() => lobby.resume(quiet.room.code, quiet.token, PHONE))[0]).toBe(404);
     clock.advance(ROOM_LIMITS.idleMs - 1001);
     expect(lobby.list()).toHaveLength(1);
