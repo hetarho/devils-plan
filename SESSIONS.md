@@ -198,6 +198,7 @@
 | T393 | work | gusta-session-self-improve-walltone-279e251a | 0679f04c2c3c | 2026-12-12T10:40Z |
 
 ## log
+- 261212 T396 integrated 8b2dba75 after /root/artreview 206c4333. T398 assigned 3ad5fd7e /root/symmetry. T393 3543d605 review 86381b6c passed. WebKit 31 + nested 5 reference fixtures captured before T393.
 - 261212 T393 integrated
 - 261212 T396 integrated
 - 261212 T396 0ecb4096 submitted by /root/vaultart for independent /root/artreview. T394 c63ab0d2 dispatched to /root/cards. Initial 31-game seeded comparison prepared by /root/tables.
@@ -217,4 +218,3 @@
 - 261212 T391 P2 fixed and resubmitted d39ab4ce. 16 return cases across seats and browsers, retested other geometry and input scenarios.
 - 261212 Independent fresh reviewer /root/ux visit-recheck for new T391 submission only.
 - 261212 T391 d090dc1c P2 changes_requested 5ab8fb83 by /root/quality. Space held through focus-away, seat update and focus-back can suppress a fresh activation. /root/ciworker to resume d6ed5fe6 and submit for fresh review.
-- 261212 T392 approved by /root/ux integrated dd0f08d1. T391 stable node reproduced stale Space and pointer release. Require preserving original activation intent without stale canceled presses.
