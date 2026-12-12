@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:47:56.636Z",
-  "sourceCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+  "snapshotAt": "2026-12-12T11:04:40.923Z",
+  "sourceCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -25,22 +25,14 @@
   },
   "summary": {
     "total": 6,
-    "completed": 4,
-    "remaining": 2,
-    "running": 1,
+    "completed": 5,
+    "remaining": 1,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T395",
-      "title": "Illustrate paper, pieces, fences and equation tiles",
-      "dep": [
-        "T394"
-      ],
-      "status": "doing"
-    },
     {
       "id": "T397",
       "title": "Connect room objects and ballot choices to their playable states",
@@ -267,6 +259,8 @@
       "submittedBase": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
       "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
       "submittedAt": "2026-12-12T10:46:53.624Z",
+      "integratedCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+      "integratedAt": "2026-12-12T10:47:59.877Z",
       "risk": null,
       "review": {
         "id": "2634788e-8098-4109-af19-b9d79de094e8",
@@ -301,6 +295,13 @@
           "startedAt": "2026-12-12T10:46:52.957Z",
           "finishedAt": "2026-12-12T10:46:53.451Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T10:47:59.404Z",
+          "finishedAt": "2026-12-12T10:47:59.433Z"
+        }
       ]
     },
     {
@@ -315,9 +316,49 @@
       "contributors": [
         "puzzle"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T10:46:18.594Z",
-      "startCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c"
+      "startCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+      "verifiedCommit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+      "submittedBase": "6336f32a268f09f4fe84d0691247ce5dad026580",
+      "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
+      "submittedAt": "2026-12-12T11:03:36.131Z",
+      "risk": null,
+      "review": {
+        "id": "e819e918-ccc9-413a-ad51-394c5daebcb1",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T395 retains the tested source tree and existing actions. Inspected the 16 atlas frames, seven game families, embedded paper and vault boards, compact and wide clues, route case, holes, signals, rails and drag images. Recomputed the fixture comparisons for Chromium and WebKit, confirming unchanged bounds, hit targets, scrolling, action payloads and no active image-free atlas. The existing WebKit observer warnings and small-screen scrolling are documented. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+        "baseCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+        "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
+        "createdAt": "2026-12-12T11:03:37.158Z",
+        "finishedAt": "2026-12-12T11:04:29.243Z"
+      },
+      "steps": [
+        {
+          "taskId": "T395",
+          "commit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+          "at": "2026-12-12T11:03:36.108Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T11:03:35.259Z",
+              "finishedAt": "2026-12-12T11:03:35.839Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T11:03:35.259Z",
+          "finishedAt": "2026-12-12T11:03:35.839Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1108,6 +1149,154 @@
       "group": "walltone",
       "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
       "taskId": "T398",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1234,
+      "at": "2026-12-12T10:47:59.552Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T10:47:59.404Z",
+            "finishedAt": "2026-12-12T10:47:59.433Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1235,
+      "at": "2026-12-12T10:47:59.877Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+        "integratedAt": "2026-12-12T10:47:59.877Z"
+      }
+    },
+    {
+      "sequence": 1236,
+      "at": "2026-12-12T11:03:35.084Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1237,
+      "at": "2026-12-12T11:03:36.131Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+        "submittedBase": "6336f32a268f09f4fe84d0691247ce5dad026580",
+        "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
+        "submittedAt": "2026-12-12T11:03:36.131Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T395",
+            "commit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+            "at": "2026-12-12T11:03:36.108Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T11:03:35.259Z",
+                "finishedAt": "2026-12-12T11:03:35.839Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T11:03:35.259Z",
+            "finishedAt": "2026-12-12T11:03:35.839Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1238,
+      "at": "2026-12-12T11:03:37.158Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e819e918-ccc9-413a-ad51-394c5daebcb1",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+          "baseCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+          "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
+          "createdAt": "2026-12-12T11:03:37.158Z"
+        }
+      }
+    },
+    {
+      "sequence": 1239,
+      "at": "2026-12-12T11:04:29.243Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e819e918-ccc9-413a-ad51-394c5daebcb1",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T395 retains the tested source tree and existing actions. Inspected the 16 atlas frames, seven game families, embedded paper and vault boards, compact and wide clues, route case, holes, signals, rails and drag images. Recomputed the fixture comparisons for Chromium and WebKit, confirming unchanged bounds, hit targets, scrolling, action payloads and no active image-free atlas. The existing WebKit observer warnings and small-screen scrolling are documented. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "3bb1068bc413cbb39ec6f3f96dad66ac14f88af9",
+          "baseCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+          "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
+          "createdAt": "2026-12-12T11:03:37.158Z",
+          "finishedAt": "2026-12-12T11:04:29.243Z"
+        }
+      }
+    },
+    {
+      "sequence": 1240,
+      "at": "2026-12-12T11:04:38.144Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
