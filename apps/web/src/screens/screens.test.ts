@@ -81,6 +81,20 @@ describe('room list', () => {
     );
   });
 
+  it('keeps a full lobby invite disabled until a seat opens', () => {
+    const room = {
+      code: '123456',
+      title: '우리 방',
+      stage: 'lobby' as const,
+      players: 4,
+      capacity: 4,
+    };
+    expect(inviteState([room], room.code)).toEqual({ title: room.title, disabled: true });
+    const available = { ...room, players: 3 };
+    expect(inviteState([available], room.code).disabled).toBe(false);
+    expect(inviteState([{ ...available, stage: 'finished' }], room.code).disabled).toBe(true);
+  });
+
   it('reads the invited room from the link and names it from the list', () => {
     expect(inviteFromSearch('?room=123456')).toBe('123456');
     expect(inviteFromSearch('?room=12345')).toBeNull();

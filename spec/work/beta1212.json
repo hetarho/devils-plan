@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:03:34.449Z",
-  "sourceCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+  "snapshotAt": "2026-12-12T07:04:02.830Z",
+  "sourceCommit": "7d14a56f5f5c951149e5c0ced6dad32131ce0c1d",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -27,20 +27,14 @@
   },
   "summary": {
     "total": 8,
-    "completed": 5,
-    "remaining": 3,
+    "completed": 6,
+    "remaining": 2,
     "running": 1,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T371",
-      "title": "Use the listed room admission rule for invitations",
-      "dep": [],
-      "status": "reviewing"
-    },
     {
       "id": "T372",
       "title": "Explain unavailable games with text and accessible descriptions",
@@ -337,6 +331,8 @@
       "submittedBase": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
       "submissionId": "2dc0e499-d453-4ff8-ab24-33c670d5da39",
       "submittedAt": "2026-12-12T07:02:44.111Z",
+      "integratedCommit": "7d14a56f5f5c951149e5c0ced6dad32131ce0c1d",
+      "integratedAt": "2026-12-12T07:03:37.415Z",
       "risk": null,
       "review": {
         "id": "5e7af3e0-4a00-4d6a-b205-60b7881d8230",
@@ -371,6 +367,13 @@
           "startedAt": "2026-12-12T07:02:38.706Z",
           "finishedAt": "2026-12-12T07:02:43.892Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T07:03:37.026Z",
+          "finishedAt": "2026-12-12T07:03:37.041Z"
+        }
       ]
     },
     {
@@ -385,7 +388,7 @@
       "contributors": [
         "ciworker"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:01:00.960Z",
       "startCommit": "a394bdcacff5bdb11589a8fd2ca123782f9c0b66",
@@ -397,11 +400,15 @@
       "review": {
         "id": "9950f450-d316-402d-b011-18ea47da06b5",
         "owner": "uxreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T371 at ab40126f approved. Compared inviteState and roomRowState against 19b26d39 in 760 synthetic combinations. Only full listed lobbies changed. The matching invitation re-enables after a seat opens, and unknown codes, titles, existing rows, practice exclusions and server decisions are preserved. Checked the regression cases and the consuming buttons.",
+        "findings": [],
         "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
         "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
         "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
-        "createdAt": "2026-12-12T07:03:29.927Z"
+        "createdAt": "2026-12-12T07:03:29.927Z",
+        "finishedAt": "2026-12-12T07:03:53.903Z"
       },
       "steps": [
         {
@@ -1550,6 +1557,79 @@
           "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
           "createdAt": "2026-12-12T07:03:29.927Z"
         }
+      }
+    },
+    {
+      "sequence": 923,
+      "at": "2026-12-12T07:03:37.142Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T07:03:37.026Z",
+            "finishedAt": "2026-12-12T07:03:37.041Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 924,
+      "at": "2026-12-12T07:03:37.415Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "7d14a56f5f5c951149e5c0ced6dad32131ce0c1d",
+        "integratedAt": "2026-12-12T07:03:37.415Z"
+      }
+    },
+    {
+      "sequence": 925,
+      "at": "2026-12-12T07:03:53.903Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9950f450-d316-402d-b011-18ea47da06b5",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T371 at ab40126f approved. Compared inviteState and roomRowState against 19b26d39 in 760 synthetic combinations. Only full listed lobbies changed. The matching invitation re-enables after a seat opens, and unknown codes, titles, existing rows, practice exclusions and server decisions are preserved. Checked the regression cases and the consuming buttons.",
+          "findings": [],
+          "commit": "ab40126f6488940033cdd8673cabd71abeeb7e4e",
+          "baseCommit": "19b26d39b17e2fa7e0c552f779f1f49dc47743a7",
+          "submissionId": "895f7258-2795-4bf8-bc9a-7ab0d57b6550",
+          "createdAt": "2026-12-12T07:03:29.927Z",
+          "finishedAt": "2026-12-12T07:03:53.903Z"
+        }
+      }
+    },
+    {
+      "sequence": 926,
+      "at": "2026-12-12T07:03:59.495Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "441f2233-7abf-412c-a0ad-fc5a9a48f24f",
+      "taskId": "T371",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

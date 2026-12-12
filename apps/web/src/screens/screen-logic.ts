@@ -112,7 +112,7 @@ export function roomRowState(item: Pick<RoomSummary, 'stage' | 'players' | 'capa
 /** The invited room's row and whether the invite can be taken. */
 export function inviteState(items: readonly RoomSummary[], code: string) {
   const room = items.find((item) => item.code === code);
-  return { title: room?.title ?? code, disabled: room !== undefined && room.stage !== 'lobby' };
+  return { title: room?.title ?? code, disabled: room !== undefined && !roomRowState(room).open };
 }
 
 export const botLevelLabel = (level: string | null | undefined): string =>
