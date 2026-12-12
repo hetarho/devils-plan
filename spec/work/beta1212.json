@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T06:59:22.341Z",
-  "sourceCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a",
+  "snapshotAt": "2026-12-12T07:00:39.004Z",
+  "sourceCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
   "group": {
     "id": "beta1212",
     "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
@@ -27,25 +27,19 @@
   },
   "summary": {
     "total": 8,
-    "completed": 2,
-    "remaining": 6,
+    "completed": 3,
+    "remaining": 5,
     "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 3
   },
   "tasks": [
-    {
-      "id": "T368",
-      "title": "Wake the two whole-second clocks only at display changes",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T369",
       "title": "Preserve the flat garden canvas between same-size previews",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T370",
@@ -160,6 +154,8 @@
       "submittedBase": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a",
       "submissionId": "e3327a75-2d9f-432e-87f1-f22cbe90d47e",
       "submittedAt": "2026-12-12T06:58:44.546Z",
+      "integratedCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+      "integratedAt": "2026-12-12T06:59:26.350Z",
       "risk": null,
       "review": {
         "id": "8b07bc55-c091-4f8d-8a86-b7e0db8604da",
@@ -194,6 +190,13 @@
           "startedAt": "2026-12-12T06:58:43.548Z",
           "finishedAt": "2026-12-12T06:58:44.247Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T06:59:25.810Z",
+          "finishedAt": "2026-12-12T06:59:25.837Z"
+        }
       ]
     },
     {
@@ -208,9 +211,49 @@
       "contributors": [
         "performance"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T06:56:38.973Z",
-      "startCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a"
+      "startCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a",
+      "verifiedCommit": "607348b0481b8466fa42312a054520f1648b0582",
+      "submittedBase": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+      "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
+      "submittedAt": "2026-12-12T06:59:52.646Z",
+      "risk": null,
+      "review": {
+        "id": "9bfa4bb0-6d30-45e4-aa63-14e7477139ca",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T368 at 607348b0 approved. Independently executed both effect bodies from pinned base 267cc7f7 and submission with fake monotonic time. Scheduled callbacks fell from 325 and 260 to 60 each, with none after expiry. All four traces produced 61 changes and SHA-256 7c0560dd1ffe641c6287359aa15227b878972c04f216587479ae5addd9edb461. Reviewed cleanup, rounding, delayed callbacks, undefined and expired clocks, server offsets and effect dependencies. No CPU or wall-time extrapolation.",
+        "findings": [],
+        "commit": "607348b0481b8466fa42312a054520f1648b0582",
+        "baseCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+        "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
+        "createdAt": "2026-12-12T06:59:54.954Z",
+        "finishedAt": "2026-12-12T07:00:22.627Z"
+      },
+      "steps": [
+        {
+          "taskId": "T368",
+          "commit": "607348b0481b8466fa42312a054520f1648b0582",
+          "at": "2026-12-12T06:59:52.616Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T06:59:47.977Z",
+              "finishedAt": "2026-12-12T06:59:52.409Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T06:59:47.977Z",
+          "finishedAt": "2026-12-12T06:59:52.409Z"
+        }
+      ]
     },
     {
       "id": "ef1667d5-807d-4279-9a1a-c49a9547b3f0",
@@ -227,6 +270,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T06:58:50.881Z",
       "startCommit": "ab0a96ee91d61d30e20bce3dad4fe76899f2aa0a"
+    },
+    {
+      "id": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "group": "beta1212",
+      "taskId": "T369",
+      "tasks": [
+        "T369"
+      ],
+      "lane": null,
+      "owner": "performance",
+      "contributors": [
+        "performance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T06:59:58.899Z",
+      "startCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08"
     }
   ],
   "history": [
@@ -697,6 +756,193 @@
       "group": "beta1212",
       "attemptId": "f0018d93-7142-46ad-a116-f5ed56e92312",
       "taskId": "T367",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 893,
+      "at": "2026-12-12T06:59:25.975Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f0018d93-7142-46ad-a116-f5ed56e92312",
+      "taskId": "T367",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T06:59:25.810Z",
+            "finishedAt": "2026-12-12T06:59:25.837Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 894,
+      "at": "2026-12-12T06:59:26.350Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "f0018d93-7142-46ad-a116-f5ed56e92312",
+      "taskId": "T367",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+        "integratedAt": "2026-12-12T06:59:26.350Z"
+      }
+    },
+    {
+      "sequence": 895,
+      "at": "2026-12-12T06:59:47.744Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 896,
+      "at": "2026-12-12T06:59:52.646Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "607348b0481b8466fa42312a054520f1648b0582",
+        "submittedBase": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+        "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
+        "submittedAt": "2026-12-12T06:59:52.646Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T368",
+            "commit": "607348b0481b8466fa42312a054520f1648b0582",
+            "at": "2026-12-12T06:59:52.616Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T06:59:47.977Z",
+                "finishedAt": "2026-12-12T06:59:52.409Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T06:59:47.977Z",
+            "finishedAt": "2026-12-12T06:59:52.409Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 897,
+      "at": "2026-12-12T06:59:54.954Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9bfa4bb0-6d30-45e4-aa63-14e7477139ca",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "607348b0481b8466fa42312a054520f1648b0582",
+          "baseCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+          "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
+          "createdAt": "2026-12-12T06:59:54.954Z"
+        }
+      }
+    },
+    {
+      "sequence": 898,
+      "at": "2026-12-12T06:59:58.899Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+        "group": "beta1212",
+        "taskId": "T369",
+        "tasks": [
+          "T369"
+        ],
+        "lane": null,
+        "owner": "performance",
+        "contributors": [
+          "performance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T06:59:58.899Z",
+        "startCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08"
+      }
+    },
+    {
+      "sequence": 899,
+      "at": "2026-12-12T07:00:05.712Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "90b5b3d3-f0de-43f6-9101-24971e9d433f",
+      "taskId": "T369",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 900,
+      "at": "2026-12-12T07:00:22.627Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9bfa4bb0-6d30-45e4-aa63-14e7477139ca",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T368 at 607348b0 approved. Independently executed both effect bodies from pinned base 267cc7f7 and submission with fake monotonic time. Scheduled callbacks fell from 325 and 260 to 60 each, with none after expiry. All four traces produced 61 changes and SHA-256 7c0560dd1ffe641c6287359aa15227b878972c04f216587479ae5addd9edb461. Reviewed cleanup, rounding, delayed callbacks, undefined and expired clocks, server offsets and effect dependencies. No CPU or wall-time extrapolation.",
+          "findings": [],
+          "commit": "607348b0481b8466fa42312a054520f1648b0582",
+          "baseCommit": "267cc7f7e6fcc1d7e66acc7b82fcfa21386b3f08",
+          "submissionId": "10e81c00-f294-482c-858c-d01f2d361fcf",
+          "createdAt": "2026-12-12T06:59:54.954Z",
+          "finishedAt": "2026-12-12T07:00:22.627Z"
+        }
+      }
+    },
+    {
+      "sequence": 901,
+      "at": "2026-12-12T07:00:33.075Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "063b6461-1ebe-4d70-80f3-7bf715db91fd",
+      "taskId": "T368",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
