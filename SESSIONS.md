@@ -8,7 +8,6 @@
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
-- 261205 parked review/picture-props-261205: F9: pictures for the vault room objects and for each player's cards on the HIT, STAY table need either Korean label matching on the client or new per-card cells in the view the server sends. The owner chooses; the second changes the server view and its tests
 - 261205 suggest review/picture-props-261205: F8 and F10 were not started: Gradation cups and cubes, Equation Tower blocks, God's Trial tiles and Equation Code lamps need one more atlas (about 45 minutes with review); the garden tree and manholes already have frames 11-13 in boards-atlas and need what game.feature holds per manhole checked first (about 30 minutes)
 - 261205 parked review/safari-screens-261205: Real Safari could not be driven: turn on Allow remote automation in Safari Settings > Developer to let sessions check real Safari; iPhone-only items (focus zoom, held drag, double tap) await a device check after landing
 - 261205 parked -: F16 stays open: the :has() re-evaluation dependence could not be measured on an older Safari engine because older Playwright WebKit builds do not install on this macOS; needs a device or simulator on iOS 16 or 17 from the owner.
@@ -202,6 +201,7 @@
 | T397 | work | gusta-session-self-improve-walltone-279e251a | 4709c4c22ed2 | 2026-12-12T11:26Z |
 
 ## log
+- 261212 The picture-props F9 choice is no longer needed. T397 uses visible action and board fields with a neutral stone texture on ambiguous results. HIT, STAY already uses the public per-card model for masked or shown cards. No Korean label parsing or protocol change.
 - 261212 T397 af68edb7 reviewed by /root/artreview 15166dc0, integrated 4709c4c2. All 6 tasks reviewed. Final fixed fixture and visual sweep started.
 - 261212 T397 integrated
 - 261212 T395 3bb1068b reviewed by /root/artreview e819e918, integrated 563e4d82. Last assignment T397 4bbedc78 to /root/actions. Table scout verified reachability on small phones, no further changes required.
@@ -221,4 +221,3 @@
 - 261212 Read-only scouts /root/table_scout and /root/props_scout completed at 2b795a0c. Reviewed evidence for six findings in review/walltone-261212. T238 needs only the DESIGN base refreshed after checking unchanged scene policy.
 - 261212 gusta-create-task DESIGN review/walltone-261212 start
 - 261212 The owner requested Wall Go 2 styling and replacing CSS-only art across all games. DESIGN-16 and DESIGN-6 r18 cover these two prior planning questions.
-- 261212 Catalog clarification for r18. The reference is 벽바둑 2 (Wall Go 2), distinct from the season 2 classic variant. Both use the same board and pawn materials.
