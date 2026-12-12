@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T12:49:12.302Z",
-  "sourceCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
+  "snapshotAt": "2026-12-12T12:50:23.252Z",
+  "sourceCommit": "73e242f83434703b7d9bd6ce302a1f1c2c84f16f",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -49,22 +49,14 @@
   },
   "summary": {
     "total": 11,
-    "completed": 8,
-    "remaining": 3,
-    "running": 1,
-    "review": 1,
+    "completed": 9,
+    "remaining": 2,
+    "running": 2,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T400",
-      "title": "Keep all six illustrated Hidden Word envelopes in reach",
-      "dep": [
-        "T394"
-      ],
-      "status": "reviewing"
-    },
     {
       "id": "T401",
       "title": "Fit the Auction Bingo bid rule beside the coin tray",
@@ -79,7 +71,7 @@
       "dep": [
         "T402"
       ],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -558,6 +550,8 @@
       "submittedBase": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
       "submissionId": "b3a0fd5c-8983-48ae-ba13-b2006edf0721",
       "submittedAt": "2026-12-12T12:46:07.558Z",
+      "integratedCommit": "73e242f83434703b7d9bd6ce302a1f1c2c84f16f",
+      "integratedAt": "2026-12-12T12:49:15.705Z",
       "risk": null,
       "review": {
         "id": "82a5c731-191a-4a14-a13a-29c4cdd30403",
@@ -592,6 +586,13 @@
           "startedAt": "2026-12-12T12:46:06.927Z",
           "finishedAt": "2026-12-12T12:46:07.393Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T12:49:15.327Z",
+          "finishedAt": "2026-12-12T12:49:15.343Z"
+        }
       ]
     },
     {
@@ -606,7 +607,7 @@
       "contributors": [
         "envelope"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T12:36:24.307Z",
       "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e",
@@ -618,11 +619,15 @@
       "review": {
         "id": "0997ddf3-f945-41fc-8189-021e1909d4a4",
         "owner": "artreview",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T400 255cf352에서 변경된 CSS는 히든 워드 봉투가 있는 조작부에 한정됩니다. 제출본과 검사한 코드 트리가 일치합니다. Chromium과 WebKit에서 각 324건을 독립 대조했습니다. 320×568에서 6개가 3열 2행으로 보이고 1180×740에서는 한 행의 위치와 크기를 유지합니다. 두 브라우저 모두 탭 756회, 클릭 216회, 키보드 216회의 원래 번호와 전송값, 무이미지 테마의 단일 라벨, 봉투를 가져간 상태와 대기·단어 선택·추리 108건의 기존 배치를 확인했습니다. Chromium 크기 변경 198건과 32개 테스트 및 타입 검사 결과에 회귀가 없습니다.",
+        "findings": [],
         "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
         "baseCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
         "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
-        "createdAt": "2026-12-12T12:48:53.669Z"
+        "createdAt": "2026-12-12T12:48:53.669Z",
+        "finishedAt": "2026-12-12T12:50:02.323Z"
       },
       "steps": [
         {
@@ -661,6 +666,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T12:46:20.241Z",
       "startCommit": "0a5c543aa77fc8ab91d82fd1128d997d0aa6693e"
+    },
+    {
+      "id": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+      "group": "walltone",
+      "taskId": "T403",
+      "tasks": [
+        "T403"
+      ],
+      "lane": null,
+      "owner": "bench",
+      "contributors": [
+        "bench"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T12:49:26.542Z",
+      "startCommit": "73e242f83434703b7d9bd6ce302a1f1c2c84f16f"
     }
   ],
   "history": [
@@ -2441,6 +2462,118 @@
       "group": "walltone",
       "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
       "taskId": "T402",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1281,
+      "at": "2026-12-12T12:49:15.447Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T12:49:15.327Z",
+            "finishedAt": "2026-12-12T12:49:15.343Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1282,
+      "at": "2026-12-12T12:49:15.705Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3934e0e9-678b-42d6-a24f-b01e1d01f93e",
+      "taskId": "T402",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "73e242f83434703b7d9bd6ce302a1f1c2c84f16f",
+        "integratedAt": "2026-12-12T12:49:15.705Z"
+      }
+    },
+    {
+      "sequence": 1283,
+      "at": "2026-12-12T12:49:26.542Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+      "taskId": "T403",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+        "group": "walltone",
+        "taskId": "T403",
+        "tasks": [
+          "T403"
+        ],
+        "lane": null,
+        "owner": "bench",
+        "contributors": [
+          "bench"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T12:49:26.542Z",
+        "startCommit": "73e242f83434703b7d9bd6ce302a1f1c2c84f16f"
+      }
+    },
+    {
+      "sequence": 1284,
+      "at": "2026-12-12T12:49:30.707Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "cf01da73-5eee-4e89-88c2-d9f3acf29115",
+      "taskId": "T403",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1285,
+      "at": "2026-12-12T12:50:02.323Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "0997ddf3-f945-41fc-8189-021e1909d4a4",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T400 255cf352에서 변경된 CSS는 히든 워드 봉투가 있는 조작부에 한정됩니다. 제출본과 검사한 코드 트리가 일치합니다. Chromium과 WebKit에서 각 324건을 독립 대조했습니다. 320×568에서 6개가 3열 2행으로 보이고 1180×740에서는 한 행의 위치와 크기를 유지합니다. 두 브라우저 모두 탭 756회, 클릭 216회, 키보드 216회의 원래 번호와 전송값, 무이미지 테마의 단일 라벨, 봉투를 가져간 상태와 대기·단어 선택·추리 108건의 기존 배치를 확인했습니다. Chromium 크기 변경 198건과 32개 테스트 및 타입 검사 결과에 회귀가 없습니다.",
+          "findings": [],
+          "commit": "255cf352b5d7a0b8384d6aae7a0fe304e70f1a69",
+          "baseCommit": "7fd1b1408a6bd3198c4080256f3c50898ab54c12",
+          "submissionId": "736e92bc-b3ee-430f-905e-436de7bf105d",
+          "createdAt": "2026-12-12T12:48:53.669Z",
+          "finishedAt": "2026-12-12T12:50:02.323Z"
+        }
+      }
+    },
+    {
+      "sequence": 1286,
+      "at": "2026-12-12T12:50:20.509Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "9e70d569-5676-42a5-bdbe-1c98f7a0b5a3",
+      "taskId": "T400",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

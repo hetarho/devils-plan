@@ -664,6 +664,18 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="word"] .match-dock .match-control-list { flex-wrap: nowrap; }
 #game .match-panel[data-match-layout="word"] .match-dock .match-control { min-height: 44px; padding: 3px 8px; word-break: keep-all; line-height: 1.2; }
 [data-match-layout="word"] .match-dock .match-prop-piece-token { flex-direction: row; gap: 4px; --prop-size: 30px; }
+/* Allow the fitter to keep a full row below the table when a side column is too narrow.
+   Otherwise the six envelopes and their wax seals fit in two rows of three. */
+[data-match-layout="word"] .match-dock .match-controls:has(.match-prop-sealed-envelope) { container: envelopes / inline-size; }
+@container envelopes (width < 450px) {
+  .match-control-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-arrange="side"] .match-control-list { min-width: calc(6 * 47px + 5 * 7px); }
+}
+@container envelopes (width < 560px) {
+  .match-control.match-prop-sealed-envelope { --prop-scale: .72; }
+}
+/* The full label already includes the number when the seal is hidden. */
+:root[data-image-free] [data-match-layout="word"] .match-prop-sealed-envelope > .match-prop-mark { display: none; }
 /* The five words of my envelope are slips in rows of equal cells, five to a row where they fit and at most three in
    the side column, and each slip's picture shrinks with its cell, so its word stays whole on the paper at every size. */
 [data-match-layout="word"] .match-dock .match-control-list:has(> .match-prop-word-slip) { display: grid; gap: 6px;
