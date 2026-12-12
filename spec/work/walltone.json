@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:31:23.442Z",
-  "sourceCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+  "snapshotAt": "2026-12-12T10:40:44.626Z",
+  "sourceCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -25,20 +25,14 @@
   },
   "summary": {
     "total": 6,
-    "completed": 1,
-    "remaining": 5,
+    "completed": 2,
+    "remaining": 4,
     "running": 2,
     "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T393",
-      "title": "Carry Wall Go 2 materials across the play shell",
-      "dep": [],
-      "status": "doing"
-    },
     {
       "id": "T394",
       "title": "Give Janggi, Memory Poker and Secret Code picture pieces and card stock",
@@ -66,7 +60,7 @@
       "id": "T398",
       "title": "Give the cut puzzle pieces and buzzer real materials",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -90,6 +84,8 @@
       "submittedBase": "84d78294844131c9930f195deea9f9aad3ffcbf8",
       "submissionId": "fd45a90b-2587-44eb-a664-7d235384f874",
       "submittedAt": "2026-12-12T10:30:25.678Z",
+      "integratedCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+      "integratedAt": "2026-12-12T10:31:26.649Z",
       "risk": null,
       "review": {
         "id": "206c4333-423f-4657-98db-24b8cd4db8f2",
@@ -124,6 +120,13 @@
           "startedAt": "2026-12-12T10:30:24.790Z",
           "finishedAt": "2026-12-12T10:30:25.412Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T10:31:26.233Z",
+          "finishedAt": "2026-12-12T10:31:26.248Z"
+        }
       ]
     },
     {
@@ -138,9 +141,49 @@
       "contributors": [
         "tables"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T10:26:58.429Z",
-      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+      "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8",
+      "verifiedCommit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+      "submittedBase": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+      "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
+      "submittedAt": "2026-12-12T10:38:50.776Z",
+      "risk": null,
+      "review": {
+        "id": "86381b6c-3012-4b06-a5c6-2e39683a113e",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T393 applies the play-only illustrated material layers with a guard for both Wall Go tables. Checked CSS specificity against the per-game sheets and theme gates. Verified the tested code tree, compared the compact Gomoku before and after and examined compact and wide captures including nested boards, Gradation, Hi-Lo and Cube Count. The 216 recorded Chromium render pairs retained control names, dimensions, states and page fit. All 144 image-free cases had zero computed background URLs. The Secret Code WebKit warning is in both baseline and candidate. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+        "baseCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+        "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
+        "createdAt": "2026-12-12T10:38:52.279Z",
+        "finishedAt": "2026-12-12T10:39:43.776Z"
+      },
+      "steps": [
+        {
+          "taskId": "T393",
+          "commit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+          "at": "2026-12-12T10:38:50.755Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T10:38:50.147Z",
+              "finishedAt": "2026-12-12T10:38:50.620Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T10:38:50.147Z",
+          "finishedAt": "2026-12-12T10:38:50.620Z"
+        }
+      ]
     },
     {
       "id": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
@@ -157,6 +200,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T10:30:36.707Z",
       "startCommit": "84d78294844131c9930f195deea9f9aad3ffcbf8"
+    },
+    {
+      "id": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "group": "walltone",
+      "taskId": "T398",
+      "tasks": [
+        "T398"
+      ],
+      "lane": null,
+      "owner": "symmetry",
+      "contributors": [
+        "symmetry"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T10:39:06.659Z",
+      "startCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363"
     }
   ],
   "history": [
@@ -425,6 +484,193 @@
       "group": "walltone",
       "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
       "taskId": "T396",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1209,
+      "at": "2026-12-12T10:31:26.364Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T10:31:26.233Z",
+            "finishedAt": "2026-12-12T10:31:26.248Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1210,
+      "at": "2026-12-12T10:31:26.649Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
+      "taskId": "T396",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+        "integratedAt": "2026-12-12T10:31:26.649Z"
+      }
+    },
+    {
+      "sequence": 1211,
+      "at": "2026-12-12T10:38:49.999Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1212,
+      "at": "2026-12-12T10:38:50.776Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+        "submittedBase": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+        "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
+        "submittedAt": "2026-12-12T10:38:50.776Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T393",
+            "commit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+            "at": "2026-12-12T10:38:50.755Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T10:38:50.147Z",
+                "finishedAt": "2026-12-12T10:38:50.620Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T10:38:50.147Z",
+            "finishedAt": "2026-12-12T10:38:50.620Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1213,
+      "at": "2026-12-12T10:38:52.279Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "86381b6c-3012-4b06-a5c6-2e39683a113e",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+          "baseCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+          "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
+          "createdAt": "2026-12-12T10:38:52.279Z"
+        }
+      }
+    },
+    {
+      "sequence": 1214,
+      "at": "2026-12-12T10:39:06.659Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+        "group": "walltone",
+        "taskId": "T398",
+        "tasks": [
+          "T398"
+        ],
+        "lane": null,
+        "owner": "symmetry",
+        "contributors": [
+          "symmetry"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:39:06.659Z",
+        "startCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363"
+      }
+    },
+    {
+      "sequence": 1215,
+      "at": "2026-12-12T10:39:11.584Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1216,
+      "at": "2026-12-12T10:39:43.776Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "86381b6c-3012-4b06-a5c6-2e39683a113e",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T393 applies the play-only illustrated material layers with a guard for both Wall Go tables. Checked CSS specificity against the per-game sheets and theme gates. Verified the tested code tree, compared the compact Gomoku before and after and examined compact and wide captures including nested boards, Gradation, Hi-Lo and Cube Count. The 216 recorded Chromium render pairs retained control names, dimensions, states and page fit. All 144 image-free cases had zero computed background URLs. The Secret Code WebKit warning is in both baseline and candidate. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "3543d605d080339548cd4dfd2d5c3c931b863fe2",
+          "baseCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+          "submissionId": "f2aff162-d937-4b3c-8a9c-26602376986f",
+          "createdAt": "2026-12-12T10:38:52.279Z",
+          "finishedAt": "2026-12-12T10:39:43.776Z"
+        }
+      }
+    },
+    {
+      "sequence": 1217,
+      "at": "2026-12-12T10:40:41.443Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "78b5f13c-2d00-493f-ba29-c7528992d937",
+      "taskId": "T393",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

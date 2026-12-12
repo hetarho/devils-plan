@@ -12,6 +12,7 @@ import '../match/styles/match.css';
 import './styles/tables.css';
 import './styles/play.css';
 import './styles/root.css';
+import './styles/table-materials.css';
 
 // The play shell every game screen shares (DESIGN-7): one screen that fills the viewport and is played without
 // scrolling. The title, origin and settings share one row; the table and my move fill the rest; the status
