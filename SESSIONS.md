@@ -189,6 +189,7 @@
 - 261212 decided review/return-261212: 23시까지의 개선 위임으로 제목 글꼴 스타일의 별도 확인 요청과 키보드 초점·동명 방 구분을 실측 조건으로 채택 → 기존 공개 자원과 권한, 요청 및 표시 문구 보존 (alt: 캐시 정책 변경과 별도 자동 초점 이동 배제)
 - 261212 decided DESIGN-16 DESIGN-6 review/walltone-261212: Wall Go 2 across games through 23:00 KST per owner → accept F1–F6 for illustrated play only. Reuse existing card and pawn art, draw missing puzzle and vault objects, preserve game signals, actions and image-free modes. Alternative of changing rules or view contracts is out of scope.
 - 261212 decided review/first-drag-261212: Chromium 48969273735 first drag → fix the reproduced reduced-motion entry reflow at its stylesheet source, F1. Decline F2 waiting in the test as a workaround. Preserve the original checks, interaction and ordinary motion.
+- 261212 decided review/small-art-261212: 23시까지 맡긴 벽바둑 2 화면 점검에서 320px 히든 워드의 마지막 봉투와 경매 빙고의 입찰 조건이 잘리고 가로 화면 초록 조각이 작았습니다. 기존 그림과 동작을 유지하며 정해진 CSS 안에서 보이는 공간을 조정합니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
