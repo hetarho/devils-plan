@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:04:40.923Z",
-  "sourceCommit": "6336f32a268f09f4fe84d0691247ce5dad026580",
+  "snapshotAt": "2026-12-12T11:26:24.102Z",
+  "sourceCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -25,24 +25,14 @@
   },
   "summary": {
     "total": 6,
-    "completed": 5,
-    "remaining": 1,
+    "completed": 6,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T397",
-      "title": "Connect room objects and ballot choices to their playable states",
-      "dep": [
-        "T396",
-        "T395"
-      ],
-      "status": "todo"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "af942fe8-c65b-4e5f-b640-a8f6bfe03f1d",
@@ -324,6 +314,8 @@
       "submittedBase": "6336f32a268f09f4fe84d0691247ce5dad026580",
       "submissionId": "525a5ec5-22ea-473c-86f8-96f426f64a06",
       "submittedAt": "2026-12-12T11:03:36.131Z",
+      "integratedCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+      "integratedAt": "2026-12-12T11:04:43.723Z",
       "risk": null,
       "review": {
         "id": "e819e918-ccc9-413a-ad51-394c5daebcb1",
@@ -357,6 +349,69 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T11:03:35.259Z",
           "finishedAt": "2026-12-12T11:03:35.839Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T11:04:43.375Z",
+          "finishedAt": "2026-12-12T11:04:43.391Z"
+        }
+      ]
+    },
+    {
+      "id": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "group": "walltone",
+      "taskId": "T397",
+      "tasks": [
+        "T397"
+      ],
+      "lane": null,
+      "owner": "actions",
+      "contributors": [
+        "actions"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T11:04:46.145Z",
+      "startCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+      "verifiedCommit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+      "submittedBase": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+      "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
+      "submittedAt": "2026-12-12T11:25:04.314Z",
+      "risk": null,
+      "review": {
+        "id": "15166dc0-94ae-4bf8-a76c-ab2e1dad954c",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T397 matches the tested source tree and uses only already-visible actions, phase and board structure. Verified the concealed vanity and wall, later discoveries and mosaic transition, spectator and challenger separation, the two possible final chamber outcomes, ballot phase checks, existing server art and neutral fallbacks. Inspected the compact and wide fixtures including long names. Both browser reports retain text, control bounds, focus, keyboard and pointer actions with no art in image-free modes. The existing WebKit warning is documented. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+        "baseCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+        "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
+        "createdAt": "2026-12-12T11:25:16.351Z",
+        "finishedAt": "2026-12-12T11:26:11.003Z"
+      },
+      "steps": [
+        {
+          "taskId": "T397",
+          "commit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+          "at": "2026-12-12T11:25:04.292Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T11:25:03.675Z",
+              "finishedAt": "2026-12-12T11:25:04.130Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T11:25:03.675Z",
+          "finishedAt": "2026-12-12T11:25:04.130Z"
         }
       ]
     }
@@ -1297,6 +1352,193 @@
       "group": "walltone",
       "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
       "taskId": "T395",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1241,
+      "at": "2026-12-12T11:04:43.487Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T11:04:43.375Z",
+            "finishedAt": "2026-12-12T11:04:43.391Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1242,
+      "at": "2026-12-12T11:04:43.723Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+        "integratedAt": "2026-12-12T11:04:43.723Z"
+      }
+    },
+    {
+      "sequence": 1243,
+      "at": "2026-12-12T11:04:46.145Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+        "group": "walltone",
+        "taskId": "T397",
+        "tasks": [
+          "T397"
+        ],
+        "lane": null,
+        "owner": "actions",
+        "contributors": [
+          "actions"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T11:04:46.145Z",
+        "startCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb"
+      }
+    },
+    {
+      "sequence": 1244,
+      "at": "2026-12-12T11:04:50.119Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1245,
+      "at": "2026-12-12T11:25:03.528Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1246,
+      "at": "2026-12-12T11:25:04.314Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+        "submittedBase": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+        "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
+        "submittedAt": "2026-12-12T11:25:04.314Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T397",
+            "commit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+            "at": "2026-12-12T11:25:04.292Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T11:25:03.675Z",
+                "finishedAt": "2026-12-12T11:25:04.130Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T11:25:03.675Z",
+            "finishedAt": "2026-12-12T11:25:04.130Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1247,
+      "at": "2026-12-12T11:25:16.351Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "15166dc0-94ae-4bf8-a76c-ab2e1dad954c",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+          "baseCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+          "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
+          "createdAt": "2026-12-12T11:25:16.351Z"
+        }
+      }
+    },
+    {
+      "sequence": 1248,
+      "at": "2026-12-12T11:26:11.003Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "15166dc0-94ae-4bf8-a76c-ab2e1dad954c",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T397 matches the tested source tree and uses only already-visible actions, phase and board structure. Verified the concealed vanity and wall, later discoveries and mosaic transition, spectator and challenger separation, the two possible final chamber outcomes, ballot phase checks, existing server art and neutral fallbacks. Inspected the compact and wide fixtures including long names. Both browser reports retain text, control bounds, focus, keyboard and pointer actions with no art in image-free modes. The existing WebKit warning is documented. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "af68edb74fb30b10c356623ad99426c9b02c2bb3",
+          "baseCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+          "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
+          "createdAt": "2026-12-12T11:25:16.351Z",
+          "finishedAt": "2026-12-12T11:26:11.003Z"
+        }
+      }
+    },
+    {
+      "sequence": 1249,
+      "at": "2026-12-12T11:26:21.430Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

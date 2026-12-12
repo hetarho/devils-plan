@@ -57,6 +57,103 @@ describe('match art', () => {
     expect(artFor('vault', 'control', { action: { type: 'buzz' } }, {})?.prop).toBe('buzzer');
     expect(artFor('vault', 'cell', { text: '1' }, { style: 'mosaic' })).toBeUndefined();
   });
+
+  const seats = ['나', '아주긴이름', '도윤', '서아'].map((name) => ({ name, bot: false }));
+
+  it('reveals only the room objects exposed by the current vault view', async () => {
+    const engine = await loadEngine('vault');
+    let { state } = engine.create({}, 4, seats, 0);
+    const pictures = (viewer: number | 'spectator' = 0) => {
+      const { boards, phase } = engine.view(state, viewer) as { boards: Surface[]; phase: string };
+      return boards.flatMap(
+        (board) =>
+          board.cells?.map((cell) => artFor('vault', 'cell', cell ?? undefined, board, phase)) ??
+          [],
+      );
+    };
+    const act = (action: unknown) => {
+      const next = engine.act(state, 0, action, 0);
+      if ('reason' in next) throw new Error(next.reason);
+      state = next.state;
+    };
+    expect(pictures('spectator')).toEqual([]);
+    expect(pictures().map((pic) => pic?.prop)).toEqual([
+      'bed',
+      'vanity',
+      'sofa',
+      'gym',
+      'dress',
+      'wall',
+      'snack',
+      'glass',
+      'board',
+    ]);
+    expect(pictures().map((pic) => pic?.frame)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    act({ type: 'inspect', part: 'vanity' });
+    expect(pictures()[1]).toMatchObject({ prop: 'outlet', frame: 9 });
+    act({ type: 'tear', part: 'outlet' });
+    expect(pictures()[1]).toMatchObject({ prop: 'socket', frame: 10 });
+    expect(pictures()[5]?.prop).toBe('wall');
+    act({ type: 'insert' });
+    expect(pictures()[1]).toMatchObject({ prop: 'keyed', frame: 11 });
+    expect(pictures()[5]).toMatchObject({ prop: 'marked-wall', frame: 5 });
+    act({ type: 'tear', part: 'wall' });
+    expect(pictures().some(Boolean)).toBe(false);
+
+    // Skip solving the mosaic. The engine still builds the seal, challenge and final views.
+    state = Object.assign({}, state, { phase: 'vault' });
+    expect(pictures()[0]).toMatchObject({ prop: 'seal', frame: 13 });
+    act({ type: 'challenge' });
+    expect(pictures(1)).toEqual([]);
+    expect(pictures().map((pic) => pic?.prop)).toEqual(['tower', 'prize-token', 'tower']);
+    const reach = state;
+    act({ type: 'reach', way: 'topple' });
+    expect(pictures().map((pic) => pic?.prop)).toEqual(['fallen', undefined, 'fallen']);
+    act({ type: 'curse', target: 'p1' });
+    const finished = pictures();
+    expect(finished.map((pic) => pic?.prop)).toEqual(['stone', undefined, 'stone']);
+    state = Object.assign({}, reach, { clear: true });
+    act({ type: 'reach', way: 'careful' });
+    expect(pictures()).toEqual(finished);
+  });
+
+  it('keeps Either Or ballots, captain votes and tokens separate from nested and ordinary moves', async () => {
+    const engine = await loadEngine('branch-choice');
+    const { state } = engine.create({}, 4, seats, 0);
+    const pictures = (stage = {}, viewer: number | 'spectator' = 0) => {
+      const { groups, phase } = engine.view(Object.assign({}, state, stage), viewer) as {
+        groups: Surface[];
+        phase: string;
+      };
+      return groups.flatMap(
+        (group) =>
+          group.controls?.map((model) => artFor('branch-choice', 'control', model, group, phase)) ??
+          [],
+      );
+    };
+    expect(pictures({}, 'spectator')).toEqual([]);
+    expect(pictures().map((pic) => pic?.frame)).toEqual([3, 4]);
+    const pledge = pictures({ ballot: 8, purses: { p0: 2 }, stakes: { out: 1, life: 2 } });
+    expect(pledge.map((pic) => pic?.prop)).toEqual(['ballot', 'pledge', 'pledge', 'ballot']);
+    const members = ['p0', 'p1', 'p2'];
+    const squad = { members, label: '한 팀', won: true, hits: {}, votes: {} };
+    const captains = pictures({ phase: 'captain', squads: [squad] });
+    expect(captains.map((pic) => pic?.prop)).toEqual(['captain', 'captain', 'captain']);
+    expect(captains[1]?.inset).toBe('detail');
+    const tokens = pictures({
+      phase: 'token',
+      ladder: [...members, 'p3'],
+      zone: { p0: 'life', p1: 'jail', p2: 'life', p3: 'out' },
+    });
+    expect(tokens.map((pic) => pic?.prop)).toEqual(['alliance', undefined]);
+    const vote = { action: { type: 'vote', choice: 0 } };
+    expect(artFor('coin-trace', 'control', vote, {})?.prop).toBe('reset-button');
+    expect(artFor('branch-choice', 'control', vote, {}, 'poker')).toBeUndefined();
+    expect(artFor('branch-choice', 'cell', vote, {}, 'vote')).toBeUndefined();
+    expect(
+      artFor('branch-choice', 'control', { action: { type: 'count' } }, {}, 'cubes'),
+    ).toBeUndefined();
+  });
 });
 
 describe('match model', () => {

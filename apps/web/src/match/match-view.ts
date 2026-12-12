@@ -808,7 +808,7 @@ export function createMatchView(
     const appearance = token(model.appearance);
     const served = Boolean(model.image?.startsWith('/') && !model.image.startsWith('//'));
     // A picture the server names wins; otherwise the art rules may draw the object the move stands for.
-    const art = served ? undefined : artFor(gameId, type, model, parent);
+    const art = served ? undefined : artFor(gameId, type, model, parent, current?.phase);
     const node = element(
       interactive || (type === 'control' && !appearance) ? 'button' : 'div',
       undefined,
@@ -818,7 +818,7 @@ export function createMatchView(
         model.drag && 'match-draggable',
         model.drop && 'match-drop',
         appearance && `match-${appearance}`,
-        art && `match-prop match-prop-${art.prop}`,
+        art && !art.inset && `match-prop match-prop-${art.prop}`,
         art?.overlay && 'match-prop-over',
       ]
         .filter(Boolean)
@@ -859,7 +859,7 @@ export function createMatchView(
           picture.dataset.imageToken = `${mark} ${direction}`;
         }
       }
-    } else if (art) {
+    } else if (art && !art.inset) {
       appendPicture(node, art.atlas, art.frame, { lit: art.lit, prop: art.prop });
       if (art.mark) {
         const mark = element('span', art.mark, 'match-prop-mark');
@@ -880,6 +880,10 @@ export function createMatchView(
     }
     if (model.diagram) appendDiagram(node, model.diagram);
     if (text(model.detail)) node.append(element('small', model.detail, 'match-token-detail'));
+    if (art?.inset) {
+      const slot = art.inset === 'cell' ? node : node.querySelector(`.match-token-${art.inset}`);
+      slot?.prepend(sprite(`match-inset match-inset-${art.prop}`, art));
+    }
     const accessibleName =
       model.ariaLabel ?? [name, model.detail].filter(text).map(String).join(' · ');
     if (interactive) node.setAttribute('aria-label', accessibleName || `자리 ${String(index + 1)}`);
