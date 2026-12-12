@@ -107,8 +107,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 }
 .match-janggi-seat .match-token-label { font-family: var(--font-display); }
 .match-janggi-seat .match-token-detail { color: var(--ink-muted); }
-.match-tone-red { --janggi-piece: var(--wall-piece-red); --janggi-shadow: var(--wall-piece-red-shadow); }
-.match-tone-blue { --janggi-piece: var(--wall-piece-blue); --janggi-shadow: var(--wall-piece-blue-shadow); }
+.match-tone-red { --janggi-row: 65.92%; --janggi-piece: var(--wall-piece-red); --janggi-shadow: var(--wall-piece-red-shadow); }
+.match-tone-blue { --janggi-row: 34.08%; --janggi-piece: var(--wall-piece-blue); --janggi-shadow: var(--wall-piece-blue-shadow); }
 
 [data-match-style="janggi-board"] {
   padding: 0;
@@ -160,13 +160,14 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   width: 61%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--janggi-piece);
+  /* Crop the 440px body of each Wall Go pawn in its 512px cell. Home and drop cues live on the square. */
+  background: var(--boards-atlas) 34.08% var(--janggi-row) / 465.455% 465.455% no-repeat var(--janggi-piece);
   box-shadow: inset 0 0 0 2px #f7eedc56, 0 3px 0 var(--janggi-shadow), 0 5px 5px #362c2159;
   transition: translate .14s;
   color: #fff5dc;
   text-shadow: 0 1px 2px var(--janggi-shadow);
 }
-.match-janggi-royal .match-token-label { width: 74%; border-radius: 10%; font: 650 clamp(17px, 4cqw, 29px)/1 var(--font-display); }
+.match-janggi-royal .match-token-label { background-position-x: 2.239%; width: 74%; border-radius: 10%; font: 650 clamp(17px, 4cqw, 29px)/1 var(--font-display); }
 @media (hover: hover) { .match-draggable:hover:is(.match-janggi-royal, .match-janggi-soldier) > span { translate: 0 -7%; } }
 .match-holding [data-match-style="janggi-board"] .match-drop-ready::after {
   content: "";
@@ -206,6 +207,17 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="janggi-revealed"] .match-control-list,
 [data-match-style="janggi-commands"] .match-control-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-match-style="janggi-remaining"] .match-control-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* The printed area of the three props-atlas cards is 313 × 439 px at (100,36) in each 512px cell.
+   Keep the pictures on the surface so the same labels, diagrams and drag targets work in every theme. */
+:root {
+  --match-stock: var(--theme-asset-image, url("/assets/matches/props-atlas.webp"));
+  --match-card-size: 654.313% 466.515%;
+  --match-front: var(--match-stock) 64.784% 65.879% / var(--match-card-size) no-repeat;
+  /* Crop inside the border where multiline text or a diagram needs the whole face. */
+  --match-paper-fill: var(--match-stock) 64.402% 65.419% / 767.041% 523.785% no-repeat;
+  --match-back: var(--match-stock) 94.294% 65.879% / var(--match-card-size) no-repeat;
+  --match-slot: var(--match-stock) 5.764% 97.7% / var(--match-card-size) no-repeat;
+}
 .match-janggi-card, .match-janggi-back, .match-janggi-empty, .match-janggi-used { min-width: 0; }
 .match-janggi-card {
   gap: 5px;
@@ -217,8 +229,17 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   color: #f3ecdb;
   box-shadow: inset 0 0 0 2px #e9ebd713, 0 2px 0 #1a201b, 0 3px 5px #0f141168;
 }
+/* The paper stays dark under white ink in the image-free hand. Drop highlights still win. */
+:where(:root[data-theme]:not([data-image-free])) .match-janggi-card {
+  background: var(--match-paper-fill), #e5d2ae;
+  --janggi-drop-fill: var(--wall-drop-cell);
+  --janggi-drop-ring: #254329;
+  border-color: #c7a775;
+  color: #30251c;
+}
 .match-janggi-card .match-token-label { line-height: 1.2; }
 .match-janggi-card .match-token-detail { color: #e2d9be; font-size: 11px; word-break: keep-all; overflow-wrap: anywhere; }
+:where(:root[data-theme]:not([data-image-free])) .match-janggi-card .match-token-detail { color: #54412b; }
 .match-janggi-card.match-tone-active { outline: 2px solid #ffcc79; outline-offset: 2px; }
 .match-janggi-card[aria-pressed="true"] { outline: 2px solid #fff1a5; outline-offset: 1px; }
 .match-card-caption { color: #f6dfac; background: #2b3428; border-radius: 3px; padding: 1px 5px; font-size: 10px; }
@@ -229,7 +250,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-janggi-empty, .match-janggi-used {
   min-height: 82px;
   border: 1px dashed #9a9e85a8;
-  background: #1e251f;
+  background: var(--match-slot), #1e251f;
   color: #ccc6af;
   box-shadow: inset 0 2px 5px #0008;
   font-size: 11px;
@@ -238,20 +259,20 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-janggi-empty { padding-inline: 3px; white-space: nowrap; }
 .match-janggi-empty.match-drop { cursor: pointer; }
 [data-match-style="janggi-queue"] .match-drop-ready {
-  outline: 2px dashed #dce8ab;
+  outline: 2px dashed var(--janggi-drop-ring, #dce8ab);
   outline-offset: -3px;
   box-shadow: inset 0 0 0 2px #637a48, 0 2px #172019;
 }
 [data-match-style="janggi-queue"] .match-drop-over {
-  outline: 2px solid #e8efbb;
+  outline: 2px solid var(--janggi-drop-ring, #e8efbb);
   outline-offset: -2px;
-  background: #62754e;
+  background: var(--janggi-drop-fill, #62754e);
 }
 @media (hover: hover) {
   [data-match-style="janggi-queue"] .match-drop-ready:hover {
-    outline: 2px solid #e8efbb;
+    outline: 2px solid var(--janggi-drop-ring, #e8efbb);
     outline-offset: -2px;
-    background: #62754e;
+    background: var(--janggi-drop-fill, #62754e);
   }
 }
 [data-match-layout="janggi"] .match-drag-source > :not(.match-badge) { opacity: .38; }
@@ -270,6 +291,12 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   font-size: 10px;
   line-height: 1;
 }
+/* Keep a three-character name clear of the slot number, including five cards across a phone. */
+.match-janggi-card .match-badge { inset: 1px auto auto 0; min-width: 12px; min-height: 13px; }
+.match-janggi-card:has(.match-badge) .match-token-label { translate: 6px 0; }
+[data-match-style="janggi-queue"] .match-janggi-card .match-token-label { font-size: 12px; }
+.match-panel[data-density="1"] [data-match-style="janggi-hand"] .match-janggi-card { gap: 2px; }
+.match-panel[data-density="1"] [data-match-style="janggi-hand"] .match-token-detail { line-height: 1.2; }
 .match-diagram {
   display: grid;
   width: min(100%, 44px);
@@ -281,6 +308,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   background-size: 20% 20%;
   border: 1px solid var(--wall-board-line);
 }
+.match-panel[data-density="1"] [data-match-style="janggi-hand"] .match-diagram { width: min(100%, 39px); }
 .match-diagram i { place-self: center; width: 77%; aspect-ratio: 1; }
 .match-diagram-origin { background: var(--wall-piece-blue-shadow); border-radius: 15%; }
 .match-diagram-landing { background: var(--wall-drop-dot); border-radius: 50%; }
@@ -321,19 +349,23 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   position: relative;
   border: 1px solid #b88d5a;
   border-radius: 6px;
-  background: radial-gradient(ellipse at 20% 8%, #faf0d7, #d7bf93);
+  background: var(--card-print, var(--match-front)), radial-gradient(ellipse at 20% 8%, #faf0d7, #d7bf93);
   box-shadow: inset 0 0 0 2px #fff2d077, 0 2px #735337, 0 4px 6px #0006;
   color: #322218;
 }
+.match-code-clue { --card-print: var(--match-paper-fill); }
+/* A seven-column deck and the shared hand can be narrow even in a wide window. Scale the print
+   to each face so the suit or stamp stays between the two corner values. */
+.match-poker-face, .match-code-card { container-type: inline-size; }
 .match-poker-face.match-tone-red { color: #842a23; }
 .match-poker-face .match-token-label, .match-code-card .match-token-label {
   position: absolute;
-  inset: 4px auto auto 6px;
-  font: 650 clamp(14px, 2.5vw, 22px)/1 var(--font-display);
+  inset: clamp(2px, 5cqi, 4px) auto auto clamp(4px, 8cqi, 6px);
+  font: 650 clamp(12px, 24cqi, 22px)/1 var(--font-display);
 }
 .match-poker-face .match-card-symbol {
   color: inherit;
-  font: 600 clamp(24px, 5vw, 56px)/1 Georgia, "Times New Roman", serif;
+  font: 600 clamp(16px, 48cqi, 56px)/1 Georgia, "Times New Roman", serif;
 }
 .match-poker-face .match-token-detail {
   position: absolute;
@@ -360,7 +392,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   aspect-ratio: 1;
   border: 3px double #6f451e;
   border-radius: 50%;
-  background: radial-gradient(circle at 31% 28%, #f8dfa1, #be8846 54%, #80532a);
+  background: var(--boards-atlas) 65.92% 2.239% / 465.455% 465.455% border-box no-repeat, radial-gradient(circle at 31% 28%, #f8dfa1, #be8846 54%, #80532a);
   box-shadow: inset 0 0 0 2px #fff0b380, 0 3px #3b261a, 0 5px 7px #120d0abb;
 }
 .match-poker-marker { gap: 6px; min-height: 44px; }
@@ -440,12 +472,14 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-code-card.match-tone-red { --seal-ink: #903a2c; }
 .match-code-card .match-token-detail {
   color: #3a291a;
-  font: 700 clamp(12px, 1.7vw, 17px)/1.2 var(--font-text);
+  font: 700 clamp(12px, 26cqi, 17px)/1.2 var(--font-text);
+  max-width: none;
+  white-space: nowrap;
 }
 .match-code-card .match-card-symbol[data-shape] { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; }
 :is(.match-code-card, .match-code-clue) .match-card-symbol[data-shape] {
   display: block;
-  width: clamp(15px, 3vw, 29px);
+  width: clamp(13px, 32cqi, 29px);
   aspect-ratio: 1;
   background: linear-gradient(155deg, #ffffff23, transparent 58%, #0005), var(--seal-ink, #654322);
 }
@@ -454,6 +488,13 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-card-symbol[data-shape="diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .match-card-symbol[data-shape="triangle"] { clip-path: polygon(50% 4%, 97% 93%, 3% 93%); }
 .match-card-symbol[data-shape="pentagon"] { clip-path: polygon(50% 2%, 98% 36%, 80% 95%, 20% 95%, 2% 36%); }
+/* On the 40px card the inner 38px hold three 12px rows and a pixel clear at each end. */
+.match-panel:is([data-density="1"], [data-density="2"]) .match-code-card { --card-print: var(--match-paper-fill); }
+.match-panel:is([data-density="1"], [data-density="2"]) .match-code-card .match-card-symbol { width: 12px; }
+.match-panel:is([data-density="1"], [data-density="2"]) .match-code-card .match-token-label { inset: 1px auto auto 4px; font-size: 12px; }
+.match-panel:is([data-density="1"], [data-density="2"]) .match-code-card .match-token-detail {
+  translate: 0 1px; font-size: 12px; line-height: 1;
+}
 .match-code-card[aria-pressed="true"] { outline: 2px solid #fcf0b2; outline-offset: 1px; }
 .match-code-clue { gap: 4px; min-height: 55px; font-size: 12px; }
 .match-code-clue .match-token-detail { font-size: 13px; color: #52361e; }
@@ -462,7 +503,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   min-height: 56px;
   border-style: dashed;
   border-color: #a99268;
-  background: var(--surface-field);
+  background: var(--match-slot), var(--surface-field);
   color: #d3bc95;
 }
 @media (max-width: 480px) {
@@ -873,6 +914,12 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-tone-card-back {
   background: repeating-linear-gradient(45deg, #322f3d 0 4px, #3e3446 4px 7px);
   border-color: #85746b; color: #d9c4a5;
+}
+/* The position and the player's own marker must read over the ornament on an unrevealed card. */
+:root[data-theme]:not([data-image-free]) :is(.match-poker-back, .match-janggi-back) {
+  background: radial-gradient(ellipse, #1c121cba, transparent 88%), var(--match-back), #33242c;
+  color: #fff5df;
+  text-shadow: 0 1px 2px #170d10;
 }
 .match-tone-mosaic-recess { background: #161f19; box-shadow: inset 0 2px 3px #0008; }
 .match-tone-mosaic-void { opacity: .28; background: #171913; border-color: transparent; box-shadow: none; }
