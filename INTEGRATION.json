@@ -5486,7 +5486,88 @@
       ]
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "f98e1295-8848-4275-a86b-e5d4cce9ee21",
+    "owner": "beta1212",
+    "ownerId": "f87a936c9c8d751176341b93",
+    "agentExpiry": "exclude",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 39211
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "94567392f1b28e5b3a2d49ddbbf84d6450b0c0af",
+    "cohort": [
+      {
+        "id": "f87a936c9c8d751176341b93",
+        "tag": "beta1212",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+        "head": "ec19a474e47c4ecb43d52d05777708c11db1284b",
+        "agentChecks": [],
+        "verificationCommands": [
+          "pnpm test"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "3ce169d4d731ee6c381f2545",
+        "tag": "rest",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rest-d41d6b19",
+        "status": "paused",
+        "at": "2026-12-10T09:41:15.184Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2f82e242ea22cf58c6eb9406",
+        "tag": "cohesion",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-cohesion-de776593",
+        "status": "working",
+        "at": "2026-12-10T21:55:12.554Z",
+        "reason": "no-signal"
+      }
+    ],
+    "at": "2026-12-12T07:39:42.618Z",
+    "deadline": "2026-12-12T08:39:32.071Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "319095de-1624-4f4c-875a-6b2d7d83d7f4",
