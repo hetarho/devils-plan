@@ -101,7 +101,6 @@
   outline: none;
 }
 .sym-piece polygon {
-  fill: url(#sym-tile-finish);
   stroke: var(--edge);
   stroke-width: 1.2;
   stroke-linejoin: round;
@@ -121,6 +120,14 @@
 .sym-piece text {
   fill: #20342d;
   font: 600 12px system-ui;
+}
+/* The SVG viewBox scales the number with the bench. Counter that on small tables,
+   leaving room for the inward cuts on the green pieces at any rotation. */
+:root:not([data-image-free]) .sym-piece text {
+  font-size: clamp(12px, 42px - 9cqmin, var(--number-limit, 30px));
+}
+.sym-board[data-tone='mint'] {
+  --number-limit: 18px;
 }
 .sym-board.is-dragging .sym-piece {
   cursor: grabbing;
@@ -175,6 +182,22 @@
   color: #221a0f;
   background: #d9b878;
   border-color: #eed4a4;
+}
+:where(:root[data-theme]:not([data-image-free])) .sym-buzzer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+/* The last cell of the first row is the buzzer. The next cell is lit. */
+:where(:root[data-theme]:not([data-image-free])) .sym-buzzer::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  background: url('/assets/matches/props-atlas.webp') 100% 0 / 400% 400% no-repeat;
+}
+.sym-buzzer:is(:active, :focus-visible)::before {
+  background-position: 0 33.333%;
 }
 .sym-feedback {
   line-height: 1.35;
