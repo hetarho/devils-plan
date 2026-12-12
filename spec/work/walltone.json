@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:46:13.340Z",
-  "sourceCommit": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
+  "snapshotAt": "2026-12-12T10:47:56.636Z",
+  "sourceCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -25,12 +25,12 @@
   },
   "summary": {
     "total": 6,
-    "completed": 3,
-    "remaining": 3,
+    "completed": 4,
+    "remaining": 2,
     "running": 1,
     "review": 0,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 1
   },
   "tasks": [
     {
@@ -39,7 +39,7 @@
       "dep": [
         "T394"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T397",
@@ -49,12 +49,6 @@
         "T395"
       ],
       "status": "todo"
-    },
-    {
-      "id": "T398",
-      "title": "Give the cut puzzle pieces and buzzer real materials",
-      "dep": [],
-      "status": "doing"
     }
   ],
   "attempts": [
@@ -208,6 +202,8 @@
       "submittedBase": "0679f04c2c3ce81018ad6e4f20dfeb6f603f232b",
       "submissionId": "5dbadb0f-2052-4c19-933f-4efb66dc5c8f",
       "submittedAt": "2026-12-12T10:45:12.991Z",
+      "integratedCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+      "integratedAt": "2026-12-12T10:46:16.112Z",
       "risk": null,
       "review": {
         "id": "aaf4df6c-ac03-446f-87ef-1a6165924bb8",
@@ -242,6 +238,13 @@
           "startedAt": "2026-12-12T10:45:12.357Z",
           "finishedAt": "2026-12-12T10:45:12.828Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T10:46:15.716Z",
+          "finishedAt": "2026-12-12T10:46:15.732Z"
+        }
       ]
     },
     {
@@ -256,9 +259,65 @@
       "contributors": [
         "symmetry"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T10:39:06.659Z",
-      "startCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363"
+      "startCommit": "8b2dba757f6c5af3827c4dcaf8a36afff865a363",
+      "verifiedCommit": "2444c4035205afadebd0bd893250bb6f8061101d",
+      "submittedBase": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+      "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
+      "submittedAt": "2026-12-12T10:46:53.624Z",
+      "risk": null,
+      "review": {
+        "id": "2634788e-8098-4109-af19-b9d79de094e8",
+        "owner": "artreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T398 retains the original polygon vertices and transforms, pointer handling and buzz action. The SVG texture and atlas buzzer are gated to the illustrated theme. Reviewed initial and switched themes, compact and landscape screens, both browser fixture results, and per-outline digit clearance. Numbers improve within the fixed board, with the documented 6 px green labels on short landscape screens remaining a size constraint. No P1 or P2 findings.",
+        "findings": [],
+        "commit": "2444c4035205afadebd0bd893250bb6f8061101d",
+        "baseCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+        "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
+        "createdAt": "2026-12-12T10:46:56.913Z",
+        "finishedAt": "2026-12-12T10:47:38.057Z"
+      },
+      "steps": [
+        {
+          "taskId": "T398",
+          "commit": "2444c4035205afadebd0bd893250bb6f8061101d",
+          "at": "2026-12-12T10:46:53.604Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T10:46:52.957Z",
+              "finishedAt": "2026-12-12T10:46:53.451Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T10:46:52.957Z",
+          "finishedAt": "2026-12-12T10:46:53.451Z"
+        }
+      ]
+    },
+    {
+      "id": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "group": "walltone",
+      "taskId": "T395",
+      "tasks": [
+        "T395"
+      ],
+      "lane": null,
+      "owner": "puzzle",
+      "contributors": [
+        "puzzle"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T10:46:18.594Z",
+      "startCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c"
     }
   ],
   "history": [
@@ -862,6 +921,193 @@
       "group": "walltone",
       "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
       "taskId": "T394",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1225,
+      "at": "2026-12-12T10:46:15.826Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T10:46:15.716Z",
+            "finishedAt": "2026-12-12T10:46:15.732Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1226,
+      "at": "2026-12-12T10:46:16.112Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "c63ab0d2-f147-4b71-a942-f8d8f7ad77fc",
+      "taskId": "T394",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+        "integratedAt": "2026-12-12T10:46:16.112Z"
+      }
+    },
+    {
+      "sequence": 1227,
+      "at": "2026-12-12T10:46:18.594Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+        "group": "walltone",
+        "taskId": "T395",
+        "tasks": [
+          "T395"
+        ],
+        "lane": null,
+        "owner": "puzzle",
+        "contributors": [
+          "puzzle"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:46:18.594Z",
+        "startCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c"
+      }
+    },
+    {
+      "sequence": 1228,
+      "at": "2026-12-12T10:46:22.753Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3e9c2642-15e2-4ad2-b793-a7dd0d267de3",
+      "taskId": "T395",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1229,
+      "at": "2026-12-12T10:46:52.802Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1230,
+      "at": "2026-12-12T10:46:53.624Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "2444c4035205afadebd0bd893250bb6f8061101d",
+        "submittedBase": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+        "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
+        "submittedAt": "2026-12-12T10:46:53.624Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T398",
+            "commit": "2444c4035205afadebd0bd893250bb6f8061101d",
+            "at": "2026-12-12T10:46:53.604Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T10:46:52.957Z",
+                "finishedAt": "2026-12-12T10:46:53.451Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T10:46:52.957Z",
+            "finishedAt": "2026-12-12T10:46:53.451Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1231,
+      "at": "2026-12-12T10:46:56.913Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2634788e-8098-4109-af19-b9d79de094e8",
+          "owner": "artreview",
+          "status": "reviewing",
+          "commit": "2444c4035205afadebd0bd893250bb6f8061101d",
+          "baseCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+          "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
+          "createdAt": "2026-12-12T10:46:56.913Z"
+        }
+      }
+    },
+    {
+      "sequence": 1232,
+      "at": "2026-12-12T10:47:38.057Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2634788e-8098-4109-af19-b9d79de094e8",
+          "owner": "artreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T398 retains the original polygon vertices and transforms, pointer handling and buzz action. The SVG texture and atlas buzzer are gated to the illustrated theme. Reviewed initial and switched themes, compact and landscape screens, both browser fixture results, and per-outline digit clearance. Numbers improve within the fixed board, with the documented 6 px green labels on short landscape screens remaining a size constraint. No P1 or P2 findings.",
+          "findings": [],
+          "commit": "2444c4035205afadebd0bd893250bb6f8061101d",
+          "baseCommit": "d57e6d63a10c9a443e69fae8bc27a557a3b9190c",
+          "submissionId": "6be9f117-6a45-479a-b205-0a014e327b8f",
+          "createdAt": "2026-12-12T10:46:56.913Z",
+          "finishedAt": "2026-12-12T10:47:38.057Z"
+        }
+      }
+    },
+    {
+      "sequence": 1233,
+      "at": "2026-12-12T10:47:52.972Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "3ad5fd7e-0ffe-4e90-9eab-ce90436d41d6",
+      "taskId": "T398",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

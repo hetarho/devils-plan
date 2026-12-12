@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import { useThemeImageAssets } from '../../themes/preference.ts';
 import {
   HINT_PICK,
   INSTRUCTIONS,
@@ -63,6 +64,7 @@ export function SymmetricGame({
   children: (parts: SymmetricParts) => ReactNode;
 }) {
   const bench: Bench | undefined = game.bench;
+  const imageAssets = useThemeImageAssets();
   const table = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const plane = useRef<SVGGElement>(null);
@@ -366,6 +368,23 @@ export function SymmetricGame({
               <stop offset=".55" stopColor="var(--tile)" />
               <stop offset="1" stopColor="var(--shade)" />
             </linearGradient>
+            {imageAssets && bench && (
+              <pattern
+                id="sym-tile-grain"
+                width="1"
+                height="1"
+                patternContentUnits="objectBoundingBox"
+              >
+                <rect width="1" height="1" fill="url(#sym-tile-finish)" />
+                <image
+                  href="/assets/tabletop/cut-grain.webp"
+                  width="1"
+                  height="1"
+                  preserveAspectRatio="xMidYMid slice"
+                  style={{ mixBlendMode: 'overlay' }}
+                />
+              </pattern>
+            )}
           </defs>
           <g
             className="sym-plane"
@@ -390,7 +409,10 @@ export function SymmetricGame({
                     }}
                     transform={`translate(${String(at.x)} ${String(at.y)}) rotate(${String(at.angle)})`}
                   >
-                    <polygon points={piece.outline.map((p) => p.join(',')).join(' ')} />
+                    <polygon
+                      points={piece.outline.map((p) => p.join(',')).join(' ')}
+                      fill={imageAssets ? 'url(#sym-tile-grain)' : 'url(#sym-tile-finish)'}
+                    />
                     <text
                       textAnchor="middle"
                       dy=".35em"
