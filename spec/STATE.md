@@ -26,6 +26,7 @@
 | id | st |
 |---|---|
 | cohesion-261211 | converted@261211 |
+| beta-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -33,6 +34,13 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T366 | Skip tooling-only main pushes in both CI workflows | ARCH | - | todo | - |
+| T367 | Separate the display font from blocking CSS | ARCH | - | todo | - |
+| T368 | Wake the two whole-second clocks only at display changes | ARCH | - | todo | - |
+| T369 | Preserve the flat garden canvas between same-size previews | ARCH | - | todo | - |
+| T370 | Keep long lobby names inside their seats | ARCH | - | todo | - |
+| T371 | Use the listed room admission rule for invitations | ARCH | - | todo | - |
+| T372 | Explain unavailable games with text and accessible descriptions | ARCH | - | todo | - |
+| T373 | Separate pending and empty room lists and stabilize polling | ARCH | T371 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
