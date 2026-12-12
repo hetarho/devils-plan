@@ -33,6 +33,7 @@
 | lobby-focus-261212 | converted@261212 |
 | webkit-261212 | converted@261212 |
 | touch-261212 | converted@261212 |
+| ai-seat-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -42,6 +43,7 @@
 | T385 | Restore intended hit areas for WebKit setup selects | ARCH | - | todo | - |
 | T386 | Stop particle drawing when effects are suppressed | ARCH | - | todo | - |
 | T387 | Reclaim the hidden trial icon column in plain themes | ARCH | - | todo | - |
+| T388 | Keep AI choices and remove controls inside the lobby seat | ARCH | T385 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
