@@ -196,8 +196,10 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T396 | work | gusta-session-self-improve-walltone-279e251a | 8b2dba757f6c | 2026-12-12T10:31Z |
 | T393 | work | gusta-session-self-improve-walltone-279e251a | 0679f04c2c3c | 2026-12-12T10:40Z |
+| T394 | work | gusta-session-self-improve-walltone-279e251a | d57e6d63a10c | 2026-12-12T10:46Z |
 
 ## log
+- 261212 T394 integrated
 - 261212 T396 integrated 8b2dba75 after /root/artreview 206c4333. T398 assigned 3ad5fd7e /root/symmetry. T393 3543d605 review 86381b6c passed. WebKit 31 + nested 5 reference fixtures captured before T393.
 - 261212 T393 integrated
 - 261212 T396 integrated
@@ -217,4 +219,3 @@
 - 261212 T391 integrated
 - 261212 T391 P2 fixed and resubmitted d39ab4ce. 16 return cases across seats and browsers, retested other geometry and input scenarios.
 - 261212 Independent fresh reviewer /root/ux visit-recheck for new T391 submission only.
-- 261212 T391 d090dc1c P2 changes_requested 5ab8fb83 by /root/quality. Space held through focus-away, seat update and focus-back can suppress a fresh activation. /root/ciworker to resume d6ed5fe6 and submit for fresh review.
