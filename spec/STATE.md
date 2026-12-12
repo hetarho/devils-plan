@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 14 | 14 | - | 0 |
-| DESIGN | 17 | 17 | - | 0 |
+| DESIGN | 18 | 18 | - | 0 |
 | GAMES | 50 | 50 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
@@ -36,12 +36,19 @@
 | ai-seat-261212 | converted@261212 |
 | phase-261212 | converted@261212 |
 | return-261212 | converted@261212 |
+| walltone-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T393 | Carry Wall Go 2 materials across the play shell | DESIGN | - | todo | - |
+| T394 | Give Janggi, Memory Poker and Secret Code picture pieces and card stock | DESIGN | - | todo | - |
+| T395 | Illustrate paper, pieces, fences and equation tiles | ARCH | T394 | todo | - |
+| T396 | Draw the vault room and reveal states as original picture assets | ARCH | - | todo | - |
+| T397 | Connect room objects and ballot choices to their playable states | ARCH | T396 T395 | todo | - |
+| T398 | Give the cut puzzle pieces and buzzer real materials | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -53,5 +60,5 @@
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
 
 ## next
-- inspect work board for remaining tasks
+- gusta-implement-task T393
 - review/cohesion-261211 F14 and F15 wait for the owner
