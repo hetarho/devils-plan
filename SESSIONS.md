@@ -194,6 +194,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 T385 reproduction found a distinct AI optgroup defect at width 541 in the real admin lobby. Requested separate proposal and baseline evidence. No expansion to T385.
 - 261212 /root/ux touch-review independent reviewer T385 and T386 using pinned review-claim. Initial T386 evidence reproduced hidden drawing and idle resize writes.
 - 261212 gusta-create-task done e1542f91. touch12 workers /root/ciworker touch-selects T385 59815c85, /root/performance touch-particles T386 e60f8bb4. Native submit only, independent review all.
 - 261212 gusta-create-task review/touch-261212 start. Verified /root/selectscout and /root/motionaudit evidence at 64ad35b. T385–T387 reserved.
@@ -213,4 +214,3 @@
 - 261212 Approval for combined size verification: same entry-261212 pinned Node gzip script and Vite version string for 11c4e30d and final web source, preserve original emitted font bytes separately. No timing claims.
 - 261212 T379 5517380f approved, integrated 2e6481a8. T380 ab043017 submitted. /root/visualaudit auditreview assigned T380 T381. T382 performance 2d1d3a63.
 - 261212 T379 integrated
-- 261212 T377 integrated 508acffb, T378 62e94c22 integrated fff53f7b, T379 submitted e1a1215c, T381 ciworker 4ad729c1 assigned.
