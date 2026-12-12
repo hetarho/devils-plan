@@ -35,12 +35,16 @@
 | touch-261212 | converted@261212 |
 | ai-seat-261212 | converted@261212 |
 | phase-261212 | converted@261212 |
+| return-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T390 | Load the local font declaration with the entry stylesheet | ARCH | - | todo | - |
+| T391 | Keep the bot toggle focused across seat updates | ARCH | - | todo | - |
+| T392 | Distinguish same-title room actions with their codes | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
