@@ -34,12 +34,14 @@
 | webkit-261212 | converted@261212 |
 | touch-261212 | converted@261212 |
 | ai-seat-261212 | converted@261212 |
+| phase-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T389 | Check the three spot layouts in parallel on the two live seats | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
