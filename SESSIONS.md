@@ -200,6 +200,7 @@
 | T400 | work | gusta-session-self-improve-walltone-279e251a | 10b168559f2d | 2026-12-12T12:50Z |
 
 ## log
+- 261212 gusta-create-task review/tray-261212 start
 - 261212 T400 integrated
 - 261212 T402 integrated
 - 261212 gusta-create-task review/low-bench-261212 start
@@ -219,4 +220,3 @@
 - 261212 T398 integrated
 - 261212 T393 integrated 0679f04c. T394 by /root/cards e5497b1f reviewed by /root/artreview aaf4df6c and integrated d57e6d63. T395 3e9c2642 assigned to /root/puzzle.
 - 261212 T394 integrated
-- 261212 T396 integrated 8b2dba75 after /root/artreview 206c4333. T398 assigned 3ad5fd7e /root/symmetry. T393 3543d605 review 86381b6c passed. WebKit 31 + nested 5 reference fixtures captured before T393.
