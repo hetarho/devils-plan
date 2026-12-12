@@ -187,6 +187,7 @@
 - 261212 decided review/lobby-focus-261212: T377 measurements show no gap on all 18 host layouts → T382 adds spacing only between the bot setting and start (alt: change the global focus outline).
 - 261212 decided review/webkit-261212: Existing run 48943605803 failed in two WebKit paths → F1 F2 reproduce in isolated components and preserve the full CI assertions (alt: increase timeouts or retries, rejected). No gameplay, user input rules or E2E scope changes.
 - 261212 decided review/touch-261212: 23시까지 동작을 보존하는 개선 위임에 따라 WebKit 선택 높이, 숨은 입자와 유휴 resize, 이미지 없는 시험의 빈 열을 실측 조건으로 채택 → 세 작업만 독립 검토 (alt: 전역 외형 변경과 게임 흐름 변경은 배제)
+- 261212 decided review/ai-seat-261212: 관리자 옵션으로 실제 버튼이 화면 밖으로 밀리고 이름 칸 폭이 0이 되므로 23시까지의 UI 개선 위임으로 T385 뒤에 T388을 채택 → 기존 좁은 좌석 배치를 우선 재사용 (alt: 글자 축소와 메뉴 자르기 배제)
 
 ## unlanded
 | id | tag | branch | commit | at |
