@@ -195,8 +195,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T390 | work | gusta-session-self-improve-visit12-9f59f7df | b81d706b67d0 | 2026-12-12T09:23Z |
 
 ## log
+- 261212 T390 integrated
 - 261212 T390 submitted 981c26a6. /root/visualaudit visit-room 522cb8ac assigned T392 isolated real rows and described-by accessibility proof.
 - 261212 gusta-create-task done 1a861a39. /root/performance visit-font T390 3520a4ad, /root/ciworker visit-seat T391 d6ed5fe6. Independent /root/quality visit-review.
 - 261212 gusta-create-task review/return-261212 start. Verified public font response headers, shell contract, lobby slot remount and row descriptions. Scope 3 reversible UX improvements with before evidence.
@@ -216,4 +218,3 @@
 - 261212 Independent reviewer /root/ux touch-seat-review for T388 154ba47d.
 - 261212 T387 independently approved by /root/quality and integrated a3845d37. /root/selectscout reports distinct production labels and preserved native keyboard controls in practice picker. No new proposal.
 - 261212 T387 integrated
-- 261212 Read-only /root/selectscout follow-up on T385 screenshot at ef0ef228. Check real AI name distinguishability in the separate practice picker. No changes authorized.
