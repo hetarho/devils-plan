@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T09:23:46.903Z",
-  "sourceCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+  "snapshotAt": "2026-12-12T09:26:42.680Z",
+  "sourceCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
   "group": {
     "id": "visit12",
     "branch": "gusta-session-self-improve-visit12-9f59f7df",
@@ -22,9 +22,9 @@
   },
   "summary": {
     "total": 3,
-    "completed": 1,
-    "remaining": 2,
-    "running": 2,
+    "completed": 2,
+    "remaining": 1,
+    "running": 1,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
@@ -33,12 +33,6 @@
     {
       "id": "T391",
       "title": "Keep the bot toggle focused across seat updates",
-      "dep": [],
-      "status": "doing"
-    },
-    {
-      "id": "T392",
-      "title": "Distinguish same-title room actions with their codes",
       "dep": [],
       "status": "doing"
     }
@@ -64,6 +58,8 @@
       "submittedBase": "1a861a39dd463ee4eb01536090676c522db96443",
       "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
       "submittedAt": "2026-12-12T09:23:01.551Z",
+      "integratedCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+      "integratedAt": "2026-12-12T09:23:49.559Z",
       "risk": null,
       "review": {
         "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
@@ -98,6 +94,13 @@
           "startedAt": "2026-12-12T09:22:50.938Z",
           "finishedAt": "2026-12-12T09:23:01.395Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T09:23:49.216Z",
+          "finishedAt": "2026-12-12T09:23:49.230Z"
+        }
       ]
     },
     {
@@ -128,9 +131,49 @@
       "contributors": [
         "visit-room"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T09:23:14.665Z",
-      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+      "submittedBase": "b81d706b67d0238d6df22867dd93334368b2cf45",
+      "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+      "submittedAt": "2026-12-12T09:25:32.295Z",
+      "risk": null,
+      "review": {
+        "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+        "owner": "visit-room-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T392 at e4440caf approved. Room codes are unique six-digit strings in the live room list. The single Rooms screen keys rows by code and both actions reference that row's new ID on its existing visible code. No callback, ordering, confirmation, permission or CSS changes. Compared all 120 paired isolated fixtures. Descriptions match the correct row on 240 join and 120 admin close buttons, including after reorder and in disabled states. Names, visible text, geometry, 40 tab sequences and 176 callback targets matched. The tested tree differs from the submission only in the task record. Focused logs show 26 passes and successful typecheck. These browser matchers do not validate screen reader speech.",
+        "findings": [],
+        "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+        "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+        "createdAt": "2026-12-12T09:25:50.664Z",
+        "finishedAt": "2026-12-12T09:26:38.949Z"
+      },
+      "steps": [
+        {
+          "taskId": "T392",
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "at": "2026-12-12T09:25:32.273Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:25:31.611Z",
+              "finishedAt": "2026-12-12T09:25:32.094Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:25:31.611Z",
+          "finishedAt": "2026-12-12T09:25:32.094Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -396,6 +439,154 @@
       "group": "visit12",
       "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
       "taskId": "T390",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1168,
+      "at": "2026-12-12T09:23:49.323Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T09:23:49.216Z",
+            "finishedAt": "2026-12-12T09:23:49.230Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1169,
+      "at": "2026-12-12T09:23:49.559Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "integratedAt": "2026-12-12T09:23:49.559Z"
+      }
+    },
+    {
+      "sequence": 1170,
+      "at": "2026-12-12T09:25:31.454Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1171,
+      "at": "2026-12-12T09:25:32.295Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+        "submittedBase": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+        "submittedAt": "2026-12-12T09:25:32.295Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T392",
+            "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+            "at": "2026-12-12T09:25:32.273Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:25:31.611Z",
+                "finishedAt": "2026-12-12T09:25:32.094Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:25:31.611Z",
+            "finishedAt": "2026-12-12T09:25:32.094Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1172,
+      "at": "2026-12-12T09:25:50.664Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+          "owner": "visit-room-review",
+          "status": "reviewing",
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+          "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+          "createdAt": "2026-12-12T09:25:50.664Z"
+        }
+      }
+    },
+    {
+      "sequence": 1173,
+      "at": "2026-12-12T09:26:38.949Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+          "owner": "visit-room-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T392 at e4440caf approved. Room codes are unique six-digit strings in the live room list. The single Rooms screen keys rows by code and both actions reference that row's new ID on its existing visible code. No callback, ordering, confirmation, permission or CSS changes. Compared all 120 paired isolated fixtures. Descriptions match the correct row on 240 join and 120 admin close buttons, including after reorder and in disabled states. Names, visible text, geometry, 40 tab sequences and 176 callback targets matched. The tested tree differs from the submission only in the task record. Focused logs show 26 passes and successful typecheck. These browser matchers do not validate screen reader speech.",
+          "findings": [],
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+          "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+          "createdAt": "2026-12-12T09:25:50.664Z",
+          "finishedAt": "2026-12-12T09:26:38.949Z"
+        }
+      }
+    },
+    {
+      "sequence": 1174,
+      "at": "2026-12-12T09:26:39.725Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
