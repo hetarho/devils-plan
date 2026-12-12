@@ -1,4 +1,4 @@
-import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type Page, type TestInfo, type ViewportSize } from '@playwright/test';
 import { closePlayers, startRoomGame } from '../players.ts';
 
 // GAMES-10, GAMES-16, DESIGN-7 (ARCH-4): Spot the Difference. Both seats look at the same picture, wait for the blank,
@@ -11,17 +11,22 @@ const board = (page: Page) => page.locator('.spot-board');
 const counter = (page: Page) => page.locator('.spot-counter-x');
 
 type Box = { x: number; y: number; width: number; height: number } | null;
-// DESIGN-7 sizes, the last one left on for the rest of the test.
-const SIZES = [
+// The host finishes each phase at desktop size for the interaction checks.
+const HOST_SIZES = [
   { width: 390, height: 664 },
-  { width: 768, height: 1024 },
   { width: 1280, height: 800 },
 ] as const;
+const GUEST_SIZES = [{ width: 768, height: 1024 }] as const;
 
-/** One frame per size in this phase: the board's box per size is the same in every phase, nothing scrolls. */
-async function frames(page: Page, phase: string, boxes: Map<string, Box>, info: TestInfo) {
-  await expect(board(page)).toHaveAttribute('data-phase', phase);
-  for (const size of SIZES) {
+/** Compare each viewport on this seat with its board box from the first phase. */
+async function capture(
+  page: Page,
+  sizes: readonly ViewportSize[],
+  phase: string,
+  boxes: Map<string, Box>,
+  info: TestInfo,
+) {
+  for (const size of sizes) {
     const name = `${String(size.width)}x${String(size.height)}`;
     await page.setViewportSize(size);
     // The shell measures its fit after a resize; read the board once two reads 100 ms apart agree.
@@ -55,7 +60,26 @@ async function frames(page: Page, phase: string, boxes: Map<string, Box>, info: 
     if ((await button.count()) > 0) await expect(button).toBeInViewport({ ratio: 1 });
     await page.screenshot({ path: info.outputPath(`spot-${phase}-${name}.png`) });
   }
-  await expect(board(page)).toHaveAttribute('data-phase', phase);
+}
+
+async function reviewPlaces(page: Page, marks: number) {
+  await expect(board(page)).toHaveAttribute('data-phase', 'review');
+  const places = page.locator('.spot-place');
+  await Promise.all([
+    expect(places).toHaveCount(5),
+    expect(page.locator('.spot-x')).toHaveCount(marks),
+  ]);
+  const shown = await board(page).boundingBox();
+  if (!shown) throw new Error('board has no box');
+  const positions = await Promise.all((await places.all()).map((place) => place.boundingBox()));
+  for (const at of positions) {
+    if (!at) throw new Error('place has no box');
+    const centre = { x: at.x + at.width / 2, y: at.y + at.height / 2 };
+    expect(centre.x).toBeGreaterThanOrEqual(shown.x);
+    expect(centre.x).toBeLessThanOrEqual(shown.x + shown.width);
+    expect(centre.y).toBeGreaterThanOrEqual(shown.y);
+    expect(centre.y).toBeLessThanOrEqual(shown.y + shown.height);
+  }
 }
 
 test('look, wait through the blank, mark places privately and lock them', async ({
@@ -80,12 +104,23 @@ test('look, wait through the blank, mark places privately and lock them', async 
             ),
         )
         .toBe(255);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
     }
-    await host.page.evaluate(async () => {
-      await document.fonts.ready;
-    });
     const boxes = new Map<string, Box>();
-    await frames(host.page, 'observe', boxes, info);
+    // The review lasts 4.5 s. Capture both seats concurrently, then check both after the slower one finishes.
+    const frames = async (phase: 'observe' | 'curtain' | 'mark' | 'review') => {
+      const checkPhase = () =>
+        Promise.all(pages.map((page) => expect(board(page)).toHaveAttribute('data-phase', phase)));
+      await checkPhase();
+      await Promise.all([
+        capture(host.page, HOST_SIZES, phase, boxes, info),
+        capture(guest.page, GUEST_SIZES, phase, boxes, info),
+      ]);
+      await checkPhase();
+    };
+    await frames('observe');
     const look = await board(host.page).boundingBox();
 
     for (const page of pages) {
@@ -94,14 +129,14 @@ test('look, wait through the blank, mark places privately and lock them', async 
       await expect(ready).toHaveCount(0);
     }
     // The blank lasts 10 s: its frames are taken at once.
-    await frames(host.page, 'curtain', boxes, info);
+    await frames('curtain');
     for (const page of pages) {
       await expect(page.getByText('바뀐 곳에 X 표시하기')).toBeVisible({ timeout: 45_000 });
       await expect(page.locator('.spot-changes')).toHaveText('바뀐 곳 5곳');
       await expect(counter(page)).toHaveText('X 0/6');
     }
     // The board kept its size from the look to the marking.
-    await frames(host.page, 'mark', boxes, info);
+    await frames('mark');
     expect(await board(host.page).boundingBox()).toEqual(look);
 
     // A tap puts an X centred on it, and the X shows on the host's own picture only.
@@ -132,21 +167,8 @@ test('look, wait through the blank, mark places privately and lock them', async 
 
     // The guest locks too: the review circles the five changed things on the same board.
     await guest.page.getByRole('button', { name: '표식 고정' }).press('Enter');
-    await expect(board(host.page)).toHaveAttribute('data-phase', 'review');
-    await expect(host.page.locator('.spot-place')).toHaveCount(5);
-    const shown = await board(host.page).boundingBox();
-    if (!shown) throw new Error('board has no box');
-    for (const place of await host.page.locator('.spot-place').all()) {
-      const at = await place.boundingBox();
-      if (!at) throw new Error('place has no box');
-      const centre = { x: at.x + at.width / 2, y: at.y + at.height / 2 };
-      expect(centre.x).toBeGreaterThanOrEqual(shown.x);
-      expect(centre.x).toBeLessThanOrEqual(shown.x + shown.width);
-      expect(centre.y).toBeGreaterThanOrEqual(shown.y);
-      expect(centre.y).toBeLessThanOrEqual(shown.y + shown.height);
-    }
-    // The review lasts 4.5 s; its frames come last.
-    await frames(host.page, 'review', boxes, info);
+    await Promise.all([reviewPlaces(host.page, 1), reviewPlaces(guest.page, 0)]);
+    await frames('review');
   } finally {
     await closePlayers([host, guest]);
   }
