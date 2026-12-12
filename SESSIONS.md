@@ -197,8 +197,10 @@
 | T396 | work | gusta-session-self-improve-walltone-279e251a | 8b2dba757f6c | 2026-12-12T10:31Z |
 | T393 | work | gusta-session-self-improve-walltone-279e251a | 0679f04c2c3c | 2026-12-12T10:40Z |
 | T394 | work | gusta-session-self-improve-walltone-279e251a | d57e6d63a10c | 2026-12-12T10:46Z |
+| T398 | work | gusta-session-self-improve-walltone-279e251a | 6336f32a268f | 2026-12-12T10:47Z |
 
 ## log
+- 261212 T398 integrated
 - 261212 T393 integrated 0679f04c. T394 by /root/cards e5497b1f reviewed by /root/artreview aaf4df6c and integrated d57e6d63. T395 3e9c2642 assigned to /root/puzzle.
 - 261212 T394 integrated
 - 261212 T396 integrated 8b2dba75 after /root/artreview 206c4333. T398 assigned 3ad5fd7e /root/symmetry. T393 3543d605 review 86381b6c passed. WebKit 31 + nested 5 reference fixtures captured before T393.
@@ -218,4 +220,3 @@
 - 261212 T390–392 landed ca773a6a. pnpm test 1586 pass 20 skipped. Direct GH deploy and E2E 39+39 pass. Live headers, references and assets match, stable URLs retained. Continue bounded observation until 23:00 KST.
 - 261212 Fresh review e70bb2f9 approved d39ab4ce. T391 integrated 5dac3bbf. All approved units in visit12. Entry CSS 2 to 1 and stable public font retained.
 - 261212 T391 integrated
-- 261212 T391 P2 fixed and resubmitted d39ab4ce. 16 return cases across seats and browsers, retested other geometry and input scenarios.
