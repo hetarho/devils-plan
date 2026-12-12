@@ -179,6 +179,7 @@
 - 261210 suggest review/cohesion-261211: E2E webkit spot-diff (spot-diff.spec.ts:61, look, wait through the blank) failed on the first attempt of 5 of the last 8 completed E2E runs because data-phase stays observe; circuit (공개 확인 click timeout at 3 s) failed once on 18971850; both passed on rerun. Candidate task: make the spot-diff phase wait follow the game clock instead of a fixed timeout
 - 261212 decided review/beta-261212: Direct local self-improvement F1–F7 → split the blocking font, schedule clocks on boundaries, keep the canvas size stable, contain long names, apply existing capacity rules, label blocked games and stabilize list updates (alt: retain the redundant work and inconsistent presentation). Verified at c7bdb19e. Scope and measurements in T367–T373.
 - 261212 suggest review/cohesion-261211: E2E webkit failed on 11c4e30d (run 48943605803, first attempt, 37/39): lone-number.spec.ts:28 never saw the left slot card, memory-hands.spec.ts:11 never saw #rooms-heading. Product code and tests are identical to 18971850, where webkit passed on its second attempt. Include these two specs when stabilising the webkit suite
+- 261212 decided review/entry-261212: Initial-load proposals → approve only an isolated build and measurement at 4a518514 until emitted chunks prove avoidable work (alt: act on the size warning alone). No lazy room boundary, as import failure might abandon a seat.
 
 ## unlanded
 | id | tag | branch | commit | at |
