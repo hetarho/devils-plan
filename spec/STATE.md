@@ -31,12 +31,15 @@
 | controls-261212 | converted@261212 |
 | room-cost-261212 | converted@261212 |
 | lobby-focus-261212 | converted@261212 |
+| webkit-261212 | converted@261212 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T383 | Preserve native card clicks across a same-turn redraw | ARCH | - | todo | - |
+| T384 | Synchronize initial screen focus with the first editable frame | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
