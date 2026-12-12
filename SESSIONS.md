@@ -200,6 +200,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 31개 게임 확인, 13개 게임의 주요 물체 그림 적용, 모바일과 키보드 보완. 독립 승인 12건, 운영 362782c6, 전체 1588 통과 20 건너뜀 및 Chromium 39건 WebKit 39건 통과. 보고서 spec/reports/261212-walltone.md.
 - 261212 T404 integrated
 - 261212 T404 review dccbb9af requested correction on e37aef80 for the existing seat and seal positions at 11 coins. Keep the same CSS and own-coin scope. Reserve eight more minutes of the 23:00 delegation for correction and compare 11, 12, 14, 20 against the original.
 - 261212 T401 integrated
@@ -219,4 +220,3 @@
 - 261212 T397 af68edb7 reviewed by /root/artreview 15166dc0, integrated 4709c4c2. All 6 tasks reviewed. Final fixed fixture and visual sweep started.
 - 261212 T397 integrated
 - 261212 T395 3bb1068b reviewed by /root/artreview e819e918, integrated 563e4d82. Last assignment T397 4bbedc78 to /root/actions. Table scout verified reachability on small phones, no further changes required.
-- 261212 T395 integrated
