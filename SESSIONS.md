@@ -196,6 +196,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261212 walltone dispatched T396 af942fe8 to /root/vaultart and T393 78b5f13c to /root/tables. Additional read-only coverage pass by /root/props_scout on retained artwork.
 - 261212 gusta-create-task DESIGN r18 and review/walltone-261212 F1–F6 converted to T393–T398, with all 31 titles mapped. Task context for T393 and T394 is dominated by inherited decision links. Review the cited sections.
 - 261212 T238 todo freshness only. DESIGN-11 unchanged, r18 keeps all scene artwork and hidden differences. No scope, approval or implementation change.
 - 261212 Read-only scouts /root/table_scout and /root/props_scout completed at 2b795a0c. Reviewed evidence for six findings in review/walltone-261212. T238 needs only the DESIGN base refreshed after checking unchanged scene policy.
@@ -215,4 +216,3 @@
 - 261212 T390 approved by /root/quality and integrated b81d706b. T392 submitted e4440caf. Independent /root/ux visit-room-review checks T392.
 - 261212 T390 integrated
 - 261212 T390 submitted 981c26a6. /root/visualaudit visit-room 522cb8ac assigned T392 isolated real rows and described-by accessibility proof.
-- 261212 gusta-create-task done 1a861a39. /root/performance visit-font T390 3520a4ad, /root/ciworker visit-seat T391 d6ed5fe6. Independent /root/quality visit-review.
