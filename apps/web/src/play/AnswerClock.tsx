@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { startCountdown } from '../ui/deadline.ts';
 import { clockText, lockText, secondsLeft } from './play-model.ts';
 import type { ClockModel } from './play-model.ts';
 
@@ -24,22 +25,8 @@ export function AnswerClock({
       setSeconds(undefined);
       return;
     }
-    const deadline = performance.now() + clock.remaining;
-    let expired = false;
-    const tick = () => {
-      const now = performance.now();
-      setSeconds(secondsLeft(deadline, now));
-      if (now >= deadline && !expired) {
-        expired = true;
-        onExpire?.();
-      }
-    };
-    tick();
-    const timer = setInterval(tick, 200);
-    return () => {
-      clearInterval(timer);
-    };
     // The count restarts with each new view, not when the callback changes.
+    return startCountdown(clock.remaining, setSeconds, onExpire);
   }, [clock.remaining, epoch]);
 
   const shown = clock.remaining !== undefined && seconds !== undefined;

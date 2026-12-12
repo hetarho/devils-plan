@@ -24,9 +24,7 @@ export function clockText(seconds: number): string {
 export const lockText = (seconds: number): string =>
   `${String(seconds)}초 뒤에 다시 답할 수 있어요`;
 
-/** Whole seconds left, never below zero. */
-export const secondsLeft = (deadline: number, now: number): number =>
-  Math.max(0, Math.ceil((deadline - now) / 1000));
+export { secondsLeft } from '../ui/deadline.ts';
 
 export interface ClockModel {
   /** Milliseconds left as of the view; absent when no clock shows. */

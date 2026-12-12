@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import type { Session } from '../net/session.ts';
 import { Sprite } from '../screens/Sprite.tsx';
 import { useScreenEntry } from '../screens/useScreenEntry.ts';
+import { startCountdown } from '../ui/deadline.ts';
 import { FX, animateClass, banner, burst, flash, rain } from '../ui/effects.ts';
 import { places, resettle } from '../ui/motion.ts';
 import { AtlasSprite } from './AtlasSprite.tsx';
@@ -101,15 +102,7 @@ function useDeadline(dueAt: number | undefined, serverTime: number): number | un
       setLeft(undefined);
       return;
     }
-    const due = performance.now() + (dueAt - serverTime);
-    const tick = () => {
-      setLeft(Math.max(0, Math.ceil((due - performance.now()) / 1000)));
-    };
-    tick();
-    const timer = setInterval(tick, 250);
-    return () => {
-      clearInterval(timer);
-    };
+    return startCountdown(dueAt - serverTime, setLeft);
   }, [dueAt, serverTime]);
   return left;
 }
