@@ -1,10 +1,9 @@
-# CI/CD (ARCH-12). Every push to main and every pull request runs `pnpm test` (ARCH-3); pushes of other
-# branches (session backups) run nothing, the integration gate tests its candidate. A push to main builds the
-# api and static images, pushes them to GHCR and rolls them out over SSH to /srv/devils-plan-next on
-# the shared VPS: migrate and api first, static after the api health check. Until launch the browser
-# e2e runs on its own in e2e.yml, so it never holds a deploy back.
-# Skip pushes that only change documentation. The api is rolled only when apps/server or packages/
-# changed, so a push that leaves them untouched never restarts it.
+# CI/CD (ARCH-12). Pull requests and pushes to main run `pnpm test` (ARCH-3).
+# Skip pushes limited to documentation and tooling. Other branches use the integration gate.
+# On main, build the api and static images, push them to GHCR and roll them out over SSH to
+# /srv/devils-plan-next on the shared VPS. Migrate and roll out the api first, then roll out
+# static after the api health check. Only changes to apps/server or packages/ restart the api.
+# Until launch, browser e2e runs separately in e2e.yml so it never holds a deploy back.
 name: CI/CD
 
 on:
@@ -15,6 +14,10 @@ on:
     paths-ignore:
       - 'spec/**'
       - '**/*.md'
+      - '.claude/**'
+      - '.codex/**'
+      - '.gusta-lock.json'
+      - 'botlab/**'
 
 # Never roll two images at once; a newer push waits for the running rollout.
 concurrency:

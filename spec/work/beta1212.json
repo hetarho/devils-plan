@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T06:56:20.185Z",
+  "sourceCommit": "6c67309996c36246991641c88982599073c5dc58",
+  "group": {
+    "id": "beta1212",
+    "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+    "status": "active",
+    "createdAt": "2026-12-12T06:53:39.246Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T366",
+      "T367",
+      "T368",
+      "T369",
+      "T370",
+      "T371",
+      "T372",
+      "T373"
+    ]
+  },
+  "summary": {
+    "total": 8,
+    "completed": 1,
+    "remaining": 7,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 7
+  },
+  "tasks": [
+    {
+      "id": "T367",
+      "title": "Separate the display font from blocking CSS",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T368",
+      "title": "Wake the two whole-second clocks only at display changes",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T369",
+      "title": "Preserve the flat garden canvas between same-size previews",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T370",
+      "title": "Keep long lobby names inside their seats",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T371",
+      "title": "Use the listed room admission rule for invitations",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T372",
+      "title": "Explain unavailable games with text and accessible descriptions",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T373",
+      "title": "Separate pending and empty room lists and stabilize polling",
+      "dep": [
+        "T371"
+      ],
+      "status": "todo"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "group": "beta1212",
+      "taskId": "T366",
+      "tasks": [
+        "T366"
+      ],
+      "lane": null,
+      "owner": "ciworker",
+      "contributors": [
+        "ciworker"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T06:53:47.655Z",
+      "startCommit": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+      "verifiedCommit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+      "submittedBase": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+      "submissionId": "f4447556-2b3d-4f03-9cf6-fd2c3922c7d7",
+      "submittedAt": "2026-12-12T06:55:10.438Z",
+      "risk": null,
+      "review": {
+        "id": "fc6b24aa-bd20-4905-9bc2-36bb6bbf09d7",
+        "owner": "uxreview",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T366 at e05d9c4ad623bb0dec5d115ac153ca32ccc13c57 satisfies ARCH-3 and ARCH-12. Independent Ruby YAML comparison against c7bdb19 confirmed both workflows differ only by the four push exclusions. Local glob checks over all 1573 tracked paths matched exactly 543 tooling paths and preserved mixed product, unrelated dotfile, PR and manual cases. No remote workflow or local E2E was run.",
+        "findings": [],
+        "commit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+        "baseCommit": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+        "submissionId": "f4447556-2b3d-4f03-9cf6-fd2c3922c7d7",
+        "createdAt": "2026-12-12T06:55:11.918Z",
+        "finishedAt": "2026-12-12T06:55:44.555Z"
+      },
+      "steps": [
+        {
+          "taskId": "T366",
+          "commit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+          "at": "2026-12-12T06:55:10.412Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T06:55:09.559Z",
+              "finishedAt": "2026-12-12T06:55:10.209Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T06:55:09.559Z",
+          "finishedAt": "2026-12-12T06:55:10.209Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 870,
+      "at": "2026-12-12T06:53:39.284Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "beta1212",
+        "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+        "status": "preparing",
+        "createdAt": "2026-12-12T06:53:39.246Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T366"
+        ]
+      }
+    },
+    {
+      "sequence": 871,
+      "at": "2026-12-12T06:53:39.341Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 872,
+      "at": "2026-12-12T06:53:47.655Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+        "group": "beta1212",
+        "taskId": "T366",
+        "tasks": [
+          "T366"
+        ],
+        "lane": null,
+        "owner": "ciworker",
+        "contributors": [
+          "ciworker"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T06:53:47.655Z",
+        "startCommit": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992"
+      }
+    },
+    {
+      "sequence": 873,
+      "at": "2026-12-12T06:53:52.004Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 874,
+      "at": "2026-12-12T06:55:09.323Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 875,
+      "at": "2026-12-12T06:55:10.438Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+        "submittedBase": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+        "submissionId": "f4447556-2b3d-4f03-9cf6-fd2c3922c7d7",
+        "submittedAt": "2026-12-12T06:55:10.438Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T366",
+            "commit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+            "at": "2026-12-12T06:55:10.412Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T06:55:09.559Z",
+                "finishedAt": "2026-12-12T06:55:10.209Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T06:55:09.559Z",
+            "finishedAt": "2026-12-12T06:55:10.209Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 876,
+      "at": "2026-12-12T06:55:11.918Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "fc6b24aa-bd20-4905-9bc2-36bb6bbf09d7",
+          "owner": "uxreview",
+          "status": "reviewing",
+          "commit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+          "baseCommit": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+          "submissionId": "f4447556-2b3d-4f03-9cf6-fd2c3922c7d7",
+          "createdAt": "2026-12-12T06:55:11.918Z"
+        }
+      }
+    },
+    {
+      "sequence": 877,
+      "at": "2026-12-12T06:55:44.555Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "fc6b24aa-bd20-4905-9bc2-36bb6bbf09d7",
+          "owner": "uxreview",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T366 at e05d9c4ad623bb0dec5d115ac153ca32ccc13c57 satisfies ARCH-3 and ARCH-12. Independent Ruby YAML comparison against c7bdb19 confirmed both workflows differ only by the four push exclusions. Local glob checks over all 1573 tracked paths matched exactly 543 tooling paths and preserved mixed product, unrelated dotfile, PR and manual cases. No remote workflow or local E2E was run.",
+          "findings": [],
+          "commit": "e05d9c4ad623bb0dec5d115ac153ca32ccc13c57",
+          "baseCommit": "c7bdb19ecc6546b3886a1c14a2f68f017ae4f992",
+          "submissionId": "f4447556-2b3d-4f03-9cf6-fd2c3922c7d7",
+          "createdAt": "2026-12-12T06:55:11.918Z",
+          "finishedAt": "2026-12-12T06:55:44.555Z"
+        }
+      }
+    },
+    {
+      "sequence": 878,
+      "at": "2026-12-12T06:56:07.126Z",
+      "type": "group",
+      "group": "beta1212",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T366",
+          "T367",
+          "T368",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T373"
+        ]
+      }
+    },
+    {
+      "sequence": 879,
+      "at": "2026-12-12T06:56:15.007Z",
+      "type": "attempt",
+      "group": "beta1212",
+      "attemptId": "562465bd-a69f-4fc1-b33d-cae2b0f103d5",
+      "taskId": "T366",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

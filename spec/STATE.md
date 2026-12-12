@@ -33,7 +33,6 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
-| T366 | Skip tooling-only main pushes in both CI workflows | ARCH | - | todo | - |
 | T367 | Separate the display font from blocking CSS | ARCH | - | todo | - |
 | T368 | Wake the two whole-second clocks only at display changes | ARCH | - | todo | - |
 | T369 | Preserve the flat garden canvas between same-size previews | ARCH | - | todo | - |
@@ -46,8 +45,8 @@
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
+| beta1212 | 2 | 8 | 1 | 7 | 0 | 0 | 0 | 2026-12-12T06:56:20.185Z | [history](work/beta1212.json) |
 
 ## next
-- gusta-implement-task T366
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
