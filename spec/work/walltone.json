@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:26:24.102Z",
-  "sourceCommit": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
+  "snapshotAt": "2026-12-12T11:31:04.120Z",
+  "sourceCommit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
   "group": {
     "id": "walltone",
     "branch": "gusta-session-self-improve-walltone-279e251a",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
+      "at": "2026-12-12T11:31:02.100Z",
+      "verified": false,
+      "owner": {
+        "tag": "walltone",
+        "branch": "gusta-session-self-improve-walltone-279e251a"
+      },
+      "checks": [
+        "pnpm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -379,6 +398,8 @@
       "submittedBase": "563e4d82003a6e9e8e5b7d446c6b1303ce0e49eb",
       "submissionId": "92d62254-1265-441b-b061-ef53f76520e9",
       "submittedAt": "2026-12-12T11:25:04.314Z",
+      "integratedCommit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
+      "integratedAt": "2026-12-12T11:26:26.857Z",
       "risk": null,
       "review": {
         "id": "15166dc0-94ae-4bf8-a76c-ab2e1dad954c",
@@ -412,6 +433,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-12T11:25:03.675Z",
           "finishedAt": "2026-12-12T11:25:04.130Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T11:26:26.463Z",
+          "finishedAt": "2026-12-12T11:26:26.479Z"
         }
       ]
     }
@@ -1543,6 +1571,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1250,
+      "at": "2026-12-12T11:26:26.572Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T11:26:26.463Z",
+            "finishedAt": "2026-12-12T11:26:26.479Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1251,
+      "at": "2026-12-12T11:26:26.857Z",
+      "type": "attempt",
+      "group": "walltone",
+      "attemptId": "4bbedc78-81ee-4f9e-ab15-ef7e0ec3d5ba",
+      "taskId": "T397",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
+        "integratedAt": "2026-12-12T11:26:26.857Z"
+      }
+    },
+    {
+      "sequence": 1252,
+      "at": "2026-12-12T11:31:02.114Z",
+      "type": "group",
+      "group": "walltone",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "4709c4c22ed28234a0298f3eb77931dbf49429a6",
+          "at": "2026-12-12T11:31:02.100Z",
+          "verified": false,
+          "owner": {
+            "tag": "walltone",
+            "branch": "gusta-session-self-improve-walltone-279e251a"
+          },
+          "checks": [
+            "pnpm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
