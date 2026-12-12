@@ -17,7 +17,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
-| ARCH | 13 | 13 | - | 0 |
+| ARCH | 14 | 14 | - | 0 |
 | DESIGN | 17 | 17 | - | 0 |
 | GAMES | 50 | 50 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
@@ -32,6 +32,7 @@
 |---|---|---|---|---|---|
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
+| T366 | Skip tooling-only main pushes in both CI workflows | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -39,5 +40,6 @@
 | cohesion | 6 | 18 | 18 | 0 | 0 | 0 | 0 | 2026-12-10T21:16:06.850Z | [history](work/cohesion.json) |
 
 ## next
+- gusta-implement-task T366
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
