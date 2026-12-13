@@ -108,7 +108,7 @@ sources.channels = Channels("prepared", len(sources.words), ClozeSource("cloze")
 
 `targets` lists the words to score as a target, because the sentences of these alone are counted. Any word of the vocabulary can be a hint. `prepared` is the folder with the sentence lists and link graphs. They number the words, so the vocabulary has to be the one they were made for. `cloze` is the folder with the masked-word table. For a target that it lacks, `ClozeSource` can run the language model: pass it the model folder and `sources.words`.
 
-`Channels` keeps the sentence lists twice: the sentences of each word, and the words of each sentence. The second list lets a target read its own sentences only, instead of the whole text. At the size of the reference vocabulary (165,038 words and 79 million entries) it is built in about 2 seconds and both lists together take 0.7 GB, measured with made-up lists of that size.
+`Channels` keeps the sentence lists twice: the sentences of each word, and the words of each sentence. The second list lets a target read its own sentences only, instead of the whole text. At the size of the reference vocabulary (165,038 words and 79 million entries) it is built in a few seconds and both lists together take 0.7 GB, measured with made-up lists of that size.
 
 ## The profile
 
