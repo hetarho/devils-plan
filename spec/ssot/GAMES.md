@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r51 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r52 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -320,10 +320,22 @@
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
   - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
 
+- GAMES-29 [o] Hidden Word opens with a practice of 5 minutes before anyone takes an envelope. A seat enters 테스트할 정답 and 테스트할 문제 and sees the game score that the 문제, given as a hint, would get for that 정답. The practice is a site rule and the only similarity lookup outside a real hint. →!GAMES-16 →~GAMES-22
+  - Each game has one practice, at its start. The second round has none.
+  - The 5 minutes are one shared server deadline. The practice ends at the deadline, or at once when every human seat still in the game has marked 연습 완료. Computer seats are never waited for and make no lookups. The envelope pick starts when the practice ends.
+  - 연습 완료 is final for that seat: it makes no further lookup and sees that it is waiting for the others. Every seat and spectator sees which seats are done.
+  - A lookup is scored by the same path and score edition as a hint in this game. It is refused with the game's reason when the 정답 is not an answer of that edition, or when the 문제 could not be given as a hint for it: not one Korean word, no similarity data, or the same word as the 정답.
+  - The dealt envelopes play no part in a lookup: a pair gets the same response whether or not its words were dealt, and no envelope or dealt word appears during the practice. ← a refusal or mark on a dealt word would reveal the deal
+  - A seat's pairs and scores are shown only to that seat and only during the practice.
+  - After the practice no lookup exists: taking an envelope, choosing the hidden word and every later phase offer none, and the server refuses one. ← a seat must not test the words it drew
+  - Reconnecting to the room and a game restored from storage keep the done marks and the original deadline.
+  - Choosing the first hidden word has the same site time cap as choosing the second (`packages/engine/src/games/word-compass.ts`). ← the practice holds the preparation time
+
 ## flow
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r52 261213 GAMES-29+ Hidden Word opens with a 5-minute practice of 테스트할 정답 and 테스트할 문제 before the envelope pick, ended early when every human seat is done, with no lookup after it. Removed: the similarity lookup on a seat's own envelope while choosing the first word. First-word choice cap 30 minutes → the second word's site cap.
 - r51 261213 GAMES-18✎ a card inserts at an occupied slot and shifts the rest, and only the first empty slot takes a card → every slot is independent, an occupied one is replaced, and the time limit fills only the empty slots. GAMES-10✎ the Secret Code rack sorts itself as cards are placed → cards stay in the chosen slots and are read in alphabetical order when registered.
 - r50 261210 GAMES-16✎ one wide display step above 94% → even steps widening to the same 98% point, every answer scored through one path. GAMES-22✎ 691 dealable answers of `expanded-2012-v1` → 972 of `expanded-2012-v2`; v1 is removed and its stored games close.
 - r49 261210 GAMES-22✎ new games dealt from every answer of the edition → only from answers with at least five other words at 95% or more (691 of `expanded-2012-v1`'s 2,012); the original table keeps its whole bank.

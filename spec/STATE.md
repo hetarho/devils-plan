@@ -19,7 +19,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 14 | 14 | - | 0 |
 | DESIGN | 19 | 19 | - | 0 |
-| GAMES | 51 | 51 | - | 0 |
+| GAMES | 52 | 52 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## review
@@ -56,6 +56,8 @@
 | T410 | Drag coins, chips and cubes in Auction Bingo, Point Gomoku and Gradation | ARCH DESIGN GAMES | T405 | todo | - |
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
+| T413 | Hidden Word: a 5-minute practice before the envelopes in the engine and contract | GAMES ARCH | - | todo | - |
+| T414 | Hidden Word: the two-field practice form, done mark and waiting on screen | GAMES ARCH DESIGN | T413 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -68,5 +70,6 @@
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
 
 ## next
+- gusta-implement-task T413
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
