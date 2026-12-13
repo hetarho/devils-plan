@@ -5631,7 +5631,154 @@
       "reason": "session-ended"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "bfe3e957-5c13-4b59-bae4-11d89348c07e",
+    "owner": "hwprac",
+    "ownerId": "4b907ded1254162cffd781e4",
+    "agentExpiry": "exclude",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 16160
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "cf263e86a7803d0f65b802bf64b37e691f7fc4a4",
+    "cohort": [
+      {
+        "id": "4b907ded1254162cffd781e4",
+        "tag": "hwprac",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-hwprac-cb81fd5d",
+        "head": "f443a4d76307a5fae1480b4cab266cde4a71af70",
+        "agentChecks": [
+          {
+            "id": "T414-practice-layout",
+            "scenario": "Hidden Word practice on phone sizes: in a two-seat room, both fields, the scored rows, the done mark and waiting, then the envelope pick with no lookup left",
+            "steps": [
+              "Open a two-seat Hidden Word room on the shared candidate at 390x664 and 844x390, in the default and terminal themes",
+              "Score one 테스트할 정답 / 테스트할 문제 pair on the host and check that 내 연습 기록 shows it only to the host",
+              "Mark 연습 완료 on the host and check the waiting help and the stamp; then mark it on the guest",
+              "Check that 봉투 고르기 starts at once and no lookup field appears while choosing the word"
+            ],
+            "expected": "Both fields, the submit button, 연습 완료, the countdown and the newest rows are visible and reachable by touch, with no clipping or horizontal scroll. The envelope pick starts when both are done, and no lookup appears afterwards.",
+            "observed": "Not run: planning unit; nothing is implemented yet.",
+            "evidence": [
+              "spec/tasks/T414.word-practice-screen.md acceptance item 3"
+            ],
+            "status": "not-run",
+            "reason": "Planned in T414. It runs on the shared integration candidate after T413 and T414 are implemented.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "32f7aa0bf9840a30c55c5f7c",
+        "tag": "e2e",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-e2e-a01d3667",
+        "status": "working",
+        "at": "2026-12-08T01:38:22.779Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "736011f22a61f859da135d17",
+        "tag": "csstheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/css-only-themes",
+        "status": "paused",
+        "at": "2026-12-08T07:10:26.517Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "eac05de72c1b2fff6c22db75",
+        "tag": "cmdtheme",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "work/terminal-black-theme",
+        "status": "paused",
+        "at": "2026-12-08T07:49:08.186Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "3ce169d4d731ee6c381f2545",
+        "tag": "rest",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rest-d41d6b19",
+        "status": "paused",
+        "at": "2026-12-10T09:41:15.184Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2f82e242ea22cf58c6eb9406",
+        "tag": "cohesion",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-cohesion-de776593",
+        "status": "working",
+        "at": "2026-12-10T21:55:12.554Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "f87a936c9c8d751176341b93",
+        "tag": "beta1212",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+        "status": "paused",
+        "at": "2026-12-12T07:58:51.593Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "472c517ac55390df6350ec93",
+        "tag": "touch12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-touch12-02f46bca",
+        "status": "paused",
+        "at": "2026-12-12T08:47:05.379Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "369c9055c53edab4b905b3ce",
+        "tag": "phase12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-phase12-af8b8def",
+        "status": "paused",
+        "at": "2026-12-12T09:15:48.722Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "aa63c9843a70abf08901b034",
+        "tag": "visit12",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-visit12-9f59f7df",
+        "status": "paused",
+        "at": "2026-12-12T09:57:18.278Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "74732cc3fa7850a52fdb9b62",
+        "tag": "slots13",
+        "branch": "gusta-session-self-improve-slots13-27740df7",
+        "host": "ihaelam-ui-MacBookPro",
+        "status": "working",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-13T08:53:08.834Z",
+    "deadline": "2026-12-13T09:52:58.148Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "9cf272e7-2b15-4513-a8bd-8a313a38a2de",
