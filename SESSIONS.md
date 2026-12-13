@@ -211,8 +211,10 @@
 | T417 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
 | T418 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
 | T412 | work | gusta-session-self-improve-slots13-27740df7 | 60c578ff4004 | 2026-12-13T13:07Z |
+| T420 | work | gusta-session-self-improve-hwalgo-03a18cb5 | a39fd7551877 | 2026-12-13T13:52Z |
 
 ## log
+- 261213 T420 integrated
 - 261213 T412 integrated
 - 261213 T415 T416 T417 T418 integrated
 - 261213 T405 integrated
@@ -232,4 +234,3 @@
 - 261212 T400 integrated
 - 261212 T402 integrated
 - 261212 gusta-create-task review/low-bench-261212 start
-- 261212 gusta-create-task review/small-art-261212 start
