@@ -208,8 +208,6 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
-| T413 | hwprac | gusta-session-start-hwprac-cb81fd5d | 813643c4 | 2026-12-13T08:49Z |
-| T414 | hwprac | gusta-session-start-hwprac-cb81fd5d | 1f0899fa | 2026-12-13T08:52Z |
 
 ## log
 - 261213 T414 done
