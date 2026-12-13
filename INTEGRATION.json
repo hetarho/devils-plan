@@ -5642,309 +5642,311 @@
       "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
       "head": "339f42384b0de4b78acc791d488143f12d3e2d41",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-13T13:55:13.772Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
-      ]
+      ],
+      "landed": "339f42384b0de4b78acc791d488143f12d3e2d41"
     }
   },
-  "gate": {
-    "token": "c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
-    "owner": "hwalgo",
-    "ownerId": "d9f80a2d068b4161b24256a0",
-    "agentExpiry": "exclude",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 16001
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
-    "cohort": [
-      {
-        "id": "d9f80a2d068b4161b24256a0",
-        "tag": "hwalgo",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
-        "head": "339f42384b0de4b78acc791d488143f12d3e2d41",
-        "agentChecks": [],
-        "verificationCommands": [
-          "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
-        ],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "32f7aa0bf9840a30c55c5f7c",
-        "tag": "e2e",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-e2e-a01d3667",
-        "status": "working",
-        "at": "2026-12-08T01:38:22.779Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "736011f22a61f859da135d17",
-        "tag": "csstheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/css-only-themes",
-        "status": "paused",
-        "at": "2026-12-08T07:10:26.517Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "eac05de72c1b2fff6c22db75",
-        "tag": "cmdtheme",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "work/terminal-black-theme",
-        "status": "paused",
-        "at": "2026-12-08T07:49:08.186Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "3ce169d4d731ee6c381f2545",
-        "tag": "rest",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-rest-d41d6b19",
-        "status": "paused",
-        "at": "2026-12-10T09:41:15.184Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "2f82e242ea22cf58c6eb9406",
-        "tag": "cohesion",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-cohesion-de776593",
-        "status": "working",
-        "at": "2026-12-10T21:55:12.554Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "f87a936c9c8d751176341b93",
-        "tag": "beta1212",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
-        "status": "paused",
-        "at": "2026-12-12T07:58:51.593Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "472c517ac55390df6350ec93",
-        "tag": "touch12",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-touch12-02f46bca",
-        "status": "paused",
-        "at": "2026-12-12T08:47:05.379Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "369c9055c53edab4b905b3ce",
-        "tag": "phase12",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-phase12-af8b8def",
-        "status": "paused",
-        "at": "2026-12-12T09:15:48.722Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "aa63c9843a70abf08901b034",
-        "tag": "visit12",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-visit12-9f59f7df",
-        "status": "paused",
-        "at": "2026-12-12T09:57:18.278Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "74732cc3fa7850a52fdb9b62",
-        "tag": "slots13",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-slots13-27740df7",
-        "status": "working",
-        "at": "2026-12-13T08:31:23.790Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "4b907ded1254162cffd781e4",
-        "tag": "hwprac",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-hwprac-cb81fd5d",
-        "status": "paused",
-        "at": "2026-12-13T09:19:01.121Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-12-13T13:55:18.981Z",
-    "deadline": "2026-12-13T14:55:06.147Z",
-    "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
-    "checks": [
-      {
-        "command": "pnpm test",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 147713,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
-        "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
-        "tail": [
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "",
-          " Test Files  133 passed | 16 skipped (149)",
-          "      Tests  1591 passed | 20 skipped (1611)",
-          "   Start at  22:56:26",
-          "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      },
-      {
-        "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 43711,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
-        "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
-        "tail": [
-          "",
-          " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
-          "",
-          "",
-          " Test Files  3 passed (3)",
-          "      Tests  28 passed (28)",
-          "   Start at  22:58:02",
-          "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
-        "checks": [
-          {
-            "command": "pnpm test",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 147713,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
-            "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
-            "tail": [
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-              "(Use `node --trace-warnings ...` to show where the warning was created)",
-              "",
-              " Test Files  133 passed | 16 skipped (149)",
-              "      Tests  1591 passed | 20 skipped (1611)",
-              "   Start at  22:56:26",
-              "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          },
-          {
-            "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 43711,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
-            "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
-            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
-            "tail": [
-              "",
-              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
-              "",
-              "",
-              " Test Files  3 passed (3)",
-              "      Tests  28 passed (28)",
-              "   Start at  22:58:02",
-              "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-12-13T13:58:47.107Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
-    "branch": "integration/c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+      "owner": "hwalgo",
+      "ownerId": "d9f80a2d068b4161b24256a0",
+      "agentExpiry": "exclude",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 16001
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+      "cohort": [
+        {
+          "id": "d9f80a2d068b4161b24256a0",
+          "tag": "hwalgo",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
+          "head": "339f42384b0de4b78acc791d488143f12d3e2d41",
+          "agentChecks": [],
+          "verificationCommands": [
+            "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
+          ],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "32f7aa0bf9840a30c55c5f7c",
+          "tag": "e2e",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-e2e-a01d3667",
+          "status": "working",
+          "at": "2026-12-08T01:38:22.779Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "736011f22a61f859da135d17",
+          "tag": "csstheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/css-only-themes",
+          "status": "paused",
+          "at": "2026-12-08T07:10:26.517Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "eac05de72c1b2fff6c22db75",
+          "tag": "cmdtheme",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "work/terminal-black-theme",
+          "status": "paused",
+          "at": "2026-12-08T07:49:08.186Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "3ce169d4d731ee6c381f2545",
+          "tag": "rest",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-rest-d41d6b19",
+          "status": "paused",
+          "at": "2026-12-10T09:41:15.184Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "2f82e242ea22cf58c6eb9406",
+          "tag": "cohesion",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-cohesion-de776593",
+          "status": "working",
+          "at": "2026-12-10T21:55:12.554Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "f87a936c9c8d751176341b93",
+          "tag": "beta1212",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-beta1212-82fbfdf7",
+          "status": "paused",
+          "at": "2026-12-12T07:58:51.593Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "472c517ac55390df6350ec93",
+          "tag": "touch12",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-touch12-02f46bca",
+          "status": "paused",
+          "at": "2026-12-12T08:47:05.379Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "369c9055c53edab4b905b3ce",
+          "tag": "phase12",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-phase12-af8b8def",
+          "status": "paused",
+          "at": "2026-12-12T09:15:48.722Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "aa63c9843a70abf08901b034",
+          "tag": "visit12",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-visit12-9f59f7df",
+          "status": "paused",
+          "at": "2026-12-12T09:57:18.278Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "74732cc3fa7850a52fdb9b62",
+          "tag": "slots13",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-slots13-27740df7",
+          "status": "working",
+          "at": "2026-12-13T08:31:23.790Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "4b907ded1254162cffd781e4",
+          "tag": "hwprac",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-hwprac-cb81fd5d",
+          "status": "paused",
+          "at": "2026-12-13T09:19:01.121Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-12-13T13:58:51.523Z",
+      "deadline": "2026-12-13T14:55:06.147Z",
+      "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
+      "checks": [
+        {
+          "command": "pnpm test",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 147713,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+          "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
+          "tail": [
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+            "(Use `node --trace-warnings ...` to show where the warning was created)",
+            "",
+            " Test Files  133 passed | 16 skipped (149)",
+            "      Tests  1591 passed | 20 skipped (1611)",
+            "   Start at  22:56:26",
+            "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        },
+        {
+          "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 43711,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+          "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
+          "tail": [
+            "",
+            " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+            "",
+            "",
+            " Test Files  3 passed (3)",
+            "      Tests  28 passed (28)",
+            "   Start at  22:58:02",
+            "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
+          "checks": [
+            {
+              "command": "pnpm test",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 147713,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+              "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
+              "tail": [
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+                "(Use `node --trace-warnings ...` to show where the warning was created)",
+                "",
+                " Test Files  133 passed | 16 skipped (149)",
+                "      Tests  1591 passed | 20 skipped (1611)",
+                "   Start at  22:56:26",
+                "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            },
+            {
+              "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 43711,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+              "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
+              "tail": [
+                "",
+                " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+                "",
+                "",
+                " Test Files  3 passed (3)",
+                "      Tests  28 passed (28)",
+                "   Start at  22:58:02",
+                "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-13T13:58:47.107Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+      "branch": "integration/c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    },
     {
       "token": "bfe3e957-5c13-4b59-bae4-11d89348c07e",
       "owner": "hwprac",
@@ -14344,532 +14346,6 @@
       ],
       "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-7dfc6945-3c79-4849-b611-4cdd9dcaa7ee",
       "branch": "integration/7dfc6945-3c79-4849-b611-4cdd9dcaa7ee",
-      "version": {
-        "skipped": "off"
-      },
-      "ciCommands": []
-    },
-    {
-      "token": "abe3f00b-a03a-4be7-83ee-dea51c8ecb5d",
-      "owner": "wallai",
-      "via": "merge",
-      "executor": {
-        "host": "ihaelam-ui-MacBookPro.local",
-        "pid": 48528
-      },
-      "phase": "landed",
-      "land": "main",
-      "base": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
-      "cohort": [
-        {
-          "id": "cb5ed68b638a6b8739245f5d",
-          "tag": "wallai",
-          "host": "ihaelam-ui-MacBookPro",
-          "device": "ihaelam-ui-MacBookPro",
-          "branch": "gusta-session-start-wallai-d5c9d98e",
-          "head": "f3d64049edfae88ba114ebaae285b20e0d470627",
-          "agentChecks": [
-            {
-              "id": "T254-gate",
-              "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-              "steps": [
-                "Run pnpm test on the final integration candidate",
-                "Read the CI E2E workflow result for the pushed commit"
-              ],
-              "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-              "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
-              "evidence": [
-                "vibe check --tier task typecheck ok (tree 97d95164)",
-                "vibe check --tier task vitest boundary+golden+calibration 43 passed"
-              ],
-              "status": "not-run",
-              "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T256-unit-two-step-ai-turn",
-              "scenario": "An AI seat's Wall Go turn shows in two steps. First the move plays (from the model or the expert fallback) and is published. Then the held wall plays 500 ms later without a second request. An out-of-order option plays none of its actions and falls back. A held wall is dropped when its turn goes away.",
-              "steps": [
-                "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm exec vitest run apps/server/src/match/match.test.ts apps/server/src/modes/modes.test.ts apps/server/src/ws/ws.test.ts",
-                "vibe check --tier task --diff-base bf876023d1a3 --task T256 -- pnpm run --if-present typecheck"
-              ],
-              "expected": "The move-phase model answer publishes phase wall with the moved pawn and no new wall. The wall plays at +500 ms and the turn makes only one request. No key, a failed answer and the timeout each play the expert move, then its wall, with one notice. A wall-first option falls back with NOTICE_FAILED. The hold drops on match end, restart, room removal or a moved turn key. With no hold, the wall step plays the expert wall without a request or notice. Existing tests pass and typecheck is clean.",
-              "observed": "3 test files and 76 tests passed. tsc -b passed.",
-              "evidence": [
-                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-16753117-0175-4db0-b67c-f0d6b273fbbe.log",
-                "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-06a3c9c8-7c0b-4326-85ac-b5835d769b49.log"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "implementer",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T256-integration-final-gate",
-              "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-              "steps": [
-                "pnpm test on the shared integration candidate"
-              ],
-              "expected": "typecheck, lint, format check and every Vitest project pass",
-              "observed": "not run in this unit",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T257-ai-chat-unit",
-              "scenario": "AI seats with chat or decision models are asked the engine question through an injected fetch or fake client",
-              "steps": [
-                "Run the vitest projects for apps/server/src/match, packages/contracts and apps/web/src/screens through vibe check --tier task"
-              ],
-              "expected": "AI_BOTS holds the five ADMIN-2 rows in order with their api. A chat request has the specified body and picks the named option. Failures return a failed result without the key. An AI seat sends the engine question with at most 3 options and plays the answer in two steps.",
-              "observed": "32 test files and 180 tests pass. Typecheck, eslint and prettier are clean on the changed scope.",
-              "evidence": [
-                "vibe check log check-fb0cb2f4-d4bd-4b19-9745-37709bf757e1.log"
-              ],
-              "status": "pass",
-              "reason": "",
-              "replaces": [],
-              "stage": "unit",
-              "required": true,
-              "owner": "implementer",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T257-live-api",
-              "scenario": "A real OpenRouter chat or decision call from an AI seat",
-              "steps": [
-                "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-              ],
-              "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ],
-          "verificationCommands": [],
-          "publication": "merge"
-        }
-      ],
-      "deferred": [
-        {
-          "id": "32f7aa0bf9840a30c55c5f7c",
-          "tag": "e2e",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "gusta-session-start-e2e-a01d3667",
-          "status": "working",
-          "at": "2026-12-08T01:38:22.779Z",
-          "reason": "no-signal"
-        },
-        {
-          "id": "736011f22a61f859da135d17",
-          "tag": "csstheme",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "work/css-only-themes",
-          "status": "paused",
-          "at": "2026-12-08T07:10:26.517Z",
-          "reason": "session-ended"
-        },
-        {
-          "id": "eac05de72c1b2fff6c22db75",
-          "tag": "cmdtheme",
-          "host": "hq-dev1-pve2-vm2",
-          "branch": "work/terminal-black-theme",
-          "status": "paused",
-          "at": "2026-12-08T07:49:08.186Z",
-          "reason": "session-ended"
-        },
-        {
-          "tag": "go1208",
-          "branch": "gusta-session-start-go1208-6a5163c0",
-          "host": "hq-dev1-pve2-vm2",
-          "status": "no matching participant",
-          "reason": "solo"
-        }
-      ],
-      "at": "2026-12-08T13:05:03.230Z",
-      "deadline": "2026-12-08T13:46:17.340Z",
-      "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-      "checks": [
-        {
-          "command": "pnpm test",
-          "schemaVersion": 1,
-          "ok": true,
-          "exitCode": 0,
-          "cached": false,
-          "timedOut": false,
-          "cancelled": false,
-          "stale": false,
-          "ms": 71607,
-          "scope": {
-            "TIER": "batch",
-            "DIFF_BASE": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
-            "TASK": "",
-            "TASKS": ""
-          },
-          "commit": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-          "tree": "f9b09f7ff615de5c6c5ef14b40f1311ce54ffbe8",
-          "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log",
-          "tail": [
-            "(Use `node --trace-warnings ...` to show where the warning was created)",
-            "(node:50114) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-            "(Use `node --trace-warnings ...` to show where the warning was created)",
-            "",
-            " Test Files  112 passed | 11 skipped (123)",
-            "      Tests  1238 passed | 15 skipped (1253)",
-            "   Start at  21:54:36",
-            "   Duration  46.68s (tests 79%, import 18%, transform 3%)"
-          ],
-          "failedTests": [],
-          "cleanup": {
-            "scope": "process-group",
-            "signalled": false,
-            "escalated": false
-          }
-        }
-      ],
-      "agentChecks": [
-        {
-          "id": "T254-gate",
-          "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-          "steps": [
-            "Run pnpm test on the final integration candidate",
-            "Read the CI E2E workflow result for the pushed commit"
-          ],
-          "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-          "observed": "The integration gate ran pnpm test on candidate c650741347a59f7ee5b930f6ba1bdff652b82f69: typecheck, lint, format check and Vitest passed (112 files, 1238 tests passed, 15 skipped) in 71.6 s. The CI e2e result exists only after the push and is read post-land.",
-          "evidence": [
-            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log"
-          ],
-          "status": "pass",
-          "reason": "",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "host",
-          "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-          "duplicationReason": ""
-        },
-        {
-          "id": "T256-integration-final-gate",
-          "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-          "steps": [
-            "pnpm test on the shared integration candidate"
-          ],
-          "expected": "typecheck, lint, format check and every Vitest project pass",
-          "observed": "The integration gate ran pnpm test on candidate c650741347a59f7ee5b930f6ba1bdff652b82f69: all passed (1238 tests, 15 skipped) in 71.6 s.",
-          "evidence": [
-            "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log"
-          ],
-          "status": "pass",
-          "reason": "",
-          "replaces": [],
-          "stage": "integration",
-          "required": true,
-          "owner": "capable host",
-          "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-          "duplicationReason": ""
-        },
-        {
-          "id": "T257-live-api",
-          "scenario": "A real OpenRouter chat or decision call from an AI seat",
-          "steps": [
-            "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-          ],
-          "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-          "observed": "not run",
-          "evidence": [],
-          "status": "not-run",
-          "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-          "replaces": [],
-          "stage": "integration",
-          "required": false,
-          "owner": "host",
-          "candidate": null,
-          "duplicationReason": ""
-        }
-      ],
-      "rounds": [
-        {
-          "candidate": "f3d64049edfae88ba114ebaae285b20e0d470627",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 78159,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "f3d64049edfae88ba114ebaae285b20e0d470627",
-              "tree": "d754c53d0d5f13081bc9764d3221d65b07db0fa6",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-70a7b08e-2e65-4005-b8e4-0333597e8ffc.log",
-              "tail": [
-                "",
-                " Test Files  1 failed | 111 passed | 11 skipped (123)",
-                "      Tests  2 failed | 1236 passed | 15 skipped (1253)",
-                "   Start at  21:47:13",
-                "   Duration  45.03s (tests 79%, import 18%, transform 3%)",
-                "",
-                " ELIFECYCLE  Command failed with exit code 1.",
-                " ELIFECYCLE  Test failed. See above for more details."
-              ],
-              "failedTests": [
-                "× keeps the choice for 한 판 더 and clears it when a start carries none 5062ms",
-                "× seats each computer with its own choice from bots, in the order of their names (GAMES-11) 5005ms",
-                "FAIL  |server| apps/server/src/modes/modes.test.ts > practice AI seats (ADMIN-2) > keeps the choice for 한 판 더 and clears it when a start carries none",
-                "FAIL  |server| apps/server/src/modes/modes.test.ts > practice AI seats (ADMIN-2) > seats each computer with its own choice from bots, in the order of their names (GAMES-11)"
-              ],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-08T12:48:00.450Z",
-          "agentChecks": [
-            {
-              "id": "T254-gate",
-              "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-              "steps": [
-                "Run pnpm test on the final integration candidate",
-                "Read the CI E2E workflow result for the pushed commit"
-              ],
-              "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-              "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
-              "evidence": [
-                "vibe check --tier task typecheck ok (tree 97d95164)",
-                "vibe check --tier task vitest boundary+golden+calibration 43 passed"
-              ],
-              "status": "not-run",
-              "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T256-integration-final-gate",
-              "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-              "steps": [
-                "pnpm test on the shared integration candidate"
-              ],
-              "expected": "typecheck, lint, format check and every Vitest project pass",
-              "observed": "not run in this unit",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T257-live-api",
-              "scenario": "A real OpenRouter chat or decision call from an AI seat",
-              "steps": [
-                "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-              ],
-              "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "a6ad87e4a53a73d4d44341aae8b2b31f1b5bcde1",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": false,
-              "exitCode": 1,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 69355,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "a6ad87e4a53a73d4d44341aae8b2b31f1b5bcde1",
-              "tree": "a7db9f3cc4f144c424d5407eaf014d270c635648",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5a31b36f-0d5e-415c-abeb-2fbcd7248d14.log",
-              "tail": [
-                "",
-                " Test Files  1 failed | 111 passed | 11 skipped (123)",
-                "      Tests  1 failed | 1237 passed | 15 skipped (1253)",
-                "   Start at  21:51:02",
-                "   Duration  45.08s (tests 79%, import 18%, transform 3%)",
-                "",
-                " ELIFECYCLE  Command failed with exit code 1.",
-                " ELIFECYCLE  Test failed. See above for more details."
-              ],
-              "failedTests": [
-                "× plays only legal expert turns through whole two- and three-seat games 5660ms",
-                "FAIL  |engine| packages/engine/test/games/boundary.test.ts > boundary AI seats > plays only legal expert turns through whole two- and three-seat games"
-              ],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-08T12:51:49.097Z",
-          "agentChecks": [
-            {
-              "id": "T254-gate",
-              "scenario": "Shared final gate: full workspace suite on the integration candidate including the T254 Wall Go expert search change",
-              "steps": [
-                "Run pnpm test on the final integration candidate",
-                "Read the CI E2E workflow result for the pushed commit"
-              ],
-              "expected": "typecheck, lint, format check and all Vitest projects pass; CI e2e unaffected",
-              "observed": "Not run in this unit; only task-tier typecheck and the focused boundary, golden and calibration Vitest files ran (43/43 pass)",
-              "evidence": [
-                "vibe check --tier task typecheck ok (tree 97d95164)",
-                "vibe check --tier task vitest boundary+golden+calibration 43 passed"
-              ],
-              "status": "not-run",
-              "reason": "Batch and CI checks belong to the shared final gate per ARCH-3; unit runs task tier only",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T256-integration-final-gate",
-              "scenario": "Shared final gate: the full pnpm test suite on the integration candidate",
-              "steps": [
-                "pnpm test on the shared integration candidate"
-              ],
-              "expected": "typecheck, lint, format check and every Vitest project pass",
-              "observed": "not run in this unit",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "The full suite and e2e belong to the one shared final gate after the participating sessions are ready.",
-              "replaces": [],
-              "stage": "integration",
-              "required": true,
-              "owner": "capable host",
-              "candidate": null,
-              "duplicationReason": ""
-            },
-            {
-              "id": "T257-live-api",
-              "scenario": "A real OpenRouter chat or decision call from an AI seat",
-              "steps": [
-                "Not run: tests and CI never call a real OpenRouter API (ARCH-14)"
-              ],
-              "expected": "A live Qwen4 35B or DeepSeek chat answer picks a listed option",
-              "observed": "not run",
-              "evidence": [],
-              "status": "not-run",
-              "reason": "Spec forbids live API calls in tests and CI. The chat path was not called live.",
-              "replaces": [],
-              "stage": "integration",
-              "required": false,
-              "owner": "host",
-              "candidate": null,
-              "duplicationReason": ""
-            }
-          ]
-        },
-        {
-          "candidate": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-          "checks": [
-            {
-              "command": "pnpm test",
-              "schemaVersion": 1,
-              "ok": true,
-              "exitCode": 0,
-              "cached": false,
-              "timedOut": false,
-              "cancelled": false,
-              "stale": false,
-              "ms": 71607,
-              "scope": {
-                "TIER": "batch",
-                "DIFF_BASE": "0431a148c1ac8cd9937161dc23dac7a22ceaeaf0",
-                "TASK": "",
-                "TASKS": ""
-              },
-              "commit": "c650741347a59f7ee5b930f6ba1bdff652b82f69",
-              "tree": "f9b09f7ff615de5c6c5ef14b40f1311ce54ffbe8",
-              "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-379780c8-0847-477d-af9f-b37ecc882232.log",
-              "tail": [
-                "(Use `node --trace-warnings ...` to show where the warning was created)",
-                "(node:50114) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
-                "(Use `node --trace-warnings ...` to show where the warning was created)",
-                "",
-                " Test Files  112 passed | 11 skipped (123)",
-                "      Tests  1238 passed | 15 skipped (1253)",
-                "   Start at  21:54:36",
-                "   Duration  46.68s (tests 79%, import 18%, transform 3%)"
-              ],
-              "failedTests": [],
-              "cleanup": {
-                "scope": "process-group",
-                "signalled": false,
-                "escalated": false
-              }
-            }
-          ],
-          "at": "2026-12-08T12:55:25.856Z"
-        }
-      ],
-      "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-abe3f00b-a03a-4be7-83ee-dea51c8ecb5d",
-      "branch": "integration/abe3f00b-a03a-4be7-83ee-dea51c8ecb5d",
       "version": {
         "skipped": "off"
       },
