@@ -204,8 +204,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T405 | work | gusta-session-self-improve-slots13-27740df7 | 5cbc6e1fc8fa | 2026-12-13T11:44Z |
 
 ## log
+- 261213 T405 integrated
 - 261213 gusta-update-ssot ARCH start; gusta-create-task review/hwalgo-261213 start
 - 261213 T414 done
 - 261213 T413 done
@@ -225,4 +227,3 @@
 - 261212 gusta-create-task review/small-art-261212 start
 - 261212 T399 14e12c12 submitted by /root/entry and approved by /root/artreview 08e93d8b. Immediate drags and exchanges 21 of 24 to 24 of 24. No E2E changes.
 - 261212 T399 integrated
-- 261212 T399 c58fb12c assigned to /root/entry in the extended walltone group, preserving history and all original assertions. Scope limited to reduced motion CSS, plus first-frame checks on a phone and desktop.
