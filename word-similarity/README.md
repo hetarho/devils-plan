@@ -217,12 +217,14 @@ Python 3.11 or later.
 ```sh
 cd word-similarity
 python3 -m pip install -r requirements.txt   # NumPy and SciPy
-python3 -m unittest                          # about a second, no download
+python3 -m unittest                          # a few seconds, no download
 ```
 
-`requirements-build.txt` adds what reading the real source files needs. One of the checks fails when a file in this folder names a path of the repository around it or imports a module that is not declared.
+`requirements-build.txt` adds what reading the real source files needs. One of the checks fails when a file of the library names a main folder of the repository around it, climbs out of this folder with a relative path, or imports a module that is not declared. It skips hidden folders and virtual environments.
 
 ## Source files
+
+**Real scores cannot be computed from a fresh copy yet.** The first five sources below can be downloaded from their links. The prepared files cannot: `source-versions.json` names the commit that held them, but neither this repository nor its remote has that commit, and no code here creates the files. The masked-word table that the profile was made with is not in the repository either. What works without them: the checks, the made-up language, and comparing tables that were already exported.
 
 Nothing is downloaded by the code, and no source file is in this folder. NamuWiki is not used. `source-versions.json` records the edition, digest and terms of the prepared files.
 
@@ -231,11 +233,12 @@ Nothing is downloaded by the code, and no source file is in this folder. NamuWik
 - **Definitions and relations:** the Korean Basic Dictionary of the National Institute of Korean Language, JSON release of 2026-11-19. [Export](https://krdict.korean.go.kr/download/downloadPopup)
 - **Text:** the three `20231101.ko` files of the Korean Wikipedia snapshot. [Files](https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ko)
 - **Sentence encoder:** the quantized ONNX model and tokenizer of multilingual E5 small. [Files](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx)
-- **Prepared files:** sentence lists (`evidence-0.sqlite` to `evidence-3.sqlite`) and `graphs/*.npz`, all in the order of one reference vocabulary of 165,038 nouns. `source-versions.json` says where they were kept.
+- **Prepared files:** sentence lists (`evidence-0.sqlite` to `evidence-3.sqlite`) and `graphs/*.npz`, all in the order of one reference vocabulary of 165,038 nouns. Their digests are in `source-versions.json` and, for the graphs, in `profile.json` under `inputs`.
+- **Masked-word table:** one row of KLUE RoBERTa values per target. `ClozeSource` can compute a row from the model.
 
 ## Look up the evidence for a pair
 
-`sources.py` joins the Korean Basic Dictionary, the Standard Korean Dictionary, 우리말샘 and Korean Wiktionary with the Wikipedia links in one SQLite file. `evidence.py` reads it. Both work only on local files.
+`sources.py` joins the Korean Basic Dictionary, the Standard Korean Dictionary, 우리말샘 and Korean Wiktionary with the Wikipedia links in one SQLite file. `evidence.py` reads it. Both work only on local files, and both need the prepared files, so see the note above.
 
 ```sh
 python3 -m word_similarity.sources import --inputs <prepared dir> --vocabulary <vocabulary.json.gz> --out <index dir>
@@ -265,6 +268,13 @@ Raw dumps are not in the repository. Tables derived from these sources must carr
 
 The folder uses nothing around it, so moving takes three steps.
 
-1. Copy the folder, or keep its history with `git subtree split --prefix=word-similarity`.
-2. Run `python3 -m unittest` in the copy.
-3. In each program that uses the library, make `word_similarity` importable from the new place. A program that checks its own table against known digests should repeat that check.
+1. Copy the folder. To keep its history, split it into a branch and clone that branch. The split reads the whole history of the repository, so it can take minutes.
+
+   ```sh
+   git subtree split --prefix=word-similarity -b word-similarity-only
+   git clone --single-branch -b word-similarity-only <this repository> <new folder>
+   git branch -D word-similarity-only
+   ```
+
+2. Run `python3 -m unittest` in the new folder.
+3. In each program that uses the library, put the new folder on Python's path, for example with `PYTHONPATH`. There is no package to install. A program that checks its own table against known digests should repeat that check.

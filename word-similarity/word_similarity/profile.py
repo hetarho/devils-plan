@@ -7,7 +7,6 @@ import numpy as np
 
 from .closest_sense import DEPTHS, SIGNALS
 from .directional import CHANNELS
-from .sources import sha256
 
 # The profile that ships with the library. Any other file of the same form works.
 PROFILE = Path(__file__).resolve().parents[1] / "profile.json"
@@ -64,6 +63,8 @@ def find_problem(profile):
 
 def verify_inputs(profile, prepared, cloze_cache=None):
     """Refuse prepared graphs or a masked-word table other than the ones the profile was made for."""
+    from .sources import sha256  # not at the top: `python3 -m word_similarity.sources` would then load it twice
+
     pins = profile["inputs"]
     wanted = [(Path(prepared) / "graphs" / f"{name}.npz", digest) for name, digest in pins["graphs"].items()]
     if cloze_cache:

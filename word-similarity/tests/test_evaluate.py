@@ -107,10 +107,22 @@ class Files(unittest.TestCase):
     def test_a_file_that_does_not_fit_is_refused(self):
         with self.assertRaisesRegex(ValueError, "other.csv: the header needs the columns hint, target, percent"):
             evaluate.read_judgements("percentages", self.write("other.csv", "a,b,1\n"))
-        with self.assertRaisesRegex(ValueError, "needs a number in the column percent"):
-            evaluate.read_judgements("percentages", self.write("text.csv", "hint,target,percent\na,x,high\n"))
+        for number in ("high", "nan", "inf"):
+            with self.assertRaisesRegex(ValueError, f"text.csv: '{number}' in the column percent is not a number"):
+                evaluate.read_judgements("percentages", self.write("text.csv", f"hint,target,percent\na,x,{number}\n"))
+        for kind, header, row in (("choices", "target,closer,farther", "x,a"), ("choices", "hint,closer,farther", "a,x,"),
+                                  ("ratings", "word1,word2,rating", "a,x"), ("percentages", "hint,target,percent", "a,x,")):
+            path = self.write("short.csv", f"{header}\n{'a,x,1' if kind != 'choices' else 'x,a,b'}\n{row}\n")
+            with self.assertRaisesRegex(ValueError, f"short.csv: line 3 has no value in the column {header.split(',')[2]}"):
+                evaluate.read_judgements(kind, path)
         with self.assertRaisesRegex(ValueError, "the header needs"):
             evaluate.read_judgements("ratings", self.write("empty.csv", ""))
+
+    def test_the_command_names_the_file_that_does_not_fit(self):
+        path = self.write("short.csv", "target,closer,farther\nx,a\n")
+        with contextlib.redirect_stderr(io.StringIO()) as printed, self.assertRaises(SystemExit):
+            evaluate.main(["--table", f"one={self.folder}", "--choices", path])
+        self.assertIn("short.csv: line 2 has no value in the column farther", printed.getvalue())
 
 
 class Report(unittest.TestCase):

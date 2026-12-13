@@ -31,10 +31,16 @@ class Postings:
     of sentence s. The second list is the first one turned around."""
 
     def __init__(self, pieces):
+        """`pieces` holds one list per word: its sentences in rising order, each once. A repeated sentence would be
+        counted twice, so it is refused."""
+        pieces = [np.asarray(piece, np.int32) for piece in pieces]
+        for word, piece in enumerate(pieces):
+            if np.any(piece[1:] <= piece[:-1]):
+                raise ValueError(f"the sentences of word {word} must rise, with each listed once")
         counts = np.array([len(piece) for piece in pieces], np.int64)
         self.counts = counts.astype(np.float32)
         self.starts = np.r_[0, np.cumsum(counts)]
-        self.sentences = np.concatenate([np.asarray(piece, np.int32) for piece in pieces])
+        self.sentences = np.concatenate(pieces)
         # SciPy turns the list around in one pass. It needs a value per membership, so those take one byte each.
         shape = len(counts), int(self.sentences.max(initial=-1)) + 1
         members = np.ones(len(self.sentences), np.int8)

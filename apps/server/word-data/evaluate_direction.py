@@ -145,14 +145,12 @@ def score_orderings(table, path):
 
 
 def score_ws353(table, path):
-    rows, _ = evaluate.read_rows(path, ("word 1", "word 2", "kor_score"))
-    found = evaluate.rating_correlation(table.percent, [(one, two, float(score)) for one, two, score in rows])
+    found = evaluate.rating_correlation(table.percent, evaluate.read_numbers(path, ("word 1", "word 2", "kor_score")))
     return {"pairs": found.pop("read"), **found}
 
 
 def score_holdout(table, path):
-    rows, _ = evaluate.read_rows(path, ("hint", "answer", "percent"))
-    clues = [(hint, answer, float(percent)) for hint, answer, percent in rows]
+    clues = evaluate.read_numbers(path, ("hint", "answer", "percent"))
     seen = [clue for clue in clues if table.percent(*clue[:2]) is not None]
     high = [clue for clue in seen if clue[2] >= 95]
     ordinary = [clue for clue in seen if clue[2] < 95]
@@ -161,7 +159,7 @@ def score_holdout(table, path):
     error = lambda part: evaluate.percentage_error(table.percent, part).get("mean_error")
     return {
         "clues": len(seen),
-        "of": len(rows),
+        "of": len(clues),
         "high": len(high),
         "high_reached": reached(high),
         "ordinary": len(ordinary),

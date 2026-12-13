@@ -34,6 +34,11 @@ class SentenceIndex(unittest.TestCase):
         self.assertEqual(postings.shared(3).tolist(), [1, 0, 0, 1])
         self.assertEqual(postings.shared(1).tolist(), [0, 0, 0, 0])
 
+    def test_a_repeated_or_unordered_sentence_is_refused(self):
+        for piece in ([1, 1, 2], [2, 1]):
+            with self.assertRaisesRegex(ValueError, "sentences of word 1 must rise"):
+                Postings([[0, 1], piece, [2]])
+
 
 class Direction(unittest.TestCase):
     def test_shared_sentences_divide_by_the_hints_own_sentences(self):

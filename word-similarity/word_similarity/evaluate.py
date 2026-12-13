@@ -17,6 +17,7 @@ Nothing is fitted here. Use judgements that the profile was not tuned on.
 import argparse
 import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -111,7 +112,7 @@ def percentage_error(percent, rows):
 
 def read_rows(path, *layouts):
     """The rows of a TSV or CSV file, as tuples in the order of the first layout whose columns the header holds, and that
-    layout. A layout is a tuple of column names. Other columns are ignored."""
+    layout. A layout is a tuple of column names. Other columns are ignored. An empty or missing value is refused."""
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
         header = source.readline()
         source.seek(0)
@@ -120,20 +121,38 @@ def read_rows(path, *layouts):
         if layout is None:
             wanted = " or ".join(", ".join(names) for names in layouts)
             raise ValueError(f"{path}: the header needs the columns {wanted}")
-        return [tuple(row[name] for name in layout) for row in table], layout
+        rows = []
+        for row in table:
+            empty = next((name for name in layout if not row[name]), None)
+            if empty:
+                raise ValueError(f"{path}: line {table.line_num} has no value in the column {empty}")
+            rows.append(tuple(row[name] for name in layout))
+        return rows, layout
+
+
+def read_numbers(path, *layouts):
+    """`read_rows` for layouts of two words and a number."""
+    rows, layout = read_rows(path, *layouts)
+    out = []
+    for one, two, text in rows:
+        try:
+            number = float(text)
+        except ValueError:
+            number = math.nan
+        if not math.isfinite(number):
+            raise ValueError(f"{path}: {text!r} in the column {layout[2]} is not a number")
+        out.append((one, two, number))
+    return out
 
 
 def read_judgements(kind, path):
     """The kind of judgement and its rows, in the form that `report` and the measure of that kind take."""
-    rows, layout = read_rows(path, *LAYOUTS[kind])
-    if layout == ("hint", "closer", "farther"):
+    if kind != "choices":
+        return kind, read_numbers(path, *LAYOUTS[kind])
+    rows, (given, _, _) = read_rows(path, *LAYOUTS[kind])
+    if given == "hint":
         return kind, [(hint, (hint, closer), (hint, farther)) for hint, closer, farther in rows]
-    if kind == "choices":
-        return kind, [(target, (closer, target), (farther, target)) for target, closer, farther in rows]
-    try:
-        return kind, [(one, two, float(number)) for one, two, number in rows]
-    except (TypeError, ValueError):
-        raise ValueError(f"{path}: every row needs a number in the column {layout[2]}") from None
+    return kind, [(target, (closer, target), (farther, target)) for target, closer, farther in rows]
 
 
 # --- the report -----------------------------------------------------------------------------
@@ -210,10 +229,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not all("=" in table for table in args.table):
         parser.error("--table needs a name and a folder: --table new=<dir>")
-    judgements = {path: read_judgements(kind, path) for kind in LAYOUTS for path in getattr(args, kind)}
+    try:
+        judgements = {path: read_judgements(kind, path) for kind in LAYOUTS for path in getattr(args, kind)}
+        tables = {label: Table(folder) for label, _, folder in (table.partition("=") for table in args.table)}
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     if not judgements:
         parser.error("name at least one file of judgements")
-    tables = {label: Table(folder) for label, _, folder in (table.partition("=") for table in args.table)}
     print(json.dumps(report(tables, judgements), ensure_ascii=False, indent=1))
 
 
