@@ -5598,10 +5598,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-hwprac-cb81fd5d",
-      "head": "f443a4d76307a5fae1480b4cab266cde4a71af70",
+      "head": "297563d5e9e9a574fedc4a9f8a98a80469a45c5e",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-13T08:53:04.334Z",
+      "status": "working",
+      "at": "2026-12-13T09:18:58.632Z",
       "agentChecks": [
         {
           "id": "T414-practice-layout",
