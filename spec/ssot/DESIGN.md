@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r19 | Shared tokens, decorative assets, and game presentation
+> r20 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -96,6 +96,9 @@
   - An element from the hand dropped on a filled place replaces the one there, which returns to the hand. A placed element dropped on another filled place exchanges the two.
   - A placed element also comes out by a small × on it, or by Delete or Backspace while it has the focus. Choosing an element and then its place by tap or keyboard does the same as a drag.
   - The × has a press area of at least 44 px. Where a place is too small to carry it beside the element, the × shows only on the element that is held or focused.
+    - It stays next to its element, at a corner or directly above or below it, so that it is plain which element it takes out. It is never farther than the neighbouring place.
+    - On a grid too dense for 44 px there, its press area shrinks to the free room, at least 32 px ← a smaller × beside the piece is easier to find and press than a full-size one several rows away
+    - It covers neither the middle of any place nor any other control, the rules button, the chips and text fields included.
   - No control takes back the last element, and no separate button or bin removes one ← a stack order makes a player undo good choices to reach an old one
   - A place left empty stays empty, and the other elements do not shift. An order a rule fixes is applied or checked when the player commits, not by moving elements during editing.
     - Gradation is the exception: its cups always hold the cubes in ascending order ← the shade of a played cup tells the rival how high its number can be →!DESIGN-17
@@ -104,6 +107,7 @@
   - Image-free themes keep the same places, gestures and ×. →!DESIGN-14
 
 ## chg
+- r20 261213 DESIGN-18✎ the × at least 44 px wherever it stands → next to its element, down to 32 px on a dense grid, and never over another control.
 - r19 261213 DESIGN-18+ independent places in every game: drag in, between and out, × on the element, no take-back of the last one and no removal button or bin. DESIGN-5✎ the royal's 王 set as text over a pawn picture → carved into a generated picture of its own, text only in image-free themes.
 - r18 261212 DESIGN-16✎ Wall Go look limited to legend games and excluded from season 3 → Wall Go 2 materials across all illustrated game tables and objects, preserving gameplay cues. DESIGN-6✎ unconstrained card material → illustrated stock and backs in Secret Code and Memory Poker, retaining stamps and suits.
 - r17 261209 DESIGN-7✎ the heading row: no rule for an origin line that does not fit → title and origin never cut, the origin on a second line under the title. DESIGN-16✎ legend tables: seat tags and strips keep one size, my seat and the winner marked, the winner named, card values whole and tiers written, controls 44 px; inductee captions on a shade that keeps them clear.

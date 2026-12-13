@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 15 | 15 | - | 0 |
-| DESIGN | 19 | 19 | - | 0 |
+| DESIGN | 20 | 20 | - | 0 |
 | GAMES | 53 | 53 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
@@ -50,13 +50,14 @@
 | T238 | Spot the Difference: nine more scenes, a new cover, the old prop art removed | GAMES DESIGN | T314 T318 | todo | - |
 | T319 | Spot the Difference: re-measure the normal bot on the layered scenes | GAMES | T238 T318 | todo | - |
 | T405 | Independent slots: shared take-off in the match renderer, and Card Janggi on it | ARCH DESIGN GAMES | - | todo | - |
-| T406 | Draw the Card Janggi king as a carved wooden piece | DESIGN | T405 | todo | - |
-| T407 | Free slots in Secret Code and Equation Code | ARCH DESIGN GAMES | T405 | todo | - |
-| T408 | Take pieces off without bins in Piece Puzzle, Vault and The Divine Test | ARCH DESIGN | T405 | todo | - |
+| T406 | Draw the Card Janggi king as a carved wooden piece | DESIGN | T419 | todo | - |
+| T407 | Free slots in Secret Code and Equation Code | ARCH DESIGN GAMES | T419 | todo | - |
+| T408 | Take pieces off without bins in Piece Puzzle, Vault and The Divine Test | ARCH DESIGN | T419 | todo | - |
 | T409 | Slots for the equation line of 하나와 스물 and the two cards of 외로운 숫자 | ARCH DESIGN GAMES | T406 | todo | - |
 | T410 | Drag coins, chips and cubes in Auction Bingo, Point Gomoku and Gradation | ARCH DESIGN GAMES | T405 | todo | - |
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
+| T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T415 | Pin the Hidden Word scoring path with a data-free fixture | ARCH GAMES | - | todo | wordsim |
 | T416 | Move the Korean word-similarity code out of the game folder | ARCH GAMES | T415 | todo | wordsim |
 | T417 | Give word-similarity one public interface and a sentence index | ARCH GAMES | T416 | todo | wordsim |
