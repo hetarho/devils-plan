@@ -205,6 +205,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261213 gusta-update-ssot ARCH start; gusta-create-task review/hwalgo-261213 start
 - 261213 T414 done
 - 261213 T413 done
 - 261213 GAMES-29 landed as r52 (r51 taken by slots session); plan pushed cd726c6a
@@ -224,4 +225,3 @@
 - 261212 T399 14e12c12 submitted by /root/entry and approved by /root/artreview 08e93d8b. Immediate drags and exchanges 21 of 24 to 24 of 24. No E2E changes.
 - 261212 T399 integrated
 - 261212 T399 c58fb12c assigned to /root/entry in the extended walltone group, preserving history and all original assertions. Scope limited to reduced motion CSS, plus first-frame checks on a phone and desktop.
-- 261212 T399 approved from first-drag F1 on 249ecb0d for the 23:00 game UI request. Keep F2 existing private drag assertions and timing.
