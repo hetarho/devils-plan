@@ -12,6 +12,7 @@
 |---|---|
 | match-records | open@261207 |
 | legend-more-games | open@261209 |
+| word-association | open@261213 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -42,7 +43,7 @@
 | low-bench-261212 | converted@261212 |
 | tray-261212 | converted@261212 |
 | slots-261213 | converted@261213 |
-| hwalgo-261213 | open@261213 |
+| hwalgo-261213 | converted@261213 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -62,6 +63,7 @@
 | T416 | Move the Korean word-similarity code out of the game folder | ARCH GAMES | T415 | todo | wordsim |
 | T417 | Give word-similarity one public interface and a sentence index | ARCH GAMES | T416 | todo | wordsim |
 | T418 | Evaluate a coefficient profile inside word-similarity | ARCH GAMES | T417 | todo | wordsim |
+| T420 | Keep the trained-engine pilot and its labelled pairs | ARCH GAMES | T418 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
