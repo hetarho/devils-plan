@@ -33,6 +33,7 @@ interface WordState {
     envelope?: number;
     word: string | null;
     firstWord?: string;
+    practiced?: boolean;
     points: number;
   }[];
   hints: { word: string; score: number; stage: number; automatic: boolean }[];
@@ -107,6 +108,14 @@ function build(store = memoryStore(), seed = 3, edition: string | null = CURRENT
 
 type Peer = ReturnType<ReturnType<typeof build>['connect']>;
 
+function sendMove(room: ModeRoom, peer: Peer, action: Record<string, unknown>): void {
+  const turn = peer.views().at(-1)?.match?.turn;
+  if (turn === undefined) throw new Error('no turn key to answer on');
+  const before = peer.rejected().length;
+  peer.send({ type: 'game.act', matchId: room.match?.id, gameIndex: room.gameIndex, turn, action });
+  expect(peer.rejected()).toHaveLength(before);
+}
+
 const percentIn = (data: WordData, hint: string, secret: string) =>
   data.byte(data.words.indexOf(hint), Object.keys(data.answers).indexOf(secret)) / 2;
 /** The words in the answer's nearest list that score at least 95% without being the answer itself. */
@@ -148,23 +157,19 @@ function play(
     const state = room.match?.state as WordState;
     const send = (seat: number, action: Record<string, unknown>) => {
       const peer = peers[seat];
-      const turn = peer?.views().at(-1)?.match?.turn;
-      if (!peer || turn === undefined) throw new Error('no turn key to answer on');
-      const before = peer.rejected().length;
-      peer.send({
-        type: 'game.act',
-        matchId: room.match?.id,
-        gameIndex: room.gameIndex,
-        turn,
-        action,
-      });
-      expect(peer.rejected()).toHaveLength(before);
+      if (!peer) throw new Error('no peer for the seat');
+      sendMove(room, peer, action);
       trace.actions.push(`${String(seat)}:${JSON.stringify(action)}`);
       calls += 1;
     };
     const seatIndex = (id: string | null) => state.seats.findIndex((seat) => seat.id === id);
 
-    if (state.phase === 'envelopes') {
+    if (state.phase === 'practice') {
+      send(
+        state.seats.findIndex((seat) => !seat.practiced),
+        { type: 'practice-done' },
+      );
+    } else if (state.phase === 'envelopes') {
       const free = state.envelopes.findIndex(
         (_, index) => !state.seats.some((seat) => seat.envelope === index),
       );
@@ -268,14 +273,30 @@ describe(
       );
     });
 
-    it('plays a new two-seat game through prep, the 95% transition, the guess and the scoring', () => {
+    it('plays a two-seat game through practice, the 95% transition, the guess and the scoring', () => {
       const made = build();
       const { room, first, second } = made.room();
       first.send({ type: 'room.start', game: WORD_GAME });
       expect(room.stage).toBe('question');
       const start = room.match?.state as WordState;
       expect(start.edition).toBe(CURRENT_WORD_EDITION);
-      expect(room.match?.version).toBe(6);
+      expect(room.match?.version).toBe(7);
+      expect(first.views().at(-1)?.match).toMatchObject({
+        phase: 'practice',
+        dueAt: START + 300000,
+      });
+      const pair = { answer: '냄비', hint: '주전자' };
+      sendMove(room, first, { type: 'practice', ...pair });
+      const history = (peer: Peer) =>
+        peer
+          .views()
+          .at(-1)
+          ?.match?.boards?.find(({ style }) => style === 'word-practice');
+      expect(history(first)?.cells[0]).toMatchObject({
+        text: '냄비 → 주전자',
+        detail: `${percentIn(current, pair.hint, pair.answer).toFixed(1)}%`,
+      });
+      expect(history(second)).toBeUndefined();
 
       const trace = play({ room, clock: made.clock }, [first, second], [false, false]);
       expect(room.stage).not.toBe('question');
@@ -314,7 +335,7 @@ describe(
       expect(end.seats.every((seat) => seat.points > 0)).toBe(true);
     });
 
-    it('restores a game after the prep and continues to the same scores as the uninterrupted game', () => {
+    it('restores the practice deadline and first completion, then plays to the same scores', () => {
       const run = (restoreAfter: number | undefined) => {
         const first = build();
         const { room, first: a, second: b } = first.room();
@@ -333,12 +354,17 @@ describe(
         const pa = second.connect(device(1), { room: room.code, token: host?.token ?? '' });
         const pb = second.connect(device(2), { room: room.code, token: guest?.token ?? '' });
         expect((restored.match?.state as WordState).edition).toBe(CURRENT_WORD_EDITION);
+        expect(pa.views().at(-1)?.match).toMatchObject({
+          phase: 'practice',
+          dueAt: START + 300000,
+        });
+        expect(pa.views().at(-1)?.match?.entry).toBeUndefined();
+        expect(pb.views().at(-1)?.match?.entry?.fields).toHaveLength(2);
         const tail = play({ room: restored, clock: second.clock }, [pa, pb], [false, true]);
         return { room: restored, trace: { actions: [...head.actions, ...tail.actions] } };
       };
       const whole = run(undefined);
-      // Four seat actions pick the envelopes and the words; the restore happens on the next one, at the first hint.
-      const restored = run(4);
+      const restored = run(1);
       expect(restored.trace.actions).toEqual(whole.trace.actions);
       expect(restored.room.match?.state).toEqual(whole.room.match?.state);
     });
@@ -350,6 +376,9 @@ describe(
       const before = build(memoryStore(), 5, null);
       const { room, first, second } = before.room();
       first.send({ type: 'room.start', game: WORD_GAME });
+      // The old game starts with the envelopes.
+      sendMove(room, first, { type: 'practice-done' });
+      sendMove(room, second, { type: 'practice-done' });
       const { edition: _pinned, ...rest } = room.match?.state as WordState;
       expect(_pinned).toBe(LEGACY_WORD_EDITION);
       // A version-4 snapshot has no edition field at all.
