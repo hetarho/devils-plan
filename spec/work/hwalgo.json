@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-13T12:27:31.215Z",
-  "sourceCommit": "bbe831612eba871cd0abe6f5c3243a8783e3af6b",
+  "snapshotAt": "2026-12-13T13:52:05.472Z",
+  "sourceCommit": "ab6666c34979159298fa8609ce796ff7af686782",
   "group": {
     "id": "hwalgo",
     "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
@@ -18,12 +18,13 @@
       "T415",
       "T416",
       "T417",
-      "T418"
+      "T418",
+      "T420"
     ]
   },
   "summary": {
-    "total": 4,
-    "completed": 4,
+    "total": 5,
+    "completed": 5,
     "remaining": 0,
     "running": 0,
     "review": 0,
@@ -55,6 +56,8 @@
       "submittedBase": "bbe831612eba871cd0abe6f5c3243a8783e3af6b",
       "submissionId": "47852ec2-fb93-46e0-80e1-51427d11a7a7",
       "submittedAt": "2026-12-13T12:14:49.992Z",
+      "integratedCommit": "3ed181773fa37e68bfde51ce0f579931820c517b",
+      "integratedAt": "2026-12-13T12:27:50.553Z",
       "risk": null,
       "review": {
         "id": "cd33112a-fc92-4ed2-acd6-88b8205e4793",
@@ -188,6 +191,173 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-13T12:14:49.275Z",
           "finishedAt": "2026-12-13T12:14:49.777Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-13T12:27:35.312Z",
+          "finishedAt": "2026-12-13T12:27:49.950Z"
+        }
+      ]
+    },
+    {
+      "id": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "group": "hwalgo",
+      "taskId": "T420",
+      "tasks": [
+        "T420"
+      ],
+      "lane": null,
+      "owner": "claude-pilot",
+      "contributors": [
+        "claude-pilot"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-13T12:28:11.237Z",
+      "startCommit": "beea886214bcebba15f559e14f964f3e7c281a4d",
+      "verifiedCommit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+      "submittedBase": "ab6666c34979159298fa8609ce796ff7af686782",
+      "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
+      "submittedAt": "2026-12-13T13:36:13.711Z",
+      "risk": null,
+      "review": {
+        "id": "c3d73f4f-7dda-449c-b11f-22b478da70ef",
+        "owner": "claude-review-pilot",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T420: all three P2 findings are fixed and reproduced as fixed, the changed README figures match a recomputation, nothing private is in the new diff, and the pilot fits the ARCH-14 exception. Seven small P3 points remain.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "word-similarity/README.md:224",
+            "message": "T420: it still says that the check 'skips binary files, hidden folders and virtual environments'. The check now reads hidden folders apart from a fixed list (a planted .github/workflows/x.yml that names apps/ fails it). Say what is skipped now."
+          },
+          {
+            "priority": "P3",
+            "where": "word-similarity/tests/test_standalone.py:24-48",
+            "message": "T420: `.git` is ignored only as a folder. As a Git submodule the folder has a `.git` file with 'gitdir: ../.git/modules/...', and the check then fails on it (it passed before). Also a binary file without a zero byte is reported as text that is not UTF-8, and one that starts with FF FE and has an odd length stops the check with a decoding error. Ignore a `.git` file and catch the decoding error."
+          },
+          {
+            "priority": "P3",
+            "where": "word-similarity/tests/test_standalone.py:59",
+            "message": "T420: an import of the pilot that is spread over lines in parentheses (`from . import (` and the name on the next line) is not seen. Every one-line form I planted is."
+          },
+          {
+            "priority": "P3",
+            "where": "word-similarity/pilot/label.py:97",
+            "message": "T420: started again on a complete output, the script makes no call and still prints 'the endpoint reported no cost, so the cap ... did not act'. Print it only when this run made a paid call."
+          },
+          {
+            "priority": "P3",
+            "where": "word-similarity/pilot/common.py:89",
+            "message": "T420: an endpoint that answers with \"usage\": null raises inside ask(), so good answers are thrown away and asked three times while the cap counts nothing (60 calls for 20 batches, no row saved, on a fake server). Use `reply.get(\"usage\") or {}`. OpenRouter reports usage, so this concerns another --endpoint only."
+          },
+          {
+            "priority": "P3",
+            "where": "spec/ssot/ARCH.md ARCH-14",
+            "message": "T420 wording, for gusta-update-ssot: the exception says that tests never run the research scripts, but the pilot's own checks do start label.py and live.py against a local stand-in server. No paid API is reachable. 'Never run them against a real API' would say what is meant."
+          },
+          {
+            "priority": "P3",
+            "where": "word-similarity/pilot/README.md:44-52,109,147,153; word-similarity/pilot/compare.py:12; spec/tasks/T420.word-association-pilot.md:28",
+            "message": "T420 text: the command for the large encoder is followed by the default command with no words between them; line 109 ends in two full stops; line 147 gives the trained encoder 0.837 and 0.813 without saying that this is the repeat run, while the main table has 0.832 and 0.797; 'Everything else:' in line 153 is not a sentence; the compare docstring puts the @shot rule in front of the definition of a series; the task result says 12 to 19 flips, the README 13 to 19 (12 is the plain cosine)."
+          }
+        ],
+        "commit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+        "baseCommit": "ab6666c34979159298fa8609ce796ff7af686782",
+        "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
+        "createdAt": "2026-12-13T13:37:44.475Z",
+        "finishedAt": "2026-12-13T13:51:37.422Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "1abb9a7a-c3da-43dc-acde-44732ca4dc69",
+          "owner": "claude-review-pilot",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T420: the data, the split, the prompts, the main figures and the privacy boundary hold. Three small corrections are needed: a failed-attempt figure that does not match its source, a worked-example guard that the code claims but does not apply, and a label run that loses its paid labels when it is killed.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/README.md:133",
+              "message": "T420: 'flipped 17 to 21 of the 80 orderings' does not match the source for the models the sentence names (fastText, and a text-embedding model). The original cmp.py on s-*.json gives 17, 17 and 21 for fastText, 24 for the text-embedding model and 18 for both. That count also fills 12 of the 365 pairs, which have no word vector, with the series median. The committed pilot.compare, which skips them, gives 12, 12, 17, 20 and 13 of 72 readable orderings. The 0.68 against 0.69 on unseen targets is fastText alone; a rerun gave 0.44 against 0.47 for the embedding model and 0.65 against 0.70 for both. Fix: give the figures of the committed script with their denominator (12 to 20 of 72) and say which vectors the 0.68 and 0.69 belong to. 'none of these faults' is also too strong, because the trained model flips 4 of 80."
+            },
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/common.py:29,34; word-similarity/pilot/compare.py:75",
+              "message": "T420: the comment says the worked examples' targets 'are kept out of the figures', but EXAMPLE_TARGETS is never read and compare.py keeps them. The original cmp.py excluded them for @shot series. All 14 examples are broadcast clues with their broadcast percentages, 8 of them are among the 38 compared pairs and 14 of the 38 have one of their targets. Reproduced with the original live1.json: pilot.compare prints broadcast 0.859 for gemini-2.5-flash-lite@shot, and 0.785 without those targets; qwen3.7-flash@shot 0.690 and 0.510. The README's own figures use @zero and are not affected. Fix: leave these targets out of the broadcast sets for @shot series (or refuse or warn), with a test. Also correct README.md:139, which says the broadcast clues are not included: 14 of them are in common.py (they are already public elsewhere in the repository)."
+            },
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/label.py:5,77-80",
+              "message": "T420: labels are written only once, in `finally`. The original saved about every 2,000 labels. Against a fake server, SIGTERM and SIGHUP (a closed terminal) after 20 paid calls left no output file, so a restart pays for everything again; Ctrl-C does save. The docstring says that a run that stops goes on from the rows in the output. Fix: save as the run goes, through a temporary file and a rename, and test that the file holds the finished batches before the run ends."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/ARCH.md ARCH-14, ARCH-6; word-similarity/pilot/label.py, live.py",
+              "message": "T420 planning gap, for gusta-update-ssot: ARCH-14 says OpenRouter is called only from apps/server through one injected client, and ARCH-6 calls word-similarity offline. The approved acceptance asks for label and live scripts here, so the author followed the task, but the decision needs an exception for offline research scripts that a person runs with their own key."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/README.md:84,121",
+              "message": "T420: an unstated limit. The current table was itself fitted with broadcast clues: 28 of the 38 pairs are fitting clues and 10 were held back. On the 10 held-back pairs pilot.compare prints 0.607 for the trained model (first run) against 0.877 for the table, interval of the difference [-0.919, 0.302]. Too few to conclude from, but the reader should see it."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:23-39; word-similarity/README.md:224",
+              "message": "T420: 'reads every file that is text' has two exceptions that are not stated. A hidden file (.ci.yml) is skipped, while the README names only hidden folders. A file that is not UTF-8 passes as binary: a CP949 notes.txt that names apps/ failed the check at the base commit and passes now. Planted UTF-8 .sh, .yml, .cfg and extensionless files do fail it."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:103",
+              "message": "T420: the pilot-import check does not see `from ..pilot import common` or importlib.import_module('pilot.common'). Plain imports are caught. Nothing in the library does either today."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/README.md:40",
+              "message": "T420: 'A pair that people have rated, in either direction, is never drawn' holds for the 365 held-out pairs only. Four pairs of the wider WS-353 translations were drawn by chance, without any rating, and none is used in a figure. Say 'a pair in the held-out list'. Also 'familiar if they have a vector' is not what draw.py checks: 32 of the 36,368 familiar words have none (27 pairs)."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/train.py:41",
+              "message": "T420: `--model klue/roberta-large` alone fails, because the default --revision belongs to base (404 on the model host). The README gives the large revision but no command. Add the command, or use the default revision only with the default model."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/label.py:68; train.py:6; live.py:6-7; common.py:72; README.md:95,103",
+              "message": "T420, small text and edge points: the cap never acts when an --endpoint reports no cost (1,000 rows labelled at --cap 0.0001); train.py says 'a run repeats', against the README's limit; live.py promises the provider in each record but does not write it; ask() returns four values and documents three; the interval sentence at README:95 is broken by its parenthesis; 'More pairs help' compares single runs with equal epochs, so fewer pairs also meant fewer training steps."
+            }
+          ],
+          "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+          "baseCommit": "beea886214bcebba15f559e14f964f3e7c281a4d",
+          "submissionId": "b4243eb1-a56e-468d-970a-c554344bfcbf",
+          "createdAt": "2026-12-13T13:07:02.477Z",
+          "finishedAt": "2026-12-13T13:25:04.470Z",
+          "invalidatedAt": "2026-12-13T13:26:06.125Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T420",
+          "commit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+          "at": "2026-12-13T13:36:13.657Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-13T13:36:12.044Z",
+              "finishedAt": "2026-12-13T13:36:13.318Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-13T13:36:12.044Z",
+          "finishedAt": "2026-12-13T13:36:13.318Z"
         }
       ]
     }
@@ -742,6 +912,650 @@
         "T417",
         "T418"
       ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1389,
+      "at": "2026-12-13T12:27:50.170Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2b4bebe5-666e-46c5-8589-ae4f99be93f8",
+      "taskId": "T418",
+      "tasks": [
+        "T415",
+        "T416",
+        "T417",
+        "T418"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T12:27:35.312Z",
+            "finishedAt": "2026-12-13T12:27:49.950Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1390,
+      "at": "2026-12-13T12:27:50.553Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2b4bebe5-666e-46c5-8589-ae4f99be93f8",
+      "taskId": "T418",
+      "tasks": [
+        "T415",
+        "T416",
+        "T417",
+        "T418"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "3ed181773fa37e68bfde51ce0f579931820c517b",
+        "integratedAt": "2026-12-13T12:27:50.553Z"
+      }
+    },
+    {
+      "sequence": 1391,
+      "at": "2026-12-13T12:28:10.562Z",
+      "type": "group",
+      "group": "hwalgo",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T415",
+          "T416",
+          "T417",
+          "T418",
+          "T420"
+        ]
+      }
+    },
+    {
+      "sequence": 1392,
+      "at": "2026-12-13T12:28:11.237Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2c35c256-a78c-4780-b21d-15556a007df3",
+        "group": "hwalgo",
+        "taskId": "T420",
+        "tasks": [
+          "T420"
+        ],
+        "lane": null,
+        "owner": "claude-pilot",
+        "contributors": [
+          "claude-pilot"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-13T12:28:11.237Z",
+        "startCommit": "beea886214bcebba15f559e14f964f3e7c281a4d"
+      }
+    },
+    {
+      "sequence": 1393,
+      "at": "2026-12-13T12:28:15.427Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1397,
+      "at": "2026-12-13T12:51:51.557Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1398,
+      "at": "2026-12-13T12:51:55.797Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "2e9fee0a74629ddbd50f582dfb0992868f7d7631",
+        "submittedBase": "beea886214bcebba15f559e14f964f3e7c281a4d",
+        "submissionId": "0e6f6afd-e62c-4b08-9522-a0f76edb421b",
+        "submittedAt": "2026-12-13T12:51:55.797Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T420",
+            "commit": "2e9fee0a74629ddbd50f582dfb0992868f7d7631",
+            "at": "2026-12-13T12:51:55.698Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-13T12:51:52.717Z",
+                "finishedAt": "2026-12-13T12:51:55.149Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T12:51:52.717Z",
+            "finishedAt": "2026-12-13T12:51:55.149Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1400,
+      "at": "2026-12-13T13:06:18.105Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "ready",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null
+      }
+    },
+    {
+      "sequence": 1401,
+      "at": "2026-12-13T13:06:20.262Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "512e2da5-7929-4e7e-9476-73c31836f8cf",
+        "submittedAt": "2026-12-13T13:06:20.262Z",
+        "steps": [
+          {
+            "taskId": "T420",
+            "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+            "at": "2026-12-13T13:06:20.202Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-13T13:06:18.628Z",
+                "finishedAt": "2026-12-13T13:06:19.724Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T13:06:18.628Z",
+            "finishedAt": "2026-12-13T13:06:19.724Z"
+          }
+        ],
+        "verifiedCommit": "fba246cc715f658518e0be312a176b4817492cf6"
+      }
+    },
+    {
+      "sequence": 1402,
+      "at": "2026-12-13T13:06:26.321Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "ready",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null
+      }
+    },
+    {
+      "sequence": 1403,
+      "at": "2026-12-13T13:06:27.043Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "b4243eb1-a56e-468d-970a-c554344bfcbf",
+        "submittedAt": "2026-12-13T13:06:27.043Z",
+        "steps": [
+          {
+            "taskId": "T420",
+            "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+            "at": "2026-12-13T13:06:27.009Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-13T13:06:26.779Z",
+                "finishedAt": "2026-12-13T13:06:26.779Z",
+                "cached": "2026-12-13T13:06:19.846Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T13:06:26.779Z",
+            "finishedAt": "2026-12-13T13:06:26.779Z",
+            "cached": "2026-12-13T13:06:19.846Z"
+          }
+        ],
+        "verifiedCommit": "fba246cc715f658518e0be312a176b4817492cf6"
+      }
+    },
+    {
+      "sequence": 1405,
+      "at": "2026-12-13T13:07:02.477Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1abb9a7a-c3da-43dc-acde-44732ca4dc69",
+          "owner": "claude-review-pilot",
+          "status": "reviewing",
+          "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+          "baseCommit": "beea886214bcebba15f559e14f964f3e7c281a4d",
+          "submissionId": "b4243eb1-a56e-468d-970a-c554344bfcbf",
+          "createdAt": "2026-12-13T13:07:02.477Z"
+        }
+      }
+    },
+    {
+      "sequence": 1409,
+      "at": "2026-12-13T13:25:04.471Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T420: the data, the split, the prompts, the main figures and the privacy boundary hold. Three small corrections are needed: a failed-attempt figure that does not match its source, a worked-example guard that the code claims but does not apply, and a label run that loses its paid labels when it is killed.",
+        "review": {
+          "id": "1abb9a7a-c3da-43dc-acde-44732ca4dc69",
+          "owner": "claude-review-pilot",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T420: the data, the split, the prompts, the main figures and the privacy boundary hold. Three small corrections are needed: a failed-attempt figure that does not match its source, a worked-example guard that the code claims but does not apply, and a label run that loses its paid labels when it is killed.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/README.md:133",
+              "message": "T420: 'flipped 17 to 21 of the 80 orderings' does not match the source for the models the sentence names (fastText, and a text-embedding model). The original cmp.py on s-*.json gives 17, 17 and 21 for fastText, 24 for the text-embedding model and 18 for both. That count also fills 12 of the 365 pairs, which have no word vector, with the series median. The committed pilot.compare, which skips them, gives 12, 12, 17, 20 and 13 of 72 readable orderings. The 0.68 against 0.69 on unseen targets is fastText alone; a rerun gave 0.44 against 0.47 for the embedding model and 0.65 against 0.70 for both. Fix: give the figures of the committed script with their denominator (12 to 20 of 72) and say which vectors the 0.68 and 0.69 belong to. 'none of these faults' is also too strong, because the trained model flips 4 of 80."
+            },
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/common.py:29,34; word-similarity/pilot/compare.py:75",
+              "message": "T420: the comment says the worked examples' targets 'are kept out of the figures', but EXAMPLE_TARGETS is never read and compare.py keeps them. The original cmp.py excluded them for @shot series. All 14 examples are broadcast clues with their broadcast percentages, 8 of them are among the 38 compared pairs and 14 of the 38 have one of their targets. Reproduced with the original live1.json: pilot.compare prints broadcast 0.859 for gemini-2.5-flash-lite@shot, and 0.785 without those targets; qwen3.7-flash@shot 0.690 and 0.510. The README's own figures use @zero and are not affected. Fix: leave these targets out of the broadcast sets for @shot series (or refuse or warn), with a test. Also correct README.md:139, which says the broadcast clues are not included: 14 of them are in common.py (they are already public elsewhere in the repository)."
+            },
+            {
+              "priority": "P2",
+              "where": "word-similarity/pilot/label.py:5,77-80",
+              "message": "T420: labels are written only once, in `finally`. The original saved about every 2,000 labels. Against a fake server, SIGTERM and SIGHUP (a closed terminal) after 20 paid calls left no output file, so a restart pays for everything again; Ctrl-C does save. The docstring says that a run that stops goes on from the rows in the output. Fix: save as the run goes, through a temporary file and a rename, and test that the file holds the finished batches before the run ends."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/ARCH.md ARCH-14, ARCH-6; word-similarity/pilot/label.py, live.py",
+              "message": "T420 planning gap, for gusta-update-ssot: ARCH-14 says OpenRouter is called only from apps/server through one injected client, and ARCH-6 calls word-similarity offline. The approved acceptance asks for label and live scripts here, so the author followed the task, but the decision needs an exception for offline research scripts that a person runs with their own key."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/README.md:84,121",
+              "message": "T420: an unstated limit. The current table was itself fitted with broadcast clues: 28 of the 38 pairs are fitting clues and 10 were held back. On the 10 held-back pairs pilot.compare prints 0.607 for the trained model (first run) against 0.877 for the table, interval of the difference [-0.919, 0.302]. Too few to conclude from, but the reader should see it."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:23-39; word-similarity/README.md:224",
+              "message": "T420: 'reads every file that is text' has two exceptions that are not stated. A hidden file (.ci.yml) is skipped, while the README names only hidden folders. A file that is not UTF-8 passes as binary: a CP949 notes.txt that names apps/ failed the check at the base commit and passes now. Planted UTF-8 .sh, .yml, .cfg and extensionless files do fail it."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:103",
+              "message": "T420: the pilot-import check does not see `from ..pilot import common` or importlib.import_module('pilot.common'). Plain imports are caught. Nothing in the library does either today."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/README.md:40",
+              "message": "T420: 'A pair that people have rated, in either direction, is never drawn' holds for the 365 held-out pairs only. Four pairs of the wider WS-353 translations were drawn by chance, without any rating, and none is used in a figure. Say 'a pair in the held-out list'. Also 'familiar if they have a vector' is not what draw.py checks: 32 of the 36,368 familiar words have none (27 pairs)."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/train.py:41",
+              "message": "T420: `--model klue/roberta-large` alone fails, because the default --revision belongs to base (404 on the model host). The README gives the large revision but no command. Add the command, or use the default revision only with the default model."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/label.py:68; train.py:6; live.py:6-7; common.py:72; README.md:95,103",
+              "message": "T420, small text and edge points: the cap never acts when an --endpoint reports no cost (1,000 rows labelled at --cap 0.0001); train.py says 'a run repeats', against the README's limit; live.py promises the provider in each record but does not write it; ask() returns four values and documents three; the interval sentence at README:95 is broken by its parenthesis; 'More pairs help' compares single runs with equal epochs, so fewer pairs also meant fewer training steps."
+            }
+          ],
+          "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+          "baseCommit": "beea886214bcebba15f559e14f964f3e7c281a4d",
+          "submissionId": "b4243eb1-a56e-468d-970a-c554344bfcbf",
+          "createdAt": "2026-12-13T13:07:02.477Z",
+          "finishedAt": "2026-12-13T13:25:04.470Z"
+        }
+      }
+    },
+    {
+      "sequence": 1410,
+      "at": "2026-12-13T13:26:06.125Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1abb9a7a-c3da-43dc-acde-44732ca4dc69",
+            "owner": "claude-review-pilot",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T420: the data, the split, the prompts, the main figures and the privacy boundary hold. Three small corrections are needed: a failed-attempt figure that does not match its source, a worked-example guard that the code claims but does not apply, and a label run that loses its paid labels when it is killed.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "word-similarity/pilot/README.md:133",
+                "message": "T420: 'flipped 17 to 21 of the 80 orderings' does not match the source for the models the sentence names (fastText, and a text-embedding model). The original cmp.py on s-*.json gives 17, 17 and 21 for fastText, 24 for the text-embedding model and 18 for both. That count also fills 12 of the 365 pairs, which have no word vector, with the series median. The committed pilot.compare, which skips them, gives 12, 12, 17, 20 and 13 of 72 readable orderings. The 0.68 against 0.69 on unseen targets is fastText alone; a rerun gave 0.44 against 0.47 for the embedding model and 0.65 against 0.70 for both. Fix: give the figures of the committed script with their denominator (12 to 20 of 72) and say which vectors the 0.68 and 0.69 belong to. 'none of these faults' is also too strong, because the trained model flips 4 of 80."
+              },
+              {
+                "priority": "P2",
+                "where": "word-similarity/pilot/common.py:29,34; word-similarity/pilot/compare.py:75",
+                "message": "T420: the comment says the worked examples' targets 'are kept out of the figures', but EXAMPLE_TARGETS is never read and compare.py keeps them. The original cmp.py excluded them for @shot series. All 14 examples are broadcast clues with their broadcast percentages, 8 of them are among the 38 compared pairs and 14 of the 38 have one of their targets. Reproduced with the original live1.json: pilot.compare prints broadcast 0.859 for gemini-2.5-flash-lite@shot, and 0.785 without those targets; qwen3.7-flash@shot 0.690 and 0.510. The README's own figures use @zero and are not affected. Fix: leave these targets out of the broadcast sets for @shot series (or refuse or warn), with a test. Also correct README.md:139, which says the broadcast clues are not included: 14 of them are in common.py (they are already public elsewhere in the repository)."
+              },
+              {
+                "priority": "P2",
+                "where": "word-similarity/pilot/label.py:5,77-80",
+                "message": "T420: labels are written only once, in `finally`. The original saved about every 2,000 labels. Against a fake server, SIGTERM and SIGHUP (a closed terminal) after 20 paid calls left no output file, so a restart pays for everything again; Ctrl-C does save. The docstring says that a run that stops goes on from the rows in the output. Fix: save as the run goes, through a temporary file and a rename, and test that the file holds the finished batches before the run ends."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/ssot/ARCH.md ARCH-14, ARCH-6; word-similarity/pilot/label.py, live.py",
+                "message": "T420 planning gap, for gusta-update-ssot: ARCH-14 says OpenRouter is called only from apps/server through one injected client, and ARCH-6 calls word-similarity offline. The approved acceptance asks for label and live scripts here, so the author followed the task, but the decision needs an exception for offline research scripts that a person runs with their own key."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/pilot/README.md:84,121",
+                "message": "T420: an unstated limit. The current table was itself fitted with broadcast clues: 28 of the 38 pairs are fitting clues and 10 were held back. On the 10 held-back pairs pilot.compare prints 0.607 for the trained model (first run) against 0.877 for the table, interval of the difference [-0.919, 0.302]. Too few to conclude from, but the reader should see it."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/tests/test_standalone.py:23-39; word-similarity/README.md:224",
+                "message": "T420: 'reads every file that is text' has two exceptions that are not stated. A hidden file (.ci.yml) is skipped, while the README names only hidden folders. A file that is not UTF-8 passes as binary: a CP949 notes.txt that names apps/ failed the check at the base commit and passes now. Planted UTF-8 .sh, .yml, .cfg and extensionless files do fail it."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/tests/test_standalone.py:103",
+                "message": "T420: the pilot-import check does not see `from ..pilot import common` or importlib.import_module('pilot.common'). Plain imports are caught. Nothing in the library does either today."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/pilot/README.md:40",
+                "message": "T420: 'A pair that people have rated, in either direction, is never drawn' holds for the 365 held-out pairs only. Four pairs of the wider WS-353 translations were drawn by chance, without any rating, and none is used in a figure. Say 'a pair in the held-out list'. Also 'familiar if they have a vector' is not what draw.py checks: 32 of the 36,368 familiar words have none (27 pairs)."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/pilot/train.py:41",
+                "message": "T420: `--model klue/roberta-large` alone fails, because the default --revision belongs to base (404 on the model host). The README gives the large revision but no command. Add the command, or use the default revision only with the default model."
+              },
+              {
+                "priority": "P3",
+                "where": "word-similarity/pilot/label.py:68; train.py:6; live.py:6-7; common.py:72; README.md:95,103",
+                "message": "T420, small text and edge points: the cap never acts when an --endpoint reports no cost (1,000 rows labelled at --cap 0.0001); train.py says 'a run repeats', against the README's limit; live.py promises the provider in each record but does not write it; ask() returns four values and documents three; the interval sentence at README:95 is broken by its parenthesis; 'More pairs help' compares single runs with equal epochs, so fewer pairs also meant fewer training steps."
+              }
+            ],
+            "commit": "fba246cc715f658518e0be312a176b4817492cf6",
+            "baseCommit": "beea886214bcebba15f559e14f964f3e7c281a4d",
+            "submissionId": "b4243eb1-a56e-468d-970a-c554344bfcbf",
+            "createdAt": "2026-12-13T13:07:02.477Z",
+            "finishedAt": "2026-12-13T13:25:04.470Z",
+            "invalidatedAt": "2026-12-13T13:26:06.125Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1411,
+      "at": "2026-12-13T13:34:56.644Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1412,
+      "at": "2026-12-13T13:34:56.856Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T420: ARCH@15가 현재 SSOT와 다릅니다. 기획 공간에서 신선도를 확인하고 태스크를 갱신하세요."
+      }
+    },
+    {
+      "sequence": 1413,
+      "at": "2026-12-13T13:35:01.960Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1414,
+      "at": "2026-12-13T13:35:02.122Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked"
+      }
+    },
+    {
+      "sequence": 1415,
+      "at": "2026-12-13T13:36:11.566Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1416,
+      "at": "2026-12-13T13:36:13.711Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "ab6666c34979159298fa8609ce796ff7af686782",
+        "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
+        "submittedAt": "2026-12-13T13:36:13.711Z",
+        "steps": [
+          {
+            "taskId": "T420",
+            "commit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+            "at": "2026-12-13T13:36:13.657Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-13T13:36:12.044Z",
+                "finishedAt": "2026-12-13T13:36:13.318Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T13:36:12.044Z",
+            "finishedAt": "2026-12-13T13:36:13.318Z"
+          }
+        ],
+        "verifiedCommit": "d848bdc03477b7d7da94a474b40a5ba4371ff830"
+      }
+    },
+    {
+      "sequence": 1417,
+      "at": "2026-12-13T13:37:44.476Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c3d73f4f-7dda-449c-b11f-22b478da70ef",
+          "owner": "claude-review-pilot",
+          "status": "reviewing",
+          "commit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+          "baseCommit": "ab6666c34979159298fa8609ce796ff7af686782",
+          "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
+          "createdAt": "2026-12-13T13:37:44.475Z"
+        }
+      }
+    },
+    {
+      "sequence": 1418,
+      "at": "2026-12-13T13:51:37.422Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c3d73f4f-7dda-449c-b11f-22b478da70ef",
+          "owner": "claude-review-pilot",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T420: all three P2 findings are fixed and reproduced as fixed, the changed README figures match a recomputation, nothing private is in the new diff, and the pilot fits the ARCH-14 exception. Seven small P3 points remain.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "word-similarity/README.md:224",
+              "message": "T420: it still says that the check 'skips binary files, hidden folders and virtual environments'. The check now reads hidden folders apart from a fixed list (a planted .github/workflows/x.yml that names apps/ fails it). Say what is skipped now."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:24-48",
+              "message": "T420: `.git` is ignored only as a folder. As a Git submodule the folder has a `.git` file with 'gitdir: ../.git/modules/...', and the check then fails on it (it passed before). Also a binary file without a zero byte is reported as text that is not UTF-8, and one that starts with FF FE and has an odd length stops the check with a decoding error. Ignore a `.git` file and catch the decoding error."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/tests/test_standalone.py:59",
+              "message": "T420: an import of the pilot that is spread over lines in parentheses (`from . import (` and the name on the next line) is not seen. Every one-line form I planted is."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/label.py:97",
+              "message": "T420: started again on a complete output, the script makes no call and still prints 'the endpoint reported no cost, so the cap ... did not act'. Print it only when this run made a paid call."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/common.py:89",
+              "message": "T420: an endpoint that answers with \"usage\": null raises inside ask(), so good answers are thrown away and asked three times while the cap counts nothing (60 calls for 20 batches, no row saved, on a fake server). Use `reply.get(\"usage\") or {}`. OpenRouter reports usage, so this concerns another --endpoint only."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/ARCH.md ARCH-14",
+              "message": "T420 wording, for gusta-update-ssot: the exception says that tests never run the research scripts, but the pilot's own checks do start label.py and live.py against a local stand-in server. No paid API is reachable. 'Never run them against a real API' would say what is meant."
+            },
+            {
+              "priority": "P3",
+              "where": "word-similarity/pilot/README.md:44-52,109,147,153; word-similarity/pilot/compare.py:12; spec/tasks/T420.word-association-pilot.md:28",
+              "message": "T420 text: the command for the large encoder is followed by the default command with no words between them; line 109 ends in two full stops; line 147 gives the trained encoder 0.837 and 0.813 without saying that this is the repeat run, while the main table has 0.832 and 0.797; 'Everything else:' in line 153 is not a sentence; the compare docstring puts the @shot rule in front of the definition of a series; the task result says 12 to 19 flips, the README 13 to 19 (12 is the plain cosine)."
+            }
+          ],
+          "commit": "d848bdc03477b7d7da94a474b40a5ba4371ff830",
+          "baseCommit": "ab6666c34979159298fa8609ce796ff7af686782",
+          "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
+          "createdAt": "2026-12-13T13:37:44.475Z",
+          "finishedAt": "2026-12-13T13:51:37.422Z"
+        }
+      }
+    },
+    {
+      "sequence": 1419,
+      "at": "2026-12-13T13:52:01.184Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

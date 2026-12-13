@@ -1,0 +1,4 @@
+# What the pilot ran with. The chat calls use only the standard library.
+-r ../requirements.txt
+torch==2.15.0
+transformers==5.27.1

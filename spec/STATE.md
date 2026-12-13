@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T420 | Keep the trained-engine pilot and its labelled pairs | ARCH GAMES | T418 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -70,7 +69,7 @@
 | phase12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-12T08:55:57.956Z | [history](work/phase12.json) |
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
-| hwalgo | 2 | 4 | 4 | 0 | 0 | 0 | 0 | 2026-12-13T12:27:31.215Z | [history](work/hwalgo.json) |
+| hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:52:05.472Z | [history](work/hwalgo.json) |
 
 ## next
 - gusta-implement-task T405
