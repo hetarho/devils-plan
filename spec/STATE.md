@@ -56,7 +56,6 @@
 | T410 | Drag coins, chips and cubes in Auction Bingo, Point Gomoku and Gradation | ARCH DESIGN GAMES | T405 | todo | - |
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
-| T414 | Hidden Word: the two-field practice form, done mark and waiting on screen | GAMES ARCH DESIGN | T413 | doing@261213.hwprac | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -69,6 +68,6 @@
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
 
 ## next
-- gusta-implement-task T405 T414
+- gusta-implement-task T405
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
