@@ -1,5 +1,5 @@
 # ARCH Game platform
-> r15 | Runtime, serving, game source review, and verification
+> r16 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -80,10 +80,12 @@
   - the admin password exists only as a salted scrypt hash: a committed default that `ADMIN_PASSWORD_HASH` replaces. Admin login runs over the WebSocket after `hello`, with failed attempts limited
   - admin status is an HMAC token bound to the device ID, kept in localStorage `brain-games-admin` beside the device ID and sent with `hello`; a connection whose token checks out is admin until it logs out →!ARCH-8
   - OpenRouter, its decision API and its chat completions API alike, is called only from apps/server, through one injected decision client with a timeout; engines stay pure and synchronous and expose the legal options, the AI question with its option texts and shortlist, and the built-in move →=ARCH-6 →=ARCH-7 →~ADMIN-8
+  - Exception: the research scripts in word-similarity/pilot may call a language model, only when a person runs them, with the key from the environment and a spending cap. The site, the library's scoring code, tests and CI never run them ← labelling training pairs is offline work, not a part of any match
   - without `OPENROUTER_API_KEY` the server starts and serves every room; each decision reports a missing key
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r16 261213 ARCH-14✎ OpenRouter only from apps/server → also from hand-run research scripts in word-similarity/pilot, with an environment key and a spending cap.
 - r15 261213 ARCH-6✎ four workspace packages → also word-similarity, an offline Python library with no dependency on the game, called by the Hidden Word build in apps/server/word-data.
 - r14 261212 ARCH-2✎ unspecified stage→beta with unchanged browsers and review at launch. ARCH-3✎ ARCH-12✎ skip docs-only pushes→also skip tooling-only and mixed docs/tooling pushes. ARCH-11✎ Chromium in batch→CI only until launch.
 - r13 261210 ARCH-8✎ a failing request is refused and the process goes on → also a room whose timer, boot restore or view fails closes alone with `closed` reason `fault` and the app returns to the room list; a room screen that fails to draw leaves its room, any other screen offers a reload.
