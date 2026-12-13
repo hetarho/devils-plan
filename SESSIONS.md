@@ -199,6 +199,7 @@
 - 261213 decided GAMES-29 T414: 검증 범위는? → 엔진 단위 테스트·골든 재기록·기존 히든 워드 E2E 확장(CI, 반영 뒤)과 통합 후보에서 390×664·844×390 레이아웃 host 확인; 새 E2E 스펙 없음 (alt: 새 연습 전용 E2E 스펙 | 레이아웃 확인 생략)
 - 261213 decided GAMES-29 T413 T414: 첫 단어 고르기 제한 시간과 브라우저 검증은? → 최초 30분을 유지하고 기존 E2E를 CI에서 실행. 앞선 45초 축소와 통합 후보 브라우저 검수 결정을 GAMES@53과 태스크 검증 계획에서 교체함.
 - 261213 decided -: review/hwalgo-261213 T415: separate the similarity algorithm → own root folder word-similarity/, Python kept (alt: under packages/ | port to Go now)
+- 261213 decided -: ARCH-14 T420: research scripts that call OpenRouter sit outside apps/server → allowed for hand-run scripts in word-similarity/pilot with an environment key and a cap (alt: keep the scripts out of the repository)
 
 ## unlanded
 | id | tag | branch | commit | at |
