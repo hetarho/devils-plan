@@ -127,3 +127,23 @@ def export_table(scorer, targets, out):
     np.save(out / "scores.npy", scores)
     names = {"words": scorer.sources.words, "targets": list(targets)}
     (out / "table.json").write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+
+
+class Table:
+    """Reads the folder that `export_table` wrote. `score` answers as a scorer does, without computing anything."""
+
+    def __init__(self, folder):
+        names = json.loads((Path(folder) / "table.json").read_text(encoding="utf-8"))
+        self.words, self.targets = names["words"], names["targets"]
+        self.scores = np.load(Path(folder) / "scores.npy", mmap_mode="r")
+        if self.scores.shape != (len(self.words), len(self.targets)):
+            raise ValueError(f"{folder}: scores.npy does not have one row per word and one column per target")
+        self.rows = {word: row for row, word in enumerate(self.words)}
+        self.columns = {target: column for column, target in enumerate(self.targets)}
+
+    def score(self, hint, target):
+        """The percentage of one pair."""
+        for word, names, side in ((hint, self.rows, "words"), (target, self.columns, "targets")):
+            if word not in names:
+                raise LookupError(f"{word} is not among the {len(names)} {side} of the table")
+        return float(self.scores[self.rows[hint], self.columns[target]]) / 2

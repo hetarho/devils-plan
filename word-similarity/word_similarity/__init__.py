@@ -2,8 +2,8 @@
 
 from .directional import Channels, ClozeSource
 from .profile import PROFILE, load_profile
-from .scorer import Column, Scorer, Sources, export_table, read_sources
+from .scorer import Column, Scorer, Sources, Table, export_table, read_sources
 from .vocabulary import read_vocabulary
 
-__all__ = ["PROFILE", "Channels", "ClozeSource", "Column", "Scorer", "Sources", "export_table", "load_profile",
-           "read_sources", "read_vocabulary"]
+__all__ = ["PROFILE", "Channels", "ClozeSource", "Column", "Scorer", "Sources", "Table", "export_table",
+           "load_profile", "read_sources", "read_vocabulary"]

@@ -21,7 +21,8 @@ Pair rules (the entered hint is the cue, the secret is the answer column):
 - WS-353 (Korean translation): Spearman correlation of the mean of the readable directions with the human score.
 - broadcast hold-out: clues the fits never saw; 95% or more is a hit when the broadcast showed it, an early trigger when
   the broadcast showed less.
-A tie counts half. Intervals are 95% percentile intervals of a cluster bootstrap (10,000 draws, fixed seed).
+A tie counts half. Intervals are 95% percentile intervals of a cluster bootstrap (10,000 draws, fixed seed). The measures
+are the library's (word_similarity/evaluate.py). This file adds the game's tables, pair rules and 95% counts.
 """
 
 import argparse
@@ -34,6 +35,9 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+
+import library  # noqa: F401  (finds word_similarity)
+from word_similarity import evaluate
 
 HERE = Path(__file__).parent
 GAP_FIRST_RESPONSE = 5.0
@@ -70,30 +74,17 @@ class Table:
         return None if row is None or column is None else float(self.matrix[row, column]) / 2
 
 
-def sign(value):
-    return (value > 0) - (value < 0)
-
-
-def credit(observed, scored):
-    """1 when the table orders the pair as the people did, 0.5 on a tie, 0 when reversed."""
-    return 0.5 + 0.5 * sign(observed) * sign(scored)
-
-
-def interval(groups, draws=10_000, seed=20261210):
-    """Mean credit with a cluster bootstrap interval over `groups` (name -> list of credits)."""
-    sizes = np.array([len(v) for v in groups.values()], float)
-    sums = np.array([sum(v) for v in groups.values()], float)
-    if not len(sizes):
-        return {"n": 0}
-    picks = np.random.default_rng(seed).integers(len(sizes), size=(draws, len(sizes)))
-    means = sums[picks].sum(axis=1) / sizes[picks].sum(axis=1)
-    return {
-        "n": int(sizes.sum()),
-        "clusters": len(sizes),
-        "ties": int(sum(1 for v in groups.values() for c in v if c == 0.5)),
-        "agreement": float(sums.sum() / sizes.sum()),
-        "interval95": [float(x) for x in np.quantile(means, [0.025, 0.975])],
-    }
+def score_choices(table, cases):
+    """`cases` holds (name, choice). A choice is the cue, the (hint, secret) pair that people preferred and the other
+    pair. Gives the agreement, and the credit of every case that the table can read."""
+    choices = [choice for _, choice in cases]
+    credits = evaluate.choice_credits(table.percent, choices)
+    found = evaluate.choice_agreement(choices, credits)
+    read = {name: credit for (name, _), credit in zip(cases, credits) if credit is not None}
+    if not found["read"]:
+        return {"n": 0}, read
+    return {"n": found["read"], "clusters": found["cues"], "ties": found["ties"], "agreement": found["agreement"],
+            "interval95": found["interval95"]}, read
 
 
 def load_observed(path):
@@ -104,125 +95,82 @@ def load_observed(path):
     return rows
 
 
-def first_response_pairs(rows):
-    """[(cue, a, b, observed_difference)] for the pairs of one published table."""
+def preferred_first(cue, one, two, difference):
+    return (cue, one, two) if difference > 0 else (cue, two, one)
+
+
+def score_first_responses(table, rows):
     mass = defaultdict(float)
     by_cue = defaultdict(dict)
     for cue, response, value in rows:
         mass[cue] += value
         by_cue[cue][response] = value
-    kept = {cue for cue in by_cue if mass[cue] <= MASS_LIMIT and cue not in EXCLUDED_CUES}
-    out = []
-    for cue in sorted(kept):
+    cases = []
+    for cue in sorted(cue for cue in by_cue if mass[cue] <= MASS_LIMIT and cue not in EXCLUDED_CUES):
         for (a, x), (b, y) in combinations(sorted(by_cue[cue].items()), 2):
             if abs(x - y) + 1e-9 >= GAP_FIRST_RESPONSE:
-                out.append((cue, a, b, x - y))
-    return out
-
-
-def score_first_responses(table, rows):
-    groups, cases = defaultdict(list), []
-    for cue, a, b, diff in first_response_pairs(rows):
-        x, y = table.percent(cue, a), table.percent(cue, b)
-        if x is None or y is None:
-            continue
-        point = credit(diff, x - y)
-        groups[cue].append(point)
-        cases.append((cue, a, b, diff, x, y, point))
-    return interval(groups), cases
+                cases.append(((cue, a, b, x - y), preferred_first(cue, (cue, a), (cue, b), x - y)))
+    return score_choices(table, cases)
 
 
 def score_ratings(table, rows):
     by_word = defaultdict(list)
     for cue, response, value in rows:
-        score = table.percent(cue, response)
-        if score is not None:
-            by_word[response].append((cue, value, score))
-    groups, cases = defaultdict(list), []
+        if table.percent(cue, response) is not None:
+            by_word[response].append((cue, value))
+    cases = []
     for word, items in by_word.items():
-        for (c1, v1, s1), (c2, v2, s2) in combinations(items, 2):
+        for (c1, v1), (c2, v2) in combinations(items, 2):
             if abs(v1 - v2) + 1e-9 >= GAP_RATING:
-                point = credit(v1 - v2, s1 - s2)
-                groups[word].append(point)
-                cases.append((word, c1, c2, v1 - v2, s1, s2, point))
-    return interval(groups), cases
+                cases.append(((word, c1, c2, v1 - v2), preferred_first(word, (c1, word), (c2, word), v1 - v2)))
+    return score_choices(table, cases)
 
 
 def score_reciprocal(table, rows):
     value = {(cue, response): v for cue, response, v in rows}
-    groups, cases = defaultdict(list), []
+    cases = []
     for (cue, response), v in sorted(value.items()):
         reverse = value.get((response, cue))
-        if reverse is None or cue >= response or v == reverse:
-            continue
-        x, y = table.percent(cue, response), table.percent(response, cue)
-        if x is None or y is None:
-            continue
-        point = credit(v - reverse, x - y)
-        groups[cue].append(point)
-        cases.append((cue, response, v - reverse, x, y, point))
-    return interval(groups), cases
+        if reverse is not None and cue < response and v != reverse:
+            pairs = (cue, response), (response, cue)
+            cases.append(((cue, response, v - reverse), preferred_first(cue, *pairs, v - reverse)))
+    return score_choices(table, cases)
 
 
 def score_orderings(table, path):
-    reversed_, ties, kept = [], 0, 0
-    for row in csv.DictReader(path.open(encoding="utf-8", newline=""), delimiter="\t"):
-        close, far = table.percent(row["closer"], row["answer"]), table.percent(row["farther"], row["answer"])
-        if close is None or far is None:
-            continue
-        kept += 1
-        ties += close == far
-        if close < far:
-            reversed_.append((row["answer"], row["closer"], close, row["farther"], far))
-    return {"scoreable": kept, "reversed": len(reversed_), "ties": ties}, reversed_
-
-
-def ranks(values):
-    order = np.argsort(values, kind="mergesort")
-    out = np.empty(len(values))
-    out[order] = np.arange(len(values), dtype=float)
-    for value in np.unique(values):
-        mask = values == value
-        out[mask] = out[mask].mean()
-    return out
+    rows, _ = evaluate.read_rows(path, ("answer", "closer", "farther"))
+    choices = [(answer, (closer, answer), (farther, answer)) for answer, closer, farther in rows]
+    found = evaluate.choice_agreement(choices, evaluate.choice_credits(table.percent, choices))
+    return {"scoreable": found["read"], "reversed": found.get("flipped", 0), "ties": found.get("ties", 0)}
 
 
 def score_ws353(table, path):
-    human, model = [], []
-    with Path(path).open(encoding="utf-8-sig", newline="") as source:
-        for row in csv.DictReader(source):
-            forward = table.percent(row["word 1"], row["word 2"])
-            backward = table.percent(row["word 2"], row["word 1"])
-            known = [x for x in (forward, backward) if x is not None]
-            if known:
-                human.append(float(row["kor_score"]))
-                model.append(sum(known) / len(known))
-    if len(human) < 3:
-        return {"pairs": len(human)}
-    rho = float(np.corrcoef(ranks(np.array(human)), ranks(np.array(model)))[0, 1])
-    return {"pairs": len(human), "spearman": rho}
+    rows, _ = evaluate.read_rows(path, ("word 1", "word 2", "kor_score"))
+    found = evaluate.rating_correlation(table.percent, [(one, two, float(score)) for one, two, score in rows])
+    return {"pairs": found.pop("read"), **found}
 
 
 def score_holdout(table, path):
-    rows = [(r["answer"], r["hint"], float(r["percent"])) for r in csv.DictReader(path.open(encoding="utf-8"), delimiter="\t")]
-    seen = [(a, h, p, table.percent(h, a)) for a, h, p in rows]
-    seen = [r for r in seen if r[3] is not None]
-    high = [r for r in seen if r[2] >= 95]
-    ordinary = [r for r in seen if r[2] < 95]
-    low = [r for r in seen if r[2] < 60]
-    mae = lambda part: float(np.mean([abs(r[3] - r[2]) for r in part])) if part else None
+    rows, _ = evaluate.read_rows(path, ("hint", "answer", "percent"))
+    clues = [(hint, answer, float(percent)) for hint, answer, percent in rows]
+    seen = [clue for clue in clues if table.percent(*clue[:2]) is not None]
+    high = [clue for clue in seen if clue[2] >= 95]
+    ordinary = [clue for clue in seen if clue[2] < 95]
+    low = [clue for clue in seen if clue[2] < 60]
+    reached = lambda part: sum(table.percent(*clue[:2]) >= 95 for clue in part)
+    error = lambda part: evaluate.percentage_error(table.percent, part).get("mean_error")
     return {
         "clues": len(seen),
         "of": len(rows),
         "high": len(high),
-        "high_reached": sum(r[3] >= 95 for r in high),
+        "high_reached": reached(high),
         "ordinary": len(ordinary),
-        "early_triggers": sum(r[3] >= 95 for r in ordinary),
-        "mae": mae(seen),
-        "ordinary_mae": mae(ordinary),
+        "early_triggers": reached(ordinary),
+        "mae": error(seen),
+        "ordinary_mae": error(ordinary),
         "low": len(low),
-        "low_mae": mae(low),
-    }, seen
+        "low_mae": error(low),
+    }
 
 
 def report(args):
@@ -243,19 +191,18 @@ def report(args):
             out[name], cases[label, name] = score_first_responses(table, observed[source])
         out["prompted ratings"], cases[label, "prompted ratings"] = score_ratings(table, observed["adult-2019"])
         out["translated reciprocal"], cases[label, "translated reciprocal"] = score_reciprocal(table, observed["usf"])
-        out["orderings"], cases[label, "orderings"] = score_orderings(table, HERE / "orderings.tsv")
+        out["orderings"] = score_orderings(table, HERE / "orderings.tsv")
         if args.ws353:
             out["ws353"] = score_ws353(table, args.ws353)
         if args.holdout:
-            out["broadcast holdout"], cases[label, "broadcast holdout"] = score_holdout(table, args.holdout)
+            out["broadcast holdout"] = score_holdout(table, args.holdout)
     # Cases that got worse: the first table is the control, every other one is compared with it.
     first = next(iter(tables))
     worse = {}
     for label in list(tables)[1:]:
         for name in ("first-response adult", "first-response child (park)", "first-response child (school 1992)",
                      "prompted ratings", "translated reciprocal"):
-            before = {c[:-3]: c[-1] for c in cases[first, name]}
-            after = {c[:-3]: c[-1] for c in cases[label, name]}
+            before, after = cases[first, name], cases[label, name]
             both = before.keys() & after.keys()
             worse[f"{label} vs {first}: {name}"] = {
                 "shared": len(both),

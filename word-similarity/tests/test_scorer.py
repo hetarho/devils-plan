@@ -96,14 +96,14 @@ class Scores(unittest.TestCase):
             np.testing.assert_array_equal(scores[:, number], self.scorer.column(target).scores)
 
 
-class Example(unittest.TestCase):
-    def test_the_example_in_the_readme_prints_what_it_says(self):
-        code, printed = re.search(r"```python\n(.*?)```.*?```text\n(.*?)```", README.read_text(encoding="utf-8"), re.S).groups()
-        self.assertIn("made_up_sources", code)
-        seen = io.StringIO()
-        with contextlib.redirect_stdout(seen):
-            exec(compile(code, str(README), "exec"), {})
-        self.assertEqual(seen.getvalue(), printed)
+class Examples(unittest.TestCase):
+    def test_every_example_in_the_readme_prints_what_it_says(self):
+        examples = re.findall(r"```python\n(.*?)```.*?```text\n(.*?)```", README.read_text(encoding="utf-8"), re.S)
+        self.assertEqual(len(examples), 2)
+        for code, printed in examples:
+            with contextlib.redirect_stdout(io.StringIO()) as seen:
+                exec(compile(code, str(README), "exec"), {})
+            self.assertEqual(seen.getvalue(), printed)
 
 
 if __name__ == "__main__":

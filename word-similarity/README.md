@@ -127,6 +127,71 @@ All coefficients are in one data file, `profile.json`. To try other coefficients
 
 All weights together must total 1, no weight or step may be negative, and boundaries and levels must not fall. A profile that breaks a rule is refused.
 
+## Compare two profiles
+
+`evaluate.py` measures scores against human judgements, so a change of coefficients can be checked before it is used. It reads three kinds of files, each a TSV or CSV with a header:
+
+| kind | columns | a row says | figures |
+| --- | --- | --- | --- |
+| `ratings` | `word1`, `word2`, `rating` | how related people found two words, on any scale | Spearman's rank correlation; the score is the mean of the directions that can be read |
+| `choices` | `target`, `closer`, `farther` | people found the hint `closer` nearer to the target than the hint `farther` | agreement, its 95% interval, flipped choices and ties |
+| `choices` | `hint`, `closer`, `farther` | given the hint, people chose the target `closer` before the target `farther` | the same |
+| `percentages` | `hint`, `target`, `percent` | the percentage that the pair should score | mean absolute error in points |
+
+In the agreement a tie counts half. The interval comes from a bootstrap that draws whole cues (the word in the first column), because the choices of one cue depend on each other. With few cues it is a rough guide.
+
+Take two scorers over the same sources, or two tables that `export_table` wrote. This example moves the weight of the masked-word channel to the word vectors:
+
+```python
+import tempfile
+from pathlib import Path
+
+from word_similarity import PROFILE, Scorer, evaluate, load_profile
+from word_similarity.fixture import made_up_sources
+
+with tempfile.TemporaryDirectory() as folder:
+    sources = made_up_sources(folder)
+    shipped, changed = load_profile(PROFILE), load_profile(PROFILE)
+    changed["base_weights"][0] += changed["channel_weights"]["cloze-0.5"]
+    changed["channel_weights"]["cloze-0.5"] = 0
+
+    # Made-up judgements. 없는말 is not a word of this language, so the last choice cannot be read.
+    path = Path(folder, "choices.tsv")
+    path.write_text("""target\tcloser\tfarther
+가끠\t괴끼\t구내
+가끠\t걔내\t그내
+개끠\t괘끠\t걔내
+개끠\t가끠\t갸나
+갸끠\t가끠\t고내
+갸끠\t괘끠\t교나
+걔끠\t교나\t갸나
+개끠\t가끠\t없는말
+""", encoding="utf-8")
+    found = evaluate.report({"shipped": Scorer(shipped, sources), "changed": Scorer(changed, sources)},
+                            {"my choices": evaluate.read_judgements("choices", path)})["my choices"]
+    print(f"{found['size']} choices, {found['compared']} compared")
+    for name, figures in found["tables"].items():
+        print(name, figures)
+```
+
+It prints:
+
+```text
+8 choices, 7 compared
+shipped {'cues': 4, 'flipped': 1, 'ties': 0, 'agreement': 0.8571428571428571, 'interval95': [0.625, 1.0]}
+changed {'cues': 4, 'flipped': 2, 'ties': 1, 'agreement': 0.6428571428571429, 'interval95': [0.5, 0.8333333333333334]}
+```
+
+The same from the command line, for tables:
+
+```sh
+python3 -m word_similarity.evaluate --table old=<folder> --table new=<folder> --choices choices.tsv --ratings ratings.csv
+```
+
+- The figures of a set use only the judgements that every table can read, so that they can be compared. The report states the set's `size`, how many judgements each table could read (`readable`) and how many were `compared`. A set with nothing to compare gets no figures.
+- Judge a profile on judgements that it was not tuned on.
+- The library ships no judgements. Check the terms of a published set, such as a translation of WordSim-353, before you copy it anywhere.
+
 ## What is in the folder
 
 | file | role |
@@ -138,7 +203,8 @@ All weights together must total 1, no weight or step may be negative, and bounda
 | `word_similarity/closest_sense.py` | collects the nine signals of a target and combines them |
 | `word_similarity/directional.py` | the five directional channels: the sentence index, the link graphs and the masked-word rows |
 | `word_similarity/profile.py` | reads a profile and refuses a malformed one |
-| `word_similarity/scorer.py` | scores a pair, a column or a table; applies the curve |
+| `word_similarity/scorer.py` | scores a pair, a column or a table; applies the curve; reads a table back |
+| `word_similarity/evaluate.py` | measures scores against human judgements |
 | `word_similarity/fitting.py` | derives signal tables, signal weights and a curve from pairs with known percentages |
 | `word_similarity/sources.py`, `evidence.py` | a searchable index of the dictionaries and links, to see why two words are close |
 | `word_similarity/fixture.py` | a made-up language of 384 words that needs no download |
