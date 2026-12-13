@@ -48,66 +48,13 @@ const textEntry = (
 
 const percent = (score: number): string => `${score.toFixed(1)}%`;
 
-// The last checks lie on the table where my word is chosen: my words once, then each checked word on its own line over
-// its similarity to each of them, so a long checked word stays whole and the columns stay my words.
-function recentProbeBoard(game: WordCompassState, seat: WordSeat): ViewBoard & { role: string } {
-  const own = required(game.envelopes[required(seat.envelope, 'envelope')], 'envelope words');
-  return {
-    ...board(
-      '최근 확인한 단어',
-      own.length,
-      [
-        ...own.map((word) => ({ text: word, tone: 'gold', role: 'own' })),
-        ...(seat.probes ?? [])
-          .slice(-3)
-          .reverse()
-          .flatMap((row): ViewCell[] => [
-            {
-              text: row.word,
-              detail: row.scores ? undefined : '유사도 데이터 없음',
-              role: 'probe',
-            },
-            ...(row.scores ?? []).map((score) => ({
-              text: percent(score),
-              tone: score >= THRESHOLD ? 'mint' : undefined,
-              role: 'score',
-            })),
-          ]),
-      ],
-      'word-recent',
-    ),
-    role: 'table',
-  };
-}
-
-// The whole record is consulted in the sheet or the side panel, one column per word of mine at every size.
-function probeBoard(game: WordCompassState, seat: WordSeat): ViewBoard & { role: string } {
-  const own = required(game.envelopes[required(seat.envelope, 'envelope')], 'envelope words');
-  return {
-    ...board(
-      '내 유사도 확인 기록',
-      own.length + 1,
-      [
-        { text: '확인한 단어', tone: 'muted' },
-        ...own.map((word) => ({
-          text: word,
-          tone: 'gold',
-          detail: word === seat.firstWord ? '1라운드 사용' : undefined,
-        })),
-        ...(seat.probes ?? []).flatMap((row): ViewCell[] => [
-          { text: row.word, detail: row.scores ? undefined : '유사도 데이터 없음' },
-          ...own.map((_, index): ViewCell => {
-            const score = row.scores?.[index];
-            return score === undefined
-              ? {}
-              : { text: percent(score), tone: score >= THRESHOLD ? 'mint' : undefined };
-          }),
-        ]),
-      ],
-      'word-probes',
-    ),
-    role: 'info',
-  };
+function practiceBoard(seat: WordSeat): ViewBoard & { role: string } {
+  const cells: ViewCell[] = (seat.practice ?? []).slice().reverse().map((row) => ({
+    text: `${row.answer} → ${row.hint}`,
+    detail: percent(row.score),
+    tone: row.score >= THRESHOLD ? 'mint' : undefined,
+  }));
+  return { ...board('내 연습 기록', 1, cells, 'word-practice'), role: 'table' };
 }
 
 function guessControls(
@@ -161,6 +108,16 @@ function titleAndHelp(
 ): { title: string; help?: string | undefined } {
   const { round, stage, phase, speaker } = game;
   if (phase === 'finished') return { title: '히든 워드 결과' };
+  if (phase === 'practice') {
+    return {
+      title: '연습 시간',
+      help: own?.practiced
+        ? '다른 참가자가 연습을 마치기를 기다리고 있어요.'
+        : own && !own.bot
+          ? '정답과 문제를 넣으면 실제 게임 점수를 확인할 수 있어요.'
+          : '참가자들이 연습하고 있어요.',
+    };
+  }
   if (phase === 'envelopes') {
     return {
       title: '봉투 고르기',
@@ -172,19 +129,12 @@ function titleAndHelp(
   }
   if (phase === 'choose') {
     return {
-      title:
-        round === 1
-          ? '1라운드 준비 · 유사도 확인과 비밀 단어 고르기'
-          : `${String(round)}라운드 · 비밀 단어 고르기`,
-      help:
-        (own?.word
-          ? '다른 참가자가 비밀 단어를 고르고 있어요.'
-          : round === 1
-            ? '내 봉투에서 1라운드에 숨길 단어 하나를 골라요.'
-            : '남은 네 단어 중 2라운드에 숨길 단어 하나를 골라요. 2라운드는 모든 승점이 2배예요.') +
-        (round === 1 && own
-          ? ' 모두가 고르기 전까지 단어를 입력해 내 봉투 단어들과의 유사도를 미리 확인할 수 있어요.'
-          : ''),
+      title: `${String(round)}라운드 · 비밀 단어 고르기`,
+      help: own?.word
+        ? '다른 참가자가 비밀 단어를 고르고 있어요.'
+        : round === 1
+          ? '내 봉투에서 1라운드에 숨길 단어 하나를 골라요.'
+          : '남은 네 단어 중 2라운드에 숨길 단어 하나를 골라요. 2라운드는 모든 승점이 2배예요.',
     };
   }
   const presenter = required(seatFor(game, speaker), 'presenter');
@@ -255,8 +205,15 @@ function seatBoard(
       '자리',
       game.seats.length,
       game.seats.map((seat): ViewCell => {
-        const state = seat.id === setting ? 'setting' : done.has(seat.id) ? 'done' : undefined;
-        const mark = state === 'setting' ? '출제 중' : state === 'done' ? '출제 완료' : undefined;
+        const practiced = game.phase === 'practice' && seat.practiced && !seat.left;
+        const state = seat.id === setting ? 'setting' : practiced || done.has(seat.id) ? 'done' : undefined;
+        const mark = practiced
+          ? '연습 완료'
+          : state === 'setting'
+            ? '출제 중'
+            : state === 'done'
+              ? '출제 완료'
+              : undefined;
         return {
           text: seat.name,
           detail: seat.left ? '자리 비움' : `${String(seat.points)}점`,
@@ -370,6 +327,23 @@ export function view(game: WordCompassState, id: string | undefined): WordCompas
     );
   }
   if (!own) return result;
+  if (phase === 'practice') {
+    if (own.practice?.length) boards.push(practiceBoard(own));
+    if (!own.bot && !own.practiced) {
+      result.entry = {
+        label: '연습',
+        type: 'text',
+        action: { type: 'practice' },
+        fields: [
+          { field: 'answer', label: '테스트할 정답', maxLength: 15 },
+          { field: 'hint', label: '테스트할 문제', maxLength: 15 },
+        ],
+        submitLabel: '점수 확인',
+      };
+      result.groups = [group(undefined, [control('연습 완료', { type: 'practice-done' }, 'gold')])];
+    }
+    return result;
+  }
   if (phase === 'envelopes' && own.envelope === undefined) {
     result.groups = [
       group(
@@ -389,13 +363,6 @@ export function view(game: WordCompassState, id: string | undefined): WordCompas
         ),
       ),
     ];
-  }
-  if (phase === 'choose' && game.round === 1) {
-    result.entry = textEntry('유사도를 확인할 단어', 'probe', '유사도 확인', 15);
-  }
-  if (own.probes?.length && phase === 'choose') boards.push(recentProbeBoard(game, own));
-  if (own.probes?.length && (phase === 'choose' || (phase === 'hints' && isPresenter))) {
-    boards.push(probeBoard(game, own));
   }
   if (phase === 'hints' && isPresenter)
     result.entry = textEntry('힌트 단어', 'hint', '유사도 공개', 15);

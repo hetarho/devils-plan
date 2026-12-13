@@ -9,7 +9,8 @@ import { boardSchema, controlGroupSchema, entrySchema } from '../match-view.ts';
 export const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('envelope'), index: z.number() }),
   z.object({ type: z.literal('choose'), value: z.unknown() }),
-  z.object({ type: z.literal('probe'), value: z.unknown() }),
+  z.object({ type: z.literal('practice'), answer: z.unknown(), hint: z.unknown() }),
+  z.object({ type: z.literal('practice-done') }),
   z.object({ type: z.literal('hint'), value: z.unknown() }),
   z.object({ type: z.literal('guess'), value: z.unknown() }),
   z.object({ type: z.literal('use-piece') }),
@@ -19,7 +20,7 @@ export const action = z.discriminatedUnion('type', [
 ]);
 export type Action = z.infer<typeof action>;
 
-const phase = z.enum(['envelopes', 'choose', 'hints', 'guesses', 'scored', 'finished']);
+const phase = z.enum(['practice', 'envelopes', 'choose', 'hints', 'guesses', 'scored', 'finished']);
 
 /** The table a seat sees: the seats, the hints with their similarity, the stakes, the answers and its own controls. */
 export const view = z.object({

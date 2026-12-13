@@ -56,7 +56,7 @@
 | T410 | Drag coins, chips and cubes in Auction Bingo, Point Gomoku and Gradation | ARCH DESIGN GAMES | T405 | todo | - |
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
-| T413 | Hidden Word: a 5-minute practice before the envelopes in the engine and contract | GAMES ARCH | - | todo | - |
+| T413 | Hidden Word: a 5-minute practice before the envelopes in the engine and contract | GAMES ARCH | - | doing@261213.hwprac | - |
 | T414 | Hidden Word: the two-field practice form, done mark and waiting on screen | GAMES ARCH DESIGN | T413 | todo | - |
 
 ## work

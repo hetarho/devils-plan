@@ -55,7 +55,6 @@ interface Run {
   state: WordCompassState;
   deadline: number | null;
   now: number;
-  probed: boolean;
   automatic: boolean;
   closed: boolean;
   trace: string[];
@@ -67,28 +66,15 @@ function start(editionId: string | undefined): Run {
     state: created.state,
     deadline: created.deadline,
     now: 0,
-    probed: false,
     automatic: false,
     closed: false,
     trace: [],
   };
 }
 
-/** One server step: the prep terminal once, then the timer; the state goes through JSON like a restored room. */
+/** One timer step; the state goes through JSON like a restored room. */
 function tick(run: Run): boolean {
   if (run.deadline === null) return false;
-  if (!run.probed && run.state.phase === 'choose' && run.state.round === 1) {
-    const probed = engine.act(
-      roundTrip(run.state),
-      0,
-      { type: 'probe', value: VOCABULARY[5] },
-      run.now,
-    );
-    if (isRejection(probed)) throw new Error(probed.reason);
-    run.state = probed.state;
-    run.probed = true;
-    run.trace.push(JSON.stringify(engine.view(run.state, 0)));
-  }
   const next = engine.advance(roundTrip(run.state), run.deadline);
   run.state = next.state;
   run.now = run.deadline;
@@ -164,6 +150,32 @@ describe('word-compass score editions', () => {
       [undefined, original],
       [EXPANDED_ID, expanded],
     ] as const) {
+      const practice = engine.create(
+        id ? { edition: id } : {},
+        11,
+        [{ name: 'player', bot: false }, ...seats],
+        0,
+      );
+      const [answer, hint] = pair;
+      const lookup = engine.act(
+        roundTrip(practice.state),
+        0,
+        { type: 'practice', answer, hint },
+        1,
+      );
+      if (isRejection(lookup)) throw new Error(lookup.reason);
+      const practiceScore = scoreOf(data, ...pair);
+      expect(lookup.state.seats[0]?.practice).toEqual([{ answer, hint, score: practiceScore }]);
+      const restored = roundTrip(lookup.state);
+      const records = (viewer: number | 'spectator') =>
+        engine.view(restored, viewer).boards.find(({ style }) => style === 'word-practice');
+      expect(records(0)?.cells).toContainEqual(expect.objectContaining({
+        text: `${answer} → ${hint}`,
+        detail: `${practiceScore.toFixed(1)}%`,
+      }));
+      expect(records(1)).toBeUndefined();
+      expect(records('spectator')).toBeUndefined();
+
       const run = finish(start(id));
       const scored = run.state.history.length > 0 || run.state.hints.length > 0;
       expect(scored).toBe(true);
