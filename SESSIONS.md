@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hwprac | ihaelam-ui-MacBookPro | pair | 2026-12-13T08:46Z | 2026-12-13T08:48Z | T413 | gusta-session-start-hwprac-cb81fd5d | 471e258a9693 | 4b907ded1254162cffd781e4 |
+| hwprac | ihaelam-ui-MacBookPro | pair | 2026-12-13T08:46Z | 2026-12-13T08:49Z | - | gusta-session-start-hwprac-cb81fd5d | 813643c4 | 4b907ded1254162cffd781e4 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -208,8 +208,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
+| T413 | hwprac | gusta-session-start-hwprac-cb81fd5d | 813643c4 | 2026-12-13T08:49Z |
 
 ## log
+- 261213 T413 done
 - 261213 GAMES-29 landed as r52 (r51 taken by slots session); plan pushed cd726c6a
 - 261213 GAMES r51 GAMES-29+ Hidden Word practice; gusta-create-task GAMES -> T413 T414 (9 decided)
 - 261213 slots13: owner-approved slot UX rework, T405-T412 started
@@ -229,4 +231,3 @@
 - 261212 T399 c58fb12c assigned to /root/entry in the extended walltone group, preserving history and all original assertions. Scope limited to reduced motion CSS, plus first-frame checks on a phone and desktop.
 - 261212 T399 approved from first-drag F1 on 249ecb0d for the 23:00 game UI request. Keep F2 existing private drag assertions and timing.
 - 261212 gusta-create-task review/first-drag-261212 start. Chromium first-press trace confirmed. Investigate reduced-motion width and flex transitions, preserve full drag and privacy checks.
-- 261212 249ecb0d passed the batch and deployed. Chromium CI 48969273735 failed tests/e2e/games/card-program.spec.ts:48, a first private drag. /root/trace and /root/cards assigned read-only follow-up. Keep the live workflow and test coverage.
