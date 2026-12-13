@@ -5572,6 +5572,22 @@
         "reason": "The verified product candidate 362782c6 was deployed through the gate. The only later change, report 2d701927, already reached main through plan-push.",
         "verified": false
       }
+    },
+    "74732cc3fa7850a52fdb9b62": {
+      "id": "74732cc3fa7850a52fdb9b62",
+      "owner": "1e0356c1-9638-4a5d-85d6-3783fdb1972b",
+      "tag": "slots13",
+      "kind": "self-improve",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-self-improve-slots13-27740df7",
+      "head": "2d70192795e926079c4419811efbd04b4813e576",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-13T08:31:23.790Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
