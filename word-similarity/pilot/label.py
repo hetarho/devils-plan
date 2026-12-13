@@ -2,11 +2,14 @@
 
     OPENROUTER_API_KEY=... python3 -m pilot.label pairs.tsv.gz labels.json --model google/gemma-4-31b-it --cap 0.20
 
-The output maps a row number to a score from 0 to 100. A run that stops, or reaches the spending cap, goes on from
-the rows already in the output when it is started again. Labelling all 43,647 pairs cost about $0.38 for two teachers."""
+The output maps a row number to a score from 0 to 100. It is rewritten after every finished batch, through a temporary
+file and a rename, so a run that is killed keeps what was paid for and goes on from those rows when it is started
+again. A run also stops at the spending cap, but the cap counts the cost that the endpoint reports: an endpoint that
+reports none leaves it without effect, and the run says so. Labelling all 43,647 pairs cost about $0.38 for two teachers."""
 
 import argparse
 import json
+import os
 import re
 import threading
 import time
@@ -26,8 +29,17 @@ def parse_batch(text, size):
     return None
 
 
-def label(pairs, output, model, cap, batch=50, workers=8, endpoint=common.ENDPOINT, pause=2.0):
-    """Fill `output` (a dict of row number to score) and return (labelled, failed calls, dollars spent)."""
+def save(path, output):
+    """Write the labels so that a reader, or a restart after a kill, never sees half a file."""
+    temporary = f"{path}.tmp"
+    with open(temporary, "w", encoding="utf-8") as stream:
+        json.dump(output, stream)
+    os.replace(temporary, path)
+
+
+def label(pairs, output, model, cap, batch=50, workers=8, endpoint=common.ENDPOINT, pause=2.0, on_batch=None):
+    """Fill `output` (a dict of row number to score) and return (labelled, failed calls, dollars spent). `on_batch(output)`
+    is called, under a lock, after each finished batch."""
     lock, state = threading.Lock(), {"spent": 0.0, "failed": 0}
 
     def run(rows):
@@ -36,7 +48,7 @@ def label(pairs, output, model, cap, batch=50, workers=8, endpoint=common.ENDPOI
             if state["spent"] > cap:
                 return
             try:
-                text, cost, _, _ = common.ask(model, common.JUDGE_BATCH, user, len(rows) * 14, endpoint, timeout=120)
+                answer = common.ask(model, common.JUDGE_BATCH, user, len(rows) * 14, endpoint, timeout=120)
             except Exception as error:
                 with lock:
                     state["failed"] += 1
@@ -45,11 +57,13 @@ def label(pairs, output, model, cap, batch=50, workers=8, endpoint=common.ENDPOI
                 time.sleep(pause)
                 continue
             with lock:
-                state["spent"] += cost
-            scores = parse_batch(text, len(rows))
+                state["spent"] += answer["cost"]
+            scores = parse_batch(answer["text"], len(rows))
             if scores:
                 with lock:
                     output.update({str(i): score for i, score in zip(rows, scores)})
+                    if on_batch:
+                        on_batch(output)
                 return
             with lock:
                 state["failed"] += 1
@@ -75,10 +89,13 @@ def main():
     output = json.loads(path.read_text()) if path.exists() else {}
     start = time.time()
     try:
-        done, failed, spent = label(pairs, output, args.model, args.cap, args.batch, args.workers, args.endpoint)
+        done, failed, spent = label(pairs, output, args.model, args.cap, args.batch, args.workers, args.endpoint,
+                                    on_batch=lambda labels: save(path, labels))
     finally:
-        path.write_text(json.dumps(output), encoding="utf-8")
+        save(path, output)
     print(f"{args.model}: {done}/{len(pairs)} labelled, {failed} failed calls, ${spent:.4f}, {time.time() - start:.0f}s")
+    if done and not spent:
+        print("the endpoint reported no cost, so the cap of", args.cap, "dollars did not act")
 
 
 if __name__ == "__main__":

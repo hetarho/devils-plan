@@ -26,7 +26,8 @@ JUDGE = """너는 한국어 단어 연상 게임의 심판이다. 힌트를 들�
 기준: 0~10 관계 없음, 50 느슨하게 관련, 80 분명히 관련, 90 매우 강하게 관련, 95 이상 거의 같은 말이거나 곧바로 떠오름. 숫자만 답한다."""
 # Labelling asks for many pairs at once, so the instruction changes its last sentence.
 JUDGE_BATCH = JUDGE.replace("숫자만 답한다.", "쌍마다 따로 판단하고 점수를 넓게 쓴다. 각 줄을 \"번호 점수\" 형식으로만, 빠짐없이 같은 순서로 답한다.")
-# Worked examples for the live judge, as (hint, target, score). Their targets are kept out of the figures.
+# Worked examples for the live judge, as (hint, target, score). They are broadcast clues, so `compare` leaves their
+# targets out of the broadcast figures of any series that was prompted with them.
 EXAMPLES = [("삼투압", "나무", 48.5), ("바람", "나무", 78.5), ("질책", "나무", 2.5), ("소나무", "나무", 96.5),
             ("지구", "이별", 8.5), ("눈물", "이별", 94.5), ("노래", "이별", 84.5), ("영원", "이별", 62.5),
             ("각질", "목욕탕", 78.5), ("샤워", "목욕탕", 97.2), ("건설", "수도", 91.5), ("관리", "수도", 63.5),
@@ -69,8 +70,9 @@ def api_key():
 
 
 def ask(model, system, user, max_tokens, endpoint=ENDPOINT, timeout=60):
-    """One chat completion at temperature 0 with reasoning off. Returns (text, cost in dollars, milliseconds).
-    The key is read here, so a test can set it and point `endpoint` at a local server."""
+    """One chat completion at temperature 0 with reasoning off. Returns a dict with `text`, `cost` (dollars, 0 when the
+    endpoint reports none), `ms`, `usage` and `provider` (None when not reported). The key is read here, so a test can
+    set it and point `endpoint` at a local server."""
     body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "max_tokens": max_tokens, "temperature": 0, "reasoning": {"enabled": False}, "usage": {"include": True}}
     request = urllib.request.Request(endpoint, json.dumps(body).encode(), {
@@ -85,7 +87,8 @@ def ask(model, system, user, max_tokens, endpoint=ENDPOINT, timeout=60):
     if "choices" not in reply:
         raise RuntimeError(str(reply)[:160])
     usage = reply.get("usage", {})
-    return reply["choices"][0]["message"].get("content") or "", usage.get("cost") or 0, milliseconds, usage
+    return {"text": reply["choices"][0]["message"].get("content") or "", "cost": usage.get("cost") or 0,
+            "ms": milliseconds, "usage": usage, "provider": reply.get("provider")}
 
 
 def first_score(text):

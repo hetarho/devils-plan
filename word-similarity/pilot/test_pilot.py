@@ -5,8 +5,12 @@ import hashlib
 import json
 import os
 import re
+import signal
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -20,18 +24,20 @@ from . import common, compare, draw, label, live
 class Fake(BaseHTTPRequestHandler):
     """Answers like a judge: a score per numbered line of a batch, or one number. The first batch gets a short answer."""
     calls = 0
+    delay = 0.0
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         user = body["messages"][1]["content"]
         Fake.calls += 1
+        time.sleep(Fake.delay)
         assert self.headers["Authorization"] == "Bearer test-key"
         numbers = re.findall(r"^(\d+) ", user, re.M)
         if numbers:
             text = "\n".join(f"{n} {int(n) * 10}" for n in numbers[:-1 if Fake.calls == 1 else None])
         else:
             text = "일흔 75.5점" if "bad" in user else "75.5"
-        answer = {"choices": [{"message": {"content": text}}], "usage": {"cost": 0.001, "prompt_tokens": 9,
+        answer = {"provider": "fake-provider", "choices": [{"message": {"content": text}}], "usage": {"cost": 0.001, "prompt_tokens": 9,
                                                                             "completion_tokens": 3}}
         data = json.dumps(answer).encode()
         self.send_response(200)
@@ -46,6 +52,7 @@ class Fake(BaseHTTPRequestHandler):
 class Calls(unittest.TestCase):
     def setUp(self):
         Fake.calls = 0
+        Fake.delay = 0.0
         server = HTTPServer(("127.0.0.1", 0), Fake)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
@@ -70,6 +77,31 @@ class Calls(unittest.TestCase):
         self.assertLessEqual(Fake.calls, 2)
         self.assertLess(len(output), 10)
 
+    def test_labels_are_saved_as_the_run_goes_and_survive_a_kill(self):
+        Fake.delay = 0.15
+        with tempfile.TemporaryDirectory() as folder:
+            pairs, output = Path(folder, "pairs.tsv"), Path(folder, "labels.json")
+            pairs.write_text("hint\ttarget\n" + "".join(f"h{i}\tt{i}\n" for i in range(80)), encoding="utf-8")
+            run = subprocess.Popen([sys.executable, "-m", "pilot.label", str(pairs), str(output), "--model", "m",
+                                    "--cap", "5", "--batch", "2", "--workers", "1", "--endpoint", self.endpoint],
+                                   cwd=Path(__file__).parent.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self.addCleanup(run.kill)
+            deadline = time.time() + 20
+            while time.time() < deadline and not (output.exists() and len(json.loads(output.read_text())) >= 6):
+                time.sleep(0.05)
+            run.send_signal(signal.SIGTERM)
+            run.wait(10)
+            kept = json.loads(output.read_text())  # whole, not half a file
+            self.assertGreaterEqual(len(kept), 6)
+            self.assertLess(len(kept), 80)
+            self.assertFalse(Path(f"{output}.tmp").exists() and run.returncode == 0)
+            # A restart goes on from what was kept and pays only for the rest.
+            Fake.delay, Fake.calls = 0.0, 5
+            done, _, _ = label.label([(f"h{i}", f"t{i}") for i in range(80)], kept, "m", 5.0, batch=2, workers=1,
+                                     endpoint=self.endpoint, pause=0)
+            self.assertEqual(done, 80)
+            self.assertEqual(Fake.calls, 5 + (80 - len(json.loads(output.read_text()))) // 2)
+
     def test_batch_answers_are_read_strictly(self):
         self.assertEqual(label.parse_batch("1 90\n2. 55.5\n3) 0", 3), [90, 55.5, 0])
         self.assertIsNone(label.parse_batch("1 90\n3 5", 3))
@@ -78,6 +110,7 @@ class Calls(unittest.TestCase):
     def test_live_run_records_one_call_per_pair(self):
         records, summary = live.run("model@shot", [("a", "b"), ("c", "d"), ("bad", "e")], 1.0, 2, self.endpoint)
         self.assertEqual([r["v"] for r in records], [75.5, 75.5, 75.5])
+        self.assertEqual({r["prov"] for r in records}, {"fake-provider"})
         self.assertIn("ok 3", summary)
         self.assertEqual(live.run("model@zero", [("a", "b")], -1, 1, self.endpoint)[0], [None])  # over the cap: no call
 
@@ -119,6 +152,14 @@ class Data(unittest.TestCase):
             self.assertEqual(draw.read_held_out(path), ({"b", "lonely"}, {("a", "b"), ("b", "a")}))
 
 
+class Revisions(unittest.TestCase):
+    def test_another_model_needs_its_own_revision(self):
+        done = subprocess.run([sys.executable, "-m", "pilot.train", "--model", "klue/roberta-large"],
+                              cwd=Path(__file__).parent.parent, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("needs its own --revision", done.stderr)
+
+
 class Comparing(unittest.TestCase):
     def test_a_series_that_orders_like_the_ratings_scores_one_and_a_reversed_ordering_is_counted(self):
         pairs = [(f"h{i}", f"t{i % 3}", [["ws", float(i)]]) for i in range(9)]
@@ -126,8 +167,23 @@ class Comparing(unittest.TestCase):
         good = np.array([float(i) for i in range(9)] + [5.0, 9.0])
         lines = compare.report(pairs, {"good": good})
         self.assertIn("  good                         rho 1.000", lines)
+        self.assertEqual(sum(line.startswith("broadcast") for line in lines), 0)
         self.assertEqual(compare.orderings(pairs, good), (1, 0, 1))
         self.assertEqual(compare.orderings(pairs, np.array([0.0] * 11)), (0, 1, 1))
+
+    def test_a_series_prompted_with_the_examples_loses_their_targets_from_the_broadcast_only(self):
+        example = sorted(common.EXAMPLE_TARGETS)[0]
+        pairs = [(f"h{i}", example if i < 4 else f"t{i}", [["fit", float(i)]]) for i in range(10)]
+        pairs += [(f"w{i}", example, [["ws", float(i)]]) for i in range(5)]
+        values = np.array([9.0, 8, 7, 6, 4, 5, 6, 7, 8, 9] + [float(i) for i in range(5)])
+        plain = compare.report(pairs, {"table": values, "x": values + 0.5})
+        prompted = compare.report(pairs, {"table": values, "x": values + 0.5}, prompted={"x"})
+        self.assertEqual(plain.count("broadcast, all: 10 pairs, 7 targets"), 1)
+        self.assertTrue(any("(6 pairs; left out: 4 with a worked example's target, 0 without a score)" in line for line in prompted))
+        self.assertFalse(any("left out" in line for line in plain))
+        # The ratings (WS-353 style) are not broadcast clues and keep every pair.
+        start = prompted.index("WS-353 style ratings: 5 pairs, 1 targets")
+        self.assertFalse(any("left out" in line for line in prompted[start:prompted.index("broadcast, all: 10 pairs, 7 targets")]))
 
     def test_repetition(self):
         self.assertIn("same 0.500", compare.repeat([1, 2, 3, 4], [1, 2, 4, 5]))

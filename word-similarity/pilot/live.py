@@ -4,7 +4,8 @@
 
 Each model is `name@zero` (the instruction alone) or `name@shot` (with worked examples). The output maps each model to one
 record per row of the input: milliseconds, dollars, tokens, the score `v` (None when the answer had no number) and the
-provider. Pairs whose target is one of the worked examples should be left out of a `@shot` comparison."""
+provider. `pilot.compare` leaves the worked examples' targets out of the broadcast figures of a `@shot` series. The spending
+cap counts the cost that the endpoint reports; an endpoint that reports none leaves it without effect."""
 
 import argparse
 import json
@@ -23,14 +24,15 @@ def measure(model, shots, hint, target, spent, cap, endpoint):
         return None
     system = common.judge_with_examples() if shots else common.JUDGE
     try:
-        text, cost, milliseconds, usage = common.ask(model, system, f"힌트: {hint}\n정답: {target}", 16, endpoint,
-                                                     timeout=30)
+        answer = common.ask(model, system, f"힌트: {hint}\n정답: {target}", 16, endpoint, timeout=30)
     except Exception as error:
         return {"err": str(error)[:160]}
     with LOCK:
-        spent[0] += cost
-    return {"ms": milliseconds, "cost": cost, "tin": usage.get("prompt_tokens"), "tout": usage.get("completion_tokens"),
-            "v": common.first_score(text), "raw": text[:40]}
+        spent[0] += answer["cost"]
+    usage = answer["usage"]
+    return {"ms": answer["ms"], "cost": answer["cost"], "tin": usage.get("prompt_tokens"),
+            "tout": usage.get("completion_tokens"), "v": common.first_score(answer["text"]), "raw": answer["text"][:40],
+            "prov": answer["provider"]}
 
 
 def run(model_spec, pairs, cap, workers=6, endpoint=common.ENDPOINT):
@@ -48,7 +50,7 @@ def run(model_spec, pairs, cap, workers=6, endpoint=common.ENDPOINT):
     tokens = f"{statistics.mean(r['tin'] or 0 for r in good):.0f}+{statistics.mean(r['tout'] or 0 for r in good):.1f}"
     return records, (f"{model_spec}: ok {len(good)} bad {bad} p50 {ms[len(ms) // 2]:.0f} p95 {ms[int(len(ms) * .95)]:.0f} "
                      f"max {ms[-1]:.0f} ms | tokens {tokens} | ${sum(r['cost'] for r in good) / len(good) * 1000:.4f} "
-                     f"per 1000 | spent ${spent[0]:.4f}")
+                     f"per 1000 | provider {sorted({str(r['prov']) for r in good})} | spent ${spent[0]:.4f}")
 
 
 def main():

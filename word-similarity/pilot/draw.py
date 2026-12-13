@@ -5,7 +5,8 @@
 --table is the folder of the game's shipped score table (see `common.read_table`). It supplies the vocabulary, the
 answers and each answer's scores, so that pairs are spread over high, middle and low scores of the table.
 --held-out lists what people have rated, one line per pair as `hint<TAB>target`, or a bare target. Every such target and
-120 more answers drawn at random become the `test` split, and the listed pairs are never drawn in either direction.
+120 more answers drawn at random become the `test` split, and the listed pairs are never drawn in either direction. A
+pair that people rated but the list does not name can still be drawn.
 --fasttext is fastText's Korean vector file (cc.ko.300.vec.gz); --cache keeps the vectors of the vocabulary as a .npy.
 The seed is fixed, so the same inputs draw the same pairs."""
 

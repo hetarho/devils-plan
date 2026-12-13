@@ -3,7 +3,10 @@
     python3 -m pilot.train --epochs 4 --lr 3e-5 --save model-folder --score judgements.json --scores-out scores.json
 
 Pairs whose target is in the `test` split never train the model: they measure how it does on targets it has not seen.
-A fifteenth of the other targets is held back to watch each epoch. Seeds are fixed, so a run repeats."""
+A fifteenth of the other targets is held back to watch each epoch. Seeds are fixed, so runs give nearly the same figures, not the same digits: a GPU does not add numbers in a fixed order.
+
+KLUE RoBERTa large was trained with other settings:
+    python3 -m pilot.train --model klue/roberta-large --revision 28d911204e9022eda172571ca8cc61eaffd942f7 --epochs 3 --lr 2e-5"""
 
 import argparse
 import json
@@ -38,7 +41,7 @@ def split_rows(targets, split, fraction):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default=common.ENCODER)
-    parser.add_argument("--revision", default=common.ENCODER_REVISION, help="the commit of the model to load")
+    parser.add_argument("--revision", help=f"the commit of the model to load; the default belongs to {common.ENCODER} only")
     parser.add_argument("--pairs", default=common.PAIRS)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--lr", type=float, default=3e-5)
@@ -48,6 +51,11 @@ def main():
     parser.add_argument("--score", help="pairs (a TSV with hint and target, or a judgements JSON) to score afterwards")
     parser.add_argument("--scores-out", help="where to write the scores of --score, by row number")
     args = parser.parse_args()
+    if args.revision is None:
+        if args.model != common.ENCODER:
+            parser.error(f"--model {args.model} needs its own --revision (the default, {common.ENCODER_REVISION}, "
+                         f"is the commit of {common.ENCODER})")
+        args.revision = common.ENCODER_REVISION
     if args.score and not args.scores_out:
         parser.error("--score needs --scores-out")
 
