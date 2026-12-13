@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r18 | Shared tokens, decorative assets, and game presentation
+> r19 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -10,7 +10,8 @@
 - DESIGN-4 [o] Present the cube assembly as a lit 3D object with softly beveled blocks, readable seams, and a contact shadow. Keep automatic rotation even and preserve the exact puzzle count and visibility. →! PLAY-1
   - The lighter cube faces and readable seams stay distinct against the darker game background. A browser without WebGL can still show the same rotating assembly.
   - The cube stage inside Either Or shows this same turning assembly, not a table of layers.
-- DESIGN-5 [o] Match Card Janggi to the Wall Go table with alternating sand-colored squares, matte red and blue pieces and a dark neutral table. Mark the royal with 王 and distinguish smaller pieces by shape. Keep both home squares visible.
+- DESIGN-5 [o] Match Card Janggi to the Wall Go table with alternating sand-colored squares, matte red and blue pieces and a dark neutral table. Mark the royal with 王 and distinguish smaller pieces by shape. Keep both home squares visible. →=DESIGN-11
+  - In illustrated themes the royal is a generated picture of a matte wooden block with 王 carved in and inlaid in gold, one per seat colour. The mark is part of the object, the one character allowed inside generated art. Image-free themes set 王 as text on the coloured block. →!DESIGN-14
   - Make the movement diagram the focal point of each card, with its Korean name and movement instructions on the face. Show the same diagram in private and public play.
   - Highlight every legal card destination during selection or drag, including occupied slots. Keep the board and seats stationary while editing cards. Show legal squares for the selected piece and distinguish captures from empty destinations.
 - DESIGN-6 [o] Use color-coded shape stamps on the primary cards in Secret Code and distinct printed suits, patterned backs and placement markers in Memory Poker. Keep shapes distinct when their colors are removed and provide accessible names for interactive components.
@@ -90,7 +91,20 @@
   - Image-free themes draw the same layout, values and round state in CSS and text. →!DESIGN-14
   - The moves the server accepts and their outcomes do not change.
 
+- DESIGN-18 [o] Where a game gives a player places to fill before committing, such as slots, a rack, a tray, cells or markers, each place is independent. Any element goes into any place in any order, and any placed element comes out on its own. →~DESIGN-7 →~DESIGN-11
+  - Drag is the main gesture: from the hand into a place, from one place to another, and out. A placed element released away from its group of places returns to the hand. A release inside the group that hits no place, or a cancelled drag, changes nothing.
+  - An element from the hand dropped on a filled place replaces the one there, which returns to the hand. A placed element dropped on another filled place exchanges the two.
+  - A placed element also comes out by a small × on it, or by Delete or Backspace while it has the focus. Choosing an element and then its place by tap or keyboard does the same as a drag.
+  - The × has a press area of at least 44 px. Where a place is too small to carry it beside the element, the × shows only on the element that is held or focused.
+  - No control takes back the last element, and no separate button or bin removes one ← a stack order makes a player undo good choices to reach an old one
+  - A place left empty stays empty, and the other elements do not shift. An order a rule fixes is applied or checked when the player commits, not by moving elements during editing.
+    - Gradation is the exception: its cups always hold the cubes in ascending order ← the shade of a played cup tells the rival how high its number can be →!DESIGN-17
+  - Interchangeable coins and chips have no numbered place: dropping one on the tray or point adds one, and taking one off removes one.
+  - Drawing a route or a wall step by step is not filling places and keeps its own undo.
+  - Image-free themes keep the same places, gestures and ×. →!DESIGN-14
+
 ## chg
+- r19 261213 DESIGN-18+ independent places in every game: drag in, between and out, × on the element, no take-back of the last one and no removal button or bin. DESIGN-5✎ the royal's 王 set as text over a pawn picture → carved into a generated picture of its own, text only in image-free themes.
 - r18 261212 DESIGN-16✎ Wall Go look limited to legend games and excluded from season 3 → Wall Go 2 materials across all illustrated game tables and objects, preserving gameplay cues. DESIGN-6✎ unconstrained card material → illustrated stock and backs in Secret Code and Memory Poker, retaining stamps and suits.
 - r17 261209 DESIGN-7✎ the heading row: no rule for an origin line that does not fit → title and origin never cut, the origin on a second line under the title. DESIGN-16✎ legend tables: seat tags and strips keep one size, my seat and the winner marked, the winner named, card values whole and tiers written, controls 44 px; inductee captions on a shade that keeps them clear.
 - r16 261209 DESIGN-16✎ the fourth seat colour of the season 2 Wall Go table: no pawn picture of its own → a matte green pawn picture like the other three.

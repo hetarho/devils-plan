@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r50 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r51 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -64,7 +64,7 @@
   - Memory Poker uses a face-up card grid followed by three shared cards and a choice of two hidden positions. Score by five-card poker hand and compare submitted hands without suit tiebreaks. [Episode 2 captions](https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html).
   - Loop Fence gives clue counts around cells and checks one connected closed loop.
   - Secret Code uses number order within clues, and its code is the four chosen card labels in alphabetical order. A card's number is its letter's place in the alphabet, A=1 to Z=26, and a smaller deck at a lower step keeps the first letters. ← all three broadcast answers (AOQV 55, ANPW 54, CLMS 47) and their conditions fit this; it was not seen on screen
-  - The player never orders the code. The rack keeps its cards in alphabetical order as they are placed, so a full rack is the code as written, and a typed code is read in any letter order and either case. ← the test is finding the four cards; the order is only how the code is written down
+  - The player never orders the code. The rack keeps each card in the slot the player chose, and the cards are read in alphabetical order when the code is registered. A typed code is read in any letter order and either case. →=DESIGN-18 ← the test is finding the four cards; the order is only how the code is written down
   - Spot the Difference shows one illustrated scene for the step's look time, blanks it for 10 seconds, then shows the altered scene for 2 minutes. Each player privately places up to the step's number of X marks on it. An X scores one point when its centre falls on a changed place, with a finger-sized margin around the place, and a place scores once. Three rounds use three different scenes, and a tie on the elimination line replays with another scene and two thirds of the look time. [Episode 6 captions](https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E06.en.html)
   - A scene is a background with 24 to 30 changeable things layered on it at free positions. Farther things are smaller, and things overlap in front-to-back order. No grid divides the scene. ← a grid with one thing per cell reads as stickers on a board, and a player learns its few places
     - Every thing can be gone, and it has one or two more states that suit it: a different thing, a colour or a small detail. Any two states of a thing differ only in that thing. ← a few pictures deal a practically endless number of problems
@@ -160,7 +160,8 @@
   - A Gradation match ends when one player wins two duels in a row. The duel winner stays and meets the player who waited longest. A drawn duel is replayed.
 
 - GAMES-18 [o] While programming Card Janggi, drag an available movement card to a numbered slot, move a placed card to another position, or return it to the hand. Support the same actions by selecting a card and its destination with taps or the keyboard. The next card to be played is first.
-  - A card from the hand inserts at an occupied slot and shifts later cards. Moving a card between two occupied slots exchanges their positions. The first empty slot appends to the order.
+  - Each slot is independent: any card goes into any slot, empty slots may stay between filled ones, and no other card shifts. A card from the hand dropped on an occupied slot replaces the card there. Moving a card between two occupied slots exchanges their positions. →=DESIGN-18
+  - Sealing needs every slot filled. When the planning time runs out, each empty slot gets a random unused card and the placed cards keep their slots.
   - The order stays private, with the existing limits for each deck. Sealing ends edits and the existing public reveal rules apply. →! DESIGN-5
 
 - GAMES-19 [o] Symmetry Puzzle is played on a private bench without a grid. Each seat gets the colour sets of the room's step, a blue, a red and a green set of original polygon pieces at step 5. →=GAMES-10 Join all pieces of a colour into one shape with mirror symmetry, do so for every colour, then press the buzzer once. →!GAMES-16 →!DESIGN-8
@@ -323,6 +324,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r51 261213 GAMES-18✎ a card inserts at an occupied slot and shifts the rest, and only the first empty slot takes a card → every slot is independent, an occupied one is replaced, and the time limit fills only the empty slots. GAMES-10✎ the Secret Code rack sorts itself as cards are placed → cards stay in the chosen slots and are read in alphabetical order when registered.
 - r50 261210 GAMES-16✎ one wide display step above 94% → even steps widening to the same 98% point, every answer scored through one path. GAMES-22✎ 691 dealable answers of `expanded-2012-v1` → 972 of `expanded-2012-v2`; v1 is removed and its stored games close.
 - r49 261210 GAMES-22✎ new games dealt from every answer of the edition → only from answers with at least five other words at 95% or more (691 of `expanded-2012-v1`'s 2,012); the original table keeps its whole bank.
 - r48 261209 GAMES-28✎ the sole hand left wins at once and pays the last release → the last hand spends until it lets go and pays its own hold. GAMES-26✎ bots raise without limit → once a betting round, small in the first. GAMES-23✎ legend card game standings: room score → on the table only.
