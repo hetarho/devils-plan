@@ -11,7 +11,36 @@ test('each seat hides its own word, the other never sees it and the presenter hi
   const { host, guest } = await startRoomGame(browser, '히든 워드', { label: '단어' });
   try {
     const pages: Page[] = [host.page, guest.page];
+    const [hostSize, guestSize] = pages.map((page) => page.viewportSize());
+    await host.page.setViewportSize({ width: 390, height: 664 });
+    await guest.page.setViewportSize({ width: 844, height: 390 });
+    for (const page of pages) {
+      await expect(page.getByRole('heading', { name: '연습 시간' })).toBeVisible();
+      await expect(page.locator('#answer-clock')).toBeVisible();
+      await expect(page.getByRole('button', { name: /번 봉투/ })).toHaveCount(0);
+      await expect(page.getByLabel('테스트할 정답')).toBeVisible();
+      await expect(page.getByLabel('테스트할 문제')).toBeVisible();
+      await expect(page.getByRole('button', { name: '점수 확인' })).toBeVisible();
+      await expect(page.getByRole('button', { name: '연습 완료' })).toBeVisible();
+    }
+    await host.page.getByLabel('테스트할 정답').fill('냄비');
+    await host.page.getByLabel('테스트할 문제').fill('주전자');
+    await host.page.getByRole('button', { name: '점수 확인' }).click();
+    const history = host.page.getByLabel('내 연습 기록');
+    await expect(history).toContainText('냄비 → 주전자');
+    await expect(history).toContainText(/\d+\.\d%/);
+    await expect(guest.page.getByLabel('내 연습 기록')).toHaveCount(0);
+
+    await host.page.getByRole('button', { name: '연습 완료' }).click();
+    await expect(host.page.locator('.match-help')).toHaveText(
+      '다른 참가자가 연습을 마치기를 기다리고 있어요.',
+    );
+    await expect(host.page.getByLabel('테스트할 정답')).toHaveCount(0);
+    await expect(guest.page.getByRole('heading', { name: '연습 시간' })).toBeVisible();
+    await guest.page.getByRole('button', { name: '연습 완료' }).click();
     for (const page of pages) await expect(page.getByText('봉투 고르기')).toBeVisible();
+    if (hostSize) await host.page.setViewportSize(hostSize);
+    if (guestSize) await guest.page.setViewportSize(guestSize);
 
     // Two different envelopes: the one the host takes is no longer offered to the guest.
     await host.page.getByRole('button', { name: '1번 봉투' }).click();
@@ -22,6 +51,9 @@ test('each seat hides its own word, the other never sees it and the presenter hi
     const chosen: string[] = [];
     for (const { page } of [host, guest]) {
       await expect(page.getByText(/비밀 단어 고르기/).first()).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByLabel('테스트할 정답')).toHaveCount(0);
+      await expect(page.getByLabel('테스트할 문제')).toHaveCount(0);
+      await expect(page.getByLabel('내 연습 기록')).toHaveCount(0);
       const words = page
         .locator('.match-controls', { has: page.getByRole('heading', { name: '내 봉투' }) })
         .getByRole('button');

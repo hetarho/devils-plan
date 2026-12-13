@@ -1300,52 +1300,86 @@ export function createMatchView(
       // own word, when it carries one, is cut off the end of the label into a span of its own: the label, which names
       // the field, reads the same whole.
       const role = token(descriptor.role);
-      const label = element('label', role ? undefined : descriptor.label);
-      if (role) {
-        form.dataset.role = role;
-        const text = descriptor.label;
-        const word = typeof descriptor.word === 'string' ? descriptor.word : '';
-        if (word && text.endsWith(word)) {
-          label.append(
-            element('span', text.slice(0, text.length - word.length), 'match-entry-caption'),
-            element('span', word, 'match-entry-word'),
-          );
-        } else label.append(element('span', text, 'match-entry-caption'));
+      if (role) form.dataset.role = role;
+      const multiple = descriptor.fields !== undefined;
+      const fields = descriptor.fields ?? [
+        {
+          field: descriptor.field ?? 'value',
+          label: descriptor.label,
+          maxLength: descriptor.maxLength,
+        },
+      ];
+      if (multiple) form.dataset.fields = String(fields.length);
+      const oldValues = new Map<string, string>();
+      if (multiple && sameEntry) {
+        for (const input of dock.querySelectorAll<HTMLInputElement>('.match-entry input[name]')) {
+          oldValues.set(input.name, input.value);
+        }
       }
-      const input = element('input');
-      input.type = descriptor.type === 'number' ? 'number' : 'text';
-      if (input.type === 'number') input.inputMode = 'numeric';
-      input.required = true;
-      input.autocomplete = 'off';
-      input.dataset.matchKey = 'entry';
-      const placeholder = descriptor.placeholder;
-      if (typeof placeholder === 'string' && placeholder) input.placeholder = placeholder;
-      if (Number.isFinite(descriptor.min)) input.min = String(descriptor.min);
-      if (Number.isFinite(descriptor.max)) input.max = String(descriptor.max);
-      if (Number.isInteger(descriptor.maxLength) && input.type === 'text')
-        input.maxLength = descriptor.maxLength ?? 0;
-      const value = descriptor.value;
-      input.value =
-        sameEntry && oldEntry
-          ? oldEntry.value
-          : typeof value === 'string' || typeof value === 'number'
-            ? String(value)
-            : '';
+      const inputs = fields.map((field) => {
+        const label = element('label', role ? undefined : field.label);
+        if (role) {
+          const word = typeof descriptor.word === 'string' ? descriptor.word : '';
+          if (word && field.label.endsWith(word)) {
+            label.append(
+              element('span', field.label.slice(0, -word.length), 'match-entry-caption'),
+              element('span', word, 'match-entry-word'),
+            );
+          } else label.append(element('span', field.label, 'match-entry-caption'));
+        }
+        const input = element('input');
+        input.type = descriptor.type === 'number' ? 'number' : 'text';
+        if (input.type === 'number') input.inputMode = 'numeric';
+        input.required = true;
+        input.autocomplete = 'off';
+        input.dataset.matchKey = 'entry';
+        const placeholder = descriptor.placeholder;
+        if (typeof placeholder === 'string' && placeholder) input.placeholder = placeholder;
+        if (Number.isFinite(descriptor.min)) input.min = String(descriptor.min);
+        if (Number.isFinite(descriptor.max)) input.max = String(descriptor.max);
+        if (Number.isInteger(field.maxLength) && input.type === 'text')
+          input.maxLength = field.maxLength ?? 0;
+        if (multiple) {
+          input.name = field.field;
+          input.dataset.matchKey = 'entry:' + field.field;
+          keyed.set(input.dataset.matchKey, input);
+          input.value = oldValues.get(field.field) ?? '';
+        } else {
+          const value = descriptor.value;
+          input.value =
+            sameEntry && oldEntry
+              ? oldEntry.value
+              : typeof value === 'string' || typeof value === 'number'
+                ? String(value)
+                : '';
+        }
+        label.append(input);
+        form.append(label);
+        return { input, field: field.field };
+      });
       const submit = element('button', descriptor.submitLabel, 'frame primary');
       submit.type = 'submit';
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const typed = input.type === 'number' ? input.valueAsNumber : input.value.trim();
-        if (input.type === 'text' && !typed) {
-          input.value = '';
-          input.reportValidity();
+        const blank = inputs.find(
+          ({ input }) => input.type === 'text' && !input.value.trim(),
+        )?.input;
+        if (blank) {
+          blank.value = '';
+          blank.reportValidity();
           return;
         }
-        void send(submit, { ...descriptor.action, [descriptor.field ?? 'value']: typed });
+        const values = Object.fromEntries(
+          inputs.map(({ input, field }) => [
+            field,
+            input.type === 'number' ? input.valueAsNumber : input.value.trim(),
+          ]),
+        );
+        void send(submit, { ...descriptor.action, ...values });
       });
-      label.append(input);
-      form.append(label, submit);
-      dockNodes.push(form);
+      form.append(submit);
+      if (multiple) dockNodes.unshift(form);
+      else dockNodes.push(form);
     }
     const results = view.results as unknown[] | undefined;
     if (Array.isArray(results) && results.length) {

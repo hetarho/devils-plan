@@ -109,7 +109,8 @@ describe('word-compass practice', () => {
     expect(step.state.phase).toBe('hints');
     expect(engine.act(step.state, 0, lookup, 109)).toEqual({ reason: UNAVAILABLE });
     for (let count = 0; count < 100 && step.state.round === 1; count++) {
-      step = engine.advance(step.state, defined(step.deadline));
+      if (step.deadline === null) throw new Error('round ended without a next step');
+      step = engine.advance(step.state, step.deadline);
     }
     expect(step.state).toMatchObject({ round: 2, phase: 'choose' });
     expect(engine.view(step.state, 0).entry).toBeUndefined();
@@ -125,9 +126,9 @@ describe('word-compass practice', () => {
     for (const answer of [dealt[0], undealt]) {
       const hint = answer === '주전자' ? '냄비' : '주전자';
       const checked = play(state, 0, { type: 'practice', answer, hint }, 101);
-      expect(checked.state.seats[0]?.practice).toEqual([
-        { answer, hint, score: expect.any(Number) },
-      ]);
+      const row = checked.state.seats[0]?.practice?.[0];
+      expect(row).toMatchObject({ answer, hint });
+      expect(typeof row?.score).toBe('number');
     }
     for (const [action, message] of [
       [{ ...lookup, answer: 'A' }, '정답 목록'],
