@@ -215,8 +215,10 @@
 | T407 | work | gusta-session-self-improve-slots13-27740df7 | 5bfd1e67c4aa | 2026-12-13T17:04Z |
 | T423 | work | gusta-session-self-improve-slots13-27740df7 | 974959232533 | 2026-12-13T17:32Z |
 | T410 | work | gusta-session-self-improve-slots13-27740df7 | 2ad0926f0f1c | 2026-12-13T17:44Z |
+| T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 
 ## log
+- 261213 T409 integrated
 - 261213 T410 integrated
 - 261213 T423 integrated
 - 261213 T407 integrated
@@ -236,4 +238,3 @@
 - 261213 gusta-update-ssot GAMES start (Hidden Word practice before envelopes)
 - 261212 31개 게임 확인, 13개 게임의 주요 물체 그림 적용, 모바일과 키보드 보완. 독립 승인 12건, 운영 362782c6, 전체 1588 통과 20 건너뜀 및 Chromium 39건 WebKit 39건 통과. 보고서 spec/reports/261212-walltone.md.
 - 261212 T404 integrated
-- 261212 T404 review dccbb9af requested correction on e37aef80 for the existing seat and seal positions at 11 coins. Keep the same CSS and own-coin scope. Reserve eight more minutes of the 23:00 delegation for correction and compare 11, 12, 14, 20 against the original.
