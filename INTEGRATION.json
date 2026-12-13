@@ -5601,8 +5601,32 @@
       "head": "5c7cfaa08f5047e39d6c77b398320c81af14d90b",
       "land": "main",
       "status": "working",
-      "at": "2026-12-13T08:44:16.609Z",
-      "agentChecks": [],
+      "at": "2026-12-13T08:44:23.482Z",
+      "agentChecks": [
+        {
+          "id": "T414-practice-layout",
+          "scenario": "Hidden Word practice on phone sizes: in a two-seat room, both fields, the scored rows, the done mark and waiting, then the envelope pick with no lookup left",
+          "steps": [
+            "Open a two-seat Hidden Word room on the shared candidate at 390x664 and 844x390, in the default and terminal themes",
+            "Score one 테스트할 정답 / 테스트할 문제 pair on the host and check that 내 연습 기록 shows it only to the host",
+            "Mark 연습 완료 on the host and check the waiting help and the stamp; then mark it on the guest",
+            "Check that 봉투 고르기 starts at once and no lookup field appears while choosing the word"
+          ],
+          "expected": "Both fields, the submit button, 연습 완료, the countdown and the newest rows are visible and reachable by touch, with no clipping or horizontal scroll. The envelope pick starts when both are done, and no lookup appears afterwards.",
+          "observed": "Not run: planning unit; nothing is implemented yet.",
+          "evidence": [
+            "spec/tasks/T414.word-practice-screen.md acceptance item 3"
+          ],
+          "status": "not-run",
+          "reason": "Planned in T414. It runs on the shared integration candidate after T413 and T414 are implemented.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
